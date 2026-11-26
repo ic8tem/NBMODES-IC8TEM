@@ -21,7 +21,7 @@ int main (int argc, char * argv[])
   QCoreApplication app {argc, argv};
   try
     {
-      app.setApplicationName ("WSJT-X");
+      app.setApplicationName ("NBMODES-IC8TEM"); // IC8TEM: own name, own settings folder, UDP id
       app.setApplicationVersion (version());
 
       QCommandLineParser parser;

@@ -94,7 +94,7 @@ set (CMAKE_CXX_STANDARD 17)
 set (CMAKE_CXX_STANDARD_REQUIRED ON)
 set (CMAKE_CXX_EXTENSIONS ON)
 
-set (PROJECT_DESCRIPTION "WSJT-X: Digital Modes for Weak Signal Communications in Amateur Radio")
+set (PROJECT_DESCRIPTION "NBMODES-IC8TEM: narrow band digital modes for Amateur Radio, based on WSJT-X")
 set (CMAKE_PROJECT_DESCRIPTION ${PROJECT_DESCRIPTION})
 set (CMAKE_AUTOMOC OFF)
 set (CMAKE_AUTOUIC OFF)
@@ -151,11 +151,11 @@ set (wsjtx_PACKAGE_VERSION "${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}.${
 #
 # project information
 #
-set (PROJECT_BUNDLE_NAME "WSJT-X")
-set (PROJECT_VENDOR "WSJT Development Group")
-set (PROJECT_CONTACT "jtaylor@princeton.edu")
-set (PROJECT_COPYRIGHT "Copyright (C) 2001-2026 by Joe Taylor, K1JT")
-set (PROJECT_HOMEPAGE https://wsjtx.github.io/wsjtx/)
+set (PROJECT_BUNDLE_NAME "NBMODES-IC8TEM")
+set (PROJECT_VENDOR "Costantino Cerrotta, IC8TEM")
+set (PROJECT_CONTACT "ccerrotta@gmail.com")
+set (PROJECT_COPYRIGHT "Copyright (C) 2001-2026 by Joe Taylor, K1JT, and the WSJT Development Group; NBMODES-IC8TEM changes (C) 2026 Costantino Cerrotta, IC8TEM")
+set (PROJECT_HOMEPAGE https://github.com/ic8tem/NBMODES-IC8TEM)
 set (PROJECT_MANUAL wsjtx-main)
 set (PROJECT_ONLINE_MANUAL_URL https://wsjtx.github.io/wsjtx/guide-full.html)
 set (PROJECT_SAMPLES_URL https://wsjtx.github.io/wsjtx/)

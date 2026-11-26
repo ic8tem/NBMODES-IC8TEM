@@ -855,7 +855,7 @@ private:
   void reset_highlighting (QString const& confirmation, DecodeHighlightingModel::HighlightItems const& items);
   QString adif_log_path (QString const& custom) const
   {
-    return custom.isEmpty () ? writable_file_path (writeable_data_dir_, "wsjtx_log.adi") : custom;
+    return custom.isEmpty () ? writable_file_path (writeable_data_dir_, "nbmodes_log.adi") /* IC8TEM */ : custom;
   }
   Q_SLOT void on_move_highlighting_up_push_button_clicked (bool = false);
   Q_SLOT void on_move_highlighting_down_push_button_clicked (bool = false);
@@ -4001,7 +4001,7 @@ void Configuration::impl::read_settings ()
   cloudLogApiKey_ = settings_->value ("CloudLogApiKey", QString {}).toString ();
   cloudLogStationID_ = settings_->value("CloudLogStationID",1).toInt ();
   cloudLogRadioEnabled_ = settings_->value ("CloudLogRadioEnabled", false).toBool ();
-  cloudLogRadioName_ = settings_->value ("CloudLogRadioName", QStringLiteral ("WSJT-X")).toString ();
+  cloudLogRadioName_ = settings_->value ("CloudLogRadioName", QStringLiteral ("NBMODES-IC8TEM")).toString ();
   SelectedActivity_ = settings_->value("SelectedActivity",1).toInt ();
   x2ToneSpacing_ = settings_->value("x2ToneSpacing",false).toBool ();
   x4ToneSpacing_ = settings_->value("x4ToneSpacing",false).toBool ();
@@ -5087,7 +5087,7 @@ void Configuration::impl::accept ()
   cloudLogRadioName_ = ui_->leCloudlogRadioName->text ().trimmed ();
   if (cloudLogRadioName_.isEmpty ())
     {
-      cloudLogRadioName_ = QStringLiteral ("WSJT-X");
+      cloudLogRadioName_ = QStringLiteral ("NBMODES-IC8TEM");
     }
   SelectedActivity_ = ui_->special_op_activity_button_group->checkedId();
   x2ToneSpacing_ = ui_->cbx2ToneSpacing->isChecked ();
@@ -5387,7 +5387,7 @@ void Configuration::impl::on_history_sources_push_button_clicked (bool /*clicked
   layout->addLayout (log_actions);
   change_log->setToolTip (tr ("Choose the file that receives new QSOs. To share one log between WSJT-X instances, "
                              "choose the same file in each. Appends use a lock file next to it, so that folder must be writable."));
-  default_log->setToolTip (tr ("Go back to wsjtx_log.adi in the log directory."));
+  default_log->setToolTip (tr ("Go back to nbmodes_log.adi in the log directory."));
   change_log->setAccessibleDescription (change_log->toolTip ());
   default_log->setAccessibleDescription (default_log->toolTip ());
 
