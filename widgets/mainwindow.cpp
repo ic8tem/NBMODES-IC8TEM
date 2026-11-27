@@ -1,6 +1,10 @@
 //---------------------------------------------------------- MainWindow
 #include "mainwindow.h"
 #include "NbmHostDialogs.hpp"
+#include "NbmCallLists.hpp"
+#include "NbmCall3.hpp"
+#include <QPlainTextEdit>
+#include <QDialogButtonBox>
 #include "RoundRobinSelection.hpp"
 #include "FastDecode.hpp"
 
@@ -1921,6 +1925,46 @@ MainWindow::MainWindow(QDir const& temp_directory,
     QTimer::singleShot (1500, this, [this] { if (m_valid && isVisible ()) nbm::showHostAdaptation (this, m_settings); });
   }
 
+  // NBMODES-IC8TEM: elenco esclusi modificabile, filtro "non LoTW", CSV LoTW e CALL3.TXT aggiornati ogni giorno
+  {
+    auto menu_of = [this] (QAction * a) -> QMenu * {
+      for (auto * m : findChildren<QMenu *> ()) if (m->actions ().contains (a)) return m;
+      return nullptr;
+    };
+    auto insert_after = [] (QMenu * m, QAction * ref, QAction * a) {
+      auto const acts = m->actions ();
+      auto const i = acts.indexOf (ref);
+      if (i >= 0 && i + 1 < acts.size ()) m->insertAction (acts[i + 1], a); else m->addAction (a);
+    };
+    m_nbmHideNonLotw = new QAction {tr ("Nascondi chi non usa LoTW"), this};
+    m_nbmHideNonLotw->setCheckable (true);
+    m_nbmHideNonLotw->setToolTip (tr ("Nasconde i nominativi che non hanno caricato su LoTW entro i giorni impostati "
+                                      "(Impostazioni › Colori). Chi chiama te resta sempre visibile."));
+    m_nbmHideNonLotw->setChecked (m_settings->value ("NBM/HideNonLotw", false).toBool ());
+    connect (m_nbmHideNonLotw, &QAction::toggled, this, [this] (bool on) { m_settings->setValue ("NBM/HideNonLotw", on); });
+    if (auto * m = menu_of (ui->actionHideIgnored)) insert_after (m, ui->actionHideIgnored, m_nbmHideNonLotw);
+
+    auto edit = new QAction {tr ("Modifica elenco esclusi..."), this};
+    connect (edit, &QAction::triggered, this, &MainWindow::nbmEditIgnoreList);
+    auto call3_now = new QAction {tr ("Aggiorna CALL3.TXT adesso"), this};
+    connect (call3_now, &QAction::triggered, this, [this] { nbmUpdateCall3 (true); });
+    m_nbmCall3Auto = new QAction {tr ("Aggiorna CALL3.TXT e LoTW ogni giorno"), this};
+    m_nbmCall3Auto->setCheckable (true);
+    m_nbmCall3Auto->setChecked (m_settings->value ("NBM/DailyUpdates", true).toBool ());
+    connect (m_nbmCall3Auto, &QAction::toggled, this, [this] (bool on) { m_settings->setValue ("NBM/DailyUpdates", on); });
+    if (auto * m = menu_of (ui->actionErase_Ignore_List))
+      {
+        insert_after (m, ui->actionErase_Ignore_List, m_nbmCall3Auto);
+        insert_after (m, ui->actionErase_Ignore_List, call3_now);
+        insert_after (m, ui->actionErase_Ignore_List, edit);
+      }
+
+    m_nbmDaily = new QTimer {this};
+    connect (m_nbmDaily, &QTimer::timeout, this, &MainWindow::nbmDailyUpdates);
+    m_nbmDaily->start (60 * 60 * 1000);
+    QTimer::singleShot (20000, this, &MainWindow::nbmDailyUpdates);
+  }
+
 // this must be the last statement of constructor
   runtime_initialize.finish ();
   if (!m_valid) throw std::runtime_error {"Fatal initialization exception"};
@@ -3091,19 +3135,24 @@ void MainWindow::fastSink(qint64 frames)
     if (filterResult.shouldReturn) return;
 
     // hide or ignore callsigns for MSK144
-    if (ui->actionHideIgnored->isChecked() or ui->actionHideToday->isChecked() or ui->actionIgnoreIgnored->isChecked() or ui->actionIgnoreToday->isChecked()) {
+    if (ui->actionHideIgnored->isChecked() or ui->actionHideToday->isChecked() or ui->actionIgnoreIgnored->isChecked() or ui->actionIgnoreToday->isChecked()
+        or (m_nbmHideNonLotw && m_nbmHideNonLotw->isChecked ())) {
         QString today = QDateTime::currentDateTimeUtc().toString ("yyyy-MM-dd");
         QString yesterday = QDateTime::currentDateTimeUtc().addDays(-1).toString ("yyyy-MM-dd");
         QString deCall;
         QString deGrid;
         decodedtext.deCallAndGrid(/*out*/deCall,deGrid);
-        if (ui->actionHideIgnored->isChecked() && !ui->cbBypass->isChecked() && ignoreList.contains(deCall + ",")) filtered = true;
+        if (ui->actionHideIgnored->isChecked() && !ui->cbBypass->isChecked() && nbm_ignore_has(ignoreList, deCall)) filtered = true;
+        if (m_nbmHideNonLotw && m_nbmHideNonLotw->isChecked () && !ui->cbBypass->isChecked ()
+            && !deCall.isEmpty () && !deCall.startsWith ('<')
+            && !decodedtext.string ().contains (' ' + m_config.my_callsign () + ' ')
+            && !nbmIsLotwUser (deCall)) filtered = true;
         if (ui->actionHideToday->isChecked() && !ui->cbBypass->isChecked() && (
               txLog.contains(QRegularExpression{today + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + (deCall + ",")})
               or (m_config.twoDays() && txLog.contains(QRegularExpression{yesterday + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + (deCall + ",")})))) {
            filtered = true;
         }
-        if (ui->actionIgnoreIgnored->isChecked() && ignoreList.contains(deCall + ",")) {
+        if (ui->actionIgnoreIgnored->isChecked() && nbm_ignore_has(ignoreList, deCall)) {
           ignored = true;
           m_muted = true;
         }
@@ -3166,7 +3215,7 @@ void MainWindow::fastSink(qint64 frames)
         }
 
         // mute audible alerts when callsign is on the Ignored List for MSK144
-        if (m_config.alert_Enabled() && !ui->cbBypass->isChecked() && deCall!="" && ignoreList.contains(deCall + ",")) m_muted = true;
+        if (m_config.alert_Enabled() && !ui->cbBypass->isChecked() && deCall!="" && nbm_ignore_has(ignoreList, deCall)) m_muted = true;
 
         // insert blank line for MSK144
         int ntime=6;
@@ -3298,7 +3347,7 @@ void MainWindow::fastSink(qint64 frames)
               or (m_config.twoDays() && txLog.contains(QRegularExpression{yesterday + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + (deCall + ",")})))) {
            ui->decodedTextBrowser->highlight_callsign(deCall, QColor(100,100,100), QColor(255,255,0), true);
         }
-        if (ui->actionHighlightIgnored->isChecked() && ignoreList.contains(deCall + ",")) {
+        if (ui->actionHighlightIgnored->isChecked() && nbm_ignore_has(ignoreList, deCall)) {
            ui->decodedTextBrowser->highlight_callsign(deCall, QColor(85,0,0), QColor(255,255,0), true);
         }
         // search for country names
@@ -17086,6 +17135,9 @@ DecodeOutputPlan::KeywordFilterDecision MainWindow::decodeFilterDecision (
   visibilityContext.hideAntarctica = ui->actionHideAN->isChecked();
   visibilityContext.hideIgnored = ui->actionHideIgnored->isChecked();
   visibilityContext.ignoreList = ignoreList;
+  visibilityContext.hideNonLotw = m_nbmHideNonLotw && m_nbmHideNonLotw->isChecked ();
+  visibilityContext.myCall = m_config.my_callsign ();
+  visibilityContext.isLotwUser = [this] (QString const& call) { return nbmIsLotwUser (call); };
   visibilityContext.hideWorkedToday = ui->actionHideToday->isChecked();
   visibilityContext.includeYesterday = m_config.twoDays();
   visibilityContext.txLog = txLog;
@@ -17147,7 +17199,7 @@ void MainWindow::completeBestSP (quint64 backendRequest)
       if (!facts.worked || facts.sender == m_config.my_callsign ()) return {};
       auto const filters = decodeFilterDecision (message, false, &facts);
       if (!filters.continueProcessing || filters.filtered) return {};
-      if (ui->actionIgnoreIgnored->isChecked () && ignoreList.contains (facts.sender + ',')) return {};
+      if (ui->actionIgnoreIgnored->isChecked () && nbm_ignore_has (ignoreList, facts.sender)) return {};
       if (ui->actionIgnoreB4->isChecked () && !ui->cbBypass->isChecked ()
           && facts.workedOnBand && facts.workedOnBand->call) return {};
       if (ui->actionIgnoreToday->isChecked ())
@@ -17198,7 +17250,7 @@ void MainWindow::applyHighlighting(const DecodedText& decodedtext, DisplayText *
           or (m_config.twoDays() && txLog.contains(QRegularExpression{yesterday + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + (deCall + ",")})))) {
         decodePane->highlight_callsign(deCall, QColor(100,100,100), QColor(255,255,0), true);
       }
-      if (ui->actionHighlightIgnored->isChecked() && ignoreList.contains(deCall + ",")) {
+      if (ui->actionHighlightIgnored->isChecked() && nbm_ignore_has(ignoreList, deCall)) {
         decodePane->highlight_callsign(deCall, QColor(85,0,0), QColor(255,255,0), true);
       }
       if (ui->actionHighlightTerritory1->isChecked() or ui->actionHighlightTerritory2->isChecked() or
@@ -17582,4 +17634,92 @@ void MainWindow::set_mode_from_command_line(const QString& mode, bool lock_mode)
         m_modeLocked = true;
         updateModeControlLock ();
     }
+}
+
+// ---------------------------------------------------------------------------------------------
+// NBMODES-IC8TEM: esclusioni, LoTW e CALL3.TXT
+
+bool MainWindow::nbmIsLotwUser (QString const& call) const
+{
+  auto const& lotw = m_config.lotw_users ();
+  if (!lotw.size ()) return true;            // elenco non ancora caricato: non nascondere nessuno
+  return lotw.user (call) || lotw.user (Radio::base_callsign (call));
+}
+
+void MainWindow::nbmEditIgnoreList ()
+{
+  read_ignoreList ();
+  QStringList calls;
+  for (auto const& e : ignoreList.split (QRegularExpression {"[,\\s]+"}, SkipEmptyParts)) calls << e.trimmed ().toUpper ();
+  calls.removeDuplicates ();
+  QDialog dlg {this};
+  dlg.setWindowTitle (tr ("Elenco esclusi"));
+  auto * lay = new QVBoxLayout {&dlg};
+  auto * info = new QLabel {tr ("Un nominativo per riga. Puoi aggiungere, togliere o incollare un elenco: "
+                                "valgono anche virgole e spazi come separatori. Il confronto è esatto "
+                                "(escludendo K1ABC non sparisce WK1ABC). Senza limite di lunghezza. "
+                                "Sono ammessi i nominativi barrati: IC8TEM esclude anche IC8TEM/P e F/IC8TEM, "
+                                "IC8TEM/P esclude solo IC8TEM/P."), &dlg};
+  info->setWordWrap (true);
+  auto * ed = new QPlainTextEdit {&dlg};
+  ed->setPlainText (calls.join ('\n'));
+  ed->setFont (QFont {"Courier New", font ().pointSize ()});
+  auto * bb = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg};
+  bb->button (QDialogButtonBox::Ok)->setText (tr ("Salva"));
+  bb->button (QDialogButtonBox::Cancel)->setText (tr ("Annulla"));
+  connect (bb, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
+  connect (bb, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+  lay->addWidget (info);
+  lay->addWidget (ed, 1);
+  lay->addWidget (bb);
+  dlg.resize (360, 420);
+  if (dlg.exec () != QDialog::Accepted) return;
+  QStringList out;
+  for (auto const& e : ed->toPlainText ().split (QRegularExpression {"[,;\\s]+"}, SkipEmptyParts))
+    {
+      auto const c = e.trimmed ().toUpper ();
+      if (!c.isEmpty () && !out.contains (c)) out << c;
+    }
+  QFile f {writable_file_path (m_config.writeable_data_dir (), "ignore.list")};
+  ensure_parent_directory (f.fileName ());
+  if (f.open (QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate))
+    {
+      QTextStream ts {&f};
+      for (auto const& c : out) ts << c << ",\n";
+      f.close ();
+    }
+  ignoreList.clear ();
+  read_ignoreList ();
+  showStatusMessage (tr ("Elenco esclusi: %1 nominativi").arg (out.size ()));
+}
+
+void MainWindow::nbmUpdateCall3 (bool interactive)
+{
+  if (!m_nbmCall3)
+    {
+      QDir data {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
+      m_nbmCall3 = new nbm::Call3Updater {&m_network_manager, data.absoluteFilePath ("CALL3.TXT"), this};
+      connect (m_nbmCall3, &nbm::Call3Updater::finished, this, [this] (bool ok, QString const& summary) {
+          if (ok) m_settings->setValue ("NBM/Call3Last", QDateTime::currentDateTimeUtc ());
+          m_config.read_CALL3_version ();
+          showStatusMessage ((ok ? tr ("CALL3.TXT aggiornato: ") : tr ("CALL3.TXT non aggiornato: ")) + summary);
+          if (m_nbmCall3Interactive)
+            {
+              if (ok) MessageBox::information_message (this, tr ("CALL3.TXT aggiornato"), summary);
+              else MessageBox::warning_message (this, tr ("CALL3.TXT non aggiornato"), summary);
+            }
+        });
+    }
+  if (m_nbmCall3->busy ()) return;
+  m_nbmCall3Interactive = interactive;
+  showStatusMessage (tr ("Aggiornamento di CALL3.TXT in corso..."));
+  m_nbmCall3->start ();
+}
+
+void MainWindow::nbmDailyUpdates ()
+{
+  if (!m_nbmCall3Auto || !m_nbmCall3Auto->isChecked ()) return;
+  m_config.refresh_lotw_if_stale (24);
+  auto const last = m_settings->value ("NBM/Call3Last").toDateTime ();
+  if (!last.isValid () || last.secsTo (QDateTime::currentDateTimeUtc ()) > 24 * 3600) nbmUpdateCall3 (false);
 }

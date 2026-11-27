@@ -210,6 +210,7 @@ set (wsjtx_CXXSRCS
   widgets/SpecOpLabel.cpp
   widgets/mainwindow.cpp
   widgets/NbmHostDialogs.cpp
+  widgets/NbmCall3.cpp
   widgets/mainwindow_band.cpp
   widgets/mainwindow_modes.cpp
   widgets/mainwindow_jtty.cpp
