@@ -2,6 +2,7 @@
 #include "mainwindow.h"
 #include "NbmHostDialogs.hpp"
 #include "NbmCallLists.hpp"
+#include "NbmLazyAlloc.hpp"
 #include "NbmCall3.hpp"
 #include "NbmG7.hpp"
 #include "NbmDecodeLoad.hpp"
@@ -427,7 +428,7 @@ QList<FoxVerifier *> m_verifications;
 int volatile itone[MAX_NUM_SYMBOLS];   //Audio tones for all Tx symbols
 int volatile itone0[MAX_NUM_SYMBOLS];  //Dummy array, data not actually used
 int volatile icw[NUM_CW_SYMBOLS];      //Dits for CW ID
-dec_data_t& dec_data = *new dec_data_t{};
+dec_data_t& dec_data = *nbm::lazy_zero_new<dec_data_t> ();   // NBMODES-IC8TEM: pagine a zero su richiesta
 
 int outBufSize;
 int rc;
