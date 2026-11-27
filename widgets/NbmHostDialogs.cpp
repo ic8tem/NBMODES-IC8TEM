@@ -2,6 +2,7 @@
 // Il popup di chiusura riprende quello di YAEC e YA-NEC (icona, domanda in grassetto,
 // ringraziamento in corsivo, barra grigia con Si' e No).
 #include "NbmHostDialogs.hpp"
+#include "NbmGpu.hpp"
 #include <algorithm>
 #include <QLocale>
 #ifdef _WIN32
@@ -109,7 +110,7 @@ namespace nbm
 
   QString HostProfile::key () const
   {
-    return QStringList {cpu, QString::number (cores), avx2 ? "avx2" : "sse2", os, screens, QString::number (ramMB / 512)}.join ('|');
+    return QStringList {cpu, QString::number (cores), avx2 ? "avx2" : "sse2", os, screens, QString::number (ramMB / 512), detectGpu ().name}.join ('|');
   }
 
   qint64 totalRamMB ()
@@ -199,6 +200,15 @@ namespace nbm
     found << QObject::tr ("Processore: %1, %2 thread").arg (h.cpu).arg (h.cores)
           << QObject::tr ("Sistema: %1 (%2)").arg (h.os, h.kernel)
           << QObject::tr ("Memoria: %1 GB").arg (QLocale {}.toString (h.ramMB / 1024., 'f', 1));
+    {
+      auto const& g = detectGpu ();
+      QString gpu = g.name.isEmpty () ? QObject::tr ("non rilevata") : g.name;
+      if (g.dedicatedMB > 0) gpu += QObject::tr (", %1 MB dedicati").arg (g.dedicatedMB);
+      if (g.sharedMB > 0) gpu += QObject::tr (", %1 MB condivisi").arg (g.sharedMB);
+      auto const load = gpuLoadPercent ();
+      if (load >= 0) gpu += QObject::tr (", carico attuale %1%").arg (load);
+      found << QObject::tr ("Scheda grafica: %1").arg (gpu);
+    }
     found << h.screens.split ('\n');
     QStringList set;
     set << (h.avx2 ? QObject::tr ("Decoder FT8: superldpc nella versione veloce AVX2")
@@ -208,6 +218,12 @@ namespace nbm
             : QObject::tr ("Decoder FT8 multithread: tutti i %1 thread disponibili").arg (h.cores))
         << QObject::tr ("Memoria: aree audio occupate solo quando servono; chat, aerei e satelliti caricati solo quando apri la loro finestra")
         << QObject::tr ("Interfaccia: scala del sistema operativo per ogni monitor");
+    {
+      QString why;
+      gpuWaterfallWanted (settings, &why);
+      set << QObject::tr ("Waterfall e spettro: %1").arg (why)
+          << QObject::tr ("Se la RAM libera scende sotto 500 MB: prima il waterfall torna alla CPU, poi meno thread FT8, poi pausa di G7VRD");
+    }
     if (h.os.contains ("Windows 7") || h.os.contains ("Windows 8"))
       set << QObject::tr ("Su %1 alcune funzioni di rete recenti potrebbero non essere disponibili").arg (h.os);
 
