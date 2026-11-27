@@ -3,6 +3,7 @@
 #include "NbmHostDialogs.hpp"
 #include "NbmCallLists.hpp"
 #include "NbmCall3.hpp"
+#include "NbmDecodeLoad.hpp"
 #include <QPlainTextEdit>
 #include <QDialogButtonBox>
 #include "RoundRobinSelection.hpp"
@@ -1182,6 +1183,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
 
   auto resetFt8Backpressure = [this] (QAction *) {
       cancelPendingFt8Decode ("decoder setting changed");
+      m_nbmLoad.reset ();   // NBMODES-IC8TEM: nuove impostazioni dell'utente, si riparte da livello 0
     };
   connect (DepthGroup, &QActionGroup::triggered, this, resetFt8Backpressure);
   connect (FT8CyclesGroup, &QActionGroup::triggered, this, resetFt8Backpressure);
@@ -1958,6 +1960,18 @@ MainWindow::MainWindow(QDir const& temp_directory,
         insert_after (m, ui->actionErase_Ignore_List, call3_now);
         insert_after (m, ui->actionErase_Ignore_List, edit);
       }
+
+    m_nbmAdaptLoad = new QAction {tr ("Adatta il decoder alla potenza del PC"), this};
+    m_nbmAdaptLoad->setCheckable (true);
+    m_nbmAdaptLoad->setToolTip (tr ("Misura quanto dura ogni decodifica: se il PC non ce la fa nel tempo utile riduce da solo "
+                                    "sensibilità, cicli o profondità, e li rialza quando c'è margine. Le tue impostazioni non cambiano."));
+    m_nbmAdaptLoad->setChecked (m_settings->value ("NBM/AdaptDecodeLoad", true).toBool ());
+    connect (m_nbmAdaptLoad, &QAction::toggled, this, [this] (bool on) {
+        m_settings->setValue ("NBM/AdaptDecodeLoad", on);
+        m_nbmLoad.reset ();
+        showStatusMessage (on ? tr ("Adattamento del decoder al PC attivo") : tr ("Adattamento del decoder al PC spento: valgono le tue impostazioni"));
+      });
+    if (auto * m = menu_of (ui->actionDeepestDecode)) {m->addSeparator (); m->addAction (m_nbmAdaptLoad);}
 
     m_nbmDaily = new QTimer {this};
     connect (m_nbmDaily, &QTimer::timeout, this, &MainWindow::nbmDailyUpdates);
@@ -5606,6 +5620,9 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
   dec_data.params.nfqso=m_wideGraph->rxFreq();
   dec_data.params.nftx = ui->TxFreqSpinBox->value ();
   qint32 depth {m_ndepth};
+  // NBMODES-IC8TEM: profondità ridotta se il PC non ce la fa (FT4 e FT8 a un solo thread)
+  if (nbmAdaptActive () && !nbmUsesFt8Mtd () && ("FT4" == m_mode || "FT8" == m_mode))
+    depth = (depth & ~7) | nbm::depth_at (depth & 7, m_nbmLoad.level ());
   if (!ui->actionInclude_averaging->isVisible ()) depth &= ~16;
   if (!ui->actionInclude_correlation->isVisible ()) depth &= ~32;
   if (!ui->actionEnable_AP_DXcall->isVisible ()) depth &= ~64;
@@ -5718,11 +5735,15 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
     } else {
       dec_data.params.nft8cycles=m_nFT8Cycles;
     }
+    // NBMODES-IC8TEM: cicli e sensibilità effettivi secondo il carico del PC
+    auto const nbmWork = nbmAdaptActive () ? nbm::ft8_work_at (m_nFT8Cycles, m_ft8Sensitivity, m_nbmLoad.level ())
+                                           : nbm::Ft8Work {m_nFT8Cycles, m_ft8Sensitivity};
+    dec_data.params.nft8cycles = std::min<int> (dec_data.params.nft8cycles, nbmWork.cycles);
     if(m_houndMode) { dec_data.params.nft8rxfsens=1; } else { dec_data.params.nft8rxfsens=m_nFT8RXfSens; }
     dec_data.params.nft4depth=m_nFT4depth;
-    if(m_ft8Sensitivity==1) dec_data.params.lft8lowth=false;
+    if(nbmWork.sensitivity==1) dec_data.params.lft8lowth=false;
     else  dec_data.params.lft8lowth=true;
-    if(m_ft8Sensitivity==3) dec_data.params.lft8subpass=true;
+    if(nbmWork.sensitivity==3) dec_data.params.lft8subpass=true;
     else dec_data.params.lft8subpass=false;
     dec_data.params.ltxing=(m_auto && (QDateTime::currentMSecsSinceEpoch()-m_mslastTX) < 26000) ? 1 : 0;  // ft8mdwas ( m_enableTx and jtdxTime etc.
     dec_data.params.lhideft8dupes=ui->actionHide_FT8_dupe_messages->isChecked() ? 1 : 0; //ft8md ui->actionHide_FT8_dupe_messages->isChecked() ? 1 : 0;
@@ -6893,6 +6914,10 @@ void MainWindow::finishDecoderDiagnostic()
 
   auto const now = QDateTime::currentDateTimeUtc();
   auto const elapsedMs = decoderDiagnosticElapsedMs();
+  // NBMODES-IC8TEM: solo le decodifiche finali dal vivo misurano il carico
+  if (!m_decoderDiagAbnormalClear && m_decoderDiagStartNewdat && !m_decoderDiagStartNdiskdat
+      && !m_decoderDiagStartNagain && m_decoderDiagStartIhsym == m_decoderDiagStartHsymStop)
+    nbmObserveDecodeTime (m_decoderDiagStartMode, elapsedMs, m_decoderDiagStartTRperiod);
   auto const lastSample = m_decoderDiagLastSampleUtc.value(m_decoderDiagStartMode);
   auto const delayed = m_decoderDiagBusyRequestLogged || m_decoderDiagOverrunLogged || m_decoderDiagHardHangLogged;
   if(!m_decoderDiagAbnormalClear && delayed) {
@@ -17722,4 +17747,48 @@ void MainWindow::nbmDailyUpdates ()
   m_config.refresh_lotw_if_stale (24);
   auto const last = m_settings->value ("NBM/Call3Last").toDateTime ();
   if (!last.isValid () || last.secsTo (QDateTime::currentDateTimeUtc ()) > 24 * 3600) nbmUpdateCall3 (false);
+}
+
+// NBMODES-IC8TEM: adattamento del decoder alla potenza del PC
+
+bool MainWindow::nbmAdaptActive () const
+{
+  return m_nbmAdaptLoad && m_nbmAdaptLoad->isChecked () && !m_diskData;
+}
+
+bool MainWindow::nbmUsesFt8Mtd () const
+{
+  return "FT8" == m_mode && m_multithreadFT8;
+}
+
+void MainWindow::nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, double trPeriod)
+{
+  if (!m_nbmAdaptLoad || !m_nbmAdaptLoad->isChecked ()) return;
+  if (mode != m_mode || ("FT8" != mode && "FT4" != mode)) return;
+  bool const mtd = nbmUsesFt8Mtd ();
+  int const maxLevel = mtd ? nbm::ft8_max_level (m_nFT8Cycles, m_ft8Sensitivity)
+                           : nbm::depth_max_level (m_ndepth & 7);
+  auto const budget = nbm::decode_budget_ms (trPeriod);
+  int const before = m_nbmLoad.level ();
+  if (!m_nbmLoad.observe (elapsedMs, budget, maxLevel)) return;
+  int const level = m_nbmLoad.level ();
+  QString what;
+  if (mtd)
+    {
+      auto const w = nbm::ft8_work_at (m_nFT8Cycles, m_ft8Sensitivity, level);
+      what = tr ("cicli %1, sensibilità %2").arg (w.cycles).arg (w.sensitivity);
+    }
+  else
+    {
+      static char const * const names[] = {"", "Quick", "Medium", "Deep"};
+      what = tr ("profondità %1").arg (names[nbm::depth_at (m_ndepth & 7, level)]);
+    }
+  auto const secs = QLocale {}.toString (elapsedMs / 1000., 'f', 1);
+  QString msg;
+  if (level == 0) msg = tr ("Decoder di nuovo alle tue impostazioni (ultima decodifica %1 s)").arg (secs);
+  else if (level > before) msg = tr ("PC al limite (decodifica %1 s su %2 s utili): decoder ridotto a %3")
+                                   .arg (secs, QLocale {}.toString (budget / 1000., 'f', 1), what);
+  else msg = tr ("C'è margine (decodifica %1 s): decoder rialzato a %2").arg (secs, what);
+  qInfo () << "NBM decode load level" << before << "->" << level << "elapsedMs:" << elapsedMs << "budgetMs:" << budget;
+  showStatusMessage (msg);
 }

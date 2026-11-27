@@ -43,6 +43,7 @@ class QHBoxLayout;
 class WaitFeaturesApplicationTestController;
 namespace DecoderIpc {class Session;}
 namespace nbm {class Call3Updater;}
+#include "NbmDecodeLoad.hpp"
 
 #include "DecodedGridHistory.hpp"
 #include "MultiGeometryWidget.hpp"
@@ -1289,6 +1290,11 @@ private:
   void nbmEditIgnoreList ();
   void nbmUpdateCall3 (bool interactive);
   void nbmDailyUpdates ();
+  QAction * m_nbmAdaptLoad {nullptr};      // NBMODES-IC8TEM: adatta il decoder alla potenza del PC
+  nbm::DecodeLoadGovernor m_nbmLoad;
+  bool nbmAdaptActive () const;
+  bool nbmUsesFt8Mtd () const;
+  void nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, double trPeriod);
   bool    m_nbmExitConfirmed=false;  // NBMODES-IC8TEM: chiusura gia' confermata (o chiesta via UDP)
   bool    m_txFirst;
   bool    m_tx1_enabled_preference {true};
