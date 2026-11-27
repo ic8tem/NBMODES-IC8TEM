@@ -3,6 +3,7 @@
 #include "NbmHostDialogs.hpp"
 #include "NbmCallLists.hpp"
 #include "NbmCall3.hpp"
+#include "NbmG7.hpp"
 #include "NbmDecodeLoad.hpp"
 #include <QPlainTextEdit>
 #include <QDialogButtonBox>
@@ -1972,6 +1973,21 @@ MainWindow::MainWindow(QDir const& temp_directory,
         showStatusMessage (on ? tr ("Adattamento del decoder al PC attivo") : tr ("Adattamento del decoder al PC spento: valgono le tue impostazioni"));
       });
     if (auto * m = menu_of (ui->actionDeepestDecode)) {m->addSeparator (); m->addAction (m_nbmAdaptLoad);}
+
+    {
+      QDir data {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
+      m_nbmG7 = new nbm::G7Locator {&m_network_manager, data.absoluteFilePath ("CALL3.TXT"), this};
+      m_nbmG7->canWrite = [this] { return !(m_nbmCall3 && m_nbmCall3->busy ()); };
+      auto g7 = new QAction {tr ("Completa i locatori mancanti con G7VRD"), this};
+      g7->setCheckable (true);
+      g7->setToolTip (tr ("Per i nominativi decodificati che in CALL3.TXT mancano o hanno solo 4 caratteri chiede il "
+                          "locatore a 6 caratteri all'API pubblica di G7VRD (al massimo 40 al minuto, una volta al giorno "
+                          "per nominativo) e lo scrive in CALL3.TXT."));
+      g7->setChecked (m_settings->value ("NBM/G7VRD", true).toBool ());
+      m_nbmG7->setEnabled (g7->isChecked ());
+      connect (g7, &QAction::toggled, this, [this] (bool on) { m_settings->setValue ("NBM/G7VRD", on); m_nbmG7->setEnabled (on); });
+      if (auto * m = menu_of (ui->actionErase_Ignore_List)) insert_after (m, m_nbmCall3Auto, g7);
+    }
 
     m_nbmDaily = new QTimer {this};
     connect (m_nbmDaily, &QTimer::timeout, this, &MainWindow::nbmDailyUpdates);
@@ -4768,6 +4784,8 @@ void MainWindow::closeEvent(QCloseEvent * e)
     PerformanceTrace::Phase settings_write {"mainwindow.settings_write"};
     writeSettings ();
   }
+  // NBMODES-IC8TEM: i locatori trovati su G7VRD entrano in CALL3.TXT anche alla chiusura
+  if (m_nbmG7 && !m_nbmG7->writing () && !(m_nbmCall3 && m_nbmCall3->busy ())) m_nbmG7->flushNow ();
   if(m_astroWidget) m_astroWidget.reset ();
   if(m_QSYMessageCreatorWidget) {
     QCloseEvent closeEvent;
@@ -17111,6 +17129,12 @@ DecodedMessageReaction::ReactionDisposition MainWindow::processWaitReplyCall(
 bool MainWindow::applyFiltering(const DecodedText& decodedtext, bool& filtered,
                                  DecodeClassification const * classification)
 {
+  if (m_nbmG7 && !m_diskData)        // NBMODES-IC8TEM: locatori mancanti da G7VRD
+    {
+      QString deCall, deGrid;
+      decodedtext.deCallAndGrid (deCall, deGrid);
+      m_nbmG7->request (deCall);
+    }
   auto const decision = decodeFilterDecision (decodedtext, filtered, classification);
   filtered = decision.filtered;
   if (decision.resetPounceScores) m_autoRespondScores.reset ();
@@ -17726,6 +17750,7 @@ void MainWindow::nbmUpdateCall3 (bool interactive)
       m_nbmCall3 = new nbm::Call3Updater {&m_network_manager, data.absoluteFilePath ("CALL3.TXT"), this};
       connect (m_nbmCall3, &nbm::Call3Updater::finished, this, [this] (bool ok, QString const& summary) {
           if (ok) m_settings->setValue ("NBM/Call3Last", QDateTime::currentDateTimeUtc ());
+          if (ok && m_nbmG7) m_nbmG7->reloadIndex ();
           m_config.read_CALL3_version ();
           showStatusMessage ((ok ? tr ("CALL3.TXT aggiornato: ") : tr ("CALL3.TXT non aggiornato: ")) + summary);
           if (m_nbmCall3Interactive)
@@ -17736,6 +17761,11 @@ void MainWindow::nbmUpdateCall3 (bool interactive)
         });
     }
   if (m_nbmCall3->busy ()) return;
+  if (m_nbmG7 && m_nbmG7->writing ())     // G7VRD sta scrivendo CALL3.TXT: si riprova fra poco
+    {
+      QTimer::singleShot (30000, this, [this, interactive] { nbmUpdateCall3 (interactive); });
+      return;
+    }
   m_nbmCall3Interactive = interactive;
   showStatusMessage (tr ("Aggiornamento di CALL3.TXT in corso..."));
   m_nbmCall3->start ();

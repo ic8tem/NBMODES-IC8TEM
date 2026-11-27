@@ -211,6 +211,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow.cpp
   widgets/NbmHostDialogs.cpp
   widgets/NbmCall3.cpp
+  widgets/NbmG7.cpp
   widgets/mainwindow_band.cpp
   widgets/mainwindow_modes.cpp
   widgets/mainwindow_jtty.cpp

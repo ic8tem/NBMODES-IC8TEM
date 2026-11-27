@@ -42,7 +42,7 @@
 class QHBoxLayout;
 class WaitFeaturesApplicationTestController;
 namespace DecoderIpc {class Session;}
-namespace nbm {class Call3Updater;}
+namespace nbm {class Call3Updater; class G7Locator;}
 #include "NbmDecodeLoad.hpp"
 
 #include "DecodedGridHistory.hpp"
@@ -1285,6 +1285,7 @@ private:
   QAction * m_nbmCall3Auto {nullptr};     // NBMODES-IC8TEM: CALL3.TXT e LoTW ogni giorno
   QTimer * m_nbmDaily {nullptr};
   nbm::Call3Updater * m_nbmCall3 {nullptr};
+  nbm::G7Locator * m_nbmG7 {nullptr};
   bool m_nbmCall3Interactive {false};
   bool nbmIsLotwUser (QString const& call) const;
   void nbmEditIgnoreList ();

@@ -13,6 +13,9 @@
 #include <QRegularExpression>
 #include <QSaveFile>
 #include <QTimer>
+#include <QFutureWatcher>
+#include <QPair>
+#include <QtConcurrent/QtConcurrentRun>
 #include <algorithm>
 
 namespace
@@ -218,29 +221,37 @@ namespace nbm
 
   void Call3Updater::done ()
   {
-    QByteArray previous;
-    {
-      QFile f {path_};
-      if (f.open (QIODevice::ReadOnly)) previous = f.readAll ();
-    }
-    auto const r = merge (sources (), data_, previous);
+    // unione e scrittura in un thread a parte: con un milione di nominativi servono alcuni secondi
+    auto const path = path_;
+    auto const data = data_;
     data_.clear ();
-    busy_ = false;
-    if (!r.ok) {Q_EMIT finished (false, r.summary); return;}
-    if (!previous.isEmpty ())
-      {
-        QFileInfo fi {path_};
-        auto const bak = fi.absolutePath () + '/' + fi.completeBaseName () + ".bak";
-        QFile::remove (bak);
-        QFile::copy (path_, bak);
-      }
-    QFile::setPermissions (path_, QFile::permissions (path_) | QFileDevice::WriteOwner);
-    QSaveFile out {path_};
-    if (!out.open (QIODevice::WriteOnly) || out.write (r.text) != r.text.size () || !out.commit ())
-      {
-        Q_EMIT finished (false, "scrittura di CALL3.TXT non riuscita");
-        return;
-      }
-    Q_EMIT finished (true, QString {"%1 nominativi — %2. Il precedente è in CALL3.bak."}.arg (num (r.count), r.summary));
+    auto * watcher = new QFutureWatcher<QPair<bool, QString>> {this};
+    connect (watcher, &QFutureWatcher<QPair<bool, QString>>::finished, this, [this, watcher] {
+        auto const r = watcher->result ();
+        watcher->deleteLater ();
+        busy_ = false;
+        Q_EMIT finished (r.first, r.second);
+      });
+    watcher->setFuture (QtConcurrent::run ([path, data] () -> QPair<bool, QString> {
+        QByteArray previous;
+        {
+          QFile f {path};
+          if (f.open (QIODevice::ReadOnly)) previous = f.readAll ();
+        }
+        auto const r = merge (sources (), data, previous);
+        if (!r.ok) return {false, r.summary};
+        if (!previous.isEmpty ())
+          {
+            QFileInfo fi {path};
+            auto const bak = fi.absolutePath () + '/' + fi.completeBaseName () + ".bak";
+            QFile::remove (bak);
+            QFile::copy (path, bak);
+          }
+        QFile::setPermissions (path, QFile::permissions (path) | QFileDevice::WriteOwner);
+        QSaveFile out {path};
+        if (!out.open (QIODevice::WriteOnly) || out.write (r.text) != r.text.size () || !out.commit ())
+          return {false, QStringLiteral ("scrittura di CALL3.TXT non riuscita")};
+        return {true, QString {"%1 nominativi — %2. Il precedente è in CALL3.bak."}.arg (num (r.count), r.summary)};
+      }));
   }
 }
