@@ -1,5 +1,6 @@
 //---------------------------------------------------------- MainWindow
 #include "mainwindow.h"
+#include "NbmHostDialogs.hpp"
 #include "RoundRobinSelection.hpp"
 #include "FastDecode.hpp"
 
@@ -1052,7 +1053,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
         }
     });
   connect (m_messageClient, &MessageClient::reply, this, &MainWindow::replyToCQ);
-  connect (m_messageClient, &MessageClient::close, this, &MainWindow::close);
+  connect (m_messageClient, &MessageClient::close, this, [this] { m_nbmExitConfirmed = true; close (); }); // chiusura via UDP: nessun popup
   connect (m_messageClient, &MessageClient::replay, this, &MainWindow::replayDecodes);
   connect (m_messageClient, &MessageClient::location, this, &MainWindow::locationChange);
   connect (m_messageClient, &MessageClient::halt_tx, [this] (bool auto_only) {
@@ -1909,6 +1910,16 @@ MainWindow::MainWindow(QDir const& temp_directory,
 #endif
   ui->sbToneSpacing->values({10, 15, 20, 25, 30});
   QTimer::singleShot (4000, this, [=] {programStart=false;});
+
+  // NBMODES-IC8TEM: popup di adattamento al computer (solo se il computer o i monitor sono cambiati)
+  // e voce di menu per rivederlo.
+  {
+    auto adapt = new QAction {tr ("Adattamento a questo computer..."), this};
+    connect (adapt, &QAction::triggered, this, [this] { nbm::showHostAdaptation (this, m_settings, true); });
+    ui->menuHelp->addSeparator ();
+    ui->menuHelp->addAction (adapt);
+    QTimer::singleShot (1500, this, [this] { if (m_valid && isVisible ()) nbm::showHostAdaptation (this, m_settings); });
+  }
 
 // this must be the last statement of constructor
   runtime_initialize.finish ();
@@ -4664,6 +4675,12 @@ void MainWindow::paintEvent (QPaintEvent * event)
 
 void MainWindow::closeEvent(QCloseEvent * e)
 {
+  // NBMODES-IC8TEM: popup di chiusura come in YAEC e YA-NEC, solo per le chiusure chieste dall'utente.
+  if (!m_closing && !m_nbmExitConfirmed && m_valid && isVisible () && nbm::interactiveSession ())
+    {
+      if (!nbm::confirmExit (this)) { e->ignore (); return; }
+      m_nbmExitConfirmed = true;
+    }
   cancelRigTune ();
   if (jttyDrainInProgress()) { closeAfterJttyDrain(); e->ignore(); return; }
   if (m_closing) { e->accept(); return; }

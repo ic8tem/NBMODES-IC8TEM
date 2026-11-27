@@ -1279,6 +1279,7 @@ private:
   bool    m_decoderDiagAbnormalClear=false;
   bool    m_decoderCompletedSinceStart=false;
   bool    m_closing=false;
+  bool    m_nbmExitConfirmed=false;  // NBMODES-IC8TEM: chiusura gia' confermata (o chiesta via UDP)
   bool    m_txFirst;
   bool    m_tx1_enabled_preference {true};
   bool    m_auto;
