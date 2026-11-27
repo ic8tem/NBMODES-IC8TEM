@@ -1121,6 +1121,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
   ui->actionWSPR->setActionGroup(modeGroup);
   ui->actionEcho->setActionGroup(modeGroup);
   ui->actionJTTY->setActionGroup(modeGroup);
+  // NBMODES-IC8TEM: FST4, FST4W e JTTY non sono tra i modi del programma. Restano raggiungibili
+  // solo dalle prove automatiche (--test-mode), che verificano il codice comune di WSJT-X.
+  for (auto * a : {ui->actionFST4, ui->actionFST4W, ui->actionJTTY, ui->actionQSG_FST4}) a->setVisible (false);
   ui->actionMSK144->setActionGroup(modeGroup);
   ui->actionQ65->setActionGroup(modeGroup);
   ui->actionFreqCal->setActionGroup(modeGroup);
@@ -5746,7 +5749,7 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
     if(m_operatingFrequency.rx () < 30000000) dec_data.params.napwid=5; // FT8AP decoding bandwidth for 'mycall hiscall ???' and RRR,RR73,73 messages
     else if(m_operatingFrequency.rx () < 100000000) dec_data.params.napwid=15;
     else dec_data.params.napwid=50;
-    dec_data.params.nmt=m_ft8threads;
+    dec_data.params.nmt = m_ft8threads ? m_ft8threads : nbm::autoFt8Threads ();   // NBMODES-IC8TEM: Auto secondo la RAM
     dec_data.params.ncandthin=m_ncandthin;
     dec_data.params.ndtcenter=0;  // ft8mod was 100 * ui->DTCenterSpinBox->value();
     if (m_ihsym==m_earlyDecode or m_ihsym==m_earlyDecode2) {
@@ -17674,7 +17677,7 @@ void MainWindow::set_mode_from_command_line(const QString& mode, bool lock_mode)
         on_actionFT8_triggered();
     } else if (m == "ft4") {
         on_actionFT4_triggered();
-    } else if (m == "jtty") {
+    } else if (m == "jtty" && QStandardPaths::isTestModeEnabled ()) {
         on_actionJTTY_triggered();
     } else {
         LOG_INFO("Invalid or unsupported mode specified via command line: " << mode);
