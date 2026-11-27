@@ -247,6 +247,8 @@ if (WSJT_ENABLE_TESTS)
 endif ()
 
 set (wsjt_CXXSRCS
+  lib/superldpc/nbm_sldpc.cpp
+  lib/superldpc/ldpc_tables.cpp
   Logger.cpp
   Ft8MtdDecodeScheduler.cpp
   lib/decoder_ipc_control.cpp

@@ -619,7 +619,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   m_filter {false}, //ft8md
   m_agcc {false}, //ft8md
   m_hint {true}, //ft8md
-  m_multithreadFT8 (false), //ft8md
+  m_multithreadFT8 (true), //ft8md  NBMODES-IC8TEM: decoder FT8 multithread (JTDX) di default
   m_houndMode {false},		//ft8md
   m_commonFT8b {true},		//ft8md
   m_manualDecode (false), //ft8md
