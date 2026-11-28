@@ -1,4 +1,5 @@
 #include "widegraph.h"
+#include <QLabel>
 
 #include <algorithm>
 #include <QApplication>
@@ -46,8 +47,15 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
 {
   PerformanceTrace::Phase construction {"widegraph.construct"};
   ui->setupUi(this);
+  {
+    // NBMODES-IC8TEM: come nel bozzetto Spettro.dc, i comandi del mouse sotto lo spettro
+    auto * hint = new QLabel {tr ("Clic: frequenza RX  ·  Clic destro: DF TX  ·  Ctrl+clic: RX e TX  ·  Doppio clic: decodifica lì"), this};
+    hint->setObjectName ("nbmSpectrumHint");
+    hint->setWordWrap (true);
+    ui->verticalLayout->addWidget (hint);
+  }
 
-  setWindowTitle (QApplication::applicationName () + " - " + tr ("Wide Graph"));
+  setWindowTitle (QApplication::applicationName () + " - " + tr ("Spettro"));
   setWindowFlags (Qt::WindowCloseButtonHint | Qt::WindowMinimizeButtonHint);
   setMaximumWidth (MAX_SCREENSIZE);
   setMaximumHeight (880);

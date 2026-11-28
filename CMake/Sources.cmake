@@ -223,6 +223,7 @@ set (wsjtx_CXXSRCS
   JttyRecording.cpp
   Modulator/JttyTxStream.cpp
   widgets/mainwindow_settings.cpp
+  widgets/mainwindow_nbmlayout.cpp
   widgets/mainwindow_show_messages.cpp
   widgets/mainwindow_arrl_digi.cpp
   widgets/mainwindow_bandhopping.cpp

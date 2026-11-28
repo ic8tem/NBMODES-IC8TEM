@@ -42,7 +42,7 @@
 class QHBoxLayout;
 class WaitFeaturesApplicationTestController;
 namespace DecoderIpc {class Session;}
-namespace nbm {class Call3Updater; class G7Locator;}
+namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "NbmDecodeLoad.hpp"
 
 #include "DecodedGridHistory.hpp"
@@ -1301,6 +1301,12 @@ private:
   qint64 m_nbmLowRamChanged {0};
   void nbmApplyGpuWaterfall ();
   void nbmRamWatchdog ();
+  struct NbmMockup;                           // NBMODES-IC8TEM: finestra principale del bozzetto Main.dc
+  NbmMockup * m_nbmMock {nullptr};
+  void nbmBuildMockupLayout (nbm::TopBars * bars);
+  void nbmRefreshMockup ();
+  void nbmShowMsDisplaySoon ();
+  void nbmSyncLowerPanel ();
   bool    m_nbmExitConfirmed=false;  // NBMODES-IC8TEM: chiusura gia' confermata (o chiesta via UDP)
   bool    m_txFirst;
   bool    m_tx1_enabled_preference {true};

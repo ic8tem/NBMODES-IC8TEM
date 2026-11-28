@@ -18,6 +18,7 @@ namespace
     b->setCheckable (true);
     b->setFocusPolicy (Qt::NoFocus);
     b->setCursor (Qt::PointingHandCursor);
+    b->setSizePolicy (QSizePolicy::Fixed, QSizePolicy::Fixed);
     return b;
   }
 
@@ -51,41 +52,49 @@ namespace nbm
     v->setContentsMargins (0, 0, 0, 0);
     v->setSpacing (0);
 
-    header_ = new QWidget {this};
-    header_->setObjectName ("nbmHeader");
-    header_->setAttribute (Qt::WA_StyledBackground);
-    auto * h = new QHBoxLayout {header_};
-    h->setContentsMargins (14, 6, 14, 6);
-    h->setSpacing (14);
-    auto * title = new QLabel {"NBMODES-IC8TEM", header_};
+    // sinistra della barra: titolo e sottotitolo
+    headerLeft_ = new QWidget;
+    headerLeft_->setObjectName ("nbmHeader");
+    headerLeft_->setAttribute (Qt::WA_StyledBackground);
+    auto * h = new QHBoxLayout {headerLeft_};
+    h->setContentsMargins (20, 8, 24, 8);
+    h->setSpacing (16);
+    auto * title = new QLabel {"NBMODES-IC8TEM", headerLeft_};
     title->setObjectName ("nbmTitle");
     auto tf = title->font ();
     tf.setBold (true);
-    tf.setPointSizeF (tf.pointSizeF () * 1.45);
+    tf.setPointSizeF (tf.pointSizeF () * 1.6);
     title->setFont (tf);
-    subtitle_ = new QLabel {tr ("modi digitali a banda stretta\na cura di Costantino IC8TEM"), header_};
+    subtitle_ = new QLabel {tr ("modi digitali a banda stretta\na cura di Costantino IC8TEM"), headerLeft_};
     subtitle_->setObjectName ("nbmSubtitle");
-    auto * spectrum = new QPushButton {tr ("Apri spettro"), header_};
-    auto * ms = new QPushButton {tr ("Apri display MS"), header_};
+    h->addWidget (title);
+    h->addWidget (subtitle_);
+
+    // destra della barra: "Apri spettro" e "Apri display MS"
+    headerRight_ = new QWidget;
+    headerRight_->setObjectName ("nbmHeader");
+    headerRight_->setAttribute (Qt::WA_StyledBackground);
+    auto * hr = new QHBoxLayout {headerRight_};
+    hr->setContentsMargins (8, 8, 20, 8);
+    hr->setSpacing (8);
+    auto * spectrum = new QPushButton {tr ("Apri spettro"), headerRight_};
+    auto * ms = new QPushButton {tr ("Apri display MS"), headerRight_};
     for (auto * b : {spectrum, ms}) b->setFocusPolicy (Qt::NoFocus);
     connect (spectrum, &QPushButton::clicked, this, &TopBars::openSpectrum);
     connect (ms, &QPushButton::clicked, this, &TopBars::openMsDisplay);
-    h->addWidget (title);
-    h->addWidget (subtitle_);
-    h->addStretch (1);
-    h->addWidget (spectrum);
-    h->addWidget (ms);
-    v->addWidget (header_);
+    hr->addWidget (spectrum);
+    hr->addWidget (ms);
 
     auto strip = [this, v] (QString const& name, QString const& label) {
       auto * w = new QWidget {this};
       w->setObjectName (name);
       w->setAttribute (Qt::WA_StyledBackground);
       auto * l = new QHBoxLayout {w};
-      l->setContentsMargins (14, 4, 14, 4);
-      l->setSpacing (5);
+      l->setContentsMargins (20, 7, 20, 7);
+      l->setSpacing (6);
       auto * lab = new QLabel {label, w};
-      lab->setMinimumWidth (44);
+      lab->setObjectName ("nbmStripLabel");
+      lab->setMinimumWidth (48);
       l->addWidget (lab);
       v->addWidget (w);
       return l;
@@ -117,6 +126,66 @@ namespace nbm
         connect (a, &QAction::changed, b, [a, b] { b->setVisible (a->isVisible ()); b->setEnabled (a->isEnabled ()); });
         modes_->insertWidget (insertAt++, b);
       }
+  }
+
+  void TopBars::addModeGroup (QList<ModeItem> const& items)
+  {
+    auto * parent = modes_->parentWidget ();
+    int insertAt = modes_->count () - 1;
+    if (modeGroups_++ > 0) modes_->insertWidget (insertAt++, separator (parent));
+    for (auto const& it : items)
+      {
+        auto * a = it.second;
+        if (a)
+          {
+            auto * b = pill (it.first, parent);
+            b->setToolTip (a->toolTip ());
+            b->setChecked (a->isChecked ());
+            connect (b, &QPushButton::clicked, a, [a, b] {
+                if (!a->isChecked ()) a->trigger ();
+                b->setChecked (a->isChecked ());
+              });
+            connect (a, &QAction::toggled, b, &QPushButton::setChecked);
+            connect (a, &QAction::changed, b, [a, b] { b->setEnabled (a->isEnabled ()); });
+            modes_->insertWidget (insertAt++, b);
+          }
+        else
+          {
+            auto * b = pill (it.first, parent);
+            b->setCheckable (false);
+            b->setEnabled (false);
+            b->setProperty ("nbmSoon", true);
+            b->setToolTip (tr ("%1: in arrivo nelle prossime versioni").arg (it.first));
+            modes_->insertWidget (insertAt++, b);
+          }
+      }
+  }
+
+  void TopBars::adoptBandButtons (QList<QList<QPushButton *>> const& groups)
+  {
+    auto * parent = bands_->parentWidget ();
+    parent->show ();
+    int insertAt = bands_->count () - 1;
+    bool first = true;
+    for (auto const& g : groups)
+      {
+        if (!first) bands_->insertWidget (insertAt++, separator (parent));
+        first = false;
+        for (auto * b : g)
+          {
+            if (!b) continue;
+            b->setParent (parent);
+            b->setMinimumSize (0, 0);
+            b->setMaximumSize (QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
+            b->setSizePolicy (QSizePolicy::Fixed, QSizePolicy::Fixed);
+            b->setFocusPolicy (Qt::NoFocus);
+            b->setCursor (Qt::PointingHandCursor);
+            bands_->insertWidget (insertAt++, b);
+          }
+      }
+    auto * hint = new QLabel {tr ("bande scelte in Configurazione"), parent};
+    hint->setObjectName ("nbmStripHint");
+    bands_->addWidget (hint);
   }
 
   void TopBars::setBandSource (QComboBox * bands)
@@ -161,7 +230,7 @@ namespace nbm
   void TopBars::setCompact (bool compact)
   {
     subtitle_->setVisible (!compact);
-    auto * hl = header_->layout ();
-    hl->setContentsMargins (14, compact ? 2 : 6, 14, compact ? 2 : 6);
+    headerLeft_->layout ()->setContentsMargins (20, compact ? 2 : 8, 24, compact ? 2 : 8);
+    headerRight_->layout ()->setContentsMargins (8, compact ? 2 : 8, 20, compact ? 2 : 8);
   }
 }

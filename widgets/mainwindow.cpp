@@ -2034,13 +2034,16 @@ MainWindow::MainWindow(QDir const& temp_directory,
     if (!QStandardPaths::isTestModeEnabled () || qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
       {
         auto * bars = new nbm::TopBars {ui->centralWidget};
-        bars->addModeGroup ({ui->actionFT8, ui->actionFT4, ui->actionQ65, ui->actionJT65, ui->actionJT9});
-        bars->addModeGroup ({ui->actionMSK144});
-        bars->addModeGroup ({ui->actionWSPR, ui->actionEcho});
-        // le bande restano sulla fascia di pulsanti di WSJT-X (160 m ... 70 cm), ora con i colori del tema
+        using MI = nbm::TopBars::ModeItem;
+        bars->addModeGroup (QList<MI> {{"FT8", ui->actionFT8}, {"FT4", ui->actionFT4}, {"FT2", nullptr},
+                                       {"Q65", ui->actionQ65}, {"JT65", ui->actionJT65}, {"JT9", ui->actionJT9}});
+        bars->addModeGroup (QList<MI> {{"MSK144", ui->actionMSK144}, {"MSKMS", nullptr}, {"FSK441", nullptr},
+                                       {"JTMS", nullptr}, {"ISCAT", nullptr}, {"JT6M", nullptr}});
+        bars->addModeGroup (QList<MI> {{"PI4", nullptr}, {"WSPR", ui->actionWSPR}, {"Echo", ui->actionEcho}});
         connect (bars, &nbm::TopBars::openSpectrum, this, &MainWindow::on_actionWide_Waterfall_triggered);
-        connect (bars, &nbm::TopBars::openMsDisplay, this, &MainWindow::on_actionFast_Graph_triggered);
+        connect (bars, &nbm::TopBars::openMsDisplay, this, &MainWindow::nbmShowMsDisplaySoon);
         ui->verticalLayout_6->insertWidget (0, bars);
+        nbmBuildMockupLayout (bars);
         // schermi piccoli (1366x768 e simili): fascia compatta
         if (auto * scr = screen ()) bars->setCompact (scr->availableGeometry ().height () < 800);
       }
@@ -2492,10 +2495,10 @@ void MainWindow::applyApplicationStyle (QFont const& font, bool dark)
     auto const c = [&nbmTheme] (char const * v) {return nbm::themeColor (nbmTheme, v);};
     if (!nbm::themeStyleSheet (nbmTheme).isEmpty ())
       {
-        g_nbmIdle = QString {"QPushButton {background-color: %1; color: %2; border: 1px solid %3; border-radius: 9px; padding: 3px; outline: none;}"}
+        g_nbmIdle = QString {"QPushButton {background-color: %1; color: %2; border: 1px solid %3; border-radius: 13px; padding: 4px 11px; outline: none;}"}
           .arg (c ("pill"), c ("pillfore"), c ("pillborder"));
         g_nbmIdleDark = g_nbmIdle;
-        g_nbmSel = QString {"QPushButton {background-color: %1; color: %2; border: 0; border-radius: 9px; padding: 3px; outline: none; font-weight: 600;}"}
+        g_nbmSel = QString {"QPushButton {background-color: %1; color: %2; border: 0; border-radius: 13px; padding: 5px 12px; outline: none; font-weight: 600;}"}
           .arg (c ("accent"), c ("accentfore"));
       }
     else
@@ -5071,6 +5074,7 @@ void MainWindow::change_layout (std::size_t n)
       trim_view (!ui->cbMenus->isChecked ());
       break;
     }
+  nbmSyncLowerPanel ();   // NBMODES-IC8TEM: la scheda del bozzetto segue la vista (SWL la nasconde)
   cancelBestSPForCQSelection ();
 }
 
