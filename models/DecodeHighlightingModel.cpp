@@ -402,7 +402,7 @@ auto DecodeHighlightingModel::monochrome_color_preset () -> ColorPreset const&
 // NBMODES-IC8TEM: il testo dice il tipo di messaggio (CQ nero/chiaro, rivolto a me rosso),
 // lo sfondo dice cosa e' nuovo (DXCC magenta, zona CQ ocra, zona ITU verde oliva, quadrato
 // turchese, nominativo giallo oliva; la variante "sulla banda" e' piu' chiara), la mia
-// trasmissione ha lo sfondo giallo. Valori presi dal bozzetto Colori.dc.
+// trasmissione ha lo sfondo giallo. Valori = tavolozza predefinita di JTDX (chiara e _dark).
 auto DecodeHighlightingModel::nbm_color_preset (bool dark) -> ColorPreset const&
 {
   static ColorPreset const light {
@@ -423,24 +423,26 @@ auto DecodeHighlightingModel::nbm_color_preset (bool dark) -> ColorPreset const&
     , {Highlight::CQ, {QColor {0x00, 0x00, 0x00}}, {}}
     , {Highlight::Tx, {}, {QColor {0xee, 0xee, 0x00}}}
   };
+  // tavolozza scura di JTDX (colorXxx_dark)
   static ColorPreset const night {
-    {Highlight::MyCall, {QColor {0xff, 0x24, 0x24}}, {}}
-    , {Highlight::Continent, {QColor {0xff, 0xff, 0xff}}, {QColor {0x5a, 0x40, 0xa0}}}
-    , {Highlight::ContinentBand, {QColor {0xff, 0xff, 0xff}}, {QColor {0x4a, 0x40, 0x70}}}
-    , {Highlight::CQZone, {QColor {0xff, 0xff, 0xff}}, {QColor {0x8c, 0x5d, 0x00}}}
+    {Highlight::MyCall, {QColor {0xbf, 0x00, 0x00}}, {}}
+    , {Highlight::Continent, {QColor {0xff, 0xff, 0xff}}, {QColor {0x50, 0x40, 0x90}}}
+    , {Highlight::ContinentBand, {QColor {0xff, 0xff, 0xff}}, {QColor {0x70, 0x60, 0xa0}}}
+    , {Highlight::CQZone, {QColor {0xff, 0xff, 0xff}}, {QColor {0x80, 0x40, 0x00}}}
     , {Highlight::CQZoneBand, {QColor {0xff, 0xff, 0xff}}, {QColor {0x80, 0x60, 0x40}}}
-    , {Highlight::ITUZone, {QColor {0xff, 0xff, 0xff}}, {QColor {0x5b, 0x6f, 0x00}}}
-    , {Highlight::ITUZoneBand, {QColor {0xff, 0xff, 0xff}}, {QColor {0x5a, 0x6c, 0x36}}}
-    , {Highlight::DXCC, {QColor {0xff, 0xff, 0xff}}, {QColor {0xb6, 0x00, 0xb6}}}
-    , {Highlight::DXCCBand, {QColor {0xff, 0xff, 0xff}}, {QColor {0xa2, 0x3c, 0xa2}}}
-    , {Highlight::Grid, {QColor {0xff, 0xff, 0xff}}, {QColor {0x00, 0x73, 0x73}}}
-    , {Highlight::GridBand, {QColor {0xff, 0xff, 0xff}}, {QColor {0x2a, 0x71, 0x71}}}
-    , {Highlight::Call, {QColor {0xff, 0xff, 0xff}}, {QColor {0x6a, 0x6a, 0x20}}}
-    , {Highlight::CallBand, {QColor {0xff, 0xff, 0xff}}, {QColor {0x69, 0x69, 0x17}}}
+    , {Highlight::ITUZone, {QColor {0xff, 0xff, 0xff}}, {QColor {0x50, 0x70, 0x00}}}
+    , {Highlight::ITUZoneBand, {QColor {0xff, 0xff, 0xff}}, {QColor {0x80, 0x90, 0x60}}}
+    , {Highlight::DXCC, {QColor {0xff, 0xff, 0xff}}, {QColor {0x80, 0x00, 0x80}}}
+    , {Highlight::DXCCBand, {QColor {0xff, 0xff, 0xff}}, {QColor {0x90, 0x40, 0x90}}}
+    , {Highlight::Grid, {QColor {0xff, 0xff, 0xff}}, {QColor {0x00, 0x60, 0x60}}}
+    , {Highlight::GridBand, {QColor {0xff, 0xff, 0xff}}, {QColor {0x40, 0x90, 0x90}}}
+    , {Highlight::Call, {QColor {0xff, 0xff, 0xff}}, {QColor {0x60, 0x60, 0x00}}}
+    , {Highlight::CallBand, {QColor {0xff, 0xff, 0xff}}, {QColor {0xa0, 0xa0, 0x30}}}
     , {Highlight::LotW, {QColor {0xff, 0x80, 0x80}}, {}}
-    , {Highlight::CQ, {QColor {0xe6, 0xe6, 0xe6}}, {}}
+    , {Highlight::CQ, {QColor {0xe6, 0xdc, 0xd2}}, {}}
     , {Highlight::Tx, {QColor {0x00, 0x00, 0x00}}, {QColor {0xae, 0xae, 0x00}}}
   };
+
   return dark ? night : light;
 }
 

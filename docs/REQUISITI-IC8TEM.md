@@ -24,10 +24,11 @@ Stato aggiornato al 29/11/2026 (rc3).
 | C4 | Priorità scelte dall'utente (ordine trascinabile) | FATTO (ordine in Impostazioni › Colori) |
 | C5 | Impostazioni generali o per gruppi di bande: HF 1,8-30 MHz con 5 MHz; VHF 40/50/70/144; UHF 432/1296; Up 2,3 GHz e oltre con QO-100 | NON ANCORA |
 | C6 | "Nuovo nel gruppo" come categoria | NON ANCORA |
-| C7 | Già lavorato (sfondo verde, barrato o sottolineato a scelta), Ricercato W&P, DXpedition, Decodifica incerta, Mia TX gialla | PARZIALE (solo Mia TX) – rc4 |
+| C7 | Già lavorato: predefinito sfondo verde JTDX (#00ff00 / scuro #00bf00) + barrato, modificabile (verde, barrato, sottolineato); poi Ricercato W&P, DXpedition, Decodifica incerta, Mia TX gialla | PARZIALE (solo Mia TX) – rc4 |
 | C8 | Sottolineatura riservata a PSKReporter (gialla) | NON ANCORA |
 | C9 | Segno LoTW a fine riga, facoltativo | NON ANCORA |
-| C10 | Tavolozza per tema, colori JTDX sul Chiaro | FATTO (rc3) |
+| C10 | Tavolozza come JTDX (valori predefiniti JTDX, chiari e _dark), modificabile dall'utente | PARZIALE (rc3 chiaro = JTDX; scuro portato ai valori JTDX per la rc4) |
+| C12 | Categoria Nuovo prefisso (JTDX: #00a040 / #50e090) e grassetto sulle novità come JTDX | NON ANCORA – rc4 |
 | C11 | Chiamate dirette CQ EU/DX/POTA/SOTA/... riconosciute, etichette e azioni | NON ANCORA |
 
 ## Radio, audio, TCI
