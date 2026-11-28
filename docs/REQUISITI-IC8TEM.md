@@ -12,6 +12,7 @@ Stato aggiornato al 29/11/2026 (rc3).
 | G3 | Bozzetto PingMS (display MS stile MSHV, clic sul ping: sinistro stretta, destro doppia) | NON ANCORA (si apre il grafico veloce) |
 | G4 | Bozzetto Popup (aerei, KST, DX cluster, SDRangel, importazione, avvisi TX) | NON ANCORA (bozzetto ancora "da verificare") |
 | G5 | Finestra Impostazioni nello stile dei bozzetti | NON ANCORA (bozzetto mancante) |
+| G12 | Bozzetto WSPR (docs/bozzetti/WSPR-approvato.png, approvato 29/11) applicato ALLA LETTERA: Spot WSPR con colonne Drift/dBm/km/Az e colori (nuovo quadrato, nuovo DXCC, record di distanza, gia' ricevuto barrato, LoTW); Chi ti ha ricevuto (WSPRnet, sola lettura, disattivabile); Ciclo 2 min con periodi TX/RX e % TX; Trasmissione (frequenza, messaggio tipo 1, Hz/MHz, dBm/W, TRV, caselle WSPRnet/tipo 1/nascondi mie); Salti di banda bande x notte/alba/giorno/tramonto e bande sottolineate arancio; pulsanti Abilita TX, Ferma TX, Monitor, Trasmetti al prossimo ciclo; Vol RX, Pwr TX, barretta livello; pulsante Mappa spot | NON ANCORA – rc4 |
 | G6 | Temi Chiaro/Notte/Nero/Pastello azzurro/Scia meteorica, Inter al 90% | FATTO |
 | G7 | Nel bozzetto Main vanno aggiunti i cursori dei volumi RX e TX come in MSHV | PARZIALE (rc3: Vol RX e Pwr orizzontali; rc4: stile MSHV) |
 | G8 | Si conserva la barra del livello (qualita' del volume) | PARZIALE |
