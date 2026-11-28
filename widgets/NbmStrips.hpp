@@ -1,10 +1,14 @@
 #ifndef NBM_STRIPS_HPP_
 #define NBM_STRIPS_HPP_
 // NBMODES-IC8TEM: barra superiore, fascia dei modi e fascia delle bande dei bozzetti (Main.dc).
-// Le pillole dei modi usano le azioni del menu Modo; quelle delle bande la tendina delle bande
-// (cioe' le bande con frequenze di lavoro scelte in Configurazione per il modo attivo).
+// Il titolo e i pulsanti "Apri spettro" / "Apri display MS" stanno nella barra dei menu
+// (headerLeft / headerRight), come nel bozzetto: un'unica barra scura con menu in mezzo.
+// Le pillole dei modi usano le azioni del menu Modo; i modi non ancora disponibili
+// compaiono grigi con "in arrivo". Le bande sono i pulsanti di banda di WSJT-X, spostati
+// nella fascia: restano visibili solo quelle scelte in Configurazione.
 #include <QWidget>
 #include <QList>
+#include <QPair>
 #include <QPointer>
 
 class QAction;
@@ -19,15 +23,21 @@ namespace nbm
   {
     Q_OBJECT
   public:
+    using ModeItem = QPair<QString, QAction *>;   // action nullptr: modo in arrivo
     explicit TopBars (QWidget * parent = nullptr);
+    QWidget * headerLeft () const {return headerLeft_;}
+    QWidget * headerRight () const {return headerRight_;}
     void addModeGroup (QList<QAction *> const& actions);   // un gruppo, separato dal precedente
+    void addModeGroup (QList<ModeItem> const& items);
+    void adoptBandButtons (QList<QList<QPushButton *>> const& groups);
     void setBandSource (QComboBox * bands);
     void setCompact (bool compact);
     Q_SIGNAL void openSpectrum ();
     Q_SIGNAL void openMsDisplay ();
   private:
     void rebuildBands ();
-    QWidget * header_;
+    QWidget * headerLeft_;
+    QWidget * headerRight_;
     QLabel * subtitle_;
     QHBoxLayout * modes_;
     QHBoxLayout * bands_;

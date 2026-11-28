@@ -73,9 +73,27 @@ QWidget#nbmHeader QPushButton { background: transparent; color: @barfore@; borde
 QWidget#nbmHeader QPushButton:hover { background: @barbtn@; }
 QWidget#nbmModeStrip, QWidget#nbmBandStrip { border-bottom: 1px solid @border@; }
 QWidget#nbmModeStrip QLabel, QWidget#nbmBandStrip QLabel { color: @muted@; }
-QPushButton[nbmPill="true"] { background: @pill@; color: @pillfore@; border: 1px solid @pillborder@; border-radius: 12px; padding: 3px 10px; }
-QPushButton[nbmPill="true"]:checked { background: @accent@; color: @accentfore@; border: 0; font-weight: 600; }
+QPushButton[nbmPill="true"] { background: @pill@; color: @pillfore@; border: 1px solid @pillborder@; border-radius: 14px; padding: 4px 11px; }
+QPushButton[nbmPill="true"]:checked { background: @accent@; color: @accentfore@; border: 0; font-weight: 600; padding: 5px 12px; }
 QPushButton[nbmPill="true"]:hover { border-color: @accent@; }
+QPushButton[nbmSoon="true"]:disabled { background: transparent; color: @muted@; border: 1px dashed @pillborder@; }
+QLabel#nbmStripHint, QLabel#nbmSpectrumHint { color: @muted@; }
+QMenuBar { background-color: @bar@; color: @barfore@; border-bottom: 1px solid @barborder@; }
+QMenuBar::item { padding: 6px 10px; color: @barfore@; background: transparent; }
+QMenuBar::item:selected { background: @barbtn@; }
+QLabel[nbmSectionHead="true"] { background-color: @head@; color: @fore2@; font-weight: 600; padding: 6px 12px; }
+QFrame#nbmCard { background-color: @card@; border: 1px solid @border@; border-radius: 8px; }
+QFrame#nbmCard QLabel { background: transparent; }
+QLabel#nbmCardTitle { font-weight: 600; color: @fore@; }
+QLabel#nbmMuted { color: @muted@; }
+QLabel#nbmSectionHead { background-color: @head@; color: @fore2@; font-weight: 600; padding: 6px 12px; border-top-left-radius: 8px; border-top-right-radius: 8px; }
+QLabel#nbmBigFreq { font-family: "Courier New", "Liberation Mono", monospace; font-size: 22pt; font-weight: 700; color: @fore@; }
+QLabel#nbmTrvBadge { background-color: @warnbg@; color: @orange@; border-radius: 4px; padding: 2px 7px; font-weight: 600; }
+QLabel#nbmSoonNote { color: @muted@; font-style: italic; }
+QWidget#nbmLegend { background-color: @bar@; border-top: 1px solid @barborder@; }
+QWidget#nbmLegend QLabel { color: @barmuted@; }
+QPushButton[nbmBig="true"] { min-height: 34px; padding: 8px 16px; border-radius: 6px; }
+QPushButton[nbmBig="true"]:checked { background-color: @accent@; color: @accentfore@; border: 0; font-weight: 600; }
 )QSS";
 }
 
