@@ -14,27 +14,27 @@ Stato aggiornato al 29/11/2026 (rc3).
 | G5 | Finestra Impostazioni nello stile dei bozzetti | NON ANCORA (bozzetto mancante) |
 | G12 | Bozzetto WSPR (rc4) (docs/bozzetti/WSPR-approvato.png, approvato 29/11) applicato ALLA LETTERA: Spot WSPR con colonne Drift/dBm/km/Az e colori (nuovo quadrato, nuovo DXCC, record di distanza, gia' ricevuto barrato, LoTW); Chi ti ha ricevuto (WSPRnet, sola lettura, disattivabile); Ciclo 2 min con periodi TX/RX e % TX; Trasmissione (frequenza, messaggio tipo 1, Hz/MHz, dBm/W, TRV, caselle WSPRnet/tipo 1/nascondi mie); Salti di banda bande x notte/alba/giorno/tramonto e bande sottolineate arancio; pulsanti Abilita TX, Ferma TX, Monitor, Trasmetti al prossimo ciclo; Vol RX, Pwr TX, barretta livello; pulsante Mappa spot | NON ANCORA – rc4 |
 | G6 | Temi Chiaro/Notte/Nero/Pastello azzurro/Scia meteorica, Inter al 90% | FATTO |
-| G7 | Nel bozzetto Main vanno aggiunti i cursori dei volumi RX e TX come in MSHV | PARZIALE (rc3: Vol RX e Pwr orizzontali; rc4: stile MSHV) |
-| G8 | Si conserva la barra del livello (qualita' del volume) | PARZIALE |
+| G7 | Nel bozzetto Main vanno aggiunti i cursori dei volumi RX e TX come in MSHV | PARZIALE – rc4 (cursori come MSHV) |
+| G8 | Si conserva la barra del livello (qualita' del volume) | PARZIALE – rc4 |
 | G9 | Modi MS (MSK144, MSKMS, FSK441, JTMS, ISCAT, JT6M): barra di livello come MSHV con riferimento 0 dB a un livello corretto | NON ANCORA – rc4 |
-| G10 | FT8, FT4, Q65, JT65 (e JT9, PI4, WSPR, Echo): barretta verde/rossa di WSJT-X | FATTO (e' quella attuale) |
+| G10 | FT8, FT4, Q65, JT65 (e PI4, WSPR, Echo): barretta verde/rossa di WSJT-X | FATTO (e' quella attuale) |
 | G11 | Nei modi MS l'AGC va spento: aiuto con un popup e con il comando CAT (Hamlib RIG_LEVEL_AGC = OFF, TCI se il server lo accetta) | NON ANCORA – rc4 |
 
 ## Colori delle decodifiche (stile JTDX, bozzetto Colori)
 | # | Requisito | Stato |
 |---|-----------|-------|
 | C1 | Il colore si applica SEMPRE all'intera riga, qualunque messaggio (CQ, rapporti, RRR, 73): ogni riga ha un colore | NON ANCORA (righe senza novità restano bianche) – rc4 |
-| C2 | Testo = tipo di messaggio (CQ nero, a me rosso grassetto, QSO del mio DX con altri grigio) | PARZIALE (manca grassetto e "QSO del mio DX") |
+| C2 | Testo = tipo di messaggio (CQ nero, a me rosso grassetto, QSO del mio DX con altri grigio) | PARZIALE – rc4 (grassetto e grigio QSO del mio DX) |
 | C3 | Sfondo = cosa è nuovo, con varianti "sulla banda" | FATTO (rc3, preset NBMODES) |
 | C4 | Priorità scelte dall'utente (ordine trascinabile) | FATTO (ordine in Impostazioni › Colori) |
-| C5 | Impostazioni generali o per gruppi di bande: HF 1,8-30 MHz con 5 MHz; VHF 40/50/70/144; UHF 432/1296; Up 2,3 GHz e oltre con QO-100 | NON ANCORA |
-| C6 | "Nuovo nel gruppo" come categoria | NON ANCORA |
+| C5 | Impostazioni generali o per gruppi di bande: HF 1,8-30 MHz con 5 MHz; VHF 40/50/70/144; UHF 432/1296; Up 2,3 GHz e oltre con QO-100 | NON ANCORA – rc4 |
+| C6 | "Nuovo nel gruppo" come categoria | NON ANCORA – rc4 |
 | C7 | Già lavorato: predefinito sfondo verde JTDX (#00ff00 / scuro #00bf00) + barrato, modificabile (verde, barrato, sottolineato); poi Ricercato W&P, DXpedition, Decodifica incerta, Mia TX gialla | PARZIALE (solo Mia TX) – rc4 |
-| C8 | Sottolineatura riservata a PSKReporter (gialla) | NON ANCORA |
-| C9 | Segno LoTW a fine riga, facoltativo | NON ANCORA |
+| C8 | Sottolineatura riservata a PSKReporter (gialla) | NON ANCORA – rc4 |
+| C9 | Segno LoTW a fine riga, facoltativo | NON ANCORA – rc4 |
 | C10 | Tavolozza come JTDX (valori predefiniti JTDX, chiari e _dark), modificabile dall'utente | PARZIALE (rc3 chiaro = JTDX; scuro portato ai valori JTDX per la rc4) |
 | C12 | Categoria Nuovo prefisso (JTDX: #00a040 / #50e090) e grassetto sulle novità come JTDX | NON ANCORA – rc4 |
-| C11 | Chiamate dirette CQ EU/DX/POTA/SOTA/... riconosciute, etichette e azioni | NON ANCORA |
+| C11 | Chiamate dirette CQ EU/DX/POTA/SOTA/... riconosciute, etichette e azioni | NON ANCORA – rc4 |
 
 ## Radio, audio, TCI
 | # | Requisito | Stato |
@@ -93,7 +93,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | D3 | Q65 Pile-up da MSHV-IC8TEM | NON ANCORA (grigio) |
 | D4 | NB2 con e senza, AP storico, decoder SD MSHV, superldpc Decodium | NON ANCORA / da verificare |
 | D5 | Modi MSKMS, FSK441, JTMS, ISCAT, JT6M | NON ANCORA (grigi) |
-| D6 | Modi tolti: FST4, FST4W, JT4, QRA64, JTTY e JT9 (29/11) – niente nella fascia Modo ne' nei menu | PARZIALE (JT9 da togliere nella rc4) |
+| D6 | Modi tolti: FST4, FST4W, JT4, QRA64, JTTY e JT9 (29/11) – niente nella fascia Modo ne' nei menu | PARZIALE – rc4 (togliere JT9) |
 
 ## Prestazioni e varie
 | # | Requisito | Stato |
