@@ -48,6 +48,14 @@ Stato aggiornato al 29/11/2026 (rc3).
 | R7 | Server rigctld e TCI verso altri programmi | NON ANCORA |
 | R8 | QMAP/MAP65 con IQ TCI (EME 10 GHz) | NEL PIANO (non subito) |
 
+## Multi Answer (MSHV)
+| # | Requisito | Stato |
+|---|-----------|-------|
+| M1 | Multi Answer Auto Seq Protocol di MSHV (risposta a piu' stazioni, TX Slots, messaggio composto SMSG come il Fox di WSJT-X, protocollo standard e non standard) – richiesto il 29/11 | NON ANCORA |
+| M2 | Con lo sblocco di MSHV-IC8TEM: casella "Unlock TX Slots" che toglie i limiti di LZ2HV (1 slot su sottobande HF, Q65, VHF EU, protocollo standard) – stesso comportamento di MSHV-IC8TEM | NON ANCORA |
+| M3 | Utility solo contest senza doppio slot in TX FT8/FT4 e senza SMSG | NON ANCORA |
+| M4 | Bozzetto della finestra Multi Answer da approvare prima del codice | NON ANCORA |
+
 ## Bande
 | # | Requisito | Stato |
 |---|-----------|-------|
