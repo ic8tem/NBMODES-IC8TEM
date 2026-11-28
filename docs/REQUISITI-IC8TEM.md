@@ -76,6 +76,7 @@ Stato aggiornato al 29/11/2026 (rc3).
 | D3 | Q65 Pile-up da MSHV-IC8TEM | NON ANCORA (grigio) |
 | D4 | NB2 con e senza, AP storico, decoder SD MSHV, superldpc Decodium | NON ANCORA / da verificare |
 | D5 | Modi MSKMS, FSK441, JTMS, ISCAT, JT6M | NON ANCORA (grigi) |
+| D6 | Modi tolti: FST4, FST4W, JT4, QRA64, JTTY e JT9 (29/11) – niente nella fascia Modo ne' nei menu | PARZIALE (JT9 da togliere nella rc4) |
 
 ## Prestazioni e varie
 | # | Requisito | Stato |
