@@ -1484,6 +1484,35 @@ private slots:
                              QStringLiteral ("trx")), -1);
   }
 
+  // NBMODES-IC8TEM (log del collaudo 5b): ExpertSDR accende lo split da solo al cambio banda.
+  // Con lo split non richiesto (Fake It), il client lo rispegne e lo stato resta "simplex".
+  void unsolicited_split_on_is_switched_off_when_simplex_requested ()
+  {
+    RigHarness harness;
+    QVERIFY (harness.listen ());
+    QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
+    auto requested = state_from (harness);
+    requested.split (false);
+    auto const cursor = harness.set (requested, 36);
+    QVERIFY2 (harness.wait_for_state (cursor, 36, [] (State const& s) {return !s.split ();}),
+              qPrintable (harness.diagnostics ()));
+
+    auto const operation_start = harness.server ().transcript ().size ();
+    auto const observation_cursor = harness.observation_count ();
+    harness.server ().send_text (QStringLiteral ("split_enable:0,true"));
+    QVERIFY2 (harness.server ().wait_for (
+      [&harness, operation_start]
+      {
+        return message_index (
+          harness.server (), operation_start, Direction::ClientToServer,
+          QStringLiteral ("split_enable"),
+          [] (Message const& message) {return has_args (message, {"0", "false"});}) >= 0;
+      }, 1000), qPrintable (harness.diagnostics ()));
+    QVERIFY2 (!harness.observed_state_since (observation_cursor, [] (State const& s) {return s.split ();}),
+              qPrintable (harness.diagnostics ()));
+    QVERIFY (!harness.state ().split ());
+  }
+
   void explicit_stop_can_restart_on_a_new_connection_generation ()
   {
     RigHarness harness;

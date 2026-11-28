@@ -2,6 +2,9 @@
 #include "Transceiver/TCIProtocol.hpp"
 
 #include <QRegularExpression>
+#include <QElapsedTimer>
+#include <QEventLoop>
+#include <QTimer>
 #include <QThread>
 #include <qmath.h>
 
@@ -823,6 +826,16 @@ void TCITransceiver::onMessageReceived(const QString &str)
         printf("%s Cmd_SplitEnable : %s\n",QDateTime::QDateTime::currentDateTimeUtc().toString("hh:mm:ss.zzz").toStdString().c_str(),args.join("|").toStdString().c_str());
         if (!has_required_args (args, 2)) break;
         if(args.at(0)==rx_) {
+          // NBMODES-IC8TEM: ExpertSDR accende lo split da solo (cambio banda, VFO B). Se NBMODES
+          // non lo ha chiesto (per esempio con "Fake It"), lo si rispegne subito senza segnalarlo
+          // come stato della radio: altrimenti la trasmissione esce sul VFO B e il "Fake It"
+          // fallisce con "Emulated split mode requires rig to be in simplex mode".
+          if (args.at(1) == "true" && tci_Ready && !requested_split_) {
+            CAT_DEBUG ("TCI: split enabled by the SDR itself, switching it off (NBMODES did not request split)");
+            const QString off = CmdSplitEnable + SmDP + rx_ + SmCM + "false" + SmTZ;
+            sendTextMessage (off);
+            break;
+          }
           if (args.at(1) == "false") split_ = false;
           else if (args.at(1) == "true") split_ = true;
           if (!tci_Ready) {started_split_ = split_;}
@@ -1406,14 +1419,31 @@ void TCITransceiver::do_ptt (bool on)
                  << " power=" << _power_ << " busy=" << busy_PTT_ << " ESDR3=" << ESDR3
                  << " tci_audio=" << tci_audio_);
       if (!inConnected && !error_.isEmpty()) throw error {error_};
-      else if (busy_PTT_ || !tci_Ready || !_power_) {
+      // NBMODES-IC8TEM: subito dopo una riconnessione il TCI non e' ancora "ready": si aspetta
+      // fino a 3 s invece di rifiutare la trasmissione (log del collaudo 5b, 20:30:44).
+      if (on && !busy_PTT_ && (!inConnected || !tci_Ready || !_power_))
+        {
+          CAT_DEBUG ("TCI PTT: waiting up to 3 s for the TCI server to be ready");
+          QElapsedTimer waited;
+          waited.start ();
+          while ((!inConnected || !tci_Ready || !_power_) && waited.elapsed () < 3000)
+            {
+              QEventLoop loop;
+              QTimer::singleShot (50, &loop, &QEventLoop::quit);
+              loop.exec ();
+            }
+          CAT_DEBUG ("TCI PTT: after " << waited.elapsed () << " ms connected=" << inConnected
+                     << " ready=" << tci_Ready << " power=" << _power_);
+        }
+      if (busy_PTT_ || !tci_Ready || !_power_) {
         // NBMODES-IC8TEM: prima questo ritorno era silenzioso; ora resta nel log verboso.
         CAT_DEBUG ("TCI PTT ignored: " << (busy_PTT_ ? "previous PTT command still running " : "")
                    << (!tci_Ready ? "TCI not ready " : "") << (!_power_ ? "SDR not started (power off) " : ""));
         // NBMODES-IC8TEM: a TX request that cannot be honoured is shown to the user.
         if (on && !busy_PTT_) {
-          throw error {!_power_ ? tr ("TCI: the SDR program is not started (press Start/Power in ExpertSDR/Thetis)")
-                                : tr ("TCI: the SDR program is not ready yet")};
+          throw error {!inConnected ? tr ("TCI: not connected to the TCI server (ExpertSDR/Thetis): check the address and that TCI is enabled")
+                       : !_power_ ? tr ("TCI: the SDR program is not started (press Start/Power in ExpertSDR/Thetis)")
+                                  : tr ("TCI: the SDR program is not ready yet")};
         }
         return;
       }

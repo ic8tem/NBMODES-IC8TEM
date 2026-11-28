@@ -17,7 +17,7 @@ jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: 1.0.0-rc1
+      version: 1.0.0-rc2
       hamlib_branch: "4.7.2"
       artifact_retention_days: 30
 
@@ -25,11 +25,11 @@ jobs:
     needs: windows
     runs-on: ubuntu-latest
     env:
-      NBM_VERSION: 1.0.0-rc1
+      NBM_VERSION: 1.0.0-rc2
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: wsjtx-1.0.0-rc1-windows-x86_64-installer
+          name: wsjtx-1.0.0-rc2-windows-x86_64-installer
           path: out
       - name: Draft release (owner only)
         env:
@@ -39,7 +39,11 @@ jobs:
           cat > notes.md <<'NOTE'
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
 
-          1.0.0-rc1 (versione per i collaboratori): finestra principale come il bozzetto approvato.
+          1.0.0-rc2: TCI con ExpertSDR. Lo split acceso da ExpertSDR al cambio banda viene rispento
+          (niente piu' "Emulated split mode requires rig to be in simplex mode", la radio resta collegata
+          e segue la banda, il TX non esce sul VFO B). PTT durante la riconnessione: attesa fino a 3 s.
+
+          1.0.0-rc2 (versione per i collaboratori): finestra principale come il bozzetto approvato.
           Barra unica con titolo, menu, Apri spettro e Apri display MS; fasce Modo e Banda; pannelli
           Attivita' di banda e Frequenza RX; scheda con frequenza, profilo radio, transverter, DX, Tx1-Tx6
           e pulsanti; colonna Decodifica, Q65 Pile-up, Stato; legenda. Modi e funzioni del bozzetto
