@@ -785,7 +785,7 @@ void MainWindow::nbmApplyDecodeColors (QString const& theme)
   // dall'utente in Impostazioni › Colori restano finche' non si passa da tema chiaro a scuro
   if (nbm::themeStyleSheet (theme).isEmpty ()) return;   // "WSJT-X classico": colori di WSJT-X
   bool const dark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
-  QString const want = dark ? QStringLiteral ("scuro-v1") : QStringLiteral ("chiaro-v1");
+  QString const want = dark ? QStringLiteral ("scuro-v2") : QStringLiteral ("chiaro-v2");
   if (m_settings->value ("NBM/DecodeColors").toString () == want) return;
   m_config.apply_nbm_decode_colors (dark);
   m_settings->setValue ("NBM/DecodeColors", want);

@@ -1457,6 +1457,12 @@ void Configuration::apply_nbm_decode_colors (bool dark)
       LOG_WARN ("Colori NBMODES: preset non applicabile all'elenco attuale dei colori");
       return;
     }
+  {
+    // come JTDX: tutte le categorie attive (l'utente puo' spegnerle in Impostazioni › Colori)
+    auto items = m_->decode_highlighing_model_.items ();
+    for (auto& item : items) item.enabled_ = true;
+    m_->decode_highlighing_model_.items (items);
+  }
   m_->next_decode_highlighing_model_.items (m_->decode_highlighing_model_.items ());
   {
     SettingsGroup g {m_->settings_, "Configuration"};

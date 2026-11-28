@@ -224,6 +224,54 @@ private slots:
     QCOMPARE (otherEntity.worked->entity, !byMode && !includeWae);
   }
 
+  // NBMODES-IC8TEM: colore su tutte le righe (anche rapporti) e "gia' lavorato" barrato
+  void everyLineColouredAndWorkedStruck ()
+  {
+    createConfiguration (false);
+    {
+      // come in NBMODES/JTDX: tutte le categorie "nuovo" attive
+      auto highlights = DecodeHighlightingModel::default_items ();
+      for (auto& h : highlights) h.enabled_ = true;
+      configuration_.reset ();
+      settings_->setValue ("Configuration/DecodeHighlighting", QVariant::fromValue (highlights));
+      settings_->sync ();
+      configuration_.reset (new Configuration {&network_, QDir {directory_.path ()}, settings_.get (), nullptr});
+    }
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    QVERIFY (logbook.add ("TA2ABC", "KN40", "20m", "FT4", QByteArray {}));
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    DisplayText display;
+    display.set_configuration (configuration_.get ());
+    auto lastBlock = [&display] {
+        QTextCursor c {display.document ()};
+        c.movePosition (QTextCursor::End);
+        return c;
+      };
+    // rapporto (non CQ) da una stazione mai lavorata: la riga ha uno sfondo e il grassetto
+    QVERIFY (display.displayDecodedText (DecodedText {"060522 -10  0.3  815 ~ K1ABC VK2XYZ -12"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    auto c = lastBlock ();
+    QVERIFY (c.blockFormat ().background ().style () != Qt::NoBrush);
+    QCOMPARE (c.blockCharFormat ().fontWeight (), int (QFont::Bold));
+    QVERIFY (!c.blockCharFormat ().fontStrikeOut ());
+    // 73 da una stazione gia' lavorata in banda e modo: verde e barrato
+    QVERIFY (display.displayDecodedText (DecodedText {"060537 -10  0.3  815 ~ K1ABC TA2ABC 73"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    c = lastBlock ();
+    QCOMPARE (c.blockFormat ().background ().color (), style.color);
+    QVERIFY (c.blockCharFormat ().fontStrikeOut ());
+    // opzione spenta: torna come WSJT-X (nessun colore sui rapporti)
+    style.everyLine = false;
+    QVERIFY (display.displayDecodedText (DecodedText {"060552 -10  0.3  815 ~ K1ABC VK2XYZ R-08"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    c = lastBlock ();
+    QCOMPARE (c.blockFormat ().background ().style (), Qt::NoBrush);
+    style = nbm::WorkedStyle {};
+  }
+
   void japaneseCatalogPreservesDecodeFacts ()
   {
     createConfiguration (false);
