@@ -77,6 +77,9 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 ## Distribuzione
 | # | Requisito | Stato |
 |---|-----------|-------|
+| X2 | rc4a intermedia entro le 20:30 del 29/11 con cio' che e' pronto, poi la rc4 completa | IN CORSO |
+| X3 | Test di collaudo automatici che partono con l'installazione/primo avvio e scrivono nel log verboso (audio, CAT/TCI, decoder su WAV di prova, cartelle, rete) | NON ANCORA – rc4a |
+| X4 | Il log verboso resta integro e attivo com'e' fino alla versione definitiva | VINCOLO |
 | X1 | Bozza della release su GitHub creata dal workflow (oggi HTTP 403 anche con Read and write): i collaboratori devono poter scaricare l'installer | NON ANCORA – rc4 |
 
 ## Lingue
