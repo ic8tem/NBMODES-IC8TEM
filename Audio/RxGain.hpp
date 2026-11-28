@@ -1,0 +1,34 @@
+#ifndef NBM_RX_GAIN_HPP_
+#define NBM_RX_GAIN_HPP_
+
+// NBMODES-IC8TEM: volume di ricezione della finestra principale.
+//
+// Guadagno digitale applicato ai campioni in ingresso prima della decodifica, dello spettro e
+// dello strumento di livello. Vale sia per la scheda audio (Detector) sia per l'audio TCI.
+// Il cursore va da -20 a +20 dB; 0 dB = nessuna modifica.
+
+#include <atomic>
+#include <cmath>
+#include <QtGlobal>
+
+namespace nbm
+{
+  inline std::atomic<float> g_rx_gain {1.0f};
+
+  inline void setRxGainDb (int db)
+  {
+    db = qBound (-20, db, 20);
+    g_rx_gain.store (static_cast<float> (std::pow (10.0, db / 20.0)), std::memory_order_relaxed);
+  }
+
+  inline float rxGain () {return g_rx_gain.load (std::memory_order_relaxed);}
+
+  inline qint16 applyRxGain (qint16 sample, float gain)
+  {
+    if (gain == 1.0f) return sample;
+    float const v = gain * static_cast<float> (sample);
+    return static_cast<qint16> (v > 32767.f ? 32767.f : v < -32768.f ? -32768.f : v);
+  }
+}
+
+#endif

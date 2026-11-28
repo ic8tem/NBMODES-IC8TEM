@@ -2,6 +2,7 @@
 #define AUDIODEVICE_HPP__
 
 #include <QIODevice>
+#include "Audio/RxGain.hpp"
 
 class QDataStream;
 
@@ -43,6 +44,8 @@ protected:
   void store (char const * source, size_t numFrames, qint16 * dest)
   {
     qint16 const * begin (reinterpret_cast<qint16 const *> (source));
+    float const gain = nbm::rxGain ();   // NBMODES: volume di ricezione
+    qint16 * const first = dest;
     for ( qint16 const * i = begin; i != begin + numFrames * (bytesPerFrame () / sizeof (qint16)); i += bytesPerFrame () / sizeof (qint16))
       {
         switch (m_channel)
@@ -63,6 +66,8 @@ protected:
             break;
           }
       }
+    if (gain != 1.0f)
+      for (qint16 * p = first; p != dest; ++p) *p = nbm::applyRxGain (*p, gain);
   }
 
   qint16 * load (qint16 const sample, qint16 * dest)

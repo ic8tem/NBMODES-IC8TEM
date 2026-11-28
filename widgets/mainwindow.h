@@ -1307,6 +1307,11 @@ private:
   void nbmRefreshMockup ();
   void nbmShowMsDisplaySoon ();
   void nbmSyncLowerPanel ();
+  void nbmShowError (QString const& title, QString const& text);   // riquadro rosso degli errori
+  void nbmArrangeMenus ();
+  void nbmArrangeTxGrid ();
+  void nbmApplyDecodeColors (QString const& theme);
+  qint64 m_nbmLastRxAudioMs {0};              // ultimo blocco audio ricevuto (controllo "nessun audio")
   bool    m_nbmExitConfirmed=false;  // NBMODES-IC8TEM: chiusura gia' confermata (o chiesta via UDP)
   bool    m_txFirst;
   bool    m_tx1_enabled_preference {true};

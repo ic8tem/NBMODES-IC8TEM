@@ -43,16 +43,19 @@ bool SoundInput::checkStream ()
         {
         case QAudio::OpenError:
           if (!m_destroying) clearStreamDescriptor ();
+          LOG_ERROR ("Audio input: An error opening the audio input device has occurred.");
           Q_EMIT error (tr ("An error opening the audio input device has occurred."));
           break;
 
         case QAudio::IOError:
           if (!m_destroying) clearStreamDescriptor ();
+          LOG_ERROR ("Audio input: An error occurred during read from the audio input device.");
           Q_EMIT error (tr ("An error occurred during read from the audio input device."));
           break;
 
         case QAudio::FatalError:
           if (!m_destroying) clearStreamDescriptor ();
+          LOG_ERROR ("Audio input: Non-recoverable error, audio input device not usable at this time.");
           Q_EMIT error (tr ("Non-recoverable error, audio input device not usable at this time."));
           break;
 
@@ -99,6 +102,9 @@ void SoundInput::start(QAudioDeviceInfo const& device, int framesPerBuffer, Audi
 
   if (device.isNull ())
     {
+      // NBMODES: prima si tornava indietro in silenzio e la ricezione restava muta
+      // il riquadro rosso della finestra principale avvisa dopo 10 s senza audio
+      LOG_ERROR ("Audio input: no sound card selected (device is null), receive audio not started");
       return;
     }
 
@@ -120,11 +126,16 @@ void SoundInput::start(QAudioDeviceInfo const& device, int framesPerBuffer, Audi
   else if (!device.isFormatSupported (format))
     {
 //      qDebug () << "Nearest supported audio format:" << device.nearestFormat (format);
+      LOG_ERROR ("Audio input: format not supported by \"" << device.deviceName ().toStdString ()
+                 << "\" (" << format.sampleRate () << " Hz, " << format.channelCount () << " ch)");
       Q_EMIT error (tr ("Requested input audio format is not supported on device."));
       return;
     }
   // qDebug () << "Selected audio input format:" << format;
 
+  LOG_INFO ("Audio input: opening \"" << device.deviceName ().toStdString () << "\" "
+            << format.sampleRate () << " Hz, " << format.channelCount () << " ch, channel "
+            << AudioDevice::toString (channel));
   m_stream.reset (new QAudioInput {device, format});
   if (!checkStream ())
     {

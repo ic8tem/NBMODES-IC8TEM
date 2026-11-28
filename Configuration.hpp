@@ -296,6 +296,8 @@ public:
   bool refresh_lotw_if_stale (int hours);
   Cloudlog const& cloudlog () const;
   DecodeHighlightingModel const& decode_highlighting () const;
+  // NBMODES-IC8TEM: applica e salva i colori delle decodifiche del bozzetto (tema chiaro o scuro)
+  void apply_nbm_decode_colors (bool dark);
   bool highlight_by_mode () const;
   bool best_sp_new_dxcc () const;
   bool best_sp_new_call_on_band () const;

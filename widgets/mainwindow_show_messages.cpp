@@ -10,6 +10,7 @@
 void MainWindow::showSoundInError(const QString& errorMsg)
 {
   if (m_splash && m_splash->isVisible ()) m_splash->hide ();
+  nbmShowError (tr ("Error in Sound Input"), errorMsg);
   MessageBox::critical_message (this, tr ("Error in Sound Input"), errorMsg);
 }
 
@@ -32,6 +33,7 @@ void MainWindow::showSoundOutError(TxEvidence::TxOutputError const& error)
     updateJttySendButton ();
   }
   if (m_splash && m_splash->isVisible ()) m_splash->hide ();
+  nbmShowError (tr ("Error in Sound Output"), errorMsg);
   MessageBox::critical_message (this, tr ("Error in Sound Output"), errorMsg);
 }
 
