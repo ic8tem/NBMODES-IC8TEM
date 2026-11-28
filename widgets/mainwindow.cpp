@@ -3414,7 +3414,7 @@ void MainWindow::fastSink(qint64 frames)
 
         ui->decodedTextBrowser->displayDecodedText (decodedtext, m_config.my_callsign (), m_mode, m_config.DXCC (),
           m_logBook, m_currentBandPeriod, m_config.ppfx (),
-          ui->cbCQonly->isVisible() && ui->cbCQonly->isChecked(),
+          nbm::shown (ui->cbCQonly) && ui->cbCQonly->isChecked(),
           haveFSpread, fSpread, bDisplayPoints, m_points, distance, m_muted);
         if(m_position != 0) ui->decodedTextBrowser->horizontalScrollBar()->setValue(m_position);
 
@@ -5150,10 +5150,10 @@ bool MainWindow::pendingCqAutoRespondIntent() const
     && SpecOp::FOX != m_specOp
     && SpecOp::HOUND != m_specOp
     && CALLING == m_QSOProgress
-    && ui->cbAutoSeq->isVisible()
+    && nbm::shown (ui->cbAutoSeq)
     && ui->cbAutoSeq->isEnabled()
     && ui->cbAutoSeq->isChecked()
-    && ui->respondComboBox->isVisible()
+    && nbm::shown (ui->respondComboBox)
     && AutoRespondPolicy::None != autoRespondPolicy()
     && selectedTxMessage().contains(cq_or_qrz_message_regexp);
 }
@@ -5856,7 +5856,7 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
   dec_data.params.dttol=m_DTtol;
   dec_data.params.emedelay=0.0;
   if(m_config.decode_at_52s()) dec_data.params.emedelay=2.5;
-  dec_data.params.minSync=ui->syncSpinBox->isVisible () ? m_minSync : 0;
+  dec_data.params.minSync=nbm::shown (ui->syncSpinBox) ? m_minSync : 0;
   dec_data.params.nexp_decode=int(m_specOp);
   if(dec_data.params.nexp_decode==5) dec_data.params.nexp_decode=1;  //NA VHF, WW Digi, ARRL Digi contests
   if(dec_data.params.nexp_decode==8) dec_data.params.nexp_decode=1;  //and Q65 Pileup all use 4-character
@@ -8595,7 +8595,7 @@ void MainWindow::guiUpdate()
         }
     }
 
-    bool b=("FT8"==m_mode or "FT4"==m_mode or "Q65"==m_mode or "JT65"==m_mode or "JT9"==m_mode) and ui->cbAutoSeq->isVisible ()
+    bool b=("FT8"==m_mode or "FT4"==m_mode or "Q65"==m_mode or "JT65"==m_mode or "JT9"==m_mode) and nbm::shown (ui->cbAutoSeq)
         && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ();
     if(is_73 and (m_config.disable_TX_on_73() or b)) {
       m_nextCall="";  //### Temporary: disable use of "TU;" messages;
@@ -8973,7 +8973,7 @@ void MainWindow::guiUpdate()
         auto t = tr ("Receiving");
         // switching tx_status_label text and color when filters are enabled
         if (((SpecOp::NONE==m_specOp or SpecOp::HOUND==m_specOp) && !m_config.filters_for_Wait_and_Pounce_only() &&
-             (m_config.Blacklisted () or m_config.Whitelisted ())) or (ui->cbCQonly->isChecked() && ui->cbCQonly->isVisible())
+             (m_config.Blacklisted () or m_config.Whitelisted ())) or (ui->cbCQonly->isChecked() && nbm::shown (ui->cbCQonly))
               or ui->actionHideToday->isChecked() or ui->actionHideIgnored->isChecked()
               or ui->actionHideTerritory1->isChecked() or ui->actionHideTerritory2->isChecked()
               or ui->actionHideTerritory3->isChecked() or ui->actionHideTerritory4->isChecked()
@@ -9375,7 +9375,7 @@ void MainWindow::stopTx2()
     m_config.transceiver_ptt (false); //Lower PTT
   }
   if (m_mode == "JT9" && m_bFast9
-      && ui->cbAutoSeq->isVisible () && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ()
+      && nbm::shown (ui->cbAutoSeq) && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ()
       && m_ntx == 5 && m_nTx73 >= 5) {
     on_stopTxButton_clicked ();
     m_nTx73 = 0;
@@ -9730,7 +9730,7 @@ void MainWindow::handleDecodeSelection(
     return;
   }
   int nmod = fmod(double(message.timeInSeconds()),2.0*m_TRperiod);
-  if(ui->txFirstCheckBox->isVisible() && !ui->txFirstCheckBox->isEnabled() && (
+  if(nbm::shown (ui->txFirstCheckBox) && !ui->txFirstCheckBox->isEnabled() && (
         (nmod!=0 && !ui->txFirstCheckBox->isChecked()) or
         (nmod==0 && ui->txFirstCheckBox->isChecked()))) {
       auto const& msg = tr("This station transmits in the same time slot as you do.\n\n"
@@ -9831,7 +9831,7 @@ DecodedMessageReaction::QsoReactionSnapshot MainWindow::qsoReactionSnapshot(
   snapshot.callingCq = m_bCallingCQ;
   snapshot.sentFirst73 = m_sentFirst73;
   snapshot.autoSequenceChecked = ui->cbAutoSeq->isChecked();
-  snapshot.autoSequenceEnabled = ui->cbAutoSeq->isVisible()
+  snapshot.autoSequenceEnabled = nbm::shown (ui->cbAutoSeq)
     && ui->cbAutoSeq->isEnabled() && ui->cbAutoSeq->isChecked();
   snapshot.quickCall = m_config.quick_call();
   snapshot.repeatTx = m_config.repeat_Tx();
@@ -10178,7 +10178,7 @@ void MainWindow::genCQMsg ()
   auto is_type_two = !is77BitMode () && is_compound && stdCall (m_baseCall) && !shortList (my_callsign);
   if(my_callsign.size () && m_config.my_grid().size ()) {
     auto const& grid = m_config.my_grid ();
-    if (ui->cbCQTx->isEnabled () && ui->cbCQTx->isVisible () && ui->cbCQTx->isChecked ()) {
+    if (ui->cbCQTx->isEnabled () && nbm::shown (ui->cbCQTx) && ui->cbCQTx->isChecked ()) {
       if(stdCall (my_callsign)
          || is_type_two) {
         msgtype (QString {"CQ %1 %2 %3"}
@@ -10544,7 +10544,7 @@ void MainWindow::clearDX ()
   ui->dxCallEntry->clear ();
   if (m_config.clear_DXgrid () or (SpecOp::HOUND == m_specOp && m_config.superFox())) ui->dxGridEntry->clear ();
   if (!keepTx5) ui->tx5->setCurrentText("");   // clear tx5
-  if (ui->respondComboBox->isVisible()) {
+  if (nbm::shown (ui->respondComboBox)) {
     m_autoRespondScores.reset();
   }
   m_lastCallsign.clear ();
@@ -10770,7 +10770,7 @@ void MainWindow::mousePressEvent(QMouseEvent *event)    // mouse press events
     clearDX();                                   // clear dxCallEntry
     ui->dxGridEntry->clear ();                   // clear dxGridEntry
     if (!keepTx5) ui->tx5->setCurrentText("");   // clear tx5
-    if (ui->respondComboBox->isVisible()) {
+    if (nbm::shown (ui->respondComboBox)) {
       m_autoRespondScores.reset();
     }
     ui->DX_Call_Button->clearFocus();
@@ -11089,7 +11089,7 @@ void MainWindow::on_dxGridEntry_textChanged (QString const& grid)
 void MainWindow::cease_auto_Tx_after_QSO ()
 {
   if (SpecOp::FOX != m_specOp
-      && ui->cbAutoSeq->isVisible () && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ())
+      && nbm::shown (ui->cbAutoSeq) && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ())
     {
       // ensure that auto Tx is disabled even if disable Tx
       // on 73 is not checked, unless in Fox mode where it is allowed
@@ -12470,7 +12470,7 @@ void MainWindow::setXIT(int n, Frequency base)
   m_operatingFrequency.setConnectionGeneration (
     m_config.frequency_generation (), m_config.is_transceiver_online ());
   // If "CQ nnn ..." feature is active, set the proper Tx frequency
-  if(m_config.split_mode () && ui->cbCQTx->isEnabled () && ui->cbCQTx->isVisible () &&
+  if(m_config.split_mode () && ui->cbCQTx->isEnabled () && nbm::shown (ui->cbCQTx) &&
      ui->cbCQTx->isChecked())
     {
       if (6 == m_ntx || (7 == m_ntx && m_gen_message_is_cq))
@@ -12571,7 +12571,7 @@ void MainWindow::updateRigMeters (Transceiver::TransceiverState const& s)
   if (enabled && s.online () && s.power () && (s.ptt () || m_transmitting || m_tune))
     {
       auto const power = round (s.power () / 1000.);
-      ui->label->setText (tr ("%1 W").arg (power));
+      ui->label->setText (tr ("Vol TX %1 W").arg (power));
       if (power >= 100)
         {
           auto const point_size = m_config.text_font ().pointSizeF ();
@@ -12581,7 +12581,7 @@ void MainWindow::updateRigMeters (Transceiver::TransceiverState const& s)
     }
   else
     {
-      ui->label->setText (tr ("Pwr"));
+      ui->label->setText (tr ("Vol TX"));
     }
 
   auto const swr = enabled && s.online () ? s.swr () : 0;
@@ -13079,7 +13079,7 @@ void MainWindow::transmit (double snr)
 
 // In auto-sequencing mode, stop after 5 transmissions of "73" message.
   if (m_bFastMode || m_bFast9) {
-    if (ui->cbAutoSeq->isVisible () && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ()) {
+    if (nbm::shown (ui->cbAutoSeq) && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ()) {
       if(m_ntx==5) {
         m_nTx73 += 1;
       } else {
@@ -14304,7 +14304,7 @@ void MainWindow::statusUpdate () const
     {
       ftol = ui->sbFST4W_FTol->value ();
     }
-  else if (!(ui->sbFtol->isVisible () && ui->sbFtol->isEnabled ()))
+  else if (!(nbm::shown (ui->sbFtol) && ui->sbFtol->isEnabled ()))
     {
       ftol = quint32_max;
     }
@@ -14315,7 +14315,7 @@ void MainWindow::statusUpdate () const
       tr_period = ui->sbTR_FST4W->value ();
       rx_frequency = ui->sbFST4W_RxFreq->value ();
     }
-  else if (!(ui->sbTR->isVisible () && ui->sbTR->isEnabled ()))
+  else if (!(nbm::shown (ui->sbTR) && ui->sbTR->isEnabled ()))
     {
       tr_period = quint32_max;
     }
@@ -15978,7 +15978,7 @@ void MainWindow::applyRemoteConfiguration (quint32 frequency_tolerance
                                    , QString const& dx_call, QString const& dx_grid, bool generate_messages)
 {
   auto is_FST4W = "FST4W" == m_mode;
-  if (frequency_tolerance != quint32_max && (ui->sbFtol->isVisible () || is_FST4W))
+  if (frequency_tolerance != quint32_max && (nbm::shown (ui->sbFtol) || is_FST4W))
     {
       m_block_udp_status_updates = true;
       if (is_FST4W)
@@ -15991,11 +15991,11 @@ void MainWindow::applyRemoteConfiguration (quint32 frequency_tolerance
         }
       m_block_udp_status_updates = false;
     }
-  if (submode.size () && ui->sbSubmode->isVisible ())
+  if (submode.size () && nbm::shown (ui->sbSubmode))
     {
       ui->sbSubmode->setValue (submode.toUpper ().at (0).toLatin1 () - 'A');
     }
-  if (ui->cbFast9->isVisible () && ui->cbFast9->isChecked () != fast_mode)
+  if (nbm::shown (ui->cbFast9) && ui->cbFast9->isChecked () != fast_mode)
     {
       if (m_modeSetupActive && m_mode == "JT9")
         {
@@ -16006,7 +16006,7 @@ void MainWindow::applyRemoteConfiguration (quint32 frequency_tolerance
         }
       else ui->cbFast9->click ();
     }
-  if (tr_period != quint32_max && ui->sbTR->isVisible ())
+  if (tr_period != quint32_max && nbm::shown (ui->sbTR))
     {
       if (is_FST4W)
         {
@@ -16034,15 +16034,15 @@ void MainWindow::applyRemoteConfiguration (quint32 frequency_tolerance
         }
       m_block_udp_status_updates = false;
     }
-  if (dx_call.size () && ui->dxCallEntry->isVisible ())
+  if (dx_call.size () && nbm::shown (ui->dxCallEntry))
     {
       ui->dxCallEntry->setText (dx_call);
     }
-  if (dx_grid.size () && ui->dxGridEntry->isVisible ())
+  if (dx_grid.size () && nbm::shown (ui->dxGridEntry))
     {
       ui->dxGridEntry->setText (dx_grid);
     }
-  if (generate_messages && ui->genStdMsgsPushButton->isVisible ())
+  if (generate_messages && nbm::shown (ui->genStdMsgsPushButton))
     {
       ui->genStdMsgsPushButton->click ();
     }
@@ -16591,7 +16591,7 @@ void MainWindow::check_button_color()
              set_style_sheet_if_changed(ui->jt65Button, g_nbmIdle);
           }
       }
-      if (m_mode=="Echo" && ui->echoButton->isVisible()) {
+      if (m_mode=="Echo" && nbm::shown (ui->echoButton)) {
           set_style_sheet_if_changed(ui->echoButton, g_nbmSel);
       } else {
           if (m_useDarkStyle) {
@@ -17615,7 +17615,7 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
     && !ignored
     && !fullDuplexBlocked
     && !m_autoRespondSelectionLatch.isSelected()
-    && ui->respondComboBox->isVisible()
+    && nbm::shown (ui->respondComboBox)
     && pouncePolicy == AutoRespondPolicy::First;
   bool const selectCurrentFirst = currentPeriodCaller
     && AutoRespondPolicy::First == periodPolicy
@@ -17641,7 +17641,7 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
     && !fullDuplexBlocked
     && !txLog.contains(deCall)
     && deGrid.contains(MainWindow::grid_regexp)
-    && ui->respondComboBox->isVisible()
+    && nbm::shown (ui->respondComboBox)
     && pouncePolicy == AutoRespondPolicy::MaxDistance;
   bool const selectCurrentDistance = currentPeriodCaller
     && AutoRespondPolicy::MaxDistance == periodPolicy;
@@ -17675,7 +17675,7 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
     && !ignored
     && !fullDuplexBlocked
     && !txLog.contains(deCall)
-    && ui->respondComboBox->isVisible()
+    && nbm::shown (ui->respondComboBox)
     && pouncePolicy == AutoRespondPolicy::MaxSignal;
   bool const selectCurrentMaximum = currentPeriodCaller
     && AutoRespondPolicy::MaxSignal == periodPolicy;
@@ -17701,7 +17701,7 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
     && !ignored
     && !fullDuplexBlocked
     && !txLog.contains(deCall)
-    && ui->respondComboBox->isVisible()
+    && nbm::shown (ui->respondComboBox)
     && pouncePolicy == AutoRespondPolicy::MinSignal;
   bool const selectCurrentMinimum = currentPeriodCaller
     && AutoRespondPolicy::MinSignal == periodPolicy;
@@ -17776,7 +17776,7 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
     displayed = ui->decodedTextBrowser->displayDecodedText (
       decodedtextJT, m_config.my_callsign (), m_mode, m_config.DXCC (),
       m_logBook, m_currentBandPeriod, m_config.ppfx (),
-      ui->cbCQonly->isVisible() && ui->cbCQonly->isChecked(),
+      nbm::shown (ui->cbCQonly) && ui->cbCQonly->isChecked(),
       haveFSpread, fSpread, bDisplayPoints, m_points, distance, m_muted, &classification);
   } else {
     if (ui->actionHide_AP_info->isVisible() && ui->actionHide_AP_info->isChecked()) {
@@ -17787,13 +17787,13 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
       displayed = ui->decodedTextBrowser->displayDecodedText (
         decodedtext2, m_config.my_callsign (), m_mode, m_config.DXCC (),
         m_logBook, m_currentBandPeriod, m_config.ppfx (),
-        ui->cbCQonly->isVisible() && ui->cbCQonly->isChecked(),
+        nbm::shown (ui->cbCQonly) && ui->cbCQonly->isChecked(),
         haveFSpread, fSpread, bDisplayPoints, m_points, distance, m_muted, &classification);
     } else {
       displayed = ui->decodedTextBrowser->displayDecodedText (
         decodedtext, m_config.my_callsign (), m_mode, m_config.DXCC (),
         m_logBook, m_currentBandPeriod, m_config.ppfx (),
-        ui->cbCQonly->isVisible() && ui->cbCQonly->isChecked(),
+        nbm::shown (ui->cbCQonly) && ui->cbCQonly->isChecked(),
         haveFSpread, fSpread, bDisplayPoints, m_points, distance, m_muted, &classification);
     }
   }

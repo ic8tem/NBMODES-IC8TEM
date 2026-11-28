@@ -66,6 +66,7 @@ struct MainWindow::NbmMockup
   QPointer<QComboBox> depth;
   QPointer<QWidget> qsoCard;
   QPointer<QLabel> errorBanner;
+  QPointer<QDialog> moreDlg;
   QPointer<QSlider> rxGain;
   QPointer<QLabel> rxGainValue;
   bool noAudioWarned {false};
@@ -278,11 +279,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   if (auto * meter = ui->signal_meter_widget)
     {
       detach (meter);
-      top->addWidget (meter, 0);
+      meter->setMaximumHeight (150);
+      top->addWidget (meter, 0, Qt::AlignTop);
     }
   qsoV->addLayout (top, 1);
 
-  // i quattro pulsanti grandi del bozzetto
+  // i quattro pulsanti grandi del bozzetto, poi i volumi RX e TX come in MSHV
+  QHBoxLayout * bigRow = nullptr;
   {
     auto * big = new QHBoxLayout;
     big->setSpacing (8);
@@ -298,12 +301,18 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         big->addWidget (b);
       }
     big->addStretch (1);
+    bigRow = big;
     qsoV->addLayout (big);
   }
 
-  // riga compatta: parametri del modo, sequenza, pulsanti minori, volumi
+  // finestra "Altri comandi" (menu Vista): tutto cio' che il bozzetto Main non mostra
   {
-    auto * more = new QWidget {qso};
+    mk.moreDlg = new QDialog {this, Qt::Tool};
+    mk.moreDlg->setWindowTitle (tr ("Altri comandi"));
+    auto * dlgLayout = new QVBoxLayout {mk.moreDlg};
+    dlgLayout->setContentsMargins (10, 10, 10, 10);
+    auto * more = new QWidget {mk.moreDlg};
+    dlgLayout->addWidget (more);
     more->setObjectName ("nbmMoreBar");
     more->setAttribute (Qt::WA_StyledBackground);
     auto * moreV = new QVBoxLayout {more};
@@ -380,14 +389,53 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     row2->addWidget (ui->cbMenus);
     row2->addStretch (1);
 
+    moreV->addLayout (row2);
+
+    // messaggi standard, ricerca del DX, ora UTC, pagine Fox e salti di banda
+    auto * row3 = new QHBoxLayout;
+    row3->setSpacing (8);
+    row3->addWidget (ui->genStdMsgsPushButton);
+    detach (ui->labAz);
+    row3->addWidget (ui->labAz);
+    if (auto * look = detachLayout (ui->verticalLayout_110, ui->lookup_control_layout)) row3->addLayout (look);
+    row3->addStretch (1);
+    for (int i = 0; i < ui->tabWidget->count (); ++i)
+      {
+        auto * pb = new QPushButton {ui->tabWidget->tabText (i), more};
+        pb->setCheckable (true);
+        connect (pb, &QPushButton::clicked, this, [this, i] {ui->tabWidget->setCurrentIndex (i);});
+        connect (ui->tabWidget, &QTabWidget::currentChanged, pb, [pb, i] (int cur) {pb->setChecked (cur == i);});
+        pb->setChecked (ui->tabWidget->currentIndex () == i);
+        row3->addWidget (pb);
+      }
+    moreV->addLayout (row3);
+    detach (ui->labUTC);
+    ui->labUTC->setParent (more);
+    moreV->addWidget (ui->labUTC);
+    moreV->addStretch (1);
+
+    // apertura dal menu Vista, ricordata tra un avvio e l'altro
+    auto * act = new QAction {tr ("Altri comandi…"), this};
+    act->setCheckable (true);
+    act->setShortcut (QKeySequence {"Ctrl+Shift+A"});
+    ui->menuView->insertAction (ui->menuView->actions ().value (0), act);
+    connect (act, &QAction::toggled, mk.moreDlg, [this] (bool on) {
+        m_nbmMock->moreDlg->setVisible (on);
+        m_settings->setValue ("NBM/AltriComandi", on);
+      });
+    connect (mk.moreDlg, &QDialog::finished, act, [act] {act->setChecked (false);});
+    if (m_settings->value ("NBM/AltriComandi", false).toBool ())
+      QTimer::singleShot (500, act, [act] {act->setChecked (true);});
+  }
+  {
     // volume di ricezione (nuovo) e livello di trasmissione (cursore Pwr di WSJT-X), orizzontali
-    row2->addWidget (label (tr ("Vol RX"), "nbmMuted", more));
-    mk.rxGain = new QSlider {Qt::Horizontal, more};
+    bigRow->addWidget (label (tr ("Vol RX"), "nbmMuted", qso));
+    mk.rxGain = new QSlider {Qt::Horizontal, qso};
     mk.rxGain->setRange (-20, 20);
     mk.rxGain->setPageStep (3);
     mk.rxGain->setFixedWidth (110);
     mk.rxGain->setValue (m_settings->value ("NBM/RxGainDb", 0).toInt ());
-    mk.rxGainValue = label ({}, "nbmMuted", more);
+    mk.rxGainValue = label ({}, "nbmMuted", qso);
     mk.rxGainValue->setMinimumWidth (44);
     auto applyGain = [this] (int db) {
         nbm::setRxGainDb (db);
@@ -400,24 +448,20 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         LOG_INFO ("Volume RX: " << m_nbmMock->rxGain->value () << " dB");
       });
     applyGain (mk.rxGain->value ());
-    row2->addWidget (mk.rxGain);
-    row2->addWidget (mk.rxGainValue);
+    bigRow->addWidget (mk.rxGain);
+    bigRow->addWidget (mk.rxGainValue);
 
     detach (ui->label);
     detach (ui->outAttenuation);
-    ui->label->setText (tr ("Pwr TX"));
+    ui->label->setText (tr ("Vol TX"));
     ui->label->setObjectName ("nbmMuted");
     ui->outAttenuation->setOrientation (Qt::Horizontal);
     ui->outAttenuation->setFixedWidth (120);
     ui->outAttenuation->setMinimumHeight (0);
-    row2->addSpacing (10);
-    row2->addWidget (ui->label);
-    row2->addWidget (ui->outAttenuation);
-    moreV->addLayout (row2);
-    qsoV->addWidget (more);
+    bigRow->addSpacing (10);
+    bigRow->addWidget (ui->label);
+    bigRow->addWidget (ui->outAttenuation);
   }
-  // l'ora UTC va nella scheda Stato (il bozzetto non ha l'orologio nella scheda QSO)
-  detach (ui->labUTC);
 
   // i pulsanti rapidi dei modi di WSJT-X sono ora nella fascia Modo
   detach (ui->modeButtonsWidget);
@@ -497,10 +541,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         w->setWordWrap (true);
         l->addWidget (w);
       }
-    ui->labUTC->setParent (c);
-    ui->labUTC->setAlignment (Qt::AlignLeft | Qt::AlignVCenter);
-    ui->labUTC->setMinimumSize (0, 0);
-    l->addWidget (ui->labUTC);
+
     asideLayout->addWidget (c);
   }
   asideLayout->addStretch (1);
@@ -542,6 +583,19 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
   if (!QStandardPaths::isTestModeEnabled () || qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
     nbmApplyDecodeColors (m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ());
+
+  // barra di stato di WSJT-X: non e' nel bozzetto, si riaccende da Vista › Barra di stato
+  {
+    auto * act = new QAction {tr ("Barra di stato"), this};
+    act->setCheckable (true);
+    act->setChecked (m_settings->value ("NBM/StatusBar", false).toBool ());
+    ui->menuView->addAction (act);
+    statusBar ()->setVisible (act->isChecked ());
+    connect (act, &QAction::toggled, this, [this] (bool on) {
+        statusBar ()->setVisible (on);
+        m_settings->setValue ("NBM/StatusBar", on);
+      });
+  }
 
   mk.timer = new QTimer {this};
   connect (mk.timer, &QTimer::timeout, this, &MainWindow::nbmRefreshMockup);
@@ -775,8 +829,8 @@ void MainWindow::nbmArrangeTxGrid ()
   g->setHorizontalSpacing (6);
   g->setVerticalSpacing (6);
   ui->genStdMsgsPushButton->setText (tr ("Genera messaggi standard"));
-  g->addWidget (ui->genStdMsgsPushButton, 3, 0, 1, 6, Qt::AlignLeft);
-  g->setRowStretch (4, 1);
+  g->setRowStretch (3, 1);   // il pulsante va nella finestra Altri comandi
+  ui->tabWidget->tabBar ()->hide ();   // le pagine si scelgono da Altri comandi
 }
 
 void MainWindow::nbmApplyDecodeColors (QString const& theme)

@@ -1317,7 +1317,7 @@ void MainWindow::focusJttyDxCall()
 {
   activateWindow ();
   raise ();
-  auto * const field = ui->jttyQsoFieldsWidget->isVisible () ? ui->jttyCallEntry : ui->dxCallEntry;
+  auto * const field = nbm::shown (ui->jttyQsoFieldsWidget) ? ui->jttyCallEntry : ui->dxCallEntry;
   field->setFocus (Qt::ShortcutFocusReason);
   field->selectAll ();
 }
