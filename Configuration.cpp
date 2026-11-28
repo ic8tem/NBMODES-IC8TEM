@@ -1,4 +1,5 @@
 #include "Configuration.hpp"
+#include <QHash>
 #include "FrequencyAdapter.hpp"
 #include "RadioModePolicy.hpp"
 
@@ -7405,7 +7406,15 @@ bool Configuration::impl::can_control_rig (char const * command) const
 {
   if (rig_active_) return true;
 
-  LOG_TRACE ("suppressing " << command << " because rig is not active");
+  // NBMODES-IC8TEM: transceiver_volume arriva ogni ~110 ms; nel log verboso una riga ogni 5 s per comando
+  static QHash<QString, qint64> last_logged;
+  auto const now = QDateTime::currentMSecsSinceEpoch ();
+  auto& last = last_logged[QString::fromLatin1 (command)];
+  if (now - last >= 5000)
+    {
+      LOG_TRACE ("suppressing " << command << " because rig is not active (repeats suppressed for 5 s)");
+      last = now;
+    }
   return false;
 }
 
