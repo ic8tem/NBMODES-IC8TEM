@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Spettro – finestra separata</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--link)}a:hover{text-decoration:underline}
+</style>
+</helmet>
+<div style="{{themeVars}};min-height:470px;background:var(--back);color:var(--fore);font-family:Inter,'Segoe UI',system-ui,sans-serif;font-size:13.5px;display:flex;flex-direction:column">
+  <div style="display:flex;align-items:center;gap:14px;padding:10px 16px;background:var(--bar);border-bottom:1px solid var(--barborder);color:var(--barfore);flex-wrap:wrap">
+    <div style="font-weight:700">Spettro</div>
+    <div style="color:var(--barmuted)">finestra separata · si sposta su un secondo monitor · posizione salvata</div>
+    <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <label style="display:flex;gap:6px;align-items:center;color:var(--barmuted)">Palette<select style="background:var(--panel);color:var(--barfore);border:1px solid var(--pillborder);border-radius:5px;font:inherit"><option>Blu notte</option><option>Classica</option></select></label>
+      <label style="display:flex;gap:6px;align-items:center;color:var(--barmuted)">Velocità<input type="range" value="5" min="1" max="10"></label>
+      <a href="Main.dc.html" style="color:var(--barfore);text-decoration:none;border:1px solid var(--barbtn);border-radius:6px;padding:6px 10px">Finestra principale</a>
+    </div>
+  </div>
+
+  <div style="position:relative;margin:14px 16px 0;height:300px;border:1px solid var(--border);border-radius:6px;overflow:hidden;background:linear-gradient(180deg,#0b1430,#0e1a3d 40%,#0a1228)">
+    <div aria-hidden="true" style="position:absolute;top:0;bottom:0;left:31%;width:4%;background:rgba(120,170,255,.10);border-left:1px dashed #6f9be8;border-right:1px dashed #6f9be8"></div>
+    <div aria-hidden="true" style="position:absolute;top:0;bottom:0;left:44%;width:4%;background:rgba(120,170,255,.10);border-left:1px dashed #6f9be8;border-right:1px dashed #6f9be8"></div>
+    <div aria-hidden="true" style="position:absolute;top:0;bottom:0;left:57%;width:4%;background:rgba(120,170,255,.10);border-left:1px dashed #6f9be8;border-right:1px dashed #6f9be8"></div>
+
+    <div aria-hidden="true" style="position:absolute;top:0;height:100%;left:12%;width:1.6%;background:linear-gradient(180deg,#ffd76a,#e8892a 50%,#ffd76a);opacity:.85"></div>
+    <div aria-hidden="true" style="position:absolute;top:8%;height:60%;left:24%;width:1.6%;background:#c9752a;opacity:.7"></div>
+    <div aria-hidden="true" style="position:absolute;top:0;height:45%;left:32.5%;width:1.4%;background:#3f6fd8;opacity:.8"></div>
+    <div aria-hidden="true" style="position:absolute;top:20%;height:80%;left:46%;width:1.6%;background:#5a8bf0;opacity:.75;transform:skewX(-6deg)"></div>
+    <div aria-hidden="true" style="position:absolute;top:0;height:100%;left:66%;width:1.6%;background:linear-gradient(180deg,#e8892a,#ffd76a);opacity:.8"></div>
+    <div aria-hidden="true" style="position:absolute;top:35%;height:65%;left:79%;width:1.6%;background:#3f6fd8;opacity:.7"></div>
+
+    <div aria-hidden="true" style="position:absolute;top:0;bottom:0;left:46.5%;width:2px;background:#3fd17d"></div>
+    <div aria-hidden="true" style="position:absolute;top:0;bottom:0;left:48.5%;width:2px;background:#ff6b5a"></div>
+    <div style="position:absolute;top:8px;left:calc(46.5% - 34px);background:#0d3b23;color:#9ff0c2;border-radius:4px;padding:2px 6px;font-size:12px">RX 1500</div>
+    <div style="position:absolute;top:8px;left:calc(48.5% + 6px);background:#4a1a15;color:#ffc2ba;border-radius:4px;padding:2px 6px;font-size:12px">TX 1560</div>
+    <div style="position:absolute;bottom:8px;left:31%;color:#c4d6ff;font-size:12px;background:rgba(10,18,40,.8);padding:2px 6px;border-radius:4px">FTOL multiplo: finestre strette su Pile-up e RX</div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;margin:4px 16px 0;color:var(--muted);font-size:12px">
+    <span>200</span><span>500</span><span>800</span><span>1100</span><span>1400</span><span>1700</span><span>2000</span><span>2300</span><span>2600</span><span>3000 Hz</span>
+  </div>
+
+  <div style="display:flex;gap:18px;flex-wrap:wrap;padding:12px 16px;color:var(--muted)">
+    <span>Clic: frequenza RX</span><span><b>Clic destro: DF TX</b></span><span>Ctrl+clic: RX e TX</span><span>Doppio clic: decodifica lì (Deep)</span><span>MSK144/MS: tolleranza DF al massimo, centrata a metà banda</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema": {"editor": "enum", "options": ["Chiaro", "Notte", "Nero", "Pastello azzurro", "Scia meteorica"], "default": "Chiaro"}, "$preview": {"width": 1440, "height": 470}}'>
+class Component extends DCLogic {
+  renderVals() { const T={"Chiaro": "--back:#F0F0F0;--panel:#FFFFFF;--card:#FFFFFF;--head:#E6E8F0;--border:#D5DCEA;--fore:#000000;--fore2:#1B2430;--muted:#6D6D6D;--bar:#1E293B;--barborder:#2C384F;--barfore:#E2E8F0;--barmuted:#94A3B8;--barbtn:#475569;--accent:#1F6FD1;--accentfore:#FFFFFF;--accentsoft:#EBF5FF;--pill:#FFFFFF;--pillfore:#2554A0;--pillborder:#D5DCEA;--green:#139650;--orange:#D97B00;--warnbg:#FFF5DC;--link:#1F6FD1;--dc-cq:#000000;--dc-mycall:#ff0000;--dc-std:#707070;--dc-tx:#eeee00;--dc-dxcc:#c000c0;--dc-grid:#00a0a0;--dc-cqz:#c08000;--dc-ituz:#90b000;--dc-px:#00a040;--dc-newcall:#a0a030;--dc-worked:#00ff00;--dc-txbg:#eeee00", "Notte": "--back:#0B1220;--panel:#121B2E;--card:#121B2E;--head:#1A2640;--border:#24314F;--fore:#DBE4F5;--fore2:#C3CEE3;--muted:#7F8DB0;--bar:#060B16;--barborder:#24314F;--barfore:#DBE4F5;--barmuted:#7F8DB0;--barbtn:#2E4870;--accent:#5FA8FF;--accentfore:#0B1220;--accentsoft:#162846;--pill:#1C2842;--pillfore:#DBE4F5;--pillborder:#24314F;--green:#3DDC84;--orange:#FFB340;--warnbg:#4A3A1A;--link:#5FA8FF;--dc-cq:#e6e6e6;--dc-mycall:#ff2424;--dc-std:#8f8f8f;--dc-tx:#eeee00;--dc-dxcc:#ff3fff;--dc-grid:#5fffff;--dc-cqz:#ffbf3f;--dc-ituz:#dfff4f;--dc-px:#5fff9f;--dc-newcall:#cfcf5f;--dc-worked:#00ff00;--dc-txbg:#aeae00", "Nero": "--back:#000000;--panel:#121212;--card:#121212;--head:#222222;--border:#343434;--fore:#EBEBEB;--fore2:#D0D0D0;--muted:#8C8C8C;--bar:#0C0C0C;--barborder:#343434;--barfore:#EBEBEB;--barmuted:#8C8C8C;--barbtn:#444444;--accent:#50B4FF;--accentfore:#000000;--accentsoft:#0E1E38;--pill:#202020;--pillfore:#EBEBEB;--pillborder:#343434;--green:#3CEB82;--orange:#FFAA28;--warnbg:#46340E;--link:#50B4FF;--dc-cq:#e6e6e6;--dc-mycall:#ff0000;--dc-std:#8f8f8f;--dc-tx:#eeee00;--dc-dxcc:#ff3fff;--dc-grid:#5fffff;--dc-cqz:#ffbf3f;--dc-ituz:#dfff4f;--dc-px:#5fff9f;--dc-newcall:#cfcf5f;--dc-worked:#00ff00;--dc-txbg:#aeae00", "Pastello azzurro": "--back:#D3E6F9;--panel:#F6FAFE;--card:#F0F7FD;--head:#C0DBF6;--border:#C7E0F8;--fore:#000000;--fore2:#1B2430;--muted:#5E6670;--bar:#1E293B;--barborder:#2C384F;--barfore:#E2E8F0;--barmuted:#94A3B8;--barbtn:#475569;--accent:#1F6FD1;--accentfore:#FFFFFF;--accentsoft:#E9F2FC;--pill:#F0F7FD;--pillfore:#2554A0;--pillborder:#C7E0F8;--green:#139650;--orange:#D97B00;--warnbg:#FFF5DC;--link:#1F6FD1;--dc-cq:#000000;--dc-mycall:#e80000;--dc-std:#707070;--dc-tx:#eeee00;--dc-dxcc:#c000c0;--dc-grid:#008080;--dc-cqz:#9c6800;--dc-ituz:#657b00;--dc-px:#008535;--dc-newcall:#767624;--dc-worked:#008500;--dc-txbg:#eeee00", "Scia meteorica": "--back:#161230;--panel:#1C1740;--card:#1C1740;--head:#221C47;--border:#3A3270;--fore:#EEEBFA;--fore2:#D9D4F0;--muted:#B3ADD6;--bar:#0E0B22;--barborder:#3A3270;--barfore:#EEEBFA;--barmuted:#B3ADD6;--barbtn:#3A3270;--accent:#38BDF8;--accentfore:#0E0B22;--accentsoft:#0B2233;--pill:#2B2160;--pillfore:#EEEBFA;--pillborder:#3A3270;--green:#86EFAC;--orange:#FB923C;--warnbg:#3A2312;--link:#38BDF8;--dc-cq:#e6e6e6;--dc-mycall:#ff2b2b;--dc-std:#8f8f8f;--dc-tx:#eeee00;--dc-dxcc:#ff3fff;--dc-grid:#5fffff;--dc-cqz:#ffbf3f;--dc-ituz:#dfff4f;--dc-px:#5fff9f;--dc-newcall:#cfcf5f;--dc-worked:#00ff00;--dc-txbg:#aeae00"}; return { themeVars: T[this.props.tema] || T['Chiaro'] }; }
+}
+</script>
+</body>
+</html>
