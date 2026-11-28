@@ -2062,8 +2062,32 @@ MainWindow::MainWindow(QDir const& temp_directory,
               m_settings->setValue ("NBM/Theme", name);
               applyApplicationStyle (m_config.text_font (), ui->actionUse_Dark_Style->isChecked ());
               nbmApplyDecodeColors (name);
+              nbmApplyWorkedStyle ();
             });
         }
+    }
+
+    {
+      // NBMODES-IC8TEM: stile delle righe "gia' lavorato" (JTDX): sfondo verde e/o barrato o sottolineato
+      auto * sub = ui->menuView->addMenu (tr ("Già lavorato"));
+      auto add = [this, sub] (QString const& text, char const * key, bool def) {
+          auto * a = sub->addAction (text);
+          a->setCheckable (true);
+          a->setChecked (m_settings->value (key, def).toBool ());
+          connect (a, &QAction::toggled, this, [this, key] (bool on) {
+              m_settings->setValue (key, on);
+              nbmApplyWorkedStyle ();
+            });
+          return a;
+        };
+      add (tr ("Colore su tutte le righe (CQ, rapporti, RRR, 73)"), "NBM/ColorEveryLine", true);
+      sub->addSeparator ();
+      add (tr ("Sfondo verde"), "NBM/WorkedBackground", true);
+      auto * strike = add (tr ("Barrato"), "NBM/WorkedStrike", true);
+      auto * under = add (tr ("Sottolineato"), "NBM/WorkedUnderline", false);
+      connect (strike, &QAction::toggled, under, [under] (bool on) {if (on) under->setChecked (false);});
+      connect (under, &QAction::toggled, strike, [strike] (bool on) {if (on) strike->setChecked (false);});
+      nbmApplyWorkedStyle ();
     }
 
     m_nbmDaily = new QTimer {this};

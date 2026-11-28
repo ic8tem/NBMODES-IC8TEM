@@ -48,6 +48,7 @@
 #include "NbmStrips.hpp"
 #include "NbmTheme.hpp"
 #include "Audio/RxGain.hpp"
+#include "displaytext.h"
 #include <QSettings>
 
 struct MainWindow::NbmMockup
@@ -788,4 +789,18 @@ void MainWindow::nbmApplyDecodeColors (QString const& theme)
   if (m_settings->value ("NBM/DecodeColors").toString () == want) return;
   m_config.apply_nbm_decode_colors (dark);
   m_settings->setValue ("NBM/DecodeColors", want);
+}
+
+void MainWindow::nbmApplyWorkedStyle ()
+{
+  auto& st = nbm::workedStyle ();
+  auto const theme = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
+  bool const dark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
+  st.everyLine = m_settings->value ("NBM/ColorEveryLine", true).toBool ();
+  st.background = m_settings->value ("NBM/WorkedBackground", true).toBool ();
+  st.strike = m_settings->value ("NBM/WorkedStrike", true).toBool ();
+  st.underline = !st.strike && m_settings->value ("NBM/WorkedUnderline", false).toBool ();
+  st.color = dark ? QColor {0x00, 0xbf, 0x00} : QColor {0x00, 0xff, 0x00};   // JTDX colorWorkedCall(_dark)
+  LOG_INFO ("Colori: tutte le righe " << st.everyLine << ", gia' lavorato sfondo " << st.background
+            << " barrato " << st.strike << " sottolineato " << st.underline);
 }

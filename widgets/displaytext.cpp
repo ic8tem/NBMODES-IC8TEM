@@ -329,6 +329,12 @@ void DisplayText::insertLineSpacer(QString const& line)
   insertText (line, "#d3d3d3");
 }
 
+nbm::WorkedStyle& nbm::workedStyle ()
+{
+  static WorkedStyle style;
+  return style;
+}
+
 namespace
 {
   using Highlight = DecodeHighlightingModel::Highlight;
@@ -375,6 +381,11 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
     {
       format.setForeground (fg);
     }
+  // NBMODES: barrato / sottolineato / grassetto decisi da displayDecodedText per questa riga
+  format.setFontStrikeOut (m_nbmStrike);
+  format.setFontUnderline (m_nbmUnderline);
+  format.setFontWeight (m_nbmBold ? QFont::Bold : char_font_.weight ());
+  m_nbmStrike = m_nbmUnderline = m_nbmBold = false;
   if (cursor.position ())
     {
       cursor.insertBlock (block_format, format);
@@ -771,6 +782,36 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         }
     }
 
+  // NBMODES-IC8TEM (stile JTDX): ogni riga prende un colore, qualunque sia il messaggio
+  // (CQ, rapporti, RRR, 73). Novita' -> sfondo della novita' (priorita' scelte in Impostazioni ›
+  // Colori) e grassetto; nessuna novita' -> "gia' lavorato" (verde e barrato, modificabile).
+  {
+    auto const& style = nbm::workedStyle ();
+    if (style.everyLine && displayDXCCEntity && facts.worked && facts.entity && !facts.sender.isEmpty ())
+      {
+        highlight_types news;
+        for (auto t : facts.highlights)
+          if (t != Highlight::CQ && t != Highlight::LotW) news.push_back (t);
+        if (!news.empty ())
+          {
+            if (!CQcall)   // le righe CQ hanno gia' i colori calcolati da appendWorkedB4
+              {
+                QColor nbg, nfg;
+                set_colours (m_config, &nbg, &nfg, news);
+                if (nbg.isValid ()) bg = nbg;
+                if (nfg.isValid ()) fg = nfg;
+              }
+            m_nbmBold = true;
+          }
+        else
+          {
+            if (style.background) bg = style.color;
+            m_nbmStrike = style.strike;
+            m_nbmUnderline = style.underline;
+          }
+      }
+  }
+
   if (myCall.size ())
     {
       QString regexp {"[ <]" + myCall + "[ >]"};
@@ -789,10 +830,13 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
           if ((tw.size () > 0 && tw[0].contains(myCall)) or decodedText.clean_string().contains("; " + myCall)) {
             highlight_types types {Highlight::MyCall};
             set_colours (m_config, &bg, &fg, types);
+            m_nbmStrike = m_nbmUnderline = false;   // NBMODES: chi chiama me non e' mai barrato
+            m_nbmBold = true;                       // rosso grassetto come in JTDX
             if (m_config->alert_MyCall()) play_MyCall = true;
           } else {
             highlight_types types {Highlight::Tx};
             set_colours (m_config, &bg, &fg, types);
+            m_nbmStrike = m_nbmUnderline = false;
           }
         }
     }

@@ -17,6 +17,20 @@ class Configuration;
 class LogBook;
 class DecodedText;
 
+// NBMODES-IC8TEM: stile JTDX delle righe senza novita' ("gia' lavorato") e grassetto sulle novita'
+namespace nbm
+{
+  struct WorkedStyle
+  {
+    bool background {true};          // sfondo colorato (verde JTDX)
+    QColor color {0x00, 0xff, 0x00}; // #00ff00 chiaro, #00bf00 nei temi scuri
+    bool strike {true};              // barrato
+    bool underline {false};          // sottolineato
+    bool everyLine {true};           // colore su tutte le righe (CQ, rapporti, RRR, 73)
+  };
+  WorkedStyle& workedStyle ();
+}
+
 class DisplayText
   : public QTextEdit
 {
@@ -71,6 +85,10 @@ private:
 
   Configuration const * m_config;
   bool m_bPrincipalPrefix;
+  // stile della prossima riga inserita (NBMODES): consumato da insertText
+  bool m_nbmStrike {false};
+  bool m_nbmUnderline {false};
+  bool m_nbmBold {false};
   QString appendWorkedB4(QString message, DecodeClassification const& classification
                          , QColor * bg, QColor * fg, QString extra
                          , QString const& state = QString {}
