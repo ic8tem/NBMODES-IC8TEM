@@ -8,7 +8,7 @@ Stato aggiornato al 29/11/2026 (rc3).
 | # | Requisito | Stato |
 |---|-----------|-------|
 | G1 | Bozzetto Main applicato ALLA LETTERA nella rc4 (29/11, "poche storie"): nella finestra principale solo cio' che e' nel bozzetto, stesso ordine, stessi testi; cio' che non c'e' esce dalla finestra (menu o finestra Altri comandi) | PARZIALE (rc3: disposizione, menu, pillole, scheda QSO; Pile-up/NB2/drift/AP grigi) |
-| G2 | Bozzetto Spettro (finestra separata, FTOL multiplo, suggerimenti clic) | PARZIALE (titolo e suggerimenti) |
+| G2 | Bozzetto Spettro (finestra separata, FTOL multiplo, suggerimenti clic) | NON ANCORA – rc4 |
 | G3 | Bozzetto PingMS (display MS stile MSHV, clic sul ping: sinistro stretta, destro doppia) | NON ANCORA (si apre il grafico veloce) |
 | G4 | Bozzetto Popup APPROVATO il 29/11 per la rc4, tutte le finestre (docs/bozzetti/Popup-approvato.png): 1 Aircraft scatter finestra in arrivo; 2 invio finestre al DX (KST); 3 dati LIVETROPOVHF trovati; 4 fonte aerei non disponibile (airplanes.live -> OpenSky); 5 spot al DX cluster; 6 importazione da MSHV-IC8TEM voce per voce; 7 doppio ascolto RSP1 + radio; 8 TX fuori dai limiti di banda; 9 SDRangel avvio non riuscito; 10 DX cluster in finestra; 11 impostazioni DX cluster; 12 opzioni di decodifica a tendina con carico CPU; 13 filtri DXCC/quadrati/continenti | NON ANCORA – rc4 |
 | G5 | Finestra Impostazioni nello stile dei bozzetti | NON ANCORA (bozzetto mancante) |
@@ -98,6 +98,6 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 ## Prestazioni e varie
 | # | Requisito | Stato |
 |---|-----------|-------|
-| P1 | Sonda GPU in processo separato (-50 MB) | NON ANCORA |
+| P1 | Sonda GPU in processo separato (-50 MB) | NON ANCORA – rc4 |
 | P2 | ALL.TXT mensile, conservazione WAV 3/7/14/30 giorni, finestre memorizzate per famiglia di modi | NON ANCORA |
 | P3 | Niente spot RBN; credenziali nel portachiavi; API SDRplay mai inclusa; VB-CABLE solo link | VINCOLI SEMPRE VALIDI |
