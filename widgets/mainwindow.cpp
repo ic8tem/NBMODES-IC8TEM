@@ -1132,9 +1132,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
   ui->actionWSPR->setActionGroup(modeGroup);
   ui->actionEcho->setActionGroup(modeGroup);
   ui->actionJTTY->setActionGroup(modeGroup);
-  // NBMODES-IC8TEM: FST4, FST4W e JTTY non sono tra i modi del programma. Restano raggiungibili
+  // NBMODES-IC8TEM: FST4, FST4W, JTTY, JT4 e JT9 non sono tra i modi del programma. Restano raggiungibili
   // solo dalle prove automatiche (--test-mode), che verificano il codice comune di WSJT-X.
-  for (auto * a : {ui->actionFST4, ui->actionFST4W, ui->actionJTTY, ui->actionQSG_FST4, ui->actionJT4}) a->setVisible (false);
+  for (auto * a : {ui->actionFST4, ui->actionFST4W, ui->actionJTTY, ui->actionQSG_FST4, ui->actionJT4, ui->actionJT9}) a->setVisible (false);
   ui->actionMSK144->setActionGroup(modeGroup);
   ui->actionQ65->setActionGroup(modeGroup);
   ui->actionFreqCal->setActionGroup(modeGroup);
@@ -2037,7 +2037,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
         auto * bars = new nbm::TopBars {ui->centralWidget};
         using MI = nbm::TopBars::ModeItem;
         bars->addModeGroup (QList<MI> {{"FT8", ui->actionFT8}, {"FT4", ui->actionFT4}, {"FT2", nullptr},
-                                       {"Q65", ui->actionQ65}, {"JT65", ui->actionJT65}, {"JT9", ui->actionJT9}});
+                                       {"Q65", ui->actionQ65}, {"JT65", ui->actionJT65}});
         bars->addModeGroup (QList<MI> {{"MSK144", ui->actionMSK144}, {"MSKMS", nullptr}, {"FSK441", nullptr},
                                        {"JTMS", nullptr}, {"ISCAT", nullptr}, {"JT6M", nullptr}});
         bars->addModeGroup (QList<MI> {{"PI4", nullptr}, {"WSPR", ui->actionWSPR}, {"Echo", ui->actionEcho}});
@@ -10766,7 +10766,7 @@ void MainWindow::mousePressEvent(QMouseEvent *event)    // mouse press events
       on_actionQ65_triggered();
       ui->q65Button->clearFocus();
   }
-  if(ui->jt65Button->hasFocus() && (event->button() & Qt::RightButton)) {      // switch to JT9 mode
+  if(QStandardPaths::isTestModeEnabled () && ui->jt65Button->hasFocus() && (event->button() & Qt::RightButton)) {      // switch to JT9 mode (NBMODES: JT9 tolto, solo prove)
       on_actionJT9_triggered();
       ui->jt65Button->clearFocus();
   }
