@@ -49,14 +49,14 @@ Stato aggiornato al 29/11/2026 (rc3).
 | R8 | QMAP/MAP65 con IQ TCI (EME 10 GHz) | NEL PIANO (non subito) |
 
 ## Multi Answer (MSHV)
-Pianificazione approvata da IC8TEM il 29/11: tutta la sezione M (Multi Answer, sblocco TX Slots, opzione FT8 Activity) va nella **rc5**, dopo l'approvazione del bozzetto M4.
+Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo l'approvazione del bozzetto M4, TRANNE l'opzione FT8 Activity (M3, M3b) che IC8TEM vuole nella **rc4** (29/11).
 
 | # | Requisito | Stato |
 |---|-----------|-------|
 | M1 | Multi Answer Auto Seq Protocol di MSHV (risposta a piu' stazioni, TX Slots, messaggio composto SMSG come il Fox di WSJT-X, protocollo standard e non standard) – richiesto il 29/11 | NON ANCORA – rc5 |
 | M2 | Con lo sblocco di MSHV-IC8TEM: casella "Unlock TX Slots" che toglie i limiti di LZ2HV (1 slot su sottobande HF, Q65, VHF EU, protocollo standard) – stesso comportamento di MSHV-IC8TEM | NON ANCORA – rc5 |
-| M3 | Opzione "FT8 Activity del mercoledi'" (ft8activity.it): niente doppio slot in TX FT8/FT4, niente SMSG; annullamento fittizio del log alla data/ora della serata (gia' lavorato dalla serata) | NON ANCORA – rc5 |
-| M3b | All'attivazione dell'opzione FT8 Activity: verifica generale di CALL3.TXT (formato, doppioni, locatori, regole di LIVETROPOVHF) e avvio di TUTTI gli aggiornamenti: CSV LoTW, CALL3, ricerca G7VRD dei locatori mancanti, correzioni da cluster; esito in un riepilogo e nel log verboso | NON ANCORA – rc5 |
+| M3 | Opzione "FT8 Activity del mercoledi'" (ft8activity.it): niente doppio slot in TX FT8/FT4, niente SMSG; annullamento fittizio del log alla data/ora della serata (gia' lavorato dalla serata) | NON ANCORA – rc4 |
+| M3b | All'attivazione dell'opzione FT8 Activity: verifica generale di CALL3.TXT (formato, doppioni, locatori, regole di LIVETROPOVHF) e avvio di TUTTI gli aggiornamenti: CSV LoTW, CALL3, ricerca G7VRD dei locatori mancanti, correzioni da cluster; esito in un riepilogo e nel log verboso | NON ANCORA – rc4 |
 | M4 | Bozzetto della finestra Multi Answer da approvare prima del codice | NON ANCORA – rc5 |
 
 ## Bande
