@@ -46,7 +46,7 @@ Stato aggiornato al 29/11/2026 (rc3).
 | R5 | Offset transverter per ogni apparato, separati RX/TX | NON ANCORA – rc4 |
 | R6 | Elenco radio = WSJT-X + JTDX + MSHV; driver nativi MSHV / Icom LAN | NON ANCORA |
 | R7 | Server rigctld e TCI verso altri programmi | NON ANCORA – rc4 |
-| R9 | IC-7610: decodifica di due bande insieme (ricevitori Main e Sub, audio USB sinistro/destro o due flussi LAN) – idea del 29/11, versione da decidere | PROPOSTA |
+| R9 | IC-7610: decodifica di due bande insieme (Main e Sub, audio USB sinistro/destro o due flussi LAN). Scelta del 29/11: doppia decodifica in UNA sola finestra (due pannelli, due decoder) – opzione da tenere in conto, versione da decidere | IN PIANO |
 | R8 | QMAP/MAP65 con IQ TCI (EME 10 GHz) | NEL PIANO (non subito) |
 
 ## Multi Answer (MSHV)

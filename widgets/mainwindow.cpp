@@ -2861,6 +2861,7 @@ void MainWindow::dataSink(qint64 frames)
   if(m_mode=="WSPR" or m_mode=="FST4W") wspr_downsample_(dec_data.d2,&k);
   if(m_ihsym <=0) return;
   if(ui) ui->signal_meter_widget->setValue(m_px,m_pxmax); // Update thermometer
+  if(ui) nbmLevel (m_px, m_pxmax);   // NBMODES: barra MS stile MSHV
   if(m_monitoring || m_diskData) {
     m_wideGraph->dataSink2(s,m_df3,m_ihsym,m_diskData,m_px);
   }
@@ -3237,6 +3238,7 @@ void MainWindow::fastSink(qint64 frames)
   QString t;
   t = t.asprintf(" Rx noise: %5.1f ",px);
   ui->signal_meter_widget->setValue(rmsNoGain,pxmax); // Update thermometer
+  nbmLevel (rmsNoGain, pxmax);   // NBMODES: barra MS stile MSHV
   m_fastGraph->plotSpec(m_diskData,m_UTCdisk);
 
 

@@ -1330,6 +1330,8 @@ private:
   void nbmArrangeTxGrid ();
   void nbmApplyDecodeColors (QString const& theme);
   void nbmApplyWorkedStyle ();
+  void nbmLevel (float db, float peakDb);   // barra di livello MS (0 dB = rumore giusto)
+  bool nbmIsMsMode () const;
   qint64 m_nbmLastRxAudioMs {0};              // ultimo blocco audio ricevuto (controllo "nessun audio")
   bool    m_nbmExitConfirmed=false;  // NBMODES-IC8TEM: chiusura gia' confermata (o chiesta via UDP)
   bool    m_txFirst;

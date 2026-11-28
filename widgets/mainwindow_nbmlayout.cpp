@@ -31,6 +31,8 @@
 #include <QTabBar>
 #include <QTabWidget>
 #include <QDateTime>
+#include <QPainter>
+#include <QMessageBox>
 #include <QTime>
 #include <QIcon>
 #include <QStandardPaths>
@@ -51,6 +53,54 @@
 #include "displaytext.h"
 #include <QSettings>
 
+namespace
+{
+  // Barra di livello dei modi meteor scatter, come in MSHV: orizzontale, riferimento 0 dB al livello
+  // di rumore giusto (30 dB sulla scala di WSJT-X). Zona verde -6..+6 dB, gialla oltre, rossa da +15.
+  class MsLevelBar final : public QWidget
+  {
+  public:
+    explicit MsLevelBar (QWidget * parent) : QWidget {parent}
+    {
+      setMinimumSize (240, 30);
+      setMaximumWidth (300);
+      setMaximumHeight (34);
+      setToolTip (QObject::tr ("Livello di ricezione nei modi MS: regola Vol RX (o il volume della radio) "
+                               "finché il rumore sta sullo 0 dB, con l'AGC della radio spento"));
+    }
+    void set (float rel, float peakRel) {m_rel = rel; m_peak = peakRel; update ();}
+  protected:
+    void paintEvent (QPaintEvent *) override
+    {
+      QPainter p {this};
+      p.setRenderHint (QPainter::Antialiasing);
+      QRectF bar {4, 4, width () - 8.0, 12};
+      auto x = [&bar] (float db) {return bar.left () + (qBound (-20.f, db, 30.f) + 20.f) / 50.f * bar.width ();};
+      p.fillRect (bar, palette ().color (QPalette::Base));
+      p.fillRect (QRectF {QPointF {x (-20), bar.top ()}, QPointF {x (-6), bar.bottom ()}}, QColor {0x9a, 0xb8, 0xd8});
+      p.fillRect (QRectF {QPointF {x (-6), bar.top ()}, QPointF {x (6), bar.bottom ()}}, QColor {0x3c, 0xc0, 0x5a});
+      p.fillRect (QRectF {QPointF {x (6), bar.top ()}, QPointF {x (15), bar.bottom ()}}, QColor {0xe8, 0xc0, 0x30});
+      p.fillRect (QRectF {QPointF {x (15), bar.top ()}, QPointF {x (30), bar.bottom ()}}, QColor {0xe0, 0x40, 0x30});
+      // livello attuale come cursore nero, picco come trattino
+      p.setPen (QPen {Qt::black, 3});
+      p.drawLine (QPointF {x (m_rel), bar.top () - 2}, QPointF {x (m_rel), bar.bottom () + 2});
+      p.setPen (QPen {Qt::black, 1});
+      p.drawLine (QPointF {x (m_peak), bar.top ()}, QPointF {x (m_peak), bar.bottom ()});
+      p.setPen (palette ().color (QPalette::WindowText));
+      auto f = font (); f.setPointSizeF (f.pointSizeF () * 0.8); p.setFont (f);
+      for (int db : {-20, -10, 0, 10, 20, 30})
+        {
+          p.drawLine (QPointF {x (db), bar.bottom ()}, QPointF {x (db), bar.bottom () + 3});
+          p.drawText (QRectF {x (db) - 15, bar.bottom () + 2, 30, 12}, Qt::AlignCenter,
+                      db == 0 ? QStringLiteral ("0 dB") : QString::number (db));
+        }
+    }
+  private:
+    float m_rel {-20.f};
+    float m_peak {-20.f};
+  };
+}
+
 struct MainWindow::NbmMockup
 {
   QPointer<QLabel> rxTitle;
@@ -67,6 +117,8 @@ struct MainWindow::NbmMockup
   QPointer<QWidget> qsoCard;
   QPointer<QLabel> errorBanner;
   QPointer<QDialog> moreDlg;
+  MsLevelBar * msBar {nullptr};
+  QString lastMode;
   QPointer<QSlider> rxGain;
   QPointer<QLabel> rxGainValue;
   bool noAudioWarned {false};
@@ -428,6 +480,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       QTimer::singleShot (500, act, [act] {act->setChecked (true);});
   }
   {
+    // barra di livello MS (al posto dello strumento di WSJT-X nei modi meteor scatter)
+    mk.msBar = new MsLevelBar {qso};
+    mk.msBar->hide ();
+    bigRow->addWidget (mk.msBar);
+    bigRow->addSpacing (14);
     // volume di ricezione (nuovo) e livello di trasmissione (cursore Pwr di WSJT-X), orizzontali
     bigRow->addWidget (label (tr ("Vol RX"), "nbmMuted", qso));
     mk.rxGain = new QSlider {Qt::Horizontal, qso};
@@ -609,6 +666,32 @@ void MainWindow::nbmRefreshMockup ()
 {
   if (!m_nbmMock) return;
   auto& mk = *m_nbmMock;
+  // cambio di modo: barra MS o strumento di WSJT-X, avviso AGC entrando nei modi MS
+  if (mk.lastMode != m_mode)
+    {
+      bool const ms = nbmIsMsMode ();
+      if (mk.msBar) mk.msBar->setVisible (ms);
+      ui->signal_meter_widget->setVisible (!ms);
+      if (ms && !mk.lastMode.isEmpty () && !m_settings->value ("NBM/AgcReminderOff", false).toBool ()
+          && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")))
+        {
+          LOG_INFO ("Modo MS " << m_mode.toStdString () << ": promemoria AGC spento");
+          auto * box = new QMessageBox {QMessageBox::Information, tr ("Modi meteor scatter: AGC spento"),
+                                        tr ("Nei modi MS l'AGC della radio va spento: comprime i ping e alza il rumore.\n\n"
+                                            "Spegnilo sulla radio (su IC-7300/IC-9700/IC-7610: AGC → OFF, tenendo premuto AGC), "
+                                            "poi regola Vol RX finché il rumore sta sullo 0 dB della barra.\n\n"
+                                            "Il comando CAT automatico arriva nella rc4 completa."),
+                                        QMessageBox::Ok, this};
+          auto * dont = new QCheckBox {tr ("Non mostrare più"), box};
+          box->setCheckBox (dont);
+          box->setAttribute (Qt::WA_DeleteOnClose);
+          connect (box, &QMessageBox::finished, this, [this, dont] {
+              if (dont->isChecked ()) m_settings->setValue ("NBM/AgcReminderOff", true);
+            });
+          box->show ();
+        }
+      mk.lastMode = m_mode;
+    }
   if (mk.rxTitle)
     {
       // "Rx Frequency" (e traduzioni) diventa "Frequenza RX · 1500 Hz" come nel bozzetto
@@ -857,4 +940,17 @@ void MainWindow::nbmApplyWorkedStyle ()
   st.color = dark ? QColor {0x00, 0xbf, 0x00} : QColor {0x00, 0xff, 0x00};   // JTDX colorWorkedCall(_dark)
   LOG_INFO ("Colori: tutte le righe " << st.everyLine << ", gia' lavorato sfondo " << st.background
             << " barrato " << st.strike << " sottolineato " << st.underline);
+}
+
+bool MainWindow::nbmIsMsMode () const
+{
+  return m_mode == "MSK144" || m_mode == "FSK441" || m_mode == "JTMS" || m_mode == "ISCAT"
+    || m_mode == "JT6M" || m_mode == "MSKMS";
+}
+
+void MainWindow::nbmLevel (float db, float peakDb)
+{
+  if (!m_nbmMock || !m_nbmMock->msBar || !m_nbmMock->msBar->isVisible ()) return;
+  // 0 dB della barra MS = 30 dB della scala di WSJT-X (rumore di fondo consigliato)
+  m_nbmMock->msBar->set (db - 30.f, peakDb - 30.f);
 }
