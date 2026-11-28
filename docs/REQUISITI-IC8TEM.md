@@ -7,7 +7,7 @@ Stato aggiornato al 29/11/2026 (rc3).
 ## Finestra principale e bozzetti
 | # | Requisito | Stato |
 |---|-----------|-------|
-| G1 | Bozzetto Main applicato alla lettera | PARZIALE (rc3: disposizione, menu, pillole, scheda QSO; Pile-up/NB2/drift/AP grigi) |
+| G1 | Bozzetto Main applicato ALLA LETTERA nella rc4 (29/11, "poche storie"): nella finestra principale solo cio' che e' nel bozzetto, stesso ordine, stessi testi; cio' che non c'e' esce dalla finestra (menu o finestra Altri comandi) | PARZIALE (rc3: disposizione, menu, pillole, scheda QSO; Pile-up/NB2/drift/AP grigi) |
 | G2 | Bozzetto Spettro (finestra separata, FTOL multiplo, suggerimenti clic) | PARZIALE (titolo e suggerimenti) |
 | G3 | Bozzetto PingMS (display MS stile MSHV, clic sul ping: sinistro stretta, destro doppia) | NON ANCORA (si apre il grafico veloce) |
 | G4 | Bozzetto Popup (aerei, KST, DX cluster, SDRangel, importazione, avvisi TX) | NON ANCORA (bozzetto ancora "da verificare") |
