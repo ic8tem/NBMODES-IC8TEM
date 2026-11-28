@@ -67,6 +67,8 @@ public:
   static ColorPreset const& dark_shack_color_preset ();
   static ColorPreset const& solarized_color_preset ();
   static ColorPreset const& monochrome_color_preset ();
+  // NBMODES-IC8TEM: colori del bozzetto Colori.dc (stile JTDX), per tema chiaro o scuro
+  static ColorPreset const& nbm_color_preset (bool dark);
   static ResolvedHighlight resolve_colors (HighlightItems const&, HighlightTypes const&,
                                            QColor background, QColor foreground);
   HighlightItems const& items () const;

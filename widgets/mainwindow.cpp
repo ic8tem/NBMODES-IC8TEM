@@ -996,6 +996,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
           }
 #endif
         m_activeReceiveAudio = block;
+        m_nbmLastRxAudioMs = QDateTime::currentMSecsSinceEpoch ();
         dataSink (frames);
         m_activeReceiveAudio.reset ();
       }
@@ -2060,6 +2061,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
           connect (a, &QAction::triggered, this, [this, name] {
               m_settings->setValue ("NBM/Theme", name);
               applyApplicationStyle (m_config.text_font (), ui->actionUse_Dark_Style->isChecked ());
+              nbmApplyDecodeColors (name);
             });
         }
     }
@@ -2245,6 +2247,7 @@ void MainWindow::configureModeControlsLayout()
   checkboxRow->addStretch (1);
 
   auto * formPanel = new QWidget {panel};
+  formPanel->setObjectName (QStringLiteral ("modeParameterForm"));
   formPanel->setSizePolicy (QSizePolicy::Maximum, QSizePolicy::Preferred);
   auto * form = new QGridLayout {formPanel};
   form->setContentsMargins (0, 0, 0, 0);
@@ -2495,10 +2498,10 @@ void MainWindow::applyApplicationStyle (QFont const& font, bool dark)
     auto const c = [&nbmTheme] (char const * v) {return nbm::themeColor (nbmTheme, v);};
     if (!nbm::themeStyleSheet (nbmTheme).isEmpty ())
       {
-        g_nbmIdle = QString {"QPushButton {background-color: %1; color: %2; border: 1px solid %3; border-radius: 13px; padding: 4px 11px; outline: none;}"}
+        g_nbmIdle = QString {"QPushButton {background-color: %1; color: %2; border: 1px solid %3; border-radius: 10px; padding: 3px 11px; min-height: 18px; outline: none;}"}
           .arg (c ("pill"), c ("pillfore"), c ("pillborder"));
         g_nbmIdleDark = g_nbmIdle;
-        g_nbmSel = QString {"QPushButton {background-color: %1; color: %2; border: 0; border-radius: 13px; padding: 5px 12px; outline: none; font-weight: 600;}"}
+        g_nbmSel = QString {"QPushButton {background-color: %1; color: %2; border: 1px solid %1; border-radius: 10px; padding: 3px 11px; min-height: 18px; outline: none; font-weight: 600;}"}
           .arg (c ("accent"), c ("accentfore"));
       }
     else
@@ -12744,6 +12747,7 @@ void MainWindow::rigFailure (QString const& reason)
 #endif
                                             );
 
+      nbmShowError (tr ("Rig Control Error"), reason);
       // don't call slot functions directly to avoid recursion
       m_rigErrorMessageBox.exec ();
       auto const clicked_button = m_rigErrorMessageBox.clickedButton ();

@@ -10,6 +10,7 @@
 #include "TransceiverFactory.hpp"
 #include "PollingTransceiver.hpp"
 #include "TCIStream.hpp"
+#include "Audio/RxGain.hpp"
 #include "commons.h"
 #include "Audio/TxAudioQueue.hpp"
 
@@ -179,6 +180,7 @@ protected:
   void store (float const * source, size_t numFrames, qint16 * dest,
               double gain)
   {
+    gain *= nbm::rxGain ();   // NBMODES: volume di ricezione della finestra principale
     for (size_t i {0}; i < numFrames; ++i) {
       dest[i] = tci_audio_sample_to_int16 (gain * source[i * 2]);
     }

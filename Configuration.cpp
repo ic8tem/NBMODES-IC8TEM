@@ -1449,6 +1449,22 @@ bool Configuration::pwrBandTxMemory () const {return m_->pwrBandTxMemory_;}
 bool Configuration::pwrBandTuneMemory () const {return m_->pwrBandTuneMemory_;}
 LotWUsers const& Configuration::lotw_users () const {return m_->lotw_users_;}
 DecodeHighlightingModel const& Configuration::decode_highlighting () const {return m_->decode_highlighing_model_;}
+
+void Configuration::apply_nbm_decode_colors (bool dark)
+{
+  if (!m_->decode_highlighing_model_.apply_color_preset (DecodeHighlightingModel::nbm_color_preset (dark)))
+    {
+      LOG_WARN ("Colori NBMODES: preset non applicabile all'elenco attuale dei colori");
+      return;
+    }
+  m_->next_decode_highlighing_model_.items (m_->decode_highlighing_model_.items ());
+  {
+    SettingsGroup g {m_->settings_, "Configuration"};
+    m_->settings_->setValue ("DecodeHighlighting", QVariant::fromValue (m_->decode_highlighing_model_.items ()));
+  }
+  LOG_INFO ("Colori delle decodifiche NBMODES applicati (" << (dark ? "scuro" : "chiaro") << ")");
+  Q_EMIT decode_highlighting_changed (m_->decode_highlighing_model_);
+}
 bool Configuration::highlight_by_mode () const {return m_->highlight_by_mode_;}
 bool Configuration::best_sp_new_dxcc () const {return m_->best_sp_new_dxcc_;}
 bool Configuration::best_sp_new_call_on_band () const {return m_->best_sp_new_call_on_band_;}
@@ -3308,6 +3324,13 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   auto default2_colors_action = color_presets_menu->addAction (tr ("Default 2 colors (alternative)"));
   connect (default2_colors_action, &QAction::triggered, this, [this] {
       apply_color_preset (DecodeHighlightingModel::default2_color_preset ());
+    });
+  color_presets_menu->addSeparator ();
+  connect (color_presets_menu->addAction (tr ("NBMODES colors (light themes)")), &QAction::triggered, this, [this] {
+      apply_color_preset (DecodeHighlightingModel::nbm_color_preset (false));
+    });
+  connect (color_presets_menu->addAction (tr ("NBMODES colors (dark themes)")), &QAction::triggered, this, [this] {
+      apply_color_preset (DecodeHighlightingModel::nbm_color_preset (true));
     });
   color_presets_menu->addSeparator ();
   auto red_green_colors_action = color_presets_menu->addAction (tr ("Red/green color-vision friendly"));

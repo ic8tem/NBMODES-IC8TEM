@@ -10,11 +10,11 @@ namespace
   QHash<QString, QString> const& themes ()
   {
     static QHash<QString, QString> const t {
-      {"Chiaro", "back:#F0F0F0;panel:#FFFFFF;card:#FFFFFF;head:#E6E8F0;border:#D5DCEA;fore:#000000;fore2:#1B2430;muted:#6D6D6D;bar:#1E293B;barborder:#2C384F;barfore:#E2E8F0;barmuted:#94A3B8;barbtn:#475569;accent:#1F6FD1;accentfore:#FFFFFF;accentsoft:#EBF5FF;pill:#FFFFFF;pillfore:#2554A0;pillborder:#D5DCEA;green:#139650;orange:#D97B00;warnbg:#FFF5DC"},
-      {"Notte", "back:#0B1220;panel:#121B2E;card:#121B2E;head:#1A2640;border:#24314F;fore:#DBE4F5;fore2:#C3CEE3;muted:#7F8DB0;bar:#060B16;barborder:#24314F;barfore:#DBE4F5;barmuted:#7F8DB0;barbtn:#2E4870;accent:#5FA8FF;accentfore:#0B1220;accentsoft:#162846;pill:#1C2842;pillfore:#DBE4F5;pillborder:#24314F;green:#3DDC84;orange:#FFB340;warnbg:#4A3A1A"},
-      {"Nero", "back:#000000;panel:#121212;card:#121212;head:#222222;border:#343434;fore:#EBEBEB;fore2:#D0D0D0;muted:#8C8C8C;bar:#0C0C0C;barborder:#343434;barfore:#EBEBEB;barmuted:#8C8C8C;barbtn:#444444;accent:#50B4FF;accentfore:#000000;accentsoft:#0E1E38;pill:#202020;pillfore:#EBEBEB;pillborder:#343434;green:#3CEB82;orange:#FFAA28;warnbg:#46340E"},
-      {"Pastello azzurro", "back:#D3E6F9;panel:#F6FAFE;card:#F0F7FD;head:#C0DBF6;border:#C7E0F8;fore:#000000;fore2:#1B2430;muted:#5E6670;bar:#1E293B;barborder:#2C384F;barfore:#E2E8F0;barmuted:#94A3B8;barbtn:#475569;accent:#1F6FD1;accentfore:#FFFFFF;accentsoft:#E9F2FC;pill:#F0F7FD;pillfore:#2554A0;pillborder:#C7E0F8;green:#139650;orange:#D97B00;warnbg:#FFF5DC"},
-      {"Scia meteorica", "back:#161230;panel:#1C1740;card:#1C1740;head:#221C47;border:#3A3270;fore:#EEEBFA;fore2:#D9D4F0;muted:#B3ADD6;bar:#0E0B22;barborder:#3A3270;barfore:#EEEBFA;barmuted:#B3ADD6;barbtn:#3A3270;accent:#38BDF8;accentfore:#0E0B22;accentsoft:#0B2233;pill:#2B2160;pillfore:#EEEBFA;pillborder:#3A3270;green:#86EFAC;orange:#FB923C;warnbg:#3A2312"},
+      {"Chiaro", "back:#F0F0F0;panel:#FFFFFF;card:#FFFFFF;head:#E6E8F0;border:#D5DCEA;fore:#000000;fore2:#1B2430;muted:#6D6D6D;bar:#1E293B;barborder:#2C384F;barfore:#E2E8F0;barmuted:#94A3B8;barbtn:#475569;accent:#1F6FD1;accentfore:#FFFFFF;accentsoft:#EBF5FF;pill:#FFFFFF;pillfore:#2554A0;pillborder:#D5DCEA;green:#139650;orange:#D97B00;warnbg:#FFF5DC;dcstd:#707070"},
+      {"Notte", "back:#0B1220;panel:#121B2E;card:#121B2E;head:#1A2640;border:#24314F;fore:#DBE4F5;fore2:#C3CEE3;muted:#7F8DB0;bar:#060B16;barborder:#24314F;barfore:#DBE4F5;barmuted:#7F8DB0;barbtn:#2E4870;accent:#5FA8FF;accentfore:#0B1220;accentsoft:#162846;pill:#1C2842;pillfore:#DBE4F5;pillborder:#24314F;green:#3DDC84;orange:#FFB340;warnbg:#4A3A1A;dcstd:#8f8f8f"},
+      {"Nero", "back:#000000;panel:#121212;card:#121212;head:#222222;border:#343434;fore:#EBEBEB;fore2:#D0D0D0;muted:#8C8C8C;bar:#0C0C0C;barborder:#343434;barfore:#EBEBEB;barmuted:#8C8C8C;barbtn:#444444;accent:#50B4FF;accentfore:#000000;accentsoft:#0E1E38;pill:#202020;pillfore:#EBEBEB;pillborder:#343434;green:#3CEB82;orange:#FFAA28;warnbg:#46340E;dcstd:#8f8f8f"},
+      {"Pastello azzurro", "back:#D3E6F9;panel:#F6FAFE;card:#F0F7FD;head:#C0DBF6;border:#C7E0F8;fore:#000000;fore2:#1B2430;muted:#5E6670;bar:#1E293B;barborder:#2C384F;barfore:#E2E8F0;barmuted:#94A3B8;barbtn:#475569;accent:#1F6FD1;accentfore:#FFFFFF;accentsoft:#E9F2FC;pill:#F0F7FD;pillfore:#2554A0;pillborder:#C7E0F8;green:#139650;orange:#D97B00;warnbg:#FFF5DC;dcstd:#707070"},
+      {"Scia meteorica", "back:#161230;panel:#1C1740;card:#1C1740;head:#221C47;border:#3A3270;fore:#EEEBFA;fore2:#D9D4F0;muted:#B3ADD6;bar:#0E0B22;barborder:#3A3270;barfore:#EEEBFA;barmuted:#B3ADD6;barbtn:#3A3270;accent:#38BDF8;accentfore:#0E0B22;accentsoft:#0B2233;pill:#2B2160;pillfore:#EEEBFA;pillborder:#3A3270;green:#86EFAC;orange:#FB923C;warnbg:#3A2312;dcstd:#8f8f8f"},
     };
     return t;
   }
@@ -63,7 +63,7 @@ QToolTip { background-color: @panel@; color: @fore@; border: 1px solid @border@;
 QSplitter::handle { background-color: @border@; }
 QScrollBar:vertical, QScrollBar:horizontal { background: @back@; }
 QScrollBar::handle { background: @pillborder@; border-radius: 4px; }
-DisplayText { background-color: @panel@; color: @fore@; border: 1px solid @border@; border-radius: 6px; }
+DisplayText { background-color: @panel@; color: @dcstd@; border: 1px solid @border@; border-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; }
 QWidget#nbmHeader { background-color: @bar@; border-bottom: 1px solid @barborder@; }
 QWidget#nbmHeader QLabel { color: @barfore@; }
 QWidget#nbmHeader QLabel#nbmSubtitle { color: @barmuted@; }
@@ -73,8 +73,8 @@ QWidget#nbmHeader QPushButton { background: transparent; color: @barfore@; borde
 QWidget#nbmHeader QPushButton:hover { background: @barbtn@; }
 QWidget#nbmModeStrip, QWidget#nbmBandStrip { border-bottom: 1px solid @border@; }
 QWidget#nbmModeStrip QLabel, QWidget#nbmBandStrip QLabel { color: @muted@; }
-QPushButton[nbmPill="true"] { background: @pill@; color: @pillfore@; border: 1px solid @pillborder@; border-radius: 14px; padding: 4px 11px; }
-QPushButton[nbmPill="true"]:checked { background: @accent@; color: @accentfore@; border: 0; font-weight: 600; padding: 5px 12px; }
+QPushButton[nbmPill="true"] { background: @pill@; color: @pillfore@; border: 1px solid @pillborder@; border-radius: 10px; padding: 3px 11px; min-height: 18px; }
+QPushButton[nbmPill="true"]:checked { background: @accent@; color: @accentfore@; border: 1px solid @accent@; font-weight: 600; }
 QPushButton[nbmPill="true"]:hover { border-color: @accent@; }
 QPushButton[nbmSoon="true"]:disabled { background: transparent; color: @muted@; border: 1px dashed @pillborder@; }
 QLabel#nbmStripHint, QLabel#nbmSpectrumHint { color: @muted@; }
@@ -92,7 +92,15 @@ QLabel#nbmTrvBadge { background-color: @warnbg@; color: @orange@; border-radius:
 QLabel#nbmSoonNote { color: @muted@; font-style: italic; }
 QWidget#nbmLegend { background-color: @bar@; border-top: 1px solid @barborder@; }
 QWidget#nbmLegend QLabel { color: @barmuted@; }
-QPushButton[nbmBig="true"] { min-height: 34px; padding: 8px 16px; border-radius: 6px; }
+QPushButton[nbmBig="true"] { min-height: 30px; padding: 6px 16px; border-radius: 6px; font-size: 11pt; }
+QWidget#nbmPanelHead { background-color: @head@; border: 1px solid @border@; border-bottom: 0; border-top-left-radius: 8px; border-top-right-radius: 8px; }
+QWidget#nbmPanelHead QLabel { background: transparent; }
+QLabel#nbmPanelTitle { color: @fore2@; font-weight: 600; }
+QLabel#nbmPanelCols { color: @muted@; }
+QPushButton[nbmFieldLabel="true"], QLabel[nbmFieldLabel="true"] { background: transparent; border: 0; color: @muted@; padding: 0; text-align: left; }
+QWidget#nbmMoreBar { border-top: 1px solid @border@; }
+QWidget#nbmMoreBar QLabel { color: @muted@; }
+QLabel#nbmErrorBanner { background-color: #FDE2E2; color: #8A0000; border: 1px solid #E05050; border-radius: 6px; padding: 6px 10px; font-weight: 600; }
 QPushButton[nbmBig="true"]:checked { background-color: @accent@; color: @accentfore@; border: 0; font-weight: 600; }
 )QSS";
 }
