@@ -70,20 +70,25 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 |---|-----------|-------|
 | E1 | Log verboso in ogni versione di collaudo | FATTO |
 | E2 | Errori scheda audio / COM / CAT anche in un riquadro di testo nella finestra principale | FATTO (rc3) |
-| E3 | Quel riquadro tradotto in tutte le lingue | NON ANCORA (solo IT) |
-| E4 | Log vuoto all'installazione; popup iniziale: importazione QLog/Log4OM (sola lettura, ADIF di riserva), impostazioni generali, scheda audio mancante | NON ANCORA |
-| E5 | Già lavorato da lettura diretta ADIF, annullamento fittizio per la serata FT8 Activity | NON ANCORA |
+| E3 | Quel riquadro tradotto in tutte le lingue | NON ANCORA – rc4 (IT/EN; le altre lingue con L2) |
+| E4 | Log vuoto all'installazione; popup iniziale: importazione QLog/Log4OM (sola lettura, ADIF di riserva), impostazioni generali, scheda audio mancante | NON ANCORA – rc4 |
+| E5 | Già lavorato da lettura diretta ADIF, annullamento fittizio per la serata FT8 Activity | NON ANCORA – rc4 (gia' lavorato da ADIF; annullamento fittizio con M3) |
+
+## Distribuzione
+| # | Requisito | Stato |
+|---|-----------|-------|
+| X1 | Bozza della release su GitHub creata dal workflow (oggi HTTP 403 anche con Read and write): i collaboratori devono poter scaricare l'installer | NON ANCORA – rc4 |
 
 ## Lingue
 | # | Requisito | Stato |
 |---|-----------|-------|
-| L1 | IT/EN complete; testi NBM come sorgenti tr() in inglese | NON ANCORA |
+| L1 | IT/EN complete; testi NBM come sorgenti tr() in inglese | NON ANCORA – rc4 |
 | L2 | Altre 24 lingue (bg ca cs da de es et fr hr hu ja lv nb nl pl pt-BR pt-PT ro ru sv uk zh-CN zh-HK zh-TW) | NON ANCORA |
 
 ## Decoder e modi
 | # | Requisito | Stato |
 |---|-----------|-------|
-| D1 | Q65: correzioni 1-7 dalla revisione del 28/11 | NON ANCORA |
+| D1 | Q65: correzioni 1-7 dalla revisione del 28/11 | NON ANCORA – rc4 |
 | D2 | FT8 recupero drift (MadModem) | NON ANCORA (grigio "in arrivo") |
 | D3 | Q65 Pile-up da MSHV-IC8TEM | NON ANCORA (grigio) |
 | D4 | NB2 con e senza, AP storico, decoder SD MSHV, superldpc Decodium | NON ANCORA / da verificare |
