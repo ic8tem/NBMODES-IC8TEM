@@ -89,7 +89,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | # | Requisito | Stato |
 |---|-----------|-------|
 | D1 | Q65: correzioni 1-7 dalla revisione del 28/11 | NON ANCORA – rc4 |
-| D2 | FT8 recupero drift (MadModem) | NON ANCORA (grigio "in arrivo") |
+| D2 | FT8 recupero drift (MadModem) | NON ANCORA – rc4 |
 | D3 | Q65 Pile-up da MSHV-IC8TEM | NON ANCORA (grigio) |
 | D4 | NB2 con e senza, AP storico, decoder SD MSHV, superldpc Decodium | NON ANCORA / da verificare |
 | D5 | Modi MSKMS, FSK441, JTMS, ISCAT, JT6M | NON ANCORA (grigi) |
