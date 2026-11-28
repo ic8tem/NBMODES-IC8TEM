@@ -53,7 +53,8 @@ Stato aggiornato al 29/11/2026 (rc3).
 |---|-----------|-------|
 | M1 | Multi Answer Auto Seq Protocol di MSHV (risposta a piu' stazioni, TX Slots, messaggio composto SMSG come il Fox di WSJT-X, protocollo standard e non standard) – richiesto il 29/11 | NON ANCORA |
 | M2 | Con lo sblocco di MSHV-IC8TEM: casella "Unlock TX Slots" che toglie i limiti di LZ2HV (1 slot su sottobande HF, Q65, VHF EU, protocollo standard) – stesso comportamento di MSHV-IC8TEM | NON ANCORA |
-| M3 | Utility solo contest senza doppio slot in TX FT8/FT4 e senza SMSG | NON ANCORA |
+| M3 | Opzione "FT8 Activity del mercoledi'" (ft8activity.it): niente doppio slot in TX FT8/FT4, niente SMSG; annullamento fittizio del log alla data/ora della serata (gia' lavorato dalla serata) | NON ANCORA |
+| M3b | All'attivazione dell'opzione FT8 Activity: verifica generale di CALL3.TXT (formato, doppioni, locatori, regole di LIVETROPOVHF) e avvio di TUTTI gli aggiornamenti: CSV LoTW, CALL3, ricerca G7VRD dei locatori mancanti, correzioni da cluster; esito in un riepilogo e nel log verboso | NON ANCORA |
 | M4 | Bozzetto della finestra Multi Answer da approvare prima del codice | NON ANCORA |
 
 ## Bande
