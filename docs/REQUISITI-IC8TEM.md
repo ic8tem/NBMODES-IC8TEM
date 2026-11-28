@@ -13,7 +13,11 @@ Stato aggiornato al 29/11/2026 (rc3).
 | G4 | Bozzetto Popup (aerei, KST, DX cluster, SDRangel, importazione, avvisi TX) | NON ANCORA (bozzetto ancora "da verificare") |
 | G5 | Finestra Impostazioni nello stile dei bozzetti | NON ANCORA (bozzetto mancante) |
 | G6 | Temi Chiaro/Notte/Nero/Pastello azzurro/Scia meteorica, Inter al 90% | FATTO |
-| G7 | Volume RX sulla finestra principale | FATTO (rc3) |
+| G7 | Nel bozzetto Main vanno aggiunti i cursori dei volumi RX e TX come in MSHV | PARZIALE (rc3: Vol RX e Pwr orizzontali; rc4: stile MSHV) |
+| G8 | Si conserva la barra del livello (qualita' del volume) | PARZIALE |
+| G9 | Modi MS (MSK144, MSKMS, FSK441, JTMS, ISCAT, JT6M): barra di livello come MSHV con riferimento 0 dB a un livello corretto | NON ANCORA – rc4 |
+| G10 | FT8, FT4, Q65, JT65 (e JT9, PI4, WSPR, Echo): barretta verde/rossa di WSJT-X | FATTO (e' quella attuale) |
+| G11 | Nei modi MS l'AGC va spento: aiuto con un popup e con il comando CAT (Hamlib RIG_LEVEL_AGC = OFF, TCI se il server lo accetta) | NON ANCORA – rc4 |
 
 ## Colori delle decodifiche (stile JTDX, bozzetto Colori)
 | # | Requisito | Stato |
