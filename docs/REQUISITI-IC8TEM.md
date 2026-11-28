@@ -42,10 +42,10 @@ Stato aggiornato al 29/11/2026 (rc3).
 | R1 | TCI con TCI-client1 e TCI-client2 | FATTO |
 | R2 | Audio TCI misto come MSHV (RX e TX separati, senza riavvio) | FATTO (confermato il 28/11 con SunSDR) |
 | R3 | Split Fake It e Rig; split acceso da ExpertSDR rispento | FATTO (rc2) |
-| R4 | ALC coordinato col volume, misura ROS, blocco TX oltre ROS scelto (spento con transverter) | NON ANCORA |
-| R5 | Offset transverter per ogni apparato, separati RX/TX | PARZIALE (badge TRV; RX/TX separati da verificare) |
+| R4 | ALC coordinato col volume, misura ROS, blocco TX oltre ROS scelto (spento con transverter) | NON ANCORA – rc4 |
+| R5 | Offset transverter per ogni apparato, separati RX/TX | NON ANCORA – rc4 |
 | R6 | Elenco radio = WSJT-X + JTDX + MSHV; driver nativi MSHV / Icom LAN | NON ANCORA |
-| R7 | Server rigctld e TCI verso altri programmi | NON ANCORA |
+| R7 | Server rigctld e TCI verso altri programmi | NON ANCORA – rc4 |
 | R8 | QMAP/MAP65 con IQ TCI (EME 10 GHz) | NEL PIANO (non subito) |
 
 ## Multi Answer (MSHV)
