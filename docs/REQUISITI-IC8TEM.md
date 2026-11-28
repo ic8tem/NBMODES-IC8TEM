@@ -62,7 +62,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 ## Bande
 | # | Requisito | Stato |
 |---|-----------|-------|
-| B1 | 5 MHz, 40 MHz, 60 MHz (da chiarire), 70 MHz, crossband Corea (frequenze da chiarire) | NON ANCORA |
+| B1 | 5 MHz, 40 MHz, 70 MHz, crossband Corea (frequenze da chiarire); 60 MHz NO (sperimentazione, deciso il 29/11) | NON ANCORA |
 | B2 | Coppie di frequenze RX/TX per banda | NON ANCORA |
 
 ## Errori, log, avvio
