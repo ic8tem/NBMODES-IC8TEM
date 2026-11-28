@@ -1,0 +1,80 @@
+# NBMODES-IC8TEM – requisiti approvati da IC8TEM
+
+Lista di controllo obbligatoria: prima di ogni versione di collaudo (RC) ogni voce va segnata
+come FATTO, PARZIALE o NON ANCORA, e l'elenco va riportato a IC8TEM con la versione.
+Stato aggiornato al 29/11/2026 (rc3).
+
+## Finestra principale e bozzetti
+| # | Requisito | Stato |
+|---|-----------|-------|
+| G1 | Bozzetto Main applicato alla lettera | PARZIALE (rc3: disposizione, menu, pillole, scheda QSO; Pile-up/NB2/drift/AP grigi) |
+| G2 | Bozzetto Spettro (finestra separata, FTOL multiplo, suggerimenti clic) | PARZIALE (titolo e suggerimenti) |
+| G3 | Bozzetto PingMS (display MS stile MSHV, clic sul ping: sinistro stretta, destro doppia) | NON ANCORA (si apre il grafico veloce) |
+| G4 | Bozzetto Popup (aerei, KST, DX cluster, SDRangel, importazione, avvisi TX) | NON ANCORA (bozzetto ancora "da verificare") |
+| G5 | Finestra Impostazioni nello stile dei bozzetti | NON ANCORA (bozzetto mancante) |
+| G6 | Temi Chiaro/Notte/Nero/Pastello azzurro/Scia meteorica, Inter al 90% | FATTO |
+| G7 | Volume RX sulla finestra principale | FATTO (rc3) |
+
+## Colori delle decodifiche (stile JTDX, bozzetto Colori)
+| # | Requisito | Stato |
+|---|-----------|-------|
+| C1 | Il colore si applica SEMPRE all'intera riga, qualunque messaggio (CQ, rapporti, RRR, 73): ogni riga ha un colore | NON ANCORA (righe senza novità restano bianche) – rc4 |
+| C2 | Testo = tipo di messaggio (CQ nero, a me rosso grassetto, QSO del mio DX con altri grigio) | PARZIALE (manca grassetto e "QSO del mio DX") |
+| C3 | Sfondo = cosa è nuovo, con varianti "sulla banda" | FATTO (rc3, preset NBMODES) |
+| C4 | Priorità scelte dall'utente (ordine trascinabile) | FATTO (ordine in Impostazioni › Colori) |
+| C5 | Impostazioni generali o per gruppi di bande: HF 1,8-30 MHz con 5 MHz; VHF 40/50/70/144; UHF 432/1296; Up 2,3 GHz e oltre con QO-100 | NON ANCORA |
+| C6 | "Nuovo nel gruppo" come categoria | NON ANCORA |
+| C7 | Già lavorato (sfondo verde, barrato o sottolineato a scelta), Ricercato W&P, DXpedition, Decodifica incerta, Mia TX gialla | PARZIALE (solo Mia TX) – rc4 |
+| C8 | Sottolineatura riservata a PSKReporter (gialla) | NON ANCORA |
+| C9 | Segno LoTW a fine riga, facoltativo | NON ANCORA |
+| C10 | Tavolozza per tema, colori JTDX sul Chiaro | FATTO (rc3) |
+| C11 | Chiamate dirette CQ EU/DX/POTA/SOTA/... riconosciute, etichette e azioni | NON ANCORA |
+
+## Radio, audio, TCI
+| # | Requisito | Stato |
+|---|-----------|-------|
+| R1 | TCI con TCI-client1 e TCI-client2 | FATTO |
+| R2 | Audio TCI misto come MSHV (RX e TX separati, senza riavvio) | FATTO (confermato il 28/11 con SunSDR) |
+| R3 | Split Fake It e Rig; split acceso da ExpertSDR rispento | FATTO (rc2) |
+| R4 | ALC coordinato col volume, misura ROS, blocco TX oltre ROS scelto (spento con transverter) | NON ANCORA |
+| R5 | Offset transverter per ogni apparato, separati RX/TX | PARZIALE (badge TRV; RX/TX separati da verificare) |
+| R6 | Elenco radio = WSJT-X + JTDX + MSHV; driver nativi MSHV / Icom LAN | NON ANCORA |
+| R7 | Server rigctld e TCI verso altri programmi | NON ANCORA |
+| R8 | QMAP/MAP65 con IQ TCI (EME 10 GHz) | NEL PIANO (non subito) |
+
+## Bande
+| # | Requisito | Stato |
+|---|-----------|-------|
+| B1 | 5 MHz, 40 MHz, 60 MHz (da chiarire), 70 MHz, crossband Corea (frequenze da chiarire) | NON ANCORA |
+| B2 | Coppie di frequenze RX/TX per banda | NON ANCORA |
+
+## Errori, log, avvio
+| # | Requisito | Stato |
+|---|-----------|-------|
+| E1 | Log verboso in ogni versione di collaudo | FATTO |
+| E2 | Errori scheda audio / COM / CAT anche in un riquadro di testo nella finestra principale | FATTO (rc3) |
+| E3 | Quel riquadro tradotto in tutte le lingue | NON ANCORA (solo IT) |
+| E4 | Log vuoto all'installazione; popup iniziale: importazione QLog/Log4OM (sola lettura, ADIF di riserva), impostazioni generali, scheda audio mancante | NON ANCORA |
+| E5 | Già lavorato da lettura diretta ADIF, annullamento fittizio per la serata FT8 Activity | NON ANCORA |
+
+## Lingue
+| # | Requisito | Stato |
+|---|-----------|-------|
+| L1 | IT/EN complete; testi NBM come sorgenti tr() in inglese | NON ANCORA |
+| L2 | Altre 24 lingue (bg ca cs da de es et fr hr hu ja lv nb nl pl pt-BR pt-PT ro ru sv uk zh-CN zh-HK zh-TW) | NON ANCORA |
+
+## Decoder e modi
+| # | Requisito | Stato |
+|---|-----------|-------|
+| D1 | Q65: correzioni 1-7 dalla revisione del 28/11 | NON ANCORA |
+| D2 | FT8 recupero drift (MadModem) | NON ANCORA (grigio "in arrivo") |
+| D3 | Q65 Pile-up da MSHV-IC8TEM | NON ANCORA (grigio) |
+| D4 | NB2 con e senza, AP storico, decoder SD MSHV, superldpc Decodium | NON ANCORA / da verificare |
+| D5 | Modi MSKMS, FSK441, JTMS, ISCAT, JT6M | NON ANCORA (grigi) |
+
+## Prestazioni e varie
+| # | Requisito | Stato |
+|---|-----------|-------|
+| P1 | Sonda GPU in processo separato (-50 MB) | NON ANCORA |
+| P2 | ALL.TXT mensile, conservazione WAV 3/7/14/30 giorni, finestre memorizzate per famiglia di modi | NON ANCORA |
+| P3 | Niente spot RBN; credenziali nel portachiavi; API SDRplay mai inclusa; VB-CABLE solo link | VINCOLI SEMPRE VALIDI |
