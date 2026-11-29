@@ -11599,6 +11599,10 @@ Se altre istanze condividono questo log, perdono anche loro questi contatti.</tr
         <source>No FreqCal reference is within the radio&apos;s range (check Ignore range to use them).</source>
         <translation>Nessun riferimento FreqCal è nell&apos;intervallo della radio (spunta Ignora l&apos;intervallo per usarli).</translation>
     </message>
+    <message>
+        <source>RX %1 · TX %2 MHz · at the radio %3</source>
+        <translation>RX %1 · TX %2 MHz · alla radio %3</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -12847,6 +12851,18 @@ Errore (%2):%3</translation>
         <location filename="../models/StationList.cpp" line="374"/>
         <source>Antenna Description</source>
         <translation>Descrizione Antenna</translation>
+    </message>
+    <message>
+        <source>= RX</source>
+        <translation>= RX</translation>
+    </message>
+    <message>
+        <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
+        <translation>Offset del transverter in trasmissione, quando è diverso da quello in ricezione (si usa con Split Operation Rig o Fake It). Uguale all&apos;offset RX = come in RX.</translation>
+    </message>
+    <message>
+        <source>TX offset</source>
+        <translation>Offset TX</translation>
     </message>
 </context>
 <context>

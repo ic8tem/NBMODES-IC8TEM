@@ -3298,6 +3298,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
 
   // stations delegates
   ui_->stations_table_view->setItemDelegateForColumn (StationList::offset_column, new FrequencyDeltaDelegate {this});
+  ui_->stations_table_view->setItemDelegateForColumn (StationList::tx_offset_column, new FrequencyDeltaDelegate {this});
   ui_->stations_table_view->setItemDelegateForColumn (StationList::band_column, new ForeignKeyDelegate {&bands_, &next_stations_, 0, StationList::band_column, this});
 
   // stations actions
@@ -3942,6 +3943,7 @@ void Configuration::impl::read_settings ()
     }
 
   stations_.station_list (settings_->value ("stations").value<StationList::Stations> ());
+  stations_.set_tx_offsets (settings_->value ("stationsTxOffset").toMap ());   // NBMODES (R5)
 
   auto highlight_items = settings_->value ("DecodeHighlighting", QVariant::fromValue (DecodeHighlightingModel::default_items ())).value<DecodeHighlightingModel::HighlightItems> ();
   if (!highlight_items.size ()) highlight_items = DecodeHighlightingModel::default_items ();
@@ -4285,6 +4287,7 @@ void Configuration::impl::write_settings ()
   settings_->setValue ("ProgressBarRed", progressBar_red_);
   settings_->setValue ("Macros", macros_.stringList ());
   settings_->setValue ("stations", QVariant::fromValue (stations_.station_list ()));
+  settings_->setValue ("stationsTxOffset", stations_.tx_offsets ());   // NBMODES (R5)
   settings_->setValue ("FrequenciesForRegionModes_v2", QVariant::fromValue (frequencies_.frequency_list ()));
   settings_->setValue ("DecodeHighlighting", QVariant::fromValue (decode_highlighing_model_.items ()));
   settings_->setValue ("HighlightByMode", highlight_by_mode_);
@@ -7785,7 +7788,10 @@ bool Configuration::impl::request_frequency (
           && !RigFrequencyChangePolicy::tx_path_frequency_supported (request.target != 0, split_mode ())))
     return false;
   FrequencyAdapter::Projection projection;
-  projection.offset = request.target ? stations_.offset (request.target) : 0;
+  // NBMODES (R5): offset del transverter separato per RX e TX
+  projection.offset = request.target
+    ? (request.path == RigFrequency::Path::Tx ? stations_.tx_offset (request.target) : stations_.offset (request.target))
+    : 0;
   projection.intercept = calibration_.intercept;
   projection.slope_ppm = calibration_.slope_ppm;
   projection.calibrated = !frequency_calibration_disabled_;

@@ -8,6 +8,8 @@
 #include "widgets/NbmPskHeard.hpp"
 #include "widgets/NbmWspr.hpp"
 #include <QTemporaryDir>
+#include "models/Bands.hpp"
+#include "models/StationList.hpp"
 
 class TestNbmColors : public QObject
 {
@@ -122,6 +124,30 @@ private slots:
     QCOMPARE (reps[0].receiver, QString {"K1JT"});
     QCOMPARE (reps[0].km, 7280);
     QCOMPARE (reps[0].time.time ().hour (), 23);
+  }
+
+  void transverterTxOffset ()
+  {
+    using Radio::FrequencyDelta;
+    Bands bands;
+    StationList list {&bands};
+    list.add ({"2m", -116000000, "TRV 144/28"});
+    Radio::Frequency const f = 144174000;
+    QCOMPARE (list.offset (f), FrequencyDelta {-116000000});
+    QCOMPARE (list.tx_offset (f), FrequencyDelta {-116000000});   // non impostato: come RX
+    auto const idx = list.index (0, StationList::tx_offset_column);
+    QVERIFY (list.setData (idx, QVariant::fromValue<qlonglong> (-115999000)));
+    QCOMPARE (list.tx_offset (f), FrequencyDelta {-115999000});
+    auto const saved = list.tx_offsets ();
+    QCOMPARE (saved.size (), 1);
+    StationList again {&bands};
+    again.station_list (list.station_list ());
+    again.set_tx_offsets ({});
+    QCOMPARE (again.tx_offset (f), FrequencyDelta {-116000000});
+    again.set_tx_offsets (saved);
+    QCOMPARE (again.tx_offset (f), FrequencyDelta {-115999000});
+    QVERIFY (list.setData (idx, QVariant::fromValue<qlonglong> (-116000000)));   // uguale a RX: torna "= RX"
+    QVERIFY (list.tx_offsets ().isEmpty ());
   }
 };
 

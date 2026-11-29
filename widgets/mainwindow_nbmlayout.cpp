@@ -903,16 +903,18 @@ void MainWindow::nbmRefreshMockup ()
   QString const rig = m_config.rig_name ();
   if (mk.rigInfo) mk.rigInfo->setText (rig.isEmpty () ? tr ("no radio") : rig);
   auto const offset = m_config.stations () ? m_config.stations ()->offset (dial) : 0;
+  auto const txOffset = m_config.stations () ? m_config.stations ()->tx_offset (dial) : 0;
   if (mk.trvBadge && mk.trvText)
     {
-      bool const trv = offset != 0;
+      bool const trv = offset != 0 || txOffset != 0;
       mk.trvBadge->setVisible (trv);
       mk.trvText->setVisible (trv);
       if (trv)
         {
-          auto const mhz = QString::number (offset / 1e6, 'f', 6).replace ('.', ',');
-          mk.trvText->setText (tr ("RX %1 · TX %1 MHz · at the radio %2")
-                               .arg ((offset > 0 ? "+" : "") + mhz)
+          auto mhz = [] (qint64 o) {return (o > 0 ? QString {"+"} : QString {}) + QString::number (o / 1e6, 'f', 6).replace ('.', ',');};
+          // R5: offset RX e TX separati per apparato (Impostazioni › Frequenze › Offset TX)
+          mk.trvText->setText (tr ("RX %1 · TX %2 MHz · at the radio %3")
+                               .arg (mhz (offset), mhz (txOffset))
                                .arg (Radio::pretty_frequency_MHz_string (dial - offset)));
         }
     }

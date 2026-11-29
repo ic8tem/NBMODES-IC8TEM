@@ -73,6 +73,7 @@ public:
   Stations station_list (Stations);
   QModelIndex add (Station);
   FrequencyDelta offset (Frequency) const;
+  FrequencyDelta tx_offset (Frequency) const;
 
   // Implement the QAbstractTableModel interface.
   int rowCount (QModelIndex const& parent = QModelIndex {}) const override;
@@ -100,7 +101,7 @@ public:
     return matches.isEmpty () ? QModelIndex {} : matches.first ();
   }
 
-  static int constexpr num_columns {3};
+  static int constexpr num_columns {4};
   static auto constexpr mime_type = "application/wsjt.antenna-descriptions";
 
   Bands const * bands_;
@@ -185,6 +186,31 @@ auto StationList::offset (Frequency f) const -> FrequencyDelta
   return m_->offset (f);
 }
 
+auto StationList::tx_offset (Frequency f) const -> FrequencyDelta
+{
+  return m_->tx_offset (f);
+}
+
+QVariantMap StationList::tx_offsets () const
+{
+  QVariantMap map;
+  for (auto const& s : m_->stations_)
+    if (s.tx_offset_set_) map.insert (s.band_name_, QVariant::fromValue<qlonglong> (s.tx_offset_));
+  return map;
+}
+
+void StationList::set_tx_offsets (QVariantMap const& map)
+{
+  auto stations = m_->stations_;
+  for (auto& s : stations)
+    {
+      s.tx_offset_set_ = map.contains (s.band_name_);
+      s.tx_offset_ = s.tx_offset_set_ ? map.value (s.band_name_).toLongLong () : 0;
+      if (s.tx_offset_set_ && s.tx_offset_ == s.offset_) s.tx_offset_set_ = false;
+    }
+  m_->station_list (stations);
+}
+
 
 auto StationList::impl::station_list (Stations stations) -> Stations
 {
@@ -209,6 +235,15 @@ QModelIndex StationList::impl::add (Station s)
     }
 
   return QModelIndex {};
+}
+
+auto StationList::impl::tx_offset (Frequency f) const -> FrequencyDelta
+{
+  auto const& band = bands_->find (f);
+  if (!band.isEmpty ())
+    for (auto const& s : stations_)
+      if (s.band_name_ == band) return s.effective_tx_offset ();
+  return 0;
 }
 
 auto StationList::impl::offset (Frequency f) const -> FrequencyDelta
@@ -335,6 +370,34 @@ QVariant StationList::impl::data (QModelIndex const& index, int role) const
           }
           break;
 
+        case tx_offset_column:
+          {
+            auto const& st = stations_.at (row);
+            switch (role)
+              {
+              case SortRole:
+              case Qt::EditRole:
+              case Qt::AccessibleTextRole:
+                item = st.effective_tx_offset ();
+                break;
+
+              case Qt::DisplayRole:
+                item = st.tx_offset_set_ ? Radio::pretty_frequency_MHz_string (st.tx_offset_) + " MHz" : tr ("= RX");
+                break;
+
+              case Qt::ToolTipRole:
+              case Qt::AccessibleDescriptionRole:
+                item = tr ("Transverter offset in transmission, when different from reception "
+                           "(used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.");
+                break;
+
+              case Qt::TextAlignmentRole:
+                item = Qt::AlignRight + Qt::AlignVCenter;
+                break;
+              }
+          }
+          break;
+
         case description_column:
           switch (role)
             {
@@ -372,6 +435,7 @@ QVariant StationList::impl::headerData (int section, Qt::Orientation orientation
         case band_column: header = tr ("Band"); break;
         case offset_column: header = tr ("Offset"); break;
         case description_column: header = tr ("Antenna Description"); break;
+        case tx_offset_column: header = tr ("TX offset"); break;
         }
     }
   else
@@ -419,6 +483,25 @@ bool StationList::impl::setData (QModelIndex const& model_index, QVariant const&
                 if (offset != stations_[row].offset_)
                   {
                     stations_[row].offset_ = offset;
+                    Q_EMIT dataChanged (model_index, model_index, roles);
+                    changed = true;
+                  }
+              }
+          }
+          break;
+
+        case tx_offset_column:
+          {
+            bool ok;
+            FrequencyDelta offset {value.toLongLong (&ok)};
+            if (ok)
+              {
+                auto& st = stations_[row];
+                bool const set = offset != st.offset_;
+                if (set != st.tx_offset_set_ || (set && offset != st.tx_offset_))
+                  {
+                    st.tx_offset_set_ = set;
+                    st.tx_offset_ = set ? offset : 0;
                     Q_EMIT dataChanged (model_index, model_index, roles);
                     changed = true;
                   }

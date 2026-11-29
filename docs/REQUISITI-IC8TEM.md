@@ -43,7 +43,7 @@ Stato aggiornato al 29/11/2026 (rc3).
 | R2 | Audio TCI misto come MSHV (RX e TX separati, senza riavvio) | FATTO (confermato il 28/11 con SunSDR) |
 | R3 | Split Fake It e Rig; split acceso da ExpertSDR rispento | FATTO (rc2) |
 | R4 | ALC coordinato col volume, misura ROS, blocco TX oltre ROS scelto (spento con transverter) | NON ANCORA – rc4 |
-| R5 | Offset transverter per ogni apparato, separati RX/TX | NON ANCORA – rc4 |
+| R5 | Offset transverter per ogni apparato, separati RX/TX | FATTO rc4a (colonna Offset TX in Impostazioni › Frequenze per ogni configurazione/apparato; vuota = come RX; vale con Split Operation Rig o Fake It; scheda QSO mostra RX e TX) |
 | R6 | Elenco radio = WSJT-X + JTDX + MSHV; driver nativi MSHV / Icom LAN | NON ANCORA |
 | R7 | Server rigctld e TCI verso altri programmi | NON ANCORA – rc4 |
 | R9 | IC-7610: decodifica di due bande insieme (Main e Sub, audio USB sinistro/destro o due flussi LAN). Scelta del 29/11: doppia decodifica in UNA sola finestra (due pannelli, due decoder) – opzione da tenere in conto, versione da decidere | IN PIANO |
@@ -72,8 +72,8 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | E1 | Log verboso in ogni versione di collaudo | FATTO |
 | E2 | Errori scheda audio / COM / CAT anche in un riquadro di testo nella finestra principale | FATTO (rc3) |
 | E3 | Quel riquadro tradotto in tutte le lingue | FATTO rc4a (IT/EN; le altre lingue con L2) |
-| E4 | Log vuoto all'installazione; popup iniziale: importazione QLog/Log4OM (sola lettura, ADIF di riserva), impostazioni generali, scheda audio mancante | NON ANCORA – rc4 |
-| E5 | Già lavorato da lettura diretta ADIF, annullamento fittizio per la serata FT8 Activity | NON ANCORA – rc4 (gia' lavorato da ADIF; annullamento fittizio con M3) |
+| E4 | Log vuoto all'installazione; popup iniziale: importazione QLog/Log4OM (sola lettura, ADIF di riserva), impostazioni generali, scheda audio mancante | FATTO rc4a (popup di primo avvio con importazione QLog/Log4OM/ADIF in sola lettura, impostazioni generali, avviso scheda audio) |
+| E5 | Già lavorato da lettura diretta ADIF, annullamento fittizio per la serata FT8 Activity | FATTO rc4a (gia' lavorato dal log ADIF; FT8 Activity con orario di inizio serata, log non modificato) |
 
 ## Distribuzione
 | # | Requisito | Stato |
@@ -97,7 +97,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | D3 | Q65 Pile-up da MSHV-IC8TEM | NON ANCORA (grigio) |
 | D4 | NB2 con e senza, AP storico, decoder SD MSHV, superldpc Decodium | NON ANCORA / da verificare |
 | D5 | Modi MSKMS, FSK441, JTMS, ISCAT, JT6M | NON ANCORA (grigi) |
-| D6 | Modi tolti: FST4, FST4W, JT4, QRA64, JTTY e JT9 (29/11) – niente nella fascia Modo ne' nei menu | PARZIALE – rc4 (togliere JT9) |
+| D6 | Modi tolti: FST4, FST4W, JT4, QRA64, JTTY e JT9 (29/11) – niente nella fascia Modo ne' nei menu | FATTO rc4a (FST4, FST4W, JT4, JTTY, JT9 nascosti da fascia Modo e menu; QRA64; JT9 salvato torna a FT8) |
 
 ## Prestazioni e varie
 | # | Requisito | Stato |
