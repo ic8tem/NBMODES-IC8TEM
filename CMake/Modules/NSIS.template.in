@@ -63,6 +63,8 @@ Unicode true
 
   ;Default installation folder
   InstallDir "@CPACK_NSIS_INSTALL_ROOT@\@CPACK_PACKAGE_INSTALL_DIRECTORY@"
+  ; NBMODES-IC8TEM: un aggiornamento propone la cartella dell'installazione precedente
+  InstallDirRegKey HKLM "Software\@CPACK_PACKAGE_VENDOR@\@CPACK_PACKAGE_INSTALL_REGISTRY_KEY@" ""
 
 ;--------------------------------
 ;General
