@@ -4770,7 +4770,12 @@ void MainWindow::handleTxInhibitStatus (bool supported, bool inhibited,
 
 void MainWindow::startTxAudioAfterPttDelay ()
 {
-  if (!m_tx_when_ready || !g_iptt || !m_config.radio_mode_ready ()) return;
+  if (!m_tx_when_ready || !g_iptt || !m_config.radio_mode_ready ())
+    {
+      if (m_tx_when_ready && g_iptt)
+        LOG_INFO ("TX: PTT confermato ma audio in attesa: radio non pronta");
+      return;
+    }
 
   auto delay_ms = static_cast<int> (1000 * m_config.txDelay ());
   if (m_mode == "FT4") delay_ms = 20;
@@ -9139,7 +9144,12 @@ void MainWindow::useNextCall()
 
 bool MainWindow::startTx2()
 {
-  if (!m_config.radio_mode_ready ()) return false;
+  if (!m_config.radio_mode_ready ())
+    {
+      LOG_WARN ("TX: audio non avviato, la radio non e' pronta (controllo del modo in corso o ceduto)");
+      return false;
+    }
+  LOG_INFO ("TX: avvio dell'audio, modo " << m_mode.toStdString ());
   if (jttyDrainInProgress()) return false;
   bool const jtty = m_jttyTxLifecycle.active () && !m_tune;
   if (m_mode == "JTTY" && !m_tune

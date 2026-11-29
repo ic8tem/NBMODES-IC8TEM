@@ -7871,6 +7871,9 @@ void Configuration::impl::handle_mode_status (Transceiver::ModeStatus const& sta
   auto const previous = radio_mode_policy_.state ();
   radio_mode_policy_.configure (configured_mode ());
   radio_mode_policy_.observe (status, sequence);
+  LOG_INFO ("Modo della radio: stato " << int (status.kind) << " (0 preparo, 1 non disponibile, 2 applicato, 3 letto)"
+            << " modo " << int (status.mode) << " atteso " << int (configured_mode ())
+            << " -> controllo " << int (radio_mode_policy_.state ()) << " (0 gestito, 1 preparo, 2 ceduto) seq " << sequence);
   if (radio_mode_policy_.ready () && status.mode == configured_mode ()
       && (status.kind == Transceiver::ModeStatusKind::Observed
           || status.kind == Transceiver::ModeStatusKind::Applied))
