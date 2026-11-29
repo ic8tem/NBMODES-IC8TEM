@@ -122,7 +122,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 // extern int volatile icw[NUM_CW_SYMBOLS];	    //Dits for CW ID
 
 //--------------------------------------------------------------- MainWindow
-namespace nbm {class PskHeard; class WsprMemory; class WsprHeard; class RigctlServer;}
+namespace nbm {class PskHeard; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer;}
 namespace Ui {
 class MainWindow;
 }
@@ -184,6 +184,7 @@ class Cloudlog;
 #include "Modulator/JttyTxStream.hpp"
 #include "QsoCompletion.hpp"
 #include <deque>
+#include "logbook/NbmFilters.hpp"
 
 #ifdef WIN32
 class MMTTYIF;
@@ -1333,6 +1334,11 @@ private:
   void nbmApplyWorkedStyle ();
   nbm::PskHeard * m_nbmPsk {nullptr};
   nbm::RigctlServer * m_nbmRigctl {nullptr};   // R7
+  nbm::TciServer * m_nbmTciServer {nullptr};   // R7
+  nbm::DecodeFilter m_nbmFilter;   // G4 popup 13
+  void nbmLoadFilter ();
+  void nbmFilterDialog ();
+  bool nbmFilterAccepts (DecodedText const&);
   nbm::WsprMemory * m_nbmWsprMem {nullptr};      // bozzetto WSPR: nuovo quadrato/DXCC/record
   nbm::WsprHeard * m_nbmWsprHeard {nullptr};     // bozzetto WSPR: chi mi ha ricevuto (WSPRnet)
   void nbmBuildWsprPanels ();
@@ -1340,6 +1346,8 @@ private:
   void nbmShowWsprHeard ();
   void nbmWsprTxStarted (QString const& message);
   void nbmWriteDriftConfig ();   // D2
+  void nbmShowPileup (QStringList const& rows);   // D3
+  bool nbmTxLimitsOk ();   // G4 popup 8: true = trasmetti
   void nbmAlc (Transceiver::TransceiverState const&);   // R4: ALC letto, Vol TX abbassato se l'ALC lavora
   unsigned m_nbmAlc {0};
   qint64 m_nbmAlcLastStep {0};

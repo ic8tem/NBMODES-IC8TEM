@@ -9,6 +9,7 @@
 #include "widgets/NbmPskHeard.hpp"
 #include "widgets/NbmWspr.hpp"
 #include "widgets/NbmRigServer.hpp"
+#include "logbook/NbmFilters.hpp"
 #include <QTemporaryDir>
 #include <random>
 #include "nbm_ftdrift.hpp"
@@ -159,6 +160,59 @@ private slots:
     QCOMPARE (s.reply ("T 1"), QString {"RPRT -11\n"});
     QVERIFY (s.reply ("\\dump_state").startsWith ("0\n2\n"));
     QCOMPARE (s.reply ("F abc"), QString {"RPRT -1\n"});
+  }
+
+  // G4 popup 13: filtri DXCC, quadrati, continenti
+  void decodeFilter ()
+  {
+    nbm::DecodeFilter f;
+    QVERIFY (f.accept ("JO62", "EU", "Germany", "DL", false));   // spento: passa tutto
+    f.enabled = true;
+    f.continents = {"EU"};
+    QVERIFY (f.accept ("JO62", "EU", "Germany", "DL", false));
+    QVERIFY (!f.accept ("FN20", "NA", "United States", "K", false));
+    f.continents.clear ();
+    f.dxccNo = nbm::DecodeFilter::parseList ("Italy, OH");
+    QVERIFY (!f.accept ("JN70", "EU", "Italy", "I", false));
+    QVERIFY (!f.accept ("KP20", "EU", "Finland", "OH", false));
+    f.dxccNo.clear ();
+    f.gridYes = nbm::DecodeFilter::parseList ("JN*, KN05");
+    QVERIFY (f.accept ("JN70", "EU", "Italy", "I", false));
+    QVERIFY (f.accept ("KN05", "EU", "Romania", "YO", false));
+    QVERIFY (!f.accept ("KN09", "EU", "Poland", "SP", false));
+    QVERIFY (f.accept ({}, "EU", "Poland", "SP", false));        // senza locatore non si scarta
+    f.gridYes.clear ();
+    f.gridNo = QStringList {"JO6*"};
+    QVERIFY (!f.accept ("JO62", "EU", "Germany", "DL", false));
+    f.gridNo.clear ();
+    f.onlyNew = true;
+    QVERIFY (!f.accept ("JO62", "EU", "Germany", "DL", false));
+    QVERIFY (f.accept ("JO62", "EU", "Germany", "DL", true));
+  }
+
+  // R7: server TCI (comandi del protocollo ExpertSDR 1.9)
+  void tciServerProtocol ()
+  {
+    qint64 freq = 144174000;
+    bool tx = false;
+    nbm::RigView v;
+    v.frequency = [&freq] {return freq;};
+    v.setFrequency = [&freq] (qint64 hz) {freq = hz; return true;};
+    v.mode = [] {return QString {"PKTUSB"};};
+    v.ptt = [&tx] {return tx;};
+    nbm::TciServer s {v};
+    auto const g = s.greeting ();
+    QVERIFY (g.first ().startsWith ("protocol:"));
+    QCOMPARE (g.last (), QString {"ready;"});
+    QVERIFY (g.contains ("vfo:0,0,144174000;"));
+    QCOMPARE (s.reply ("vfo:0,0"), QStringList {"vfo:0,0,144174000;"});
+    QCOMPARE (s.reply ("VFO:0,0,144300000"), QStringList {"vfo:0,0,144300000;"});
+    QCOMPARE (freq, qint64 {144300000});
+    QCOMPARE (s.reply ("dds:0,144174000"), QStringList {"dds:0,144174000;"});
+    QCOMPARE (s.reply ("modulation:0"), QStringList {"modulation:0,digu;"});
+    QCOMPARE (s.reply ("trx:0,true"), QStringList {"trx:0,false;"});   // la TX resta di NBMODES
+    QCOMPARE (s.reply ("vfo:0,0,abc"), QStringList {"vfo:0,0,144174000;"});
+    QCOMPARE (s.reply ("unknown_cmd:1"), QStringList {});
   }
 
   // D2: segnale tipo FT8 (Costas 3x7 + simboli a caso) con drift di 1,6 Hz/s nel rumore:

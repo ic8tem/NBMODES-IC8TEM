@@ -139,6 +139,8 @@ bool MainWindow::canEnableAutoTx (TxControlOrigin origin, TxEnableIntent intent)
 bool MainWindow::prepareAutoTxEnable (TxControlOrigin origin, TxEnableIntent intent)
 {
   if (!canEnableAutoTx (origin, intent)) return false;
+  // NBMODES (G4 popup 8): avviso se la TX cade fuori dai limiti impostati per la banda
+  if (origin == TxControlOrigin::Local && !nbmTxLimitsOk ()) return false;
   cancelRigTune ();
   if (m_config.prepare_radio_mode ()) return true;
   updateRadioModeStatus ();

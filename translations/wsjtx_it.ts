@@ -11751,6 +11751,246 @@ Controlla l&apos;antenna</translation>
         <source>FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) is not decoded, NBMODES looks for a linear drift up to ±2 Hz/s, corrects it and decodes again. Lines recovered this way end with &quot;d&quot;. Method of MadModem by IZ6NNH.</source>
         <translation>FT8, dal 144 MHz in su: quando il DX (o, senza nominativo DX, un segnale vicino alla frequenza RX) non viene decodificato, NBMODES cerca un drift lineare fino a ±2 Hz/s, lo corregge e decodifica di nuovo. Le righe recuperate così finiscono con &quot;d&quot;. Metodo di MadModem di IZ6NNH.</translation>
     </message>
+    <message>
+        <source>Click: answer with Tx3 (R + locator) · Ctrl+click: remove from the list · # = has copied you</source>
+        <translation>Clic: rispondi con Tx3 (R + locatore) · Ctrl+clic: togli dall&apos;elenco · # = ti ha ricevuto</translation>
+    </message>
+    <message>
+        <source>Q65 Pile-up: Decode menu (callers appear here)</source>
+        <translation>Q65 Pile-up: menu Decodifica (qui compaiono i chiamanti)</translation>
+    </message>
+    <message>
+        <source>multiple FTOL ±%1 Hz</source>
+        <translation>FTOL multiplo ±%1 Hz</translation>
+    </message>
+    <message>
+        <source>Q65 Pile-up (EME DXpedition)</source>
+        <translation>Q65 Pile-up (DXpedition EME)</translation>
+    </message>
+    <message>
+        <source>FT8: after the normal decode, impulses (sparks, power lines, ignition) are blanked in a copy of the audio and decoded again; only new messages are added.</source>
+        <translation>FT8: dopo la decodifica normale gli impulsi (scintille, linee elettriche, accensioni) vengono azzerati in una copia dell&apos;audio che si decodifica di nuovo; si aggiungono solo i messaggi nuovi.</translation>
+    </message>
+    <message>
+        <source>FT8: a priori decoding with the callsigns already heard (JTDX hint decoding).</source>
+        <translation>FT8: decodifica a priori con i nominativi già sentiti (decodifica hint di JTDX).</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
+        <translation>Server TCI per gli altri programmi (ws://127.0.0.1:%1)</translation>
+    </message>
+    <message>
+        <source>Programs that only speak TCI connect here: they read and set NBMODES&apos; frequency. Transmission stays with NBMODES.</source>
+        <translation>I programmi che parlano solo TCI si collegano qui: leggono e impostano la frequenza di NBMODES. La trasmissione resta di NBMODES.</translation>
+    </message>
+    <message>
+        <source>TCI server</source>
+        <translation>Server TCI</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use</source>
+        <translation>La porta %1 è già in uso</translation>
+    </message>
+    <message>
+        <source> (radio %1 + transverter)</source>
+        <translation> (radio %1 + transverter)</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Applica</translation>
+    </message>
+    <message>
+        <source>Continents</source>
+        <translation>Continenti</translation>
+    </message>
+    <message>
+        <source>Correct limits</source>
+        <translation>Correggi limiti</translation>
+    </message>
+    <message>
+        <source>DXCC no</source>
+        <translation>DXCC no</translation>
+    </message>
+    <message>
+        <source>DXCC yes</source>
+        <translation>DXCC sì</translation>
+    </message>
+    <message>
+        <source>DXCC, grid and continent filters on Band activity (filtered lines stay in ALL.TXT)</source>
+        <translation>Filtri DXCC, quadrati e continenti su Attività di banda (le righe filtrate restano in ALL.TXT)</translation>
+    </message>
+    <message>
+        <source>Decode ▾</source>
+        <translation>Decodifica ▾</translation>
+    </message>
+    <message>
+        <source>Depth (only one)</source>
+        <translation>Profondità (una sola)</translation>
+    </message>
+    <message>
+        <source>Double noise blanker</source>
+        <translation>Noise blanker doppio</translation>
+    </message>
+    <message>
+        <source>Drift recovery (MadModem)</source>
+        <translation>Recupero drift (MadModem)</translation>
+    </message>
+    <message>
+        <source>Dual listening SDR + radio</source>
+        <translation>Doppio ascolto SDR + radio</translation>
+    </message>
+    <message>
+        <source>FT8, one more pass</source>
+        <translation>FT8, passaggio in più</translation>
+    </message>
+    <message>
+        <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
+        <translation>FT8/FT4/FT2, ordine OSD 0–3 · sempre attivo</translation>
+    </message>
+    <message>
+        <source>False decode filter</source>
+        <translation>Filtro false decodifiche</translation>
+    </message>
+    <message>
+        <source>Filters: DXCC, grids, continents</source>
+        <translation>Filtri: DXCC, quadrati, continenti</translation>
+    </message>
+    <message>
+        <source>Filters: DXCC, grids, continents…</source>
+        <translation>Filtri: DXCC, quadrati, continenti…</translation>
+    </message>
+    <message>
+        <source>Filters…</source>
+        <translation>Filtri…</translation>
+    </message>
+    <message>
+        <source>Grids no</source>
+        <translation>Quadrati no</translation>
+    </message>
+    <message>
+        <source>Grids yes</source>
+        <translation>Quadrati sì</translation>
+    </message>
+    <message>
+        <source>Grids with 4 or 6 characters, with * as wildcard. Filtered lines stay in ALL.TXT. «Filters» box on the main window to switch them on and off.</source>
+        <translation>Quadrati a 4 o 6 caratteri, con * come jolly. Le righe filtrate restano in ALL.TXT. Casella «Filtri» sulla finestra principale per accenderli e spegnerli.</translation>
+    </message>
+    <message>
+        <source>It is only a warning: you decide.</source>
+        <translation>È solo un avviso: decidi tu.</translation>
+    </message>
+    <message>
+        <source>JTDX rules: discarded ones marked in ALL.TXT</source>
+        <translation>regole JTDX: scartate segnate in ALL.TXT</translation>
+    </message>
+    <message>
+        <source>Limits set for %1: %2 – %3 (can be corrected with «Correct limits»)</source>
+        <translation>Limiti impostati per %1: %2 – %3 (correggibili con «Correggi limiti»)</translation>
+    </message>
+    <message>
+        <source>Lower limit (MHz)</source>
+        <translation>Limite inferiore (MHz)</translation>
+    </message>
+    <message>
+        <source>Multiple FTOL Q65</source>
+        <translation>FTOL multiplo Q65</translation>
+    </message>
+    <message>
+        <source>Real frequency %1</source>
+        <translation>Frequenza reale %1</translation>
+    </message>
+    <message>
+        <source>SD decoder (MSHV)</source>
+        <translation>Decoder SD (MSHV)</translation>
+    </message>
+    <message>
+        <source>TX limits for %1</source>
+        <translation>Limiti TX per %1</translation>
+    </message>
+    <message>
+        <source>Transmission outside the band limits</source>
+        <translation>Trasmissione fuori dai limiti di banda</translation>
+    </message>
+    <message>
+        <source>Transmit anyway</source>
+        <translation>Trasmetti comunque</translation>
+    </message>
+    <message>
+        <source>Upper limit (MHz)</source>
+        <translation>Limite superiore (MHz)</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>always on</source>
+        <translation>sempre attivo</translation>
+    </message>
+    <message>
+        <source>applies to</source>
+        <translation>vale per</translation>
+    </message>
+    <message>
+        <source>callsigns heard recently</source>
+        <translation>chi hai sentito di recente</translation>
+    </message>
+    <message>
+        <source>cluster</source>
+        <translation>cluster</translation>
+    </message>
+    <message>
+        <source>decode with and without NB, then merge</source>
+        <translation>decodifica con e senza NB, poi unione</translation>
+    </message>
+    <message>
+        <source>decodes</source>
+        <translation>decodifiche</translation>
+    </message>
+    <message>
+        <source>doubles the load</source>
+        <translation>raddoppia il carico</translation>
+    </message>
+    <message>
+        <source>e.g. Italy, OH, SP</source>
+        <translation>es. Italy, OH, SP</translation>
+    </message>
+    <message>
+        <source>e.g. JN*, KN05, JO6*</source>
+        <translation>es. JN*, KN05, JO6*</translation>
+    </message>
+    <message>
+        <source>from 144 MHz up · max ±2 Hz/s · quadratic dechirp</source>
+        <translation>da 144 MHz in su · max ±2 Hz/s · dechirp quadratico</translation>
+    </message>
+    <message>
+        <source>more passes and AP</source>
+        <translation>più passaggi e AP</translation>
+    </message>
+    <message>
+        <source>narrow windows: 4 (1–8)</source>
+        <translation>finestre strette: 4 (1–8)</translation>
+    </message>
+    <message>
+        <source>only new (band)</source>
+        <translation>solo nuovi (banda)</translation>
+    </message>
+    <message>
+        <source>quick decode</source>
+        <translation>decodifica rapida</translation>
+    </message>
+    <message>
+        <source>sound alerts</source>
+        <translation>avvisi sonori</translation>
+    </message>
+    <message>
+        <source>superldpc + OSD (Decodium)</source>
+        <translation>superldpc + OSD (Decodium)</translation>
+    </message>
+    <message>
+        <source>✓ on · ☐ off · ▮ CPU load: lightest at the top, heaviest at the bottom</source>
+        <translation>✓ attiva · ☐ spenta · ▮ carico CPU: in alto le più leggere, in fondo le più pesanti</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -12107,6 +12347,10 @@ Controlla l&apos;antenna</translation>
     <message>
         <source>No</source>
         <translation>No</translation>
+    </message>
+    <message>
+        <source>CPU load</source>
+        <translation>Carico CPU</translation>
     </message>
 </context>
 <context>

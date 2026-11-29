@@ -54,8 +54,11 @@ jobs:
           Offset del transverter separati RX/TX; ROS massimo e ALC coordinato con Vol TX; server rigctld (127.0.0.1:4532).
           Italiano e inglese completi. JT9 e QRA64 tolti. Test di collaudo automatici al primo avvio (righe COLLAUDO
           nel log verboso, Aiuto > Test di collaudo). Sonda GPU in un processo separato.
-          Non ancora presenti (arrivano con la rc4 completa): popup 13 finestre (DX cluster, KST, aerei...),
-          server TCI verso altri programmi, Q65 Pile-up, NB2 e AP storico.
+          Nuovo: Q65 Pile-up (menu Decodifica), noise blanker NB2 "con e senza" e AP storico (FT8),
+          server TCI per gli altri programmi (Strumenti, ws://127.0.0.1:41001), menu Decodifica con carico CPU,
+          avviso di trasmissione fuori dai limiti di banda, filtri DXCC/quadrati/continenti (casella Filtri).
+          Non ancora presenti: gli altri popup (aircraft scatter, KST, DX cluster, importazione MSHV-IC8TEM,
+          SDRangel, doppio ascolto), decoder SD di MSHV.
 
           1.0.0-rc3: finestra principale fedele al bozzetto Main. Menu File, Configurazione, Vista, Decodifica,
           Strumenti, Aiuto (Salva dentro File; Modo e Filtri dentro Decodifica). Pulsanti a pillola, bande con l'unita'
