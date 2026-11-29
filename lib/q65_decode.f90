@@ -324,15 +324,15 @@ contains
     character(len=12) :: mycall, hiscall  !Used for AP decoding
     character(len=6) :: hisgrid
     character*37 decoded                  !Decoded message
-    character*37 decodes(100)
+    character*37 decodes(1000)   !NBMODES: era 100 (fix 7)
     character*77 c77
     character*78 c78
     character*6 cutc
     character c6*6,c4*4,cmode*4
     character*80 fmt
     integer(c_int16_t), intent(in) :: iwave(*)
-    real xdtdecodes(100)
-    real f0decodes(100)
+    real xdtdecodes(1000)
+    real f0decodes(1000)
     integer dat4(13)                      !Decoded message as 12 6-bit integers
     integer dgen(13)
     integer nqf(20)
@@ -589,7 +589,7 @@ contains
           if(decodes(i).eq.decoded) idupe=1
        enddo
        if(idupe.eq.0 .and. unpk77_success) then
-          ndecodes=min(ndecodes+1,100)
+          ndecodes=min(ndecodes+1,1000)
           decodes(ndecodes)=decoded
           f0decodes(ndecodes)=f0dec
           xdtdecodes(ndecodes)=dtdec
@@ -702,7 +702,7 @@ contains
              if(decodes(i).eq.decoded) idupe=1
           enddo
           if(idupe.eq.0 .and. unpk77_success) then
-             ndecodes=min(ndecodes+1,100)
+             ndecodes=min(ndecodes+1,1000)
              decodes(ndecodes)=decoded
              f0decodes(ndecodes)=f0dec
              call q65_snr(dat4,dtdec,f0dec,mode_q65,snr2)
