@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// NBMODES-IC8TEM (N1): segmenti del periodo MS sopra il rumore e loro caratteristiche, per la
+// rete neurale che riconosce meteora, aereo, scintilla, portante (stesso calcolo nel programma
+// e nello strumento di addestramento: niente differenze tra addestramento e uso).
+#ifndef NBM_PINGFEATURES_HPP
+#define NBM_PINGFEATURES_HPP
+
+#include <vector>
+
+namespace nbm
+{
+  struct PingSegment
+  {
+    double t0 {0}, t1 {0}, tPeak {0};
+    double peakDb {0};
+    double freqHz {0};
+    static constexpr int kFeatures = 12;
+    float f[kFeatures] {};
+  };
+
+  // samples a 12000 Hz; minDb = soglia sopra il rumore
+  std::vector<PingSegment> pingSegments (short const * samples, int n, double minDb = 4.0);
+
+  // N1: classi della rete
+  enum PingClass {Meteor = 0, Aircraft = 1, Spark = 2, Carrier = 3, Noise = 4, kPingClasses = 5};
+  // probabilita' delle classi con i pesi addestrati (nbm_pingnet_weights.hpp)
+  void pingClassify (PingSegment const&, float prob[kPingClasses]);
+}
+
+#endif

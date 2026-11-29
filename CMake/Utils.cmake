@@ -148,6 +148,7 @@ wsjt_link_common_fortran (sftx)
 add_executable (msk144sim lib/msk144sim.f90)
 wsjt_link_common_fortran (msk144sim)
 add_executable (nbm_msk144_bench lib/nbm_msk144_bench.f90)
+add_executable (nbm_ping_features lib/nbm_ping_features_main.cpp lib/nbm_pingfeatures.cpp)
 wsjt_link_common_fortran (nbm_msk144_bench)
 
 add_executable (ft4sim lib/ft4/ft4sim.f90)
