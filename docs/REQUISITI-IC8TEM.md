@@ -102,6 +102,6 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 ## Prestazioni e varie
 | # | Requisito | Stato |
 |---|-----------|-------|
-| P1 | Sonda GPU in processo separato (-50 MB) | NON ANCORA – rc4 |
+| P1 | Sonda GPU in processo separato (-50 MB) | FATTO rc4a (nbmodes --nbm-gpu-probe in un processo figlio; il driver OpenGL entra nel programma solo se il waterfall usa la GPU; ripiego nel processo se la sonda non risponde) |
 | P2 | ALL.TXT mensile, conservazione WAV 3/7/14/30 giorni, finestre memorizzate per famiglia di modi | NON ANCORA |
 | P3 | Niente spot RBN; credenziali nel portachiavi; API SDRplay mai inclusa; VB-CABLE solo link | VINCOLI SEMPRE VALIDI |

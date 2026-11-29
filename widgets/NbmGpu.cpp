@@ -2,6 +2,14 @@
 #include "NbmHostDialogs.hpp"
 
 #include <QFile>
+#include <QFileInfo>
+#include <QCoreApplication>
+#include <QGuiApplication>
+#include <QProcess>
+#include <QRegularExpression>
+#include <QTextStream>
+#include "Logger.hpp"
+#include "qt_helpers.hpp"
 #include <QOffscreenSurface>
 #include <QOpenGLContext>
 #include <QOpenGLFunctions>
@@ -82,13 +90,11 @@ namespace nbm
 #endif
   }
 
-  GpuInfo const& detectGpu ()
+  namespace
   {
-    static GpuInfo const info = [] {
-      GpuInfo g;
-#ifdef _WIN32
-      dxgiInfo (g);
-#endif
+    // prova reale di un contesto OpenGL nel processo corrente
+    void probeOpenGl (GpuInfo & g)
+    {
       QOffscreenSurface surface;
       surface.create ();
       QOpenGLContext ctx;
@@ -104,6 +110,56 @@ namespace nbm
           auto const fmt = ctx.format ();
           g.glOk = ctx.isValid () && (fmt.majorVersion () >= 2 || ctx.isOpenGLES ());
           ctx.doneCurrent ();
+        }
+    }
+  }
+
+  int runGpuProbe (int argc, char * argv[])
+  {
+    QGuiApplication app {argc, argv};
+    GpuInfo g;
+    probeOpenGl (g);
+    QTextStream out {stdout};
+    out << "NBMGPU " << (g.glOk ? 1 : 0) << '\n' << g.glRenderer << '\n' << g.glVersion << '\n';
+    out.flush ();
+    return 0;
+  }
+
+  GpuInfo const& detectGpu ()
+  {
+    static GpuInfo const info = [] {
+      GpuInfo g;
+#ifdef _WIN32
+      dxgiInfo (g);
+#endif
+      bool probed = false;
+      // solo dal programma stesso (non dai test, che hanno un altro eseguibile)
+      if (QFileInfo {QCoreApplication::applicationFilePath ()}.baseName ().startsWith ("nbmodes", Qt::CaseInsensitive)
+          && !QCoreApplication::arguments ().contains ("--nbm-gpu-probe-inline"))
+        {
+          QProcess p;
+          p.start (QCoreApplication::applicationFilePath (), {"--nbm-gpu-probe"});
+          if (p.waitForFinished (8000) && p.exitStatus () == QProcess::NormalExit)
+            {
+              auto const lines = QString::fromUtf8 (p.readAllStandardOutput ()).remove ('\r').split ('\n');
+              auto const at = lines.indexOf (QRegularExpression {"^NBMGPU [01]$"});
+              if (at >= 0)
+                {
+                  g.glOk = lines[at].endsWith ('1');
+                  g.glRenderer = lines.value (at + 1).trimmed ();
+                  g.glVersion = lines.value (at + 2).trimmed ();
+                  probed = true;
+                }
+            }
+          else
+            p.kill ();
+        }
+      if (probed)
+        LOG_INFO ("GPU: sonda in processo separato: OpenGL " << (g.glOk ? "si" : "no") << ", " << g.glRenderer);
+      else
+        {
+          probeOpenGl (g);   // ripiego: prova nel processo (vecchio comportamento)
+          LOG_INFO ("GPU: sonda nel processo: OpenGL " << (g.glOk ? "si" : "no") << ", " << g.glRenderer);
         }
       auto const r = g.glRenderer.toLower ();
       if (r.contains ("llvmpipe") || r.contains ("softpipe") || r.contains ("swrast")

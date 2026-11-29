@@ -51,6 +51,8 @@
 #include "PerformanceTrace.hpp"
 #include "prerelease_expiry.h"
 #include "revision_utils.hpp"
+#include "widgets/NbmGpu.hpp"
+#include <cstring>
 #include "widgets/NbmTheme.hpp"
 #include "MetaDataRegistry.hpp"
 #include "qt_helpers.hpp"
@@ -282,6 +284,11 @@ namespace
 
 int main(int argc, char *argv[])
 {
+  // NBMODES-IC8TEM (P1): sonda della GPU in un processo separato, cosi' il driver OpenGL
+  // (decine di MB) si carica nel programma solo se il waterfall usa davvero la GPU
+  for (int i = 1; i < argc; ++i)
+    if (0 == std::strcmp (argv[i], "--nbm-gpu-probe")) return nbm::runGpuProbe (argc, argv);
+
   PerformanceTrace::begin_run ("startup", "initial");
   PerformanceTrace::Phase process_bootstrap {"process.bootstrap"};
   init_random_seed ();
