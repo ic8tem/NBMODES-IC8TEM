@@ -88,11 +88,12 @@ private slots:
     plotter.render (&actual);
     QApplication::setFont (originalFont);
 
-    QCOMPARE (actual.copy (0, 30, plotter.width (), metrics.height ()).toImage (),
+    // NBMODES: la scala delle frequenze e' in basso, il waterfall parte da y = 0
+    QCOMPARE (actual.copy (0, 0, plotter.width (), metrics.height ()).toImage (),
               reference.copy (0, 0, plotter.width (), metrics.height ()).toImage ());
     auto const separator = actual.toImage ();
     for (int x = 0; x < plotter.width (); ++x) {
-      QCOMPARE (separator.pixelColor (x, 30 + metrics.height ()), QColor {Qt::green});
+      QCOMPARE (separator.pixelColor (x, metrics.height ()), QColor {Qt::green});
     }
   }
 };

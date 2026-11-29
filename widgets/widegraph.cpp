@@ -1,5 +1,6 @@
 #include "widegraph.h"
 #include <QLabel>
+#include <QFile>
 #include <QHBoxLayout>
 #include <QPushButton>
 #include <QSlider>
@@ -163,6 +164,9 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
     ui->widePlot->setStartFreq(m_settings->value("StartFreq",0).toInt());
     ui->fStartSpinBox->setValue(ui->widePlot->startFreq());
     m_waterfallPalette=m_settings->value("WaterfallPalette","Blu_notte").toString();
+    // NBMODES: Blu notte e' la tavolozza predefinita del bozzetto; se manca si torna a Default
+    if (m_waterfallPalette == "Blu_notte" && !QFile::exists (m_palettes_path.absoluteFilePath ("Blu_notte.pal")))
+      m_waterfallPalette = "Default";
     m_userPalette = WFPalette {m_settings->value("UserPalette").value<WFPalette::Colours> ()};
     m_fMinPerBand = m_settings->value ("FminPerBand").toHash ();
     ui->controls_widget->setVisible(!m_settings->value("HideControls",false).toBool());
