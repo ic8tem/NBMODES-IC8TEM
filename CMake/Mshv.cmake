@@ -11,6 +11,7 @@ list (APPEND mshvms_SRCS
   ${CMAKE_SOURCE_DIR}/mshv/HvTxW/hvqthloc.cpp
   ${CMAKE_SOURCE_DIR}/mshv/nhash.cpp
   ${CMAKE_SOURCE_DIR}/mshv/nbm_mshv_astro.cpp
+  ${CMAKE_SOURCE_DIR}/mshv/nbm_ms_txgen.cpp
   )
 find_library (NBM_FFTW3_DOUBLE_LIBRARY NAMES fftw3 fftw3-3 libfftw3-3
   HINTS ${FFTW3_LIBRARY_DIRS} ${FFTW3_INCLUDE_DIRS}/../lib)
@@ -25,3 +26,12 @@ target_include_directories (mshvms PUBLIC ${CMAKE_SOURCE_DIR}/mshv PRIVATE ${FFT
 target_link_libraries (mshvms PUBLIC Qt5::Widgets Qt5::Core ${NBM_FFTW3_DOUBLE_LIBRARY} Threads::Threads)
 # il codice di MSHV non e' nostro: niente avvisi a valanga
 target_compile_options (mshvms PRIVATE -w)
+
+# collaudo D5: generatori TX MS -> DecoderMs (non installato)
+add_executable (nbm_ms_txgen_test ${CMAKE_SOURCE_DIR}/tools/mshv_ms/prova_txgen.cpp)
+target_include_directories (nbm_ms_txgen_test PRIVATE ${CMAKE_SOURCE_DIR}/mshv)
+target_link_libraries (nbm_ms_txgen_test mshvms Qt5::Core)
+set_target_properties (nbm_ms_txgen_test PROPERTIES CXX_EXTENSIONS ON)
+if (UNIX AND NOT APPLE)
+  add_test (NAME nbm_ms_txgen_roundtrip COMMAND nbm_ms_txgen_test)
+endif ()

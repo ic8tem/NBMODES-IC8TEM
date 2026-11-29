@@ -8396,7 +8396,11 @@ void MainWindow::guiUpdate()
       if(m_mode=="JT4" or m_mode=="JT9" or m_mode=="JT65" or m_mode=="WSPR") msgsent_length=22;
       if(m_mode=="MSK144" or m_mode=="FT8" or m_mode=="FT4"
          or m_mode=="FST4" or m_mode=="FST4W" || "Q65" == m_mode) {
-        if(m_mode=="MSK144") {
+        if(m_mode=="MSK144" && nbmMsTxModeId () > 0) {
+          // D5: TX in un modo MS di MSHV (FSK441, JTMS, ISCAT, JT6M) scelto nel display MS
+          nbmGenMsTxWave (message, msgsent);
+          const_cast<int *> (itone)[0] = 0;   // <100: il Modulator usa foxcom_.wave
+        } else if(m_mode=="MSK144") {
           genmsk_128_90_(message, &ichk, msgsent, const_cast<int *> (itone),
                          &m_currentMessageType, (FCL)37, (FCL)37);
           if(m_restart && !should_block_generated_transmit (
@@ -13084,6 +13088,7 @@ void MainWindow::transmit (double snr)
     request.frequency_hz = f0;
     request.tone_spacing = m_toneSpacing;
     request.fast_mode = true;
+    if (nbmMsTxModeId () > 0 && !m_tune) request.tone_spacing = -5.0;   // D5: onda precalcolata in foxcom_.wave
     dispatchTxRequest (request);
   }
 

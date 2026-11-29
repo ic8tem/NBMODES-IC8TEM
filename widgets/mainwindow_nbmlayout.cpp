@@ -91,6 +91,7 @@
 #include "NbmCluster.hpp"
 #include "NbmPingDisplay.hpp"
 #include "NbmMshvEngine.hpp"
+#include "nbm_ms_txgen.hpp"
 #include "NbmResources.hpp"
 #include "lib/nbm_mscleaner.hpp"
 #include "NbmAircraft.hpp"
@@ -4060,4 +4061,27 @@ void MainWindow::nbmResourcesWindow ()
   refresh ();
   timer->start (2000);
   dlg->show ();
+}
+
+// D5: modo MS in trasmissione = modo scelto nel display MS (MSK144 resta il generatore originale)
+int MainWindow::nbmMsTxModeId () const
+{
+  if (m_mode != "MSK144" || !m_nbmPing) return 0;
+  int const id = nbm::MshvEngine::mshvModeId (m_nbmPing->msMode ());
+  return id > 0 ? id : 0;
+}
+
+void MainWindow::nbmGenMsTxWave (char const * message, char * msgsent)
+{
+  int const id = nbmMsTxModeId ();
+  QByteArray const text = QByteArray (message, 37).trimmed ().toUpper ();
+  std::vector<float> w;
+  int const n = nbm_ms_txgen_48k (text.constData (), id, w);
+  size_t const cap = sizeof foxcom_.wave / sizeof foxcom_.wave[0];
+  size_t const m = std::min (size_t (n), cap);
+  for (size_t i = 0; i < m; ++i) foxcom_.wave[i] = 0.95f * w[i];
+  std::fill (foxcom_.wave + m, foxcom_.wave + std::min (cap, m + 48000), 0.f);
+  std::fill_n (msgsent, 37, ' ');
+  std::copy (text.cbegin (), text.cbegin () + std::min (37, int (text.size ())), msgsent);
+  LOG_INFO ("TX MS " << m_nbmPing->msMode () << ": \"" << text.constData () << "\" " << n << " campioni a 48 kHz");
 }

@@ -6,6 +6,7 @@
 #include "Audio/AudioOutputSink.hpp"
 #include "Modulator/Modulator.hpp"
 #include "widgets/itoneAndicw.h"
+#include "commons.h"
 
 int volatile itone[MAX_NUM_SYMBOLS] {};
 float gran () { return 0; }
@@ -337,6 +338,34 @@ private slots:
         QCOMPARE (snapshot.mode, request.mode);
         QCOMPARE (snapshot.sample_rate_hz, 48000);
       }
+  }
+  // D5: i modi MS di MSHV trasmettono un'onda precalcolata in foxcom_.wave (tone_spacing -5)
+  // con fast_mode MSK144: il Modulator deve riprodurla campione per campione da m_ic 0
+  void msPrecomputedWavePassesThrough ()
+  {
+    int const n = 48000;
+    for (int i = 0; i < n + 1000; ++i)
+      foxcom_.wave[i] = float (0.9 * std::sin (2 * M_PI * 1764.0 * i / 48000.0));
+    itone[0] = 0;
+    TxEvidence::TxRequest request;
+    request.session_id = TxEvidence::TxSessionId {1};
+    request.generation = TxEvidence::TxGeneration {1};
+    request.mode = QStringLiteral ("MSK144");
+    request.symbols_length = 144;
+    request.frames_per_symbol = 6;
+    request.frequency_hz = 1000;
+    request.tone_spacing = -5.0;
+    request.fast_mode = true;
+    request.synchronize = false;
+    request.tr_period_s = 30;
+    ScriptedOutput output;
+    Modulator modulator {48000, 30};
+    modulator.startAt (request, &output, 0);
+    auto const pcm = readFrames (modulator, n);
+    QCOMPARE (pcm.size (), int (n * sizeof (qint16)));
+    auto const * s = reinterpret_cast<qint16 const *> (pcm.constData ());
+    for (int i = 0; i < n; ++i)
+      QCOMPARE (int (s[i]), int (qRound (32767.0 * foxcom_.wave[i])));
   }
 };
 

@@ -1363,6 +1363,8 @@ private:
   QObject * m_nbmAs {nullptr};
   QPointer<nbm::PingDisplay> m_nbmPing;   // G3
   nbm::MshvEngine * m_nbmMshv {nullptr};   // D5: modi MS di MSHV
+  int nbmMsTxModeId () const;                       // D5: 0 = MSK144, 1..6 modi MSHV
+  void nbmGenMsTxWave (char const * message, char * msgsent);
   void nbmPingPick (double t0, double t1, bool wide);
   void nbmLoadFilter ();
   void nbmFilterDialog ();
