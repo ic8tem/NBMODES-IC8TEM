@@ -12651,6 +12651,14 @@ Controlla l&apos;antenna</translation>
         <source>Choose the SDR first: File › SDR receive source.</source>
         <translation>Prima scegli l'SDR: File › Sorgente SDR in ricezione.</translation>
     </message>
+    <message>
+        <source>ExtIO DLL, 64-bit only (most ExtIO for HDSDR are 32-bit)</source>
+        <translation>DLL ExtIO, solo a 64 bit (quasi tutte le ExtIO per HDSDR sono a 32 bit)</translation>
+    </message>
+    <message>
+        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver from the Icom package)</source>
+        <translation>IC-7610 diretto, porta I/Q [USB 2] (driver FTDI D3XX del pacchetto Icom)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

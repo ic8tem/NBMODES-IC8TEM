@@ -132,6 +132,7 @@ namespace nbm
   std::unique_ptr<IqBackend> makeExtIoBackend ();
   std::unique_ptr<IqBackend> makeSdrplayBackend ();
   std::unique_ptr<IqBackend> makeTciIqBackend ();
+  std::unique_ptr<IqBackend> makeIcomD3xxBackend ();
 
   QStringList iqBackendNames ()
   {
@@ -139,7 +140,7 @@ namespace nbm
 #if defined (Q_OS_WIN)
     names << "extio";
 #endif
-    names << "sdrplay" << "tci";
+    names << "sdrplay" << "tci" << "ic7610";
     return names;
   }
 
@@ -151,6 +152,7 @@ namespace nbm
 #endif
     if (name == "sdrplay") return makeSdrplayBackend ();
     if (name == "tci") return makeTciIqBackend ();
+    if (name == "ic7610") return makeIcomD3xxBackend ();
     return {};
   }
 
@@ -208,6 +210,12 @@ namespace nbm
     if (!backend_) return;
     double const ifHz = dialRf_ - config_.value ("loOffsetHz").toDouble ();
     QMutexLocker lock {&mutex_};
+    if (backend_->name () == "ic7610" && dialRf_ > 0)
+      {
+        // IC-7610: l'I/Q e' centrato sul Main, che e' la frequenza della radio
+        backend_->setCenterHz (ifHz);
+        if (channel_) channel_->setCenter (ifHz);
+      }
     if (channel_) channel_->setDial (ifHz);
     bool const two = config_.value ("ch2Enabled").toBool () && config_.value ("ch2DialHz").toDouble () > 0;
     double const if2pre = config_.value ("ch2DialHz").toDouble () - config_.value ("loOffsetHz").toDouble ();

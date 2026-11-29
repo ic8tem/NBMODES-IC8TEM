@@ -175,6 +175,7 @@ set (wsjtx_CXXSRCS
   Audio/NbmSdrExtIo.cpp
   Audio/NbmSdrPlay.cpp
   Audio/NbmSdrTci.cpp
+  Audio/NbmSdrIcomD3xx.cpp
   widgets/meterwidget.cpp
   widgets/signalmeter.cpp
   widgets/TxDriveSlider.cpp
