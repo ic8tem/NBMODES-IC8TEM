@@ -10,6 +10,7 @@
 #include "models/Bands.hpp"
 #include <QSettings>
 #include <QSignalBlocker>
+#include <QTimer>
 #include <utility>
 
 extern bool blocked;
@@ -57,6 +58,18 @@ bool MainWindow::configureMode (QString const& mode)
       ui->actionJTTY->setChecked (true);
       return false;
     }
+  // P2: finestre memorizzate per famiglia di modi (spettro, display MS, astro, eco)
+  auto const oldFamily = nbmModeFamily (m_mode);
+  auto const newFamily = nbmModeFamily (mode);
+  if (!m_mode.isEmpty () && oldFamily != newFamily) nbmSaveFamilyWindows (oldFamily);
+  bool const ok = configureModeSetup (mode);
+  if (ok && oldFamily != newFamily)
+    QTimer::singleShot (0, this, [this, newFamily] {nbmRestoreFamilyWindows (newFamily);});
+  return ok;
+}
+
+bool MainWindow::configureModeSetup (QString const& mode)
+{
   if (mode == "FST4") setupFST4 ();
   else if (mode == "FST4W") setupFST4W ();
   else if (mode == "FT4") setupFT4 ();

@@ -1,0 +1,433 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#include "NbmPingDisplay.hpp"
+
+#include <algorithm>
+#include <cmath>
+#include <complex>
+#include <QCheckBox>
+#include <QFontDatabase>
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QMouseEvent>
+#include <QPainter>
+#include <QPainterPath>
+#include <QPlainTextEdit>
+#include <QPushButton>
+#include <QRegularExpression>
+#include <QVBoxLayout>
+
+namespace nbm
+{
+  namespace
+  {
+    void fft (std::vector<std::complex<float>> & a)
+    {
+      int const n = int (a.size ());
+      for (int i = 1, j = 0; i < n; ++i)
+        {
+          int bit = n >> 1;
+          for (; j & bit; bit >>= 1) j ^= bit;
+          j ^= bit;
+          if (i < j) std::swap (a[i], a[j]);
+        }
+      for (int len = 2; len <= n; len <<= 1)
+        {
+          float const ang = -2.f * float (M_PI) / len;
+          std::complex<float> const wl {std::cos (ang), std::sin (ang)};
+          for (int i = 0; i < n; i += len)
+            {
+              std::complex<float> w {1.f, 0.f};
+              for (int j = 0; j < len / 2; ++j)
+                {
+                  auto const u = a[i + j], v = a[i + j + len / 2] * w;
+                  a[i + j] = u + v;
+                  a[i + j + len / 2] = u - v;
+                  w *= wl;
+                }
+            }
+        }
+    }
+
+    QRgb colour (float v)   // 0 = rumore (blu del bozzetto), 1 = segnale forte (giallo)
+    {
+      v = std::max (0.f, std::min (1.f, v));
+      QColor const a {0x22, 0x34, 0xa8}, b {0x5c, 0xb8, 0x7a}, c {0xf6, 0xe0, 0x5a};
+      auto mix = [] (QColor const& x, QColor const& y, float t) {
+          return qRgb (int (x.red () + (y.red () - x.red ()) * t), int (x.green () + (y.green () - x.green ()) * t),
+                       int (x.blue () + (y.blue () - x.blue ()) * t));
+        };
+      return v < 0.5f ? mix (a, b, v * 2) : mix (b, c, (v - 0.5f) * 2);
+    }
+  }
+
+  void PingPeriod::clear ()
+  {
+    samples.clear ();
+    waterfall = QImage {};
+    power.clear ();
+    columns = 0;
+    decodes.clear ();
+    noiseDb = 0.f;
+  }
+
+  // ---------------------------------------------------------------- pannello (ingrandimento o periodo intero)
+  class PingPanel final : public QWidget
+  {
+  public:
+    PingPanel (PingDisplay * owner, bool zoom)
+      : QWidget {owner}
+      , owner_ {owner}
+      , zoom_ {zoom}
+    {
+      setMinimumHeight (zoom ? 190 : 190);
+      setMouseTracking (true);
+      setCursor (zoom ? Qt::ArrowCursor : Qt::CrossCursor);
+    }
+
+  protected:
+    void paintEvent (QPaintEvent *) override
+    {
+      QPainter p {this};
+      p.fillRect (rect (), QColor {0x0c, 0x10, 0x1c});
+      auto const& per = owner_->shown ();
+      double const T = per.trPeriod > 0 ? per.trPeriod : 30.0;
+      double a = 0, b = T;
+      if (zoom_)
+        {
+          if (owner_->selT0_ < 0) {a = 0; b = std::min (3.0, T);}
+          else
+            {
+              double const c = (owner_->selT0_ + owner_->selT1_) / 2, half = std::max (1.5, (owner_->selT1_ - owner_->selT0_) / 2 + 0.6);
+              a = std::max (0.0, c - half);
+              b = std::min (T, c + half);
+            }
+        }
+      int const left = 44, right = width () - 14, axisH = 18, wfTop = axisH + 2;
+      int const wfH = int ((height () - wfTop) * 0.58), pwTop = wfTop + wfH, pwH = height () - pwTop - 4;
+      auto X = [&] (double t) {return left + (t - a) / (b - a) * (right - left);};
+      // asse dei tempi
+      p.setPen (QColor {0xc8, 0xd0, 0xe0});
+      QFont f = font ();
+      f.setPointSizeF (f.pointSizeF () * 0.85);
+      p.setFont (f);
+      double const step = (b - a) > 10 ? 1.0 : (b - a) > 4 ? 0.5 : 1.0;
+      for (double t = std::ceil (a / step) * step; t <= b + 1e-6; t += step)
+        {
+          int const x = int (X (t));
+          p.drawLine (x, axisH - 5, x, axisH);
+          if (zoom_ || std::fabs (t - std::round (t)) < 1e-6)
+            p.drawText (QRect {x - 20, 0, 40, axisH - 5}, Qt::AlignCenter, QString::number (t, 'g', 3));
+        }
+      QRect const wf {left, wfTop, right - left, wfH};
+      p.fillRect (wf, QColor {0x22, 0x34, 0xa8});
+      if (per.columns > 0 && !per.waterfall.isNull ())
+        {
+          int const c0 = std::max (0, int (a * 100)), c1 = std::min (per.columns, int (b * 100));
+          if (c1 > c0)
+            {
+              QRect src {c0, 0, c1 - c0, per.waterfall.height ()};
+              QRectF dst {X (c0 / 100.0), double (wfTop), X (c1 / 100.0) - X (c0 / 100.0), double (wfH)};
+              p.drawImage (dst, per.waterfall, src);
+            }
+          // curva di potenza
+          QRect const pw {left, pwTop, right - left, pwH};
+          p.fillRect (pw, Qt::black);
+          QPainterPath path;
+          QPainterPath fill;
+          float const lo = per.noiseDb - 2.f, hi = per.noiseDb + 24.f;
+          bool first = true;
+          for (int c = c0; c < c1; ++c)
+            {
+              double const y = pwTop + pwH - (std::max (lo, std::min (hi, per.power[c])) - lo) / (hi - lo) * (pwH - 4);
+              double const x = X (c / 100.0);
+              if (first) {path.moveTo (x, y); fill.moveTo (x, pwTop + pwH); first = false;}
+              path.lineTo (x, y);
+              fill.lineTo (x, y);
+            }
+          if (!first)
+            {
+              fill.lineTo (X ((c1 - 1) / 100.0), pwTop + pwH);
+              fill.closeSubpath ();
+              p.fillPath (fill, QColor {0x1e, 0x3a, 0x8a, 200});
+              p.setPen (QPen {Qt::white, 1.2});
+              p.drawPath (path);
+            }
+        }
+      // decodifiche: linee rosse tratteggiate e "Dec N"
+      for (auto const& d : per.decodes)
+        {
+          if (d.t < a || d.t > b) continue;
+          int const x = int (X (d.t));
+          p.setPen (QPen {QColor {0xff, 0x4d, 0x4d}, 1, Qt::DashLine});
+          p.drawLine (x, wfTop, x, height () - 4);
+          p.setPen (Qt::white);
+          QFont bf = f;
+          bf.setBold (true);
+          p.setFont (bf);
+          p.drawText (x + 3, wfTop + 12, QString {"Dec %1"}.arg (d.number));
+          p.setFont (f);
+        }
+      // finestra scelta: verde = stretta (clic sinistro), azzurra tratteggiata = doppia (clic destro)
+      if (!zoom_ && owner_->selT0_ >= 0)
+        {
+          QRectF const r {X (owner_->selT0_), double (wfTop), X (owner_->selT1_) - X (owner_->selT0_), double (height () - wfTop - 3)};
+          p.setPen (owner_->selWide_ ? QPen {QColor {0xb4, 0xc8, 0xff}, 2, Qt::DashLine} : QPen {QColor {0x3c, 0xd0, 0x6e}, 2});
+          p.setBrush (Qt::NoBrush);
+          p.drawRect (r);
+        }
+      if (per.columns == 0)
+        {
+          p.setPen (QColor {0xc8, 0xd0, 0xe0});
+          p.drawText (wf, Qt::AlignCenter, QObject::tr ("waiting for audio (MSK144, monitor on)"));
+        }
+    }
+
+    void mousePressEvent (QMouseEvent * e) override
+    {
+      if (zoom_) return;
+      auto const& per = owner_->shown ();
+      if (per.columns == 0) return;
+      int const left = 44, right = width () - 14;
+      double const T = per.trPeriod > 0 ? per.trPeriod : 30.0;
+      double const t = (e->pos ().x () - left) / double (right - left) * T;
+      if (t < 0 || t > T) return;
+      bool const wide = e->button () == Qt::RightButton;
+      double const half = wide ? 2.4 : 0.6;   // stretta ~1,2 s, doppia ~4,8 s come nel bozzetto
+      owner_->select (std::max (0.0, t - half * (wide ? 0.3 : 0.4)), std::min (T, t + half * (wide ? 1.7 : 1.6)), wide);
+    }
+
+  private:
+    PingDisplay * owner_;
+    bool zoom_;
+  };
+
+  // ---------------------------------------------------------------- finestra
+  PingDisplay::PingDisplay (QWidget * parent)
+    : QWidget {parent, Qt::Window}
+  {
+    setWindowTitle (tr ("Meteor scatter display"));
+    resize (1240, 680);
+    auto * v = new QVBoxLayout {this};
+    v->setSpacing (8);
+    auto * head = new QHBoxLayout;
+    auto * title = new QLabel {tr ("Meteor scatter display"), this};
+    title->setObjectName ("nbmCardTitle");
+    head->addWidget (title);
+    for (auto const m : {"MSK144", "MSKMS", "FSK441", "JTMS", "ISCAT", "JT6M"})
+      {
+        auto * b = new QPushButton {m, this};
+        b->setObjectName (QString {"nbmPingMode_"} + m);
+        b->setCheckable (true);
+        b->setChecked (QString {m} == "MSK144");
+        b->setEnabled (QString {m} == "MSK144");
+        if (QString {m} != "MSK144") b->setToolTip (tr ("coming in the next versions"));
+        b->setStyleSheet (QString {"QPushButton#nbmPingMode_%1 {border-radius: 11px; padding: 3px 12px;} "
+                                   "QPushButton#nbmPingMode_%1:checked {background: #1e6fd9; color: white; border-color: #1e6fd9;}"}.arg (m));
+        head->addWidget (b);
+      }
+    auto * note = new QLabel {tr ("same view for all MS modes, as in MSHV"), this};
+    note->setObjectName ("nbmMuted");
+    head->addWidget (note);
+    head->addStretch (1);
+    auto * zap = new QCheckBox {tr ("ZAP carriers"), this};
+    auto * nb = new QCheckBox {tr ("NB2 (spares the pings)"), this};
+    for (auto * c : {zap, nb})
+      {
+        c->setEnabled (false);
+        c->setToolTip (tr ("coming in the next versions (MSK144)"));
+        head->addWidget (c);
+      }
+    periodBtn_ = new QPushButton {tr ("Previous period"), this};
+    periodBtn_->setCheckable (true);
+    connect (periodBtn_, &QPushButton::toggled, this, [this] (bool on) {
+        showPrevious_ = on;
+        selT0_ = selT1_ = -1;
+        refreshList ();
+        update ();
+      });
+    head->addWidget (periodBtn_);
+    auto * mainBtn = new QPushButton {tr ("Main window"), this};
+    connect (mainBtn, &QPushButton::clicked, this, &PingDisplay::mainWindowRequested);
+    head->addWidget (mainBtn);
+    v->addLayout (head);
+
+    auto section = [this, v] (QLabel *& titleOut, QString const& right) {
+        auto * h = new QHBoxLayout;
+        titleOut = new QLabel {this};
+        titleOut->setTextFormat (Qt::RichText);
+        h->addWidget (titleOut);
+        h->addStretch (1);
+        auto * r = new QLabel {right, this};
+        r->setTextFormat (Qt::RichText);
+        r->setObjectName ("nbmMuted");
+        h->addWidget (r);
+        v->addLayout (h);
+      };
+    section (zoomTitle_, tr ("waterfall · power curve · red lines = decodes"));
+    zoom_ = new PingPanel {this, true};
+    v->addWidget (zoom_, 1);
+    section (fullTitle_, QString {"<span style='color:#3cd06e'>▭ %1</span> · <span style='color:#7f9cf5'>⬚ %2</span>"}
+             .arg (tr ("left click: narrow window"), tr ("right click: double window")));
+    full_ = new PingPanel {this, false};
+    v->addWidget (full_, 1);
+    auto * lh = new QHBoxLayout;
+    auto * lt = new QLabel {QString {"<b>%1</b>"}.arg (tr ("Ping decodes")), this};
+    lh->addWidget (lt);
+    lh->addStretch (1);
+    auto * cols = new QLabel {tr ("Dec · UTC · t (s) · dB · ms · DF · Message"), this};
+    cols->setObjectName ("nbmMuted");
+    lh->addWidget (cols);
+    v->addLayout (lh);
+    list_ = new QPlainTextEdit {this};
+    list_->setReadOnly (true);
+    list_->setFont (QFontDatabase::systemFont (QFontDatabase::FixedFont));
+    list_->setMaximumHeight (150);
+    v->addWidget (list_);
+    refreshList ();
+  }
+
+  PingPeriod const& PingDisplay::shown () const {return showPrevious_ ? previous_ : current_;}
+
+  void PingDisplay::setMode (QString const& mode)
+  {
+    if (auto * b = findChild<QPushButton *> ("nbmPingMode_MSK144")) b->setChecked (mode == "MSK144");
+  }
+
+  void PingDisplay::feed (short const * d2, int k, QString const& utc, double trPeriod)
+  {
+    if (!d2 || k <= 0) return;
+    if (k < lastK_ || utc != current_.utc)
+      {
+        if (current_.columns > 0)
+          {
+            previous_ = current_;
+            if (!showPrevious_) selT0_ = selT1_ = -1;
+          }
+        current_.clear ();
+        current_.utc = utc;
+        current_.trPeriod = trPeriod;
+        lastK_ = 0;
+      }
+    int const n = std::min (k, int (trPeriod * 12000));
+    if (current_.samples.size () < n)
+      {
+        int const from = current_.samples.size ();
+        current_.samples.resize (n);
+        std::copy (d2 + from, d2 + n, current_.samples.begin () + from);
+      }
+    lastK_ = k;
+    compute (current_, n);
+    if (!showPrevious_ && isVisible ()) {zoom_->update (); full_->update ();}
+  }
+
+  void PingDisplay::compute (PingPeriod & p, int upTo)
+  {
+    int const total = int (p.trPeriod * 100);
+    if (p.waterfall.isNull ())
+      {
+        p.waterfall = QImage {total, kBins, QImage::Format_RGB32};
+        p.waterfall.fill (colour (0.f));
+        p.power.fill (-200.f, total);
+      }
+    std::vector<std::complex<float>> buf (kFft);
+    static std::vector<float> window;
+    if (window.empty ())
+      for (int i = 0; i < kFft; ++i) window.push_back (0.5f - 0.5f * std::cos (2 * float (M_PI) * i / (kFft - 1)));
+    std::vector<float> col (kBins);
+    while (p.columns < total && p.columns * kHop + kFft <= upTo)
+      {
+        int const s0 = p.columns * kHop;
+        for (int i = 0; i < kFft; ++i) buf[i] = {p.samples[s0 + i] * window[i], 0.f};
+        fft (buf);
+        double sum = 0;
+        for (int b = 0; b < kBins; ++b)
+          {
+            float const pw = std::norm (buf[b]) + 1e-3f;
+            col[b] = 10.f * std::log10 (pw);
+            if (b >= 9 && b <= 119) sum += pw;   // 200-2800 Hz
+          }
+        p.power[p.columns] = float (10.0 * std::log10 (sum + 1e-3));
+        // rumore: mediana delle colonne e dei bin gia' calcolati (aggiornata ogni secondo)
+        if (p.columns % 100 == 0 || p.noiseDb == 0.f)
+          {
+            std::vector<float> pv (p.power.begin (), p.power.begin () + p.columns + 1);
+            std::nth_element (pv.begin (), pv.begin () + pv.size () / 2, pv.end ());
+            p.noiseDb = pv[pv.size () / 2];
+          }
+        float const binNoise = p.noiseDb - 10.f * std::log10 (111.f);
+        for (int b = 0; b < kBins; ++b)
+          p.waterfall.setPixel (p.columns, kBins - 1 - b, colour ((col[b] - binNoise - 3.f) / 22.f));
+        ++p.columns;
+      }
+  }
+
+  int PingDisplay::pingDurationMs (PingPeriod const& p, double t) const
+  {
+    if (p.columns == 0) return 0;
+    int c = std::max (0, std::min (p.columns - 1, int (t * 100)));
+    // il picco vicino al tempo della decodifica, poi quanto resta sopra il rumore + 3 dB
+    int best = c;
+    for (int i = std::max (0, c - 30); i < std::min (p.columns, c + 60); ++i) if (p.power[i] > p.power[best]) best = i;
+    float const thr = p.noiseDb + 3.f;
+    if (p.power[best] < thr) return 0;
+    int a = best, b = best;
+    while (a > 0 && p.power[a - 1] >= thr) --a;
+    while (b < p.columns - 1 && p.power[b + 1] >= thr) ++b;
+    return (b - a + 1) * 10;
+  }
+
+  void PingDisplay::addDecodeLine (QString const& line, bool picked)
+  {
+    // (i6,i4,f5.1,i5,a4,a37): utc, dB, t, DF, simbolo, messaggio
+    QString const l = QString {line}.remove (QChar {0}).replace ('\n', ' ');
+    if (l.size () < 28) return;
+    PingDecode d;
+    d.utc = l.left (6).trimmed ();
+    d.snr = l.mid (6, 4).trimmed ().toInt ();
+    d.t = l.mid (10, 5).trimmed ().toDouble ();
+    d.df = l.mid (15, 5).trimmed ().toInt ();
+    d.message = l.mid (24).trimmed ();
+    d.picked = picked;
+    if (d.message.isEmpty ()) return;
+    auto & per = (current_.utc == d.utc || previous_.utc != d.utc) ? current_ : previous_;
+    for (auto const& e : per.decodes)
+      if (e.message == d.message && std::fabs (e.t - d.t) < 0.3) return;
+    d.number = per.decodes.size () + 1;
+    d.durationMs = pingDurationMs (per, d.t);
+    per.decodes << d;
+    refreshList ();
+    zoom_->update ();
+    full_->update ();
+  }
+
+  void PingDisplay::select (double t0, double t1, bool wide)
+  {
+    selT0_ = t0;
+    selT1_ = t1;
+    selWide_ = wide;
+    refreshList ();
+    zoom_->update ();
+    full_->update ();
+    Q_EMIT pick (t0, t1, wide);
+  }
+
+  void PingDisplay::refreshList ()
+  {
+    auto const& per = shown ();
+    double const T = per.trPeriod > 0 ? per.trPeriod : 30.0;
+    if (selT0_ >= 0)
+      zoomTitle_->setText (QString {"<b>%1</b> · %2"}.arg (tr ("Selected ping"),
+                             tr ("zoom of the area clicked below (%1–%2 s)").arg (selT0_, 0, 'f', 1).arg (selT1_, 0, 'f', 1)));
+    else
+      zoomTitle_->setText (QString {"<b>%1</b> · %2"}.arg (tr ("Selected ping"), tr ("click on a ping below")));
+    fullTitle_->setText (QString {"<b>%1</b> · %2 · 0–%3 s%4"}.arg (tr ("Whole period"), per.utc.isEmpty () ? "—" : per.utc)
+                         .arg (T, 0, 'f', 0).arg (showPrevious_ ? QString {" · "} + tr ("previous") : QString {}));
+    QStringList rows;
+    for (auto const& d : per.decodes)
+      rows << QString {"%1  %2  %3  %4  %5  %6  %7%8"}.arg (d.number, -2).arg (d.utc).arg (d.t, 5, 'f', 1)
+                .arg (QString::asprintf ("%+d", d.snr), 4).arg (d.durationMs, 5).arg (d.df, 5).arg (d.message)
+                .arg (d.picked ? QString {"   ← "} + tr ("click") : QString {});
+    rows << QString {"<span>%1</span>"}.arg (tr ("the Dec number matches the red line on the spectrum; the ms column is the ping length"));
+    list_->setPlainText (rows.join ('\n').remove ("<span>").remove ("</span>"));
+  }
+}

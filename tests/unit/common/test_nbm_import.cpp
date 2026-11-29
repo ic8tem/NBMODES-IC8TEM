@@ -5,6 +5,11 @@
 #include <QTemporaryDir>
 #include "widgets/NbmImport.hpp"
 
+#include "widgets/itoneAndicw.h"
+// Simboli normalmente di MainWindow, richiesti dal trasmettitore TCI dentro wsjt_qt (link statico su Windows)
+int volatile itone[MAX_NUM_SYMBOLS] {};
+float gran () {return 0;}
+
 class TestNbmImport : public QObject
 {
   Q_OBJECT

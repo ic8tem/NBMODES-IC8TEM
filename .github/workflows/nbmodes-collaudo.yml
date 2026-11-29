@@ -59,7 +59,8 @@ jobs:
           avviso di trasmissione fuori dai limiti di banda, filtri DXCC/quadrati/continenti (casella Filtri),
           DX cluster in finestra separata con impostazioni e spot dal tasto destro, importazione da MSHV-IC8TEM
           voce per voce (menu File), aircraft scatter (Strumenti: finestre ADS-B verso il DX, avviso, messaggio KST),
-          credenziali nel portachiavi del sistema.
+          credenziali nel portachiavi del sistema, display meteor scatter del bozzetto PingMS (MSK144, clic sui ping),
+          ALL.TXT mensile, WAV salvati conservati N giorni, finestre per famiglia di modi.
           Non ancora presenti: popup 3 (dati LIVETROPOVHF per l'AS), 7 (doppio ascolto RSP1 + radio),
           9 (SDRangel), decoder SD di MSHV.
 

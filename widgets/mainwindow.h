@@ -123,7 +123,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 // extern int volatile icw[NUM_CW_SYMBOLS];	    //Dits for CW ID
 
 //--------------------------------------------------------------- MainWindow
-namespace nbm {class PskHeard; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot;}
+namespace nbm {class PskHeard; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay;}
 namespace Ui {
 class MainWindow;
 }
@@ -1347,12 +1347,20 @@ private:
   void nbmClusterSpotDialog (QString const& decodedLine);
   void nbmApplyClusterSettings ();
   void nbmImportMshv ();   // G4 popup 6
+  // P2: finestre per famiglia di modi, WAV salvati conservati per N giorni
+  static QString nbmModeFamily (QString const& mode);
+  void nbmSaveFamilyWindows (QString const& family);
+  void nbmRestoreFamilyWindows (QString const& family);
+  void nbmPruneSavedWav ();
+  bool configureModeSetup (QString const& mode);
   // G4 popup 1, 2, 4: aircraft scatter
   void nbmSetupAircraft ();
   void nbmAircraftPoll ();
   void nbmAircraftAlert (QVariant const& window);
   void nbmAircraftKst ();
   QObject * m_nbmAs {nullptr};
+  QPointer<nbm::PingDisplay> m_nbmPing;   // G3
+  void nbmPingPick (double t0, double t1, bool wide);
   void nbmLoadFilter ();
   void nbmFilterDialog ();
   bool nbmFilterAccepts (DecodedText const&);
