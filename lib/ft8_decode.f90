@@ -27,6 +27,7 @@ module ft8_decode
    contains
      procedure :: initialize => initialize_ft8_decoder
      procedure :: decode
+     procedure :: decode_drift
      procedure :: reset => reset_ft8_decoder
      procedure :: release_input => release_ft8_input
   end type ft8_decoder
@@ -402,6 +403,97 @@ contains
    end associate
    return
 end subroutine decode
+
+
+! NBMODES-IC8TEM (D2): recupero dei segnali FT8 con drift lineare (VHF e oltre), come
+! MadModem di IZ6NNH: ricerca delle ipotesi (inizio, frequenza, drift) sui soli simboli
+! di sincronismo attorno a nfqso, de-chirp dell'audio e decodifica normale (LDPC + CRC).
+! La decodifica trovata esce con il segno "d" (nap=10). Gira solo se chiamata dal motore.
+  subroutine decode_drift(this,callback,iwave,nQSOProgress,nfqso,nftx,ndepth,ncontest, &
+       lft8apon,lapcqonly,napwid,mycall12,hiscall12,maxrate,nfound)
+    use iso_c_binding, only: c_int,c_short,c_float
+    use ft8_codec_context, only: get_ft8_codec_state
+    include 'ft8/ft8_params.f90'
+    class(ft8_decoder), intent(inout) :: this
+    procedure(ft8_decode_callback) :: callback
+    integer*2, intent(in) :: iwave(NPTS)
+    integer, intent(in) :: nQSOProgress,nfqso,nftx,ndepth,ncontest,napwid
+    logical, intent(in) :: lft8apon,lapcqonly
+    character*12, intent(in) :: mycall12,hiscall12
+    real, intent(in) :: maxrate
+    integer, intent(out) :: nfound
+    interface
+       function nbm_drift_search(iw,npts,marker,rate,hyp) bind(C,name='nbm_ft8_drift_search') result(n)
+         import c_int,c_short,c_float
+         integer(c_short), intent(in) :: iw(*)
+         integer(c_int), value :: npts
+         real(c_float), value :: marker,rate
+         real(c_float), intent(out) :: hyp(3,12)
+         integer(c_int) :: n
+       end function nbm_drift_search
+       subroutine nbm_drift_dechirp(ih,out) bind(C,name='nbm_ft8_drift_dechirp')
+         import c_int,c_float
+         integer(c_int), value :: ih
+         real(c_float), intent(out) :: out(*)
+       end subroutine nbm_drift_dechirp
+    end interface
+    parameter (MAXCAND=50)
+    real(c_float) :: hyp(3,12)
+    real, allocatable :: ddr(:)
+    real sbase(NH1),candidate(3,MAXCAND)
+    integer apsym2(58),aph10(10),itone(NN)
+    character*12 my12,his12
+    character*37 msg37
+    logical newdat,lsub,lagain
+    type(ft8_signal_evidence) :: evidence
+    type(pack77_state), pointer :: codec
+    integer n,ih,iaptype,nharderrors,nbadcrc,iappass,ncand,maxc,ifa,ifb,nsnr,ncont,nprog,nfq,nft,ndep,napw
+    real f1,xdt,xbase,dmin,xsnr,qual,syncmin
+
+    nfound=0
+    n=nbm_drift_search(iwave,int(NPTS,c_int),real(nfqso,c_float),real(maxrate,c_float),hyp)
+    if(n.le.0) return
+    codec => this%knowledge
+    if(.not.associated(codec)) codec => get_ft8_codec_state()
+    my12=mycall12
+    his12=hiscall12
+    ncont=ncontest
+    call ft8apset(my12,his12,ncont,apsym2,aph10,codec)
+    allocate(ddr(NPTS))
+    this%callback => callback
+    do ih=1,n
+       call nbm_drift_dechirp(int(ih-1,c_int),ddr)
+       ! fondo di rumore per l'S/N attorno alla frequenza corretta
+       ifa=max(100,nint(hyp(2,ih))-200)
+       ifb=min(4900,nint(hyp(2,ih))+200)
+       maxc=MAXCAND
+       syncmin=1.3
+       call sync8(ddr,NPTS,ifa,ifb,syncmin,nint(hyp(2,ih)),maxc,candidate,ncand,sbase)
+       f1=hyp(2,ih)
+       xdt=hyp(1,ih)-0.5          ! ft8b vuole DT (0 = inizio nominale a 0,5 s)
+       xbase=10.0**(0.1*(sbase(max(1,nint(f1/3.125)))-40.0))
+       newdat=.true.
+       lsub=.false.
+       lagain=.false.
+       nprog=nQSOProgress
+       nfq=nint(f1)
+       nft=nftx
+       ndep=ndepth
+       napw=napwid
+       msg37=' '
+       call ft8b(ddr,newdat,nprog,nfq,nft,ndep,50,lft8apon,lapcqonly,napw,lsub,lagain, &
+            ncont,1,iaptype,my12,his12,f1,xdt,xbase,apsym2,aph10,nharderrors,dmin,  &
+            nbadcrc,iappass,msg37,xsnr,itone,codec,evidence)
+       if(nbadcrc.eq.0 .and. msg37(1:1).ne.' ') then
+          nsnr=nint(xsnr)
+          qual=1.0-(nharderrors+dmin)/60.0
+          call this%callback(10.0,nsnr,xdt-0.5,f1,msg37,10,qual,evidence)
+          nfound=1
+          exit
+       endif
+    enddo
+    deallocate(ddr)
+  end subroutine decode_drift
 
 subroutine timestamp(tsec,tseq,ctime)
   real*8 tsec,tseq

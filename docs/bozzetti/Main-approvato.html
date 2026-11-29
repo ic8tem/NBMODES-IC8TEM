@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>NBMODES-IC8TEM – finestra principale</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--link)}a:hover{text-decoration:underline}
+.dec{font-family:"Courier New","Liberation Mono",monospace;font-size:13px;line-height:20px}
+.c-cq{color:var(--dc-cq)}.c-my{color:var(--dc-mycall);font-weight:700}.c-std{color:var(--dc-std)}.c-dxcc{background:var(--dc-dxccbg);color:var(--dc-cq);font-weight:700}.c-grid{background:var(--dc-gridbg);color:var(--dc-cq);font-weight:700}.c-tx{background:var(--dc-txbg);color:#000}
+</style>
+</helmet>
+<div style="{{themeVars}};min-height:900px;background:var(--back);color:var(--fore);font-family:Inter,'Segoe UI',system-ui,sans-serif;font-size:{{uiSize}};display:flex;flex-direction:column">
+
+  <div style="display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--bar);border-bottom:1px solid var(--barborder);color:var(--barfore);flex-wrap:wrap">
+    <div style="font-size:22px;font-weight:700;letter-spacing:.5px">NBMODES-IC8TEM</div>
+    <div style="color:var(--barmuted);line-height:1.25">modi digitali a banda stretta<br>a cura di Costantino IC8TEM</div>
+    <nav style="display:flex;gap:4px;margin-left:24px;flex-wrap:wrap">
+      <a href="#" style="color:var(--barfore);text-decoration:none;padding:6px 10px">File</a>
+      <a href="#" style="color:var(--barfore);text-decoration:none;padding:6px 10px">Configurazione</a>
+      <a href="#" style="color:var(--barfore);text-decoration:none;padding:6px 10px">Vista</a>
+      <a href="#" style="color:var(--barfore);text-decoration:none;padding:6px 10px">Decodifica</a>
+      <a href="#" style="color:var(--barfore);text-decoration:none;padding:6px 10px">Strumenti</a>
+      <a href="#" style="color:var(--barfore);text-decoration:none;padding:6px 10px">Aiuto</a>
+    </nav>
+    <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
+      <a href="Spettro.dc.html" style="color:var(--barfore);text-decoration:none;border:1px solid var(--barbtn);border-radius:6px;padding:7px 12px">Apri spettro</a>
+      <a href="PingMS.dc.html" style="color:var(--barfore);text-decoration:none;border:1px solid var(--barbtn);border-radius:6px;padding:7px 12px">Apri display MS</a>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:6px;padding:10px 20px;border-bottom:1px solid var(--border);flex-wrap:wrap">
+    <span style="color:var(--muted);margin-right:6px">Modo</span>
+    <button style="background:var(--accent);color:var(--accentfore);border:0;border-radius:14px;padding:5px 12px;font:inherit;font-weight:600">FT8</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">FT4</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">FT2</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">Q65</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">JT65</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">JT9</button>
+    <span style="width:1px;height:20px;background:var(--pillborder);margin:0 6px"></span>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">MSK144</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">MSKMS</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">FSK441</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">JTMS</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">ISCAT</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">JT6M</button>
+    <span style="width:1px;height:20px;background:var(--pillborder);margin:0 6px"></span>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">PI4</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">WSPR</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">Echo</button>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:6px;padding:10px 20px;border-bottom:1px solid var(--border);flex-wrap:wrap">
+    <span style="color:var(--muted);margin-right:6px">Banda</span>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">160 m</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">80 m</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">40 m</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">30 m</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">20 m</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">17 m</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">15 m</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">12 m</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">10 m</button>
+    <span style="width:1px;height:20px;background:var(--pillborder);margin:0 6px"></span>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">6 m</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">4 m</button>
+    <button style="background:var(--accent);color:var(--accentfore);border:0;border-radius:14px;padding:5px 12px;font:inherit;font-weight:600">2 m</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">70 cm</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">23 cm</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">13 cm</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">3 cm</button>
+    <button style="background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit">1,25 cm</button>
+    <span style="margin-left:auto;color:var(--muted)">bande scelte in Configurazione</span>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:16px;padding:16px 20px;flex:1">
+    <div style="flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;flex-wrap:wrap;gap:16px">
+        <section style="flex:1 1 300px;min-width:0;background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden">
+          <div style="display:flex;justify-content:space-between;padding:8px 12px;background:var(--head);color:var(--fore2);font-weight:600"><span>Attività di banda</span><span style="color:var(--muted);font-weight:400">UTC · dB · DT · Freq · Messaggio</span></div>
+          <div class="dec" style="padding:8px 12px;overflow-x:auto;white-space:pre">
+<div class="c-grid">093715  -12  0.2  1183 ~  CQ OH9ZZZ KP36        <span style="color:var(--green)">●</span></div>
+<div class="c-std">093715   -4  0.1   714 ~  DL1ABC G4XYZ -08</div>
+<div class="c-my">093715  -19  0.3  1502 ~  IC8TEM SP9ABC KN09 <span style="color:var(--orange)">d</span></div>
+<div class="c-dxcc">093715   -7 -0.1  2010 ~  CQ DX EA8XYZ IL18     <span style="color:var(--green)">●</span></div>
+<div class="c-std">093715  -16  0.4   402 ~  YO2XYZ OK1XYZ RR73</div>
+<div style="color:var(--muted)">--------------------------------- 093730</div>
+<div class="c-cq">093745  -21  0.2   925 ~  CQ 9A1XYZ JN75  AP2</div>
+<div class="c-std">093745   -9  0.0  1611 ~  I4XYZ F6XYZ R-11</div>
+          </div>
+        </section>
+        <section style="flex:1 1 300px;min-width:0;background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden">
+          <div style="display:flex;justify-content:space-between;padding:8px 12px;background:var(--head);color:var(--fore2);font-weight:600"><span>Frequenza RX · 1500 Hz</span><span style="color:var(--muted);font-weight:400">per me e QSO in corso</span></div>
+          <div class="dec" style="padding:8px 12px;overflow-x:auto;white-space:pre">
+<div class="c-tx">093645  TX 1500 ~  SP9ABC IC8TEM JN70</div>
+<div class="c-my">093715  -19  0.3  1502 ~  IC8TEM SP9ABC KN09 <span style="color:var(--orange)">d</span></div>
+<div class="c-tx">093730  TX 1500 ~  SP9ABC IC8TEM -19</div>
+          </div>
+        </section>
+      </div>
+
+      <section style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:220px">
+          <div style="font-family:'Courier New','Liberation Mono',monospace;font-size:30px;font-weight:700;color:var(--fore)">144.174 000</div>
+          <label style="display:flex;flex-direction:column;gap:3px;color:var(--muted)">Profilo radio<select style="background:var(--panel);color:var(--fore);border:1px solid var(--pillborder);border-radius:5px;padding:5px 6px;font:inherit"><option>IC-7610 + transverter 2 m</option><option>IC-9700 (diretto)</option><option>IC-7300 + transverter 2 m</option><option>SunSDR · TCI + transverter</option><option>Nuovo profilo…</option></select></label>
+          <div style="color:var(--muted)">IC-7610 · Icom LAN · USB-D</div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span style="background:var(--warnbg);color:var(--orange);border-radius:4px;padding:2px 7px;font-weight:600">TRV</span><span style="color:var(--muted)">RX +116,000 000 · TX +116,000 000 MHz · alla radio 28.174 000</span></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <label style="display:flex;flex-direction:column;gap:3px;color:var(--muted)">DX Call<input value="SP9ABC" style="width:110px;background:var(--panel);color:var(--fore);border:1px solid var(--pillborder);border-radius:5px;padding:6px 8px;font:inherit"></label>
+            <label style="display:flex;flex-direction:column;gap:3px;color:var(--muted)">Locatore<input value="KN09" style="width:70px;background:var(--panel);color:var(--fore);border:1px solid var(--pillborder);border-radius:5px;padding:6px 8px;font:inherit"></label>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;flex:1 1 360px">
+          <div class="dec" style="background:var(--panel);border:1px solid var(--pillborder);border-radius:5px;padding:4px 8px">Tx1  SP9ABC IC8TEM JN70</div>
+          <div class="dec" style="background:var(--accentsoft);border:1px solid var(--accent);border-radius:5px;padding:4px 8px">Tx2  SP9ABC IC8TEM -19</div>
+          <div class="dec" style="background:var(--panel);border:1px solid var(--pillborder);border-radius:5px;padding:4px 8px">Tx3  SP9ABC IC8TEM R-19</div>
+          <div class="dec" style="background:var(--panel);border:1px solid var(--pillborder);border-radius:5px;padding:4px 8px">Tx4  SP9ABC IC8TEM RR73</div>
+          <div class="dec" style="background:var(--panel);border:1px solid var(--pillborder);border-radius:5px;padding:4px 8px">Tx5  SP9ABC IC8TEM 73</div>
+          <div class="dec" style="background:var(--panel);border:1px solid var(--pillborder);border-radius:5px;padding:4px 8px">Tx6  CQ IC8TEM JN70</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button style="background:var(--accent);color:var(--accentfore);border:0;border-radius:6px;padding:10px 16px;font:inherit;font-weight:600;min-height:44px">Abilita TX</button>
+          <button style="background:var(--pill);color:var(--fore);border:1px solid var(--pillborder);border-radius:6px;padding:10px 16px;font:inherit;min-height:44px">Ferma TX</button>
+          <button style="background:var(--pill);color:var(--fore);border:1px solid var(--pillborder);border-radius:6px;padding:10px 16px;font:inherit;min-height:44px">Monitor</button>
+          <button style="background:var(--pill);color:var(--fore);border:1px solid var(--pillborder);border-radius:6px;padding:10px 16px;font:inherit;min-height:44px">Decodifica</button>
+        </div>
+      </section>
+    </div>
+
+    <aside style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:16px">
+      <section style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px">
+        <div style="font-weight:600">Decodifica</div>
+        <label style="display:flex;justify-content:space-between;gap:8px"><span>Noise blanker NB2 (con e senza)</span><input type="checkbox" checked></label>
+        <label style="display:flex;justify-content:space-between;gap:8px"><span>Recupero drift ±2 Hz/s (da 144 MHz)</span><input type="checkbox" checked></label>
+        <label style="display:flex;justify-content:space-between;gap:8px"><span>AP storico</span><input type="checkbox" checked></label>
+        <label style="display:flex;justify-content:space-between;gap:8px"><span>Profondità</span><select style="background:var(--panel);color:var(--fore);border:1px solid var(--pillborder);border-radius:5px;font:inherit"><option>Deep</option><option>Normal</option><option>Fast</option></select></label>
+      </section>
+      <section style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between"><span style="font-weight:600">Q65 Pile-up</span><span style="color:var(--muted)">FTOL multiplo ±25 Hz</span></div>
+        <div class="dec" style="white-space:pre;color:var(--fore2)">#  Freq  Call    Loc   El  Età</div>
+        <div class="dec" style="white-space:pre">1  1012  K1XYZ   FN42  31  0.2h</div>
+        <div class="dec" style="white-space:pre">2  1188  JA1XYZ  PM95  12  0.5h</div>
+        <div class="dec" style="white-space:pre;color:var(--orange)">3  1340  VK2XYZ  QF56   8  1.1h  #</div>
+      </section>
+      <section style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:6px;color:var(--fore2)">
+        <div style="font-weight:600;color:var(--fore)">Stato</div>
+        <div>CAT: Icom LAN collegato · Hamlib 4.7.2</div>
+        <div>TX delay 80 ms · coda 40 ms</div>
+        <div>PSK Reporter attivo · LoTW aggiornato</div>
+        <div>Doppler: CFOM</div>
+      </section>
+    </aside>
+  </div>
+
+  <div style="display:flex;gap:18px;flex-wrap:wrap;padding:8px 20px;background:var(--bar);border-top:1px solid var(--barborder);color:var(--barmuted)">
+    <span>Legenda:</span><span><span style="color:var(--green)">●</span> utente LoTW</span><span><span style="color:var(--orange)">d</span> recuperato col drift</span><span>AP2 = a priori</span><span># = ti ha ricevuto (Pile-up)</span><span style="margin-left:auto">Dati d'esempio</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema": {"editor": "enum", "options": ["Chiaro", "Notte", "Nero", "Pastello azzurro", "Scia meteorica"], "default": "Chiaro"}, "uiScale": {"editor": "enum", "options": ["90%", "100%"], "default": "90%"}, "$preview": {"width": 1440, "height": 900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T={"Chiaro": "--back:#F0F0F0;--panel:#FFFFFF;--card:#FFFFFF;--head:#E6E8F0;--border:#D5DCEA;--fore:#000000;--fore2:#1B2430;--muted:#6D6D6D;--bar:#1E293B;--barborder:#2C384F;--barfore:#E2E8F0;--barmuted:#94A3B8;--barbtn:#475569;--accent:#1F6FD1;--accentfore:#FFFFFF;--accentsoft:#EBF5FF;--pill:#FFFFFF;--pillfore:#2554A0;--pillborder:#D5DCEA;--green:#139650;--orange:#D97B00;--warnbg:#FFF5DC;--link:#1F6FD1;--dc-cq:#000000;--dc-mycall:#ff0000;--dc-std:#707070;--dc-tx:#eeee00;--dc-dxcc:#c000c0;--dc-grid:#00a0a0;--dc-cqz:#c08000;--dc-ituz:#90b000;--dc-px:#00a040;--dc-newcall:#a0a030;--dc-worked:#00ff00;--dc-txbg:#eeee00;--dc-dxccbg:#c000c0;--dc-gridbg:#00a0a0", "Notte": "--back:#0B1220;--panel:#121B2E;--card:#121B2E;--head:#1A2640;--border:#24314F;--fore:#DBE4F5;--fore2:#C3CEE3;--muted:#7F8DB0;--bar:#060B16;--barborder:#24314F;--barfore:#DBE4F5;--barmuted:#7F8DB0;--barbtn:#2E4870;--accent:#5FA8FF;--accentfore:#0B1220;--accentsoft:#162846;--pill:#1C2842;--pillfore:#DBE4F5;--pillborder:#24314F;--green:#3DDC84;--orange:#FFB340;--warnbg:#4A3A1A;--link:#5FA8FF;--dc-cq:#e6e6e6;--dc-mycall:#ff2424;--dc-std:#8f8f8f;--dc-tx:#eeee00;--dc-dxcc:#ff3fff;--dc-grid:#5fffff;--dc-cqz:#ffbf3f;--dc-ituz:#dfff4f;--dc-px:#5fff9f;--dc-newcall:#cfcf5f;--dc-worked:#00ff00;--dc-txbg:#aeae00;--dc-dxccbg:#b600b6;--dc-gridbg:#007373", "Nero": "--back:#000000;--panel:#121212;--card:#121212;--head:#222222;--border:#343434;--fore:#EBEBEB;--fore2:#D0D0D0;--muted:#8C8C8C;--bar:#0C0C0C;--barborder:#343434;--barfore:#EBEBEB;--barmuted:#8C8C8C;--barbtn:#444444;--accent:#50B4FF;--accentfore:#000000;--accentsoft:#0E1E38;--pill:#202020;--pillfore:#EBEBEB;--pillborder:#343434;--green:#3CEB82;--orange:#FFAA28;--warnbg:#46340E;--link:#50B4FF;--dc-cq:#e6e6e6;--dc-mycall:#ff0000;--dc-std:#8f8f8f;--dc-tx:#eeee00;--dc-dxcc:#ff3fff;--dc-grid:#5fffff;--dc-cqz:#ffbf3f;--dc-ituz:#dfff4f;--dc-px:#5fff9f;--dc-newcall:#cfcf5f;--dc-worked:#00ff00;--dc-txbg:#aeae00;--dc-dxccbg:#b600b6;--dc-gridbg:#007373", "Pastello azzurro": "--back:#D3E6F9;--panel:#F6FAFE;--card:#F0F7FD;--head:#C0DBF6;--border:#C7E0F8;--fore:#000000;--fore2:#1B2430;--muted:#5E6670;--bar:#1E293B;--barborder:#2C384F;--barfore:#E2E8F0;--barmuted:#94A3B8;--barbtn:#475569;--accent:#1F6FD1;--accentfore:#FFFFFF;--accentsoft:#E9F2FC;--pill:#F0F7FD;--pillfore:#2554A0;--pillborder:#C7E0F8;--green:#139650;--orange:#D97B00;--warnbg:#FFF5DC;--link:#1F6FD1;--dc-cq:#000000;--dc-mycall:#e80000;--dc-std:#707070;--dc-tx:#eeee00;--dc-dxcc:#c000c0;--dc-grid:#008080;--dc-cqz:#9c6800;--dc-ituz:#657b00;--dc-px:#008535;--dc-newcall:#767624;--dc-worked:#008500;--dc-txbg:#eeee00;--dc-dxccbg:#c000c0;--dc-gridbg:#00a0a0", "Scia meteorica": "--back:#161230;--panel:#1C1740;--card:#1C1740;--head:#221C47;--border:#3A3270;--fore:#EEEBFA;--fore2:#D9D4F0;--muted:#B3ADD6;--bar:#0E0B22;--barborder:#3A3270;--barfore:#EEEBFA;--barmuted:#B3ADD6;--barbtn:#3A3270;--accent:#38BDF8;--accentfore:#0E0B22;--accentsoft:#0B2233;--pill:#2B2160;--pillfore:#EEEBFA;--pillborder:#3A3270;--green:#86EFAC;--orange:#FB923C;--warnbg:#3A2312;--link:#38BDF8;--dc-cq:#e6e6e6;--dc-mycall:#ff2b2b;--dc-std:#8f8f8f;--dc-tx:#eeee00;--dc-dxcc:#ff3fff;--dc-grid:#5fffff;--dc-cqz:#ffbf3f;--dc-ituz:#dfff4f;--dc-px:#5fff9f;--dc-newcall:#cfcf5f;--dc-worked:#00ff00;--dc-txbg:#aeae00;--dc-dxccbg:#b600b6;--dc-gridbg:#007373"};
+    const s = this.props.uiScale ?? '90%';
+    return { uiSize: s === '100%' ? '15px' : '13.5px', themeVars: T[this.props.tema] || T['Chiaro'] };
+  }
+}
+</script>
+</body>
+</html>

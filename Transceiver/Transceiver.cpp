@@ -44,6 +44,7 @@ QDebug operator << (QDebug d, Transceiver::TransceiverState const& s)
     << "; LEVEL: " << s.level_ << "dBm"
     << "; POWER: " << s.power_ << "mWatts"
     << "; SWR: " << s.swr_
+    << "; ALC: " << s.alc_
     << "; TUNING_RANGES: " << s.tuning_ranges_.size ()
     << "; TX_SESSION: " << s.tx_request_.session_id.value ()
     << "; TX_GENERATION: " << s.tx_request_.generation.value ()
@@ -67,6 +68,7 @@ std::ostream& operator << (std::ostream& os, Transceiver::TransceiverState const
     << "; PTT: " << (s.ptt_ ? "on" : "off")
     << "; POWER: " << s.power_ << "mWatts"
     << "; SWR: " << s.swr_
+    << "; ALC: " << s.alc_
     << "; TUNE: " << s.tune_
     << "; TX_SESSION: " << s.tx_request_.session_id.value ()
     << "; TX_GENERATION: " << s.tx_request_.generation.value ()
@@ -103,6 +105,7 @@ bool operator != (Transceiver::TransceiverState const& lhs, Transceiver::Transce
     || lhs.level_ != rhs.level_
     || lhs.power_ != rhs.power_
     || lhs.swr_ != rhs.swr_
+    || lhs.alc_ != rhs.alc_
     || lhs.tuning_ranges_ != rhs.tuning_ranges_;
 }
 

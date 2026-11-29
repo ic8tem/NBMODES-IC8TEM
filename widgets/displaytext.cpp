@@ -26,6 +26,8 @@
 #include "Radio.hpp"
 #include "Decoder/decodedtext.h"
 #include "Network/LotWUsers.hpp"
+#include "NbmPskHeard.hpp"
+#include "logbook/DirectedCq.hpp"
 #include "models/DecodeHighlightingModel.hpp"
 #include "logbook/logbook.h"
 #include "Logger.hpp"
@@ -329,6 +331,24 @@ void DisplayText::insertLineSpacer(QString const& line)
   insertText (line, "#d3d3d3");
 }
 
+nbm::WorkedStyle& nbm::workedStyle ()
+{
+  static WorkedStyle style;
+  return style;
+}
+
+QString& nbm::colourBand ()
+{
+  static QString band;
+  return band;
+}
+
+QString& nbm::currentDxCall ()
+{
+  static QString call;
+  return call;
+}
+
 namespace
 {
   using Highlight = DecodeHighlightingModel::Highlight;
@@ -338,7 +358,7 @@ namespace
     if (config)
       {
         auto const resolved = DecodeHighlightingModel::resolve_colors (
-          config->decode_highlighting ().items (), types, *bg, *fg);
+          config->decode_highlighting_for_band (nbm::colourBand ()).items (), types, *bg, *fg);
         *bg = resolved.background_;
         *fg = resolved.foreground_;
         return resolved.type_;
@@ -375,6 +395,16 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
     {
       format.setForeground (fg);
     }
+  // NBMODES: barrato / sottolineato / grassetto decisi da displayDecodedText per questa riga
+  format.setFontStrikeOut (m_nbmStrike);
+  format.setFontUnderline (m_nbmUnderline || m_nbmPskUnderline);
+  if (m_nbmPskUnderline)
+    {
+      format.setUnderlineStyle (QTextCharFormat::SingleUnderline);
+      format.setUnderlineColor (QColor {0xff, 0xc8, 0x00});   // giallo PSKReporter
+    }
+  format.setFontWeight (m_nbmBold ? QFont::Bold : char_font_.weight ());
+  m_nbmStrike = m_nbmUnderline = m_nbmBold = m_nbmPskUnderline = false;
   if (cursor.position ())
     {
       cursor.insertBlock (block_format, format);
@@ -630,6 +660,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
                                      int points, QString distance, bool alertsMuted,
                                      DecodeClassification const * classification)
 {
+  nbm::colourBand () = currentBand;   // C5
   auto const ownClassification = classification ? DecodeClassification {}
     : classifyDecode (decodedText, mode, currentBand, logBook, &m_config->lotw_users ());
   auto const& facts = classification ? *classification : ownClassification;
@@ -771,6 +802,43 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         }
     }
 
+  // NBMODES-IC8TEM (stile JTDX): ogni riga prende un colore, qualunque sia il messaggio
+  // (CQ, rapporti, RRR, 73). Novita' -> sfondo della novita' (priorita' scelte in Impostazioni ›
+  // Colori) e grassetto; nessuna novita' -> "gia' lavorato" (verde e barrato, modificabile).
+  {
+    auto const& style = nbm::workedStyle ();
+    if (style.everyLine && displayDXCCEntity && facts.worked && facts.entity && !facts.sender.isEmpty ())
+      {
+        highlight_types news;
+        for (auto t : facts.highlights)
+          if (t != Highlight::CQ && t != Highlight::LotW && t != Highlight::Uncertain) news.push_back (t);
+        if (!news.empty ())
+          {
+            if (!CQcall)   // le righe CQ hanno gia' i colori calcolati da appendWorkedB4
+              {
+                QColor nbg, nfg;
+                set_colours (m_config, &nbg, &nfg, news);
+                if (nbg.isValid ()) bg = nbg;
+                if (nfg.isValid ()) fg = nfg;
+              }
+            m_nbmBold = true;
+          }
+        else
+          {
+            if (style.background) bg = style.color;
+            m_nbmStrike = style.strike;
+            m_nbmUnderline = style.underline;
+          }
+        // C7: decodifica incerta (AP con "?"): testo grigio, il resto resta com'e'
+        if (std::find (facts.highlights.begin (), facts.highlights.end (), Highlight::Uncertain) != facts.highlights.end ())
+          {
+            QColor ubg, ufg;
+            set_colours (m_config, &ubg, &ufg, {Highlight::Uncertain});
+            if (ufg.isValid ()) fg = ufg;
+          }
+      }
+  }
+
   if (myCall.size ())
     {
       QString regexp {"[ <]" + myCall + "[ >]"};
@@ -789,13 +857,61 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
           if ((tw.size () > 0 && tw[0].contains(myCall)) or decodedText.clean_string().contains("; " + myCall)) {
             highlight_types types {Highlight::MyCall};
             set_colours (m_config, &bg, &fg, types);
+            m_nbmStrike = m_nbmUnderline = false;   // NBMODES: chi chiama me non e' mai barrato
+            m_nbmBold = true;                       // rosso grassetto come in JTDX
             if (m_config->alert_MyCall()) play_MyCall = true;
           } else {
             highlight_types types {Highlight::Tx};
             set_colours (m_config, &bg, &fg, types);
+            m_nbmStrike = m_nbmUnderline = false;
           }
         }
     }
+
+  // NBMODES (C2): righe del mio DX con altre stazioni (non con me) in grigio
+  {
+    auto const& dx = nbm::currentDxCall ();
+    if (dx.size () > 2 && myCall.size ())
+      {
+        auto const words = decodedText.messageWords ();
+        bool const hasDx = words.contains (dx) || words.contains ("<" + dx + ">");
+        bool const hasMe = decodedText.clean_string ().contains (myCall);
+        if (hasDx && !hasMe && !CQcall)
+          {
+            fg = QColor {0x80, 0x80, 0x80};
+            m_nbmBold = false;
+          }
+      }
+  }
+
+  // NBMODES (C8, C9): sottolineatura gialla per chi mi ha ricevuto su PSKReporter e
+  // segno LoTW a fine riga (facoltativo)
+  {
+    auto const& style = nbm::workedStyle ();
+    if (style.pskUnderline && !facts.sender.isEmpty () && nbm::pskHeardMe ().contains (facts.sender))
+      m_nbmPskUnderline = true;
+    if (style.lotwMark && std::find (facts.highlights.begin (), facts.highlights.end (), Highlight::LotW)
+        != facts.highlights.end ())
+      message = message.trimmed () + QStringLiteral (" ●");
+    // C11: CQ diretti. Quelli non per me (CQ NA dall'Europa, CQ DX dallo stesso continente)
+    // vanno in grigio con il segno; POTA/SOTA/WWFF/IOTA e contest hanno l'etichetta.
+    auto const w = nbm::directedCq (decodedText.clean_string ());
+    if (!w.isEmpty () && myCall.size ())
+      {
+        auto const mine = logBook.countries ()->lookup (myCall).continent;
+        auto const theirs = facts.entity ? facts.entity->continent : AD1CCty::Continent::UN;
+        if (!nbm::cqIsForMe (w, mine, theirs))
+          {
+            fg = QColor {0x90, 0x90, 0x90};
+            m_nbmBold = false;
+            message = message.trimmed () + QStringLiteral ("  ⊘ CQ ") + w;
+          }
+        else if (nbm::isActivityCq (w))
+          message = message.trimmed () + QStringLiteral ("  ▲ ") + w;
+        else if (nbm::isContestCq (w))
+          message = message.trimmed () + QStringLiteral ("  ⚑ ") + w;
+      }
+  }
 
   if (m_config->GridMap() && !m_bDisplayPoints) {
       if (ppfx) {               //NJ0A

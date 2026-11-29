@@ -54,6 +54,12 @@ public:
               AD1CCty::Record const&, bool& callB4, bool& countryB4,
               bool &gridB4, bool &continentB4, bool& CQZoneB4, bool& ITUZoneB4,
               QString const& currentBand = QString {}) const;
+  // NBMODES: gia' lavorato su una qualunque banda del gruppo (HF/VHF/UHF/Up)
+  void match_group (QString const& call, QString const& mode, QString const& grid,
+                    AD1CCty::Record const&, bool& callB4, bool& countryB4, bool& gridB4,
+                    QStringList const& bands) const;
+  // NBMODES: prefisso WPX gia' lavorato (bands vuoto = tutte le bande)
+  bool prefix_worked (QString const& prefix, QString const& mode, QStringList const& bands = {}) const;
   QByteArray QSOToADIF (QString const& hisCall, QString const& hisGrid, QString const& mode,
                         QString const& rptSent, QString const& rptRcvd, QDateTime const& dateTimeOn,
                         QDateTime const& dateTimeOff, QString const& band, QString const& comments,

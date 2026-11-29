@@ -122,8 +122,9 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 // extern int volatile icw[NUM_CW_SYMBOLS];	    //Dits for CW ID
 
 //--------------------------------------------------------------- MainWindow
+namespace nbm {class PskHeard; class WsprMemory; class WsprHeard; class RigctlServer;}
 namespace Ui {
-  class MainWindow;
+class MainWindow;
 }
 
 class QWidget;
@@ -187,6 +188,24 @@ class Cloudlog;
 #ifdef WIN32
 class MMTTYIF;
 #endif
+
+// NBMODES-IC8TEM: "visibile" in senso logico. Alcuni controlli di WSJT-X stanno nella finestra
+// "Altri comandi", che puo' essere chiusa: la logica guarda se il controllo e' stato nascosto per
+// il modo in uso (setVisible(false)), non se la sua finestra e' aperta.
+namespace nbm
+{
+  inline bool shown (QWidget const * w)
+  {
+    for (auto const * p = w; p; p = p->parentWidget ())
+      {
+        if (p->testAttribute (Qt::WA_WState_ExplicitShowHide) && p->testAttribute (Qt::WA_WState_Hidden)
+            && !p->isWindow ())
+          return false;
+        if (p->isWindow ()) break;
+      }
+    return true;
+  }
+}
 
 class MainWindow
   : public MultiGeometryWidget<3, QMainWindow>
@@ -1311,6 +1330,28 @@ private:
   void nbmArrangeMenus ();
   void nbmArrangeTxGrid ();
   void nbmApplyDecodeColors (QString const& theme);
+  void nbmApplyWorkedStyle ();
+  nbm::PskHeard * m_nbmPsk {nullptr};
+  nbm::RigctlServer * m_nbmRigctl {nullptr};   // R7
+  nbm::WsprMemory * m_nbmWsprMem {nullptr};      // bozzetto WSPR: nuovo quadrato/DXCC/record
+  nbm::WsprHeard * m_nbmWsprHeard {nullptr};     // bozzetto WSPR: chi mi ha ricevuto (WSPRnet)
+  void nbmBuildWsprPanels ();
+  void nbmRefreshWspr ();
+  void nbmShowWsprHeard ();
+  void nbmWsprTxStarted (QString const& message);
+  void nbmWriteDriftConfig ();   // D2
+  void nbmAlc (Transceiver::TransceiverState const&);   // R4: ALC letto, Vol TX abbassato se l'ALC lavora
+  unsigned m_nbmAlc {0};
+  qint64 m_nbmAlcLastStep {0};
+  QString nbmWsprSpotLine (QStringList const& rxFields, QString const& rxLine, QColor * bg, QColor * fg, bool * strike, bool * bold);
+  void nbmLevel (float db, float peakDb);   // barra di livello MS (0 dB = rumore giusto)
+  bool nbmIsMsMode () const;
+  void nbmSetFt8Activity (bool on, bool ask);   // opzione FT8 Activity del mercoledi'
+  QString nbmVerifyCall3 () const;
+  QAction * m_nbmFt8Activity {nullptr};
+  void nbmRunSelfTest (bool interactive);
+  void nbmFirstRun ();                        // popup di primo avvio
+  void nbmImportQsosDialog (int kind);         // 0 QLog, 1 Log4OM, 2 ADIF   // test di collaudo automatici (log verboso)
   qint64 m_nbmLastRxAudioMs {0};              // ultimo blocco audio ricevuto (controllo "nessun audio")
   bool    m_nbmExitConfirmed=false;  // NBMODES-IC8TEM: chiusura gia' confermata (o chiesta via UDP)
   bool    m_txFirst;

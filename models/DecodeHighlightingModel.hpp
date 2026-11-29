@@ -23,7 +23,8 @@ class DecodeHighlightingModel final
 public:
   enum class Highlight : char {CQ, MyCall, Tx, DXCC, DXCCBand, Grid, GridBand, Call, CallBand
                                , Continent, ContinentBand, CQZone, CQZoneBand, ITUZone, ITUZoneBand
-                               , LotW};
+                               , LotW, NewPrefix, DXCCGroup, GridGroup, CallGroup
+                               , Wanted, DXpedition, Uncertain};
   Q_ENUM (Highlight)
   static QString highlight_name (Highlight h);
 
@@ -58,6 +59,8 @@ public:
 
   // access to raw items and default items
   static HighlightItems const& default_items ();
+  // NBMODES: aggiunge alle regole salvate quelle nuove (nuovo prefisso, nuovo nel gruppo)
+  static HighlightItems complete_items (HighlightItems items);
   static HighlightItems const& default_items2 ();
   static ColorPreset const& default_color_preset ();
   static ColorPreset const& default2_color_preset ();

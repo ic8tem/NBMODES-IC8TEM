@@ -17,7 +17,7 @@ jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: 1.0.0-rc3
+      version: 1.0.0-rc4a
       hamlib_branch: "4.7.2"
       artifact_retention_days: 30
 
@@ -25,11 +25,11 @@ jobs:
     needs: windows
     runs-on: ubuntu-latest
     env:
-      NBM_VERSION: 1.0.0-rc3
+      NBM_VERSION: 1.0.0-rc4a
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: wsjtx-1.0.0-rc3-windows-x86_64-installer
+          name: wsjtx-1.0.0-rc4a-windows-x86_64-installer
           path: out
       - name: Draft release (owner only)
         env:
@@ -38,6 +38,24 @@ jobs:
           ls -la out
           cat > notes.md <<'NOTE'
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
+
+          1.0.0-rc4a (anteprima della rc4 per i collaboratori fidati).
+          Novita': finestra principale come il bozzetto Main (Tx1-Tx6 senza pallini, prossimo messaggio evidenziato,
+          barretta di livello verde/rossa, Vol RX e Vol TX, finestra Altri comandi da Vista o Ctrl+Shift+A); nei modi
+          MS barra di livello come MSHV con 0 dB di riferimento e AGC spento (popup e comando CAT Hamlib).
+          Bozzetto WSPR alla lettera: spot con nuovo quadrato, nuovo DXCC, record di distanza, gia' ricevuto barrato;
+          "Chi ti ha ricevuto" da WSPRnet (sola lettura); ciclo di 2 minuti; scheda Trasmissione; griglia dei salti
+          di banda; Mappa spot. Finestra Spettro come il bozzetto (tavolozza Blu notte, etichette RX/TX, finestra FTOL).
+          Colori come JTDX su tutte le righe: gia' lavorato verde e barrato (modificabile), nuovo prefisso, nuovo nel
+          gruppo di bande, colori propri per HF/VHF/UHF/Up, Ricercato (W&P) e DXpedition con elenchi, decodifica
+          incerta in grigio, righe del DX con altri in grigio, sottolineato giallo PSKReporter, segno LoTW, CQ diretti.
+          Recupero del drift FT8 come MadModem (IZ6NNH), da 144 MHz, righe con "d". Q65: correzioni 1-7.
+          FT8 Activity del mercoledi' (Strumenti). Primo avvio: importazione QSO da QLog/Log4OM/ADIF.
+          Offset del transverter separati RX/TX; ROS massimo e ALC coordinato con Vol TX; server rigctld (127.0.0.1:4532).
+          Italiano e inglese completi. JT9 e QRA64 tolti. Test di collaudo automatici al primo avvio (righe COLLAUDO
+          nel log verboso, Aiuto > Test di collaudo). Sonda GPU in un processo separato.
+          Non ancora presenti (arrivano con la rc4 completa): popup 13 finestre (DX cluster, KST, aerei...),
+          server TCI verso altri programmi, Q65 Pile-up, NB2 e AP storico.
 
           1.0.0-rc3: finestra principale fedele al bozzetto Main. Menu File, Configurazione, Vista, Decodifica,
           Strumenti, Aiuto (Salva dentro File; Modo e Filtri dentro Decodifica). Pulsanti a pillola, bande con l'unita'

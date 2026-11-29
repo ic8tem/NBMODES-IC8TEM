@@ -156,7 +156,7 @@ namespace nbm
         auto const dpr = sc->devicePixelRatio ();
         auto const px = sc->geometry ().size () * dpr;
         int const scale = qRound (100.0 * dpr * sc->logicalDotsPerInch () / 96.0);
-        s << QObject::tr ("Monitor %1: %2×%3 pixel, scala di sistema %4%")
+        s << QObject::tr ("Monitor %1: %2×%3 pixels, system scale %4%")
           .arg (i + 1).arg (px.width ()).arg (px.height ()).arg (scale);
       }
     h.screens = s.join ('\n');
@@ -180,7 +180,7 @@ namespace nbm
     if (settings) settings->setValue ("NBM/HostProfile", h.key ());
 
     QDialog d {parent};
-    d.setWindowTitle (QObject::tr ("%1 si adatta a questo computer").arg (QStringLiteral ("NBMODES-IC8TEM")));
+    d.setWindowTitle (QObject::tr ("%1 adapts to this computer").arg (QStringLiteral ("NBMODES-IC8TEM")));
     d.setModal (true);
     auto v = new QVBoxLayout {&d};
     v->setContentsMargins (0, 0, 0, 0);
@@ -191,41 +191,41 @@ namespace nbm
     th->setSpacing (16);
     th->addWidget (appIcon (&d), 0, Qt::AlignTop);
     auto text = new QVBoxLayout;
-    auto title = new QLabel {QObject::tr ("%1 si è regolato su questo computer").arg (nbmName ()), top};
+    auto title = new QLabel {QObject::tr ("%1 has adjusted itself to this computer").arg (nbmName ()), top};
     auto f = title->font (); f.setBold (true); f.setPointSizeF (f.pointSizeF () * 1.25); title->setFont (f);
     title->setWordWrap (true);
     text->addWidget (title);
 
     QStringList found;
-    found << QObject::tr ("Processore: %1, %2 thread").arg (h.cpu).arg (h.cores)
-          << QObject::tr ("Sistema: %1 (%2)").arg (h.os, h.kernel)
-          << QObject::tr ("Memoria: %1 GB").arg (QLocale {}.toString (h.ramMB / 1024., 'f', 1));
+    found << QObject::tr ("Processor: %1, %2 threads").arg (h.cpu).arg (h.cores)
+          << QObject::tr ("System: %1 (%2)").arg (h.os, h.kernel)
+          << QObject::tr ("Memory: %1 GB").arg (QLocale {}.toString (h.ramMB / 1024., 'f', 1));
     {
       auto const& g = detectGpu ();
-      QString gpu = g.name.isEmpty () ? QObject::tr ("non rilevata") : g.name;
-      if (g.dedicatedMB > 0) gpu += QObject::tr (", %1 MB dedicati").arg (g.dedicatedMB);
-      if (g.sharedMB > 0) gpu += QObject::tr (", %1 MB condivisi").arg (g.sharedMB);
+      QString gpu = g.name.isEmpty () ? QObject::tr ("not detected") : g.name;
+      if (g.dedicatedMB > 0) gpu += QObject::tr (", %1 MB dedicated").arg (g.dedicatedMB);
+      if (g.sharedMB > 0) gpu += QObject::tr (", %1 MB shared").arg (g.sharedMB);
       auto const load = gpuLoadPercent ();
-      if (load >= 0) gpu += QObject::tr (", carico attuale %1%").arg (load);
-      found << QObject::tr ("Scheda grafica: %1").arg (gpu);
+      if (load >= 0) gpu += QObject::tr (", current load %1%").arg (load);
+      found << QObject::tr ("Graphics card: %1").arg (gpu);
     }
     found << h.screens.split ('\n');
     QStringList set;
-    set << (h.avx2 ? QObject::tr ("Decoder FT8: superldpc nella versione veloce AVX2")
-                   : QObject::tr ("Decoder FT8: superldpc nella versione SSE2 per processori senza AVX2 (stesse decodifiche, un po' più lento)"))
+    set << (h.avx2 ? QObject::tr ("FT8 decoder: superldpc, fast AVX2 build")
+                   : QObject::tr ("FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)"))
         << (autoFt8Threads () > 0
-            ? QObject::tr ("Decoder FT8 multithread: %1 thread su %2, per non occupare troppa memoria").arg (autoFt8Threads ()).arg (h.cores)
-            : QObject::tr ("Decoder FT8 multithread: tutti i %1 thread disponibili").arg (h.cores))
-        << QObject::tr ("Memoria: aree audio occupate solo quando servono; chat, aerei e satelliti caricati solo quando apri la loro finestra")
-        << QObject::tr ("Interfaccia: scala del sistema operativo per ogni monitor");
+            ? QObject::tr ("Multithread FT8 decoder: %1 of %2 threads, to avoid using too much memory").arg (autoFt8Threads ()).arg (h.cores)
+            : QObject::tr ("Multithread FT8 decoder: all %1 available threads").arg (h.cores))
+        << QObject::tr ("Memory: audio buffers allocated only when needed; chat, aircraft and satellites loaded only when you open their window")
+        << QObject::tr ("Interface: operating system scale for each monitor");
     {
       QString why;
       gpuWaterfallWanted (settings, &why);
-      set << QObject::tr ("Waterfall e spettro: %1").arg (why)
-          << QObject::tr ("Se la RAM libera scende sotto 500 MB: prima il waterfall torna alla CPU, poi meno thread FT8, poi pausa di G7VRD");
+      set << QObject::tr ("Waterfall and spectrum: %1").arg (why)
+          << QObject::tr ("If free RAM drops below 500 MB: first the waterfall goes back to the CPU, then fewer FT8 threads, then G7VRD pauses");
     }
     if (h.os.contains ("Windows 7") || h.os.contains ("Windows 8"))
-      set << QObject::tr ("Su %1 alcune funzioni di rete recenti potrebbero non essere disponibili").arg (h.os);
+      set << QObject::tr ("On %1 some recent network functions may not be available").arg (h.os);
 
     auto html = [] (QStringList const& lines) {
       QStringList out;
@@ -237,10 +237,9 @@ namespace nbm
     body->setWordWrap (true);
     body->setTextInteractionFlags (Qt::TextSelectableByMouse);
     body->setText (QString {"<p><b>%1</b><br>%2</p><p><b>%3</b><br>%4</p><p><i>%5</i></p>"}
-                   .arg (QObject::tr ("Che cosa ho trovato").toHtmlEscaped (), html (found),
-                         QObject::tr ("Come mi sono regolato").toHtmlEscaped (), html (set),
-                         QObject::tr ("Puoi cambiare queste scelte in Configurazione: le tue scelte hanno sempre la precedenza. "
-                                      "Questo avviso ricompare solo se cambiano il computer o i monitor.").toHtmlEscaped ()));
+                   .arg (QObject::tr ("What I found").toHtmlEscaped (), html (found),
+                         QObject::tr ("How I adjusted").toHtmlEscaped (), html (set),
+                         QObject::tr ("You can change these choices in Configuration: your choices always take precedence. This notice reappears only if the computer or the monitors change.").toHtmlEscaped ()));
     text->addWidget (body);
     th->addLayout (text, 1);
     v->addWidget (top);
@@ -255,7 +254,7 @@ namespace nbm
   bool confirmExit (QWidget * parent)
   {
     QDialog d {parent};
-    d.setWindowTitle (QObject::tr ("Chiusura del programma"));
+    d.setWindowTitle (QObject::tr ("Closing the program"));
     d.setModal (true);
     auto v = new QVBoxLayout {&d};
     v->setContentsMargins (0, 0, 0, 0);
@@ -266,10 +265,10 @@ namespace nbm
     th->setSpacing (16);
     th->addWidget (appIcon (&d), 0, Qt::AlignTop);
     auto text = new QVBoxLayout;
-    auto q = new QLabel {QObject::tr ("Vuoi chiudere %1?").arg (nbmName ()), top};
+    auto q = new QLabel {QObject::tr ("Do you want to close %1?").arg (nbmName ()), top};
     auto fq = q->font (); fq.setBold (true); fq.setPointSizeF (fq.pointSizeF () * 1.3); q->setFont (fq);
     q->setWordWrap (true);
-    auto grazie = new QLabel {QObject::tr ("Grazie per avermi usato: spero di esserti stato utile."), top};
+    auto grazie = new QLabel {QObject::tr ("Thank you for using me: I hope I was useful."), top};
     auto fg = grazie->font (); fg.setItalic (true); fg.setPointSizeF (fg.pointSizeF () * 1.1); grazie->setFont (fg);
     grazie->setWordWrap (true);
     muted (grazie);
@@ -279,7 +278,7 @@ namespace nbm
     text->addStretch ();
     th->addLayout (text, 1);
     v->addWidget (top);
-    auto si = new QPushButton {QObject::tr ("Sì"), &d};
+    auto si = new QPushButton {QObject::tr ("Yes"), &d};
     auto no = new QPushButton {QObject::tr ("No"), &d};
     si->setDefault (true);                    // Invio = Si'
     QObject::connect (si, &QPushButton::clicked, &d, &QDialog::accept);

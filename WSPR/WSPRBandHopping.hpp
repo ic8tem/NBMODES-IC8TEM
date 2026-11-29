@@ -76,6 +76,14 @@ public:
   // determine if the next period should be a transmit period
   bool next_is_tx (bool simple_schedule = false);
 
+  // NBMODES (bozzetto WSPR): griglia bande x periodi nella finestra principale.
+  // period: 0 alba (grayline), 1 giorno, 2 tramonto (grayline), 3 notte
+  QStringList wspr_bands () const;
+  bool band_in_period (int period, QString const& band) const;
+  void set_band_in_period (int period, QString const& band, bool on);
+  bool band_in_rotation (QString const& band) const;   // in almeno un periodo
+  int current_period () const;
+
 private:
   // implementation hidden from public interface
   class impl;

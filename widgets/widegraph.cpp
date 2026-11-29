@@ -1,5 +1,10 @@
 #include "widegraph.h"
 #include <QLabel>
+#include <QFile>
+#include <QHBoxLayout>
+#include <QPushButton>
+#include <QSlider>
+#include <QSpinBox>
 
 #include <algorithm>
 #include <QApplication>
@@ -49,13 +54,43 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
   ui->setupUi(this);
   {
     // NBMODES-IC8TEM: come nel bozzetto Spettro.dc, i comandi del mouse sotto lo spettro
-    auto * hint = new QLabel {tr ("Clic: frequenza RX  ·  Clic destro: DF TX  ·  Ctrl+clic: RX e TX  ·  Doppio clic: decodifica lì"), this};
+    auto * hint = new QLabel {tr ("Click: RX frequency&nbsp;&nbsp;&nbsp;&nbsp;<b>Right-click: TX DF</b>&nbsp;&nbsp;&nbsp;&nbsp;Ctrl+click: RX and TX&nbsp;&nbsp;&nbsp;&nbsp;"
+                                  "Double-click: decode there (Deep)&nbsp;&nbsp;&nbsp;&nbsp;MSK144/MS: DF tolerance at maximum, centred at mid band"), this};
     hint->setObjectName ("nbmSpectrumHint");
+    hint->setTextFormat (Qt::RichText);
     hint->setWordWrap (true);
+    hint->setContentsMargins (16, 4, 16, 8);
     ui->verticalLayout->addWidget (hint);
+
+    // G2: testata del bozzetto Spettro (titolo, tavolozza, velocita', finestra principale)
+    auto * head = new QWidget {this};
+    head->setObjectName ("nbmHeader");
+    head->setAttribute (Qt::WA_StyledBackground);
+    auto * hl = new QHBoxLayout {head};
+    hl->setContentsMargins (16, 8, 16, 8);
+    hl->setSpacing (10);
+    auto * title = new QLabel {tr ("Spectrum"), head};
+    title->setObjectName ("nbmHeaderTitleSmall");
+    auto * sub = new QLabel {tr ("separate window · moves to a second monitor · position saved"), head};
+    sub->setObjectName ("nbmSubtitle");
+    hl->addWidget (title);
+    hl->addWidget (sub);
+    hl->addStretch (1);
+    hl->addWidget (new QLabel {tr ("Palette"), head});
+    m_nbmPaletteHost = hl;
+    hl->addWidget (new QLabel {tr ("Speed"), head});
+    m_nbmSpeed = new QSlider {Qt::Horizontal, head};
+    m_nbmSpeed->setRange (1, 10);
+    m_nbmSpeed->setFixedWidth (130);
+    hl->addWidget (m_nbmSpeed);
+    auto * main = new QPushButton {tr ("Main window"), head};
+    connect (main, &QPushButton::clicked, this, &WideGraph::nbmShowMain);
+    hl->addWidget (main);
+    ui->verticalLayout->insertWidget (0, head);
+    ui->verticalLayout->setContentsMargins (0, 0, 0, 0);
   }
 
-  setWindowTitle (QApplication::applicationName () + " - " + tr ("Spettro"));
+  setWindowTitle (QApplication::applicationName () + " - " + tr ("Spectrum"));
   setWindowFlags (Qt::WindowCloseButtonHint | Qt::WindowMinimizeButtonHint);
   setMaximumWidth (MAX_SCREENSIZE);
   setMaximumHeight (880);
@@ -128,7 +163,10 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
     ui->sbPercent2dPlot->setValue(m_Percent2DScreen);
     ui->widePlot->setStartFreq(m_settings->value("StartFreq",0).toInt());
     ui->fStartSpinBox->setValue(ui->widePlot->startFreq());
-    m_waterfallPalette=m_settings->value("WaterfallPalette","Default").toString();
+    m_waterfallPalette=m_settings->value("WaterfallPalette","Blu_notte").toString();
+    // NBMODES: Blu notte e' la tavolozza predefinita del bozzetto; se manca si torna a Default
+    if (m_waterfallPalette == "Blu_notte" && !QFile::exists (m_palettes_path.absoluteFilePath ("Blu_notte.pal")))
+      m_waterfallPalette = "Default";
     m_userPalette = WFPalette {m_settings->value("UserPalette").value<WFPalette::Colours> ()};
     m_fMinPerBand = m_settings->value ("FminPerBand").toHash ();
     ui->controls_widget->setVisible(!m_settings->value("HideControls",false).toBool());
@@ -141,7 +179,7 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
                                    QDir::AllDirs | QDir::Files,
                                    QDir::DirsFirst)) {
     QString t=file.mid(0,file.length()-4);
-    ui->paletteComboBox->addItem(t, t);
+    ui->paletteComboBox->addItem(QString {t}.replace (QLatin1Char {'_'}, QLatin1Char {' '}), t);
   }
   ui->paletteComboBox->addItem (tr ("User Defined"), user_defined_palette_id);
   auto index = ui->paletteComboBox->findData (m_waterfallPalette);
@@ -154,6 +192,21 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
     }
   if (index >= 0) ui->paletteComboBox->setCurrentIndex (index);
   readPalette ();
+  if (m_nbmPaletteHost)
+    {
+      // tavolozza e velocita' nella testata del bozzetto; i comandi di WSJT-X restano nascosti
+      // (si riaprono da Vista › Comandi dello spettro nella finestra principale)
+      m_nbmPaletteHost->insertWidget (m_nbmPaletteHost->count () - 3, ui->paletteComboBox);
+      m_nbmSpeed->setValue (11 - std::max (1, std::min (10, ui->waterfallAvgSpinBox->value ())));
+      connect (m_nbmSpeed, &QSlider::valueChanged, this, [this] (int v) {ui->waterfallAvgSpinBox->setValue (11 - v);});
+      connect (ui->waterfallAvgSpinBox, QOverload<int>::of (&QSpinBox::valueChanged), m_nbmSpeed, [this] (int v) {
+          QSignalBlocker b {m_nbmSpeed};
+          m_nbmSpeed->setValue (11 - std::max (1, std::min (10, v)));
+        });
+      bool const controls = m_settings->value ("NBM/SpectrumControls", false).toBool ();
+      ui->controls_widget->setVisible (controls);
+      ui->cbControls->setVisible (controls);
+    }
 }
 
 WideGraph::~WideGraph ()
@@ -724,3 +777,11 @@ void WideGraph::restartTotalPower()
 // NBMODES-IC8TEM: waterfall e spettro composti dalla GPU (OpenGL) o dalla CPU
 void WideGraph::setGpuRendering (bool on) { ui->widePlot->setGpuRendering (on); }
 bool WideGraph::gpuRendering () const { return ui->widePlot->gpuRendering (); }
+
+void WideGraph::nbmSetControlsVisible (bool on)
+{
+  m_settings->setValue ("NBM/SpectrumControls", on);
+  ui->controls_widget->setVisible (on);
+  ui->cbControls->setVisible (on);
+  ui->cbControls->setChecked (on);
+}

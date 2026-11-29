@@ -32,11 +32,11 @@ SplashScreen::SplashScreen ()
   setLayout (&m_->main_layout_);
 
   setObjectName ("SplashScreen");
-  setWindowTitle (QCoreApplication::translate ("SplashScreen", "NBMODES-IC8TEM — Benvenuto"));
+  setWindowTitle (QCoreApplication::translate ("SplashScreen", "NBMODES-IC8TEM — Welcome"));
   setAccessibleName (windowTitle ());
   setAccessibleDescription (
     QCoreApplication::translate ("SplashScreen",
-      "Informazioni di avvio di NBMODES-IC8TEM. Esc per chiudere."));
+      "NBMODES-IC8TEM startup information. Esc to close."));
   m_->checkbox_.setObjectName ("doNotShowSplashAgain");
   m_->checkbox_.setAccessibleName (m_->checkbox_.text ());
 

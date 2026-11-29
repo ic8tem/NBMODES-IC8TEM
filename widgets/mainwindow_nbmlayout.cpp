@@ -31,6 +31,29 @@
 #include <QTabBar>
 #include <QTabWidget>
 #include <QDateTime>
+#include "NbmImport.hpp"
+#include <QFileDialog>
+#include <memory>
+#include <QFileInfo>
+#include <QThread>
+#include <QSysInfo>
+#include <QScreen>
+#include <QGuiApplication>
+#include <QAudioFormat>
+#include <QAudioDeviceInfo>
+#include <QSerialPortInfo>
+#include <QHostInfo>
+#include "logbook/WorkedBefore.hpp"
+#include "NbmG7.hpp"
+#include "MessageBox.hpp"
+#include <QSet>
+#include <QDir>
+#include <QFile>
+#include <QRegularExpression>
+#include <QDialogButtonBox>
+#include <QDateTimeEdit>
+#include <QPainter>
+#include <QMessageBox>
 #include <QTime>
 #include <QIcon>
 #include <QStandardPaths>
@@ -45,10 +68,104 @@
 #include "models/StationList.hpp"
 #include "Radio.hpp"
 #include "Logger.hpp"
+#include "NbmPskHeard.hpp"
 #include "NbmStrips.hpp"
 #include "NbmTheme.hpp"
 #include "Audio/RxGain.hpp"
+#include "displaytext.h"
 #include <QSettings>
+#include <QTextStream>
+#include <QProgressBar>
+#include <QActionGroup>
+#include <QPlainTextEdit>
+#include "logbook/NbmLists.hpp"
+#include "widegraph.h"
+#include "NbmRigServer.hpp"
+#include <QStyle>
+#include <QDesktopServices>
+#include <QUrl>
+#include "NbmWspr.hpp"
+#include "models/Bands.hpp"
+#include "WSPR/WSPRBandHopping.hpp"
+#include "logbook/AD1CCty.hpp"
+#include "models/DecodeHighlightingModel.hpp"
+
+namespace
+{
+  // Barra di livello dei modi meteor scatter, come in MSHV: orizzontale, riferimento 0 dB al livello
+  // di rumore giusto (30 dB sulla scala di WSJT-X). Zona verde -6..+6 dB, gialla oltre, rossa da +15.
+  class MsLevelBar final : public QWidget
+  {
+  public:
+    explicit MsLevelBar (QWidget * parent) : QWidget {parent}
+    {
+      setMinimumSize (240, 30);
+      setMaximumWidth (300);
+      setMaximumHeight (34);
+      setToolTip (QObject::tr ("Receive level in MS modes: adjust Vol RX (or the radio's volume) until the noise sits at 0 dB, with the radio's AGC off"));
+    }
+    void set (float rel, float peakRel) {m_rel = rel; m_peak = peakRel; update ();}
+  protected:
+    void paintEvent (QPaintEvent *) override
+    {
+      QPainter p {this};
+      p.setRenderHint (QPainter::Antialiasing);
+      QRectF bar {4, 4, width () - 8.0, 12};
+      auto x = [&bar] (float db) {return bar.left () + (qBound (-20.f, db, 30.f) + 20.f) / 50.f * bar.width ();};
+      p.fillRect (bar, palette ().color (QPalette::Base));
+      p.fillRect (QRectF {QPointF {x (-20), bar.top ()}, QPointF {x (-6), bar.bottom ()}}, QColor {0x9a, 0xb8, 0xd8});
+      p.fillRect (QRectF {QPointF {x (-6), bar.top ()}, QPointF {x (6), bar.bottom ()}}, QColor {0x3c, 0xc0, 0x5a});
+      p.fillRect (QRectF {QPointF {x (6), bar.top ()}, QPointF {x (15), bar.bottom ()}}, QColor {0xe8, 0xc0, 0x30});
+      p.fillRect (QRectF {QPointF {x (15), bar.top ()}, QPointF {x (30), bar.bottom ()}}, QColor {0xe0, 0x40, 0x30});
+      // livello attuale come cursore nero, picco come trattino
+      p.setPen (QPen {Qt::black, 3});
+      p.drawLine (QPointF {x (m_rel), bar.top () - 2}, QPointF {x (m_rel), bar.bottom () + 2});
+      p.setPen (QPen {Qt::black, 1});
+      p.drawLine (QPointF {x (m_peak), bar.top ()}, QPointF {x (m_peak), bar.bottom ()});
+      p.setPen (palette ().color (QPalette::WindowText));
+      auto f = font (); f.setPointSizeF (f.pointSizeF () * 0.8); p.setFont (f);
+      for (int db : {-20, -10, 0, 10, 20, 30})
+        {
+          p.drawLine (QPointF {x (db), bar.bottom ()}, QPointF {x (db), bar.bottom () + 3});
+          p.drawText (QRectF {x (db) - 15, bar.bottom () + 2, 30, 12}, Qt::AlignCenter,
+                      db == 0 ? QStringLiteral ("0 dB") : QString::number (db));
+        }
+    }
+  private:
+    float m_rel {-20.f};
+    float m_peak {-20.f};
+  };
+}
+
+extern "C" void azdist_ (char * MyGrid, char * HisGrid, double * utch, int * nAz, int * nEl,
+                         int * nDmiles, int * nDkm, int * nHotAz, int * nHotABetter,
+                         fortran_charlen_t, fortran_charlen_t);
+
+namespace
+{
+  // barretta di livello del bozzetto WSPR: verde fino al livello giusto, rossa oltre
+  class WsprLevelBar final : public QWidget
+  {
+  public:
+    WsprLevelBar (float const * db, QWidget * parent) : QWidget {parent}, db_ {db}
+    {
+      setFixedSize (72, 12);
+    }
+  protected:
+    void paintEvent (QPaintEvent *) override
+    {
+      QPainter p {this};
+      p.fillRect (rect (), QColor {0xe0, 0xe0, 0xe0});
+      float const v = std::max (0.f, std::min (90.f, *db_));
+      int const w = int (width () * v / 90.f);
+      int const green = int (width () * 0.72);
+      p.fillRect (0, 0, std::min (w, green), height (), QColor {0x1e, 0xc0, 0x1e});
+      if (w > green) p.fillRect (green, 0, w - green, height (), QColor {0xe0, 0x20, 0x20});
+    }
+  private:
+    float const * db_;
+  };
+}
 
 struct MainWindow::NbmMockup
 {
@@ -65,11 +182,53 @@ struct MainWindow::NbmMockup
   QPointer<QComboBox> depth;
   QPointer<QWidget> qsoCard;
   QPointer<QLabel> errorBanner;
+  QPointer<QDialog> moreDlg;
+  MsLevelBar * msBar {nullptr};
+  QString lastMode;
   QPointer<QSlider> rxGain;
   QPointer<QLabel> rxGainValue;
   bool noAudioWarned {false};
   qint64 monitorSince {0};
   QTimer * timer {nullptr};
+  // ---- bozzetto WSPR (G12)
+  nbm::TopBars * bars {nullptr};
+  QVBoxLayout * leftLayout {nullptr};
+  QVBoxLayout * asideLayout {nullptr};
+  QHBoxLayout * bigRow {nullptr};
+  QPointer<QWidget> qsoTop;
+  QPointer<QWidget> aside;
+  QPointer<QLabel> lhCols;
+  QList<QPointer<QWidget>> normalAside;
+  QPointer<QWidget> legendNormal;
+  QPointer<QWidget> legendWspr;
+  QPointer<QWidget> wsprHeardCard;
+  QPointer<QLabel> wsprHeardText;
+  QPointer<QWidget> cycleCard;
+  QPointer<QLabel> cycleClock;
+  QPointer<QLabel> cycleState;
+  QPointer<QLabel> cycleDecodeAt;
+  QPointer<QProgressBar> cycleBar;
+  QList<QPointer<QLabel>> cycleSlots;
+  QPointer<QSlider> txPct;
+  QPointer<QLabel> txPctValue;
+  QPointer<QLabel> cycleNext;
+  QPointer<QWidget> txCard;
+  QPointer<QLabel> txType;
+  QPointer<QLabel> txBig;
+  QPointer<QLabel> txMsg;
+  QPointer<QLabel> txAbs;
+  QPointer<QLabel> txTrvBadge;
+  QPointer<QLabel> txTrvText;
+  QPointer<QWidget> hopCard;
+  QPointer<QGridLayout> hopGrid;
+  QPointer<QCheckBox> hopActive;
+  QPointer<QLabel> hopNow;
+  QPointer<QWidget> wsprLevel;
+  QPointer<QLabel> wsprLevelLabel;
+  QList<qint64> wsprTxSlots;   // inizio (ms UTC) delle mie trasmissioni WSPR
+  bool wspr {false};
+  bool wsprBuilt {false};
+  float lastDb {0.f};
 };
 
 namespace
@@ -93,7 +252,7 @@ namespace
   {
     auto * c = new QCheckBox {text, parent};
     c->setEnabled (false);
-    c->setToolTip (QObject::tr ("in arrivo nelle prossime versioni"));
+    c->setToolTip (QObject::tr ("coming in the next versions"));
     return c;
   }
 
@@ -170,6 +329,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   bodyLayout->setSpacing (16);
   auto * left = new QWidget {body};
   auto * leftLayout = new QVBoxLayout {left};
+  mk.leftLayout = leftLayout;
+  mk.bars = bars;
   leftLayout->setContentsMargins (0, 0, 0, 0);
   leftLayout->setSpacing (12);
 
@@ -189,9 +350,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // pannelli delle decodifiche: testata "Attivita' di banda · colonne" come nel bozzetto
   struct Head {QLabel * title; QLabel * headings; QVBoxLayout * layout; QString right;};
   for (auto const& h : {Head {ui->lh_decodes_title_label, ui->lh_decodes_headings_label, ui->verticalLayout_3,
-                             tr ("UTC · dB · DT · Freq · Messaggio")},
+                             tr ("UTC · dB · DT · Freq · Message")},
                         Head {ui->rh_decodes_title_label, ui->rh_decodes_headings_label, ui->verticalLayout_9,
-                             tr ("per me e QSO in corso")}})
+                             tr ("for me and QSO in progress")}})
     {
       auto * head = new QWidget {h.title->parentWidget ()};
       head->setObjectName ("nbmPanelHead");
@@ -206,13 +367,15 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       h.title->setAlignment (Qt::AlignLeft | Qt::AlignVCenter);
       hl->addWidget (h.title);
       hl->addStretch (1);
-      hl->addWidget (label (h.right, "nbmPanelCols", head));
+      auto * cols = label (h.right, "nbmPanelCols", head);
+      if (h.title == ui->lh_decodes_title_label) mk.lhCols = cols;
+      hl->addWidget (cols);
       h.layout->insertWidget (0, head);
       h.headings->hide ();
       h.headings->setMaximumHeight (0);   // WSJT-X la rimostra al cambio modo: resta a zero
       h.layout->setSpacing (0);
     }
-  ui->lh_decodes_title_label->setText (tr ("Attività di banda"));
+  ui->lh_decodes_title_label->setText (tr ("Band activity"));
   mk.rxTitle = ui->rh_decodes_title_label;
   ui->verticalLayout_6->removeWidget (ui->decodes_splitter);
   ui->decodes_splitter->setParent (left);
@@ -238,9 +401,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   detach (ui->labDialFreq);
   ui->labDialFreq->setAlignment (Qt::AlignLeft | Qt::AlignVCenter);
   info->addWidget (ui->labDialFreq);
-  info->addWidget (label (tr ("Profilo radio"), "nbmMuted", qso));
+  info->addWidget (label (tr ("Radio profile"), "nbmMuted", qso));
   mk.profile = new QComboBox {qso};
-  mk.profile->setToolTip (tr ("Configurazioni salvate (menu Configurazione): sceglierne una la attiva"));
+  mk.profile->setToolTip (tr ("Saved configurations (Configuration menu): choosing one activates it"));
   mk.profile->setMinimumWidth (220);
   info->addWidget (mk.profile);
   mk.rigInfo = label ({}, "nbmMuted", qso);
@@ -258,7 +421,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // DX Call / Locatore: etichette sopra i campi, come nel bozzetto
   ui->DX_Call_Button->setProperty ("nbmFieldLabel", true);
   ui->DX_Call_Button->setFlat (true);
-  ui->label_4->setText (tr ("Locatore"));
+  ui->label_4->setText (tr ("Locator"));
   ui->label_4->setProperty ("nbmFieldLabel", true);
   ui->label_4->setAlignment (Qt::AlignLeft | Qt::AlignVCenter);
   ui->dxCallEntry->setMinimumWidth (120);
@@ -270,25 +433,33 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
   // messaggi Tx1-Tx6 (le altre pagine di WSJT-X, Fox/Hound, JTTY, WSPR, Echo, restano qui)
   detach (ui->controls_stack_widget);
-  top->addWidget (ui->controls_stack_widget, 1);
+  top->addWidget (ui->controls_stack_widget, 1, Qt::AlignTop);
   nbmArrangeTxGrid ();
 
   // livello di ricezione (strumento) a destra
   if (auto * meter = ui->signal_meter_widget)
     {
       detach (meter);
-      top->addWidget (meter, 0);
+      meter->setMaximumHeight (150);
+      top->addWidget (meter, 0, Qt::AlignTop);
     }
-  qsoV->addLayout (top, 1);
+  {
+    auto * topW = new QWidget {qso};
+    topW->setLayout (top);
+    top->setContentsMargins (0, 0, 0, 0);
+    mk.qsoTop = topW;
+    qsoV->addWidget (topW, 1);
+  }
 
-  // i quattro pulsanti grandi del bozzetto
+  // i quattro pulsanti grandi del bozzetto, poi i volumi RX e TX come in MSHV
+  QHBoxLayout * bigRow = nullptr;
   {
     auto * big = new QHBoxLayout;
     big->setSpacing (8);
-    ui->autoButton->setText (tr ("Abilita TX"));
-    ui->stopTxButton->setText (tr ("Ferma TX"));
+    ui->autoButton->setText (tr ("Enable TX"));
+    ui->stopTxButton->setText (tr ("Halt TX"));
     ui->monitorButton->setText (tr ("Monitor"));
-    ui->DecodeButton->setText (tr ("Decodifica"));
+    ui->DecodeButton->setText (tr ("Decode"));
     for (auto * b : {ui->autoButton, ui->stopTxButton, ui->monitorButton, ui->DecodeButton})
       {
         detach (b);
@@ -297,12 +468,19 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         big->addWidget (b);
       }
     big->addStretch (1);
+    bigRow = big;
+    mk.bigRow = big;
     qsoV->addLayout (big);
   }
 
-  // riga compatta: parametri del modo, sequenza, pulsanti minori, volumi
+  // finestra "Altri comandi" (menu Vista): tutto cio' che il bozzetto Main non mostra
   {
-    auto * more = new QWidget {qso};
+    mk.moreDlg = new QDialog {this, Qt::Tool};
+    mk.moreDlg->setWindowTitle (tr ("More controls"));
+    auto * dlgLayout = new QVBoxLayout {mk.moreDlg};
+    dlgLayout->setContentsMargins (10, 10, 10, 10);
+    auto * more = new QWidget {mk.moreDlg};
+    dlgLayout->addWidget (more);
     more->setObjectName ("nbmMoreBar");
     more->setAttribute (Qt::WA_StyledBackground);
     auto * moreV = new QVBoxLayout {more};
@@ -379,19 +557,63 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     row2->addWidget (ui->cbMenus);
     row2->addStretch (1);
 
+    moreV->addLayout (row2);
+
+    // messaggi standard, ricerca del DX, ora UTC, pagine Fox e salti di banda
+    auto * row3 = new QHBoxLayout;
+    row3->setSpacing (8);
+    row3->addWidget (ui->genStdMsgsPushButton);
+    detach (ui->labAz);
+    row3->addWidget (ui->labAz);
+    if (auto * look = detachLayout (ui->verticalLayout_110, ui->lookup_control_layout)) row3->addLayout (look);
+    row3->addStretch (1);
+    for (int i = 0; i < ui->tabWidget->count (); ++i)
+      {
+        auto * pb = new QPushButton {ui->tabWidget->tabText (i), more};
+        pb->setCheckable (true);
+        connect (pb, &QPushButton::clicked, this, [this, i] {ui->tabWidget->setCurrentIndex (i);});
+        connect (ui->tabWidget, &QTabWidget::currentChanged, pb, [pb, i] (int cur) {pb->setChecked (cur == i);});
+        pb->setChecked (ui->tabWidget->currentIndex () == i);
+        row3->addWidget (pb);
+      }
+    moreV->addLayout (row3);
+    detach (ui->labUTC);
+    ui->labUTC->setParent (more);
+    moreV->addWidget (ui->labUTC);
+    moreV->addStretch (1);
+
+    // apertura dal menu Vista, ricordata tra un avvio e l'altro
+    auto * act = new QAction {tr ("More controls…"), this};
+    act->setCheckable (true);
+    act->setShortcut (QKeySequence {"Ctrl+Shift+A"});
+    ui->menuView->insertAction (ui->menuView->actions ().value (0), act);
+    connect (act, &QAction::toggled, mk.moreDlg, [this] (bool on) {
+        m_nbmMock->moreDlg->setVisible (on);
+        m_settings->setValue ("NBM/AltriComandi", on);
+      });
+    connect (mk.moreDlg, &QDialog::finished, act, [act] {act->setChecked (false);});
+    if (m_settings->value ("NBM/AltriComandi", false).toBool ())
+      QTimer::singleShot (500, act, [act] {act->setChecked (true);});
+  }
+  {
+    // barra di livello MS (al posto dello strumento di WSJT-X nei modi meteor scatter)
+    mk.msBar = new MsLevelBar {qso};
+    mk.msBar->hide ();
+    bigRow->addWidget (mk.msBar);
+    bigRow->addSpacing (14);
     // volume di ricezione (nuovo) e livello di trasmissione (cursore Pwr di WSJT-X), orizzontali
-    row2->addWidget (label (tr ("Vol RX"), "nbmMuted", more));
-    mk.rxGain = new QSlider {Qt::Horizontal, more};
+    bigRow->addWidget (label (tr ("Vol RX"), "nbmMuted", qso));
+    mk.rxGain = new QSlider {Qt::Horizontal, qso};
     mk.rxGain->setRange (-20, 20);
     mk.rxGain->setPageStep (3);
     mk.rxGain->setFixedWidth (110);
     mk.rxGain->setValue (m_settings->value ("NBM/RxGainDb", 0).toInt ());
-    mk.rxGainValue = label ({}, "nbmMuted", more);
+    mk.rxGainValue = label ({}, "nbmMuted", qso);
     mk.rxGainValue->setMinimumWidth (44);
     auto applyGain = [this] (int db) {
         nbm::setRxGainDb (db);
         m_nbmMock->rxGainValue->setText (tr ("%1 dB").arg (db > 0 ? QString {"+%1"}.arg (db) : QString::number (db)));
-        m_nbmMock->rxGain->setToolTip (tr ("Volume di ricezione: guadagno digitale prima della decodifica (doppio clic: 0 dB)"));
+        m_nbmMock->rxGain->setToolTip (tr ("Receive volume: digital gain before decoding (double-click: 0 dB)"));
         m_settings->setValue ("NBM/RxGainDb", db);
       };
     connect (mk.rxGain, &QSlider::valueChanged, this, applyGain);
@@ -399,24 +621,20 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         LOG_INFO ("Volume RX: " << m_nbmMock->rxGain->value () << " dB");
       });
     applyGain (mk.rxGain->value ());
-    row2->addWidget (mk.rxGain);
-    row2->addWidget (mk.rxGainValue);
+    bigRow->addWidget (mk.rxGain);
+    bigRow->addWidget (mk.rxGainValue);
 
     detach (ui->label);
     detach (ui->outAttenuation);
-    ui->label->setText (tr ("Pwr TX"));
+    ui->label->setText (tr ("Vol TX"));
     ui->label->setObjectName ("nbmMuted");
     ui->outAttenuation->setOrientation (Qt::Horizontal);
     ui->outAttenuation->setFixedWidth (120);
     ui->outAttenuation->setMinimumHeight (0);
-    row2->addSpacing (10);
-    row2->addWidget (ui->label);
-    row2->addWidget (ui->outAttenuation);
-    moreV->addLayout (row2);
-    qsoV->addWidget (more);
+    bigRow->addSpacing (10);
+    bigRow->addWidget (ui->label);
+    bigRow->addWidget (ui->outAttenuation);
   }
-  // l'ora UTC va nella scheda Stato (il bozzetto non ha l'orologio nella scheda QSO)
-  detach (ui->labUTC);
 
   // i pulsanti rapidi dei modi di WSJT-X sono ora nella fascia Modo
   detach (ui->modeButtonsWidget);
@@ -426,14 +644,49 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   ui->lower_panel_widget->hide ();
   ui->lower_panel_widget->setProperty ("nbmWantVisible", true);
   mk.qsoCard = qso;
+  qso->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Maximum);   // bozzetto: pulsanti subito sotto DX Call
+  ui->controls_stack_widget->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Maximum);
+  {
+    // la pila delle pagine (messaggi, Fox, JTTY, WSPR, Echo) prende l'altezza della sola pagina mostrata
+    auto * stack = ui->controls_stack_widget;
+    auto fit = [stack] (int cur) {
+        for (int i = 0; i < stack->count (); ++i)
+          stack->widget (i)->setSizePolicy (i == cur ? QSizePolicy {QSizePolicy::Preferred, QSizePolicy::Maximum}
+                                                     : QSizePolicy {QSizePolicy::Ignored, QSizePolicy::Ignored});
+        stack->adjustSize ();
+      };
+    connect (stack, &QStackedWidget::currentChanged, this, fit);
+    fit (stack->currentIndex ());
+  }
+  {
+    // idem per le pagine Messaggi / Coda Fox / Salti di banda
+    auto * tabs = ui->tabWidget;
+    auto fit = [tabs] (int cur) {
+        for (int i = 0; i < tabs->count (); ++i)
+          tabs->widget (i)->setSizePolicy (i == cur ? QSizePolicy {QSizePolicy::Preferred, QSizePolicy::Maximum}
+                                                    : QSizePolicy {QSizePolicy::Ignored, QSizePolicy::Ignored});
+      };
+    connect (tabs, &QTabWidget::currentChanged, this, fit);
+    fit (tabs->currentIndex ());
+    tabs->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Maximum);
+    // bozzetto: la griglia Tx1-Tx6 e' alta tre righe, i pulsanti grandi stanno subito sotto
+    auto cap = [this] (int cur) {
+        int const row = std::max (ui->tx1->sizeHint ().height (), ui->txb1->sizeHint ().height ());
+        ui->tabWidget->setMaximumHeight (cur == 0 ? 3 * row + 2 * 6 + 8 : QWIDGETSIZE_MAX);
+      };
+    connect (tabs, &QTabWidget::currentChanged, this, cap);
+    cap (tabs->currentIndex ());
+  }
   leftLayout->addWidget (qso, 0);
   bodyLayout->addWidget (left, 3);
 
   // ---------------------------------------------------------------- colonna destra
   auto * aside = new QWidget {body};
+  mk.aside = aside;
   aside->setMinimumWidth (260);
   aside->setMaximumWidth (380);
   auto * asideLayout = new QVBoxLayout {aside};
+  mk.asideLayout = asideLayout;
   asideLayout->setContentsMargins (0, 0, 0, 0);
   asideLayout->setSpacing (12);
 
@@ -442,12 +695,25 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * l = new QVBoxLayout {c};
     l->setContentsMargins (12, 12, 12, 12);
     l->setSpacing (8);
-    l->addWidget (label (tr ("Decodifica"), "nbmCardTitle", c));
-    l->addWidget (soonCheck (tr ("Noise blanker NB2 (con e senza)"), c));
-    l->addWidget (soonCheck (tr ("Recupero drift ±2 Hz/s (da 144 MHz)"), c));
-    l->addWidget (soonCheck (tr ("AP storico"), c));
+    l->addWidget (label (tr ("Decode"), "nbmCardTitle", c));
+    l->addWidget (soonCheck (tr ("Noise blanker NB2 (with and without)"), c));
+    {
+      // D2: recupero del drift (MadModem), dal 144 MHz in su, solo FT8
+      auto * drift = new QCheckBox {tr ("Drift recovery ±2 Hz/s (from 144 MHz)"), c};
+      drift->setToolTip (tr ("FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) "
+                             "is not decoded, NBMODES looks for a linear drift up to ±2 Hz/s, corrects it and decodes again. "
+                             "Lines recovered this way end with \"d\". Method of MadModem by IZ6NNH."));
+      drift->setChecked (m_settings->value ("NBM/DriftRecovery", false).toBool ());
+      connect (drift, &QCheckBox::toggled, this, [this] (bool on) {
+          m_settings->setValue ("NBM/DriftRecovery", on);
+          LOG_INFO ("Recupero del drift FT8: " << (on ? "acceso" : "spento"));
+          nbmWriteDriftConfig ();
+        });
+      l->addWidget (drift);
+    }
+    l->addWidget (soonCheck (tr ("AP history"), c));
     auto * row = new QHBoxLayout;
-    row->addWidget (new QLabel {tr ("Profondità"), c}, 1);
+    row->addWidget (new QLabel {tr ("Depth"), c}, 1);
     mk.depth = new QComboBox {c};
     mk.depth->addItems ({"Deep", "Normal", "Fast"});
     QList<QAction *> const acts {ui->actionDeepestDecode, ui->actionMediumDecode, ui->actionQuickDecode};
@@ -462,7 +728,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     syncDepth ();
     row->addWidget (mk.depth);
     l->addLayout (row);
-    asideLayout->addWidget (c);
+    asideLayout->addWidget (c);    mk.normalAside << c;
   }
   {
     auto * c = card (aside);
@@ -475,18 +741,18 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     mk.q65Ftol = label ({}, "nbmMuted", c);
     head->addWidget (mk.q65Ftol);
     l->addLayout (head);
-    auto * cols = label ("#  Freq  Call    Loc   El  Età", "nbmMuted", c);
+    auto * cols = label (tr ("#  Freq  Call    Loc   El  Age"), "nbmMuted", c);
     cols->setFont (QFont {"Courier New", font ().pointSize ()});
     l->addWidget (cols);
-    l->addWidget (label (tr ("in arrivo nelle prossime versioni"), "nbmSoonNote", c));
-    asideLayout->addWidget (c);
+    l->addWidget (label (tr ("coming in the next versions"), "nbmSoonNote", c));
+    asideLayout->addWidget (c);    mk.normalAside << c;
   }
   {
     auto * c = card (aside);
     auto * l = new QVBoxLayout {c};
     l->setContentsMargins (12, 12, 12, 12);
     l->setSpacing (6);
-    l->addWidget (label (tr ("Stato"), "nbmCardTitle", c));
+    l->addWidget (label (tr ("Status"), "nbmCardTitle", c));
     mk.statusCat = new QLabel {c};
     mk.statusTx = new QLabel {c};
     mk.statusNet = new QLabel {c};
@@ -496,11 +762,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         w->setWordWrap (true);
         l->addWidget (w);
       }
-    ui->labUTC->setParent (c);
-    ui->labUTC->setAlignment (Qt::AlignLeft | Qt::AlignVCenter);
-    ui->labUTC->setMinimumSize (0, 0);
-    l->addWidget (ui->labUTC);
-    asideLayout->addWidget (c);
+
+    asideLayout->addWidget (c);    mk.normalAside << c;
   }
   asideLayout->addStretch (1);
   bodyLayout->addWidget (aside, 1);
@@ -515,15 +778,17 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * l = new QHBoxLayout {legend};
     l->setContentsMargins (20, 6, 20, 6);
     l->setSpacing (18);
-    l->addWidget (new QLabel {tr ("Legenda:"), legend});
-    l->addWidget (new QLabel {tr ("● utente LoTW"), legend});
-    l->addWidget (new QLabel {tr ("d recuperato col drift"), legend});
+    l->addWidget (new QLabel {tr ("Legend:"), legend});
+    l->addWidget (new QLabel {tr ("● LoTW user"), legend});
+    l->addWidget (new QLabel {tr ("d recovered with drift"), legend});
     l->addWidget (new QLabel {tr ("AP2 = a priori"), legend});
-    l->addWidget (new QLabel {tr ("# = ti ha ricevuto (Pile-up)"), legend});
+    l->addWidget (new QLabel {tr ("# = has copied you (Pile-up)"), legend});
     l->addStretch (1);
     l->addWidget (new QLabel {QStringLiteral ("NBMODES-IC8TEM " NBM_VERSION_STR), legend});
     ui->verticalLayout_6->addWidget (legend);
+    mk.legendNormal = legend;
   }
+  nbmBuildWsprPanels ();
 
   // ---------------------------------------------------------------- profili radio = configurazioni
   connect (mk.profile, QOverload<int>::of (&QComboBox::activated), this, [this] (int i) {
@@ -542,6 +807,185 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   if (!QStandardPaths::isTestModeEnabled () || qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
     nbmApplyDecodeColors (m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ());
 
+  // opzione FT8 Activity del mercoledi' (ft8activity.it) nel menu Strumenti
+  {
+    m_nbmFt8Activity = new QAction {tr ("Wednesday FT8 Activity"), this};
+    m_nbmFt8Activity->setCheckable (true);
+    m_nbmFt8Activity->setToolTip (tr ("Worked before only since the start of the evening, no double slot or SMSG, CALL3.TXT check and all updates"));
+    ui->menuTools->insertAction (ui->menuTools->actions ().value (0), m_nbmFt8Activity);
+    ui->menuTools->insertSeparator (ui->menuTools->actions ().value (1));
+    connect (m_nbmFt8Activity, &QAction::triggered, this, [this] (bool on) {nbmSetFt8Activity (on, true);});
+    if (m_settings->value ("NBM/Ft8Activity", false).toBool ())
+      {
+        m_nbmFt8Activity->setChecked (true);
+        nbmSetFt8Activity (true, false);
+      }
+  }
+
+  // R4: ROS massimo e ALC coordinato col volume (menu Strumenti)
+  {
+    auto * sub = new QMenu {tr ("Stop TX above SWR"), this};
+    auto * grp = new QActionGroup {sub};
+    auto const cur = m_settings->value ("NBM/SwrLimit", 250).toUInt ();
+    for (unsigned v : {150u, 200u, 250u, 300u})
+      {
+        auto * a = sub->addAction (QString::number (v / 100., 'f', 1));
+        a->setCheckable (true);
+        a->setChecked (v == cur);
+        grp->addAction (a);
+        connect (a, &QAction::triggered, this, [this, v] {
+            m_settings->setValue ("NBM/SwrLimit", v);
+            LOG_INFO ("ROS massimo prima di fermare la TX: " << v / 100.);
+          });
+      }
+    sub->addSeparator ();
+    sub->addAction (tr ("(off on bands with a transverter; needs Settings › Radio › check SWR)"))->setEnabled (false);
+    ui->menuTools->addMenu (sub);
+    auto * alc = new QAction {tr ("Lower Vol TX when the radio's ALC works"), this};
+    alc->setCheckable (true);
+    alc->setChecked (m_settings->value ("NBM/AlcAuto", true).toBool ());
+    connect (alc, &QAction::toggled, this, [this] (bool on) {m_settings->setValue ("NBM/AlcAuto", on);});
+    ui->menuTools->addAction (alc);
+  }
+
+  // G2: finestra Spettro come nel bozzetto; i comandi di WSJT-X si riaprono da Vista
+  if (m_wideGraph)
+    {
+      connect (m_wideGraph.data (), &WideGraph::nbmShowMain, this, [this] {
+          showNormal ();
+          raise ();
+          activateWindow ();
+        });
+      auto * act = new QAction {tr ("Spectrum controls"), this};
+      act->setCheckable (true);
+      act->setChecked (m_settings->value ("NBM/SpectrumControls", false).toBool ());
+      connect (act, &QAction::toggled, this, [this] (bool on) {if (m_wideGraph) m_wideGraph->nbmSetControlsVisible (on);});
+      ui->menuView->addAction (act);
+    }
+
+  // R7: server rigctld per gli altri programmi (Strumenti), spento di serie
+  {
+    nbm::RigView view;
+    view.frequency = [this] {return qint64 (m_operatingFrequency.rx ());};
+    view.setFrequency = [this] (qint64 hz) {
+        if (m_transmitting || m_tune) return false;
+        LOG_INFO ("rigctld: frequenza richiesta da un altro programma " << hz);
+        return requestNominalFrequencyChange (Frequency (hz), FrequencyRequestOrigin::User);
+      };
+    view.mode = [] {return QString {"PKTUSB"};};
+    view.ptt = [this] {return m_transmitting || m_tune;};
+    m_nbmRigctl = new nbm::RigctlServer {view, this};
+    auto const port = quint16 (m_settings->value ("NBM/RigctldPort", 4532).toUInt ());
+    auto * act = new QAction {tr ("rigctld server for other programs (127.0.0.1:%1)").arg (port), this};
+    act->setCheckable (true);
+    act->setChecked (m_settings->value ("NBM/RigctldServer", false).toBool ());
+    act->setToolTip (tr ("Loggers and other programs use Hamlib model 2 (NET rigctl) on this address: "
+                         "they read and set NBMODES' frequency without opening the radio's CAT port. PTT stays with NBMODES."));
+    connect (act, &QAction::toggled, this, [this, port, act] (bool on) {
+        m_settings->setValue ("NBM/RigctldServer", on);
+        if (!on) {m_nbmRigctl->stop (); return;}
+        if (!m_nbmRigctl->start (port))
+          {
+            act->setChecked (false);
+            nbmShowError (tr ("rigctld server"), tr ("Port %1 is already in use (is another rigctld running?)").arg (port));
+          }
+      });
+    ui->menuTools->addAction (act);
+    if (act->isChecked ()) m_nbmRigctl->start (port);
+  }
+
+  // C7: elenchi Ricercati (W&P) e DXpedition (menu Strumenti)
+  {
+    nbm::wantedList ().entries = m_settings->value ("NBM/Wanted").toStringList ();
+    nbm::dxpeditionList ().entries = m_settings->value ("NBM/DXpeditions").toStringList ();
+    auto * act = new QAction {tr ("Wanted (W&P) and DXpedition lists…"), this};
+    ui->menuTools->addAction (act);
+    connect (act, &QAction::triggered, this, [this] {
+        QDialog dlg {this};
+        dlg.setWindowTitle (tr ("Wanted and DXpedition"));
+        auto * v = new QVBoxLayout {&dlg};
+        auto * help = new QLabel {tr ("One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*) "
+                                      "or a DXCC entity in quotes (\"Bouvet\"). Their decodes get the Wanted or DXpedition colour "
+                                      "(Settings › Colors)."), &dlg};
+        help->setWordWrap (true);
+        v->addWidget (help);
+        auto * h = new QHBoxLayout;
+        auto * wl = new QVBoxLayout;
+        wl->addWidget (new QLabel {tr ("Wanted (W&P)"), &dlg});
+        auto * wanted = new QPlainTextEdit {nbm::wantedList ().entries.join ('\n'), &dlg};
+        wl->addWidget (wanted);
+        auto * dl = new QVBoxLayout;
+        dl->addWidget (new QLabel {tr ("DXpedition"), &dlg});
+        auto * dxp = new QPlainTextEdit {nbm::dxpeditionList ().entries.join ('\n'), &dlg};
+        dl->addWidget (dxp);
+        h->addLayout (wl);
+        h->addLayout (dl);
+        v->addLayout (h, 1);
+        auto * bb = new QDialogButtonBox {QDialogButtonBox::Save | QDialogButtonBox::Cancel, &dlg};
+        connect (bb, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
+        connect (bb, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+        v->addWidget (bb);
+        dlg.resize (520, 380);
+        if (dlg.exec () != QDialog::Accepted) return;
+        nbm::wantedList ().entries = nbm::CallList::parse (wanted->toPlainText ());
+        nbm::dxpeditionList ().entries = nbm::CallList::parse (dxp->toPlainText ());
+        m_settings->setValue ("NBM/Wanted", nbm::wantedList ().entries);
+        m_settings->setValue ("NBM/DXpeditions", nbm::dxpeditionList ().entries);
+        LOG_INFO ("Ricercati: " << nbm::wantedList ().entries.size () << " voci, DXpedition: "
+                  << nbm::dxpeditionList ().entries.size () << " voci");
+      });
+  }
+
+  // importazione dei QSO (File) e popup di primo avvio
+  {
+    auto * sub = new QMenu {tr ("Import QSOs"), this};
+    connect (sub->addAction (tr ("From the QLog database…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (0);});
+    connect (sub->addAction (tr ("From the Log4OM 2 database…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (1);});
+    connect (sub->addAction (tr ("From an ADIF file…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (2);});
+    ui->menuFile->insertMenu (ui->menuFile->actions ().value (1), sub);
+    if (!m_settings->value ("NBM/FirstRunDone", false).toBool ()
+        && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")))
+      QTimer::singleShot (2500, this, &MainWindow::nbmFirstRun);
+  }
+
+  // test di collaudo automatici: al primo avvio di ogni versione installata e dal menu Aiuto
+  {
+    auto * act = new QAction {tr ("Acceptance tests"), this};
+    ui->menuHelp->insertAction (ui->menuHelp->actions ().value (0), act);
+    connect (act, &QAction::triggered, this, [this] {nbmRunSelfTest (true);});
+    if (m_settings->value ("NBM/SelfTestVersion").toString () != QStringLiteral (NBM_VERSION_STR)
+        && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")))
+      QTimer::singleShot (8000, this, [this] {nbmRunSelfTest (false);});
+  }
+
+  // barra di stato di WSJT-X: non e' nel bozzetto, si riaccende da Vista › Barra di stato
+  {
+    auto * act = new QAction {tr ("Status bar"), this};
+    act->setCheckable (true);
+    act->setChecked (m_settings->value ("NBM/StatusBar", false).toBool ());
+    ui->menuView->addAction (act);
+    statusBar ()->setVisible (act->isChecked ());
+    connect (act, &QAction::toggled, this, [this] (bool on) {
+        statusBar ()->setVisible (on);
+        m_settings->setValue ("NBM/StatusBar", on);
+      });
+  }
+
+  if (qEnvironmentVariableIsSet ("NBM_LAYOUT_DEBUG"))
+    QTimer::singleShot (12000, this, [this] {
+        auto dump = [] (char const * n, QWidget * w) {
+            if (w) LOG_INFO ("LAYOUTDBG " << n << " h=" << w->height () << " min=" << w->minimumSizeHint ().height ()
+                             << " hint=" << w->sizeHint ().height () << " max=" << w->maximumHeight ());
+          };
+        dump ("qso", m_nbmMock->qsoCard);
+        dump ("qsoTop", m_nbmMock->qsoTop);
+        dump ("stack", ui->controls_stack_widget);
+        dump ("tabs", ui->tabWidget);
+        dump ("splitter", ui->decodes_splitter);
+        dump ("left0", ui->decodes_splitter->widget (0));
+        dump ("dx", ui->DX_controls_widget);
+        dump ("page0", ui->controls_stack_widget->widget (0));
+      });
   mk.timer = new QTimer {this};
   connect (mk.timer, &QTimer::timeout, this, &MainWindow::nbmRefreshMockup);
   mk.timer->start (2000);
@@ -554,13 +998,57 @@ void MainWindow::nbmRefreshMockup ()
 {
   if (!m_nbmMock) return;
   auto& mk = *m_nbmMock;
+  nbmRefreshWspr ();
+  // cambio di modo: barra MS o strumento di WSJT-X, avviso AGC entrando nei modi MS
+  if (mk.lastMode != m_mode)
+    {
+      bool const ms = nbmIsMsMode ();
+      if (mk.msBar) mk.msBar->setVisible (ms);
+      // G1: lo strumento verticale di WSJT-X lascia il posto alla barretta verde/rossa compatta
+      ui->signal_meter_widget->setVisible (false);
+      if (mk.wsprLevel) mk.wsprLevel->setVisible (!ms);
+      if (mk.wsprLevelLabel) mk.wsprLevelLabel->setVisible (!ms);
+      bool const changedToMs = ms && !mk.lastMode.isEmpty () && !(mk.lastMode == m_mode);
+      bool const lastWasMs = mk.lastMode == "MSK144" || mk.lastMode == "FSK441" || mk.lastMode == "JTMS"
+        || mk.lastMode == "ISCAT" || mk.lastMode == "JT6M" || mk.lastMode == "MSKMS";
+      if (changedToMs && !lastWasMs && m_settings->value ("NBM/AgcAutoCat", false).toBool ())
+        {
+          LOG_INFO ("Modo MS " << m_mode.toStdString () << ": AGC spento via CAT (automatico)");
+          m_config.transceiver_agc_off ();
+        }
+      else if (changedToMs && !lastWasMs && !m_settings->value ("NBM/AgcReminderOff", false).toBool ()
+          && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")))
+        {
+          LOG_INFO ("Modo MS " << m_mode.toStdString () << ": promemoria AGC spento");
+          auto * box = new QMessageBox {QMessageBox::Information, tr ("Meteor scatter modes: AGC off"),
+                                        tr ("In MS modes the radio's AGC must be off: it compresses pings and raises the noise.\n\n"
+                                            "NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept the AGC command), "
+                                            "or turn it off on the radio (Icom: AGC → OFF, by holding AGC). "
+                                            "Then adjust Vol RX until the noise sits at 0 dB on the bar."),
+                                        QMessageBox::Ok, this};
+          auto * cat = box->addButton (tr ("Turn AGC off via CAT (also next times)"), QMessageBox::ActionRole);
+          auto * dont = new QCheckBox {tr ("Don't show again"), box};
+          box->setCheckBox (dont);
+          box->setAttribute (Qt::WA_DeleteOnClose);
+          connect (box, &QMessageBox::buttonClicked, this, [this, cat] (QAbstractButton * b) {
+              if (b != cat) return;
+              m_settings->setValue ("NBM/AgcAutoCat", true);
+              m_config.transceiver_agc_off ();
+            });
+          connect (box, &QMessageBox::finished, this, [this, dont] {
+              if (dont->isChecked ()) m_settings->setValue ("NBM/AgcReminderOff", true);
+            });
+          box->show ();
+        }
+      mk.lastMode = m_mode;
+    }
   if (mk.rxTitle)
     {
       // "Rx Frequency" (e traduzioni) diventa "Frequenza RX · 1500 Hz" come nel bozzetto
       auto t = mk.rxTitle->text ();
       auto const base = t.section (QStringLiteral (" · "), 0, 0);
-      if (base == tr ("Rx Frequency") || base == QStringLiteral ("Rx Frequency") || base == tr ("Frequenza RX"))
-        mk.rxTitle->setText (tr ("Frequenza RX · %1 Hz").arg (ui->RxFreqSpinBox->value ()));
+      if (base == tr ("Rx Frequency") || base == QStringLiteral ("Rx Frequency") || base == tr ("RX frequency"))
+        mk.rxTitle->setText (tr ("RX frequency · %1 Hz").arg (ui->RxFreqSpinBox->value ()));
     }
   // frequenza e ora nei colori del tema (WSJT-X le disegna gialle su nero)
   {
@@ -597,29 +1085,36 @@ void MainWindow::nbmRefreshMockup ()
 
   auto const dial = m_operatingFrequency.rx ();
   QString const rig = m_config.rig_name ();
-  if (mk.rigInfo) mk.rigInfo->setText (rig.isEmpty () ? tr ("nessuna radio") : rig);
+  if (mk.rigInfo) mk.rigInfo->setText (rig.isEmpty () ? tr ("no radio") : rig);
   auto const offset = m_config.stations () ? m_config.stations ()->offset (dial) : 0;
+  auto const txOffset = m_config.stations () ? m_config.stations ()->tx_offset (dial) : 0;
   if (mk.trvBadge && mk.trvText)
     {
-      bool const trv = offset != 0;
+      bool const trv = offset != 0 || txOffset != 0;
       mk.trvBadge->setVisible (trv);
       mk.trvText->setVisible (trv);
       if (trv)
         {
-          auto const mhz = QString::number (offset / 1e6, 'f', 6).replace ('.', ',');
-          mk.trvText->setText (tr ("RX %1 · TX %1 MHz · alla radio %2")
-                               .arg ((offset > 0 ? "+" : "") + mhz)
+          auto mhz = [] (qint64 o) {return (o > 0 ? QString {"+"} : QString {}) + QString::number (o / 1e6, 'f', 6).replace ('.', ',');};
+          // R5: offset RX e TX separati per apparato (Impostazioni › Frequenze › Offset TX)
+          mk.trvText->setText (tr ("RX %1 · TX %2 MHz · at the radio %3")
+                               .arg (mhz (offset), mhz (txOffset))
                                .arg (Radio::pretty_frequency_MHz_string (dial - offset)));
         }
     }
   if (mk.q65Ftol) mk.q65Ftol->setText (tr ("FTOL ±%1 Hz").arg (ui->sbFtol->value ()));
-  if (mk.statusCat) mk.statusCat->setText (tr ("CAT: %1").arg (rig.isEmpty () ? tr ("nessuna radio") : rig));
-  if (mk.statusTx) mk.statusTx->setText (tr ("TX delay %1 ms").arg (qRound (m_config.txDelay () * 1000.)));
+  if (mk.statusCat)
+    mk.statusCat->setText (rig.isEmpty () || rig == "None" ? tr ("CAT: no radio")
+                           : tr ("CAT: %1 · %2").arg (rig, m_config.is_transceiver_online () ? tr ("connected") : tr ("not connected")));
+  if (mk.statusTx)
+    mk.statusTx->setText (m_nbmAlc ? tr ("TX delay %1 ms · ALC %2 %").arg (qRound (m_config.txDelay () * 1000.)).arg (m_nbmAlc / 10)
+                                   : tr ("TX delay %1 ms").arg (qRound (m_config.txDelay () * 1000.)));
   if (mk.statusNet)
-    mk.statusNet->setText (tr ("PSK Reporter %1 · LoTW %2 utenti")
-                           .arg (m_config.spot_to_psk_reporter () ? tr ("attivo") : tr ("spento"))
-                           .arg (m_config.lotw_users ().size ()));
-  if (mk.statusDoppler) mk.statusDoppler->setText (tr ("Doppler: %1").arg (m_astroWidget ? tr ("finestra Astro aperta") : tr ("—")));
+    mk.statusNet->setText (tr ("PSK Reporter %1 · LoTW %2")
+                           .arg (m_config.spot_to_psk_reporter () ? tr ("on") : tr ("off"))
+                           .arg (m_config.lotw_users ().size () ? tr ("updated (%1 users)").arg (m_config.lotw_users ().size ())
+                                                                 : tr ("not loaded")));
+  if (mk.statusDoppler) mk.statusDoppler->setText (tr ("Doppler: %1").arg (m_astroWidget ? tr ("Astro window open") : tr ("—")));
 
   // controllo "nessun audio": in ricezione da piu' di 10 s senza blocchi audio -> riquadro rosso e log
   {
@@ -632,23 +1127,22 @@ void MainWindow::nbmRefreshMockup ()
         if (!mk.noAudioWarned)
           {
             mk.noAudioWarned = true;
-            QString const source = m_tci_audio ? tr ("audio TCI della radio")
-              : tr ("scheda audio «%1»").arg (m_config.audio_input_device ().isNull ()
-                                              ? tr ("nessuna scelta") : m_config.audio_input_device ().deviceName ());
+            QString const source = m_tci_audio ? tr ("the radio's TCI audio")
+              : tr ("sound card «%1»").arg (m_config.audio_input_device ().isNull ()
+                                              ? tr ("none chosen") : m_config.audio_input_device ().deviceName ());
             LOG_WARN ("Nessun audio in ricezione da " << (now - last) / 1000 << " s: sorgente "
                       << (m_tci_audio ? "TCI" : "scheda audio") << ", ingresso \""
                       << m_config.audio_input_device ().deviceName ().toStdString () << "\", Vol RX "
                       << (mk.rxGain ? mk.rxGain->value () : 0) << " dB");
-            nbmShowError (tr ("Nessun audio in ricezione"),
-                          tr ("Da %1 s non arriva audio dalla %2. Controlla in Impostazioni › Audio l'ingresso"
-                              " e che la radio o il cavo virtuale stiano inviando audio.").arg ((now - last) / 1000).arg (source));
+            nbmShowError (tr ("No receive audio"),
+                          tr ("No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.").arg ((now - last) / 1000).arg (source));
           }
       }
     else if (mk.noAudioWarned)
       {
         mk.noAudioWarned = false;
         LOG_INFO ("Audio in ricezione tornato");
-        if (mk.errorBanner && mk.errorBanner->text ().contains (tr ("Nessun audio in ricezione"))) mk.errorBanner->hide ();
+        if (mk.errorBanner && mk.errorBanner->text ().contains (tr ("No receive audio"))) mk.errorBanner->hide ();
       }
   }
 }
@@ -670,7 +1164,7 @@ void MainWindow::nbmShowMsDisplaySoon ()
   // Intanto si apre il grafico veloce di WSJT-X, che per MSK144 mostra i ping del periodo.
   LOG_INFO ("Apri display MS: grafico veloce (display PingMS in arrivo)");
   on_actionFast_Graph_triggered ();
-  statusBar ()->showMessage (tr ("Display MS del bozzetto in arrivo: per ora si apre il grafico veloce"), 8000);
+  statusBar ()->showMessage (tr ("MS display from the mockup coming: for now the fast graph opens"), 8000);
 }
 
 void MainWindow::nbmShowError (QString const& title, QString const& text)
@@ -683,7 +1177,7 @@ void MainWindow::nbmShowError (QString const& title, QString const& text)
                                    .arg (QTime::currentTime ().toString ("HH:mm:ss"),
                                          QStringLiteral ("<b>%1</b>").arg (title.toHtmlEscaped ()),
                                          t.toHtmlEscaped ().replace ('\n', "<br>"),
-                                         tr ("chiudi")));
+                                         tr ("close")));
   m_nbmMock->errorBanner->show ();
 }
 
@@ -694,14 +1188,14 @@ void MainWindow::nbmArrangeMenus ()
   auto * mb = menuBar ();
   if (!mb) return;
   ui->menuFile->setTitle (tr ("&File"));
-  ui->menuConfig->setTitle (tr ("&Configurazione"));
-  ui->menuView->setTitle (tr ("&Vista"));
-  ui->menuDecode->setTitle (tr ("&Decodifica"));
-  ui->menuTools->setTitle (tr ("&Strumenti"));
-  ui->menuHelp->setTitle (tr ("&Aiuto"));
+  ui->menuConfig->setTitle (tr ("&Configuration"));
+  ui->menuView->setTitle (tr ("&View"));
+  ui->menuDecode->setTitle (tr ("&Decode"));
+  ui->menuTools->setTitle (tr ("&Tools"));
+  ui->menuHelp->setTitle (tr ("&Help"));
 
   mb->removeAction (ui->menuSave->menuAction ());
-  ui->menuSave->setTitle (tr ("Salva"));
+  ui->menuSave->setTitle (tr ("Save"));
   auto const fileActs = ui->menuFile->actions ();
   QAction * before = fileActs.isEmpty () ? nullptr : fileActs.last ();   // prima di Esci
   if (before)
@@ -714,8 +1208,8 @@ void MainWindow::nbmArrangeMenus ()
 
   mb->removeAction (ui->menuMode->menuAction ());
   mb->removeAction (ui->menuFilters->menuAction ());
-  ui->menuMode->setTitle (tr ("Modo"));
-  ui->menuFilters->setTitle (tr ("Filtri"));
+  ui->menuMode->setTitle (tr ("Mode"));
+  ui->menuFilters->setTitle (tr ("Filters"));
   auto const decActs = ui->menuDecode->actions ();
   if (!decActs.isEmpty ())
     {
@@ -737,7 +1231,7 @@ void MainWindow::nbmArrangeTxGrid ()
   ui->horizontalLayout_8->addWidget (ui->tabWidget, 1);
   ui->tabWidget->setTabPosition (QTabWidget::South);
   ui->tabWidget->setDocumentMode (true);
-  QStringList const names {tr ("Messaggi"), tr ("Coda Fox"), tr ("Salti di banda")};
+  QStringList const names {tr ("Messages"), tr ("Fox queue"), tr ("Band hopping")};
   for (int i = 0; i < ui->tabWidget->count () && i < names.size (); ++i)
     {
       ui->tabWidget->setTabIcon (i, QIcon {});
@@ -761,21 +1255,35 @@ void MainWindow::nbmArrangeTxGrid ()
     {
       int const row = i / 2;
       int const col = (i % 2) * 3;
-      rb[i]->setToolTip (tr ("Prossimo messaggio da trasmettere"));
-      tb[i]->setToolTip (tr ("Trasmetti subito questo messaggio"));
+      // bozzetto: niente pallini; il messaggio successivo ha il riquadro evidenziato,
+      // clic su TxN = trasmetti subito, clic destro su TxN = prossimo da trasmettere
+      rb[i]->hide ();
+      tb[i]->setToolTip (tr ("Click: transmit this message now · Right-click: next message to transmit"));
+      tb[i]->setContextMenuPolicy (Qt::CustomContextMenu);
+      auto * radio = qobject_cast<QAbstractButton *> (rb[i]);
+      connect (tb[i], &QWidget::customContextMenuRequested, radio, [radio] {radio->click ();});
+      auto * field = tx[i];
+      auto mark = [field] (bool on) {
+          field->setProperty ("nbmNext", on);
+          field->style ()->unpolish (field);
+          field->style ()->polish (field);
+        };
+      connect (radio, &QAbstractButton::toggled, field, mark);
+      mark (radio->isChecked ());
       g->addWidget (rb[i], row, col);
       g->addWidget (tb[i], row, col + 1);
       g->addWidget (tx[i], row, col + 2);
       tx[i]->setMinimumWidth (150);
+      if (auto * b = qobject_cast<QAbstractButton *> (tb[i])) b->setText (QString {"Tx&%1"}.arg (i + 1));
     }
   g->setColumnStretch (2, 1);
   g->setColumnStretch (5, 1);
   g->setColumnMinimumWidth (3, 0);
   g->setHorizontalSpacing (6);
   g->setVerticalSpacing (6);
-  ui->genStdMsgsPushButton->setText (tr ("Genera messaggi standard"));
-  g->addWidget (ui->genStdMsgsPushButton, 3, 0, 1, 6, Qt::AlignLeft);
-  g->setRowStretch (4, 1);
+  ui->genStdMsgsPushButton->setText (tr ("Generate standard messages"));
+  g->setRowStretch (3, 1);   // il pulsante va nella finestra Altri comandi
+  ui->tabWidget->tabBar ()->hide ();   // le pagine si scelgono da Altri comandi
 }
 
 void MainWindow::nbmApplyDecodeColors (QString const& theme)
@@ -784,8 +1292,943 @@ void MainWindow::nbmApplyDecodeColors (QString const& theme)
   // dall'utente in Impostazioni › Colori restano finche' non si passa da tema chiaro a scuro
   if (nbm::themeStyleSheet (theme).isEmpty ()) return;   // "WSJT-X classico": colori di WSJT-X
   bool const dark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
-  QString const want = dark ? QStringLiteral ("scuro-v1") : QStringLiteral ("chiaro-v1");
+  QString const want = dark ? QStringLiteral ("scuro-v3") : QStringLiteral ("chiaro-v3");
   if (m_settings->value ("NBM/DecodeColors").toString () == want) return;
   m_config.apply_nbm_decode_colors (dark);
   m_settings->setValue ("NBM/DecodeColors", want);
+}
+
+void MainWindow::nbmApplyWorkedStyle ()
+{
+  auto& st = nbm::workedStyle ();
+  auto const theme = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
+  bool const dark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
+  st.everyLine = m_settings->value ("NBM/ColorEveryLine", true).toBool ();
+  st.background = m_settings->value ("NBM/WorkedBackground", true).toBool ();
+  st.strike = m_settings->value ("NBM/WorkedStrike", true).toBool ();
+  st.underline = !st.strike && m_settings->value ("NBM/WorkedUnderline", false).toBool ();
+  st.color = dark ? QColor {0x00, 0xbf, 0x00} : QColor {0x00, 0xff, 0x00};   // JTDX colorWorkedCall(_dark)
+  st.pskUnderline = m_settings->value ("NBM/PskUnderline", true).toBool ();
+  st.lotwMark = m_settings->value ("NBM/LotwMark", false).toBool ();
+  if (m_nbmPsk)
+    {
+      m_nbmPsk->setMyCall (m_config.my_callsign ());
+      m_nbmPsk->setEnabled (st.pskUnderline && !m_config.my_callsign ().isEmpty ());
+    }
+  LOG_INFO ("Colori: tutte le righe " << st.everyLine << ", gia' lavorato sfondo " << st.background
+            << " barrato " << st.strike << " sottolineato " << st.underline);
+}
+
+bool MainWindow::nbmIsMsMode () const
+{
+  return m_mode == "MSK144" || m_mode == "FSK441" || m_mode == "JTMS" || m_mode == "ISCAT"
+    || m_mode == "JT6M" || m_mode == "MSKMS";
+}
+
+void MainWindow::nbmLevel (float db, float peakDb)
+{
+  if (m_nbmMock) m_nbmMock->lastDb = db;
+  if (m_nbmMock && m_nbmMock->wsprLevel && m_nbmMock->wsprLevel->isVisible ()) m_nbmMock->wsprLevel->update ();
+  if (!m_nbmMock || !m_nbmMock->msBar || !m_nbmMock->msBar->isVisible ()) return;
+  // 0 dB della barra MS = 30 dB della scala di WSJT-X (rumore di fondo consigliato)
+  m_nbmMock->msBar->set (db - 30.f, peakDb - 30.f);
+}
+
+QString MainWindow::nbmVerifyCall3 () const
+{
+  // verifica generale di CALL3.TXT con le regole di LIVETROPOVHF: righe NOMINATIVO,LOCATORE,...;
+  // nominativo valido, locatore a 4 o 6 caratteri, nessun nominativo ripetuto
+  QDir data {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
+  QFile f {data.absoluteFilePath ("CALL3.TXT")};
+  if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) return tr ("CALL3.TXT not found");
+  int lines = 0, entries = 0, badCall = 0, badGrid = 0, dupes = 0, noGrid = 0;
+  QSet<QString> seen;
+  QRegularExpression const grid {"^[A-R]{2}[0-9]{2}([A-X]{2})?$", QRegularExpression::CaseInsensitiveOption};
+  while (!f.atEnd ())
+    {
+      auto const line = QString::fromLatin1 (f.readLine ()).trimmed ();
+      ++lines;
+      if (line.isEmpty () || line.startsWith ("//")) continue;
+      auto const parts = line.split (',');
+      auto const call = parts.value (0).trimmed ().toUpper ();
+      auto const loc = parts.value (1).trimmed ();
+      ++entries;
+      if (!Radio::is_callsign (call)) ++badCall;
+      if (loc.isEmpty ()) ++noGrid;
+      else if (!grid.match (loc).hasMatch ()) ++badGrid;
+      if (seen.contains (call)) ++dupes; else seen.insert (call);
+    }
+  return tr ("CALL3.TXT: %1 callsigns, %2 invalid callsigns, %3 invalid locators, %4 without locator, %5 duplicates")
+    .arg (entries).arg (badCall).arg (badGrid).arg (noGrid).arg (dupes);
+}
+
+void MainWindow::nbmSetFt8Activity (bool on, bool ask)
+{
+  if (on)
+    {
+      auto cutoff = m_settings->value ("NBM/Ft8ActivityCutoff").toDateTime ();
+      if (ask || !cutoff.isValid ())
+        {
+          QDialog dlg {this};
+          dlg.setWindowTitle (tr ("Wednesday FT8 Activity"));
+          auto * l = new QVBoxLayout {&dlg};
+          l->addWidget (new QLabel {tr ("Start of the evening (UTC): earlier QSOs do not count as worked before.\nThe log is not changed."), &dlg});
+          auto * edit = new QDateTimeEdit {&dlg};
+          edit->setTimeSpec (Qt::UTC);
+          edit->setDisplayFormat ("dd/MM/yyyy HH:mm 'UTC'");
+          auto const now = QDateTime::currentDateTimeUtc ();
+          edit->setDateTime (cutoff.isValid () && cutoff.date () == now.date () ? cutoff
+                             : QDateTime {now.date (), QTime {now.time ().hour (), 0}, Qt::UTC});
+          l->addWidget (edit);
+          auto * buttons = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg};
+          connect (buttons, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
+          connect (buttons, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+          l->addWidget (buttons);
+          if (dlg.exec () != QDialog::Accepted)
+            {
+              m_nbmFt8Activity->setChecked (false);
+              return;
+            }
+          cutoff = edit->dateTime ().toUTC ();
+          m_settings->setValue ("NBM/Ft8ActivityCutoff", cutoff);
+        }
+      nbm::setWorkedCutoffUtc (cutoff);
+      m_settings->setValue ("NBM/Ft8Activity", true);
+      LOG_INFO ("FT8 Activity attiva: annullamento fittizio del log dalle " << cutoff.toString (Qt::ISODate).toStdString ());
+      m_logBook.rescan ();
+      if (ask)
+        {
+          // verifica di CALL3.TXT e tutti gli aggiornamenti in fila
+          QString const check = nbmVerifyCall3 ();
+          LOG_INFO ("FT8 Activity: " << check.toStdString ());
+          QStringList summary {tr ("Worked before since %1 UTC").arg (cutoff.toString ("dd/MM HH:mm")), check};
+          if (!QStandardPaths::isTestModeEnabled ())
+            {
+              bool const lotw = m_config.refresh_lotw_if_stale (0);
+              summary << (lotw ? tr ("LoTW user list: update started") : tr ("LoTW user list: already up to date"));
+              nbmUpdateCall3 (true);   // al termine mostra il proprio riepilogo (fonti, locatori, doppioni)
+              summary << tr ("CALL3.TXT: update started (separate summary when it finishes)");
+              if (m_nbmG7)
+                {
+                  m_nbmG7->setEnabled (true);
+                  summary << tr ("G7VRD lookup of missing locators: on");
+                }
+              summary << tr ("Corrections from the cluster: come with the DX cluster window (rc4)");
+            }
+          summary << tr ("Double slot and SMSG: off (they come with Multi Answer, rc5)");
+          for (auto const& line : summary) LOG_INFO ("FT8 Activity: " << line.toStdString ());
+          MessageBox::information_message (this, tr ("Wednesday FT8 Activity"), summary.join ('\n'));
+        }
+    }
+  else
+    {
+      nbm::setWorkedCutoffUtc ({});
+      m_settings->setValue ("NBM/Ft8Activity", false);
+      LOG_INFO ("FT8 Activity spenta: log completo di nuovo");
+      m_logBook.rescan ();
+    }
+}
+
+void MainWindow::nbmRunSelfTest (bool interactive)
+{
+  // Ogni riga va nel log verboso con il prefisso COLLAUDO: e' quello che IC8TEM e i collaboratori
+  // mandano per le correzioni. Niente viene modificato: solo letture e prove.
+  struct Result {int ok {0}; int warn {0}; QStringList problems;};
+  auto res = std::make_shared<Result> ();
+  auto ok = [res] (QString const& what) {++res->ok; LOG_INFO ("COLLAUDO OK: " << what.toStdString ());};
+  auto warn = [res] (QString const& what) {++res->warn; res->problems << what; LOG_WARN ("COLLAUDO AVVISO: " << what.toStdString ());};
+
+  LOG_INFO ("COLLAUDO inizio - NBMODES-IC8TEM " NBM_VERSION_STR " su " << QSysInfo::prettyProductName ().toStdString ()
+            << " (" << QSysInfo::currentCpuArchitecture ().toStdString () << "), Qt " << qVersion ()
+            << ", " << QThread::idealThreadCount () << " thread");
+  for (auto * scr : QGuiApplication::screens ())
+    LOG_INFO ("COLLAUDO schermo " << scr->name ().toStdString () << " " << scr->geometry ().width () << "x"
+              << scr->geometry ().height () << " scala " << scr->devicePixelRatio ());
+
+  // cartelle
+  QStringList dirs;
+  for (auto loc : {QStandardPaths::AppLocalDataLocation, QStandardPaths::DataLocation, QStandardPaths::TempLocation})
+    {
+      auto const path = QStandardPaths::writableLocation (loc);
+      if (dirs.contains (path)) continue;
+      dirs << path;
+      QDir d {path};
+      QFile probe {d.absoluteFilePath (".nbm-collaudo")};
+      if (d.exists () && probe.open (QIODevice::WriteOnly)) {probe.close (); probe.remove (); ok (tr ("writable folder %1").arg (d.absolutePath ()));}
+      else warn (tr ("folder not writable %1").arg (d.absolutePath ()));
+    }
+  {
+    QDir data {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
+    if (QFile::exists (data.absoluteFilePath ("CALL3.TXT"))) ok (nbmVerifyCall3 ());
+    else warn (tr ("CALL3.TXT missing (download it with Tools › updates)"));
+  }
+
+  // decoder
+  {
+    QDir app {QCoreApplication::applicationDirPath ()};
+    auto const dec = app.absoluteFilePath (QStringLiteral (NBM_DECODER_EXE)
+#ifdef Q_OS_WIN
+                                           ".exe"
+#endif
+                                           );
+    if (QFileInfo {dec}.isExecutable ()) ok (tr ("decoder present: %1").arg (QDir::toNativeSeparators (dec)));
+    else warn (tr ("decoder not found or not executable: %1").arg (QDir::toNativeSeparators (dec)));
+  }
+
+  // audio
+  {
+    auto check = [&] (QAudio::Mode mode, QAudioDeviceInfo const& dev, char const * what) {
+        QString const name = QString::fromLatin1 (what);
+        if (m_config.is_tci () && ((mode == QAudio::AudioInput && m_config.tci_audio ())
+                                   || (mode == QAudio::AudioOutput && m_config.tci_tx_audio ())))
+          {
+            ok (tr ("%1: TCI audio").arg (name));
+            return;
+          }
+        if (dev.isNull ()) {warn (tr ("%1: no sound card chosen").arg (name)); return;}
+        QAudioFormat f;
+        f.setChannelCount (1); f.setCodec ("audio/pcm"); f.setSampleRate (48000);
+        f.setSampleSize (16); f.setSampleType (QAudioFormat::SignedInt);
+        f.setByteOrder (QAudioFormat::Endian (QSysInfo::ByteOrder));
+        bool present = false;
+        for (auto const& d : QAudioDeviceInfo::availableDevices (mode)) present = present || d.deviceName () == dev.deviceName ();
+        if (!present) warn (tr ("%1: «%2» is not connected").arg (name, dev.deviceName ()));
+        else if (!dev.isFormatSupported (f)) warn (tr ("%1: «%2» does not accept 48 kHz 16 bit").arg (name, dev.deviceName ()));
+        else ok (tr ("%1: «%2» 48 kHz 16 bit").arg (name, dev.deviceName ()));
+      };
+    check (QAudio::AudioInput, m_config.audio_input_device (), "ingresso audio");
+    check (QAudio::AudioOutput, m_config.audio_output_device (), "uscita audio");
+    LOG_INFO ("COLLAUDO dispositivi di ingresso: " << QAudioDeviceInfo::availableDevices (QAudio::AudioInput).size ()
+              << ", di uscita: " << QAudioDeviceInfo::availableDevices (QAudio::AudioOutput).size ());
+  }
+
+  // radio e porte
+  {
+    QStringList ports;
+    for (auto const& p : QSerialPortInfo::availablePorts ()) ports << p.portName () + " (" + p.description () + ")";
+    LOG_INFO ("COLLAUDO porte seriali: " << ports.join (", ").toStdString ());
+    auto const rig = m_config.rig_name ();
+    if (rig.isEmpty () || rig == "None") warn (tr ("no radio chosen (CAT)"));
+    else ok (tr ("radio: %1").arg (rig));
+  }
+
+  // rete: risoluzione dei nomi dei servizi usati
+  auto pending = std::make_shared<int> (0);
+  auto finish = [this, res, interactive] {
+      QString const line = tr ("Acceptance tests: %1 OK, %2 warnings").arg (res->ok).arg (res->warn);
+      LOG_INFO ("COLLAUDO fine - " << line.toStdString ());
+      m_settings->setValue ("NBM/SelfTestVersion", QStringLiteral (NBM_VERSION_STR));
+      if (res->warn) nbmShowError (tr ("Acceptance tests"), line + "\n" + res->problems.join ("\n"));
+      if (interactive)
+        MessageBox::information_message (this, tr ("Acceptance tests"),
+                                         line + (res->problems.isEmpty () ? QString {} : "\n\n" + res->problems.join ("\n"))
+                                         + tr ("\n\nDetails are in the verbose log (COLLAUDO lines)."));
+    };
+  for (auto const& host : {QStringLiteral ("lotw.arrl.org"), QStringLiteral ("report.pskreporter.info"),
+                           QStringLiteral ("www.country-files.com")})
+    {
+      ++*pending;
+      QHostInfo::lookupHost (host, this, [=] (QHostInfo const& info) {
+          if (info.error () == QHostInfo::NoError) ok (tr ("network: %1 reachable").arg (host));
+          else warn (tr ("network: %1 not resolved (%2)").arg (host, info.errorString ()));
+          if (--*pending == 0) finish ();
+        });
+    }
+}
+
+void MainWindow::nbmImportQsosDialog (int kind)
+{
+  QString path;
+  if (kind == 0)
+    path = QFileDialog::getOpenFileName (this, tr ("QLog database"), nbm::defaultQLogDatabase (),
+                                         tr ("SQLite database (*.db *.sqlite);;All files (*)"));
+  else if (kind == 1)
+    path = QFileDialog::getOpenFileName (this, tr ("Log4OM 2 database"), QDir::homePath (),
+                                         tr ("Log4OM database (*.SQLite *.sqlite *.db);;All files (*)"));
+  else
+    path = QFileDialog::getOpenFileName (this, tr ("ADIF file"), QDir::homePath (),
+                                         tr ("ADIF (*.adi *.adif);;All files (*)"));
+  if (path.isEmpty ()) return;
+  auto const k = kind == 0 ? nbm::ImportKind::QLog : kind == 1 ? nbm::ImportKind::Log4OM : nbm::ImportKind::Adif;
+  QGuiApplication::setOverrideCursor (Qt::WaitCursor);
+  auto const r = nbm::importQsos (k, path, m_config.adif_log_file_path ());
+  QGuiApplication::restoreOverrideCursor ();
+  if (!r.error.isEmpty ())
+    {
+      nbmShowError (tr ("QSO import"), r.error);
+      MessageBox::warning_message (this, tr ("QSO import"), tr ("Import failed:\n%1").arg (r.error));
+      return;
+    }
+  m_logBook.rescan ();
+  MessageBox::information_message (this, tr ("QSO import"),
+                                   tr ("From %1\n\nQSOs read: %2\nimported into the NBMODES log: %3\nskipped (no callsign or date): %4\n\nThe source was opened read-only.")
+                                   .arg (r.source).arg (r.read).arg (r.written).arg (r.skipped));
+}
+
+void MainWindow::nbmFirstRun ()
+{
+  // primo avvio: il log parte vuoto; si offre l'importazione, si porta alle impostazioni,
+  // si ricorda la scheda audio se manca
+  LOG_INFO ("Primo avvio: popup di benvenuto");
+  QDialog dlg {this};
+  dlg.setWindowTitle (tr ("Welcome to NBMODES-IC8TEM"));
+  auto * l = new QVBoxLayout {&dlg};
+  auto * text = new QLabel {tr ("The NBMODES log starts empty. You can import QSOs from your station log (the database is only read, never changed), so \"worked before\" and the decode colours are right from the start."), &dlg};
+  text->setWordWrap (true);
+  l->addWidget (text);
+  auto * importRow = new QHBoxLayout;
+  auto * bQLog = new QPushButton {tr ("Import from QLog"), &dlg};
+  auto * bL4 = new QPushButton {tr ("Import from Log4OM"), &dlg};
+  auto * bAdif = new QPushButton {tr ("Import from ADIF file"), &dlg};
+  for (auto * b : {bQLog, bL4, bAdif}) importRow->addWidget (b);
+  l->addLayout (importRow);
+  connect (bQLog, &QPushButton::clicked, this, [this] {nbmImportQsosDialog (0);});
+  connect (bL4, &QPushButton::clicked, this, [this] {nbmImportQsosDialog (1);});
+  connect (bAdif, &QPushButton::clicked, this, [this] {nbmImportQsosDialog (2);});
+
+  bool const noAudio = m_config.audio_input_device ().isNull () && !(m_config.is_tci () && m_config.tci_audio ());
+  if (noAudio)
+    {
+      auto * warn = new QLabel {tr ("⚠ No input sound card has been chosen: without audio nothing is decoded. Choose it in Settings › Audio (or use the radio's TCI audio)."), &dlg};
+      warn->setWordWrap (true);
+      warn->setObjectName ("nbmErrorBanner");
+      l->addWidget (warn);
+    }
+  auto * settingsText = new QLabel {tr ("Then complete the general settings: callsign, locator, radio (CAT) and audio."), &dlg};
+  settingsText->setWordWrap (true);
+  l->addWidget (settingsText);
+  auto * buttons = new QDialogButtonBox {&dlg};
+  auto * bSettings = buttons->addButton (tr ("Open settings"), QDialogButtonBox::AcceptRole);
+  buttons->addButton (tr ("Later"), QDialogButtonBox::RejectRole);
+  connect (buttons, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
+  connect (buttons, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+  l->addWidget (buttons);
+  Q_UNUSED (bSettings);
+  dlg.resize (560, dlg.sizeHint ().height ());
+  bool const openSettings = dlg.exec () == QDialog::Accepted;
+  m_settings->setValue ("NBM/FirstRunDone", true);
+  if (openSettings) QTimer::singleShot (0, ui->actionSettings, &QAction::trigger);
+}
+
+// ======================================================================================
+// NBMODES-IC8TEM: bozzetto WSPR (docs/bozzetti/WSPR-approvato.png), applicato alla lettera
+// ======================================================================================
+void MainWindow::nbmBuildWsprPanels ()
+{
+  if (!m_nbmMock || !m_nbmMock->leftLayout || !m_nbmMock->asideLayout) return;
+  auto& mk = *m_nbmMock;
+  auto * leftW = mk.leftLayout->parentWidget ();
+  auto * asideW = mk.asideLayout->parentWidget ();
+  QFont mono {"Courier New"};
+  mono.setStyleHint (QFont::Monospace);
+  mono.setPointSize (font ().pointSize ());
+
+  {
+    auto const memPath = m_config.writeable_data_dir ().absoluteFilePath ("nbm_wspr_heard.txt");
+    bool const fresh = !QFileInfo::exists (memPath);
+    m_nbmWsprMem = new nbm::WsprMemory {memPath};
+    if (fresh)
+      {
+        // primo avvio: quadrati e DXCC gia' ricevuti presi da ALL_WSPR.TXT, cosi' "nuovo" e' davvero nuovo
+        int const n = m_nbmWsprMem->seed (m_config.writeable_data_dir ().absoluteFilePath ("ALL_WSPR.TXT"),
+          [this] (double mhz) {return m_config.bands ()->find (Frequency (mhz * 1e6 + 0.5));},
+          [this] (QString const& call) {
+            return Radio::is_callsign (call)
+              ? m_logBook.countries ()->lookup (call).identity (AD1CCty::EntityView::DXCC).name : QString {};
+          });
+        LOG_INFO ("WSPR: memoria degli spot avviata da ALL_WSPR.TXT (" << n << " spot)");
+      }
+  }
+  m_nbmWsprHeard = new nbm::WsprHeard {&m_network_manager, this};
+  connect (m_nbmWsprHeard, &nbm::WsprHeard::updated, this, &MainWindow::nbmShowWsprHeard);
+
+  // ---- "Chi ti ha ricevuto (WSPRnet) · ultime 2 ore" sotto gli spot
+  {
+    auto * c = card (leftW);
+    auto * l = new QVBoxLayout {c};
+    l->setContentsMargins (0, 0, 0, 10);
+    l->setSpacing (6);
+    auto * head = new QWidget {c};
+    head->setObjectName ("nbmPanelHead");
+    head->setAttribute (Qt::WA_StyledBackground);
+    auto * hl = new QHBoxLayout {head};
+    hl->setContentsMargins (12, 7, 12, 7);
+    auto * t = label (tr ("Who copied you (WSPRnet) · last 2 hours"), "nbmPanelTitle", head);
+    hl->addWidget (t);
+    hl->addStretch (1);
+    hl->addWidget (label (tr ("UTC · Receiver · Locator · SNR · km · Az · Drift"), "nbmPanelCols", head));
+    l->addWidget (head);
+    mk.wsprHeardText = new QLabel {c};
+    mk.wsprHeardText->setFont (mono);
+    mk.wsprHeardText->setTextFormat (Qt::PlainText);
+    mk.wsprHeardText->setAlignment (Qt::AlignLeft | Qt::AlignTop);
+    mk.wsprHeardText->setTextInteractionFlags (Qt::TextSelectableByMouse);
+    mk.wsprHeardText->setContentsMargins (12, 4, 12, 0);
+    l->addWidget (mk.wsprHeardText);
+    auto * note = label (tr ("read from WSPRnet (via wspr.live) after each of your transmissions (read only, can be turned off in View)"), "nbmMuted", c);
+    note->setWordWrap (true);
+    note->setContentsMargins (12, 0, 12, 0);
+    l->addWidget (note);
+    mk.wsprHeardCard = c;
+    int const at = mk.leftLayout->indexOf (ui->decodes_splitter);
+    mk.leftLayout->insertWidget (at + 1, c, 0);
+    c->hide ();
+    mk.wsprHeardText->setText (tr ("  (nothing yet: the list arrives after your first transmission)"));
+  }
+
+  // ---- colonna destra: Ciclo WSPR, Trasmissione, Salti di banda
+  {
+    auto * c = card (asideW);
+    auto * l = new QVBoxLayout {c};
+    l->setContentsMargins (12, 12, 12, 12);
+    l->setSpacing (8);
+    auto * head = new QHBoxLayout;
+    head->addWidget (label (tr ("WSPR cycle · 2 minutes"), "nbmCardTitle", c));
+    head->addStretch (1);
+    mk.cycleClock = label ({}, "nbmMuted", c);
+    head->addWidget (mk.cycleClock);
+    l->addLayout (head);
+    mk.cycleBar = new QProgressBar {c};
+    mk.cycleBar->setObjectName ("nbmCycleBar");
+    mk.cycleBar->setRange (0, 120);
+    mk.cycleBar->setTextVisible (false);
+    mk.cycleBar->setFixedHeight (6);
+    l->addWidget (mk.cycleBar);
+    auto * st = new QHBoxLayout;
+    mk.cycleState = label ({}, "nbmMuted", c);
+    mk.cycleDecodeAt = label ({}, "nbmMuted", c);
+    st->addWidget (mk.cycleState);
+    st->addStretch (1);
+    st->addWidget (mk.cycleDecodeAt);
+    l->addLayout (st);
+    auto * slotRow = new QHBoxLayout;
+    slotRow->setSpacing (4);
+    for (int i = 0; i < 7; ++i)
+      {
+        auto * s = new QLabel {c};
+        s->setObjectName ("nbmCycleSlot");
+        s->setAlignment (Qt::AlignLeft | Qt::AlignTop);
+        s->setMinimumWidth (36);
+        slotRow->addWidget (s, 1);
+        mk.cycleSlots << s;
+      }
+    l->addLayout (slotRow);
+    auto * pct = new QHBoxLayout;
+    pct->addWidget (new QLabel {tr ("Transmission"), c});
+    mk.txPct = new QSlider {Qt::Horizontal, c};
+    mk.txPct->setRange (0, 100);
+    mk.txPct->setValue (ui->sbTxPercent->value ());
+    mk.txPctValue = label ({}, "nbmCardTitle", c);
+    mk.txPctValue->setMinimumWidth (40);
+    pct->addWidget (mk.txPct, 1);
+    pct->addWidget (mk.txPctValue);
+    l->addLayout (pct);
+    connect (mk.txPct, &QSlider::valueChanged, ui->sbTxPercent, &QSpinBox::setValue);
+    connect (ui->sbTxPercent, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int v) {
+        QSignalBlocker b {m_nbmMock->txPct};
+        m_nbmMock->txPct->setValue (v);
+        m_nbmMock->txPctValue->setText (QString {"%1 %"}.arg (v));
+      });
+    mk.txPctValue->setText (QString {"%1 %"}.arg (ui->sbTxPercent->value ()));
+    mk.cycleNext = label ({}, "nbmMuted", c);
+    mk.cycleNext->setWordWrap (true);
+    l->addWidget (mk.cycleNext);
+    mk.cycleCard = c;
+    mk.asideLayout->insertWidget (0, c);
+    c->hide ();
+  }
+  {
+    auto * c = card (asideW);
+    auto * l = new QVBoxLayout {c};
+    l->setContentsMargins (12, 12, 12, 12);
+    l->setSpacing (8);
+    auto * head = new QHBoxLayout;
+    head->addWidget (label (tr ("Transmission"), "nbmCardTitle", c));
+    head->addStretch (1);
+    mk.txType = label ({}, "nbmMuted", c);
+    head->addWidget (mk.txType);
+    l->addLayout (head);
+    mk.txBig = new QLabel {c};
+    mk.txBig->setObjectName ("nbmBigFreq");
+    {
+      QFont big {"Courier New"};
+      big.setStyleHint (QFont::Monospace);
+      big.setPointSize (font ().pointSize () * 2 + 6);
+      big.setBold (true);
+      mk.txBig->setFont (big);
+    }
+    l->addWidget (mk.txBig);
+    auto * form = new QGridLayout;
+    form->setHorizontalSpacing (10);
+    form->setVerticalSpacing (8);
+    form->addWidget (new QLabel {tr ("Message"), c}, 0, 0);
+    mk.txMsg = new QLabel {c};
+    mk.txMsg->setObjectName ("nbmBoxed");
+    mk.txMsg->setFont (mono);
+    form->addWidget (mk.txMsg, 0, 1, 1, 2, Qt::AlignLeft);
+    form->addWidget (new QLabel {tr ("TX frequency"), c}, 1, 0);
+    detach (ui->WSPRfreqSpinBox);
+    ui->WSPRfreqSpinBox->setParent (c);
+    ui->WSPRfreqSpinBox->setPrefix ({});
+    ui->WSPRfreqSpinBox->setSuffix (QStringLiteral (" Hz"));
+    form->addWidget (ui->WSPRfreqSpinBox, 1, 1, Qt::AlignLeft);
+    mk.txAbs = label ({}, "nbmMuted", c);
+    form->addWidget (mk.txAbs, 1, 2, Qt::AlignLeft);
+    form->addWidget (new QLabel {tr ("Power"), c}, 2, 0);
+    detach (ui->TxPowerComboBox);
+    ui->TxPowerComboBox->setParent (c);
+    form->addWidget (ui->TxPowerComboBox, 2, 1, 1, 2, Qt::AlignLeft);
+    form->setColumnStretch (2, 1);
+    l->addLayout (form);
+    auto * trv = new QHBoxLayout;
+    trv->setSpacing (6);
+    mk.txTrvBadge = label ("TRV", "nbmTrvBadge", c);
+    mk.txTrvText = label ({}, "nbmMuted", c);
+    trv->addWidget (mk.txTrvBadge);
+    trv->addWidget (mk.txTrvText, 1);
+    l->addLayout (trv);
+    ui->cbUploadWSPR_Spots->setText (tr ("Upload spots to WSPRnet"));
+    ui->WSPR_prefer_type_1_check_box->setText (tr ("Prefer type 1 messages"));
+    ui->cbNoOwnCall->setText (tr ("Hide my own decodes"));
+    for (QWidget * w : std::initializer_list<QWidget *> {ui->cbUploadWSPR_Spots, ui->WSPR_prefer_type_1_check_box, ui->cbNoOwnCall})
+      {
+        detach (w);
+        w->setParent (c);
+        l->addWidget (w);
+        w->show ();
+      }
+    mk.txCard = c;
+    mk.asideLayout->insertWidget (1, c);
+    c->hide ();
+  }
+  {
+    auto * c = card (asideW);
+    auto * l = new QVBoxLayout {c};
+    l->setContentsMargins (12, 12, 12, 12);
+    l->setSpacing (8);
+    auto * head = new QHBoxLayout;
+    head->addWidget (label (tr ("Band hopping"), "nbmCardTitle", c));
+    head->addStretch (1);
+    head->addWidget (label (tr ("UTC times"), "nbmMuted", c));
+    l->addLayout (head);
+    mk.hopGrid = new QGridLayout;
+    mk.hopGrid->setHorizontalSpacing (2);
+    mk.hopGrid->setVerticalSpacing (2);
+    l->addLayout (mk.hopGrid);
+    auto * row = new QHBoxLayout;
+    mk.hopActive = new QCheckBox {tr ("Band hopping active"), c};
+    mk.hopActive->setChecked (ui->band_hopping_group_box->isChecked ());
+    connect (mk.hopActive, &QCheckBox::toggled, ui->band_hopping_group_box, &QGroupBox::setChecked);
+    connect (ui->band_hopping_group_box, &QGroupBox::toggled, mk.hopActive, [this] (bool on) {
+        QSignalBlocker b {m_nbmMock->hopActive};
+        m_nbmMock->hopActive->setChecked (on);
+        nbmRefreshWspr ();
+      });
+    row->addWidget (mk.hopActive);
+    row->addStretch (1);
+    mk.hopNow = label ({}, "nbmMuted", c);
+    row->addWidget (mk.hopNow);
+    l->addLayout (row);
+    mk.hopCard = c;
+    mk.asideLayout->insertWidget (2, c);
+    c->hide ();
+  }
+
+  // ---- riga in basso: "Trasmetti al prossimo ciclo" e barretta di livello
+  if (mk.bigRow)
+    {
+      detach (ui->pbTxNext);
+      ui->pbTxNext->setText (tr ("Transmit next cycle"));
+      ui->pbTxNext->setProperty ("nbmBig", true);
+      ui->pbTxNext->setMinimumSize (0, 0);
+      ui->pbTxNext->setMaximumSize (QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
+      ui->pbTxNext->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
+      ui->pbTxNext->setMinimumWidth (ui->pbTxNext->fontMetrics ().horizontalAdvance (ui->pbTxNext->text ()) + 48);
+      ui->pbTxNext->setParent (mk.qsoCard);
+      int const at = mk.bigRow->indexOf (ui->DecodeButton);
+      mk.bigRow->insertWidget (at + 1, ui->pbTxNext);
+      ui->pbTxNext->hide ();
+      mk.wsprLevelLabel = label (tr ("level"), "nbmMuted", mk.qsoCard);
+      mk.wsprLevel = new WsprLevelBar {&mk.lastDb, mk.qsoCard};
+      mk.bigRow->addSpacing (10);
+      mk.bigRow->addWidget (mk.wsprLevelLabel);
+      mk.bigRow->addWidget (mk.wsprLevel);
+      mk.wsprLevelLabel->hide ();
+      mk.wsprLevel->hide ();
+    }
+
+  // ---- legenda WSPR
+  {
+    auto * legend = new QWidget {ui->centralWidget};
+    legend->setObjectName ("nbmLegend");
+    legend->setAttribute (Qt::WA_StyledBackground);
+    auto * l = new QHBoxLayout {legend};
+    l->setContentsMargins (20, 6, 20, 6);
+    l->setSpacing (18);
+    l->addWidget (new QLabel {tr ("Legend:"), legend});
+    auto chip = [legend, l] (QString const& text, QColor const& color) {
+        auto * w = new QLabel {QString {"<span style='color:%1'>■</span> %2"}.arg (color.name (), text.toHtmlEscaped ()), legend};
+        w->setTextFormat (Qt::RichText);
+        l->addWidget (w);
+      };
+    chip (tr ("new grid"), QColor {0x00, 0xa0, 0xa0});
+    chip (tr ("new DXCC"), QColor {0xc0, 0x00, 0xc0});
+    chip (tr ("distance record"), QColor {0xc0, 0x80, 0x00});
+    chip (tr ("already received (struck)"), QColor {0x00, 0xd0, 0x00});
+    l->addWidget (new QLabel {tr ("● LoTW user"), legend});
+    l->addStretch (1);
+    l->addWidget (new QLabel {QStringLiteral ("NBMODES-IC8TEM " NBM_VERSION_STR), legend});
+    ui->verticalLayout_6->addWidget (legend);
+    legend->hide ();
+    mk.legendWspr = legend;
+  }
+
+  // "Chi ti ha ricevuto": si spegne dal menu Vista
+  {
+    auto * act = new QAction {tr ("WSPR: who copied you (WSPRnet)"), this};
+    act->setCheckable (true);
+    act->setChecked (m_settings->value ("NBM/WsprHeard", true).toBool ());
+    ui->menuView->addAction (act);
+    connect (act, &QAction::toggled, this, [this] (bool on) {
+        m_settings->setValue ("NBM/WsprHeard", on);
+        nbmRefreshWspr ();
+      });
+  }
+
+  // orologio del ciclo: ogni secondo, solo in WSPR
+  auto * tick = new QTimer {this};
+  connect (tick, &QTimer::timeout, this, [this] {if (m_nbmMock && m_nbmMock->wspr) nbmRefreshWspr ();});
+  tick->start (1000);
+  mk.wsprBuilt = true;
+
+  // solo per le schermate di prova (NBM_TEST_GUI + NBM_WSPR_DEMO): alcuni spot finti
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_WSPR_DEMO"))
+    QTimer::singleShot (6000, this, [this] {
+        QStringList const demo {
+          "2304 -21 0.4 7.040091 0 DL1ABC JO62 23", "2304 -26 0.6 7.040122 -1 EA8XYZ IL18 37",
+          "2304 -19 0.9 7.040183 1 OK1XYZ JN79 27", "2306 -14 0.2 7.040145 0 DL1ABC JO62 23",
+          "2308 -28 1.1 7.040066 -2 VK2XYZ QF56 37", "2308 -24 0.3 7.040171 0 W1XYZ FN42 30"};
+        for (auto const& d : demo)
+          {
+            auto const f = d.split (' ');
+            auto line = QString {"%1 %2 %3 %4 %5   %6  %7  %8"}.arg (f[0], 4).arg (f[1], 4).arg (f[2], 5).arg (f[3], 11)
+              .arg (f[4], 4).arg (f[5].leftJustified (12)).arg (f[6], -6).arg (f[7], 3);
+            double utch = 0.0;
+            int nAz, nEl, nDmiles, nDkm, nHotAz, nHotABetter;
+            azdist_ (const_cast<char *> ((m_config.my_grid () + "      ").left (6).toLatin1 ().constData ()),
+                     const_cast<char *> ((f[6] + "      ").left (6).toLatin1 ().constData ()), &utch,
+                     &nAz, &nEl, &nDmiles, &nDkm, &nHotAz, &nHotABetter, (fortran_charlen_t)6, (fortran_charlen_t)6);
+            line += QString {"%1%2"}.arg (nDkm, 7).arg (nAz, 5);
+            QColor bg, fg;
+            bool strike {false}, bold {false};
+            line = nbmWsprSpotLine (f, line, &bg, &fg, &strike, &bold);
+            ui->decodedTextBrowser->nbmNextLineStyle (strike, bold);
+            ui->decodedTextBrowser->insertText (line, bg, fg);
+          }
+      });
+}
+
+void MainWindow::nbmRefreshWspr ()
+{
+  if (!m_nbmMock || !m_nbmMock->wsprBuilt) return;
+  auto& mk = *m_nbmMock;
+  bool const wspr = m_mode == "WSPR";
+  if (wspr != mk.wspr)
+    {
+      mk.wspr = wspr;
+      for (auto const& w : mk.normalAside) if (w) w->setVisible (!wspr);
+      for (QWidget * w : std::initializer_list<QWidget *> {mk.cycleCard, mk.txCard, mk.hopCard, ui->pbTxNext})
+        if (w) w->setVisible (wspr);
+      if (mk.wsprHeardCard) mk.wsprHeardCard->setVisible (wspr && m_settings->value ("NBM/WsprHeard", true).toBool ());
+      if (mk.qsoTop) mk.qsoTop->setVisible (!wspr);
+      if (mk.aside) mk.aside->setMinimumWidth (wspr ? 340 : 260);
+      if (mk.rxGain) mk.rxGain->setFixedWidth (wspr ? 80 : 110);
+      ui->pbTxNext->setMinimumWidth (ui->pbTxNext->fontMetrics ().horizontalAdvance (ui->pbTxNext->text ()) + 48);
+      ui->outAttenuation->setFixedWidth (wspr ? 80 : 120);
+      if (mk.legendNormal) mk.legendNormal->setVisible (!wspr);
+      if (mk.legendWspr) mk.legendWspr->setVisible (wspr);
+      ui->DecodeButton->setVisible (!wspr);
+      if (mk.rxGainValue) mk.rxGainValue->setVisible (!wspr);
+      ui->label->setText (wspr ? tr ("Pwr TX") : tr ("Vol TX"));
+      if (auto * second = ui->decodes_splitter->widget (1)) second->setVisible (!wspr);
+      if (mk.lhCols)
+        mk.lhCols->setText (wspr ? tr ("UTC · dB · DT · Freq MHz · Drift · Call · Locator · dBm · km · Az")
+                                 : tr ("UTC · dB · DT · Freq · Message"));
+      if (mk.bars) mk.bars->setWsprLook (wspr);
+      if (!wspr) ui->lh_decodes_title_label->setText (tr ("Band activity"));
+      LOG_INFO ("Disposizione " << (wspr ? "WSPR" : "Main") << " del bozzetto");
+    }
+  if (!wspr) return;
+  if (mk.wsprHeardCard) mk.wsprHeardCard->setVisible (m_settings->value ("NBM/WsprHeard", true).toBool ());
+
+  auto const band = m_config.bands ()->find (m_operatingFrequency.rx ());
+  auto const bandLabel = QString {band}.replace (QRegularExpression {"(\\d)([a-z])"}, "\\1 \\2");
+  ui->lh_decodes_title_label->setText (tr ("WSPR spots · %1").arg (bandLabel.trimmed ()));
+  ui->lh_decodes_title_label->show ();
+  ui->label->setText (tr ("Pwr TX"));
+
+  // ---- ciclo di 2 minuti
+  auto const now = QDateTime::currentDateTimeUtc ();
+  qint64 const ms = now.toMSecsSinceEpoch ();
+  qint64 const cycle = 120000;
+  qint64 const start = ms - ms % cycle;
+  int const sec = int ((ms - start) / 1000);
+  if (mk.cycleClock) mk.cycleClock->setText (now.toString ("HH:mm:ss"));
+  if (mk.cycleBar) mk.cycleBar->setValue (sec);
+  bool const txNow = m_transmitting;
+  if (mk.cycleState) mk.cycleState->setText (txNow ? tr ("transmitting") : tr ("receiving"));
+  if (mk.cycleDecodeAt) mk.cycleDecodeAt->setText (tr ("decode at 1:54"));
+  auto const& txs = mk.wsprTxSlots;
+  for (int i = 0; i < mk.cycleSlots.size (); ++i)
+    {
+      auto * s = mk.cycleSlots[i].data ();
+      if (!s) continue;
+      qint64 const slot = start + (i - 2) * cycle;
+      bool const tx = txs.contains (slot) || (i == 2 && txNow) || (i == 3 && ui->pbTxNext->isChecked ());
+      s->setText (QDateTime::fromMSecsSinceEpoch (slot, Qt::UTC).toString ("HH:mm") + "\n" + (tx ? "TX" : "RX"));
+      s->setProperty ("nbmTx", tx);
+      s->setProperty ("nbmNow", i == 2);
+      s->style ()->unpolish (s);
+      s->style ()->polish (s);
+    }
+  if (mk.cycleNext)
+    {
+      int const pct = ui->sbTxPercent->value ();
+      QString next;
+      if (pct > 0)
+        {
+          qint64 const last = txs.isEmpty () ? start : txs.last ();
+          qint64 every = qint64 (std::max (1, qRound (100.0 / pct))) * cycle;
+          qint64 t = last + every;
+          while (t <= start) t += cycle;
+          next = tr ("next TX planned %1").arg (QDateTime::fromMSecsSinceEpoch (t, Qt::UTC).toString ("HH:mm"));
+        }
+      else
+        next = tr ("no transmission (0 %)");
+      if (pct > 0 && pct < 40) next += tr (" · never two TX in a row");
+      mk.cycleNext->setText (next);
+    }
+
+  // ---- trasmissione
+  if (mk.txBig)
+    {
+      auto f = Radio::pretty_frequency_MHz_string (m_operatingFrequency.rx ());   // 7.038 600
+      mk.txBig->setText (QString {f}.replace (',', '.'));
+    }
+  if (mk.txMsg)
+    {
+      auto const sdBm = QString::number (m_dBm);
+      auto const msg = m_config.my_callsign () + " " + m_config.my_grid ().left (4) + " " + sdBm;
+      mk.txMsg->setText (msg.trimmed ());
+      bool const type2 = m_config.my_callsign ().contains ('/');
+      bool const type3 = !type2 && m_config.my_grid ().size () == 6 && !ui->WSPR_prefer_type_1_check_box->isChecked ();
+      if (mk.txType) mk.txType->setText (type2 ? tr ("type 2") : type3 ? tr ("types 1 and 3") : tr ("type 1"));
+    }
+  if (mk.txAbs)
+    mk.txAbs->setText (QString {"%1 MHz"}.arg ((m_operatingFrequency.rx () + ui->WSPRfreqSpinBox->value ()) / 1e6, 0, 'f', 6));
+  {
+    auto const offset = m_config.stations () ? m_config.stations ()->offset (m_operatingFrequency.rx ()) : 0;
+    bool const trv = offset != 0;
+    if (mk.txTrvBadge) mk.txTrvBadge->setVisible (trv);
+    if (mk.txTrvText)
+      {
+        mk.txTrvText->setVisible (trv);
+        if (trv)
+          mk.txTrvText->setText (tr ("in %1: at the radio %2").arg (bandLabel.trimmed ())
+                                 .arg (Radio::pretty_frequency_MHz_string (m_operatingFrequency.rx () - offset)));
+      }
+  }
+
+  // ---- salti di banda: bande WSPR della configurazione x notte, alba, giorno, tramonto
+  if (mk.hopGrid && mk.hopGrid->count () == 0)
+    {
+      auto * parent = mk.hopCard.data ();
+      QStringList const heads {tr ("night"), tr ("dawn"), tr ("day"), tr ("dusk")};
+      int const periodOf[] = {3, 0, 1, 2};
+      for (int c = 0; c < 4; ++c)
+        {
+          auto * h = label (heads[c], "nbmMuted", parent);
+          h->setAlignment (Qt::AlignCenter);
+          mk.hopGrid->addWidget (h, 0, c + 1);
+        }
+      // righe: le bande gia' nel giro piu' quelle del bozzetto (160, 80, 40, 30, 20 m)
+      QStringList shown;
+      auto const all = m_WSPR_band_hopping.wspr_bands ();
+      for (auto const& b : QStringList {"160m", "80m", "60m", "40m", "30m", "20m", "17m", "15m", "12m", "10m", "6m", "4m", "2m", "70cm", "23cm"})
+        if (all.contains (b) && (m_WSPR_band_hopping.band_in_rotation (b)
+                                 || QStringList {"160m", "80m", "40m", "30m", "20m"}.contains (b)))
+          shown << b;
+      int r = 1;
+      for (auto const& b : shown)
+        {
+          auto * name = label (QString {b}.remove ('m'), "nbmMuted", parent);
+          name->setAlignment (Qt::AlignRight | Qt::AlignVCenter);
+          mk.hopGrid->addWidget (name, r, 0);
+          for (int c = 0; c < 4; ++c)
+            {
+              auto * cell = new QPushButton {parent};
+              cell->setObjectName ("nbmHopCell");
+              cell->setCheckable (true);
+              cell->setFocusPolicy (Qt::NoFocus);
+              cell->setFixedHeight (20);
+              cell->setSizePolicy (QSizePolicy::Expanding, QSizePolicy::Fixed);
+              int const period = periodOf[c];
+              cell->setChecked (m_WSPR_band_hopping.band_in_period (period, b));
+              cell->setText (cell->isChecked () ? QStringLiteral ("●") : QString {});
+              cell->setToolTip (tr ("%1 in the period: %2").arg (b, heads[c]));
+              connect (cell, &QPushButton::toggled, this, [this, cell, period, b] (bool on) {
+                  m_WSPR_band_hopping.set_band_in_period (period, b, on);
+                  cell->setText (on ? QStringLiteral ("●") : QString {});
+                  if (m_nbmMock && m_nbmMock->bars) m_nbmMock->bars->setWsprLook (true);
+                  nbmRefreshWspr ();
+                });
+              mk.hopGrid->addWidget (cell, r, c + 1);
+            }
+          ++r;
+        }
+    }
+  if (mk.hopNow)
+    {
+      static char const * const names[] = {QT_TR_NOOP ("dawn"), QT_TR_NOOP ("day"), QT_TR_NOOP ("dusk"), QT_TR_NOOP ("night")};
+      int const p = m_WSPR_band_hopping.current_period ();
+      mk.hopNow->setText (tr ("now: %1").arg (p >= 0 && p < 4 ? tr (names[p]) : QString {}));
+    }
+  // bande nel giro dei salti: sottolineate arancio nella fascia Banda
+  QList<QPair<QPushButton *, QString>> const pills {
+    {ui->pb160, "160m"}, {ui->pb80, "80m"}, {ui->pb60, "60m"}, {ui->pb40, "40m"}, {ui->pb30, "30m"},
+    {ui->pb20, "20m"}, {ui->pb17, "17m"}, {ui->pb15, "15m"}, {ui->pb12, "12m"}, {ui->pb10, "10m"},
+    {ui->pb6, "6m"}, {ui->pb50, "6m"}, {ui->pb4, "4m"}, {ui->pb2, "2m"}, {ui->pb144, "2m"}, {ui->pb70, "70cm"}, {ui->pb432, "70cm"}};
+  for (auto const& p : pills)
+    {
+      if (!p.first) continue;
+      bool const hop = ui->band_hopping_group_box->isChecked () && m_WSPR_band_hopping.band_in_rotation (p.second);
+      if (p.first->property ("nbmHop").toBool () != hop)
+        {
+          p.first->setProperty ("nbmHop", hop);
+          p.first->style ()->unpolish (p.first);
+          p.first->style ()->polish (p.first);
+        }
+    }
+}
+
+void MainWindow::nbmShowWsprHeard ()
+{
+  if (!m_nbmMock || !m_nbmMock->wsprHeardText || !m_nbmWsprHeard) return;
+  auto const& reps = m_nbmWsprHeard->reports ();
+  if (reps.isEmpty ())
+    {
+      m_nbmMock->wsprHeardText->setText (tr ("  nobody yet in the last 2 hours"));
+      return;
+    }
+  int farthest = 0;
+  auto const today = QDateTime::currentDateTimeUtc ().date ();
+  for (int i = 1; i < reps.size (); ++i)
+    if (reps[i].time.date () == today && reps[i].km > reps[farthest].km) farthest = i;
+  QStringList lines;
+  lines << QString {"%1  %2 %3 %4 %5 %6 %7"}.arg ("  UTC", -5).arg (tr ("Receiver"), -13).arg (tr ("Locator"), -9)
+                 .arg ("SNR", 5).arg ("km", 7).arg ("Az", 5).arg ("Drift", 7);
+  for (int i = 0; i < reps.size () && i < 12; ++i)
+    {
+      auto const& r = reps[i];
+      auto line = QString {"%1  %2 %3 %4 %5 %6 %7"}.arg (r.time.toString ("HHmm"), 5).arg (r.receiver, -13).arg (r.grid, -9)
+        .arg (r.snr, 5).arg (r.km, 7).arg (r.az, 5).arg (r.drift, 7);
+      if (i == farthest) line += tr ("   farthest today");
+      lines << line;
+    }
+  m_nbmMock->wsprHeardText->setText (lines.join ('\n'));
+}
+
+void MainWindow::nbmWsprTxStarted (QString const& message)
+{
+  if (!m_nbmMock) return;
+  auto& mk = *m_nbmMock;
+  qint64 const ms = QDateTime::currentDateTimeUtc ().toMSecsSinceEpoch ();
+  qint64 const slot = ms - ms % 120000;
+  if (!mk.wsprTxSlots.contains (slot)) mk.wsprTxSlots << slot;
+  while (mk.wsprTxSlots.size () > 20) mk.wsprTxSlots.removeFirst ();
+  // riga di separazione nello spazio degli spot: "---- 2306 (tuo TX, 37 dBm) ----"
+  auto const hhmm = QDateTime::fromMSecsSinceEpoch (slot, Qt::UTC).toString ("HHmm");
+  auto const sep = tr ("%1 (your TX, %2 dBm)").arg (hhmm).arg (m_dBm);
+  ui->decodedTextBrowser->insertLineSpacer (QString {" %1 "}.arg (sep).rightJustified (48, '-').leftJustified (66, '-'));
+  LOG_INFO ("WSPR TX: " << message.trimmed ());
+  // chi mi ha ricevuto: WSPRnet riceve gli spot entro qualche minuto dalla fine della TX
+  if (m_nbmWsprHeard && m_settings->value ("NBM/WsprHeard", true).toBool ())
+    QTimer::singleShot (5 * 60 * 1000, this, [this] {
+        if (m_nbmWsprHeard) m_nbmWsprHeard->fetch (m_config.my_callsign ());
+      });
+}
+
+QString MainWindow::nbmWsprSpotLine (QStringList const& rxFields, QString const& rxLine, QColor * bg, QColor * fg,
+                                     bool * strike, bool * bold)
+{
+  if (!m_nbmWsprMem || rxFields.size () < 7) return rxLine;
+  auto call = rxFields.at (5);
+  call.remove ('<').remove ('>');
+  QString const grid = rxFields.size () == 8 ? rxFields.at (6) : QString {};
+  Frequency const f = 1000000.0 * rxFields.at (3).toDouble () + 0.5;
+  auto const band = m_config.bands ()->find (f);
+  int km = 0;
+  if (!grid.isEmpty ())
+    {
+      auto const parts = rxLine.split (' ', Qt::SkipEmptyParts);
+      if (parts.size () >= 2) km = parts.at (parts.size () - 2).toInt ();
+    }
+  QString entity;
+  if (Radio::is_callsign (call))
+    entity = m_logBook.countries ()->lookup (call).identity (AD1CCty::EntityView::DXCC).name;
+  auto const kind = m_nbmWsprMem->classify (band, call, grid, entity, km);
+  m_nbmWsprMem->save ();
+  using H = DecodeHighlightingModel::Highlight;
+  auto colour = [this, bg, fg] (H type) {
+      auto const r = DecodeHighlightingModel::resolve_colors (m_config.decode_highlighting ().items (), {type}, QColor {}, QColor {});
+      *bg = r.background_;
+      *fg = r.foreground_;
+    };
+  QString line = rxLine;
+  switch (kind)
+    {
+    case nbm::WsprClass::NewGrid: colour (H::Grid); *bold = true; line += "  " + tr ("new grid"); break;
+    case nbm::WsprClass::NewDxcc: colour (H::DXCC); *bold = true; line += "  " + tr ("new DXCC"); break;
+    case nbm::WsprClass::Record:
+      colour (H::CQZone);
+      *bold = true;
+      line += "  " + tr ("distance record");
+      break;
+    case nbm::WsprClass::Heard:
+      *bg = nbm::workedStyle ().color;
+      *strike = true;
+      break;
+    default:
+      break;
+    }
+  if (bg->isValid ()) *fg = bg->lightness () > 110 ? QColor {Qt::black} : QColor {Qt::white};
+  if (m_config.lotw_users ().user (call)) line += "  ●";
+  return line;
+}
+
+// R4: ALC coordinato col volume. Con i modi digitali l'ALC della radio non deve lavorare:
+// se durante la TX supera il 30 %, Vol TX scende di 0,5 dB al secondo finche' torna sotto.
+void MainWindow::nbmAlc (Transceiver::TransceiverState const& s)
+{
+  auto const was = m_nbmAlc;
+  m_nbmAlc = s.ptt () ? s.alc () : 0;
+  if (!s.ptt () && was) LOG_INFO ("ALC: fine TX, Vol TX " << ui->outAttenuation->value () / 10. << " dB di attenuazione");
+  if (!s.ptt () || !s.alc () || !m_settings->value ("NBM/AlcAuto", true).toBool ()) return;
+  auto const now = QDateTime::currentMSecsSinceEpoch ();
+  if (s.alc () > 300 && now - m_nbmAlcLastStep > 1000 && ui->outAttenuation->value () < ui->outAttenuation->maximum ())
+    {
+      m_nbmAlcLastStep = now;
+      ui->outAttenuation->setValue (std::min (ui->outAttenuation->maximum (), ui->outAttenuation->value () + 5));
+      LOG_INFO ("ALC " << s.alc () / 10. << " %: Vol TX abbassato a " << ui->outAttenuation->value () / 10. << " dB di attenuazione");
+    }
+}
+
+// D2: impostazioni del recupero del drift per il decoder (file nella cartella temporanea)
+void MainWindow::nbmWriteDriftConfig ()
+{
+  QFile f {QDir {m_config.temp_dir ()}.absoluteFilePath ("nbm_drift.cfg")};
+  if (!f.open (QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate)) return;
+  bool const on = m_settings->value ("NBM/DriftRecovery", false).toBool () && m_mode == "FT8";
+  QTextStream out {&f};
+  out << (on ? 1 : 0) << ' ' << 2.0 << ' ' << qint64 (m_operatingFrequency.rx ()) << '\n';
 }

@@ -499,3 +499,68 @@ bool WSPRBandHopping::next_is_tx (bool simple_schedule)
       return next_tx_state(m_->tx_percent_);
     }
 }
+
+// NBMODES -----------------------------------------------------------------------------
+QStringList WSPRBandHopping::wspr_bands () const
+{
+  return m_->WSPR_bands_;
+}
+
+namespace
+{
+  int band_row (Configuration const * configuration, QString const& band)
+  {
+    auto const& bands = configuration->bands ();
+    for (int r = 0; r < bands->rowCount (); ++r)
+      if (bands->data (bands->index (r, 0)).toString () == band) return r;
+    return -1;
+  }
+}
+
+bool WSPRBandHopping::band_in_period (int period, QString const& band) const
+{
+  if (period < 0 || period > 3) return false;
+  auto const r = band_row (m_->configuration_, band);
+  return r >= 0 && r < m_->bands_[period].size () && m_->bands_[period].testBit (r);
+}
+
+void WSPRBandHopping::set_band_in_period (int period, QString const& band, bool on)
+{
+  if (period < 0 || period > 3) return;
+  auto const r = band_row (m_->configuration_, band);
+  if (r < 0) return;
+  auto const rows = m_->configuration_->bands ()->rowCount ();
+  for (auto i = 0u; i < num_periods; ++i)
+    if (m_->bands_[i].size () < rows) m_->bands_[i].resize (rows);
+  m_->bands_[period].setBit (r, on);
+  SettingsGroup g {m_->settings_, title};
+  m_->settings_->beginWriteArray ("phases");
+  for (auto i = 0u; i < num_periods; ++i)
+    {
+      m_->settings_->setArrayIndex (i);
+      m_->settings_->setValue ("bands", m_->bands_[i]);
+    }
+  m_->settings_->endArray ();
+}
+
+bool WSPRBandHopping::band_in_rotation (QString const& band) const
+{
+  for (int p = 0; p < 4; ++p) if (band_in_period (p, band)) return true;
+  return false;
+}
+
+int WSPRBandHopping::current_period () const
+{
+  auto const& now = QDateTime::currentDateTimeUtc ();
+  auto const& date = now.date ();
+  auto year = date.year ();
+  auto month = date.month ();
+  auto day = date.day ();
+  auto const& time = now.time ();
+  float uth = time.hour () + time.minute () / 60. + (time.second () + .001 * time.msec ()) / 3600.;
+  auto my_grid = (m_->configuration_->my_grid () + "      ").left (6);
+  int period_index {1};
+  FC_grayline (&year, &month, &day, &uth, my_grid.toLatin1 ().constData ()
+               , &m_->gray_line_duration_, &period_index, my_grid.size ());
+  return period_index;
+}

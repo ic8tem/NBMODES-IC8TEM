@@ -20,8 +20,8 @@
         <location filename="../widgets/AbstractLogWindow.cpp" line="66"/>
         <source>Are you sure you want to delete the %n selected QSO(s) from the log?</source>
         <translation>
-            <numerusform>Sei sicuro di voler cancellare il %n selezionato QSO dal log?</numerusform>
-            <numerusform>Sei sicuro di voler cancellare i %n selezionati QSO dal log?</numerusform>
+            <numerusform>Vuoi davvero cancellare dal log il QSO selezionato?</numerusform>
+            <numerusform>Vuoi davvero cancellare dal log i %n QSO selezionati?</numerusform>
         </translation>
     </message>
 </context>
@@ -137,6 +137,38 @@
         <source>My call only</source>
         <translation>Solo.il.mio.call</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to count only QSOs made on the chosen days (UTC) as worked, for example the days of a contest. # and &lt;span style=&quot; font-style:italic;&quot;&gt;Wanted only&lt;/span&gt; then mean not worked on this band on those days.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Spunta per considerare lavorati solo i QSO fatti nei giorni scelti (UTC), per esempio i giorni di un contest. # e &lt;span style=&quot; font-style:italic;&quot;&gt;Solo ricercati&lt;/span&gt; significano allora non lavorato su questa banda in quei giorni.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>on days</source>
+        <translation>nei giorni</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the days (UTC) whose QSOs count as worked: click a day to add or remove it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scegli i giorni (UTC) i cui QSO contano come lavorati: clic su un giorno per aggiungerlo o toglierlo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>choose…</source>
+        <translation>scegli…</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 giorno</translation>
+    </message>
+    <message>
+        <source>%1 days</source>
+        <translation>%1 giorni</translation>
+    </message>
+    <message>
+        <source>Days (UTC) whose QSOs count as worked: %1. Click to change.</source>
+        <translation>Giorni (UTC) i cui QSO contano come lavorati: %1. Clic per cambiare.</translation>
+    </message>
+    <message>
+        <source>No days chosen: every QSO counts.</source>
+        <translation>Nessun giorno scelto: contano tutti i QSO.</translation>
+    </message>
 </context>
 <context>
     <name>Astro</name>
@@ -225,7 +257,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="259"/>
         <source>Set kHz</source>
-        <translation></translation>
+        <translation>Imposta kHz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="276"/>
@@ -269,7 +301,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="357"/>
         <source>RIT  </source>
-        <translation></translation>
+        <translation>RIT  </translation>
     </message>
     <message>
         <source>Dither</source>
@@ -371,7 +403,7 @@
     <message>
         <location filename="../widgets/about.ui" line="9"/>
         <source>About WSJT-X™</source>
-        <translation type="unfinished"></translation>
+        <translation>Informazioni su WSJT-X™</translation>
     </message>
     <message>
         <location filename="../widgets/about.ui" line="60"/>
@@ -388,7 +420,11 @@
     <message>
         <location filename="../widgets/plotter.cpp" line="470"/>
         <source>Input interrupted</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingresso interrotto</translation>
+    </message>
+    <message>
+        <source>FTOL ±%1 Hz</source>
+        <translation>FTOL ±%1 Hz</translation>
     </message>
 </context>
 <context>
@@ -936,7 +972,7 @@
     <message>
         <location filename="../Configuration.cpp" line="2259"/>
         <source>Change colors or restore Default 1 colors and enabled state for the selected highlighting rule.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cambia i colori o ripristina i colori Predefiniti 1 e lo stato di attivazione della regola di evidenziazione scelta.</translation>
     </message>
     <message>
         <source>Change or reset colors for the selected highlighting rule.</source>
@@ -965,22 +1001,22 @@
     <message>
         <location filename="../Configuration.cpp" line="2264"/>
         <source>Decode highlighting color presets</source>
-        <translation type="unfinished"></translation>
+        <translation>Colori predefiniti per l&apos;evidenziazione delle decodifiche</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2265"/>
         <source>Apply colors to all decode highlighting rules without changing which rules are enabled or their priority.</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica i colori a tutte le regole di evidenziazione senza cambiare quali regole sono attive né la loro priorità.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2266"/>
         <source>Reset decode highlighting</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripristina l&apos;evidenziazione delle decodifiche</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2267"/>
         <source>Restore colors, enabled rules, and priority order to a complete default configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>Riporta colori, regole attive e ordine di priorità a una configurazione predefinita completa.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2268"/>
@@ -1057,52 +1093,52 @@
     <message>
         <location filename="../Configuration.cpp" line="2856"/>
         <source>Default 1 colors (original)</source>
-        <translation type="unfinished"></translation>
+        <translation>Colori Predefiniti 1 (originali)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2860"/>
         <source>Default 2 colors (alternative)</source>
-        <translation type="unfinished"></translation>
+        <translation>Colori Predefiniti 2 (alternativi)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2865"/>
         <source>Red/green color-vision friendly</source>
-        <translation type="unfinished"></translation>
+        <translation>Adatto a chi confonde rosso e verde</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2869"/>
         <source>Blue/yellow color-vision friendly</source>
-        <translation type="unfinished"></translation>
+        <translation>Adatto a chi confonde blu e giallo</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2873"/>
         <source>High contrast</source>
-        <translation type="unfinished"></translation>
+        <translation>Alto contrasto</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2878"/>
         <source>Dark shack</source>
-        <translation type="unfinished"></translation>
+        <translation>Stazione al buio</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2882"/>
         <source>Solarized</source>
-        <translation type="unfinished"></translation>
+        <translation>Solarized</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2886"/>
         <source>Monochrome</source>
-        <translation type="unfinished"></translation>
+        <translation>Monocromatico</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2893"/>
         <source>Default 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Predefiniti 1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2898"/>
         <source>Default 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Predefiniti 2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3860"/>
@@ -1215,12 +1251,12 @@ Formato:
     <message>
         <location filename="../Configuration.cpp" line="4587"/>
         <source>Color Preset Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Errore nei colori predefiniti</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4588"/>
         <source>The selected color preset could not be applied. Reset decode highlighting to a default configuration and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Non è stato possibile applicare i colori scelti. Ripristina l&apos;evidenziazione a una configurazione predefinita e riprova.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4596"/>
@@ -1283,12 +1319,12 @@ Hamlib ripristinato verrà utilizzato dopo il riavvio</translation>
     <message>
         <location filename="../Configuration.cpp" line="5057"/>
         <source>Cannot test PTT while TX inhibit is active</source>
-        <translation type="unfinished"></translation>
+        <translation>Non si può provare il PTT mentre il blocco TX è attivo</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5058"/>
         <source>Wait for the current inhibit hold to clear before testing changed radio settings or changing PTT state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aspetta che il blocco in corso finisca prima di provare le impostazioni radio cambiate o di cambiare lo stato del PTT.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5315"/>
@@ -1411,12 +1447,12 @@ Hamlib ripristinato verrà utilizzato dopo il riavvio</translation>
     <message>
         <location filename="../Configuration.cpp" line="6276"/>
         <source>Cannot change radio settings while TX inhibit is active</source>
-        <translation type="unfinished"></translation>
+        <translation>Non si possono cambiare le impostazioni radio mentre il blocco TX è attivo</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6277"/>
         <source>Wait for the current inhibit hold to clear before applying settings that require restarting the radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aspetta che il blocco in corso finisca prima di applicare impostazioni che richiedono di riavviare la radio.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6620"/>
@@ -1433,6 +1469,388 @@ Hamlib ripristinato verrà utilizzato dopo il riavvio</translation>
     <message>
         <source>Invalid audio out device</source>
         <translation type="vanished">Dispositivo di uscita audio non valido</translation>
+    </message>
+    <message>
+        <source>Address and port of the TCI server for this configuration.
+Empty = localhost:40001.
+ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
+Add #2 to use the second receiver (e.g. localhost:40001#2).
+TCI-client1 and TCI-client2 each remember their own address.</source>
+        <translation>Indirizzo e porta del server TCI di questa configurazione.
+Vuoto = localhost:40001.
+ExpertSDR3 / SunSDR: porta 40001; Thetis: porta 50001.
+Aggiungi #2 per usare il secondo ricevitore (es. localhost:40001#2).
+TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
+    </message>
+    <message>
+        <source>System default</source>
+        <translation>Predefinita del sistema</translation>
+    </message>
+    <message>
+        <source>English</source>
+        <translation>Inglese</translation>
+    </message>
+    <message>
+        <source>Footswitch T/R</source>
+        <translation>Pedale T/R</translation>
+    </message>
+    <message>
+        <source>Use footswitch</source>
+        <translation>Usa il pedale</translation>
+    </message>
+    <message>
+        <source>Footswitch port</source>
+        <translation>Porta del pedale</translation>
+    </message>
+    <message>
+        <source>Footswitch input line</source>
+        <translation>Linea di ingresso del pedale</translation>
+    </message>
+    <message>
+        <source>Browse suggestions...</source>
+        <translation>Sfoglia i suggerimenti...</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
+        <source>Manage worked-before history sources</source>
+        <translation>Gestisci le fonti dello storico dei già lavorati</translation>
+    </message>
+    <message>
+        <source>Worked-before history loading status</source>
+        <translation>Stato della lettura dello storico dei già lavorati</translation>
+    </message>
+    <message>
+        <source>Last scan result. Open History sources for source paths and error details.</source>
+        <translation>Esito dell&apos;ultima lettura. Apri Fonti dello storico per i percorsi e i dettagli degli errori.</translation>
+    </message>
+    <message>
+        <source>Add suggested frequencies ...</source>
+        <translation>Aggiungi frequenze suggerite ...</translation>
+    </message>
+    <message>
+        <source>NBMODES colors (light themes)</source>
+        <translation>Colori NBMODES (temi chiari)</translation>
+    </message>
+    <message>
+        <source>NBMODES colors (dark themes)</source>
+        <translation>Colori NBMODES (temi scuri)</translation>
+    </message>
+    <message>
+        <source>Invalid station coordinates</source>
+        <translation>Coordinate della stazione non valide</translation>
+    </message>
+    <message>
+        <source>Latitude must be between -90 and +90 degrees, and longitude between -180 and +180 degrees.</source>
+        <translation>La latitudine deve stare tra -90 e +90 gradi e la longitudine tra -180 e +180 gradi.</translation>
+    </message>
+    <message>
+        <source>Inconsistent station location</source>
+        <translation>Posizione della stazione incoerente</translation>
+    </message>
+    <message>
+        <source>Latitude and longitude must lie within the My Grid locator.</source>
+        <translation>Latitudine e longitudine devono stare dentro il locatore della stazione.</translation>
+    </message>
+    <message>
+        <source>Invalid footswitch port</source>
+        <translation>Porta del pedale non valida</translation>
+    </message>
+    <message>
+        <source>Select a serial port for the footswitch that is not used for CAT or PTT.</source>
+        <translation>Scegli per il pedale una porta seriale che non sia usata per CAT o PTT.</translation>
+    </message>
+    <message>
+        <source>Worked-before history sources</source>
+        <translation>Fonti dello storico dei già lavorati</translation>
+    </message>
+    <message>
+        <source>The WSJT-X log receives new QSOs. Additional ADIF sources supply read-only worked-before history; contacts are not copied into the WSJT-X log. Aliases of the primary log refer to the same writable file. Source and log file changes take effect after Settings OK.</source>
+        <translation>Il log di WSJT-X riceve i nuovi QSO. Le fonti ADIF aggiuntive forniscono lo storico dei già lavorati in sola lettura; i contatti non vengono copiati nel log di WSJT-X. Gli alias del log principale indicano lo stesso file scrivibile. Le modifiche a fonti e log valgono dopo OK nelle Impostazioni.</translation>
+    </message>
+    <message>
+        <source>WSJT-X log (new QSOs are saved here):</source>
+        <translation>Log di WSJT-X (qui si salvano i nuovi QSO):</translation>
+    </message>
+    <message>
+        <source>Writable WSJT-X ADIF log</source>
+        <translation>Log ADIF scrivibile di WSJT-X</translation>
+    </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Apri cartella</translation>
+    </message>
+    <message>
+        <source>Open writable log folder</source>
+        <translation>Apri la cartella del log scrivibile</translation>
+    </message>
+    <message>
+        <source>Change &amp;log...</source>
+        <translation>Cambia &amp;log...</translation>
+    </message>
+    <message>
+        <source>Default log</source>
+        <translation>Log predefinito</translation>
+    </message>
+    <message>
+        <source>Choose a different writable ADIF log file</source>
+        <translation>Scegli un altro file di log ADIF scrivibile</translation>
+    </message>
+    <message>
+        <source>Use the default writable ADIF log file</source>
+        <translation>Usa il file di log ADIF scrivibile predefinito</translation>
+    </message>
+    <message>
+        <source>Choose the file that receives new QSOs. To share one log between WSJT-X instances, choose the same file in each. Appends use a lock file next to it, so that folder must be writable.</source>
+        <translation>Scegli il file che riceve i nuovi QSO. Per condividere un log tra più istanze, scegli lo stesso file in ognuna. Le aggiunte usano un file di blocco accanto al log, quindi la cartella deve essere scrivibile.</translation>
+    </message>
+    <message>
+        <source>Go back to nbmodes_log.adi in the log directory.</source>
+        <translation>Torna a nbmodes_log.adi nella cartella del log.</translation>
+    </message>
+    <message>
+        <source>Additional ADIF &amp;history sources (read-only):</source>
+        <translation>&amp;Fonti ADIF aggiuntive dello storico (sola lettura):</translation>
+    </message>
+    <message>
+        <source>Additional read-only ADIF history sources</source>
+        <translation>Fonti ADIF aggiuntive dello storico in sola lettura</translation>
+    </message>
+    <message>
+        <source>Source types, full paths, and folder scope. Removing a source does not delete its files.</source>
+        <translation>Tipi di fonte, percorsi completi e ambito delle cartelle. Togliere una fonte non cancella i suoi file.</translation>
+    </message>
+    <message>
+        <source>Folder</source>
+        <translation>Cartella</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>File</translation>
+    </message>
+    <message>
+        <source>Includes subfolders</source>
+        <translation>Comprende le sottocartelle</translation>
+    </message>
+    <message>
+        <source>This folder only</source>
+        <translation>Solo questa cartella</translation>
+    </message>
+    <message>
+        <source>Same file as primary log</source>
+        <translation>Stesso file del log principale</translation>
+    </message>
+    <message>
+        <source>Include &amp;subfolders</source>
+        <translation>Includi le &amp;sottocartelle</translation>
+    </message>
+    <message>
+        <source>Include subfolders</source>
+        <translation>Includi le sottocartelle</translation>
+    </message>
+    <message>
+        <source>Also include ADIF files in folders beneath the selected folder.</source>
+        <translation>Includi anche i file ADIF nelle cartelle sotto quella scelta.</translation>
+    </message>
+    <message>
+        <source>All .adi and .adif files in added folders are used for worked-before history. New files in added folders are included at startup, when you rescan, or when another change triggers a reload.</source>
+        <translation>Tutti i file .adi e .adif delle cartelle aggiunte servono per lo storico dei già lavorati. I file nuovi in quelle cartelle entrano all&apos;avvio, quando rileggi, o quando un&apos;altra modifica fa ricaricare.</translation>
+    </message>
+    <message>
+        <source>Add &amp;files...</source>
+        <translation>Aggiungi &amp;file...</translation>
+    </message>
+    <message>
+        <source>Add f&amp;older...</source>
+        <translation>Aggiungi &amp;cartella...</translation>
+    </message>
+    <message>
+        <source>&amp;Remove</source>
+        <translation>&amp;Togli</translation>
+    </message>
+    <message>
+        <source>Open fol&amp;der</source>
+        <translation>Apri car&amp;tella</translation>
+    </message>
+    <message>
+        <source>Add read-only ADIF history files</source>
+        <translation>Aggiungi file ADIF dello storico in sola lettura</translation>
+    </message>
+    <message>
+        <source>Add read-only ADIF history folder</source>
+        <translation>Aggiungi una cartella ADIF dello storico in sola lettura</translation>
+    </message>
+    <message>
+        <source>Remove selected history sources</source>
+        <translation>Togli le fonti dello storico scelte</translation>
+    </message>
+    <message>
+        <source>Open selected history source folder</source>
+        <translation>Apri la cartella della fonte scelta</translation>
+    </message>
+    <message>
+        <source>Add read-only ADIF history</source>
+        <translation>Aggiungi storico ADIF in sola lettura</translation>
+    </message>
+    <message>
+        <source>ADIF files (*.adi *.adif);;All files (*)</source>
+        <translation>File ADIF (*.adi *.adif);;Tutti i file (*)</translation>
+    </message>
+    <message>
+        <source>Already selected files and the writable WSJT-X log were skipped.</source>
+        <translation>I file già scelti e il log scrivibile sono stati saltati.</translation>
+    </message>
+    <message>
+        <source>This folder is already selected.</source>
+        <translation>Questa cartella è già scelta.</translation>
+    </message>
+    <message>
+        <source>Removed from this selection. The files have not been deleted.</source>
+        <translation>Tolta dalla selezione. I file non sono stati cancellati.</translation>
+    </message>
+    <message>
+        <source>Last scan of saved sources:</source>
+        <translation>Ultima lettura delle fonti salvate:</translation>
+    </message>
+    <message>
+        <source>Worked-before scan result and source errors</source>
+        <translation>Esito della lettura dei già lavorati ed errori delle fonti</translation>
+    </message>
+    <message>
+        <source>Worked-before history has not been scanned.</source>
+        <translation>Lo storico dei già lavorati non è stato ancora letto.</translation>
+    </message>
+    <message>
+        <source>Rescan saved sources</source>
+        <translation>Rileggi le fonti salvate</translation>
+    </message>
+    <message>
+        <source>Scan the currently saved sources. This dialog&apos;s source changes take effect after Settings OK.</source>
+        <translation>Legge le fonti salvate adesso. Le modifiche fatte in questa finestra valgono dopo OK nelle Impostazioni.</translation>
+    </message>
+    <message>
+        <source>The previous log is no longer read for worked-before status unless you add it as a history source.</source>
+        <translation>Il log precedente non viene più letto per i già lavorati, a meno che non lo aggiungi come fonte dello storico.</translation>
+    </message>
+    <message>
+        <source>Preparing radio mode. Click Cancel PTT test to cancel.</source>
+        <translation>Preparo il modo della radio. Clic su Annulla prova PTT per annullare.</translation>
+    </message>
+    <message>
+        <source>Cannot prepare the radio mode for the PTT test. Check CAT and wait for transmit activity to stop, then try again.</source>
+        <translation>Non riesco a preparare il modo della radio per la prova del PTT. Controlla il CAT, aspetta che la trasmissione finisca e riprova.</translation>
+    </message>
+    <message>
+        <source>Cancel PTT test</source>
+        <translation>Annulla prova PTT</translation>
+    </message>
+    <message>
+        <source>Test PTT</source>
+        <translation>Prova PTT</translation>
+    </message>
+    <message>
+        <source>The radio mode could not be confirmed. Check the radio mode and CAT settings, then try Test PTT again.</source>
+        <translation>Il modo della radio non è stato confermato. Controlla il modo e le impostazioni CAT, poi riprova Prova PTT.</translation>
+    </message>
+    <message>
+        <source>PTT test canceled because the radio is no longer ready to transmit.</source>
+        <translation>Prova PTT annullata: la radio non è più pronta a trasmettere.</translation>
+    </message>
+    <message>
+        <source>Precise coordinates entered by user; used for astronomical calculations.</source>
+        <translation>Coordinate precise inserite dall&apos;utente; usate per i calcoli astronomici.</translation>
+    </message>
+    <message>
+        <source>Centre of the My Grid locator; enter precise coordinates for more accurate astronomical calculations.</source>
+        <translation>Centro del locatore della stazione; inserisci le coordinate precise per calcoli astronomici più accurati.</translation>
+    </message>
+    <message>
+        <source>Home-station latitude in decimal degrees. North is positive; south is negative.</source>
+        <translation>Latitudine della stazione in gradi decimali. Nord positivo, sud negativo.</translation>
+    </message>
+    <message>
+        <source>Home-station longitude in decimal degrees. East is positive; west is negative.</source>
+        <translation>Longitudine della stazione in gradi decimali. Est positivo, ovest negativo.</translation>
+    </message>
+    <message>
+        <source>Invalid frequency: %1</source>
+        <translation>Frequenza non valida: %1</translation>
+    </message>
+    <message>
+        <source>Unknown region: %1</source>
+        <translation>Regione sconosciuta: %1</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>Unknown mode: %1 (%2)</source>
+        <translation>Modo sconosciuto: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Invalid dates: %1</source>
+        <translation>Date non valide: %1</translation>
+    </message>
+    <message>
+        <source>Some working frequencies were skipped</source>
+        <translation>Alcune frequenze di lavoro sono state saltate</translation>
+    </message>
+    <message>
+        <source>Imported %1 of %2 entries. Skipped %3:
+%4</source>
+        <translation>Importate %1 voci su %2. Saltate %3:
+%4</translation>
+    </message>
+    <message>
+        <source>New suggested frequencies are available. Choose any you want to add without resetting your list.</source>
+        <translation>Ci sono nuove frequenze suggerite. Scegli quelle da aggiungere senza azzerare il tuo elenco.</translation>
+    </message>
+    <message>
+        <source>Suggested frequencies are available. Choose any you want to add without resetting your list.</source>
+        <translation>Ci sono frequenze suggerite. Scegli quelle da aggiungere senza azzerare il tuo elenco.</translation>
+    </message>
+    <message>
+        <source>PTT test canceled because TX inhibit is active.</source>
+        <translation>Prova PTT annullata: il blocco TX è attivo.</translation>
+    </message>
+    <message>
+        <source>Frequency application could not be established. Retry rig control to restore the requested frequency.</source>
+        <translation>Non è stato possibile impostare la frequenza. Riprova il controllo della radio per ripristinare la frequenza richiesta.</translation>
+    </message>
+    <message>
+        <source>TCI server:</source>
+        <translation>Server TCI:</translation>
+    </message>
+    <message>
+        <source>Colours for:</source>
+        <translation>Colori per:</translation>
+    </message>
+    <message>
+        <source>All bands</source>
+        <translation>Tutte le bande</translation>
+    </message>
+    <message>
+        <source>HF (1.8-30 MHz, with 5 MHz)</source>
+        <translation>HF (1,8-30 MHz, con i 5 MHz)</translation>
+    </message>
+    <message>
+        <source>VHF (40, 50, 70, 144 MHz)</source>
+        <translation>VHF (40, 50, 70, 144 MHz)</translation>
+    </message>
+    <message>
+        <source>UHF (432, 1296 MHz)</source>
+        <translation>UHF (432, 1296 MHz)</translation>
+    </message>
+    <message>
+        <source>Up (2.3 GHz and above, QO-100)</source>
+        <translation>Up (da 2,3 GHz, QO-100)</translation>
+    </message>
+    <message>
+        <source>Own colours for this band group</source>
+        <translation>Colori propri per questo gruppo di bande</translation>
     </message>
 </context>
 <context>
@@ -1576,7 +1994,7 @@ o contattare l&apos;assistenza DXLab all&apos;indirizzo DXLab@groups.io.</transl
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="70"/>
         <source>&amp;Reset this item to Default 1</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Riporta questa voce ai Predefiniti 1</translation>
     </message>
     <message>
         <source>&amp;Reset this item to defaults</source>
@@ -1679,6 +2097,34 @@ o contattare l&apos;assistenza DXLab all&apos;indirizzo DXLab@groups.io.</transl
         <location filename="../models/DecodeHighlightingModel.cpp" line="604"/>
         <source>Highlight Type</source>
         <translation>Evidenzia Tipo</translation>
+    </message>
+    <message>
+        <source>New Prefix</source>
+        <translation>Nuovo prefisso</translation>
+    </message>
+    <message>
+        <source>New DXCC in Band Group</source>
+        <translation>Nuovo DXCC nel gruppo di bande</translation>
+    </message>
+    <message>
+        <source>New Grid in Band Group</source>
+        <translation>Nuovo quadrato nel gruppo di bande</translation>
+    </message>
+    <message>
+        <source>New Call in Band Group</source>
+        <translation>Nuovo nominativo nel gruppo di bande</translation>
+    </message>
+    <message>
+        <source>Wanted (W&amp;P)</source>
+        <translation>Ricercato (W&amp;P)</translation>
+    </message>
+    <message>
+        <source>DXpedition</source>
+        <translation>DXpedition</translation>
+    </message>
+    <message>
+        <source>Uncertain decode</source>
+        <translation>Decodifica incerta</translation>
     </message>
 </context>
 <context>
@@ -4403,7 +4849,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3108"/>
         <source>15m FT8</source>
-        <translation></translation>
+        <translation>15m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3111"/>
@@ -4413,7 +4859,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3058"/>
         <source>160m FT8</source>
-        <translation></translation>
+        <translation>160m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3061"/>
@@ -4424,12 +4870,12 @@ Errore (%2):%3</translation>
         <location filename="../widgets/mainwindow.ui" line="3158"/>
         <location filename="../widgets/mainwindow.ui" line="3161"/>
         <source>17m FT4</source>
-        <translation></translation>
+        <translation>17m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3088"/>
         <source>17m FT8</source>
-        <translation></translation>
+        <translation>17m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3091"/>
@@ -4439,7 +4885,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2947"/>
         <source>30m FT8</source>
-        <translation></translation>
+        <translation>30m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2950"/>
@@ -4449,7 +4895,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2999"/>
         <source>40m FT8</source>
-        <translation></translation>
+        <translation>40m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3002"/>
@@ -4459,7 +4905,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3078"/>
         <source>20m FT8</source>
-        <translation></translation>
+        <translation>20m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3081"/>
@@ -4469,7 +4915,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3042"/>
         <source>60m FT8</source>
-        <translation></translation>
+        <translation>60m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3045"/>
@@ -4480,24 +4926,24 @@ Errore (%2):%3</translation>
         <location filename="../widgets/mainwindow.ui" line="3168"/>
         <location filename="../widgets/mainwindow.ui" line="3171"/>
         <source>20m FT4</source>
-        <translation></translation>
+        <translation>20m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3178"/>
         <location filename="../widgets/mainwindow.ui" line="3181"/>
         <source>30m FT4</source>
-        <translation></translation>
+        <translation>30m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3188"/>
         <location filename="../widgets/mainwindow.ui" line="3191"/>
         <source>40m FT4</source>
-        <translation></translation>
+        <translation>40m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3068"/>
         <source>80m FT8</source>
-        <translation></translation>
+        <translation>80m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3071"/>
@@ -4507,7 +4953,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2989"/>
         <source>12m FT8</source>
-        <translation></translation>
+        <translation>12m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2992"/>
@@ -4517,7 +4963,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3022"/>
         <source>10m FT8</source>
-        <translation></translation>
+        <translation>10m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3025"/>
@@ -4527,7 +4973,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3032"/>
         <source>6m FT8</source>
-        <translation></translation>
+        <translation>6m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3035"/>
@@ -4537,7 +4983,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3098"/>
         <source>4m FT8</source>
-        <translation></translation>
+        <translation>4m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3101"/>
@@ -4547,7 +4993,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3118"/>
         <source>2m FT8</source>
-        <translation></translation>
+        <translation>2m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3121"/>
@@ -5142,7 +5588,7 @@ Non disponibile per i possessori di nominativi non standard.</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1241"/>
         <source>Adjust transmit drive level</source>
-        <translation type="unfinished"></translation>
+        <translation>Regola il livello di pilotaggio in trasmissione</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1499"/>
@@ -5187,7 +5633,7 @@ Se non selezionato, è possibile visualizzare i risultati della calibrazione.</t
         <location filename="../widgets/mainwindow.ui" line="1630"/>
         <location filename="../widgets/mainwindow.ui" line="1633"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to Tx in even-numbered minutes or sequences, starting at 0; uncheck for odd sequences. Right-click to toggle the checkbox enabled/disabled. Fox and Hound modes lock the required sequence.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Spunta per trasmettere nei minuti o nelle sequenze pari, partendo da 0; togli la spunta per le sequenze dispari. Clic destro per attivare/disattivare la casella. Nei modi Fox e Hound la sequenza è bloccata.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1787"/>
@@ -6416,12 +6862,12 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="3992"/>
         <source>Choose the F1-F8 message template set: Contest style (exchange-oriented) or FT8 style (chat-QSO-oriented).</source>
-        <translation type="unfinished"></translation>
+        <translation>Scegli i modelli dei messaggi F1-F8: stile Contest (orientato allo scambio) o stile FT8 (orientato al QSO di conversazione).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3996"/>
         <source>Contest</source>
-        <translation type="unfinished"></translation>
+        <translation>Contest</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4050"/>
@@ -6520,7 +6966,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="5200"/>
         <source>Decode</source>
-        <translation>Decodificare</translation>
+        <translation>Decodifica</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5204"/>
@@ -6644,7 +7090,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     </message>
     <message>
         <source>Shift+F6</source>
-        <translation type="vanished">Shift+F6</translation>
+        <translation>Shift+F6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5428"/>
@@ -7163,17 +7609,17 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="4075"/>
         <source>Send and clear the message. Press Enter in the field.</source>
-        <translation type="unfinished"></translation>
+        <translation>Invia e cancella il messaggio. Premi Invio nel campo.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4107"/>
         <source>Press Enter to send and clear the message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Premi Invio per inviare e cancellare il messaggio.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5391"/>
         <source>About WSJT-X™</source>
-        <translation type="unfinished"></translation>
+        <translation>Informazioni su WSJT-X™</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5742"/>
@@ -7199,7 +7645,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="5768"/>
         <source>Trademark policy</source>
-        <translation type="unfinished"></translation>
+        <translation>Regole sul marchio</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5776"/>
@@ -8295,38 +8741,38 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1534"/>
         <source>CQ: None</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: nessuno</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1535"/>
         <source>CQ: First</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: il primo</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1536"/>
         <source>CQ: Max Dist</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: distanza massima</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1537"/>
         <source>CQ: Max dB</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: dB massimi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1538"/>
         <source>CQ: Min dB</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: dB minimi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2048"/>
         <location filename="../widgets/mainwindow.cpp" line="2050"/>
         <source> Hz</source>
-        <translation type="unfinished"> Hz</translation>
+        <translation> Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2054"/>
         <source> s</source>
-        <translation type="unfinished"> s</translation>
+        <translation> s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2133"/>
@@ -8348,7 +8794,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="104"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="105"/>
         <source>JTTY review</source>
-        <translation type="unfinished"></translation>
+        <translation>Revisione JTTY</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="936"/>
@@ -8360,7 +8806,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../LiveAudioTestController.cpp" line="937"/>
         <location filename="../widgets/mainwindow.cpp" line="8255"/>
         <source>Stopped</source>
-        <translation type="unfinished">Fermato</translation>
+        <translation>Fermo</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4245"/>
@@ -8395,12 +8841,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4268"/>
         <source>TX is inhibited by an external interlock controller.</source>
-        <translation type="unfinished"></translation>
+        <translation>La TX è bloccata da un controllo di interblocco esterno.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4269"/>
         <source>TX is inhibited by %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>La TX è bloccata da %1.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4313"/>
@@ -8568,42 +9014,42 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5549"/>
         <source>Unable to flush the final FT8 audio block.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile scaricare l&apos;ultimo blocco audio FT8.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8260"/>
         <source>TX inhibited</source>
-        <translation type="unfinished"></translation>
+        <translation>TX bloccata</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8845"/>
         <source>Hound: select a Fox at :00 or :30.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound: scegli una Fox a :00 o :30.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10430"/>
         <source>Frequency tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation>Tolleranza di frequenza</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10432"/>
         <source>Transmit and receive period</source>
-        <translation type="unfinished"></translation>
+        <translation>Periodo di trasmissione e ricezione</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10433"/>
         <source>Submode</source>
-        <translation type="unfinished"></translation>
+        <translation>Sottomodo</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10434"/>
         <source>Maximum drift</source>
-        <translation type="unfinished"></translation>
+        <translation>Deriva massima</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10438"/>
         <source>Adjust transmit drive attenuation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Regola l&apos;attenuazione del pilotaggio in trasmissione.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10440"/>
@@ -8649,7 +9095,7 @@ Change CQ: None to another option.</source>
         <location filename="../widgets/mainwindow.cpp" line="10459"/>
         <location filename="../widgets/mainwindow.cpp" line="10474"/>
         <source>Band hopping</source>
-        <translation>Salto di banda</translation>
+        <translation>Salti di banda</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10460"/>
@@ -8952,12 +9398,12 @@ Controlla l&apos;antenna</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13056"/>
         <source>Tune drive </source>
-        <translation type="unfinished"></translation>
+        <translation>Pilotaggio in sintonia </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13058"/>
         <source>Transmit drive </source>
-        <translation type="unfinished"></translation>
+        <translation>Pilotaggio in trasmissione </translation>
     </message>
     <message>
         <source>Tune digital gain </source>
@@ -9259,7 +9705,7 @@ Server UDP%2:%3</translation>
     </message>
     <message>
         <source>Prefer type 1 messages</source>
-        <translation type="vanished">Preferisci i messaggi di tipo 1</translation>
+        <translation>Preferisci messaggi tipo 1</translation>
     </message>
     <message>
         <source>Transmit during the next 2-minute sequence.</source>
@@ -9847,39 +10293,39 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="207"/>
         <source>JTTY recording stopped: %1. Change the save setting to retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>Registrazione JTTY fermata: %1. Cambia l&apos;impostazione di salvataggio per riprovare.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="467"/>
         <source>Finishing JTTY reception…</source>
-        <translation type="unfinished"></translation>
+        <translation>Chiusura della ricezione JTTY…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="490"/>
         <source>JTTY input did not acknowledge stopping; available audio was drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;ingresso JTTY non ha confermato l&apos;arresto; l&apos;audio disponibile è stato scaricato.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="536"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="590"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="663"/>
         <source>JTTY receive audio was lost; decoding restarted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Audio di ricezione JTTY perso; decodifica riavviata.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="706"/>
         <source>Wait for the recording to finish decoding before reviewing it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aspetta che la registrazione finisca di essere decodificata prima di rivederla.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="726"/>
         <source>Audio for this waterfall row is no longer available.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;audio di questa riga del waterfall non è più disponibile.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="740"/>
         <source>Review uses retained audio; earlier message context may be missing.</source>
-        <translation type="unfinished"></translation>
+        <translation>La revisione usa l&apos;audio conservato; può mancare il contesto dei messaggi precedenti.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1512"/>
@@ -9890,48 +10336,48 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.ui" line="1518"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="849"/>
         <source>Best S+P is not armed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P non è armato.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="832"/>
         <source>Enable a selection category in Settings &gt; Advanced &gt; Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva una categoria di scelta in Impostazioni &gt; Avanzate &gt; Best S+P.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="837"/>
         <source>Best S+P is available in FT4 while receiving.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P è disponibile in FT4 durante la ricezione.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="846"/>
         <source>Best S+P armed. Waiting for decode completion.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P armato. In attesa della fine della decodifica.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="847"/>
         <source>Best S+P canceled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P annullato.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8560"/>
         <location filename="../widgets/mainwindow.cpp" line="17652"/>
         <source>Best S+P timed out.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P scaduto.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17688"/>
         <source>new DXCC entity</source>
-        <translation type="unfinished"></translation>
+        <translation>nuova entità DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17688"/>
         <source>callsign not worked on this band</source>
-        <translation type="unfinished"></translation>
+        <translation>nominativo non lavorato su questa banda</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17689"/>
         <source>Best S+P selected %1: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P ha scelto %1: %2.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1512"/>
@@ -9941,37 +10387,1369 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="844"/>
         <source>Best S+P is available before starting a QSO.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P è disponibile prima di iniziare un QSO.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1512"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Finita la decodifica, sceglie prima una nuova entità DXCC, poi un nominativo non lavorato su questa banda. Armalo prima di iniziare un QSO, con Wait &amp; Call e Wait &amp; Pounce spenti. Accenderne uno annulla Best S+P; le risposte dirette continuano normalmente. Le regolazioni delle frequenze audio Rx e Tx mantengono l&apos;armamento. La scelta si configura in Impostazioni &gt; Avanzate &gt; Best S+P. Colori, regole attive e ordine delle regole non influiscono sulla scelta. Il confronto con i già lavorati segue &apos;Evidenzia per modo&apos; e &apos;Includi le entità WAE aggiuntive&apos; nella scheda Colori. L&apos;armamento scade dopo due minuti.</translation>
     </message>
     <message>
         <location filename="../BestSPApplicationTestController.cpp" line="477"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="882"/>
         <source>Turn off Wait &amp; Call before arming Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Spegni Wait &amp; Call prima di armare Best S+P.</translation>
     </message>
     <message>
         <location filename="../BestSPApplicationTestController.cpp" line="479"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="886"/>
         <source>Turn off Wait &amp; Pounce before arming Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Spegni Wait &amp; Pounce prima di armare Best S+P.</translation>
     </message>
     <message>
         <location filename="../BestSPApplicationTestController.cpp" line="481"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="847"/>
         <source>Best S+P canceled: Wait &amp; Call is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P annullato: Wait &amp; Call è attivo.</translation>
     </message>
     <message>
         <location filename="../BestSPApplicationTestController.cpp" line="483"/>
         <location filename="../BestSPApplicationTestController.cpp" line="612"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="850"/>
         <source>Best S+P canceled: Wait &amp; Pounce is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P annullato: Wait &amp; Pounce è attivo.</translation>
+    </message>
+    <message>
+        <source>Hide stations that do not use LoTW</source>
+        <translation>Nascondi chi non usa LoTW</translation>
+    </message>
+    <message>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
+        <translation>Nasconde i nominativi che non hanno caricato su LoTW entro i giorni impostati (Impostazioni › Colori). Chi chiama te resta sempre visibile.</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>Aggiorna CALL3.TXT e LoTW ogni giorno</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Adatta il decoder alla potenza del PC</translation>
+    </message>
+    <message>
+        <source>Measures how long each decode takes: if the PC cannot finish in time it lowers sensitivity, cycles or depth by itself, and raises them again when there is headroom. Your settings are not changed.</source>
+        <translation>Misura quanto dura ogni decodifica: se il PC non ce la fa nel tempo utile riduce da solo sensibilità, cicli o profondità, e li rialza quando c&apos;è margine. Le tue impostazioni non cambiano.</translation>
+    </message>
+    <message>
+        <source>Decoder adaptation to the PC on</source>
+        <translation>Adattamento del decoder al PC attivo</translation>
+    </message>
+    <message>
+        <source>Decoder adaptation to the PC off: your settings apply</source>
+        <translation>Adattamento del decoder al PC spento: valgono le tue impostazioni</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>Completa i locatori mancanti con G7VRD</translation>
+    </message>
+    <message>
+        <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
+        <translation>Per i nominativi decodificati che in CALL3.TXT mancano o hanno solo 4 caratteri chiede il locatore a 6 caratteri all&apos;API pubblica di G7VRD (al massimo 40 al minuto, una volta al giorno per nominativo) e lo scrive in CALL3.TXT.</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>Sempre con la GPU</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>Sempre con la CPU</translation>
+    </message>
+    <message>
+        <source>Worked before</source>
+        <translation>Già lavorato</translation>
+    </message>
+    <message>
+        <source>Colour every line (CQ, reports, RRR, 73)</source>
+        <translation>Colore su tutte le righe (CQ, rapporti, RRR, 73)</translation>
+    </message>
+    <message>
+        <source>Ignore list</source>
+        <translation>Elenco esclusi</translation>
+    </message>
+    <message>
+        <source>One callsign per line. You can add, remove or paste a list: commas and spaces also work as separators. Matching is exact (ignoring K1ABC does not hide WK1ABC). No length limit. Portable callsigns are allowed: IC8TEM also hides IC8TEM/P and F/IC8TEM, IC8TEM/P hides only IC8TEM/P.</source>
+        <translation>Un nominativo per riga. Puoi aggiungere, togliere o incollare un elenco: valgono anche virgole e spazi come separatori. Il confronto è esatto (escludendo K1ABC non sparisce WK1ABC). Senza limite di lunghezza. Sono ammessi i nominativi barrati: IC8TEM esclude anche IC8TEM/P e F/IC8TEM, IC8TEM/P esclude solo IC8TEM/P.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annulla</translation>
+    </message>
+    <message>
+        <source>Ignore list: %1 callsigns</source>
+        <translation>Elenco esclusi: %1 nominativi</translation>
+    </message>
+    <message>
+        <source>CALL3.TXT updated: </source>
+        <translation>CALL3.TXT aggiornato: </translation>
+    </message>
+    <message>
+        <source>CALL3.TXT not updated: </source>
+        <translation>CALL3.TXT non aggiornato: </translation>
+    </message>
+    <message>
+        <source>CALL3.TXT updated</source>
+        <translation>CALL3.TXT aggiornato</translation>
+    </message>
+    <message>
+        <source>CALL3.TXT not updated</source>
+        <translation>CALL3.TXT non aggiornato</translation>
+    </message>
+    <message>
+        <source>Updating CALL3.TXT...</source>
+        <translation>Aggiornamento di CALL3.TXT in corso...</translation>
+    </message>
+    <message>
+        <source>cycles %1, sensitivity %2</source>
+        <translation>cicli %1, sensibilità %2</translation>
+    </message>
+    <message>
+        <source>depth %1</source>
+        <translation>profondità %1</translation>
+    </message>
+    <message>
+        <source>Decoder back to your settings (last decode %1 s)</source>
+        <translation>Decoder di nuovo alle tue impostazioni (ultima decodifica %1 s)</translation>
+    </message>
+    <message>
+        <source>PC at its limit (decode %1 s of %2 s available): decoder reduced to %3</source>
+        <translation>PC al limite (decodifica %1 s su %2 s utili): decoder ridotto a %3</translation>
+    </message>
+    <message>
+        <source>Headroom available (decode %1 s): decoder raised to %2</source>
+        <translation>C&apos;è margine (decodifica %1 s): decoder rialzato a %2</translation>
+    </message>
+    <message>
+        <source>enough memory again: everything as before</source>
+        <translation>memoria di nuovo sufficiente: tutto come prima</translation>
+    </message>
+    <message>
+        <source>waterfall drawn by the CPU</source>
+        <translation>waterfall disegnato dalla CPU</translation>
+    </message>
+    <message>
+        <source>waterfall by the CPU and single-thread FT8 decoder</source>
+        <translation>waterfall dalla CPU e decoder FT8 a un solo thread</translation>
+    </message>
+    <message>
+        <source>waterfall by the CPU, single-thread FT8 decoder, G7VRD paused</source>
+        <translation>waterfall dalla CPU, decoder FT8 a un solo thread, G7VRD in pausa</translation>
+    </message>
+    <message>
+        <source>Free RAM %1 MB: %2</source>
+        <translation>RAM libera %1 MB: %2</translation>
+    </message>
+    <message>
+        <source>UTC · dB · DT · Freq · Message</source>
+        <translation>UTC · dB · DT · Freq · Messaggio</translation>
+    </message>
+    <message>
+        <source>for me and QSO in progress</source>
+        <translation>per me e QSO in corso</translation>
+    </message>
+    <message>
+        <source>Band activity</source>
+        <translation>Attività di banda</translation>
+    </message>
+    <message>
+        <source>Radio profile</source>
+        <translation>Profilo radio</translation>
+    </message>
+    <message>
+        <source>Saved configurations (Configuration menu): choosing one activates it</source>
+        <translation>Configurazioni salvate (menu Configurazione): sceglierne una la attiva</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Locatore</translation>
+    </message>
+    <message>
+        <source>Enable TX</source>
+        <translation>Abilita TX</translation>
+    </message>
+    <message>
+        <source>Halt TX</source>
+        <translation>Ferma TX</translation>
+    </message>
+    <message>
+        <source>More controls</source>
+        <translation>Altri comandi</translation>
+    </message>
+    <message>
+        <source>More controls…</source>
+        <translation>Altri comandi…</translation>
+    </message>
+    <message>
+        <source>Receive volume: digital gain before decoding (double-click: 0 dB)</source>
+        <translation>Volume di ricezione: guadagno digitale prima della decodifica (doppio clic: 0 dB)</translation>
+    </message>
+    <message>
+        <source>Noise blanker NB2 (with and without)</source>
+        <translation>Noise blanker NB2 (con e senza)</translation>
+    </message>
+    <message>
+        <source>Drift recovery ±2 Hz/s (from 144 MHz)</source>
+        <translation>Recupero drift ±2 Hz/s (da 144 MHz)</translation>
+    </message>
+    <message>
+        <source>AP history</source>
+        <translation>AP storico</translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation>Profondità</translation>
+    </message>
+    <message>
+        <source>coming in the next versions</source>
+        <translation>in arrivo nelle prossime versioni</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Stato</translation>
+    </message>
+    <message>
+        <source>Legend:</source>
+        <translation>Legenda:</translation>
+    </message>
+    <message>
+        <source>● LoTW user</source>
+        <translation>● utente LoTW</translation>
+    </message>
+    <message>
+        <source>d recovered with drift</source>
+        <translation>d recuperato col drift</translation>
+    </message>
+    <message>
+        <source>AP2 = a priori</source>
+        <translation>AP2 = a priori</translation>
+    </message>
+    <message>
+        <source># = has copied you (Pile-up)</source>
+        <translation># = ti ha ricevuto (Pile-up)</translation>
+    </message>
+    <message>
+        <source>Wednesday FT8 Activity</source>
+        <translation>FT8 Activity del mercoledì</translation>
+    </message>
+    <message>
+        <source>Worked before only since the start of the evening, no double slot or SMSG, CALL3.TXT check and all updates</source>
+        <translation>Già lavorato solo dall&apos;inizio della serata, niente doppio slot né SMSG, verifica di CALL3.TXT e tutti gli aggiornamenti</translation>
+    </message>
+    <message>
+        <source>Import QSOs</source>
+        <translation>Importa QSO</translation>
+    </message>
+    <message>
+        <source>From the QLog database…</source>
+        <translation>Dal database di QLog…</translation>
+    </message>
+    <message>
+        <source>From the Log4OM 2 database…</source>
+        <translation>Dal database di Log4OM 2…</translation>
+    </message>
+    <message>
+        <source>From an ADIF file…</source>
+        <translation>Da un file ADIF…</translation>
+    </message>
+    <message>
+        <source>Acceptance tests</source>
+        <translation>Test di collaudo</translation>
+    </message>
+    <message>
+        <source>Status bar</source>
+        <translation>Barra di stato</translation>
+    </message>
+    <message>
+        <source>Meteor scatter modes: AGC off</source>
+        <translation>Modi meteor scatter: AGC spento</translation>
+    </message>
+    <message>
+        <source>In MS modes the radio&apos;s AGC must be off: it compresses pings and raises the noise.
+
+Turn it off on the radio (on IC-7300/IC-9700/IC-7610: AGC → OFF, by holding AGC), then adjust Vol RX until the noise sits at 0 dB on the bar.
+
+The automatic CAT command comes with the full rc4.</source>
+        <translation>Nei modi MS l&apos;AGC della radio va spento: comprime i ping e alza il rumore.
+
+Spegnilo sulla radio (su IC-7300/IC-9700/IC-7610: AGC → OFF, tenendo premuto AGC), poi regola Vol RX finché il rumore sta sullo 0 dB della barra.
+
+Il comando CAT automatico arriva nella rc4 completa.</translation>
+    </message>
+    <message>
+        <source>Don&apos;t show again</source>
+        <translation>Non mostrare più</translation>
+    </message>
+    <message>
+        <source>RX frequency</source>
+        <translation>Frequenza RX</translation>
+    </message>
+    <message>
+        <source>RX frequency · %1 Hz</source>
+        <translation>Frequenza RX · %1 Hz</translation>
+    </message>
+    <message>
+        <source>no radio</source>
+        <translation>nessuna radio</translation>
+    </message>
+    <message>
+        <source>RX %1 · TX %1 MHz · at the radio %2</source>
+        <translation>RX %1 · TX %1 MHz · alla radio %2</translation>
+    </message>
+    <message>
+        <source>PSK Reporter %1 · LoTW %2 users</source>
+        <translation>PSK Reporter %1 · LoTW %2 utenti</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>attivo</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>spento</translation>
+    </message>
+    <message>
+        <source>Astro window open</source>
+        <translation>finestra Astro aperta</translation>
+    </message>
+    <message>
+        <source>the radio&apos;s TCI audio</source>
+        <translation>audio TCI della radio</translation>
+    </message>
+    <message>
+        <source>sound card «%1»</source>
+        <translation>scheda audio «%1»</translation>
+    </message>
+    <message>
+        <source>none chosen</source>
+        <translation>nessuna scelta</translation>
+    </message>
+    <message>
+        <source>No receive audio</source>
+        <translation>Nessun audio in ricezione</translation>
+    </message>
+    <message>
+        <source>No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.</source>
+        <translation>Da %1 s non arriva audio dalla %2. Controlla in Impostazioni › Audio l&apos;ingresso e che la radio o il cavo virtuale stiano inviando audio.</translation>
+    </message>
+    <message>
+        <source>MS display from the mockup coming: for now the fast graph opens</source>
+        <translation>Display MS del bozzetto in arrivo: per ora si apre il grafico veloce</translation>
+    </message>
+    <message>
+        <source>close</source>
+        <translation>chiudi</translation>
+    </message>
+    <message>
+        <source>&amp;Configuration</source>
+        <translation>&amp;Configurazione</translation>
+    </message>
+    <message>
+        <source>&amp;View</source>
+        <translation>&amp;Vista</translation>
+    </message>
+    <message>
+        <source>&amp;Tools</source>
+        <translation>&amp;Strumenti</translation>
+    </message>
+    <message>
+        <source>&amp;Help</source>
+        <translation>&amp;Aiuto</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Messaggi</translation>
+    </message>
+    <message>
+        <source>Next message to transmit</source>
+        <translation>Prossimo messaggio da trasmettere</translation>
+    </message>
+    <message>
+        <source>Transmit this message now</source>
+        <translation>Trasmetti subito questo messaggio</translation>
+    </message>
+    <message>
+        <source>Generate standard messages</source>
+        <translation>Genera messaggi standard</translation>
+    </message>
+    <message>
+        <source>CALL3.TXT not found</source>
+        <translation>CALL3.TXT non trovato</translation>
+    </message>
+    <message>
+        <source>CALL3.TXT: %1 callsigns, %2 invalid callsigns, %3 invalid locators, %4 without locator, %5 duplicates</source>
+        <translation>CALL3.TXT: %1 nominativi, %2 nominativi non validi, %3 locatori non validi, %4 senza locatore, %5 ripetuti</translation>
+    </message>
+    <message>
+        <source>Start of the evening (UTC): earlier QSOs do not count as worked before.
+The log is not changed.</source>
+        <translation>Inizio della serata (UTC): i QSO precedenti non contano come già lavorati.
+Il log non viene modificato.</translation>
+    </message>
+    <message>
+        <source>Worked before since %1 UTC</source>
+        <translation>Già lavorato dalle %1 UTC</translation>
+    </message>
+    <message>
+        <source>LoTW user list: update started</source>
+        <translation>Elenco utenti LoTW: aggiornamento avviato</translation>
+    </message>
+    <message>
+        <source>LoTW user list: already up to date</source>
+        <translation>Elenco utenti LoTW: già aggiornato</translation>
+    </message>
+    <message>
+        <source>CALL3.TXT: update started (separate summary when it finishes)</source>
+        <translation>CALL3.TXT: aggiornamento avviato (riepilogo a parte quando finisce)</translation>
+    </message>
+    <message>
+        <source>G7VRD lookup of missing locators: on</source>
+        <translation>Ricerca G7VRD dei locatori mancanti: attiva</translation>
+    </message>
+    <message>
+        <source>Corrections from the cluster: come with the DX cluster window (rc4)</source>
+        <translation>Correzioni dal cluster: arrivano con la finestra DX cluster (rc4)</translation>
+    </message>
+    <message>
+        <source>Double slot and SMSG: off (they come with Multi Answer, rc5)</source>
+        <translation>Doppio slot e SMSG: spenti (arrivano con il Multi Answer, rc5)</translation>
+    </message>
+    <message>
+        <source>writable folder %1</source>
+        <translation>cartella scrivibile %1</translation>
+    </message>
+    <message>
+        <source>folder not writable %1</source>
+        <translation>cartella non scrivibile %1</translation>
+    </message>
+    <message>
+        <source>CALL3.TXT missing (download it with Tools › updates)</source>
+        <translation>CALL3.TXT assente (si scarica con Strumenti › aggiornamenti)</translation>
+    </message>
+    <message>
+        <source>decoder present: %1</source>
+        <translation>decoder presente: %1</translation>
+    </message>
+    <message>
+        <source>decoder not found or not executable: %1</source>
+        <translation>decoder non trovato o non eseguibile: %1</translation>
+    </message>
+    <message>
+        <source>%1: TCI audio</source>
+        <translation>%1: audio TCI</translation>
+    </message>
+    <message>
+        <source>%1: no sound card chosen</source>
+        <translation>%1: nessuna scheda audio scelta</translation>
+    </message>
+    <message>
+        <source>%1: «%2» is not connected</source>
+        <translation>%1: «%2» non è collegata</translation>
+    </message>
+    <message>
+        <source>%1: «%2» does not accept 48 kHz 16 bit</source>
+        <translation>%1: «%2» non accetta 48 kHz 16 bit</translation>
+    </message>
+    <message>
+        <source>no radio chosen (CAT)</source>
+        <translation>nessuna radio scelta (CAT)</translation>
+    </message>
+    <message>
+        <source>Acceptance tests: %1 OK, %2 warnings</source>
+        <translation>Test di collaudo: %1 OK, %2 avvisi</translation>
+    </message>
+    <message>
+        <source>
+
+Details are in the verbose log (COLLAUDO lines).</source>
+        <translation>
+
+Il dettaglio è nel log verboso (righe COLLAUDO).</translation>
+    </message>
+    <message>
+        <source>network: %1 reachable</source>
+        <translation>rete: %1 raggiungibile</translation>
+    </message>
+    <message>
+        <source>network: %1 not resolved (%2)</source>
+        <translation>rete: %1 non risolto (%2)</translation>
+    </message>
+    <message>
+        <source>QLog database</source>
+        <translation>Database di QLog</translation>
+    </message>
+    <message>
+        <source>SQLite database (*.db *.sqlite);;All files (*)</source>
+        <translation>Database SQLite (*.db *.sqlite);;Tutti i file (*)</translation>
+    </message>
+    <message>
+        <source>Log4OM 2 database</source>
+        <translation>Database di Log4OM 2</translation>
+    </message>
+    <message>
+        <source>Log4OM database (*.SQLite *.sqlite *.db);;All files (*)</source>
+        <translation>Database Log4OM (*.SQLite *.sqlite *.db);;Tutti i file (*)</translation>
+    </message>
+    <message>
+        <source>ADIF file</source>
+        <translation>File ADIF</translation>
+    </message>
+    <message>
+        <source>ADIF (*.adi *.adif);;All files (*)</source>
+        <translation>ADIF (*.adi *.adif);;Tutti i file (*)</translation>
+    </message>
+    <message>
+        <source>QSO import</source>
+        <translation>Importazione QSO</translation>
+    </message>
+    <message>
+        <source>Import failed:
+%1</source>
+        <translation>Importazione non riuscita:
+%1</translation>
+    </message>
+    <message>
+        <source>From %1
+
+QSOs read: %2
+imported into the NBMODES log: %3
+skipped (no callsign or date): %4
+
+The source was opened read-only.</source>
+        <translation>Da %1
+
+QSO letti: %2
+importati nel log di NBMODES: %3
+saltati (senza nominativo o data): %4
+
+La sorgente è stata aperta in sola lettura.</translation>
+    </message>
+    <message>
+        <source>Welcome to NBMODES-IC8TEM</source>
+        <translation>Benvenuto in NBMODES-IC8TEM</translation>
+    </message>
+    <message>
+        <source>The NBMODES log starts empty. You can import QSOs from your station log (the database is only read, never changed), so &quot;worked before&quot; and the decode colours are right from the start.</source>
+        <translation>Il log di NBMODES parte vuoto. Puoi importare i QSO dal tuo log di stazione (il database viene solo letto, non modificato), così &quot;già lavorato&quot; e i colori delle decodifiche sono giusti da subito.</translation>
+    </message>
+    <message>
+        <source>Import from QLog</source>
+        <translation>Importa da QLog</translation>
+    </message>
+    <message>
+        <source>Import from Log4OM</source>
+        <translation>Importa da Log4OM</translation>
+    </message>
+    <message>
+        <source>Import from ADIF file</source>
+        <translation>Importa da file ADIF</translation>
+    </message>
+    <message>
+        <source>⚠ No input sound card has been chosen: without audio nothing is decoded. Choose it in Settings › Audio (or use the radio&apos;s TCI audio).</source>
+        <translation>⚠ Non è stata scelta nessuna scheda audio di ingresso: senza audio non si decodifica. Sceglila in Impostazioni › Audio (o usa l&apos;audio TCI della radio).</translation>
+    </message>
+    <message>
+        <source>Then complete the general settings: callsign, locator, radio (CAT) and audio.</source>
+        <translation>Poi completa le impostazioni generali: nominativo, locatore, radio (CAT) e audio.</translation>
+    </message>
+    <message>
+        <source>Open settings</source>
+        <translation>Apri le impostazioni</translation>
+    </message>
+    <message>
+        <source>Later</source>
+        <translation>Più tardi</translation>
+    </message>
+    <message>
+        <source>#  Freq  Call    Loc   El  Age</source>
+        <translation>#  Freq  Call    Loc   El  Età</translation>
+    </message>
+    <message>
+        <source>Green background</source>
+        <translation>Sfondo verde</translation>
+    </message>
+    <message>
+        <source>Strikethrough</source>
+        <translation>Barrato</translation>
+    </message>
+    <message>
+        <source>Underline</source>
+        <translation>Sottolineato</translation>
+    </message>
+    <message>
+        <source>Yellow underline: has copied me (PSKReporter)</source>
+        <translation>Sottolineato giallo: mi ha ricevuto (PSKReporter)</translation>
+    </message>
+    <message>
+        <source>LoTW mark at the end of the line</source>
+        <translation>Segno LoTW a fine riga</translation>
+    </message>
+    <message>
+        <source>CQ %1</source>
+        <translation>CQ %1</translation>
+    </message>
+    <message>
+        <source>%1 is calling CQ %2: the call is not for your continent</source>
+        <translation>%1 chiama CQ %2: la chiamata non è per il tuo continente</translation>
+    </message>
+    <message>
+        <source>In MS modes the radio&apos;s AGC must be off: it compresses pings and raises the noise.
+
+NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept the AGC command), or turn it off on the radio (Icom: AGC → OFF, by holding AGC). Then adjust Vol RX until the noise sits at 0 dB on the bar.</source>
+        <translation>Nei modi MS l&apos;AGC della radio va spento: comprime i ping e alza il rumore.
+
+NBMODES può spegnerlo via CAT (Hamlib: IC-7300, IC-9700, IC-7610 e le altre radio che accettano il comando AGC), oppure spegnilo sulla radio (Icom: AGC → OFF, tenendo premuto AGC). Poi regola Vol RX finché il rumore sta sullo 0 dB della barra.</translation>
+    </message>
+    <message>
+        <source>Turn AGC off via CAT (also next times)</source>
+        <translation>Spegni l&apos;AGC via CAT (anche le prossime volte)</translation>
+    </message>
+    <message>
+        <source>NBMODES-IC8TEM</source>
+        <translation>NBMODES-IC8TEM</translation>
+    </message>
+    <message>
+        <source>Call:</source>
+        <translation>Nominativo:</translation>
+    </message>
+    <message>
+        <source>Callsign being worked (the same as DX Call). F10 jumps here; double-click a callsign in a decode pane to fill it.</source>
+        <translation>Nominativo in lavorazione (lo stesso del DX). F10 porta qui; doppio clic su un nominativo nelle decodifiche per riempirlo.</translation>
+    </message>
+    <message>
+        <source>Sent:</source>
+        <translation>Inviato:</translation>
+    </message>
+    <message>
+        <source>Exchange sent to this station, saved in the log. Filled in from the serial number or the contest exchange; edit it if needed.</source>
+        <translation>Scambio inviato a questa stazione, salvato nel log. Preso dal numero progressivo o dallo scambio del contest; modificalo se serve.</translation>
+    </message>
+    <message>
+        <source>Rcvd:</source>
+        <translation>Ricevuto:</translation>
+    </message>
+    <message>
+        <source>Exchange received from this station, saved in the log. Shift+double-click a word in a decode pane to add it.</source>
+        <translation>Scambio ricevuto da questa stazione, salvato nel log. Maiusc+doppio clic su una parola nelle decodifiche per aggiungerla.</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Calibration skips reference frequencies outside the range that the rig reports.&lt;br/&gt;Check this if your radio can tune outside that range, for example an SDR that uses another radio&apos;s model.&lt;br/&gt;Checking or clearing it restarts calibration at the first usable reference.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La calibrazione salta le frequenze di riferimento fuori dall&apos;intervallo dichiarato dalla radio.&lt;br/&gt;Spunta se la tua radio si sintonizza anche fuori, per esempio un SDR che usa il modello di un&apos;altra radio.&lt;br/&gt;Spuntare o togliere la spunta fa ripartire la calibrazione dal primo riferimento utile.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Check this to use calibration references outside the range that the rig reports.</source>
+        <translation>Spunta per usare riferimenti di calibrazione fuori dall&apos;intervallo dichiarato dalla radio.</translation>
+    </message>
+    <message>
+        <source>Ignore range</source>
+        <translation>Ignora l&apos;intervallo</translation>
+    </message>
+    <message>
+        <source>Shift+F2</source>
+        <translation>Shift+F2</translation>
+    </message>
+    <message>
+        <source>Shift+F3</source>
+        <translation>Shift+F3</translation>
+    </message>
+    <message>
+        <source>Shift+F4</source>
+        <translation>Shift+F4</translation>
+    </message>
+    <message>
+        <source>Shift+F5</source>
+        <translation>Shift+F5</translation>
+    </message>
+    <message>
+        <source>Shift+F7</source>
+        <translation>Shift+F7</translation>
+    </message>
+    <message>
+        <source>Shift+F8</source>
+        <translation>Shift+F8</translation>
+    </message>
+    <message>
+        <source>Macro set </source>
+        <translation>Gruppo di macro </translation>
+    </message>
+    <message>
+        <source>Choose the macro set for F1-F8 and Shift+F1-F8.</source>
+        <translation>Scegli il gruppo di macro per F1-F8 e Maiusc+F1-F8.</translation>
+    </message>
+    <message>
+        <source>Edit the macros, their button labels, and the macro sets.</source>
+        <translation>Modifica le macro, le etichette dei pulsanti e i gruppi di macro.</translation>
+    </message>
+    <message>
+        <source>Edit macros...</source>
+        <translation>Modifica macro...</translation>
+    </message>
+    <message>
+        <source>Enter sends, as chosen for the macro set in Edit macros. Run: CQ, then call + exchange, then TU and log. S&amp;P: my call, then exchange, then TU and log. Chat: like Send message, sending the Tx box with PTT off or ending the over with PTT on.</source>
+        <translation>Invio invia come scelto per il gruppo in Modifica macro. Run: CQ, poi nominativo + scambio, poi TU e registrazione. S&amp;P: mio nominativo, poi scambio, poi TU e registrazione. Chat: come Invia messaggio, manda la casella Tx con PTT spento o chiude il passaggio con PTT acceso.</translation>
+    </message>
+    <message>
+        <source>Enter sends message</source>
+        <translation>Invio invia il messaggio</translation>
+    </message>
+    <message>
+        <source>Transmit state. Rx: receiving. Tx: sending text. Diddle: PTT on, nothing to send. Tx → Rx: finishing what is queued, then back to receive. F9 turns PTT on and off; Esc stops immediately and clears the message.</source>
+        <translation>Stato della trasmissione. Rx: ricezione. Tx: invio del testo. Diddle: PTT acceso, niente da inviare. Tx → Rx: finisce la coda, poi torna in ricezione. F9 accende e spegne il PTT; Esc ferma subito e cancella il messaggio.</translation>
+    </message>
+    <message>
+        <source>JTTY frames sent / total frames required for the current message.</source>
+        <translation>Trame JTTY inviate / trame totali per il messaggio in corso.</translation>
+    </message>
+    <message>
+        <source>Ctrl+K sends now (one-shot). Alt+J starts a live session that keeps sending as you type, until Alt+K signs off. Ctrl+Shift+K clears the box. Ctrl+H inserts a chat opener.</source>
+        <translation>Ctrl+K invia subito (una volta). Alt+J avvia una sessione dal vivo che invia mentre scrivi, finché Alt+K chiude. Ctrl+Maiusc+K svuota la casella. Ctrl+H inserisce un saluto di apertura.</translation>
+    </message>
+    <message>
+        <source>Callsign to be worked next, sent by %Q. Ctrl+double-click a callsign in a decode pane to fill it. A macro with both %Q and %L (Run F6, TU NOW) logs the current QSO and makes this the new call.</source>
+        <translation>Nominativo da lavorare dopo, inviato da %Q. Ctrl+doppio clic su un nominativo nelle decodifiche per riempirlo. Una macro con %Q e %L (Run F6, TU NOW) registra il QSO in corso e rende questo il nuovo nominativo.</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Q65 mode.&lt;br&gt; Ctrl+right-click to switch to Q65 Pileup mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Passa al modo Q65.&lt;br&gt; Ctrl+clic destro per passare a Q65 Pile-up.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Orange or red indicates that rig control needs recovery. Click to retry rig control and restore the requested frequency. S implies split mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Arancio o rosso: il controllo della radio va ripristinato. Clic per riprovare e ripristinare la frequenza richiesta. S indica il modo split.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Orange or red indicates that rig control needs recovery. Click to retry rig control and restore the requested frequency. S implies split mode.</source>
+        <translation>Arancio o rosso: il controllo della radio va ripristinato. Clic per riprovare e ripristinare la frequenza richiesta. S indica il modo split.</translation>
+    </message>
+    <message>
+        <source>Erase ADIF log</source>
+        <translation>Cancella il log ADIF</translation>
+    </message>
+    <message>
+        <source>Open ADIF log folder</source>
+        <translation>Apri la cartella del log ADIF</translation>
+    </message>
+    <message>
+        <source>Open the folder containing the ADIF log in use</source>
+        <translation>Apre la cartella che contiene il log ADIF in uso</translation>
+    </message>
+    <message>
+        <source>Export ARRL EME Cabrillo log ...</source>
+        <translation>Esporta il log Cabrillo ARRL EME ...</translation>
+    </message>
+    <message>
+        <source>Cabrillo log for the ARRL EME contest from the ADIF log (or several logs, merged): the QSOs on the chosen days, with both grid squares on every line</source>
+        <translation>Log Cabrillo per il contest ARRL EME dal log ADIF (o da più log uniti): i QSO dei giorni scelti, con i due locatori su ogni riga</translation>
+    </message>
+    <message>
+        <source>Ctrl+K sends now (one-shot). Alt+J starts a live session that keeps sending as you type, until Alt+K signs off. Ctrl+Shift+K clears the box. Ctrl+H inserts a chat opener. Ctrl+Up and Ctrl+Down recall earlier overs. Ctrl+= and Ctrl+- change the JTTY font size; Ctrl+0 restores it.</source>
+        <translation>Ctrl+K invia subito (una volta). Alt+J avvia una sessione dal vivo che invia mentre scrivi, finché Alt+K chiude. Ctrl+Maiusc+K svuota la casella. Ctrl+H inserisce un saluto di apertura. Ctrl+Su e Ctrl+Giù richiamano i passaggi precedenti. Ctrl+= e Ctrl+- cambiano la dimensione del carattere JTTY; Ctrl+0 la ripristina.</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Q65 mode.&lt;br&gt; Cmd+right-click to switch to Q65 Pileup mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Passa al modo Q65.&lt;br&gt; Cmd+clic destro per passare a Q65 Pile-up.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>it is also the CAT or PTT port</source>
+        <translation>è anche la porta CAT o PTT</translation>
+    </message>
+    <message>
+        <source>Footswitch is closed: release it to arm it</source>
+        <translation>Il pedale è premuto: rilascialo per armarlo</translation>
+    </message>
+    <message>
+        <source>Footswitch released: ready</source>
+        <translation>Pedale rilasciato: pronto</translation>
+    </message>
+    <message>
+        <source>Footswitch transmission stopped after 3 minutes: release and press again to transmit</source>
+        <translation>Trasmissione col pedale fermata dopo 3 minuti: rilascia e premi di nuovo per trasmettere</translation>
+    </message>
+    <message>
+        <source>Footswitch active again on %1</source>
+        <translation>Pedale di nuovo attivo su %1</translation>
+    </message>
+    <message>
+        <source>Footswitch released: its port is needed for CAT or PTT</source>
+        <translation>Pedale rilasciato: la sua porta serve per CAT o PTT</translation>
+    </message>
+    <message>
+        <source>WSPR band-hopping period</source>
+        <translation>Periodo dei salti di banda WSPR</translation>
+    </message>
+    <message>
+        <source>SWR status</source>
+        <translation>Stato del ROS</translation>
+    </message>
+    <message>
+        <source>Tune</source>
+        <translation>Sintonia</translation>
+    </message>
+    <message>
+        <source>Tuning</source>
+        <translation>In sintonia</translation>
+    </message>
+    <message>
+        <source>Radio mode not ready; Enable Tx is off</source>
+        <translation>Modo della radio non pronto; Abilita TX è spento</translation>
+    </message>
+    <message>
+        <source>FST4W manual decoding is available only for WAV files.</source>
+        <translation>La decodifica manuale FST4W è disponibile solo per i file WAV.</translation>
+    </message>
+    <message>
+        <source>No completed %1 reception is available to decode again.</source>
+        <translation>Non c&apos;è una ricezione %1 completa da decodificare di nuovo.</translation>
+    </message>
+    <message>
+        <source>The decoder exited before completing its startup handshake (code %1).</source>
+        <translation>Il decoder si è chiuso prima di completare l&apos;avvio (codice %1).</translation>
+    </message>
+    <message>
+        <source>The decoder did not complete its startup handshake within five seconds.</source>
+        <translation>Il decoder non ha completato l&apos;avvio entro cinque secondi.</translation>
+    </message>
+    <message>
+        <source>The decoder reported an incompatible or unexpected startup handshake (version %1).</source>
+        <translation>Il decoder ha risposto all&apos;avvio in modo incompatibile o inatteso (versione %1).</translation>
+    </message>
+    <message>
+        <source>The decoder rejected the shared-memory contract: %1.</source>
+        <translation>Il decoder ha rifiutato l&apos;accordo sulla memoria condivisa: %1.</translation>
+    </message>
+    <message>
+        <source>The decoder reported a malformed or out-of-order startup handshake.</source>
+        <translation>Il decoder ha risposto all&apos;avvio in modo errato o fuori ordine.</translation>
+    </message>
+    <message>
+        <source>JTTY transmission cancelled; some text may already have transmitted.</source>
+        <translation>Trasmissione JTTY annullata; parte del testo può essere già stata trasmessa.</translation>
+    </message>
+    <message>
+        <source>Cannot write to &quot;%1&quot;</source>
+        <translation>Impossibile scrivere in &quot;%1&quot;</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to erase file %1?
+
+If other WSJT-X instances share this log, they lose these contacts too.</source>
+        <translation>Vuoi davvero cancellare il file %1?
+
+Se altre istanze condividono questo log, perdono anche loro questi contatti.</translation>
+    </message>
+    <message>
+        <source>Erase Failed</source>
+        <translation>Cancellazione non riuscita</translation>
+    </message>
+    <message>
+        <source>The log file could not be erased. It may be in use by another program or another WSJT-X instance.</source>
+        <translation>Il file di log non è stato cancellato. Può essere in uso da un altro programma o da un&apos;altra istanza.</translation>
+    </message>
+    <message>
+        <source>Footswitch: no port selected</source>
+        <translation>Pedale: nessuna porta scelta</translation>
+    </message>
+    <message>
+        <source>Footswitch not started: %1 is also the CAT or PTT port</source>
+        <translation>Pedale non avviato: %1 è anche la porta CAT o PTT</translation>
+    </message>
+    <message>
+        <source>Footswitch active on %1</source>
+        <translation>Pedale attivo su %1</translation>
+    </message>
+    <message>
+        <source>Footswitch ignored while WSJT-X is transmitting</source>
+        <translation>Pedale ignorato durante la trasmissione</translation>
+    </message>
+    <message>
+        <source>Foot TX</source>
+        <translation>TX a pedale</translation>
+    </message>
+    <message>
+        <source>Pwr TX %1 W</source>
+        <translation>Pwr TX %1 W</translation>
+    </message>
+    <message>
+        <source>Vol TX %1 W</source>
+        <translation>Vol TX %1 W</translation>
+    </message>
+    <message>
+        <source>Pwr TX</source>
+        <translation>Pwr TX</translation>
+    </message>
+    <message>
+        <source>Vol TX</source>
+        <translation>Vol TX</translation>
+    </message>
+    <message>
+        <source>PTT dropped: JTTY was sending diddle with nothing to transmit. Press F9 to go back on the air.</source>
+        <translation>PTT spento: JTTY mandava diddle senza niente da trasmettere. Premi F9 per tornare in aria.</translation>
+    </message>
+    <message>
+        <source>Frames: %1/%2</source>
+        <translation>Trame: %1/%2</translation>
+    </message>
+    <message>
+        <source>JTTY text not sent: a line does not fit in one message once encoded; shorten it and send again</source>
+        <translation>Testo JTTY non inviato: una riga codificata non sta in un messaggio; accorciala e reinvia</translation>
+    </message>
+    <message>
+        <source>Unsupported characters were replaced. Hover over Send to review the text.</source>
+        <translation>I caratteri non ammessi sono stati sostituiti. Passa sopra Invia per rivedere il testo.</translation>
+    </message>
+    <message>
+        <source>A JTTY segment exceeds the audio queue capacity.</source>
+        <translation>Un segmento JTTY supera la capacità della coda audio.</translation>
+    </message>
+    <message>
+        <source>JTTY font size %1 pt</source>
+        <translation>Carattere JTTY %1 pt</translation>
+    </message>
+    <message>
+        <source>F9 turns PTT on and off: on, the message is sent as you type and diddle fills any gap; off finishes what is queued, then drops PTT. Esc stops immediately and clears the box.</source>
+        <translation>F9 accende e spegne il PTT: acceso, il messaggio parte mentre scrivi e il diddle riempie le pause; spento finisce la coda e poi spegne il PTT. Esc ferma subito e svuota la casella.</translation>
+    </message>
+    <message>
+        <source>Send (%1 left)</source>
+        <translation>Invia (ne restano %1)</translation>
+    </message>
+    <message>
+        <source>Send (finishing)</source>
+        <translation>Invia (in chiusura)</translation>
+    </message>
+    <message>
+        <source>Pending text:</source>
+        <translation>Testo in attesa:</translation>
+    </message>
+    <message>
+        <source>Diddle</source>
+        <translation>Diddle</translation>
+    </message>
+    <message>
+        <source>Tx</source>
+        <translation>Tx</translation>
+    </message>
+    <message>
+        <source>Tx → Rx</source>
+        <translation>Tx → Rx</translation>
+    </message>
+    <message>
+        <source>Rx</source>
+        <translation>Rx</translation>
+    </message>
+    <message>
+        <source>QSO already logged. Enter a new DX Call.</source>
+        <translation>QSO già registrato. Inserisci un nuovo nominativo DX.</translation>
+    </message>
+    <message>
+        <source>Enter a DX Call first.</source>
+        <translation>Inserisci prima il nominativo DX.</translation>
+    </message>
+    <message>
+        <source>JTTY transmission complete.</source>
+        <translation>Trasmissione JTTY completata.</translation>
+    </message>
+    <message>
+        <source>The audio backend rejected a JTTY segment.</source>
+        <translation>Il sistema audio ha rifiutato un segmento JTTY.</translation>
+    </message>
+    <message>
+        <source>The JTTY audio backend timed out.</source>
+        <translation>Il sistema audio JTTY non ha risposto in tempo.</translation>
+    </message>
+    <message>
+        <source>Enter a DX Call before sending this macro.</source>
+        <translation>Inserisci il nominativo DX prima di inviare questa macro.</translation>
+    </message>
+    <message>
+        <source>Enter a Call next before sending this macro.</source>
+        <translation>Inserisci il prossimo nominativo prima di inviare questa macro.</translation>
+    </message>
+    <message>
+        <source>%1: empty</source>
+        <translation>%1: vuota</translation>
+    </message>
+    <message>
+        <source>Monitor</source>
+        <translation>Monitor</translation>
+    </message>
+    <message>
+        <source>Vol RX</source>
+        <translation>Vol RX</translation>
+    </message>
+    <message>
+        <source>%1 dB</source>
+        <translation>%1 dB</translation>
+    </message>
+    <message>
+        <source>Q65 Pile-up</source>
+        <translation>Q65 Pile-up</translation>
+    </message>
+    <message>
+        <source>FTOL ±%1 Hz</source>
+        <translation>FTOL ±%1 Hz</translation>
+    </message>
+    <message>
+        <source>CAT: %1</source>
+        <translation>CAT: %1</translation>
+    </message>
+    <message>
+        <source>TX delay %1 ms</source>
+        <translation>TX delay %1 ms</translation>
+    </message>
+    <message>
+        <source>Doppler: %1</source>
+        <translation>Doppler: %1</translation>
+    </message>
+    <message>
+        <source>—</source>
+        <translation>—</translation>
+    </message>
+    <message>
+        <source>&amp;File</source>
+        <translation>&amp;File</translation>
+    </message>
+    <message>
+        <source>%1: «%2» 48 kHz 16 bit</source>
+        <translation>%1: «%2» 48 kHz 16 bit</translation>
+    </message>
+    <message>
+        <source>radio: %1</source>
+        <translation>radio: %1</translation>
+    </message>
+    <message>
+        <source>Who copied you (WSPRnet) · last 2 hours</source>
+        <translation>Chi ti ha ricevuto (WSPRnet) · ultime 2 ore</translation>
+    </message>
+    <message>
+        <source>UTC · Receiver · Locator · SNR · km · Az · Drift</source>
+        <translation>UTC · Ricevitore · Locatore · SNR · km · Az · Drift</translation>
+    </message>
+    <message>
+        <source>read from WSPRnet (via wspr.live) after each of your transmissions (read only, can be turned off in View)</source>
+        <translation>letti da WSPRnet (tramite wspr.live) dopo ogni tua trasmissione (solo lettura, si spegne nel menu Vista)</translation>
+    </message>
+    <message>
+        <source>  (nothing yet: the list arrives after your first transmission)</source>
+        <translation>  (ancora niente: l&apos;elenco arriva dopo la tua prima trasmissione)</translation>
+    </message>
+    <message>
+        <source>WSPR cycle · 2 minutes</source>
+        <translation>Ciclo WSPR · 2 minuti</translation>
+    </message>
+    <message>
+        <source>Transmission</source>
+        <translation>Trasmissione</translation>
+    </message>
+    <message>
+        <source>TX frequency</source>
+        <translation>Frequenza TX</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Potenza</translation>
+    </message>
+    <message>
+        <source>Upload spots to WSPRnet</source>
+        <translation>Carica gli spot su WSPRnet</translation>
+    </message>
+    <message>
+        <source>Hide my own decodes</source>
+        <translation>Nascondi le mie decodifiche</translation>
+    </message>
+    <message>
+        <source>UTC times</source>
+        <translation>orari UTC</translation>
+    </message>
+    <message>
+        <source>Band hopping active</source>
+        <translation>Salti di banda attivi</translation>
+    </message>
+    <message>
+        <source>Transmit next cycle</source>
+        <translation>Trasmetti al prossimo ciclo</translation>
+    </message>
+    <message>
+        <source>level</source>
+        <translation>livello</translation>
+    </message>
+    <message>
+        <source>new grid</source>
+        <translation>nuovo quadrato</translation>
+    </message>
+    <message>
+        <source>new DXCC</source>
+        <translation>nuovo DXCC</translation>
+    </message>
+    <message>
+        <source>distance record</source>
+        <translation>record distanza</translation>
+    </message>
+    <message>
+        <source>already received (struck)</source>
+        <translation>già ricevuto (barrato)</translation>
+    </message>
+    <message>
+        <source>WSPR: who copied you (WSPRnet)</source>
+        <translation>WSPR: chi ti ha ricevuto (WSPRnet)</translation>
+    </message>
+    <message>
+        <source>UTC · dB · DT · Freq MHz · Drift · Call · Locator · dBm · km · Az</source>
+        <translation>UTC · dB · DT · Freq MHz · Drift · Nominativo · Locatore · dBm · km · Az</translation>
+    </message>
+    <message>
+        <source>WSPR spots · %1</source>
+        <translation>Spot WSPR · %1</translation>
+    </message>
+    <message>
+        <source>transmitting</source>
+        <translation>trasmissione</translation>
+    </message>
+    <message>
+        <source>receiving</source>
+        <translation>ricezione</translation>
+    </message>
+    <message>
+        <source>decode at 1:54</source>
+        <translation>decodifica a 1:54</translation>
+    </message>
+    <message>
+        <source>next TX planned %1</source>
+        <translation>prossima TX prevista %1</translation>
+    </message>
+    <message>
+        <source>no transmission (0 %)</source>
+        <translation>nessuna trasmissione (0 %)</translation>
+    </message>
+    <message>
+        <source> · never two TX in a row</source>
+        <translation> · nessuna TX due volte di seguito</translation>
+    </message>
+    <message>
+        <source>type 2</source>
+        <translation>tipo 2</translation>
+    </message>
+    <message>
+        <source>types 1 and 3</source>
+        <translation>tipi 1 e 3</translation>
+    </message>
+    <message>
+        <source>type 1</source>
+        <translation>tipo 1</translation>
+    </message>
+    <message>
+        <source>in %1: at the radio %2</source>
+        <translation>in %1: alla radio %2</translation>
+    </message>
+    <message>
+        <source>night</source>
+        <translation>notte</translation>
+    </message>
+    <message>
+        <source>dawn</source>
+        <translation>alba</translation>
+    </message>
+    <message>
+        <source>day</source>
+        <translation>giorno</translation>
+    </message>
+    <message>
+        <source>dusk</source>
+        <translation>tramonto</translation>
+    </message>
+    <message>
+        <source>%1 in the period: %2</source>
+        <translation>%1 nel periodo: %2</translation>
+    </message>
+    <message>
+        <source>now: %1</source>
+        <translation>ora: %1</translation>
+    </message>
+    <message>
+        <source>  nobody yet in the last 2 hours</source>
+        <translation>  ancora nessuno nelle ultime 2 ore</translation>
+    </message>
+    <message>
+        <source>Receiver</source>
+        <translation>Ricevitore</translation>
+    </message>
+    <message>
+        <source>   farthest today</source>
+        <translation>   più lontano oggi</translation>
+    </message>
+    <message>
+        <source>%1 (your TX, %2 dBm)</source>
+        <translation>%1 (tuo TX, %2 dBm)</translation>
+    </message>
+    <message>
+        <source>About NBMODES-IC8TEM</source>
+        <translation>Informazioni su NBMODES-IC8TEM</translation>
+    </message>
+    <message>
+        <source>Adapt to this computer...</source>
+        <translation>Adattamento a questo computer...</translation>
+    </message>
+    <message>
+        <source>Edit ignore list...</source>
+        <translation>Modifica elenco esclusi...</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT now</source>
+        <translation>Aggiorna CALL3.TXT adesso</translation>
+    </message>
+    <message>
+        <source>Waterfall and spectrum drawing</source>
+        <translation>Disegno di waterfall e spettro</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>Automatico (GPU se adatta)</translation>
+    </message>
+    <message>
+        <source>Theme</source>
+        <translation>Tema</translation>
+    </message>
+    <message>
+        <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
+        <translation>Il modo della radio è cambiato o non è stato applicato. Abilita TX o Sintonia per riprendere il digitale sulla frequenza attuale.</translation>
+    </message>
+    <message>
+        <source>Waiting for the radio to apply the configured digital mode.</source>
+        <translation>Attendo che la radio applichi il modo digitale configurato.</translation>
+    </message>
+    <message>
+        <source>Preparing radio mode</source>
+        <translation>Preparo il modo della radio</translation>
+    </message>
+    <message>
+        <source>Rx %1 Hz would put the dial at %2 MHz, outside the radio&apos;s range; Rx was not changed (check Ignore range to allow it).</source>
+        <translation>Rx %1 Hz porterebbe la sintonia a %2 MHz, fuori dall&apos;intervallo della radio; Rx non è cambiata (spunta Ignora l&apos;intervallo per permetterlo).</translation>
+    </message>
+    <message>
+        <source>SWR: %1</source>
+        <translation>ROS: %1</translation>
+    </message>
+    <message>
+        <source>The audio backend stopped: %1</source>
+        <translation>Il sistema audio si è fermato: %1</translation>
+    </message>
+    <message>
+        <source>No FreqCal reference is within the radio&apos;s range (check Ignore range to use them).</source>
+        <translation>Nessun riferimento FreqCal è nell&apos;intervallo della radio (spunta Ignora l&apos;intervallo per usarli).</translation>
+    </message>
+    <message>
+        <source>RX %1 · TX %2 MHz · at the radio %3</source>
+        <translation>RX %1 · TX %2 MHz · alla radio %3</translation>
+    </message>
+    <message>
+        <source>Stop TX above SWR</source>
+        <translation>Ferma la TX oltre il ROS</translation>
+    </message>
+    <message>
+        <source>(off on bands with a transverter; needs Settings › Radio › check SWR)</source>
+        <translation>(spento sulle bande col transverter; serve Impostazioni › Radio › controllo ROS)</translation>
+    </message>
+    <message>
+        <source>Lower Vol TX when the radio&apos;s ALC works</source>
+        <translation>Abbassa Vol TX quando lavora l&apos;ALC della radio</translation>
+    </message>
+    <message>
+        <source>TX delay %1 ms · ALC %2 %</source>
+        <translation>TX delay %1 ms · ALC %2 %</translation>
+    </message>
+    <message>
+        <source>SWR &gt; %1 !!!
+
+Transmission was stopped
+
+Check your antenna</source>
+        <translation>ROS &gt; %1 !!!
+
+Trasmissione fermata
+
+Controlla l&apos;antenna</translation>
+    </message>
+    <message>
+        <source>Wanted (W&amp;P) and DXpedition lists…</source>
+        <translation>Elenchi Ricercati (W&amp;P) e DXpedition…</translation>
+    </message>
+    <message>
+        <source>Wanted and DXpedition</source>
+        <translation>Ricercati e DXpedition</translation>
+    </message>
+    <message>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*) or a DXCC entity in quotes (&quot;Bouvet&quot;). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
+        <translation>Una voce per riga: un nominativo (K1ABC), un prefisso con l&apos;asterisco (3Y*) o un&apos;entità DXCC tra virgolette (&quot;Bouvet&quot;). Le loro decodifiche prendono il colore Ricercato o DXpedition (Impostazioni › Colori).</translation>
+    </message>
+    <message>
+        <source>Wanted (W&amp;P)</source>
+        <translation>Ricercati (W&amp;P)</translation>
+    </message>
+    <message>
+        <source>DXpedition</source>
+        <translation>DXpedition</translation>
+    </message>
+    <message>
+        <source>Spectrum controls</source>
+        <translation>Comandi dello spettro</translation>
+    </message>
+    <message>
+        <source>CAT: no radio</source>
+        <translation>CAT: nessuna radio</translation>
+    </message>
+    <message>
+        <source>CAT: %1 · %2</source>
+        <translation>CAT: %1 · %2</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>collegata</translation>
+    </message>
+    <message>
+        <source>not connected</source>
+        <translation>non collegata</translation>
+    </message>
+    <message>
+        <source>PSK Reporter %1 · LoTW %2</source>
+        <translation>PSK Reporter %1 · LoTW %2</translation>
+    </message>
+    <message>
+        <source>updated (%1 users)</source>
+        <translation>aggiornato (%1 utenti)</translation>
+    </message>
+    <message>
+        <source>not loaded</source>
+        <translation>non caricato</translation>
+    </message>
+    <message>
+        <source>Click: transmit this message now · Right-click: next message to transmit</source>
+        <translation>Clic: trasmetti subito questo messaggio · Clic destro: prossimo messaggio da trasmettere</translation>
+    </message>
+    <message>
+        <source>rigctld server for other programs (127.0.0.1:%1)</source>
+        <translation>Server rigctld per altri programmi (127.0.0.1:%1)</translation>
+    </message>
+    <message>
+        <source>Loggers and other programs use Hamlib model 2 (NET rigctl) on this address: they read and set NBMODES&apos; frequency without opening the radio&apos;s CAT port. PTT stays with NBMODES.</source>
+        <translation>I log e gli altri programmi usano il modello Hamlib 2 (NET rigctl) a questo indirizzo: leggono e impostano la frequenza di NBMODES senza aprire la porta CAT della radio. Il PTT resta a NBMODES.</translation>
+    </message>
+    <message>
+        <source>rigctld server</source>
+        <translation>Server rigctld</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use (is another rigctld running?)</source>
+        <translation>La porta %1 è già in uso (c&apos;è un altro rigctld avviato?)</translation>
+    </message>
+    <message>
+        <source>FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) is not decoded, NBMODES looks for a linear drift up to ±2 Hz/s, corrects it and decodes again. Lines recovered this way end with &quot;d&quot;. Method of MadModem by IZ6NNH.</source>
+        <translation>FT8, dal 144 MHz in su: quando il DX (o, senza nominativo DX, un segnale vicino alla frequenza RX) non viene decodificato, NBMODES cerca un drift lineare fino a ±2 Hz/s, lo corregge e decodifica di nuovo. Le righe recuperate così finiscono con &quot;d&quot;. Metodo di MadModem di IZ6NNH.</translation>
     </message>
 </context>
 <context>
@@ -10173,6 +11951,162 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <source>User Defined</source>
         <translation type="vanished">Definito dall&apos;utente</translation>
+    </message>
+    <message>
+        <source>Receive level in MS modes: adjust Vol RX (or the radio&apos;s volume) until the noise sits at 0 dB, with the radio&apos;s AGC off</source>
+        <translation>Livello di ricezione nei modi MS: regola Vol RX (o il volume della radio) finché il rumore sta sullo 0 dB, con l&apos;AGC della radio spento</translation>
+    </message>
+    <message>
+        <source>coming in the next versions</source>
+        <translation>in arrivo nelle prossime versioni</translation>
+    </message>
+    <message>
+        <source>drawn by the CPU (your choice)</source>
+        <translation>disegnato dalla CPU (scelta tua)</translation>
+    </message>
+    <message>
+        <source>drawn by the CPU: OpenGL not available</source>
+        <translation>disegnato dalla CPU: OpenGL non disponibile</translation>
+    </message>
+    <message>
+        <source>drawn by the GPU (your choice)</source>
+        <translation>disegnato dalla GPU (scelta tua)</translation>
+    </message>
+    <message>
+        <source>drawn by the CPU: only a software graphics driver is present</source>
+        <translation>disegnato dalla CPU: c&apos;e&apos; solo un driver grafico software</translation>
+    </message>
+    <message>
+        <source>drawn by the CPU: less than 3 GB of RAM</source>
+        <translation>disegnato dalla CPU: meno di 3 GB di RAM</translation>
+    </message>
+    <message>
+        <source>drawn by the CPU: the GPU is already %1% busy</source>
+        <translation>disegnato dalla CPU: la GPU e&apos; gia&apos; occupata al %1%</translation>
+    </message>
+    <message>
+        <source>drawn by the GPU (OpenGL)</source>
+        <translation>disegnato dalla GPU (OpenGL)</translation>
+    </message>
+    <message>
+        <source>Monitor %1: %2×%3 pixels, system scale %4%</source>
+        <translation>Monitor %1: %2×%3 pixel, scala di sistema %4%</translation>
+    </message>
+    <message>
+        <source>%1 adapts to this computer</source>
+        <translation>%1 si adatta a questo computer</translation>
+    </message>
+    <message>
+        <source>%1 has adjusted itself to this computer</source>
+        <translation>%1 si è regolato su questo computer</translation>
+    </message>
+    <message>
+        <source>Processor: %1, %2 threads</source>
+        <translation>Processore: %1, %2 thread</translation>
+    </message>
+    <message>
+        <source>System: %1 (%2)</source>
+        <translation>Sistema: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Memory: %1 GB</source>
+        <translation>Memoria: %1 GB</translation>
+    </message>
+    <message>
+        <source>not detected</source>
+        <translation>non rilevata</translation>
+    </message>
+    <message>
+        <source>, %1 MB dedicated</source>
+        <translation>, %1 MB dedicati</translation>
+    </message>
+    <message>
+        <source>, %1 MB shared</source>
+        <translation>, %1 MB condivisi</translation>
+    </message>
+    <message>
+        <source>, current load %1%</source>
+        <translation>, carico attuale %1%</translation>
+    </message>
+    <message>
+        <source>Graphics card: %1</source>
+        <translation>Scheda grafica: %1</translation>
+    </message>
+    <message>
+        <source>FT8 decoder: superldpc, fast AVX2 build</source>
+        <translation>Decoder FT8: superldpc nella versione veloce AVX2</translation>
+    </message>
+    <message>
+        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
+        <translation>Decoder FT8: superldpc nella versione SSE2 per processori senza AVX2 (stesse decodifiche, un po&apos; più lento)</translation>
+    </message>
+    <message>
+        <source>Multithread FT8 decoder: %1 of %2 threads, to avoid using too much memory</source>
+        <translation>Decoder FT8 multithread: %1 thread su %2, per non occupare troppa memoria</translation>
+    </message>
+    <message>
+        <source>Multithread FT8 decoder: all %1 available threads</source>
+        <translation>Decoder FT8 multithread: tutti i %1 thread disponibili</translation>
+    </message>
+    <message>
+        <source>Memory: audio buffers allocated only when needed; chat, aircraft and satellites loaded only when you open their window</source>
+        <translation>Memoria: aree audio occupate solo quando servono; chat, aerei e satelliti caricati solo quando apri la loro finestra</translation>
+    </message>
+    <message>
+        <source>Interface: operating system scale for each monitor</source>
+        <translation>Interfaccia: scala del sistema operativo per ogni monitor</translation>
+    </message>
+    <message>
+        <source>Waterfall and spectrum: %1</source>
+        <translation>Waterfall e spettro: %1</translation>
+    </message>
+    <message>
+        <source>If free RAM drops below 500 MB: first the waterfall goes back to the CPU, then fewer FT8 threads, then G7VRD pauses</source>
+        <translation>Se la RAM libera scende sotto 500 MB: prima il waterfall torna alla CPU, poi meno thread FT8, poi pausa di G7VRD</translation>
+    </message>
+    <message>
+        <source>On %1 some recent network functions may not be available</source>
+        <translation>Su %1 alcune funzioni di rete recenti potrebbero non essere disponibili</translation>
+    </message>
+    <message>
+        <source>What I found</source>
+        <translation>Che cosa ho trovato</translation>
+    </message>
+    <message>
+        <source>How I adjusted</source>
+        <translation>Come mi sono regolato</translation>
+    </message>
+    <message>
+        <source>You can change these choices in Configuration: your choices always take precedence. This notice reappears only if the computer or the monitors change.</source>
+        <translation>Puoi cambiare queste scelte in Configurazione: le tue scelte hanno sempre la precedenza. Questo avviso ricompare solo se cambiano il computer o i monitor.</translation>
+    </message>
+    <message>
+        <source>Closing the program</source>
+        <translation>Chiusura del programma</translation>
+    </message>
+    <message>
+        <source>Do you want to close %1?</source>
+        <translation>Vuoi chiudere %1?</translation>
+    </message>
+    <message>
+        <source>Thank you for using me: I hope I was useful.</source>
+        <translation>Grazie per avermi usato: spero di esserti stato utile.</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Sì</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>nessuno</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>No</translation>
     </message>
 </context>
 <context>
@@ -11002,6 +12936,14 @@ Errore (%2):%3</translation>
         <source>WSJT-X startup information. Press Escape to close.</source>
         <translation>Informazioni all&apos;avvio di WSJT-X. Premi Esc per chiudere.</translation>
     </message>
+    <message>
+        <source>NBMODES-IC8TEM — Welcome</source>
+        <translation>NBMODES-IC8TEM — Benvenuto</translation>
+    </message>
+    <message>
+        <source>NBMODES-IC8TEM startup information. Esc to close.</source>
+        <translation>Informazioni di avvio di NBMODES-IC8TEM. Esc per chiudere.</translation>
+    </message>
 </context>
 <context>
     <name>StationDialog</name>
@@ -11057,6 +12999,18 @@ Errore (%2):%3</translation>
         <location filename="../models/StationList.cpp" line="374"/>
         <source>Antenna Description</source>
         <translation>Descrizione Antenna</translation>
+    </message>
+    <message>
+        <source>= RX</source>
+        <translation>= RX</translation>
+    </message>
+    <message>
+        <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
+        <translation>Offset del transverter in trasmissione, quando è diverso da quello in ricezione (si usa con Split Operation Rig o Fake It). Uguale all&apos;offset RX = come in RX.</translation>
+    </message>
+    <message>
+        <source>TX offset</source>
+        <translation>Offset TX</translation>
     </message>
 </context>
 <context>
@@ -11261,6 +13215,34 @@ Errore (%2):%3</translation>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1817"/>
         <source>TCI WebSocket send progress; no radio DAC or RF playback confirmation</source>
         <translation>Avanzamento invio WebSocket TCI; nessuna conferma di riproduzione RF o DAC radio</translation>
+    </message>
+    <message>
+        <source>TCI connection closed during startup</source>
+        <translation>Connessione TCI chiusa durante l&apos;avvio</translation>
+    </message>
+    <message>
+        <source>TCI: not connected to the TCI server (ExpertSDR/Thetis): check the address and that TCI is enabled</source>
+        <translation>TCI: non collegato al server TCI (ExpertSDR/Thetis): controlla l&apos;indirizzo e che TCI sia attivo</translation>
+    </message>
+    <message>
+        <source>TCI: the SDR program is not started (press Start/Power in ExpertSDR/Thetis)</source>
+        <translation>TCI: il programma SDR non è avviato (premi Start/Power in ExpertSDR/Thetis)</translation>
+    </message>
+    <message>
+        <source>TCI: the SDR program is not ready yet</source>
+        <translation>TCI: il programma SDR non è ancora pronto</translation>
+    </message>
+    <message>
+        <source>TCI failed to enable split</source>
+        <translation>TCI: split non attivato</translation>
+    </message>
+    <message>
+        <source>TCI failed set txfreq</source>
+        <translation>TCI: frequenza TX non impostata</translation>
+    </message>
+    <message>
+        <source>TCI failed to disable split</source>
+        <translation>TCI: split non disattivato</translation>
     </message>
 </context>
 <context>
@@ -11526,6 +13508,34 @@ Errore (%2):%3</translation>
         <source>JT65  </source>
         <translation type="vanished">JT65  </translation>
     </message>
+    <message>
+        <source>Click: RX frequency  ·  Right-click: TX DF  ·  Ctrl+click: RX and TX  ·  Double-click: decode there</source>
+        <translation>Clic: frequenza RX  ·  Clic destro: DF TX  ·  Ctrl+clic: RX e TX  ·  Doppio clic: decodifica lì</translation>
+    </message>
+    <message>
+        <source>Spectrum</source>
+        <translation>Spettro</translation>
+    </message>
+    <message>
+        <source>Click: RX frequency&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;Right-click: TX DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+click: RX and TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Double-click: decode there (Deep)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: DF tolerance at maximum, centred at mid band</source>
+        <translation>Clic: frequenza RX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;Clic destro: DF TX&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+clic: RX e TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Doppio clic: decodifica lì (Deep)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: tolleranza DF al massimo, centrata a metà banda</translation>
+    </message>
+    <message>
+        <source>separate window · moves to a second monitor · position saved</source>
+        <translation>finestra separata · si sposta su un secondo monitor · posizione salvata</translation>
+    </message>
+    <message>
+        <source>Palette</source>
+        <translation>Palette</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>Velocità</translation>
+    </message>
+    <message>
+        <source>Main window</source>
+        <translation>Finestra principale</translation>
+    </message>
 </context>
 <context>
     <name>WorkedBefore</name>
@@ -11548,6 +13558,146 @@ Errore (%2):%3</translation>
         <location filename="../logbook/WorkedBefore.cpp" line="363"/>
         <source>Error opening ADIF log file for read: %0</source>
         <translation>Errore durante l&apos;apertura del file di registro ADIF per la lettura:%0</translation>
+    </message>
+    <message>
+        <source>Repeated CALL (possible missing &lt;EOR&gt;); later fields ignored</source>
+        <translation>CALL ripetuto (forse manca &lt;EOR&gt;); campi successivi ignorati</translation>
+    </message>
+    <message>
+        <source>Unterminated ADIF descriptor</source>
+        <translation>Descrittore ADIF non chiuso</translation>
+    </message>
+    <message>
+        <source>Unreadable ADIF field length; scanning resumes at the next descriptor</source>
+        <translation>Lunghezza del campo ADIF illeggibile; la lettura riprende dal descrittore successivo</translation>
+    </message>
+    <message>
+        <source>Malformed datatype suffix; declared payload length retained</source>
+        <translation>Suffisso del tipo di dato errato; lunghezza dichiarata mantenuta</translation>
+    </message>
+    <message>
+        <source>Conflicting duplicate field; first readable value retained</source>
+        <translation>Campo doppio in conflitto; mantenuto il primo valore leggibile</translation>
+    </message>
+    <message>
+        <source>Incomplete ADIF header or record</source>
+        <translation>Intestazione o record ADIF incompleto</translation>
+    </message>
+    <message>
+        <source>Unfinished tail not imported; end of file reached</source>
+        <translation>Coda incompleta non importata; raggiunta la fine del file</translation>
+    </message>
+    <message>
+        <source>Header read with warnings</source>
+        <translation>Intestazione letta con avvisi</translation>
+    </message>
+    <message>
+        <source>Contact before the log reset time (FT8 Activity)</source>
+        <translation>Contatto prima dell&apos;orario di inizio serata (FT8 Activity)</translation>
+    </message>
+    <message>
+        <source>Contact imported with unavailable fields</source>
+        <translation>Contatto importato con campi non disponibili</translation>
+    </message>
+    <message>
+        <source>Contact imported</source>
+        <translation>Contatto importato</translation>
+    </message>
+    <message>
+        <source>Contact skipped: CALL is unavailable</source>
+        <translation>Contatto saltato: CALL non disponibile</translation>
+    </message>
+    <message>
+        <source>Missing or empty CALL</source>
+        <translation>CALL mancante o vuoto</translation>
+    </message>
+    <message>
+        <source>Error reading ADIF file: %1</source>
+        <translation>Errore di lettura del file ADIF: %1</translation>
+    </message>
+    <message>
+        <source>Error opening ADIF file: %1</source>
+        <translation>Errore di apertura del file ADIF: %1</translation>
+    </message>
+    <message>
+        <source>%1 records imported; %2 partially imported; %3 records skipped; %4 unfinished tails. %5</source>
+        <translation>%1 record importati; %2 importati in parte; %3 record saltati; %4 code incomplete. %5</translation>
+    </message>
+    <message>
+        <source>Scan stopped early.</source>
+        <translation>Lettura fermata prima della fine.</translation>
+    </message>
+    <message>
+        <source>Scan reached end of file.</source>
+        <translation>Lettura arrivata alla fine del file.</translation>
+    </message>
+    <message>
+        <source>Line %1: %2%3. %4 %5 %6</source>
+        <translation>Riga %1: %2%3. %4 %5 %6</translation>
+    </message>
+    <message>
+        <source>%1 additional diagnostics omitted.</source>
+        <translation>%1 diagnosi ulteriori omesse.</translation>
+    </message>
+    <message>
+        <source>Folder does not exist</source>
+        <translation>La cartella non esiste</translation>
+    </message>
+    <message>
+        <source>Not a folder</source>
+        <translation>Non è una cartella</translation>
+    </message>
+    <message>
+        <source>Folder cannot be read or searched</source>
+        <translation>La cartella non si può leggere o esplorare</translation>
+    </message>
+    <message>
+        <source>Folder — %1 — %2 — %3 matching files</source>
+        <translation>Cartella — %1 — %2 — %3 file adatti</translation>
+    </message>
+    <message>
+        <source>Includes subfolders</source>
+        <translation>Comprende le sottocartelle</translation>
+    </message>
+    <message>
+        <source>This folder only</source>
+        <translation>Solo questa cartella</translation>
+    </message>
+    <message>
+        <source>; discovery incomplete (%1 directory failures)</source>
+        <translation>; ricerca incompleta (%1 cartelle con errori)</translation>
+    </message>
+    <message>
+        <source>History loaded: %1 unique worked-before entries; %2 files loaded.</source>
+        <translation>Storico caricato: %1 voci uniche di già lavorati; %2 file caricati.</translation>
+    </message>
+    <message>
+        <source>History loaded with warnings: %1 warnings; %2 contacts skipped; %3 partially imported; %4 unique worked-before entries.</source>
+        <translation>Storico caricato con avvisi: %1 avvisi; %2 contatti saltati; %3 importati in parte; %4 voci uniche di già lavorati.</translation>
+    </message>
+    <message>
+        <source>Incomplete history: %1 unique worked-before entries; %2 of %3 files loaded completely; %4 incomplete; %5 failed.</source>
+        <translation>Storico incompleto: %1 voci uniche di già lavorati; %2 file su %3 caricati completamente; %4 incompleti; %5 non riusciti.</translation>
+    </message>
+    <message>
+        <source>History load failed: %1 unique worked-before entries; no files loaded; %2 failed.</source>
+        <translation>Caricamento dello storico non riuscito: %1 voci uniche; nessun file caricato; %2 non riusciti.</translation>
+    </message>
+    <message>
+        <source> The primary log was absent when scanned.</source>
+        <translation> Il log principale mancava al momento della lettura.</translation>
+    </message>
+    <message>
+        <source> Directory discovery failures: %1.</source>
+        <translation> Errori nella ricerca delle cartelle: %1.</translation>
+    </message>
+    <message>
+        <source>Folder matches may overlap; the overall loaded count represents unique files.</source>
+        <translation>Le cartelle possono sovrapporsi; il conteggio totale riguarda i file unici.</translation>
+    </message>
+    <message>
+        <source>Loading history… Previous results remain in use until loading completes.</source>
+        <translation>Caricamento dello storico… I risultati precedenti restano in uso fino alla fine.</translation>
     </message>
 </context>
 <context>
@@ -13901,22 +16051,22 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
     <message>
         <location filename="../Configuration.ui" line="3063"/>
         <source>Apply a predefined color scheme without changing enabled rules or priority.</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica uno schema di colori predefinito senza cambiare le regole attive né la priorità.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3066"/>
         <source>Color presets...</source>
-        <translation type="unfinished"></translation>
+        <translation>Colori predefiniti...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3076"/>
         <source>Restore colors, enabled rules, and priority order to a complete default configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>Riporta colori, regole attive e ordine di priorità a una configurazione predefinita completa.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3079"/>
         <source>Reset highlighting...</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripristina evidenziazione...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3129"/>
@@ -14488,12 +16638,12 @@ per valutare la propagazione e le prestazioni del sistema.</translation>
     <message>
         <location filename="../Configuration.ui" line="3624"/>
         <source>New DXCC entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Nuova entità DXCC</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3631"/>
         <source>Callsign not worked on this band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nominativo non lavorato su questa banda</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3638"/>
@@ -14508,7 +16658,7 @@ per valutare la propagazione e le prestazioni del sistema.</translation>
     <message>
         <location filename="../Configuration.ui" line="3648"/>
         <source>Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il confronto con i già lavorati segue &apos;Evidenzia per modo&apos; e &apos;Includi le entità WAE aggiuntive&apos; nella scheda Colori.</translation>
     </message>
 </context>
 <context>
@@ -14656,6 +16806,663 @@ Choose Retry after closing the other instance.</source>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Doppio click su un colore per editarlo.&lt;/p&gt;&lt;p&gt;Click destro per inserire o cancellare colori.&lt;/p&gt;&lt;p&gt;I colori in alto rappresentano segnali deboli&lt;/p&gt;&lt;p&gt;e i colori in basso rappresentano segnali &lt;/p&gt;&lt;p&gt;forti. Puoi avere fino a 256 colori.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>EmeCabrilloDialog</name>
+    <message>
+        <source>Band</source>
+        <translation>Banda</translation>
+    </message>
+    <message>
+        <source>Cabrillo log for the ARRL EME contest</source>
+        <translation>Log Cabrillo per il contest ARRL EME</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>Log</translation>
+    </message>
+    <message>
+        <source>The ADIF logs the entry is made from. Several are merged into one entry, and a QSO found in two of them counts once. Every log is only read.</source>
+        <translation>I log ADIF da cui si prepara la partecipazione. Più log si uniscono in una sola partecipazione e un QSO presente in due conta una volta. Ogni log viene solo letto.</translation>
+    </message>
+    <message>
+        <source>Add file…</source>
+        <translation>Aggiungi file…</translation>
+    </message>
+    <message>
+        <source>Add another ADIF log, e.g. one from another PC of the station. It is only read.</source>
+        <translation>Aggiungi un altro log ADIF, per esempio di un altro PC della stazione. Viene solo letto.</translation>
+    </message>
+    <message>
+        <source>Add WSJT-X&apos;s log</source>
+        <translation>Aggiungi il log del programma</translation>
+    </message>
+    <message>
+        <source>Add WSJT-X&apos;s own ADIF log (%1).</source>
+        <translation>Aggiungi il log ADIF del programma (%1).</translation>
+    </message>
+    <message>
+        <source>Only read.</source>
+        <translation>Solo lettura.</translation>
+    </message>
+    <message>
+        <source>Contest days</source>
+        <translation>Giorni del contest</translation>
+    </message>
+    <message>
+        <source>No days chosen: nothing to export.</source>
+        <translation>Nessun giorno scelto: niente da esportare.</translation>
+    </message>
+    <message>
+        <source>Leave out QSOs made on the other band group&apos;s weekend</source>
+        <translation>Escludi i QSO fatti nel fine settimana dell&apos;altro gruppo di bande</translation>
+    </message>
+    <message>
+        <source>50-1296 MHz and 2.3 GHz and up have their own contest weekends. A weekend&apos;s group is taken to be the one with more QSOs on it.</source>
+        <translation>50-1296 MHz e da 2,3 GHz in su hanno fine settimana di contest diversi. Il gruppo di un fine settimana è quello con più QSO.</translation>
+    </message>
+    <message>
+        <source>Missing grids</source>
+        <translation>Locatori mancanti</translation>
+    </message>
+    <message>
+        <source>QSOs logged without a grid, or whose grid needs checking. Type the grid and press Enter or Tab. The grids you type are remembered; the ADIF logs are not changed.</source>
+        <translation>QSO registrati senza locatore o con un locatore da controllare. Scrivi il locatore e premi Invio o Tab. I locatori scritti vengono ricordati; i log ADIF non cambiano.</translation>
+    </message>
+    <message>
+        <source>Entry</source>
+        <translation>Partecipazione</translation>
+    </message>
+    <message>
+        <source>Single operator</source>
+        <translation>Singolo operatore</translation>
+    </message>
+    <message>
+        <source>Multioperator</source>
+        <translation>Multioperatore</translation>
+    </message>
+    <message>
+        <source>Operators</source>
+        <translation>Operatori</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation>Località</translation>
+    </message>
+    <message>
+        <source>ARRL section (US and Canada), else DX</source>
+        <translation>Sezione ARRL (USA e Canada), altrimenti DX</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Indirizzo</translation>
+    </message>
+    <message>
+        <source>City</source>
+        <translation>Città</translation>
+    </message>
+    <message>
+        <source>State/Province</source>
+        <translation>Stato/Provincia</translation>
+    </message>
+    <message>
+        <source>Postcode</source>
+        <translation>CAP</translation>
+    </message>
+    <message>
+        <source>Country</source>
+        <translation>Paese</translation>
+    </message>
+    <message>
+        <source>Email</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <source>For ARRL&apos;s replies</source>
+        <translation>Per le risposte dell&apos;ARRL</translation>
+    </message>
+    <message>
+        <source>Upload at contests.arrl.org/arrlemescoresubmission.php</source>
+        <translation>Da caricare su contests.arrl.org/arrlemescoresubmission.php</translation>
+    </message>
+    <message>
+        <source>Save…</source>
+        <translation>Salva…</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
+        <source>ADIF log for the Cabrillo entry (only read)</source>
+        <translation>Log ADIF per il Cabrillo (solo lettura)</translation>
+    </message>
+    <message>
+        <source>ADIF log (*.adi *.adif);;All files (*)</source>
+        <translation>Log ADIF (*.adi *.adif);;Tutti i file (*)</translation>
+    </message>
+    <message>
+        <source>Cannot read %1: %2</source>
+        <translation>Impossibile leggere %1: %2</translation>
+    </message>
+    <message>
+        <source>no QSOs logged yet</source>
+        <translation>nessun QSO registrato</translation>
+    </message>
+    <message>
+        <source>cannot read it</source>
+        <translation>non si riesce a leggerlo</translation>
+    </message>
+    <message>
+        <source>%1 QSOs, %2 on the days</source>
+        <translation>%1 QSO, %2 nei giorni scelti</translation>
+    </message>
+    <message>
+        <source>, %1 WITHOUT A USABLE DATE (never counted)</source>
+        <translation>, %1 SENZA UNA DATA VALIDA (mai contati)</translation>
+    </message>
+    <message>
+        <source>No log chosen - add one.</source>
+        <translation>Nessun log scelto: aggiungine uno.</translation>
+    </message>
+    <message>
+        <source>WSJT-X&apos;s log</source>
+        <translation>Log del programma</translation>
+    </message>
+    <message>
+        <source>in %1</source>
+        <translation>in %1</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Togli</translation>
+    </message>
+    <message>
+        <source>choose…</source>
+        <translation>scegli…</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 giorno</translation>
+    </message>
+    <message>
+        <source>%1 days</source>
+        <translation>%1 giorni</translation>
+    </message>
+    <message>
+        <source>(choose the contest days)</source>
+        <translation>(scegli i giorni del contest)</translation>
+    </message>
+    <message>
+        <source>No log chosen - add one above.</source>
+        <translation>Nessun log scelto: aggiungine uno sopra.</translation>
+    </message>
+    <message>
+        <source>My Call is empty (Settings, General).</source>
+        <translation>Il nominativo è vuoto (Impostazioni, Generale).</translation>
+    </message>
+    <message>
+        <source>My Grid is empty or not a grid (Settings, General).</source>
+        <translation>Il locatore è vuoto o non valido (Impostazioni, Generale).</translation>
+    </message>
+    <message>
+        <source>Choose the contest days first.</source>
+        <translation>Scegli prima i giorni del contest.</translation>
+    </message>
+    <message>
+        <source>Not a Saturday or Sunday: %1.</source>
+        <translation>Non è sabato o domenica: %1.</translation>
+    </message>
+    <message>
+        <source>No EME QSOs on these days, bands and modes.</source>
+        <translation>Nessun QSO EME in questi giorni, bande e modi.</translation>
+    </message>
+    <message>
+        <source>%1 QSO(s) on the other band group&apos;s weekend left out: %2</source>
+        <translation>%1 QSO nel fine settimana dell&apos;altro gruppo esclusi: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSO(s) on the other band group&apos;s weekend - check: %2</source>
+        <translation>%1 QSO nel fine settimana dell&apos;altro gruppo, da controllare: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSO(s) need a grid: %2</source>
+        <translation>%1 QSO senza locatore: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSO(s) without a time left out: %2</source>
+        <translation>%1 QSO senza orario esclusi: %2</translation>
+    </message>
+    <message>
+        <source>Logged as %1, not My Call %2 - check.</source>
+        <translation>Registrato come %1, non come %2: controlla.</translation>
+    </message>
+    <message>
+        <source>Logged from %1, not My Grid %2 - check.</source>
+        <translation>Registrato da %1, non da %2: controlla.</translation>
+    </message>
+    <message>
+        <source>Some QSOs have no own grid: cannot be saved.</source>
+        <translation>Alcuni QSO non hanno il proprio locatore: non si può salvare.</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>Totale</translation>
+    </message>
+    <message>
+        <source>QSOs</source>
+        <translation>QSO</translation>
+    </message>
+    <message>
+        <source>Grids</source>
+        <translation>Locatori</translation>
+    </message>
+    <message>
+        <source>Claimed score %1 x %2 = %3</source>
+        <translation>Punteggio dichiarato %1 x %2 = %3</translation>
+    </message>
+    <message>
+        <source>both groups equally</source>
+        <translation>i due gruppi alla pari</translation>
+    </message>
+    <message>
+        <source>no QSOs</source>
+        <translation>nessun QSO</translation>
+    </message>
+    <message>
+        <source>Weekend %1: %2</source>
+        <translation>Fine settimana %1: %2</translation>
+    </message>
+    <message>
+        <source>Weekends: %1</source>
+        <translation>Fine settimana: %1</translation>
+    </message>
+    <message>
+        <source>%1 dupes</source>
+        <translation>%1 doppi</translation>
+    </message>
+    <message>
+        <source>%1 in two logs</source>
+        <translation>%1 in due log</translation>
+    </message>
+    <message>
+        <source>%1 satellite</source>
+        <translation>%1 via satellite</translation>
+    </message>
+    <message>
+        <source>%1 not EME (PROP_MODE)</source>
+        <translation>%1 non EME (PROP_MODE)</translation>
+    </message>
+    <message>
+        <source>%1 in unticked modes</source>
+        <translation>%1 in modi non spuntati</translation>
+    </message>
+    <message>
+        <source>Left out: %1.</source>
+        <translation>Esclusi: %1.</translation>
+    </message>
+    <message>
+        <source>Dupes (worked before on the band from the same grid): %1</source>
+        <translation>Doppi (già lavorati sulla banda dallo stesso locatore): %1</translation>
+    </message>
+    <message>
+        <source>Also in the logs as operator: %1</source>
+        <translation>Nei log anche come operatore: %1</translation>
+    </message>
+    <message>
+        <source>Modes</source>
+        <translation>Modi</translation>
+    </message>
+    <message>
+        <source>untick any that weren&apos;t EME</source>
+        <translation>togli la spunta a quelli non EME</translation>
+    </message>
+    <message>
+        <source>Bands</source>
+        <translation>Bande</translation>
+    </message>
+    <message>
+        <source>logs disagree: %1 or %2</source>
+        <translation>i log non concordano: %1 o %2</translation>
+    </message>
+    <message>
+        <source>%1: already counted - retype if it was another grid</source>
+        <translation>%1: già contato, riscrivilo se era un altro locatore</translation>
+    </message>
+    <message>
+        <source>entered</source>
+        <translation>inserito</translation>
+    </message>
+    <message>
+        <source>%1 from another QSO - check</source>
+        <translation>%1 da un altro QSO, da controllare</translation>
+    </message>
+    <message>
+        <source>needed</source>
+        <translation>da inserire</translation>
+    </message>
+    <message>
+        <source>Cabrillo log</source>
+        <translation>Log Cabrillo</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is one of the logs the entry is made from. Saving the Cabrillo file there would destroy that log: choose another name.</source>
+        <translation>&quot;%1&quot; è uno dei log di partenza. Salvare lì il Cabrillo distruggerebbe quel log: scegli un altro nome.</translation>
+    </message>
+    <message>
+        <source>Cannot write &quot;%1&quot;: %2</source>
+        <translation>Impossibile scrivere &quot;%1&quot;: %2</translation>
+    </message>
+    <message>
+        <source>Save Cabrillo log</source>
+        <translation>Salva il log Cabrillo</translation>
+    </message>
+    <message>
+        <source>Cabrillo log (*.log *.cbr);;All files (*)</source>
+        <translation>Log Cabrillo (*.log *.cbr);;Tutti i file (*)</translation>
+    </message>
+    <message>
+        <source>Saved %1 QSOs (claimed score %2) to
+%3</source>
+        <translation>Salvati %1 QSO (punteggio dichiarato %2) in
+%3</translation>
+    </message>
+    <message>
+        <source>The %1 grid(s) you typed are in the Cabrillo file only: the ADIF logs are not changed.</source>
+        <translation>I %1 locatori scritti sono solo nel file Cabrillo: i log ADIF non cambiano.</translation>
+    </message>
+    <message>
+        <source>Upload it at contests.arrl.org/arrlemescoresubmission.php.</source>
+        <translation>Caricalo su contests.arrl.org/arrlemescoresubmission.php.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmImport</name>
+    <message>
+        <source>No QSO table found in the database</source>
+        <translation>Nessuna tabella di QSO trovata nel database</translation>
+    </message>
+</context>
+<context>
+    <name>SuggestedFrequenciesDialog</name>
+    <message>
+        <source>Band</source>
+        <translation>Banda</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Modo</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Stato</translation>
+    </message>
+    <message>
+        <source>Show frequencies already in my list</source>
+        <translation>Mostra le frequenze già nel mio elenco</translation>
+    </message>
+    <message>
+        <source>New suggestions only</source>
+        <translation>Solo i nuovi suggerimenti</translation>
+    </message>
+    <message>
+        <source>Show selected only</source>
+        <translation>Mostra solo quelle scelte</translation>
+    </message>
+    <message>
+        <source>Add suggested frequencies</source>
+        <translation>Aggiungi frequenze suggerite</translation>
+    </message>
+    <message>
+        <source>Select the frequencies to add to your working list.</source>
+        <translation>Scegli le frequenze da aggiungere al tuo elenco di lavoro.</translation>
+    </message>
+    <message>
+        <source>All bands</source>
+        <translation>Tutte le bande</translation>
+    </message>
+    <message>
+        <source>All modes</source>
+        <translation>Tutti i modi</translation>
+    </message>
+    <message>
+        <source>Filter suggested frequencies by band</source>
+        <translation>Filtra le frequenze suggerite per banda</translation>
+    </message>
+    <message>
+        <source>Filter suggested frequencies by mode</source>
+        <translation>Filtra le frequenze suggerite per modo</translation>
+    </message>
+    <message>
+        <source>Band:</source>
+        <translation>Banda:</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Modo:</translation>
+    </message>
+    <message>
+        <source>Suggested frequencies</source>
+        <translation>Frequenze suggerite</translation>
+    </message>
+    <message>
+        <source>Check individual frequencies to add them to your working list.</source>
+        <translation>Spunta le singole frequenze per aggiungerle al tuo elenco di lavoro.</translation>
+    </message>
+    <message>
+        <source>Add selected</source>
+        <translation>Aggiungi le scelte</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Aggiungi</translation>
+    </message>
+    <message>
+        <source>Region</source>
+        <translation>Regione</translation>
+    </message>
+    <message>
+        <source>Dial frequency</source>
+        <translation>Frequenza di sintonia</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Descrizione</translation>
+    </message>
+    <message>
+        <source>Add %1 MHz, %2, %3</source>
+        <translation>Aggiungi %1 MHz, %2, %3</translation>
+    </message>
+    <message>
+        <source>Add selected (%1)</source>
+        <translation>Aggiungi le scelte (%1)</translation>
+    </message>
+    <message>
+        <source> MHz</source>
+        <translation> MHz</translation>
+    </message>
+    <message>
+        <source>Already in your working list</source>
+        <translation>Già nel tuo elenco di lavoro</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Nuova</translation>
+    </message>
+    <message>
+        <source>No suggested frequencies match these filters.</source>
+        <translation>Nessuna frequenza suggerita con questi filtri.</translation>
+    </message>
+    <message>
+        <source>Your working list already contains every shipped frequency suggestion.</source>
+        <translation>Il tuo elenco contiene già tutte le frequenze suggerite.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TopBars</name>
+    <message>
+        <source>narrow-band digital modes
+by Costantino IC8TEM</source>
+        <translation>modi digitali a banda stretta
+a cura di Costantino IC8TEM</translation>
+    </message>
+    <message>
+        <source>Open spectrum</source>
+        <translation>Apri spettro</translation>
+    </message>
+    <message>
+        <source>Open MS display</source>
+        <translation>Apri display MS</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Modo</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Banda</translation>
+    </message>
+    <message>
+        <source>%1: coming in the next versions</source>
+        <translation>%1: in arrivo nelle prossime versioni</translation>
+    </message>
+    <message>
+        <source>bands chosen in Configuration</source>
+        <translation>bande scelte in Configurazione</translation>
+    </message>
+    <message>
+        <source>Spot map</source>
+        <translation>Mappa spot</translation>
+    </message>
+    <message>
+        <source>underlined orange = in the band hopping rotation</source>
+        <translation>sottolineate arancio = nel giro dei salti di banda</translation>
+    </message>
+</context>
+<context>
+    <name>Configuration</name>
+    <message>
+        <source>Open History sources for the full scan report and diagnostic details.</source>
+        <translation>Apri Fonti dello storico per il resoconto completo della lettura e i dettagli diagnostici.</translation>
+    </message>
+</context>
+<context>
+    <name>DaysCalendar</name>
+    <message>
+        <source>Clear</source>
+        <translation>Cancella</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Chiudi</translation>
+    </message>
+</context>
+<context>
+    <name>JttyMacroEditor</name>
+    <message>
+        <source>Rename...</source>
+        <translation>Rinomina...</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Cancella</translation>
+    </message>
+    <message>
+        <source>Restore defaults</source>
+        <translation>Ripristina i predefiniti</translation>
+    </message>
+    <message>
+        <source>JTTY Macros</source>
+        <translation>Macro JTTY</translation>
+    </message>
+    <message>
+        <source>New...</source>
+        <translation>Nuovo...</translation>
+    </message>
+    <message>
+        <source>Make a new set, starting from a copy of the one shown.</source>
+        <translation>Crea un nuovo gruppo partendo da una copia di quello mostrato.</translation>
+    </message>
+    <message>
+        <source>Put back this built-in set&apos;s original macros.</source>
+        <translation>Rimette le macro originali di questo gruppo predefinito.</translation>
+    </message>
+    <message>
+        <source>Macro set:</source>
+        <translation>Gruppo di macro:</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Tasto</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Etichetta</translation>
+    </message>
+    <message>
+        <source>Macro</source>
+        <translation>Macro</translation>
+    </message>
+    <message>
+        <source>Run: F1 CQ, F2 exchange, F3 TU</source>
+        <translation>Run: F1 CQ, F2 scambio, F3 TU</translation>
+    </message>
+    <message>
+        <source>S&amp;P: F4 my call, F2 exchange, F3 TU</source>
+        <translation>S&amp;P: F4 mio nominativo, F2 scambio, F3 TU</translation>
+    </message>
+    <message>
+        <source>Send message (the Tx box)</source>
+        <translation>Invia il messaggio (casella Tx)</translation>
+    </message>
+    <message>
+        <source>With Enter sends message checked, what Enter does while this set is in use: step through a contest QSO, or act like the Send message button.</source>
+        <translation>Con &quot;Invio invia il messaggio&quot; spuntato, cosa fa Invio con questo gruppo: avanza nel QSO di contest o fa come il pulsante Invia messaggio.</translation>
+    </message>
+    <message>
+        <source>Enter sends:</source>
+        <translation>Invio invia:</translation>
+    </message>
+    <message>
+        <source>%M my call · %H DX call · %Q call next · %N serial number · %E exchange · %G grid · %R report · %[ PTT on · %] PTT off · %L log QSO</source>
+        <translation>%M mio nominativo · %H nominativo DX · %Q prossimo nominativo · %N numero progressivo · %E scambio · %G locatore · %R rapporto · %[ PTT acceso · %] PTT spento · %L registra il QSO</translation>
+    </message>
+    <message>
+        <source>New macro set</source>
+        <translation>Nuovo gruppo di macro</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Nome:</translation>
+    </message>
+    <message>
+        <source>My set</source>
+        <translation>Il mio gruppo</translation>
+    </message>
+    <message>
+        <source>Rename macro set</source>
+        <translation>Rinomina il gruppo di macro</translation>
+    </message>
+    <message>
+        <source>That name is empty or already in use.</source>
+        <translation>Il nome è vuoto o già usato.</translation>
+    </message>
+    <message>
+        <source>Delete macro set</source>
+        <translation>Cancella il gruppo di macro</translation>
+    </message>
+    <message>
+        <source>Delete the macro set &quot;%1&quot;?</source>
+        <translation>Cancellare il gruppo di macro &quot;%1&quot;?</translation>
+    </message>
+    <message>
+        <source>Replace all macros in &quot;%1&quot; with the original ones?</source>
+        <translation>Sostituire tutte le macro di &quot;%1&quot; con quelle originali?</translation>
     </message>
 </context>
 </TS>

@@ -5550,7 +5550,7 @@ QPushButton[state=&quot;ok&quot;] {
   </action>
   <action name="actionAbout">
    <property name="text">
-    <string>Informazioni su NBMODES-IC8TEM</string>
+    <string>About NBMODES-IC8TEM</string>
    </property>
    <property name="menuRole">
     <enum>QAction::AboutRole</enum>

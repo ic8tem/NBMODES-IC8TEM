@@ -1,0 +1,225 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// NBMODES-IC8TEM: gruppi di bande, prefisso WPX, CQ diretti, risposta PSKReporter.
+#include <QtTest>
+
+#include "logbook/BandGroups.hpp"
+#include "logbook/DirectedCq.hpp"
+#include "logbook/NbmLists.hpp"
+#include "models/DecodeHighlightingModel.hpp"
+#include "widgets/NbmPskHeard.hpp"
+#include "widgets/NbmWspr.hpp"
+#include "widgets/NbmRigServer.hpp"
+#include <QTemporaryDir>
+#include <random>
+#include "nbm_ftdrift.hpp"
+#include "models/Bands.hpp"
+#include "models/StationList.hpp"
+
+class TestNbmColors : public QObject
+{
+  Q_OBJECT
+private slots:
+  void bandGroups ()
+  {
+    QCOMPARE (nbm::bandGroup ("60m"), nbm::BandGroup::HF);
+    QCOMPARE (nbm::bandGroup ("10m"), nbm::BandGroup::HF);
+    QCOMPARE (nbm::bandGroup ("8m"), nbm::BandGroup::VHF);
+    QCOMPARE (nbm::bandGroup ("4m"), nbm::BandGroup::VHF);
+    QCOMPARE (nbm::bandGroup ("2m"), nbm::BandGroup::VHF);
+    QCOMPARE (nbm::bandGroup ("70cm"), nbm::BandGroup::UHF);
+    QCOMPARE (nbm::bandGroup ("23cm"), nbm::BandGroup::UHF);
+    QCOMPARE (nbm::bandGroup ("13cm"), nbm::BandGroup::Up);
+    QCOMPARE (nbm::bandGroup ("3cm"), nbm::BandGroup::Up);
+    QCOMPARE (nbm::bandGroup ("630m"), nbm::BandGroup::None);
+  }
+
+  void wpx ()
+  {
+    QCOMPARE (nbm::wpxPrefix ("IC8TEM"), QString {"IC8"});
+    QCOMPARE (nbm::wpxPrefix ("3DA0XX"), QString {"3DA0"});
+    QCOMPARE (nbm::wpxPrefix ("9A1AA"), QString {"9A1"});
+    QCOMPARE (nbm::wpxPrefix ("IC8TEM/P"), QString {"IC8"});
+    QCOMPARE (nbm::wpxPrefix ("F/IC8TEM"), QString {"F0"});
+    QCOMPARE (nbm::wpxPrefix ("W1AW/4"), QString {"W4"});
+    QCOMPARE (nbm::wpxPrefix ("<IK0ABC>"), QString {"IK0"});
+    QCOMPARE (nbm::wpxPrefix (""), QString {});
+  }
+
+  void directedCq ()
+  {
+    QCOMPARE (nbm::directedCq ("CQ EU IC8TEM JN70"), QString {"EU"});
+    QCOMPARE (nbm::directedCq ("CQ DX K1ABC FN42"), QString {"DX"});
+    QCOMPARE (nbm::directedCq ("CQ POTA W1AW FN31"), QString {"POTA"});
+    QCOMPARE (nbm::directedCq ("CQ IC8TEM JN70"), QString {});
+    QCOMPARE (nbm::directedCq ("IC8TEM K1ABC -10"), QString {});
+    using C = AD1CCty::Continent;
+    QVERIFY (nbm::cqIsForMe ("EU", C::EU, C::NA));
+    QVERIFY (!nbm::cqIsForMe ("NA", C::EU, C::NA));
+    QVERIFY (!nbm::cqIsForMe ("DX", C::EU, C::EU));
+    QVERIFY (nbm::cqIsForMe ("DX", C::EU, C::NA));
+    QVERIFY (nbm::cqIsForMe ("POTA", C::EU, C::NA));
+    QVERIFY (nbm::isActivityCq ("SOTA"));
+    QVERIFY (nbm::isContestCq ("TEST"));
+  }
+
+  void completeItemsAddsNewRules ()
+  {
+    using H = DecodeHighlightingModel::Highlight;
+    DecodeHighlightingModel::HighlightItems old;
+    for (auto const& i : DecodeHighlightingModel::default_items ())
+      if (i.type_ != H::NewPrefix && i.type_ != H::DXCCGroup && i.type_ != H::GridGroup && i.type_ != H::CallGroup)
+        old << i;
+    auto const full = DecodeHighlightingModel::complete_items (old);
+    QCOMPARE (full.size (), DecodeHighlightingModel::default_items ().size ());
+    auto index = [&full] (H t) {
+      for (int i = 0; i < full.size (); ++i) if (full.at (i).type_ == t) return i;
+      return -1;
+    };
+    QVERIFY (index (H::DXCCGroup) >= 0 && index (H::DXCCGroup) < index (H::DXCCBand));
+    QVERIFY (index (H::NewPrefix) > index (H::CallBand));
+    QVERIFY (index (H::CQ) > index (H::NewPrefix));
+  }
+
+  void pskReceivers ()
+  {
+    QByteArray const xml {
+      "<receptionReports><activeReceiver callsign=\"X\"/>"
+      "<receptionReport receiverCallsign=\"dl1abc\" senderCallsign=\"IC8TEM\"/>"
+      "<receptionReport receiverCallsign=\"G4XYZ\" senderCallsign=\"IC8TEM\"/>"
+      "<receptionReport receiverCallsign=\"G4XYZ\" senderCallsign=\"IC8TEM\"/>"
+      "</receptionReports>"};
+    auto const r = nbm::parsePskReceivers (xml);
+    QCOMPARE (r.size (), 2);
+    QVERIFY (r.contains ("DL1ABC"));
+    QVERIFY (r.contains ("G4XYZ"));
+  }
+
+  void wsprMemory ()
+  {
+    QTemporaryDir dir;
+    auto const path = dir.filePath ("mem.txt");
+    {
+      nbm::WsprMemory m {path};
+      QCOMPARE (m.classify ("40m", "DL1ABC", "JO62", "Germany", 1300), nbm::WsprClass::NewDxcc);
+      QCOMPARE (m.classify ("40m", "DL2XYZ", "JO31", "Germany", 1100), nbm::WsprClass::NewGrid);
+      QCOMPARE (m.classify ("40m", "DL1ABC", "JO62", "Germany", 1300), nbm::WsprClass::Heard);
+      QCOMPARE (m.classify ("40m", "W1XYZ", "JO62", "Germany", 6900), nbm::WsprClass::Record);
+      QCOMPARE (m.classify ("20m", "DL1ABC", "JO62", "Germany", 1300), nbm::WsprClass::NewDxcc);
+      m.save ();
+    }
+    nbm::WsprMemory again {path};
+    QCOMPARE (again.record ("40m"), 6900);
+    QCOMPARE (again.classify ("40m", "DL9ZZZ", "JO62", "Germany", 100), nbm::WsprClass::Normal);
+  }
+
+  void wsprSeedAndLive ()
+  {
+    QTemporaryDir dir;
+    QFile all {dir.filePath ("ALL_WSPR.TXT")};
+    QVERIFY (all.open (QIODevice::WriteOnly));
+    all.write ("260101 2304 -21  0.40   7.0400910  DL1ABC JO62 23  0  0.12  1  1    0  0  37\n");
+    all.close ();
+    nbm::WsprMemory m {dir.filePath ("mem.txt")};
+    QCOMPARE (m.seed (all.fileName (), [] (double) {return QString {"40m"};},
+                      [] (QString const&) {return QString {"Germany"};}), 1);
+    QCOMPARE (m.classify ("40m", "DL5AAA", "JO62", "Germany", 10), nbm::WsprClass::Normal);
+    auto const reps = nbm::parseWsprLive ("2026-11-28 23:06:00\tK1JT\tFN20\t-25\t7280\t301\t0\n");
+    QCOMPARE (reps.size (), 1);
+    QCOMPARE (reps[0].receiver, QString {"K1JT"});
+    QCOMPARE (reps[0].km, 7280);
+    QCOMPARE (reps[0].time.time ().hour (), 23);
+  }
+
+  void wantedAndDxpeditionLists ()
+  {
+    nbm::CallList l;
+    l.entries = nbm::CallList::parse ("K1ABC\n3Y*, \"Bouvet\" ;  k1abc");
+    QCOMPARE (l.entries.size (), 3);
+    QVERIFY (l.matches ("K1ABC"));
+    QVERIFY (!l.matches ("WK1ABC"));
+    QVERIFY (l.matches ("3Y0J"));
+    QVERIFY (l.matches ("LA1XX", "Bouvet"));
+    QVERIFY (!l.matches ("LA1XX", "Norway"));
+  }
+
+  void rigctlProtocol ()
+  {
+    qint64 freq = 144174000;
+    nbm::RigView v;
+    v.frequency = [&freq] {return freq;};
+    v.setFrequency = [&freq] (qint64 hz) {freq = hz; return true;};
+    v.mode = [] {return QString {"PKTUSB"};};
+    v.ptt = [] {return false;};
+    nbm::RigctlServer s {v};
+    QCOMPARE (s.reply ("f\n"), QString {"144174000\n"});
+    QCOMPARE (s.reply ("F 144300000\n"), QString {"RPRT 0\n"});
+    QCOMPARE (freq, qint64 {144300000});
+    QCOMPARE (s.reply ("\\get_freq"), QString {"144300000\n"});
+    QCOMPARE (s.reply ("m"), QString {"PKTUSB\n3000\n"});
+    QCOMPARE (s.reply ("T 1"), QString {"RPRT -11\n"});
+    QVERIFY (s.reply ("\\dump_state").startsWith ("0\n2\n"));
+    QCOMPARE (s.reply ("F abc"), QString {"RPRT -1\n"});
+  }
+
+  // D2: segnale tipo FT8 (Costas 3x7 + simboli a caso) con drift di 1,6 Hz/s nel rumore:
+  // la ricerca deve trovare il drift e il de-chirp deve riportarlo a frequenza costante
+  void ft8DriftSearchAndDechirp ()
+  {
+    int const n = 15 * 12000;
+    std::vector<double> x (n, 0.0);
+    std::mt19937 rng {7};
+    std::normal_distribution<double> noise {0.0, 1.0};
+    std::uniform_int_distribution<int> tone {0, 7};
+    int const costas[7] = {3, 1, 4, 0, 6, 5, 2};
+    double const f0 = 1500.0, drift = 1.6, start = 0.5, sps = 1920.0 / 12000.0, mid = start + 79 * sps / 2;
+    double phase = 0.0;
+    for (int s = 0; s < 79; ++s)
+      {
+        int t = tone (rng);
+        if (s < 7) t = costas[s];
+        else if (s >= 36 && s < 43) t = costas[s - 36];
+        else if (s >= 72) t = costas[s - 72];
+        for (int k = 0; k < 1920; ++k)
+          {
+            int const i = int (start * 12000) + s * 1920 + k;
+            double const ts = i / 12000.0;
+            double const f = f0 + 6.25 * t + drift * (ts - mid);
+            phase += 2 * M_PI * f / 12000.0;
+            x[i] += 30.0 * std::sin (phase);
+          }
+      }
+    for (auto& v : x) v += 100.0 * noise (rng);
+    auto const hyps = HvFtDrift::Search (x.data (), n, false, 1500.0, 2.0, 5000.0);
+    QVERIFY (!hyps.empty ());
+    QVERIFY2 (std::fabs (hyps.front ().drift - drift) <= 0.3, qPrintable (QString::number (hyps.front ().drift)));
+    QVERIFY (std::fabs (hyps.front ().frequency - f0) <= 4.0);
+    QVERIFY (std::fabs (hyps.front ().start - start) <= 0.1);
+  }
+
+  void transverterTxOffset ()
+  {
+    using Radio::FrequencyDelta;
+    Bands bands;
+    StationList list {&bands};
+    list.add ({"2m", -116000000, "TRV 144/28"});
+    Radio::Frequency const f = 144174000;
+    QCOMPARE (list.offset (f), FrequencyDelta {-116000000});
+    QCOMPARE (list.tx_offset (f), FrequencyDelta {-116000000});   // non impostato: come RX
+    auto const idx = list.index (0, StationList::tx_offset_column);
+    QVERIFY (list.setData (idx, QVariant::fromValue<qlonglong> (-115999000)));
+    QCOMPARE (list.tx_offset (f), FrequencyDelta {-115999000});
+    auto const saved = list.tx_offsets ();
+    QCOMPARE (saved.size (), 1);
+    StationList again {&bands};
+    again.station_list (list.station_list ());
+    again.set_tx_offsets ({});
+    QCOMPARE (again.tx_offset (f), FrequencyDelta {-116000000});
+    again.set_tx_offsets (saved);
+    QCOMPARE (again.tx_offset (f), FrequencyDelta {-115999000});
+    QVERIFY (list.setData (idx, QVariant::fromValue<qlonglong> (-116000000)));   // uguale a RX: torna "= RX"
+    QVERIFY (list.tx_offsets ().isEmpty ());
+  }
+};
+
+QTEST_GUILESS_MAIN (TestNbmColors)
+#include "test_nbm_colors.moc"

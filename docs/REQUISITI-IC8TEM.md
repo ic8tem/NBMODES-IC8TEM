@@ -1,0 +1,107 @@
+# NBMODES-IC8TEM – requisiti approvati da IC8TEM
+
+Lista di controllo obbligatoria: prima di ogni versione di collaudo (RC) ogni voce va segnata
+come FATTO, PARZIALE o NON ANCORA, e l'elenco va riportato a IC8TEM con la versione.
+Stato aggiornato al 29/11/2026 (rc3).
+
+## Finestra principale e bozzetti
+| # | Requisito | Stato |
+|---|-----------|-------|
+| G1 | Bozzetto Main applicato ALLA LETTERA nella rc4 (29/11, "poche storie"): nella finestra principale solo cio' che e' nel bozzetto, stesso ordine, stessi testi; cio' che non c'e' esce dalla finestra (menu o finestra Altri comandi) | FATTO rc4a (finestra come il bozzetto: griglia Tx1-Tx6 senza pallini con il prossimo evidenziato, strumento verticale sostituito dalla barretta compatta, scheda QSO compatta, Stato con CAT collegata e LoTW aggiornato; il resto in Altri comandi) |
+| G2 | Bozzetto Spettro (finestra separata, FTOL multiplo, suggerimenti clic) | FATTO rc4a (testata con tavolozza Blu notte, velocita' e Finestra principale; etichette RX/TX; finestra FTOL tratteggiata; scala in basso; riga dei comandi del mouse; comandi di WSJT-X da Vista › Comandi dello spettro). Le finestre FTOL del Pile-up arrivano col Pile-up Q65 |
+| G3 | Bozzetto PingMS (display MS stile MSHV, clic sul ping: sinistro stretta, destro doppia) | NON ANCORA (si apre il grafico veloce) |
+| G4 | Bozzetto Popup APPROVATO il 29/11 per la rc4, tutte le finestre (docs/bozzetti/Popup-approvato.png): 1 Aircraft scatter finestra in arrivo; 2 invio finestre al DX (KST); 3 dati LIVETROPOVHF trovati; 4 fonte aerei non disponibile (airplanes.live -> OpenSky); 5 spot al DX cluster; 6 importazione da MSHV-IC8TEM voce per voce; 7 doppio ascolto RSP1 + radio; 8 TX fuori dai limiti di banda; 9 SDRangel avvio non riuscito; 10 DX cluster in finestra; 11 impostazioni DX cluster; 12 opzioni di decodifica a tendina con carico CPU; 13 filtri DXCC/quadrati/continenti | NON ANCORA – rc4 |
+| G5 | Finestra Impostazioni nello stile dei bozzetti | NON ANCORA (bozzetto mancante) |
+| G12 | Bozzetto WSPR (rc4) (docs/bozzetti/WSPR-approvato.png, approvato 29/11) applicato ALLA LETTERA: Spot WSPR con colonne Drift/dBm/km/Az e colori (nuovo quadrato, nuovo DXCC, record di distanza, gia' ricevuto barrato, LoTW); Chi ti ha ricevuto (WSPRnet, sola lettura, disattivabile); Ciclo 2 min con periodi TX/RX e % TX; Trasmissione (frequenza, messaggio tipo 1, Hz/MHz, dBm/W, TRV, caselle WSPRnet/tipo 1/nascondi mie); Salti di banda bande x notte/alba/giorno/tramonto e bande sottolineate arancio; pulsanti Abilita TX, Ferma TX, Monitor, Trasmetti al prossimo ciclo; Vol RX, Pwr TX, barretta livello; pulsante Mappa spot | FATTO rc4a (tutti gli elementi del bozzetto; WSPRnet letto da wspr.live; "prossima TX prevista" stimata dalla % perche' WSJT-X decide a inizio ciclo; "prossima banda" sostituita da "ora: periodo"; Mappa spot apre wspr.rocks) |
+| G6 | Temi Chiaro/Notte/Nero/Pastello azzurro/Scia meteorica, Inter al 90% | FATTO |
+| G7 | Nel bozzetto Main vanno aggiunti i cursori dei volumi RX e TX come in MSHV | FATTO rc4a (Vol RX e Vol TX orizzontali nella fila dei pulsanti grandi, barra MS nei modi meteor scatter, barretta verde/rossa negli altri) |
+| G8 | Si conserva la barra del livello (qualita' del volume) | FATTO rc4a (barretta verde/rossa compatta nei modi FT8/FT4/Q65/JT65/WSPR) |
+| G9 | Modi MS (MSK144, MSKMS, FSK441, JTMS, ISCAT, JT6M): barra di livello come MSHV con riferimento 0 dB a un livello corretto | FATTO rc4a (barra MS come MSHV con 0 dB di riferimento, AGC spento con popup e CAT) |
+| G10 | FT8, FT4, Q65, JT65 (e PI4, WSPR, Echo): barretta verde/rossa di WSJT-X | FATTO (e' quella attuale) |
+| G11 | Nei modi MS l'AGC va spento: aiuto con un popup e con il comando CAT (Hamlib RIG_LEVEL_AGC = OFF, TCI se il server lo accetta) | FATTO rc4a (Hamlib RIG_LEVEL_AGC = OFF dal popup, poi automatico a ogni passaggio a un modo MS; TCI: comando non documentato, resta il popup) |
+
+## Colori delle decodifiche (stile JTDX, bozzetto Colori)
+| # | Requisito | Stato |
+|---|-----------|-------|
+| C1 | Il colore si applica SEMPRE all'intera riga, qualunque messaggio (CQ, rapporti, RRR, 73): ogni riga ha un colore | FATTO rc4a |
+| C2 | Testo = tipo di messaggio (CQ nero, a me rosso grassetto, QSO del mio DX con altri grigio) | FATTO rc4a (a me rosso grassetto; righe del mio DX con altre stazioni in grigio) |
+| C3 | Sfondo = cosa è nuovo, con varianti "sulla banda" | FATTO (rc3, preset NBMODES) |
+| C4 | Priorità scelte dall'utente (ordine trascinabile) | FATTO (ordine in Impostazioni › Colori) |
+| C5 | Impostazioni generali o per gruppi di bande: HF 1,8-30 MHz con 5 MHz; VHF 40/50/70/144; UHF 432/1296; Up 2,3 GHz e oltre con QO-100 | FATTO rc4a (Impostazioni › Colori › "Colori per": tutte le bande o HF/VHF/UHF/Up con colori e regole propri; Nuovo nel gruppo) |
+| C6 | "Nuovo nel gruppo" come categoria | FATTO rc4a (DXCC, quadrato e nominativo nuovi nel gruppo di bande) |
+| C7 | Già lavorato: predefinito sfondo verde JTDX (#00ff00 / scuro #00bf00) + barrato, modificabile (verde, barrato, sottolineato); poi Ricercato W&P, DXpedition, Decodifica incerta, Mia TX gialla | FATTO rc4a (gia' lavorato verde+barrato modificabile; Ricercato W&P e DXpedition da elenchi in Strumenti (nominativo, prefisso*, "entita'"); Decodifica incerta in grigio; Mia TX gialla) |
+| C8 | Sottolineatura riservata a PSKReporter (gialla) | FATTO rc4a (PSKReporter in sola lettura ogni 5 min, ultimi 30 min; Vista › Già lavorato) |
+| C9 | Segno LoTW a fine riga, facoltativo | FATTO rc4a (● a fine riga, Vista › Già lavorato, spento di serie) |
+| C10 | Tavolozza come JTDX (valori predefiniti JTDX, chiari e _dark), modificabile dall'utente | FATTO rc4a (preset NBMODES chiaro e scuro con i valori JTDX, modificabili in Impostazioni › Colori) |
+| C12 | Categoria Nuovo prefisso (JTDX: #00a040 / #50e090) e grassetto sulle novità come JTDX | FATTO rc4a (Nuovo prefisso WPX #00a040 / #50e090, grassetto sulle novità) |
+| C11 | Chiamate dirette CQ EU/DX/POTA/SOTA/... riconosciute, etichette e azioni | FATTO rc4a (CQ continente/DX non per me in grigio con ⊘ e avviso al doppio clic; ▲ POTA/SOTA/WWFF/IOTA; ⚑ contest) |
+
+## Radio, audio, TCI
+| # | Requisito | Stato |
+|---|-----------|-------|
+| R1 | TCI con TCI-client1 e TCI-client2 | FATTO |
+| R2 | Audio TCI misto come MSHV (RX e TX separati, senza riavvio) | FATTO (confermato il 28/11 con SunSDR) |
+| R3 | Split Fake It e Rig; split acceso da ExpertSDR rispento | FATTO (rc2) |
+| R4 | ALC coordinato col volume, misura ROS, blocco TX oltre ROS scelto (spento con transverter) | FATTO rc4a (ROS massimo 1,5/2,0/2,5/3,0 in Strumenti, controllo spento sulle bande col transverter; ALC letto via Hamlib e mostrato in Stato; oltre il 30 % Vol TX scende di 0,5 dB al secondo, disattivabile) |
+| R5 | Offset transverter per ogni apparato, separati RX/TX | FATTO rc4a (colonna Offset TX in Impostazioni › Frequenze per ogni configurazione/apparato; vuota = come RX; vale con Split Operation Rig o Fake It; scheda QSO mostra RX e TX) |
+| R6 | Elenco radio = WSJT-X + JTDX + MSHV; driver nativi MSHV / Icom LAN | NON ANCORA |
+| R7 | Server rigctld e TCI verso altri programmi | PARZIALE rc4a (server rigctld su 127.0.0.1:4532, Strumenti; provato con rigctl -m 2 di Hamlib 4.7: frequenza in lettura/scrittura, modo, PTT in sola lettura). Server TCI verso altri programmi – rc4 |
+| R9 | IC-7610: decodifica di due bande insieme (Main e Sub, audio USB sinistro/destro o due flussi LAN). Scelta del 29/11: doppia decodifica in UNA sola finestra (due pannelli, due decoder) – opzione da tenere in conto, versione da decidere | IN PIANO |
+| R8 | QMAP/MAP65 con IQ TCI (EME 10 GHz) | NEL PIANO (non subito) |
+
+## Multi Answer (MSHV)
+Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo l'approvazione del bozzetto M4, TRANNE l'opzione FT8 Activity (M3, M3b) che IC8TEM vuole nella **rc4** (29/11).
+
+| # | Requisito | Stato |
+|---|-----------|-------|
+| M1 | Multi Answer Auto Seq Protocol di MSHV (risposta a piu' stazioni, TX Slots, messaggio composto SMSG come il Fox di WSJT-X, protocollo standard e non standard) – richiesto il 29/11 | NON ANCORA – rc5 |
+| M2 | Con lo sblocco di MSHV-IC8TEM: casella "Unlock TX Slots" che toglie i limiti di LZ2HV (1 slot su sottobande HF, Q65, VHF EU, protocollo standard) – stesso comportamento di MSHV-IC8TEM | NON ANCORA – rc5 |
+| M3 | Opzione "FT8 Activity del mercoledi'" (ft8activity.it): niente doppio slot in TX FT8/FT4, niente SMSG; annullamento fittizio del log alla data/ora della serata (gia' lavorato dalla serata) | FATTO rc4a (Strumenti › FT8 Activity del mercoledi': orario di inizio serata, gia' lavorato solo da allora, doppio slot e SMSG spenti) |
+| M3b | All'attivazione dell'opzione FT8 Activity: verifica generale di CALL3.TXT (formato, doppioni, locatori, regole di LIVETROPOVHF) e avvio di TUTTI gli aggiornamenti: CSV LoTW, CALL3, ricerca G7VRD dei locatori mancanti, correzioni da cluster; esito in un riepilogo e nel log verboso | FATTO rc4a (verifica di CALL3.TXT, CSV LoTW, aggiornamento CALL3, G7VRD; riepilogo a video e nel log) |
+| M4 | Bozzetto della finestra Multi Answer da approvare prima del codice | NON ANCORA – rc5 |
+
+## Bande
+| # | Requisito | Stato |
+|---|-----------|-------|
+| B1 | 5 MHz, 40 MHz, 70 MHz, crossband Corea (frequenze da chiarire); 60 MHz NO (sperimentazione, deciso il 29/11) | NON ANCORA |
+| B2 | Coppie di frequenze RX/TX per banda | NON ANCORA |
+
+## Errori, log, avvio
+| # | Requisito | Stato |
+|---|-----------|-------|
+| E1 | Log verboso in ogni versione di collaudo | FATTO |
+| E2 | Errori scheda audio / COM / CAT anche in un riquadro di testo nella finestra principale | FATTO (rc3) |
+| E3 | Quel riquadro tradotto in tutte le lingue | FATTO rc4a (IT/EN; le altre lingue con L2) |
+| E4 | Log vuoto all'installazione; popup iniziale: importazione QLog/Log4OM (sola lettura, ADIF di riserva), impostazioni generali, scheda audio mancante | FATTO rc4a (popup di primo avvio con importazione QLog/Log4OM/ADIF in sola lettura, impostazioni generali, avviso scheda audio) |
+| E5 | Già lavorato da lettura diretta ADIF, annullamento fittizio per la serata FT8 Activity | FATTO rc4a (gia' lavorato dal log ADIF; FT8 Activity con orario di inizio serata, log non modificato) |
+
+## Distribuzione
+| # | Requisito | Stato |
+|---|-----------|-------|
+| X2 | rc4a intermedia entro le 20:30 del 29/11 con cio' che e' pronto, poi la rc4 completa | IN CORSO |
+| X3 | Test di collaudo automatici che partono con l'installazione/primo avvio e scrivono nel log verboso (audio, CAT/TCI, decoder su WAV di prova, cartelle, rete) | FATTO rc4a (test di collaudo al primo avvio di ogni versione e da Aiuto: righe COLLAUDO nel log verboso) |
+| X4 | Il log verboso resta integro e attivo com'e' fino alla versione definitiva | VINCOLO |
+| X1 | Bozza della release su GitHub creata dal workflow: i collaboratori devono poter scaricare l installer | FATTO (rc3, dopo Workflow permissions = Read and write) |
+
+## Lingue
+| # | Requisito | Stato |
+|---|-----------|-------|
+| L1 | IT/EN complete; testi NBM come sorgenti tr() in inglese | FATTO rc4a (testi NBM con sorgente inglese; italiano 2380 messaggi; restano in inglese solo messaggi interni dei test) |
+| L2 | Altre 24 lingue (bg ca cs da de es et fr hr hu ja lv nb nl pl pt-BR pt-PT ro ru sv uk zh-CN zh-HK zh-TW) | NON ANCORA |
+
+## Decoder e modi
+| # | Requisito | Stato |
+|---|-----------|-------|
+| D1 | Q65: correzioni 1-7 dalla revisione del 28/11 | FATTO rc4a (correzioni 1-7; simulazioni: piu' decodifiche con spread largo, nessuna falsa) |
+| D2 | FT8 recupero drift (MadModem) | FATTO rc4a (metodo MadModem nel decoder FT8: da 144 MHz, solo se il DX o un segnale vicino a RX non e' decodificato; ricerca sui sincronismi, de-chirp, LDPC+CRC normali; righe con "d". Simulazioni: drift 1,0 Hz/s 1->10/10, 1,8 Hz/s 0->10/10, -1,5 Hz/s a -20 dB 0->9/10, nessuna decodifica falsa in piu', +0,07 s) |
+| D3 | Q65 Pile-up da MSHV-IC8TEM | NON ANCORA (grigio) |
+| D4 | NB2 con e senza, AP storico, decoder SD MSHV, superldpc Decodium | NON ANCORA / da verificare |
+| D5 | Modi MSKMS, FSK441, JTMS, ISCAT, JT6M | NON ANCORA (grigi) |
+| D6 | Modi tolti: FST4, FST4W, JT4, QRA64, JTTY e JT9 (29/11) – niente nella fascia Modo ne' nei menu | FATTO rc4a (FST4, FST4W, JT4, JTTY, JT9 nascosti da fascia Modo e menu; QRA64; JT9 salvato torna a FT8) |
+
+## Prestazioni e varie
+| # | Requisito | Stato |
+|---|-----------|-------|
+| P1 | Sonda GPU in processo separato (-50 MB) | FATTO rc4a (nbmodes --nbm-gpu-probe in un processo figlio; il driver OpenGL entra nel programma solo se il waterfall usa la GPU; ripiego nel processo se la sonda non risponde) |
+| P2 | ALL.TXT mensile, conservazione WAV 3/7/14/30 giorni, finestre memorizzate per famiglia di modi | NON ANCORA |
+| P3 | Niente spot RBN; credenziali nel portachiavi; API SDRplay mai inclusa; VB-CABLE solo link | VINCOLI SEMPRE VALIDI |

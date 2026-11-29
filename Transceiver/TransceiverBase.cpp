@@ -639,6 +639,12 @@ void TransceiverBase::update_swr (unsigned int p)
   actual_.swr (p);
 }
 
+void TransceiverBase::update_alc (unsigned int a)
+{
+  CAT_TRACE ("alc: " << a);
+  actual_.alc (a);
+}
+
 void TransceiverBase::update_tuning_ranges (RigFrequency::Ranges const& ranges)
 {
   CAT_TRACE ("tuning ranges: " << ranges.size ());

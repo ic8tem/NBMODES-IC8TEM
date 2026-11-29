@@ -50,6 +50,8 @@
 #include <QRegularExpression>
 #include <QDesktopServices>
 #include <QNetworkAccessManager> // TCI
+#include "NbmPskHeard.hpp"
+#include "logbook/DirectedCq.hpp"
 #include <QNetworkRequest> // TCI
 #include <QNetworkReply> // TCI
 #include <QUrl>
@@ -1132,9 +1134,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
   ui->actionWSPR->setActionGroup(modeGroup);
   ui->actionEcho->setActionGroup(modeGroup);
   ui->actionJTTY->setActionGroup(modeGroup);
-  // NBMODES-IC8TEM: FST4, FST4W e JTTY non sono tra i modi del programma. Restano raggiungibili
+  // NBMODES-IC8TEM: FST4, FST4W, JTTY, JT4 e JT9 non sono tra i modi del programma. Restano raggiungibili
   // solo dalle prove automatiche (--test-mode), che verificano il codice comune di WSJT-X.
-  for (auto * a : {ui->actionFST4, ui->actionFST4W, ui->actionJTTY, ui->actionQSG_FST4, ui->actionJT4}) a->setVisible (false);
+  for (auto * a : {ui->actionFST4, ui->actionFST4W, ui->actionJTTY, ui->actionQSG_FST4, ui->actionJT4, ui->actionJT9, ui->actionQRA64}) a->setVisible (false);
   ui->actionMSK144->setActionGroup(modeGroup);
   ui->actionQ65->setActionGroup(modeGroup);
   ui->actionFreqCal->setActionGroup(modeGroup);
@@ -1938,7 +1940,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   // NBMODES-IC8TEM: popup di adattamento al computer (solo se il computer o i monitor sono cambiati)
   // e voce di menu per rivederlo.
   {
-    auto adapt = new QAction {tr ("Adattamento a questo computer..."), this};
+    auto adapt = new QAction {tr ("Adapt to this computer..."), this};
     connect (adapt, &QAction::triggered, this, [this] { nbm::showHostAdaptation (this, m_settings, true); });
     ui->menuHelp->addSeparator ();
     ui->menuHelp->addAction (adapt);
@@ -1956,19 +1958,18 @@ MainWindow::MainWindow(QDir const& temp_directory,
       auto const i = acts.indexOf (ref);
       if (i >= 0 && i + 1 < acts.size ()) m->insertAction (acts[i + 1], a); else m->addAction (a);
     };
-    m_nbmHideNonLotw = new QAction {tr ("Nascondi chi non usa LoTW"), this};
+    m_nbmHideNonLotw = new QAction {tr ("Hide stations that do not use LoTW"), this};
     m_nbmHideNonLotw->setCheckable (true);
-    m_nbmHideNonLotw->setToolTip (tr ("Nasconde i nominativi che non hanno caricato su LoTW entro i giorni impostati "
-                                      "(Impostazioni › Colori). Chi chiama te resta sempre visibile."));
+    m_nbmHideNonLotw->setToolTip (tr ("Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible."));
     m_nbmHideNonLotw->setChecked (m_settings->value ("NBM/HideNonLotw", false).toBool ());
     connect (m_nbmHideNonLotw, &QAction::toggled, this, [this] (bool on) { m_settings->setValue ("NBM/HideNonLotw", on); });
     if (auto * m = menu_of (ui->actionHideIgnored)) insert_after (m, ui->actionHideIgnored, m_nbmHideNonLotw);
 
-    auto edit = new QAction {tr ("Modifica elenco esclusi..."), this};
+    auto edit = new QAction {tr ("Edit ignore list..."), this};
     connect (edit, &QAction::triggered, this, &MainWindow::nbmEditIgnoreList);
-    auto call3_now = new QAction {tr ("Aggiorna CALL3.TXT adesso"), this};
+    auto call3_now = new QAction {tr ("Update CALL3.TXT now"), this};
     connect (call3_now, &QAction::triggered, this, [this] { nbmUpdateCall3 (true); });
-    m_nbmCall3Auto = new QAction {tr ("Aggiorna CALL3.TXT e LoTW ogni giorno"), this};
+    m_nbmCall3Auto = new QAction {tr ("Update CALL3.TXT and LoTW every day"), this};
     m_nbmCall3Auto->setCheckable (true);
     m_nbmCall3Auto->setChecked (m_settings->value ("NBM/DailyUpdates", true).toBool ());
     connect (m_nbmCall3Auto, &QAction::toggled, this, [this] (bool on) { m_settings->setValue ("NBM/DailyUpdates", on); });
@@ -1979,15 +1980,14 @@ MainWindow::MainWindow(QDir const& temp_directory,
         insert_after (m, ui->actionErase_Ignore_List, edit);
       }
 
-    m_nbmAdaptLoad = new QAction {tr ("Adatta il decoder alla potenza del PC"), this};
+    m_nbmAdaptLoad = new QAction {tr ("Adapt the decoder to the PC's power"), this};
     m_nbmAdaptLoad->setCheckable (true);
-    m_nbmAdaptLoad->setToolTip (tr ("Misura quanto dura ogni decodifica: se il PC non ce la fa nel tempo utile riduce da solo "
-                                    "sensibilità, cicli o profondità, e li rialza quando c'è margine. Le tue impostazioni non cambiano."));
+    m_nbmAdaptLoad->setToolTip (tr ("Measures how long each decode takes: if the PC cannot finish in time it lowers sensitivity, cycles or depth by itself, and raises them again when there is headroom. Your settings are not changed."));
     m_nbmAdaptLoad->setChecked (m_settings->value ("NBM/AdaptDecodeLoad", true).toBool ());
     connect (m_nbmAdaptLoad, &QAction::toggled, this, [this] (bool on) {
         m_settings->setValue ("NBM/AdaptDecodeLoad", on);
         m_nbmLoad.reset ();
-        showStatusMessage (on ? tr ("Adattamento del decoder al PC attivo") : tr ("Adattamento del decoder al PC spento: valgono le tue impostazioni"));
+        showStatusMessage (on ? tr ("Decoder adaptation to the PC on") : tr ("Decoder adaptation to the PC off: your settings apply"));
       });
     if (auto * m = menu_of (ui->actionDeepestDecode)) {m->addSeparator (); m->addAction (m_nbmAdaptLoad);}
 
@@ -1995,11 +1995,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
       QDir data {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
       m_nbmG7 = new nbm::G7Locator {&m_network_manager, data.absoluteFilePath ("CALL3.TXT"), this};
       m_nbmG7->canWrite = [this] { return !(m_nbmCall3 && m_nbmCall3->busy ()); };
-      auto g7 = new QAction {tr ("Completa i locatori mancanti con G7VRD"), this};
+      auto g7 = new QAction {tr ("Fill in missing locators from G7VRD"), this};
       g7->setCheckable (true);
-      g7->setToolTip (tr ("Per i nominativi decodificati che in CALL3.TXT mancano o hanno solo 4 caratteri chiede il "
-                          "locatore a 6 caratteri all'API pubblica di G7VRD (al massimo 40 al minuto, una volta al giorno "
-                          "per nominativo) e lo scrive in CALL3.TXT."));
+      g7->setToolTip (tr ("For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT."));
       g7->setChecked (m_settings->value ("NBM/G7VRD", true).toBool ());
       m_nbmG7->setEnabled (g7->isChecked () && !QStandardPaths::isTestModeEnabled ());
       connect (g7, &QAction::toggled, this, [this] (bool on) { m_settings->setValue ("NBM/G7VRD", on); m_nbmG7->setEnabled (on); });
@@ -2008,9 +2006,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
 
     // Waterfall: GPU automatico / sempre GPU / sempre CPU (menu Visualizza)
     {
-      auto * sub = ui->menuView->addMenu (tr ("Disegno di waterfall e spettro"));
+      auto * sub = ui->menuView->addMenu (tr ("Waterfall and spectrum drawing"));
       auto * grp = new QActionGroup {sub};
-      QStringList const names {tr ("Automatico (GPU se adatta)"), tr ("Sempre con la GPU"), tr ("Sempre con la CPU")};
+      QStringList const names {tr ("Automatic (GPU if suitable)"), tr ("Always with the GPU"), tr ("Always with the CPU")};
       int const cur = int (nbm::gpuWaterfallSetting (m_settings));
       for (int i = 0; i < names.size (); ++i)
         {
@@ -2037,19 +2035,23 @@ MainWindow::MainWindow(QDir const& temp_directory,
         auto * bars = new nbm::TopBars {ui->centralWidget};
         using MI = nbm::TopBars::ModeItem;
         bars->addModeGroup (QList<MI> {{"FT8", ui->actionFT8}, {"FT4", ui->actionFT4}, {"FT2", nullptr},
-                                       {"Q65", ui->actionQ65}, {"JT65", ui->actionJT65}, {"JT9", ui->actionJT9}});
+                                       {"Q65", ui->actionQ65}, {"JT65", ui->actionJT65}});
         bars->addModeGroup (QList<MI> {{"MSK144", ui->actionMSK144}, {"MSKMS", nullptr}, {"FSK441", nullptr},
                                        {"JTMS", nullptr}, {"ISCAT", nullptr}, {"JT6M", nullptr}});
         bars->addModeGroup (QList<MI> {{"PI4", nullptr}, {"WSPR", ui->actionWSPR}, {"Echo", ui->actionEcho}});
         connect (bars, &nbm::TopBars::openSpectrum, this, &MainWindow::on_actionWide_Waterfall_triggered);
         connect (bars, &nbm::TopBars::openMsDisplay, this, &MainWindow::nbmShowMsDisplaySoon);
+        connect (bars, &nbm::TopBars::openSpotMap, this, [this] {
+            // mappa degli spot WSPR del mio nominativo (pagina pubblica di wspr.rocks)
+            QDesktopServices::openUrl (QUrl {QString {"https://wspr.rocks/livequery/?callsign=%1"}.arg (m_config.my_callsign ())});
+          });
         ui->verticalLayout_6->insertWidget (0, bars);
         nbmBuildMockupLayout (bars);
         // schermi piccoli (1366x768 e simili): fascia compatta
         if (auto * scr = screen ()) bars->setCompact (scr->availableGeometry ().height () < 800);
       }
     {
-      auto * sub = ui->menuView->addMenu (tr ("Tema"));
+      auto * sub = ui->menuView->addMenu (tr ("Theme"));
       auto * grp = new QActionGroup {sub};
       auto const cur = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
       for (auto const& name : nbm::themeNames ())
@@ -2062,8 +2064,36 @@ MainWindow::MainWindow(QDir const& temp_directory,
               m_settings->setValue ("NBM/Theme", name);
               applyApplicationStyle (m_config.text_font (), ui->actionUse_Dark_Style->isChecked ());
               nbmApplyDecodeColors (name);
+              nbmApplyWorkedStyle ();
             });
         }
+    }
+
+    {
+      // NBMODES-IC8TEM: stile delle righe "gia' lavorato" (JTDX): sfondo verde e/o barrato o sottolineato
+      auto * sub = ui->menuView->addMenu (tr ("Worked before"));
+      auto add = [this, sub] (QString const& text, char const * key, bool def) {
+          auto * a = sub->addAction (text);
+          a->setCheckable (true);
+          a->setChecked (m_settings->value (key, def).toBool ());
+          connect (a, &QAction::toggled, this, [this, key] (bool on) {
+              m_settings->setValue (key, on);
+              nbmApplyWorkedStyle ();
+            });
+          return a;
+        };
+      add (tr ("Colour every line (CQ, reports, RRR, 73)"), "NBM/ColorEveryLine", true);
+      sub->addSeparator ();
+      add (tr ("Green background"), "NBM/WorkedBackground", true);
+      auto * strike = add (tr ("Strikethrough"), "NBM/WorkedStrike", true);
+      auto * under = add (tr ("Underline"), "NBM/WorkedUnderline", false);
+      connect (strike, &QAction::toggled, under, [under] (bool on) {if (on) under->setChecked (false);});
+      connect (under, &QAction::toggled, strike, [strike] (bool on) {if (on) strike->setChecked (false);});
+      sub->addSeparator ();
+      add (tr ("Yellow underline: has copied me (PSKReporter)"), "NBM/PskUnderline", true);
+      add (tr ("LoTW mark at the end of the line"), "NBM/LotwMark", false);
+      m_nbmPsk = new nbm::PskHeard {&m_network_manager, this};
+      nbmApplyWorkedStyle ();
     }
 
     m_nbmDaily = new QTimer {this};
@@ -2837,6 +2867,7 @@ void MainWindow::dataSink(qint64 frames)
   if(m_mode=="WSPR" or m_mode=="FST4W") wspr_downsample_(dec_data.d2,&k);
   if(m_ihsym <=0) return;
   if(ui) ui->signal_meter_widget->setValue(m_px,m_pxmax); // Update thermometer
+  if(ui) nbmLevel (m_px, m_pxmax);   // NBMODES: barra MS stile MSHV
   if(m_monitoring || m_diskData) {
     m_wideGraph->dataSink2(s,m_df3,m_ihsym,m_diskData,m_px);
   }
@@ -3213,6 +3244,7 @@ void MainWindow::fastSink(qint64 frames)
   QString t;
   t = t.asprintf(" Rx noise: %5.1f ",px);
   ui->signal_meter_widget->setValue(rmsNoGain,pxmax); // Update thermometer
+  nbmLevel (rmsNoGain, pxmax);   // NBMODES: barra MS stile MSHV
   m_fastGraph->plotSpec(m_diskData,m_UTCdisk);
 
 
@@ -3390,7 +3422,7 @@ void MainWindow::fastSink(qint64 frames)
 
         ui->decodedTextBrowser->displayDecodedText (decodedtext, m_config.my_callsign (), m_mode, m_config.DXCC (),
           m_logBook, m_currentBandPeriod, m_config.ppfx (),
-          ui->cbCQonly->isVisible() && ui->cbCQonly->isChecked(),
+          nbm::shown (ui->cbCQonly) && ui->cbCQonly->isChecked(),
           haveFSpread, fSpread, bDisplayPoints, m_points, distance, m_muted);
         if(m_position != 0) ui->decodedTextBrowser->horizontalScrollBar()->setValue(m_position);
 
@@ -3638,6 +3670,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
   SpecOp nContest0=m_specOp;
   auto psk_on = m_config.spot_to_psk_reporter ();
   if (QDialog::Accepted == m_config.exec ()) {
+    nbmApplyWorkedStyle ();   // NBMODES: nominativo per PSKReporter (sottolineato giallo)
     cancelPendingFt8Decode ("settings changed");
     updateJttySentExchange ();  // the contest exchange may have changed
     applyFootswitchSettings ();
@@ -5126,10 +5159,10 @@ bool MainWindow::pendingCqAutoRespondIntent() const
     && SpecOp::FOX != m_specOp
     && SpecOp::HOUND != m_specOp
     && CALLING == m_QSOProgress
-    && ui->cbAutoSeq->isVisible()
+    && nbm::shown (ui->cbAutoSeq)
     && ui->cbAutoSeq->isEnabled()
     && ui->cbAutoSeq->isChecked()
-    && ui->respondComboBox->isVisible()
+    && nbm::shown (ui->respondComboBox)
     && AutoRespondPolicy::None != autoRespondPolicy()
     && selectedTxMessage().contains(cq_or_qrz_message_regexp);
 }
@@ -5832,7 +5865,8 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
   dec_data.params.dttol=m_DTtol;
   dec_data.params.emedelay=0.0;
   if(m_config.decode_at_52s()) dec_data.params.emedelay=2.5;
-  dec_data.params.minSync=ui->syncSpinBox->isVisible () ? m_minSync : 0;
+  dec_data.params.minSync=nbm::shown (ui->syncSpinBox) ? m_minSync : 0;
+  nbmWriteDriftConfig ();   // NBMODES (D2): drift acceso/spento e frequenza per il decoder
   dec_data.params.nexp_decode=int(m_specOp);
   if(dec_data.params.nexp_decode==5) dec_data.params.nexp_decode=1;  //NA VHF, WW Digi, ARRL Digi contests
   if(dec_data.params.nexp_decode==8) dec_data.params.nexp_decode=1;  //and Q65 Pileup all use 4-character
@@ -8280,6 +8314,7 @@ void MainWindow::guiUpdate()
 
     if(m_mode=="WSPR") {
       ba=WSPR_message().toLatin1();
+      nbmWsprTxStarted (QString::fromLatin1 (ba));
     } else {
         if(SpecOp::HOUND == m_specOp and m_ntx!=3) {   //Hound transmits only Tx1 or Tx3
         m_ntx=1;
@@ -8571,7 +8606,7 @@ void MainWindow::guiUpdate()
         }
     }
 
-    bool b=("FT8"==m_mode or "FT4"==m_mode or "Q65"==m_mode or "JT65"==m_mode or "JT9"==m_mode) and ui->cbAutoSeq->isVisible ()
+    bool b=("FT8"==m_mode or "FT4"==m_mode or "Q65"==m_mode or "JT65"==m_mode or "JT9"==m_mode) and nbm::shown (ui->cbAutoSeq)
         && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ();
     if(is_73 and (m_config.disable_TX_on_73() or b)) {
       m_nextCall="";  //### Temporary: disable use of "TU;" messages;
@@ -8949,7 +8984,7 @@ void MainWindow::guiUpdate()
         auto t = tr ("Receiving");
         // switching tx_status_label text and color when filters are enabled
         if (((SpecOp::NONE==m_specOp or SpecOp::HOUND==m_specOp) && !m_config.filters_for_Wait_and_Pounce_only() &&
-             (m_config.Blacklisted () or m_config.Whitelisted ())) or (ui->cbCQonly->isChecked() && ui->cbCQonly->isVisible())
+             (m_config.Blacklisted () or m_config.Whitelisted ())) or (ui->cbCQonly->isChecked() && nbm::shown (ui->cbCQonly))
               or ui->actionHideToday->isChecked() or ui->actionHideIgnored->isChecked()
               or ui->actionHideTerritory1->isChecked() or ui->actionHideTerritory2->isChecked()
               or ui->actionHideTerritory3->isChecked() or ui->actionHideTerritory4->isChecked()
@@ -9351,7 +9386,7 @@ void MainWindow::stopTx2()
     m_config.transceiver_ptt (false); //Lower PTT
   }
   if (m_mode == "JT9" && m_bFast9
-      && ui->cbAutoSeq->isVisible () && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ()
+      && nbm::shown (ui->cbAutoSeq) && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ()
       && m_ntx == 5 && m_nTx73 >= 5) {
     on_stopTxButton_clicked ();
     m_nTx73 = 0;
@@ -9706,7 +9741,7 @@ void MainWindow::handleDecodeSelection(
     return;
   }
   int nmod = fmod(double(message.timeInSeconds()),2.0*m_TRperiod);
-  if(ui->txFirstCheckBox->isVisible() && !ui->txFirstCheckBox->isEnabled() && (
+  if(nbm::shown (ui->txFirstCheckBox) && !ui->txFirstCheckBox->isEnabled() && (
         (nmod!=0 && !ui->txFirstCheckBox->isChecked()) or
         (nmod==0 && ui->txFirstCheckBox->isChecked()))) {
       auto const& msg = tr("This station transmits in the same time slot as you do.\n\n"
@@ -9807,7 +9842,7 @@ DecodedMessageReaction::QsoReactionSnapshot MainWindow::qsoReactionSnapshot(
   snapshot.callingCq = m_bCallingCQ;
   snapshot.sentFirst73 = m_sentFirst73;
   snapshot.autoSequenceChecked = ui->cbAutoSeq->isChecked();
-  snapshot.autoSequenceEnabled = ui->cbAutoSeq->isVisible()
+  snapshot.autoSequenceEnabled = nbm::shown (ui->cbAutoSeq)
     && ui->cbAutoSeq->isEnabled() && ui->cbAutoSeq->isChecked();
   snapshot.quickCall = m_config.quick_call();
   snapshot.repeatTx = m_config.repeat_Tx();
@@ -10121,6 +10156,20 @@ void MainWindow::refreshQsoPane(DecodedText const& message)
 void MainWindow::processMessage(DecodedText const& message, Qt::KeyboardModifiers modifiers,
                                 DecodedMessageReaction::SelectionOrigin selection_origin)
 {
+  // NBMODES (C11): avviso se il CQ diretto non e' per il mio continente (si risponde lo stesso)
+  {
+    auto const w = nbm::directedCq (message.clean_string ());
+    if (!w.isEmpty () && !m_config.my_callsign ().isEmpty ())
+      {
+        QString call, grid;
+        message.deCallAndGrid (call, grid);
+        auto const* cty = m_logBook.countries ();
+        auto const mine = cty->lookup (m_config.my_callsign ()).continent;
+        auto const theirs = Radio::is_callsign (call) ? cty->lookup (call).continent : AD1CCty::Continent::UN;
+        if (!nbm::cqIsForMe (w, mine, theirs))
+          nbmShowError (tr ("CQ %1").arg (w), tr ("%1 is calling CQ %2: the call is not for your continent").arg (call, w));
+      }
+  }
   auto const snapshot = qsoReactionSnapshot(modifiers, selection_origin);
   applyQsoReactionPlan(DecodedMessageReaction::planProcessMessage(message, snapshot), message);
 }
@@ -10154,7 +10203,7 @@ void MainWindow::genCQMsg ()
   auto is_type_two = !is77BitMode () && is_compound && stdCall (m_baseCall) && !shortList (my_callsign);
   if(my_callsign.size () && m_config.my_grid().size ()) {
     auto const& grid = m_config.my_grid ();
-    if (ui->cbCQTx->isEnabled () && ui->cbCQTx->isVisible () && ui->cbCQTx->isChecked ()) {
+    if (ui->cbCQTx->isEnabled () && nbm::shown (ui->cbCQTx) && ui->cbCQTx->isChecked ()) {
       if(stdCall (my_callsign)
          || is_type_two) {
         msgtype (QString {"CQ %1 %2 %3"}
@@ -10520,7 +10569,7 @@ void MainWindow::clearDX ()
   ui->dxCallEntry->clear ();
   if (m_config.clear_DXgrid () or (SpecOp::HOUND == m_specOp && m_config.superFox())) ui->dxGridEntry->clear ();
   if (!keepTx5) ui->tx5->setCurrentText("");   // clear tx5
-  if (ui->respondComboBox->isVisible()) {
+  if (nbm::shown (ui->respondComboBox)) {
     m_autoRespondScores.reset();
   }
   m_lastCallsign.clear ();
@@ -10746,7 +10795,7 @@ void MainWindow::mousePressEvent(QMouseEvent *event)    // mouse press events
     clearDX();                                   // clear dxCallEntry
     ui->dxGridEntry->clear ();                   // clear dxGridEntry
     if (!keepTx5) ui->tx5->setCurrentText("");   // clear tx5
-    if (ui->respondComboBox->isVisible()) {
+    if (nbm::shown (ui->respondComboBox)) {
       m_autoRespondScores.reset();
     }
     ui->DX_Call_Button->clearFocus();
@@ -10766,7 +10815,7 @@ void MainWindow::mousePressEvent(QMouseEvent *event)    // mouse press events
       on_actionQ65_triggered();
       ui->q65Button->clearFocus();
   }
-  if(ui->jt65Button->hasFocus() && (event->button() & Qt::RightButton)) {      // switch to JT9 mode
+  if(QStandardPaths::isTestModeEnabled () && ui->jt65Button->hasFocus() && (event->button() & Qt::RightButton)) {      // switch to JT9 mode (NBMODES: JT9 tolto, solo prove)
       on_actionJT9_triggered();
       ui->jt65Button->clearFocus();
   }
@@ -11000,6 +11049,7 @@ void MainWindow::on_dxCallEntry_textChanged (QString const& call)
     return;
   }
   set_dateTimeQSO (-1);  // reset the QSO start time when DXCall changes
+  nbm::currentDxCall () = call.trimmed ().toUpper ();   // NBMODES (C2)
   m_hisCall = call;
   if (ui->jttyCallEntry->text () != call) ui->jttyCallEntry->setText (call);
   if (m_mode=="JTTY") {
@@ -11065,7 +11115,7 @@ void MainWindow::on_dxGridEntry_textChanged (QString const& grid)
 void MainWindow::cease_auto_Tx_after_QSO ()
 {
   if (SpecOp::FOX != m_specOp
-      && ui->cbAutoSeq->isVisible () && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ())
+      && nbm::shown (ui->cbAutoSeq) && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ())
     {
       // ensure that auto Tx is disabled even if disable Tx
       // on 73 is not checked, unless in Fox mode where it is allowed
@@ -12446,7 +12496,7 @@ void MainWindow::setXIT(int n, Frequency base)
   m_operatingFrequency.setConnectionGeneration (
     m_config.frequency_generation (), m_config.is_transceiver_online ());
   // If "CQ nnn ..." feature is active, set the proper Tx frequency
-  if(m_config.split_mode () && ui->cbCQTx->isEnabled () && ui->cbCQTx->isVisible () &&
+  if(m_config.split_mode () && ui->cbCQTx->isEnabled () && nbm::shown (ui->cbCQTx) &&
      ui->cbCQTx->isChecked())
     {
       if (6 == m_ntx || (7 == m_ntx && m_gen_message_is_cq))
@@ -12547,7 +12597,7 @@ void MainWindow::updateRigMeters (Transceiver::TransceiverState const& s)
   if (enabled && s.online () && s.power () && (s.ptt () || m_transmitting || m_tune))
     {
       auto const power = round (s.power () / 1000.);
-      ui->label->setText (tr ("%1 W").arg (power));
+      ui->label->setText ((m_mode == "WSPR" ? tr ("Pwr TX %1 W") : tr ("Vol TX %1 W")).arg (power));
       if (power >= 100)
         {
           auto const point_size = m_config.text_font ().pointSizeF ();
@@ -12557,7 +12607,7 @@ void MainWindow::updateRigMeters (Transceiver::TransceiverState const& s)
     }
   else
     {
-      ui->label->setText (tr ("Pwr"));
+      ui->label->setText (m_mode == "WSPR" ? tr ("Pwr TX") : tr ("Vol TX"));
     }
 
   auto const swr = enabled && s.online () ? s.swr () : 0;
@@ -12577,11 +12627,21 @@ void MainWindow::updateRigMeters (Transceiver::TransceiverState const& s)
 
 bool MainWindow::stopForHighSWR (Transceiver::TransceiverState const& s)
 {
+  // NBMODES (R4): soglia scelta dall'utente (Strumenti › ROS), controllo spento con il
+  // transverter: il ROS letto dalla radio e' quello dell'uscita verso il transverter
+  auto const limit = m_settings->value ("NBM/SwrLimit", 250).toUInt ();
   if (!m_config.PWR_and_SWR () || !m_config.check_SWR () || !s.online ()
-      || s.swr () <= 250
+      || s.swr () <= limit
       || !(s.ptt () || g_iptt == 1 || m_transmitting || m_tune
            || m_tx_when_ready || ptt1Timer.isActive ()))
     {
+      return false;
+    }
+  if (m_config.stations () && m_config.stations ()->tx_offset (m_operatingFrequency.rx ()) != 0)
+    {
+      static bool told {false};
+      if (!told) LOG_INFO ("ROS " << s.swr () / 100. << " ignorato: banda con transverter");
+      told = true;
       return false;
     }
 
@@ -12594,9 +12654,9 @@ void MainWindow::showHighSWRWarning (unsigned swr)
   if (m_swrWarning) return;
 
   auto * warning = new MessageBox {MessageBox::Warning,
-    tr ("SWR > 2.5 !!!\n\n"
+    tr ("SWR > %1 !!!\n\n"
         "Transmission was stopped\n\n"
-        "Check your antenna"), MessageBox::Ok, this};
+        "Check your antenna").arg (m_settings->value ("NBM/SwrLimit", 250).toUInt () / 100., 0, 'f', 1), MessageBox::Ok, this};
   warning->setInformativeText (tr ("SWR: %1").arg (swr / 100., 0, 'f', 2));
   m_swrWarning = warning;
   warning->setDefaultButton (MessageBox::Ok);
@@ -12661,6 +12721,7 @@ void MainWindow::handle_transceiver_update (Transceiver::TransceiverState const&
   ui->readFreq->setEnabled (recoveryRequired);
   ui->readFreq->setText (s.split () ? "S" : "");
   updateRigMeters (s);
+  nbmAlc (s);
   if (high_swr) showHighSWRWarning (s.swr ());
   resumeModeRetune ();
 }
@@ -13055,7 +13116,7 @@ void MainWindow::transmit (double snr)
 
 // In auto-sequencing mode, stop after 5 transmissions of "73" message.
   if (m_bFastMode || m_bFast9) {
-    if (ui->cbAutoSeq->isVisible () && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ()) {
+    if (nbm::shown (ui->cbAutoSeq) && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ()) {
       if(m_ntx==5) {
         m_nTx73 += 1;
       } else {
@@ -13685,6 +13746,7 @@ void MainWindow::p1ReadFromStdout()                        //p1readFromStdout
           t1 = t1.asprintf("%7d",nDkm);
         }
         rxLine += t1;
+        rxLine += QString {"%1"}.arg (nAz, 5);   // NBMODES: azimut, come nel bozzetto WSPR
       }
 
       if (rxLine.left (4) != m_tBlankLine) {
@@ -13719,7 +13781,14 @@ void MainWindow::p1ReadFromStdout()                        //p1readFromStdout
         m_tBlankLine = rxLine.left(4);
       }
       m_nWSPRdecodes += 1;
-      ui->decodedTextBrowser->insertText(rxLine);
+      {
+        // NBMODES (bozzetto WSPR): nuovo quadrato, nuovo DXCC, record di distanza, gia' ricevuto
+        QColor bg, fg;
+        bool strike {false}, bold {false};
+        rxLine = nbmWsprSpotLine (rxFields, rxLine, &bg, &fg, &strike, &bold);
+        ui->decodedTextBrowser->nbmNextLineStyle (strike, bold);
+        ui->decodedTextBrowser->insertText(rxLine, bg, fg);
+      }
     }
   if(m_position != 0) ui->decodedTextBrowser->horizontalScrollBar()->setValue(m_position);
   }
@@ -14280,7 +14349,7 @@ void MainWindow::statusUpdate () const
     {
       ftol = ui->sbFST4W_FTol->value ();
     }
-  else if (!(ui->sbFtol->isVisible () && ui->sbFtol->isEnabled ()))
+  else if (!(nbm::shown (ui->sbFtol) && ui->sbFtol->isEnabled ()))
     {
       ftol = quint32_max;
     }
@@ -14291,7 +14360,7 @@ void MainWindow::statusUpdate () const
       tr_period = ui->sbTR_FST4W->value ();
       rx_frequency = ui->sbFST4W_RxFreq->value ();
     }
-  else if (!(ui->sbTR->isVisible () && ui->sbTR->isEnabled ()))
+  else if (!(nbm::shown (ui->sbTR) && ui->sbTR->isEnabled ()))
     {
       tr_period = quint32_max;
     }
@@ -15954,7 +16023,7 @@ void MainWindow::applyRemoteConfiguration (quint32 frequency_tolerance
                                    , QString const& dx_call, QString const& dx_grid, bool generate_messages)
 {
   auto is_FST4W = "FST4W" == m_mode;
-  if (frequency_tolerance != quint32_max && (ui->sbFtol->isVisible () || is_FST4W))
+  if (frequency_tolerance != quint32_max && (nbm::shown (ui->sbFtol) || is_FST4W))
     {
       m_block_udp_status_updates = true;
       if (is_FST4W)
@@ -15967,11 +16036,11 @@ void MainWindow::applyRemoteConfiguration (quint32 frequency_tolerance
         }
       m_block_udp_status_updates = false;
     }
-  if (submode.size () && ui->sbSubmode->isVisible ())
+  if (submode.size () && nbm::shown (ui->sbSubmode))
     {
       ui->sbSubmode->setValue (submode.toUpper ().at (0).toLatin1 () - 'A');
     }
-  if (ui->cbFast9->isVisible () && ui->cbFast9->isChecked () != fast_mode)
+  if (nbm::shown (ui->cbFast9) && ui->cbFast9->isChecked () != fast_mode)
     {
       if (m_modeSetupActive && m_mode == "JT9")
         {
@@ -15982,7 +16051,7 @@ void MainWindow::applyRemoteConfiguration (quint32 frequency_tolerance
         }
       else ui->cbFast9->click ();
     }
-  if (tr_period != quint32_max && ui->sbTR->isVisible ())
+  if (tr_period != quint32_max && nbm::shown (ui->sbTR))
     {
       if (is_FST4W)
         {
@@ -16010,15 +16079,15 @@ void MainWindow::applyRemoteConfiguration (quint32 frequency_tolerance
         }
       m_block_udp_status_updates = false;
     }
-  if (dx_call.size () && ui->dxCallEntry->isVisible ())
+  if (dx_call.size () && nbm::shown (ui->dxCallEntry))
     {
       ui->dxCallEntry->setText (dx_call);
     }
-  if (dx_grid.size () && ui->dxGridEntry->isVisible ())
+  if (dx_grid.size () && nbm::shown (ui->dxGridEntry))
     {
       ui->dxGridEntry->setText (dx_grid);
     }
-  if (generate_messages && ui->genStdMsgsPushButton->isVisible ())
+  if (generate_messages && nbm::shown (ui->genStdMsgsPushButton))
     {
       ui->genStdMsgsPushButton->click ();
     }
@@ -16567,7 +16636,7 @@ void MainWindow::check_button_color()
              set_style_sheet_if_changed(ui->jt65Button, g_nbmIdle);
           }
       }
-      if (m_mode=="Echo" && ui->echoButton->isVisible()) {
+      if (m_mode=="Echo" && nbm::shown (ui->echoButton)) {
           set_style_sheet_if_changed(ui->echoButton, g_nbmSel);
       } else {
           if (m_useDarkStyle) {
@@ -17591,7 +17660,7 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
     && !ignored
     && !fullDuplexBlocked
     && !m_autoRespondSelectionLatch.isSelected()
-    && ui->respondComboBox->isVisible()
+    && nbm::shown (ui->respondComboBox)
     && pouncePolicy == AutoRespondPolicy::First;
   bool const selectCurrentFirst = currentPeriodCaller
     && AutoRespondPolicy::First == periodPolicy
@@ -17617,7 +17686,7 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
     && !fullDuplexBlocked
     && !txLog.contains(deCall)
     && deGrid.contains(MainWindow::grid_regexp)
-    && ui->respondComboBox->isVisible()
+    && nbm::shown (ui->respondComboBox)
     && pouncePolicy == AutoRespondPolicy::MaxDistance;
   bool const selectCurrentDistance = currentPeriodCaller
     && AutoRespondPolicy::MaxDistance == periodPolicy;
@@ -17651,7 +17720,7 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
     && !ignored
     && !fullDuplexBlocked
     && !txLog.contains(deCall)
-    && ui->respondComboBox->isVisible()
+    && nbm::shown (ui->respondComboBox)
     && pouncePolicy == AutoRespondPolicy::MaxSignal;
   bool const selectCurrentMaximum = currentPeriodCaller
     && AutoRespondPolicy::MaxSignal == periodPolicy;
@@ -17677,7 +17746,7 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
     && !ignored
     && !fullDuplexBlocked
     && !txLog.contains(deCall)
-    && ui->respondComboBox->isVisible()
+    && nbm::shown (ui->respondComboBox)
     && pouncePolicy == AutoRespondPolicy::MinSignal;
   bool const selectCurrentMinimum = currentPeriodCaller
     && AutoRespondPolicy::MinSignal == periodPolicy;
@@ -17752,7 +17821,7 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
     displayed = ui->decodedTextBrowser->displayDecodedText (
       decodedtextJT, m_config.my_callsign (), m_mode, m_config.DXCC (),
       m_logBook, m_currentBandPeriod, m_config.ppfx (),
-      ui->cbCQonly->isVisible() && ui->cbCQonly->isChecked(),
+      nbm::shown (ui->cbCQonly) && ui->cbCQonly->isChecked(),
       haveFSpread, fSpread, bDisplayPoints, m_points, distance, m_muted, &classification);
   } else {
     if (ui->actionHide_AP_info->isVisible() && ui->actionHide_AP_info->isChecked()) {
@@ -17763,13 +17832,13 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
       displayed = ui->decodedTextBrowser->displayDecodedText (
         decodedtext2, m_config.my_callsign (), m_mode, m_config.DXCC (),
         m_logBook, m_currentBandPeriod, m_config.ppfx (),
-        ui->cbCQonly->isVisible() && ui->cbCQonly->isChecked(),
+        nbm::shown (ui->cbCQonly) && ui->cbCQonly->isChecked(),
         haveFSpread, fSpread, bDisplayPoints, m_points, distance, m_muted, &classification);
     } else {
       displayed = ui->decodedTextBrowser->displayDecodedText (
         decodedtext, m_config.my_callsign (), m_mode, m_config.DXCC (),
         m_logBook, m_currentBandPeriod, m_config.ppfx (),
-        ui->cbCQonly->isVisible() && ui->cbCQonly->isChecked(),
+        nbm::shown (ui->cbCQonly) && ui->cbCQonly->isChecked(),
         haveFSpread, fSpread, bDisplayPoints, m_points, distance, m_muted, &classification);
     }
   }
@@ -17815,20 +17884,16 @@ void MainWindow::nbmEditIgnoreList ()
   for (auto const& e : ignoreList.split (QRegularExpression {"[,\\s]+"}, SkipEmptyParts)) calls << e.trimmed ().toUpper ();
   calls.removeDuplicates ();
   QDialog dlg {this};
-  dlg.setWindowTitle (tr ("Elenco esclusi"));
+  dlg.setWindowTitle (tr ("Ignore list"));
   auto * lay = new QVBoxLayout {&dlg};
-  auto * info = new QLabel {tr ("Un nominativo per riga. Puoi aggiungere, togliere o incollare un elenco: "
-                                "valgono anche virgole e spazi come separatori. Il confronto è esatto "
-                                "(escludendo K1ABC non sparisce WK1ABC). Senza limite di lunghezza. "
-                                "Sono ammessi i nominativi barrati: IC8TEM esclude anche IC8TEM/P e F/IC8TEM, "
-                                "IC8TEM/P esclude solo IC8TEM/P."), &dlg};
+  auto * info = new QLabel {tr ("One callsign per line. You can add, remove or paste a list: commas and spaces also work as separators. Matching is exact (ignoring K1ABC does not hide WK1ABC). No length limit. Portable callsigns are allowed: IC8TEM also hides IC8TEM/P and F/IC8TEM, IC8TEM/P hides only IC8TEM/P."), &dlg};
   info->setWordWrap (true);
   auto * ed = new QPlainTextEdit {&dlg};
   ed->setPlainText (calls.join ('\n'));
   ed->setFont (QFont {"Courier New", font ().pointSize ()});
   auto * bb = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg};
-  bb->button (QDialogButtonBox::Ok)->setText (tr ("Salva"));
-  bb->button (QDialogButtonBox::Cancel)->setText (tr ("Annulla"));
+  bb->button (QDialogButtonBox::Ok)->setText (tr ("Save"));
+  bb->button (QDialogButtonBox::Cancel)->setText (tr ("Cancel"));
   connect (bb, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
   connect (bb, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
   lay->addWidget (info);
@@ -17852,7 +17917,7 @@ void MainWindow::nbmEditIgnoreList ()
     }
   ignoreList.clear ();
   read_ignoreList ();
-  showStatusMessage (tr ("Elenco esclusi: %1 nominativi").arg (out.size ()));
+  showStatusMessage (tr ("Ignore list: %1 callsigns").arg (out.size ()));
 }
 
 void MainWindow::nbmUpdateCall3 (bool interactive)
@@ -17865,11 +17930,11 @@ void MainWindow::nbmUpdateCall3 (bool interactive)
           if (ok) m_settings->setValue ("NBM/Call3Last", QDateTime::currentDateTimeUtc ());
           if (ok && m_nbmG7) m_nbmG7->reloadIndex ();
           m_config.read_CALL3_version ();
-          showStatusMessage ((ok ? tr ("CALL3.TXT aggiornato: ") : tr ("CALL3.TXT non aggiornato: ")) + summary);
+          showStatusMessage ((ok ? tr ("CALL3.TXT updated: ") : tr ("CALL3.TXT not updated: ")) + summary);
           if (m_nbmCall3Interactive)
             {
-              if (ok) MessageBox::information_message (this, tr ("CALL3.TXT aggiornato"), summary);
-              else MessageBox::warning_message (this, tr ("CALL3.TXT non aggiornato"), summary);
+              if (ok) MessageBox::information_message (this, tr ("CALL3.TXT updated"), summary);
+              else MessageBox::warning_message (this, tr ("CALL3.TXT not updated"), summary);
             }
         });
     }
@@ -17880,7 +17945,7 @@ void MainWindow::nbmUpdateCall3 (bool interactive)
       return;
     }
   m_nbmCall3Interactive = interactive;
-  showStatusMessage (tr ("Aggiornamento di CALL3.TXT in corso..."));
+  showStatusMessage (tr ("Updating CALL3.TXT..."));
   m_nbmCall3->start ();
 }
 
@@ -17920,19 +17985,19 @@ void MainWindow::nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, do
   if (mtd)
     {
       auto const w = nbm::ft8_work_at (m_nFT8Cycles, m_ft8Sensitivity, level);
-      what = tr ("cicli %1, sensibilità %2").arg (w.cycles).arg (w.sensitivity);
+      what = tr ("cycles %1, sensitivity %2").arg (w.cycles).arg (w.sensitivity);
     }
   else
     {
       static char const * const names[] = {"", "Quick", "Medium", "Deep"};
-      what = tr ("profondità %1").arg (names[nbm::depth_at (m_ndepth & 7, level)]);
+      what = tr ("depth %1").arg (names[nbm::depth_at (m_ndepth & 7, level)]);
     }
   auto const secs = QLocale {}.toString (elapsedMs / 1000., 'f', 1);
   QString msg;
-  if (level == 0) msg = tr ("Decoder di nuovo alle tue impostazioni (ultima decodifica %1 s)").arg (secs);
-  else if (level > before) msg = tr ("PC al limite (decodifica %1 s su %2 s utili): decoder ridotto a %3")
+  if (level == 0) msg = tr ("Decoder back to your settings (last decode %1 s)").arg (secs);
+  else if (level > before) msg = tr ("PC at its limit (decode %1 s of %2 s available): decoder reduced to %3")
                                    .arg (secs, QLocale {}.toString (budget / 1000., 'f', 1), what);
-  else msg = tr ("C'è margine (decodifica %1 s): decoder rialzato a %2").arg (secs, what);
+  else msg = tr ("Headroom available (decode %1 s): decoder raised to %2").arg (secs, what);
   qInfo () << "NBM decode load level" << before << "->" << level << "elapsedMs:" << elapsedMs << "budgetMs:" << budget;
   showStatusMessage (msg);
 }
@@ -17963,9 +18028,9 @@ void MainWindow::nbmRamWatchdog ()
   if (m_nbmG7) m_nbmG7->setEnabled (m_nbmLowRam < 3 && m_settings->value ("NBM/G7VRD", true).toBool ()
                                    && !QStandardPaths::isTestModeEnabled ());
   static char const * const steps[] = {
-    QT_TR_NOOP ("memoria di nuovo sufficiente: tutto come prima"),
-    QT_TR_NOOP ("waterfall disegnato dalla CPU"),
-    QT_TR_NOOP ("waterfall dalla CPU e decoder FT8 a un solo thread"),
-    QT_TR_NOOP ("waterfall dalla CPU, decoder FT8 a un solo thread, G7VRD in pausa")};
-  showStatusMessage (tr ("RAM libera %1 MB: %2").arg (free).arg (tr (steps[m_nbmLowRam])));
+    QT_TR_NOOP ("enough memory again: everything as before"),
+    QT_TR_NOOP ("waterfall drawn by the CPU"),
+    QT_TR_NOOP ("waterfall by the CPU and single-thread FT8 decoder"),
+    QT_TR_NOOP ("waterfall by the CPU, single-thread FT8 decoder, G7VRD paused")};
+  showStatusMessage (tr ("Free RAM %1 MB: %2").arg (free).arg (tr (steps[m_nbmLowRam])));
 }

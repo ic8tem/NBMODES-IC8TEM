@@ -87,9 +87,18 @@ add_executable (test_decoded_time
 target_link_libraries (test_decoded_time Qt5::Test)
 add_test (NAME test_decoded_time COMMAND test_decoded_time)
 
+add_executable (test_nbm_import
+  test_nbm_import.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmImport.cpp
+  ${CMAKE_SOURCE_DIR}/Logger.cpp
+)
+target_link_libraries (test_nbm_import wsjt_qt Qt5::Sql Qt5::Test)
+add_test (NAME test_nbm_import COMMAND test_nbm_import)
+
 add_executable (test_displaytext
   test_displaytext.cpp
   ${CMAKE_SOURCE_DIR}/widgets/displaytext.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmPskHeard.cpp
 )
 target_link_libraries (test_displaytext wsjt_qt wsjt_fort_common Qt5::Test)
 add_test (NAME test_displaytext COMMAND test_displaytext)
@@ -524,3 +533,14 @@ add_test (NAME test_widegraph_palette COMMAND test_widegraph_palette)
 set_tests_properties (test_widegraph_palette PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   TIMEOUT 30)
+
+add_executable (test_nbm_colors
+  test_nbm_colors.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmPskHeard.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmWspr.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmRigServer.cpp
+  ${CMAKE_SOURCE_DIR}/Logger.cpp
+)
+target_include_directories (test_nbm_colors PRIVATE ${CMAKE_SOURCE_DIR}/lib)
+target_link_libraries (test_nbm_colors wsjt_qt Qt5::Test)
+add_test (NAME test_nbm_colors COMMAND test_nbm_colors)

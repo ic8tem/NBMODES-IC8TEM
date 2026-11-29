@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><title>NBMODES-IC8TEM – WSPR (bozzetto)</title>
+<style>
+:root{--back:#F0F0F0;--panel:#FFFFFF;--card:#FFFFFF;--head:#E6E8F0;--border:#D5DCEA;--fore:#000000;--fore2:#1B2430;--muted:#6D6D6D;--bar:#1E293B;--barborder:#2C384F;--barfore:#E2E8F0;--barmuted:#94A3B8;--barbtn:#475569;--accent:#1F6FD1;--accentfore:#FFFFFF;--accentsoft:#EBF5FF;--pill:#FFFFFF;--pillfore:#2554A0;--pillborder:#D5DCEA;--green:#139650;--orange:#D97B00;--warnbg:#FFF5DC;--tx:#eeee00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--back);color:var(--fore);font-family:Inter,'Segoe UI',system-ui,sans-serif;font-size:13.5px;width:1440px}
+.top{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--bar);color:var(--barfore)}
+.top .t{font-size:22px;font-weight:700;letter-spacing:.5px}.top .s{color:var(--barmuted);line-height:1.25}
+.top nav{display:flex;gap:4px;margin-left:24px}.top nav a{color:var(--barfore);text-decoration:none;padding:6px 10px}
+.top .r{margin-left:auto;display:flex;gap:10px}.top .r a{border:1px solid var(--barbtn);border-radius:6px;padding:6px 12px;color:var(--barfore)}
+.strip{display:flex;align-items:center;gap:6px;padding:8px 20px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.strip .l{color:var(--muted);width:56px}
+.pill{border:1px solid var(--pillborder);background:var(--pill);color:var(--pillfore);border-radius:14px;padding:4px 11px}
+.pill.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.pill.hop{box-shadow:inset 0 -3px 0 var(--orange)}
+.sep{width:1px;height:20px;background:var(--border);margin:0 6px}
+.hint{margin-left:auto;color:var(--muted)}
+.body{display:flex;gap:16px;padding:12px 20px}
+.left{flex:3;display:flex;flex-direction:column;gap:12px}.aside{flex:1;display:flex;flex-direction:column;gap:12px;min-width:300px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px}
+.ph{display:flex;justify-content:space-between;background:var(--head);padding:7px 12px;border-radius:8px 8px 0 0;font-weight:600;color:var(--fore2)}
+.ph span{font-weight:400;color:var(--muted)}
+.pad{padding:12px}
+table{border-collapse:collapse;width:100%}
+.dec td,.dec th{font-family:"Courier New",monospace;font-size:13px;padding:2px 8px;text-align:right;white-space:nowrap}
+.dec th{color:var(--muted);font-weight:400;border-bottom:1px solid var(--border)}
+.dec td.c,.dec th.c{text-align:left}
+.dec tr.me td{color:#ff0000;font-weight:700}
+.dec tr.new td{background:#00a0a0;font-weight:700}
+.dec tr.newdx td{background:#c000c0;font-weight:700}
+.dec tr.far td{background:#c08000;font-weight:700}
+.dec tr.wk td{background:#00ff00;text-decoration:line-through}
+.dec tr.sep td{color:var(--muted);text-align:left}
+.muted{color:var(--muted)}
+.slots{display:flex;gap:4px;margin:8px 0}
+.slot{flex:1;height:38px;border-radius:5px;border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px}
+.slot.tx{background:var(--tx);border-color:#c8c800}.slot.rx{background:var(--accentsoft)}.slot.now{outline:2px solid var(--accent)}
+.prog{height:8px;background:var(--head);border-radius:4px;overflow:hidden}.prog div{height:100%;width:62%;background:var(--accent)}
+.row{display:flex;align-items:center;gap:10px;margin:6px 0}
+.f{border:1px solid var(--border);border-radius:5px;padding:4px 8px;background:#fff;font-family:"Courier New",monospace}
+.btn{border:1px solid var(--pillborder);border-radius:6px;padding:8px 16px;background:#fff;font-size:14px}
+.btn.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.btn.mon{background:#00e000;border-color:#00b000;font-weight:600}
+.big{font-family:"Courier New",monospace;font-size:30px;font-weight:700}
+.badge{background:var(--warnbg);color:var(--orange);border-radius:4px;padding:2px 7px;font-weight:600}
+.hop td{border:1px solid var(--border);text-align:center;font-size:11px;padding:3px 2px}
+.hop td.on{background:var(--accent);color:#fff}
+.hop th{font-size:11px;color:var(--muted);font-weight:400}
+input[type=range]{width:140px}
+.legend{display:flex;gap:18px;padding:8px 20px;background:var(--bar);color:var(--barmuted)}
+.k{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:4px}
+</style></head><body>
+<div class="top"><div class="t">NBMODES-IC8TEM</div><div class="s">modi digitali a banda stretta<br>a cura di Costantino IC8TEM</div>
+<nav><a>File</a><a>Configurazione</a><a>Vista</a><a>Decodifica</a><a>Strumenti</a><a>Aiuto</a></nav>
+<div class="r"><a>Apri spettro</a><a>Mappa spot</a></div></div>
+
+<div class="strip"><span class="l">Modo</span><span class="pill">FT8</span><span class="pill">FT4</span><span class="pill">FT2</span><span class="pill">Q65</span><span class="pill">JT65</span><span class="sep"></span><span class="pill">MSK144</span><span class="pill">MSKMS</span><span class="pill">FSK441</span><span class="pill">JTMS</span><span class="pill">ISCAT</span><span class="pill">JT6M</span><span class="sep"></span><span class="pill">PI4</span><span class="pill on">WSPR</span><span class="pill">Echo</span></div>
+<div class="strip"><span class="l">Banda</span><span class="pill hop">160 m</span><span class="pill hop">80 m</span><span class="pill">60 m</span><span class="pill hop on">40 m</span><span class="pill hop">30 m</span><span class="pill hop">20 m</span><span class="pill">17 m</span><span class="pill">15 m</span><span class="pill">12 m</span><span class="pill">10 m</span><span class="sep"></span><span class="pill">6 m</span><span class="pill">4 m</span><span class="pill">2 m</span><span class="pill">70 cm</span><span class="hint">sottolineate arancio = nel giro dei salti di banda</span></div>
+
+<div class="body">
+<div class="left">
+ <div class="card"><div class="ph">Spot WSPR · 40 m <span>UTC · dB · DT · Freq MHz · Drift · Nominativo · Locatore · dBm · km · Az</span></div>
+ <div class="pad"><table class="dec">
+ <tr><th>UTC</th><th>dB</th><th>DT</th><th>Freq MHz</th><th>Drift</th><th class="c">Nominativo</th><th class="c">Locatore</th><th>dBm</th><th>km</th><th>Az</th><th class="c"></th></tr>
+ <tr><td>2304</td><td>-21</td><td>0.4</td><td>7.040091</td><td>0</td><td class="c">DL1ABC</td><td class="c">JO62</td><td>23</td><td>1311</td><td>358</td><td class="c">●</td></tr>
+ <tr class="new"><td>2304</td><td>-26</td><td>0.6</td><td>7.040122</td><td>-1</td><td class="c">EA8XYZ</td><td class="c">IL18</td><td>37</td><td>2995</td><td>246</td><td class="c">nuovo quadrato</td></tr>
+ <tr class="wk"><td>2304</td><td>-14</td><td>0.2</td><td>7.040145</td><td>0</td><td class="c">I4XYZ</td><td class="c">JN54</td><td>30</td><td>420</td><td>333</td><td class="c"></td></tr>
+ <tr><td>2304</td><td>-19</td><td>0.9</td><td>7.040183</td><td>1</td><td class="c">OK1XYZ</td><td class="c">JN79</td><td>27</td><td>1012</td><td>9</td><td class="c">●</td></tr>
+ <tr class="sep"><td colspan="11">-------------------------------- 2306  (tuo TX, 37 dBm)</td></tr>
+ <tr class="newdx"><td>2308</td><td>-28</td><td>1.1</td><td>7.040066</td><td>-2</td><td class="c">VK2XYZ</td><td class="c">QF56</td><td>37</td><td>16120</td><td>79</td><td class="c">nuovo DXCC</td></tr>
+ <tr class="far"><td>2308</td><td>-24</td><td>0.3</td><td>7.040171</td><td>0</td><td class="c">W1XYZ</td><td class="c">FN42</td><td>30</td><td>6930</td><td>303</td><td class="c">record distanza</td></tr>
+ <tr><td>2308</td><td>-17</td><td>0.5</td><td>7.040104</td><td>0</td><td class="c">G4XYZ</td><td class="c">IO91</td><td>20</td><td>1650</td><td>319</td><td class="c">●</td></tr>
+ </table></div></div>
+
+ <div class="card"><div class="ph">Chi ti ha ricevuto (WSPRnet) · ultime 2 ore <span>UTC · Ricevitore · Locatore · SNR · km · Az · Drift</span></div>
+ <div class="pad"><table class="dec">
+ <tr><th>UTC</th><th class="c">Ricevitore</th><th class="c">Locatore</th><th>SNR</th><th>km</th><th>Az</th><th>Drift</th><th class="c"></th></tr>
+ <tr><td>2306</td><td class="c">K1JT</td><td class="c">FN20</td><td>-25</td><td>7280</td><td>301</td><td>0</td><td class="c">più lontano oggi</td></tr>
+ <tr><td>2306</td><td class="c">DK8XYZ</td><td class="c">JO40</td><td>-11</td><td>1130</td><td>341</td><td>0</td><td class="c"></td></tr>
+ <tr><td>2306</td><td class="c">4X1XYZ</td><td class="c">KM72</td><td>-20</td><td>2050</td><td>104</td><td>-1</td><td class="c"></td></tr>
+ </table><div class="muted" style="margin-top:6px">letti da wsprnet.org dopo ogni tua trasmissione (solo lettura, si spegne in Impostazioni)</div></div></div>
+</div>
+
+<div class="aside">
+ <div class="card"><div class="ph">Ciclo WSPR · 2 minuti <span>23:07:14</span></div><div class="pad">
+  <div class="prog"><div></div></div><div class="row muted" style="justify-content:space-between"><span>ricezione</span><span>decodifica a 1:54</span></div>
+  <div class="slots"><div class="slot rx">23:04<br>RX</div><div class="slot tx">23:06<br>TX</div><div class="slot rx now">23:08<br>RX</div><div class="slot rx">23:10<br>RX</div><div class="slot rx">23:12<br>RX</div><div class="slot tx">23:14<br>TX</div><div class="slot rx">23:16<br>RX</div></div>
+  <div class="row"><span>Trasmissione</span><input type="range" value="20"><b>20 %</b></div>
+  <div class="row muted">prossima TX prevista 23:14 · nessuna TX due volte di seguito</div>
+ </div></div>
+
+ <div class="card"><div class="ph">Trasmissione <span>tipo 1</span></div><div class="pad">
+  <div class="big">7.038 600</div>
+  <div class="row"><span>Messaggio</span><span class="f">IC8TEM JN70 37</span></div>
+  <div class="row"><span>Frequenza TX</span><span class="f">1500 Hz</span><span class="muted">7.040100 MHz</span></div>
+  <div class="row"><span>Potenza</span><span class="f">37 dBm · 5 W ▾</span></div>
+  <div class="row"><span class="badge">TRV</span><span class="muted">in 2 m: alla radio 28.124 600</span></div>
+  <div class="row"><label><input type="checkbox" checked> Carica gli spot su WSPRnet</label></div>
+  <div class="row"><label><input type="checkbox"> Preferisci messaggi tipo 1</label></div>
+  <div class="row"><label><input type="checkbox" checked> Nascondi le mie decodifiche</label></div>
+ </div></div>
+
+ <div class="card"><div class="ph">Salti di banda <span>orari UTC</span></div><div class="pad">
+  <table class="hop"><tr><th></th><th>notte</th><th>alba</th><th>giorno</th><th>tramonto</th></tr>
+  <tr><th>160</th><td class="on">●</td><td></td><td></td><td class="on">●</td></tr>
+  <tr><th>80</th><td class="on">●</td><td class="on">●</td><td></td><td class="on">●</td></tr>
+  <tr><th>40</th><td class="on">●</td><td class="on">●</td><td class="on">●</td><td class="on">●</td></tr>
+  <tr><th>30</th><td></td><td class="on">●</td><td class="on">●</td><td class="on">●</td></tr>
+  <tr><th>20</th><td></td><td class="on">●</td><td class="on">●</td><td></td></tr></table>
+  <div class="row"><label><input type="checkbox" checked> Salti di banda attivi</label><span class="muted">prossima: 30 m alle 23:10</span></div>
+ </div></div>
+</div></div>
+
+<div class="body" style="padding-top:0"><div class="card pad" style="flex:1;display:flex;gap:10px;align-items:center">
+ <span class="btn on">Abilita TX</span><span class="btn">Ferma TX</span><span class="btn mon">Monitor</span><span class="btn">Trasmetti al prossimo ciclo</span>
+ <span style="margin-left:auto" class="muted">Vol RX</span><input type="range" value="50"><span class="muted">Pwr TX</span><input type="range" value="80"><span class="muted">livello</span><span style="display:inline-block;width:90px;height:10px;background:linear-gradient(90deg,#00c000 70%,#e00000 70%);border-radius:3px"></span>
+</div></div>
+
+<div class="legend"><span>Legenda:</span><span><span class="k" style="background:#00a0a0"></span>nuovo quadrato</span><span><span class="k" style="background:#c000c0"></span>nuovo DXCC</span><span><span class="k" style="background:#c08000"></span>record di distanza</span><span><span class="k" style="background:#00ff00"></span>già ricevuto (barrato)</span><span>● utente LoTW</span><span style="margin-left:auto">Dati d'esempio</span></div>
+</body></html>

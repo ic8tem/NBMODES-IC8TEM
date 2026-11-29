@@ -2,6 +2,14 @@
 #include "NbmHostDialogs.hpp"
 
 #include <QFile>
+#include <QFileInfo>
+#include <QCoreApplication>
+#include <QGuiApplication>
+#include <QProcess>
+#include <QRegularExpression>
+#include <QTextStream>
+#include "Logger.hpp"
+#include "qt_helpers.hpp"
 #include <QOffscreenSurface>
 #include <QOpenGLContext>
 #include <QOpenGLFunctions>
@@ -82,13 +90,11 @@ namespace nbm
 #endif
   }
 
-  GpuInfo const& detectGpu ()
+  namespace
   {
-    static GpuInfo const info = [] {
-      GpuInfo g;
-#ifdef _WIN32
-      dxgiInfo (g);
-#endif
+    // prova reale di un contesto OpenGL nel processo corrente
+    void probeOpenGl (GpuInfo & g)
+    {
       QOffscreenSurface surface;
       surface.create ();
       QOpenGLContext ctx;
@@ -104,6 +110,56 @@ namespace nbm
           auto const fmt = ctx.format ();
           g.glOk = ctx.isValid () && (fmt.majorVersion () >= 2 || ctx.isOpenGLES ());
           ctx.doneCurrent ();
+        }
+    }
+  }
+
+  int runGpuProbe (int argc, char * argv[])
+  {
+    QGuiApplication app {argc, argv};
+    GpuInfo g;
+    probeOpenGl (g);
+    QTextStream out {stdout};
+    out << "NBMGPU " << (g.glOk ? 1 : 0) << '\n' << g.glRenderer << '\n' << g.glVersion << '\n';
+    out.flush ();
+    return 0;
+  }
+
+  GpuInfo const& detectGpu ()
+  {
+    static GpuInfo const info = [] {
+      GpuInfo g;
+#ifdef _WIN32
+      dxgiInfo (g);
+#endif
+      bool probed = false;
+      // solo dal programma stesso (non dai test, che hanno un altro eseguibile)
+      if (QFileInfo {QCoreApplication::applicationFilePath ()}.baseName ().startsWith ("nbmodes", Qt::CaseInsensitive)
+          && !QCoreApplication::arguments ().contains ("--nbm-gpu-probe-inline"))
+        {
+          QProcess p;
+          p.start (QCoreApplication::applicationFilePath (), {"--nbm-gpu-probe"});
+          if (p.waitForFinished (8000) && p.exitStatus () == QProcess::NormalExit)
+            {
+              auto const lines = QString::fromUtf8 (p.readAllStandardOutput ()).remove ('\r').split ('\n');
+              auto const at = lines.indexOf (QRegularExpression {"^NBMGPU [01]$"});
+              if (at >= 0)
+                {
+                  g.glOk = lines[at].endsWith ('1');
+                  g.glRenderer = lines.value (at + 1).trimmed ();
+                  g.glVersion = lines.value (at + 2).trimmed ();
+                  probed = true;
+                }
+            }
+          else
+            p.kill ();
+        }
+      if (probed)
+        LOG_INFO ("GPU: sonda in processo separato: OpenGL " << (g.glOk ? "si" : "no") << ", " << g.glRenderer);
+      else
+        {
+          probeOpenGl (g);   // ripiego: prova nel processo (vecchio comportamento)
+          LOG_INFO ("GPU: sonda nel processo: OpenGL " << (g.glOk ? "si" : "no") << ", " << g.glRenderer);
         }
       auto const r = g.glRenderer.toLower ();
       if (r.contains ("llvmpipe") || r.contains ("softpipe") || r.contains ("swrast")
@@ -165,15 +221,15 @@ namespace nbm
     auto const set = gpuWaterfallSetting (s);
     auto const& g = detectGpu ();
     auto say = [why] (QString const& t) { if (why) *why = t; };
-    if (set == GpuWaterfall::Off) {say (QObject::tr ("disegnato dalla CPU (scelta tua)")); return false;}
-    if (!g.glOk) {say (QObject::tr ("disegnato dalla CPU: OpenGL non disponibile")); return false;}
-    if (set == GpuWaterfall::On) {say (QObject::tr ("disegnato dalla GPU (scelta tua)")); return true;}
-    if (g.software) {say (QObject::tr ("disegnato dalla CPU: c'e' solo un driver grafico software")); return false;}
+    if (set == GpuWaterfall::Off) {say (QObject::tr ("drawn by the CPU (your choice)")); return false;}
+    if (!g.glOk) {say (QObject::tr ("drawn by the CPU: OpenGL not available")); return false;}
+    if (set == GpuWaterfall::On) {say (QObject::tr ("drawn by the GPU (your choice)")); return true;}
+    if (g.software) {say (QObject::tr ("drawn by the CPU: only a software graphics driver is present")); return false;}
     auto const ram = totalRamMB ();
-    if (ram > 0 && ram < 3000) {say (QObject::tr ("disegnato dalla CPU: meno di 3 GB di RAM")); return false;}
+    if (ram > 0 && ram < 3000) {say (QObject::tr ("drawn by the CPU: less than 3 GB of RAM")); return false;}
     auto const load = gpuLoadPercent ();
-    if (load > 70) {say (QObject::tr ("disegnato dalla CPU: la GPU e' gia' occupata al %1%").arg (load)); return false;}
-    say (QObject::tr ("disegnato dalla GPU (OpenGL)"));
+    if (load > 70) {say (QObject::tr ("drawn by the CPU: the GPU is already %1% busy").arg (load)); return false;}
+    say (QObject::tr ("drawn by the GPU (OpenGL)"));
     return true;
   }
 }

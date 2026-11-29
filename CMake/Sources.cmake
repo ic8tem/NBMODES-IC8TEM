@@ -215,6 +215,9 @@ set (wsjtx_CXXSRCS
   widgets/NbmStrips.cpp
   widgets/NbmCall3.cpp
   widgets/NbmG7.cpp
+  widgets/NbmPskHeard.cpp
+  widgets/NbmWspr.cpp
+  widgets/NbmRigServer.cpp
   widgets/mainwindow_band.cpp
   widgets/mainwindow_modes.cpp
   widgets/mainwindow_jtty.cpp
@@ -224,6 +227,7 @@ set (wsjtx_CXXSRCS
   Modulator/JttyTxStream.cpp
   widgets/mainwindow_settings.cpp
   widgets/mainwindow_nbmlayout.cpp
+  widgets/NbmImport.cpp
   widgets/mainwindow_show_messages.cpp
   widgets/mainwindow_arrl_digi.cpp
   widgets/mainwindow_bandhopping.cpp
@@ -254,6 +258,7 @@ if (WSJT_ENABLE_TESTS)
 endif ()
 
 set (wsjt_CXXSRCS
+  lib/nbm_ft8drift.cpp
   lib/superldpc/nbm_sldpc.cpp
   lib/superldpc/ldpc_tables.cpp
   Logger.cpp
@@ -871,6 +876,7 @@ set (WSJTX_DATA_FILES
 
 set (PALETTE_FILES
   Palettes/Banana.pal
+  Palettes/Blu_notte.pal
   Palettes/Blue1.pal
   Palettes/Blue2.pal
   Palettes/Blue3.pal

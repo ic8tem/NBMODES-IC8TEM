@@ -4,6 +4,7 @@
 #include <QSortFilterProxyModel>
 #include <QString>
 #include <QList>
+#include <QVariantMap>
 
 #include "pimpl_h.hpp"
 
@@ -56,12 +57,16 @@ public:
     QString band_name_;
     FrequencyDelta offset_;
     QString antenna_description_;
+    // NBMODES (R5): offset del transverter in TX, se diverso da quello in RX
+    FrequencyDelta tx_offset_ {0};
+    bool tx_offset_set_ {false};
+    FrequencyDelta effective_tx_offset () const {return tx_offset_set_ ? tx_offset_ : offset_;}
     QString toString () const;
   };
 
   using Stations = QList<Station>;
 
-  enum Column {band_column, offset_column, description_column};
+  enum Column {band_column, offset_column, description_column, tx_offset_column};
 
   explicit StationList (Bands const * bands, QObject * parent = nullptr);
   explicit StationList (Bands const * bands, Stations, QObject * parent = nullptr);
@@ -78,6 +83,10 @@ public:
   bool remove (Station);                     // Remove a Station
   bool removeDisjointRows (QModelIndexList); // Remove one or more stations
   FrequencyDelta offset (Frequency) const;   // Return the offset to be used for a Frequency
+  FrequencyDelta tx_offset (Frequency) const;   // NBMODES (R5): offset TX (uguale a RX se non impostato)
+  // NBMODES (R5): offset TX salvati a parte (banda -> Hz) per restare compatibili col formato di WSJT-X
+  QVariantMap tx_offsets () const;
+  void set_tx_offsets (QVariantMap const&);
 
   // Custom sort role.
   static int constexpr SortRole = Qt::UserRole;
@@ -93,7 +102,9 @@ bool operator == (StationList::Station const& lhs, StationList::Station const& r
 {
   return lhs.band_name_ == rhs.band_name_
     && lhs.offset_ == rhs.offset_
-    && lhs.antenna_description_ == rhs.antenna_description_;
+    && lhs.antenna_description_ == rhs.antenna_description_
+    && lhs.tx_offset_set_ == rhs.tx_offset_set_
+    && (!lhs.tx_offset_set_ || lhs.tx_offset_ == rhs.tx_offset_);
 }
 
 QDataStream& operator << (QDataStream&, StationList::Station const&);

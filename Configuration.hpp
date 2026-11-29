@@ -296,6 +296,8 @@ public:
   bool refresh_lotw_if_stale (int hours);
   Cloudlog const& cloudlog () const;
   DecodeHighlightingModel const& decode_highlighting () const;
+  // NBMODES (C5): regole e colori per la banda (gruppo HF/VHF/UHF/Up se ha colori propri)
+  DecodeHighlightingModel const& decode_highlighting_for_band (QString const& band) const;
   // NBMODES-IC8TEM: applica e salva i colori delle decodifiche del bozzetto (tema chiaro o scuro)
   void apply_nbm_decode_colors (bool dark);
   bool highlight_by_mode () const;
@@ -469,6 +471,7 @@ public:
   Q_SLOT void transceiver_receive_policy (ReceivePolicy);
   Q_SLOT void transceiver_receive_context (quint64);
   Q_SLOT void transceiver_receive_stop_reason (JttyReceiveReason);
+  Q_SLOT void transceiver_agc_off ();   // NBMODES (G11)
   Q_SLOT void requestContinuousReceiveDrain (quint64 requestId);
   Q_SLOT void transceiver_receive_discontinuity (JttyReceiveReason);
 

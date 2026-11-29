@@ -17,6 +17,8 @@ module q65
 ! q65_merge_opt: -1 unset (env NBM_Q65_MERGE), 0 off, 1 on.
 ! q65_mfac: current merge factor (1 = normal WSJT-X path).
   integer, save :: q65_merge_opt=-1
+! NBMODES-IC8TEM (fix 6): ultimo spread misurato (Hz), per la finestra di q65_snr
+  real, save :: q65_last_width=0.
   integer, save :: q65_mfac=1
   integer, parameter :: isync(22) = [1,9,12,13,15,22,23,26,27,33,35, &
        38,46,50,55,60,62,66,69,74,76,85]
@@ -462,6 +464,7 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
 
   i0=nint(nfqso/df)                             !Target QSO frequency
   dat4=0
+  better=0.                                     !NBMODES: definito anche senza ccf_85
   if(ncw.gt.0 .and. iavg.le.1) then
 ! Try list decoding via "Deep Likelihood".
      call timer('ccf_85  ',0)
@@ -518,6 +521,7 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
      if(i2.eq.-9999 .and. ccf1(-i).ge.0.5*smax) i2=-i
   enddo
   width=df*(i2-i1)
+  q65_last_width=max(0.,width)
   if(ncw.eq.0) ccf1=0.
   call q65_sync_curve(ccf2_avg,1,iz,rms1)
   call q65_sync_curve(ccf2,1,iz,rms2)
@@ -533,7 +537,9 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
 ! so spreads wider than the WSJT-X tables/window (~230 Hz B90, +/-64
 ! bins) are still covered. Off in "WSJT-X puro".
   if(idec.lt.0) call q65_merge_init()
-  if(idec.lt.0 .and. q65_merge_opt.eq.1 .and. mode_q65.ge.2) then
+! NBMODES (fix 2): solo con spread largo davvero (>200 Hz) o sottomodi D/E, non in 60B a 432 MHz
+  if(idec.lt.0 .and. q65_merge_opt.eq.1 .and. mode_q65.ge.2 .and.                    &
+       (width.gt.200.0 .or. mode_q65.ge.8)) then
      mode0=mode_q65
      do mm=2,4,2
         if(mm.gt.mode0) exit
@@ -542,7 +548,8 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
         LLm=64*(2+mode_q65)
         if(allocated(s3m)) deallocate(s3m)
         allocate(s3m(-64:LLm-65,63))
-        if(ncw.gt.0 .and. iavg.le.1) then
+! NBMODES (fix 1): la decodifica a lista solo con un buon aggancio su tutti gli 85 simboli, come WSJT-X
+        if(ncw.gt.0 .and. iavg.le.1 .and. better.ge.1.10) then
            call q65_dec_q3(s1,iz,jz,s3m,LLm,ipk,jpk,snr2,dat4,idec,decoded)
         endif
         if(idec.lt.0 .and. (iavg.eq.0 .or. iavg.eq.2)) then
@@ -1019,7 +1026,11 @@ subroutine q65_dec1(s3,nsubmode,b90ts,esnodb,irc,dat4,decoded)
   call q65_intrinsics_ff(s3,nsubmode,b90ts,nFadingModel,s3prob)
   call q65_dec_fullaplist(s3,s3prob,codewords,ncw,esnodb,dat4,plog,irc)
   if(sum(dat4).le.0) irc=-2
-  if(irc.ge.0 .and. plog.gt.PLOG_MIN) then
+! NBMODES (fix 5): con la modalita' "entrambe" il secondo modello di fading deve superare
+! una soglia piu' alta, perche' ogni prova in piu' e' una possibilita' in piu' di falso
+  plog_min_eff=PLOG_MIN
+  if(q65_fade_mode.eq.2 .and. ifm.eq.2) plog_min_eff=PLOG_MIN+20.0
+  if(irc.ge.0 .and. plog.gt.plog_min_eff) then
      write(c77,1000) dat4(1:12),dat4(13)/2
 1000 format(12b6.6,b5.5)
      call q65_unpack(c77,0,decoded,unpk77_success) !Unpack to get msgsent
@@ -1078,7 +1089,7 @@ subroutine q65_s1_to_s3(s1,iz,jz,ipk,jpk,LL,mode_q65,sync,s3)
   
   if(q65_mfac.gt.1) then
 ! NBMODES-IC8TEM: merged bins. Merged bin i' is centred on s1 bin
-! c0+i'*m and sums m+1 bins with half weight at both ends (triangular),
+! c0+i'*m and averages m adjacent bins (fix 4: no overlap),
 ! so tone centres stay aligned and the +/-64-bin window becomes +/-64*m.
      m=q65_mfac
      mh=m/2
@@ -1094,12 +1105,15 @@ subroutine q65_s1_to_s3(s1,iz,jz,ipk,jpk,LL,mode_q65,sync,s3)
         do ii=-64,LL-65
            ic=ic0+ii*m
            xs=0.
-           do id=-mh,mh
+! NBMODES (fix 3, 4): m bin adiacenti senza sovrapposizione e media, cosi' il rumore resta
+! a 1.0 come nei bin normali (metrica del fading e filtro dei birdie corretti)
+           nb=0
+           do id=-mh,mh-1
               if(ic+id.lt.1 .or. ic+id.gt.iz) cycle
-              w=1.0
-              if(abs(id).eq.mh) w=0.5
-              xs=xs+w*s1(ic+id,j)
+              xs=xs+s1(ic+id,j)
+              nb=nb+1
            enddo
+           if(nb.gt.0) xs=xs/nb
            s3(ii,n)=xs
         enddo
      enddo
@@ -1244,12 +1258,31 @@ subroutine q65_snr(dat4,dtdec,f0dec,mode_q65,snr2)
   enddo
 
   i0=nint(f0dec/df)
-  nsum=max(10*mode_q65,nint(50.0/df))
+! NBMODES (fix 6): finestra del segnale larga quanto lo spread misurato, rumore preso solo
+! dai lati liberi (vicino al bordo della banda audio la finestra non si sovrappone al segnale)
+  nsum=max(10*mode_q65,nint(50.0/df),nint(0.75*q65_last_width/df))
+  nsum=min(nsum,max(10,iz0/6))
   ia=max(1,i0-2*nsum)
   ib=min(iz0,i0+2*nsum)
-  sum1=sum(spec(ia:ia+nsum-1))
-  sum2=sum(spec(ib-nsum+1:ib))
-  avg=(sum1+sum2)/(2.0*nsum)
+  nlow=0
+  nhigh=0
+  sum1=0.
+  sum2=0.
+  if(i0-2*nsum.ge.1) then
+     sum1=sum(spec(ia:ia+nsum-1))
+     nlow=nsum
+  endif
+  if(i0+2*nsum.le.iz0) then
+     sum2=sum(spec(ib-nsum+1:ib))
+     nhigh=nsum
+  endif
+  if(nlow+nhigh.eq.0) then                !finestra piu' larga della banda: come WSJT-X
+     sum1=sum(spec(ia:ia+nsum-1))
+     sum2=sum(spec(ib-nsum+1:ib))
+     nlow=nsum
+     nhigh=nsum
+  endif
+  avg=(sum1+sum2)/float(nlow+nhigh)
   spec=spec/avg                          !Baseline level is now 1.0
   smax=maxval(spec(ia:ib))
   sig_area=sum(spec(ia+nsum:ib-nsum)-1.0)

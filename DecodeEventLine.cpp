@@ -58,6 +58,7 @@ namespace
   std::string ap (int n)
   {
     if (!n) return "  ";
+    if (n == 10) return " d";   // NBMODES-IC8TEM: recuperato col drift (D2)
     return std::string {'a', digit (n)};
   }
 

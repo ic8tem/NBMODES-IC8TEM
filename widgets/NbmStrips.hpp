@@ -32,14 +32,19 @@ namespace nbm
     void adoptBandButtons (QList<QList<QPushButton *>> const& groups);
     void setBandSource (QComboBox * bands);
     void setCompact (bool compact);
+    void setWsprLook (bool wspr);   // bozzetto WSPR: "Mappa spot" e nota sui salti di banda
     Q_SIGNAL void openSpectrum ();
     Q_SIGNAL void openMsDisplay ();
+    Q_SIGNAL void openSpotMap ();
   private:
     void rebuildBands ();
     QWidget * headerLeft_;
     QWidget * headerRight_;
     QLabel * subtitle_;
     QHBoxLayout * modes_;
+    QPushButton * msButton_ {nullptr};
+    QLabel * bandHint_ {nullptr};
+    bool wspr_ {false};
     QHBoxLayout * bands_;
     QPointer<QComboBox> bandSource_;
     QList<QPushButton *> bandPills_;
