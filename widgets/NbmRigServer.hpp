@@ -12,6 +12,9 @@
 
 class QTcpServer;
 class QTcpSocket;
+class QWebSocketServer;
+class QWebSocket;
+class QTimer;
 
 namespace nbm
 {
@@ -38,6 +41,32 @@ namespace nbm
     void onConnection ();
     RigView view_;
     QTcpServer * server_;
+  };
+
+  // R7: server TCI (protocollo ExpertSDR 1.9 su WebSocket) per i programmi che parlano solo TCI
+  // (log, pannelli, mappe). Frequenza in lettura/scrittura e modo; lo stato di trasmissione e'
+  // solo in lettura: un altro programma non puo' mettere NBMODES in trasmissione.
+  class TciServer final : public QObject
+  {
+    Q_OBJECT
+  public:
+    TciServer (RigView view, QObject * parent = nullptr);
+    bool start (quint16 port);
+    void stop ();
+    bool running () const;
+    quint16 port () const;
+    // un comando TCI (senza ';') -> risposte (ognuna terminata da ';'), vuota se non serve
+    QStringList reply (QString const& command);
+    QStringList greeting () const;
+  private:
+    void onConnection ();
+    void poll ();
+    RigView view_;
+    QWebSocketServer * server_;
+    QTimer * timer_;
+    QList<QPointer<QWebSocket>> clients_;
+    qint64 lastFreq_ {-1};
+    bool lastPtt_ {false};
   };
 }
 

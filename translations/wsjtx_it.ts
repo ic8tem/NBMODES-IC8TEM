@@ -11775,6 +11775,22 @@ Controlla l&apos;antenna</translation>
         <source>FT8: a priori decoding with the callsigns already heard (JTDX hint decoding).</source>
         <translation>FT8: decodifica a priori con i nominativi già sentiti (decodifica hint di JTDX).</translation>
     </message>
+    <message>
+        <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
+        <translation>Server TCI per gli altri programmi (ws://127.0.0.1:%1)</translation>
+    </message>
+    <message>
+        <source>Programs that only speak TCI connect here: they read and set NBMODES&apos; frequency. Transmission stays with NBMODES.</source>
+        <translation>I programmi che parlano solo TCI si collegano qui: leggono e impostano la frequenza di NBMODES. La trasmissione resta di NBMODES.</translation>
+    </message>
+    <message>
+        <source>TCI server</source>
+        <translation>Server TCI</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use</source>
+        <translation>La porta %1 è già in uso</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

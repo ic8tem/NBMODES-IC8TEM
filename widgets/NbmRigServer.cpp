@@ -4,6 +4,9 @@
 #include <QHostAddress>
 #include <QTcpServer>
 #include <QTcpSocket>
+#include <QTimer>
+#include <QWebSocket>
+#include <QWebSocketServer>
 
 #include "Logger.hpp"
 #include "qt_helpers.hpp"
@@ -112,5 +115,160 @@ namespace nbm
               }
           });
       }
+  }
+
+  // ---------------------------------------------------------------- TCI
+  namespace
+  {
+    QString tciMode (QString const& rigMode)
+    {
+      auto const m = rigMode.toUpper ();
+      if (m.contains ("LSB")) return "lsb";
+      if (m == "CW") return "cw";
+      if (m == "AM") return "am";
+      if (m == "FM") return "nfm";
+      return m.startsWith ("PKT") ? "digu" : "usb";
+    }
+  }
+
+  TciServer::TciServer (RigView view, QObject * parent)
+    : QObject {parent}
+    , view_ {std::move (view)}
+    , server_ {new QWebSocketServer {"NBMODES-IC8TEM TCI", QWebSocketServer::NonSecureMode, this}}
+    , timer_ {new QTimer {this}}
+  {
+    connect (server_, &QWebSocketServer::newConnection, this, &TciServer::onConnection);
+    connect (timer_, &QTimer::timeout, this, &TciServer::poll);
+    timer_->setInterval (300);
+  }
+
+  bool TciServer::start (quint16 port)
+  {
+    if (server_->isListening ()) server_->close ();
+    // solo in locale, come il server rigctld
+    if (!server_->listen (QHostAddress::LocalHost, port))
+      {
+        LOG_ERROR ("TCI server: porta " << port << " non disponibile: " << server_->errorString ());
+        return false;
+      }
+    timer_->start ();
+    LOG_INFO ("TCI server acceso su 127.0.0.1:" << port);
+    return true;
+  }
+
+  void TciServer::stop ()
+  {
+    timer_->stop ();
+    for (auto const& c : clients_) if (c) c->close ();
+    clients_.clear ();
+    if (server_->isListening ())
+      {
+        server_->close ();
+        LOG_INFO ("TCI server spento");
+      }
+  }
+
+  bool TciServer::running () const {return server_->isListening ();}
+  quint16 TciServer::port () const {return server_->serverPort ();}
+
+  QStringList TciServer::greeting () const
+  {
+    auto const f = view_.frequency ? view_.frequency () : 0;
+    auto const mode = tciMode (view_.mode ? view_.mode () : QString {});
+    bool const tx = view_.ptt && view_.ptt ();
+    return {
+      "protocol:ExpertSDR3,1.9;", "device:NBMODES-IC8TEM;", "receive_only:false;",
+      "trx_count:1;", "channels_count:1;", "vfo_limits:10000,2000000000;", "if_limits:-48000,48000;",
+      "modulations_list:am,lsb,usb,cw,nfm,digl,digu;",
+      QString {"dds:0,%1;"}.arg (f), "if:0,0,0;", QString {"vfo:0,0,%1;"}.arg (f),
+      QString {"modulation:0,%1;"}.arg (mode), QString {"trx:0,%1;"}.arg (tx ? "true" : "false"),
+      "rx_enable:0,true;", "ready;"};
+  }
+
+  QStringList TciServer::reply (QString const& command)
+  {
+    auto const c = command.trimmed ();
+    if (c.isEmpty ()) return {};
+    auto const colon = c.indexOf (':');
+    auto const name = (colon < 0 ? c : c.left (colon)).toLower ();
+    auto const args = colon < 0 ? QStringList {} : c.mid (colon + 1).split (',');
+    auto const f = view_.frequency ? view_.frequency () : 0;
+    if (name == "start" || name == "stop") return {name + ';'};
+    if (name == "vfo" || name == "dds")
+      {
+        int const valueAt = name == "vfo" ? 2 : 1;
+        if (args.size () > valueAt)
+          {
+            bool ok {false};
+            auto const hz = args.at (valueAt).trimmed ().toLongLong (&ok);
+            if (!ok || hz <= 0 || (name == "vfo" && args.at (1).trimmed () != "0")
+                || !view_.setFrequency || !view_.setFrequency (hz))
+              {
+                LOG_INFO ("TCI server: frequenza rifiutata: " << c);
+              }
+            else
+              {
+                lastFreq_ = hz;
+                LOG_INFO ("TCI server: frequenza impostata da un altro programma " << hz);
+              }
+          }
+        auto const now = view_.frequency ? view_.frequency () : f;
+        if (name == "vfo")
+          {
+            auto const ch = args.size () > 1 ? args.at (1).trimmed () : QString {"0"};
+            return {QString {"vfo:0,%1,%2;"}.arg (ch).arg (ch == "0" ? now : 0)};
+          }
+        return {QString {"dds:0,%1;"}.arg (now)};
+      }
+    if (name == "modulation") return {QString {"modulation:0,%1;"}.arg (tciMode (view_.mode ? view_.mode () : QString {}))};
+    if (name == "trx")
+      {
+        // la trasmissione resta di NBMODES: una richiesta "trx:0,true" riceve lo stato reale
+        if (args.size () > 1) LOG_INFO ("TCI server: richiesta di trasmissione ignorata: " << c);
+        return {QString {"trx:0,%1;"}.arg (view_.ptt && view_.ptt () ? "true" : "false")};
+      }
+    if (name == "if") return {"if:0,0,0;"};
+    if (name == "rx_enable") return {"rx_enable:0,true;"};
+    if (name == "protocol" || name == "device" || name == "ready") return greeting ();
+    return {};
+  }
+
+  void TciServer::onConnection ()
+  {
+    while (auto * s = server_->nextPendingConnection ())
+      {
+        LOG_INFO ("TCI server: collegato " << s->peerAddress ().toString () << ':' << s->peerPort ());
+        clients_ << QPointer<QWebSocket> {s};
+        connect (s, &QWebSocket::textMessageReceived, this, [this, s] (QString const& msg) {
+            for (auto const& part : msg.split (';', SkipEmptyParts))
+              for (auto const& r : reply (part)) s->sendTextMessage (r);
+          });
+        connect (s, &QWebSocket::disconnected, this, [this, s] {
+            LOG_INFO ("TCI server: scollegato");
+            clients_.removeAll (QPointer<QWebSocket> {s});
+            s->deleteLater ();
+          });
+        for (auto const& r : greeting ()) s->sendTextMessage (r);
+      }
+  }
+
+  void TciServer::poll ()
+  {
+    if (clients_.isEmpty ()) return;
+    auto const f = view_.frequency ? view_.frequency () : 0;
+    bool const tx = view_.ptt && view_.ptt ();
+    QStringList out;
+    if (f != lastFreq_)
+      {
+        lastFreq_ = f;
+        out << QString {"dds:0,%1;"}.arg (f) << QString {"vfo:0,0,%1;"}.arg (f);
+      }
+    if (tx != lastPtt_)
+      {
+        lastPtt_ = tx;
+        out << QString {"trx:0,%1;"}.arg (tx ? "true" : "false");
+      }
+    for (auto const& c : clients_)
+      if (c) for (auto const& r : out) c->sendTextMessage (r);
   }
 }

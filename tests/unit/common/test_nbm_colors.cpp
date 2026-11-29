@@ -161,6 +161,31 @@ private slots:
     QCOMPARE (s.reply ("F abc"), QString {"RPRT -1\n"});
   }
 
+  // R7: server TCI (comandi del protocollo ExpertSDR 1.9)
+  void tciServerProtocol ()
+  {
+    qint64 freq = 144174000;
+    bool tx = false;
+    nbm::RigView v;
+    v.frequency = [&freq] {return freq;};
+    v.setFrequency = [&freq] (qint64 hz) {freq = hz; return true;};
+    v.mode = [] {return QString {"PKTUSB"};};
+    v.ptt = [&tx] {return tx;};
+    nbm::TciServer s {v};
+    auto const g = s.greeting ();
+    QVERIFY (g.first ().startsWith ("protocol:"));
+    QCOMPARE (g.last (), QString {"ready;"});
+    QVERIFY (g.contains ("vfo:0,0,144174000;"));
+    QCOMPARE (s.reply ("vfo:0,0"), QStringList {"vfo:0,0,144174000;"});
+    QCOMPARE (s.reply ("VFO:0,0,144300000"), QStringList {"vfo:0,0,144300000;"});
+    QCOMPARE (freq, qint64 {144300000});
+    QCOMPARE (s.reply ("dds:0,144174000"), QStringList {"dds:0,144174000;"});
+    QCOMPARE (s.reply ("modulation:0"), QStringList {"modulation:0,digu;"});
+    QCOMPARE (s.reply ("trx:0,true"), QStringList {"trx:0,false;"});   // la TX resta di NBMODES
+    QCOMPARE (s.reply ("vfo:0,0,abc"), QStringList {"vfo:0,0,144174000;"});
+    QCOMPARE (s.reply ("unknown_cmd:1"), QStringList {});
+  }
+
   // D2: segnale tipo FT8 (Costas 3x7 + simboli a caso) con drift di 1,6 Hz/s nel rumore:
   // la ricerca deve trovare il drift e il de-chirp deve riportarlo a frequenza costante
   void ft8DriftSearchAndDechirp ()

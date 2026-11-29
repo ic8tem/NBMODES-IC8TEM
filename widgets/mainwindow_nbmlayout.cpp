@@ -934,6 +934,37 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     if (act->isChecked ()) m_nbmRigctl->start (port);
   }
 
+  // R7: server TCI per i programmi che parlano solo TCI (Strumenti), spento di serie.
+  // Porta di serie 50001: la 40001 e' quella dei server TCI delle radio (SunSDR, ANAN...)
+  {
+    nbm::RigView view;
+    view.frequency = [this] {return qint64 (m_operatingFrequency.rx ());};
+    view.setFrequency = [this] (qint64 hz) {
+        if (m_transmitting || m_tune) return false;
+        return requestNominalFrequencyChange (Frequency (hz), FrequencyRequestOrigin::User);
+      };
+    view.mode = [] {return QString {"PKTUSB"};};
+    view.ptt = [this] {return m_transmitting || m_tune;};
+    m_nbmTciServer = new nbm::TciServer {view, this};
+    auto const port = quint16 (m_settings->value ("NBM/TciServerPort", 50001).toUInt ());
+    auto * act = new QAction {tr ("TCI server for other programs (ws://127.0.0.1:%1)").arg (port), this};
+    act->setCheckable (true);
+    act->setChecked (m_settings->value ("NBM/TciServer", false).toBool ());
+    act->setToolTip (tr ("Programs that only speak TCI connect here: they read and set NBMODES' frequency. "
+                         "Transmission stays with NBMODES."));
+    connect (act, &QAction::toggled, this, [this, port, act] (bool on) {
+        m_settings->setValue ("NBM/TciServer", on);
+        if (!on) {m_nbmTciServer->stop (); return;}
+        if (!m_nbmTciServer->start (port))
+          {
+            act->setChecked (false);
+            nbmShowError (tr ("TCI server"), tr ("Port %1 is already in use").arg (port));
+          }
+      });
+    ui->menuTools->addAction (act);
+    if (act->isChecked ()) m_nbmTciServer->start (port);
+  }
+
   // D3: Q65 Pile-up dal menu Decodifica (in WSJT-X: Ctrl+clic destro sul pulsante Q65)
   {
     auto * act = new QAction {tr ("Q65 Pile-up (EME DXpedition)"), this};
