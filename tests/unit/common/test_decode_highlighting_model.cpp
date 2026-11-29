@@ -79,6 +79,8 @@ private Q_SLOTS:
   {
     HighlightItems const expected_default = {
       {Highlight::MyCall, true, {}, {{0xff, 0x66, 0x66}}}
+      , {Highlight::DXpedition, true, {}, {{0xff, 0x00, 0x63}}}
+      , {Highlight::Wanted, true, {}, {{0xff, 0x00, 0xff}}}
       , {Highlight::Continent, true, {}, {{0xff, 0x00, 0x63}}}
       , {Highlight::ContinentBand, true, {}, {{0xff, 0x99, 0xc2}}}
       , {Highlight::CQZone, true, {}, {{0xff, 0xbf, 0x00}}}
@@ -96,12 +98,15 @@ private Q_SLOTS:
       , {Highlight::CallBand, false, {}, {{0x99, 0xff, 0xff}}}
       , {Highlight::NewPrefix, false, {}, {{0x00, 0xff, 0xff}}}
       , {Highlight::LotW, false, {{0x99, 0x00, 0x00}}, {}}
+      , {Highlight::Uncertain, true, {{0x99, 0x00, 0x00}}, {}}
       , {Highlight::CQ, true, {}, {{0x66, 0xff, 0x66}}}
       , {Highlight::Tx, true, {}, {Qt::yellow}}
     };
     HighlightItems const expected_default2 = {
       {Highlight::LotW, true, {Qt::black}, {}}
       , {Highlight::MyCall, true, {{0xaa, 0x00, 0x00}}, {{0x00, 0xff, 0xff}}}
+      , {Highlight::DXpedition, true, {{0xaa, 0x00, 0x00}}, {{0xff, 0x50, 0xff}}}
+      , {Highlight::Wanted, true, {{0xaa, 0x00, 0x00}}, {Qt::yellow}}
       , {Highlight::Continent, true, {{0xaa, 0x00, 0x00}}, {{0xff, 0x50, 0xff}}}
       , {Highlight::ContinentBand, true, {{0xaa, 0x00, 0x00}}, {{0xff, 0x82, 0xff}}}
       , {Highlight::DXCC, true, {{0xaa, 0x00, 0x00}}, {Qt::yellow}}
@@ -118,6 +123,7 @@ private Q_SLOTS:
       , {Highlight::CallGroup, true, {{0xaa, 0x00, 0x00}}, {{0xb4, 0xff, 0xb4}}}
       , {Highlight::CallBand, true, {{0xaa, 0x00, 0x00}}, {{0xb4, 0xff, 0xb4}}}
       , {Highlight::NewPrefix, true, {{0xaa, 0x00, 0x00}}, {{0x64, 0xff, 0x64}}}
+      , {Highlight::Uncertain, true, {Qt::black}, {}}
       , {Highlight::CQ, true, {{0xaa, 0x00, 0x00}}, {{0xc3, 0xc3, 0xc3}}}
       , {Highlight::Tx, true, {Qt::black}, {{0xff, 0xa5, 0xc6}}}
     };

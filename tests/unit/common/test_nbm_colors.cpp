@@ -4,6 +4,7 @@
 
 #include "logbook/BandGroups.hpp"
 #include "logbook/DirectedCq.hpp"
+#include "logbook/NbmLists.hpp"
 #include "models/DecodeHighlightingModel.hpp"
 #include "widgets/NbmPskHeard.hpp"
 #include "widgets/NbmWspr.hpp"
@@ -124,6 +125,18 @@ private slots:
     QCOMPARE (reps[0].receiver, QString {"K1JT"});
     QCOMPARE (reps[0].km, 7280);
     QCOMPARE (reps[0].time.time ().hour (), 23);
+  }
+
+  void wantedAndDxpeditionLists ()
+  {
+    nbm::CallList l;
+    l.entries = nbm::CallList::parse ("K1ABC\n3Y*, \"Bouvet\" ;  k1abc");
+    QCOMPARE (l.entries.size (), 3);
+    QVERIFY (l.matches ("K1ABC"));
+    QVERIFY (!l.matches ("WK1ABC"));
+    QVERIFY (l.matches ("3Y0J"));
+    QVERIFY (l.matches ("LA1XX", "Bouvet"));
+    QVERIFY (!l.matches ("LA1XX", "Norway"));
   }
 
   void transverterTxOffset ()

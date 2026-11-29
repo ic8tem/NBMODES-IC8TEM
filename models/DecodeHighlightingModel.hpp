@@ -23,7 +23,8 @@ class DecodeHighlightingModel final
 public:
   enum class Highlight : char {CQ, MyCall, Tx, DXCC, DXCCBand, Grid, GridBand, Call, CallBand
                                , Continent, ContinentBand, CQZone, CQZoneBand, ITUZone, ITUZoneBand
-                               , LotW, NewPrefix, DXCCGroup, GridGroup, CallGroup};
+                               , LotW, NewPrefix, DXCCGroup, GridGroup, CallGroup
+                               , Wanted, DXpedition, Uncertain};
   Q_ENUM (Highlight)
   static QString highlight_name (Highlight h);
 

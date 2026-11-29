@@ -2082,6 +2082,18 @@ o contattare l&apos;assistenza DXLab all&apos;indirizzo DXLab@groups.io.</transl
         <source>New Call in Band Group</source>
         <translation>Nuovo nominativo nel gruppo di bande</translation>
     </message>
+    <message>
+        <source>Wanted (W&amp;P)</source>
+        <translation>Ricercato (W&amp;P)</translation>
+    </message>
+    <message>
+        <source>DXpedition</source>
+        <translation>DXpedition</translation>
+    </message>
+    <message>
+        <source>Uncertain decode</source>
+        <translation>Decodifica incerta</translation>
+    </message>
 </context>
 <context>
     <name>Designer</name>
@@ -11630,6 +11642,26 @@ Check your antenna</source>
 Trasmissione fermata
 
 Controlla l&apos;antenna</translation>
+    </message>
+    <message>
+        <source>Wanted (W&amp;P) and DXpedition lists…</source>
+        <translation>Elenchi Ricercati (W&amp;P) e DXpedition…</translation>
+    </message>
+    <message>
+        <source>Wanted and DXpedition</source>
+        <translation>Ricercati e DXpedition</translation>
+    </message>
+    <message>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*) or a DXCC entity in quotes (&quot;Bouvet&quot;). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
+        <translation>Una voce per riga: un nominativo (K1ABC), un prefisso con l&apos;asterisco (3Y*) o un&apos;entità DXCC tra virgolette (&quot;Bouvet&quot;). Le loro decodifiche prendono il colore Ricercato o DXpedition (Impostazioni › Colori).</translation>
+    </message>
+    <message>
+        <source>Wanted (W&amp;P)</source>
+        <translation>Ricercati (W&amp;P)</translation>
+    </message>
+    <message>
+        <source>DXpedition</source>
+        <translation>DXpedition</translation>
     </message>
 </context>
 <context>

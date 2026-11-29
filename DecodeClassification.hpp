@@ -10,6 +10,7 @@
 #include "logbook/logbook.h"
 #include "models/DecodeHighlightingModel.hpp"
 #include "logbook/BandGroups.hpp"
+#include "logbook/NbmLists.hpp"
 
 struct DecodeClassification
 {
@@ -95,6 +96,13 @@ inline DecodeClassification classifyDecode (DecodedText const& decoded, QString 
       result.newPrefix = true;
       result.highlights.push_back (Highlight::NewPrefix);
     }
+  // NBMODES (C7): Ricercato, DXpedition, decodifica incerta
+  {
+    auto const entityName = result.entity ? result.entity->dxcc.name : QString {};
+    if (nbm::wantedList ().matches (result.sender, entityName)) result.highlights.push_back (Highlight::Wanted);
+    if (nbm::dxpeditionList ().matches (result.sender, entityName)) result.highlights.push_back (Highlight::DXpedition);
+    if (decoded.isLowConfidence ()) result.highlights.push_back (Highlight::Uncertain);
+  }
   if (lotw && lotw->user (result.sender)) result.highlights.push_back (Highlight::LotW);
   result.highlights.push_back (Highlight::CQ);
   return result;

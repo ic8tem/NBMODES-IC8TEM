@@ -76,6 +76,8 @@
 #include <QSettings>
 #include <QProgressBar>
 #include <QActionGroup>
+#include <QPlainTextEdit>
+#include "logbook/NbmLists.hpp"
 #include <QStyle>
 #include <QDesktopServices>
 #include <QUrl>
@@ -795,6 +797,48 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     alc->setChecked (m_settings->value ("NBM/AlcAuto", true).toBool ());
     connect (alc, &QAction::toggled, this, [this] (bool on) {m_settings->setValue ("NBM/AlcAuto", on);});
     ui->menuTools->addAction (alc);
+  }
+
+  // C7: elenchi Ricercati (W&P) e DXpedition (menu Strumenti)
+  {
+    nbm::wantedList ().entries = m_settings->value ("NBM/Wanted").toStringList ();
+    nbm::dxpeditionList ().entries = m_settings->value ("NBM/DXpeditions").toStringList ();
+    auto * act = new QAction {tr ("Wanted (W&P) and DXpedition lists…"), this};
+    ui->menuTools->addAction (act);
+    connect (act, &QAction::triggered, this, [this] {
+        QDialog dlg {this};
+        dlg.setWindowTitle (tr ("Wanted and DXpedition"));
+        auto * v = new QVBoxLayout {&dlg};
+        auto * help = new QLabel {tr ("One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*) "
+                                      "or a DXCC entity in quotes (\"Bouvet\"). Their decodes get the Wanted or DXpedition colour "
+                                      "(Settings › Colors)."), &dlg};
+        help->setWordWrap (true);
+        v->addWidget (help);
+        auto * h = new QHBoxLayout;
+        auto * wl = new QVBoxLayout;
+        wl->addWidget (new QLabel {tr ("Wanted (W&P)"), &dlg});
+        auto * wanted = new QPlainTextEdit {nbm::wantedList ().entries.join ('\n'), &dlg};
+        wl->addWidget (wanted);
+        auto * dl = new QVBoxLayout;
+        dl->addWidget (new QLabel {tr ("DXpedition"), &dlg});
+        auto * dxp = new QPlainTextEdit {nbm::dxpeditionList ().entries.join ('\n'), &dlg};
+        dl->addWidget (dxp);
+        h->addLayout (wl);
+        h->addLayout (dl);
+        v->addLayout (h, 1);
+        auto * bb = new QDialogButtonBox {QDialogButtonBox::Save | QDialogButtonBox::Cancel, &dlg};
+        connect (bb, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
+        connect (bb, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+        v->addWidget (bb);
+        dlg.resize (520, 380);
+        if (dlg.exec () != QDialog::Accepted) return;
+        nbm::wantedList ().entries = nbm::CallList::parse (wanted->toPlainText ());
+        nbm::dxpeditionList ().entries = nbm::CallList::parse (dxp->toPlainText ());
+        m_settings->setValue ("NBM/Wanted", nbm::wantedList ().entries);
+        m_settings->setValue ("NBM/DXpeditions", nbm::dxpeditionList ().entries);
+        LOG_INFO ("Ricercati: " << nbm::wantedList ().entries.size () << " voci, DXpedition: "
+                  << nbm::dxpeditionList ().entries.size () << " voci");
+      });
   }
 
   // importazione dei QSO (File) e popup di primo avvio

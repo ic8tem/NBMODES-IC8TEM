@@ -29,7 +29,7 @@ Stato aggiornato al 29/11/2026 (rc3).
 | C4 | Priorità scelte dall'utente (ordine trascinabile) | FATTO (ordine in Impostazioni › Colori) |
 | C5 | Impostazioni generali o per gruppi di bande: HF 1,8-30 MHz con 5 MHz; VHF 40/50/70/144; UHF 432/1296; Up 2,3 GHz e oltre con QO-100 | PARZIALE rc4a (gruppi HF/VHF/UHF/Up riconosciuti, usati da "Nuovo nel gruppo"); colori diversi per gruppo – rc4 |
 | C6 | "Nuovo nel gruppo" come categoria | FATTO rc4a (DXCC, quadrato e nominativo nuovi nel gruppo di bande) |
-| C7 | Già lavorato: predefinito sfondo verde JTDX (#00ff00 / scuro #00bf00) + barrato, modificabile (verde, barrato, sottolineato); poi Ricercato W&P, DXpedition, Decodifica incerta, Mia TX gialla | PARZIALE (solo Mia TX) – rc4 |
+| C7 | Già lavorato: predefinito sfondo verde JTDX (#00ff00 / scuro #00bf00) + barrato, modificabile (verde, barrato, sottolineato); poi Ricercato W&P, DXpedition, Decodifica incerta, Mia TX gialla | FATTO rc4a (gia' lavorato verde+barrato modificabile; Ricercato W&P e DXpedition da elenchi in Strumenti (nominativo, prefisso*, "entita'"); Decodifica incerta in grigio; Mia TX gialla) |
 | C8 | Sottolineatura riservata a PSKReporter (gialla) | FATTO rc4a (PSKReporter in sola lettura ogni 5 min, ultimi 30 min; Vista › Già lavorato) |
 | C9 | Segno LoTW a fine riga, facoltativo | FATTO rc4a (● a fine riga, Vista › Già lavorato, spento di serie) |
 | C10 | Tavolozza come JTDX (valori predefiniti JTDX, chiari e _dark), modificabile dall'utente | PARZIALE (rc3 chiaro = JTDX; scuro portato ai valori JTDX per la rc4) |

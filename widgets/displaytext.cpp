@@ -798,7 +798,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       {
         highlight_types news;
         for (auto t : facts.highlights)
-          if (t != Highlight::CQ && t != Highlight::LotW) news.push_back (t);
+          if (t != Highlight::CQ && t != Highlight::LotW && t != Highlight::Uncertain) news.push_back (t);
         if (!news.empty ())
           {
             if (!CQcall)   // le righe CQ hanno gia' i colori calcolati da appendWorkedB4
@@ -815,6 +815,13 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
             if (style.background) bg = style.color;
             m_nbmStrike = style.strike;
             m_nbmUnderline = style.underline;
+          }
+        // C7: decodifica incerta (AP con "?"): testo grigio, il resto resta com'e'
+        if (std::find (facts.highlights.begin (), facts.highlights.end (), Highlight::Uncertain) != facts.highlights.end ())
+          {
+            QColor ubg, ufg;
+            set_colours (m_config, &ubg, &ufg, {Highlight::Uncertain});
+            if (ufg.isValid ()) fg = ufg;
           }
       }
   }
