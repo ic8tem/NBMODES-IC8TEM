@@ -143,6 +143,11 @@ QDialog QGroupBox QWidget { font-weight: normal; }
 QDialog QPushButton { min-height: 22px; padding: 4px 14px; border-radius: 4px; border: 1px solid @pillborder@; border-bottom: 1px solid @muted@; }
 QDialog QPushButton:hover { background-color: @accentsoft@; border-color: @accent@; }
 QDialog QPushButton:pressed { background-color: @head@; }
+QDialog QToolButton { min-height: 22px; padding: 4px 22px 4px 12px; border-radius: 4px; border: 1px solid @pillborder@; border-bottom: 1px solid @muted@; background-color: @pill@; color: @fore@; }
+QDialog QToolButton:hover { background-color: @accentsoft@; border-color: @accent@; }
+QDialog QToolButton::menu-indicator { image: url(:/nbm/style/@chev@.png); subcontrol-origin: padding; subcontrol-position: center right; right: 6px; width: 10px; height: 10px; }
+QDialog QToolButton::menu-button { border: 0; width: 18px; }
+QDialog QPushButton::menu-indicator { image: url(:/nbm/style/@chev@.png); subcontrol-origin: padding; subcontrol-position: center right; right: 6px; width: 10px; height: 10px; }
 QDialog QPushButton:default { background-color: @accent@; color: @accentfore@; border: 1px solid @accent@; }
 QDialog QTabWidget::pane { border: 1px solid @border@; border-radius: 8px; top: -1px; background: @card@; }
 QDialog QTabBar::tab { background: transparent; color: @muted@; border: 0; border-bottom: 2px solid transparent; padding: 6px 14px; margin-right: 2px; }
