@@ -2081,7 +2081,7 @@ o contattare l&apos;assistenza DXLab all&apos;indirizzo DXLab@groups.io.</transl
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="347"/>
         <source>LoTW User</source>
-        <translation>Utente LoTW</translation>
+        <translation>Utente LoTW (pallino ● a destra, senza colore)</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="529"/>
@@ -12663,6 +12663,42 @@ Controlla l&apos;antenna</translation>
         <source>I/Q from a stereo sound card (FUNcube, Softrock, FiFi-SDR; sound card name in File or DLL)</source>
         <translation>I/Q da scheda audio stereo (FUNcube, Softrock, FiFi-SDR; nome della scheda in File o DLL)</translation>
     </message>
+    <message>
+        <source>Tune duration</source>
+        <translation>Durata del Tune</translation>
+    </message>
+    <message>
+        <source>Tune for %1 s</source>
+        <translation>Tune per %1 s</translation>
+    </message>
+    <message>
+        <source>Tune until stopped</source>
+        <translation>Tune finché non lo fermo</translation>
+    </message>
+    <message>
+        <source>Tune power: use the Vol TX slider</source>
+        <translation>Potenza del Tune: cursore Vol TX</translation>
+    </message>
+    <message>
+        <source>UTC time and T/R period: green = my transmit period, grey = receive</source>
+        <translation>Orario UTC e periodo T/R: verde = il mio periodo di trasmissione, grigio = ricezione</translation>
+    </message>
+    <message>
+        <source>%1 UTC  ·  %2 period  ·  %3 s</source>
+        <translation>%1 UTC  ·  periodo %2  ·  %3 s</translation>
+    </message>
+    <message>
+        <source>1st (even)</source>
+        <translation>1° (pari)</translation>
+    </message>
+    <message>
+        <source>2nd (odd)</source>
+        <translation>2° (dispari)</translation>
+    </message>
+    <message>
+        <source>Instance: %1</source>
+        <translation>Istanza: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -14463,6 +14499,14 @@ Errore (%2):%3</translation>
     <message>
         <source>Main window</source>
         <translation>Finestra principale</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Guadagno</translation>
+    </message>
+    <message>
+        <source>Zero</source>
+        <translation>Zero</translation>
     </message>
 </context>
 <context>
@@ -17721,6 +17765,14 @@ Choose Retry after closing the other instance.</source>
 
 &quot;The algorithms, source code, look-and-feel of WSJT-X, MAP65, QMAP, and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, ISCAT, JT4, JT6M, JT9, JT65, JTMS, JTTY, MSK144, QRA64, Q65, and WSPR are Copyright (C) 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; Uwe Risse, DG2YCB; Brian Moran, N9ADG; Roger Rehr, W3SZ; John Nelson, G4KLA; Charlie Suckling, DL3WDG; Terrell Deppe, KJ5HST; David Christle, KD0BTO; and other members of the WSJT™ Development Team.&quot;</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>NBMODES-IC8TEM is already open.
+
+To use another radio at the same time, give this instance a name (e.g. IC9700). Each instance keeps its own settings; next time you can start it directly with  -r &lt;name&gt;.</source>
+        <translation>NBMODES-IC8TEM è già aperto.
+
+Per usare un'altra radio insieme, dai un nome a questa istanza (es. IC9700). Ogni istanza ha le sue impostazioni; la prossima volta puoi avviarla direttamente con  -r &lt;nome&gt;.</translation>
     </message>
 </context>
 <context>

@@ -2108,7 +2108,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
       connect (under, &QAction::toggled, strike, [strike] (bool on) {if (on) strike->setChecked (false);});
       sub->addSeparator ();
       add (tr ("Yellow underline: has copied me (PSKReporter)"), "NBM/PskUnderline", true);
-      add (tr ("LoTW mark at the end of the line"), "NBM/LotwMark", false);
+      add (tr ("LoTW mark at the end of the line"), "NBM/LotwMark", true);
       m_nbmPsk = new nbm::PskHeard {&m_network_manager, this};
       nbmApplyWorkedStyle ();
     }
@@ -4780,6 +4780,8 @@ void MainWindow::startTxAudioAfterPttDelay ()
 
 void MainWindow::handleRadioModeControl (bool yielded, bool ready)
 {
+  LOG_INFO ("Controllo del modo della radio: " << (yielded ? "ceduto (il modo della radio non e' quello impostato)" : "gestito")
+            << ", pronto " << ready);
   if (yielded)
     {
       m_jttyLiveEntryArmed = false;
@@ -8289,7 +8291,11 @@ void MainWindow::guiUpdate()
     if(m_ntx == 5) txMsg=ui->tx5->currentText();
     if(m_ntx == 6) txMsg=ui->tx6->text();
     int msgLength=txMsg.trimmed().length();
-    if(should_stop_for_missing_tx_payload (m_mode, msgLength, m_tune)) on_stopTxButton_clicked();
+    if(should_stop_for_missing_tx_payload (m_mode, msgLength, m_tune))
+      {
+        LOG_WARN ("TX fermata: il messaggio Tx" << m_ntx << " e' vuoto");
+        on_stopTxButton_clicked();
+      }
 
     if(g_iptt==0 && m_config.radio_mode_ready ()
        && can_start_transmit (m_mode, m_bTxTime, fTR, msgLength, m_tune)) {
@@ -9266,6 +9272,10 @@ void MainWindow::recordRawTxPlayout (TxEvidence::TxRawPlayoutSnapshot const& sna
 
 void MainWindow::noteTxStopReason (TxEvidence::TxStopReason reason)
 {
+  // NBMODES: chi ferma la TX resta nel log verboso (IC-7300: PTT che cade dopo 2 s senza audio, 29/11)
+  if (reason != TxEvidence::TxStopReason::NormalEnd)
+    LOG_WARN ("TX: motivo di arresto " << int (reason) << " (1 operatore, 2 watchdog, 3 errore, 4 cambio modo), "
+              << "g_iptt " << g_iptt << " trasmissione " << m_transmitting << " auto " << m_auto << " tune " << m_tune);
   if (m_pendingTxStopReason == TxEvidence::TxStopReason::NormalEnd &&
       reason != TxEvidence::TxStopReason::NormalEnd)
     {
@@ -12708,6 +12718,7 @@ bool MainWindow::stopForHighSWR (Transceiver::TransceiverState const& s)
       return false;
     }
 
+  LOG_WARN ("TX fermata per ROS " << s.swr () / 100. << " oltre il limite " << limit / 100.);
   requestTxStop (TxEvidence::TxStopReason::Error);
   return true;
 }

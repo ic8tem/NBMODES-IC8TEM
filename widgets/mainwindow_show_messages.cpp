@@ -1,3 +1,4 @@
+#include "Logger.hpp"
 #include "mainwindow.h"
 #include "MessageBox.hpp"
 #include "TxOutputFaultPolicy.hpp"
@@ -24,6 +25,7 @@ void MainWindow::showSoundOutError(TxEvidence::TxOutputError const& error)
   if (action == TxOutputFaultPolicy::Action::Ignore) return;
 
   auto const& errorMsg = error.message;
+  LOG_WARN ("Audio in uscita: errore \"" << errorMsg.toStdString () << "\"");
   noteTxStopReason (TxEvidence::TxStopReason::Error);
   m_config.invalidate_audio_output_device (errorMsg);
   if (action == TxOutputFaultPolicy::Action::Stop)

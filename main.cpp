@@ -31,6 +31,8 @@
 #include <QStringList>
 #include <QTextStream>
 #include <QLockFile>
+#include <QInputDialog>
+#include <QLineEdit>
 #include <QSplashScreen>
 #include <QCommandLineParser>
 #include <QCommandLineOption>
@@ -701,6 +703,33 @@ int main(int argc, char *argv[])
             {
               a.setApplicationName (a.applicationName () + " - test");
             }
+        }
+      else
+        {
+          // NBMODES-IC8TEM: configurazione unica per istanza. Se NBMODES-IC8TEM e' gia' aperto senza -r,
+          // invece di fermarsi propone una seconda istanza (per un'altra radio) con un nome proprio,
+          // come avviarlo con -r <radio>.
+          QDir const temp {QStandardPaths::writableLocation (QStandardPaths::TempLocation)};
+          QLockFile probe {temp.absoluteFilePath (a.applicationName () + ".lock")};
+          probe.setStaleLockTime (0);
+          qint64 pid = 0;
+          QString host, app;
+          if (!probe.tryLock (0) && probe.error () == QLockFile::LockFailedError
+              && probe.getLockInfo (&pid, &host, &app) && pid > 0)
+            {
+              bool ok = false;
+              auto const name = QInputDialog::getText (nullptr, "NBMODES-IC8TEM",
+                  a.translate ("main", "NBMODES-IC8TEM is already open.\n\n"
+                                       "To use another radio at the same time, give this instance a name "
+                                       "(e.g. IC9700). Each instance keeps its own settings; next time you can "
+                                       "start it directly with  -r <name>."),
+                  QLineEdit::Normal, "IC9700", &ok).trimmed ();
+              if (!ok || name.isEmpty () || name.contains (QRegularExpression {R"([\\/,])"}))
+                return 0;
+              a.setApplicationName (a.applicationName () + " - " + name);
+            }
+          else
+            probe.unlock ();
         }
 
 #ifdef WSJT_ENABLE_LIVE_AUDIO_TEST

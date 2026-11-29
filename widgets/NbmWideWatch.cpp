@@ -37,7 +37,7 @@ namespace nbm
     edit_->setToolTip (tr ("Comma separated dial frequencies in MHz; all must fall inside the SDR band"));
     row->addWidget (edit_, 1);
     modeBox_ = new QComboBox {this};
-    modeBox_->addItems ({"FT8", "FT4"});
+    modeBox_->addItems ({"FT8", "FT4", "FT2"});
     row->addWidget (modeBox_);
     auto * apply = new QPushButton {tr ("Apply"), this};
     row->addWidget (apply);
@@ -95,12 +95,12 @@ namespace nbm
   void WideWatch::addSamples (int index, QVector<short> const& x, qint64 utcMs)
   {
     if (index < 0 || index >= bufs_.size ()) return;
-    qint64 const per = mode_ == "FT4" ? 7500 : 15000;
+    qint64 const per = mode_ == "FT4" ? 7500 : mode_ == "FT2" ? 3750 : 15000;
     qint64 const idx = utcMs / per;
     auto& b = bufs_[index];
     if (periods_[index] >= 0 && idx != periods_[index])
       {
-        if (b.size () > int (per / 1000 * 12000 * 0.8))
+        if (b.size () > int (per * 12 * 0.8))   // 80% del periodo a 12 kHz
           {
             jobs_.enqueue ({index, QDateTime::fromMSecsSinceEpoch (periods_[index] * per, Qt::UTC).toString ("hhmmss"), b});
             if (jobs_.size () > 2 * bufs_.size ()) jobs_.dequeue ();   // il decoder non sta al passo: si salta il piu' vecchio

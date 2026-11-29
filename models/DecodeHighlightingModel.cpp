@@ -414,7 +414,7 @@ QString DecodeHighlightingModel::highlight_name (Highlight h)
     case Highlight::CQZoneBand: return tr ("New CQ Zone on Band");
     case Highlight::ITUZone: return tr ("New ITU Zone");
     case Highlight::ITUZoneBand: return tr ("New ITU Zone on Band");
-    case Highlight::LotW: return tr ("LoTW User");
+    case Highlight::LotW: return tr ("LoTW User");  // NBMODES: solo pallino a destra
     case Highlight::NewPrefix: return tr ("New Prefix");
     case Highlight::DXCCGroup: return tr ("New DXCC in Band Group");
     case Highlight::GridGroup: return tr ("New Grid in Band Group");

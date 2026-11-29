@@ -363,8 +363,11 @@ namespace
   {
     if (config)
       {
+        // NBMODES: l'utente LoTW non colora la riga (solo pallino a destra)
+        highlight_types filtered;
+        for (auto t : types) if (t != Highlight::LotW) filtered.push_back (t);
         auto const resolved = DecodeHighlightingModel::resolve_colors (
-          config->decode_highlighting_for_band (nbm::colourBand ()).items (), types, *bg, *fg);
+          config->decode_highlighting_for_band (nbm::colourBand ()).items (), filtered, *bg, *fg);
         *bg = resolved.background_;
         *fg = resolved.foreground_;
         return resolved.type_;
@@ -890,15 +893,16 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       }
   }
 
+  bool nbmLotwDot {false};
   // NBMODES (C8, C9): sottolineatura gialla per chi mi ha ricevuto su PSKReporter e
   // segno LoTW a fine riga (facoltativo)
   {
     auto const& style = nbm::workedStyle ();
     if (style.pskUnderline && !facts.sender.isEmpty () && nbm::pskHeardMe ().contains (facts.sender))
       m_nbmPskUnderline = true;
-    if (style.lotwMark && std::find (facts.highlights.begin (), facts.highlights.end (), Highlight::LotW)
-        != facts.highlights.end ())
-      message = message.trimmed () + QStringLiteral (" ●");
+    // LoTW: niente colore, solo il pallino in fondo a destra (aggiunto a fine riga)
+    nbmLotwDot = style.lotwMark && std::find (facts.highlights.begin (), facts.highlights.end (), Highlight::LotW)
+        != facts.highlights.end ();
     // C11: CQ diretti. Quelli non per me (CQ NA dall'Europa, CQ DX dallo stesso continente)
     // vanno in grigio con il segno; POTA/SOTA/WWFF/IOTA e contest hanno l'etichetta.
     auto const w = nbm::directedCq (decodedText.clean_string ());
@@ -967,6 +971,13 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     }
   }
 
+  if (nbmLotwDot)
+    {
+      // pallino allineato a destra: riempie fino a una colonna fissa
+      auto t = message.trimmed ();
+      int const col = qMax (t.size () + 2, 78);
+      message = t.leftJustified (col, QLatin1Char (' ')) + QStringLiteral ("●");
+    }
   insertText (message.trimmed (), bg, fg, decodedText.call (), dxCall);
   return true;
 }

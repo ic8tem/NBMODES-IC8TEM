@@ -235,6 +235,7 @@ struct MainWindow::NbmMockup
   QVBoxLayout * leftLayout {nullptr};
   QVBoxLayout * asideLayout {nullptr};
   QHBoxLayout * bigRow {nullptr};
+  QHBoxLayout * volRow {nullptr};
   QPointer<QWidget> qsoTop;
   QPointer<QListWidget> pileupList;
   QPointer<QLabel> pileupNote;
@@ -435,11 +436,55 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   detach (ui->labDialFreq);
   ui->labDialFreq->setAlignment (Qt::AlignLeft | Qt::AlignVCenter);
   info->addWidget (ui->labDialFreq);
-  info->addWidget (label (tr ("Radio profile"), "nbmMuted", qso));
+  // orario UTC e periodo come JTDX: barra del periodo con pari/dispari e secondi che restano;
+  // verde se e' il periodo in cui trasmetto, grigia se ascolto
+  {
+    auto * per = new QProgressBar {qso};
+    per->setObjectName ("nbmPeriodBar");
+    per->setRange (0, 1000);
+    per->setTextVisible (true);
+    per->setMinimumHeight (22);
+    per->setToolTip (tr ("UTC time and T/R period: green = my transmit period, grey = receive"));
+    info->addWidget (per);
+    auto * tick = new QTimer {this};
+    tick->setInterval (200);
+    connect (tick, &QTimer::timeout, this, [this, per] {
+        qint64 const ms = QDateTime::currentMSecsSinceEpoch ();
+        double const trp = m_TRperiod > 0 ? m_TRperiod : 15.0;
+        qint64 const perMs = qint64 (trp * 1000);
+        qint64 const idx = (ms % 86400000) / perMs;
+        double const into = double (ms % perMs) / perMs;
+        bool const even = idx % 2 == 0;
+        bool const mine = ui->txFirstCheckBox->isChecked () == even;
+        per->setValue (int (into * 1000));
+        int const left = int (std::ceil ((1.0 - into) * trp));
+        per->setFormat (tr ("%1 UTC  ·  %2 period  ·  %3 s").arg (QDateTime::currentDateTimeUtc ().toString ("hh:mm:ss"))
+                        .arg (even ? tr ("1st (even)") : tr ("2nd (odd)")).arg (left));
+        QString const color = mine ? "#2e9e48" : "#9aa0a6";
+        if (per->property ("nbmColor").toString () != color)
+          {
+            per->setProperty ("nbmColor", color);
+            per->setStyleSheet (QString {"QProgressBar#nbmPeriodBar {border: 1px solid #c6cbd2; border-radius: 4px; text-align: center; font-weight: 600;}"
+                                         "QProgressBar#nbmPeriodBar::chunk {background: %1; border-radius: 3px;}"}.arg (color));
+          }
+      });
+    tick->start ();
+  }
+  auto * profileLabel = label (tr ("Radio profile"), "nbmMuted", qso);
+  info->addWidget (profileLabel);
   mk.profile = new QComboBox {qso};
   mk.profile->setToolTip (tr ("Saved configurations (Configuration menu): choosing one activates it"));
-  mk.profile->setMinimumWidth (220);
+  mk.profile->setMinimumWidth (160);
   info->addWidget (mk.profile);
+  // configurazione unica: al posto del profilo, il nome dell'istanza (-r <radio>) se c'e'
+  profileLabel->hide ();
+  mk.profile->hide ();
+  {
+    auto const app = QCoreApplication::applicationName ();
+    int const dash = app.indexOf (" - ");
+    if (dash > 0)
+      info->addWidget (label (tr ("Instance: %1").arg (app.mid (dash + 3)), "nbmMuted", qso));
+  }
   mk.rigInfo = label ({}, "nbmMuted", qso);
   info->addWidget (mk.rigInfo);
   {
@@ -458,8 +503,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   ui->label_4->setText (tr ("Locator"));
   ui->label_4->setProperty ("nbmFieldLabel", true);
   ui->label_4->setAlignment (Qt::AlignLeft | Qt::AlignVCenter);
-  ui->dxCallEntry->setMinimumWidth (120);
-  ui->dxGridEntry->setMinimumWidth (90);
+  ui->dxCallEntry->setMinimumWidth (100);
+  ui->dxGridEntry->setMinimumWidth (70);
   detach (ui->DX_controls_widget);
   info->addWidget (ui->DX_controls_widget);
   info->addStretch (1);
@@ -486,7 +531,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   }
 
   // i quattro pulsanti grandi del bozzetto, poi i volumi RX e TX come in MSHV
-  QHBoxLayout * bigRow = nullptr;
+  QHBoxLayout * bigRow = nullptr;   // (resta per le aggiunte WSPR in mk.bigRow)
+  QHBoxLayout * volRow = nullptr;
   {
     auto * big = new QHBoxLayout;
     big->setSpacing (8);
@@ -498,13 +544,72 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       {
         detach (b);
         b->setProperty ("nbmBig", true);
-        b->setMinimumWidth (110);
+        // larghezza dal testo (11 pt grassetto + margini del bozzetto), non fissa: niente sovrapposizioni
+        QFont f = b->font ();
+        f.setPointSizeF (11);
+        f.setBold (true);
+        b->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (b->text ()) + 36);
+        b->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
         big->addWidget (b);
       }
+    // Tune tra i pulsanti grandi, con la tendina della durata (come le tendine di YA-NEC)
+    {
+      detach (ui->tuneButton);
+      ui->tuneButton->setProperty ("nbmBig", true);
+      ui->tuneButton->setMinimumSize (0, 0);
+      ui->tuneButton->setMaximumSize (QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
+      QFont f = ui->tuneButton->font ();
+      f.setPointSizeF (11);
+      f.setBold (true);
+      ui->tuneButton->setMinimumWidth (QFontMetrics {f}.horizontalAdvance ("Tune") + 36);
+      ui->tuneButton->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
+      ui->tuneButton->setParent (qso);
+      big->addWidget (ui->tuneButton);
+      auto * arrow = new QToolButton {qso};
+      arrow->setObjectName ("nbmTuneMenu");
+      arrow->setText (QString {QChar (0x25BE)});
+      arrow->setToolTip (tr ("Tune duration"));
+      arrow->setPopupMode (QToolButton::InstantPopup);
+      arrow->setAutoRaise (false);
+      arrow->setMinimumHeight (ui->tuneButton->sizeHint ().height ());
+      auto * menu = new QMenu {arrow};
+      auto * grp = new QActionGroup {menu};
+      int const cur = m_settings->value ("NBM/TuneSeconds", 0).toInt ();
+      for (int sec : {10, 30, 60, 0})
+        {
+          auto * a = menu->addAction (sec ? tr ("Tune for %1 s").arg (sec) : tr ("Tune until stopped"));
+          a->setCheckable (true);
+          a->setChecked (sec == cur);
+          grp->addAction (a);
+          connect (a, &QAction::triggered, this, [this, sec] {
+              m_settings->setValue ("NBM/TuneSeconds", sec);
+              LOG_INFO ("Durata del Tune: " << (sec ? QString::number (sec) + " s" : QString {"finche' non si ferma"}));
+            });
+        }
+      menu->addSeparator ();
+      auto * pwr = menu->addAction (tr ("Tune power: use the Vol TX slider"));
+      pwr->setEnabled (false);
+      arrow->setMenu (menu);
+      big->addWidget (arrow);
+      auto * t = new QTimer {this};
+      t->setSingleShot (true);
+      connect (t, &QTimer::timeout, this, [this] {
+          if (m_tune) {LOG_INFO ("Tune fermato dopo la durata scelta"); ui->tuneButton->click ();}
+        });
+      connect (ui->tuneButton, &QAbstractButton::toggled, this, [this, t] (bool on) {
+          int const sec = m_settings->value ("NBM/TuneSeconds", 0).toInt ();
+          if (on && sec > 0) t->start (sec * 1000); else t->stop ();
+        });
+    }
     big->addStretch (1);
     bigRow = big;
     mk.bigRow = big;
     qsoV->addLayout (big);
+    // volumi e livello su una riga a parte: nelle finestre strette non si sovrappongono ai pulsanti
+    volRow = new QHBoxLayout;
+    volRow->setSpacing (8);
+    mk.volRow = volRow;
+    qsoV->addLayout (volRow);
   }
 
   // finestra "Altri comandi" (menu Vista): tutto cio' che il bozzetto Main non mostra
@@ -567,7 +672,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
     auto * row2 = new QHBoxLayout;
     row2->setSpacing (8);
-    for (QWidget * w : std::initializer_list<QWidget *> {ui->tuneButton, ui->logQSOButton, ui->stopButton,
+    for (QWidget * w : std::initializer_list<QWidget *> {ui->logQSOButton, ui->stopButton,
                                                         ui->EraseButton, ui->ClrAvgButton, ui->sbEchoAvg})
       {
         detach (w);
@@ -633,10 +738,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     // barra di livello MS (al posto dello strumento di WSJT-X nei modi meteor scatter)
     mk.msBar = new MsLevelBar {qso};
     mk.msBar->hide ();
-    bigRow->addWidget (mk.msBar);
-    bigRow->addSpacing (14);
+    volRow->addWidget (mk.msBar);
+    volRow->addSpacing (14);
     // volume di ricezione (nuovo) e livello di trasmissione (cursore Pwr di WSJT-X), orizzontali
-    bigRow->addWidget (label (tr ("Vol RX"), "nbmMuted", qso));
+    volRow->addWidget (label (tr ("Vol RX"), "nbmMuted", qso));
     mk.rxGain = new QSlider {Qt::Horizontal, qso};
     mk.rxGain->setRange (-20, 20);
     mk.rxGain->setPageStep (3);
@@ -655,8 +760,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         LOG_INFO ("Volume RX: " << m_nbmMock->rxGain->value () << " dB");
       });
     applyGain (mk.rxGain->value ());
-    bigRow->addWidget (mk.rxGain);
-    bigRow->addWidget (mk.rxGainValue);
+    volRow->addWidget (mk.rxGain);
+    volRow->addWidget (mk.rxGainValue);
 
     detach (ui->label);
     detach (ui->outAttenuation);
@@ -665,9 +770,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     ui->outAttenuation->setOrientation (Qt::Horizontal);
     ui->outAttenuation->setFixedWidth (120);
     ui->outAttenuation->setMinimumHeight (0);
-    bigRow->addSpacing (10);
-    bigRow->addWidget (ui->label);
-    bigRow->addWidget (ui->outAttenuation);
+    volRow->addSpacing (10);
+    volRow->addWidget (ui->label);
+    volRow->addWidget (ui->outAttenuation);
+    volRow->addStretch (1);
+    Q_UNUSED (bigRow);
   }
 
   // i pulsanti rapidi dei modi di WSJT-X sono ora nella fascia Modo
@@ -1708,6 +1815,9 @@ void MainWindow::nbmArrangeMenus ()
   if (!mb) return;
   ui->menuFile->setTitle (tr ("&File"));
   ui->menuConfig->setTitle (tr ("&Configuration"));
+  // configurazione unica (richiesta IC8TEM 29/11): niente menu delle configurazioni multiple;
+  // per piu' radio si aprono piu' istanze, ciascuna con -r <radio> e le sue impostazioni
+  mb->removeAction (ui->menuConfig->menuAction ());
   ui->menuView->setTitle (tr ("&View"));
   ui->menuDecode->setTitle (tr ("&Decode"));
   ui->menuTools->setTitle (tr ("&Tools"));
@@ -1792,7 +1902,7 @@ void MainWindow::nbmArrangeTxGrid ()
       g->addWidget (rb[i], row, col);
       g->addWidget (tb[i], row, col + 1);
       g->addWidget (tx[i], row, col + 2);
-      tx[i]->setMinimumWidth (150);
+      tx[i]->setMinimumWidth (90);    // finestre strette: i messaggi si accorciano, non si sovrappongono
       if (auto * b = qobject_cast<QAbstractButton *> (tb[i])) b->setText (QString {"Tx&%1"}.arg (i + 1));
     }
   g->setColumnStretch (2, 1);
@@ -1828,7 +1938,7 @@ void MainWindow::nbmApplyWorkedStyle ()
   st.underline = !st.strike && m_settings->value ("NBM/WorkedUnderline", false).toBool ();
   st.color = dark ? QColor {0x00, 0xbf, 0x00} : QColor {0x00, 0xff, 0x00};   // JTDX colorWorkedCall(_dark)
   st.pskUnderline = m_settings->value ("NBM/PskUnderline", true).toBool ();
-  st.lotwMark = m_settings->value ("NBM/LotwMark", false).toBool ();
+  st.lotwMark = m_settings->value ("NBM/LotwMark", true).toBool ();
   if (m_nbmPsk)
     {
       m_nbmPsk->setMyCall (m_config.my_callsign ());
@@ -2369,9 +2479,10 @@ void MainWindow::nbmBuildWsprPanels ()
       ui->pbTxNext->hide ();
       mk.wsprLevelLabel = label (tr ("level"), "nbmMuted", mk.qsoCard);
       mk.wsprLevel = new WsprLevelBar {&mk.lastDb, mk.qsoCard};
-      mk.bigRow->addSpacing (10);
-      mk.bigRow->addWidget (mk.wsprLevelLabel);
-      mk.bigRow->addWidget (mk.wsprLevel);
+      auto * lr = mk.volRow ? mk.volRow : mk.bigRow;   // livello con i volumi, sotto i pulsanti
+      lr->insertSpacing (lr->count () - 1, 10);
+      lr->insertWidget (lr->count () - 1, mk.wsprLevelLabel);
+      lr->insertWidget (lr->count () - 1, mk.wsprLevel);
       mk.wsprLevelLabel->hide ();
       mk.wsprLevel->hide ();
     }
