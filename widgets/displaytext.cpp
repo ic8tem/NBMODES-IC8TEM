@@ -973,10 +973,9 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
 
   if (nbmLotwDot)
     {
-      // pallino allineato a destra: riempie fino a una colonna fissa
-      auto t = message.trimmed ();
-      int const col = qMax (t.size () + 2, 78);
-      message = t.leftJustified (col, QLatin1Char (' ')) + QStringLiteral ("●");
+      // pallino in fondo alla riga, subito dopo il testo: con una colonna fissa finiva oltre il
+      // bordo del pannello e serviva la barra di scorrimento (rc4d)
+      message = message.trimmed () + QStringLiteral ("  ●");
     }
   insertText (message.trimmed (), bg, fg, decodedText.call (), dxCall);
   return true;
