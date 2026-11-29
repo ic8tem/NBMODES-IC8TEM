@@ -4285,8 +4285,10 @@ void MainWindow::nbmSdrDialog ()
   c2->addWidget (ch2m);
   c2->addStretch ();
   form->addRow (tr ("Dual listening"), c2);
-  auto * note = new QLabel {tr ("The SDRplay API and the Icom ExtIO DLL are not included: install them from "
-                                "<a href=\"https://www.sdrplay.com/api/\">sdrplay.com</a> and from the Icom site. "
+  auto * note = new QLabel {tr ("SDRs listed here are controlled directly by NBMODES-IC8TEM; all other SDRs through SDRangel "
+                                "(separate program, not included). The SDRplay API, the FTDI D3XX driver (Icom USB I/Q package) "
+                                "and ExtIO DLLs are not included: install them from "
+                                "<a href=\"https://www.sdrplay.com/api/\">sdrplay.com</a> and from the makers' sites. "
                                 "Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.")};
   note->setWordWrap (true);
   note->setOpenExternalLinks (true);

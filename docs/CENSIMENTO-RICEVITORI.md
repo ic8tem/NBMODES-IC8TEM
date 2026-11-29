@@ -52,6 +52,13 @@ su apparecchio o documentazione.
 | Softrock, FiFi-SDR, SDR con uscita I/Q su scheda audio | 48–192 kS/s | a seconda del kit | scheda audio I/Q (stereo) | DA FARE | stesso motore della riga sopra |
 | SDRangel (qualunque sorgente) | come il dispositivo | — | R (API REST, popup 9) | DA FARE dopo 4/12 | |
 
+## Decisione del 29/11 (IC8TEM)
+
+Gli SDR che NBMODES puo' comandare direttamente li serve NBMODES (motori nativi: SDRplay, IC-7610
+diretto, TCI I/Q, ExtIO a 64 bit, file I/Q; poi quelli con libreria a 64 bit e i protocolli di rete).
+Tutti gli altri SDR si comandano con SDRangel (API REST, popup 9). Va scritto chiaramente in tutte le
+descrizioni e nelle licenze: README (IT/EN), Informazioni su, dialogo Sorgente SDR, note delle versioni.
+
 ## SDRangel come ponte (domanda del 29/11)
 
 SDRangel non carica le DLL ExtIO (nell'elenco dei suoi plugin di sorgente non ce n'è uno ExtIO), quindi

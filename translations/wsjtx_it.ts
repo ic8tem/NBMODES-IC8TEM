@@ -12584,8 +12584,8 @@ Controlla l&apos;antenna</translation>
         <translation>Doppio ascolto</translation>
     </message>
     <message>
-        <source>The SDRplay API and the Icom ExtIO DLL are not included: install them from &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; and from the Icom site. Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.</source>
-        <translation>L'API SDRplay e la DLL ExtIO Icom non sono incluse: installale da &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; e dal sito Icom. Esempio per i 144 MHz con transverter a 28 MHz: centro 28,350 MHz, offset 116 MHz.</translation>
+        <source>SDRs listed here are controlled directly by NBMODES-IC8TEM; all other SDRs through SDRangel (separate program, not included). The SDRplay API, the FTDI D3XX driver (Icom USB I/Q package) and ExtIO DLLs are not included: install them from &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; and from the makers' sites. Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.</source>
+        <translation>Gli SDR di questo elenco li comanda direttamente NBMODES-IC8TEM; tutti gli altri SDR si comandano con SDRangel (programma separato, non incluso). L'API SDRplay, il driver FTDI D3XX (pacchetto USB I/Q di Icom) e le DLL ExtIO non sono inclusi: installali da &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; e dai siti dei costruttori. Esempio per i 144 MHz con transverter a 28 MHz: centro 28,350 MHz, offset 116 MHz.</translation>
     </message>
     <message>
         <source>the SDR</source>
