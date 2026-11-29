@@ -12659,6 +12659,10 @@ Controlla l&apos;antenna</translation>
         <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver from the Icom package)</source>
         <translation>IC-7610 diretto, porta I/Q [USB 2] (driver FTDI D3XX del pacchetto Icom)</translation>
     </message>
+    <message>
+        <source>I/Q from a stereo sound card (FUNcube, Softrock, FiFi-SDR; sound card name in File or DLL)</source>
+        <translation>I/Q da scheda audio stereo (FUNcube, Softrock, FiFi-SDR; nome della scheda in File o DLL)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

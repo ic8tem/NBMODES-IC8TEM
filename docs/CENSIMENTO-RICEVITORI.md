@@ -48,8 +48,8 @@ su apparecchio o documentazione.
 | KiwiSDR (anche remoti) | 12 kHz per canale (I/Q o audio) | 0–30 MHz | R (websocket) | DA FARE (S7) | ascolto spedizioni da ricevitori lontani |
 | HackRF One | fino a 20 MS/s, 8 bit | 1 MHz–6 GHz | S o L | DA FARE | 8 bit |
 | LimeSDR, PlutoSDR (ADALM-PLUTO), USRP | fino a decine di MS/s | ampie | S / L (LimeSuite, libiio, UHD) | DA FARE | |
-| FUNcube Dongle Pro+ | 192 kS/s (scheda audio USB) | 150 kHz–1,9 GHz | scheda audio I/Q (stereo) | DA FARE | è una scheda audio stereo: motore "I/Q da scheda audio" |
-| Softrock, FiFi-SDR, SDR con uscita I/Q su scheda audio | 48–192 kS/s | a seconda del kit | scheda audio I/Q (stereo) | DA FARE | stesso motore della riga sopra |
+| FUNcube Dongle Pro+ | 192 kS/s (scheda audio USB) | 150 kHz–1,9 GHz | N (I/Q da scheda audio stereo) | FATTO nbm-base (frequenza della FCD da impostare a mano) | è una scheda audio stereo: motore "I/Q da scheda audio" |
+| Softrock, FiFi-SDR, SDR con uscita I/Q su scheda audio | 48–192 kS/s | a seconda del kit | N (I/Q da scheda audio stereo) | FATTO nbm-base | stesso motore della riga sopra |
 | SDRangel (qualunque sorgente) | come il dispositivo | — | R (API REST, popup 9) | DA FARE dopo 4/12 | |
 
 ## Decisione del 29/11 (IC8TEM)
