@@ -148,3 +148,19 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 - Piano: libreria statica "mshvms" dentro NBMODES con solo i file MS, decoder in un thread, righe nel display MS e in Attivita' di banda; TX dal generatore MSHV.
 - 29/11 sera, prova di fattibilita': con -std=gnu++11 e -D_LINUX_ tutti i 28 file di HvDecoderMs, dei generatori e di HvPackUnpackMsg si compilano senza errori (anche fuori da MSHV); con moc e un piccolo programma di prova mancano solo: genpom.cpp, HvTxW/hvqthloc.cpp, days/tmoonsub (HvAstroDataW), gen_pulse_gfsk e FFTW in doppia precisione (libfftw3). Nessuna riscrittura dei decoder.
 - 29/11 18:00: sorgenti copiati in `mshv/` (con COPYING di MSHV e crediti); FFTW di sistema in doppia precisione, funzioni astronomiche estratte senza la finestra. Collegamento completo riuscito: un DecoderMs si crea e si distrugge. Pesa 117 MB (buffer di tutti i modi): in NBMODES va creato solo quando si passa a un modo MS di MSHV e liberato all'uscita (T1).
+
+## Note del 29/11 sera (rc4b)
+
+- Doppio ascolto (ven 4/12) gia' funzionante nella rc4b: secondo canale dallo stesso I/Q (File > Sorgente SDR >
+  Doppio ascolto: frequenza e modo), decoder di MSHV, secondo display MS, righe in Attivita' di banda e ALL.TXT con
+  modo e frequenza propri, senza comandare la TX. Anche con la radio come ricevitore principale e l'SDR solo per
+  il secondo canale.
+- Popup 7 del bozzetto e' un'altra cosa: la STESSA frequenza da due fonti (SDR + radio), decodifiche unite con
+  S, R o S+R, carico doppio, riga "Doppio ascolto SDR + radio" nel menu Decodifica. Da fare per mer 2/12:
+  secondo canale agganciato alla frequenza della radio + unione delle decodifiche (stesso messaggio entro
+  +-1 s e +-10 Hz = S+R). Per FT8/FT4/Q65 il secondo decoder puo' essere quello di MSHV (DecoderMs: FT8 id 11,
+  FT4 id 13, Q65 14-..): stessa strada per T2 (ascolto HF a banda larga, piu' fette dallo stesso I/Q).
+- Canalizzatore I/Q: 2 canali a 192 kS/s circa 1% di un core (tabella polifase); a 2 MS/s lo stadio FIR
+  intero pesa di piu': per T1 valutare un decimatore a meta' banda in cascata.
+- MSHV DecoderMs occupa ~117 MB per istanza: con doppio ascolto e display MS in un modo MSHV sono due istanze.
+  Per T1 valutare di ridurre i buffer statici (STATIC_DAT_COUNT 12000*130) per i soli modi MS.
