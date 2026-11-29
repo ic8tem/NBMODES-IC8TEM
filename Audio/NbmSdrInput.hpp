@@ -1,0 +1,100 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// NBMODES-IC8TEM (S1-S7): ricezione da un SDR al posto della scheda audio.
+// SdrAudioInput e' la sorgente audio della finestra principale: se l'SDR e' spento passa tutto
+// alla scheda audio (SoundInput); se e' acceso apre il "motore" I/Q scelto (file WAV I/Q, ExtIO,
+// SDRplay, TCI I/Q...), ricava con IqChannel l'audio USB della frequenza della radio e lo scrive
+// nel Detector a 48 kHz come farebbe la scheda audio. La trasmissione resta sulla radio.
+#ifndef NBM_SDR_INPUT_HPP
+#define NBM_SDR_INPUT_HPP
+
+#include "Audio/AudioInputSource.hpp"
+#include <QMutex>
+#include <QPointer>
+#include <QVariantMap>
+#include <QVector>
+#include <QAudioDeviceInfo>
+#include <complex>
+#include <functional>
+#include <memory>
+#include <vector>
+
+class QTimer;
+class SoundInput;
+namespace nbm {class IqChannel;}
+
+namespace nbm
+{
+  // un motore I/Q: chiama onSamples (anche da un altro thread) con blocchi complessi, ampiezza piena 1.0
+  class IqBackend
+  {
+  public:
+    virtual ~IqBackend () = default;
+    virtual QString name () const = 0;
+    virtual bool open (QVariantMap const& config, QString * error) = 0;   // avvia il flusso
+    virtual void close () = 0;
+    virtual double sampleRate () const = 0;
+    virtual double centerHz () const = 0;                                 // centro reale del flusso
+    virtual bool setCenterHz (double) {return false;}                     // se il motore puo' risintonizzare
+    std::function<void (std::complex<float> const *, int)> onSamples;
+    std::function<void (double)> onCenterChanged;                       // il centro cambia da solo (TCI)
+  };
+
+  // nomi dei motori disponibili su questa piattaforma (file sempre; extio solo Windows; ...)
+  QStringList iqBackendNames ();
+  std::unique_ptr<IqBackend> makeIqBackend (QString const& name);
+
+  class SdrAudioInput final
+    : public AudioInputSource
+  {
+    Q_OBJECT
+  public:
+    explicit SdrAudioInput (QObject * parent = nullptr);
+    ~SdrAudioInput () override;
+
+    // config: enabled (bool), backend (QString), device (file o DLL), centerHz, rate,
+    // loOffsetHz (RF - FI del transverter), gainDb
+    Q_SLOT void setConfig (QVariantMap config);
+    Q_SLOT void setDial (double rfHz);                 // frequenza della radio (RF)
+    bool sdrActive () const {return backend_ != nullptr;}
+
+    Q_SLOT void start (QAudioDeviceInfo const&, int framesPerBuffer,
+                       AudioDevice * sink, unsigned downSampleFactor,
+                       AudioDevice::Channel = AudioDevice::Mono) override;
+    Q_SLOT void suspend () override;
+    Q_SLOT void resume () override;
+    Q_SLOT void stop () override;
+    Q_SLOT void reset (bool reportDroppedFrames) override;
+
+    Q_SIGNAL void sdrStatus (QString text) const;     // riga di stato per la finestra principale
+    // secondo canale (doppio ascolto): audio USB a 12 kHz della seconda frequenza (config ch2DialHz)
+    Q_SIGNAL void secondChannel (QVector<short> samples12k, qint64 utcMs) const;
+
+  private:
+    void startSdr (AudioDevice * sink);
+    void stopSdr ();
+    void pump ();
+    void applyDial ();
+
+    SoundInput * card_;
+    QVariantMap config_;
+    std::unique_ptr<IqBackend> backend_;
+    QMutex mutex_;                                     // protegge channel_ e pending_
+    std::unique_ptr<IqChannel> channel_;
+    std::vector<short> pending_;
+    std::unique_ptr<IqChannel> channel2_;
+    std::vector<short> pending2_;
+    QTimer * timer_;
+    QPointer<AudioDevice> sink_;
+    QAudioDeviceInfo lastDevice_;                      // ultimo start, per riavviare al cambio di configurazione
+    int lastFrames_ {0};
+    QPointer<AudioDevice> lastSink_;
+    unsigned lastDownSample_ {4};
+    AudioDevice::Channel lastChannel_ {AudioDevice::Mono};
+    double dialRf_ {0};
+    bool suspended_ {false};
+    qint64 frames_ {0};
+    int overflows_ {0};
+  };
+}
+
+#endif

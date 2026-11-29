@@ -17,7 +17,7 @@ jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: 1.0.0-rc4a
+      version: 1.0.0-rc4b
       hamlib_branch: "4.7.2"
       artifact_retention_days: 30
 
@@ -25,11 +25,11 @@ jobs:
     needs: windows
     runs-on: ubuntu-latest
     env:
-      NBM_VERSION: 1.0.0-rc4a
+      NBM_VERSION: 1.0.0-rc4b
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: wsjtx-1.0.0-rc4a-windows-x86_64-installer
+          name: wsjtx-1.0.0-rc4b-windows-x86_64-installer
           path: out
       - name: Draft release (owner only)
         env:
@@ -38,6 +38,17 @@ jobs:
           ls -la out
           cat > notes.md <<'NOTE'
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
+
+          1.0.0-rc4b (consegna anticipata del 29/11 sera: contiene anche parte di mer 2/12, gio 3/12, ven 4/12).
+          Display MS: ZAP delle portanti e NB2 che risparmia i ping (MSK144); rete neurale N1 per trovare i ping
+          (casella Auto); finestra Aiuto > Risorse (CPU e RAM di programma e decoder).
+          Modi MS di MSHV (LZ2HV) in ricezione e trasmissione: JTMS, FSK441, FSK315, ISCAT-A/B, JT6M, dalle pillole
+          della fascia dei modi o dal display MS; righe in Attivita' di banda e in ALL.TXT col nome del modo.
+          Ricezione da SDR al posto della scheda audio (File > Sorgente SDR, la TX resta sulla radio): SDRplay RSP
+          (API SDRplay non inclusa, da sdrplay.com), ExtIO (Windows, anche l'I/Q dell'IC-7610 con la DLL Icom
+          non inclusa), TCI I/Q (ExpertSDR/SunSDR), file WAV I/Q; offset del transverter (es. centro 28,350 MHz,
+          offset 116 MHz). Doppio ascolto in prova: secondo canale dallo stesso I/Q (es. FSK441 a 144,370) col
+          decoder di MSHV, senza comandare la TX. Da provare con l'RSP1 e l'IC-7610 reali.
 
           1.0.0-rc4a (anteprima della rc4 per i collaboratori fidati).
           Novita': finestra principale come il bozzetto Main (Tx1-Tx6 senza pallini, prossimo messaggio evidenziato,

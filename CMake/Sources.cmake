@@ -171,6 +171,10 @@ set (wsjtx_CXXSRCS
   getfile.cpp
   Audio/soundout.cpp
   Audio/soundin.cpp
+  Audio/NbmSdrInput.cpp
+  Audio/NbmSdrExtIo.cpp
+  Audio/NbmSdrPlay.cpp
+  Audio/NbmSdrTci.cpp
   widgets/meterwidget.cpp
   widgets/signalmeter.cpp
   widgets/TxDriveSlider.cpp
@@ -222,6 +226,8 @@ set (wsjtx_CXXSRCS
   widgets/NbmKeychain.cpp
   widgets/NbmAircraft.cpp
   widgets/NbmPingDisplay.cpp
+  widgets/NbmResources.cpp
+  widgets/NbmMshvEngine.cpp
   widgets/mainwindow_band.cpp
   widgets/mainwindow_modes.cpp
   widgets/mainwindow_jtty.cpp
@@ -263,6 +269,9 @@ endif ()
 
 set (wsjt_CXXSRCS
   lib/nbm_ft8drift.cpp
+  lib/nbm_mscleaner.cpp
+  lib/nbm_pingfeatures.cpp
+  lib/nbm_iqchan.cpp
   lib/superldpc/nbm_sldpc.cpp
   lib/superldpc/ldpc_tables.cpp
   Logger.cpp

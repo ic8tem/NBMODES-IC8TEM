@@ -28,3 +28,5 @@ test -f "$prefix/lib/libfftw3f.dll.a"
 test -f "$prefix/lib/libfftw3f_threads.dll.a"
 test -f "$prefix/bin/libfftw3f-3.dll"
 test -f "$prefix/bin/libfftw3f_threads-3.dll"
+# NBMODES (D5): FFTW in doppia precisione, statica, per i modi MS di MSHV
+test -f "$prefix/lib/libfftw3.a"

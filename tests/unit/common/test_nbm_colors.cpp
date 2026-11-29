@@ -13,6 +13,9 @@
 #include "widgets/NbmCluster.hpp"
 #include "widgets/NbmMshvImport.hpp"
 #include "widgets/NbmAircraft.hpp"
+#include "lib/nbm_mscleaner.hpp"
+#include "lib/nbm_iqchan.hpp"
+#include <random>
 #include <QTemporaryDir>
 #include <QSignalSpy>
 #include <QTcpServer>
@@ -172,6 +175,66 @@ private slots:
     QCOMPARE (s.reply ("T 1"), QString {"RPRT -11\n"});
     QVERIFY (s.reply ("\\dump_state").startsWith ("0\n2\n"));
     QCOMPARE (s.reply ("F abc"), QString {"RPRT -1\n"});
+  }
+
+  // S1-S7: canalizzatore I/Q -> audio USB a 48 kHz (tono a dial+1000 esce a 1000 Hz, immagine sparisce)
+  void iqChannel_data ()
+  {
+    QTest::addColumn<double> ("fs");
+    for (double fs : {48000.0, 96000.0, 192000.0, 2048000.0}) QTest::newRow (qPrintable (QString::number (fs))) << fs;
+  }
+  void iqChannel ()
+  {
+    QFETCH (double, fs);
+    double const dial = 144.360e6, center = fs < 60000 ? dial : 144.350e6;
+    int const N = int (fs);
+    std::vector<std::complex<float>> x (N);
+    for (int i = 0; i < N; ++i)
+      x[i] = std::complex<float> (0.3 * std::polar (1.0, 2 * M_PI * (dial + 1000 - center) * i / fs)
+                                  + 0.3 * std::polar (1.0, 2 * M_PI * (dial - 1000 - center) * i / fs));
+    nbm::IqChannel ch {fs, center, dial};
+    QVERIFY (ch.inBand ());
+    std::vector<short> out;
+    for (int i = 0; i < N; i += 4096) ch.process (&x[i], std::min (4096, N - i), out);
+    QVERIFY (qAbs (int (out.size ()) - 48000) < 400);
+    auto tone = [&] (double f) {
+        std::complex<double> acc;
+        int const n0 = 4800, n = int (out.size ()) - n0;
+        for (int i = 0; i < n; ++i) acc += double (out[n0 + i]) * std::polar (1.0, -2 * M_PI * f * i / 48000);
+        return std::abs (acc) / n;
+      };
+    QVERIFY (qAbs (tone (1000) - 0.3 * 32767 / 2) < 200);       // ampiezza giusta
+    QVERIFY (tone (3000) < tone (1000) * 1e-3);                 // immagine LSB sotto -60 dB
+    QVERIFY (!nbm::IqChannel (fs, center, center + fs).inBand ());
+  }
+
+  // Display MS: ZAP portanti e NB2 che risparmia i ping
+  void msCleaner ()
+  {
+    int const n = 12000 * 6;
+    std::vector<short> x (n), y (n);
+    std::mt19937 rng {7};
+    std::normal_distribution<double> noise {0.0, 300.0};
+    auto power = [] (std::vector<short> const& v, int a, int b, double f) {   // potenza a una frequenza (DFT)
+        double re = 0, im = 0;
+        for (int i = a; i < b; ++i) {re += v[i] * std::cos (2 * M_PI * f * i / 12000); im += v[i] * std::sin (2 * M_PI * f * i / 12000);}
+        return (re * re + im * im) / double (b - a);
+      };
+    for (int i = 0; i < n; ++i) x[i] = short (noise (rng) + 3000 * std::sin (2 * M_PI * 1730.0 * i / 12000));
+    // un "ping" di 200 ms a 1500 Hz e un impulso di 2 ms
+    for (int i = 36000; i < 38400; ++i) x[i] = short (x[i] + 4000 * std::sin (2 * M_PI * 1500.0 * i / 12000));
+    for (int i = 50000; i < 50024; ++i) x[i] = 30000;
+    nbm_mscleaner_reset ();
+    int r = 0;
+    for (int i = 0; i < n; i += 3584) r = nbm_mscleaner_process (x.data () + i, y.data () + i, std::min (3584, n - i), 1, 1);
+    QCOMPARE (r & 0xff, 1);                                                      // una portante trovata
+    QVERIFY (power (y, 48000, 60000, 1730) < power (x, 48000, 60000, 1730) / 100);   // -20 dB almeno
+    QVERIFY (power (y, 36200, 38200, 1500) > power (x, 36200, 38200, 1500) * 0.5);   // il ping resta
+    for (int i = 50000; i < 50024; ++i) QCOMPARE (int (y[i]), 0);                   // l'impulso no
+    // spento = copia identica
+    nbm_mscleaner_reset ();
+    nbm_mscleaner_process (x.data (), y.data (), 3584, 0, 0);
+    QVERIFY (std::equal (x.begin (), x.begin () + 3584, y.begin ()));
   }
 
   // G4 popup 1, 2: aircraft scatter

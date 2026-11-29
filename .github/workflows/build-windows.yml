@@ -236,6 +236,7 @@ jobs:
             -DFFTW3_INCLUDE_DIR="${FFTW_PREFIX}/include" \
             -DFFTW3F_LIBRARY="${FFTW_PREFIX}/lib/libfftw3f.dll.a" \
             -DFFTW3F_THREADS_LIBRARY="${FFTW_PREFIX}/lib/libfftw3f_threads.dll.a" \
+            -DNBM_FFTW3_DOUBLE_LIBRARY="${FFTW_PREFIX}/lib/libfftw3.a" \
             -DWSJT_FFTW_VERSION="${FFTW_VERSION}" \
             -DBOOST_ROOT="${BOOST_PREFIX}" \
             -DBoost_USE_STATIC_LIBS=ON \

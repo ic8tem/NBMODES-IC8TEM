@@ -123,7 +123,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 // extern int volatile icw[NUM_CW_SYMBOLS];	    //Dits for CW ID
 
 //--------------------------------------------------------------- MainWindow
-namespace nbm {class PskHeard; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay;}
+namespace nbm {class PskHeard; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine;}
 namespace Ui {
 class MainWindow;
 }
@@ -1347,6 +1347,15 @@ private:
   void nbmClusterSpotDialog (QString const& decodedLine);
   void nbmApplyClusterSettings ();
   void nbmImportMshv ();   // G4 popup 6
+  void nbmResourcesWindow ();   // T1: Aiuto › Risorse
+  void nbmSdrDialog ();          // S1-S7: sorgente SDR
+  void nbmSelectMsMode (QString const& mode);   // D5: pillole FSK441/JTMS/ISCAT/JT6M
+  void nbmSyncMsPills ();
+  QMap<QString, QAction *> m_nbmMsPills;
+  QPointer<QWidget> m_nbmBars;
+  void nbmApplySdrConfig (bool restart);
+  double m_nbmSdrDial {0};
+  void nbmLogResources ();
   // P2: finestre per famiglia di modi, WAV salvati conservati per N giorni
   static QString nbmModeFamily (QString const& mode);
   void nbmSaveFamilyWindows (QString const& family);
@@ -1360,6 +1369,17 @@ private:
   void nbmAircraftKst ();
   QObject * m_nbmAs {nullptr};
   QPointer<nbm::PingDisplay> m_nbmPing;   // G3
+  nbm::MshvEngine * m_nbmMshv {nullptr};   // D5: modi MS di MSHV
+  void nbmFastDecodeLine (QString message);
+  QString m_nbmFastModeLabel;
+  Frequency m_nbmFastFreqOverride {0};
+  bool m_nbmSecondChannelLine {false};               // frequenza da scrivere in ALL.TXT per il secondo canale
+  QPointer<nbm::MshvEngine> m_nbmMshv2;              // decoder del secondo canale SDR (doppio ascolto)
+  QVector<short> m_nbmCh2Buf;
+  qint64 m_nbmCh2Period {-1};
+  void nbmSecondChannel (QVector<short> const& samples, qint64 utcMs);                        // D5: modo da scrivere in ALL.TXT per le righe MSHV
+  int nbmMsTxModeId () const;                       // D5: 0 = MSK144, 1..6 modi MSHV
+  void nbmGenMsTxWave (char const * message, char * msgsent);
   void nbmPingPick (double t0, double t1, bool wide);
   void nbmLoadFilter ();
   void nbmFilterDialog ();

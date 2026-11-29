@@ -90,6 +90,15 @@
 #include "NbmRigServer.hpp"
 #include "NbmCluster.hpp"
 #include "NbmPingDisplay.hpp"
+#include "NbmMshvEngine.hpp"
+#include "nbm_ms_txgen.hpp"
+#include "Audio/NbmSdrInput.hpp"
+#include <QFormLayout>
+#include <QDoubleSpinBox>
+#include <QFileDialog>
+#include <QDialogButtonBox>
+#include "NbmResources.hpp"
+#include "lib/nbm_mscleaner.hpp"
 #include "NbmAircraft.hpp"
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
@@ -1122,6 +1131,20 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
   // G4 popup 1, 2, 4: aircraft scatter
   nbmSetupAircraft ();
+
+  // T1: misura delle risorse (Aiuto › Risorse, righe RISORSE nel log verboso ogni 5 minuti)
+  {
+    auto * act = new QAction {tr ("Resources (RAM and CPU)…"), this};
+    connect (act, &QAction::triggered, this, [this] {nbmResourcesWindow ();});
+    ui->menuHelp->addAction (act);
+    auto * t = new QTimer {this};
+    t->setInterval (5 * 60 * 1000);
+    connect (t, &QTimer::timeout, this, [this] {nbmLogResources ();});
+    t->start ();
+    QTimer::singleShot (90 * 1000, this, [this] {nbmLogResources ();});
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_RES_DEMO"))
+      QTimer::singleShot (4000, this, [this] {nbmResourcesWindow ();});
+  }
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_PING_DEMO"))
     QTimer::singleShot (4000, this, [this] {
         QFile f {qEnvironmentVariable ("NBM_PING_DEMO")};
@@ -1130,8 +1153,26 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         QVector<short> s (raw.size () / 2);
         memcpy (s.data (), raw.constData (), s.size () * 2);
         nbmShowMsDisplaySoon ();
+        if (qEnvironmentVariableIsSet ("NBM_PING_MODE"))
+          if (auto * b = m_nbmPing->findChild<QPushButton *> ("nbmPingMode_" + qEnvironmentVariable ("NBM_PING_MODE"))) b->click ();
         for (int k = 3584; k <= s.size (); k += 3584) m_nbmPing->feed (s.constData (), k, "094000", 30.0);
-        nbmPingPick (0.0, 30.0, true);      // tutte le decodifiche del periodo (linee rosse)
+        if (qEnvironmentVariableIsSet ("NBM_PING_MODE"))
+          {
+            m_nbmPing->feed (s.constData (), 3584, "094030", 30.0);   // fine periodo: decodifica MSHV
+            for (auto * b : m_nbmPing->findChildren<QPushButton *> ())
+              if (b->isCheckable () && !b->objectName ().startsWith ("nbmPingMode")) b->setChecked (true);
+            return;
+          }
+        if (qEnvironmentVariableIsSet ("NBM_PING_AUTO"))
+          {
+            m_nbmPing->setAuto (true);
+            m_nbmPing->feed (s.constData (), 3584, "094030", 30.0);   // nuovo periodo: parte la rete (N1)
+            m_nbmPing->findChild<QPushButton *> ()->parentWidget ();
+            for (auto * b : m_nbmPing->findChildren<QPushButton *> ())
+              if (b->isCheckable () && !b->objectName ().startsWith ("nbmPingMode")) b->setChecked (true);   // periodo precedente
+          }
+        else
+          nbmPingPick (0.0, 30.0, true);      // tutte le decodifiche del periodo (linee rosse)
         QTimer::singleShot (500, this, [this] {
             if (auto * full = m_nbmPing->findChildren<QWidget *> ().value (0)) Q_UNUSED (full);
           });
@@ -1160,6 +1201,36 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     connect (t, &QTimer::timeout, this, [this] {nbmPruneSavedWav ();});
     t->start ();
     QTimer::singleShot (60000, this, [this] {nbmPruneSavedWav ();});
+  }
+
+  // S1-S7: ricezione da SDR (menu File); la frequenza della radio segue nel canale I/Q
+  {
+    if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
+      connect (sdr, &nbm::SdrAudioInput::secondChannel, this, &MainWindow::nbmSecondChannel, Qt::QueuedConnection);
+    auto * act = new QAction {tr ("SDR receive source…"), this};
+    connect (act, &QAction::triggered, this, [this] {nbmSdrDialog ();});
+    ui->menuFile->insertAction (ui->menuFile->actions ().value (0), act);
+    nbmApplySdrConfig (false);
+    auto * t = new QTimer {this};
+    t->setInterval (500);
+    connect (t, &QTimer::timeout, this, [this] {
+        nbmSyncMsPills ();                    // D5: pillole dei modi MS allineate al modo e al display MS
+        double const rf = double (m_operatingFrequency.rx ());
+        if (rf > 0 && rf != m_nbmSdrDial)
+          {
+            m_nbmSdrDial = rf;
+            if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
+              QMetaObject::invokeMethod (sdr, "setDial", Qt::QueuedConnection, Q_ARG (double, rf));
+          }
+      });
+    t->start ();
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_SDR_DEMO"))
+      QTimer::singleShot (4000, this, [this] {nbmSdrDialog ();});
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_MSPILL_DEMO"))
+      QTimer::singleShot (4000, this, [this] {
+          nbmSelectMsMode (qEnvironmentVariable ("NBM_MSPILL_DEMO"));
+          QTimer::singleShot (1500, this, [this] {if (m_nbmPing) m_nbmPing->move (0, 1000); activateWindow ();});
+        });
   }
 
   // G4 popup 6: importazione da MSHV-IC8TEM voce per voce (menu File)
@@ -1442,7 +1513,9 @@ void MainWindow::nbmRefreshMockup ()
         if (!mk.noAudioWarned)
           {
             mk.noAudioWarned = true;
-            QString const source = m_tci_audio ? tr ("the radio's TCI audio")
+            auto * sdrIn = qobject_cast<nbm::SdrAudioInput *> (m_soundInput);
+            QString const source = (sdrIn && m_settings->value ("NBM/Sdr/Enabled", false).toBool ()) ? tr ("the SDR")
+              : m_tci_audio ? tr ("the radio's TCI audio")
               : tr ("sound card «%1»").arg (m_config.audio_input_device ().isNull ()
                                               ? tr ("none chosen") : m_config.audio_input_device ().deviceName ());
             LOG_WARN ("Nessun audio in ricezione da " << (now - last) / 1000 << " s: sorgente "
@@ -1487,6 +1560,53 @@ void MainWindow::nbmShowMsDisplaySoon ()
       connect (m_nbmPing.data (), &nbm::PingDisplay::pick, this, [this] (double t0, double t1, bool wide) {
           nbmPingPick (t0, t1, wide);
         });
+      m_nbmPing->setCleaning (m_settings->value ("NBM/MsZap", false).toBool (), m_settings->value ("NBM/MsNb", false).toBool ());
+      // D5: modi MS di MSHV in ricezione dal display (FSK441, JTMS, ISCAT, JT6M)
+      m_nbmMshv = new nbm::MshvEngine {this};
+      connect (m_nbmPing.data (), &nbm::PingDisplay::msModeChanged, this, [this] (QString const& mode) {
+          if (mode == "MSK144") m_nbmMshv->release ();
+          else m_nbmMshv->setMode (mode);
+          nbmSyncMsPills ();
+          LOG_INFO ("Display MS: modo di ricezione " << mode);
+        });
+      connect (m_nbmPing.data (), &nbm::PingDisplay::periodCompleted, this, [this] (nbm::PingPeriod const& p) {
+          if (m_nbmPing->msMode () != "MSK144")
+            m_nbmMshv->decodePeriod (p.samples.constData (), p.samples.size (), p.utc);
+        });
+      connect (m_nbmMshv, &nbm::MshvEngine::decoded, this,
+               [this] (QString const& utc, double t, int ms, int db, int df, QString const& msg, bool picked) {
+          nbm::PingDecode d;
+          d.utc = utc;
+          d.t = t;
+          d.durationMs = ms;
+          d.snr = db;
+          d.df = df;
+          d.message = msg;
+          d.picked = picked;
+          if (m_nbmPing) m_nbmPing->addDecode (d);
+          // riga in Band activity nel formato dei modi veloci (come mskrtd: i6.6,i4,f5.1,i5,a4,a37)
+          if (m_mode == "MSK144" && !msg.trimmed ().isEmpty ())
+            {
+              int hms = utc.left (6).toInt ();
+              auto const line = QString::asprintf ("%06d%4d%5.1f%5d &  ", hms, qBound (-99, db, 999), t, df)
+                + msg.trimmed ().left (37).leftJustified (37);
+              m_nbmFastModeLabel = m_nbmMshv->mode ();
+              nbmFastDecodeLine (line);
+              m_nbmFastModeLabel.clear ();
+            }
+          LOG_INFO ("Display MS, " << m_nbmMshv->mode () << ": " << utc << ' ' << t << " s " << db << " dB " << ms << " ms " << msg);
+        });
+      m_nbmPing->setAuto (m_settings->value ("NBM/MsAutoNet", false).toBool ());
+      connect (m_nbmPing.data (), &nbm::PingDisplay::autoChanged, this, [this] (bool on) {
+          m_settings->setValue ("NBM/MsAutoNet", on);
+          LOG_INFO ("Display MS: decodifica automatica con la rete neurale (N1) " << (on ? "accesa" : "spenta"));
+        });
+      connect (m_nbmPing.data (), &nbm::PingDisplay::cleaningChanged, this, [this] (bool zap, bool nb) {
+          m_settings->setValue ("NBM/MsZap", zap);
+          m_settings->setValue ("NBM/MsNb", nb);
+          nbm_mscleaner_reset ();
+          LOG_INFO ("Display MS: ZAP portanti " << (zap ? "acceso" : "spento") << ", NB2 " << (nb ? "acceso" : "spento"));
+        });
       auto const g = m_settings->value ("NBM/PingDisplayGeometry").toByteArray ();
       if (!g.isEmpty ()) m_nbmPing->restoreGeometry (g);
     }
@@ -1497,11 +1617,20 @@ void MainWindow::nbmShowMsDisplaySoon ()
 
 void MainWindow::nbmPingPick (double t0, double t1, bool wide)
 {
+  if (m_nbmPing && m_nbmMshv && m_nbmPing->msMode () != "MSK144")
+    {
+      auto const& per = m_nbmPing->pickSource ();
+      LOG_INFO ("Display MS, " << m_nbmMshv->mode () << ": clic " << (wide ? "destro " : "sinistro ") << t0 << "-" << t1 << " s");
+      m_nbmMshv->decodePick (per.samples.constData (), per.samples.size (), t0, t1, wide, per.utc);
+      return;
+    }
   if (!m_nbmPing || (m_mode != "MSK144" && !qEnvironmentVariableIsSet ("NBM_PING_DEMO"))) return;
-  auto const& per = m_nbmPing->shown ();
+  auto const& per = m_nbmPing->pickSource ();
   if (per.samples.size () < 7168) return;
   QVector<short> audio = per.samples;
   int npts = audio.size ();
+  bool const zap = m_settings->value ("NBM/MsZap", false).toBool (), nb = m_settings->value ("NBM/MsNb", false).toBool ();
+  if (zap || nb) nbm_mscleaner_process_once (per.samples.constData (), audio.data (), npts, zap, nb);
   float ft0 = float (t0), ft1 = float (t1);
   int nutc = per.utc.toInt ();
   int ntol = ui->sbFtol->value ();
@@ -3912,4 +4041,300 @@ void MainWindow::nbmPruneSavedWav ()
       }
   if (removed) LOG_INFO ("WAV salvati: tolti " << removed << " file piu' vecchi di " << days << " giorni (" << bytes / 1048576 << " MB) da "
                          << dir.absolutePath ());
+}
+
+// ---------------------------------------------------------------- T1: misura delle risorse
+void MainWindow::nbmLogResources ()
+{
+  static QHash<qint64, QPair<double, qint64>> last;   // pid -> (CPU s, ms del momento)
+  auto const now = QDateTime::currentMSecsSinceEpoch ();
+  QStringList parts;
+  double ram = 0, commit = 0;
+  for (auto const& u : nbm::measureProcesses ())
+    {
+      QString cpu {"?"};
+      if (last.contains (u.pid) && now > last[u.pid].second)
+        cpu = QString::number (100.0 * (u.cpuSeconds - last[u.pid].first) / ((now - last[u.pid].second) / 1000.0), 'f', 1);
+      last[u.pid] = {u.cpuSeconds, now};
+      parts << QString {"%1 RAM %2 MB impegnata %3 MB CPU %4% thread %5"}.arg (u.name).arg (u.ramMB, 0, 'f', 0)
+               .arg (u.commitMB, 0, 'f', 0).arg (cpu).arg (u.threads);
+      ram += u.ramMB;
+      commit += u.commitMB;
+    }
+  LOG_INFO ("RISORSE modo " << m_mode << ", totale RAM " << qRound (ram) << " MB, impegnata " << qRound (commit) << " MB; "
+            << parts.join ("; ") << " (CPU % su un nucleo, " << nbm::cpuCount () << " nuclei)");
+}
+
+void MainWindow::nbmResourcesWindow ()
+{
+  auto * dlg = new QDialog {this, Qt::Window};
+  dlg->setAttribute (Qt::WA_DeleteOnClose);
+  dlg->setWindowTitle (tr ("Resources (RAM and CPU)"));
+  dlg->resize (720, 300);
+  auto * v = new QVBoxLayout {dlg};
+  auto * title = new QLabel {tr ("Resources (RAM and CPU)"), dlg};
+  title->setObjectName ("nbmCardTitle");
+  v->addWidget (title);
+  auto * table = new QTableWidget {0, 6, dlg};
+  table->setHorizontalHeaderLabels ({tr ("Process"), tr ("RAM in use"), tr ("Committed"), tr ("CPU now"), tr ("CPU total"), tr ("Threads")});
+  table->verticalHeader ()->hide ();
+  table->setEditTriggers (QAbstractItemView::NoEditTriggers);
+  table->horizontalHeader ()->setSectionResizeMode (0, QHeaderView::Stretch);
+  v->addWidget (table, 1);
+  auto * note = new QLabel {tr ("CPU now = percentage of one core in the last 2 s (%1 cores). Every 5 minutes the same values "
+                                "go into the verbose log as RISORSE lines, for before/after comparisons.").arg (nbm::cpuCount ()), dlg};
+  note->setWordWrap (true);
+  note->setObjectName ("nbmMuted");
+  v->addWidget (note);
+  auto * timer = new QTimer {dlg};
+  auto * prev = new QHash<qint64, QPair<double, qint64>>;
+  connect (dlg, &QObject::destroyed, [prev] {delete prev;});
+  auto refresh = [table, prev] {
+      auto const now = QDateTime::currentMSecsSinceEpoch ();
+      auto const list = nbm::measureProcesses ();
+      table->setRowCount (list.size ());
+      for (int r = 0; r < list.size (); ++r)
+        {
+          auto const& u = list[r];
+          QString cpu {"…"};
+          if (prev->contains (u.pid) && now > (*prev)[u.pid].second)
+            cpu = QString::number (100.0 * (u.cpuSeconds - (*prev)[u.pid].first) / ((now - (*prev)[u.pid].second) / 1000.0), 'f', 1) + " %";
+          (*prev)[u.pid] = {u.cpuSeconds, now};
+          QStringList const cells {u.name, QString::number (u.ramMB, 'f', 0) + " MB", QString::number (u.commitMB, 'f', 0) + " MB",
+                                   cpu, QString::number (u.cpuSeconds, 'f', 1) + " s", QString::number (u.threads)};
+          for (int c = 0; c < cells.size (); ++c) table->setItem (r, c, new QTableWidgetItem {cells[c]});
+        }
+    };
+  connect (timer, &QTimer::timeout, dlg, refresh);
+  refresh ();
+  timer->start (2000);
+  dlg->show ();
+}
+
+// D5: modo MS in trasmissione = modo scelto nel display MS (MSK144 resta il generatore originale)
+int MainWindow::nbmMsTxModeId () const
+{
+  if (m_mode != "MSK144" || !m_nbmPing) return 0;
+  int const id = nbm::MshvEngine::mshvModeId (m_nbmPing->msMode ());
+  return id > 0 ? id : 0;
+}
+
+void MainWindow::nbmGenMsTxWave (char const * message, char * msgsent)
+{
+  int const id = nbmMsTxModeId ();
+  QByteArray const text = QByteArray (message, 37).trimmed ().toUpper ();
+  std::vector<float> w;
+  int const n = nbm_ms_txgen_48k (text.constData (), id, w);
+  size_t const cap = sizeof foxcom_.wave / sizeof foxcom_.wave[0];
+  size_t const m = std::min (size_t (n), cap);
+  for (size_t i = 0; i < m; ++i) foxcom_.wave[i] = 0.95f * w[i];
+  std::fill (foxcom_.wave + m, foxcom_.wave + std::min (cap, m + 48000), 0.f);
+  std::fill_n (msgsent, 37, ' ');
+  std::copy (text.cbegin (), text.cbegin () + std::min (37, int (text.size ())), msgsent);
+  LOG_INFO ("TX MS " << m_nbmPing->msMode () << ": \"" << text.constData () << "\" " << n << " campioni a 48 kHz");
+}
+
+// S1-S7: configurazione della sorgente SDR (impostazioni NBM/Sdr/*) passata alla sorgente audio
+void MainWindow::nbmApplySdrConfig (bool restart)
+{
+  auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput);
+  if (!sdr) return;
+  QVariantMap c;
+  c["enabled"] = m_settings->value ("NBM/Sdr/Enabled", false).toBool ();
+  c["backend"] = m_settings->value ("NBM/Sdr/Backend", "file").toString ();
+  c["device"] = m_settings->value ("NBM/Sdr/Device").toString ();
+  c["centerHz"] = m_settings->value ("NBM/Sdr/CenterHz", 28000000.0).toDouble ();
+  c["rate"] = m_settings->value ("NBM/Sdr/Rate", 192000.0).toDouble ();
+  c["loOffsetHz"] = m_settings->value ("NBM/Sdr/LoOffsetHz", 0.0).toDouble ();
+  c["gainDb"] = m_settings->value ("NBM/Sdr/GainDb", 0.0).toDouble ();
+  c["sdrplayLna"] = m_settings->value ("NBM/Sdr/SdrplayLna", 2).toInt ();
+  c["sdrplayGr"] = m_settings->value ("NBM/Sdr/SdrplayGr", 40).toInt ();
+  c["sdrplayAgc"] = m_settings->value ("NBM/Sdr/SdrplayAgc", false).toBool ();
+  c["ch2Enabled"] = m_settings->value ("NBM/Sdr/Ch2Enabled", false).toBool ();
+  c["ch2DialHz"] = m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble ();
+  QMetaObject::invokeMethod (sdr, "setConfig", Qt::QueuedConnection, Q_ARG (QVariantMap, c));
+  LOG_INFO ("SDR: configurazione " << (c["enabled"].toBool () ? "accesa" : "spenta") << ", motore "
+            << c["backend"].toString () << ", centro " << c["centerHz"].toDouble () << " Hz, LO transverter "
+            << c["loOffsetHz"].toDouble () << " Hz");
+  if (restart && m_monitoring && !m_tci_audio) startSoundcardInputStream ();
+}
+
+void MainWindow::nbmSdrDialog ()
+{
+  QDialog d {this};
+  d.setWindowTitle (tr ("SDR receive source"));
+  auto * form = new QFormLayout;
+  auto * enabled = new QCheckBox {tr ("Receive from the SDR instead of the sound card (TX stays on the radio)")};
+  enabled->setChecked (m_settings->value ("NBM/Sdr/Enabled", false).toBool ());
+  form->addRow (enabled);
+  auto * backend = new QComboBox;
+  QMap<QString, QString> labels {{"file", tr ("I/Q WAV file (I left, Q right)")},
+                                 {"extio", tr ("ExtIO DLL (HDSDR; IC-7610 I/Q with the Icom DLL)")},
+                                 {"sdrplay", tr ("SDRplay RSP (SDRplay API 3.x)")},
+                                 {"tci", tr ("TCI I/Q (ExpertSDR, SunSDR; address in File or DLL, e.g. localhost:40001)")}};
+  for (auto const& n : nbm::iqBackendNames ()) backend->addItem (labels.value (n, n), n);
+  backend->setCurrentIndex (qMax (0, backend->findData (m_settings->value ("NBM/Sdr/Backend", "file"))));
+  form->addRow (tr ("Source"), backend);
+  auto * device = new QLineEdit {m_settings->value ("NBM/Sdr/Device").toString ()};
+  auto * browse = new QPushButton {tr ("Browse…")};
+  auto * row = new QHBoxLayout;
+  row->addWidget (device, 1);
+  row->addWidget (browse);
+  form->addRow (tr ("File or DLL"), row);
+  connect (browse, &QPushButton::clicked, &d, [&] {
+      auto const f = QFileDialog::getOpenFileName (&d, tr ("SDR source"), device->text (),
+                                                   backend->currentData () == "file" ? tr ("WAV (*.wav)") : tr ("DLL (*.dll)"));
+      if (!f.isEmpty ()) device->setText (QDir::toNativeSeparators (f));
+    });
+  auto * center = new QDoubleSpinBox;
+  center->setDecimals (6);
+  center->setRange (0.001, 6000.0);
+  center->setSuffix (" MHz");
+  center->setValue (m_settings->value ("NBM/Sdr/CenterHz", 28000000.0).toDouble () / 1e6);
+  form->addRow (tr ("Center frequency (IF)"), center);
+  auto * rate = new QComboBox;
+  for (int r : {48000, 96000, 192000, 384000, 768000, 2000000, 2048000}) rate->addItem (QString::number (r), r);
+  rate->setCurrentIndex (qMax (0, rate->findData (m_settings->value ("NBM/Sdr/Rate", 192000.0).toInt ())));
+  form->addRow (tr ("Sample rate (S/s)"), rate);
+  auto * lo = new QDoubleSpinBox;
+  lo->setDecimals (6);
+  lo->setRange (-6000.0, 6000.0);
+  lo->setSuffix (" MHz");
+  lo->setValue (m_settings->value ("NBM/Sdr/LoOffsetHz", 0.0).toDouble () / 1e6);
+  form->addRow (tr ("Transverter offset (RF − IF)"), lo);
+  auto * gain = new QDoubleSpinBox;
+  gain->setRange (-40.0, 40.0);
+  gain->setSuffix (" dB");
+  gain->setValue (m_settings->value ("NBM/Sdr/GainDb", 0.0).toDouble ());
+  form->addRow (tr ("Audio gain"), gain);
+  auto * lna = new QSpinBox;
+  lna->setRange (0, 27);
+  lna->setValue (m_settings->value ("NBM/Sdr/SdrplayLna", 2).toInt ());
+  auto * gr = new QSpinBox;
+  gr->setRange (20, 59);
+  gr->setSuffix (" dB");
+  gr->setValue (m_settings->value ("NBM/Sdr/SdrplayGr", 40).toInt ());
+  auto * agc = new QCheckBox {tr ("AGC")};
+  agc->setChecked (m_settings->value ("NBM/Sdr/SdrplayAgc", false).toBool ());
+  auto * rsp = new QHBoxLayout;
+  rsp->addWidget (new QLabel {tr ("LNA state")});
+  rsp->addWidget (lna);
+  rsp->addWidget (new QLabel {tr ("gain reduction")});
+  rsp->addWidget (gr);
+  rsp->addWidget (agc);
+  rsp->addStretch ();
+  form->addRow (tr ("SDRplay RSP"), rsp);
+  auto * ch2 = new QCheckBox {tr ("Second channel (dual listening)")};
+  ch2->setChecked (m_settings->value ("NBM/Sdr/Ch2Enabled", false).toBool ());
+  auto * ch2f = new QDoubleSpinBox;
+  ch2f->setDecimals (6);
+  ch2f->setRange (0.001, 6000.0);
+  ch2f->setSuffix (" MHz");
+  ch2f->setValue (m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble () / 1e6);
+  auto * ch2m = new QComboBox;
+  ch2m->addItems ({"FSK441", "MSK144", "JTMS", "FSK315", "ISCAT-A", "ISCAT-B", "JT6M"});
+  ch2m->setCurrentText (m_settings->value ("NBM/Sdr/Ch2Mode", "FSK441").toString ());
+  auto * c2 = new QHBoxLayout;
+  c2->addWidget (ch2);
+  c2->addWidget (ch2f);
+  c2->addWidget (ch2m);
+  c2->addStretch ();
+  form->addRow (tr ("Dual listening"), c2);
+  auto * note = new QLabel {tr ("The SDRplay API and the Icom ExtIO DLL are not included: install them from "
+                                "<a href=\"https://www.sdrplay.com/api/\">sdrplay.com</a> and from the Icom site. "
+                                "Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.")};
+  note->setWordWrap (true);
+  note->setOpenExternalLinks (true);
+  form->addRow (note);
+  auto * buttons = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel};
+  connect (buttons, &QDialogButtonBox::accepted, &d, &QDialog::accept);
+  connect (buttons, &QDialogButtonBox::rejected, &d, &QDialog::reject);
+  auto * v = new QVBoxLayout {&d};
+  v->addLayout (form);
+  v->addWidget (buttons);
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_SDR_DEMO"))
+    QTimer::singleShot (25000, &d, &QDialog::reject);
+  if (d.exec () != QDialog::Accepted) return;
+  m_settings->setValue ("NBM/Sdr/Enabled", enabled->isChecked ());
+  m_settings->setValue ("NBM/Sdr/Backend", backend->currentData ());
+  m_settings->setValue ("NBM/Sdr/Device", device->text ());
+  m_settings->setValue ("NBM/Sdr/CenterHz", center->value () * 1e6);
+  m_settings->setValue ("NBM/Sdr/Rate", rate->currentData ());
+  m_settings->setValue ("NBM/Sdr/LoOffsetHz", lo->value () * 1e6);
+  m_settings->setValue ("NBM/Sdr/GainDb", gain->value ());
+  m_settings->setValue ("NBM/Sdr/SdrplayLna", lna->value ());
+  m_settings->setValue ("NBM/Sdr/SdrplayGr", gr->value ());
+  m_settings->setValue ("NBM/Sdr/SdrplayAgc", agc->isChecked ());
+  m_settings->setValue ("NBM/Sdr/Ch2Enabled", ch2->isChecked ());
+  m_settings->setValue ("NBM/Sdr/Ch2DialHz", ch2f->value () * 1e6);
+  m_settings->setValue ("NBM/Sdr/Ch2Mode", ch2m->currentText ());
+  nbmApplySdrConfig (true);
+}
+
+// D5: una pillola FSK441/JTMS/ISCAT/JT6M porta la radio in MSK144 e il display MS nel modo MSHV
+void MainWindow::nbmSelectMsMode (QString const& mode)
+{
+  LOG_INFO ("Modo MS " << mode << " dalla fascia dei modi");
+  if (!ui->actionMSK144->isChecked ()) ui->actionMSK144->trigger ();
+  nbmShowMsDisplaySoon ();
+  QTimer::singleShot (0, this, [this, mode] {
+      if (m_nbmPing)
+        if (auto * b = m_nbmPing->findChild<QPushButton *> ("nbmPingMode_" + mode)) b->click ();
+      nbmSyncMsPills ();
+    });
+}
+
+void MainWindow::nbmSyncMsPills ()
+{
+  QString const ms = (m_mode == "MSK144" && m_nbmPing) ? m_nbmPing->msMode () : QString {};
+  for (auto it = m_nbmMsPills.begin (); it != m_nbmMsPills.end (); ++it)
+    it.value ()->setChecked (!ms.isEmpty () && ms.startsWith (it.key ()));
+  // la pillola MSK144 resta accesa solo se il modo MS e' davvero MSK144
+  if (m_nbmBars)
+    for (auto * b : m_nbmBars->findChildren<QPushButton *> ())
+      if (b->text () == "MSK144" && b->isCheckable ())
+        b->setChecked (m_mode == "MSK144" && (ms.isEmpty () || ms == "MSK144"));
+}
+
+// venerdi' 4/12: doppio ascolto. Il secondo canale dell'SDR (es. FSK441 a 144,370 mentre la radio e'
+// su MSK144 a 144,360) si accumula per periodi e va al decoder di MSHV; le decodifiche entrano in
+// Attivita' di banda e in ALL.TXT con il loro modo e la loro frequenza, senza comandare la TX.
+void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
+{
+  QString const mode = m_settings->value ("NBM/Sdr/Ch2Mode", "FSK441").toString ();
+  double const tr = (m_mode == "MSK144" || m_mode == "FT8" || m_mode == "FT4") && m_TRperiod >= 15 ? m_TRperiod : 30.0;
+  qint64 const per = qint64 (tr * 1000);
+  qint64 const idx = utcMs / per;
+  if (m_nbmCh2Period >= 0 && idx != m_nbmCh2Period && m_nbmCh2Buf.size () >= 12000)
+    {
+      if (!m_nbmMshv2)
+        {
+          m_nbmMshv2 = new nbm::MshvEngine {this};
+          m_nbmMshv2->setAllowMsk144 (true);
+          connect (m_nbmMshv2.data (), &nbm::MshvEngine::decoded, this,
+                   [this] (QString const& utc, double t, int, int db, int df, QString const& msg, bool) {
+              if (msg.trimmed ().isEmpty ()) return;
+              auto const line = QString::asprintf ("%06d%4d%5.1f%5d &  ", utc.left (6).toInt (), qBound (-99, db, 999), t, df)
+                + msg.trimmed ().left (37).leftJustified (37);
+              m_nbmFastModeLabel = m_nbmMshv2->mode ();
+              m_nbmFastFreqOverride = Frequency (m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble ());
+              m_nbmSecondChannelLine = true;
+              LOG_INFO ("Doppio ascolto, " << m_nbmFastModeLabel << " " << m_nbmFastFreqOverride << " Hz: " << line);
+              nbmFastDecodeLine (line);
+              m_nbmSecondChannelLine = false;
+              m_nbmFastFreqOverride = 0;
+              m_nbmFastModeLabel.clear ();
+            });
+        }
+      if (m_nbmMshv2->mode () != mode.toUpper ()) m_nbmMshv2->setMode (mode);
+      auto const utc = QDateTime::fromMSecsSinceEpoch (m_nbmCh2Period * per, Qt::UTC).toString ("hhmmss");
+      m_nbmMshv2->decodePeriod (m_nbmCh2Buf.constData (), m_nbmCh2Buf.size (), utc);
+      m_nbmCh2Buf.clear ();
+    }
+  else if (idx != m_nbmCh2Period)
+    m_nbmCh2Buf.clear ();
+  m_nbmCh2Period = idx;
+  m_nbmCh2Buf += x;
+  int const cap = int (tr * 12000);
+  if (m_nbmCh2Buf.size () > cap) m_nbmCh2Buf.remove (0, m_nbmCh2Buf.size () - cap);
 }
