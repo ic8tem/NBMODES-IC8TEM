@@ -5866,6 +5866,7 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
   dec_data.params.emedelay=0.0;
   if(m_config.decode_at_52s()) dec_data.params.emedelay=2.5;
   dec_data.params.minSync=nbm::shown (ui->syncSpinBox) ? m_minSync : 0;
+  nbmWriteDriftConfig ();   // NBMODES (D2): drift acceso/spento e frequenza per il decoder
   dec_data.params.nexp_decode=int(m_specOp);
   if(dec_data.params.nexp_decode==5) dec_data.params.nexp_decode=1;  //NA VHF, WW Digi, ARRL Digi contests
   if(dec_data.params.nexp_decode==8) dec_data.params.nexp_decode=1;  //and Q65 Pileup all use 4-character

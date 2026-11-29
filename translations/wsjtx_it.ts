@@ -11747,6 +11747,10 @@ Controlla l&apos;antenna</translation>
         <source>Port %1 is already in use (is another rigctld running?)</source>
         <translation>La porta %1 è già in uso (c&apos;è un altro rigctld avviato?)</translation>
     </message>
+    <message>
+        <source>FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) is not decoded, NBMODES looks for a linear drift up to ±2 Hz/s, corrects it and decodes again. Lines recovered this way end with &quot;d&quot;. Method of MadModem by IZ6NNH.</source>
+        <translation>FT8, dal 144 MHz in su: quando il DX (o, senza nominativo DX, un segnale vicino alla frequenza RX) non viene decodificato, NBMODES cerca un drift lineare fino a ±2 Hz/s, lo corregge e decodifica di nuovo. Le righe recuperate così finiscono con &quot;d&quot;. Metodo di MadModem di IZ6NNH.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

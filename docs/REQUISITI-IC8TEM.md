@@ -93,7 +93,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | # | Requisito | Stato |
 |---|-----------|-------|
 | D1 | Q65: correzioni 1-7 dalla revisione del 28/11 | FATTO rc4a (correzioni 1-7; simulazioni: piu' decodifiche con spread largo, nessuna falsa) |
-| D2 | FT8 recupero drift (MadModem) | NON ANCORA – rc4 |
+| D2 | FT8 recupero drift (MadModem) | FATTO rc4a (metodo MadModem nel decoder FT8: da 144 MHz, solo se il DX o un segnale vicino a RX non e' decodificato; ricerca sui sincronismi, de-chirp, LDPC+CRC normali; righe con "d". Simulazioni: drift 1,0 Hz/s 1->10/10, 1,8 Hz/s 0->10/10, -1,5 Hz/s a -20 dB 0->9/10, nessuna decodifica falsa in piu', +0,07 s) |
 | D3 | Q65 Pile-up da MSHV-IC8TEM | NON ANCORA (grigio) |
 | D4 | NB2 con e senza, AP storico, decoder SD MSHV, superldpc Decodium | NON ANCORA / da verificare |
 | D5 | Modi MSKMS, FSK441, JTMS, ISCAT, JT6M | NON ANCORA (grigi) |

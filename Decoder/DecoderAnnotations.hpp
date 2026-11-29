@@ -8,7 +8,8 @@ namespace DecoderAnnotations
 {
   inline QString ap_suffix_pattern ()
   {
-    return QStringLiteral (R"((?:\?\s)?(?:a[0-9]|q[0-9][0-9]?))");
+    // NBMODES-IC8TEM (D2): "d" finale = recuperato col drift
+    return QStringLiteral (R"((?:\?\s)?(?:a[0-9]|q[0-9][0-9]?|(?<=\s)d(?=\s*$)))");
   }
 
   inline QString normalized_message (QString message)

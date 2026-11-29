@@ -74,6 +74,7 @@
 #include "Audio/RxGain.hpp"
 #include "displaytext.h"
 #include <QSettings>
+#include <QTextStream>
 #include <QProgressBar>
 #include <QActionGroup>
 #include <QPlainTextEdit>
@@ -696,7 +697,20 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     l->setSpacing (8);
     l->addWidget (label (tr ("Decode"), "nbmCardTitle", c));
     l->addWidget (soonCheck (tr ("Noise blanker NB2 (with and without)"), c));
-    l->addWidget (soonCheck (tr ("Drift recovery ±2 Hz/s (from 144 MHz)"), c));
+    {
+      // D2: recupero del drift (MadModem), dal 144 MHz in su, solo FT8
+      auto * drift = new QCheckBox {tr ("Drift recovery ±2 Hz/s (from 144 MHz)"), c};
+      drift->setToolTip (tr ("FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) "
+                             "is not decoded, NBMODES looks for a linear drift up to ±2 Hz/s, corrects it and decodes again. "
+                             "Lines recovered this way end with \"d\". Method of MadModem by IZ6NNH."));
+      drift->setChecked (m_settings->value ("NBM/DriftRecovery", false).toBool ());
+      connect (drift, &QCheckBox::toggled, this, [this] (bool on) {
+          m_settings->setValue ("NBM/DriftRecovery", on);
+          LOG_INFO ("Recupero del drift FT8: " << (on ? "acceso" : "spento"));
+          nbmWriteDriftConfig ();
+        });
+      l->addWidget (drift);
+    }
     l->addWidget (soonCheck (tr ("AP history"), c));
     auto * row = new QHBoxLayout;
     row->addWidget (new QLabel {tr ("Depth"), c}, 1);
@@ -2207,4 +2221,14 @@ void MainWindow::nbmAlc (Transceiver::TransceiverState const& s)
       ui->outAttenuation->setValue (std::min (ui->outAttenuation->maximum (), ui->outAttenuation->value () + 5));
       LOG_INFO ("ALC " << s.alc () / 10. << " %: Vol TX abbassato a " << ui->outAttenuation->value () / 10. << " dB di attenuazione");
     }
+}
+
+// D2: impostazioni del recupero del drift per il decoder (file nella cartella temporanea)
+void MainWindow::nbmWriteDriftConfig ()
+{
+  QFile f {QDir {m_config.temp_dir ()}.absoluteFilePath ("nbm_drift.cfg")};
+  if (!f.open (QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate)) return;
+  bool const on = m_settings->value ("NBM/DriftRecovery", false).toBool () && m_mode == "FT8";
+  QTextStream out {&f};
+  out << (on ? 1 : 0) << ' ' << 2.0 << ' ' << qint64 (m_operatingFrequency.rx ()) << '\n';
 }

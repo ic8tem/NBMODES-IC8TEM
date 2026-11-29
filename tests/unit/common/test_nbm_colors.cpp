@@ -10,6 +10,8 @@
 #include "widgets/NbmWspr.hpp"
 #include "widgets/NbmRigServer.hpp"
 #include <QTemporaryDir>
+#include <random>
+#include "nbm_ftdrift.hpp"
 #include "models/Bands.hpp"
 #include "models/StationList.hpp"
 
@@ -157,6 +159,41 @@ private slots:
     QCOMPARE (s.reply ("T 1"), QString {"RPRT -11\n"});
     QVERIFY (s.reply ("\\dump_state").startsWith ("0\n2\n"));
     QCOMPARE (s.reply ("F abc"), QString {"RPRT -1\n"});
+  }
+
+  // D2: segnale tipo FT8 (Costas 3x7 + simboli a caso) con drift di 1,6 Hz/s nel rumore:
+  // la ricerca deve trovare il drift e il de-chirp deve riportarlo a frequenza costante
+  void ft8DriftSearchAndDechirp ()
+  {
+    int const n = 15 * 12000;
+    std::vector<double> x (n, 0.0);
+    std::mt19937 rng {7};
+    std::normal_distribution<double> noise {0.0, 1.0};
+    std::uniform_int_distribution<int> tone {0, 7};
+    int const costas[7] = {3, 1, 4, 0, 6, 5, 2};
+    double const f0 = 1500.0, drift = 1.6, start = 0.5, sps = 1920.0 / 12000.0, mid = start + 79 * sps / 2;
+    double phase = 0.0;
+    for (int s = 0; s < 79; ++s)
+      {
+        int t = tone (rng);
+        if (s < 7) t = costas[s];
+        else if (s >= 36 && s < 43) t = costas[s - 36];
+        else if (s >= 72) t = costas[s - 72];
+        for (int k = 0; k < 1920; ++k)
+          {
+            int const i = int (start * 12000) + s * 1920 + k;
+            double const ts = i / 12000.0;
+            double const f = f0 + 6.25 * t + drift * (ts - mid);
+            phase += 2 * M_PI * f / 12000.0;
+            x[i] += 30.0 * std::sin (phase);
+          }
+      }
+    for (auto& v : x) v += 100.0 * noise (rng);
+    auto const hyps = HvFtDrift::Search (x.data (), n, false, 1500.0, 2.0, 5000.0);
+    QVERIFY (!hyps.empty ());
+    QVERIFY2 (std::fabs (hyps.front ().drift - drift) <= 0.3, qPrintable (QString::number (hyps.front ().drift)));
+    QVERIFY (std::fabs (hyps.front ().frequency - f0) <= 4.0);
+    QVERIFY (std::fabs (hyps.front ().start - start) <= 0.1);
   }
 
   void transverterTxOffset ()

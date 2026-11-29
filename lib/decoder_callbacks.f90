@@ -15,6 +15,12 @@ module decoder_callbacks
 
   implicit none
 
+  ! NBMODES-IC8TEM (D2): decodifiche FT8 del periodo, per sapere se il recupero del drift serve
+  integer, parameter :: NBM_PERIOD_MAX=400
+  integer :: nbm_period_utc=-1, nbm_period_n=0
+  character(len=37) :: nbm_period_msgs(NBM_PERIOD_MAX)
+  real :: nbm_period_freqs(NBM_PERIOD_MAX)
+
   type :: decoder_callback_context
      ! Callback state is stored on each decoder instead of captured by a nested procedure.
      integer :: mode = 0
@@ -64,6 +70,7 @@ module decoder_callbacks
      logical :: first_result = .true.
      integer :: day_wrap = 0
    contains
+
      procedure :: timing_summary => ft8_timing_summary
   end type counting_ft8_decodervar
 
@@ -84,6 +91,20 @@ module decoder_callbacks
   end type counting_q65_decoder
 
 contains
+
+  subroutine nbm_period_note(nutc,msg,freq)
+    integer, intent(in) :: nutc
+    character(len=37), intent(in) :: msg
+    real, intent(in) :: freq
+    if(nutc.ne.nbm_period_utc) then
+       nbm_period_utc=nutc
+       nbm_period_n=0
+    endif
+    if(nbm_period_n.ge.NBM_PERIOD_MAX) return
+    nbm_period_n=nbm_period_n+1
+    nbm_period_msgs(nbm_period_n)=msg
+    nbm_period_freqs(nbm_period_n)=freq
+  end subroutine nbm_period_note
 
   subroutine jt4_decoded(this,snr,dt,freq,have_sync,sync,is_deep,    &
        decoded0,qual,ich,is_average,ave)
@@ -478,6 +499,7 @@ contains
     if(abs(fdiff).lt.3.0) ltry_a8=.false.
 
     decoded0=decodedvar
+    call nbm_period_note(context_nutc,decodedvar,freq)
 
     annot='  '
     if(nap.ne.0) then
@@ -623,9 +645,12 @@ contains
     decoded0=decoded
     fdiff=freq-context_nfqso
     if(abs(fdiff).lt.3.0) ltry_a8=.false.
+    call nbm_period_note(context_nutc,decoded,freq)
 
     annot='  '
-    if(nap.ne.0) then
+    if(nap.eq.10) then
+       annot=' d'                        ! NBMODES: recuperato col drift
+    else if(nap.ne.0) then
        write(annot,'(a1,i1)') 'a',nap
        if(qual.lt.0.17) decoded0(37:37)='?'
     endif
