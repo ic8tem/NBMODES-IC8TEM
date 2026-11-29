@@ -34,6 +34,7 @@ private:
   void do_tune (bool) override;
 
   void do_poll () override;
+  void set_agc_off () override;
   bool frequency_readback_expected (RigFrequency::Path, Frequency) const override;
   bool mode_readback_expected () const override;
 

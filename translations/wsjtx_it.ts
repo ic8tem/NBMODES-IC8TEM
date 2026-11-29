@@ -970,17 +970,17 @@
     <message>
         <location filename="../Configuration.cpp" line="2265"/>
         <source>Apply colors to all decode highlighting rules without changing which rules are enabled or their priority.</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica i colori a tutte le regole di evidenziazione senza cambiare quali regole sono attive né la loro priorità.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2266"/>
         <source>Reset decode highlighting</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripristina l&apos;evidenziazione delle decodifiche</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2267"/>
         <source>Restore colors, enabled rules, and priority order to a complete default configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>Riporta colori, regole attive e ordine di priorità a una configurazione predefinita completa.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2268"/>
@@ -1062,47 +1062,47 @@
     <message>
         <location filename="../Configuration.cpp" line="2860"/>
         <source>Default 2 colors (alternative)</source>
-        <translation type="unfinished"></translation>
+        <translation>Colori Predefiniti 2 (alternativi)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2865"/>
         <source>Red/green color-vision friendly</source>
-        <translation type="unfinished"></translation>
+        <translation>Adatto a chi confonde rosso e verde</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2869"/>
         <source>Blue/yellow color-vision friendly</source>
-        <translation type="unfinished"></translation>
+        <translation>Adatto a chi confonde blu e giallo</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2873"/>
         <source>High contrast</source>
-        <translation type="unfinished"></translation>
+        <translation>Alto contrasto</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2878"/>
         <source>Dark shack</source>
-        <translation type="unfinished"></translation>
+        <translation>Stazione al buio</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2882"/>
         <source>Solarized</source>
-        <translation type="unfinished"></translation>
+        <translation>Solarized</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2886"/>
         <source>Monochrome</source>
-        <translation type="unfinished"></translation>
+        <translation>Monocromatico</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2893"/>
         <source>Default 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Predefiniti 1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2898"/>
         <source>Default 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Predefiniti 2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3860"/>
@@ -1220,7 +1220,7 @@ Formato:
     <message>
         <location filename="../Configuration.cpp" line="4588"/>
         <source>The selected color preset could not be applied. Reset decode highlighting to a default configuration and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Non è stato possibile applicare i colori scelti. Ripristina l&apos;evidenziazione a una configurazione predefinita e riprova.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4596"/>
@@ -1288,7 +1288,7 @@ Hamlib ripristinato verrà utilizzato dopo il riavvio</translation>
     <message>
         <location filename="../Configuration.cpp" line="5058"/>
         <source>Wait for the current inhibit hold to clear before testing changed radio settings or changing PTT state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aspetta che il blocco in corso finisca prima di provare le impostazioni radio cambiate o di cambiare lo stato del PTT.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5315"/>
@@ -1416,7 +1416,7 @@ Hamlib ripristinato verrà utilizzato dopo il riavvio</translation>
     <message>
         <location filename="../Configuration.cpp" line="6277"/>
         <source>Wait for the current inhibit hold to clear before applying settings that require restarting the radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aspetta che il blocco in corso finisca prima di applicare impostazioni che richiedono di riavviare la radio.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6620"/>
@@ -1433,6 +1433,18 @@ Hamlib ripristinato verrà utilizzato dopo il riavvio</translation>
     <message>
         <source>Invalid audio out device</source>
         <translation type="vanished">Dispositivo di uscita audio non valido</translation>
+    </message>
+    <message>
+        <source>Address and port of the TCI server for this configuration.
+Empty = localhost:40001.
+ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
+Add #2 to use the second receiver (e.g. localhost:40001#2).
+TCI-client1 and TCI-client2 each remember their own address.</source>
+        <translation>Indirizzo e porta del server TCI di questa configurazione.
+Vuoto = localhost:40001.
+ExpertSDR3 / SunSDR: porta 40001; Thetis: porta 50001.
+Aggiungi #2 per usare il secondo ricevitore (es. localhost:40001#2).
+TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
     </message>
 </context>
 <context>
@@ -1679,6 +1691,22 @@ o contattare l&apos;assistenza DXLab all&apos;indirizzo DXLab@groups.io.</transl
         <location filename="../models/DecodeHighlightingModel.cpp" line="604"/>
         <source>Highlight Type</source>
         <translation>Evidenzia Tipo</translation>
+    </message>
+    <message>
+        <source>New Prefix</source>
+        <translation>Nuovo prefisso</translation>
+    </message>
+    <message>
+        <source>New DXCC in Band Group</source>
+        <translation>Nuovo DXCC nel gruppo di bande</translation>
+    </message>
+    <message>
+        <source>New Grid in Band Group</source>
+        <translation>Nuovo quadrato nel gruppo di bande</translation>
+    </message>
+    <message>
+        <source>New Call in Band Group</source>
+        <translation>Nuovo nominativo nel gruppo di bande</translation>
     </message>
 </context>
 <context>
@@ -5142,7 +5170,7 @@ Non disponibile per i possessori di nominativi non standard.</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1241"/>
         <source>Adjust transmit drive level</source>
-        <translation type="unfinished"></translation>
+        <translation>Regola il livello di pilotaggio in trasmissione</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1499"/>
@@ -6416,12 +6444,12 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="3992"/>
         <source>Choose the F1-F8 message template set: Contest style (exchange-oriented) or FT8 style (chat-QSO-oriented).</source>
-        <translation type="unfinished"></translation>
+        <translation>Scegli i modelli dei messaggi F1-F8: stile Contest (orientato allo scambio) o stile FT8 (orientato al QSO di conversazione).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3996"/>
         <source>Contest</source>
-        <translation type="unfinished"></translation>
+        <translation>Contest</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4050"/>
@@ -6520,7 +6548,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="5200"/>
         <source>Decode</source>
-        <translation>Decodificare</translation>
+        <translation>Decodifica</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5204"/>
@@ -7168,12 +7196,12 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="4107"/>
         <source>Press Enter to send and clear the message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Premi Invio per inviare e cancellare il messaggio.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5391"/>
         <source>About WSJT-X™</source>
-        <translation type="unfinished"></translation>
+        <translation>Informazioni su WSJT-X™</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5742"/>
@@ -8300,33 +8328,33 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1535"/>
         <source>CQ: First</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: il primo</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1536"/>
         <source>CQ: Max Dist</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: distanza massima</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1537"/>
         <source>CQ: Max dB</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: dB massimi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1538"/>
         <source>CQ: Min dB</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: dB minimi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2048"/>
         <location filename="../widgets/mainwindow.cpp" line="2050"/>
         <source> Hz</source>
-        <translation type="unfinished"> Hz</translation>
+        <translation> Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2054"/>
         <source> s</source>
-        <translation type="unfinished"> s</translation>
+        <translation> s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2133"/>
@@ -8400,7 +8428,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4269"/>
         <source>TX is inhibited by %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>La TX è bloccata da %1.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4313"/>
@@ -8573,37 +8601,37 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8260"/>
         <source>TX inhibited</source>
-        <translation type="unfinished"></translation>
+        <translation>TX bloccata</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8845"/>
         <source>Hound: select a Fox at :00 or :30.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound: scegli una Fox a :00 o :30.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10430"/>
         <source>Frequency tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation>Tolleranza di frequenza</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10432"/>
         <source>Transmit and receive period</source>
-        <translation type="unfinished"></translation>
+        <translation>Periodo di trasmissione e ricezione</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10433"/>
         <source>Submode</source>
-        <translation type="unfinished"></translation>
+        <translation>Sottomodo</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10434"/>
         <source>Maximum drift</source>
-        <translation type="unfinished"></translation>
+        <translation>Deriva massima</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10438"/>
         <source>Adjust transmit drive attenuation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Regola l&apos;attenuazione del pilotaggio in trasmissione.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10440"/>
@@ -8957,7 +8985,7 @@ Controlla l&apos;antenna</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13058"/>
         <source>Transmit drive </source>
-        <translation type="unfinished"></translation>
+        <translation>Pilotaggio in trasmissione </translation>
     </message>
     <message>
         <source>Tune digital gain </source>
@@ -9852,34 +9880,34 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="467"/>
         <source>Finishing JTTY reception…</source>
-        <translation type="unfinished"></translation>
+        <translation>Chiusura della ricezione JTTY…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="490"/>
         <source>JTTY input did not acknowledge stopping; available audio was drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;ingresso JTTY non ha confermato l&apos;arresto; l&apos;audio disponibile è stato scaricato.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="536"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="590"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="663"/>
         <source>JTTY receive audio was lost; decoding restarted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Audio di ricezione JTTY perso; decodifica riavviata.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="706"/>
         <source>Wait for the recording to finish decoding before reviewing it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aspetta che la registrazione finisca di essere decodificata prima di rivederla.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="726"/>
         <source>Audio for this waterfall row is no longer available.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;audio di questa riga del waterfall non è più disponibile.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="740"/>
         <source>Review uses retained audio; earlier message context may be missing.</source>
-        <translation type="unfinished"></translation>
+        <translation>La revisione usa l&apos;audio conservato; può mancare il contesto dei messaggi precedenti.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1512"/>
@@ -9895,43 +9923,43 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="832"/>
         <source>Enable a selection category in Settings &gt; Advanced &gt; Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva una categoria di scelta in Impostazioni &gt; Avanzate &gt; Best S+P.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="837"/>
         <source>Best S+P is available in FT4 while receiving.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P è disponibile in FT4 durante la ricezione.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="846"/>
         <source>Best S+P armed. Waiting for decode completion.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P armato. In attesa della fine della decodifica.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="847"/>
         <source>Best S+P canceled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P annullato.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8560"/>
         <location filename="../widgets/mainwindow.cpp" line="17652"/>
         <source>Best S+P timed out.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P scaduto.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17688"/>
         <source>new DXCC entity</source>
-        <translation type="unfinished"></translation>
+        <translation>nuova entità DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17688"/>
         <source>callsign not worked on this band</source>
-        <translation type="unfinished"></translation>
+        <translation>nominativo non lavorato su questa banda</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17689"/>
         <source>Best S+P selected %1: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P ha scelto %1: %2.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1512"/>
@@ -9952,26 +9980,618 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../BestSPApplicationTestController.cpp" line="477"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="882"/>
         <source>Turn off Wait &amp; Call before arming Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Spegni Wait &amp; Call prima di armare Best S+P.</translation>
     </message>
     <message>
         <location filename="../BestSPApplicationTestController.cpp" line="479"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="886"/>
         <source>Turn off Wait &amp; Pounce before arming Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Spegni Wait &amp; Pounce prima di armare Best S+P.</translation>
     </message>
     <message>
         <location filename="../BestSPApplicationTestController.cpp" line="481"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="847"/>
         <source>Best S+P canceled: Wait &amp; Call is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P annullato: Wait &amp; Call è attivo.</translation>
     </message>
     <message>
         <location filename="../BestSPApplicationTestController.cpp" line="483"/>
         <location filename="../BestSPApplicationTestController.cpp" line="612"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="850"/>
         <source>Best S+P canceled: Wait &amp; Pounce is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P annullato: Wait &amp; Pounce è attivo.</translation>
+    </message>
+    <message>
+        <source>Hide stations that do not use LoTW</source>
+        <translation>Nascondi chi non usa LoTW</translation>
+    </message>
+    <message>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
+        <translation>Nasconde i nominativi che non hanno caricato su LoTW entro i giorni impostati (Impostazioni › Colori). Chi chiama te resta sempre visibile.</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>Aggiorna CALL3.TXT e LoTW ogni giorno</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Adatta il decoder alla potenza del PC</translation>
+    </message>
+    <message>
+        <source>Measures how long each decode takes: if the PC cannot finish in time it lowers sensitivity, cycles or depth by itself, and raises them again when there is headroom. Your settings are not changed.</source>
+        <translation>Misura quanto dura ogni decodifica: se il PC non ce la fa nel tempo utile riduce da solo sensibilità, cicli o profondità, e li rialza quando c&apos;è margine. Le tue impostazioni non cambiano.</translation>
+    </message>
+    <message>
+        <source>Decoder adaptation to the PC on</source>
+        <translation>Adattamento del decoder al PC attivo</translation>
+    </message>
+    <message>
+        <source>Decoder adaptation to the PC off: your settings apply</source>
+        <translation>Adattamento del decoder al PC spento: valgono le tue impostazioni</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>Completa i locatori mancanti con G7VRD</translation>
+    </message>
+    <message>
+        <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
+        <translation>Per i nominativi decodificati che in CALL3.TXT mancano o hanno solo 4 caratteri chiede il locatore a 6 caratteri all&apos;API pubblica di G7VRD (al massimo 40 al minuto, una volta al giorno per nominativo) e lo scrive in CALL3.TXT.</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>Sempre con la GPU</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>Sempre con la CPU</translation>
+    </message>
+    <message>
+        <source>Worked before</source>
+        <translation>Già lavorato</translation>
+    </message>
+    <message>
+        <source>Colour every line (CQ, reports, RRR, 73)</source>
+        <translation>Colore su tutte le righe (CQ, rapporti, RRR, 73)</translation>
+    </message>
+    <message>
+        <source>Ignore list</source>
+        <translation>Elenco esclusi</translation>
+    </message>
+    <message>
+        <source>One callsign per line. You can add, remove or paste a list: commas and spaces also work as separators. Matching is exact (ignoring K1ABC does not hide WK1ABC). No length limit. Portable callsigns are allowed: IC8TEM also hides IC8TEM/P and F/IC8TEM, IC8TEM/P hides only IC8TEM/P.</source>
+        <translation>Un nominativo per riga. Puoi aggiungere, togliere o incollare un elenco: valgono anche virgole e spazi come separatori. Il confronto è esatto (escludendo K1ABC non sparisce WK1ABC). Senza limite di lunghezza. Sono ammessi i nominativi barrati: IC8TEM esclude anche IC8TEM/P e F/IC8TEM, IC8TEM/P esclude solo IC8TEM/P.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annulla</translation>
+    </message>
+    <message>
+        <source>Ignore list: %1 callsigns</source>
+        <translation>Elenco esclusi: %1 nominativi</translation>
+    </message>
+    <message>
+        <source>CALL3.TXT updated: </source>
+        <translation>CALL3.TXT aggiornato: </translation>
+    </message>
+    <message>
+        <source>CALL3.TXT not updated: </source>
+        <translation>CALL3.TXT non aggiornato: </translation>
+    </message>
+    <message>
+        <source>CALL3.TXT updated</source>
+        <translation>CALL3.TXT aggiornato</translation>
+    </message>
+    <message>
+        <source>CALL3.TXT not updated</source>
+        <translation>CALL3.TXT non aggiornato</translation>
+    </message>
+    <message>
+        <source>Updating CALL3.TXT...</source>
+        <translation>Aggiornamento di CALL3.TXT in corso...</translation>
+    </message>
+    <message>
+        <source>cycles %1, sensitivity %2</source>
+        <translation>cicli %1, sensibilità %2</translation>
+    </message>
+    <message>
+        <source>depth %1</source>
+        <translation>profondità %1</translation>
+    </message>
+    <message>
+        <source>Decoder back to your settings (last decode %1 s)</source>
+        <translation>Decoder di nuovo alle tue impostazioni (ultima decodifica %1 s)</translation>
+    </message>
+    <message>
+        <source>PC at its limit (decode %1 s of %2 s available): decoder reduced to %3</source>
+        <translation>PC al limite (decodifica %1 s su %2 s utili): decoder ridotto a %3</translation>
+    </message>
+    <message>
+        <source>Headroom available (decode %1 s): decoder raised to %2</source>
+        <translation>C&apos;è margine (decodifica %1 s): decoder rialzato a %2</translation>
+    </message>
+    <message>
+        <source>enough memory again: everything as before</source>
+        <translation>memoria di nuovo sufficiente: tutto come prima</translation>
+    </message>
+    <message>
+        <source>waterfall drawn by the CPU</source>
+        <translation>waterfall disegnato dalla CPU</translation>
+    </message>
+    <message>
+        <source>waterfall by the CPU and single-thread FT8 decoder</source>
+        <translation>waterfall dalla CPU e decoder FT8 a un solo thread</translation>
+    </message>
+    <message>
+        <source>waterfall by the CPU, single-thread FT8 decoder, G7VRD paused</source>
+        <translation>waterfall dalla CPU, decoder FT8 a un solo thread, G7VRD in pausa</translation>
+    </message>
+    <message>
+        <source>Free RAM %1 MB: %2</source>
+        <translation>RAM libera %1 MB: %2</translation>
+    </message>
+    <message>
+        <source>UTC · dB · DT · Freq · Message</source>
+        <translation>UTC · dB · DT · Freq · Messaggio</translation>
+    </message>
+    <message>
+        <source>for me and QSO in progress</source>
+        <translation>per me e QSO in corso</translation>
+    </message>
+    <message>
+        <source>Band activity</source>
+        <translation>Attività di banda</translation>
+    </message>
+    <message>
+        <source>Radio profile</source>
+        <translation>Profilo radio</translation>
+    </message>
+    <message>
+        <source>Saved configurations (Configuration menu): choosing one activates it</source>
+        <translation>Configurazioni salvate (menu Configurazione): sceglierne una la attiva</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Locatore</translation>
+    </message>
+    <message>
+        <source>Enable TX</source>
+        <translation>Abilita TX</translation>
+    </message>
+    <message>
+        <source>Halt TX</source>
+        <translation>Ferma TX</translation>
+    </message>
+    <message>
+        <source>More controls</source>
+        <translation>Altri comandi</translation>
+    </message>
+    <message>
+        <source>More controls…</source>
+        <translation>Altri comandi…</translation>
+    </message>
+    <message>
+        <source>Receive volume: digital gain before decoding (double-click: 0 dB)</source>
+        <translation>Volume di ricezione: guadagno digitale prima della decodifica (doppio clic: 0 dB)</translation>
+    </message>
+    <message>
+        <source>Noise blanker NB2 (with and without)</source>
+        <translation>Noise blanker NB2 (con e senza)</translation>
+    </message>
+    <message>
+        <source>Drift recovery ±2 Hz/s (from 144 MHz)</source>
+        <translation>Recupero drift ±2 Hz/s (da 144 MHz)</translation>
+    </message>
+    <message>
+        <source>AP history</source>
+        <translation>AP storico</translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation>Profondità</translation>
+    </message>
+    <message>
+        <source>coming in the next versions</source>
+        <translation>in arrivo nelle prossime versioni</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Stato</translation>
+    </message>
+    <message>
+        <source>Legend:</source>
+        <translation>Legenda:</translation>
+    </message>
+    <message>
+        <source>● LoTW user</source>
+        <translation>● utente LoTW</translation>
+    </message>
+    <message>
+        <source>d recovered with drift</source>
+        <translation>d recuperato col drift</translation>
+    </message>
+    <message>
+        <source>AP2 = a priori</source>
+        <translation>AP2 = a priori</translation>
+    </message>
+    <message>
+        <source># = has copied you (Pile-up)</source>
+        <translation># = ti ha ricevuto (Pile-up)</translation>
+    </message>
+    <message>
+        <source>Wednesday FT8 Activity</source>
+        <translation>FT8 Activity del mercoledì</translation>
+    </message>
+    <message>
+        <source>Worked before only since the start of the evening, no double slot or SMSG, CALL3.TXT check and all updates</source>
+        <translation>Già lavorato solo dall&apos;inizio della serata, niente doppio slot né SMSG, verifica di CALL3.TXT e tutti gli aggiornamenti</translation>
+    </message>
+    <message>
+        <source>Import QSOs</source>
+        <translation>Importa QSO</translation>
+    </message>
+    <message>
+        <source>From the QLog database…</source>
+        <translation>Dal database di QLog…</translation>
+    </message>
+    <message>
+        <source>From the Log4OM 2 database…</source>
+        <translation>Dal database di Log4OM 2…</translation>
+    </message>
+    <message>
+        <source>From an ADIF file…</source>
+        <translation>Da un file ADIF…</translation>
+    </message>
+    <message>
+        <source>Acceptance tests</source>
+        <translation>Test di collaudo</translation>
+    </message>
+    <message>
+        <source>Status bar</source>
+        <translation>Barra di stato</translation>
+    </message>
+    <message>
+        <source>Meteor scatter modes: AGC off</source>
+        <translation>Modi meteor scatter: AGC spento</translation>
+    </message>
+    <message>
+        <source>In MS modes the radio&apos;s AGC must be off: it compresses pings and raises the noise.
+
+Turn it off on the radio (on IC-7300/IC-9700/IC-7610: AGC → OFF, by holding AGC), then adjust Vol RX until the noise sits at 0 dB on the bar.
+
+The automatic CAT command comes with the full rc4.</source>
+        <translation>Nei modi MS l&apos;AGC della radio va spento: comprime i ping e alza il rumore.
+
+Spegnilo sulla radio (su IC-7300/IC-9700/IC-7610: AGC → OFF, tenendo premuto AGC), poi regola Vol RX finché il rumore sta sullo 0 dB della barra.
+
+Il comando CAT automatico arriva nella rc4 completa.</translation>
+    </message>
+    <message>
+        <source>Don&apos;t show again</source>
+        <translation>Non mostrare più</translation>
+    </message>
+    <message>
+        <source>RX frequency</source>
+        <translation>Frequenza RX</translation>
+    </message>
+    <message>
+        <source>RX frequency · %1 Hz</source>
+        <translation>Frequenza RX · %1 Hz</translation>
+    </message>
+    <message>
+        <source>no radio</source>
+        <translation>nessuna radio</translation>
+    </message>
+    <message>
+        <source>RX %1 · TX %1 MHz · at the radio %2</source>
+        <translation>RX %1 · TX %1 MHz · alla radio %2</translation>
+    </message>
+    <message>
+        <source>PSK Reporter %1 · LoTW %2 users</source>
+        <translation>PSK Reporter %1 · LoTW %2 utenti</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>attivo</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>spento</translation>
+    </message>
+    <message>
+        <source>Astro window open</source>
+        <translation>finestra Astro aperta</translation>
+    </message>
+    <message>
+        <source>the radio&apos;s TCI audio</source>
+        <translation>audio TCI della radio</translation>
+    </message>
+    <message>
+        <source>sound card «%1»</source>
+        <translation>scheda audio «%1»</translation>
+    </message>
+    <message>
+        <source>none chosen</source>
+        <translation>nessuna scelta</translation>
+    </message>
+    <message>
+        <source>No receive audio</source>
+        <translation>Nessun audio in ricezione</translation>
+    </message>
+    <message>
+        <source>No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.</source>
+        <translation>Da %1 s non arriva audio dalla %2. Controlla in Impostazioni › Audio l&apos;ingresso e che la radio o il cavo virtuale stiano inviando audio.</translation>
+    </message>
+    <message>
+        <source>MS display from the mockup coming: for now the fast graph opens</source>
+        <translation>Display MS del bozzetto in arrivo: per ora si apre il grafico veloce</translation>
+    </message>
+    <message>
+        <source>close</source>
+        <translation>chiudi</translation>
+    </message>
+    <message>
+        <source>&amp;Configuration</source>
+        <translation>&amp;Configurazione</translation>
+    </message>
+    <message>
+        <source>&amp;View</source>
+        <translation>&amp;Vista</translation>
+    </message>
+    <message>
+        <source>&amp;Tools</source>
+        <translation>&amp;Strumenti</translation>
+    </message>
+    <message>
+        <source>&amp;Help</source>
+        <translation>&amp;Aiuto</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Messaggi</translation>
+    </message>
+    <message>
+        <source>Next message to transmit</source>
+        <translation>Prossimo messaggio da trasmettere</translation>
+    </message>
+    <message>
+        <source>Transmit this message now</source>
+        <translation>Trasmetti subito questo messaggio</translation>
+    </message>
+    <message>
+        <source>Generate standard messages</source>
+        <translation>Genera messaggi standard</translation>
+    </message>
+    <message>
+        <source>CALL3.TXT not found</source>
+        <translation>CALL3.TXT non trovato</translation>
+    </message>
+    <message>
+        <source>CALL3.TXT: %1 callsigns, %2 invalid callsigns, %3 invalid locators, %4 without locator, %5 duplicates</source>
+        <translation>CALL3.TXT: %1 nominativi, %2 nominativi non validi, %3 locatori non validi, %4 senza locatore, %5 ripetuti</translation>
+    </message>
+    <message>
+        <source>Start of the evening (UTC): earlier QSOs do not count as worked before.
+The log is not changed.</source>
+        <translation>Inizio della serata (UTC): i QSO precedenti non contano come già lavorati.
+Il log non viene modificato.</translation>
+    </message>
+    <message>
+        <source>Worked before since %1 UTC</source>
+        <translation>Già lavorato dalle %1 UTC</translation>
+    </message>
+    <message>
+        <source>LoTW user list: update started</source>
+        <translation>Elenco utenti LoTW: aggiornamento avviato</translation>
+    </message>
+    <message>
+        <source>LoTW user list: already up to date</source>
+        <translation>Elenco utenti LoTW: già aggiornato</translation>
+    </message>
+    <message>
+        <source>CALL3.TXT: update started (separate summary when it finishes)</source>
+        <translation>CALL3.TXT: aggiornamento avviato (riepilogo a parte quando finisce)</translation>
+    </message>
+    <message>
+        <source>G7VRD lookup of missing locators: on</source>
+        <translation>Ricerca G7VRD dei locatori mancanti: attiva</translation>
+    </message>
+    <message>
+        <source>Corrections from the cluster: come with the DX cluster window (rc4)</source>
+        <translation>Correzioni dal cluster: arrivano con la finestra DX cluster (rc4)</translation>
+    </message>
+    <message>
+        <source>Double slot and SMSG: off (they come with Multi Answer, rc5)</source>
+        <translation>Doppio slot e SMSG: spenti (arrivano con il Multi Answer, rc5)</translation>
+    </message>
+    <message>
+        <source>writable folder %1</source>
+        <translation>cartella scrivibile %1</translation>
+    </message>
+    <message>
+        <source>folder not writable %1</source>
+        <translation>cartella non scrivibile %1</translation>
+    </message>
+    <message>
+        <source>CALL3.TXT missing (download it with Tools › updates)</source>
+        <translation>CALL3.TXT assente (si scarica con Strumenti › aggiornamenti)</translation>
+    </message>
+    <message>
+        <source>decoder present: %1</source>
+        <translation>decoder presente: %1</translation>
+    </message>
+    <message>
+        <source>decoder not found or not executable: %1</source>
+        <translation>decoder non trovato o non eseguibile: %1</translation>
+    </message>
+    <message>
+        <source>%1: TCI audio</source>
+        <translation>%1: audio TCI</translation>
+    </message>
+    <message>
+        <source>%1: no sound card chosen</source>
+        <translation>%1: nessuna scheda audio scelta</translation>
+    </message>
+    <message>
+        <source>%1: «%2» is not connected</source>
+        <translation>%1: «%2» non è collegata</translation>
+    </message>
+    <message>
+        <source>%1: «%2» does not accept 48 kHz 16 bit</source>
+        <translation>%1: «%2» non accetta 48 kHz 16 bit</translation>
+    </message>
+    <message>
+        <source>no radio chosen (CAT)</source>
+        <translation>nessuna radio scelta (CAT)</translation>
+    </message>
+    <message>
+        <source>Acceptance tests: %1 OK, %2 warnings</source>
+        <translation>Test di collaudo: %1 OK, %2 avvisi</translation>
+    </message>
+    <message>
+        <source>
+
+Details are in the verbose log (COLLAUDO lines).</source>
+        <translation>
+
+Il dettaglio è nel log verboso (righe COLLAUDO).</translation>
+    </message>
+    <message>
+        <source>network: %1 reachable</source>
+        <translation>rete: %1 raggiungibile</translation>
+    </message>
+    <message>
+        <source>network: %1 not resolved (%2)</source>
+        <translation>rete: %1 non risolto (%2)</translation>
+    </message>
+    <message>
+        <source>QLog database</source>
+        <translation>Database di QLog</translation>
+    </message>
+    <message>
+        <source>SQLite database (*.db *.sqlite);;All files (*)</source>
+        <translation>Database SQLite (*.db *.sqlite);;Tutti i file (*)</translation>
+    </message>
+    <message>
+        <source>Log4OM 2 database</source>
+        <translation>Database di Log4OM 2</translation>
+    </message>
+    <message>
+        <source>Log4OM database (*.SQLite *.sqlite *.db);;All files (*)</source>
+        <translation>Database Log4OM (*.SQLite *.sqlite *.db);;Tutti i file (*)</translation>
+    </message>
+    <message>
+        <source>ADIF file</source>
+        <translation>File ADIF</translation>
+    </message>
+    <message>
+        <source>ADIF (*.adi *.adif);;All files (*)</source>
+        <translation>ADIF (*.adi *.adif);;Tutti i file (*)</translation>
+    </message>
+    <message>
+        <source>QSO import</source>
+        <translation>Importazione QSO</translation>
+    </message>
+    <message>
+        <source>Import failed:
+%1</source>
+        <translation>Importazione non riuscita:
+%1</translation>
+    </message>
+    <message>
+        <source>From %1
+
+QSOs read: %2
+imported into the NBMODES log: %3
+skipped (no callsign or date): %4
+
+The source was opened read-only.</source>
+        <translation>Da %1
+
+QSO letti: %2
+importati nel log di NBMODES: %3
+saltati (senza nominativo o data): %4
+
+La sorgente è stata aperta in sola lettura.</translation>
+    </message>
+    <message>
+        <source>Welcome to NBMODES-IC8TEM</source>
+        <translation>Benvenuto in NBMODES-IC8TEM</translation>
+    </message>
+    <message>
+        <source>The NBMODES log starts empty. You can import QSOs from your station log (the database is only read, never changed), so &quot;worked before&quot; and the decode colours are right from the start.</source>
+        <translation>Il log di NBMODES parte vuoto. Puoi importare i QSO dal tuo log di stazione (il database viene solo letto, non modificato), così &quot;già lavorato&quot; e i colori delle decodifiche sono giusti da subito.</translation>
+    </message>
+    <message>
+        <source>Import from QLog</source>
+        <translation>Importa da QLog</translation>
+    </message>
+    <message>
+        <source>Import from Log4OM</source>
+        <translation>Importa da Log4OM</translation>
+    </message>
+    <message>
+        <source>Import from ADIF file</source>
+        <translation>Importa da file ADIF</translation>
+    </message>
+    <message>
+        <source>⚠ No input sound card has been chosen: without audio nothing is decoded. Choose it in Settings › Audio (or use the radio&apos;s TCI audio).</source>
+        <translation>⚠ Non è stata scelta nessuna scheda audio di ingresso: senza audio non si decodifica. Sceglila in Impostazioni › Audio (o usa l&apos;audio TCI della radio).</translation>
+    </message>
+    <message>
+        <source>Then complete the general settings: callsign, locator, radio (CAT) and audio.</source>
+        <translation>Poi completa le impostazioni generali: nominativo, locatore, radio (CAT) e audio.</translation>
+    </message>
+    <message>
+        <source>Open settings</source>
+        <translation>Apri le impostazioni</translation>
+    </message>
+    <message>
+        <source>Later</source>
+        <translation>Più tardi</translation>
+    </message>
+    <message>
+        <source>#  Freq  Call    Loc   El  Age</source>
+        <translation>#  Freq  Call    Loc   El  Età</translation>
+    </message>
+    <message>
+        <source>Green background</source>
+        <translation>Sfondo verde</translation>
+    </message>
+    <message>
+        <source>Strikethrough</source>
+        <translation>Barrato</translation>
+    </message>
+    <message>
+        <source>Underline</source>
+        <translation>Sottolineato</translation>
+    </message>
+    <message>
+        <source>Yellow underline: has copied me (PSKReporter)</source>
+        <translation>Sottolineato giallo: mi ha ricevuto (PSKReporter)</translation>
+    </message>
+    <message>
+        <source>LoTW mark at the end of the line</source>
+        <translation>Segno LoTW a fine riga</translation>
+    </message>
+    <message>
+        <source>CQ %1</source>
+        <translation>CQ %1</translation>
+    </message>
+    <message>
+        <source>%1 is calling CQ %2: the call is not for your continent</source>
+        <translation>%1 chiama CQ %2: la chiamata non è per il tuo continente</translation>
+    </message>
+    <message>
+        <source>In MS modes the radio&apos;s AGC must be off: it compresses pings and raises the noise.
+
+NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept the AGC command), or turn it off on the radio (Icom: AGC → OFF, by holding AGC). Then adjust Vol RX until the noise sits at 0 dB on the bar.</source>
+        <translation>Nei modi MS l&apos;AGC della radio va spento: comprime i ping e alza il rumore.
+
+NBMODES può spegnerlo via CAT (Hamlib: IC-7300, IC-9700, IC-7610 e le altre radio che accettano il comando AGC), oppure spegnilo sulla radio (Icom: AGC → OFF, tenendo premuto AGC). Poi regola Vol RX finché il rumore sta sullo 0 dB della barra.</translation>
+    </message>
+    <message>
+        <source>Turn AGC off via CAT (also next times)</source>
+        <translation>Spegni l&apos;AGC via CAT (anche le prossime volte)</translation>
     </message>
 </context>
 <context>
@@ -10173,6 +10793,150 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <source>User Defined</source>
         <translation type="vanished">Definito dall&apos;utente</translation>
+    </message>
+    <message>
+        <source>Receive level in MS modes: adjust Vol RX (or the radio&apos;s volume) until the noise sits at 0 dB, with the radio&apos;s AGC off</source>
+        <translation>Livello di ricezione nei modi MS: regola Vol RX (o il volume della radio) finché il rumore sta sullo 0 dB, con l&apos;AGC della radio spento</translation>
+    </message>
+    <message>
+        <source>coming in the next versions</source>
+        <translation>in arrivo nelle prossime versioni</translation>
+    </message>
+    <message>
+        <source>drawn by the CPU (your choice)</source>
+        <translation>disegnato dalla CPU (scelta tua)</translation>
+    </message>
+    <message>
+        <source>drawn by the CPU: OpenGL not available</source>
+        <translation>disegnato dalla CPU: OpenGL non disponibile</translation>
+    </message>
+    <message>
+        <source>drawn by the GPU (your choice)</source>
+        <translation>disegnato dalla GPU (scelta tua)</translation>
+    </message>
+    <message>
+        <source>drawn by the CPU: only a software graphics driver is present</source>
+        <translation>disegnato dalla CPU: c&apos;e&apos; solo un driver grafico software</translation>
+    </message>
+    <message>
+        <source>drawn by the CPU: less than 3 GB of RAM</source>
+        <translation>disegnato dalla CPU: meno di 3 GB di RAM</translation>
+    </message>
+    <message>
+        <source>drawn by the CPU: the GPU is already %1% busy</source>
+        <translation>disegnato dalla CPU: la GPU e&apos; gia&apos; occupata al %1%</translation>
+    </message>
+    <message>
+        <source>drawn by the GPU (OpenGL)</source>
+        <translation>disegnato dalla GPU (OpenGL)</translation>
+    </message>
+    <message>
+        <source>Monitor %1: %2×%3 pixels, system scale %4%</source>
+        <translation>Monitor %1: %2×%3 pixel, scala di sistema %4%</translation>
+    </message>
+    <message>
+        <source>%1 adapts to this computer</source>
+        <translation>%1 si adatta a questo computer</translation>
+    </message>
+    <message>
+        <source>%1 has adjusted itself to this computer</source>
+        <translation>%1 si è regolato su questo computer</translation>
+    </message>
+    <message>
+        <source>Processor: %1, %2 threads</source>
+        <translation>Processore: %1, %2 thread</translation>
+    </message>
+    <message>
+        <source>System: %1 (%2)</source>
+        <translation>Sistema: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Memory: %1 GB</source>
+        <translation>Memoria: %1 GB</translation>
+    </message>
+    <message>
+        <source>not detected</source>
+        <translation>non rilevata</translation>
+    </message>
+    <message>
+        <source>, %1 MB dedicated</source>
+        <translation>, %1 MB dedicati</translation>
+    </message>
+    <message>
+        <source>, %1 MB shared</source>
+        <translation>, %1 MB condivisi</translation>
+    </message>
+    <message>
+        <source>, current load %1%</source>
+        <translation>, carico attuale %1%</translation>
+    </message>
+    <message>
+        <source>Graphics card: %1</source>
+        <translation>Scheda grafica: %1</translation>
+    </message>
+    <message>
+        <source>FT8 decoder: superldpc, fast AVX2 build</source>
+        <translation>Decoder FT8: superldpc nella versione veloce AVX2</translation>
+    </message>
+    <message>
+        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
+        <translation>Decoder FT8: superldpc nella versione SSE2 per processori senza AVX2 (stesse decodifiche, un po&apos; più lento)</translation>
+    </message>
+    <message>
+        <source>Multithread FT8 decoder: %1 of %2 threads, to avoid using too much memory</source>
+        <translation>Decoder FT8 multithread: %1 thread su %2, per non occupare troppa memoria</translation>
+    </message>
+    <message>
+        <source>Multithread FT8 decoder: all %1 available threads</source>
+        <translation>Decoder FT8 multithread: tutti i %1 thread disponibili</translation>
+    </message>
+    <message>
+        <source>Memory: audio buffers allocated only when needed; chat, aircraft and satellites loaded only when you open their window</source>
+        <translation>Memoria: aree audio occupate solo quando servono; chat, aerei e satelliti caricati solo quando apri la loro finestra</translation>
+    </message>
+    <message>
+        <source>Interface: operating system scale for each monitor</source>
+        <translation>Interfaccia: scala del sistema operativo per ogni monitor</translation>
+    </message>
+    <message>
+        <source>Waterfall and spectrum: %1</source>
+        <translation>Waterfall e spettro: %1</translation>
+    </message>
+    <message>
+        <source>If free RAM drops below 500 MB: first the waterfall goes back to the CPU, then fewer FT8 threads, then G7VRD pauses</source>
+        <translation>Se la RAM libera scende sotto 500 MB: prima il waterfall torna alla CPU, poi meno thread FT8, poi pausa di G7VRD</translation>
+    </message>
+    <message>
+        <source>On %1 some recent network functions may not be available</source>
+        <translation>Su %1 alcune funzioni di rete recenti potrebbero non essere disponibili</translation>
+    </message>
+    <message>
+        <source>What I found</source>
+        <translation>Che cosa ho trovato</translation>
+    </message>
+    <message>
+        <source>How I adjusted</source>
+        <translation>Come mi sono regolato</translation>
+    </message>
+    <message>
+        <source>You can change these choices in Configuration: your choices always take precedence. This notice reappears only if the computer or the monitors change.</source>
+        <translation>Puoi cambiare queste scelte in Configurazione: le tue scelte hanno sempre la precedenza. Questo avviso ricompare solo se cambiano il computer o i monitor.</translation>
+    </message>
+    <message>
+        <source>Closing the program</source>
+        <translation>Chiusura del programma</translation>
+    </message>
+    <message>
+        <source>Do you want to close %1?</source>
+        <translation>Vuoi chiudere %1?</translation>
+    </message>
+    <message>
+        <source>Thank you for using me: I hope I was useful.</source>
+        <translation>Grazie per avermi usato: spero di esserti stato utile.</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Sì</translation>
     </message>
 </context>
 <context>
@@ -11002,6 +11766,14 @@ Errore (%2):%3</translation>
         <source>WSJT-X startup information. Press Escape to close.</source>
         <translation>Informazioni all&apos;avvio di WSJT-X. Premi Esc per chiudere.</translation>
     </message>
+    <message>
+        <source>NBMODES-IC8TEM — Welcome</source>
+        <translation>NBMODES-IC8TEM — Benvenuto</translation>
+    </message>
+    <message>
+        <source>NBMODES-IC8TEM startup information. Esc to close.</source>
+        <translation>Informazioni di avvio di NBMODES-IC8TEM. Esc per chiudere.</translation>
+    </message>
 </context>
 <context>
     <name>StationDialog</name>
@@ -11525,6 +12297,10 @@ Errore (%2):%3</translation>
     <message>
         <source>JT65  </source>
         <translation type="vanished">JT65  </translation>
+    </message>
+    <message>
+        <source>Click: RX frequency  ·  Right-click: TX DF  ·  Ctrl+click: RX and TX  ·  Double-click: decode there</source>
+        <translation>Clic: frequenza RX  ·  Clic destro: DF TX  ·  Ctrl+clic: RX e TX  ·  Doppio clic: decodifica lì</translation>
     </message>
 </context>
 <context>
@@ -13901,22 +14677,22 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
     <message>
         <location filename="../Configuration.ui" line="3063"/>
         <source>Apply a predefined color scheme without changing enabled rules or priority.</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica uno schema di colori predefinito senza cambiare le regole attive né la priorità.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3066"/>
         <source>Color presets...</source>
-        <translation type="unfinished"></translation>
+        <translation>Colori predefiniti...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3076"/>
         <source>Restore colors, enabled rules, and priority order to a complete default configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>Riporta colori, regole attive e ordine di priorità a una configurazione predefinita completa.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3079"/>
         <source>Reset highlighting...</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripristina evidenziazione...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3129"/>
@@ -14488,12 +15264,12 @@ per valutare la propagazione e le prestazioni del sistema.</translation>
     <message>
         <location filename="../Configuration.ui" line="3624"/>
         <source>New DXCC entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Nuova entità DXCC</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3631"/>
         <source>Callsign not worked on this band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nominativo non lavorato su questa banda</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3638"/>
@@ -14508,7 +15284,7 @@ per valutare la propagazione e le prestazioni del sistema.</translation>
     <message>
         <location filename="../Configuration.ui" line="3648"/>
         <source>Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il confronto con i già lavorati segue &apos;Evidenzia per modo&apos; e &apos;Includi le entità WAE aggiuntive&apos; nella scheda Colori.</translation>
     </message>
 </context>
 <context>
@@ -14656,6 +15432,68 @@ Choose Retry after closing the other instance.</source>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Doppio click su un colore per editarlo.&lt;/p&gt;&lt;p&gt;Click destro per inserire o cancellare colori.&lt;/p&gt;&lt;p&gt;I colori in alto rappresentano segnali deboli&lt;/p&gt;&lt;p&gt;e i colori in basso rappresentano segnali &lt;/p&gt;&lt;p&gt;forti. Puoi avere fino a 256 colori.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>EmeCabrilloDialog</name>
+    <message>
+        <source>Band</source>
+        <translation>Banda</translation>
+    </message>
+</context>
+<context>
+    <name>NbmImport</name>
+    <message>
+        <source>No QSO table found in the database</source>
+        <translation>Nessuna tabella di QSO trovata nel database</translation>
+    </message>
+</context>
+<context>
+    <name>SuggestedFrequenciesDialog</name>
+    <message>
+        <source>Band</source>
+        <translation>Banda</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Modo</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Stato</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TopBars</name>
+    <message>
+        <source>narrow-band digital modes
+by Costantino IC8TEM</source>
+        <translation>modi digitali a banda stretta
+a cura di Costantino IC8TEM</translation>
+    </message>
+    <message>
+        <source>Open spectrum</source>
+        <translation>Apri spettro</translation>
+    </message>
+    <message>
+        <source>Open MS display</source>
+        <translation>Apri display MS</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Modo</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Banda</translation>
+    </message>
+    <message>
+        <source>%1: coming in the next versions</source>
+        <translation>%1: in arrivo nelle prossime versioni</translation>
+    </message>
+    <message>
+        <source>bands chosen in Configuration</source>
+        <translation>bande scelte in Configurazione</translation>
     </message>
 </context>
 </TS>

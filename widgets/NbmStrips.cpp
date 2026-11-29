@@ -65,7 +65,7 @@ namespace nbm
     tf.setBold (true);
     tf.setPointSizeF (tf.pointSizeF () * 1.6);
     title->setFont (tf);
-    subtitle_ = new QLabel {tr ("modi digitali a banda stretta\na cura di Costantino IC8TEM"), headerLeft_};
+    subtitle_ = new QLabel {tr ("narrow-band digital modes\nby Costantino IC8TEM"), headerLeft_};
     subtitle_->setObjectName ("nbmSubtitle");
     h->addWidget (title);
     h->addWidget (subtitle_);
@@ -77,8 +77,8 @@ namespace nbm
     auto * hr = new QHBoxLayout {headerRight_};
     hr->setContentsMargins (8, 8, 20, 8);
     hr->setSpacing (8);
-    auto * spectrum = new QPushButton {tr ("Apri spettro"), headerRight_};
-    auto * ms = new QPushButton {tr ("Apri display MS"), headerRight_};
+    auto * spectrum = new QPushButton {tr ("Open spectrum"), headerRight_};
+    auto * ms = new QPushButton {tr ("Open MS display"), headerRight_};
     for (auto * b : {spectrum, ms}) b->setFocusPolicy (Qt::NoFocus);
     connect (spectrum, &QPushButton::clicked, this, &TopBars::openSpectrum);
     connect (ms, &QPushButton::clicked, this, &TopBars::openMsDisplay);
@@ -99,9 +99,9 @@ namespace nbm
       v->addWidget (w);
       return l;
     };
-    modes_ = strip ("nbmModeStrip", tr ("Modo"));
+    modes_ = strip ("nbmModeStrip", tr ("Mode"));
     modes_->addStretch (1);
-    bands_ = strip ("nbmBandStrip", tr ("Banda"));
+    bands_ = strip ("nbmBandStrip", tr ("Band"));
     bands_->addStretch (1);
     bands_->parentWidget ()->hide ();   // visibile solo con setBandSource ()
   }
@@ -155,7 +155,7 @@ namespace nbm
             b->setCheckable (false);
             b->setEnabled (false);
             b->setProperty ("nbmSoon", true);
-            b->setToolTip (tr ("%1: in arrivo nelle prossime versioni").arg (it.first));
+            b->setToolTip (tr ("%1: coming in the next versions").arg (it.first));
             modes_->insertWidget (insertAt++, b);
           }
       }
@@ -183,7 +183,7 @@ namespace nbm
             bands_->insertWidget (insertAt++, b);
           }
       }
-    auto * hint = new QLabel {tr ("bande scelte in Configurazione"), parent};
+    auto * hint = new QLabel {tr ("bands chosen in Configuration"), parent};
     hint->setObjectName ("nbmStripHint");
     bands_->addWidget (hint);
   }

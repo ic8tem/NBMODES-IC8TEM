@@ -59,11 +59,15 @@ namespace
     , {Highlight::ITUZone, false}
     , {Highlight::ITUZoneBand, false}
     , {Highlight::DXCC, true}
+    , {Highlight::DXCCGroup, true}
     , {Highlight::DXCCBand, true}
     , {Highlight::Grid, false}
+    , {Highlight::GridGroup, false}
     , {Highlight::GridBand, false}
     , {Highlight::Call, false}
+    , {Highlight::CallGroup, false}
     , {Highlight::CallBand, false}
+    , {Highlight::NewPrefix, false}
     , {Highlight::LotW, false}
     , {Highlight::CQ, true}
     , {Highlight::Tx, true}
@@ -75,15 +79,19 @@ namespace
     , {Highlight::Continent, true}
     , {Highlight::ContinentBand, true}
     , {Highlight::DXCC, true}
+    , {Highlight::DXCCGroup, true}
     , {Highlight::DXCCBand, true}
     , {Highlight::CQZone, true}
     , {Highlight::CQZoneBand, true}
     , {Highlight::ITUZone, true}
     , {Highlight::ITUZoneBand, true}
     , {Highlight::Grid, true}
+    , {Highlight::GridGroup, true}
     , {Highlight::GridBand, true}
     , {Highlight::Call, true}
+    , {Highlight::CallGroup, true}
     , {Highlight::CallBand, true}
+    , {Highlight::NewPrefix, true}
     , {Highlight::CQ, true}
     , {Highlight::Tx, true}
   };
@@ -128,6 +136,10 @@ DecodeHighlightingModel::ColorPreset const DecodeHighlightingModel::impl::defaul
   , {Highlight::LotW, {{0x99, 0x00, 0x00}}, {}}
   , {Highlight::CQ, {}, {{0x66, 0xff, 0x66}}}
   , {Highlight::Tx, {}, {Qt::yellow}}
+  , {Highlight::DXCCGroup, {}, {{0xff, 0xaa, 0xff}}}
+  , {Highlight::GridGroup, {}, {{0xff, 0xcc, 0x99}}}
+  , {Highlight::CallGroup, {}, {{0x99, 0xff, 0xff}}}
+  , {Highlight::NewPrefix, {}, {{0x00, 0xff, 0xff}}}
 };
 
 DecodeHighlightingModel::ColorPreset const DecodeHighlightingModel::impl::default2_colors_ = {
@@ -147,6 +159,10 @@ DecodeHighlightingModel::ColorPreset const DecodeHighlightingModel::impl::defaul
   , {Highlight::CallBand, {{0xaa, 0x00, 0x00}}, {{0xb4, 0xff, 0xb4}}}
   , {Highlight::CQ, {{0xaa, 0x00, 0x00}}, {{0xc3, 0xc3, 0xc3}}}
   , {Highlight::Tx, {Qt::black}, {{0xff, 0xa5, 0xc6}}}
+  , {Highlight::DXCCGroup, {{0xaa, 0x00, 0x00}}, {{0xff, 0xff, 0x9b}}}
+  , {Highlight::GridGroup, {{0xaa, 0x00, 0x00}}, {{0xff, 0xcd, 0x9b}}}
+  , {Highlight::CallGroup, {{0xaa, 0x00, 0x00}}, {{0xb4, 0xff, 0xb4}}}
+  , {Highlight::NewPrefix, {{0xaa, 0x00, 0x00}}, {{0x64, 0xff, 0x64}}}
 };
 
 DecodeHighlightingModel::ColorPreset const DecodeHighlightingModel::impl::red_green_color_vision_colors_ = {
@@ -166,6 +182,10 @@ DecodeHighlightingModel::ColorPreset const DecodeHighlightingModel::impl::red_gr
   , {Highlight::LotW, {{0x00, 0x55, 0x44}}, {Qt::white}}
   , {Highlight::CQ, {Qt::black}, {{0x00, 0x9e, 0x73}}}
   , {Highlight::Tx, {Qt::black}, {{0xf0, 0xe4, 0x42}}}
+  , {Highlight::DXCCGroup, {Qt::black}, {{0xe8, 0xbf, 0xd6}}}
+  , {Highlight::GridGroup, {Qt::black}, {{0xcc, 0xcc, 0xcc}}}
+  , {Highlight::CallGroup, {Qt::black}, {{0xdd, 0xdd, 0xdd}}}
+  , {Highlight::NewPrefix, {Qt::black}, {{0x99, 0x99, 0x99}}}
 };
 
 DecodeHighlightingModel::ColorPreset const DecodeHighlightingModel::impl::blue_yellow_color_vision_colors_ = {
@@ -185,6 +205,10 @@ DecodeHighlightingModel::ColorPreset const DecodeHighlightingModel::impl::blue_y
   , {Highlight::LotW, {{0x6e, 0x14, 0x23}}, {Qt::white}}
   , {Highlight::CQ, {Qt::black}, {{0x4d, 0xaf, 0x4a}}}
   , {Highlight::Tx, {Qt::black}, {{0xff, 0x7f, 0x00}}}
+  , {Highlight::DXCCGroup, {Qt::black}, {{0xe0, 0xc6, 0xe6}}}
+  , {Highlight::GridGroup, {Qt::black}, {{0xdd, 0xdd, 0xdd}}}
+  , {Highlight::CallGroup, {Qt::black}, {{0xfd, 0xe9, 0xd0}}}
+  , {Highlight::NewPrefix, {Qt::black}, {{0xfd, 0xbf, 0x6f}}}
 };
 
 DecodeHighlightingModel::ColorPreset const DecodeHighlightingModel::impl::high_contrast_colors_ = {
@@ -204,6 +228,10 @@ DecodeHighlightingModel::ColorPreset const DecodeHighlightingModel::impl::high_c
   , {Highlight::LotW, {{0x00, 0x1a, 0x66}}, {Qt::white}}
   , {Highlight::CQ, {Qt::black}, {{0x00, 0xa0, 0x00}}}
   , {Highlight::Tx, {Qt::black}, {{0xff, 0xff, 0x00}}}
+  , {Highlight::DXCCGroup, {Qt::white}, {{0x7a, 0x00, 0x7a}}}
+  , {Highlight::GridGroup, {Qt::white}, {{0x33, 0x33, 0x33}}}
+  , {Highlight::CallGroup, {Qt::white}, {{0x80, 0x00, 0x41}}}
+  , {Highlight::NewPrefix, {Qt::white}, {{0xd6, 0x00, 0x6d}}}
 };
 
 DecodeHighlightingModel::ColorPreset const DecodeHighlightingModel::impl::dark_shack_colors_ = {
@@ -223,6 +251,10 @@ DecodeHighlightingModel::ColorPreset const DecodeHighlightingModel::impl::dark_s
   , {Highlight::LotW, {{0xb9, 0xd6, 0xdc}}, {{0x17, 0x31, 0x3a}}}
   , {Highlight::CQ, {{0xc1, 0xdf, 0xc7}}, {{0x17, 0x33, 0x23}}}
   , {Highlight::Tx, {{0xff, 0xf0, 0xaa}}, {{0x5f, 0x4a, 0x10}}}
+  , {Highlight::DXCCGroup, {{0xdd, 0xd1, 0xdf}}, {{0x49, 0x30, 0x4f}}}
+  , {Highlight::GridGroup, {{0xdb, 0xd2, 0xc9}}, {{0x4a, 0x38, 0x28}}}
+  , {Highlight::CallGroup, {{0xd1, 0xda, 0xcd}}, {{0x30, 0x3f, 0x2f}}}
+  , {Highlight::NewPrefix, {{0xe7, 0xf0, 0xe3}}, {{0x3e, 0x5d, 0x37}}}
 };
 
 DecodeHighlightingModel::ColorPreset const DecodeHighlightingModel::impl::solarized_colors_ = {
@@ -242,6 +274,10 @@ DecodeHighlightingModel::ColorPreset const DecodeHighlightingModel::impl::solari
   , {Highlight::LotW, {{0x2a, 0xa1, 0x98}}, {{0x00, 0x2b, 0x36}}}
   , {Highlight::CQ, {{0x93, 0xa1, 0xa1}}, {{0x07, 0x36, 0x42}}}
   , {Highlight::Tx, {{0xfd, 0xf6, 0xe3}}, {{0xb8, 0x43, 0x14}}}
+  , {Highlight::DXCCGroup, {{0xee, 0xe8, 0xd5}}, {{0x6f, 0x24, 0x49}}}
+  , {Highlight::GridGroup, {{0xee, 0xe8, 0xd5}}, {{0x16, 0x57, 0x7c}}}
+  , {Highlight::CallGroup, {{0xee, 0xe8, 0xd5}}, {{0x3f, 0x42, 0x79}}}
+  , {Highlight::NewPrefix, {{0xfd, 0xf6, 0xe3}}, {{0x5d, 0x62, 0xad}}}
 };
 
 DecodeHighlightingModel::ColorPreset const DecodeHighlightingModel::impl::monochrome_colors_ = {
@@ -261,6 +297,10 @@ DecodeHighlightingModel::ColorPreset const DecodeHighlightingModel::impl::monoch
   , {Highlight::LotW, {{0xd0, 0xd0, 0xd0}}, {{0x33, 0x33, 0x33}}}
   , {Highlight::CQ, {{0xc0, 0xc0, 0xc0}}, {{0x3f, 0x3f, 0x3f}}}
   , {Highlight::Tx, {{0x11, 0x11, 0x11}}, {{0xef, 0xef, 0xef}}}
+  , {Highlight::DXCCGroup, {Qt::white}, {{0x45, 0x45, 0x45}}}
+  , {Highlight::GridGroup, {Qt::white}, {{0x58, 0x58, 0x58}}}
+  , {Highlight::CallGroup, {Qt::white}, {{0x66, 0x66, 0x66}}}
+  , {Highlight::NewPrefix, {Qt::black}, {{0xb8, 0xb8, 0xb8}}}
 };
 
 DecodeHighlightingModel::HighlightItems const DecodeHighlightingModel::impl::defaults_ =
@@ -345,6 +385,10 @@ QString DecodeHighlightingModel::highlight_name (Highlight h)
     case Highlight::ITUZone: return tr ("New ITU Zone");
     case Highlight::ITUZoneBand: return tr ("New ITU Zone on Band");
     case Highlight::LotW: return tr ("LoTW User");
+    case Highlight::NewPrefix: return tr ("New Prefix");
+    case Highlight::DXCCGroup: return tr ("New DXCC in Band Group");
+    case Highlight::GridGroup: return tr ("New Grid in Band Group");
+    case Highlight::CallGroup: return tr ("New Call in Band Group");
     }
   return "Unknown";
 }
@@ -352,6 +396,26 @@ QString DecodeHighlightingModel::highlight_name (Highlight h)
 auto DecodeHighlightingModel::default_items () -> HighlightItems const&
 {
   return impl::defaults_;
+}
+
+auto DecodeHighlightingModel::complete_items (HighlightItems items) -> HighlightItems
+{
+  auto has = [&items] (Highlight t) {
+    return std::any_of (items.cbegin (), items.cend (), [t] (auto const& i) {return i.type_ == t;});
+  };
+  auto const& defaults = default_items ();
+  for (int d = 0; d < defaults.size (); ++d)
+    {
+      auto const& item = defaults.at (d);
+      if (has (item.type_)) continue;
+      // mettila subito sopra la prima regola che nei predefiniti viene dopo di lei
+      int at = items.size ();
+      for (int n = d + 1; n < defaults.size () && at == items.size (); ++n)
+        for (int i = 0; i < items.size (); ++i)
+          if (items.at (i).type_ == defaults.at (n).type_) {at = i; break;}
+      items.insert (at, item);
+    }
+  return items;
 }
 
 auto DecodeHighlightingModel::default_items2 () -> HighlightItems const&
@@ -422,6 +486,10 @@ auto DecodeHighlightingModel::nbm_color_preset (bool dark) -> ColorPreset const&
     , {Highlight::LotW, {QColor {0x99, 0x00, 0x00}}, {}}
     , {Highlight::CQ, {QColor {0x00, 0x00, 0x00}}, {}}
     , {Highlight::Tx, {}, {QColor {0xee, 0xee, 0x00}}}
+    , {Highlight::DXCCGroup, {}, {QColor {0xc8, 0x50, 0xc8}}}
+    , {Highlight::GridGroup, {}, {QColor {0x40, 0xb8, 0xb8}}}
+    , {Highlight::CallGroup, {}, {QColor {0xc0, 0xc0, 0x50}}}
+    , {Highlight::NewPrefix, {}, {QColor {0x00, 0xa0, 0x40}}}
   };
   // tavolozza scura di JTDX (colorXxx_dark)
   static ColorPreset const night {
@@ -441,6 +509,10 @@ auto DecodeHighlightingModel::nbm_color_preset (bool dark) -> ColorPreset const&
     , {Highlight::LotW, {QColor {0xff, 0x80, 0x80}}, {}}
     , {Highlight::CQ, {QColor {0xe6, 0xdc, 0xd2}}, {}}
     , {Highlight::Tx, {QColor {0x00, 0x00, 0x00}}, {QColor {0xae, 0xae, 0x00}}}
+    , {Highlight::DXCCGroup, {QColor {0xff, 0xff, 0xff}}, {QColor {0x88, 0x20, 0x88}}}
+    , {Highlight::GridGroup, {QColor {0xff, 0xff, 0xff}}, {QColor {0x20, 0x78, 0x78}}}
+    , {Highlight::CallGroup, {QColor {0xff, 0xff, 0xff}}, {QColor {0x80, 0x80, 0x18}}}
+    , {Highlight::NewPrefix, {QColor {0x00, 0x00, 0x00}}, {QColor {0x50, 0xe0, 0x90}}}
   };
 
   return dark ? night : light;

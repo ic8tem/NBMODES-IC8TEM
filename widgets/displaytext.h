@@ -27,6 +27,8 @@ namespace nbm
     bool strike {true};              // barrato
     bool underline {false};          // sottolineato
     bool everyLine {true};           // colore su tutte le righe (CQ, rapporti, RRR, 73)
+    bool pskUnderline {true};        // sottolineatura gialla: mi ha ricevuto (PSKReporter)
+    bool lotwMark {false};           // segno ● a fine riga per gli utenti LoTW
   };
   WorkedStyle& workedStyle ();
 }
@@ -87,6 +89,7 @@ private:
   bool m_bPrincipalPrefix;
   // stile della prossima riga inserita (NBMODES): consumato da insertText
   bool m_nbmStrike {false};
+  bool m_nbmPskUnderline {false};
   bool m_nbmUnderline {false};
   bool m_nbmBold {false};
   QString appendWorkedB4(QString message, DecodeClassification const& classification

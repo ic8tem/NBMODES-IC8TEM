@@ -18,23 +18,23 @@ Stato aggiornato al 29/11/2026 (rc3).
 | G8 | Si conserva la barra del livello (qualita' del volume) | PARZIALE – rc4 |
 | G9 | Modi MS (MSK144, MSKMS, FSK441, JTMS, ISCAT, JT6M): barra di livello come MSHV con riferimento 0 dB a un livello corretto | NON ANCORA – rc4 |
 | G10 | FT8, FT4, Q65, JT65 (e PI4, WSPR, Echo): barretta verde/rossa di WSJT-X | FATTO (e' quella attuale) |
-| G11 | Nei modi MS l'AGC va spento: aiuto con un popup e con il comando CAT (Hamlib RIG_LEVEL_AGC = OFF, TCI se il server lo accetta) | NON ANCORA – rc4 |
+| G11 | Nei modi MS l'AGC va spento: aiuto con un popup e con il comando CAT (Hamlib RIG_LEVEL_AGC = OFF, TCI se il server lo accetta) | FATTO rc4a (Hamlib RIG_LEVEL_AGC = OFF dal popup, poi automatico a ogni passaggio a un modo MS; TCI: comando non documentato, resta il popup) |
 
 ## Colori delle decodifiche (stile JTDX, bozzetto Colori)
 | # | Requisito | Stato |
 |---|-----------|-------|
-| C1 | Il colore si applica SEMPRE all'intera riga, qualunque messaggio (CQ, rapporti, RRR, 73): ogni riga ha un colore | NON ANCORA (righe senza novità restano bianche) – rc4 |
+| C1 | Il colore si applica SEMPRE all'intera riga, qualunque messaggio (CQ, rapporti, RRR, 73): ogni riga ha un colore | FATTO rc4a |
 | C2 | Testo = tipo di messaggio (CQ nero, a me rosso grassetto, QSO del mio DX con altri grigio) | PARZIALE – rc4 (grassetto e grigio QSO del mio DX) |
 | C3 | Sfondo = cosa è nuovo, con varianti "sulla banda" | FATTO (rc3, preset NBMODES) |
 | C4 | Priorità scelte dall'utente (ordine trascinabile) | FATTO (ordine in Impostazioni › Colori) |
-| C5 | Impostazioni generali o per gruppi di bande: HF 1,8-30 MHz con 5 MHz; VHF 40/50/70/144; UHF 432/1296; Up 2,3 GHz e oltre con QO-100 | NON ANCORA – rc4 |
-| C6 | "Nuovo nel gruppo" come categoria | NON ANCORA – rc4 |
+| C5 | Impostazioni generali o per gruppi di bande: HF 1,8-30 MHz con 5 MHz; VHF 40/50/70/144; UHF 432/1296; Up 2,3 GHz e oltre con QO-100 | PARZIALE rc4a (gruppi HF/VHF/UHF/Up riconosciuti, usati da "Nuovo nel gruppo"); colori diversi per gruppo – rc4 |
+| C6 | "Nuovo nel gruppo" come categoria | FATTO rc4a (DXCC, quadrato e nominativo nuovi nel gruppo di bande) |
 | C7 | Già lavorato: predefinito sfondo verde JTDX (#00ff00 / scuro #00bf00) + barrato, modificabile (verde, barrato, sottolineato); poi Ricercato W&P, DXpedition, Decodifica incerta, Mia TX gialla | PARZIALE (solo Mia TX) – rc4 |
-| C8 | Sottolineatura riservata a PSKReporter (gialla) | NON ANCORA – rc4 |
-| C9 | Segno LoTW a fine riga, facoltativo | NON ANCORA – rc4 |
+| C8 | Sottolineatura riservata a PSKReporter (gialla) | FATTO rc4a (PSKReporter in sola lettura ogni 5 min, ultimi 30 min; Vista › Già lavorato) |
+| C9 | Segno LoTW a fine riga, facoltativo | FATTO rc4a (● a fine riga, Vista › Già lavorato, spento di serie) |
 | C10 | Tavolozza come JTDX (valori predefiniti JTDX, chiari e _dark), modificabile dall'utente | PARZIALE (rc3 chiaro = JTDX; scuro portato ai valori JTDX per la rc4) |
-| C12 | Categoria Nuovo prefisso (JTDX: #00a040 / #50e090) e grassetto sulle novità come JTDX | NON ANCORA – rc4 |
-| C11 | Chiamate dirette CQ EU/DX/POTA/SOTA/... riconosciute, etichette e azioni | NON ANCORA – rc4 |
+| C12 | Categoria Nuovo prefisso (JTDX: #00a040 / #50e090) e grassetto sulle novità come JTDX | FATTO rc4a (Nuovo prefisso WPX #00a040 / #50e090, grassetto sulle novità) |
+| C11 | Chiamate dirette CQ EU/DX/POTA/SOTA/... riconosciute, etichette e azioni | FATTO rc4a (CQ continente/DX non per me in grigio con ⊘ e avviso al doppio clic; ▲ POTA/SOTA/WWFF/IOTA; ⚑ contest) |
 
 ## Radio, audio, TCI
 | # | Requisito | Stato |
@@ -71,7 +71,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 |---|-----------|-------|
 | E1 | Log verboso in ogni versione di collaudo | FATTO |
 | E2 | Errori scheda audio / COM / CAT anche in un riquadro di testo nella finestra principale | FATTO (rc3) |
-| E3 | Quel riquadro tradotto in tutte le lingue | NON ANCORA – rc4 (IT/EN; le altre lingue con L2) |
+| E3 | Quel riquadro tradotto in tutte le lingue | FATTO rc4a (IT/EN; le altre lingue con L2) |
 | E4 | Log vuoto all'installazione; popup iniziale: importazione QLog/Log4OM (sola lettura, ADIF di riserva), impostazioni generali, scheda audio mancante | NON ANCORA – rc4 |
 | E5 | Già lavorato da lettura diretta ADIF, annullamento fittizio per la serata FT8 Activity | NON ANCORA – rc4 (gia' lavorato da ADIF; annullamento fittizio con M3) |
 
@@ -86,7 +86,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 ## Lingue
 | # | Requisito | Stato |
 |---|-----------|-------|
-| L1 | IT/EN complete; testi NBM come sorgenti tr() in inglese | NON ANCORA – rc4 |
+| L1 | IT/EN complete; testi NBM come sorgenti tr() in inglese | FATTO rc4a (testi NBM con sorgente inglese; italiano 2380 messaggi; restano in inglese solo messaggi interni dei test) |
 | L2 | Altre 24 lingue (bg ca cs da de es et fr hr hu ja lv nb nl pl pt-BR pt-PT ro ru sv uk zh-CN zh-HK zh-TW) | NON ANCORA |
 
 ## Decoder e modi

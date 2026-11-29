@@ -49,7 +49,7 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
   ui->setupUi(this);
   {
     // NBMODES-IC8TEM: come nel bozzetto Spettro.dc, i comandi del mouse sotto lo spettro
-    auto * hint = new QLabel {tr ("Clic: frequenza RX  ·  Clic destro: DF TX  ·  Ctrl+clic: RX e TX  ·  Doppio clic: decodifica lì"), this};
+    auto * hint = new QLabel {tr ("Click: RX frequency  ·  Right-click: TX DF  ·  Ctrl+click: RX and TX  ·  Double-click: decode there"), this};
     hint->setObjectName ("nbmSpectrumHint");
     hint->setWordWrap (true);
     ui->verticalLayout->addWidget (hint);

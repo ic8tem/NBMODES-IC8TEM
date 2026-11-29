@@ -1148,6 +1148,29 @@ void HamlibTransceiver::do_mode (MODE mode)
   update_mode (mode);
 }
 
+// NBMODES (G11): AGC spento per i modi meteor scatter (IC-7300/IC-9700/IC-7610 e altre radio
+// che in Hamlib accettano RIG_LEVEL_AGC). Se la radio non lo accetta resta solo l'avviso a video.
+void HamlibTransceiver::set_agc_off ()
+{
+  if (!m_->rig_ || m_->is_dummy_)
+    {
+      CAT_INFO ("AGC spento: nessuna radio CAT");
+      return;
+    }
+  if (!rig_has_set_level (m_->rig_.data (), RIG_LEVEL_AGC))
+    {
+      CAT_WARNING ("AGC spento: la radio non accetta il comando AGC via CAT");
+      return;
+    }
+  value_t v;
+  v.i = RIG_AGC_OFF;
+  auto const rc = rig_set_level (m_->rig_.data (), RIG_VFO_CURR, RIG_LEVEL_AGC, v);
+  if (RIG_OK == rc)
+    CAT_INFO ("AGC spento via CAT (RIG_LEVEL_AGC = OFF)");
+  else
+    CAT_WARNING ("AGC spento via CAT non riuscito: " << rigerror (rc));
+}
+
 void HamlibTransceiver::do_poll ()
 {
   freq_t f;

@@ -469,6 +469,7 @@ public:
   Q_SLOT void transceiver_receive_policy (ReceivePolicy);
   Q_SLOT void transceiver_receive_context (quint64);
   Q_SLOT void transceiver_receive_stop_reason (JttyReceiveReason);
+  Q_SLOT void transceiver_agc_off ();   // NBMODES (G11)
   Q_SLOT void requestContinuousReceiveDrain (quint64 requestId);
   Q_SLOT void transceiver_receive_discontinuity (JttyReceiveReason);
 

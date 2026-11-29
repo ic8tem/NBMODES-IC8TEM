@@ -31,6 +31,7 @@ public:
   { wrapped_->receive_discontinuity (reason); }
   void receive_stop_reason (JttyReceiveReason reason) override
   { wrapped_->receive_stop_reason (reason); }
+  void set_agc_off () override { wrapped_->set_agc_off (); }
   void requestContinuousReceiveDrain (quint64 requestId) override
   { wrapped_->requestContinuousReceiveDrain (requestId); }
 

@@ -26,6 +26,8 @@
 #include "Radio.hpp"
 #include "Decoder/decodedtext.h"
 #include "Network/LotWUsers.hpp"
+#include "NbmPskHeard.hpp"
+#include "logbook/DirectedCq.hpp"
 #include "models/DecodeHighlightingModel.hpp"
 #include "logbook/logbook.h"
 #include "Logger.hpp"
@@ -383,9 +385,14 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
     }
   // NBMODES: barrato / sottolineato / grassetto decisi da displayDecodedText per questa riga
   format.setFontStrikeOut (m_nbmStrike);
-  format.setFontUnderline (m_nbmUnderline);
+  format.setFontUnderline (m_nbmUnderline || m_nbmPskUnderline);
+  if (m_nbmPskUnderline)
+    {
+      format.setUnderlineStyle (QTextCharFormat::SingleUnderline);
+      format.setUnderlineColor (QColor {0xff, 0xc8, 0x00});   // giallo PSKReporter
+    }
   format.setFontWeight (m_nbmBold ? QFont::Bold : char_font_.weight ());
-  m_nbmStrike = m_nbmUnderline = m_nbmBold = false;
+  m_nbmStrike = m_nbmUnderline = m_nbmBold = m_nbmPskUnderline = false;
   if (cursor.position ())
     {
       cursor.insertBlock (block_format, format);
@@ -840,6 +847,35 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
           }
         }
     }
+
+  // NBMODES (C8, C9): sottolineatura gialla per chi mi ha ricevuto su PSKReporter e
+  // segno LoTW a fine riga (facoltativo)
+  {
+    auto const& style = nbm::workedStyle ();
+    if (style.pskUnderline && !facts.sender.isEmpty () && nbm::pskHeardMe ().contains (facts.sender))
+      m_nbmPskUnderline = true;
+    if (style.lotwMark && std::find (facts.highlights.begin (), facts.highlights.end (), Highlight::LotW)
+        != facts.highlights.end ())
+      message = message.trimmed () + QStringLiteral (" ●");
+    // C11: CQ diretti. Quelli non per me (CQ NA dall'Europa, CQ DX dallo stesso continente)
+    // vanno in grigio con il segno; POTA/SOTA/WWFF/IOTA e contest hanno l'etichetta.
+    auto const w = nbm::directedCq (decodedText.clean_string ());
+    if (!w.isEmpty () && myCall.size ())
+      {
+        auto const mine = logBook.countries ()->lookup (myCall).continent;
+        auto const theirs = facts.entity ? facts.entity->continent : AD1CCty::Continent::UN;
+        if (!nbm::cqIsForMe (w, mine, theirs))
+          {
+            fg = QColor {0x90, 0x90, 0x90};
+            m_nbmBold = false;
+            message = message.trimmed () + QStringLiteral ("  ⊘ CQ ") + w;
+          }
+        else if (nbm::isActivityCq (w))
+          message = message.trimmed () + QStringLiteral ("  ▲ ") + w;
+        else if (nbm::isContestCq (w))
+          message = message.trimmed () + QStringLiteral ("  ⚑ ") + w;
+      }
+  }
 
   if (m_config->GridMap() && !m_bDisplayPoints) {
       if (ppfx) {               //NJ0A

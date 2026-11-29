@@ -149,3 +149,31 @@ FoxLog * LogBook::fox_log ()
     }
   return fox_log_.data ();
 }
+
+void LogBook::match_group (QString const& call, QString const& mode, QString const& grid,
+                           AD1CCty::Record const& looked_up, bool& callB4, bool& countryB4, bool& gridB4,
+                           QStringList const& bands) const
+{
+  callB4 = gridB4 = countryB4 = true;   // gruppo vuoto o sconosciuto: niente da segnalare
+  if (call.isEmpty () || bands.isEmpty ()) return;
+  auto const& mode_to_check = (config_ && !config_->highlight_by_mode ()) ? QString {} : mode;
+  auto const view = config_ && config_->include_WAE_entities ()
+    ? AD1CCty::EntityView::WAE : AD1CCty::EntityView::DXCC;
+  auto const& countryName = looked_up.identity (view).name;
+  callB4 = gridB4 = false;
+  countryB4 = countryName.isEmpty ();
+  for (auto const& b : bands)
+    {
+      auto const band = b.toLower ();
+      if (!callB4) callB4 = worked_before_.call_worked (call, mode_to_check, band);
+      if (!gridB4) gridB4 = grid.isEmpty () || worked_before_.grid_worked (grid, mode_to_check, band);
+      if (!countryB4) countryB4 = worked_before_.country_worked (countryName, mode_to_check, band, view);
+      if (callB4 && gridB4 && countryB4) break;
+    }
+}
+
+bool LogBook::prefix_worked (QString const& prefix, QString const& mode, QStringList const& bands) const
+{
+  auto const& mode_to_check = (config_ && !config_->highlight_by_mode ()) ? QString {} : mode;
+  return worked_before_.prefix_worked (prefix, mode_to_check, bands);
+}

@@ -948,6 +948,7 @@ private:
   Q_SIGNAL void clear_jtty_pcm (TxAudioQueueEpoch) const;
   Q_SIGNAL void receive_discontinuity (JttyReceiveReason) const;
   Q_SIGNAL void receive_stop_reason (JttyReceiveReason) const;
+  Q_SIGNAL void agc_off () const;
   Q_SIGNAL void receive_drain (quint64 requestId) const;
 
   PerformanceTrace::Phase construction_trace_;
@@ -1710,6 +1711,11 @@ void Configuration::transceiver_receive_context (quint64 context)
   m_->cached_rig_state_.receive_context (context);
   if (m_->cached_rig_state_.online () && m_->can_control_rig ("transceiver_receive_context"))
     m_->send_transceiver ();
+}
+
+void Configuration::transceiver_agc_off ()
+{
+  Q_EMIT m_->agc_off ();
 }
 
 void Configuration::transceiver_receive_stop_reason (JttyReceiveReason reason)
@@ -3939,6 +3945,7 @@ void Configuration::impl::read_settings ()
 
   auto highlight_items = settings_->value ("DecodeHighlighting", QVariant::fromValue (DecodeHighlightingModel::default_items ())).value<DecodeHighlightingModel::HighlightItems> ();
   if (!highlight_items.size ()) highlight_items = DecodeHighlightingModel::default_items ();
+  highlight_items = DecodeHighlightingModel::complete_items (highlight_items);
   decode_highlighing_model_.items (highlight_items);
   auto selection_setting = [&] (char const * key, DecodeHighlightingModel::Highlight type) {
     if (!settings_->contains (key))
@@ -4460,11 +4467,7 @@ void Configuration::impl::normalize_rig_selections (bool restore)
           ui_->CAT_port_combo_box->addItems ({"localhost:40001", "localhost:50001", "localhost:40001#2", "localhost:50001#2"});
           ui_->CAT_port_combo_box->setCurrentText (tci_ports_[tci_client_index (ui_->rig_combo_box->currentText ())]);
           ui_->CAT_port_label->setText (tr ("Server TCI:"));
-          ui_->CAT_port_combo_box->setToolTip (tr ("Indirizzo e porta del server TCI di questa configurazione.\n"
-                                                 "Vuoto = localhost:40001.\n"
-                                                 "ExpertSDR3 / SunSDR: porta 40001; Thetis: porta 50001.\n"
-                                                 "Aggiungi #2 per usare il secondo ricevitore (es. localhost:40001#2).\n"
-                                                 "TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo."));
+          ui_->CAT_port_combo_box->setToolTip (tr ("Address and port of the TCI server for this configuration.\nEmpty = localhost:40001.\nExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.\nAdd #2 to use the second receiver (e.g. localhost:40001#2).\nTCI-client1 and TCI-client2 each remember their own address."));
           ui_->CAT_port_combo_box->setEnabled (true);
           break;
 
@@ -7533,6 +7536,8 @@ bool Configuration::impl::open_rig (bool force)
                                        rig.get (), &Transceiver::receive_discontinuity);
           rig_connections_ << connect (this, &Configuration::impl::receive_stop_reason,
                                        rig.get (), &Transceiver::receive_stop_reason);
+          rig_connections_ << connect (this, &Configuration::impl::agc_off,
+                                       rig.get (), &Transceiver::set_agc_off);
           rig_connections_ << connect (this, &Configuration::impl::receive_drain,
                                        rig.get (), &Transceiver::requestContinuousReceiveDrain);
 

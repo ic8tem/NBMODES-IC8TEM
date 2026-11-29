@@ -122,8 +122,9 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 // extern int volatile icw[NUM_CW_SYMBOLS];	    //Dits for CW ID
 
 //--------------------------------------------------------------- MainWindow
+namespace nbm {class PskHeard;}
 namespace Ui {
-  class MainWindow;
+class MainWindow;
 }
 
 class QWidget;
@@ -1330,6 +1331,7 @@ private:
   void nbmArrangeTxGrid ();
   void nbmApplyDecodeColors (QString const& theme);
   void nbmApplyWorkedStyle ();
+  nbm::PskHeard * m_nbmPsk {nullptr};
   void nbmLevel (float db, float peakDb);   // barra di livello MS (0 dB = rumore giusto)
   bool nbmIsMsMode () const;
   void nbmSetFt8Activity (bool on, bool ask);   // opzione FT8 Activity del mercoledi'

@@ -1,4 +1,5 @@
 #include "WorkedBefore.hpp"
+#include "BandGroups.hpp"
 #include <QMutex>
 #include <QMutexLocker>
 #include <QTime>
@@ -1746,6 +1747,21 @@ bool WorkedBefore::call_worked (QString const& call, QString const& mode, QStrin
             != m_->worked_.get<call_band> ().find (std::make_tuple (call.toUpper ()));
         }
     }
+}
+
+bool WorkedBefore::prefix_worked (QString const& prefix, QString const& mode, QStringList const& bands) const
+{
+  if (prefix.isEmpty ()) return false;
+  auto const pfx = prefix.toUpper ();
+  auto const md = mode.toUpper ();
+  auto const& index = m_->worked_.get<call_band> ();
+  for (auto it = index.lower_bound (std::make_tuple (pfx)); it != index.end () && it->call_.startsWith (pfx); ++it)
+    {
+      if (!md.isEmpty () && it->mode_ != md) continue;
+      if (!bands.isEmpty () && !bands.contains (it->band_, Qt::CaseInsensitive)) continue;
+      if (nbm::wpxPrefix (it->call_) == pfx) return true;
+    }
+  return false;
 }
 
 bool WorkedBefore::call_worked_on_days (QString const& call, QString const& mode, QString const& band,

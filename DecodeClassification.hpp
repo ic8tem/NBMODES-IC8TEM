@@ -9,6 +9,7 @@
 #include "Radio.hpp"
 #include "logbook/logbook.h"
 #include "models/DecodeHighlightingModel.hpp"
+#include "logbook/BandGroups.hpp"
 
 struct DecodeClassification
 {
@@ -27,6 +28,9 @@ struct DecodeClassification
   std::optional<AD1CCty::Record> entity;
   std::optional<WorkedBefore> worked;
   std::optional<WorkedBefore> workedOnBand;
+  std::optional<WorkedBefore> workedInGroup;   // NBMODES: su una banda del gruppo (HF/VHF/UHF/Up)
+  QString prefix;                              // NBMODES: prefisso WPX
+  bool newPrefix {false};
   DecodeHighlightingModel::HighlightTypes highlights;
 };
 
@@ -72,6 +76,24 @@ inline DecodeClassification classifyDecode (DecodedText const& decoded, QString 
       add (result.workedOnBand->continent, Highlight::ContinentBand);
       add (result.workedOnBand->cqZone, Highlight::CQZoneBand);
       add (result.workedOnBand->ituZone, Highlight::ITUZoneBand);
+    }
+  // NBMODES: nuovo nel gruppo di bande e nuovo prefisso (C5, C6, C12)
+  auto const group = nbm::bandGroup (band);
+  if (group != nbm::BandGroup::None)
+    {
+      DecodeClassification::WorkedBefore g {true, true, true, true, true, true};
+      logbook.match_group (result.sender, mode, result.grid, *result.entity, g.call, g.entity, g.grid,
+                           nbm::bandsIn (group));
+      result.workedInGroup = g;
+      add (g.entity, Highlight::DXCCGroup);
+      add (g.grid, Highlight::GridGroup);
+      add (g.call, Highlight::CallGroup);
+    }
+  result.prefix = nbm::wpxPrefix (result.sender);
+  if (!result.prefix.isEmpty () && !logbook.prefix_worked (result.prefix, mode))
+    {
+      result.newPrefix = true;
+      result.highlights.push_back (Highlight::NewPrefix);
     }
   if (lotw && lotw->user (result.sender)) result.highlights.push_back (Highlight::LotW);
   result.highlights.push_back (Highlight::CQ);

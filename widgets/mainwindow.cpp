@@ -50,6 +50,8 @@
 #include <QRegularExpression>
 #include <QDesktopServices>
 #include <QNetworkAccessManager> // TCI
+#include "NbmPskHeard.hpp"
+#include "logbook/DirectedCq.hpp"
 #include <QNetworkRequest> // TCI
 #include <QNetworkReply> // TCI
 #include <QUrl>
@@ -1956,10 +1958,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
       auto const i = acts.indexOf (ref);
       if (i >= 0 && i + 1 < acts.size ()) m->insertAction (acts[i + 1], a); else m->addAction (a);
     };
-    m_nbmHideNonLotw = new QAction {tr ("Nascondi chi non usa LoTW"), this};
+    m_nbmHideNonLotw = new QAction {tr ("Hide stations that do not use LoTW"), this};
     m_nbmHideNonLotw->setCheckable (true);
-    m_nbmHideNonLotw->setToolTip (tr ("Nasconde i nominativi che non hanno caricato su LoTW entro i giorni impostati "
-                                      "(Impostazioni › Colori). Chi chiama te resta sempre visibile."));
+    m_nbmHideNonLotw->setToolTip (tr ("Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible."));
     m_nbmHideNonLotw->setChecked (m_settings->value ("NBM/HideNonLotw", false).toBool ());
     connect (m_nbmHideNonLotw, &QAction::toggled, this, [this] (bool on) { m_settings->setValue ("NBM/HideNonLotw", on); });
     if (auto * m = menu_of (ui->actionHideIgnored)) insert_after (m, ui->actionHideIgnored, m_nbmHideNonLotw);
@@ -1968,7 +1969,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     connect (edit, &QAction::triggered, this, &MainWindow::nbmEditIgnoreList);
     auto call3_now = new QAction {tr ("Aggiorna CALL3.TXT adesso"), this};
     connect (call3_now, &QAction::triggered, this, [this] { nbmUpdateCall3 (true); });
-    m_nbmCall3Auto = new QAction {tr ("Aggiorna CALL3.TXT e LoTW ogni giorno"), this};
+    m_nbmCall3Auto = new QAction {tr ("Update CALL3.TXT and LoTW every day"), this};
     m_nbmCall3Auto->setCheckable (true);
     m_nbmCall3Auto->setChecked (m_settings->value ("NBM/DailyUpdates", true).toBool ());
     connect (m_nbmCall3Auto, &QAction::toggled, this, [this] (bool on) { m_settings->setValue ("NBM/DailyUpdates", on); });
@@ -1979,15 +1980,14 @@ MainWindow::MainWindow(QDir const& temp_directory,
         insert_after (m, ui->actionErase_Ignore_List, edit);
       }
 
-    m_nbmAdaptLoad = new QAction {tr ("Adatta il decoder alla potenza del PC"), this};
+    m_nbmAdaptLoad = new QAction {tr ("Adapt the decoder to the PC's power"), this};
     m_nbmAdaptLoad->setCheckable (true);
-    m_nbmAdaptLoad->setToolTip (tr ("Misura quanto dura ogni decodifica: se il PC non ce la fa nel tempo utile riduce da solo "
-                                    "sensibilità, cicli o profondità, e li rialza quando c'è margine. Le tue impostazioni non cambiano."));
+    m_nbmAdaptLoad->setToolTip (tr ("Measures how long each decode takes: if the PC cannot finish in time it lowers sensitivity, cycles or depth by itself, and raises them again when there is headroom. Your settings are not changed."));
     m_nbmAdaptLoad->setChecked (m_settings->value ("NBM/AdaptDecodeLoad", true).toBool ());
     connect (m_nbmAdaptLoad, &QAction::toggled, this, [this] (bool on) {
         m_settings->setValue ("NBM/AdaptDecodeLoad", on);
         m_nbmLoad.reset ();
-        showStatusMessage (on ? tr ("Adattamento del decoder al PC attivo") : tr ("Adattamento del decoder al PC spento: valgono le tue impostazioni"));
+        showStatusMessage (on ? tr ("Decoder adaptation to the PC on") : tr ("Decoder adaptation to the PC off: your settings apply"));
       });
     if (auto * m = menu_of (ui->actionDeepestDecode)) {m->addSeparator (); m->addAction (m_nbmAdaptLoad);}
 
@@ -1995,11 +1995,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
       QDir data {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
       m_nbmG7 = new nbm::G7Locator {&m_network_manager, data.absoluteFilePath ("CALL3.TXT"), this};
       m_nbmG7->canWrite = [this] { return !(m_nbmCall3 && m_nbmCall3->busy ()); };
-      auto g7 = new QAction {tr ("Completa i locatori mancanti con G7VRD"), this};
+      auto g7 = new QAction {tr ("Fill in missing locators from G7VRD"), this};
       g7->setCheckable (true);
-      g7->setToolTip (tr ("Per i nominativi decodificati che in CALL3.TXT mancano o hanno solo 4 caratteri chiede il "
-                          "locatore a 6 caratteri all'API pubblica di G7VRD (al massimo 40 al minuto, una volta al giorno "
-                          "per nominativo) e lo scrive in CALL3.TXT."));
+      g7->setToolTip (tr ("For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT."));
       g7->setChecked (m_settings->value ("NBM/G7VRD", true).toBool ());
       m_nbmG7->setEnabled (g7->isChecked () && !QStandardPaths::isTestModeEnabled ());
       connect (g7, &QAction::toggled, this, [this] (bool on) { m_settings->setValue ("NBM/G7VRD", on); m_nbmG7->setEnabled (on); });
@@ -2010,7 +2008,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     {
       auto * sub = ui->menuView->addMenu (tr ("Disegno di waterfall e spettro"));
       auto * grp = new QActionGroup {sub};
-      QStringList const names {tr ("Automatico (GPU se adatta)"), tr ("Sempre con la GPU"), tr ("Sempre con la CPU")};
+      QStringList const names {tr ("Automatico (GPU se adatta)"), tr ("Always with the GPU"), tr ("Always with the CPU")};
       int const cur = int (nbm::gpuWaterfallSetting (m_settings));
       for (int i = 0; i < names.size (); ++i)
         {
@@ -2069,7 +2067,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
 
     {
       // NBMODES-IC8TEM: stile delle righe "gia' lavorato" (JTDX): sfondo verde e/o barrato o sottolineato
-      auto * sub = ui->menuView->addMenu (tr ("Già lavorato"));
+      auto * sub = ui->menuView->addMenu (tr ("Worked before"));
       auto add = [this, sub] (QString const& text, char const * key, bool def) {
           auto * a = sub->addAction (text);
           a->setCheckable (true);
@@ -2080,13 +2078,17 @@ MainWindow::MainWindow(QDir const& temp_directory,
             });
           return a;
         };
-      add (tr ("Colore su tutte le righe (CQ, rapporti, RRR, 73)"), "NBM/ColorEveryLine", true);
+      add (tr ("Colour every line (CQ, reports, RRR, 73)"), "NBM/ColorEveryLine", true);
       sub->addSeparator ();
-      add (tr ("Sfondo verde"), "NBM/WorkedBackground", true);
-      auto * strike = add (tr ("Barrato"), "NBM/WorkedStrike", true);
-      auto * under = add (tr ("Sottolineato"), "NBM/WorkedUnderline", false);
+      add (tr ("Green background"), "NBM/WorkedBackground", true);
+      auto * strike = add (tr ("Strikethrough"), "NBM/WorkedStrike", true);
+      auto * under = add (tr ("Underline"), "NBM/WorkedUnderline", false);
       connect (strike, &QAction::toggled, under, [under] (bool on) {if (on) under->setChecked (false);});
       connect (under, &QAction::toggled, strike, [strike] (bool on) {if (on) strike->setChecked (false);});
+      sub->addSeparator ();
+      add (tr ("Yellow underline: has copied me (PSKReporter)"), "NBM/PskUnderline", true);
+      add (tr ("LoTW mark at the end of the line"), "NBM/LotwMark", false);
+      m_nbmPsk = new nbm::PskHeard {&m_network_manager, this};
       nbmApplyWorkedStyle ();
     }
 
@@ -3664,6 +3666,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
   SpecOp nContest0=m_specOp;
   auto psk_on = m_config.spot_to_psk_reporter ();
   if (QDialog::Accepted == m_config.exec ()) {
+    nbmApplyWorkedStyle ();   // NBMODES: nominativo per PSKReporter (sottolineato giallo)
     cancelPendingFt8Decode ("settings changed");
     updateJttySentExchange ();  // the contest exchange may have changed
     applyFootswitchSettings ();
@@ -10147,6 +10150,20 @@ void MainWindow::refreshQsoPane(DecodedText const& message)
 void MainWindow::processMessage(DecodedText const& message, Qt::KeyboardModifiers modifiers,
                                 DecodedMessageReaction::SelectionOrigin selection_origin)
 {
+  // NBMODES (C11): avviso se il CQ diretto non e' per il mio continente (si risponde lo stesso)
+  {
+    auto const w = nbm::directedCq (message.clean_string ());
+    if (!w.isEmpty () && !m_config.my_callsign ().isEmpty ())
+      {
+        QString call, grid;
+        message.deCallAndGrid (call, grid);
+        auto const* cty = m_logBook.countries ();
+        auto const mine = cty->lookup (m_config.my_callsign ()).continent;
+        auto const theirs = Radio::is_callsign (call) ? cty->lookup (call).continent : AD1CCty::Continent::UN;
+        if (!nbm::cqIsForMe (w, mine, theirs))
+          nbmShowError (tr ("CQ %1").arg (w), tr ("%1 is calling CQ %2: the call is not for your continent").arg (call, w));
+      }
+  }
   auto const snapshot = qsoReactionSnapshot(modifiers, selection_origin);
   applyQsoReactionPlan(DecodedMessageReaction::planProcessMessage(message, snapshot), message);
 }
@@ -17841,20 +17858,16 @@ void MainWindow::nbmEditIgnoreList ()
   for (auto const& e : ignoreList.split (QRegularExpression {"[,\\s]+"}, SkipEmptyParts)) calls << e.trimmed ().toUpper ();
   calls.removeDuplicates ();
   QDialog dlg {this};
-  dlg.setWindowTitle (tr ("Elenco esclusi"));
+  dlg.setWindowTitle (tr ("Ignore list"));
   auto * lay = new QVBoxLayout {&dlg};
-  auto * info = new QLabel {tr ("Un nominativo per riga. Puoi aggiungere, togliere o incollare un elenco: "
-                                "valgono anche virgole e spazi come separatori. Il confronto è esatto "
-                                "(escludendo K1ABC non sparisce WK1ABC). Senza limite di lunghezza. "
-                                "Sono ammessi i nominativi barrati: IC8TEM esclude anche IC8TEM/P e F/IC8TEM, "
-                                "IC8TEM/P esclude solo IC8TEM/P."), &dlg};
+  auto * info = new QLabel {tr ("One callsign per line. You can add, remove or paste a list: commas and spaces also work as separators. Matching is exact (ignoring K1ABC does not hide WK1ABC). No length limit. Portable callsigns are allowed: IC8TEM also hides IC8TEM/P and F/IC8TEM, IC8TEM/P hides only IC8TEM/P."), &dlg};
   info->setWordWrap (true);
   auto * ed = new QPlainTextEdit {&dlg};
   ed->setPlainText (calls.join ('\n'));
   ed->setFont (QFont {"Courier New", font ().pointSize ()});
   auto * bb = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg};
-  bb->button (QDialogButtonBox::Ok)->setText (tr ("Salva"));
-  bb->button (QDialogButtonBox::Cancel)->setText (tr ("Annulla"));
+  bb->button (QDialogButtonBox::Ok)->setText (tr ("Save"));
+  bb->button (QDialogButtonBox::Cancel)->setText (tr ("Cancel"));
   connect (bb, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
   connect (bb, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
   lay->addWidget (info);
@@ -17878,7 +17891,7 @@ void MainWindow::nbmEditIgnoreList ()
     }
   ignoreList.clear ();
   read_ignoreList ();
-  showStatusMessage (tr ("Elenco esclusi: %1 nominativi").arg (out.size ()));
+  showStatusMessage (tr ("Ignore list: %1 callsigns").arg (out.size ()));
 }
 
 void MainWindow::nbmUpdateCall3 (bool interactive)
@@ -17891,11 +17904,11 @@ void MainWindow::nbmUpdateCall3 (bool interactive)
           if (ok) m_settings->setValue ("NBM/Call3Last", QDateTime::currentDateTimeUtc ());
           if (ok && m_nbmG7) m_nbmG7->reloadIndex ();
           m_config.read_CALL3_version ();
-          showStatusMessage ((ok ? tr ("CALL3.TXT aggiornato: ") : tr ("CALL3.TXT non aggiornato: ")) + summary);
+          showStatusMessage ((ok ? tr ("CALL3.TXT updated: ") : tr ("CALL3.TXT not updated: ")) + summary);
           if (m_nbmCall3Interactive)
             {
-              if (ok) MessageBox::information_message (this, tr ("CALL3.TXT aggiornato"), summary);
-              else MessageBox::warning_message (this, tr ("CALL3.TXT non aggiornato"), summary);
+              if (ok) MessageBox::information_message (this, tr ("CALL3.TXT updated"), summary);
+              else MessageBox::warning_message (this, tr ("CALL3.TXT not updated"), summary);
             }
         });
     }
@@ -17906,7 +17919,7 @@ void MainWindow::nbmUpdateCall3 (bool interactive)
       return;
     }
   m_nbmCall3Interactive = interactive;
-  showStatusMessage (tr ("Aggiornamento di CALL3.TXT in corso..."));
+  showStatusMessage (tr ("Updating CALL3.TXT..."));
   m_nbmCall3->start ();
 }
 
@@ -17946,19 +17959,19 @@ void MainWindow::nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, do
   if (mtd)
     {
       auto const w = nbm::ft8_work_at (m_nFT8Cycles, m_ft8Sensitivity, level);
-      what = tr ("cicli %1, sensibilità %2").arg (w.cycles).arg (w.sensitivity);
+      what = tr ("cycles %1, sensitivity %2").arg (w.cycles).arg (w.sensitivity);
     }
   else
     {
       static char const * const names[] = {"", "Quick", "Medium", "Deep"};
-      what = tr ("profondità %1").arg (names[nbm::depth_at (m_ndepth & 7, level)]);
+      what = tr ("depth %1").arg (names[nbm::depth_at (m_ndepth & 7, level)]);
     }
   auto const secs = QLocale {}.toString (elapsedMs / 1000., 'f', 1);
   QString msg;
-  if (level == 0) msg = tr ("Decoder di nuovo alle tue impostazioni (ultima decodifica %1 s)").arg (secs);
-  else if (level > before) msg = tr ("PC al limite (decodifica %1 s su %2 s utili): decoder ridotto a %3")
+  if (level == 0) msg = tr ("Decoder back to your settings (last decode %1 s)").arg (secs);
+  else if (level > before) msg = tr ("PC at its limit (decode %1 s of %2 s available): decoder reduced to %3")
                                    .arg (secs, QLocale {}.toString (budget / 1000., 'f', 1), what);
-  else msg = tr ("C'è margine (decodifica %1 s): decoder rialzato a %2").arg (secs, what);
+  else msg = tr ("Headroom available (decode %1 s): decoder raised to %2").arg (secs, what);
   qInfo () << "NBM decode load level" << before << "->" << level << "elapsedMs:" << elapsedMs << "budgetMs:" << budget;
   showStatusMessage (msg);
 }
@@ -17989,9 +18002,9 @@ void MainWindow::nbmRamWatchdog ()
   if (m_nbmG7) m_nbmG7->setEnabled (m_nbmLowRam < 3 && m_settings->value ("NBM/G7VRD", true).toBool ()
                                    && !QStandardPaths::isTestModeEnabled ());
   static char const * const steps[] = {
-    QT_TR_NOOP ("memoria di nuovo sufficiente: tutto come prima"),
-    QT_TR_NOOP ("waterfall disegnato dalla CPU"),
-    QT_TR_NOOP ("waterfall dalla CPU e decoder FT8 a un solo thread"),
-    QT_TR_NOOP ("waterfall dalla CPU, decoder FT8 a un solo thread, G7VRD in pausa")};
-  showStatusMessage (tr ("RAM libera %1 MB: %2").arg (free).arg (tr (steps[m_nbmLowRam])));
+    QT_TR_NOOP ("enough memory again: everything as before"),
+    QT_TR_NOOP ("waterfall drawn by the CPU"),
+    QT_TR_NOOP ("waterfall by the CPU and single-thread FT8 decoder"),
+    QT_TR_NOOP ("waterfall by the CPU, single-thread FT8 decoder, G7VRD paused")};
+  showStatusMessage (tr ("Free RAM %1 MB: %2").arg (free).arg (tr (steps[m_nbmLowRam])));
 }

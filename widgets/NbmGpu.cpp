@@ -165,15 +165,15 @@ namespace nbm
     auto const set = gpuWaterfallSetting (s);
     auto const& g = detectGpu ();
     auto say = [why] (QString const& t) { if (why) *why = t; };
-    if (set == GpuWaterfall::Off) {say (QObject::tr ("disegnato dalla CPU (scelta tua)")); return false;}
-    if (!g.glOk) {say (QObject::tr ("disegnato dalla CPU: OpenGL non disponibile")); return false;}
-    if (set == GpuWaterfall::On) {say (QObject::tr ("disegnato dalla GPU (scelta tua)")); return true;}
-    if (g.software) {say (QObject::tr ("disegnato dalla CPU: c'e' solo un driver grafico software")); return false;}
+    if (set == GpuWaterfall::Off) {say (QObject::tr ("drawn by the CPU (your choice)")); return false;}
+    if (!g.glOk) {say (QObject::tr ("drawn by the CPU: OpenGL not available")); return false;}
+    if (set == GpuWaterfall::On) {say (QObject::tr ("drawn by the GPU (your choice)")); return true;}
+    if (g.software) {say (QObject::tr ("drawn by the CPU: only a software graphics driver is present")); return false;}
     auto const ram = totalRamMB ();
-    if (ram > 0 && ram < 3000) {say (QObject::tr ("disegnato dalla CPU: meno di 3 GB di RAM")); return false;}
+    if (ram > 0 && ram < 3000) {say (QObject::tr ("drawn by the CPU: less than 3 GB of RAM")); return false;}
     auto const load = gpuLoadPercent ();
-    if (load > 70) {say (QObject::tr ("disegnato dalla CPU: la GPU e' gia' occupata al %1%").arg (load)); return false;}
-    say (QObject::tr ("disegnato dalla GPU (OpenGL)"));
+    if (load > 70) {say (QObject::tr ("drawn by the CPU: the GPU is already %1% busy").arg (load)); return false;}
+    say (QObject::tr ("drawn by the GPU (OpenGL)"));
     return true;
   }
 }

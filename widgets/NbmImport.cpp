@@ -105,7 +105,7 @@ nbm::ImportResult nbm::importQsos (ImportKind kind, QString const& sourcePath, Q
                 if (column (db.record (t), {"callsign", "call"}) >= 0) {table = t; break;}
             if (table.isEmpty ())
               {
-                r.error = QCoreApplication::translate ("NbmImport", "Nessuna tabella di QSO trovata nel database");
+                r.error = QCoreApplication::translate ("NbmImport", "No QSO table found in the database");
               }
             else
               {

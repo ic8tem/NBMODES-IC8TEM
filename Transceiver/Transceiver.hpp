@@ -280,6 +280,8 @@ public:
   { Q_EMIT continuousReceiveDrained (requestId, {}); }
   Q_SLOT virtual void receive_discontinuity (JttyReceiveReason) {}
   Q_SLOT virtual void receive_stop_reason (JttyReceiveReason) {}
+  // NBMODES (G11): spegne l'AGC della radio (modi meteor scatter); predefinito: non supportato
+  Q_SLOT virtual void set_agc_off () {}
 
   // rig audio data transfer  w3sz tci
   Q_SIGNAL void tci_mod_active (bool);

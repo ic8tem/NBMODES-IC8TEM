@@ -57,6 +57,8 @@ public:
                        AD1CCty::EntityView view) const;
   bool grid_worked (QString const& grid, QString const& mode, QString const& band) const;
   bool call_worked (QString const& call, QString const& mode, QString const& band) const;
+  // NBMODES: prefisso WPX gia' lavorato (bands vuoto = qualunque banda)
+  bool prefix_worked (QString const& prefix, QString const& mode, QStringList const& bands) const;
   // As call_worked, counting only QSOs made on one of days (their QSO_DATE,
   // UTC); an empty set counts every QSO.
   bool call_worked_on_days (QString const& call, QString const& mode, QString const& band,
