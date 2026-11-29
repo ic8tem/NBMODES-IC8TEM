@@ -133,11 +133,11 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 ## Sorgenti SDR (richiesta del 29/11: inserire tutte le estensioni)
 | # | Requisito | Stato |
 |---|-----------|-------|
-| S1 | SDRplay API diretta (RSP1 e famiglia RSP); l'API non si include nell'installer, solo il collegamento al sito SDRplay | NON ANCORA – gio 3/12 18:30 |
-| S2 | TCI con flusso I/Q (ExpertSDR/SunSDR e compatibili), oltre all'audio gia' presente | NON ANCORA – gio 3/12 18:30 |
+| S1 | SDRplay API diretta (RSP1 e famiglia RSP); l'API non si include nell'installer, solo il collegamento al sito SDRplay | FATTO rc4b (29/11 sera): API SDRplay 3.x caricata a runtime (non inclusa), primo RSP, IF zero, decimazione, LNA/riduzione/AGC dal dialogo File > Sorgente SDR; da provare sull'RSP1 reale |
+| S2 | TCI con flusso I/Q (ExpertSDR/SunSDR e compatibili), oltre all'audio gia' presente | FATTO rc4b: connessione TCI propria, iq_samplerate/iq_start, centro dai messaggi dds; provato con un finto server TCI |
 | S3 | SoapySDR: RTL-SDR, Airspy, HackRF, LimeSDR, PlutoSDR e gli altri moduli Soapy | NON ANCORA – dopo 4/12 |
 | S4 | Librerie dirette dove servono: librtlsdr, libairspy / libairspyhf (Airspy HF+), libhackrf, LimeSuite, libiio (PlutoSDR), UHD (USRP) | NON ANCORA – dopo 4/12 |
-| S5 | ExtIO (Windows, DLL di HDSDR), compresa l'uscita I/Q dell'IC-7610 con la DLL Icom (non inclusa nell'installer); anticipata su richiesta del 29/11. Valutare anche la lettura diretta della porta [USB 2] dell'IC-7610 con il driver FTDI D3XX del pacchetto Icom (senza ExtIO, anche su Linux) e l'IC-7760, come fa VKVSkimmer di F5VKV | NON ANCORA – gio 3/12 18:30 |
+| S5 | ExtIO (Windows, DLL di HDSDR), compresa l'uscita I/Q dell'IC-7610 con la DLL Icom (non inclusa nell'installer); anticipata su richiesta del 29/11. Valutare anche la lettura diretta della porta [USB 2] dell'IC-7610 con il driver FTDI D3XX del pacchetto Icom (senza ExtIO, anche su Linux) e l'IC-7760, come fa VKVSkimmer di F5VKV | FATTO rc4b (ExtIO Windows, formati 16/24/32 bit e float, SetHWLO per risintonizzare); da provare con la DLL Icom dell'IC-7610; D3XX diretto e IC-7760 dopo |
 | S6 | Protocollo OpenHPSDR 1 e 2 (ANAN, Hermes-Lite 2) senza passare da Thetis | NON ANCORA – dopo 4/12 |
 | S7 | Sorgenti di rete: rtl_tcp, SpyServer (Airspy), KiwiSDR (websocket, anche per l'ascolto remoto delle spedizioni), API REST di SDRangel (popup 9) | NON ANCORA – dopo 4/12 |
 | T4 | Idee da VKVSkimmer di F5VKV (29/11): controllo dei nominativi con cty.dat e Super Check Partial oltre a CALL3 (per T3 e N2); decoder neurale con un secondo parere classico (come DeepCW + Viterbi, per N1/N2); cluster telnet locale con le segnalazioni di T3 per N1MM, DXLog, QLog. Niente invio alla RBN | NON ANCORA – con T3, N1, N2 |
