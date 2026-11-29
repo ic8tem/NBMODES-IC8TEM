@@ -31,6 +31,7 @@ namespace nbm
     bool lotwMark {false};           // segno ● a fine riga per gli utenti LoTW
   };
   WorkedStyle& workedStyle ();
+  QString& colourBand ();      // C5: banda della riga in corso (colori del suo gruppo)
   QString& currentDxCall ();   // C2: nominativo del QSO in corso (le sue righe con altri vanno in grigio)
 }
 

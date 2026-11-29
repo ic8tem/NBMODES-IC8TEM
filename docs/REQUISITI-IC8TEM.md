@@ -27,7 +27,7 @@ Stato aggiornato al 29/11/2026 (rc3).
 | C2 | Testo = tipo di messaggio (CQ nero, a me rosso grassetto, QSO del mio DX con altri grigio) | FATTO rc4a (a me rosso grassetto; righe del mio DX con altre stazioni in grigio) |
 | C3 | Sfondo = cosa è nuovo, con varianti "sulla banda" | FATTO (rc3, preset NBMODES) |
 | C4 | Priorità scelte dall'utente (ordine trascinabile) | FATTO (ordine in Impostazioni › Colori) |
-| C5 | Impostazioni generali o per gruppi di bande: HF 1,8-30 MHz con 5 MHz; VHF 40/50/70/144; UHF 432/1296; Up 2,3 GHz e oltre con QO-100 | PARZIALE rc4a (gruppi HF/VHF/UHF/Up riconosciuti, usati da "Nuovo nel gruppo"); colori diversi per gruppo – rc4 |
+| C5 | Impostazioni generali o per gruppi di bande: HF 1,8-30 MHz con 5 MHz; VHF 40/50/70/144; UHF 432/1296; Up 2,3 GHz e oltre con QO-100 | FATTO rc4a (Impostazioni › Colori › "Colori per": tutte le bande o HF/VHF/UHF/Up con colori e regole propri; Nuovo nel gruppo) |
 | C6 | "Nuovo nel gruppo" come categoria | FATTO rc4a (DXCC, quadrato e nominativo nuovi nel gruppo di bande) |
 | C7 | Già lavorato: predefinito sfondo verde JTDX (#00ff00 / scuro #00bf00) + barrato, modificabile (verde, barrato, sottolineato); poi Ricercato W&P, DXpedition, Decodifica incerta, Mia TX gialla | FATTO rc4a (gia' lavorato verde+barrato modificabile; Ricercato W&P e DXpedition da elenchi in Strumenti (nominativo, prefisso*, "entita'"); Decodifica incerta in grigio; Mia TX gialla) |
 | C8 | Sottolineatura riservata a PSKReporter (gialla) | FATTO rc4a (PSKReporter in sola lettura ogni 5 min, ultimi 30 min; Vista › Già lavorato) |

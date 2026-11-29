@@ -1,5 +1,8 @@
 #include "Configuration.hpp"
+#include "logbook/BandGroups.hpp"
 #include <QHash>
+#include <map>
+#include <memory>
 #include "FrequencyAdapter.hpp"
 #include "RadioModePolicy.hpp"
 
@@ -1034,6 +1037,26 @@ private:
 
   DecodeHighlightingModel decode_highlighing_model_;
   DecodeHighlightingModel next_decode_highlighing_model_;
+  // NBMODES (C5): colori propri per gruppo di bande (HF, VHF, UHF, Up); assente = colori generali
+  QHash<QString, DecodeHighlightingModel::HighlightItems> group_items_;
+  QHash<QString, DecodeHighlightingModel::HighlightItems> next_group_items_;
+  DecodeHighlightingModel::HighlightItems next_general_items_;
+  QString editing_group_;
+  QComboBox * group_combo_ {nullptr};
+  QCheckBox * group_separate_ {nullptr};
+  void nbm_stash_group ();
+  void nbm_load_group (QString const& group);
+  std::map<QString, std::unique_ptr<DecodeHighlightingModel>> group_models_;
+  void nbm_rebuild_group_models ()
+  {
+    group_models_.clear ();
+    for (auto it = group_items_.cbegin (); it != group_items_.cend (); ++it)
+      {
+        auto m = std::make_unique<DecodeHighlightingModel> ();
+        m->items (it.value ());
+        group_models_.emplace (it.key (), std::move (m));
+      }
+  }
   bool highlight_by_mode_;
   bool best_sp_new_dxcc_ {true};
   bool best_sp_new_call_on_band_ {true};
@@ -1450,6 +1473,13 @@ bool Configuration::pwrBandTxMemory () const {return m_->pwrBandTxMemory_;}
 bool Configuration::pwrBandTuneMemory () const {return m_->pwrBandTuneMemory_;}
 LotWUsers const& Configuration::lotw_users () const {return m_->lotw_users_;}
 DecodeHighlightingModel const& Configuration::decode_highlighting () const {return m_->decode_highlighing_model_;}
+
+DecodeHighlightingModel const& Configuration::decode_highlighting_for_band (QString const& band) const
+{
+  auto const group = nbm::bandGroupName (nbm::bandGroup (band));
+  auto const it = m_->group_models_.find (group);
+  return it != m_->group_models_.end () ? *it->second : m_->decode_highlighing_model_;
+}
 
 void Configuration::apply_nbm_decode_colors (bool dark)
 {
@@ -3318,6 +3348,39 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   //
   ui_->highlighting_list_view->setModel (&next_decode_highlighing_model_);
   ui_->highlighting_list_view->setTabKeyNavigation (false);
+  if (auto * box = qobject_cast<QBoxLayout *> (ui_->highlighting_list_view->parentWidget ()->layout ()))
+    {
+      // C5: "Colori per: tutte le bande / HF / VHF / UHF / Up" sopra l'elenco delle regole
+      auto * row = new QHBoxLayout;
+      row->addWidget (new QLabel {tr ("Colours for:")});
+      group_combo_ = new QComboBox;
+      group_combo_->addItem (tr ("All bands"), QString {});
+      group_combo_->addItem (tr ("HF (1.8-30 MHz, with 5 MHz)"), QStringLiteral ("HF"));
+      group_combo_->addItem (tr ("VHF (40, 50, 70, 144 MHz)"), QStringLiteral ("VHF"));
+      group_combo_->addItem (tr ("UHF (432, 1296 MHz)"), QStringLiteral ("UHF"));
+      group_combo_->addItem (tr ("Up (2.3 GHz and above, QO-100)"), QStringLiteral ("Up"));
+      group_separate_ = new QCheckBox {tr ("Own colours for this band group")};
+      group_separate_->setEnabled (false);
+      row->addWidget (group_combo_);
+      row->addWidget (group_separate_);
+      row->addStretch (1);
+      box->insertLayout (box->indexOf (ui_->highlighting_list_view), row);
+      connect (group_combo_, QOverload<int>::of (&QComboBox::activated), this, [this] (int i) {
+          nbm_stash_group ();
+          nbm_load_group (group_combo_->itemData (i).toString ());
+        });
+      connect (group_separate_, &QCheckBox::toggled, this, [this] (bool on) {
+          if (editing_group_.isEmpty ()) return;
+          if (on)
+            next_group_items_[editing_group_] = next_decode_highlighing_model_.items ();
+          else
+            {
+              next_group_items_.remove (editing_group_);
+              next_decode_highlighing_model_.items (next_general_items_);
+            }
+          ui_->highlighting_list_view->setEnabled (on);
+        });
+    }
   auto highlighting_actions_menu = new QMenu {ui_->highlighting_actions_tool_button};
   highlighting_actions_menu->addActions (ui_->highlighting_list_view->actions ());
   connect (highlighting_actions_menu, &QMenu::aboutToShow, this, [this, highlighting_actions_menu] {
@@ -3644,6 +3707,12 @@ void Configuration::impl::initialize_models ()
   next_stations_.station_list (stations_.station_list ());
 
   next_decode_highlighing_model_.items (decode_highlighing_model_.items ());
+  next_general_items_ = decode_highlighing_model_.items ();
+  next_group_items_ = group_items_;
+  editing_group_.clear ();
+  if (group_combo_) group_combo_->setCurrentIndex (0);
+  if (group_separate_) {QSignalBlocker b {group_separate_}; group_separate_->setChecked (false); group_separate_->setEnabled (false);}
+  ui_->highlighting_list_view->setEnabled (true);
   ui_->highlight_by_mode_check_box->setChecked (highlight_by_mode_);
   ui_->best_sp_new_dxcc_check_box->setChecked (best_sp_new_dxcc_);
   ui_->best_sp_new_call_on_band_check_box->setChecked (best_sp_new_call_on_band_);
@@ -3948,6 +4017,15 @@ void Configuration::impl::read_settings ()
   auto highlight_items = settings_->value ("DecodeHighlighting", QVariant::fromValue (DecodeHighlightingModel::default_items ())).value<DecodeHighlightingModel::HighlightItems> ();
   if (!highlight_items.size ()) highlight_items = DecodeHighlightingModel::default_items ();
   highlight_items = DecodeHighlightingModel::complete_items (highlight_items);
+  group_items_.clear ();
+  for (auto const& g : {"HF", "VHF", "UHF", "Up"})   // NBMODES (C5)
+    {
+      auto const key = QString {"DecodeHighlighting_%1"}.arg (g);
+      if (settings_->contains (key))
+        group_items_.insert (g, DecodeHighlightingModel::complete_items (
+          settings_->value (key).value<DecodeHighlightingModel::HighlightItems> ()));
+    }
+  nbm_rebuild_group_models ();
   decode_highlighing_model_.items (highlight_items);
   auto selection_setting = [&] (char const * key, DecodeHighlightingModel::Highlight type) {
     if (!settings_->contains (key))
@@ -4290,6 +4368,12 @@ void Configuration::impl::write_settings ()
   settings_->setValue ("stationsTxOffset", stations_.tx_offsets ());   // NBMODES (R5)
   settings_->setValue ("FrequenciesForRegionModes_v2", QVariant::fromValue (frequencies_.frequency_list ()));
   settings_->setValue ("DecodeHighlighting", QVariant::fromValue (decode_highlighing_model_.items ()));
+  for (auto const& g : {"HF", "VHF", "UHF", "Up"})   // NBMODES (C5)
+    {
+      auto const key = QString {"DecodeHighlighting_%1"}.arg (g);
+      if (group_items_.contains (g)) settings_->setValue (key, QVariant::fromValue (group_items_.value (g)));
+      else settings_->remove (key);
+    }
   settings_->setValue ("HighlightByMode", highlight_by_mode_);
   settings_->setValue ("BestSPNewDXCC", best_sp_new_dxcc_);
   settings_->setValue ("BestSPNewCallOnBand", best_sp_new_call_on_band_);
@@ -5242,9 +5326,12 @@ void Configuration::impl::accept ()
       stations_.sort (StationList::band_column);
     }
 
-  if (decode_highlighing_model_.items () != next_decode_highlighing_model_.items ())
+  nbm_stash_group ();
+  if (decode_highlighing_model_.items () != next_general_items_ || group_items_ != next_group_items_)
     {
-      decode_highlighing_model_.items (next_decode_highlighing_model_.items ());
+      decode_highlighing_model_.items (next_general_items_);
+      group_items_ = next_group_items_;
+      nbm_rebuild_group_models ();
       Q_EMIT self_->decode_highlighting_changed (decode_highlighing_model_);
     }
   highlight_by_mode_ = ui_->highlight_by_mode_check_box->isChecked ();
@@ -8513,4 +8600,27 @@ bool Configuration::refresh_lotw_if_stale (int hours)
   if (fi.exists () && fi.lastModified ().secsTo (QDateTime::currentDateTime ()) < qint64 (hours) * 3600) return false;
   m_->lotw_users_.load (m_->ui_->LotW_CSV_URL_line_edit->text (), true, true);
   return true;
+}
+
+// NBMODES (C5) -----------------------------------------------------------------------
+void Configuration::impl::nbm_stash_group ()
+{
+  if (editing_group_.isEmpty ())
+    next_general_items_ = next_decode_highlighing_model_.items ();
+  else if (next_group_items_.contains (editing_group_))
+    next_group_items_[editing_group_] = next_decode_highlighing_model_.items ();
+}
+
+void Configuration::impl::nbm_load_group (QString const& group)
+{
+  editing_group_ = group;
+  bool const own = !group.isEmpty () && next_group_items_.contains (group);
+  next_decode_highlighing_model_.items (own ? next_group_items_.value (group) : next_general_items_);
+  if (group_separate_)
+    {
+      QSignalBlocker b {group_separate_};
+      group_separate_->setEnabled (!group.isEmpty ());
+      group_separate_->setChecked (own);
+    }
+  ui_->highlighting_list_view->setEnabled (group.isEmpty () || own);
 }

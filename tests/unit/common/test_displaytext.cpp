@@ -225,6 +225,25 @@ private slots:
   }
 
   // NBMODES-IC8TEM: colore su tutte le righe (anche rapporti) e "gia' lavorato" barrato
+  void bandGroupColours ()
+  {
+    createConfiguration (false);
+    {
+      auto vhf = DecodeHighlightingModel::default_items ();
+      for (auto& h : vhf) h.enabled_ = false;
+      configuration_.reset ();
+      settings_->setValue ("Configuration/DecodeHighlighting_VHF", QVariant::fromValue (vhf));
+      settings_->sync ();
+      configuration_.reset (new Configuration {&network_, QDir {directory_.path ()}, settings_.get (), nullptr});
+    }
+    auto const& vhf = configuration_->decode_highlighting_for_band ("2m").items ();
+    QVERIFY (std::none_of (vhf.cbegin (), vhf.cend (), [] (auto const& h) {return h.enabled_;}));
+    QCOMPARE (configuration_->decode_highlighting_for_band ("20m").items (), configuration_->decode_highlighting ().items ());
+    QCOMPARE (configuration_->decode_highlighting_for_band ("70cm").items (), configuration_->decode_highlighting ().items ());
+    configuration_.reset ();
+    settings_->remove ("Configuration/DecodeHighlighting_VHF");
+  }
+
   void everyLineColouredAndWorkedStruck ()
   {
     createConfiguration (false);

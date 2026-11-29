@@ -1824,6 +1824,34 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <source>TCI server:</source>
         <translation>Server TCI:</translation>
     </message>
+    <message>
+        <source>Colours for:</source>
+        <translation>Colori per:</translation>
+    </message>
+    <message>
+        <source>All bands</source>
+        <translation>Tutte le bande</translation>
+    </message>
+    <message>
+        <source>HF (1.8-30 MHz, with 5 MHz)</source>
+        <translation>HF (1,8-30 MHz, con i 5 MHz)</translation>
+    </message>
+    <message>
+        <source>VHF (40, 50, 70, 144 MHz)</source>
+        <translation>VHF (40, 50, 70, 144 MHz)</translation>
+    </message>
+    <message>
+        <source>UHF (432, 1296 MHz)</source>
+        <translation>UHF (432, 1296 MHz)</translation>
+    </message>
+    <message>
+        <source>Up (2.3 GHz and above, QO-100)</source>
+        <translation>Up (da 2,3 GHz, QO-100)</translation>
+    </message>
+    <message>
+        <source>Own colours for this band group</source>
+        <translation>Colori propri per questo gruppo di bande</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

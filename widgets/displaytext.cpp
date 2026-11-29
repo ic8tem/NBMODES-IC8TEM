@@ -337,6 +337,12 @@ nbm::WorkedStyle& nbm::workedStyle ()
   return style;
 }
 
+QString& nbm::colourBand ()
+{
+  static QString band;
+  return band;
+}
+
 QString& nbm::currentDxCall ()
 {
   static QString call;
@@ -352,7 +358,7 @@ namespace
     if (config)
       {
         auto const resolved = DecodeHighlightingModel::resolve_colors (
-          config->decode_highlighting ().items (), types, *bg, *fg);
+          config->decode_highlighting_for_band (nbm::colourBand ()).items (), types, *bg, *fg);
         *bg = resolved.background_;
         *fg = resolved.foreground_;
         return resolved.type_;
@@ -654,6 +660,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
                                      int points, QString distance, bool alertsMuted,
                                      DecodeClassification const * classification)
 {
+  nbm::colourBand () = currentBand;   // C5
   auto const ownClassification = classification ? DecodeClassification {}
     : classifyDecode (decodedText, mode, currentBand, logBook, &m_config->lotw_users ());
   auto const& facts = classification ? *classification : ownClassification;
