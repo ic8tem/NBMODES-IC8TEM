@@ -17817,6 +17817,8 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
                                        bool haveFSpread, float fSpread, bool bDisplayPoints,
                                        DecodeClassification const& classification)
 {
+  // G4 popup 13: righe filtrate (DXCC, quadrati, continenti) solo in ALL.TXT
+  if (m_nbmFilter.enabled && m_nbmFilter.forDecodes && !nbmFilterAccepts (decodedtext)) return;
   bool displayed;
   if ((m_mode == "JT65" or m_mode == "JT9" or m_mode == "JT4") && m_config.DXCC()) {
     DecodedText decodedtextJT {((QString::fromUtf8(line_read.left(44).constData())) + (QString::fromUtf8(line_read.mid(62, 2).constData())))};

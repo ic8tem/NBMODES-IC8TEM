@@ -59,6 +59,9 @@
 #include <QStandardPaths>
 #include <QStatusBar>
 #include <QTimer>
+#include <QLineEdit>
+#include <QToolButton>
+#include <QWidgetAction>
 #include <QVBoxLayout>
 #include <QAbstractItemView>
 #include <functional>
@@ -690,7 +693,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * l = new QVBoxLayout {c};
     l->setContentsMargins (12, 12, 12, 12);
     l->setSpacing (8);
-    l->addWidget (label (tr ("Decode"), "nbmCardTitle", c));
+    auto * decodeHead = new QHBoxLayout;
+    decodeHead->addWidget (label (tr ("Decode"), "nbmCardTitle", c));
+    decodeHead->addStretch (1);
+    l->addLayout (decodeHead);
+    QCheckBox * nbBox {nullptr};
+    QCheckBox * driftBox {nullptr};
+    QCheckBox * apBox {nullptr};
     {
       // D4: noise blanker NB2 "con e senza" (FT8): un passaggio in piu' sull'audio senza impulsi
       auto * nb = new QCheckBox {tr ("Noise blanker NB2 (with and without)"), c};
@@ -703,6 +712,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           nbmWriteDriftConfig ();
         });
       l->addWidget (nb);
+      nbBox = nb;
     }
     {
       // D2: recupero del drift (MadModem), dal 144 MHz in su, solo FT8
@@ -717,6 +727,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           nbmWriteDriftConfig ();
         });
       l->addWidget (drift);
+      driftBox = drift;
     }
     {
       // D4: AP storico = decodifica "hint" di JTDX con i nominativi gia' sentiti (ft8md)
@@ -730,6 +741,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           LOG_INFO ("AP storico: " << (on ? "acceso" : "spento"));
         });
       l->addWidget (ap);
+      apBox = ap;
     }
     auto * row = new QHBoxLayout;
     row->addWidget (new QLabel {tr ("Depth"), c}, 1);
@@ -747,6 +759,120 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     syncDepth ();
     row->addWidget (mk.depth);
     l->addLayout (row);
+    {
+      // G4 popup 13: casella «Filtri» sulla finestra principale + finestra dei filtri
+      nbmLoadFilter ();
+      auto * frow = new QHBoxLayout;
+      auto * fbox = new QCheckBox {tr ("Filters"), c};
+      fbox->setToolTip (tr ("DXCC, grid and continent filters on Band activity (filtered lines stay in ALL.TXT)"));
+      fbox->setChecked (m_nbmFilter.enabled);
+      connect (fbox, &QCheckBox::toggled, this, [this] (bool on) {
+          m_settings->setValue ("NBM/Filter/On", on);
+          m_nbmFilter.enabled = on;
+          LOG_INFO ("Filtri decodifiche: " << (on ? "accesi" : "spenti"));
+        });
+      auto * fbtn = new QPushButton {tr ("Filters…"), c};
+      connect (fbtn, &QPushButton::clicked, this, [this] {nbmFilterDialog ();});
+      frow->addWidget (fbox, 1);
+      frow->addWidget (fbtn);
+      l->addLayout (frow);
+      auto * act = new QAction {tr ("Filters: DXCC, grids, continents…"), this};
+      connect (act, &QAction::triggered, this, [this] {nbmFilterDialog ();});
+      ui->menuTools->addAction (act);
+      if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_FILTER_DEMO"))
+        QTimer::singleShot (5000, this, [this] {nbmFilterDialog ();});
+    }
+    {
+      // G4 popup 12: opzioni di decodifica a tendina, dalla piu' leggera alla piu' pesante,
+      // con il carico CPU di ognuna (bozzetto Popup approvato il 29/11)
+      auto * btn = new QToolButton {c};
+      btn->setText (tr ("Decode ▾"));
+      btn->setPopupMode (QToolButton::InstantPopup);
+      btn->setToolButtonStyle (Qt::ToolButtonTextOnly);
+      auto * menu = new QMenu {btn};
+      btn->setMenu (menu);
+      decodeHead->addWidget (btn);
+      auto addRow = [menu] (QString const& name, QString const& note, int load, bool checkable,
+                            std::function<bool ()> state, std::function<void ()> toggle,
+                            QString const& off = {}) {
+          auto * w = new QWidget {menu};
+          auto * h = new QHBoxLayout {w};
+          h->setContentsMargins (10, 3, 10, 3);
+          auto * box = new QLabel {w};
+          box->setFixedWidth (18);
+          auto * v = new QVBoxLayout;
+          v->setSpacing (0);
+          auto * n = new QLabel {name, w};
+          n->setStyleSheet ("font-weight: 600;");
+          auto * d = new QLabel {note, w};
+          d->setObjectName ("nbmMuted");
+          {
+            QFont f = d->font ();
+            f.setPointSizeF (f.pointSizeF () * 0.85);
+            d->setFont (f);
+          }
+          v->addWidget (n);
+          v->addWidget (d);
+          auto * bar = new QLabel {QString (load, QChar (0x25AE)) + QString (4 - load, QChar (0x25AF)), w};
+          bar->setToolTip (QObject::tr ("CPU load"));
+          h->addWidget (box);
+          h->addLayout (v, 1);
+          h->addSpacing (16);
+          h->addWidget (bar);
+          auto * act = new QWidgetAction {menu};
+          act->setDefaultWidget (w);
+          menu->addAction (act);
+          auto refresh = [box, state, checkable] {box->setText (state () ? QString {QChar (0x2713)} : (checkable ? QString {QChar (0x2610)} : QString {}));};
+          refresh ();
+          QObject::connect (menu, &QMenu::aboutToShow, w, refresh);
+          if (!off.isEmpty ())
+            {
+              w->setEnabled (false);
+              w->setToolTip (off);
+              if (checkable) w->setStyleSheet ("QLabel {color: #9aa0a6;}");
+            }
+          else if (toggle)
+            QObject::connect (act, &QAction::triggered, w, [toggle, refresh] {toggle (); refresh ();});
+        };
+      auto * head = new QLabel {tr ("Depth (only one)"), menu};
+      head->setContentsMargins (10, 4, 10, 2);
+      head->setObjectName ("nbmMuted");
+      auto * ha = new QWidgetAction {menu};
+      ha->setDefaultWidget (head);
+      menu->addAction (ha);
+      auto depthRow = [&addRow] (QString const& name, QString const& note, int load, QAction * a) {
+          addRow (name, note, load, true, [a] {return a->isChecked ();}, [a] {if (!a->isChecked ()) a->trigger ();});
+        };
+      depthRow ("Fast", tr ("quick decode"), 1, ui->actionQuickDecode);
+      depthRow ("Normal", {}, 1, ui->actionMediumDecode);
+      depthRow ("Deep", tr ("more passes and AP"), 2, ui->actionDeepestDecode);
+      menu->addSeparator ();
+      auto boxRow = [&addRow] (QString const& name, QString const& note, int load, QCheckBox * b) {
+          addRow (name, note, load, true, [b] {return b->isChecked ();}, [b] {b->toggle ();});
+        };
+      auto * rf = ui->actionReduce_false_decodes;
+      addRow (tr ("False decode filter"), tr ("JTDX rules: discarded ones marked in ALL.TXT"), 1, true,
+              [rf] {return rf->isChecked ();}, [rf] {rf->trigger ();});
+      boxRow (tr ("AP history"), tr ("callsigns heard recently"), 2, apBox);
+      QString const later {tr ("coming in the next versions")};
+      addRow (tr ("SD decoder (MSHV)"), tr ("FT8, one more pass"), 2, true, [] {return false;}, {}, later);
+      addRow (tr ("superldpc + OSD (Decodium)"), tr ("FT8/FT4/FT2, OSD order 0–3 · always on"), 3, false,
+              [] {return true;}, {}, tr ("always on"));
+      boxRow (tr ("Double noise blanker"), tr ("decode with and without NB, then merge"), 3, nbBox);
+      boxRow (tr ("Drift recovery (MadModem)"), tr ("from 144 MHz up · max ±2 Hz/s · quadratic dechirp"), 3, driftBox);
+      addRow (tr ("Multiple FTOL Q65"), tr ("narrow windows: 4 (1–8)"), 4, true, [] {return false;}, {}, later);
+      addRow (tr ("Dual listening SDR + radio"), tr ("doubles the load"), 4, true, [] {return false;}, {}, later);
+      menu->addSeparator ();
+      auto * foot = new QLabel {tr ("✓ on · ☐ off · ▮ CPU load: lightest at the top, heaviest at the bottom"), menu};
+      foot->setContentsMargins (10, 2, 10, 4);
+      foot->setObjectName ("nbmMuted");
+      foot->setStyleSheet ("font-size: 9pt;");
+      auto * fa = new QWidgetAction {menu};
+      fa->setDefaultWidget (foot);
+      menu->addAction (fa);
+      if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_DECODE_MENU_DEMO"))
+        QTimer::singleShot (5000, btn, [btn] {btn->showMenu ();});
+    }
     asideLayout->addWidget (c);    mk.normalAside << c;
   }
   {
@@ -982,6 +1108,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       });
     ui->menuDecode->addAction (act);
     // solo per le schermate di prova (NBM_TEST_GUI + NBM_PILEUP_DEMO): Q65 Pile-up con chiamanti finti
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_TXLIMIT_DEMO"))
+      QTimer::singleShot (5000, this, [this] {nbmTxLimitsOk ();});
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_PILEUP_DEMO"))
       QTimer::singleShot (4000, this, [this, act] {
           act->trigger ();
@@ -2357,4 +2485,237 @@ void MainWindow::nbmShowPileup (QStringList const& rows)
         }
     }
   nbmRefreshMockup ();
+}
+
+// G4 popup 8: trasmissione fuori dai limiti di banda. Solo un avviso: decide l'operatore.
+// Limiti di serie = banda ADIF; correggibili per banda (NBM/TxLimits/<banda> = "basso alto" in Hz).
+bool MainWindow::nbmTxLimitsOk ()
+{
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && !qEnvironmentVariableIsSet ("NBM_TXLIMIT_DEMO")) return true;
+  qint64 const nominal = qint64 (m_operatingFrequency.rx ());
+  qint64 const real = nominal + ui->TxFreqSpinBox->value ();
+  auto * bands = m_config.bands ();
+  auto const band = bands->find (Frequency (nominal));
+  if (band.isEmpty () || band == Bands::oob ()) return true;
+  qint64 lo {0}, hi {0};
+  auto const custom = m_settings->value ("NBM/TxLimits/" + band).toString ().split (' ', SkipEmptyParts);
+  if (custom.size () == 2)
+    {
+      lo = custom[0].toLongLong ();
+      hi = custom[1].toLongLong ();
+    }
+  else
+    {
+      int const row = bands->find (band);
+      if (row < 0) return true;
+      lo = bands->data (bands->index (row, 1), Bands::SortRole).toLongLong ();
+      hi = bands->data (bands->index (row, 2), Bands::SortRole).toLongLong ();
+    }
+  if (lo <= 0 || hi <= lo || (real >= lo && real <= hi)) return true;
+  auto const mhz = [] (qint64 hz) {
+      auto t = QString::number (hz / 1e6, 'f', 6);   // 144.495000 -> 144.495 000
+      return t.left (t.size () - 3) + ' ' + t.right (3);
+    };
+  auto const offset = m_config.stations () ? qint64 (m_config.stations ()->tx_offset (Frequency (nominal))) : 0;
+  QString realText = tr ("Real frequency %1").arg (mhz (real));
+  if (offset) realText += tr (" (radio %1 + transverter)").arg (QString::number ((real - offset) / 1e6, 'f', 3));
+  LOG_INFO ("TX fuori dai limiti di banda: " << real << " Hz, limiti " << lo << "-" << hi << " (" << band << ")");
+  QDialog dlg {this};
+  dlg.setWindowTitle (tr ("Transmission outside the band limits"));
+  auto * v = new QVBoxLayout {&dlg};
+  auto * title = new QLabel {QString {"⚠ "} + tr ("Transmission outside the band limits"), &dlg};
+  title->setObjectName ("nbmCardTitle");
+  v->addWidget (title);
+  v->addWidget (new QLabel {realText, &dlg});
+  v->addWidget (new QLabel {tr ("Limits set for %1: %2 – %3 (can be corrected with «Correct limits»)")
+                            .arg (band, QString::number (lo / 1e6, 'f', 3), QString::number (hi / 1e6, 'f', 3)), &dlg});
+  auto * note = new QLabel {tr ("It is only a warning: you decide."), &dlg};
+  note->setObjectName ("nbmMuted");
+  v->addWidget (note);
+  auto * box = new QHBoxLayout;   // ordine del bozzetto: Annulla, Trasmetti comunque, Correggi limiti
+  box->addStretch (1);
+  auto * cancel = new QPushButton {tr ("Cancel"), &dlg};
+  auto * anyway = new QPushButton {tr ("Transmit anyway"), &dlg};
+  auto * fix = new QPushButton {tr ("Correct limits"), &dlg};
+  box->addWidget (cancel);
+  box->addWidget (anyway);
+  box->addWidget (fix);
+  cancel->setDefault (true);
+  int choice = 0;
+  connect (anyway, &QPushButton::clicked, &dlg, [&] {choice = 1; dlg.accept ();});
+  connect (cancel, &QPushButton::clicked, &dlg, [&] {dlg.reject ();});
+  connect (fix, &QPushButton::clicked, &dlg, [&] {choice = 2; dlg.accept ();});
+  v->addLayout (box);
+  if (qEnvironmentVariableIsSet ("NBM_TXLIMIT_DEMO")) QTimer::singleShot (30000, &dlg, &QDialog::reject);
+  dlg.exec ();
+  if (choice == 1)
+    {
+      LOG_INFO ("TX fuori limiti: l'operatore trasmette comunque");
+      return true;
+    }
+  if (choice == 2)
+    {
+      QDialog d {this};
+      d.setWindowTitle (tr ("TX limits for %1").arg (band));
+      auto * g = new QGridLayout {&d};
+      auto * l1 = new QLineEdit {QString::number (lo / 1e6, 'f', 6), &d};
+      auto * l2 = new QLineEdit {QString::number (hi / 1e6, 'f', 6), &d};
+      g->addWidget (new QLabel {tr ("Lower limit (MHz)"), &d}, 0, 0);
+      g->addWidget (l1, 0, 1);
+      g->addWidget (new QLabel {tr ("Upper limit (MHz)"), &d}, 1, 0);
+      g->addWidget (l2, 1, 1);
+      auto * bb = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &d};
+      connect (bb, &QDialogButtonBox::accepted, &d, &QDialog::accept);
+      connect (bb, &QDialogButtonBox::rejected, &d, &QDialog::reject);
+      g->addWidget (bb, 2, 0, 1, 2);
+      if (d.exec () == QDialog::Accepted)
+        {
+          auto const a = qint64 (l1->text ().replace (',', '.').toDouble () * 1e6 + 0.5);
+          auto const b = qint64 (l2->text ().replace (',', '.').toDouble () * 1e6 + 0.5);
+          if (a > 0 && b > a)
+            {
+              m_settings->setValue ("NBM/TxLimits/" + band, QString {"%1 %2"}.arg (a).arg (b));
+              LOG_INFO ("Limiti TX per " << band << ": " << a << "-" << b);
+              return real >= a && real <= b;
+            }
+        }
+    }
+  return false;
+}
+
+// G4 popup 13: filtri DXCC, quadrati e continenti (impostazioni NBM/Filter/...)
+void MainWindow::nbmLoadFilter ()
+{
+  auto & f = m_nbmFilter;
+  f.enabled = m_settings->value ("NBM/Filter/On", false).toBool ();
+  f.continents.clear ();
+  for (auto const& c : m_settings->value ("NBM/Filter/Continents").toStringList ()) f.continents.insert (c);
+  f.dxccYes = nbm::DecodeFilter::parseList (m_settings->value ("NBM/Filter/DxccYes").toString ());
+  f.dxccNo = nbm::DecodeFilter::parseList (m_settings->value ("NBM/Filter/DxccNo").toString ());
+  f.gridYes = nbm::DecodeFilter::parseList (m_settings->value ("NBM/Filter/GridYes").toString ());
+  f.gridNo = nbm::DecodeFilter::parseList (m_settings->value ("NBM/Filter/GridNo").toString ());
+  f.onlyNew = m_settings->value ("NBM/Filter/OnlyNew", false).toBool ();
+  f.forDecodes = m_settings->value ("NBM/Filter/ForDecodes", true).toBool ();
+  f.forCluster = m_settings->value ("NBM/Filter/ForCluster", true).toBool ();
+  f.forWaitPounce = m_settings->value ("NBM/Filter/ForWaitPounce", false).toBool ();
+  f.forSounds = m_settings->value ("NBM/Filter/ForSounds", false).toBool ();
+}
+
+bool MainWindow::nbmFilterAccepts (DecodedText const& decoded)
+{
+  auto const msg = decoded.message ();
+  auto const me = m_config.my_callsign ();
+  if (!me.isEmpty () && msg.contains (me)) return true;   // le righe per me passano sempre
+  QString call, grid;
+  decoded.deCallAndGrid (call, grid);
+  if (call.isEmpty ()) return true;
+  auto const looked_up = m_logBook.countries ()->lookup (call);
+  bool newOnBand {true};
+  if (m_nbmFilter.onlyNew)
+    {
+      bool callB4, countryB4, gridB4, contB4, cqB4, ituB4;
+      m_logBook.match (call, m_mode, grid, looked_up, callB4, countryB4, gridB4, contB4, cqB4, ituB4, nominalRxBand ());
+      newOnBand = !countryB4 || (!grid.isEmpty () && !gridB4);
+    }
+  auto const& id = looked_up.dxcc;
+  return m_nbmFilter.accept (grid.left (4), QString {AD1CCty::continent (looked_up.continent)},
+                             id.name, id.primary_prefix, newOnBand);
+}
+
+void MainWindow::nbmFilterDialog ()
+{
+  QDialog dlg {this};
+  dlg.setWindowTitle (tr ("Filters: DXCC, grids, continents"));
+  auto * v = new QVBoxLayout {&dlg};
+  auto * title = new QLabel {QString {"⛃ "} + tr ("Filters: DXCC, grids, continents"), &dlg};
+  title->setObjectName ("nbmCardTitle");
+  v->addWidget (title);
+  auto * g = new QGridLayout;
+  g->addWidget (new QLabel {tr ("Continents"), &dlg}, 0, 0);
+  auto * contRow = new QHBoxLayout;
+  QList<QCheckBox *> conts;
+  auto const chosen = m_settings->value ("NBM/Filter/Continents").toStringList ();
+  for (auto const& c : {"EU", "AF", "AS", "NA", "SA", "OC", "AN"})
+    {
+      auto * b = new QCheckBox {c, &dlg};
+      b->setChecked (chosen.isEmpty () || chosen.contains (c));
+      conts << b;
+      contRow->addWidget (b);
+    }
+  contRow->addStretch (1);
+  g->addLayout (contRow, 0, 1);
+  auto line = [&] (int row, QString const& label, QString const& key, QString const& hint) {
+      g->addWidget (new QLabel {label, &dlg}, row, 0);
+      auto * e = new QLineEdit {m_settings->value (key).toString (), &dlg};
+      e->setPlaceholderText (hint);
+      e->setMinimumWidth (360);
+      g->addWidget (e, row, 1);
+      return e;
+    };
+  auto * dxYes = line (1, tr ("DXCC yes"), "NBM/Filter/DxccYes", tr ("e.g. Italy, OH, SP"));
+  auto * dxNo = line (2, tr ("DXCC no"), "NBM/Filter/DxccNo", {});
+  auto * grYes = line (3, tr ("Grids yes"), "NBM/Filter/GridYes", tr ("e.g. JN*, KN05, JO6*"));
+  auto * grNo = line (4, tr ("Grids no"), "NBM/Filter/GridNo", {});
+  v->addLayout (g);
+  auto * opts = new QHBoxLayout;
+  auto check = [&] (QString const& text, QString const& key, bool def) {
+      auto * b = new QCheckBox {text, &dlg};
+      b->setChecked (m_settings->value (key, def).toBool ());
+      opts->addWidget (b);
+      return b;
+    };
+  auto * onlyNew = check (tr ("only new (band)"), "NBM/Filter/OnlyNew", false);
+  opts->addSpacing (12);
+  opts->addWidget (new QLabel {tr ("applies to"), &dlg});
+  auto * fDec = check (tr ("decodes"), "NBM/Filter/ForDecodes", true);
+  auto * fClu = check (tr ("cluster"), "NBM/Filter/ForCluster", true);
+  auto * fWp = check (tr ("Wait and Pounce"), "NBM/Filter/ForWaitPounce", false);
+  auto * fSnd = check (tr ("sound alerts"), "NBM/Filter/ForSounds", false);
+  opts->addStretch (1);
+  v->addLayout (opts);
+  auto * note = new QLabel {tr ("Grids with 4 or 6 characters, with * as wildcard. Filtered lines stay in ALL.TXT. "
+                                "«Filters» box on the main window to switch them on and off."), &dlg};
+  note->setWordWrap (true);
+  note->setObjectName ("nbmMuted");
+  v->addWidget (note);
+  auto * buttons = new QHBoxLayout;
+  buttons->addStretch (1);
+  auto * reset = new QPushButton {tr ("Reset"), &dlg};
+  auto * cancel = new QPushButton {tr ("Cancel"), &dlg};
+  auto * apply = new QPushButton {tr ("Apply"), &dlg};
+  apply->setDefault (true);
+  buttons->addWidget (reset);
+  buttons->addWidget (cancel);
+  buttons->addWidget (apply);
+  v->addLayout (buttons);
+  connect (reset, &QPushButton::clicked, &dlg, [&] {
+      for (auto * b : conts) b->setChecked (true);
+      for (auto * e : {dxYes, dxNo, grYes, grNo}) e->clear ();
+      onlyNew->setChecked (false);
+    });
+  connect (cancel, &QPushButton::clicked, &dlg, &QDialog::reject);
+  connect (apply, &QPushButton::clicked, &dlg, &QDialog::accept);
+  if (qEnvironmentVariableIsSet ("NBM_FILTER_DEMO")) QTimer::singleShot (30000, &dlg, &QDialog::reject);
+  if (dlg.exec () != QDialog::Accepted) return;
+  QStringList c;
+  bool all {true};
+  for (auto * b : conts)
+    {
+      if (b->isChecked ()) c << b->text ();
+      else all = false;
+    }
+  m_settings->setValue ("NBM/Filter/Continents", all ? QStringList {} : c);
+  m_settings->setValue ("NBM/Filter/DxccYes", dxYes->text ());
+  m_settings->setValue ("NBM/Filter/DxccNo", dxNo->text ());
+  m_settings->setValue ("NBM/Filter/GridYes", grYes->text ());
+  m_settings->setValue ("NBM/Filter/GridNo", grNo->text ());
+  m_settings->setValue ("NBM/Filter/OnlyNew", onlyNew->isChecked ());
+  m_settings->setValue ("NBM/Filter/ForDecodes", fDec->isChecked ());
+  m_settings->setValue ("NBM/Filter/ForCluster", fClu->isChecked ());
+  m_settings->setValue ("NBM/Filter/ForWaitPounce", fWp->isChecked ());
+  m_settings->setValue ("NBM/Filter/ForSounds", fSnd->isChecked ());
+  nbmLoadFilter ();
+  LOG_INFO ("Filtri aggiornati: continenti " << c.join (' ') << ", DXCC si' " << dxYes->text ()
+            << ", DXCC no " << dxNo->text () << ", quadrati si' " << grYes->text () << ", quadrati no " << grNo->text ()
+            << ", solo nuovi " << onlyNew->isChecked ());
 }

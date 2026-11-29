@@ -9,6 +9,7 @@
 #include "widgets/NbmPskHeard.hpp"
 #include "widgets/NbmWspr.hpp"
 #include "widgets/NbmRigServer.hpp"
+#include "logbook/NbmFilters.hpp"
 #include <QTemporaryDir>
 #include <random>
 #include "nbm_ftdrift.hpp"
@@ -159,6 +160,34 @@ private slots:
     QCOMPARE (s.reply ("T 1"), QString {"RPRT -11\n"});
     QVERIFY (s.reply ("\\dump_state").startsWith ("0\n2\n"));
     QCOMPARE (s.reply ("F abc"), QString {"RPRT -1\n"});
+  }
+
+  // G4 popup 13: filtri DXCC, quadrati, continenti
+  void decodeFilter ()
+  {
+    nbm::DecodeFilter f;
+    QVERIFY (f.accept ("JO62", "EU", "Germany", "DL", false));   // spento: passa tutto
+    f.enabled = true;
+    f.continents = {"EU"};
+    QVERIFY (f.accept ("JO62", "EU", "Germany", "DL", false));
+    QVERIFY (!f.accept ("FN20", "NA", "United States", "K", false));
+    f.continents.clear ();
+    f.dxccNo = nbm::DecodeFilter::parseList ("Italy, OH");
+    QVERIFY (!f.accept ("JN70", "EU", "Italy", "I", false));
+    QVERIFY (!f.accept ("KP20", "EU", "Finland", "OH", false));
+    f.dxccNo.clear ();
+    f.gridYes = nbm::DecodeFilter::parseList ("JN*, KN05");
+    QVERIFY (f.accept ("JN70", "EU", "Italy", "I", false));
+    QVERIFY (f.accept ("KN05", "EU", "Romania", "YO", false));
+    QVERIFY (!f.accept ("KN09", "EU", "Poland", "SP", false));
+    QVERIFY (f.accept ({}, "EU", "Poland", "SP", false));        // senza locatore non si scarta
+    f.gridYes.clear ();
+    f.gridNo = QStringList {"JO6*"};
+    QVERIFY (!f.accept ("JO62", "EU", "Germany", "DL", false));
+    f.gridNo.clear ();
+    f.onlyNew = true;
+    QVERIFY (!f.accept ("JO62", "EU", "Germany", "DL", false));
+    QVERIFY (f.accept ("JO62", "EU", "Germany", "DL", true));
   }
 
   // R7: server TCI (comandi del protocollo ExpertSDR 1.9)
