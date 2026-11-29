@@ -6938,6 +6938,7 @@ void MainWindow::endDecode (DecodeOwner owner, DecodeEndState state)
   m_decodeOwner = DecodeOwner::None;
   if (DecodeEndState::Completed == state)
     {
+      nbmDecodeStatsDone ();
       Q_EMIT decodeCycleCompleted (m_decodeCycleGeneration);
     }
   else
@@ -17907,6 +17908,7 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
                                        bool haveFSpread, float fSpread, bool bDisplayPoints,
                                        DecodeClassification const& classification)
 {
+  nbmDecodeStatsLine (decodedtext);
   // G4 popup 13: righe filtrate (DXCC, quadrati, continenti) solo in ALL.TXT
   if (m_nbmFilter.enabled && m_nbmFilter.forDecodes && !nbmFilterAccepts (decodedtext)) return;
   nbmNoteRadioDecode (decodedtext.message ());   // popup 7: unione S / R / S+R

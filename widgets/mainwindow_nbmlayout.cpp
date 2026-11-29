@@ -17,6 +17,9 @@
 #include <QCheckBox>
 #include <QApplication>
 #include <QGroupBox>
+#include <QInputDialog>
+#include <QLineEdit>
+#include "NbmNtp.hpp"
 #include <QComboBox>
 #include <QDialog>
 #include <QFrame>
@@ -126,6 +129,7 @@
 #include "WSPR/WSPRBandHopping.hpp"
 #include "logbook/AD1CCty.hpp"
 #include "models/DecodeHighlightingModel.hpp"
+extern qint32 g_iptt;
 
 namespace
 {
@@ -411,6 +415,15 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       h.title->setMaximumWidth (QWIDGETSIZE_MAX);
       h.title->setAlignment (Qt::AlignLeft | Qt::AlignVCenter);
       hl->addWidget (h.title);
+      if (h.title == ui->lh_decodes_title_label)
+        {
+          // rapporto: decodifiche del periodo, consegna dopo la fine del periodo, DT medio
+          m_nbmStatLabel = new QLabel {head};
+          m_nbmStatLabel->setObjectName ("nbmPanelCols");
+          m_nbmStatLabel->setToolTip (tr ("Decodes in the last period · when the decoder delivered them, counted from the end of the period (average) · average DT of the decoded stations"));
+          hl->addSpacing (16);
+          hl->addWidget (m_nbmStatLabel);
+        }
       hl->addStretch (1);
       auto * cols = label (h.right, "nbmPanelCols", head);
       if (h.title == ui->lh_decodes_title_label) mk.lhCols = cols;
@@ -460,7 +473,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       f.setBold (true);
       per->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (tr ("%1 UTC · %2 · %3 s").arg ("00:00:00", tr ("2nd odd"), "30")) + 24);
     }
-    per->setToolTip (tr ("UTC time and T/R period: green = my transmit period, grey = receive"));
+    per->setToolTip (tr ("UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive"));
     info->addWidget (per);
     auto * tick = new QTimer {this};
     tick->setInterval (200);
@@ -476,7 +489,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         int const left = int (std::ceil ((1.0 - into) * trp));
         per->setFormat (tr ("%1 UTC · %2 · %3 s").arg (QDateTime::currentDateTimeUtc ().toString ("hh:mm:ss"))
                         .arg (even ? tr ("1st even") : tr ("2nd odd")).arg (left));
-        QString const color = mine ? "#2e9e48" : "#9aa0a6";
+        // rosso mentre trasmetto (come JTDX), verde nel mio periodo di TX, grigio in ascolto
+        bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
+        QString const color = txNow ? "#d93025" : mine ? "#2e9e48" : "#9aa0a6";
         if (per->property ("nbmColor").toString () != color)
           {
             per->setProperty ("nbmColor", color);
@@ -564,7 +579,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         QFont f = b->font ();
         f.setPointSizeF (11);
         f.setBold (true);
-        b->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (b->text ()) + 36);
+        b->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (b->text ()) + 28);
         b->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
         big->addWidget (b);
       }
@@ -577,13 +592,16 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       QFont f = ui->tuneButton->font ();
       f.setPointSizeF (11);
       f.setBold (true);
-      ui->tuneButton->setMinimumWidth (QFontMetrics {f}.horizontalAdvance ("Tune") + 36);
+      ui->tuneButton->setMinimumWidth (QFontMetrics {f}.horizontalAdvance ("Tune") + 28);
       ui->tuneButton->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
       ui->tuneButton->setParent (qso);
-      big->addWidget (ui->tuneButton);
+      auto * tuneBox = new QHBoxLayout;
+      tuneBox->setSpacing (0);
+      tuneBox->addWidget (ui->tuneButton);
+      big->addLayout (tuneBox);
       auto * arrow = new QToolButton {qso};
       arrow->setObjectName ("nbmTuneMenu");
-      arrow->setText (QString {QChar (0x25BE)});
+      arrow->setText ({});   // la freccia la disegna lo stile (tendina come in YA-NEC)
       arrow->setToolTip (tr ("Tune duration"));
       arrow->setPopupMode (QToolButton::InstantPopup);
       arrow->setAutoRaise (false);
@@ -606,7 +624,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       auto * pwr = menu->addAction (tr ("Tune power: use the Vol TX slider"));
       pwr->setEnabled (false);
       arrow->setMenu (menu);
-      big->addWidget (arrow);
+      tuneBox->addWidget (arrow);
       auto * t = new QTimer {this};
       t->setSingleShot (true);
       connect (t, &QTimer::timeout, this, [this] {
@@ -617,33 +635,47 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           if (on && sec > 0) t->start (sec * 1000); else t->stop ();
         });
     }
-    big->addStretch (1);
+    // Stop (registrazione/decodifica di WSJT-X) accanto a Tune, come nel bozzetto approvato del 29/11
+    detach (ui->stopButton);
+    ui->stopButton->setProperty ("nbmBig", true);
+    ui->stopButton->setParent (qso);
+    {
+      QFont f = ui->stopButton->font ();
+      f.setPointSizeF (11);
+      f.setBold (true);
+      ui->stopButton->setMinimumSize (0, 0);
+      ui->stopButton->setMaximumSize (QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
+      ui->stopButton->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (ui->stopButton->text ()) + 28);
+      ui->stopButton->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
+    }
+    big->addWidget (ui->stopButton);
     bigRow = big;
     mk.bigRow = big;
-    qsoV->addLayout (big);
-    // volumi e livello su una riga a parte: nelle finestre strette non si sovrappongono ai pulsanti
+    // volumi e livello sulla stessa riga dei pulsanti (bozzetto Main-comandi approvato)
     volRow = new QHBoxLayout;
     volRow->setSpacing (8);
     mk.volRow = volRow;
-    qsoV->addLayout (volRow);
+    big->addSpacing (16);
+    big->addLayout (volRow);
+    big->addStretch (1);
+    qsoV->addLayout (big);
   }
 
-  // finestra "Altri comandi" (menu Vista): tutto cio' che il bozzetto Main non mostra
+  // comandi di WSJT-X nella scheda del QSO, sotto i messaggi Tx (bozzetto Main-comandi approvato il 29/11):
+  // 1) Tx pari/1°, Blocca la Freq Tx, Tx Hz, frecce, Rx Hz, Rapporto (piu' i parametri del modo)
+  // 2) Auto Seq, risposta al CQ, Genera messaggi standard, Log QSO, Cancella, Ignorare
+  // 3) CQ/73, BP, Menu'
+  // a sinistra, sotto DX e Locatore: Az/km, Ricerca, Aggiungi. Niente piu' finestra «Altri comandi».
   {
-    mk.moreDlg = new QDialog {this, Qt::Tool};
-    mk.moreDlg->setWindowTitle (tr ("More controls"));
-    auto * dlgLayout = new QVBoxLayout {mk.moreDlg};
-    dlgLayout->setContentsMargins (10, 10, 10, 10);
-    auto * more = new QWidget {mk.moreDlg};
-    dlgLayout->addWidget (more);
+    auto * more = new QWidget {qso};
     more->setObjectName ("nbmMoreBar");
     more->setAttribute (Qt::WA_StyledBackground);
     auto * moreV = new QVBoxLayout {more};
-    moreV->setContentsMargins (0, 8, 0, 0);
-    moreV->setSpacing (6);
+    moreV->setContentsMargins (0, 10, 0, 0);
+    moreV->setSpacing (8);
+    m_modeCheckboxRow = nullptr;
 
-    // parametri del modo (Tx even, Hold, Tx/Rx Hz, Report, ...): la colonna di WSJT-X diventa una riga
-    m_modeCheckboxRow = nullptr;   // niente piu' cambio automatico di direzione: e' gia' una riga
+    // riga 1: i parametri del modo (pannello costruito in mainwindow.cpp) in fila
     if (auto * panel = findChild<QWidget *> ("modeParameterPanel"))
       {
         if (auto * pl = qobject_cast<QBoxLayout *> (panel->layout ()))
@@ -657,98 +689,115 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         if (auto * fp = findChild<QWidget *> ("modeParameterForm"))
           if (auto * g = qobject_cast<QGridLayout *> (fp->layout ()))
             {
-              QList<QLayoutItem *> items;
-              while (g->count ()) items << g->takeAt (0);
+              QList<QLayoutItem *> fi;
+              while (g->count ()) fi << g->takeAt (0);
               int col = 0;
-              for (auto * it : items) g->addItem (it, 0, col++, 1, 1, Qt::AlignLeft | Qt::AlignVCenter);
+              for (auto * it : fi) g->addItem (it, 0, col++, 1, 1, Qt::AlignLeft | Qt::AlignVCenter);
               g->setHorizontalSpacing (12);
             }
       }
-    // il resto del vecchio riquadro dei controlli (Auto Seq, CQ:, Best S+P, SWL, ...) in fila
+    QList<QLayoutItem *> items;
     if (auto * g3 = ui->gridLayout_3)
+      while (g3->count ()) items << g3->takeAt (0);
+    auto * row1 = new QHBoxLayout;
+    row1->setSpacing (12);
+    auto * row2 = new QHBoxLayout;
+    row2->setSpacing (8);
+    auto * row3 = new QHBoxLayout;
+    row3->setSpacing (14);
+    QLayoutItem * autoSeqItem = nullptr;
+    for (auto * it : items)
       {
-        QList<QLayoutItem *> items;
-        while (g3->count ()) items << g3->takeAt (0);
-        auto * row = new QHBoxLayout;
-        row->setSpacing (14);
-        for (auto * it : items)
+        auto * l = it->layout ();
+        bool seq = false;
+        if (l)
           {
-            if (auto * l = qobject_cast<QBoxLayout *> (it->layout ())) l->setDirection (QBoxLayout::LeftToRight);
-            row->addItem (it);
+            for (int i = 0; i < l->count (); ++i)
+              if (l->itemAt (i)->layout () == ui->horizontalLayout_5) seq = true;
+            if (auto * bl = qobject_cast<QBoxLayout *> (l)) bl->setDirection (QBoxLayout::LeftToRight);
+            for (int i = 0; i < l->count (); ++i)
+              if (auto * sub = qobject_cast<QBoxLayout *> (l->itemAt (i)->layout ())) sub->setDirection (QBoxLayout::LeftToRight);
           }
-        row->addStretch (1);
-        g3->addLayout (row, 0, 0);
+        if (seq && !autoSeqItem) autoSeqItem = it;
+        else row1->addItem (it);
       }
+    row1->addStretch (1);
+    if (auto * g3 = ui->gridLayout_3) g3->addLayout (row1, 0, 0);
+
+    if (autoSeqItem) row2->addItem (autoSeqItem);
+    for (QWidget * w : std::initializer_list<QWidget *> {ui->genStdMsgsPushButton, ui->logQSOButton,
+                                                        ui->EraseButton, ui->ignoreButton,
+                                                        ui->ClrAvgButton, ui->sbEchoAvg})
+      {
+        detach (w);
+        w->setParent (more);
+        row2->addWidget (w);
+      }
+    row2->addStretch (1);
+
+    // riga 3: CQ/73 e BP (dal riquadro della banda: la tendina della banda e «S» non servono,
+    // le bande sono nella fascia in alto), Menu'
+    for (QWidget * w : std::initializer_list<QWidget *> {ui->cbCQonly, ui->cbBypass})
+      {
+        detach (w);
+        w->setParent (more);
+        row3->addWidget (w);
+      }
+    if (auto * band = ui->band_controls_widget)
+      {
+        detach (band);
+        band->setParent (more);
+        band->hide ();
+      }
+    detach (ui->cbMenus);
+    ui->cbMenus->setParent (more);
+    row3->addWidget (ui->cbMenus);
+    row3->addStretch (1);
+    // noise blanker di WSJT-X: NBMODES ha il suo NB2 nella colonna Decodifica
+    if (auto * misc = detachLayout (ui->gridLayout_5, ui->verticalLayout_11)) misc->setParent (nullptr);
+    detach (ui->sbNB);
+    ui->sbNB->setParent (more);
+    ui->sbNB->hide ();
+
     detach (ui->QSO_controls_widget);
     moreV->addWidget (ui->QSO_controls_widget);
-    // visibile solo con la pagina dei messaggi standard (non WSPR, Echo, JTTY)
+    moreV->addLayout (row2);
+    moreV->addLayout (row3);
     auto syncQso = [this] (int page) {ui->QSO_controls_widget->setVisible (page == 0);};
     connect (ui->controls_stack_widget, &QStackedWidget::currentChanged, this, syncQso);
     syncQso (ui->controls_stack_widget->currentIndex ());
 
-    auto * row2 = new QHBoxLayout;
-    row2->setSpacing (8);
-    for (QWidget * w : std::initializer_list<QWidget *> {ui->logQSOButton, ui->stopButton,
-                                                        ui->EraseButton, ui->ClrAvgButton, ui->sbEchoAvg})
+    // a sinistra: Az/km con Ricerca e Aggiungi sulla stessa riga, sotto DX e Locatore
+    if (auto * look = ui->lookup_control_layout)
       {
-        detach (w);
-        row2->addWidget (w);
+        ui->verticalLayout_110->removeWidget (ui->labAz);
+        look->insertWidget (0, ui->labAz);
+        look->insertStretch (1, 1);
       }
-    // CQ/73, BP, banda e lettura frequenza in orizzontale
-    if (auto * band = ui->band_controls_widget)
-      {
-        detach (band);
-        if (auto * bl = qobject_cast<QBoxLayout *> (band->layout ())) bl->setDirection (QBoxLayout::LeftToRight);
-        ui->bandComboBox->setMinimumWidth (110);
-        row2->addWidget (band);
-      }
-    // noise blanker di WSJT-X e menu
-    if (auto * misc = detachLayout (ui->gridLayout_5, ui->verticalLayout_11))
-      {
-        if (auto * bl = qobject_cast<QBoxLayout *> (misc)) bl->setDirection (QBoxLayout::LeftToRight);
-        row2->addLayout (misc);
-      }
-    detach (ui->cbMenus);
-    row2->addWidget (ui->cbMenus);
-    row2->addStretch (1);
-
-    moreV->addLayout (row2);
-
-    // messaggi standard, ricerca del DX, ora UTC, pagine Fox e salti di banda
-    auto * row3 = new QHBoxLayout;
-    row3->setSpacing (8);
-    row3->addWidget (ui->genStdMsgsPushButton);
-    detach (ui->labAz);
-    row3->addWidget (ui->labAz);
-    if (auto * look = detachLayout (ui->verticalLayout_110, ui->lookup_control_layout)) row3->addLayout (look);
-    row3->addStretch (1);
-    for (int i = 0; i < ui->tabWidget->count (); ++i)
-      {
-        auto * pb = new QPushButton {ui->tabWidget->tabText (i), more};
-        pb->setCheckable (true);
-        connect (pb, &QPushButton::clicked, this, [this, i] {ui->tabWidget->setCurrentIndex (i);});
-        connect (ui->tabWidget, &QTabWidget::currentChanged, pb, [pb, i] (int cur) {pb->setChecked (cur == i);});
-        pb->setChecked (ui->tabWidget->currentIndex () == i);
-        row3->addWidget (pb);
-      }
-    moreV->addLayout (row3);
+    // l'ora di WSJT-X: c'e' l'orologio in basso a destra
     detach (ui->labUTC);
     ui->labUTC->setParent (more);
-    moreV->addWidget (ui->labUTC);
-    moreV->addStretch (1);
+    ui->labUTC->hide ();
 
-    // apertura dal menu Vista, ricordata tra un avvio e l'altro
-    auto * act = new QAction {tr ("More controls…"), this};
-    act->setCheckable (true);
-    act->setShortcut (QKeySequence {"Ctrl+Shift+A"});
-    ui->menuView->insertAction (ui->menuView->actions ().value (0), act);
-    connect (act, &QAction::toggled, mk.moreDlg, [this] (bool on) {
-        m_nbmMock->moreDlg->setVisible (on);
-        m_settings->setValue ("NBM/AltriComandi", on);
-      });
-    connect (mk.moreDlg, &QDialog::finished, act, [act] {act->setChecked (false);});
-    if (m_settings->value ("NBM/AltriComandi", false).toBool ())
-      QTimer::singleShot (500, act, [act] {act->setChecked (true);});
+    // i messaggi Tx stanno in controls_stack_widget: i comandi vanno subito sotto, con una linea
+    if (auto * stack = ui->controls_stack_widget)
+      {
+        auto * col = new QVBoxLayout;
+        col->setContentsMargins (0, 0, 0, 0);
+        col->setSpacing (0);
+        int const at = top->indexOf (stack);
+        top->removeWidget (stack);
+        col->addWidget (stack);
+        auto * line = new QFrame {qso};
+        line->setObjectName ("nbmCmdLine");
+        line->setFrameShape (QFrame::HLine);
+        line->setFrameShadow (QFrame::Plain);
+        col->addSpacing (8);
+        col->addWidget (line);
+        col->addWidget (more);
+        col->addStretch (1);
+        top->insertLayout (at < 0 ? top->count () : at, col, 1);
+      }
   }
   {
     // barra di livello MS (al posto dello strumento di WSJT-X nei modi meteor scatter)
@@ -761,10 +810,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     mk.rxGain = new QSlider {Qt::Horizontal, qso};
     mk.rxGain->setRange (-20, 20);
     mk.rxGain->setPageStep (3);
-    mk.rxGain->setFixedWidth (110);
+    mk.rxGain->setFixedWidth (90);
     mk.rxGain->setValue (m_settings->value ("NBM/RxGainDb", 0).toInt ());
     mk.rxGainValue = label ({}, "nbmMuted", qso);
-    mk.rxGainValue->setMinimumWidth (44);
+    mk.rxGainValue->setMinimumWidth (38);
     auto applyGain = [this] (int db) {
         nbm::setRxGainDb (db);
         m_nbmMock->rxGainValue->setText (tr ("%1 dB").arg (db > 0 ? QString {"+%1"}.arg (db) : QString::number (db)));
@@ -784,7 +833,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     ui->label->setText (tr ("Vol TX"));
     ui->label->setObjectName ("nbmMuted");
     ui->outAttenuation->setOrientation (Qt::Horizontal);
-    ui->outAttenuation->setFixedWidth (120);
+    ui->outAttenuation->setFixedWidth (90);
     ui->outAttenuation->setMinimumHeight (0);
     volRow->addSpacing (10);
     volRow->addWidget (ui->label);
@@ -935,6 +984,16 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       frow->addWidget (fbox, 1);
       frow->addWidget (fbtn);
       l->addLayout (frow);
+      if (m_nbmHideNonLotw)
+        {
+          // filtro «solo stazioni LoTW» a portata di mano (era solo nel menu Vista)
+          auto * lotw = new QCheckBox {tr ("Only LoTW stations"), c};
+          lotw->setToolTip (m_nbmHideNonLotw->toolTip ());
+          lotw->setChecked (m_nbmHideNonLotw->isChecked ());
+          connect (lotw, &QCheckBox::toggled, m_nbmHideNonLotw, &QAction::setChecked);
+          connect (m_nbmHideNonLotw, &QAction::toggled, lotw, [lotw] (bool on) {QSignalBlocker b {lotw}; lotw->setChecked (on);});
+          l->addWidget (lotw);
+        }
       auto * act = new QAction {tr ("Filters: DXCC, grids, continents…"), this};
       connect (act, &QAction::triggered, this, [this] {nbmFilterDialog ();});
       ui->menuTools->addAction (act);
@@ -1134,6 +1193,44 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     l->addWidget (new QLabel {tr ("# = has copied you (Pile-up)"), legend});
     l->addStretch (1);
     l->addWidget (new QLabel {QStringLiteral ("NBMODES-IC8TEM " NBM_VERSION_STR), legend});
+    // orologio UTC in basso a destra con lo scarto dal server NTP (tasto destro: scegli il server)
+    auto * clock = new QLabel {legend};
+    clock->setObjectName ("nbmClock");
+    clock->setContextMenuPolicy (Qt::CustomContextMenu);
+    clock->setToolTip (tr ("UTC time of this PC and its offset from the NTP server (right click: choose the server)"));
+    l->addWidget (clock);
+    auto * ntp = new nbm::NtpCheck {this};
+    ntp->setServer (m_settings->value ("NBM/NtpServer", "pool.ntp.org").toString ());
+    connect (clock, &QWidget::customContextMenuRequested, this, [this, ntp] {
+        bool ok {false};
+        auto const srv = QInputDialog::getText (this, tr ("NTP server"), tr ("NTP server to compare the PC clock with:"),
+                                                QLineEdit::Normal, ntp->server (), &ok).trimmed ();
+        if (!ok || srv.isEmpty ()) return;
+        m_settings->setValue ("NBM/NtpServer", srv);
+        ntp->setServer (srv);
+        ntp->query ();
+      });
+    auto * clockTick = new QTimer {clock};
+    connect (clockTick, &QTimer::timeout, clock, [this, clock, ntp] {
+        QString t = QDateTime::currentDateTimeUtc ().toString ("hh:mm:ss") + " UTC";
+        QString css = QStringLiteral ("QLabel#nbmClock {font-weight: 700; padding: 0 4px;}");
+        if (ntp->valid ())
+          {
+            double const off = ntp->offsetSeconds ();
+            t += QStringLiteral ("  ·  NTP %1%2 s").arg (off >= 0 ? "+" : "").arg (off, 0, 'f', off > -1 && off < 1 ? 2 : 1);
+            if (qAbs (off) > 0.5)
+              css = QStringLiteral ("QLabel#nbmClock {font-weight: 700; padding: 0 6px; color: white; background: #c0392b; border-radius: 4px;}");
+          }
+        else if (!ntp->error ().isEmpty ())
+          t += QStringLiteral ("  ·  NTP ?");
+        if (clock->styleSheet () != css) clock->setStyleSheet (css);
+        clock->setText (t);
+        clock->setToolTip (ntp->valid () ? tr ("PC clock offset from %1: %2 s (positive = PC ahead). FT8 needs it within ±0.5 s.")
+                                            .arg (ntp->server ()).arg (ntp->offsetSeconds (), 0, 'f', 3)
+                                         : tr ("NTP server %1: %2").arg (ntp->server (), ntp->error ().isEmpty () ? tr ("waiting") : ntp->error ()));
+      });
+    clockTick->start (250);
+    ntp->start (10 * 60 * 1000);
     ui->verticalLayout_6->addWidget (legend);
     mk.legendNormal = legend;
   }
@@ -2504,6 +2601,7 @@ void MainWindow::nbmBuildWsprPanels ()
       ui->pbTxNext->hide ();
       mk.wsprLevelLabel = label (tr ("level"), "nbmMuted", mk.qsoCard);
       mk.wsprLevel = new WsprLevelBar {&mk.lastDb, mk.qsoCard};
+      mk.wsprLevel->setMaximumWidth (80);
       auto * lr = mk.volRow ? mk.volRow : mk.bigRow;   // livello con i volumi, sotto i pulsanti
       lr->insertSpacing (lr->count () - 1, 10);
       lr->insertWidget (lr->count () - 1, mk.wsprLevelLabel);
@@ -4693,4 +4791,38 @@ void MainWindow::nbmWideWatch ()
   if (!m_settings->value ("NBM/Sdr/Backend").isValid ())
     nbmShowError (tr ("HF wide listening"), tr ("Choose the SDR first: File › SDR receive source."));
   nbmApplySdrConfig (true);
+}
+
+void MainWindow::nbmDecodeStatsLine (DecodedText const& d)
+{
+  auto const key = d.string ().left (6).trimmed ();
+  if (key != m_nbmStatKey)
+    {
+      m_nbmStatKey = key;
+      m_nbmStatN = 0;
+      m_nbmStatDtSum = 0.;
+    }
+  ++m_nbmStatN;
+  m_nbmStatDtSum += d.dt ();
+}
+
+void MainWindow::nbmDecodeStatsDone ()
+{
+  if (!m_nbmStatLabel || m_diskData) return;
+  double const trp = m_TRperiod > 0 ? m_TRperiod : 15.;
+  qint64 const perMs = qint64 (trp * 1000);
+  qint64 into = QDateTime::currentMSecsSinceEpoch () % perMs;
+  // consegna: secondi dopo la fine del periodo decodificato (negativa per le decodifiche anticipate)
+  double delay = into / 1000.;
+  if (delay > trp / 2) delay -= trp;
+  m_nbmStatDelaySum += delay;
+  ++m_nbmStatDelayN;
+  if (m_nbmStatDelayN > 20) {m_nbmStatDelaySum *= 20. / m_nbmStatDelayN; m_nbmStatDelayN = 20;}
+  auto const avg = m_nbmStatDelaySum / m_nbmStatDelayN;
+  auto const dt = m_nbmStatN ? m_nbmStatDtSum / m_nbmStatN : 0.;
+  m_nbmStatLabel->setText (tr ("%1 decodes · delivered %2 s (avg %3 s) · avg DT %4 s")
+                           .arg (m_nbmStatN)
+                           .arg (delay >= 0 ? "+" + QString::number (delay, 'f', 1) : QString::number (delay, 'f', 1))
+                           .arg (QString::number (avg, 'f', 1))
+                           .arg (dt >= 0 ? "+" + QString::number (dt, 'f', 2) : QString::number (dt, 'f', 2)));
 }

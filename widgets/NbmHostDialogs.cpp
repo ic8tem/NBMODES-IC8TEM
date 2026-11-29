@@ -99,7 +99,9 @@ namespace nbm
     QLabel * appIcon (QWidget * parent)
     {
       auto pic = new QLabel {parent};
-      auto icon = QApplication::windowIcon ();
+      // icona NBM (traccia a 8 toni), non il globo di WSJT-X
+      QIcon icon {QStringLiteral (":/icon_128x128.png")};
+      if (icon.isNull ()) icon = QApplication::windowIcon ();
       if (icon.isNull ()) icon = parent->style ()->standardIcon (QStyle::SP_MessageBoxInformation);
       pic->setPixmap (icon.pixmap (64, 64));
       pic->setFixedSize (64, 64);

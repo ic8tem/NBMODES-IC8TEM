@@ -9089,7 +9089,7 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10458"/>
         <source>Fox queue</source>
-        <translation>Coda della volpe</translation>
+        <translation>Coda Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10459"/>
@@ -9130,7 +9130,7 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10466"/>
         <source>Hound callers currently in progress for Fox transmissions.</source>
-        <translation>Sono in corso le operazioni di richiamo degli Hounds per le trasmissioni di caccia alla volpe.</translation>
+        <translation>Chiamate degli Hound in corso per le trasmissioni della Fox.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10467"/>
@@ -12726,6 +12726,46 @@ Controlla l&apos;antenna</translation>
     <message>
         <source>2nd odd</source>
         <translation>2° dispari</translation>
+    </message>
+    <message>
+        <source>Only LoTW stations</source>
+        <translation>Solo stazioni LoTW</translation>
+    </message>
+    <message>
+        <source>%1 decodes · delivered %2 s (avg %3 s) · avg DT %4 s</source>
+        <translation>%1 decodifiche · consegna %2 s (media %3 s) · DT medio %4 s</translation>
+    </message>
+    <message>
+        <source>Decodes in the last period · when the decoder delivered them, counted from the end of the period (average) · average DT of the decoded stations</source>
+        <translation>Decodifiche dell'ultimo periodo · quando il decoder le ha consegnate, contando dalla fine del periodo (media) · DT medio delle stazioni decodificate</translation>
+    </message>
+    <message>
+        <source>UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive</source>
+        <translation>Ora UTC e periodo T/R: rosso = in trasmissione, verde = mio periodo di trasmissione, grigio = ascolto</translation>
+    </message>
+    <message>
+        <source>UTC time of this PC and its offset from the NTP server (right click: choose the server)</source>
+        <translation>Ora UTC di questo PC e scarto dal server NTP (tasto destro: scegli il server)</translation>
+    </message>
+    <message>
+        <source>NTP server</source>
+        <translation>Server NTP</translation>
+    </message>
+    <message>
+        <source>NTP server to compare the PC clock with:</source>
+        <translation>Server NTP con cui confrontare l'orologio del PC:</translation>
+    </message>
+    <message>
+        <source>PC clock offset from %1: %2 s (positive = PC ahead). FT8 needs it within ±0.5 s.</source>
+        <translation>Scarto dell'orologio del PC da %1: %2 s (positivo = PC avanti). Per FT8 deve stare entro ±0,5 s.</translation>
+    </message>
+    <message>
+        <source>NTP server %1: %2</source>
+        <translation>Server NTP %1: %2</translation>
+    </message>
+    <message>
+        <source>waiting</source>
+        <translation>in attesa</translation>
     </message>
 </context>
 <context>
@@ -16837,7 +16877,7 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
         <location filename="../Configuration.ui" line="3967"/>
         <location filename="../Configuration.ui" line="3970"/>
         <source>Hound</source>
-        <translation>Hound (Cane da caccia)</translation>
+        <translation>Hound</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3952"/>
@@ -18679,6 +18719,17 @@ a cura di Costantino IC8TEM</translation>
     <message>
         <source>%1 channels, %2 · %3 decodes · last %4 on %5 MHz</source>
         <translation>%1 canali, %2 · %3 decodifiche · ultima %4 su %5 MHz</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NtpCheck</name>
+    <message>
+        <source>no reply</source>
+        <translation>nessuna risposta</translation>
+    </message>
+    <message>
+        <source>server not found</source>
+        <translation>server non trovato</translation>
     </message>
 </context>
 </TS>
