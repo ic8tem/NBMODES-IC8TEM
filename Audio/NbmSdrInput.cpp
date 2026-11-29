@@ -13,6 +13,7 @@
 #include <QMutexLocker>
 #include <QThread>
 #include <QTimer>
+#include <QElapsedTimer>
 #include <atomic>
 #include <cmath>
 #include <thread>
@@ -268,9 +269,13 @@ namespace nbm
       }
     sink_ = sink;
     backend_->onSamples = [this] (std::complex<float> const * x, int n) {
+        QElapsedTimer pt;
+        pt.start ();
         QMutexLocker lock {&mutex_};
         if (!channel_ || suspended_) return;
         channel_->process (x, n, pending_);
+        static int slow = 0;
+        if (pt.elapsed () > 15 && ++slow % 50 == 1) LOG_WARN ("SDR: canalizzazione lenta, " << pt.elapsed () << " ms per " << n << " campioni");
         if (channel2_)
           {
             channel2_->process (x, n, pending2_);
@@ -364,8 +369,18 @@ namespace nbm
         Q_EMIT secondChannel (v, QDateTime::currentMSecsSinceEpoch ());
       }
     if (out.empty () || !sink_ || suspended_) return;
+    QElapsedTimer w;
+    w.start ();
     sink_->write (reinterpret_cast<char const *> (out.data ()), qint64 (out.size () * sizeof (short)));
+    if (w.elapsed () > 200) LOG_WARN ("SDR: scrittura nel Detector lenta, " << w.elapsed () << " ms");
     frames_ += qint64 (out.size ());
+    static qint64 lastLog = 0;
+    qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+    if (now - lastLog > 60000)
+      {
+        lastLog = now;
+        LOG_INFO ("SDR: " << frames_ << " campioni a 48 kHz scritti, persi " << overflows_);
+      }
   }
 
   void SdrAudioInput::suspend ()

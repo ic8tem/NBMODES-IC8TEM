@@ -8,6 +8,7 @@ namespace
   double constexpr AudioCenter = 2500.0;   // la banda 100-4900 Hz e' centrata qui
   double constexpr HalfBand = 2450.0;
   int constexpr Half2 = 24;                // semiampiezza del sinc dello stadio 2 (campioni di fs1)
+  int constexpr Phases = 512;              // fasi frazionarie precalcolate
 
   double sinc (double x) {return std::fabs (x) < 1e-12 ? 1.0 : std::sin (Pi * x) / (Pi * x);}
   double blackman (double u)               // u in [-1, 1]
@@ -40,6 +41,24 @@ namespace nbm
         d1_.assign (2 * taps, {0.f, 0.f});
       }
     step2_ = fs1_ / OutRate;
+    {
+      double const fc = HalfBand / fs1_;
+      h2_.resize (size_t (Phases) * 2 * Half2);
+      for (int ph = 0; ph < Phases; ++ph)
+        {
+          double const frac = double (ph) / Phases;
+          double wsum = 0;
+          float * row = &h2_[size_t (ph) * 2 * Half2];
+          for (int k = 0; k < 2 * Half2; ++k)
+            {
+              double const d = frac + Half2 - 1 - k;     // distanza tra t2 e il campione c-Half2+1+k
+              double const w = 2 * fc * sinc (2 * fc * d) * blackman (d / (Half2 + 1));
+              row[k] = float (w);
+              wsum += w;
+            }
+          for (int k = 0; k < 2 * Half2; ++k) row[k] = float (row[k] / wsum);
+        }
+    }
     outStep_ = std::polar (1.0, 2 * Pi * AudioCenter / OutRate);
     retune ();
   }
@@ -64,7 +83,8 @@ namespace nbm
     int const taps = int (h1_.size ());
     for (int i = 0; i < n; ++i)
       {
-        std::complex<float> const y = x[i] * std::complex<float> (nco_);
+        float const nr = float (nco_.real ()), ni = float (nco_.imag ());
+        std::complex<float> const y {x[i].real () * nr - x[i].imag () * ni, x[i].real () * ni + x[i].imag () * nr};
         nco_ *= ncoStep_;
         if (++ncoCount_ >= 4096) {nco_ /= std::abs (nco_); ncoCount_ = 0;}
         std::complex<float> s;
@@ -74,37 +94,32 @@ namespace nbm
             d1pos_ = (d1pos_ + 1) % taps;
             if (++phase_ < M_) continue;
             phase_ = 0;
-            std::complex<float> acc {0.f, 0.f};
+            float ar = 0.f, ai = 0.f;
             // d1_[d1pos_ .. d1pos_+taps-1] e' la finestra dal piu' vecchio al piu' recente
             std::complex<float> const * w = &d1_[d1pos_];
-            for (int k = 0; k < taps; ++k) acc += w[k] * h1_[k];
-            s = acc;
+            float const * h = h1_.data ();
+            for (int k = 0; k < taps; ++k) {ar += w[k].real () * h[k]; ai += w[k].imag () * h[k];}
+            s = {ar, ai};
           }
         else
           s = y;
         buf2_.push_back (s);
       }
-    // stadio 2: passa-basso +-HalfBand e ricampionamento a 48 kHz
-    double const fc = HalfBand / fs1_;
+    // stadio 2: passa-basso +-HalfBand e ricampionamento a 48 kHz (tabella polifase)
     int const avail = int (buf2_.size ());
     while (t2_ + Half2 + 1 < avail)
       {
         int const c = int (std::floor (t2_));
         if (c - Half2 + 1 < 0) {t2_ += step2_; continue;}
-        std::complex<double> acc {0, 0};
-        double wsum = 0;
-        for (int j = c - Half2 + 1; j <= c + Half2; ++j)
-          {
-            double const d = t2_ - j;
-            double const w = 2 * fc * sinc (2 * fc * d) * blackman (d / (Half2 + 1));
-            acc += std::complex<double> (buf2_[j]) * w;
-            wsum += w;
-          }
-        acc /= wsum;
-        std::complex<double> const z = acc * out_;
+        int const ph = std::min (Phases - 1, int ((t2_ - c) * Phases + 0.5));
+        float const * h = &h2_[size_t (ph) * 2 * Half2];
+        std::complex<float> const * b = &buf2_[c - Half2 + 1];
+        float ar = 0.f, ai = 0.f;
+        for (int k = 0; k < 2 * Half2; ++k) {ar += b[k].real () * h[k]; ai += b[k].imag () * h[k];}
+        double const zr = ar * out_.real () - ai * out_.imag ();
         out_ *= outStep_;
         if (++outCount_ >= 4096) {out_ /= std::abs (out_); outCount_ = 0;}
-        double v = 32767.0 * gain_ * z.real ();
+        double v = 32767.0 * gain_ * zr;
         if (v > 32767) v = 32767; else if (v < -32768) v = -32768;
         out.push_back (short (std::lround (v)));
         t2_ += step2_;

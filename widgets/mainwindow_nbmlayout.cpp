@@ -4328,6 +4328,7 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
         }
       if (m_nbmMshv2->mode () != mode.toUpper ()) m_nbmMshv2->setMode (mode);
       auto const utc = QDateTime::fromMSecsSinceEpoch (m_nbmCh2Period * per, Qt::UTC).toString ("hhmmss");
+      LOG_INFO ("Doppio ascolto: periodo " << utc << ", " << m_nbmCh2Buf.size () << " campioni a 12 kHz al decoder " << mode);
       m_nbmMshv2->decodePeriod (m_nbmCh2Buf.constData (), m_nbmCh2Buf.size (), utc);
       m_nbmCh2Buf.clear ();
     }

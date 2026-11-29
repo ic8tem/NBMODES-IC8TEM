@@ -37,6 +37,7 @@ namespace nbm
     double fs1_;
     // stadio 2: ricampionamento frazionario fs1 -> 48000 (sinc a finestra) con passa-basso +-2400 Hz
     std::vector<std::complex<float>> buf2_;
+    std::vector<float> h2_;                    // tabella polifase dello stadio 2: Phases x (2*Half2)
     double t2_ {0.0};                          // posizione di lettura in campioni di fs1
     double step2_;
     // NCO d'uscita (+2500 Hz)

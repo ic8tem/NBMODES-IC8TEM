@@ -47,7 +47,7 @@ jobs:
           Ricezione da SDR al posto della scheda audio (File > Sorgente SDR, la TX resta sulla radio): SDRplay RSP
           (API SDRplay non inclusa, da sdrplay.com), ExtIO (Windows, anche l'I/Q dell'IC-7610 con la DLL Icom
           non inclusa), TCI I/Q (ExpertSDR/SunSDR), file WAV I/Q; offset del transverter (es. centro 28,350 MHz,
-          offset 116 MHz). Doppio ascolto in prova: secondo canale dallo stesso I/Q (es. FSK441 a 144,370) col
+          offset 116 MHz). Doppio ascolto: secondo canale dallo stesso I/Q (es. FSK441 a 144,370 con MSK144 a 144,360) col
           decoder di MSHV, senza comandare la TX. Da provare con l'RSP1 e l'IC-7610 reali.
 
           1.0.0-rc4a (anteprima della rc4 per i collaboratori fidati).
