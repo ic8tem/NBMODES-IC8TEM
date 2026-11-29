@@ -12299,6 +12299,18 @@ Controlla l&apos;antenna</translation>
         <source>valid locator: importable</source>
         <translation>locatore valido: importabile</translation>
     </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Salvata solo nel portachiavi del sistema, mai nel file delle impostazioni.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>Portachiavi del sistema non trovato: la password vale solo per questa sessione e non viene scritta nel file delle impostazioni.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>nel portachiavi del sistema</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

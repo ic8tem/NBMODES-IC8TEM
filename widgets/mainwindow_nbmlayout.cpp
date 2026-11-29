@@ -86,6 +86,7 @@
 #include "widegraph.h"
 #include "NbmRigServer.hpp"
 #include "NbmCluster.hpp"
+#include "NbmKeychain.hpp"
 #include "NbmMshvImport.hpp"
 #include <QTableWidget>
 #include <QHeaderView>
@@ -2751,7 +2752,10 @@ void MainWindow::nbmApplyClusterSettings ()
   cs.backup = m_settings->value ("NBM/Cluster/Backup").toString ();
   cs.callsign = m_settings->value ("NBM/Cluster/Call", m_config.my_callsign ()).toString ();
   if (cs.callsign.isEmpty ()) cs.callsign = m_config.my_callsign ();
-  cs.password = m_nbmCluster->settings ().password;   // solo per la sessione
+  cs.password = m_nbmCluster->settings ().password;
+  if (cs.password.isEmpty () && !cs.callsign.isEmpty () && nbm::keychain::available ()
+      && m_settings->value ("NBM/Cluster/PasswordInKeychain", false).toBool ())
+    cs.password = nbm::keychain::load ("NBMODES-IC8TEM/DX cluster", cs.callsign);   // solo dal portachiavi
   cs.startup = m_settings->value ("NBM/Cluster/Startup").toString ().split ('\n', SkipEmptyParts);
   cs.autoReconnect = m_settings->value ("NBM/Cluster/AutoReconnect", true).toBool ();
   cs.useBackup = m_settings->value ("NBM/Cluster/UseBackup", false).toBool ();
@@ -3022,11 +3026,13 @@ void MainWindow::nbmClusterSettings ()
   g->addWidget (call, 1, 1);
   auto * pass = new QLineEdit {m_nbmCluster->settings ().password, &dlg};
   pass->setEchoMode (QLineEdit::Password);
-  pass->setToolTip (tr ("Only for this session: it is not written in the settings file "
-                        "(credentials only in the system keychain)."));
+  bool const keychain = nbm::keychain::available ();
+  pass->setToolTip (keychain ? tr ("Saved only in the system keychain, never in the settings file.")
+                             : tr ("No system keychain found: the password is used for this session only "
+                                   "and is not written in the settings file."));
   auto * prow = new QHBoxLayout;
   prow->addWidget (pass, 1);
-  auto * pnote = new QLabel {tr ("this session only (not saved)"), &dlg};
+  auto * pnote = new QLabel {keychain ? tr ("in the system keychain") : tr ("this session only (not saved)"), &dlg};
   pnote->setObjectName ("nbmMuted");
   prow->addWidget (pnote);
   g->addWidget (new QLabel {tr ("Password"), &dlg}, 2, 0);
@@ -3089,6 +3095,16 @@ void MainWindow::nbmClusterSettings ()
   auto cs = m_nbmCluster->settings ();
   cs.password = pass->text ();
   m_nbmCluster->setSettings (cs);
+  if (keychain)
+    {
+      auto const account = call->text ().trimmed ().toUpper ();
+      bool stored {false};
+      if (pass->text ().isEmpty ()) nbm::keychain::remove ("NBMODES-IC8TEM/DX cluster", account);
+      else stored = nbm::keychain::store ("NBMODES-IC8TEM/DX cluster", account, pass->text ());
+      m_settings->setValue ("NBM/Cluster/PasswordInKeychain", stored);
+      LOG_INFO ("DX cluster: password " << (pass->text ().isEmpty () ? "tolta dal" : (stored ? "salvata nel" : "NON salvata nel"))
+                << " portachiavi del sistema");
+    }
   nbmApplyClusterSettings ();
   LOG_INFO ("DX cluster: impostazioni salvate, server " << server->currentText ());
 }
