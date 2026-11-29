@@ -31,6 +31,7 @@ namespace nbm
     bool lotwMark {false};           // segno ● a fine riga per gli utenti LoTW
   };
   WorkedStyle& workedStyle ();
+  QString& currentDxCall ();   // C2: nominativo del QSO in corso (le sue righe con altri vanno in grigio)
 }
 
 class DisplayText

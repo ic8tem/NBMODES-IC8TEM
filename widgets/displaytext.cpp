@@ -337,6 +337,12 @@ nbm::WorkedStyle& nbm::workedStyle ()
   return style;
 }
 
+QString& nbm::currentDxCall ()
+{
+  static QString call;
+  return call;
+}
+
 namespace
 {
   using Highlight = DecodeHighlightingModel::Highlight;
@@ -854,6 +860,22 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
           }
         }
     }
+
+  // NBMODES (C2): righe del mio DX con altre stazioni (non con me) in grigio
+  {
+    auto const& dx = nbm::currentDxCall ();
+    if (dx.size () > 2 && myCall.size ())
+      {
+        auto const words = decodedText.messageWords ();
+        bool const hasDx = words.contains (dx) || words.contains ("<" + dx + ">");
+        bool const hasMe = decodedText.clean_string ().contains (myCall);
+        if (hasDx && !hasMe && !CQcall)
+          {
+            fg = QColor {0x80, 0x80, 0x80};
+            m_nbmBold = false;
+          }
+      }
+  }
 
   // NBMODES (C8, C9): sottolineatura gialla per chi mi ha ricevuto su PSKReporter e
   // segno LoTW a fine riga (facoltativo)

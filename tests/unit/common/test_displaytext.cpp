@@ -270,6 +270,14 @@ private slots:
     c = lastBlock ();
     QCOMPARE (c.blockFormat ().background ().style (), Qt::NoBrush);
     style = nbm::WorkedStyle {};
+    // C2: il mio DX che lavora un'altra stazione va in grigio, non in grassetto
+    nbm::currentDxCall () = "VK2XYZ";
+    QVERIFY (display.displayDecodedText (DecodedText {"060607 -10  0.3  815 ~ K9ZZZ VK2XYZ -05"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    c = lastBlock ();
+    QCOMPARE (c.blockCharFormat ().foreground ().color (), QColor (0x80, 0x80, 0x80));
+    QVERIFY (c.blockCharFormat ().fontWeight () != int (QFont::Bold));
+    nbm::currentDxCall ().clear ();
   }
 
   void japaneseCatalogPreservesDecodeFacts ()

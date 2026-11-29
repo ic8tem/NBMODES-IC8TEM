@@ -11048,6 +11048,7 @@ void MainWindow::on_dxCallEntry_textChanged (QString const& call)
     return;
   }
   set_dateTimeQSO (-1);  // reset the QSO start time when DXCall changes
+  nbm::currentDxCall () = call.trimmed ().toUpper ();   // NBMODES (C2)
   m_hisCall = call;
   if (ui->jttyCallEntry->text () != call) ui->jttyCallEntry->setText (call);
   if (m_mode=="JTTY") {

@@ -15,8 +15,8 @@ Stato aggiornato al 29/11/2026 (rc3).
 | G12 | Bozzetto WSPR (rc4) (docs/bozzetti/WSPR-approvato.png, approvato 29/11) applicato ALLA LETTERA: Spot WSPR con colonne Drift/dBm/km/Az e colori (nuovo quadrato, nuovo DXCC, record di distanza, gia' ricevuto barrato, LoTW); Chi ti ha ricevuto (WSPRnet, sola lettura, disattivabile); Ciclo 2 min con periodi TX/RX e % TX; Trasmissione (frequenza, messaggio tipo 1, Hz/MHz, dBm/W, TRV, caselle WSPRnet/tipo 1/nascondi mie); Salti di banda bande x notte/alba/giorno/tramonto e bande sottolineate arancio; pulsanti Abilita TX, Ferma TX, Monitor, Trasmetti al prossimo ciclo; Vol RX, Pwr TX, barretta livello; pulsante Mappa spot | FATTO rc4a (tutti gli elementi del bozzetto; WSPRnet letto da wspr.live; "prossima TX prevista" stimata dalla % perche' WSJT-X decide a inizio ciclo; "prossima banda" sostituita da "ora: periodo"; Mappa spot apre wspr.rocks) |
 | G6 | Temi Chiaro/Notte/Nero/Pastello azzurro/Scia meteorica, Inter al 90% | FATTO |
 | G7 | Nel bozzetto Main vanno aggiunti i cursori dei volumi RX e TX come in MSHV | FATTO rc4a (Vol RX e Vol TX orizzontali nella fila dei pulsanti grandi, barra MS nei modi meteor scatter, barretta verde/rossa negli altri) |
-| G8 | Si conserva la barra del livello (qualita' del volume) | PARZIALE – rc4 |
-| G9 | Modi MS (MSK144, MSKMS, FSK441, JTMS, ISCAT, JT6M): barra di livello come MSHV con riferimento 0 dB a un livello corretto | NON ANCORA – rc4 |
+| G8 | Si conserva la barra del livello (qualita' del volume) | FATTO rc4a (barretta verde/rossa compatta nei modi FT8/FT4/Q65/JT65/WSPR) |
+| G9 | Modi MS (MSK144, MSKMS, FSK441, JTMS, ISCAT, JT6M): barra di livello come MSHV con riferimento 0 dB a un livello corretto | FATTO rc4a (barra MS come MSHV con 0 dB di riferimento, AGC spento con popup e CAT) |
 | G10 | FT8, FT4, Q65, JT65 (e PI4, WSPR, Echo): barretta verde/rossa di WSJT-X | FATTO (e' quella attuale) |
 | G11 | Nei modi MS l'AGC va spento: aiuto con un popup e con il comando CAT (Hamlib RIG_LEVEL_AGC = OFF, TCI se il server lo accetta) | FATTO rc4a (Hamlib RIG_LEVEL_AGC = OFF dal popup, poi automatico a ogni passaggio a un modo MS; TCI: comando non documentato, resta il popup) |
 
@@ -24,7 +24,7 @@ Stato aggiornato al 29/11/2026 (rc3).
 | # | Requisito | Stato |
 |---|-----------|-------|
 | C1 | Il colore si applica SEMPRE all'intera riga, qualunque messaggio (CQ, rapporti, RRR, 73): ogni riga ha un colore | FATTO rc4a |
-| C2 | Testo = tipo di messaggio (CQ nero, a me rosso grassetto, QSO del mio DX con altri grigio) | PARZIALE – rc4 (grassetto e grigio QSO del mio DX) |
+| C2 | Testo = tipo di messaggio (CQ nero, a me rosso grassetto, QSO del mio DX con altri grigio) | FATTO rc4a (a me rosso grassetto; righe del mio DX con altre stazioni in grigio) |
 | C3 | Sfondo = cosa è nuovo, con varianti "sulla banda" | FATTO (rc3, preset NBMODES) |
 | C4 | Priorità scelte dall'utente (ordine trascinabile) | FATTO (ordine in Impostazioni › Colori) |
 | C5 | Impostazioni generali o per gruppi di bande: HF 1,8-30 MHz con 5 MHz; VHF 40/50/70/144; UHF 432/1296; Up 2,3 GHz e oltre con QO-100 | PARZIALE rc4a (gruppi HF/VHF/UHF/Up riconosciuti, usati da "Nuovo nel gruppo"); colori diversi per gruppo – rc4 |
@@ -32,7 +32,7 @@ Stato aggiornato al 29/11/2026 (rc3).
 | C7 | Già lavorato: predefinito sfondo verde JTDX (#00ff00 / scuro #00bf00) + barrato, modificabile (verde, barrato, sottolineato); poi Ricercato W&P, DXpedition, Decodifica incerta, Mia TX gialla | FATTO rc4a (gia' lavorato verde+barrato modificabile; Ricercato W&P e DXpedition da elenchi in Strumenti (nominativo, prefisso*, "entita'"); Decodifica incerta in grigio; Mia TX gialla) |
 | C8 | Sottolineatura riservata a PSKReporter (gialla) | FATTO rc4a (PSKReporter in sola lettura ogni 5 min, ultimi 30 min; Vista › Già lavorato) |
 | C9 | Segno LoTW a fine riga, facoltativo | FATTO rc4a (● a fine riga, Vista › Già lavorato, spento di serie) |
-| C10 | Tavolozza come JTDX (valori predefiniti JTDX, chiari e _dark), modificabile dall'utente | PARZIALE (rc3 chiaro = JTDX; scuro portato ai valori JTDX per la rc4) |
+| C10 | Tavolozza come JTDX (valori predefiniti JTDX, chiari e _dark), modificabile dall'utente | FATTO rc4a (preset NBMODES chiaro e scuro con i valori JTDX, modificabili in Impostazioni › Colori) |
 | C12 | Categoria Nuovo prefisso (JTDX: #00a040 / #50e090) e grassetto sulle novità come JTDX | FATTO rc4a (Nuovo prefisso WPX #00a040 / #50e090, grassetto sulle novità) |
 | C11 | Chiamate dirette CQ EU/DX/POTA/SOTA/... riconosciute, etichette e azioni | FATTO rc4a (CQ continente/DX non per me in grigio con ⊘ e avviso al doppio clic; ▲ POTA/SOTA/WWFF/IOTA; ⚑ contest) |
 
@@ -56,8 +56,8 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 |---|-----------|-------|
 | M1 | Multi Answer Auto Seq Protocol di MSHV (risposta a piu' stazioni, TX Slots, messaggio composto SMSG come il Fox di WSJT-X, protocollo standard e non standard) – richiesto il 29/11 | NON ANCORA – rc5 |
 | M2 | Con lo sblocco di MSHV-IC8TEM: casella "Unlock TX Slots" che toglie i limiti di LZ2HV (1 slot su sottobande HF, Q65, VHF EU, protocollo standard) – stesso comportamento di MSHV-IC8TEM | NON ANCORA – rc5 |
-| M3 | Opzione "FT8 Activity del mercoledi'" (ft8activity.it): niente doppio slot in TX FT8/FT4, niente SMSG; annullamento fittizio del log alla data/ora della serata (gia' lavorato dalla serata) | NON ANCORA – rc4 |
-| M3b | All'attivazione dell'opzione FT8 Activity: verifica generale di CALL3.TXT (formato, doppioni, locatori, regole di LIVETROPOVHF) e avvio di TUTTI gli aggiornamenti: CSV LoTW, CALL3, ricerca G7VRD dei locatori mancanti, correzioni da cluster; esito in un riepilogo e nel log verboso | NON ANCORA – rc4 |
+| M3 | Opzione "FT8 Activity del mercoledi'" (ft8activity.it): niente doppio slot in TX FT8/FT4, niente SMSG; annullamento fittizio del log alla data/ora della serata (gia' lavorato dalla serata) | FATTO rc4a (Strumenti › FT8 Activity del mercoledi': orario di inizio serata, gia' lavorato solo da allora, doppio slot e SMSG spenti) |
+| M3b | All'attivazione dell'opzione FT8 Activity: verifica generale di CALL3.TXT (formato, doppioni, locatori, regole di LIVETROPOVHF) e avvio di TUTTI gli aggiornamenti: CSV LoTW, CALL3, ricerca G7VRD dei locatori mancanti, correzioni da cluster; esito in un riepilogo e nel log verboso | FATTO rc4a (verifica di CALL3.TXT, CSV LoTW, aggiornamento CALL3, G7VRD; riepilogo a video e nel log) |
 | M4 | Bozzetto della finestra Multi Answer da approvare prima del codice | NON ANCORA – rc5 |
 
 ## Bande
@@ -79,7 +79,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | # | Requisito | Stato |
 |---|-----------|-------|
 | X2 | rc4a intermedia entro le 20:30 del 29/11 con cio' che e' pronto, poi la rc4 completa | IN CORSO |
-| X3 | Test di collaudo automatici che partono con l'installazione/primo avvio e scrivono nel log verboso (audio, CAT/TCI, decoder su WAV di prova, cartelle, rete) | NON ANCORA – rc4a |
+| X3 | Test di collaudo automatici che partono con l'installazione/primo avvio e scrivono nel log verboso (audio, CAT/TCI, decoder su WAV di prova, cartelle, rete) | FATTO rc4a (test di collaudo al primo avvio di ogni versione e da Aiuto: righe COLLAUDO nel log verboso) |
 | X4 | Il log verboso resta integro e attivo com'e' fino alla versione definitiva | VINCOLO |
 | X1 | Bozza della release su GitHub creata dal workflow: i collaboratori devono poter scaricare l installer | FATTO (rc3, dopo Workflow permissions = Read and write) |
 
@@ -92,7 +92,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 ## Decoder e modi
 | # | Requisito | Stato |
 |---|-----------|-------|
-| D1 | Q65: correzioni 1-7 dalla revisione del 28/11 | NON ANCORA – rc4 |
+| D1 | Q65: correzioni 1-7 dalla revisione del 28/11 | FATTO rc4a (correzioni 1-7; simulazioni: piu' decodifiche con spread largo, nessuna falsa) |
 | D2 | FT8 recupero drift (MadModem) | NON ANCORA – rc4 |
 | D3 | Q65 Pile-up da MSHV-IC8TEM | NON ANCORA (grigio) |
 | D4 | NB2 con e senza, AP storico, decoder SD MSHV, superldpc Decodium | NON ANCORA / da verificare |
