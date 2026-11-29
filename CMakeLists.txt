@@ -571,6 +571,7 @@ if (WSJT_ENABLE_TESTS AND EXISTS ${CMAKE_SOURCE_DIR}/tests AND IS_DIRECTORY ${CM
 endif ()
 
 include (CMake/Utils.cmake)
+include (CMake/Mshv.cmake)
 
 
 
