@@ -133,7 +133,7 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
     ui->cbFreq->setChecked(m_freq);
     ui->widePlot->showFreq(m_freq);
     int n = m_settings->value("BinsPerPixel",5).toInt();
-    m_bFlatten=m_settings->value("Flatten",true).toBool();
+    m_bFlatten=false;   // NBMODES-IC8TEM (richiesta IC8TEM 29/11): mai lo spettro appiattito
     m_bRef=m_settings->value("UseRef",false).toBool();
     ui->cbFlatten->setChecked(m_bFlatten);
     ui->widePlot->setFlatten(m_bFlatten,m_bRef);
@@ -203,6 +203,18 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
           QSignalBlocker b {m_nbmSpeed};
           m_nbmSpeed->setValue (11 - std::max (1, std::min (10, v)));
         });
+      // colorazione del waterfall sempre a portata di mano: guadagno e zero nella testata
+      for (auto pair : {std::make_pair (tr ("Gain"), ui->gainSlider), std::make_pair (tr ("Zero"), ui->zeroSlider)})
+        {
+          auto * slider = pair.second;
+          slider->setParent (m_nbmSpeed->parentWidget ());
+          slider->setOrientation (Qt::Horizontal);
+          slider->setFixedWidth (110);
+          m_nbmPaletteHost->insertWidget (m_nbmPaletteHost->count () - 1, new QLabel {pair.first, m_nbmSpeed->parentWidget ()});
+          m_nbmPaletteHost->insertWidget (m_nbmPaletteHost->count () - 1, slider);
+        }
+      ui->cbFlatten->setChecked (false);
+      ui->cbFlatten->hide ();
       bool const controls = m_settings->value ("NBM/SpectrumControls", false).toBool ();
       ui->controls_widget->setVisible (controls);
       ui->cbControls->setVisible (controls);

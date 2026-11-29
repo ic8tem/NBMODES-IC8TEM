@@ -436,11 +436,55 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   detach (ui->labDialFreq);
   ui->labDialFreq->setAlignment (Qt::AlignLeft | Qt::AlignVCenter);
   info->addWidget (ui->labDialFreq);
-  info->addWidget (label (tr ("Radio profile"), "nbmMuted", qso));
+  // orario UTC e periodo come JTDX: barra del periodo con pari/dispari e secondi che restano;
+  // verde se e' il periodo in cui trasmetto, grigia se ascolto
+  {
+    auto * per = new QProgressBar {qso};
+    per->setObjectName ("nbmPeriodBar");
+    per->setRange (0, 1000);
+    per->setTextVisible (true);
+    per->setMinimumHeight (22);
+    per->setToolTip (tr ("UTC time and T/R period: green = my transmit period, grey = receive"));
+    info->addWidget (per);
+    auto * tick = new QTimer {this};
+    tick->setInterval (200);
+    connect (tick, &QTimer::timeout, this, [this, per] {
+        qint64 const ms = QDateTime::currentMSecsSinceEpoch ();
+        double const trp = m_TRperiod > 0 ? m_TRperiod : 15.0;
+        qint64 const perMs = qint64 (trp * 1000);
+        qint64 const idx = (ms % 86400000) / perMs;
+        double const into = double (ms % perMs) / perMs;
+        bool const even = idx % 2 == 0;
+        bool const mine = ui->txFirstCheckBox->isChecked () == even;
+        per->setValue (int (into * 1000));
+        int const left = int (std::ceil ((1.0 - into) * trp));
+        per->setFormat (tr ("%1 UTC  ·  %2 period  ·  %3 s").arg (QDateTime::currentDateTimeUtc ().toString ("hh:mm:ss"))
+                        .arg (even ? tr ("1st (even)") : tr ("2nd (odd)")).arg (left));
+        QString const color = mine ? "#2e9e48" : "#9aa0a6";
+        if (per->property ("nbmColor").toString () != color)
+          {
+            per->setProperty ("nbmColor", color);
+            per->setStyleSheet (QString {"QProgressBar#nbmPeriodBar {border: 1px solid #c6cbd2; border-radius: 4px; text-align: center; font-weight: 600;}"
+                                         "QProgressBar#nbmPeriodBar::chunk {background: %1; border-radius: 3px;}"}.arg (color));
+          }
+      });
+    tick->start ();
+  }
+  auto * profileLabel = label (tr ("Radio profile"), "nbmMuted", qso);
+  info->addWidget (profileLabel);
   mk.profile = new QComboBox {qso};
   mk.profile->setToolTip (tr ("Saved configurations (Configuration menu): choosing one activates it"));
   mk.profile->setMinimumWidth (160);
   info->addWidget (mk.profile);
+  // configurazione unica: al posto del profilo, il nome dell'istanza (-r <radio>) se c'e'
+  profileLabel->hide ();
+  mk.profile->hide ();
+  {
+    auto const app = QCoreApplication::applicationName ();
+    int const dash = app.indexOf (" - ");
+    if (dash > 0)
+      info->addWidget (label (tr ("Instance: %1").arg (app.mid (dash + 3)), "nbmMuted", qso));
+  }
   mk.rigInfo = label ({}, "nbmMuted", qso);
   info->addWidget (mk.rigInfo);
   {
@@ -508,6 +552,55 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         b->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
         big->addWidget (b);
       }
+    // Tune tra i pulsanti grandi, con la tendina della durata (come le tendine di YA-NEC)
+    {
+      detach (ui->tuneButton);
+      ui->tuneButton->setProperty ("nbmBig", true);
+      ui->tuneButton->setMinimumSize (0, 0);
+      ui->tuneButton->setMaximumSize (QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
+      QFont f = ui->tuneButton->font ();
+      f.setPointSizeF (11);
+      f.setBold (true);
+      ui->tuneButton->setMinimumWidth (QFontMetrics {f}.horizontalAdvance ("Tune") + 36);
+      ui->tuneButton->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
+      ui->tuneButton->setParent (qso);
+      big->addWidget (ui->tuneButton);
+      auto * arrow = new QToolButton {qso};
+      arrow->setObjectName ("nbmTuneMenu");
+      arrow->setText (QString {QChar (0x25BE)});
+      arrow->setToolTip (tr ("Tune duration"));
+      arrow->setPopupMode (QToolButton::InstantPopup);
+      arrow->setAutoRaise (false);
+      arrow->setMinimumHeight (ui->tuneButton->sizeHint ().height ());
+      auto * menu = new QMenu {arrow};
+      auto * grp = new QActionGroup {menu};
+      int const cur = m_settings->value ("NBM/TuneSeconds", 0).toInt ();
+      for (int sec : {10, 30, 60, 0})
+        {
+          auto * a = menu->addAction (sec ? tr ("Tune for %1 s").arg (sec) : tr ("Tune until stopped"));
+          a->setCheckable (true);
+          a->setChecked (sec == cur);
+          grp->addAction (a);
+          connect (a, &QAction::triggered, this, [this, sec] {
+              m_settings->setValue ("NBM/TuneSeconds", sec);
+              LOG_INFO ("Durata del Tune: " << (sec ? QString::number (sec) + " s" : QString {"finche' non si ferma"}));
+            });
+        }
+      menu->addSeparator ();
+      auto * pwr = menu->addAction (tr ("Tune power: use the Vol TX slider"));
+      pwr->setEnabled (false);
+      arrow->setMenu (menu);
+      big->addWidget (arrow);
+      auto * t = new QTimer {this};
+      t->setSingleShot (true);
+      connect (t, &QTimer::timeout, this, [this] {
+          if (m_tune) {LOG_INFO ("Tune fermato dopo la durata scelta"); ui->tuneButton->click ();}
+        });
+      connect (ui->tuneButton, &QAbstractButton::toggled, this, [this, t] (bool on) {
+          int const sec = m_settings->value ("NBM/TuneSeconds", 0).toInt ();
+          if (on && sec > 0) t->start (sec * 1000); else t->stop ();
+        });
+    }
     big->addStretch (1);
     bigRow = big;
     mk.bigRow = big;
@@ -579,7 +672,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
     auto * row2 = new QHBoxLayout;
     row2->setSpacing (8);
-    for (QWidget * w : std::initializer_list<QWidget *> {ui->tuneButton, ui->logQSOButton, ui->stopButton,
+    for (QWidget * w : std::initializer_list<QWidget *> {ui->logQSOButton, ui->stopButton,
                                                         ui->EraseButton, ui->ClrAvgButton, ui->sbEchoAvg})
       {
         detach (w);
@@ -1722,6 +1815,9 @@ void MainWindow::nbmArrangeMenus ()
   if (!mb) return;
   ui->menuFile->setTitle (tr ("&File"));
   ui->menuConfig->setTitle (tr ("&Configuration"));
+  // configurazione unica (richiesta IC8TEM 29/11): niente menu delle configurazioni multiple;
+  // per piu' radio si aprono piu' istanze, ciascuna con -r <radio> e le sue impostazioni
+  mb->removeAction (ui->menuConfig->menuAction ());
   ui->menuView->setTitle (tr ("&View"));
   ui->menuDecode->setTitle (tr ("&Decode"));
   ui->menuTools->setTitle (tr ("&Tools"));
