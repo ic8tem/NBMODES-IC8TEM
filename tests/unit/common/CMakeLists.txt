@@ -540,6 +540,7 @@ add_executable (test_nbm_colors
   ${CMAKE_SOURCE_DIR}/widgets/NbmWspr.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmRigServer.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmCluster.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmAircraft.cpp
   ${CMAKE_SOURCE_DIR}/Logger.cpp
 )
 target_include_directories (test_nbm_colors PRIVATE ${CMAKE_SOURCE_DIR}/lib)

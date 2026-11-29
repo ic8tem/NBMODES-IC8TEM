@@ -12311,6 +12311,138 @@ Controlla l&apos;antenna</translation>
         <source>in the system keychain</source>
         <translation>nel portachiavi del sistema</translation>
     </message>
+    <message>
+        <source>Aircraft scatter</source>
+        <translation>Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter (ADS-B windows to the DX)</source>
+        <translation>Aircraft scatter (finestre ADS-B verso il DX)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: send the windows to the DX (KST)…</source>
+        <translation>Aircraft scatter: invio finestre al DX (KST)…</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: send windows to the DX</source>
+        <translation>Aircraft scatter: invio finestre al DX</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: window coming</source>
+        <translation>Aircraft scatter: finestra in arrivo</translation>
+    </message>
+    <message>
+        <source>Aircraft source not available</source>
+        <translation>Fonte aerei non disponibile</translation>
+    </message>
+    <message>
+        <source>Client ID</source>
+        <translation>Client ID</translation>
+    </message>
+    <message>
+        <source>Client secret</source>
+        <translation>Client secret</translation>
+    </message>
+    <message>
+        <source>Crosses the common volume %1 – %2 (%3)</source>
+        <translation>Attraversa il volume comune %1 – %2 (%3)</translation>
+    </message>
+    <message>
+        <source>Doppler %1 Hz (144) · %2 Hz (432)</source>
+        <translation>Doppler %1 Hz (144) · %2 Hz (432)</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Modifica</translation>
+    </message>
+    <message>
+        <source>Enter OpenSky credentials</source>
+        <translation>Inserisci credenziali OpenSky</translation>
+    </message>
+    <message>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>Da 144 MHz in su, con il locatore del DX: posizioni degli aerei da airplanes.live (OpenSky di riserva) e avviso quando un aereo attraversa il volume comune.</translation>
+    </message>
+    <message>
+        <source>I continue with OpenSky anonymously (reduced limits). With OAuth2 credentials (client ID and secret) the limits go up.</source>
+        <translation>Continuo con OpenSky in modo anonimo (limiti ridotti). Con le credenziali OAuth2 (client ID e secret) i limiti salgono.</translation>
+    </message>
+    <message>
+        <source>In %1 s · %2 (%3, %4) · FL%5</source>
+        <translation>Tra %1 s · %2 (%3, %4) · FL%5</translation>
+    </message>
+    <message>
+        <source>Message for ON4KST, chat 144 MHz:</source>
+        <translation>Messaggio per ON4KST, chat 144 MHz:</translation>
+    </message>
+    <message>
+        <source>No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, Tools › Aircraft scatter switched on).</source>
+        <translation>Nessuna finestra di aircraft scatter verso il DX nei prossimi 15 minuti (servono nominativo e locatore del DX, Strumenti › Aircraft scatter acceso).</translation>
+    </message>
+    <message>
+        <source>No system keychain: used for this session only.</source>
+        <translation>Nessun portachiavi del sistema: valgono solo per questa sessione.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>OpenSky credentials</source>
+        <translation>Credenziali OpenSky</translation>
+    </message>
+    <message>
+        <source>Point the rotator</source>
+        <translation>Punta il rotore</translation>
+    </message>
+    <message>
+        <source>Quiet 10 min</source>
+        <translation>Zitto 10 min</translation>
+    </message>
+    <message>
+        <source>Rotator %1° el %2°</source>
+        <translation>Rotore %1° el %2°</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain.</source>
+        <translation>Salvate solo nel portachiavi del sistema.</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Invia</translation>
+    </message>
+    <message>
+        <source>Start %1 duration ~%2 s</source>
+        <translation>Inizio %1 durata ~%2 s</translation>
+    </message>
+    <message>
+        <source>airplanes.live has not answered for 2 minutes.</source>
+        <translation>airplanes.live non risponde da 2 minuti.</translation>
+    </message>
+    <message>
+        <source>coming in the next versions (rotator control)</source>
+        <translation>nelle prossime versioni (controllo del rotore)</translation>
+    </message>
+    <message>
+        <source>include the frequency and the period</source>
+        <translation>includi la frequenza e il periodo</translation>
+    </message>
+    <message>
+        <source>large</source>
+        <translation>grande</translation>
+    </message>
+    <message>
+        <source>medium</source>
+        <translation>medio</translation>
+    </message>
+    <message>
+        <source>small</source>
+        <translation>piccolo</translation>
+    </message>
+    <message>
+        <source>«Send» copies the message: paste it in the KST chat (Ctrl+V).</source>
+        <translation>«Invia» copia il messaggio: incollalo nella chat KST (Ctrl+V).</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

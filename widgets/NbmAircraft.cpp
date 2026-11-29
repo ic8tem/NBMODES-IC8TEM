@@ -1,0 +1,240 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#include "NbmAircraft.hpp"
+
+#include <algorithm>
+#include <cmath>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QSet>
+
+namespace nbm
+{
+  namespace
+  {
+    double constexpr kR = 6371.0;          // raggio terrestre medio, km
+    double constexpr kReff = kR * 4.0 / 3.0;
+    double constexpr kC = 299792458.0;
+    double rad (double d) {return d * M_PI / 180.0;}
+    double deg (double r) {return r * 180.0 / M_PI;}
+
+    struct Vec {double x, y, z;};
+    Vec ecef (double lat, double lon, double altKm)
+    {
+      double const r = kR + altKm;
+      return {r * std::cos (rad (lat)) * std::cos (rad (lon)), r * std::cos (rad (lat)) * std::sin (rad (lon)),
+              r * std::sin (rad (lat))};
+    }
+    double dist (Vec const& a, Vec const& b)
+    {
+      return std::sqrt ((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y) + (a.z - b.z) * (a.z - b.z));
+    }
+  }
+
+  GeoPoint GeoPoint::fromLocator (QString const& locator)
+  {
+    GeoPoint p;
+    auto const l = locator.trimmed ().toUpper ();
+    if (l.size () < 4 || l.size () % 2) return p;
+    if (l[0] < 'A' || l[0] > 'R' || l[1] < 'A' || l[1] > 'R' || !l[2].isDigit () || !l[3].isDigit ()) return p;
+    double lon = (l[0].unicode () - 'A') * 20.0 - 180.0 + (l[2].unicode () - '0') * 2.0;
+    double lat = (l[1].unicode () - 'A') * 10.0 - 90.0 + (l[3].unicode () - '0') * 1.0;
+    double w = 2.0, h = 1.0;
+    if (l.size () >= 6)
+      {
+        if (l[4] < 'A' || l[4] > 'X' || l[5] < 'A' || l[5] > 'X') return p;
+        w /= 24.0; h /= 24.0;
+        lon += (l[4].unicode () - 'A') * w;
+        lat += (l[5].unicode () - 'A') * h;
+      }
+    if (l.size () >= 8)
+      {
+        if (!l[6].isDigit () || !l[7].isDigit ()) return p;
+        w /= 10.0; h /= 10.0;
+        lon += (l[6].unicode () - '0') * w;
+        lat += (l[7].unicode () - '0') * h;
+      }
+    p.lon = lon + w / 2.0;
+    p.lat = lat + h / 2.0;
+    p.valid = true;
+    return p;
+  }
+
+  QString Aircraft::sizeClass () const
+  {
+    static QSet<QString> const large {"A306", "A30B", "A310", "A332", "A333", "A338", "A339", "A342", "A343", "A345", "A346",
+                                      "A359", "A35K", "A388", "B744", "B748", "B74F", "B762", "B763", "B764", "B772", "B773",
+                                      "B77L", "B77W", "B778", "B779", "B788", "B789", "B78X", "IL96", "MD11", "A124", "C5M"};
+    static QSet<QString> const small {"C172", "C152", "P28A", "SR22", "DA40", "DA42", "PC12", "C208", "BE20", "E50P", "C25A"};
+    auto const t = type.toUpper ();
+    if (large.contains (t)) return "large";
+    if (small.contains (t)) return "small";
+    return "medium";
+  }
+
+  namespace aircraft
+  {
+    QList<Aircraft> parseAirplanesLive (QByteArray const& json)
+    {
+      QList<Aircraft> out;
+      auto const doc = QJsonDocument::fromJson (json);
+      for (auto const& v : doc.object ().value ("ac").toArray ())
+        {
+          auto const o = v.toObject ();
+          if (!o.contains ("lat") || !o.contains ("lon")) continue;
+          auto const alt = o.value ("alt_baro");
+          if (!alt.isDouble ()) continue;   // "ground" o assente
+          Aircraft a;
+          a.hex = o.value ("hex").toString ();
+          a.flight = o.value ("flight").toString ().trimmed ();
+          a.type = o.value ("t").toString ();
+          a.lat = o.value ("lat").toDouble ();
+          a.lon = o.value ("lon").toDouble ();
+          a.altFt = alt.toDouble ();
+          a.gsKt = o.value ("gs").toDouble ();
+          a.trackDeg = o.value ("track").toDouble ();
+          if (a.flight.isEmpty ()) a.flight = a.hex.toUpper ();
+          out << a;
+        }
+      return out;
+    }
+
+    QList<Aircraft> parseOpenSky (QByteArray const& json)
+    {
+      QList<Aircraft> out;
+      auto const doc = QJsonDocument::fromJson (json);
+      for (auto const& v : doc.object ().value ("states").toArray ())
+        {
+          auto const s = v.toArray ();
+          if (s.size () < 11 || !s[5].isDouble () || !s[6].isDouble () || !s[7].isDouble () || s[8].toBool ()) continue;
+          Aircraft a;
+          a.hex = s[0].toString ();
+          a.flight = s[1].toString ().trimmed ();
+          a.lon = s[5].toDouble ();
+          a.lat = s[6].toDouble ();
+          a.altFt = s[7].toDouble () / 0.3048;
+          a.gsKt = s[9].toDouble () * 3600.0 / 1852.0;
+          a.trackDeg = s[10].toDouble ();
+          if (a.flight.isEmpty ()) a.flight = a.hex.toUpper ();
+          out << a;
+        }
+      return out;
+    }
+
+    double distanceKm (GeoPoint const& a, GeoPoint const& b)
+    {
+      double const dlat = rad (b.lat - a.lat), dlon = rad (b.lon - a.lon);
+      double const h = std::sin (dlat / 2) * std::sin (dlat / 2)
+        + std::cos (rad (a.lat)) * std::cos (rad (b.lat)) * std::sin (dlon / 2) * std::sin (dlon / 2);
+      return 2 * kR * std::asin (std::min (1.0, std::sqrt (h)));
+    }
+
+    double bearingDeg (GeoPoint const& a, GeoPoint const& b)
+    {
+      double const y = std::sin (rad (b.lon - a.lon)) * std::cos (rad (b.lat));
+      double const x = std::cos (rad (a.lat)) * std::sin (rad (b.lat))
+        - std::sin (rad (a.lat)) * std::cos (rad (b.lat)) * std::cos (rad (b.lon - a.lon));
+      return std::fmod (deg (std::atan2 (y, x)) + 360.0, 360.0);
+    }
+
+    GeoPoint destination (GeoPoint const& a, double brg, double km)
+    {
+      double const d = km / kR, t = rad (brg), la = rad (a.lat), lo = rad (a.lon);
+      double const lat2 = std::asin (std::sin (la) * std::cos (d) + std::cos (la) * std::sin (d) * std::cos (t));
+      double const lon2 = lo + std::atan2 (std::sin (t) * std::sin (d) * std::cos (la), std::cos (d) - std::sin (la) * std::sin (lat2));
+      GeoPoint p;
+      p.lat = deg (lat2);
+      p.lon = std::fmod (deg (lon2) + 540.0, 360.0) - 180.0;
+      p.valid = true;
+      return p;
+    }
+
+    double crossTrackKm (GeoPoint const& a, GeoPoint const& b, GeoPoint const& p)
+    {
+      double const d13 = distanceKm (a, p) / kR;
+      double const t13 = rad (bearingDeg (a, p)), t12 = rad (bearingDeg (a, b));
+      return std::asin (std::sin (d13) * std::sin (t13 - t12)) * kR;
+    }
+
+    double alongTrackKm (GeoPoint const& a, GeoPoint const& b, GeoPoint const& p)
+    {
+      double const d13 = distanceKm (a, p) / kR;
+      double const xt = crossTrackKm (a, b, p) / kR;
+      double const at = std::acos (std::max (-1.0, std::min (1.0, std::cos (d13) / std::cos (xt)))) * kR;
+      // segno: dietro di me se l'angolo tra le direzioni supera 90 gradi
+      double diff = std::fabs (std::fmod (bearingDeg (a, p) - bearingDeg (a, b) + 540.0, 360.0) - 180.0);
+      return diff > 90.0 ? -at : at;
+    }
+
+    double radioHorizonKm (double altFt)
+    {
+      double const h = std::max (0.0, altFt * 0.3048 / 1000.0);
+      return std::sqrt (2.0 * kReff * h);
+    }
+
+    QList<AsWindow> windows (GeoPoint const& me, GeoPoint const& dx, QList<Aircraft> const& planes,
+                             QDateTime const& now, int horizonS, double corridorKm)
+    {
+      QList<AsWindow> out;
+      if (!me.valid || !dx.valid) return out;
+      double const path = distanceKm (me, dx);
+      if (path < 50.0) return out;
+      auto const meV = ecef (me.lat, me.lon, 0.0);
+      auto const dxV = ecef (dx.lat, dx.lon, 0.0);
+      for (auto const& a : planes)
+        {
+          if (a.altFt < 5000.0 || a.gsKt < 60.0) continue;   // solo aerei in volo di crociera o in salita
+          double const kmPerS = a.gsKt * 1.852 / 3600.0;
+          double const hor = radioHorizonKm (a.altFt);
+          GeoPoint const start {a.lat, a.lon, true};
+          int inside = -1;
+          auto close = [&] (int t0, int t1) {
+              AsWindow w;
+              w.ac = a;
+              w.start = now.addSecs (t0);
+              w.durationS = std::max (1, t1 - t0);
+              double const mid = (t0 + t1) / 2.0;
+              // Doppler all'inizio della finestra (quello su cui ci si sintonizza); il puntamento a meta'
+              auto const p = destination (start, a.trackDeg, kmPerS * t0);
+              auto const p2 = destination (start, a.trackDeg, kmPerS * (t0 + 1.0));
+              double const altKm = a.altFt * 0.3048 / 1000.0;
+              auto const v1 = ecef (p.lat, p.lon, altKm), v2 = ecef (p2.lat, p2.lon, altKm);
+              double const rate = ((dist (v2, meV) + dist (v2, dxV)) - (dist (v1, meV) + dist (v1, dxV))) * 1000.0;   // m/s
+              w.doppler144 = -rate * 144.2e6 / kC;
+              w.doppler432 = -rate * 432.2e6 / kC;
+              auto const pm = destination (start, a.trackDeg, kmPerS * mid);
+              w.azimuth = bearingDeg (me, pm);
+              double const d = distanceKm (me, pm);
+              w.elevation = deg (std::atan2 (altKm - d * d / (2.0 * kReff), d));
+              out << w;
+            };
+          for (int t = 0; t <= horizonS; ++t)
+            {
+              auto const p = destination (start, a.trackDeg, kmPerS * t);
+              double const d1 = distanceKm (me, p), d2 = distanceKm (dx, p);
+              double const xt = std::fabs (crossTrackKm (me, dx, p));
+              double const at = alongTrackKm (me, dx, p);
+              bool const ok = d1 < hor && d2 < hor && xt < corridorKm && at > 0.0 && at < path;
+              if (ok && inside < 0) inside = t;
+              if (!ok && inside >= 0) {close (inside, t); inside = -1;}
+            }
+          if (inside >= 0) close (inside, horizonS);
+        }
+      std::sort (out.begin (), out.end (), [] (AsWindow const& x, AsWindow const& y) {return x.start < y.start;});
+      return out;
+    }
+
+    QString kstMessage (QString const& dxCall, QList<AsWindow> const& ws, double dialMHz, QString const& mode,
+                        bool firstPeriod, QString const& myCall, int maxWindows)
+    {
+      QStringList times;
+      for (auto const& w : ws)
+        {
+          if (times.size () >= maxWindows) break;
+          times << QString {"%1(%2s)"}.arg (w.start.toUTC ().toString ("hh:mm:ss")).arg (w.durationS);
+        }
+      return QString {"/CQ %1 AS %2 %3 %4 %5 de %6"}.arg (dxCall, times.join (' '), QString::number (dialMHz, 'f', 3), mode,
+                                                           firstPeriod ? "1st" : "2nd", myCall);
+    }
+  }
+}

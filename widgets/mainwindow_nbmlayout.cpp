@@ -86,6 +86,15 @@
 #include "widegraph.h"
 #include "NbmRigServer.hpp"
 #include "NbmCluster.hpp"
+#include "NbmAircraft.hpp"
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+#include <QNetworkRequest>
+#include <QUrlQuery>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QClipboard>
+#include <cmath>
 #include "NbmKeychain.hpp"
 #include "NbmMshvImport.hpp"
 #include <QTableWidget>
@@ -1101,6 +1110,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
   // G4 popup 5, 10, 11: DX cluster
   nbmSetupCluster ();
+
+  // G4 popup 1, 2, 4: aircraft scatter
+  nbmSetupAircraft ();
 
   // G4 popup 6: importazione da MSHV-IC8TEM voce per voce (menu File)
   {
@@ -3397,4 +3409,338 @@ void MainWindow::nbmImportMshv ()
             "Cancel to discard them. MSHV-IC8TEM's files have not been changed.").arg (chosen.keys ().join (", ")));
       if (!qEnvironmentVariableIsSet ("NBM_TEST_GUI")) ui->actionSettings->trigger ();
     }
+}
+
+// ---------------------------------------------------------------- G4 popup 1, 2, 4: aircraft scatter
+namespace
+{
+  struct AsState : QObject
+  {
+    using QObject::QObject;
+    QNetworkAccessManager * net {nullptr};
+    QTimer * timer {nullptr};
+    QList<nbm::Aircraft> planes;
+    QList<nbm::AsWindow> windows;
+    QDateTime lastOk;
+    QDateTime mutedUntil;
+    QSet<QString> alerted;
+    bool useOpenSky {false};
+    bool toldFallback {false};
+    QString token;
+    QDateTime tokenExpiry;
+    bool busy {false};
+  };
+}
+Q_DECLARE_METATYPE (nbm::AsWindow)
+
+void MainWindow::nbmSetupAircraft ()
+{
+  auto * st = new AsState {this};
+  m_nbmAs = st;
+  st->net = new QNetworkAccessManager {st};
+  st->timer = new QTimer {st};
+  st->timer->setInterval (30000);
+  connect (st->timer, &QTimer::timeout, this, [this] {nbmAircraftPoll ();});
+  auto * act = new QAction {tr ("Aircraft scatter (ADS-B windows to the DX)"), this};
+  act->setCheckable (true);
+  act->setChecked (m_settings->value ("NBM/AS/On", false).toBool ());
+  act->setToolTip (tr ("From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) "
+                       "and an alert when a plane crosses the common volume."));
+  connect (act, &QAction::toggled, this, [this, st] (bool on) {
+      m_settings->setValue ("NBM/AS/On", on);
+      LOG_INFO ("Aircraft scatter: " << (on ? "acceso" : "spento"));
+      if (on) {st->timer->start (); nbmAircraftPoll ();}
+      else st->timer->stop ();
+    });
+  ui->menuTools->addAction (act);
+  auto * kst = new QAction {tr ("Aircraft scatter: send the windows to the DX (KST)…"), this};
+  connect (kst, &QAction::triggered, this, [this] {nbmAircraftKst ();});
+  ui->menuTools->addAction (kst);
+  if (act->isChecked () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")) st->timer->start ();
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_AS_DEMO"))
+    QTimer::singleShot (4000, this, [this, st] {
+        auto const me = nbm::GeoPoint::fromLocator ("JN70CN");
+        auto const dx = nbm::GeoPoint::fromLocator ("JN54");
+        double const brg = nbm::aircraft::bearingDeg (me, dx);
+        auto const mid = nbm::aircraft::destination (me, brg, nbm::aircraft::distanceKm (me, dx) / 2);
+        auto const p = nbm::aircraft::destination (mid, brg + 90.0, 31.0);
+        nbm::Aircraft a;
+        a.flight = "AZA784"; a.type = "A333"; a.lat = p.lat; a.lon = p.lon; a.altFt = 37000; a.gsKt = 450;
+        a.trackDeg = std::fmod (brg + 270.0, 360.0);
+        st->windows = nbm::aircraft::windows (me, dx, {a, a}, QDateTime::currentDateTimeUtc ());
+        for (int i = 1; i < st->windows.size (); ++i) st->windows[i].start = st->windows[i].start.addSecs (215 * i);
+        ui->dxCallEntry->setText ("I4XYZ");
+        ui->dxGridEntry->setText ("JN54");
+        if (qgetenv ("NBM_AS_DEMO") == "kst") nbmAircraftKst ();
+        else if (qgetenv ("NBM_AS_DEMO") == "fallback")
+          {
+            st->lastOk = QDateTime::currentDateTimeUtc ().addSecs (-180);
+            nbmAircraftPoll ();
+          }
+        else if (!st->windows.isEmpty ()) nbmAircraftAlert (QVariant::fromValue (st->windows.first ()));
+      });
+}
+
+void MainWindow::nbmAircraftPoll ()
+{
+  auto * st = static_cast<AsState *> (m_nbmAs);
+  if (!st || st->busy) return;
+  auto const me = nbm::GeoPoint::fromLocator (m_config.my_grid ());
+  auto const dx = nbm::GeoPoint::fromLocator (ui->dxGridEntry->text ());
+  bool const demo = qEnvironmentVariableIsSet ("NBM_AS_DEMO");
+  if (!demo && (!me.valid || !dx.valid || m_operatingFrequency.rx () < 144000000)) return;
+  auto const path = nbm::aircraft::distanceKm (me, dx);
+  auto const mid = nbm::aircraft::destination (me, nbm::aircraft::bearingDeg (me, dx), path / 2);
+  auto const now = QDateTime::currentDateTimeUtc ();
+  // G4 popup 4: airplanes.live non risponde da 2 minuti -> OpenSky
+  if (!st->useOpenSky && st->lastOk.isValid () && st->lastOk.secsTo (now) >= 120)
+    {
+      st->useOpenSky = true;
+      LOG_INFO ("Aircraft scatter: airplanes.live non risponde da 2 minuti, passo a OpenSky");
+      if (!st->toldFallback)
+        {
+          st->toldFallback = true;
+          QDialog dlg {this};
+          dlg.setWindowTitle (tr ("Aircraft source not available"));
+          auto * v = new QVBoxLayout {&dlg};
+          auto * title = new QLabel {QString {"⚠ "} + tr ("Aircraft source not available"), &dlg};
+          title->setObjectName ("nbmCardTitle");
+          v->addWidget (title);
+          v->addWidget (new QLabel {tr ("airplanes.live has not answered for 2 minutes."), &dlg});
+          auto * t = new QLabel {tr ("I continue with OpenSky anonymously (reduced limits). With OAuth2 credentials "
+                                     "(client ID and secret) the limits go up."), &dlg};
+          t->setWordWrap (true);
+          v->addWidget (t);
+          auto * row = new QHBoxLayout;
+          row->addStretch (1);
+          auto * okB = new QPushButton {tr ("OK"), &dlg};
+          auto * cred = new QPushButton {tr ("Enter OpenSky credentials"), &dlg};
+          row->addWidget (okB);
+          row->addWidget (cred);
+          v->addLayout (row);
+          connect (okB, &QPushButton::clicked, &dlg, &QDialog::accept);
+          connect (cred, &QPushButton::clicked, &dlg, [this, &dlg] {
+              dlg.accept ();
+              QDialog c {this};
+              c.setWindowTitle (tr ("OpenSky credentials"));
+              auto * g = new QGridLayout {&c};
+              auto * id = new QLineEdit {nbm::keychain::load ("NBMODES-IC8TEM/OpenSky", "client_id"), &c};
+              auto * secret = new QLineEdit {&c};
+              secret->setEchoMode (QLineEdit::Password);
+              g->addWidget (new QLabel {tr ("Client ID"), &c}, 0, 0);
+              g->addWidget (id, 0, 1);
+              g->addWidget (new QLabel {tr ("Client secret"), &c}, 1, 0);
+              g->addWidget (secret, 1, 1);
+              auto * note = new QLabel {nbm::keychain::available () ? tr ("Saved only in the system keychain.")
+                                                                     : tr ("No system keychain: used for this session only."), &c};
+              note->setObjectName ("nbmMuted");
+              g->addWidget (note, 2, 0, 1, 2);
+              auto * bb = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &c};
+              connect (bb, &QDialogButtonBox::accepted, &c, &QDialog::accept);
+              connect (bb, &QDialogButtonBox::rejected, &c, &QDialog::reject);
+              g->addWidget (bb, 3, 0, 1, 2);
+              if (c.exec () != QDialog::Accepted) return;
+              nbm::keychain::store ("NBMODES-IC8TEM/OpenSky", "client_id", id->text ().trimmed ());
+              nbm::keychain::store ("NBMODES-IC8TEM/OpenSky", "client_secret", secret->text ());
+              qApp->setProperty ("nbmOpenSkyId", id->text ().trimmed ());
+              qApp->setProperty ("nbmOpenSkySecret", secret->text ());
+              LOG_INFO ("OpenSky: credenziali OAuth2 inserite (nel portachiavi del sistema)");
+            });
+          if (demo) QTimer::singleShot (30000, &dlg, &QDialog::reject);
+          dlg.exec ();
+        }
+      if (demo) return;
+    }
+  if (demo) return;
+  st->busy = true;
+  auto finish = [this, st, me, dx] (QList<nbm::Aircraft> const& planes, bool ok) {
+      st->busy = false;
+      auto const now = QDateTime::currentDateTimeUtc ();
+      if (!ok)
+        {
+          if (!st->lastOk.isValid ()) st->lastOk = now;   // conta i 2 minuti dal primo errore
+          return;
+        }
+      st->lastOk = now;
+      st->planes = planes;
+      st->windows = nbm::aircraft::windows (me, dx, planes, now, 900, m_settings->value ("NBM/AS/CorridorKm", 25.0).toDouble ());
+      LOG_INFO ("Aircraft scatter: " << planes.size () << " aerei, " << st->windows.size () << " finestre verso " << ui->dxGridEntry->text ());
+      int const lead = m_settings->value ("NBM/AS/AlertLeadS", 60).toInt ();
+      for (auto const& w : st->windows)
+        {
+          auto const in = now.secsTo (w.start);
+          auto const key = w.ac.flight + '|' + ui->dxCallEntry->text () + '|' + w.start.toString ("hhmm");
+          if (in >= 0 && in <= lead && !st->alerted.contains (key)
+              && (!st->mutedUntil.isValid () || now > st->mutedUntil))
+            {
+              st->alerted.insert (key);
+              nbmAircraftAlert (QVariant::fromValue (w));
+              break;
+            }
+        }
+    };
+  QNetworkRequest req;
+  req.setHeader (QNetworkRequest::UserAgentHeader, QString {"NBMODES-IC8TEM/%1"}.arg (NBM_VERSION_STR));
+  if (!st->useOpenSky)
+    {
+      int const nm = qBound (50, int (path / 2 / 1.852 + 60), 250);
+      req.setUrl (QUrl {QString {"https://api.airplanes.live/v2/point/%1/%2/%3"}.arg (mid.lat, 0, 'f', 4).arg (mid.lon, 0, 'f', 4).arg (nm)});
+      auto * r = st->net->get (req);
+      connect (r, &QNetworkReply::finished, this, [r, finish] {
+          r->deleteLater ();
+          bool const ok = r->error () == QNetworkReply::NoError;
+          if (!ok) LOG_INFO ("airplanes.live: " << r->errorString ());
+          finish (ok ? nbm::aircraft::parseAirplanesLive (r->readAll ()) : QList<nbm::Aircraft> {}, ok);
+        });
+      return;
+    }
+  // OpenSky: riquadro attorno al cammino
+  double const lamin = qMin (me.lat, dx.lat) - 1.5, lamax = qMax (me.lat, dx.lat) + 1.5;
+  double const lomin = qMin (me.lon, dx.lon) - 2.0, lomax = qMax (me.lon, dx.lon) + 2.0;
+  req.setUrl (QUrl {QString {"https://opensky-network.org/api/states/all?lamin=%1&lomin=%2&lamax=%3&lomax=%4"}
+                    .arg (lamin, 0, 'f', 3).arg (lomin, 0, 'f', 3).arg (lamax, 0, 'f', 3).arg (lomax, 0, 'f', 3)});
+  auto get = [this, st, req, finish] () mutable {
+      if (!st->token.isEmpty ()) req.setRawHeader ("Authorization", "Bearer " + st->token.toLatin1 ());
+      auto * r = st->net->get (req);
+      connect (r, &QNetworkReply::finished, this, [r, finish] {
+          r->deleteLater ();
+          bool const ok = r->error () == QNetworkReply::NoError;
+          if (!ok) LOG_INFO ("OpenSky: " << r->errorString ());
+          finish (ok ? nbm::aircraft::parseOpenSky (r->readAll ()) : QList<nbm::Aircraft> {}, ok);
+        });
+    };
+  auto id = qApp->property ("nbmOpenSkyId").toString ();
+  auto secret = qApp->property ("nbmOpenSkySecret").toString ();
+  if (id.isEmpty ()) id = nbm::keychain::load ("NBMODES-IC8TEM/OpenSky", "client_id");
+  if (secret.isEmpty () && !id.isEmpty ()) secret = nbm::keychain::load ("NBMODES-IC8TEM/OpenSky", "client_secret");
+  if (id.isEmpty () || secret.isEmpty () || (st->tokenExpiry.isValid () && QDateTime::currentDateTimeUtc () < st->tokenExpiry))
+    {
+      get ();
+      return;
+    }
+  // OAuth2 client credentials
+  QNetworkRequest tokenReq {QUrl {"https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token"}};
+  tokenReq.setHeader (QNetworkRequest::ContentTypeHeader, "application/x-www-form-urlencoded");
+  QUrlQuery body;
+  body.addQueryItem ("grant_type", "client_credentials");
+  body.addQueryItem ("client_id", id);
+  body.addQueryItem ("client_secret", secret);
+  auto * r = st->net->post (tokenReq, body.toString (QUrl::FullyEncoded).toLatin1 ());
+  connect (r, &QNetworkReply::finished, this, [r, st, get] () mutable {
+      r->deleteLater ();
+      auto const o = QJsonDocument::fromJson (r->readAll ()).object ();
+      st->token = o.value ("access_token").toString ();
+      st->tokenExpiry = QDateTime::currentDateTimeUtc ().addSecs (qMax (60, o.value ("expires_in").toInt () - 60));
+      LOG_INFO ("OpenSky: token OAuth2 " << (st->token.isEmpty () ? "non ottenuto, uso anonimo" : "ottenuto"));
+      get ();
+    });
+}
+
+void MainWindow::nbmAircraftAlert (QVariant const& v)
+{
+  auto * st = static_cast<AsState *> (m_nbmAs);
+  auto const w = v.value<nbm::AsWindow> ();
+  auto const now = QDateTime::currentDateTimeUtc ();
+  auto * dlg = new QDialog {this, Qt::Tool | Qt::WindowStaysOnTopHint};
+  dlg->setAttribute (Qt::WA_DeleteOnClose);
+  dlg->setWindowTitle (tr ("Aircraft scatter: window coming"));
+  auto * v2 = new QVBoxLayout {dlg};
+  auto * title = new QLabel {QString {"✈ "} + tr ("Aircraft scatter: window coming"), dlg};
+  title->setObjectName ("nbmCardTitle");
+  v2->addWidget (title);
+  QString const size = w.ac.sizeClass () == "large" ? tr ("large") : w.ac.sizeClass () == "small" ? tr ("small") : tr ("medium");
+  auto * big = new QLabel {tr ("In %1 s · %2 (%3, %4) · FL%5").arg (qMax (0, int (now.secsTo (w.start))))
+                           .arg (w.ac.flight, w.ac.type.isEmpty () ? "?" : w.ac.type, size)
+                           .arg (qRound (w.ac.altFt / 100.0), 3, 10, QChar {'0'}), dlg};
+  QFont f = big->font ();
+  f.setPointSizeF (f.pointSizeF () * 1.25);
+  f.setBold (true);
+  big->setFont (f);
+  v2->addWidget (big);
+  v2->addWidget (new QLabel {tr ("Crosses the common volume %1 – %2 (%3)").arg (m_config.my_callsign (), ui->dxCallEntry->text (),
+                                                                               ui->dxGridEntry->text ()), dlg});
+  v2->addWidget (new QLabel {tr ("Start %1 duration ~%2 s").arg (w.start.toUTC ().toString ("hh:mm:ss")).arg (w.durationS), dlg});
+  v2->addWidget (new QLabel {tr ("Doppler %1 Hz (144) · %2 Hz (432)").arg (QString::asprintf ("%+d", int (qRound (w.doppler144))),
+                                                                           QString::asprintf ("%+d", int (qRound (w.doppler432)))), dlg});
+  v2->addWidget (new QLabel {tr ("Rotator %1° el %2°").arg (qRound (w.azimuth)).arg (qRound (w.elevation)), dlg});
+  auto * row = new QHBoxLayout;
+  auto * rotor = new QPushButton {tr ("Point the rotator"), dlg};
+  rotor->setEnabled (false);
+  rotor->setToolTip (tr ("coming in the next versions (rotator control)"));
+  auto * ignore = new QPushButton {tr ("Ignore"), dlg};
+  auto * mute = new QPushButton {tr ("Quiet 10 min"), dlg};
+  row->addWidget (rotor);
+  row->addWidget (ignore);
+  row->addWidget (mute);
+  v2->addLayout (row);
+  connect (ignore, &QPushButton::clicked, dlg, &QDialog::close);
+  connect (mute, &QPushButton::clicked, dlg, [st, dlg] {
+      if (st) st->mutedUntil = QDateTime::currentDateTimeUtc ().addSecs (600);
+      LOG_INFO ("Aircraft scatter: avvisi zittiti per 10 minuti");
+      dlg->close ();
+    });
+  LOG_INFO ("Aircraft scatter: avviso " << w.ac.flight << " tra " << now.secsTo (w.start) << " s, durata " << w.durationS
+            << " s, Doppler 144 " << w.doppler144 << " Hz, az " << w.azimuth);
+  QTimer::singleShot (qMax (30, int (now.secsTo (w.start)) + w.durationS) * 1000, dlg, &QDialog::close);
+  dlg->show ();
+}
+
+void MainWindow::nbmAircraftKst ()
+{
+  auto * st = static_cast<AsState *> (m_nbmAs);
+  auto const now = QDateTime::currentDateTimeUtc ();
+  QList<nbm::AsWindow> next;
+  if (st) for (auto const& w : st->windows) if (w.start.addSecs (w.durationS) > now) next << w;
+  auto const dxCall = ui->dxCallEntry->text ().trimmed ();
+  if (dxCall.isEmpty () || next.isEmpty ())
+    {
+      MessageBox::information_message (this, tr ("Aircraft scatter"),
+        tr ("No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, "
+            "Tools › Aircraft scatter switched on)."));
+      return;
+    }
+  QDialog dlg {this};
+  dlg.setWindowTitle (tr ("Aircraft scatter: send windows to the DX"));
+  dlg.setMinimumWidth (620);
+  auto * v = new QVBoxLayout {&dlg};
+  auto * title = new QLabel {QString {"✈ "} + tr ("Aircraft scatter: send windows to the DX"), &dlg};
+  title->setObjectName ("nbmCardTitle");
+  v->addWidget (title);
+  v->addWidget (new QLabel {tr ("Message for ON4KST, chat 144 MHz:"), &dlg});
+  auto * text = new QLineEdit {&dlg};
+  text->setReadOnly (true);
+  v->addWidget (text);
+  auto * freq = new QCheckBox {tr ("include the frequency and the period"), &dlg};
+  freq->setChecked (true);
+  v->addWidget (freq);
+  auto build = [this, next, dxCall, text, freq] {
+      auto m = nbm::aircraft::kstMessage (dxCall, next, m_operatingFrequency.rx () / 1e6, m_mode, m_txFirst, m_config.my_callsign ());
+      if (!freq->isChecked ())
+        m = QString {"/CQ %1 AS %2 de %3"}.arg (dxCall, m.section (" AS ", 1).section (' ', 0, -5), m_config.my_callsign ());
+      text->setText (m);
+    };
+  build ();
+  connect (freq, &QCheckBox::toggled, &dlg, build);
+  auto * note = new QLabel {tr ("«Send» copies the message: paste it in the KST chat (Ctrl+V)."), &dlg};
+  note->setObjectName ("nbmMuted");
+  v->addWidget (note);
+  auto * row = new QHBoxLayout;
+  row->addStretch (1);
+  auto * send = new QPushButton {tr ("Send"), &dlg};
+  auto * edit = new QPushButton {tr ("Edit"), &dlg};
+  auto * cancel = new QPushButton {tr ("Cancel"), &dlg};
+  send->setDefault (true);
+  row->addWidget (send);
+  row->addWidget (edit);
+  row->addWidget (cancel);
+  v->addLayout (row);
+  connect (edit, &QPushButton::clicked, &dlg, [text] {text->setReadOnly (false); text->setFocus ();});
+  connect (cancel, &QPushButton::clicked, &dlg, &QDialog::reject);
+  connect (send, &QPushButton::clicked, &dlg, [&dlg, text] {
+      QGuiApplication::clipboard ()->setText (text->text ());
+      LOG_INFO ("Aircraft scatter: messaggio KST copiato: " << text->text ());
+      dlg.accept ();
+    });
+  if (qEnvironmentVariableIsSet ("NBM_AS_DEMO")) QTimer::singleShot (30000, &dlg, &QDialog::reject);
+  dlg.exec ();
 }

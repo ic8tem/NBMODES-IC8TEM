@@ -12,6 +12,7 @@
 #include "logbook/NbmFilters.hpp"
 #include "widgets/NbmCluster.hpp"
 #include "widgets/NbmMshvImport.hpp"
+#include "widgets/NbmAircraft.hpp"
 #include <QTemporaryDir>
 #include <QSignalSpy>
 #include <QTcpServer>
@@ -166,6 +167,53 @@ private slots:
     QCOMPARE (s.reply ("T 1"), QString {"RPRT -11\n"});
     QVERIFY (s.reply ("\\dump_state").startsWith ("0\n2\n"));
     QCOMPARE (s.reply ("F abc"), QString {"RPRT -1\n"});
+  }
+
+  // G4 popup 1, 2: aircraft scatter
+  void aircraftScatter ()
+  {
+    auto const me = nbm::GeoPoint::fromLocator ("JN70CN");
+    QVERIFY (me.valid);
+    QVERIFY (qAbs (me.lat - 40.5625) < 0.01 && qAbs (me.lon - 14.2083) < 0.01);
+    auto const dx = nbm::GeoPoint::fromLocator ("JN54");
+    QVERIFY (!nbm::GeoPoint::fromLocator ("ZZ99").valid);
+    double const path = nbm::aircraft::distanceKm (me, dx);
+    QVERIFY (path > 450 && path < 550);
+    // aereo a FL370, 60 km a lato del punto medio, che attraversa il cammino ad angolo retto a 450 nodi
+    double const brg = nbm::aircraft::bearingDeg (me, dx);
+    auto const mid = nbm::aircraft::destination (me, brg, path / 2);
+    auto const start = nbm::aircraft::destination (mid, brg + 90.0, 60.0);
+    nbm::Aircraft a;
+    a.flight = "AZA784";
+    a.type = "A333";
+    a.lat = start.lat;
+    a.lon = start.lon;
+    a.altFt = 37000;
+    a.gsKt = 450;
+    a.trackDeg = std::fmod (brg + 270.0, 360.0);
+    QCOMPARE (a.sizeClass (), QString {"large"});
+    QDateTime const now {QDate {2026, 11, 29}, QTime {14, 20, 20}, Qt::UTC};
+    auto const ws = nbm::aircraft::windows (me, dx, {a}, now, 900, 25.0);
+    QCOMPARE (ws.size (), 1);
+    // 60 km - 25 km di corridoio = 35 km a 833 km/h: entra dopo ~150 s, resta ~215 s
+    QVERIFY (ws[0].start > now.addSecs (130) && ws[0].start < now.addSecs (170));
+    QVERIFY (ws[0].durationS > 190 && ws[0].durationS < 240);
+    QVERIFY (ws[0].doppler144 > 20.0 && ws[0].doppler144 < 400.0);   // si avvicina al cammino: Doppler positivo
+    QVERIFY (qAbs (ws[0].doppler432 - 3 * ws[0].doppler144) < 1.0);
+    QVERIFY (qAbs (ws[0].azimuth - brg) < 5.0);
+    // un aereo basso (FL050) non e' visibile da entrambe le stazioni
+    a.altFt = 5000;
+    QVERIFY (nbm::aircraft::windows (me, dx, {a}, now).isEmpty ());
+    auto const msg = nbm::aircraft::kstMessage ("I4XYZ", ws, 144.174, "FT8", true, "IC8TEM");
+    QVERIFY (msg.startsWith ("/CQ I4XYZ AS 14:2"));
+    QVERIFY (msg.endsWith (" 144.174 FT8 1st de IC8TEM"));
+    // JSON di airplanes.live e OpenSky
+    auto const al = nbm::aircraft::parseAirplanesLive (R"({"ac":[{"hex":"4b1805","flight":"AZA784  ","t":"A333","lat":41.5,"lon":13.2,"alt_baro":37000,"gs":451.2,"track":312.4},{"hex":"x","lat":41,"lon":13,"alt_baro":"ground"}]})");
+    QCOMPARE (al.size (), 1);
+    QCOMPARE (al[0].flight, QString {"AZA784"});
+    auto const os = nbm::aircraft::parseOpenSky (R"({"time":1,"states":[["4b1805","AZA784  ","Italy",1,1,13.2,41.5,11277.6,false,232.1,312.4,0,null,11300,"1000",false,0]]})");
+    QCOMPARE (os.size (), 1);
+    QVERIFY (qAbs (os[0].altFt - 37000) < 1);
   }
 
   // G4 popup 6: lettura delle impostazioni di MSHV-IC8TEM

@@ -1347,6 +1347,12 @@ private:
   void nbmClusterSpotDialog (QString const& decodedLine);
   void nbmApplyClusterSettings ();
   void nbmImportMshv ();   // G4 popup 6
+  // G4 popup 1, 2, 4: aircraft scatter
+  void nbmSetupAircraft ();
+  void nbmAircraftPoll ();
+  void nbmAircraftAlert (QVariant const& window);
+  void nbmAircraftKst ();
+  QObject * m_nbmAs {nullptr};
   void nbmLoadFilter ();
   void nbmFilterDialog ();
   bool nbmFilterAccepts (DecodedText const&);
