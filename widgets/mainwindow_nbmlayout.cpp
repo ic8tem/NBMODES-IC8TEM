@@ -1546,6 +1546,16 @@ void MainWindow::nbmShowMsDisplaySoon ()
           d.message = msg;
           d.picked = picked;
           if (m_nbmPing) m_nbmPing->addDecode (d);
+          // riga in Band activity nel formato dei modi veloci (come mskrtd: i6.6,i4,f5.1,i5,a4,a37)
+          if (m_mode == "MSK144" && !msg.trimmed ().isEmpty ())
+            {
+              int hms = utc.left (6).toInt ();
+              auto const line = QString::asprintf ("%06d%4d%5.1f%5d &  ", hms, qBound (-99, db, 999), t, df)
+                + msg.trimmed ().left (37).leftJustified (37);
+              m_nbmFastModeLabel = m_nbmMshv->mode ();
+              nbmFastDecodeLine (line);
+              m_nbmFastModeLabel.clear ();
+            }
           LOG_INFO ("Display MS, " << m_nbmMshv->mode () << ": " << utc << ' ' << t << " s " << db << " dB " << ms << " ms " << msg);
         });
       m_nbmPing->setAuto (m_settings->value ("NBM/MsAutoNet", false).toBool ());
