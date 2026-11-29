@@ -3639,6 +3639,9 @@ void MainWindow::nbmClusterSpotDialog (QString const& decodedLine)
     {
       DecodedText dt {decodedLine};
       dt.deCallAndGrid (call, grid);
+      // RR73, RRR, 73 non sono locatori
+      static QRegularExpression const gridRe {"^[A-R]{2}[0-9]{2}([A-X]{2})?$"};
+      if (grid == "RR73" || !gridRe.match (grid).hasMatch ()) grid.clear ();
       snr = QString {"%1"}.arg (dt.snr (), 0);
     }
   double const kHz = m_operatingFrequency.rx () / 1000.0;
@@ -3675,8 +3678,10 @@ void MainWindow::nbmClusterSpotDialog (QString const& decodedLine)
   auto * send = new QPushButton {tr ("Send spot"), &dlg};
   auto * cancel = new QPushButton {tr ("Cancel"), &dlg};
   send->setDefault (true);
-  send->setEnabled (m_nbmCluster->isConnected () || qEnvironmentVariableIsSet ("NBM_CLUSTER_DEMO"));
-  if (!m_nbmCluster->isConnected ()) send->setToolTip (tr ("Not connected to the cluster (Tools › DX cluster…)"));
+  // sempre attivo: se il cluster non e' collegato, si collega e manda lo spot dopo il login
+  send->setEnabled (!srv.isEmpty () || qEnvironmentVariableIsSet ("NBM_CLUSTER_DEMO"));
+  if (srv.isEmpty ()) send->setToolTip (tr ("Choose the cluster in Tools › DX cluster…"));
+  else if (!m_nbmCluster->isConnected ()) send->setToolTip (tr ("Not connected now: it connects and sends the spot after the login"));
   buttons->addWidget (send);
   buttons->addWidget (cancel);
   v->addLayout (buttons);

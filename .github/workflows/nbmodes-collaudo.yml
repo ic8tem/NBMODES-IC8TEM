@@ -45,7 +45,7 @@ jobs:
           pulsanti grandi). Rapporto delle decodifiche nella testata (numero, consegna dopo la fine del periodo, DT
           medio). Orologio UTC in basso a destra con lo scarto dal server NTP. Casella «Solo stazioni LoTW». Stile e
           carattere di YA-NEC anche nella finestra principale. Barra del periodo rossa in trasmissione. Icona NBM nel
-          popup di chiusura e nelle finestre. Fox e Hound non tradotti.
+          popup di chiusura e nelle finestre. Fox e Hound non tradotti. DX cluster: «Invia spot» si collega da solo se serve.
 
           1.0.0-rc4e (29/11 notte). IC-7300: l'audio parte insieme al PTT (nella rc4d arrivava 1,7 s dopo).
           Stile YA-NEC per tutte le finestre di dialogo (Filtri a schede, Impostazioni, tendine, caselle, pulsanti).

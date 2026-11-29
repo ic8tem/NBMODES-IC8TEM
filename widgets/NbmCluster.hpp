@@ -71,6 +71,7 @@ namespace nbm
     QString current_;
     QByteArray buffer_;
     bool loggedIn_ {false};
+    QStringList pending_;   // comandi (spot) dati prima del login
     bool wanted_ {false};
     int failures_ {0};
   };

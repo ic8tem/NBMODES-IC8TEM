@@ -12767,6 +12767,14 @@ Controlla l&apos;antenna</translation>
         <source>waiting</source>
         <translation>in attesa</translation>
     </message>
+    <message>
+        <source>Not connected now: it connects and sends the spot after the login</source>
+        <translation>Ora non collegato: si collega e manda lo spot dopo il login</translation>
+    </message>
+    <message>
+        <source>Choose the cluster in Tools › DX cluster…</source>
+        <translation>Scegli il cluster in Strumenti › DX cluster…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

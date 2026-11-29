@@ -141,7 +141,19 @@ namespace nbm
 
   void ClusterClient::sendCommand (QString const& command)
   {
-    if (!isConnected ()) return;
+    if (!isConnected () || !loggedIn_)
+      {
+        // non ancora collegato: il comando aspetta il login (lo spot non si perde)
+        pending_ << command;
+        LOG_INFO ("DX cluster: comando in attesa del collegamento: " << command);
+        if (!isConnected () && socket_->state () == QAbstractSocket::UnconnectedState)
+          {
+            wanted_ = true;
+            failures_ = 0;
+            openServer (settings_.server);
+          }
+        return;
+      }
     LOG_INFO ("DX cluster: comando " << command);
     socket_->write (command.toLatin1 () + "\r\n");
   }
@@ -163,6 +175,9 @@ namespace nbm
         buffer_.clear ();
         QTimer::singleShot (1500, this, [this] {
             for (auto const& c : settings_.startup) if (!c.trimmed ().isEmpty ()) sendCommand (c.trimmed ());
+            auto const queued = pending_;
+            pending_.clear ();
+            for (auto const& c : queued) sendCommand (c);
           });
         Q_EMIT stateChanged (tr ("connected as %1").arg (settings_.callsign));
         return;
