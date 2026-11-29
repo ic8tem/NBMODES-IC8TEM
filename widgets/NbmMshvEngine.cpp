@@ -22,6 +22,7 @@ namespace nbm
     auto const u = n.toUpper ();
     if (u == "FT8") return 11;     // MSHV: FT8 e FT4 (per il secondo canale e l'ascolto a banda larga)
     if (u == "FT4") return 13;
+    if (u == "FT2") return 18;     // FT2 di MSHV: periodo 3,75 s
     if (u == "MSKMS") return 12;   // MSK144 con rapporti in dB dei modi MS (MSHV)
     return ids.indexOf (u);
   }
@@ -37,7 +38,7 @@ namespace nbm
         //  JT6M: utc, t, ..., messaggio (5)
         //  FT8/FT4: utc, dB, dt, DF, messaggio (4), ..., frequenza audio (ultimo)
         auto const at = [&l] (int i) {return l.value (i).trimmed ();};
-        if (mode_ == "FT8" || mode_ == "FT4")
+        if (mode_ == "FT8" || mode_ == "FT4" || mode_ == "FT2")
           {
             if (l.size () < 5 || at (4).isEmpty ()) return;
             Q_EMIT decoded (at (0), at (2).toDouble (), 0, at (1).toInt (), at (l.size () - 1).toInt (), at (4), picking_);
@@ -113,7 +114,7 @@ namespace nbm
   void MshvEngine::decodePeriod (short const * x, int n, QString const& utc)
   {
     if (!dec_ || mode_.isEmpty () || n < 12000) return;
-    if (mode_ == "MSK144" || mode_ == "MSKMS" || mode_ == "FT8" || mode_ == "FT4") buf_.assign (x, x + n);   // MSHV: 12000 Hz
+    if (mode_ == "MSK144" || mode_ == "MSKMS" || mode_ == "FT8" || mode_ == "FT4" || mode_ == "FT2") buf_.assign (x, x + n);   // MSHV: 12000 Hz
     else buf_ = resample12kTo11025 (x, n);
     picking_ = false;
     busy_ = true;
