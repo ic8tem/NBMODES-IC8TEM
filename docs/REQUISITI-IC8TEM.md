@@ -79,7 +79,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | # | Requisito | Stato |
 |---|-----------|-------|
 | X2 | rc4a intermedia entro le 20:30 del 29/11 con cio' che e' pronto, poi la rc4 completa | IN CORSO |
-| X5 | Consegne fissate il 29/11: rc4a domenica 29/11 ore 16:30; prossima consegna lunedi' 30/11 ore 18:30; consegna della rete neurale (N1, N2) martedi' 1/12 ore 13:30 | VINCOLO |
+| X5 | Consegne fissate il 29/11: rc4a domenica 29/11 ore 16:30; prossima consegna lunedi' 30/11 ore 18:30; consegna della rete neurale (N1, N2) martedi' 1/12 ore 13:30; altre consegne mercoledi' 2/12 ore 13:30 e giovedi' 3/12 ore 18:30 (contenuto da fissare) | VINCOLO |
 | X3 | Test di collaudo automatici che partono con l'installazione/primo avvio e scrivono nel log verboso (audio, CAT/TCI, decoder su WAV di prova, cartelle, rete) | FATTO rc4a (test di collaudo al primo avvio di ogni versione e da Aiuto: righe COLLAUDO nel log verboso) |
 | X4 | Il log verboso resta integro e attivo com'e' fino alla versione definitiva | VINCOLO |
 | X1 | Bozza della release su GitHub creata dal workflow: i collaboratori devono poter scaricare l installer | FATTO (rc3, dopo Workflow permissions = Read and write) |
