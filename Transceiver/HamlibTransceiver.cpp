@@ -6,6 +6,7 @@
 #include <tuple>
 #include <QByteArray>
 #include <QString>
+#include <algorithm>
 #include <QStandardPaths>
 #include <QFile>
 #include <QTimer>
@@ -1297,6 +1298,13 @@ void HamlibTransceiver::do_poll ()
           CAT_TRACE ("rig_get_level RIG_LEVEL_SWR failed with rc:" << rc << "ignoring");
           update_swr (0);
         }
+        // NBMODES (R4): ALC letto insieme al ROS (radio che lo espongono in Hamlib, es. Icom)
+        if (rig_has_get_level (m_->rig_.data (), RIG_LEVEL_ALC))
+          {
+            value_t alc;
+            if (RIG_OK == rig_get_level (m_->rig_.data (), RIG_VFO_CURR, RIG_LEVEL_ALC, &alc) && ptt_on_)
+              update_alc (static_cast<unsigned> (std::max (0.f, std::min (1.f, alc.f)) * 1000.f + 0.5f));
+          }
     }
     if (do_pwr_) {
       rc = rig_get_level (m_->rig_.data (), RIG_VFO_CURR, RIG_LEVEL_RFPOWER_METER_WATTS, &strength);
@@ -1310,6 +1318,7 @@ void HamlibTransceiver::do_poll ()
   } else {
     update_power (0);
     update_swr (0);
+    update_alc (0);
   }
 }
 

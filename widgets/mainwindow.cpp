@@ -12625,11 +12625,21 @@ void MainWindow::updateRigMeters (Transceiver::TransceiverState const& s)
 
 bool MainWindow::stopForHighSWR (Transceiver::TransceiverState const& s)
 {
+  // NBMODES (R4): soglia scelta dall'utente (Strumenti › ROS), controllo spento con il
+  // transverter: il ROS letto dalla radio e' quello dell'uscita verso il transverter
+  auto const limit = m_settings->value ("NBM/SwrLimit", 250).toUInt ();
   if (!m_config.PWR_and_SWR () || !m_config.check_SWR () || !s.online ()
-      || s.swr () <= 250
+      || s.swr () <= limit
       || !(s.ptt () || g_iptt == 1 || m_transmitting || m_tune
            || m_tx_when_ready || ptt1Timer.isActive ()))
     {
+      return false;
+    }
+  if (m_config.stations () && m_config.stations ()->tx_offset (m_operatingFrequency.rx ()) != 0)
+    {
+      static bool told {false};
+      if (!told) LOG_INFO ("ROS " << s.swr () / 100. << " ignorato: banda con transverter");
+      told = true;
       return false;
     }
 
@@ -12642,9 +12652,9 @@ void MainWindow::showHighSWRWarning (unsigned swr)
   if (m_swrWarning) return;
 
   auto * warning = new MessageBox {MessageBox::Warning,
-    tr ("SWR > 2.5 !!!\n\n"
+    tr ("SWR > %1 !!!\n\n"
         "Transmission was stopped\n\n"
-        "Check your antenna"), MessageBox::Ok, this};
+        "Check your antenna").arg (m_settings->value ("NBM/SwrLimit", 250).toUInt () / 100., 0, 'f', 1), MessageBox::Ok, this};
   warning->setInformativeText (tr ("SWR: %1").arg (swr / 100., 0, 'f', 2));
   m_swrWarning = warning;
   warning->setDefaultButton (MessageBox::Ok);
@@ -12709,6 +12719,7 @@ void MainWindow::handle_transceiver_update (Transceiver::TransceiverState const&
   ui->readFreq->setEnabled (recoveryRequired);
   ui->readFreq->setText (s.split () ? "S" : "");
   updateRigMeters (s);
+  nbmAlc (s);
   if (high_swr) showHighSWRWarning (s.swr ());
   resumeModeRetune ();
 }

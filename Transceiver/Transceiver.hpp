@@ -122,6 +122,7 @@ public:
       , level_ {0}
       , power_ {0}
       , swr_ {0}
+      , alc_ {0}
     {
     }
 
@@ -155,6 +156,7 @@ public:
     int level () const {return level_;}
     unsigned int power () const {return power_;}
     unsigned int swr () const {return swr_;}
+    unsigned int alc () const {return alc_;}   // NBMODES (R4): ALC 0-1000 (permille), 0 = non letto
     RigFrequency::Ranges const& tuning_ranges () const {return tuning_ranges_;}
     QString jtmode () const {return tx_request_.mode;}  //w3sz tci
     bool fastmode () const {return tx_request_.fast_mode;}  //w3sz tci
@@ -194,6 +196,7 @@ public:
     void level (int strength) {level_ = strength;}
     void power (unsigned int mwpower) {power_ = mwpower;}
     void swr (unsigned int mswr) {swr_ = mswr;}
+    void alc (unsigned int a) {alc_ = a;}
     void tuning_ranges (RigFrequency::Ranges const& ranges) {tuning_ranges_ = ranges;}
     void jtmode(QString jtmode) {tx_request_.mode = jtmode;}  //w3sz tci
     void fastmode(bool fastmode) {tx_request_.fast_mode = fastmode;}  //w3sz tci
@@ -225,6 +228,7 @@ public:
     int level_;
     unsigned int power_;
     unsigned int swr_;
+    unsigned int alc_;
     RigFrequency::Ranges tuning_ranges_;  // empty when the backend does not report them
 
     // Don't forget to update the debug print and != operator if you

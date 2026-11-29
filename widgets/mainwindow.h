@@ -1338,6 +1338,9 @@ private:
   void nbmRefreshWspr ();
   void nbmShowWsprHeard ();
   void nbmWsprTxStarted (QString const& message);
+  void nbmAlc (Transceiver::TransceiverState const&);   // R4: ALC letto, Vol TX abbassato se l'ALC lavora
+  unsigned m_nbmAlc {0};
+  qint64 m_nbmAlcLastStep {0};
   QString nbmWsprSpotLine (QStringList const& rxFields, QString const& rxLine, QColor * bg, QColor * fg, bool * strike, bool * bold);
   void nbmLevel (float db, float peakDb);   // barra di livello MS (0 dB = rumore giusto)
   bool nbmIsMsMode () const;

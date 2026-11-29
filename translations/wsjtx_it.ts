@@ -11603,6 +11603,34 @@ Se altre istanze condividono questo log, perdono anche loro questi contatti.</tr
         <source>RX %1 · TX %2 MHz · at the radio %3</source>
         <translation>RX %1 · TX %2 MHz · alla radio %3</translation>
     </message>
+    <message>
+        <source>Stop TX above SWR</source>
+        <translation>Ferma la TX oltre il ROS</translation>
+    </message>
+    <message>
+        <source>(off on bands with a transverter; needs Settings › Radio › check SWR)</source>
+        <translation>(spento sulle bande col transverter; serve Impostazioni › Radio › controllo ROS)</translation>
+    </message>
+    <message>
+        <source>Lower Vol TX when the radio&apos;s ALC works</source>
+        <translation>Abbassa Vol TX quando lavora l&apos;ALC della radio</translation>
+    </message>
+    <message>
+        <source>TX delay %1 ms · ALC %2 %</source>
+        <translation>TX delay %1 ms · ALC %2 %</translation>
+    </message>
+    <message>
+        <source>SWR &gt; %1 !!!
+
+Transmission was stopped
+
+Check your antenna</source>
+        <translation>ROS &gt; %1 !!!
+
+Trasmissione fermata
+
+Controlla l&apos;antenna</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

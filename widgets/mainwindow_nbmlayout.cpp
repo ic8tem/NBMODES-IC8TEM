@@ -75,6 +75,7 @@
 #include "displaytext.h"
 #include <QSettings>
 #include <QProgressBar>
+#include <QActionGroup>
 #include <QStyle>
 #include <QDesktopServices>
 #include <QUrl>
@@ -770,6 +771,32 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       }
   }
 
+  // R4: ROS massimo e ALC coordinato col volume (menu Strumenti)
+  {
+    auto * sub = new QMenu {tr ("Stop TX above SWR"), this};
+    auto * grp = new QActionGroup {sub};
+    auto const cur = m_settings->value ("NBM/SwrLimit", 250).toUInt ();
+    for (unsigned v : {150u, 200u, 250u, 300u})
+      {
+        auto * a = sub->addAction (QString::number (v / 100., 'f', 1));
+        a->setCheckable (true);
+        a->setChecked (v == cur);
+        grp->addAction (a);
+        connect (a, &QAction::triggered, this, [this, v] {
+            m_settings->setValue ("NBM/SwrLimit", v);
+            LOG_INFO ("ROS massimo prima di fermare la TX: " << v / 100.);
+          });
+      }
+    sub->addSeparator ();
+    sub->addAction (tr ("(off on bands with a transverter; needs Settings › Radio › check SWR)"))->setEnabled (false);
+    ui->menuTools->addMenu (sub);
+    auto * alc = new QAction {tr ("Lower Vol TX when the radio's ALC works"), this};
+    alc->setCheckable (true);
+    alc->setChecked (m_settings->value ("NBM/AlcAuto", true).toBool ());
+    connect (alc, &QAction::toggled, this, [this] (bool on) {m_settings->setValue ("NBM/AlcAuto", on);});
+    ui->menuTools->addAction (alc);
+  }
+
   // importazione dei QSO (File) e popup di primo avvio
   {
     auto * sub = new QMenu {tr ("Import QSOs"), this};
@@ -920,7 +947,9 @@ void MainWindow::nbmRefreshMockup ()
     }
   if (mk.q65Ftol) mk.q65Ftol->setText (tr ("FTOL ±%1 Hz").arg (ui->sbFtol->value ()));
   if (mk.statusCat) mk.statusCat->setText (tr ("CAT: %1").arg (rig.isEmpty () ? tr ("no radio") : rig));
-  if (mk.statusTx) mk.statusTx->setText (tr ("TX delay %1 ms").arg (qRound (m_config.txDelay () * 1000.)));
+  if (mk.statusTx)
+    mk.statusTx->setText (m_nbmAlc ? tr ("TX delay %1 ms · ALC %2 %").arg (qRound (m_config.txDelay () * 1000.)).arg (m_nbmAlc / 10)
+                                   : tr ("TX delay %1 ms").arg (qRound (m_config.txDelay () * 1000.)));
   if (mk.statusNet)
     mk.statusNet->setText (tr ("PSK Reporter %1 · LoTW %2 users")
                            .arg (m_config.spot_to_psk_reporter () ? tr ("on") : tr ("off"))
@@ -2001,4 +2030,21 @@ QString MainWindow::nbmWsprSpotLine (QStringList const& rxFields, QString const&
   if (bg->isValid ()) *fg = bg->lightness () > 110 ? QColor {Qt::black} : QColor {Qt::white};
   if (m_config.lotw_users ().user (call)) line += "  ●";
   return line;
+}
+
+// R4: ALC coordinato col volume. Con i modi digitali l'ALC della radio non deve lavorare:
+// se durante la TX supera il 30 %, Vol TX scende di 0,5 dB al secondo finche' torna sotto.
+void MainWindow::nbmAlc (Transceiver::TransceiverState const& s)
+{
+  auto const was = m_nbmAlc;
+  m_nbmAlc = s.ptt () ? s.alc () : 0;
+  if (!s.ptt () && was) LOG_INFO ("ALC: fine TX, Vol TX " << ui->outAttenuation->value () / 10. << " dB di attenuazione");
+  if (!s.ptt () || !s.alc () || !m_settings->value ("NBM/AlcAuto", true).toBool ()) return;
+  auto const now = QDateTime::currentMSecsSinceEpoch ();
+  if (s.alc () > 300 && now - m_nbmAlcLastStep > 1000 && ui->outAttenuation->value () < ui->outAttenuation->maximum ())
+    {
+      m_nbmAlcLastStep = now;
+      ui->outAttenuation->setValue (std::min (ui->outAttenuation->maximum (), ui->outAttenuation->value () + 5));
+      LOG_INFO ("ALC " << s.alc () / 10. << " %: Vol TX abbassato a " << ui->outAttenuation->value () / 10. << " dB di attenuazione");
+    }
 }

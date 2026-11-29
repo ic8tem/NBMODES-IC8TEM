@@ -42,7 +42,7 @@ Stato aggiornato al 29/11/2026 (rc3).
 | R1 | TCI con TCI-client1 e TCI-client2 | FATTO |
 | R2 | Audio TCI misto come MSHV (RX e TX separati, senza riavvio) | FATTO (confermato il 28/11 con SunSDR) |
 | R3 | Split Fake It e Rig; split acceso da ExpertSDR rispento | FATTO (rc2) |
-| R4 | ALC coordinato col volume, misura ROS, blocco TX oltre ROS scelto (spento con transverter) | NON ANCORA – rc4 |
+| R4 | ALC coordinato col volume, misura ROS, blocco TX oltre ROS scelto (spento con transverter) | FATTO rc4a (ROS massimo 1,5/2,0/2,5/3,0 in Strumenti, controllo spento sulle bande col transverter; ALC letto via Hamlib e mostrato in Stato; oltre il 30 % Vol TX scende di 0,5 dB al secondo, disattivabile) |
 | R5 | Offset transverter per ogni apparato, separati RX/TX | FATTO rc4a (colonna Offset TX in Impostazioni › Frequenze per ogni configurazione/apparato; vuota = come RX; vale con Split Operation Rig o Fake It; scheda QSO mostra RX e TX) |
 | R6 | Elenco radio = WSJT-X + JTDX + MSHV; driver nativi MSHV / Icom LAN | NON ANCORA |
 | R7 | Server rigctld e TCI verso altri programmi | NON ANCORA – rc4 |
