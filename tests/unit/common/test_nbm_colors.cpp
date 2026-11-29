@@ -23,6 +23,11 @@
 #include "models/Bands.hpp"
 #include "models/StationList.hpp"
 
+#include "widgets/itoneAndicw.h"
+// Simboli normalmente di MainWindow, richiesti dal trasmettitore TCI dentro wsjt_qt (link statico su Windows)
+int volatile itone[MAX_NUM_SYMBOLS] {};
+float gran () {return 0;}
+
 class TestNbmColors : public QObject
 {
   Q_OBJECT
