@@ -587,6 +587,10 @@ void TransceiverBase::settle_mode ()
   mode_settling_ = false;
   if (mode_observation_pending_)
     publish_mode_observation ();
+  else if (actual_.ptt ())
+    // NBMODES: in trasmissione la lettura del modo viene scartata; non e' un modo
+    // "non disponibile" (fermava la TX dopo 1,5 s senza audio, IC-7300 29/11)
+    publish_mode_status (mode_expected_, ModeStatusKind::Applied, mode_sequence_);
   else
     publish_mode_status (UNK, ModeStatusKind::Unavailable, mode_sequence_);
 }

@@ -45,7 +45,7 @@ jobs:
           Configurazione tolto, istanze multiple con avvio -r <radio> (se un'istanza e' gia' aperta chiede il nome).
           Finestre strette: modi e bande vanno a capo, pillole larghe quanto il testo, pulsanti non sovrapposti.
           Utente LoTW: nessun colore della riga, pallino a destra. Installer: cartella C:\NBMODES-IC8TEM.
-          FT2 nell'ascolto a banda larga. Registro dettagliato: motivo di ogni arresto della TX (diagnosi IC-7300).
+          FT2 nell'ascolto a banda larga. IC-7300: la TX non si ferma piu' dopo 1,5 s senza audio (lettura del modo durante la trasmissione); registro dettagliato del motivo di ogni arresto della TX, del modo della radio e dell'avvio audio.
 
           1.0.0-rc4c (29/11 sera). Doppio ascolto SDR + radio sulla stessa frequenza (popup 7 del bozzetto):
           decodifiche unite, "S" = solo dall'SDR; riga nel menu Decodifica. Ascolto FT8/FT4 a banda larga in HF
