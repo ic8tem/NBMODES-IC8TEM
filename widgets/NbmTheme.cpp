@@ -104,7 +104,10 @@ QLabel#nbmTrvBadge { background-color: @warnbg@; color: @orange@; border-radius:
 QLabel#nbmSoonNote { color: @muted@; font-style: italic; }
 QWidget#nbmLegend { background-color: @bar@; border-top: 1px solid @barborder@; }
 QWidget#nbmLegend QLabel { color: @barmuted@; }
-QPushButton[nbmBig="true"] { min-height: 30px; padding: 6px 16px; border-radius: 6px; font-size: 11pt; }
+QPushButton[nbmBig="true"] { min-height: 30px; padding: 6px 12px; border-radius: 6px; font-size: 11pt; }
+QToolButton#nbmTuneMenu { min-height: 30px; min-width: 14px; padding: 6px 10px 6px 4px; border-radius: 6px; border: 1px solid @pillborder@; border-bottom: 1px solid @muted@; background: @pill@; }
+QToolButton#nbmTuneMenu::menu-indicator { image: url(:/nbm/style/@chev@.png); subcontrol-position: center center; width: 10px; height: 10px; }
+QPushButton#txb1, QPushButton#txb2, QPushButton#txb3, QPushButton#txb4, QPushButton#txb5, QPushButton#txb6 { min-height: 0; padding: 2px 6px; }
 QWidget#nbmPanelHead { background-color: @head@; border: 1px solid @border@; border-bottom: 0; border-top-left-radius: 8px; border-top-right-radius: 8px; }
 QWidget#nbmPanelHead QLabel { background: transparent; }
 QLabel#nbmPanelTitle { color: @fore2@; font-weight: 600; }
@@ -112,49 +115,50 @@ QLabel#nbmPanelCols { color: @muted@; }
 QPushButton[nbmFieldLabel="true"], QLabel[nbmFieldLabel="true"] { background: transparent; border: 0; color: @muted@; padding: 0; text-align: left; }
 QWidget#nbmMoreBar { border-top: 1px solid @border@; }
 QWidget#nbmMoreBar QLabel { color: @muted@; }
+QFrame#nbmCmdLine { color: @border@; background: @border@; max-height: 1px; border: 0; }
 QLabel#nbmErrorBanner { background-color: #FDE2E2; color: #8A0000; border: 1px solid #E05050; border-radius: 6px; padding: 6px 10px; font-weight: 600; }
 QPushButton[nbmBig="true"]:checked { background-color: @accent@; color: @accentfore@; border: 0; font-weight: 600; }
 /* Stile YA-NEC (tema Fluent di Avalonia): campi alti e arrotondati, bordo blu quando aperti o attivi,
    caselle e tendine con i segni disegnati, schede piatte con la sottolineatura blu. Solo finestre di dialogo. */
-QDialog QLineEdit, QDialog QSpinBox, QDialog QDoubleSpinBox, QDialog QComboBox, QDialog QDateTimeEdit {
+QDialog QLineEdit, QMainWindow QLineEdit, QDialog QSpinBox, QMainWindow QSpinBox, QDialog QDoubleSpinBox, QMainWindow QDoubleSpinBox, QDialog QComboBox, QMainWindow QComboBox, QDialog QDateTimeEdit, QMainWindow QDateTimeEdit {
   min-height: 22px; padding: 2px 8px; border: 1px solid @pillborder@; border-bottom: 1px solid @muted@; border-radius: 4px; background-color: @panel@; }
-QDialog QLineEdit:hover, QDialog QSpinBox:hover, QDialog QDoubleSpinBox:hover, QDialog QComboBox:hover { background-color: @accentsoft@; }
-QDialog QLineEdit:focus, QDialog QSpinBox:focus, QDialog QDoubleSpinBox:focus, QDialog QComboBox:focus, QDialog QDateTimeEdit:focus {
+QDialog QLineEdit:hover, QMainWindow QLineEdit:hover, QDialog QSpinBox:hover, QMainWindow QSpinBox:hover, QDialog QDoubleSpinBox:hover, QMainWindow QDoubleSpinBox:hover, QDialog QComboBox:hover, QMainWindow QComboBox:hover { background-color: @accentsoft@; }
+QDialog QLineEdit:focus, QMainWindow QLineEdit:focus, QDialog QSpinBox:focus, QMainWindow QSpinBox:focus, QDialog QDoubleSpinBox:focus, QMainWindow QDoubleSpinBox:focus, QDialog QComboBox:focus, QMainWindow QComboBox:focus, QDialog QDateTimeEdit:focus, QMainWindow QDateTimeEdit:focus {
   border: 1px solid @pillborder@; border-bottom: 2px solid @accent@; }
-QDialog QComboBox:on { border: 1px solid @accent@; border-bottom: 2px solid @accent@; }
-QDialog QComboBox::drop-down { subcontrol-origin: padding; subcontrol-position: center right; width: 24px; border: 0; }
-QDialog QComboBox::down-arrow { image: url(:/nbm/style/@chev@.png); width: 10px; height: 10px; }
-QDialog QComboBox QAbstractItemView { border: 1px solid @border@; border-radius: 6px; padding: 4px; outline: 0;
+QDialog QComboBox:on, QMainWindow QComboBox:on { border: 1px solid @accent@; border-bottom: 2px solid @accent@; }
+QDialog QComboBox::drop-down, QMainWindow QComboBox::drop-down { subcontrol-origin: padding; subcontrol-position: center right; width: 24px; border: 0; }
+QDialog QComboBox::down-arrow, QMainWindow QComboBox::down-arrow { image: url(:/nbm/style/@chev@.png); width: 10px; height: 10px; }
+QDialog QComboBox QAbstractItemView, QMainWindow QComboBox QAbstractItemView { border: 1px solid @border@; border-radius: 6px; padding: 4px; outline: 0;
   selection-background-color: @accentsoft@; selection-color: @fore@; }
-QDialog QComboBox QAbstractItemView::item { min-height: 26px; padding: 0 8px; border-radius: 4px; }
-QDialog QSpinBox::up-button, QDialog QDoubleSpinBox::up-button, QDialog QSpinBox::down-button, QDialog QDoubleSpinBox::down-button { width: 18px; border: 0; }
-QDialog QSpinBox::up-arrow, QDialog QDoubleSpinBox::up-arrow { image: url(:/nbm/style/@chev@-up.png); width: 8px; height: 8px; }
-QDialog QSpinBox::down-arrow, QDialog QDoubleSpinBox::down-arrow { image: url(:/nbm/style/@chev@.png); width: 8px; height: 8px; }
-QDialog QCheckBox, QDialog QRadioButton { spacing: 8px; min-height: 22px; }
-QDialog QCheckBox::indicator { width: 16px; height: 16px; border: 1px solid @muted@; border-radius: 4px; background: @panel@; }
-QDialog QCheckBox::indicator:hover { border-color: @accent@; }
-QDialog QCheckBox::indicator:checked { background: @accent@; border-color: @accent@; image: url(:/nbm/style/check.png); }
-QDialog QCheckBox::indicator:disabled { border-color: @pillborder@; background: @back@; }
-QDialog QRadioButton::indicator { width: 16px; height: 16px; border: 1px solid @muted@; border-radius: 8px; background: @panel@; }
-QDialog QRadioButton::indicator:checked { background: @accent@; border-color: @accent@; image: url(:/nbm/style/dot.png); }
+QDialog QComboBox QAbstractItemView::item, QMainWindow QComboBox QAbstractItemView::item { min-height: 26px; padding: 0 8px; border-radius: 4px; }
+QDialog QSpinBox::up-button, QMainWindow QSpinBox::up-button, QDialog QDoubleSpinBox::up-button, QMainWindow QDoubleSpinBox::up-button, QDialog QSpinBox::down-button, QMainWindow QSpinBox::down-button, QDialog QDoubleSpinBox::down-button, QMainWindow QDoubleSpinBox::down-button { width: 18px; border: 0; }
+QDialog QSpinBox::up-arrow, QMainWindow QSpinBox::up-arrow, QDialog QDoubleSpinBox::up-arrow, QMainWindow QDoubleSpinBox::up-arrow { image: url(:/nbm/style/@chev@-up.png); width: 8px; height: 8px; }
+QDialog QSpinBox::down-arrow, QMainWindow QSpinBox::down-arrow, QDialog QDoubleSpinBox::down-arrow, QMainWindow QDoubleSpinBox::down-arrow { image: url(:/nbm/style/@chev@.png); width: 8px; height: 8px; }
+QDialog QCheckBox, QMainWindow QCheckBox, QDialog QRadioButton, QMainWindow QRadioButton { spacing: 8px; min-height: 22px; }
+QDialog QCheckBox::indicator, QMainWindow QCheckBox::indicator { width: 16px; height: 16px; border: 1px solid @muted@; border-radius: 4px; background: @panel@; }
+QDialog QCheckBox::indicator:hover, QMainWindow QCheckBox::indicator:hover { border-color: @accent@; }
+QDialog QCheckBox::indicator:checked, QMainWindow QCheckBox::indicator:checked { background: @accent@; border-color: @accent@; image: url(:/nbm/style/check.png); }
+QDialog QCheckBox::indicator:disabled, QMainWindow QCheckBox::indicator:disabled { border-color: @pillborder@; background: @back@; }
+QDialog QRadioButton::indicator, QMainWindow QRadioButton::indicator { width: 16px; height: 16px; border: 1px solid @muted@; border-radius: 8px; background: @panel@; }
+QDialog QRadioButton::indicator:checked, QMainWindow QRadioButton::indicator:checked { background: @accent@; border-color: @accent@; image: url(:/nbm/style/dot.png); }
 QDialog QGroupBox { background-color: @card@; border: 1px solid @border@; border-radius: 8px; margin-top: 14px; padding: 10px 8px 8px 8px; font-weight: 600; }
 QDialog QGroupBox::title { subcontrol-origin: margin; subcontrol-position: top left; left: 10px; padding: 0 4px; color: @fore2@; }
 QDialog QGroupBox QWidget { font-weight: normal; }
-QDialog QPushButton { min-height: 22px; padding: 4px 14px; border-radius: 4px; border: 1px solid @pillborder@; border-bottom: 1px solid @muted@; }
-QDialog QPushButton:hover { background-color: @accentsoft@; border-color: @accent@; }
-QDialog QPushButton:pressed { background-color: @head@; }
-QDialog QToolButton { min-height: 22px; padding: 4px 22px 4px 12px; border-radius: 4px; border: 1px solid @pillborder@; border-bottom: 1px solid @muted@; background-color: @pill@; color: @fore@; }
-QDialog QToolButton:hover { background-color: @accentsoft@; border-color: @accent@; }
-QDialog QToolButton::menu-indicator { image: url(:/nbm/style/@chev@.png); subcontrol-origin: padding; subcontrol-position: center right; right: 6px; width: 10px; height: 10px; }
-QDialog QToolButton::menu-button { border: 0; width: 18px; }
-QDialog QPushButton::menu-indicator { image: url(:/nbm/style/@chev@.png); subcontrol-origin: padding; subcontrol-position: center right; right: 6px; width: 10px; height: 10px; }
+QDialog QPushButton, QMainWindow QPushButton { min-height: 22px; padding: 4px 14px; border-radius: 4px; border: 1px solid @pillborder@; border-bottom: 1px solid @muted@; }
+QDialog QPushButton:hover, QMainWindow QPushButton:hover { background-color: @accentsoft@; border-color: @accent@; }
+QDialog QPushButton:pressed, QMainWindow QPushButton:pressed { background-color: @head@; }
+QDialog QToolButton, QMainWindow QToolButton { min-height: 22px; padding: 4px 22px 4px 12px; border-radius: 4px; border: 1px solid @pillborder@; border-bottom: 1px solid @muted@; background-color: @pill@; color: @fore@; }
+QDialog QToolButton:hover, QMainWindow QToolButton:hover { background-color: @accentsoft@; border-color: @accent@; }
+QDialog QToolButton::menu-indicator, QMainWindow QToolButton::menu-indicator { image: url(:/nbm/style/@chev@.png); subcontrol-origin: padding; subcontrol-position: center right; right: 6px; width: 10px; height: 10px; }
+QDialog QToolButton::menu-button, QMainWindow QToolButton::menu-button { border: 0; width: 18px; }
+QDialog QPushButton::menu-indicator, QMainWindow QPushButton::menu-indicator { image: url(:/nbm/style/@chev@.png); subcontrol-origin: padding; subcontrol-position: center right; right: 6px; width: 10px; height: 10px; }
 QDialog QPushButton:default { background-color: @accent@; color: @accentfore@; border: 1px solid @accent@; }
 QDialog QTabWidget::pane { border: 1px solid @border@; border-radius: 8px; top: -1px; background: @card@; }
 QDialog QTabBar::tab { background: transparent; color: @muted@; border: 0; border-bottom: 2px solid transparent; padding: 6px 14px; margin-right: 2px; }
 QDialog QTabBar::tab:hover { color: @fore@; }
 QDialog QTabBar::tab:selected { color: @fore@; border-bottom: 2px solid @accent@; font-weight: 600; }
-QDialog QListView, QDialog QListWidget, QDialog QTreeView, QDialog QTableView { border: 1px solid @border@; border-radius: 6px; }
-QDialog QListView::item, QDialog QListWidget::item { min-height: 22px; padding: 1px 4px; }
+QDialog QListView, QMainWindow QListView, QDialog QListWidget, QMainWindow QListWidget, QDialog QTreeView, QMainWindow QTreeView, QDialog QTableView, QMainWindow QTableView { border: 1px solid @border@; border-radius: 6px; }
+QDialog QListView::item, QMainWindow QListView::item, QDialog QListWidget::item, QMainWindow QListWidget::item { min-height: 22px; padding: 1px 4px; }
 )QSS";
 }
 

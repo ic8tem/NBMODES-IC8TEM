@@ -1303,6 +1303,15 @@ private:
   bool    m_decoderCompletedSinceStart=false;
   bool    m_closing=false;
   QAction * m_nbmHideNonLotw {nullptr};   // NBMODES-IC8TEM: nascondi chi non usa LoTW
+  // NBMODES: rapporto delle decodifiche nella testata «Attivita' di banda»
+  QPointer<QLabel> m_nbmStatLabel;
+  QString m_nbmStatKey;          // hhmmss del periodo che sto contando
+  int m_nbmStatN {0};
+  double m_nbmStatDtSum {0.};
+  double m_nbmStatDelaySum {0.};
+  int m_nbmStatDelayN {0};
+  void nbmDecodeStatsLine (DecodedText const&);
+  void nbmDecodeStatsDone ();
   QAction * m_nbmCall3Auto {nullptr};     // NBMODES-IC8TEM: CALL3.TXT e LoTW ogni giorno
   QTimer * m_nbmDaily {nullptr};
   nbm::Call3Updater * m_nbmCall3 {nullptr};

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>NBMODES-IC8TEM – finestra principale con i comandi (proposta 29/11)</title>
+<style>
+@font-face{font-family:Inter;src:url(../../fonts/Inter-Regular.ttf);font-weight:400}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-Medium.ttf);font-weight:500}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-Bold.ttf);font-weight:700}
+:root{--back:#F0F0F0;--panel:#fff;--head:#E6E8F0;--border:#D5DCEA;--fore:#000;--fore2:#1B2430;--muted:#6D6D6D;--bar:#1E293B;--barborder:#2C384F;--barfore:#E2E8F0;--barmuted:#94A3B8;--barbtn:#475569;--accent:#1F6FD1;--accentsoft:#EBF5FF;--pill:#fff;--pillfore:#2554A0;--pillborder:#D5DCEA;--green:#139650}
+*{box-sizing:border-box}
+body{margin:0;background:var(--back);color:var(--fore);font-family:Inter,'Segoe UI',sans-serif;font-size:13px;width:1440px}
+.bar{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--bar);color:var(--barfore)}
+.bar .t{font-size:22px;font-weight:700}.bar .s{color:var(--barmuted);line-height:1.25;font-size:12px}
+.bar nav a{color:var(--barfore);padding:6px 10px;text-decoration:none}
+.bar .r{margin-left:auto;display:flex;gap:8px}.bar .r a{color:var(--barfore);border:1px solid var(--barbtn);border-radius:6px;padding:7px 12px;text-decoration:none}
+.strip{display:flex;align-items:center;gap:6px;padding:9px 20px;border-bottom:1px solid var(--border)}
+.strip .l{color:var(--muted);width:44px}
+.pill{background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit}
+.pill.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.sep{width:1px;height:18px;background:var(--border);margin:0 4px}
+.body{display:grid;grid-template-columns:1.25fr 0.85fr 300px;gap:16px;padding:16px 20px}
+.card{min-width:0;overflow:hidden;background:var(--panel);border:1px solid var(--border);border-radius:8px}
+.ph{display:flex;align-items:center;gap:14px;background:var(--head);padding:8px 12px;border-radius:8px 8px 0 0;border-bottom:1px solid var(--border)}
+.ph b{color:var(--fore2);white-space:nowrap}.ph .c{white-space:nowrap;margin-left:auto;color:var(--muted);font-size:12px}
+.stat{white-space:nowrap;font-size:11.5px;color:var(--fore2);background:#fff;border:1px solid var(--border);border-radius:10px;padding:2px 9px}
+.stat em{font-style:normal;color:var(--green);font-weight:600}
+.dec{font-family:"Courier New",monospace;font-size:13px;line-height:20px;padding:8px 12px;height:250px}
+.dec div{white-space:pre}
+.dot{color:var(--green)}
+.new{background:#2fb7a6}.tx{background:#f0e800}.me{color:#d00;font-weight:700}.gray{color:#888}
+.side .card{padding:12px 14px;margin-bottom:14px}
+.side h4{margin:0 0 8px;font-size:13px}
+.row{display:flex;align-items:center;gap:8px;margin:7px 0}
+.cb{width:16px;height:16px;border-radius:4px;border:1px solid var(--muted);display:inline-block;background:#fff;vertical-align:middle}
+.cb.on{background:var(--accent);border-color:var(--accent);position:relative}
+.cb.on:after{content:"";position:absolute;left:4.5px;top:1.5px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.sel{border:1px solid var(--pillborder);border-bottom-color:var(--muted);border-radius:4px;padding:4px 26px 4px 8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M1.5 3.5 5 7l3.5-3.5' fill='none' stroke='%23465060' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 8px center;display:inline-block;min-width:60px}
+.btn{white-space:nowrap;border:1px solid var(--pillborder);border-bottom-color:var(--muted);border-radius:4px;padding:5px 12px;background:#fff;font:inherit;display:inline-block}
+.btn.acc{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ml{margin-left:auto}
+.qso{grid-column:1 / 3;padding:14px 16px;display:grid;grid-template-columns:330px 1fr;gap:18px}
+.freq{font-family:"Courier New",monospace;font-size:28px;font-weight:700;letter-spacing:1px}
+.per{height:24px;border:1px solid #c6cbd2;border-radius:4px;position:relative;background:#fff;margin:6px 0;font-weight:600;font-size:12px;display:flex;align-items:center;justify-content:center}
+.per i{position:absolute;left:0;top:0;bottom:0;width:46%;background:#13965033;border-radius:3px}
+.per span{position:relative}
+.lbl{color:var(--muted);font-size:12px;margin:8px 0 3px}
+.in{border:1px solid var(--pillborder);border-bottom-color:var(--muted);border-radius:4px;padding:5px 8px;background:#fff;font-family:"Courier New",monospace}
+.txg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.txg .in{font-size:12px}
+.txg .in b{font-family:Inter;font-weight:500;color:var(--muted);margin-right:6px;font-size:11px}
+.cmds{border-top:1px solid var(--border);margin-top:10px;padding-top:10px}
+.cmds .row{flex-wrap:wrap;gap:10px;margin:6px 0}
+.spin{border:1px solid var(--pillborder);border-bottom-color:var(--muted);border-radius:4px;padding:4px 22px 4px 8px;background:#fff;position:relative;display:inline-block;min-width:74px}
+.spin:after{content:"⌃\a⌄";white-space:pre;position:absolute;right:6px;top:-2px;font-size:9px;line-height:10px;color:#465060}
+.big{display:flex;gap:8px;margin-top:12px;align-items:center}
+.big .btn{padding:8px 18px;font-size:14px;border-radius:6px}
+.y{background:#ffef3a}
+.vol{white-space:nowrap;display:flex;gap:16px;align-items:center;margin-top:10px;color:var(--muted);font-size:12px}
+.sl{width:110px;height:4px;background:var(--accent);border-radius:2px;position:relative}.sl:after{content:"";position:absolute;left:50%;top:-6px;width:12px;height:16px;border-radius:6px;background:#fff;border:1px solid var(--accent)}
+.legend{display:flex;gap:18px;align-items:center;background:var(--bar);color:var(--barmuted);padding:7px 20px;font-size:12px}
+.clock{margin-left:auto;color:var(--barfore);font-weight:700;font-size:13px}
+.clock small{font-weight:600;color:#7fe0a6;margin-left:8px}
+.note{position:absolute;background:#fff4c2;border:1px solid #e0b400;border-radius:6px;padding:4px 8px;font-size:11px;color:#5a4500;max-width:210px;box-shadow:0 2px 6px #0002}
+.n{display:inline-block;width:18px;height:18px;border-radius:9px;background:#e0b400;color:#fff;font-weight:700;font-size:11px;text-align:center;line-height:18px;margin-right:4px}
+</style>
+</head>
+<body style="position:relative">
+<div class="bar"><div class="t">NBMODES-IC8TEM</div><div class="s">modi digitali a banda stretta<br>a cura di Costantino IC8TEM</div>
+<nav><a>File</a><a>Vista</a><a>Decodifica</a><a>Strumenti</a><a>Aiuto</a></nav><div class="r"><a>Apri spettro</a><a>Apri display MS</a></div></div>
+<div class="strip"><span class="l">Modo</span><button class="pill on">FT8</button><button class="pill">FT4</button><button class="pill">FT2</button><button class="pill">Q65</button><button class="pill">JT65</button><span class="sep"></span><button class="pill">MSK144</button><button class="pill">MSKMS</button><button class="pill">FSK441</button><button class="pill">JTMS</button><button class="pill">ISCAT</button><button class="pill">JT6M</button><span class="sep"></span><button class="pill">WSPR</button><button class="pill">Echo</button></div>
+<div class="strip"><span class="l">Banda</span><button class="pill">160 m</button><button class="pill">80 m</button><button class="pill">60 m</button><button class="pill on">40 m</button><button class="pill">30 m</button><button class="pill">20 m</button><button class="pill">17 m</button><button class="pill">15 m</button><button class="pill">12 m</button><button class="pill">10 m</button><span class="sep"></span><button class="pill">6 m</button><button class="pill">2 m</button><button class="pill">70 cm</button><span style="color:var(--muted);margin-left:8px">bande scelte in Configurazione</span></div>
+
+<div class="body">
+  <div class="card">
+    <div class="ph"><b>Attività di banda</b><span class="stat"><span class="n">1</span><em>38 decodifiche</em> · consegna +0,8 s (media +0,9) · DT medio +0,14 s</span><span class="c">UTC · dB · DT · Freq · Messaggio</span></div>
+    <div class="dec">
+<div class="new">224045 -15  0.5 1846 ~  CQ BD8ENX OM20         BY  <span class="dot">●</span></div>
+<div>224045 -14  0.2 1144 ~  W1HQL N8PFK EM80        FL-GA  <span class="dot">●</span></div>
+<div class="gray">224045 -12  0.1 1748 ~  HB9TIH WB2AA -11</div>
+<div>224045 -16  0.1 1604 ~  K4TEI K0PT EM94          SC-NC</div>
+<div class="gray">------ 2026-11-29 · 22:41:15 UTC · 40m · FT8 ------</div>
+<div>224115 -13  0.1  318 ~  CQ BU2FW PL05          BV  <span class="dot">●</span></div>
+<div>224115 -19  0.1 1625 ~  CQ KJ4KFJ EN74         K MI  <span class="dot">●</span></div>
+<div class="gray">224115  -2  0.3 1876 ~  N0OGS K1HG RR73</div>
+<div>224115 -17 -0.4 1263 ~  CQ N4NF EL96           K FL  <span class="dot">●</span></div>
+<div class="gray">224115 -20  0.2 2205 ~  D2UY K4VHE EM64</div>
+<div>224115 -11  0.0  904 ~  EA3NB DL5SUA JO53       DL  <span class="dot">●</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ph"><b>Frequenza RX · 1625 Hz</b><span class="c">per me e QSO in corso</span></div>
+    <div class="dec">
+<div>224045 -16  0.1 1604 ~  CQ KJ4KFJ EN74         K MI  <span class="dot">●</span></div>
+<div class="tx">224100  Tx  1625 ~  KJ4KFJ IC8TEM JN70</div>
+<div class="me">224115 -19  0.1 1625 ~  IC8TEM KJ4KFJ -12</div>
+<div class="tx">224130  Tx  1625 ~  KJ4KFJ IC8TEM R-19</div>
+    </div>
+  </div>
+  <div class="side">
+    <div class="card"><h4>Decodifica</h4>
+      <div class="row"><span class="cb on"></span>Noise blanker NB2 (con e senza)</div>
+      <div class="row"><span class="cb on"></span>Recupero drift ±2 Hz/s (da 144 MHz)</div>
+      <div class="row"><span class="cb on"></span>AP storico</div>
+      <div class="row">Profondità<span class="sel ml">Deep</span></div>
+      <div class="row"><span class="cb"></span>Filtri<span class="btn ml">Filtri…</span></div>
+      <div class="row"><span class="n">2</span><span class="cb on"></span><b>Solo stazioni LoTW</b></div>
+    </div>
+    <div class="card"><h4>Q65 Pile-up</h4><div style="color:var(--muted);font-size:12px"># Freq Call Loc El Età</div></div>
+    <div class="card"><h4>Stato</h4><div>CAT: Icom IC-7300 · collegata</div><div>TX delay 200 ms</div><div>PSK Reporter attivo · LoTW aggiornato (238276 utenti)</div></div>
+  </div>
+
+  <div class="card qso">
+    <div>
+      <div class="freq">7,074 000</div>
+      <div class="per"><i></i><span>22:41:23 UTC · 2° dispari · 7 s</span></div>
+      <div style="color:var(--muted);font-size:12px">Icom IC-7300</div>
+      <div style="display:flex;gap:8px"><div><div class="lbl">Nominativo DX</div><div class="in" style="width:150px">KJ4KFJ</div></div><div><div class="lbl">Locatore</div><div class="in" style="width:90px">EN74</div></div></div>
+      <div class="row" style="margin-top:10px;gap:6px"><span style="color:var(--muted);font-size:12px">Az 311° · 7652 km</span><span class="btn ml">Ricerca</span><span class="btn">Aggiungi</span></div>
+    </div>
+    <div>
+      <div class="txg">
+        <div class="in"><b>Tx1</b>KJ4KFJ IC8TEM JN70</div><div class="in" style="border-color:var(--accent);background:var(--accentsoft)"><b>Tx2</b>KJ4KFJ IC8TEM -19</div>
+        <div class="in"><b>Tx3</b>KJ4KFJ IC8TEM R-19</div><div class="in"><b>Tx4</b>KJ4KFJ IC8TEM RR73</div>
+        <div class="in"><b>Tx5</b>KJ4KFJ IC8TEM 73</div><div class="in"><b>Tx6</b>CQ IC8TEM JN70</div>
+      </div>
+      <div class="cmds">
+        <div class="row"><span class="n">3</span><span class="cb on"></span>Tx pari/1° <span class="cb"></span>Blocca la Freq Tx
+          <span style="margin-left:8px">Tx</span><span class="spin">378 Hz</span><span class="btn">▲</span><span class="btn">▼</span>
+          <span>Rx</span><span class="spin">1625 Hz</span><span style="white-space:nowrap">Rapporto <span class="spin" style="min-width:52px">-16</span></span></div>
+        <div class="row"><span class="cb on"></span>Auto Seq <span class="sel" style="min-width:120px">CQ: nessuno</span>
+          <span class="btn">Genera messaggi standard</span><span class="btn">Log QSO</span><span class="btn">Cancella</span><span class="btn">Ignorare</span>
+          <span class="cb"></span>CQ/73 <span class="cb"></span>BP <span class="cb on"></span>Menù</div>
+      </div>
+    </div>
+    <div style="grid-column:1 / 3">
+      <div class="big"><span class="btn" style="background:#e02b2b;color:#fff;border-color:#e02b2b;font-weight:600">Abilita TX</span><span class="btn">Ferma TX</span><span class="btn y" style="font-weight:600">Monitor</span><span class="btn">Decodifica</span><span class="btn">Tune <span style="color:var(--muted)">⌄</span></span><span class="btn">Stop</span>
+        <div class="vol" style="margin:0 0 0 16px">Vol RX <span class="sl"></span> 0 dB · Vol TX <span class="sl"></span> livello <span style="display:inline-block;width:70px;height:10px;background:linear-gradient(90deg,#2ab44a 50%,#ddd 50%);border-radius:2px"></span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="legend">Legenda: <span><span class="dot">●</span> utente LoTW</span><span>d recuperato col drift</span><span>S solo dall'SDR</span><span>AP2 = a priori</span><span># = ti ha ricevuto</span>
+  <span class="clock"><span class="n">4</span>22:41:23 UTC <small>NTP +0,03 s</small></span><span style="margin-left:14px">NBMODES-IC8TEM 1.0.0</span></div>
+
+<div style="padding:12px 20px;font-size:12.5px;line-height:1.7"><b>Novità rispetto al bozzetto Main approvato</b><br><span class="n">1</span>decodifiche del periodo, quando il decoder le ha consegnate dopo la fine del periodo (e media), DT medio<br><span class="n">2</span>filtro LoTW sulla schermata; il pallino ● verde in fondo alla riga resta, senza colore di sfondo<br><span class="n">3</span>i comandi della finestra «Altri comandi» dentro la scheda del QSO, nello stile YA-NEC; la finestra separata sparisce<br><span class="n">4</span>orologio UTC con lo scarto dal server NTP (rosso oltre ±0,5 s; tasto destro = scegli il server)</div>
+</body>
+</html>

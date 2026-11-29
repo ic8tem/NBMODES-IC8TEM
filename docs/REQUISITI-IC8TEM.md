@@ -20,6 +20,16 @@ Stato aggiornato al 29/11/2026 (rc3).
 | G10 | FT8, FT4, Q65, JT65 (e PI4, WSPR, Echo): barretta verde/rossa di WSJT-X | FATTO (e' quella attuale) |
 | G11 | Nei modi MS l'AGC va spento: aiuto con un popup e con il comando CAT (Hamlib RIG_LEVEL_AGC = OFF, TCI se il server lo accetta) | FATTO rc4a (Hamlib RIG_LEVEL_AGC = OFF dal popup, poi automatico a ogni passaggio a un modo MS; TCI: comando non documentato, resta il popup) |
 
+| G9 | Bozzetto Main-comandi APPROVATO 29/11 23:44 (docs/bozzetti/Main-comandi-approvato.*), da applicare alla lettera: comandi di «Altri comandi» nella scheda del QSO sotto i Tx (Tx pari/1°, Blocca Freq Tx, Tx/Rx Hz, frecce, Rapporto; Auto Seq, CQ:, Genera messaggi standard, Log QSO, Cancella, Ignorare; CQ/73, BP, Menu'), Az/km con Ricerca e Aggiungi sotto DX; Stop tra i pulsanti grandi; volumi sulla riga dei pulsanti; finestra «Altri comandi» tolta | FATTO rc4f |
+| G10 | Rapporto decodifiche nella testata Attivita' di banda: numero, consegna dopo la fine del periodo (e media), DT medio | FATTO rc4f |
+| G11 | Orologio UTC in basso a destra con scarto dal server NTP (rosso oltre ±0,5 s; tasto destro = server, di serie pool.ntp.org) | FATTO rc4f |
+| G12 | Filtro «Solo stazioni LoTW» sulla schermata principale; pallino LoTW in fondo alla riga, senza colore | FATTO rc4f |
+| G13 | Carattere e stile YA-NEC (Inter, Fluent) ovunque: finestre di dialogo e finestra principale | FATTO rc4f |
+| G14 | Barra del periodo rossa mentre si trasmette (verde nel mio periodo, grigia in ascolto) | FATTO rc4f |
+| G15 | Popup di chiusura alla lettera con l'icona NBM (non il globo di WSJT-X) | FATTO rc4f |
+| L3 | Fox e Hound non si traducono mai (niente «volpe», «cane da caccia») | FATTO rc4f |
+| X6 | Consegna rc4f lunedi' 30/11 ore 7:00 (funzioni FT8 immediate prima di T1) | VINCOLO |
+
 ## Colori delle decodifiche (stile JTDX, bozzetto Colori)
 | # | Requisito | Stato |
 |---|-----------|-------|
