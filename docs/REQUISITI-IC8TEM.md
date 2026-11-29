@@ -141,3 +141,8 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | S6 | Protocollo OpenHPSDR 1 e 2 (ANAN, Hermes-Lite 2) senza passare da Thetis | NON ANCORA – dopo 4/12 |
 | S7 | Sorgenti di rete: rtl_tcp, SpyServer (Airspy), KiwiSDR (websocket, anche per l'ascolto remoto delle spedizioni), API REST di SDRangel (popup 9) | NON ANCORA – dopo 4/12 |
 | T4 | Idee da VKVSkimmer di F5VKV (29/11): controllo dei nominativi con cty.dat e Super Check Partial oltre a CALL3 (per T3 e N2); decoder neurale con un secondo parere classico (come DeepCW + Viterbi, per N1/N2); cluster telnet locale con le segnalazioni di T3 per N1MM, DXLog, QLog. Niente invio alla RBN | NON ANCORA – con T3, N1, N2 |
+
+## Note di lavoro per mercoledi' 2/12 (modi MS da MSHV)
+- Decoder in MSHV-IC8TEM 34 (`src/HvDecoderMs`): decoderfsk441.cpp, decoderjtms.cpp, decoderiscat.cpp, decoder6m.cpp, con l'aiuto comune di decoderms.cpp (classe DecoderMs, Qt, pthread; FFT propria, FFTW non usata).
+- Generatori TX in `src/HvMsPlayer/libsound` (genmesage_ms.cpp, HvGenMsk).
+- Piano: libreria statica "mshvms" dentro NBMODES con solo i file MS, decoder in un thread, righe nel display MS e in Attivita' di banda; TX dal generatore MSHV.
