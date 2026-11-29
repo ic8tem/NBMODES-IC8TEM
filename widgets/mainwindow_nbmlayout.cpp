@@ -84,6 +84,9 @@
 #include <QPlainTextEdit>
 #include "logbook/NbmLists.hpp"
 #include "widegraph.h"
+#include "fastgraph.h"
+#include "echograph.h"
+#include "astro.h"
 #include "NbmRigServer.hpp"
 #include "NbmCluster.hpp"
 #include "NbmAircraft.hpp"
@@ -1113,6 +1116,31 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
   // G4 popup 1, 2, 4: aircraft scatter
   nbmSetupAircraft ();
+
+  // P2: WAV salvati conservati 3/7/14/30 giorni (menu File), controllo all'avvio e ogni 6 ore
+  {
+    auto * sub = new QMenu {tr ("Keep saved WAV files"), this};
+    auto * group = new QActionGroup {sub};
+    int const cur = m_settings->value ("NBM/WavKeepDays", 0).toInt ();
+    for (int d : {0, 3, 7, 14, 30})
+      {
+        auto * a = sub->addAction (d ? tr ("%1 days").arg (d) : tr ("Forever"));
+        a->setCheckable (true);
+        a->setChecked (d == cur);
+        group->addAction (a);
+        connect (a, &QAction::triggered, this, [this, d] {
+            m_settings->setValue ("NBM/WavKeepDays", d);
+            LOG_INFO ("WAV salvati: conservati " << (d ? QString::number (d) + " giorni" : QString {"per sempre"}));
+            nbmPruneSavedWav ();
+          });
+      }
+    ui->menuFile->insertMenu (ui->menuFile->actions ().value (2), sub);
+    auto * t = new QTimer {this};
+    t->setInterval (6 * 3600 * 1000);
+    connect (t, &QTimer::timeout, this, [this] {nbmPruneSavedWav ();});
+    t->start ();
+    QTimer::singleShot (60000, this, [this] {nbmPruneSavedWav ();});
+  }
 
   // G4 popup 6: importazione da MSHV-IC8TEM voce per voce (menu File)
   {
@@ -3743,4 +3771,80 @@ void MainWindow::nbmAircraftKst ()
     });
   if (qEnvironmentVariableIsSet ("NBM_AS_DEMO")) QTimer::singleShot (30000, &dlg, &QDialog::reject);
   dlg.exec ();
+}
+
+// ---------------------------------------------------------------- P2: finestre per famiglia di modi
+QString MainWindow::nbmModeFamily (QString const& mode)
+{
+  static QStringList const ms {"MSK144", "MSKMS", "FSK441", "JTMS", "ISCAT", "JT6M", "PI4"};
+  static QStringList const eme {"Q65", "JT65", "JT4", "Echo"};
+  static QStringList const wspr {"WSPR", "FST4W"};
+  if (ms.contains (mode)) return "MS";
+  if (eme.contains (mode)) return "EME";
+  if (wspr.contains (mode)) return "WSPR";
+  if (mode.isEmpty ()) return {};
+  return "FT";
+}
+
+void MainWindow::nbmSaveFamilyWindows (QString const& family)
+{
+  if (family.isEmpty ()) return;
+  QList<QPair<QString, QWidget *>> const windows {{"Spectrum", m_wideGraph.data ()}, {"MsDisplay", m_fastGraph.data ()},
+                                                  {"Astro", static_cast<QWidget *> (m_astroWidget.data ())},
+                                                  {"Echo", m_echoGraph.data ()}};
+  QStringList open;
+  for (auto const& w : windows)
+    {
+      if (!w.second) continue;
+      m_settings->setValue ("NBM/Windows/" + family + "/" + w.first + "Visible", w.second->isVisible ());
+      if (w.second->isVisible ())
+        {
+          m_settings->setValue ("NBM/Windows/" + family + "/" + w.first + "Geometry", w.second->saveGeometry ());
+          open << w.first;
+        }
+    }
+  LOG_INFO ("Finestre memorizzate per la famiglia " << family << ": aperte " << open.join (", "));
+}
+
+void MainWindow::nbmRestoreFamilyWindows (QString const& family)
+{
+  if (family.isEmpty () || !m_settings->contains ("NBM/Windows/" + family + "/SpectrumVisible")) return;   // prima volta: come la versione
+  QList<QPair<QString, QWidget *>> const windows {{"Spectrum", m_wideGraph.data ()}, {"MsDisplay", m_fastGraph.data ()},
+                                                  {"Astro", static_cast<QWidget *> (m_astroWidget.data ())},
+                                                  {"Echo", m_echoGraph.data ()}};
+  for (auto const& w : windows)
+    {
+      if (!w.second) continue;
+      auto const key = "NBM/Windows/" + family + "/" + w.first;
+      if (!m_settings->contains (key + "Visible")) continue;
+      bool const visible = m_settings->value (key + "Visible").toBool ();
+      if (visible)
+        {
+          auto const g = m_settings->value (key + "Geometry").toByteArray ();
+          if (!g.isEmpty ()) w.second->restoreGeometry (g);
+          if (!w.second->isVisible ()) w.second->show ();
+        }
+      else if (w.second->isVisible () && w.first != "Astro")
+        w.second->hide ();
+    }
+  LOG_INFO ("Finestre ripristinate per la famiglia " << family);
+}
+
+// ---------------------------------------------------------------- P2: WAV salvati conservati per N giorni
+void MainWindow::nbmPruneSavedWav ()
+{
+  int const days = m_settings->value ("NBM/WavKeepDays", 0).toInt ();
+  if (days <= 0) return;
+  auto const dir = m_config.save_directory ();
+  auto const limit = QDateTime::currentDateTime ().addDays (-days);
+  int removed = 0;
+  qint64 bytes = 0;
+  for (auto const& fi : dir.entryInfoList ({"*.wav", "*.c2"}, QDir::Files | QDir::Writable))
+    if (fi.lastModified () < limit)
+      {
+        bytes += fi.size ();
+        if (QFile::remove (fi.absoluteFilePath ())) ++removed;
+      }
+  if (removed) LOG_INFO ("WAV salvati: tolti " << removed << " file piu' vecchi di " << days << " giorni (" << bytes / 1048576 << " MB) da "
+                         << dir.absolutePath ());
 }

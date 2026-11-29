@@ -12070,7 +12070,12 @@ void MainWindow::on_actionErase_ALL_TXT_triggered()          //Erase ALL.TXT
   int ret = MessageBox::query_message (this, tr ("Confirm Erase"),
                                          tr ("Are you sure you want to erase file ALL.TXT?"));
   if(ret==MessageBox::Yes) {
-    QFile f {m_config.writeable_data_dir ().absoluteFilePath ("ALL.TXT")};
+    // NBMODES (P2): con ALL.TXT diviso per mese o anno si cancella il file in uso
+    auto const now = QDateTime::currentDateTimeUtc ();
+    QString name {"ALL.TXT"};
+    if (ui->actionSplit_ALL_TXT_yearly->isChecked ()) name = now.toString ("yyyy") + "-ALL.TXT";
+    if (ui->actionSplit_ALL_TXT_monthly->isChecked ()) name = now.toString ("yyyy-MM") + "-ALL.TXT";
+    QFile f {m_config.writeable_data_dir ().absoluteFilePath (name)};
     f.remove();
     m_RxLog=1;
   }

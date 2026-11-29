@@ -12443,6 +12443,18 @@ Controlla l&apos;antenna</translation>
         <source>«Send» copies the message: paste it in the KST chat (Ctrl+V).</source>
         <translation>«Invia» copia il messaggio: incollalo nella chat KST (Ctrl+V).</translation>
     </message>
+    <message>
+        <source>Keep saved WAV files</source>
+        <translation>Conserva i WAV salvati</translation>
+    </message>
+    <message>
+        <source>%1 days</source>
+        <translation>%1 giorni</translation>
+    </message>
+    <message>
+        <source>Forever</source>
+        <translation>Per sempre</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

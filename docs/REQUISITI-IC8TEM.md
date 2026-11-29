@@ -103,5 +103,5 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | # | Requisito | Stato |
 |---|-----------|-------|
 | P1 | Sonda GPU in processo separato (-50 MB) | FATTO rc4a (nbmodes --nbm-gpu-probe in un processo figlio; il driver OpenGL entra nel programma solo se il waterfall usa la GPU; ripiego nel processo se la sonda non risponde) |
-| P2 | ALL.TXT mensile, conservazione WAV 3/7/14/30 giorni, finestre memorizzate per famiglia di modi | NON ANCORA |
+| P2 | ALL.TXT mensile, conservazione WAV 3/7/14/30 giorni, finestre memorizzate per famiglia di modi | FATTO rc4a (ALL.TXT diviso per mese di serie, aaaa-mm-ALL.TXT, e «Cancella ALL.TXT» cancella il file in uso; File › Conserva i WAV salvati: per sempre, 3, 7, 14, 30 giorni, di serie per sempre; spettro, display MS, astro ed eco aperti/chiusi e posizione memorizzati per famiglia FT, MS, EME, WSPR) |
 | P3 | Niente spot RBN; credenziali nel portachiavi; API SDRplay mai inclusa; VB-CABLE solo link | VINCOLI SEMPRE VALIDI |

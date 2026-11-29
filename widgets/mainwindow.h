@@ -1347,6 +1347,12 @@ private:
   void nbmClusterSpotDialog (QString const& decodedLine);
   void nbmApplyClusterSettings ();
   void nbmImportMshv ();   // G4 popup 6
+  // P2: finestre per famiglia di modi, WAV salvati conservati per N giorni
+  static QString nbmModeFamily (QString const& mode);
+  void nbmSaveFamilyWindows (QString const& family);
+  void nbmRestoreFamilyWindows (QString const& family);
+  void nbmPruneSavedWav ();
+  bool configureModeSetup (QString const& mode);
   // G4 popup 1, 2, 4: aircraft scatter
   void nbmSetupAircraft ();
   void nbmAircraftPoll ();
