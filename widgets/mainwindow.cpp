@@ -103,6 +103,7 @@
 #include "Network/DecodedTime.hpp"
 #include "Audio/soundout.h"
 #include "Audio/soundin.h"
+#include "Audio/NbmSdrInput.hpp"
 #include "Audio/AudioInputSource.hpp"
 #include "Audio/RxAudioBufferPolicy.hpp"
 #include "Modulator/Modulator.hpp"
@@ -581,7 +582,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   m_FFTSize {6192 / 2},         // conservative value to avoid buffer overruns
   m_soundInput {audio_input_source
                 ? audio_input_source.release ()
-                : static_cast<AudioInputSource *> (new SoundInput)},
+                : static_cast<AudioInputSource *> (new nbm::SdrAudioInput)},
   m_modulator {new Modulator {TX_SAMPLE_RATE, NTMAX}},
   m_jttyTxQueue {new TxAudioQueue},
   m_jttyTxStream {new JttyTxStream {*m_jttyTxQueue}},

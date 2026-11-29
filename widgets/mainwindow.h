@@ -1348,6 +1348,9 @@ private:
   void nbmApplyClusterSettings ();
   void nbmImportMshv ();   // G4 popup 6
   void nbmResourcesWindow ();   // T1: Aiuto › Risorse
+  void nbmSdrDialog ();          // S1-S7: sorgente SDR
+  void nbmApplySdrConfig (bool restart);
+  double m_nbmSdrDial {0};
   void nbmLogResources ();
   // P2: finestre per famiglia di modi, WAV salvati conservati per N giorni
   static QString nbmModeFamily (QString const& mode);

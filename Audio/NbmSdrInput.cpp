@@ -1,0 +1,358 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#include "Audio/NbmSdrInput.hpp"
+
+#include "Audio/soundin.h"
+#include "lib/nbm_iqchan.hpp"
+#include "Logger.hpp"
+#include "qt_helpers.hpp"
+
+#include <QAudioDeviceInfo>
+#include <QDataStream>
+#include <QDateTime>
+#include <QFile>
+#include <QMutexLocker>
+#include <QThread>
+#include <QTimer>
+#include <atomic>
+#include <cmath>
+#include <thread>
+
+#include "moc_NbmSdrInput.cpp"
+
+namespace nbm
+{
+  namespace
+  {
+    // Motore "file": WAV stereo 16 bit con I a sinistra e Q a destra (come registrano HDSDR,
+    // SDRuno, SDR Console), ripetuto in tempo reale. Serve per il collaudo senza SDR e per
+    // riascoltare registrazioni I/Q. Il centro viene dalla configurazione (centerHz).
+    class FileIqBackend final : public IqBackend
+    {
+    public:
+      ~FileIqBackend () override {close ();}
+      QString name () const override {return "file";}
+      double sampleRate () const override {return rate_;}
+      double centerHz () const override {return center_;}
+
+      bool open (QVariantMap const& config, QString * error) override
+      {
+        QFile f {config.value ("device").toString ()};
+        if (!f.open (QIODevice::ReadOnly))
+          {
+            if (error) *error = QString {"file I/Q non trovato: %1"}.arg (f.fileName ());
+            return false;
+          }
+        auto const all = f.readAll ();
+        // intestazione RIFF minima: cerca "fmt " e "data"
+        auto chunk = [&] (char const * id) {
+            int p = 12;
+            while (p + 8 <= all.size ())
+              {
+                quint32 len;
+                memcpy (&len, all.constData () + p + 4, 4);
+                if (all.mid (p, 4) == id) return qMakePair (p + 8, int (len));
+                p += 8 + int (len) + (len & 1);
+              }
+            return qMakePair (-1, 0);
+          };
+        auto const fmt = chunk ("fmt ");
+        auto const data = chunk ("data");
+        if (!all.startsWith ("RIFF") || fmt.first < 0 || data.first < 0)
+          {
+            if (error) *error = "il file I/Q non e' un WAV";
+            return false;
+          }
+        quint16 channels, bits;
+        quint32 rate;
+        memcpy (&channels, all.constData () + fmt.first + 2, 2);
+        memcpy (&rate, all.constData () + fmt.first + 4, 4);
+        memcpy (&bits, all.constData () + fmt.first + 14, 2);
+        if (channels != 2 || bits != 16)
+          {
+            if (error) *error = "il file I/Q deve essere WAV stereo a 16 bit (I sinistra, Q destra)";
+            return false;
+          }
+        rate_ = rate;
+        center_ = config.value ("centerHz").toDouble ();
+        int const frames = std::min (data.second, int (all.size ()) - data.first) / 4;
+        iq_.resize (frames);
+        auto const * s = reinterpret_cast<qint16 const *> (all.constData () + data.first);
+        for (int i = 0; i < frames; ++i) iq_[i] = {s[2 * i] / 32768.f, s[2 * i + 1] / 32768.f};
+        if (iq_.empty ())
+          {
+            if (error) *error = "file I/Q vuoto";
+            return false;
+          }
+        run_ = true;
+        thread_ = std::thread {[this] {loop ();}};
+        return true;
+      }
+
+      void close () override
+      {
+        run_ = false;
+        if (thread_.joinable ()) thread_.join ();
+      }
+
+    private:
+      void loop ()
+      {
+        int const block = std::max (256, int (rate_ / 50));     // 20 ms
+        qint64 const t0 = QDateTime::currentMSecsSinceEpoch ();
+        qint64 sent = 0;
+        size_t pos = 0;
+        std::vector<std::complex<float>> buf (block);
+        while (run_)
+          {
+            qint64 const due = qint64 ((QDateTime::currentMSecsSinceEpoch () - t0) * rate_ / 1000.0);
+            if (sent + block > due)
+              {
+                std::this_thread::sleep_for (std::chrono::milliseconds (5));
+                continue;
+              }
+            for (int i = 0; i < block; ++i)
+              {
+                buf[i] = iq_[pos];
+                if (++pos >= iq_.size ()) pos = 0;
+              }
+            if (onSamples) onSamples (buf.data (), block);
+            sent += block;
+          }
+      }
+
+      std::vector<std::complex<float>> iq_;
+      double rate_ {0}, center_ {0};
+      std::atomic<bool> run_ {false};
+      std::thread thread_;
+    };
+  }
+
+  // definiti nei file dei singoli motori (Windows/ExtIO, SDRplay, TCI); qui solo il registro
+  std::unique_ptr<IqBackend> makeExtIoBackend ();
+  std::unique_ptr<IqBackend> makeSdrplayBackend ();
+
+  QStringList iqBackendNames ()
+  {
+    QStringList names {"file"};
+#if defined (Q_OS_WIN)
+    names << "extio";
+#endif
+    names << "sdrplay";
+    return names;
+  }
+
+  std::unique_ptr<IqBackend> makeIqBackend (QString const& name)
+  {
+    if (name == "file") return std::unique_ptr<IqBackend> {new FileIqBackend};
+#if defined (Q_OS_WIN)
+    if (name == "extio") return makeExtIoBackend ();
+#endif
+    if (name == "sdrplay") return makeSdrplayBackend ();
+    return {};
+  }
+
+  SdrAudioInput::SdrAudioInput (QObject * parent)
+    : AudioInputSource {parent}
+    , card_ {new SoundInput {this}}
+    , timer_ {new QTimer {this}}
+  {
+    connect (card_, &AudioInputSource::error, this, &AudioInputSource::error);
+    connect (card_, &AudioInputSource::status, this, &AudioInputSource::status);
+    connect (card_, &AudioInputSource::streamDescriptorChanged, this, [this] (AudioStreamDescriptor d) {
+        if (!backend_) setStreamDescriptor (d);
+      });
+    timer_->setTimerType (Qt::PreciseTimer);
+    timer_->setInterval (20);
+    connect (timer_, &QTimer::timeout, this, &SdrAudioInput::pump);
+  }
+
+  SdrAudioInput::~SdrAudioInput ()
+  {
+    stopSdr ();
+  }
+
+  void SdrAudioInput::setConfig (QVariantMap config)
+  {
+    auto const key = [] (QVariantMap const& c) {
+        return QStringList {c.value ("enabled").toString (), c.value ("backend").toString (),
+                            c.value ("device").toString (), c.value ("rate").toString ()}.join ('|');
+      };
+    bool const changed = key (config) != key (config_);
+    config_ = config;
+    // la sorgente audio e' gia' partita (scheda o SDR): se cambia il motore la si riavvia
+    if (changed && lastSink_)
+      start (lastDevice_, lastFrames_, lastSink_.data (), lastDownSample_, lastChannel_);
+    else
+      applyDial ();
+  }
+
+  void SdrAudioInput::setDial (double rfHz)
+  {
+    dialRf_ = rfHz;
+    applyDial ();
+  }
+
+  void SdrAudioInput::applyDial ()
+  {
+    if (!backend_) return;
+    double const ifHz = dialRf_ - config_.value ("loOffsetHz").toDouble ();
+    QMutexLocker lock {&mutex_};
+    if (!channel_) return;
+    // se il canale esce dalla banda e il motore puo' risintonizzare, sposta il centro
+    channel_->setDial (ifHz);
+    if (!channel_->inBand () && backend_->setCenterHz (ifHz + 50000.0))
+      channel_->setCenter (backend_->centerHz ());
+    channel_->setGain (std::pow (10.0, config_.value ("gainDb", 0.0).toDouble () / 20.0));
+    LOG_INFO ("SDR: sintonia RF " << qint64 (dialRf_) << " Hz, FI " << qint64 (ifHz) << " Hz, centro "
+              << qint64 (backend_->centerHz ()) << " Hz" << (channel_->inBand () ? "" : " (FUORI BANDA)"));
+  }
+
+  void SdrAudioInput::start (QAudioDeviceInfo const& device, int framesPerBuffer,
+                             AudioDevice * sink, unsigned downSampleFactor,
+                             AudioDevice::Channel channel)
+  {
+    lastDevice_ = device;
+    lastFrames_ = framesPerBuffer;
+    lastSink_ = sink;
+    lastDownSample_ = downSampleFactor;
+    lastChannel_ = channel;
+    if (!config_.value ("enabled").toBool ())
+      {
+        stopSdr ();
+        card_->start (device, framesPerBuffer, sink, downSampleFactor, channel);
+        return;
+      }
+    card_->stop ();
+    if (downSampleFactor != 4)
+      {
+        Q_EMIT error (tr ("SDR input needs the 48 kHz audio path (downsample factor 4)."));
+        return;
+      }
+    startSdr (sink);
+  }
+
+  void SdrAudioInput::startSdr (AudioDevice * sink)
+  {
+    stopSdr ();
+    auto const name = config_.value ("backend", "file").toString ();
+    backend_ = makeIqBackend (name);
+    if (!backend_)
+      {
+        Q_EMIT error (tr ("SDR source \"%1\" is not available on this computer.").arg (name));
+        return;
+      }
+    if (!sink || !sink->initialize (QIODevice::WriteOnly, AudioDevice::Mono))
+      {
+        backend_.reset ();
+        Q_EMIT error (tr ("Failed to initialize audio sink device"));
+        return;
+      }
+    sink_ = sink;
+    backend_->onSamples = [this] (std::complex<float> const * x, int n) {
+        QMutexLocker lock {&mutex_};
+        if (!channel_ || suspended_) return;
+        channel_->process (x, n, pending_);
+        if (pending_.size () > 48000 * 2)          // oltre 2 s non consumati: si perde il piu' vecchio
+          {
+            pending_.erase (pending_.begin (), pending_.end () - 48000);
+            ++overflows_;
+          }
+      };
+    QString err;
+    if (!backend_->open (config_, &err))
+      {
+        backend_.reset ();
+        sink_ = nullptr;
+        LOG_ERROR ("SDR: apertura " << name << " non riuscita: " << err);
+        Q_EMIT error (tr ("SDR source \"%1\": %2").arg (name, err));
+        return;
+      }
+    {
+      QMutexLocker lock {&mutex_};
+      channel_.reset (new IqChannel {backend_->sampleRate (), backend_->centerHz (),
+                                     dialRf_ - config_.value ("loOffsetHz").toDouble ()});
+      pending_.clear ();
+      suspended_ = false;
+    }
+    applyDial ();
+    frames_ = 0;
+    overflows_ = 0;
+    AudioStreamDescriptor d;
+    d.sample_rate_hz = 48000;
+    d.sample_encoding = AudioStreamDescriptor::SampleEncoding::SignedInteger;
+    d.sample_size_bits = 16;
+    d.byte_order = AudioStreamDescriptor::ByteOrder::LittleEndian;
+    d.channel_count = 1;
+    d.channel_layout = AudioStreamDescriptor::ChannelLayout::Mono;
+    d.clock_domain = AudioStreamDescriptor::ClockDomain::SystemClock;
+    d.timing_evidence = AudioStreamDescriptor::TimingEvidence::CaptureTimeAnchored;
+    setStreamDescriptor (d);
+    timer_->start ();
+    auto const text = QString {"SDR %1: %2 kS/s, centro %3 MHz"}
+      .arg (name).arg (backend_->sampleRate () / 1000.0, 0, 'f', 1).arg (backend_->centerHz () / 1e6, 0, 'f', 4);
+    LOG_INFO (text);
+    Q_EMIT sdrStatus (text);
+    Q_EMIT status (text);
+  }
+
+  void SdrAudioInput::stopSdr ()
+  {
+    timer_->stop ();
+    if (backend_)
+      {
+        backend_->close ();
+        backend_.reset ();
+        LOG_INFO ("SDR: chiuso");
+      }
+    QMutexLocker lock {&mutex_};
+    channel_.reset ();
+    pending_.clear ();
+  }
+
+  void SdrAudioInput::pump ()
+  {
+    std::vector<short> out;
+    {
+      QMutexLocker lock {&mutex_};
+      out.swap (pending_);
+    }
+    if (out.empty () || !sink_ || suspended_) return;
+    sink_->write (reinterpret_cast<char const *> (out.data ()), qint64 (out.size () * sizeof (short)));
+    frames_ += qint64 (out.size ());
+  }
+
+  void SdrAudioInput::suspend ()
+  {
+    if (!backend_) {card_->suspend (); return;}
+    {
+      QMutexLocker lock {&mutex_};
+      suspended_ = true;
+      pending_.clear ();
+    }
+    if (sink_) sink_->finishInput ();
+  }
+
+  void SdrAudioInput::resume ()
+  {
+    if (!backend_) {card_->resume (); return;}
+    if (sink_) sink_->reset ();
+    QMutexLocker lock {&mutex_};
+    suspended_ = false;
+  }
+
+  void SdrAudioInput::stop ()
+  {
+    lastSink_ = nullptr;
+    if (!backend_) {card_->stop (); return;}
+    if (sink_) sink_->finishInput ();
+    stopSdr ();
+    sink_ = nullptr;
+    clearStreamDescriptor ();
+  }
+
+  void SdrAudioInput::reset (bool reportDroppedFrames)
+  {
+    if (!backend_) {card_->reset (reportDroppedFrames); return;}
+    if (sink_) sink_->reset ();
+  }
+}

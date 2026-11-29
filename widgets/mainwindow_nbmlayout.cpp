@@ -92,6 +92,11 @@
 #include "NbmPingDisplay.hpp"
 #include "NbmMshvEngine.hpp"
 #include "nbm_ms_txgen.hpp"
+#include "Audio/NbmSdrInput.hpp"
+#include <QFormLayout>
+#include <QDoubleSpinBox>
+#include <QFileDialog>
+#include <QDialogButtonBox>
 #include "NbmResources.hpp"
 #include "lib/nbm_mscleaner.hpp"
 #include "NbmAircraft.hpp"
@@ -1196,6 +1201,28 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     connect (t, &QTimer::timeout, this, [this] {nbmPruneSavedWav ();});
     t->start ();
     QTimer::singleShot (60000, this, [this] {nbmPruneSavedWav ();});
+  }
+
+  // S1-S7: ricezione da SDR (menu File); la frequenza della radio segue nel canale I/Q
+  {
+    auto * act = new QAction {tr ("SDR receive source…"), this};
+    connect (act, &QAction::triggered, this, [this] {nbmSdrDialog ();});
+    ui->menuFile->insertAction (ui->menuFile->actions ().value (0), act);
+    nbmApplySdrConfig (false);
+    auto * t = new QTimer {this};
+    t->setInterval (500);
+    connect (t, &QTimer::timeout, this, [this] {
+        double const rf = double (m_operatingFrequency.rx ());
+        if (rf > 0 && rf != m_nbmSdrDial)
+          {
+            m_nbmSdrDial = rf;
+            if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
+              QMetaObject::invokeMethod (sdr, "setDial", Qt::QueuedConnection, Q_ARG (double, rf));
+          }
+      });
+    t->start ();
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_SDR_DEMO"))
+      QTimer::singleShot (4000, this, [this] {nbmSdrDialog ();});
   }
 
   // G4 popup 6: importazione da MSHV-IC8TEM voce per voce (menu File)
@@ -4094,4 +4121,96 @@ void MainWindow::nbmGenMsTxWave (char const * message, char * msgsent)
   std::fill_n (msgsent, 37, ' ');
   std::copy (text.cbegin (), text.cbegin () + std::min (37, int (text.size ())), msgsent);
   LOG_INFO ("TX MS " << m_nbmPing->msMode () << ": \"" << text.constData () << "\" " << n << " campioni a 48 kHz");
+}
+
+// S1-S7: configurazione della sorgente SDR (impostazioni NBM/Sdr/*) passata alla sorgente audio
+void MainWindow::nbmApplySdrConfig (bool restart)
+{
+  auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput);
+  if (!sdr) return;
+  QVariantMap c;
+  c["enabled"] = m_settings->value ("NBM/Sdr/Enabled", false).toBool ();
+  c["backend"] = m_settings->value ("NBM/Sdr/Backend", "file").toString ();
+  c["device"] = m_settings->value ("NBM/Sdr/Device").toString ();
+  c["centerHz"] = m_settings->value ("NBM/Sdr/CenterHz", 28000000.0).toDouble ();
+  c["rate"] = m_settings->value ("NBM/Sdr/Rate", 192000.0).toDouble ();
+  c["loOffsetHz"] = m_settings->value ("NBM/Sdr/LoOffsetHz", 0.0).toDouble ();
+  c["gainDb"] = m_settings->value ("NBM/Sdr/GainDb", 0.0).toDouble ();
+  QMetaObject::invokeMethod (sdr, "setConfig", Qt::QueuedConnection, Q_ARG (QVariantMap, c));
+  LOG_INFO ("SDR: configurazione " << (c["enabled"].toBool () ? "accesa" : "spenta") << ", motore "
+            << c["backend"].toString () << ", centro " << c["centerHz"].toDouble () << " Hz, LO transverter "
+            << c["loOffsetHz"].toDouble () << " Hz");
+  if (restart && m_monitoring && !m_tci_audio) startSoundcardInputStream ();
+}
+
+void MainWindow::nbmSdrDialog ()
+{
+  QDialog d {this};
+  d.setWindowTitle (tr ("SDR receive source"));
+  auto * form = new QFormLayout;
+  auto * enabled = new QCheckBox {tr ("Receive from the SDR instead of the sound card (TX stays on the radio)")};
+  enabled->setChecked (m_settings->value ("NBM/Sdr/Enabled", false).toBool ());
+  form->addRow (enabled);
+  auto * backend = new QComboBox;
+  QMap<QString, QString> labels {{"file", tr ("I/Q WAV file (I left, Q right)")},
+                                 {"extio", tr ("ExtIO DLL (HDSDR; IC-7610 I/Q with the Icom DLL)")},
+                                 {"sdrplay", tr ("SDRplay RSP (SDRplay API 3.x)")}};
+  for (auto const& n : nbm::iqBackendNames ()) backend->addItem (labels.value (n, n), n);
+  backend->setCurrentIndex (qMax (0, backend->findData (m_settings->value ("NBM/Sdr/Backend", "file"))));
+  form->addRow (tr ("Source"), backend);
+  auto * device = new QLineEdit {m_settings->value ("NBM/Sdr/Device").toString ()};
+  auto * browse = new QPushButton {tr ("Browse…")};
+  auto * row = new QHBoxLayout;
+  row->addWidget (device, 1);
+  row->addWidget (browse);
+  form->addRow (tr ("File or DLL"), row);
+  connect (browse, &QPushButton::clicked, &d, [&] {
+      auto const f = QFileDialog::getOpenFileName (&d, tr ("SDR source"), device->text (),
+                                                   backend->currentData () == "file" ? tr ("WAV (*.wav)") : tr ("DLL (*.dll)"));
+      if (!f.isEmpty ()) device->setText (QDir::toNativeSeparators (f));
+    });
+  auto * center = new QDoubleSpinBox;
+  center->setDecimals (6);
+  center->setRange (0.001, 6000.0);
+  center->setSuffix (" MHz");
+  center->setValue (m_settings->value ("NBM/Sdr/CenterHz", 28000000.0).toDouble () / 1e6);
+  form->addRow (tr ("Center frequency (IF)"), center);
+  auto * rate = new QComboBox;
+  for (int r : {48000, 96000, 192000, 384000, 768000, 2000000, 2048000}) rate->addItem (QString::number (r), r);
+  rate->setCurrentIndex (qMax (0, rate->findData (m_settings->value ("NBM/Sdr/Rate", 192000.0).toInt ())));
+  form->addRow (tr ("Sample rate (S/s)"), rate);
+  auto * lo = new QDoubleSpinBox;
+  lo->setDecimals (6);
+  lo->setRange (-6000.0, 6000.0);
+  lo->setSuffix (" MHz");
+  lo->setValue (m_settings->value ("NBM/Sdr/LoOffsetHz", 0.0).toDouble () / 1e6);
+  form->addRow (tr ("Transverter offset (RF − IF)"), lo);
+  auto * gain = new QDoubleSpinBox;
+  gain->setRange (-40.0, 40.0);
+  gain->setSuffix (" dB");
+  gain->setValue (m_settings->value ("NBM/Sdr/GainDb", 0.0).toDouble ());
+  form->addRow (tr ("Audio gain"), gain);
+  auto * note = new QLabel {tr ("The SDRplay API and the Icom ExtIO DLL are not included: install them from "
+                                "<a href=\"https://www.sdrplay.com/api/\">sdrplay.com</a> and from the Icom site. "
+                                "Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.")};
+  note->setWordWrap (true);
+  note->setOpenExternalLinks (true);
+  form->addRow (note);
+  auto * buttons = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel};
+  connect (buttons, &QDialogButtonBox::accepted, &d, &QDialog::accept);
+  connect (buttons, &QDialogButtonBox::rejected, &d, &QDialog::reject);
+  auto * v = new QVBoxLayout {&d};
+  v->addLayout (form);
+  v->addWidget (buttons);
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_SDR_DEMO"))
+    QTimer::singleShot (3000, &d, &QDialog::reject);
+  if (d.exec () != QDialog::Accepted) return;
+  m_settings->setValue ("NBM/Sdr/Enabled", enabled->isChecked ());
+  m_settings->setValue ("NBM/Sdr/Backend", backend->currentData ());
+  m_settings->setValue ("NBM/Sdr/Device", device->text ());
+  m_settings->setValue ("NBM/Sdr/CenterHz", center->value () * 1e6);
+  m_settings->setValue ("NBM/Sdr/Rate", rate->currentData ());
+  m_settings->setValue ("NBM/Sdr/LoOffsetHz", lo->value () * 1e6);
+  m_settings->setValue ("NBM/Sdr/GainDb", gain->value ());
+  nbmApplySdrConfig (true);
 }
