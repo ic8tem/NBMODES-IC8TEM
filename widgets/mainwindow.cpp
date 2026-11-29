@@ -1137,7 +1137,11 @@ MainWindow::MainWindow(QDir const& temp_directory,
   ui->actionJTTY->setActionGroup(modeGroup);
   // NBMODES-IC8TEM: FST4, FST4W, JTTY, JT4 e JT9 non sono tra i modi del programma. Restano raggiungibili
   // solo dalle prove automatiche (--test-mode), che verificano il codice comune di WSJT-X.
-  for (auto * a : {ui->actionFST4, ui->actionFST4W, ui->actionJTTY, ui->actionQSG_FST4, ui->actionJT4, ui->actionJT9, ui->actionQRA64}) a->setVisible (false);
+  // (setVisible (false) disabilita anche l'azione in Qt: nelle prove automatiche restano visibili)
+  if (!QStandardPaths::isTestModeEnabled ())
+    for (auto * a : {ui->actionFST4, ui->actionFST4W, ui->actionJTTY, ui->actionQSG_FST4, ui->actionJT4, ui->actionJT9, ui->actionQRA64}) a->setVisible (false);
+  else
+    ui->actionQRA64->setVisible (false);
   ui->actionMSK144->setActionGroup(modeGroup);
   ui->actionQ65->setActionGroup(modeGroup);
   ui->actionFreqCal->setActionGroup(modeGroup);

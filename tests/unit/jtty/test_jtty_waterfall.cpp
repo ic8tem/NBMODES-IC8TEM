@@ -51,7 +51,8 @@ public:
 
   void clickRow (int row)
   {
-    QMouseEvent event {QEvent::MouseButtonDblClick, QPointF (100, 30 + row),
+    // G2: scala in basso, il waterfall parte da y = 0
+    QMouseEvent event {QEvent::MouseButtonDblClick, QPointF (100, row),
                        Qt::LeftButton, Qt::LeftButton, Qt::NoModifier};
     mouseDoubleClickEvent (&event);
   }
