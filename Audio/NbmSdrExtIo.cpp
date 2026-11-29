@@ -5,7 +5,9 @@
 #include "Audio/NbmSdrInput.hpp"
 
 #if defined (Q_OS_WIN)
+#include <QFile>
 #include <QLibrary>
+#include <cstring>
 #include <QMutex>
 #include <atomic>
 #include <cstdint>
@@ -45,6 +47,24 @@ namespace nbm
       bool open (QVariantMap const& config, QString * error) override
       {
         auto fail = [&] (QString const& e) {if (error) *error = e; lib_.unload (); return false;};
+        // le ExtIO per HDSDR sono quasi tutte a 32 bit: NBMODES (64 bit) non puo' caricarle
+        {
+          QFile f {config.value ("device").toString ()};
+          if (f.open (QIODevice::ReadOnly))
+            {
+              auto const h = f.read (4096);
+              quint32 pe = 0;
+              if (h.size () > 0x40) std::memcpy (&pe, h.constData () + 0x3c, 4);
+              if (pe + 6 < quint32 (h.size ()) && h.mid (int (pe), 4) == QByteArray ("PE\0\0", 4))
+                {
+                  quint16 machine = 0;
+                  std::memcpy (&machine, h.constData () + pe + 4, 2);
+                  if (machine == 0x14c)
+                    return fail ("questa DLL ExtIO e' a 32 bit e NBMODES e' a 64 bit: non si puo' caricare "
+                                 "(per l'IC-7610 usare \"IC-7610 diretto\"; per le altre e' previsto un ponte a 32 bit)");
+                }
+            }
+        }
         lib_.setFileName (config.value ("device").toString ());
         if (!lib_.load ()) return fail (QString {"DLL ExtIO non caricata: %1"}.arg (lib_.errorString ()));
         auto sym = [&] (char const * n) {return lib_.resolve (n);};
