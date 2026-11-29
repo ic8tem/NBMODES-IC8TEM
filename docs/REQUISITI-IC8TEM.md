@@ -129,3 +129,14 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | gio 3/12 18:30 | Sorgente SDR (SDRplay/RSP1, TCI SunSDR/Thetis): T2 ascolto FT8/FT4/FT2 a banda larga in HF per le spedizioni, popup 7 doppio ascolto SDR + radio, popup 9 SDRangel |
 | ven 4/12 13:30 | Doppio ascolto MSK144 (144.360) + FSK441 (144.370, indicata dall'utente) dall'RSP1 (SDRplay) sull'uscita del transverter: due canali dallo stesso flusso IQ, due decoder in parallelo, due display MS; la trasmissione resta una sola (radio) nel modo della stazione chiamata. Dipende da mer 2/12 (FSK441) e gio 3/12 (sorgente SDR) |
 | dopo | T3 segnalazione DX multimodo (dopo le misure di T1), decoder SD di MSHV, popup 3 LIVETROPOVHF, B1/B2 (frequenze da chiarire), rc5 Multi Answer |
+
+## Sorgenti SDR (richiesta del 29/11: inserire tutte le estensioni)
+| # | Requisito | Stato |
+|---|-----------|-------|
+| S1 | SDRplay API diretta (RSP1 e famiglia RSP); l'API non si include nell'installer, solo il collegamento al sito SDRplay | NON ANCORA – gio 3/12 18:30 |
+| S2 | TCI con flusso I/Q (ExpertSDR/SunSDR e compatibili), oltre all'audio gia' presente | NON ANCORA – gio 3/12 18:30 |
+| S3 | SoapySDR: RTL-SDR, Airspy, HackRF, LimeSDR, PlutoSDR e gli altri moduli Soapy | NON ANCORA – dopo 4/12 |
+| S4 | Librerie dirette dove servono: librtlsdr, libairspy / libairspyhf (Airspy HF+), libhackrf, LimeSuite, libiio (PlutoSDR), UHD (USRP) | NON ANCORA – dopo 4/12 |
+| S5 | ExtIO (Windows, DLL di HDSDR), compresa l'uscita I/Q dell'IC-7610 con la DLL Icom (non inclusa nell'installer) | NON ANCORA – dopo 4/12 |
+| S6 | Protocollo OpenHPSDR 1 e 2 (ANAN, Hermes-Lite 2) senza passare da Thetis | NON ANCORA – dopo 4/12 |
+| S7 | Sorgenti di rete: rtl_tcp, SpyServer (Airspy), KiwiSDR (websocket, anche per l'ascolto remoto delle spedizioni), API REST di SDRangel (popup 9) | NON ANCORA – dopo 4/12 |
