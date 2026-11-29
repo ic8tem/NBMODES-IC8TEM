@@ -40,7 +40,7 @@ if (CPACK_GENERATOR MATCHES "NSIS")
   # NSIS File requires backslashes in absolute Windows paths.
   string (REPLACE "/" "\\" WSJTX_NSIS_LAUNCHER "${WSJTX_NSIS_LAUNCHER}")
 
-  set (CPACK_NSIS_INSTALL_ROOT "C:\\WSJT")
+  set (CPACK_NSIS_INSTALL_ROOT "C:")   # NBMODES-IC8TEM: cartella proposta C:\\NBMODES-IC8TEM (richiesta IC8TEM 29/11)
 
   # set the install/unistall icon used for the installer itself
   # There is a bug in NSI that does not handle full unix paths properly.
