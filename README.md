@@ -1,57 +1,69 @@
-![WSJT-X](wsjtx_icon.webp)
+# NBMODES-IC8TEM
 
-# Weak Signal Communication Software
+**Italiano** · [English](#english)
 
-## Programs
+NBMODES-IC8TEM è un programma per i modi digitali a banda stretta del radioamatore (FT8, FT4, Q65, MSK144, FSK441, JT65, WSPR e altri), a cura di **Costantino Cerrotta • IC8TEM**.
 
-*WSJT-X*, *MAP65*, and *QMAP* are open-source, multi-platform programs designed for weak-signal digital communication by amateur radio. *WSJT-X* works with a standard SSB transceiver, while *MAP65* and *QMAP* use wideband SDR-style hardware. The programs are open source, free of charge, and licensed under the GNU General Public License. These program names are trademarks of the WSJT Development Team; see [TRADEMARK.md](TRADEMARK.md) for our policy on their use.
+> **Lavori in corso: esistono solo versioni di collaudo.** Le versioni di collaudo sono release in bozza, visibili solo all'autore; l'aggiornamento automatico non le offre.
 
-They can be built and used on Windows, macOS, and Linux.
+## Versione modificata di WSJT-X
 
-*WSJT-X* implements communication protocols or "modes" called **FST4**, **FST4W**, **FT4**, **FT8**, **JT4**, **JT9**, **JT65**, **JTTY**, **MSK144**, **Q65**, **WSPR**, and **Echo**. Its two-way modes are designed for making reliable, confirmed QSOs in a wide variety of weak-signal propagation circumstances. Most use timed Transmit/Receive sequences of specific lengths, synchronized with UTC. **JTTY** supports fast RTTY-like contest exchanges and other keyboard-to-keyboard communication. **WSPR** and **FST4W** are for probing potential propagation paths with low-power transmissions, and **Echo** is for detecting and measuring reflections of your own signals from the Moon.
+NBMODES-IC8TEM è **basato su WSJT-X 3.3.0-beta8** (Joe Taylor K1JT e WSJT Development Group) ed è una sua **versione modificata**, sviluppata da IC8TEM **dal 26 novembre 2026**.
 
-*MAP65* implements a wideband receiver for **JT65** and **Q65** signals, optimized for EME on the VHF/UHF bands. It can be used together with *Linrad* (by SM5BSZ) or with direct input from a soundcard, FUNcube Dongle, or similar hardware. The program decodes all **JT65** or **Q65** signals in a passband up to 90 kHz wide, producing a sorted band map of decoded callsigns. In a dual-polarization system, *MAP65* optimally matches the linear polarization angle of each signal, thereby eliminating problems with Faraday rotation and spatial polarization offsets. *MAP65* also handles T/R switching and generates suitable messages and audio waveforms for the selected mode.
+- **Non è il WSJT-X ufficiale** e non è approvato né supportato dal WSJT Development Team. I problemi di questa versione vanno segnalati a IC8TEM, **non** agli autori di WSJT-X.
+- WSJT-X™, MAP65™ e QMAP™ sono marchi del WSJT Development Team (vedi [TRADEMARK.md](TRADEMARK.md)). Per questo il programma, gli eseguibili (`nbmodes`, `nbmodes-decoder`, `nbmodes-wsprd`) e l'installatore hanno il nome NBMODES-IC8TEM.
+- Le modifiche principali sono descritte in [docs/REQUISITI-IC8TEM.md](docs/REQUISITI-IC8TEM.md) e nelle note di ogni versione. Nel sorgente le parti nuove o modificate sono segnate con `NBMODES-IC8TEM` (o `NBMODES`).
+- Il README originale di WSJT-X è conservato in [README.WSJT-X.md](README.WSJT-X.md).
+- Le installazioni di NBMODES-IC8TEM **non** sono firmate con il certificato del progetto WSJT-X (SignPath): quella firma riguarda solo le release ufficiali di WSJT-X.
 
-*QMAP* is similar to *MAP65* in providing wideband reception of signals over a full EME sub-band. It works cooperatively with *WSJT-X*, supporting the **Q65** mode in both 30-second and 60-second submodes. The *QMAP* + *WSJT-X* combination provides full rig control and Doppler compensation for the EME (Earth-Moon-Earth) path.
+## Licenza
 
-## Mode Details
+NBMODES-IC8TEM è software libero distribuito con la **GNU General Public License versione 3** (vedi [COPYING](COPYING)), come WSJT-X da cui deriva. Ogni versione pubblicata viene compilata da GitHub Actions a partire dal sorgente di questo repository, che resta disponibile per ogni versione. Nessuna garanzia.
 
-**JT4**, **JT9**, and **JT65** use nearly identical message structure, efficient compression of messages for minimal QSOs, and 60-second T/R sequences. **JT4** and **JT65** were designed for EME on the VHF, UHF, and microwave bands, while **JT9** is optimized for the MF and HF bands. **JT9** is about 1 dB more sensitive than **JT65** while using less than 10% of the bandwidth.
+- WSJT-X — Copyright © 2001-2026 Joe Taylor K1JT, Bill Somerville G4WJS e WSJT Development Group — GPLv3.
+- Modifiche e parti nuove — Copyright © 2026 Costantino Cerrotta IC8TEM — GPLv3.
 
-**FT4** and **FT8** use T/R cycles of only 7.5 and 15 s, respectively. They have become extremely popular for world-wide DXing on the HF bands. **MSK144** is designed for Meteor Scatter on the VHF bands. **Q65** offers submodes with T/R sequence lengths from 15 seconds to 5 minutes, and a wide range of tone spacings. Particular Q65 submodes are highly recommended for EME, ionospheric scatter, and other weak signal work on VHF, UHF, and microwave bands. These modes include message formats explicitly supporting nonstandard callsigns and some popular radio contests.
+## Codici di altri programmi
 
-**FST4** and **FST4W** are designed particularly for the LF and MF bands. On these bands their fundamental sensitivities are better than other *WSJT-X* modes with the same sequence lengths, approaching the theoretical limits for their rates of information throughput. **FST4** is optimized for two-way QSOs, while **FST4W** is for quasi-beacon transmissions of **WSPR**-style messages. **FST4** and **FST4W** do not require the strict, independent time synchronization and phase locking of modes like EbNaut.
+| Che cosa | Da | Licenza | Uso |
+|---|---|---|---|
+| Base del programma, decoder ed encoder | WSJT-X 3.3.0-beta8 — K1JT e WSJT Development Group — <https://github.com/WSJTX/wsjtx> | GPLv3 | base |
+| Decoder FT8 multithread (`lib/ft8var`) | JTDX — UA3DJY, ES1JA e team JTDX — <https://sourceforge.net/projects/jtdx/> | GPLv3 | già nella beta8 |
+| superldpc, passaggio LDPC in più per FT8 (`lib/superldpc`) | Decodium 4.0 Core Shannon — IU8LMC e collaboratori — <https://github.com/iu8lmc/Decodium-4.0-Core-Shannon> | GPLv3 | file copiati, vedi `lib/superldpc/ORIGINE.txt` |
+| Recupero del drift FT8/FT4 (`lib/nbm_ftdrift.hpp`, `lib/nbm_ft8drift.cpp`) | MadModem — Lucian-Ioan Papadopol IZ6NNH — <https://github.com/l-papadopol/MM> | GPLv3 | algoritmo, parametri e routine DSP portati; grazie a IZ6NNH anche per la condivisione di idee |
+| Display meteor scatter, noise blanker, importazione delle impostazioni | MSHV — Hrisimir Hristov LZ2HV — <https://sourceforge.net/projects/mshv/>; MSHV-IC8TEM — <https://github.com/ic8tem/MSHV-IC8TEM> | GPLv3 | codice e comportamento ripresi |
+| Controllo delle radio | Hamlib — The Hamlib Group — <https://hamlib.github.io> | LGPL 2.1 o successiva | libreria |
+| Grafici | QCustomPlot — Emanuel Eichhammer | GPLv3 | già in WSJT-X |
 
-The [WSJT-X User Guide](https://wsjtx.github.io/wsjtx/guide-full.html) documents operating procedures, mode details, configuration, and platform installation.
+**Dati scaricati o inclusi:** CALL3.TXT (WSJT-X Improved DG2YCB, W7GJ, JTDX), cty.dat (AD1C, vedi `cty.dat_copyright.txt`), elenco utenti LoTW (ARRL), locatori G7VRD, report PSKReporter (N1DQ). Restano dei rispettivi autori.
 
-## Building from source
+Se trovi un tuo lavoro qui senza il giusto riconoscimento, scrivi a IC8TEM: verrà corretto.
 
-The [source-build guide](doc/user_guide/en/install-from-source.adoc) is the
-maintained reference for developer builds, including the supported Windows
-MSYS2 environment, required dependencies, tests, installation, and common
-failures. Contributors should also read [CONTRIBUTING.md](CONTRIBUTING.md) for
-the public and private repository workflow.
+## Contatti
 
-## Support and contributing
+ccerrotta@gmail.com · ic8tem@gmail.com · [qrz.com/db/ic8tem](https://www.qrz.com/db/ic8tem) · [ko-fi.com/ic8tem](https://ko-fi.com/ic8tem)
 
-The [project website](https://wsjtx.github.io/wsjtx/) provides release downloads
-and documentation. The User Guide is the first place to look for operating and
-setup help. Questions and general discussion can go to
-the [WSJT-X user group](https://wsjtx.groups.io/g/main) or the
-[wsjt-devel mailing list](https://sourceforge.net/p/wsjt/mailman/wsjt-devel/).
-[GitHub Discussions](https://github.com/WSJTX/wsjtx/discussions) is also
-available.
+---
 
-Source code, bug reports, and pull requests are hosted in the public
-[WSJTX/wsjtx repository](https://github.com/WSJTX/wsjtx). See the
-[contribution guide](https://github.com/WSJTX/wsjtx/blob/master/CONTRIBUTING.md)
-for repository and development guidance.
+<a id="english"></a>
+## English
 
-## License
+NBMODES-IC8TEM is a program for narrow-band amateur radio digital modes (FT8, FT4, Q65, MSK144, FSK441, JT65, WSPR and more), by **Costantino Cerrotta • IC8TEM**.
 
-WSJT-X, MAP65, and QMAP are free software licensed under the GNU General Public
-License version 3. See [COPYING](COPYING) for the full license.
+> **Work in progress: test builds only.** Test builds are draft releases, visible only to the author and never offered by the automatic updater.
 
-## Code Signing Policy
+### A modified version of WSJT-X
 
-Windows installers for GA releases are Authenticode-signed. Free code signing is provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). Signed installers are built from the source in this repository by GitHub Actions and signed only through that verified pipeline.
+NBMODES-IC8TEM is **based on WSJT-X 3.3.0-beta8** (Joe Taylor K1JT and the WSJT Development Group) and is a **modified version** of it, developed by IC8TEM **since 26 November 2026**.
+
+- **It is not the official WSJT-X** and is not endorsed or supported by the WSJT Development Team. Please report problems with this version to IC8TEM, **not** to the WSJT-X authors.
+- WSJT-X™, MAP65™ and QMAP™ are trademarks of the WSJT Development Team (see [TRADEMARK.md](TRADEMARK.md)); the program, its executables and its installer are therefore named NBMODES-IC8TEM.
+- The main changes are listed in [docs/REQUISITI-IC8TEM.md](docs/REQUISITI-IC8TEM.md) and in the notes of each release; new or changed code is marked `NBMODES-IC8TEM` (or `NBMODES`).
+- The original WSJT-X README is kept in [README.WSJT-X.md](README.WSJT-X.md).
+- NBMODES-IC8TEM packages are **not** signed with the WSJT-X project certificate (SignPath), which covers official WSJT-X releases only.
+
+### License
+
+Free software under the **GNU General Public License version 3** (see [COPYING](COPYING)), like WSJT-X. Every published version is built by GitHub Actions from the source in this repository, which stays available for every version. No warranty.
+
+WSJT-X © 2001-2026 K1JT, G4WJS and the WSJT Development Group (GPLv3); changes and new code © 2026 Costantino Cerrotta IC8TEM (GPLv3). Third-party code and data: see the table above (JTDX, Decodium, MadModem, MSHV, Hamlib, QCustomPlot; CALL3.TXT, cty.dat, LoTW, G7VRD, PSKReporter).

@@ -12491,6 +12491,110 @@ Controlla l&apos;antenna</translation>
         <source>CPU now = percentage of one core in the last 2 s (%1 cores). Every 5 minutes the same values go into the verbose log as RISORSE lines, for before/after comparisons.</source>
         <translation>CPU ora = percentuale di un nucleo negli ultimi 2 s (%1 nuclei). Ogni 5 minuti gli stessi valori vanno nel log verboso come righe RISORSE, per i confronti prima/dopo.</translation>
     </message>
+    <message>
+        <source>SDR receive source…</source>
+        <translation>Sorgente SDR in ricezione…</translation>
+    </message>
+    <message>
+        <source>SDR receive source</source>
+        <translation>Sorgente SDR in ricezione</translation>
+    </message>
+    <message>
+        <source>Receive from the SDR instead of the sound card (TX stays on the radio)</source>
+        <translation>Ricevi dall'SDR al posto della scheda audio (la TX resta sulla radio)</translation>
+    </message>
+    <message>
+        <source>I/Q WAV file (I left, Q right)</source>
+        <translation>File WAV I/Q (I a sinistra, Q a destra)</translation>
+    </message>
+    <message>
+        <source>ExtIO DLL (HDSDR; IC-7610 I/Q with the Icom DLL)</source>
+        <translation>DLL ExtIO (HDSDR; I/Q dell'IC-7610 con la DLL Icom)</translation>
+    </message>
+    <message>
+        <source>SDRplay RSP (SDRplay API 3.x)</source>
+        <translation>SDRplay RSP (API SDRplay 3.x)</translation>
+    </message>
+    <message>
+        <source>TCI I/Q (ExpertSDR, SunSDR; address in File or DLL, e.g. localhost:40001)</source>
+        <translation>TCI I/Q (ExpertSDR, SunSDR; indirizzo in File o DLL, es. localhost:40001)</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>Sorgente</translation>
+    </message>
+    <message>
+        <source>File or DLL</source>
+        <translation>File o DLL</translation>
+    </message>
+    <message>
+        <source>Browse…</source>
+        <translation>Sfoglia…</translation>
+    </message>
+    <message>
+        <source>SDR source</source>
+        <translation>Sorgente SDR</translation>
+    </message>
+    <message>
+        <source>WAV (*.wav)</source>
+        <translation>WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>DLL (*.dll)</source>
+        <translation>DLL (*.dll)</translation>
+    </message>
+    <message>
+        <source>Center frequency (IF)</source>
+        <translation>Frequenza centrale (FI)</translation>
+    </message>
+    <message>
+        <source>Sample rate (S/s)</source>
+        <translation>Campionamento (S/s)</translation>
+    </message>
+    <message>
+        <source>Transverter offset (RF − IF)</source>
+        <translation>Offset del transverter (RF − FI)</translation>
+    </message>
+    <message>
+        <source>Audio gain</source>
+        <translation>Guadagno audio</translation>
+    </message>
+    <message>
+        <source>LNA state</source>
+        <translation>Stato LNA</translation>
+    </message>
+    <message>
+        <source>gain reduction</source>
+        <translation>riduzione di guadagno</translation>
+    </message>
+    <message>
+        <source>AGC</source>
+        <translation>AGC</translation>
+    </message>
+    <message>
+        <source>SDRplay RSP</source>
+        <translation>SDRplay RSP</translation>
+    </message>
+    <message>
+        <source>Second channel (dual listening)</source>
+        <translation>Secondo canale (doppio ascolto)</translation>
+    </message>
+    <message>
+        <source>Dual listening</source>
+        <translation>Doppio ascolto</translation>
+    </message>
+    <message>
+        <source>The SDRplay API and the Icom ExtIO DLL are not included: install them from &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; and from the Icom site. Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.</source>
+        <translation>L'API SDRplay e la DLL ExtIO Icom non sono incluse: installale da &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; e dal sito Icom. Esempio per i 144 MHz con transverter a 28 MHz: centro 28,350 MHz, offset 116 MHz.</translation>
+    </message>
+    <message>
+        <source>the SDR</source>
+        <translation>l'SDR</translation>
+    </message>
+    <message>
+        <source>%1 with the MSHV decoder and generator (LZ2HV), in the MS display</source>
+        <translation>%1 con decoder e generatore di MSHV (LZ2HV), nel display MS</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -18353,6 +18457,25 @@ a cura di Costantino IC8TEM</translation>
     <message>
         <source>Reception with the MSHV decoder (LZ2HV); the radio stays on the MSK144 frequency settings</source>
         <translation>Ricezione con il decoder di MSHV (LZ2HV); la radio resta sulle impostazioni di frequenza di MSK144</translation>
+    </message>
+    <message>
+        <source>Reception and transmission with the MSHV decoder and generator (LZ2HV); the radio stays on the MSK144 frequency settings</source>
+        <translation>Ricezione e trasmissione con decoder e generatore di MSHV (LZ2HV); la radio resta sulle impostazioni di frequenza di MSK144</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::SdrAudioInput</name>
+    <message>
+        <source>SDR input needs the 48 kHz audio path (downsample factor 4).</source>
+        <translation>L'ingresso SDR richiede il percorso audio a 48 kHz (fattore di decimazione 4).</translation>
+    </message>
+    <message>
+        <source>SDR source &quot;%1&quot; is not available on this computer.</source>
+        <translation>La sorgente SDR &quot;%1&quot; non e' disponibile su questo computer.</translation>
+    </message>
+    <message>
+        <source>SDR source &quot;%1&quot;: %2</source>
+        <translation>Sorgente SDR &quot;%1&quot;: %2</translation>
     </message>
 </context>
 </TS>

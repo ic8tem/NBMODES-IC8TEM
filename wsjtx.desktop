@@ -1,7 +1,7 @@
 [Desktop Entry]
 Version=1.0
-Name=wsjtx
-Comment=Amateur Radio Weak Signal Operating
+Name=NBMODES-IC8TEM
+Comment=Narrow band digital modes for Amateur Radio (based on WSJT-X)
 Exec=nbmodes
 Icon=wsjtx_icon
 Terminal=false

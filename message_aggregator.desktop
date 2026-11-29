@@ -1,6 +1,6 @@
 [Desktop Entry]
 Version=1.0
-Name=Message Aggregator
+Name=NBMODES Message Aggregator
 Comment=Amateur Radio Weak Signal Operating
 Exec=nbmodes-message-aggregator
 Icon=wsjtx_icon
