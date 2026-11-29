@@ -31,6 +31,8 @@
 #include <QTabBar>
 #include <QTabWidget>
 #include <QDateTime>
+#include "NbmImport.hpp"
+#include <QFileDialog>
 #include <memory>
 #include <QFileInfo>
 #include <QThread>
@@ -676,6 +678,18 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       }
   }
 
+  // importazione dei QSO (File) e popup di primo avvio
+  {
+    auto * sub = new QMenu {tr ("Importa QSO"), this};
+    connect (sub->addAction (tr ("Dal database di QLog…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (0);});
+    connect (sub->addAction (tr ("Dal database di Log4OM 2…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (1);});
+    connect (sub->addAction (tr ("Da un file ADIF…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (2);});
+    ui->menuFile->insertMenu (ui->menuFile->actions ().value (1), sub);
+    if (!m_settings->value ("NBM/FirstRunDone", false).toBool ()
+        && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")))
+      QTimer::singleShot (2500, this, &MainWindow::nbmFirstRun);
+  }
+
   // test di collaudo automatici: al primo avvio di ogni versione installata e dal menu Aiuto
   {
     auto * act = new QAction {tr ("Test di collaudo"), this};
@@ -1201,4 +1215,82 @@ void MainWindow::nbmRunSelfTest (bool interactive)
           if (--*pending == 0) finish ();
         });
     }
+}
+
+void MainWindow::nbmImportQsosDialog (int kind)
+{
+  QString path;
+  if (kind == 0)
+    path = QFileDialog::getOpenFileName (this, tr ("Database di QLog"), nbm::defaultQLogDatabase (),
+                                         tr ("Database SQLite (*.db *.sqlite);;Tutti i file (*)"));
+  else if (kind == 1)
+    path = QFileDialog::getOpenFileName (this, tr ("Database di Log4OM 2"), QDir::homePath (),
+                                         tr ("Database Log4OM (*.SQLite *.sqlite *.db);;Tutti i file (*)"));
+  else
+    path = QFileDialog::getOpenFileName (this, tr ("File ADIF"), QDir::homePath (),
+                                         tr ("ADIF (*.adi *.adif);;Tutti i file (*)"));
+  if (path.isEmpty ()) return;
+  auto const k = kind == 0 ? nbm::ImportKind::QLog : kind == 1 ? nbm::ImportKind::Log4OM : nbm::ImportKind::Adif;
+  QGuiApplication::setOverrideCursor (Qt::WaitCursor);
+  auto const r = nbm::importQsos (k, path, m_config.adif_log_file_path ());
+  QGuiApplication::restoreOverrideCursor ();
+  if (!r.error.isEmpty ())
+    {
+      nbmShowError (tr ("Importazione QSO"), r.error);
+      MessageBox::warning_message (this, tr ("Importazione QSO"), tr ("Importazione non riuscita:\n%1").arg (r.error));
+      return;
+    }
+  m_logBook.rescan ();
+  MessageBox::information_message (this, tr ("Importazione QSO"),
+                                   tr ("Da %1\n\nQSO letti: %2\nimportati nel log di NBMODES: %3\nsaltati (senza nominativo o data): %4\n\n"
+                                       "La sorgente è stata aperta in sola lettura.")
+                                   .arg (r.source).arg (r.read).arg (r.written).arg (r.skipped));
+}
+
+void MainWindow::nbmFirstRun ()
+{
+  // primo avvio: il log parte vuoto; si offre l'importazione, si porta alle impostazioni,
+  // si ricorda la scheda audio se manca
+  LOG_INFO ("Primo avvio: popup di benvenuto");
+  QDialog dlg {this};
+  dlg.setWindowTitle (tr ("Benvenuto in NBMODES-IC8TEM"));
+  auto * l = new QVBoxLayout {&dlg};
+  auto * text = new QLabel {tr ("Il log di NBMODES parte vuoto. Puoi importare i QSO dal tuo log di stazione "
+                                "(il database viene solo letto, non modificato), così \"già lavorato\" e i colori "
+                                "delle decodifiche sono giusti da subito."), &dlg};
+  text->setWordWrap (true);
+  l->addWidget (text);
+  auto * importRow = new QHBoxLayout;
+  auto * bQLog = new QPushButton {tr ("Importa da QLog"), &dlg};
+  auto * bL4 = new QPushButton {tr ("Importa da Log4OM"), &dlg};
+  auto * bAdif = new QPushButton {tr ("Importa da file ADIF"), &dlg};
+  for (auto * b : {bQLog, bL4, bAdif}) importRow->addWidget (b);
+  l->addLayout (importRow);
+  connect (bQLog, &QPushButton::clicked, this, [this] {nbmImportQsosDialog (0);});
+  connect (bL4, &QPushButton::clicked, this, [this] {nbmImportQsosDialog (1);});
+  connect (bAdif, &QPushButton::clicked, this, [this] {nbmImportQsosDialog (2);});
+
+  bool const noAudio = m_config.audio_input_device ().isNull () && !(m_config.is_tci () && m_config.tci_audio ());
+  if (noAudio)
+    {
+      auto * warn = new QLabel {tr ("⚠ Non è stata scelta nessuna scheda audio di ingresso: senza audio non si decodifica. "
+                                    "Sceglila in Impostazioni › Audio (o usa l'audio TCI della radio)."), &dlg};
+      warn->setWordWrap (true);
+      warn->setObjectName ("nbmErrorBanner");
+      l->addWidget (warn);
+    }
+  auto * settingsText = new QLabel {tr ("Poi completa le impostazioni generali: nominativo, locatore, radio (CAT) e audio."), &dlg};
+  settingsText->setWordWrap (true);
+  l->addWidget (settingsText);
+  auto * buttons = new QDialogButtonBox {&dlg};
+  auto * bSettings = buttons->addButton (tr ("Apri le impostazioni"), QDialogButtonBox::AcceptRole);
+  buttons->addButton (tr ("Più tardi"), QDialogButtonBox::RejectRole);
+  connect (buttons, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
+  connect (buttons, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+  l->addWidget (buttons);
+  Q_UNUSED (bSettings);
+  dlg.resize (560, dlg.sizeHint ().height ());
+  bool const openSettings = dlg.exec () == QDialog::Accepted;
+  m_settings->setValue ("NBM/FirstRunDone", true);
+  if (openSettings) QTimer::singleShot (0, ui->actionSettings, &QAction::trigger);
 }

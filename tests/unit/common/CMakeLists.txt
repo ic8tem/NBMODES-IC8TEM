@@ -87,6 +87,14 @@ add_executable (test_decoded_time
 target_link_libraries (test_decoded_time Qt5::Test)
 add_test (NAME test_decoded_time COMMAND test_decoded_time)
 
+add_executable (test_nbm_import
+  test_nbm_import.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmImport.cpp
+  ${CMAKE_SOURCE_DIR}/Logger.cpp
+)
+target_link_libraries (test_nbm_import wsjt_qt Qt5::Sql Qt5::Test)
+add_test (NAME test_nbm_import COMMAND test_nbm_import)
+
 add_executable (test_displaytext
   test_displaytext.cpp
   ${CMAKE_SOURCE_DIR}/widgets/displaytext.cpp
