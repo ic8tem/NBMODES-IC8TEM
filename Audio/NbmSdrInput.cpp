@@ -214,8 +214,10 @@ namespace nbm
     if (channel_ && !channel_->inBand () && backend_->setCenterHz (two ? (ifHz + if2pre) / 2.0 - 30000.0 : ifHz - 50000.0))
       channel_->setCenter (backend_->centerHz ());
     if (channel_) channel_->setGain (std::pow (10.0, config_.value ("gainDb", 0.0).toDouble () / 20.0));
-    double const if2 = config_.value ("ch2DialHz").toDouble () - config_.value ("loOffsetHz").toDouble ();
-    if (config_.value ("ch2Enabled").toBool () && config_.value ("ch2DialHz").toDouble () > 0)
+    // popup 7: il secondo canale segue la frequenza della radio (stessa frequenza da due fonti)
+    bool const follow = config_.value ("ch2FollowDial").toBool ();
+    double const if2 = (follow ? dialRf_ : config_.value ("ch2DialHz").toDouble ()) - config_.value ("loOffsetHz").toDouble ();
+    if (config_.value ("ch2Enabled").toBool () && (follow ? dialRf_ > 0 : config_.value ("ch2DialHz").toDouble () > 0))
       {
         if (!channel2_) channel2_.reset (new IqChannel {backend_->sampleRate (), backend_->centerHz (), if2});
         channel2_->setCenter (backend_->centerHz ());

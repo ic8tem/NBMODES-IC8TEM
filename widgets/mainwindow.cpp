@@ -3354,6 +3354,7 @@ void MainWindow::fastSink(qint64 frames)
 void MainWindow::nbmFastDecodeLine (QString message)
 {
   DecodedText decodedtext {message.replace (QChar::LineFeed, "")};
+  if (!m_nbmSecondChannelLine) nbmNoteRadioDecode (decodedtext.message ());   // popup 7
   if (!m_diskData) m_decodedGridHistory.observe(decodedtext);
 
   QString text = decodedtext.string().replace("<","").replace(">","");   // for Wait features
@@ -17884,6 +17885,7 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
 {
   // G4 popup 13: righe filtrate (DXCC, quadrati, continenti) solo in ALL.TXT
   if (m_nbmFilter.enabled && m_nbmFilter.forDecodes && !nbmFilterAccepts (decodedtext)) return;
+  nbmNoteRadioDecode (decodedtext.message ());   // popup 7: unione S / R / S+R
   bool displayed;
   if ((m_mode == "JT65" or m_mode == "JT9" or m_mode == "JT4") && m_config.DXCC()) {
     DecodedText decodedtextJT {((QString::fromUtf8(line_read.left(44).constData())) + (QString::fromUtf8(line_read.mid(62, 2).constData())))};

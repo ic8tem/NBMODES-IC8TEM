@@ -12599,6 +12599,46 @@ Controlla l&apos;antenna</translation>
         <source>MS display, second channel: %1 MHz %2</source>
         <translation>Display MS, secondo canale: %1 MHz %2</translation>
     </message>
+    <message>
+        <source>S only from the SDR (dual listening)</source>
+        <translation>S solo dall'SDR (doppio ascolto)</translation>
+    </message>
+    <message>
+        <source>Dual listening available</source>
+        <translation>Doppio ascolto disponibile</translation>
+    </message>
+    <message>
+        <source>🎧 Dual listening available</source>
+        <translation>🎧 Doppio ascolto disponibile</translation>
+    </message>
+    <message>
+        <source>I/Q file</source>
+        <translation>file I/Q</translation>
+    </message>
+    <message>
+        <source>the radio</source>
+        <translation>la radio</translation>
+    </message>
+    <message>
+        <source>The profile uses &lt;b&gt;%1&lt;/b&gt; and there is also the radio &lt;b&gt;%2&lt;/b&gt;.</source>
+        <translation>Il profilo usa &lt;b&gt;%1&lt;/b&gt; e c'è anche la radio &lt;b&gt;%2&lt;/b&gt;.</translation>
+    </message>
+    <message>
+        <source>Do you want to decode both sources together? The decodes are merged and show S, R or S+R.</source>
+        <translation>Vuoi decodificare entrambe le fonti insieme? Le decodifiche si uniscono e mostrano S, R o S+R.</translation>
+    </message>
+    <message>
+        <source>CPU load about double (Raspberry Pi: not advised in Q65 Deep).</source>
+        <translation>Carico CPU circa doppio (Raspberry Pi: sconsigliato in Q65 Deep).</translation>
+    </message>
+    <message>
+        <source>Enable dual listening</source>
+        <translation>Attiva doppio ascolto</translation>
+    </message>
+    <message>
+        <source>One source only</source>
+        <translation>Una fonte sola</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
