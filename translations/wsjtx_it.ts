@@ -12699,6 +12699,34 @@ Controlla l&apos;antenna</translation>
         <source>Instance: %1</source>
         <translation>Istanza: %1</translation>
     </message>
+    <message>
+        <source>show only</source>
+        <translation>mostra solo</translation>
+    </message>
+    <message>
+        <source>hide</source>
+        <translation>nascondi</translation>
+    </message>
+    <message>
+        <source>Applies to</source>
+        <translation>Si applica a</translation>
+    </message>
+    <message>
+        <source>Grids</source>
+        <translation>Quadrati</translation>
+    </message>
+    <message>
+        <source>%1 UTC · %2 · %3 s</source>
+        <translation>%1 UTC · %2 · %3 s</translation>
+    </message>
+    <message>
+        <source>1st even</source>
+        <translation>1° pari</translation>
+    </message>
+    <message>
+        <source>2nd odd</source>
+        <translation>2° dispari</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

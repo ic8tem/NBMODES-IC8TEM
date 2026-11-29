@@ -15,6 +15,8 @@
 
 #include <QAction>
 #include <QCheckBox>
+#include <QApplication>
+#include <QGroupBox>
 #include <QComboBox>
 #include <QDialog>
 #include <QFrame>
@@ -353,7 +355,15 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       {ui->pb8, "8 m"}, {ui->pb6, "6 m"}, {ui->pb50, "6 m"}, {ui->pb4, "4 m"}, {ui->pb2, "2 m"}, {ui->pb144, "2 m"},
       {ui->pb220, "1,25 m"}, {ui->pb70, "70 cm"}, {ui->pb432, "70 cm"}, {ui->pb902, "33 cm"}, {ui->pb23, "23 cm"},
       {ui->pb13, "13 cm"}, {ui->pb9, "9 cm"}, {ui->pb5G, "6 cm"}, {ui->pb10G, "3 cm"}, {ui->pb24G, "1,25 cm"}};
-    for (auto const& n : names) if (n.first) n.first->setText (n.second);
+    for (auto const& n : names)
+      if (n.first)
+        {
+          n.first->setText (n.second);
+          // larghezza ricalcolata col nome nuovo (rc4d: "160 m" tagliato perche' misurato su "160m")
+          QFont f = n.first->font ();
+          f.setBold (true);
+          n.first->setFixedWidth (QFontMetrics {f}.horizontalAdvance (n.second) + 30);
+        }
   }
   nbmArrangeMenus ();
 
@@ -444,6 +454,12 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     per->setRange (0, 1000);
     per->setTextVisible (true);
     per->setMinimumHeight (22);
+    {
+      // larga quanto il testo piu' lungo, in grassetto (rc4d: l'orario veniva tagliato a sinistra)
+      QFont f = per->font ();
+      f.setBold (true);
+      per->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (tr ("%1 UTC · %2 · %3 s").arg ("00:00:00", tr ("2nd odd"), "30")) + 24);
+    }
     per->setToolTip (tr ("UTC time and T/R period: green = my transmit period, grey = receive"));
     info->addWidget (per);
     auto * tick = new QTimer {this};
@@ -458,8 +474,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         bool const mine = ui->txFirstCheckBox->isChecked () == even;
         per->setValue (int (into * 1000));
         int const left = int (std::ceil ((1.0 - into) * trp));
-        per->setFormat (tr ("%1 UTC  ·  %2 period  ·  %3 s").arg (QDateTime::currentDateTimeUtc ().toString ("hh:mm:ss"))
-                        .arg (even ? tr ("1st (even)") : tr ("2nd (odd)")).arg (left));
+        per->setFormat (tr ("%1 UTC · %2 · %3 s").arg (QDateTime::currentDateTimeUtc ().toString ("hh:mm:ss"))
+                        .arg (even ? tr ("1st even") : tr ("2nd odd")).arg (left));
         QString const color = mine ? "#2e9e48" : "#9aa0a6";
         if (per->property ("nbmColor").toString () != color)
           {
@@ -924,6 +940,15 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       ui->menuTools->addAction (act);
       if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_FILTER_DEMO"))
         QTimer::singleShot (5000, this, [this] {nbmFilterDialog ();});
+      if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_SETTINGS_DEMO"))
+        {
+          QTimer::singleShot (5000, this, [this] {on_actionSettings_triggered ();});
+          QTimer::singleShot (9000, this, [] {
+              for (auto * w : QApplication::topLevelWidgets ())
+                if (auto * t = w->findChild<QTabWidget *> ("configuration_tabs"))
+                  t->setCurrentIndex (qEnvironmentVariableIntValue ("NBM_SETTINGS_DEMO"));
+            });
+        }
     }
     {
       // G4 popup 12: opzioni di decodifica a tendina, dalla piu' leggera alla piu' pesante,
@@ -3024,67 +3049,88 @@ bool MainWindow::nbmFilterAccepts (DecodedText const& decoded)
 
 void MainWindow::nbmFilterDialog ()
 {
+  // Impaginazione come YA-NEC: schede (riquadri arrotondati) con titolo, continenti come pillole
+  // da accendere, campi alti, pulsante principale blu in basso a destra
   QDialog dlg {this};
   dlg.setWindowTitle (tr ("Filters: DXCC, grids, continents"));
+  dlg.setMinimumWidth (620);
   auto * v = new QVBoxLayout {&dlg};
+  v->setSpacing (10);
+  v->setContentsMargins (16, 14, 16, 14);
   auto * title = new QLabel {QString {"⛃ "} + tr ("Filters: DXCC, grids, continents"), &dlg};
   title->setObjectName ("nbmCardTitle");
+  title->setStyleSheet ("font-size: 13pt;");
   v->addWidget (title);
-  auto * g = new QGridLayout;
-  g->addWidget (new QLabel {tr ("Continents"), &dlg}, 0, 0);
-  auto * contRow = new QHBoxLayout;
-  QList<QCheckBox *> conts;
+  auto * contBox = new QGroupBox {tr ("Continents"), &dlg};
+  auto * contRow = new QHBoxLayout {contBox};
+  contRow->setSpacing (6);
+  QList<QAbstractButton *> conts;
   auto const chosen = m_settings->value ("NBM/Filter/Continents").toStringList ();
   for (auto const& c : {"EU", "AF", "AS", "NA", "SA", "OC", "AN"})
     {
-      auto * b = new QCheckBox {c, &dlg};
+      auto * b = new QPushButton {c, contBox};
+      b->setCheckable (true);
+      b->setProperty ("nbmPill", true);
+      b->setMinimumWidth (46);
       b->setChecked (chosen.isEmpty () || chosen.contains (c));
       conts << b;
       contRow->addWidget (b);
     }
   contRow->addStretch (1);
-  g->addLayout (contRow, 0, 1);
-  auto line = [&] (int row, QString const& label, QString const& key, QString const& hint) {
-      g->addWidget (new QLabel {label, &dlg}, row, 0);
-      auto * e = new QLineEdit {m_settings->value (key).toString (), &dlg};
-      e->setPlaceholderText (hint);
-      e->setMinimumWidth (360);
-      g->addWidget (e, row, 1);
-      return e;
+  v->addWidget (contBox);
+  auto pair = [&] (QString const& head, QString const& yesKey, QString const& noKey, QString const& hint) {
+      auto * box = new QGroupBox {head, &dlg};
+      auto * g = new QGridLayout {box};
+      g->setHorizontalSpacing (10);
+      g->setVerticalSpacing (8);
+      g->setColumnStretch (1, 1);
+      auto * y = new QLineEdit {m_settings->value (yesKey).toString (), box};
+      y->setPlaceholderText (hint);
+      y->setClearButtonEnabled (true);
+      auto * n = new QLineEdit {m_settings->value (noKey).toString (), box};
+      n->setClearButtonEnabled (true);
+      g->addWidget (new QLabel {tr ("show only"), box}, 0, 0);
+      g->addWidget (y, 0, 1);
+      g->addWidget (new QLabel {tr ("hide"), box}, 1, 0);
+      g->addWidget (n, 1, 1);
+      v->addWidget (box);
+      return qMakePair (y, n);
     };
-  auto * dxYes = line (1, tr ("DXCC yes"), "NBM/Filter/DxccYes", tr ("e.g. Italy, OH, SP"));
-  auto * dxNo = line (2, tr ("DXCC no"), "NBM/Filter/DxccNo", {});
-  auto * grYes = line (3, tr ("Grids yes"), "NBM/Filter/GridYes", tr ("e.g. JN*, KN05, JO6*"));
-  auto * grNo = line (4, tr ("Grids no"), "NBM/Filter/GridNo", {});
-  v->addLayout (g);
-  auto * opts = new QHBoxLayout;
+  auto const dx = pair (tr ("DXCC"), "NBM/Filter/DxccYes", "NBM/Filter/DxccNo", tr ("e.g. Italy, OH, SP"));
+  auto const gr = pair (tr ("Grids"), "NBM/Filter/GridYes", "NBM/Filter/GridNo", tr ("e.g. JN*, KN05, JO6*"));
+  auto * dxYes = dx.first;
+  auto * dxNo = dx.second;
+  auto * grYes = gr.first;
+  auto * grNo = gr.second;
+  auto * optBox = new QGroupBox {tr ("Applies to"), &dlg};
+  auto * og = new QGridLayout {optBox};
+  og->setHorizontalSpacing (18);
+  int oi = 0;
   auto check = [&] (QString const& text, QString const& key, bool def) {
-      auto * b = new QCheckBox {text, &dlg};
+      auto * b = new QCheckBox {text, optBox};
       b->setChecked (m_settings->value (key, def).toBool ());
-      opts->addWidget (b);
+      og->addWidget (b, oi / 3, oi % 3);
+      ++oi;
       return b;
     };
-  auto * onlyNew = check (tr ("only new (band)"), "NBM/Filter/OnlyNew", false);
-  opts->addSpacing (12);
-  opts->addWidget (new QLabel {tr ("applies to"), &dlg});
   auto * fDec = check (tr ("decodes"), "NBM/Filter/ForDecodes", true);
   auto * fClu = check (tr ("cluster"), "NBM/Filter/ForCluster", true);
   auto * fWp = check (tr ("Wait and Pounce"), "NBM/Filter/ForWaitPounce", false);
   auto * fSnd = check (tr ("sound alerts"), "NBM/Filter/ForSounds", false);
-  opts->addStretch (1);
-  v->addLayout (opts);
+  auto * onlyNew = check (tr ("only new (band)"), "NBM/Filter/OnlyNew", false);
+  v->addWidget (optBox);
   auto * note = new QLabel {tr ("Grids with 4 or 6 characters, with * as wildcard. Filtered lines stay in ALL.TXT. "
                                 "«Filters» box on the main window to switch them on and off."), &dlg};
   note->setWordWrap (true);
   note->setObjectName ("nbmMuted");
   v->addWidget (note);
   auto * buttons = new QHBoxLayout;
-  buttons->addStretch (1);
   auto * reset = new QPushButton {tr ("Reset"), &dlg};
   auto * cancel = new QPushButton {tr ("Cancel"), &dlg};
   auto * apply = new QPushButton {tr ("Apply"), &dlg};
   apply->setDefault (true);
   buttons->addWidget (reset);
+  buttons->addStretch (1);
   buttons->addWidget (cancel);
   buttons->addWidget (apply);
   v->addLayout (buttons);

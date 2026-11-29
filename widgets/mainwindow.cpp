@@ -4770,7 +4770,10 @@ void MainWindow::handleTxInhibitStatus (bool supported, bool inhibited,
 
 void MainWindow::startTxAudioAfterPttDelay ()
 {
-  if (!m_tx_when_ready || !g_iptt || !m_config.radio_mode_ready ())
+  // NBMODES: col PTT gia' alzato l'audio non aspetta la conferma del modo (IC-7300: 1,5 s di
+  // ritardo nella rc4d); si ferma solo se il controllo del modo e' stato ceduto
+  bool const modeOk = m_config.radio_mode_ready () || (g_iptt == 1 && !m_config.radio_mode_yielded ());
+  if (!m_tx_when_ready || !g_iptt || !modeOk)
     {
       if (m_tx_when_ready && g_iptt)
         LOG_INFO ("TX: PTT confermato ma audio in attesa: radio non pronta");
@@ -9144,7 +9147,7 @@ void MainWindow::useNextCall()
 
 bool MainWindow::startTx2()
 {
-  if (!m_config.radio_mode_ready ())
+  if (!m_config.radio_mode_ready () && (g_iptt != 1 || m_config.radio_mode_yielded ()))
     {
       LOG_WARN ("TX: audio non avviato, la radio non e' pronta (controllo del modo in corso o ceduto)");
       return false;

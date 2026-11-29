@@ -17,7 +17,7 @@ jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: 1.0.0-rc4d
+      version: 1.0.0-rc4e
       hamlib_branch: "4.7.2"
       artifact_retention_days: 30
 
@@ -25,11 +25,11 @@ jobs:
     needs: windows
     runs-on: ubuntu-latest
     env:
-      NBM_VERSION: 1.0.0-rc4d
+      NBM_VERSION: 1.0.0-rc4e
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.0.0-rc4d-windows-x86_64-installer
+          name: wsjtx-1.0.0-rc4e-windows-x86_64-installer
           path: out
       - name: Draft release (owner only)
         env:
@@ -38,6 +38,10 @@ jobs:
           ls -la out
           cat > notes.md <<'NOTE'
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
+
+          1.0.0-rc4e (29/11 notte). IC-7300: l'audio parte insieme al PTT (nella rc4d arrivava 1,7 s dopo).
+          Stile YA-NEC per tutte le finestre di dialogo (Filtri a schede, Impostazioni, tendine, caselle, pulsanti).
+          Pillole delle bande e barra del periodo non piu' tagliate.
 
           1.0.0-rc4d (29/11 notte). Pulsante Tune nella fila grande con menu a tendina (10/30/60 s o fino a stop).
           Orario UTC e periodo come JTDX (1o pari / 2o dispari, secondi; verde quando e' il mio periodo TX).
