@@ -11991,6 +11991,458 @@ Controlla l&apos;antenna</translation>
         <source>✓ on · ☐ off · ▮ CPU load: lightest at the top, heaviest at the bottom</source>
         <translation>✓ attiva · ☐ spenta · ▮ carico CPU: in alto le più leggere, in fondo le più pesanti</translation>
     </message>
+    <message>
+        <source>Add server</source>
+        <translation>Aggiungi server</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Aggiungi server…</translation>
+    </message>
+    <message>
+        <source>Bands</source>
+        <translation>Bande</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Nominativo</translation>
+    </message>
+    <message>
+        <source>Click = QSY and DX call · double click = QSY and call · row colours as the decodes (JTDX)</source>
+        <translation>Clic = QSY e DX call · doppio clic = QSY e chiamata · colori delle righe come le decodifiche (JTDX)</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
+        <source>Cluster command</source>
+        <translation>Comando cluster</translation>
+    </message>
+    <message>
+        <source>Cluster command…</source>
+        <translation>Comando cluster…</translation>
+    </message>
+    <message>
+        <source>Cluster: %1 · as %2</source>
+        <translation>Cluster: %1 · come %2</translation>
+    </message>
+    <message>
+        <source>Command (e.g. sh/dx 20):</source>
+        <translation>Comando (es. sh/dx 20):</translation>
+    </message>
+    <message>
+        <source>Comment</source>
+        <translation>Commento</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Collega</translation>
+    </message>
+    <message>
+        <source>DX cluster</source>
+        <translation>DX cluster</translation>
+    </message>
+    <message>
+        <source>DX cluster (separate window)</source>
+        <translation>DX cluster (finestra separata)</translation>
+    </message>
+    <message>
+        <source>DX cluster settings…</source>
+        <translation>Impostazioni DX cluster…</translation>
+    </message>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: impostazioni</translation>
+    </message>
+    <message>
+        <source>DX cluster…</source>
+        <translation>DX cluster…</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>Scollega</translation>
+    </message>
+    <message>
+        <source>Manual spot…</source>
+        <translation>Spot manuale…</translation>
+    </message>
+    <message>
+        <source>Modes</source>
+        <translation>Modi</translation>
+    </message>
+    <message>
+        <source>Not connected to the cluster (Tools › DX cluster…)</source>
+        <translation>Non collegato al cluster (Strumenti › DX cluster…)</translation>
+    </message>
+    <message>
+        <source>Only for this session: it is not written in the settings file (credentials only in the system keychain).</source>
+        <translation>Solo per questa sessione: non viene scritta nel file delle impostazioni (credenziali solo nel portachiavi del sistema).</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Password</translation>
+    </message>
+    <message>
+        <source>Send spot</source>
+        <translation>Invia spot</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Server</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Impostazioni</translation>
+    </message>
+    <message>
+        <source>Spot to DX cluster</source>
+        <translation>Spot al DX cluster</translation>
+    </message>
+    <message>
+        <source>Spot to DX cluster…</source>
+        <translation>Spot al DX cluster…</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Comandi all&apos;avvio</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Prova collegamento</translation>
+    </message>
+    <message>
+        <source>add the signal (%1 dB)</source>
+        <translation>aggiungi il segnale (%1 dB)</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>riconnessione automatica</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>server di riserva se il primo non risponde</translation>
+    </message>
+    <message>
+        <source>disconnected</source>
+        <translation>scollegato</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>host:porta</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>host:porta, es. dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>non impostato</translation>
+    </message>
+    <message>
+        <source>only new grids/DXCC</source>
+        <translation>solo nuovi quadrati/DXCC</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>prova in corso…</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>solo per questa sessione (non salvata)</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 risponde</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 not found on this computer: import only if you connect it later</source>
+        <translation>%1 non trovata su questo computer: importala solo se la colleghi dopo</translation>
+    </message>
+    <message>
+        <source>%1 present: importable</source>
+        <translation>%1 presente: importabile</translation>
+    </message>
+    <message>
+        <source>CAT port</source>
+        <translation>Porta CAT</translation>
+    </message>
+    <message>
+        <source>FT8 decode depth</source>
+        <translation>Profondità di decodifica FT8</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Importa</translation>
+    </message>
+    <message>
+        <source>Import all the safe ones</source>
+        <translation>Importa tutte le sicure</translation>
+    </message>
+    <message>
+        <source>Import from MSHV-IC8TEM</source>
+        <translation>Importazione da MSHV-IC8TEM</translation>
+    </message>
+    <message>
+        <source>Import from MSHV-IC8TEM item by item</source>
+        <translation>Importazione da MSHV-IC8TEM voce per voce</translation>
+    </message>
+    <message>
+        <source>Import settings from MSHV-IC8TEM…</source>
+        <translation>Importa impostazioni da MSHV-IC8TEM…</translation>
+    </message>
+    <message>
+        <source>Item %1 of %2</source>
+        <translation>Voce %1 di %2</translation>
+    </message>
+    <message>
+        <source>MSHV-IC8TEM folder (the one with settings/ms_settings)</source>
+        <translation>Cartella di MSHV-IC8TEM (quella con settings/ms_settings)</translation>
+    </message>
+    <message>
+        <source>Network rig server port</source>
+        <translation>Porta del server radio di rete</translation>
+    </message>
+    <message>
+        <source>No MSHV-IC8TEM settings in %1 (settings/ms_settings not found)</source>
+        <translation>Nessuna impostazione di MSHV-IC8TEM in %1 (settings/ms_settings non trovato)</translation>
+    </message>
+    <message>
+        <source>PTT</source>
+        <translation>PTT</translation>
+    </message>
+    <message>
+        <source>PTT method: importable</source>
+        <translation>metodo PTT: importabile</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Radio</translation>
+    </message>
+    <message>
+        <source>Settings will now open with the imported values already filled in (%1). Check them and press OK to keep them, Cancel to discard them. MSHV-IC8TEM&apos;s files have not been changed.</source>
+        <translation>Ora si aprono le Impostazioni con i valori importati già compilati (%1). Controllali e premi OK per tenerli, Annulla per scartarli. I file di MSHV-IC8TEM non sono stati modificati.</translation>
+    </message>
+    <message>
+        <source>Settings › Frequencies › Station information</source>
+        <translation>Impostazioni › Frequenze › Stazioni</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <translation>Salta</translation>
+    </message>
+    <message>
+        <source>Sound card input</source>
+        <translation>Scheda audio ingresso</translation>
+    </message>
+    <message>
+        <source>Sound card output</source>
+        <translation>Scheda audio uscita</translation>
+    </message>
+    <message>
+        <source>Transverter offsets</source>
+        <translation>Offset del transverter</translation>
+    </message>
+    <message>
+        <source>callsign not valid or empty</source>
+        <translation>nominativo non valido o vuoto</translation>
+    </message>
+    <message>
+        <source>check the model in Settings › Radio before OK</source>
+        <translation>controlla il modello in Impostazioni › Radio prima di OK</translation>
+    </message>
+    <message>
+        <source>importable</source>
+        <translation>importabile</translation>
+    </message>
+    <message>
+        <source>importable (rigctld server, Tools)</source>
+        <translation>importabile (server rigctld, Strumenti)</translation>
+    </message>
+    <message>
+        <source>locator not valid or empty</source>
+        <translation>locatore non valido o vuoto</translation>
+    </message>
+    <message>
+        <source>no radio in MSHV-IC8TEM</source>
+        <translation>nessuna radio in MSHV-IC8TEM</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>nessuno</translation>
+    </message>
+    <message>
+        <source>nothing to import</source>
+        <translation>niente da importare</translation>
+    </message>
+    <message>
+        <source>sound card not found with this name</source>
+        <translation>scheda audio non trovata con questo nome</translation>
+    </message>
+    <message>
+        <source>sound card present: importable</source>
+        <translation>scheda audio presente: importabile</translation>
+    </message>
+    <message>
+        <source>to be entered by hand (with the TX offset column)</source>
+        <translation>da inserire a mano (con la colonna offset TX)</translation>
+    </message>
+    <message>
+        <source>valid callsign: importable</source>
+        <translation>nominativo valido: importabile</translation>
+    </message>
+    <message>
+        <source>valid locator: importable</source>
+        <translation>locatore valido: importabile</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain, never in the settings file.</source>
+        <translation>Salvata solo nel portachiavi del sistema, mai nel file delle impostazioni.</translation>
+    </message>
+    <message>
+        <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
+        <translation>Portachiavi del sistema non trovato: la password vale solo per questa sessione e non viene scritta nel file delle impostazioni.</translation>
+    </message>
+    <message>
+        <source>in the system keychain</source>
+        <translation>nel portachiavi del sistema</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter</source>
+        <translation>Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter (ADS-B windows to the DX)</source>
+        <translation>Aircraft scatter (finestre ADS-B verso il DX)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: send the windows to the DX (KST)…</source>
+        <translation>Aircraft scatter: invio finestre al DX (KST)…</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: send windows to the DX</source>
+        <translation>Aircraft scatter: invio finestre al DX</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: window coming</source>
+        <translation>Aircraft scatter: finestra in arrivo</translation>
+    </message>
+    <message>
+        <source>Aircraft source not available</source>
+        <translation>Fonte aerei non disponibile</translation>
+    </message>
+    <message>
+        <source>Client ID</source>
+        <translation>Client ID</translation>
+    </message>
+    <message>
+        <source>Client secret</source>
+        <translation>Client secret</translation>
+    </message>
+    <message>
+        <source>Crosses the common volume %1 – %2 (%3)</source>
+        <translation>Attraversa il volume comune %1 – %2 (%3)</translation>
+    </message>
+    <message>
+        <source>Doppler %1 Hz (144) · %2 Hz (432)</source>
+        <translation>Doppler %1 Hz (144) · %2 Hz (432)</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Modifica</translation>
+    </message>
+    <message>
+        <source>Enter OpenSky credentials</source>
+        <translation>Inserisci credenziali OpenSky</translation>
+    </message>
+    <message>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>Da 144 MHz in su, con il locatore del DX: posizioni degli aerei da airplanes.live (OpenSky di riserva) e avviso quando un aereo attraversa il volume comune.</translation>
+    </message>
+    <message>
+        <source>I continue with OpenSky anonymously (reduced limits). With OAuth2 credentials (client ID and secret) the limits go up.</source>
+        <translation>Continuo con OpenSky in modo anonimo (limiti ridotti). Con le credenziali OAuth2 (client ID e secret) i limiti salgono.</translation>
+    </message>
+    <message>
+        <source>In %1 s · %2 (%3, %4) · FL%5</source>
+        <translation>Tra %1 s · %2 (%3, %4) · FL%5</translation>
+    </message>
+    <message>
+        <source>Message for ON4KST, chat 144 MHz:</source>
+        <translation>Messaggio per ON4KST, chat 144 MHz:</translation>
+    </message>
+    <message>
+        <source>No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, Tools › Aircraft scatter switched on).</source>
+        <translation>Nessuna finestra di aircraft scatter verso il DX nei prossimi 15 minuti (servono nominativo e locatore del DX, Strumenti › Aircraft scatter acceso).</translation>
+    </message>
+    <message>
+        <source>No system keychain: used for this session only.</source>
+        <translation>Nessun portachiavi del sistema: valgono solo per questa sessione.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>OpenSky credentials</source>
+        <translation>Credenziali OpenSky</translation>
+    </message>
+    <message>
+        <source>Point the rotator</source>
+        <translation>Punta il rotore</translation>
+    </message>
+    <message>
+        <source>Quiet 10 min</source>
+        <translation>Zitto 10 min</translation>
+    </message>
+    <message>
+        <source>Rotator %1° el %2°</source>
+        <translation>Rotore %1° el %2°</translation>
+    </message>
+    <message>
+        <source>Saved only in the system keychain.</source>
+        <translation>Salvate solo nel portachiavi del sistema.</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Invia</translation>
+    </message>
+    <message>
+        <source>Start %1 duration ~%2 s</source>
+        <translation>Inizio %1 durata ~%2 s</translation>
+    </message>
+    <message>
+        <source>airplanes.live has not answered for 2 minutes.</source>
+        <translation>airplanes.live non risponde da 2 minuti.</translation>
+    </message>
+    <message>
+        <source>coming in the next versions (rotator control)</source>
+        <translation>nelle prossime versioni (controllo del rotore)</translation>
+    </message>
+    <message>
+        <source>include the frequency and the period</source>
+        <translation>includi la frequenza e il periodo</translation>
+    </message>
+    <message>
+        <source>large</source>
+        <translation>grande</translation>
+    </message>
+    <message>
+        <source>medium</source>
+        <translation>medio</translation>
+    </message>
+    <message>
+        <source>small</source>
+        <translation>piccolo</translation>
+    </message>
+    <message>
+        <source>«Send» copies the message: paste it in the KST chat (Ctrl+V).</source>
+        <translation>«Invia» copia il messaggio: incollalo nella chat KST (Ctrl+V).</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -17707,6 +18159,33 @@ a cura di Costantino IC8TEM</translation>
     <message>
         <source>Replace all macros in &quot;%1&quot; with the original ones?</source>
         <translation>Sostituire tutte le macro di &quot;%1&quot; con quelle originali?</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ClusterClient</name>
+    <message>
+        <source>connected</source>
+        <translation>collegato</translation>
+    </message>
+    <message>
+        <source>connected as %1</source>
+        <translation>collegato come %1</translation>
+    </message>
+    <message>
+        <source>connecting to %1</source>
+        <translation>collegamento a %1</translation>
+    </message>
+    <message>
+        <source>disconnected</source>
+        <translation>scollegato</translation>
+    </message>
+    <message>
+        <source>error: %1</source>
+        <translation>errore: %1</translation>
+    </message>
+    <message>
+        <source>no server</source>
+        <translation>nessun server</translation>
     </message>
 </context>
 </TS>

@@ -24,6 +24,7 @@
 #include <QAbstractSocket>
 #include <QHostAddress>
 #include <QPointer>
+class QDialog;
 #include <QSet>
 #include <QHash>
 #include <QVector>
@@ -122,7 +123,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 // extern int volatile icw[NUM_CW_SYMBOLS];	    //Dits for CW ID
 
 //--------------------------------------------------------------- MainWindow
-namespace nbm {class PskHeard; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer;}
+namespace nbm {class PskHeard; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot;}
 namespace Ui {
 class MainWindow;
 }
@@ -1336,6 +1337,22 @@ private:
   nbm::RigctlServer * m_nbmRigctl {nullptr};   // R7
   nbm::TciServer * m_nbmTciServer {nullptr};   // R7
   nbm::DecodeFilter m_nbmFilter;   // G4 popup 13
+  nbm::ClusterClient * m_nbmCluster {nullptr};   // G4 popup 5, 10, 11
+  QPointer<QDialog> m_nbmClusterWin;
+  QList<QVariantList> m_nbmSpots;   // UTC, kHz, DX, Loc, commento, spotter
+  void nbmSetupCluster ();
+  void nbmClusterWindow ();
+  void nbmClusterSettings ();
+  void nbmClusterRefresh ();
+  void nbmClusterSpotDialog (QString const& decodedLine);
+  void nbmApplyClusterSettings ();
+  void nbmImportMshv ();   // G4 popup 6
+  // G4 popup 1, 2, 4: aircraft scatter
+  void nbmSetupAircraft ();
+  void nbmAircraftPoll ();
+  void nbmAircraftAlert (QVariant const& window);
+  void nbmAircraftKst ();
+  QObject * m_nbmAs {nullptr};
   void nbmLoadFilter ();
   void nbmFilterDialog ();
   bool nbmFilterAccepts (DecodedText const&);

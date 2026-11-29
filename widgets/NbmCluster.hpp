@@ -1,0 +1,79 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// NBMODES-IC8TEM (G4 popup 5, 10, 11): client DX cluster (DXSpider, AR-Cluster, CC Cluster via
+// telnet), finestra separata degli spot e invio di uno spot dal tasto destro sulle decodifiche.
+// La password del cluster non si salva nelle impostazioni (regola: credenziali solo nel
+// portachiavi del sistema): si usa per la sessione.
+#ifndef NBM_CLUSTER_HPP
+#define NBM_CLUSTER_HPP
+
+#include <QDateTime>
+#include <QObject>
+#include <QString>
+#include <QStringList>
+
+class QTcpSocket;
+class QTimer;
+
+namespace nbm
+{
+  struct ClusterSpot
+  {
+    QDateTime utc;
+    double kHz {0.0};
+    QString dx;
+    QString grid;      // dal commento, se c'e'
+    QString comment;
+    QString spotter;
+
+    // "DX de IK7XXX:   144174.0  SP9ABC       KN09 FT8 -12 dB             1331Z"
+    static bool parse (QString const& line, ClusterSpot & out, QDateTime const& now = QDateTime::currentDateTimeUtc ());
+    QString band () const;   // "2m", "70cm"... ; vuoto se fuori dalle bande note
+    QString mode () const;   // FT8, MSK144, Q65, CW/SSB dal commento e dalla frequenza
+  };
+
+  struct ClusterSettings
+  {
+    QString server;          // host:porta
+    QString backup;          // server di riserva (host:porta), facoltativo
+    QString callsign;
+    QString password;        // solo per la sessione
+    QStringList startup;     // comandi all'avvio
+    bool autoReconnect {true};
+    bool useBackup {false};
+  };
+
+  class ClusterClient final : public QObject
+  {
+    Q_OBJECT
+  public:
+    explicit ClusterClient (QObject * parent = nullptr);
+    void setSettings (ClusterSettings const&);
+    ClusterSettings const& settings () const {return settings_;}
+    void connectToCluster ();
+    void disconnectFromCluster ();
+    bool isConnected () const;
+    QString currentServer () const {return current_;}
+    void sendCommand (QString const& command);   // riga di comando (es. "sh/dx 20")
+    void sendSpot (double kHz, QString const& call, QString const& comment);
+
+    Q_SIGNAL void spot (nbm::ClusterSpot const&);
+    Q_SIGNAL void line (QString const&);
+    Q_SIGNAL void stateChanged (QString const& state);
+
+  private:
+    void onReadyRead ();
+    void onConnected ();
+    void onDisconnected ();
+    void openServer (QString const& hostPort);
+    QTcpSocket * socket_;
+    QTimer * retry_;
+    ClusterSettings settings_;
+    QString current_;
+    QByteArray buffer_;
+    bool loggedIn_ {false};
+    bool wanted_ {false};
+    int failures_ {0};
+  };
+}
+
+#endif

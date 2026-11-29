@@ -10,6 +10,13 @@
 #include "widgets/NbmWspr.hpp"
 #include "widgets/NbmRigServer.hpp"
 #include "logbook/NbmFilters.hpp"
+#include "widgets/NbmCluster.hpp"
+#include "widgets/NbmMshvImport.hpp"
+#include "widgets/NbmAircraft.hpp"
+#include <QTemporaryDir>
+#include <QSignalSpy>
+#include <QTcpServer>
+#include <QTcpSocket>
 #include <QTemporaryDir>
 #include <random>
 #include "nbm_ftdrift.hpp"
@@ -160,6 +167,129 @@ private slots:
     QCOMPARE (s.reply ("T 1"), QString {"RPRT -11\n"});
     QVERIFY (s.reply ("\\dump_state").startsWith ("0\n2\n"));
     QCOMPARE (s.reply ("F abc"), QString {"RPRT -1\n"});
+  }
+
+  // G4 popup 1, 2: aircraft scatter
+  void aircraftScatter ()
+  {
+    auto const me = nbm::GeoPoint::fromLocator ("JN70CN");
+    QVERIFY (me.valid);
+    QVERIFY (qAbs (me.lat - 40.5625) < 0.01 && qAbs (me.lon - 14.2083) < 0.01);
+    auto const dx = nbm::GeoPoint::fromLocator ("JN54");
+    QVERIFY (!nbm::GeoPoint::fromLocator ("ZZ99").valid);
+    double const path = nbm::aircraft::distanceKm (me, dx);
+    QVERIFY (path > 450 && path < 550);
+    // aereo a FL370, 60 km a lato del punto medio, che attraversa il cammino ad angolo retto a 450 nodi
+    double const brg = nbm::aircraft::bearingDeg (me, dx);
+    auto const mid = nbm::aircraft::destination (me, brg, path / 2);
+    auto const start = nbm::aircraft::destination (mid, brg + 90.0, 60.0);
+    nbm::Aircraft a;
+    a.flight = "AZA784";
+    a.type = "A333";
+    a.lat = start.lat;
+    a.lon = start.lon;
+    a.altFt = 37000;
+    a.gsKt = 450;
+    a.trackDeg = std::fmod (brg + 270.0, 360.0);
+    QCOMPARE (a.sizeClass (), QString {"large"});
+    QDateTime const now {QDate {2026, 11, 29}, QTime {14, 20, 20}, Qt::UTC};
+    auto const ws = nbm::aircraft::windows (me, dx, {a}, now, 900, 25.0);
+    QCOMPARE (ws.size (), 1);
+    // 60 km - 25 km di corridoio = 35 km a 833 km/h: entra dopo ~150 s, resta ~215 s
+    QVERIFY (ws[0].start > now.addSecs (130) && ws[0].start < now.addSecs (170));
+    QVERIFY (ws[0].durationS > 190 && ws[0].durationS < 240);
+    QVERIFY (ws[0].doppler144 > 20.0 && ws[0].doppler144 < 400.0);   // si avvicina al cammino: Doppler positivo
+    QVERIFY (qAbs (ws[0].doppler432 - 3 * ws[0].doppler144) < 1.0);
+    QVERIFY (qAbs (ws[0].azimuth - brg) < 5.0);
+    // un aereo basso (FL050) non e' visibile da entrambe le stazioni
+    a.altFt = 5000;
+    QVERIFY (nbm::aircraft::windows (me, dx, {a}, now).isEmpty ());
+    auto const msg = nbm::aircraft::kstMessage ("I4XYZ", ws, 144.174, "FT8", true, "IC8TEM");
+    QVERIFY (msg.startsWith ("/CQ I4XYZ AS 14:2"));
+    QVERIFY (msg.endsWith (" 144.174 FT8 1st de IC8TEM"));
+    // JSON di airplanes.live e OpenSky
+    auto const al = nbm::aircraft::parseAirplanesLive (R"({"ac":[{"hex":"4b1805","flight":"AZA784  ","t":"A333","lat":41.5,"lon":13.2,"alt_baro":37000,"gs":451.2,"track":312.4},{"hex":"x","lat":41,"lon":13,"alt_baro":"ground"}]})");
+    QCOMPARE (al.size (), 1);
+    QCOMPARE (al[0].flight, QString {"AZA784"});
+    auto const os = nbm::aircraft::parseOpenSky (R"({"time":1,"states":[["4b1805","AZA784  ","Italy",1,1,13.2,41.5,11277.6,false,232.1,312.4,0,null,11300,"1000",false,0]]})");
+    QCOMPARE (os.size (), 1);
+    QVERIFY (qAbs (os[0].altFt - 37000) < 1);
+  }
+
+  // G4 popup 6: lettura delle impostazioni di MSHV-IC8TEM
+  void mshvSettingsRead ()
+  {
+    QTemporaryDir dir;
+    QVERIFY (dir.isValid ());
+    QDir {dir.path ()}.mkpath ("settings");
+    {
+      QFile f {dir.filePath ("settings/ms_settings")};
+      QVERIFY (f.open (QIODevice::WriteOnly | QIODevice::Text));
+      f.write ("[ms_settings]\ncom_port_name=COM5\ncom_port_baud=19200\ncom_port_ptt_rts_dtr=2\n"
+               "def_dec_depth=MSK144=2#FT8=3#Q65=1\noffset_trsv_rig_parms=6m=0|0#2m=1|116000000\n");
+    }
+    {
+      QFile f {dir.filePath ("settings/ms_macros")};
+      QVERIFY (f.open (QIODevice::WriteOnly | QIODevice::Text));
+      f.write ("macr_my_call=IC8TEM\nmacr_my_loc=JN70CN\n");
+    }
+    nbm::MshvSettings ms;
+    QVERIFY (ms.load (dir.path ()));
+    QCOMPARE (ms.value ("com_port_name"), QString {"COM5"});
+    QCOMPARE (ms.value ("macr_my_call"), QString {"IC8TEM"});
+    QCOMPARE (ms.ptt (), QString {"CAT"});
+    QCOMPARE (ms.depth (), QString {"Deep"});
+    QCOMPARE (ms.depth ("Q65"), QString {"Fast"});
+    QCOMPARE (ms.transverterOffsets ().value ("2m"), QString {"116000000"});
+    QVERIFY (!ms.transverterOffsets ().contains ("6m"));
+    QVERIFY (!nbm::MshvSettings {}.load (dir.filePath ("nothing")));
+  }
+
+  // G4 popup 10: righe del DX cluster
+  void clusterSpotParse ()
+  {
+    QDateTime const now {QDate {2026, 11, 29}, QTime {13, 40}, Qt::UTC};
+    nbm::ClusterSpot s;
+    QVERIFY (nbm::ClusterSpot::parse ("DX de IK7XXX:    144174.0  SP9ABC       KN09 FT8 -12 dB               1331Z", s, now));
+    QCOMPARE (s.spotter, QString {"IK7XXX"});
+    QCOMPARE (s.kHz, 144174.0);
+    QCOMPARE (s.dx, QString {"SP9ABC"});
+    QCOMPARE (s.grid, QString {"KN09"});
+    QCOMPARE (s.band (), QString {"2m"});
+    QCOMPARE (s.mode (), QString {"FT8"});
+    QCOMPARE (s.utc.time (), QTime (13, 31));
+    QVERIFY (nbm::ClusterSpot::parse ("DX de DL1ABC-#:  144360.0  OH9ZZZ       ping 140 ms                   2350Z JO62", s, now));
+    QCOMPARE (s.mode (), QString {"MSK144"});
+    QCOMPARE (s.utc.date (), QDate (2026, 11, 28));   // 23:50 di ieri
+    QCOMPARE (s.grid, QString {});
+    QVERIFY (!nbm::ClusterSpot::parse ("Hello IC8TEM, this is DXSpider", s, now));
+  }
+
+  // G4 popup 5, 10: collegamento a un cluster finto: login, comandi all'avvio, spot ricevuto e inviato
+  void clusterClientLive ()
+  {
+    QTcpServer server;
+    QVERIFY (server.listen (QHostAddress::LocalHost));
+    nbm::ClusterClient client;
+    nbm::ClusterSettings cs;
+    cs.server = QString {"127.0.0.1:%1"}.arg (server.serverPort ());
+    cs.callsign = "IC8TEM";
+    cs.startup = QStringList {"sh/dx 5"};
+    client.setSettings (cs);
+    QSignalSpy spots {&client, &nbm::ClusterClient::spot};
+    client.connectToCluster ();
+    QVERIFY (server.waitForNewConnection (3000));
+    auto * peer = server.nextPendingConnection ();
+    peer->write ("Welcome\r\nlogin: ");
+    QTRY_VERIFY_WITH_TIMEOUT (peer->bytesAvailable () || peer->waitForReadyRead (100), 3000);
+    QByteArray got = peer->readAll ();
+    QCOMPARE (got.trimmed (), QByteArray {"IC8TEM"});
+    peer->write ("DX de IK7XXX:    144174.0  SP9ABC       KN09 FT8 -12 dB               1331Z\r\n");
+    QTRY_COMPARE_WITH_TIMEOUT (spots.count (), 1, 3000);
+    QTRY_VERIFY_WITH_TIMEOUT ((peer->waitForReadyRead (100), got += peer->readAll (), got.contains ("sh/dx 5")), 4000);
+    client.sendSpot (144174.0, "SP9ABC", "KN09 FT8 -12 dB");
+    QTRY_VERIFY_WITH_TIMEOUT ((peer->waitForReadyRead (100), got += peer->readAll (), got.contains ("DX 144174.0 SP9ABC KN09 FT8 -12 dB")), 3000);
+    client.disconnectFromCluster ();
   }
 
   // G4 popup 13: filtri DXCC, quadrati, continenti

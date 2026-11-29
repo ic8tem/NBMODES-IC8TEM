@@ -56,9 +56,12 @@ jobs:
           nel log verboso, Aiuto > Test di collaudo). Sonda GPU in un processo separato.
           Nuovo: Q65 Pile-up (menu Decodifica), noise blanker NB2 "con e senza" e AP storico (FT8),
           server TCI per gli altri programmi (Strumenti, ws://127.0.0.1:41001), menu Decodifica con carico CPU,
-          avviso di trasmissione fuori dai limiti di banda, filtri DXCC/quadrati/continenti (casella Filtri).
-          Non ancora presenti: gli altri popup (aircraft scatter, KST, DX cluster, importazione MSHV-IC8TEM,
-          SDRangel, doppio ascolto), decoder SD di MSHV.
+          avviso di trasmissione fuori dai limiti di banda, filtri DXCC/quadrati/continenti (casella Filtri),
+          DX cluster in finestra separata con impostazioni e spot dal tasto destro, importazione da MSHV-IC8TEM
+          voce per voce (menu File), aircraft scatter (Strumenti: finestre ADS-B verso il DX, avviso, messaggio KST),
+          credenziali nel portachiavi del sistema.
+          Non ancora presenti: popup 3 (dati LIVETROPOVHF per l'AS), 7 (doppio ascolto RSP1 + radio),
+          9 (SDRangel), decoder SD di MSHV.
 
           1.0.0-rc3: finestra principale fedele al bozzetto Main. Menu File, Configurazione, Vista, Decodifica,
           Strumenti, Aiuto (Salva dentro File; Modo e Filtri dentro Decodifica). Pulsanti a pillola, bande con l'unita'

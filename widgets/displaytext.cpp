@@ -84,6 +84,12 @@ DisplayText::DisplayText(QWidget *parent)
   setContextMenuPolicy (Qt::CustomContextMenu);
   connect (this, &DisplayText::customContextMenuRequested, [this] (QPoint const& position) {
       auto * menu = createStandardContextMenu (position);
+      if (nbm_context_hook_)
+        {
+          auto const line = cursorForPosition (position).block ().text ();
+          menu->addSeparator ();
+          nbm_context_hook_ (menu, line);
+        }
       menu->addAction (erase_action_);
       menu->exec (mapToGlobal (position));
       delete menu;

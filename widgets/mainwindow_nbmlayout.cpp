@@ -85,6 +85,23 @@
 #include "logbook/NbmLists.hpp"
 #include "widegraph.h"
 #include "NbmRigServer.hpp"
+#include "NbmCluster.hpp"
+#include "NbmAircraft.hpp"
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+#include <QNetworkRequest>
+#include <QUrlQuery>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QClipboard>
+#include <cmath>
+#include "NbmKeychain.hpp"
+#include "NbmMshvImport.hpp"
+#include <QTableWidget>
+#include <QHeaderView>
+#include <QInputDialog>
+#include <QPlainTextEdit>
+#include <QTcpSocket>
 #include <QStyle>
 #include <QDesktopServices>
 #include <QUrl>
@@ -1089,6 +1106,26 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       });
     ui->menuTools->addAction (act);
     if (act->isChecked ()) m_nbmTciServer->start (port);
+  }
+
+  // G4 popup 5, 10, 11: DX cluster
+  nbmSetupCluster ();
+
+  // G4 popup 1, 2, 4: aircraft scatter
+  nbmSetupAircraft ();
+
+  // G4 popup 6: importazione da MSHV-IC8TEM voce per voce (menu File)
+  {
+    auto * act = new QAction {tr ("Import settings from MSHV-IC8TEM…"), this};
+    connect (act, &QAction::triggered, this, [this] {nbmImportMshv ();});
+    ui->menuFile->insertAction (ui->menuFile->actions ().value (0), act);
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_MSHV_DEMO"))
+      QTimer::singleShot (5000, this, [this] {nbmImportMshv ();});
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_PREFILL_DEMO"))
+      QTimer::singleShot (5000, this, [this] {
+          m_config.nbm_set_prefill ({{"callsign", "IC8TEM"}, {"grid", "JN70CN"}, {"ptt", "CAT"}, {"cat_baud", "19200"}});
+          ui->actionSettings->trigger ();
+        });
   }
 
   // D3: Q65 Pile-up dal menu Decodifica (in WSJT-X: Ctrl+clic destro sul pulsante Q65)
@@ -2717,4 +2754,993 @@ void MainWindow::nbmFilterDialog ()
   LOG_INFO ("Filtri aggiornati: continenti " << c.join (' ') << ", DXCC si' " << dxYes->text ()
             << ", DXCC no " << dxNo->text () << ", quadrati si' " << grYes->text () << ", quadrati no " << grNo->text ()
             << ", solo nuovi " << onlyNew->isChecked ());
+}
+
+// ---------------------------------------------------------------- DX cluster (G4 popup 5, 10, 11)
+void MainWindow::nbmApplyClusterSettings ()
+{
+  nbm::ClusterSettings cs;
+  cs.server = m_settings->value ("NBM/Cluster/Server").toString ();
+  cs.backup = m_settings->value ("NBM/Cluster/Backup").toString ();
+  cs.callsign = m_settings->value ("NBM/Cluster/Call", m_config.my_callsign ()).toString ();
+  if (cs.callsign.isEmpty ()) cs.callsign = m_config.my_callsign ();
+  cs.password = m_nbmCluster->settings ().password;
+  if (cs.password.isEmpty () && !cs.callsign.isEmpty () && nbm::keychain::available ()
+      && m_settings->value ("NBM/Cluster/PasswordInKeychain", false).toBool ())
+    cs.password = nbm::keychain::load ("NBMODES-IC8TEM/DX cluster", cs.callsign);   // solo dal portachiavi
+  cs.startup = m_settings->value ("NBM/Cluster/Startup").toString ().split ('\n', SkipEmptyParts);
+  cs.autoReconnect = m_settings->value ("NBM/Cluster/AutoReconnect", true).toBool ();
+  cs.useBackup = m_settings->value ("NBM/Cluster/UseBackup", false).toBool ();
+  m_nbmCluster->setSettings (cs);
+}
+
+void MainWindow::nbmSetupCluster ()
+{
+  m_nbmCluster = new nbm::ClusterClient {this};
+  nbmApplyClusterSettings ();
+  connect (m_nbmCluster, &nbm::ClusterClient::spot, this, [this] (nbm::ClusterSpot const& s) {
+      m_nbmSpots.prepend ({s.utc, s.kHz, s.dx, s.grid, s.comment, s.spotter, s.band (), s.mode ()});
+      while (m_nbmSpots.size () > 500) m_nbmSpots.removeLast ();
+      nbmClusterRefresh ();
+    });
+  auto * win = new QAction {tr ("DX cluster…"), this};
+  connect (win, &QAction::triggered, this, [this] {nbmClusterWindow ();});
+  ui->menuTools->addAction (win);
+  auto * set = new QAction {tr ("DX cluster settings…"), this};
+  connect (set, &QAction::triggered, this, [this] {nbmClusterSettings ();});
+  ui->menuTools->addAction (set);
+  // G4 popup 5: tasto destro sulle decodifiche = spot al DX cluster
+  auto hook = [this] (QMenu * menu, QString const& text) {
+      if (text.trimmed ().isEmpty ()) return;
+      auto * a = menu->addAction (tr ("Spot to DX cluster…"));
+      connect (a, &QAction::triggered, this, [this, text] {nbmClusterSpotDialog (text);});
+    };
+  ui->decodedTextBrowser->setNbmContextHook (hook);
+  ui->decodedTextBrowser2->setNbmContextHook (hook);
+  if (m_settings->value ("NBM/Cluster/Connected", false).toBool ()
+      && !m_settings->value ("NBM/Cluster/Server").toString ().isEmpty ()
+      && !qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
+    m_nbmCluster->connectToCluster ();
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_CLUSTER_DEMO"))
+    QTimer::singleShot (4000, this, [this] {
+        auto const now = QDateTime::currentDateTimeUtc ();
+        for (auto const& l : {"DX de EA8XYZ:     50313.0  EA8XYZ       IL18 FT8 CQ DX                1325Z",
+                              "DX de I4XYZ:     144174.0  YO2XYZ       KN05 FT8 -08                  1327Z",
+                              "DX de F6XYZ:     432065.0  G4XYZ        IO91 Q65-30A -22              1328Z",
+                              "DX de DL1ABC:    144360.0  OH9ZZZ       KP36 MSK144 ping 140 ms       1330Z",
+                              "DX de IK7XXX:    144174.0  SP9ABC       KN09 FT8 -12 dB               1331Z"})
+          {
+            nbm::ClusterSpot s;
+            if (nbm::ClusterSpot::parse (l, s, now))
+              m_nbmSpots.prepend ({s.utc, s.kHz, s.dx, s.grid, s.comment, s.spotter, s.band (), s.mode ()});
+          }
+        if (qgetenv ("NBM_CLUSTER_DEMO") == "settings") nbmClusterSettings ();
+        else if (qgetenv ("NBM_CLUSTER_DEMO") == "spot") nbmClusterSpotDialog ("133100 -12  0.2 1500 ~  CQ SP9ABC KN09");
+        else nbmClusterWindow ();
+      });
+}
+
+void MainWindow::nbmClusterWindow ()
+{
+  if (m_nbmClusterWin)
+    {
+      m_nbmClusterWin->show ();
+      m_nbmClusterWin->raise ();
+      return;
+    }
+  auto * dlg = new QDialog {this, Qt::Window};
+  m_nbmClusterWin = dlg;
+  dlg->setAttribute (Qt::WA_DeleteOnClose);
+  dlg->setWindowTitle (tr ("DX cluster"));
+  dlg->resize (860, 420);
+  auto * v = new QVBoxLayout {dlg};
+  auto * head = new QHBoxLayout;
+  auto * title = new QLabel {QString {"📡 "} + tr ("DX cluster (separate window)"), dlg};
+  title->setObjectName ("nbmCardTitle");
+  auto * state = new QLabel {dlg};
+  state->setObjectName ("nbmMuted");
+  auto showState = [this, state] (QString const& st = {}) {
+      auto const srv = m_nbmCluster->currentServer ().isEmpty () ? m_settings->value ("NBM/Cluster/Server").toString ()
+                                                                 : m_nbmCluster->currentServer ();
+      state->setText (QString {"%1 · %2 · %3"}.arg (srv.section (':', 0, 0), m_nbmCluster->settings ().callsign,
+                                                    st.isEmpty () ? (m_nbmCluster->isConnected () ? tr ("connected") : tr ("disconnected")) : st));
+    };
+  showState ();
+  connect (m_nbmCluster, &nbm::ClusterClient::stateChanged, state, showState);
+  head->addWidget (title);
+  head->addStretch (1);
+  head->addWidget (state);
+  v->addLayout (head);
+  auto * filters = new QHBoxLayout;
+  filters->addWidget (new QLabel {tr ("Bands"), dlg});
+  auto const bandsOn = m_settings->value ("NBM/Cluster/Bands", QStringList {"6m", "4m", "2m", "70cm", "23cm"}).toStringList ();
+  auto const modesOn = m_settings->value ("NBM/Cluster/Modes", QStringList {"FT8", "MSK144", "Q65", "CW/SSB"}).toStringList ();
+  auto toggle = [this, dlg, filters] (QString const& text, bool on, QString const& key) {
+      auto * b = new QPushButton {text, dlg};
+      b->setCheckable (true);
+      b->setChecked (on);
+      b->setProperty ("nbmKey", key);
+      b->setStyleSheet ("QPushButton:checked {background: #1e6fd9; color: white; border-color: #1e6fd9;}");
+      connect (b, &QPushButton::toggled, this, [this, b, key] (bool) {
+          QStringList list;
+          for (auto * o : b->parentWidget ()->findChildren<QPushButton *> ())
+            if (o->property ("nbmKey").toString () == key && o->isChecked ()) list << o->text ();
+          m_settings->setValue (key, list);
+          nbmClusterRefresh ();
+        });
+      filters->addWidget (b);
+    };
+  for (auto const& b : {"6m", "4m", "2m", "70cm", "23cm"}) toggle (QString {b}.replace ("m", " m").replace ("c m", " cm"), bandsOn.contains (b), "NBM/Cluster/Bands");
+  filters->addSpacing (16);
+  filters->addWidget (new QLabel {tr ("Modes"), dlg});
+  for (auto const& m : {"FT8", "MSK144", "Q65", "CW/SSB"}) toggle (m, modesOn.contains (m), "NBM/Cluster/Modes");
+  filters->addSpacing (16);
+  auto * onlyNew = new QCheckBox {tr ("only new grids/DXCC"), dlg};
+  onlyNew->setChecked (m_settings->value ("NBM/Cluster/OnlyNew", false).toBool ());
+  connect (onlyNew, &QCheckBox::toggled, this, [this] (bool on) {m_settings->setValue ("NBM/Cluster/OnlyNew", on); nbmClusterRefresh ();});
+  filters->addWidget (onlyNew);
+  filters->addStretch (1);
+  v->addLayout (filters);
+  auto * table = new QTableWidget {0, 7, dlg};
+  table->setObjectName ("nbmClusterTable");
+  table->setHorizontalHeaderLabels ({"UTC", "kHz", "DX", "Loc", tr ("Comment"), "Spotter", "LoTW"});
+  table->horizontalHeader ()->setSectionResizeMode (4, QHeaderView::Stretch);
+  table->verticalHeader ()->hide ();
+  table->setSelectionBehavior (QAbstractItemView::SelectRows);
+  table->setEditTriggers (QAbstractItemView::NoEditTriggers);
+  table->setShowGrid (false);
+  v->addWidget (table, 1);
+  auto qsy = [this, table] (int row, bool call) {
+      auto * it = table->item (row, 0);
+      if (!it) return;
+      auto const kHz = table->item (row, 1)->text ().toDouble ();
+      auto const dx = table->item (row, 2)->text ();
+      auto const grid = table->item (row, 3)->text ();
+      LOG_INFO ("DX cluster: QSY " << kHz << " kHz su " << dx << (call ? " e chiamata" : ""));
+      if (!m_transmitting) requestNominalFrequencyChange (Frequency (qRound64 (kHz * 1000.0)), FrequencyRequestOrigin::User);
+      ui->dxCallEntry->setText (dx);
+      if (!grid.isEmpty ()) ui->dxGridEntry->setText (grid);
+      genStdMsgs (m_rpt);
+      if (call)
+        {
+          ui->txrb1->setChecked (true);
+          setAutoTxEnabled (true, TxControlOrigin::Local);
+        }
+    };
+  connect (table, &QTableWidget::cellClicked, this, [qsy] (int r, int) {qsy (r, false);});
+  connect (table, &QTableWidget::cellDoubleClicked, this, [qsy] (int r, int) {qsy (r, true);});
+  auto * hint = new QLabel {tr ("Click = QSY and DX call · double click = QSY and call · row colours as the decodes (JTDX)"), dlg};
+  hint->setObjectName ("nbmMuted");
+  v->addWidget (hint);
+  auto * buttons = new QHBoxLayout;
+  auto * manual = new QPushButton {tr ("Manual spot…"), dlg};
+  auto * command = new QPushButton {tr ("Cluster command…"), dlg};
+  auto * settings = new QPushButton {tr ("Settings"), dlg};
+  auto * link = new QPushButton {m_nbmCluster->isConnected () ? tr ("Disconnect") : tr ("Connect"), dlg};
+  auto * close = new QPushButton {tr ("Close"), dlg};
+  buttons->addWidget (manual);
+  buttons->addWidget (command);
+  buttons->addWidget (settings);
+  buttons->addWidget (link);
+  buttons->addStretch (1);
+  buttons->addWidget (close);
+  v->addLayout (buttons);
+  connect (m_nbmCluster, &nbm::ClusterClient::stateChanged, link, [this, link] {
+      link->setText (m_nbmCluster->isConnected () ? tr ("Disconnect") : tr ("Connect"));
+    });
+  connect (link, &QPushButton::clicked, this, [this] {
+      if (m_nbmCluster->isConnected ())
+        {
+          m_settings->setValue ("NBM/Cluster/Connected", false);
+          m_nbmCluster->disconnectFromCluster ();
+        }
+      else
+        {
+          if (m_settings->value ("NBM/Cluster/Server").toString ().isEmpty ()) {nbmClusterSettings (); return;}
+          m_settings->setValue ("NBM/Cluster/Connected", true);
+          nbmApplyClusterSettings ();
+          m_nbmCluster->connectToCluster ();
+        }
+    });
+  connect (manual, &QPushButton::clicked, this, [this] {nbmClusterSpotDialog ({});});
+  connect (command, &QPushButton::clicked, this, [this, dlg] {
+      bool ok {false};
+      auto const c = QInputDialog::getText (dlg, tr ("Cluster command"), tr ("Command (e.g. sh/dx 20):"), QLineEdit::Normal, {}, &ok);
+      if (ok && !c.trimmed ().isEmpty ()) m_nbmCluster->sendCommand (c.trimmed ());
+    });
+  connect (settings, &QPushButton::clicked, this, [this] {nbmClusterSettings ();});
+  connect (close, &QPushButton::clicked, dlg, &QDialog::close);
+  nbmClusterRefresh ();
+  dlg->show ();
+}
+
+void MainWindow::nbmClusterRefresh ()
+{
+  if (!m_nbmClusterWin) return;
+  auto * table = m_nbmClusterWin->findChild<QTableWidget *> ("nbmClusterTable");
+  if (!table) return;
+  auto const bands = m_settings->value ("NBM/Cluster/Bands", QStringList {"6m", "4m", "2m", "70cm", "23cm"}).toStringList ();
+  auto const modes = m_settings->value ("NBM/Cluster/Modes", QStringList {"FT8", "MSK144", "Q65", "CW/SSB"}).toStringList ();
+  bool const onlyNew = m_settings->value ("NBM/Cluster/OnlyNew", false).toBool ();
+  table->setRowCount (0);
+  for (auto const& s : m_nbmSpots)
+    {
+      auto const dx = s[2].toString ();
+      auto const grid = s[3].toString ();
+      auto const band = s[6].toString ();
+      auto const mode = s[7].toString ();
+      auto modeKey = mode;
+      if (mode == "FT4") modeKey = "FT8";
+      if (!bands.contains (band) || !modes.contains (modeKey)) continue;
+      auto const looked_up = m_logBook.countries ()->lookup (dx);
+      bool callB4, countryB4, gridB4, contB4, cqB4, ituB4;
+      m_logBook.match (dx, m_mode, grid, looked_up, callB4, countryB4, gridB4, contB4, cqB4, ituB4,
+                       band.toLower ());
+      bool const isNew = !countryB4 || (!grid.isEmpty () && !gridB4);
+      if (onlyNew && !isNew) continue;
+      if (m_nbmFilter.enabled && m_nbmFilter.forCluster
+          && !m_nbmFilter.accept (grid.left (4), QString {AD1CCty::continent (looked_up.continent)},
+                                  looked_up.dxcc.name, looked_up.dxcc.primary_prefix, isNew))
+        continue;
+      int const r = table->rowCount ();
+      table->insertRow (r);
+      bool const lotw = m_config.lotw_users ().user (dx);
+      QStringList const cells {s[0].toDateTime ().toString ("hh:mm"), QString::number (s[1].toDouble (), 'f', 1), dx, grid,
+                               s[4].toString (), s[5].toString (), lotw ? QString {"LoTW ●"} : QString {}};
+      for (int c = 0; c < cells.size (); ++c)
+        {
+          auto * it = new QTableWidgetItem {cells[c]};
+          if (c == 2 || isNew)
+            {
+              QFont f = it->font ();
+              f.setBold (c == 2 || isNew);
+              it->setFont (f);
+            }
+          if (!countryB4) it->setForeground (QColor {0xd3, 0x2f, 0x2f});        // DXCC nuovo
+          else if (!grid.isEmpty () && !gridB4) it->setForeground (QColor {0x1e, 0x88, 0xe5});   // quadrato nuovo
+          table->setItem (r, c, it);
+        }
+    }
+  table->resizeColumnsToContents ();
+  table->horizontalHeader ()->setSectionResizeMode (4, QHeaderView::Stretch);
+}
+
+void MainWindow::nbmClusterSettings ()
+{
+  QDialog dlg {this};
+  dlg.setWindowTitle (tr ("DX cluster: settings"));
+  auto * v = new QVBoxLayout {&dlg};
+  auto * title = new QLabel {QString {"📡 "} + tr ("DX cluster: settings"), &dlg};
+  title->setObjectName ("nbmCardTitle");
+  v->addWidget (title);
+  auto * g = new QGridLayout;
+  auto * server = new QComboBox {&dlg};
+  server->setEditable (true);
+  auto servers = m_settings->value ("NBM/Cluster/Servers").toStringList ();
+  auto const current = m_settings->value ("NBM/Cluster/Server").toString ();
+  if (!current.isEmpty () && !servers.contains (current)) servers.prepend (current);
+  server->addItems (servers);
+  server->setCurrentText (current);
+  server->lineEdit ()->setPlaceholderText (tr ("host:port, e.g. dxspider.example:7300"));
+  auto * add = new QPushButton {tr ("Add server…"), &dlg};
+  connect (add, &QPushButton::clicked, &dlg, [&dlg, server] {
+      bool ok {false};
+      auto const s = QInputDialog::getText (&dlg, tr ("Add server"), tr ("host:port"), QLineEdit::Normal, {}, &ok).trimmed ();
+      if (ok && !s.isEmpty ()) {server->addItem (s); server->setCurrentText (s);}
+    });
+  g->addWidget (new QLabel {tr ("Server"), &dlg}, 0, 0);
+  auto * srow = new QHBoxLayout;
+  srow->addWidget (server, 1);
+  srow->addWidget (add);
+  g->addLayout (srow, 0, 1);
+  auto * call = new QLineEdit {m_settings->value ("NBM/Cluster/Call", m_config.my_callsign ()).toString (), &dlg};
+  g->addWidget (new QLabel {tr ("Callsign"), &dlg}, 1, 0);
+  g->addWidget (call, 1, 1);
+  auto * pass = new QLineEdit {m_nbmCluster->settings ().password, &dlg};
+  pass->setEchoMode (QLineEdit::Password);
+  bool const keychain = nbm::keychain::available ();
+  pass->setToolTip (keychain ? tr ("Saved only in the system keychain, never in the settings file.")
+                             : tr ("No system keychain found: the password is used for this session only "
+                                   "and is not written in the settings file."));
+  auto * prow = new QHBoxLayout;
+  prow->addWidget (pass, 1);
+  auto * pnote = new QLabel {keychain ? tr ("in the system keychain") : tr ("this session only (not saved)"), &dlg};
+  pnote->setObjectName ("nbmMuted");
+  prow->addWidget (pnote);
+  g->addWidget (new QLabel {tr ("Password"), &dlg}, 2, 0);
+  g->addLayout (prow, 2, 1);
+  auto * startup = new QPlainTextEdit {m_settings->value ("NBM/Cluster/Startup").toString (), &dlg};
+  startup->setPlaceholderText ("set/ft8\nsh/dx 30");
+  startup->setMaximumHeight (70);
+  g->addWidget (new QLabel {tr ("Startup commands"), &dlg}, 3, 0, Qt::AlignTop);
+  g->addWidget (startup, 3, 1);
+  v->addLayout (g);
+  auto * reconnect = new QCheckBox {tr ("automatic reconnection"), &dlg};
+  reconnect->setChecked (m_settings->value ("NBM/Cluster/AutoReconnect", true).toBool ());
+  v->addWidget (reconnect);
+  auto * brow = new QHBoxLayout;
+  auto * useBackup = new QCheckBox {tr ("backup server if the first does not answer"), &dlg};
+  useBackup->setChecked (m_settings->value ("NBM/Cluster/UseBackup", false).toBool ());
+  auto * backup = new QLineEdit {m_settings->value ("NBM/Cluster/Backup").toString (), &dlg};
+  backup->setPlaceholderText (tr ("host:port"));
+  brow->addWidget (useBackup);
+  brow->addWidget (backup, 1);
+  v->addLayout (brow);
+  auto * result = new QLabel {&dlg};
+  result->setObjectName ("nbmMuted");
+  v->addWidget (result);
+  auto * buttons = new QHBoxLayout;
+  auto * test = new QPushButton {tr ("Test connection"), &dlg};
+  auto * cancel = new QPushButton {tr ("Cancel"), &dlg};
+  auto * save = new QPushButton {tr ("Save"), &dlg};
+  save->setDefault (true);
+  buttons->addWidget (test);
+  buttons->addStretch (1);
+  buttons->addWidget (cancel);
+  buttons->addWidget (save);
+  v->addLayout (buttons);
+  connect (test, &QPushButton::clicked, &dlg, [server, result] {
+      auto const parts = server->currentText ().trimmed ().split (':');
+      QTcpSocket probe;
+      result->setText (tr ("testing…"));
+      result->repaint ();
+      probe.connectToHost (parts.value (0), quint16 (parts.value (1, "7300").toUInt ()));
+      bool const ok = probe.waitForConnected (5000);
+      result->setText (ok ? tr ("✓ %1 answers").arg (server->currentText ()) : tr ("✗ %1: %2").arg (server->currentText (), probe.errorString ()));
+      LOG_INFO ("DX cluster, prova collegamento " << server->currentText () << ": " << (ok ? "OK" : probe.errorString ()));
+      probe.abort ();
+    });
+  connect (cancel, &QPushButton::clicked, &dlg, &QDialog::reject);
+  connect (save, &QPushButton::clicked, &dlg, &QDialog::accept);
+  if (qEnvironmentVariableIsSet ("NBM_CLUSTER_DEMO")) QTimer::singleShot (30000, &dlg, &QDialog::reject);
+  if (dlg.exec () != QDialog::Accepted) return;
+  QStringList list;
+  for (int i = 0; i < server->count (); ++i) list << server->itemText (i);
+  if (!list.contains (server->currentText ().trimmed ())) list.prepend (server->currentText ().trimmed ());
+  m_settings->setValue ("NBM/Cluster/Servers", list);
+  m_settings->setValue ("NBM/Cluster/Server", server->currentText ().trimmed ());
+  m_settings->setValue ("NBM/Cluster/Call", call->text ().trimmed ().toUpper ());
+  m_settings->setValue ("NBM/Cluster/Startup", startup->toPlainText ());
+  m_settings->setValue ("NBM/Cluster/AutoReconnect", reconnect->isChecked ());
+  m_settings->setValue ("NBM/Cluster/UseBackup", useBackup->isChecked ());
+  m_settings->setValue ("NBM/Cluster/Backup", backup->text ().trimmed ());
+  auto cs = m_nbmCluster->settings ();
+  cs.password = pass->text ();
+  m_nbmCluster->setSettings (cs);
+  if (keychain)
+    {
+      auto const account = call->text ().trimmed ().toUpper ();
+      bool stored {false};
+      if (pass->text ().isEmpty ()) nbm::keychain::remove ("NBMODES-IC8TEM/DX cluster", account);
+      else stored = nbm::keychain::store ("NBMODES-IC8TEM/DX cluster", account, pass->text ());
+      m_settings->setValue ("NBM/Cluster/PasswordInKeychain", stored);
+      LOG_INFO ("DX cluster: password " << (pass->text ().isEmpty () ? "tolta dal" : (stored ? "salvata nel" : "NON salvata nel"))
+                << " portachiavi del sistema");
+    }
+  nbmApplyClusterSettings ();
+  LOG_INFO ("DX cluster: impostazioni salvate, server " << server->currentText ());
+}
+
+void MainWindow::nbmClusterSpotDialog (QString const& decodedLine)
+{
+  QString call, grid, snr;
+  if (!decodedLine.trimmed ().isEmpty ())
+    {
+      DecodedText dt {decodedLine};
+      dt.deCallAndGrid (call, grid);
+      snr = QString {"%1"}.arg (dt.snr (), 0);
+    }
+  double const kHz = m_operatingFrequency.rx () / 1000.0;
+  QDialog dlg {this};
+  dlg.setWindowTitle (tr ("Spot to DX cluster"));
+  auto * v = new QVBoxLayout {&dlg};
+  auto * title = new QLabel {QString {"📡 "} + tr ("Spot to DX cluster"), &dlg};
+  title->setObjectName ("nbmCardTitle");
+  v->addWidget (title);
+  auto * row = new QHBoxLayout;
+  auto * f = new QLineEdit {QString::number (kHz, 'f', 1), &dlg};
+  f->setMaximumWidth (110);
+  auto * c = new QLineEdit {call, &dlg};
+  c->setMaximumWidth (110);
+  QString const base = (grid.isEmpty () ? QString {} : grid + ' ') + m_mode;
+  auto * comment = new QLineEdit {base + (snr.isEmpty () ? QString {} : QString {" %1 dB"}.arg (snr)), &dlg};
+  row->addWidget (f);
+  row->addWidget (c);
+  row->addWidget (comment, 1);
+  v->addLayout (row);
+  auto * withSnr = new QCheckBox {tr ("add the signal (%1 dB)").arg (snr.isEmpty () ? "?" : snr), &dlg};
+  withSnr->setChecked (!snr.isEmpty ());
+  withSnr->setEnabled (!snr.isEmpty ());
+  connect (withSnr, &QCheckBox::toggled, &dlg, [comment, base, snr] (bool on) {
+      comment->setText (base + (on ? QString {" %1 dB"}.arg (snr) : QString {}));
+    });
+  v->addWidget (withSnr);
+  auto const srv = m_settings->value ("NBM/Cluster/Server").toString ();
+  auto * info = new QLabel {tr ("Cluster: %1 · as %2").arg (srv.isEmpty () ? tr ("not set") : srv, m_nbmCluster->settings ().callsign), &dlg};
+  info->setObjectName ("nbmMuted");
+  v->addWidget (info);
+  auto * buttons = new QHBoxLayout;
+  buttons->addStretch (1);
+  auto * send = new QPushButton {tr ("Send spot"), &dlg};
+  auto * cancel = new QPushButton {tr ("Cancel"), &dlg};
+  send->setDefault (true);
+  send->setEnabled (m_nbmCluster->isConnected () || qEnvironmentVariableIsSet ("NBM_CLUSTER_DEMO"));
+  if (!m_nbmCluster->isConnected ()) send->setToolTip (tr ("Not connected to the cluster (Tools › DX cluster…)"));
+  buttons->addWidget (send);
+  buttons->addWidget (cancel);
+  v->addLayout (buttons);
+  connect (send, &QPushButton::clicked, &dlg, &QDialog::accept);
+  connect (cancel, &QPushButton::clicked, &dlg, &QDialog::reject);
+  if (qEnvironmentVariableIsSet ("NBM_CLUSTER_DEMO")) QTimer::singleShot (30000, &dlg, &QDialog::reject);
+  if (dlg.exec () != QDialog::Accepted || c->text ().trimmed ().isEmpty ()) return;
+  LOG_INFO ("DX cluster: spot " << f->text () << ' ' << c->text () << ' ' << comment->text ());
+  m_nbmCluster->sendSpot (f->text ().replace (',', '.').toDouble (), c->text ().trimmed ().toUpper (), comment->text ().trimmed ());
+}
+
+// ---------------------------------------------------------------- G4 popup 6: importazione da MSHV-IC8TEM
+void MainWindow::nbmImportMshv ()
+{
+  // cartella di MSHV-IC8TEM: posti abituali, altrimenti la sceglie l'operatore
+  QStringList guesses;
+  for (auto const& base : {QDir::homePath (), QString {"C:/"}, QString {"D:/"}, QDir::homePath () + "/Desktop",
+                           QCoreApplication::applicationDirPath () + "/.."})
+    for (auto const& name : {"MSHV-IC8TEM", "MSHV_IC8TEM", "MSHV-IC8TEM-2", "MSHV"})
+      guesses << QDir {base}.absoluteFilePath (name);
+  QString folder;
+  for (auto const& g : guesses) if (!nbm::MshvSettings::settingsFolder (g).isEmpty ()) {folder = g; break;}
+  if (folder.isEmpty () || !qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
+    {
+      auto const chosen = qEnvironmentVariableIsSet ("NBM_MSHV_DEMO") ? qEnvironmentVariable ("NBM_MSHV_DEMO")
+        : QFileDialog::getExistingDirectory (this, tr ("MSHV-IC8TEM folder (the one with settings/ms_settings)"),
+                                             folder.isEmpty () ? QDir::homePath () : folder);
+      if (chosen.isEmpty ()) return;
+      folder = chosen;
+    }
+  nbm::MshvSettings ms;
+  if (!ms.load (folder))
+    {
+      nbmShowError (tr ("Import from MSHV-IC8TEM"), tr ("No MSHV-IC8TEM settings in %1 (settings/ms_settings not found)")
+                    .arg (QDir::toNativeSeparators (folder)));
+      return;
+    }
+  LOG_INFO ("Importazione da MSHV-IC8TEM: " << folder << ", " << ms.values.size () << " voci lette (sola lettura)");
+
+  struct Item
+  {
+    Item (QString const& n, QString const& m, QString const& b) : name {n}, mshv {m}, nbm {b} {}
+    QString name, mshv, nbm, status;
+    bool importable {true};
+    bool safe {false};
+    std::function<void (QVariantMap &)> apply;
+  };
+  QList<Item> items;
+  QRegularExpression const callRe {"^[A-Z0-9]{1,3}[0-9][A-Z0-9]{0,4}(/[A-Z0-9]{1,4})?$", QRegularExpression::CaseInsensitiveOption};
+  QRegularExpression const gridRe {"^[A-R]{2}[0-9]{2}([A-X]{2})?$", QRegularExpression::CaseInsensitiveOption};
+  auto const ok = [] (QString const& t) {return QString {"✓ "} + t;};
+  auto const warn = [] (QString const& t) {return QString {"⚠ "} + t;};
+  {
+    auto const v = ms.value ("macr_my_call").toUpper ();
+    Item it {tr ("Callsign"), v, m_config.my_callsign ()};
+    it.safe = callRe.match (v).hasMatch ();
+    it.importable = !v.isEmpty ();
+    it.status = it.safe ? ok (tr ("valid callsign: importable")) : warn (tr ("callsign not valid or empty"));
+    it.apply = [v] (QVariantMap & m) {m["callsign"] = v;};
+    items << it;
+  }
+  {
+    auto const v = ms.value ("macr_my_loc").toUpper ();
+    Item it {tr ("Locator"), v, m_config.my_grid ()};
+    it.safe = gridRe.match (v).hasMatch ();
+    it.importable = !v.isEmpty ();
+    it.status = it.safe ? ok (tr ("valid locator: importable")) : warn (tr ("locator not valid or empty"));
+    it.apply = [v] (QVariantMap & m) {m["grid"] = v;};
+    items << it;
+  }
+  {
+    auto const v = ms.value ("default_rig_name");
+    Item it {tr ("Radio"), v, m_config.rig_name ()};
+    it.importable = !v.isEmpty () && !v.contains ("None", Qt::CaseInsensitive);
+    it.safe = it.importable;
+    it.status = it.importable ? ok (tr ("check the model in Settings › Radio before OK")) : warn (tr ("no radio in MSHV-IC8TEM"));
+    it.apply = [v] (QVariantMap & m) {m["rig"] = v;};
+    items << it;
+  }
+  {
+    auto const port = ms.value ("com_port_name");
+    auto const baud = ms.value ("com_port_baud");
+    bool present {false};
+    for (auto const& p : QSerialPortInfo::availablePorts ())
+      if (p.portName ().compare (port, Qt::CaseInsensitive) == 0 || p.systemLocation () == port) present = true;
+    Item it {tr ("CAT port"), QString {"%1 · %2 · %3"}.arg (ms.value ("default_rig_name"), port, baud),
+             QString {"%1 · %2 · %3"}.arg (m_config.rig_name (), m_settings->value ("CATSerialPort").toString (),
+                                           m_settings->value ("CATSerialRate").toString ())};
+    it.importable = !port.isEmpty ();
+    it.safe = present;
+    it.status = present ? ok (tr ("%1 present: importable").arg (port))
+                        : warn (tr ("%1 not found on this computer: import only if you connect it later").arg (port));
+    it.apply = [port, baud] (QVariantMap & m) {m["cat_port"] = port; if (!baud.isEmpty ()) m["cat_baud"] = baud;};
+    items << it;
+  }
+  {
+    auto const v = ms.ptt ();
+    Item it {tr ("PTT"), v, {}};
+    it.importable = !v.isEmpty ();
+    it.safe = it.importable;
+    it.status = it.importable ? ok (tr ("PTT method: importable")) : warn (tr ("not set"));
+    it.apply = [v] (QVariantMap & m) {m["ptt"] = v;};
+    items << it;
+  }
+  auto audioItem = [&] (QString const& name, QString const& key, QAudio::Mode mode, QString const& nbmName, QString const& prefillKey) {
+      auto const v = ms.value (key);
+      bool present {false};
+      for (auto const& d : QAudioDeviceInfo::availableDevices (mode)) if (d.deviceName () == v) present = true;
+      Item it {name, v, nbmName};
+      it.importable = !v.isEmpty ();
+      it.safe = present;
+      it.status = present ? ok (tr ("sound card present: importable")) : warn (tr ("sound card not found with this name"));
+      it.apply = [v, prefillKey] (QVariantMap & m) {m[prefillKey] = v;};
+      items << it;
+    };
+  audioItem (tr ("Sound card input"), "default_device_alsa", QAudio::AudioInput, m_config.audio_input_device ().deviceName (), "audio_in");
+  audioItem (tr ("Sound card output"), "default_out_dev", QAudio::AudioOutput, m_config.audio_output_device ().deviceName (), "audio_out");
+  {
+    auto const v = ms.depth ();
+    QString cur = ui->actionDeepestDecode->isChecked () ? "Deep" : ui->actionMediumDecode->isChecked () ? "Normal" : "Fast";
+    Item it {tr ("FT8 decode depth"), v, cur};
+    it.importable = !v.isEmpty ();
+    it.safe = it.importable;
+    it.status = it.importable ? ok (tr ("importable")) : warn (tr ("not set"));
+    it.apply = [v] (QVariantMap & m) {m["nbm_depth"] = v;};
+    items << it;
+  }
+  {
+    auto const off = ms.transverterOffsets ();
+    QStringList t;
+    for (auto i = off.begin (); i != off.end (); ++i) t << i.key () + " " + i.value ();
+    Item it {tr ("Transverter offsets"), t.isEmpty () ? tr ("none") : t.join (", "), tr ("Settings › Frequencies › Station information")};
+    it.importable = false;
+    it.status = t.isEmpty () ? ok (tr ("nothing to import")) : warn (tr ("to be entered by hand (with the TX offset column)"));
+    items << it;
+  }
+  {
+    auto const v = ms.value ("net_rig_srv_port");
+    Item it {tr ("Network rig server port"), v, m_settings->value ("NBM/RigctldPort", 4532).toString ()};
+    bool num {false};
+    auto const port = v.toUInt (&num);
+    it.importable = num && port > 0 && port < 65536;
+    it.safe = it.importable;
+    it.status = it.importable ? ok (tr ("importable (rigctld server, Tools)")) : warn (tr ("not set"));
+    it.apply = [port] (QVariantMap & m) {m["nbm_rigctld_port"] = port;};
+    items << it;
+  }
+
+  QVariantMap chosen;
+  QStringList imported, skipped;
+  QDialog dlg {this};
+  dlg.setWindowTitle (tr ("Import from MSHV-IC8TEM item by item"));
+  dlg.setMinimumWidth (560);
+  auto * v = new QVBoxLayout {&dlg};
+  auto * title = new QLabel {QString {"⇪ "} + tr ("Import from MSHV-IC8TEM item by item"), &dlg};
+  title->setObjectName ("nbmCardTitle");
+  v->addWidget (title);
+  auto * counter = new QLabel {&dlg};
+  counter->setObjectName ("nbmMuted");
+  auto * name = new QLabel {&dlg};
+  name->setStyleSheet ("font-weight: 600;");
+  auto * grid = new QGridLayout;
+  auto * mshvVal = new QLabel {&dlg};
+  auto * nbmVal = new QLabel {&dlg};
+  mshvVal->setTextInteractionFlags (Qt::TextSelectableByMouse);
+  grid->addWidget (new QLabel {"MSHV-IC8TEM", &dlg}, 0, 0);
+  grid->addWidget (mshvVal, 0, 1);
+  grid->addWidget (new QLabel {"NBMODES", &dlg}, 1, 0);
+  grid->addWidget (nbmVal, 1, 1);
+  grid->setColumnStretch (1, 1);
+  auto * status = new QLabel {&dlg};
+  status->setWordWrap (true);
+  v->addWidget (counter);
+  v->addWidget (name);
+  v->addLayout (grid);
+  v->addWidget (status);
+  auto * buttons = new QHBoxLayout;
+  auto * importBtn = new QPushButton {tr ("Import"), &dlg};
+  auto * skipBtn = new QPushButton {tr ("Skip"), &dlg};
+  auto * safeBtn = new QPushButton {tr ("Import all the safe ones"), &dlg};
+  buttons->addWidget (importBtn);
+  buttons->addWidget (skipBtn);
+  buttons->addStretch (1);
+  buttons->addWidget (safeBtn);
+  v->addLayout (buttons);
+  int index = 0;
+  std::function<void ()> show;
+  show = [&] {
+      if (index >= items.size ()) {dlg.accept (); return;}
+      auto const& it = items[index];
+      counter->setText (tr ("Item %1 of %2").arg (index + 1).arg (items.size ()));
+      name->setText (it.name);
+      mshvVal->setText (it.mshv.isEmpty () ? "—" : it.mshv);
+      nbmVal->setText (it.nbm.isEmpty () ? "—" : it.nbm);
+      status->setText (it.status);
+      status->setStyleSheet (it.safe || !it.importable ? QString {} : QString {"color: #b26a00;"});
+      importBtn->setEnabled (it.importable);
+    };
+  connect (importBtn, &QPushButton::clicked, &dlg, [&] {
+      auto const& it = items[index];
+      if (it.apply) it.apply (chosen);
+      imported << it.name;
+      ++index;
+      show ();
+    });
+  connect (skipBtn, &QPushButton::clicked, &dlg, [&] {
+      skipped << items[index].name;
+      ++index;
+      show ();
+    });
+  connect (safeBtn, &QPushButton::clicked, &dlg, [&] {
+      for (; index < items.size (); ++index)
+        {
+          auto const& it = items[index];
+          if (it.importable && it.safe && it.apply) {it.apply (chosen); imported << it.name;}
+          else skipped << it.name;
+        }
+      dlg.accept ();
+    });
+  show ();
+  if (qEnvironmentVariableIsSet ("NBM_MSHV_DEMO"))
+    QTimer::singleShot (6000, &dlg, [&] {index = 3; show ();});
+  if (qEnvironmentVariableIsSet ("NBM_MSHV_DEMO")) QTimer::singleShot (30000, &dlg, &QDialog::reject);
+  if (dlg.exec () != QDialog::Accepted && imported.isEmpty ()) return;
+  LOG_INFO ("Importazione da MSHV-IC8TEM: importate " << imported.join (", ") << "; saltate " << skipped.join (", "));
+  // voci di NBMODES applicate subito
+  if (chosen.contains ("nbm_depth"))
+    {
+      auto const d = chosen.take ("nbm_depth").toString ();
+      auto * a = d == "Deep" ? ui->actionDeepestDecode : d == "Normal" ? ui->actionMediumDecode : ui->actionQuickDecode;
+      if (!a->isChecked ()) a->trigger ();
+    }
+  if (chosen.contains ("nbm_rigctld_port"))
+    m_settings->setValue ("NBM/RigctldPort", chosen.take ("nbm_rigctld_port").toUInt ());
+  // voci delle Impostazioni: si aprono gia' compilate, l'operatore controlla e conferma con OK
+  if (!chosen.isEmpty ())
+    {
+      m_config.nbm_set_prefill (chosen);
+      MessageBox::information_message (this, tr ("Import from MSHV-IC8TEM"),
+        tr ("Settings will now open with the imported values already filled in (%1). Check them and press OK to keep them, "
+            "Cancel to discard them. MSHV-IC8TEM's files have not been changed.").arg (chosen.keys ().join (", ")));
+      if (!qEnvironmentVariableIsSet ("NBM_TEST_GUI")) ui->actionSettings->trigger ();
+    }
+}
+
+// ---------------------------------------------------------------- G4 popup 1, 2, 4: aircraft scatter
+namespace
+{
+  struct AsState : QObject
+  {
+    using QObject::QObject;
+    QNetworkAccessManager * net {nullptr};
+    QTimer * timer {nullptr};
+    QList<nbm::Aircraft> planes;
+    QList<nbm::AsWindow> windows;
+    QDateTime lastOk;
+    QDateTime mutedUntil;
+    QSet<QString> alerted;
+    bool useOpenSky {false};
+    bool toldFallback {false};
+    QString token;
+    QDateTime tokenExpiry;
+    bool busy {false};
+  };
+}
+Q_DECLARE_METATYPE (nbm::AsWindow)
+
+void MainWindow::nbmSetupAircraft ()
+{
+  auto * st = new AsState {this};
+  m_nbmAs = st;
+  st->net = new QNetworkAccessManager {st};
+  st->timer = new QTimer {st};
+  st->timer->setInterval (30000);
+  connect (st->timer, &QTimer::timeout, this, [this] {nbmAircraftPoll ();});
+  auto * act = new QAction {tr ("Aircraft scatter (ADS-B windows to the DX)"), this};
+  act->setCheckable (true);
+  act->setChecked (m_settings->value ("NBM/AS/On", false).toBool ());
+  act->setToolTip (tr ("From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) "
+                       "and an alert when a plane crosses the common volume."));
+  connect (act, &QAction::toggled, this, [this, st] (bool on) {
+      m_settings->setValue ("NBM/AS/On", on);
+      LOG_INFO ("Aircraft scatter: " << (on ? "acceso" : "spento"));
+      if (on) {st->timer->start (); nbmAircraftPoll ();}
+      else st->timer->stop ();
+    });
+  ui->menuTools->addAction (act);
+  auto * kst = new QAction {tr ("Aircraft scatter: send the windows to the DX (KST)…"), this};
+  connect (kst, &QAction::triggered, this, [this] {nbmAircraftKst ();});
+  ui->menuTools->addAction (kst);
+  if (act->isChecked () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")) st->timer->start ();
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_AS_DEMO"))
+    QTimer::singleShot (4000, this, [this, st] {
+        auto const me = nbm::GeoPoint::fromLocator ("JN70CN");
+        auto const dx = nbm::GeoPoint::fromLocator ("JN54");
+        double const brg = nbm::aircraft::bearingDeg (me, dx);
+        auto const mid = nbm::aircraft::destination (me, brg, nbm::aircraft::distanceKm (me, dx) / 2);
+        auto const p = nbm::aircraft::destination (mid, brg + 90.0, 31.0);
+        nbm::Aircraft a;
+        a.flight = "AZA784"; a.type = "A333"; a.lat = p.lat; a.lon = p.lon; a.altFt = 37000; a.gsKt = 450;
+        a.trackDeg = std::fmod (brg + 270.0, 360.0);
+        st->windows = nbm::aircraft::windows (me, dx, {a, a}, QDateTime::currentDateTimeUtc ());
+        for (int i = 1; i < st->windows.size (); ++i) st->windows[i].start = st->windows[i].start.addSecs (215 * i);
+        ui->dxCallEntry->setText ("I4XYZ");
+        ui->dxGridEntry->setText ("JN54");
+        if (qgetenv ("NBM_AS_DEMO") == "kst") nbmAircraftKst ();
+        else if (qgetenv ("NBM_AS_DEMO") == "fallback")
+          {
+            st->lastOk = QDateTime::currentDateTimeUtc ().addSecs (-180);
+            nbmAircraftPoll ();
+          }
+        else if (!st->windows.isEmpty ()) nbmAircraftAlert (QVariant::fromValue (st->windows.first ()));
+      });
+}
+
+void MainWindow::nbmAircraftPoll ()
+{
+  auto * st = static_cast<AsState *> (m_nbmAs);
+  if (!st || st->busy) return;
+  auto const me = nbm::GeoPoint::fromLocator (m_config.my_grid ());
+  auto const dx = nbm::GeoPoint::fromLocator (ui->dxGridEntry->text ());
+  bool const demo = qEnvironmentVariableIsSet ("NBM_AS_DEMO");
+  if (!demo && (!me.valid || !dx.valid || m_operatingFrequency.rx () < 144000000)) return;
+  auto const path = nbm::aircraft::distanceKm (me, dx);
+  auto const mid = nbm::aircraft::destination (me, nbm::aircraft::bearingDeg (me, dx), path / 2);
+  auto const now = QDateTime::currentDateTimeUtc ();
+  // G4 popup 4: airplanes.live non risponde da 2 minuti -> OpenSky
+  if (!st->useOpenSky && st->lastOk.isValid () && st->lastOk.secsTo (now) >= 120)
+    {
+      st->useOpenSky = true;
+      LOG_INFO ("Aircraft scatter: airplanes.live non risponde da 2 minuti, passo a OpenSky");
+      if (!st->toldFallback)
+        {
+          st->toldFallback = true;
+          QDialog dlg {this};
+          dlg.setWindowTitle (tr ("Aircraft source not available"));
+          auto * v = new QVBoxLayout {&dlg};
+          auto * title = new QLabel {QString {"⚠ "} + tr ("Aircraft source not available"), &dlg};
+          title->setObjectName ("nbmCardTitle");
+          v->addWidget (title);
+          v->addWidget (new QLabel {tr ("airplanes.live has not answered for 2 minutes."), &dlg});
+          auto * t = new QLabel {tr ("I continue with OpenSky anonymously (reduced limits). With OAuth2 credentials "
+                                     "(client ID and secret) the limits go up."), &dlg};
+          t->setWordWrap (true);
+          v->addWidget (t);
+          auto * row = new QHBoxLayout;
+          row->addStretch (1);
+          auto * okB = new QPushButton {tr ("OK"), &dlg};
+          auto * cred = new QPushButton {tr ("Enter OpenSky credentials"), &dlg};
+          row->addWidget (okB);
+          row->addWidget (cred);
+          v->addLayout (row);
+          connect (okB, &QPushButton::clicked, &dlg, &QDialog::accept);
+          connect (cred, &QPushButton::clicked, &dlg, [this, &dlg] {
+              dlg.accept ();
+              QDialog c {this};
+              c.setWindowTitle (tr ("OpenSky credentials"));
+              auto * g = new QGridLayout {&c};
+              auto * id = new QLineEdit {nbm::keychain::load ("NBMODES-IC8TEM/OpenSky", "client_id"), &c};
+              auto * secret = new QLineEdit {&c};
+              secret->setEchoMode (QLineEdit::Password);
+              g->addWidget (new QLabel {tr ("Client ID"), &c}, 0, 0);
+              g->addWidget (id, 0, 1);
+              g->addWidget (new QLabel {tr ("Client secret"), &c}, 1, 0);
+              g->addWidget (secret, 1, 1);
+              auto * note = new QLabel {nbm::keychain::available () ? tr ("Saved only in the system keychain.")
+                                                                     : tr ("No system keychain: used for this session only."), &c};
+              note->setObjectName ("nbmMuted");
+              g->addWidget (note, 2, 0, 1, 2);
+              auto * bb = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &c};
+              connect (bb, &QDialogButtonBox::accepted, &c, &QDialog::accept);
+              connect (bb, &QDialogButtonBox::rejected, &c, &QDialog::reject);
+              g->addWidget (bb, 3, 0, 1, 2);
+              if (c.exec () != QDialog::Accepted) return;
+              nbm::keychain::store ("NBMODES-IC8TEM/OpenSky", "client_id", id->text ().trimmed ());
+              nbm::keychain::store ("NBMODES-IC8TEM/OpenSky", "client_secret", secret->text ());
+              qApp->setProperty ("nbmOpenSkyId", id->text ().trimmed ());
+              qApp->setProperty ("nbmOpenSkySecret", secret->text ());
+              LOG_INFO ("OpenSky: credenziali OAuth2 inserite (nel portachiavi del sistema)");
+            });
+          if (demo) QTimer::singleShot (30000, &dlg, &QDialog::reject);
+          dlg.exec ();
+        }
+      if (demo) return;
+    }
+  if (demo) return;
+  st->busy = true;
+  auto finish = [this, st, me, dx] (QList<nbm::Aircraft> const& planes, bool ok) {
+      st->busy = false;
+      auto const now = QDateTime::currentDateTimeUtc ();
+      if (!ok)
+        {
+          if (!st->lastOk.isValid ()) st->lastOk = now;   // conta i 2 minuti dal primo errore
+          return;
+        }
+      st->lastOk = now;
+      st->planes = planes;
+      st->windows = nbm::aircraft::windows (me, dx, planes, now, 900, m_settings->value ("NBM/AS/CorridorKm", 25.0).toDouble ());
+      LOG_INFO ("Aircraft scatter: " << planes.size () << " aerei, " << st->windows.size () << " finestre verso " << ui->dxGridEntry->text ());
+      int const lead = m_settings->value ("NBM/AS/AlertLeadS", 60).toInt ();
+      for (auto const& w : st->windows)
+        {
+          auto const in = now.secsTo (w.start);
+          auto const key = w.ac.flight + '|' + ui->dxCallEntry->text () + '|' + w.start.toString ("hhmm");
+          if (in >= 0 && in <= lead && !st->alerted.contains (key)
+              && (!st->mutedUntil.isValid () || now > st->mutedUntil))
+            {
+              st->alerted.insert (key);
+              nbmAircraftAlert (QVariant::fromValue (w));
+              break;
+            }
+        }
+    };
+  QNetworkRequest req;
+  req.setHeader (QNetworkRequest::UserAgentHeader, QString {"NBMODES-IC8TEM/%1"}.arg (NBM_VERSION_STR));
+  if (!st->useOpenSky)
+    {
+      int const nm = qBound (50, int (path / 2 / 1.852 + 60), 250);
+      req.setUrl (QUrl {QString {"https://api.airplanes.live/v2/point/%1/%2/%3"}.arg (mid.lat, 0, 'f', 4).arg (mid.lon, 0, 'f', 4).arg (nm)});
+      auto * r = st->net->get (req);
+      connect (r, &QNetworkReply::finished, this, [r, finish] {
+          r->deleteLater ();
+          bool const ok = r->error () == QNetworkReply::NoError;
+          if (!ok) LOG_INFO ("airplanes.live: " << r->errorString ());
+          finish (ok ? nbm::aircraft::parseAirplanesLive (r->readAll ()) : QList<nbm::Aircraft> {}, ok);
+        });
+      return;
+    }
+  // OpenSky: riquadro attorno al cammino
+  double const lamin = qMin (me.lat, dx.lat) - 1.5, lamax = qMax (me.lat, dx.lat) + 1.5;
+  double const lomin = qMin (me.lon, dx.lon) - 2.0, lomax = qMax (me.lon, dx.lon) + 2.0;
+  req.setUrl (QUrl {QString {"https://opensky-network.org/api/states/all?lamin=%1&lomin=%2&lamax=%3&lomax=%4"}
+                    .arg (lamin, 0, 'f', 3).arg (lomin, 0, 'f', 3).arg (lamax, 0, 'f', 3).arg (lomax, 0, 'f', 3)});
+  auto get = [this, st, req, finish] () mutable {
+      if (!st->token.isEmpty ()) req.setRawHeader ("Authorization", "Bearer " + st->token.toLatin1 ());
+      auto * r = st->net->get (req);
+      connect (r, &QNetworkReply::finished, this, [r, finish] {
+          r->deleteLater ();
+          bool const ok = r->error () == QNetworkReply::NoError;
+          if (!ok) LOG_INFO ("OpenSky: " << r->errorString ());
+          finish (ok ? nbm::aircraft::parseOpenSky (r->readAll ()) : QList<nbm::Aircraft> {}, ok);
+        });
+    };
+  auto id = qApp->property ("nbmOpenSkyId").toString ();
+  auto secret = qApp->property ("nbmOpenSkySecret").toString ();
+  if (id.isEmpty ()) id = nbm::keychain::load ("NBMODES-IC8TEM/OpenSky", "client_id");
+  if (secret.isEmpty () && !id.isEmpty ()) secret = nbm::keychain::load ("NBMODES-IC8TEM/OpenSky", "client_secret");
+  if (id.isEmpty () || secret.isEmpty () || (st->tokenExpiry.isValid () && QDateTime::currentDateTimeUtc () < st->tokenExpiry))
+    {
+      get ();
+      return;
+    }
+  // OAuth2 client credentials
+  QNetworkRequest tokenReq {QUrl {"https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token"}};
+  tokenReq.setHeader (QNetworkRequest::ContentTypeHeader, "application/x-www-form-urlencoded");
+  QUrlQuery body;
+  body.addQueryItem ("grant_type", "client_credentials");
+  body.addQueryItem ("client_id", id);
+  body.addQueryItem ("client_secret", secret);
+  auto * r = st->net->post (tokenReq, body.toString (QUrl::FullyEncoded).toLatin1 ());
+  connect (r, &QNetworkReply::finished, this, [r, st, get] () mutable {
+      r->deleteLater ();
+      auto const o = QJsonDocument::fromJson (r->readAll ()).object ();
+      st->token = o.value ("access_token").toString ();
+      st->tokenExpiry = QDateTime::currentDateTimeUtc ().addSecs (qMax (60, o.value ("expires_in").toInt () - 60));
+      LOG_INFO ("OpenSky: token OAuth2 " << (st->token.isEmpty () ? "non ottenuto, uso anonimo" : "ottenuto"));
+      get ();
+    });
+}
+
+void MainWindow::nbmAircraftAlert (QVariant const& v)
+{
+  auto * st = static_cast<AsState *> (m_nbmAs);
+  auto const w = v.value<nbm::AsWindow> ();
+  auto const now = QDateTime::currentDateTimeUtc ();
+  auto * dlg = new QDialog {this, Qt::Tool | Qt::WindowStaysOnTopHint};
+  dlg->setAttribute (Qt::WA_DeleteOnClose);
+  dlg->setWindowTitle (tr ("Aircraft scatter: window coming"));
+  auto * v2 = new QVBoxLayout {dlg};
+  auto * title = new QLabel {QString {"✈ "} + tr ("Aircraft scatter: window coming"), dlg};
+  title->setObjectName ("nbmCardTitle");
+  v2->addWidget (title);
+  QString const size = w.ac.sizeClass () == "large" ? tr ("large") : w.ac.sizeClass () == "small" ? tr ("small") : tr ("medium");
+  auto * big = new QLabel {tr ("In %1 s · %2 (%3, %4) · FL%5").arg (qMax (0, int (now.secsTo (w.start))))
+                           .arg (w.ac.flight, w.ac.type.isEmpty () ? "?" : w.ac.type, size)
+                           .arg (qRound (w.ac.altFt / 100.0), 3, 10, QChar {'0'}), dlg};
+  QFont f = big->font ();
+  f.setPointSizeF (f.pointSizeF () * 1.25);
+  f.setBold (true);
+  big->setFont (f);
+  v2->addWidget (big);
+  v2->addWidget (new QLabel {tr ("Crosses the common volume %1 – %2 (%3)").arg (m_config.my_callsign (), ui->dxCallEntry->text (),
+                                                                               ui->dxGridEntry->text ()), dlg});
+  v2->addWidget (new QLabel {tr ("Start %1 duration ~%2 s").arg (w.start.toUTC ().toString ("hh:mm:ss")).arg (w.durationS), dlg});
+  v2->addWidget (new QLabel {tr ("Doppler %1 Hz (144) · %2 Hz (432)").arg (QString::asprintf ("%+d", int (qRound (w.doppler144))),
+                                                                           QString::asprintf ("%+d", int (qRound (w.doppler432)))), dlg});
+  v2->addWidget (new QLabel {tr ("Rotator %1° el %2°").arg (qRound (w.azimuth)).arg (qRound (w.elevation)), dlg});
+  auto * row = new QHBoxLayout;
+  auto * rotor = new QPushButton {tr ("Point the rotator"), dlg};
+  rotor->setEnabled (false);
+  rotor->setToolTip (tr ("coming in the next versions (rotator control)"));
+  auto * ignore = new QPushButton {tr ("Ignore"), dlg};
+  auto * mute = new QPushButton {tr ("Quiet 10 min"), dlg};
+  row->addWidget (rotor);
+  row->addWidget (ignore);
+  row->addWidget (mute);
+  v2->addLayout (row);
+  connect (ignore, &QPushButton::clicked, dlg, &QDialog::close);
+  connect (mute, &QPushButton::clicked, dlg, [st, dlg] {
+      if (st) st->mutedUntil = QDateTime::currentDateTimeUtc ().addSecs (600);
+      LOG_INFO ("Aircraft scatter: avvisi zittiti per 10 minuti");
+      dlg->close ();
+    });
+  LOG_INFO ("Aircraft scatter: avviso " << w.ac.flight << " tra " << now.secsTo (w.start) << " s, durata " << w.durationS
+            << " s, Doppler 144 " << w.doppler144 << " Hz, az " << w.azimuth);
+  QTimer::singleShot (qMax (30, int (now.secsTo (w.start)) + w.durationS) * 1000, dlg, &QDialog::close);
+  dlg->show ();
+}
+
+void MainWindow::nbmAircraftKst ()
+{
+  auto * st = static_cast<AsState *> (m_nbmAs);
+  auto const now = QDateTime::currentDateTimeUtc ();
+  QList<nbm::AsWindow> next;
+  if (st) for (auto const& w : st->windows) if (w.start.addSecs (w.durationS) > now) next << w;
+  auto const dxCall = ui->dxCallEntry->text ().trimmed ();
+  if (dxCall.isEmpty () || next.isEmpty ())
+    {
+      MessageBox::information_message (this, tr ("Aircraft scatter"),
+        tr ("No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, "
+            "Tools › Aircraft scatter switched on)."));
+      return;
+    }
+  QDialog dlg {this};
+  dlg.setWindowTitle (tr ("Aircraft scatter: send windows to the DX"));
+  dlg.setMinimumWidth (620);
+  auto * v = new QVBoxLayout {&dlg};
+  auto * title = new QLabel {QString {"✈ "} + tr ("Aircraft scatter: send windows to the DX"), &dlg};
+  title->setObjectName ("nbmCardTitle");
+  v->addWidget (title);
+  v->addWidget (new QLabel {tr ("Message for ON4KST, chat 144 MHz:"), &dlg});
+  auto * text = new QLineEdit {&dlg};
+  text->setReadOnly (true);
+  v->addWidget (text);
+  auto * freq = new QCheckBox {tr ("include the frequency and the period"), &dlg};
+  freq->setChecked (true);
+  v->addWidget (freq);
+  auto build = [this, next, dxCall, text, freq] {
+      auto m = nbm::aircraft::kstMessage (dxCall, next, m_operatingFrequency.rx () / 1e6, m_mode, m_txFirst, m_config.my_callsign ());
+      if (!freq->isChecked ())
+        m = QString {"/CQ %1 AS %2 de %3"}.arg (dxCall, m.section (" AS ", 1).section (' ', 0, -5), m_config.my_callsign ());
+      text->setText (m);
+    };
+  build ();
+  connect (freq, &QCheckBox::toggled, &dlg, build);
+  auto * note = new QLabel {tr ("«Send» copies the message: paste it in the KST chat (Ctrl+V)."), &dlg};
+  note->setObjectName ("nbmMuted");
+  v->addWidget (note);
+  auto * row = new QHBoxLayout;
+  row->addStretch (1);
+  auto * send = new QPushButton {tr ("Send"), &dlg};
+  auto * edit = new QPushButton {tr ("Edit"), &dlg};
+  auto * cancel = new QPushButton {tr ("Cancel"), &dlg};
+  send->setDefault (true);
+  row->addWidget (send);
+  row->addWidget (edit);
+  row->addWidget (cancel);
+  v->addLayout (row);
+  connect (edit, &QPushButton::clicked, &dlg, [text] {text->setReadOnly (false); text->setFocus ();});
+  connect (cancel, &QPushButton::clicked, &dlg, &QDialog::reject);
+  connect (send, &QPushButton::clicked, &dlg, [&dlg, text] {
+      QGuiApplication::clipboard ()->setText (text->text ());
+      LOG_INFO ("Aircraft scatter: messaggio KST copiato: " << text->text ());
+      dlg.accept ();
+    });
+  if (qEnvironmentVariableIsSet ("NBM_AS_DEMO")) QTimer::singleShot (30000, &dlg, &QDialog::reject);
+  dlg.exec ();
 }

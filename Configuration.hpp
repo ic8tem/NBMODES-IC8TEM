@@ -2,6 +2,7 @@
 #define CONFIGURATION_HPP_
 
 #include <QObject>
+#include <QVariant>
 #include <functional>
 #include <QByteArray>
 #include <QFont>
@@ -389,6 +390,10 @@ public:
 
   // Set the dynamic grid which is only used if configuration setting is enabled.
   void set_location (QString const&);
+  // NBMODES (G4 popup 6): valori importati da MSHV-IC8TEM da mostrare gia' compilati alla
+  // prossima apertura delle Impostazioni (l'operatore li controlla e conferma con OK).
+  // Chiavi: callsign, grid, rig, cat_port, cat_baud, ptt (DTR/RTS/CAT/VOX), audio_in, audio_out
+  void nbm_set_prefill (QVariantMap const&);
 
   // This method queries if a CAT and PTT connection is operational.
   bool is_transceiver_online () const;

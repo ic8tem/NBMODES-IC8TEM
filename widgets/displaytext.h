@@ -35,11 +35,16 @@ namespace nbm
   QString& currentDxCall ();   // C2: nominativo del QSO in corso (le sue righe con altri vanno in grigio)
 }
 
+#include <functional>
+class QMenu;
 class DisplayText
   : public QTextEdit
 {
   Q_OBJECT
 public:
+  // NBMODES (G4 popup 5): voci in piu' nel menu del tasto destro (testo della riga cliccata)
+  void setNbmContextHook (std::function<void (QMenu *, QString const&)> hook) {nbm_context_hook_ = std::move (hook);}
+
   explicit DisplayText(QWidget *parent = nullptr);
   void set_configuration (Configuration const * configuration, bool high_volume = false);
   void setContentFont (QFont const&);
@@ -123,6 +128,7 @@ private:
   long long modified_vertical_scrollbar_max_;
   QToolButton * return_to_live_button_;
   int live_scroll_position_;
+  std::function<void (QMenu *, QString const&)> nbm_context_hook_;
 };
 
 #endif // DISPLAYTEXT_H

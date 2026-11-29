@@ -1,0 +1,72 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// NBMODES-IC8TEM (G4 popup 1, 2, 4): aircraft scatter. Posizioni ADS-B da airplanes.live
+// (OpenSky in riserva), traiettoria in linea retta per i prossimi minuti, finestre in cui
+// l'aereo e' sopra l'orizzonte radio di entrambe le stazioni e vicino al cammino di grande
+// cerchio (volume comune), Doppler bistatico e puntamento del rotore.
+#ifndef NBM_AIRCRAFT_HPP
+#define NBM_AIRCRAFT_HPP
+
+#include <QByteArray>
+#include <QDateTime>
+#include <QList>
+#include <QString>
+
+namespace nbm
+{
+  struct GeoPoint
+  {
+    double lat {0.0};
+    double lon {0.0};
+    bool valid {false};
+    static GeoPoint fromLocator (QString const& locator);   // centro del quadrato (4, 6 o 8 caratteri)
+  };
+
+  struct Aircraft
+  {
+    QString hex;
+    QString flight;
+    QString type;       // codice ICAO del modello (A333, B738...)
+    double lat {0.0};
+    double lon {0.0};
+    double altFt {0.0};
+    double gsKt {0.0};
+    double trackDeg {0.0};
+    QString sizeClass () const;   // "large", "medium", "small"
+  };
+
+  struct AsWindow
+  {
+    Aircraft ac;
+    QDateTime start;
+    int durationS {0};
+    double doppler144 {0.0};   // Hz all'inizio della finestra
+    double doppler432 {0.0};
+    double azimuth {0.0};      // dal mio QTH a meta' finestra
+    double elevation {0.0};
+  };
+
+  namespace aircraft
+  {
+    // JSON di airplanes.live (v2: {"ac":[{"hex","flight","t","lat","lon","alt_baro","gs","track"}]})
+    QList<Aircraft> parseAirplanesLive (QByteArray const& json);
+    // JSON di OpenSky /api/states/all ({"states":[[icao24, callsign, ..., lon(5), lat(6), baro_alt m(7), on_ground(8), velocity m/s(9), track(10)...]]})
+    QList<Aircraft> parseOpenSky (QByteArray const& json);
+
+    double distanceKm (GeoPoint const&, GeoPoint const&);
+    double bearingDeg (GeoPoint const& from, GeoPoint const& to);
+    GeoPoint destination (GeoPoint const& from, double bearingDeg, double km);
+    double crossTrackKm (GeoPoint const& a, GeoPoint const& b, GeoPoint const& p);
+    double alongTrackKm (GeoPoint const& a, GeoPoint const& b, GeoPoint const& p);
+    double radioHorizonKm (double altFt);   // terra 4/3, stazione a livello del suolo
+
+    // finestre nei prossimi horizonS secondi; corridor = distanza massima dal cammino (km)
+    QList<AsWindow> windows (GeoPoint const& me, GeoPoint const& dx, QList<Aircraft> const& planes,
+                             QDateTime const& now, int horizonS = 900, double corridorKm = 25.0);
+
+    // messaggio per la chat KST: "/CQ I4XYZ AS 14:21:05(18s) 14:24:40(12s) 144.174 FT8 1st de IC8TEM"
+    QString kstMessage (QString const& dxCall, QList<AsWindow> const& windows, double dialMHz,
+                        QString const& mode, bool firstPeriod, QString const& myCall, int maxWindows = 3);
+  }
+}
+
+#endif
