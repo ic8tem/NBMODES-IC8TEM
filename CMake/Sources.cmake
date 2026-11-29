@@ -217,6 +217,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmG7.cpp
   widgets/NbmPskHeard.cpp
   widgets/NbmWspr.cpp
+  widgets/NbmRigServer.cpp
   widgets/mainwindow_band.cpp
   widgets/mainwindow_modes.cpp
   widgets/mainwindow_jtty.cpp

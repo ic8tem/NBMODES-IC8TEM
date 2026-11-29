@@ -122,7 +122,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 // extern int volatile icw[NUM_CW_SYMBOLS];	    //Dits for CW ID
 
 //--------------------------------------------------------------- MainWindow
-namespace nbm {class PskHeard; class WsprMemory; class WsprHeard;}
+namespace nbm {class PskHeard; class WsprMemory; class WsprHeard; class RigctlServer;}
 namespace Ui {
 class MainWindow;
 }
@@ -1332,6 +1332,7 @@ private:
   void nbmApplyDecodeColors (QString const& theme);
   void nbmApplyWorkedStyle ();
   nbm::PskHeard * m_nbmPsk {nullptr};
+  nbm::RigctlServer * m_nbmRigctl {nullptr};   // R7
   nbm::WsprMemory * m_nbmWsprMem {nullptr};      // bozzetto WSPR: nuovo quadrato/DXCC/record
   nbm::WsprHeard * m_nbmWsprHeard {nullptr};     // bozzetto WSPR: chi mi ha ricevuto (WSPRnet)
   void nbmBuildWsprPanels ();

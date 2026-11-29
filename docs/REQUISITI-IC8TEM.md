@@ -45,7 +45,7 @@ Stato aggiornato al 29/11/2026 (rc3).
 | R4 | ALC coordinato col volume, misura ROS, blocco TX oltre ROS scelto (spento con transverter) | FATTO rc4a (ROS massimo 1,5/2,0/2,5/3,0 in Strumenti, controllo spento sulle bande col transverter; ALC letto via Hamlib e mostrato in Stato; oltre il 30 % Vol TX scende di 0,5 dB al secondo, disattivabile) |
 | R5 | Offset transverter per ogni apparato, separati RX/TX | FATTO rc4a (colonna Offset TX in Impostazioni › Frequenze per ogni configurazione/apparato; vuota = come RX; vale con Split Operation Rig o Fake It; scheda QSO mostra RX e TX) |
 | R6 | Elenco radio = WSJT-X + JTDX + MSHV; driver nativi MSHV / Icom LAN | NON ANCORA |
-| R7 | Server rigctld e TCI verso altri programmi | NON ANCORA – rc4 |
+| R7 | Server rigctld e TCI verso altri programmi | PARZIALE rc4a (server rigctld su 127.0.0.1:4532, Strumenti; provato con rigctl -m 2 di Hamlib 4.7: frequenza in lettura/scrittura, modo, PTT in sola lettura). Server TCI verso altri programmi – rc4 |
 | R9 | IC-7610: decodifica di due bande insieme (Main e Sub, audio USB sinistro/destro o due flussi LAN). Scelta del 29/11: doppia decodifica in UNA sola finestra (due pannelli, due decoder) – opzione da tenere in conto, versione da decidere | IN PIANO |
 | R8 | QMAP/MAP65 con IQ TCI (EME 10 GHz) | NEL PIANO (non subito) |
 

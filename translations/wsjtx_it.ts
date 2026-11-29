@@ -11703,6 +11703,22 @@ Controlla l&apos;antenna</translation>
         <source>Click: transmit this message now · Right-click: next message to transmit</source>
         <translation>Clic: trasmetti subito questo messaggio · Clic destro: prossimo messaggio da trasmettere</translation>
     </message>
+    <message>
+        <source>rigctld server for other programs (127.0.0.1:%1)</source>
+        <translation>Server rigctld per altri programmi (127.0.0.1:%1)</translation>
+    </message>
+    <message>
+        <source>Loggers and other programs use Hamlib model 2 (NET rigctl) on this address: they read and set NBMODES&apos; frequency without opening the radio&apos;s CAT port. PTT stays with NBMODES.</source>
+        <translation>I log e gli altri programmi usano il modello Hamlib 2 (NET rigctl) a questo indirizzo: leggono e impostano la frequenza di NBMODES senza aprire la porta CAT della radio. Il PTT resta a NBMODES.</translation>
+    </message>
+    <message>
+        <source>rigctld server</source>
+        <translation>Server rigctld</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use (is another rigctld running?)</source>
+        <translation>La porta %1 è già in uso (c&apos;è un altro rigctld avviato?)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

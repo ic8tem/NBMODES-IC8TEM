@@ -8,6 +8,7 @@
 #include "models/DecodeHighlightingModel.hpp"
 #include "widgets/NbmPskHeard.hpp"
 #include "widgets/NbmWspr.hpp"
+#include "widgets/NbmRigServer.hpp"
 #include <QTemporaryDir>
 #include "models/Bands.hpp"
 #include "models/StationList.hpp"
@@ -137,6 +138,25 @@ private slots:
     QVERIFY (l.matches ("3Y0J"));
     QVERIFY (l.matches ("LA1XX", "Bouvet"));
     QVERIFY (!l.matches ("LA1XX", "Norway"));
+  }
+
+  void rigctlProtocol ()
+  {
+    qint64 freq = 144174000;
+    nbm::RigView v;
+    v.frequency = [&freq] {return freq;};
+    v.setFrequency = [&freq] (qint64 hz) {freq = hz; return true;};
+    v.mode = [] {return QString {"PKTUSB"};};
+    v.ptt = [] {return false;};
+    nbm::RigctlServer s {v};
+    QCOMPARE (s.reply ("f\n"), QString {"144174000\n"});
+    QCOMPARE (s.reply ("F 144300000\n"), QString {"RPRT 0\n"});
+    QCOMPARE (freq, qint64 {144300000});
+    QCOMPARE (s.reply ("\\get_freq"), QString {"144300000\n"});
+    QCOMPARE (s.reply ("m"), QString {"PKTUSB\n3000\n"});
+    QCOMPARE (s.reply ("T 1"), QString {"RPRT -11\n"});
+    QVERIFY (s.reply ("\\dump_state").startsWith ("0\n2\n"));
+    QCOMPARE (s.reply ("F abc"), QString {"RPRT -1\n"});
   }
 
   void transverterTxOffset ()

@@ -79,6 +79,7 @@
 #include <QPlainTextEdit>
 #include "logbook/NbmLists.hpp"
 #include "widegraph.h"
+#include "NbmRigServer.hpp"
 #include <QStyle>
 #include <QDesktopServices>
 #include <QUrl>
@@ -847,6 +848,37 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       connect (act, &QAction::toggled, this, [this] (bool on) {if (m_wideGraph) m_wideGraph->nbmSetControlsVisible (on);});
       ui->menuView->addAction (act);
     }
+
+  // R7: server rigctld per gli altri programmi (Strumenti), spento di serie
+  {
+    nbm::RigView view;
+    view.frequency = [this] {return qint64 (m_operatingFrequency.rx ());};
+    view.setFrequency = [this] (qint64 hz) {
+        if (m_transmitting || m_tune) return false;
+        LOG_INFO ("rigctld: frequenza richiesta da un altro programma " << hz);
+        return requestNominalFrequencyChange (Frequency (hz), FrequencyRequestOrigin::User);
+      };
+    view.mode = [] {return QString {"PKTUSB"};};
+    view.ptt = [this] {return m_transmitting || m_tune;};
+    m_nbmRigctl = new nbm::RigctlServer {view, this};
+    auto const port = quint16 (m_settings->value ("NBM/RigctldPort", 4532).toUInt ());
+    auto * act = new QAction {tr ("rigctld server for other programs (127.0.0.1:%1)").arg (port), this};
+    act->setCheckable (true);
+    act->setChecked (m_settings->value ("NBM/RigctldServer", false).toBool ());
+    act->setToolTip (tr ("Loggers and other programs use Hamlib model 2 (NET rigctl) on this address: "
+                         "they read and set NBMODES' frequency without opening the radio's CAT port. PTT stays with NBMODES."));
+    connect (act, &QAction::toggled, this, [this, port, act] (bool on) {
+        m_settings->setValue ("NBM/RigctldServer", on);
+        if (!on) {m_nbmRigctl->stop (); return;}
+        if (!m_nbmRigctl->start (port))
+          {
+            act->setChecked (false);
+            nbmShowError (tr ("rigctld server"), tr ("Port %1 is already in use (is another rigctld running?)").arg (port));
+          }
+      });
+    ui->menuTools->addAction (act);
+    if (act->isChecked ()) m_nbmRigctl->start (port);
+  }
 
   // C7: elenchi Ricercati (W&P) e DXpedition (menu Strumenti)
   {
