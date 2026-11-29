@@ -14,6 +14,7 @@
 #include "widgets/NbmMshvImport.hpp"
 #include "widgets/NbmAircraft.hpp"
 #include "lib/nbm_mscleaner.hpp"
+#include "lib/nbm_iqchan.hpp"
 #include <random>
 #include <QTemporaryDir>
 #include <QSignalSpy>
@@ -174,6 +175,37 @@ private slots:
     QCOMPARE (s.reply ("T 1"), QString {"RPRT -11\n"});
     QVERIFY (s.reply ("\\dump_state").startsWith ("0\n2\n"));
     QCOMPARE (s.reply ("F abc"), QString {"RPRT -1\n"});
+  }
+
+  // S1-S7: canalizzatore I/Q -> audio USB a 48 kHz (tono a dial+1000 esce a 1000 Hz, immagine sparisce)
+  void iqChannel_data ()
+  {
+    QTest::addColumn<double> ("fs");
+    for (double fs : {48000.0, 96000.0, 192000.0, 2048000.0}) QTest::newRow (qPrintable (QString::number (fs))) << fs;
+  }
+  void iqChannel ()
+  {
+    QFETCH (double, fs);
+    double const dial = 144.360e6, center = fs < 60000 ? dial : 144.350e6;
+    int const N = int (fs);
+    std::vector<std::complex<float>> x (N);
+    for (int i = 0; i < N; ++i)
+      x[i] = std::complex<float> (0.3 * std::polar (1.0, 2 * M_PI * (dial + 1000 - center) * i / fs)
+                                  + 0.3 * std::polar (1.0, 2 * M_PI * (dial - 1000 - center) * i / fs));
+    nbm::IqChannel ch {fs, center, dial};
+    QVERIFY (ch.inBand ());
+    std::vector<short> out;
+    for (int i = 0; i < N; i += 4096) ch.process (&x[i], std::min (4096, N - i), out);
+    QVERIFY (qAbs (int (out.size ()) - 48000) < 400);
+    auto tone = [&] (double f) {
+        std::complex<double> acc;
+        int const n0 = 4800, n = int (out.size ()) - n0;
+        for (int i = 0; i < n; ++i) acc += double (out[n0 + i]) * std::polar (1.0, -2 * M_PI * f * i / 48000);
+        return std::abs (acc) / n;
+      };
+    QVERIFY (qAbs (tone (1000) - 0.3 * 32767 / 2) < 200);       // ampiezza giusta
+    QVERIFY (tone (3000) < tone (1000) * 1e-3);                 // immagine LSB sotto -60 dB
+    QVERIFY (!nbm::IqChannel (fs, center, center + fs).inBand ());
   }
 
   // Display MS: ZAP portanti e NB2 che risparmia i ping
