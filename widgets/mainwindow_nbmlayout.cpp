@@ -89,6 +89,7 @@
 #include "astro.h"
 #include "NbmRigServer.hpp"
 #include "NbmCluster.hpp"
+#include "NbmPingDisplay.hpp"
 #include "NbmAircraft.hpp"
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
@@ -160,6 +161,11 @@ namespace
     float m_peak {-20.f};
   };
 }
+
+extern "C" void nbm_msk144_pick_ (short * id2, int * npts, float * t0, float * t1, int * nutc, int * ntol, int * nrx,
+                                  int * ndepth, double const * pcoeffs, char * mycall, char * hiscall, char * datadir,
+                                  char * lines, int * nlines, fortran_charlen_t, fortran_charlen_t, fortran_charlen_t,
+                                  fortran_charlen_t);
 
 extern "C" void azdist_ (char * MyGrid, char * HisGrid, double * utch, int * nAz, int * nEl,
                          int * nDmiles, int * nDkm, int * nHotAz, int * nHotABetter,
@@ -1116,6 +1122,20 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
   // G4 popup 1, 2, 4: aircraft scatter
   nbmSetupAircraft ();
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_PING_DEMO"))
+    QTimer::singleShot (4000, this, [this] {
+        QFile f {qEnvironmentVariable ("NBM_PING_DEMO")};
+        if (!f.open (QIODevice::ReadOnly)) return;
+        auto const raw = f.readAll ().mid (44);
+        QVector<short> s (raw.size () / 2);
+        memcpy (s.data (), raw.constData (), s.size () * 2);
+        nbmShowMsDisplaySoon ();
+        for (int k = 3584; k <= s.size (); k += 3584) m_nbmPing->feed (s.constData (), k, "094000", 30.0);
+        nbmPingPick (0.0, 30.0, true);      // tutte le decodifiche del periodo (linee rosse)
+        QTimer::singleShot (500, this, [this] {
+            if (auto * full = m_nbmPing->findChildren<QWidget *> ().value (0)) Q_UNUSED (full);
+          });
+      });
 
   // P2: WAV salvati conservati 3/7/14/30 giorni (menu File), controllo all'avvio e ogni 6 ore
   {
@@ -1454,12 +1474,55 @@ void MainWindow::nbmSyncLowerPanel ()
 
 void MainWindow::nbmShowMsDisplaySoon ()
 {
-  // Il display meteor scatter del bozzetto PingMS.dc (ping cliccabili, finestra stretta/doppia,
-  // stessa vista per MSK144, MSKMS, FSK441, JTMS, ISCAT, JT6M) arriva con i decoder MS.
-  // Intanto si apre il grafico veloce di WSJT-X, che per MSK144 mostra i ping del periodo.
-  LOG_INFO ("Apri display MS: grafico veloce (display PingMS in arrivo)");
-  on_actionFast_Graph_triggered ();
-  statusBar ()->showMessage (tr ("MS display from the mockup coming: for now the fast graph opens"), 8000);
+  // G3: display meteor scatter del bozzetto PingMS (ping cliccabili, finestra stretta/doppia)
+  if (!m_nbmPing)
+    {
+      m_nbmPing = new nbm::PingDisplay {this};
+      m_nbmPing->setMode (m_mode);
+      connect (m_nbmPing.data (), &nbm::PingDisplay::mainWindowRequested, this, [this] {
+          showNormal ();
+          raise ();
+          activateWindow ();
+        });
+      connect (m_nbmPing.data (), &nbm::PingDisplay::pick, this, [this] (double t0, double t1, bool wide) {
+          nbmPingPick (t0, t1, wide);
+        });
+      auto const g = m_settings->value ("NBM/PingDisplayGeometry").toByteArray ();
+      if (!g.isEmpty ()) m_nbmPing->restoreGeometry (g);
+    }
+  LOG_INFO ("Apri display MS (bozzetto PingMS)");
+  m_nbmPing->showNormal ();
+  m_nbmPing->raise ();
+}
+
+void MainWindow::nbmPingPick (double t0, double t1, bool wide)
+{
+  if (!m_nbmPing || (m_mode != "MSK144" && !qEnvironmentVariableIsSet ("NBM_PING_DEMO"))) return;
+  auto const& per = m_nbmPing->shown ();
+  if (per.samples.size () < 7168) return;
+  QVector<short> audio = per.samples;
+  int npts = audio.size ();
+  float ft0 = float (t0), ft1 = float (t1);
+  int nutc = per.utc.toInt ();
+  int ntol = ui->sbFtol->value ();
+  int rx = ui->RxFreqSpinBox->value ();
+  int depth = 3;
+  QByteArray my = (m_config.my_callsign () + "            ").left (12).toLatin1 ();
+  QByteArray his = (ui->dxCallEntry->text () + "            ").left (12).toLatin1 ();
+  QByteArray dir = m_config.writeable_data_dir ().absolutePath ().toLocal8Bit ();
+  QByteArray lines (20 * 80, ' ');
+  int n = 0;
+  nbm_msk144_pick_ (audio.data (), &npts, &ft0, &ft1, &nutc, &ntol, &rx, &depth, m_phaseEqCoefficients.constData (),
+                    my.data (), his.data (), dir.data (), lines.data (), &n,
+                    (fortran_charlen_t) 12, (fortran_charlen_t) 12, (fortran_charlen_t) dir.size (), (fortran_charlen_t) 80);
+  LOG_INFO ("Display MS: clic " << (wide ? "destro (finestra doppia) " : "sinistro (finestra stretta) ") << t0 << "-" << t1
+            << " s, periodo " << per.utc << ": " << n << " decodifiche");
+  for (int i = 0; i < n; ++i)
+    {
+      auto const l = QString::fromLatin1 (lines.mid (i * 80, 80));
+      LOG_INFO ("Display MS, decodifica dal clic: " << l.trimmed ());
+      m_nbmPing->addDecodeLine (l, true);
+    }
 }
 
 void MainWindow::nbmShowError (QString const& title, QString const& text)
@@ -3440,6 +3503,8 @@ void MainWindow::nbmImportMshv ()
 }
 
 // ---------------------------------------------------------------- G4 popup 1, 2, 4: aircraft scatter
+
+
 namespace
 {
   struct AsState : QObject

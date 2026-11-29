@@ -221,6 +221,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmCluster.cpp
   widgets/NbmKeychain.cpp
   widgets/NbmAircraft.cpp
+  widgets/NbmPingDisplay.cpp
   widgets/mainwindow_band.cpp
   widgets/mainwindow_modes.cpp
   widgets/mainwindow_jtty.cpp
@@ -506,6 +507,7 @@ set (wsjt_FSRCS
   lib/hash.f90
   lib/hint65.f90
   lib/hspec.f90
+  lib/nbm_mskpick.f90
   lib/indexx.f90
   lib/init_random_seed.f90
   lib/interleave4.f90

@@ -1,0 +1,88 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// NBMODES-IC8TEM (G3): display meteor scatter stile MSHV, dal bozzetto PingMS approvato.
+// In alto l'ingrandimento della zona cliccata, al centro il periodo intero (waterfall e curva di
+// potenza, linee rosse = decodifiche), in basso le decodifiche dei ping con la durata del ping.
+// Clic sinistro = finestra stretta, clic destro = finestra doppia: la zona viene decodificata.
+#ifndef NBM_PING_DISPLAY_HPP
+#define NBM_PING_DISPLAY_HPP
+
+#include <QImage>
+#include <QList>
+#include <QPointer>
+#include <QVector>
+#include <QWidget>
+
+class QLabel;
+class QPlainTextEdit;
+class QPushButton;
+class QCheckBox;
+
+namespace nbm
+{
+  struct PingDecode
+  {
+    int number {0};
+    QString utc;
+    double t {0.0};       // secondi dall'inizio del periodo
+    int snr {0};
+    int df {0};
+    int durationMs {0};
+    QString message;
+    bool picked {false};  // trovata con il clic
+  };
+
+  struct PingPeriod
+  {
+    QVector<short> samples;      // 12000 Hz
+    QImage waterfall;            // una colonna ogni 10 ms, 0-3000 Hz
+    QVector<float> power;        // dB per colonna
+    int columns {0};
+    QString utc;
+    double trPeriod {30.0};
+    QList<PingDecode> decodes;
+    float noiseDb {0.f};
+    void clear ();
+  };
+
+  class PingPanel;
+
+  class PingDisplay final : public QWidget
+  {
+    Q_OBJECT
+  public:
+    explicit PingDisplay (QWidget * parent = nullptr);
+    // dal fastSink: campioni del periodo in corso fino a k
+    void feed (short const * d2, int k, QString const& utc, double trPeriod);
+    // riga di mskrtd "(i6,i4,f5.1,i5,a4,a37)"
+    void addDecodeLine (QString const& line, bool picked = false);
+    void setMode (QString const& mode);
+    PingPeriod const& shown () const;
+    static constexpr int kHop = 120;      // 10 ms
+    static constexpr int kFft = 512;
+    static constexpr int kBins = 128;     // 0-3000 Hz
+
+    Q_SIGNAL void pick (double t0, double t1, bool wide);
+    Q_SIGNAL void mainWindowRequested ();
+
+  private:
+    void compute (PingPeriod & p, int upTo);
+    void select (double t0, double t1, bool wide);
+    void refreshList ();
+    int pingDurationMs (PingPeriod const& p, double t) const;
+    PingPeriod current_;
+    PingPeriod previous_;
+    bool showPrevious_ {false};
+    int lastK_ {0};
+    double selT0_ {-1}, selT1_ {-1};
+    bool selWide_ {false};
+    PingPanel * zoom_;
+    PingPanel * full_;
+    QLabel * fullTitle_;
+    QLabel * zoomTitle_;
+    QPlainTextEdit * list_;
+    QPushButton * periodBtn_;
+    friend class PingPanel;
+  };
+}
+
+#endif

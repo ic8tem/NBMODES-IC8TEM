@@ -126,6 +126,7 @@
 #include "activeStations.h"
 #include "colorhighlighting.h"
 #include "widegraph.h"
+#include "NbmPingDisplay.hpp"
 #include "logqso.h"
 #include "Decoder/decodedtext.h"
 #include "Radio.hpp"
@@ -3246,6 +3247,12 @@ void MainWindow::fastSink(qint64 frames)
   ui->signal_meter_widget->setValue(rmsNoGain,pxmax); // Update thermometer
   nbmLevel (rmsNoGain, pxmax);   // NBMODES: barra MS stile MSHV
   m_fastGraph->plotSpec(m_diskData,m_UTCdisk);
+  // NBMODES (G3): display meteor scatter del bozzetto PingMS
+  if (m_nbmPing && m_mode == "MSK144")
+    {
+      m_nbmPing->feed (dec_data.d2, k, QString::asprintf ("%06d", nutc0), m_TRperiod);
+      if (line[0] != 0) m_nbmPing->addDecodeLine (QString::fromLatin1 (line));
+    }
 
 
   if(bmsk144 and (line[0]!=0)) {

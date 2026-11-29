@@ -1,0 +1,42 @@
+! NBMODES-IC8TEM (G3, display meteor scatter stile MSHV): decodifica MSK144 della zona cliccata
+! su un ping. Clic sinistro = finestra stretta, clic destro = finestra doppia: mskrtd (lo stesso
+! decoder in tempo reale di hspec) su finestre di 7168 campioni a passi di mezzo blocco che
+! coprono [t0, t1], profondita' piena. Restituisce fino a 20 righe nel formato di mskrtd.
+subroutine nbm_msk144_pick(id2,npts,t0,t1,nutc0,ntol,nrxfreq,ndepth,pcoeffs,      &
+     mycall,hiscall,datadir,lines,nlines)
+  integer*2 id2(npts)
+  integer npts,nutc0,ntol,nrxfreq,ndepth,nlines
+  real t0,t1
+  real*8 pcoeffs(5)
+  character*(*) mycall,hiscall,datadir
+  character*80 lines(20)
+  character*80 line0
+  logical*1 bshmsg,btrain,bswl
+  integer k,ka,kb,i
+  real tsec
+  logical dupe
+
+  nlines=0
+  bshmsg=.true.
+  btrain=.false.
+  bswl=.false.
+  ka=max(7168,int(t0*12000.0)+1792)
+  ka=896*(ka/896)
+  kb=min(npts,int(t1*12000.0)+7168)
+  do k=ka,kb,1792
+     if(k.lt.7168 .or. k.gt.npts) cycle
+     if(sum(abs(int(id2(k-7167:k)))).eq.0) cycle
+     tsec=(k-7168)/12000.0
+     line0(1:1)=char(0)
+     call mskrtd(id2(k-7167:k),nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,   &
+          bshmsg,btrain,pcoeffs,bswl,datadir,line0)
+     if(line0(1:1).eq.char(0)) cycle
+     dupe=.false.
+     do i=1,nlines
+        if(lines(i)(26:62).eq.line0(26:62)) dupe=.true.
+     enddo
+     if(dupe .or. nlines.ge.20) cycle
+     nlines=nlines+1
+     lines(nlines)=line0
+  enddo
+end subroutine nbm_msk144_pick

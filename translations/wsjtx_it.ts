@@ -12816,6 +12816,10 @@ Controlla l&apos;antenna</translation>
         <source>CPU load</source>
         <translation>Carico CPU</translation>
     </message>
+    <message>
+        <source>waiting for audio (MSK144, monitor on)</source>
+        <translation>in attesa dell&apos;audio (MSK144, monitor acceso)</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
@@ -18198,6 +18202,93 @@ a cura di Costantino IC8TEM</translation>
     <message>
         <source>no server</source>
         <translation>nessun server</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::PingDisplay</name>
+    <message>
+        <source>Dec · UTC · t (s) · dB · ms · DF · Message</source>
+        <translation>Dec · UTC · t (s) · dB · ms · DF · Messaggio</translation>
+    </message>
+    <message>
+        <source>Main window</source>
+        <translation>Finestra principale</translation>
+    </message>
+    <message>
+        <source>Meteor scatter display</source>
+        <translation>Display meteor scatter</translation>
+    </message>
+    <message>
+        <source>NB2 (spares the pings)</source>
+        <translation>NB2 (risparmia i ping)</translation>
+    </message>
+    <message>
+        <source>Ping decodes</source>
+        <translation>Decodifiche dei ping</translation>
+    </message>
+    <message>
+        <source>Previous period</source>
+        <translation>Periodo precedente</translation>
+    </message>
+    <message>
+        <source>Selected ping</source>
+        <translation>Ping selezionato</translation>
+    </message>
+    <message>
+        <source>Whole period</source>
+        <translation>Periodo intero</translation>
+    </message>
+    <message>
+        <source>ZAP carriers</source>
+        <translation>ZAP portanti</translation>
+    </message>
+    <message>
+        <source>click</source>
+        <translation>clic</translation>
+    </message>
+    <message>
+        <source>click on a ping below</source>
+        <translation>clicca su un ping qui sotto</translation>
+    </message>
+    <message>
+        <source>coming in the next versions</source>
+        <translation>nelle prossime versioni</translation>
+    </message>
+    <message>
+        <source>coming in the next versions (MSK144)</source>
+        <translation>nelle prossime versioni (MSK144)</translation>
+    </message>
+    <message>
+        <source>left click: narrow window</source>
+        <translation>clic sinistro: finestra stretta</translation>
+    </message>
+    <message>
+        <source>previous</source>
+        <translation>precedente</translation>
+    </message>
+    <message>
+        <source>right click: double window</source>
+        <translation>clic destro: finestra doppia</translation>
+    </message>
+    <message>
+        <source>same view for all MS modes, as in MSHV</source>
+        <translation>stessa vista per tutti i modi MS, come in MSHV</translation>
+    </message>
+    <message>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length</source>
+        <translation>il numero Dec corrisponde alla linea rossa sullo spettro; la colonna ms è la durata del ping</translation>
+    </message>
+    <message>
+        <source>waiting for audio (MSK144, monitor on)</source>
+        <translation>in attesa dell&apos;audio (MSK144, monitor acceso)</translation>
+    </message>
+    <message>
+        <source>waterfall · power curve · red lines = decodes</source>
+        <translation>waterfall · curva di potenza · linee rosse = decodifiche</translation>
+    </message>
+    <message>
+        <source>zoom of the area clicked below (%1–%2 s)</source>
+        <translation>ingrandimento della zona cliccata sotto (%1–%2 s)</translation>
     </message>
 </context>
 </TS>
