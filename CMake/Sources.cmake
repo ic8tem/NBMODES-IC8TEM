@@ -874,6 +874,7 @@ set (WSJTX_DATA_FILES
 
 set (PALETTE_FILES
   Palettes/Banana.pal
+  Palettes/Blu_notte.pal
   Palettes/Blue1.pal
   Palettes/Blue2.pal
   Palettes/Blue3.pal

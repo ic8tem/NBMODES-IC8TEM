@@ -68,6 +68,7 @@ QWidget#nbmHeader { background-color: @bar@; border-bottom: 1px solid @barborder
 QWidget#nbmHeader QLabel { color: @barfore@; }
 QWidget#nbmHeader QLabel#nbmSubtitle { color: @barmuted@; }
 QWidget#nbmHeader QLabel#nbmTitle { font-size: 16pt; font-weight: 700; }
+QWidget#nbmHeader QLabel#nbmHeaderTitleSmall { font-weight: 700; }
 QLabel#lh_decodes_headings_label, QLabel#rh_decodes_headings_label { background-color: @head@; color: @fore2@; }
 QWidget#nbmHeader QPushButton { background: transparent; color: @barfore@; border: 1px solid @barbtn@; border-radius: 6px; padding: 5px 12px; }
 QWidget#nbmHeader QPushButton:hover { background: @barbtn@; }

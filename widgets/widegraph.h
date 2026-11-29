@@ -17,6 +17,8 @@ namespace Ui {
 }
 
 class QSettings;
+class QSlider;
+class QHBoxLayout;
 class Configuration;
 
 class WideGraph : public QDialog
@@ -24,6 +26,8 @@ class WideGraph : public QDialog
   Q_OBJECT
 
 public:
+  void nbmSetControlsVisible (bool);   // G2: comandi di WSJT-X sotto lo spettro
+  Q_SIGNAL void nbmShowMain ();
   void setGpuRendering (bool on);   // NBMODES-IC8TEM
   bool gpuRendering () const;
 
@@ -106,6 +110,8 @@ private slots:
   void on_sbPercent2dPlot_valueChanged(int n);
 
 private:
+  QHBoxLayout * m_nbmPaletteHost {nullptr};
+  QSlider * m_nbmSpeed {nullptr};
   void readPalette ();
   void replot();
   void drawJttyAverage ();

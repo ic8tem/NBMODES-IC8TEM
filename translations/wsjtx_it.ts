@@ -422,6 +422,10 @@
         <source>Input interrupted</source>
         <translation>Ingresso interrotto</translation>
     </message>
+    <message>
+        <source>FTOL ±%1 Hz</source>
+        <translation>FTOL ±%1 Hz</translation>
+    </message>
 </context>
 <context>
     <name>CabrilloLog</name>
@@ -11663,6 +11667,10 @@ Controlla l&apos;antenna</translation>
         <source>DXpedition</source>
         <translation>DXpedition</translation>
     </message>
+    <message>
+        <source>Spectrum controls</source>
+        <translation>Comandi dello spettro</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -13427,6 +13435,26 @@ Errore (%2):%3</translation>
     <message>
         <source>Spectrum</source>
         <translation>Spettro</translation>
+    </message>
+    <message>
+        <source>Click: RX frequency&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;Right-click: TX DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+click: RX and TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Double-click: decode there (Deep)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: DF tolerance at maximum, centred at mid band</source>
+        <translation>Clic: frequenza RX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;Clic destro: DF TX&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+clic: RX e TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Doppio clic: decodifica lì (Deep)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: tolleranza DF al massimo, centrata a metà banda</translation>
+    </message>
+    <message>
+        <source>separate window · moves to a second monitor · position saved</source>
+        <translation>finestra separata · si sposta su un secondo monitor · posizione salvata</translation>
+    </message>
+    <message>
+        <source>Palette</source>
+        <translation>Palette</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>Velocità</translation>
+    </message>
+    <message>
+        <source>Main window</source>
+        <translation>Finestra principale</translation>
     </message>
 </context>
 <context>

@@ -149,12 +149,16 @@ void CPlotter::paintEvent(QPaintEvent *)                                // paint
 
 void CPlotter::paintTo (QPainter& painter)
 {
-  painter.drawPixmap(0,0,m_ScalePixmap);
-  painter.drawPixmap(0,30,m_WaterfallPixmap,0,0,m_scale.width(),m_h1);
-  painter.drawPixmap(0,m_h1,m_2DPixmap);
+  // NBMODES-IC8TEM (bozzetto Spettro): scala delle frequenze in basso, sotto waterfall e spettro
+  painter.drawPixmap(0,0,m_WaterfallPixmap,0,0,m_scale.width(),std::max (0, m_h1-30));
+  painter.drawPixmap(0,std::max (0, m_h1-30),m_2DPixmap);
+  painter.drawPixmap(0,m_h-30,m_ScalePixmap);
   int x = XfromFreq(m_rxFreq);
   if (m_bars) {
-    painter.drawPixmap(0,30,m_DialOverlayPixmap);
+    painter.save ();
+    painter.setClipRect (0, 0, m_scale.width (), std::max (0, m_h-30));
+    painter.drawPixmap(0,0,m_DialOverlayPixmap);
+    painter.restore ();
     if(m_lastMouseX >= 0 && m_lastMouseX != x){
       painter.drawPixmap(m_lastMouseX, 0, m_HoverOverlayPixmap);
     }
@@ -872,6 +876,49 @@ void CPlotter::DrawOverlay()                   //DrawOverlay()
     painter0.drawLine(x2,yTxTop,x2,yTxTop+yh);
   }
 
+  // NBMODES-IC8TEM (bozzetto Spettro): finestra FTOL tratteggiata attorno a RX ed
+  // etichette "RX 1500" verde e "TX 1560" rossa in alto sul waterfall
+  if (m_bars && overPainter.isActive ())
+    {
+      overPainter.setCompositionMode (QPainter::CompositionMode_SourceOver);
+      int const h = m_h;
+      bool const tolMode = m_mode == "Q65" || m_mode == "JT65" || m_mode == "MSK144" || m_mode == "FSK441"
+        || m_mode == "JTMS" || m_mode == "ISCAT" || m_mode == "JT6M" || m_mode == "MSKMS";
+      if (tolMode && m_tol > 0 && m_tol < 1000)
+        {
+          int const xa = drawablePixel (XfromFreq (m_rxFreq - m_tol), m_DialOverlayPixmap.width ());
+          int const xb = drawablePixel (XfromFreq (m_rxFreq + bw + m_tol), m_DialOverlayPixmap.width ());
+          overPainter.fillRect (QRect {QPoint {std::min (xa, xb), 0}, QPoint {std::max (xa, xb), h}}, QColor {90, 130, 230, 40});
+          overPainter.setPen (QPen {QColor {150, 180, 255}, 1, Qt::DashLine});
+          overPainter.drawLine (xa, 0, xa, h);
+          overPainter.drawLine (xb, 0, xb, h);
+          QFont f {"Arial"};
+          f.setPointSize (9);
+          overPainter.setFont (f);
+          auto const cap = tr ("FTOL ±%1 Hz").arg (m_tol);
+          QRect const r = overPainter.fontMetrics ().boundingRect (cap).adjusted (-5, -2, 5, 2);
+          QRect const box {std::min (xa, xb) + 2, std::max (40, (m_h - 30) * 9 / 10) - r.height (), r.width (), r.height ()};
+          overPainter.fillRect (box, QColor {10, 16, 42, 200});
+          overPainter.setPen (QColor {220, 230, 255});
+          overPainter.drawText (box, Qt::AlignCenter, cap);
+        }
+      auto label = [&] (int freq, QString const& text, QColor const& bg, QColor const& fg, int dx) {
+          QFont f {"Arial"};
+          f.setPointSize (9);
+          overPainter.setFont (f);
+          int const x = drawablePixel (XfromFreq (freq), m_DialOverlayPixmap.width ());
+          QRect r = overPainter.fontMetrics ().boundingRect (text).adjusted (-5, -2, 5, 2);
+          r.moveTo (dx < 0 ? x - r.width () - 3 : x + 4, 8);
+          overPainter.fillRect (r, bg);
+          overPainter.setPen (fg);
+          overPainter.drawText (r, Qt::AlignCenter, text);
+        };
+      bool const hasRx = m_mode.startsWith ("FT") || m_mode.startsWith ("JT") || m_mode == "Q65";
+      if (hasRx) label (m_rxFreq, QString {"RX %1"}.arg (m_rxFreq), QColor {20, 90, 40, 220}, QColor {200, 255, 210}, -1);
+      if (hasRx || m_mode == "WSPR")
+        label (m_txFreq, QString {"TX %1"}.arg (m_txFreq), QColor {110, 20, 20, 220}, QColor {255, 210, 200}, +1);
+    }
+
   QPainter hoverPainter(&m_HoverOverlayPixmap);
   if (m_bars) {
     if (!hoverPainter.isActive()) hoverPainter.begin(this);
@@ -1075,7 +1122,7 @@ void CPlotter::mouseDoubleClickEvent (QMouseEvent * event)
     bool leftbutton = (event->button() & Qt::LeftButton);
     bool ctrl = (event->modifiers() & Qt::ControlModifier);
   if (leftbutton and m_mode=="JTTY" and !ctrl) {
-    int const row = event->y() - 30;
+    int const row = event->y();
     if (row >= 0 && row < m_jttyRows.size ()) {
       auto const& audio = m_jttyRows[row].audio;
       if (audio.hasAudio ()) emit jttyDecodeAgainAtSample (audio.reception, audio.endSample);

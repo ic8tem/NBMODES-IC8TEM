@@ -78,6 +78,7 @@
 #include <QActionGroup>
 #include <QPlainTextEdit>
 #include "logbook/NbmLists.hpp"
+#include "widegraph.h"
 #include <QStyle>
 #include <QDesktopServices>
 #include <QUrl>
@@ -798,6 +799,21 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     connect (alc, &QAction::toggled, this, [this] (bool on) {m_settings->setValue ("NBM/AlcAuto", on);});
     ui->menuTools->addAction (alc);
   }
+
+  // G2: finestra Spettro come nel bozzetto; i comandi di WSJT-X si riaprono da Vista
+  if (m_wideGraph)
+    {
+      connect (m_wideGraph.data (), &WideGraph::nbmShowMain, this, [this] {
+          showNormal ();
+          raise ();
+          activateWindow ();
+        });
+      auto * act = new QAction {tr ("Spectrum controls"), this};
+      act->setCheckable (true);
+      act->setChecked (m_settings->value ("NBM/SpectrumControls", false).toBool ());
+      connect (act, &QAction::toggled, this, [this] (bool on) {if (m_wideGraph) m_wideGraph->nbmSetControlsVisible (on);});
+      ui->menuView->addAction (act);
+    }
 
   // C7: elenchi Ricercati (W&P) e DXpedition (menu Strumenti)
   {
