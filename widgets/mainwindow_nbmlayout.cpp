@@ -235,6 +235,7 @@ struct MainWindow::NbmMockup
   QVBoxLayout * leftLayout {nullptr};
   QVBoxLayout * asideLayout {nullptr};
   QHBoxLayout * bigRow {nullptr};
+  QHBoxLayout * volRow {nullptr};
   QPointer<QWidget> qsoTop;
   QPointer<QListWidget> pileupList;
   QPointer<QLabel> pileupNote;
@@ -438,7 +439,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   info->addWidget (label (tr ("Radio profile"), "nbmMuted", qso));
   mk.profile = new QComboBox {qso};
   mk.profile->setToolTip (tr ("Saved configurations (Configuration menu): choosing one activates it"));
-  mk.profile->setMinimumWidth (220);
+  mk.profile->setMinimumWidth (160);
   info->addWidget (mk.profile);
   mk.rigInfo = label ({}, "nbmMuted", qso);
   info->addWidget (mk.rigInfo);
@@ -458,8 +459,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   ui->label_4->setText (tr ("Locator"));
   ui->label_4->setProperty ("nbmFieldLabel", true);
   ui->label_4->setAlignment (Qt::AlignLeft | Qt::AlignVCenter);
-  ui->dxCallEntry->setMinimumWidth (120);
-  ui->dxGridEntry->setMinimumWidth (90);
+  ui->dxCallEntry->setMinimumWidth (100);
+  ui->dxGridEntry->setMinimumWidth (70);
   detach (ui->DX_controls_widget);
   info->addWidget (ui->DX_controls_widget);
   info->addStretch (1);
@@ -486,7 +487,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   }
 
   // i quattro pulsanti grandi del bozzetto, poi i volumi RX e TX come in MSHV
-  QHBoxLayout * bigRow = nullptr;
+  QHBoxLayout * bigRow = nullptr;   // (resta per le aggiunte WSPR in mk.bigRow)
+  QHBoxLayout * volRow = nullptr;
   {
     auto * big = new QHBoxLayout;
     big->setSpacing (8);
@@ -498,13 +500,23 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       {
         detach (b);
         b->setProperty ("nbmBig", true);
-        b->setMinimumWidth (110);
+        // larghezza dal testo (11 pt grassetto + margini del bozzetto), non fissa: niente sovrapposizioni
+        QFont f = b->font ();
+        f.setPointSizeF (11);
+        f.setBold (true);
+        b->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (b->text ()) + 36);
+        b->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
         big->addWidget (b);
       }
     big->addStretch (1);
     bigRow = big;
     mk.bigRow = big;
     qsoV->addLayout (big);
+    // volumi e livello su una riga a parte: nelle finestre strette non si sovrappongono ai pulsanti
+    volRow = new QHBoxLayout;
+    volRow->setSpacing (8);
+    mk.volRow = volRow;
+    qsoV->addLayout (volRow);
   }
 
   // finestra "Altri comandi" (menu Vista): tutto cio' che il bozzetto Main non mostra
@@ -633,10 +645,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     // barra di livello MS (al posto dello strumento di WSJT-X nei modi meteor scatter)
     mk.msBar = new MsLevelBar {qso};
     mk.msBar->hide ();
-    bigRow->addWidget (mk.msBar);
-    bigRow->addSpacing (14);
+    volRow->addWidget (mk.msBar);
+    volRow->addSpacing (14);
     // volume di ricezione (nuovo) e livello di trasmissione (cursore Pwr di WSJT-X), orizzontali
-    bigRow->addWidget (label (tr ("Vol RX"), "nbmMuted", qso));
+    volRow->addWidget (label (tr ("Vol RX"), "nbmMuted", qso));
     mk.rxGain = new QSlider {Qt::Horizontal, qso};
     mk.rxGain->setRange (-20, 20);
     mk.rxGain->setPageStep (3);
@@ -655,8 +667,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         LOG_INFO ("Volume RX: " << m_nbmMock->rxGain->value () << " dB");
       });
     applyGain (mk.rxGain->value ());
-    bigRow->addWidget (mk.rxGain);
-    bigRow->addWidget (mk.rxGainValue);
+    volRow->addWidget (mk.rxGain);
+    volRow->addWidget (mk.rxGainValue);
 
     detach (ui->label);
     detach (ui->outAttenuation);
@@ -665,9 +677,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     ui->outAttenuation->setOrientation (Qt::Horizontal);
     ui->outAttenuation->setFixedWidth (120);
     ui->outAttenuation->setMinimumHeight (0);
-    bigRow->addSpacing (10);
-    bigRow->addWidget (ui->label);
-    bigRow->addWidget (ui->outAttenuation);
+    volRow->addSpacing (10);
+    volRow->addWidget (ui->label);
+    volRow->addWidget (ui->outAttenuation);
+    volRow->addStretch (1);
+    Q_UNUSED (bigRow);
   }
 
   // i pulsanti rapidi dei modi di WSJT-X sono ora nella fascia Modo
@@ -1792,7 +1806,7 @@ void MainWindow::nbmArrangeTxGrid ()
       g->addWidget (rb[i], row, col);
       g->addWidget (tb[i], row, col + 1);
       g->addWidget (tx[i], row, col + 2);
-      tx[i]->setMinimumWidth (150);
+      tx[i]->setMinimumWidth (90);    // finestre strette: i messaggi si accorciano, non si sovrappongono
       if (auto * b = qobject_cast<QAbstractButton *> (tb[i])) b->setText (QString {"Tx&%1"}.arg (i + 1));
     }
   g->setColumnStretch (2, 1);
@@ -2369,9 +2383,10 @@ void MainWindow::nbmBuildWsprPanels ()
       ui->pbTxNext->hide ();
       mk.wsprLevelLabel = label (tr ("level"), "nbmMuted", mk.qsoCard);
       mk.wsprLevel = new WsprLevelBar {&mk.lastDb, mk.qsoCard};
-      mk.bigRow->addSpacing (10);
-      mk.bigRow->addWidget (mk.wsprLevelLabel);
-      mk.bigRow->addWidget (mk.wsprLevel);
+      auto * lr = mk.volRow ? mk.volRow : mk.bigRow;   // livello con i volumi, sotto i pulsanti
+      lr->insertSpacing (lr->count () - 1, 10);
+      lr->insertWidget (lr->count () - 1, mk.wsprLevelLabel);
+      lr->insertWidget (lr->count () - 1, mk.wsprLevel);
       mk.wsprLevelLabel->hide ();
       mk.wsprLevel->hide ();
     }

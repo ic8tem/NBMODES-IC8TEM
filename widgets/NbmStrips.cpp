@@ -8,9 +8,19 @@
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QVBoxLayout>
+#include <QFontMetrics>
 
 namespace
 {
+  // larghezza della pillola dal testo (in grassetto, come quando e' scelta) e non dal minimo di 80 px dello stile:
+  // pillole compatte come nel bozzetto anche quando la fascia va a capo
+  void fitPill (QPushButton * b)
+  {
+    QFont f = b->font ();
+    f.setBold (true);
+    b->setFixedWidth (QFontMetrics {f}.horizontalAdvance (b->text ().remove ('&')) + 28);
+  }
+
   QPushButton * pill (QString const& text, QWidget * parent)
   {
     auto * b = new QPushButton {text, parent};
@@ -19,6 +29,7 @@ namespace
     b->setFocusPolicy (Qt::NoFocus);
     b->setCursor (Qt::PointingHandCursor);
     b->setSizePolicy (QSizePolicy::Fixed, QSizePolicy::Fixed);
+    fitPill (b);
     return b;
   }
 
@@ -92,9 +103,8 @@ namespace nbm
       auto * w = new QWidget {this};
       w->setObjectName (name);
       w->setAttribute (Qt::WA_StyledBackground);
-      auto * l = new QHBoxLayout {w};
+      auto * l = new FlowLayout {w, 6, 6};   // va a capo se la finestra e' stretta
       l->setContentsMargins (20, 7, 20, 7);
-      l->setSpacing (6);
       auto * lab = new QLabel {label, w};
       lab->setObjectName ("nbmStripLabel");
       lab->setMinimumWidth (48);
@@ -183,6 +193,7 @@ namespace nbm
             b->setSizePolicy (QSizePolicy::Fixed, QSizePolicy::Fixed);
             b->setFocusPolicy (Qt::NoFocus);
             b->setCursor (Qt::PointingHandCursor);
+            fitPill (b);
             bands_->insertWidget (insertAt++, b);
           }
       }

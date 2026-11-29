@@ -6,6 +6,7 @@
 // Le pillole dei modi usano le azioni del menu Modo; i modi non ancora disponibili
 // compaiono grigi con "in arrivo". Le bande sono i pulsanti di banda di WSJT-X, spostati
 // nella fascia: restano visibili solo quelle scelte in Configurazione.
+#include "widgets/NbmFlowLayout.hpp"
 #include <QWidget>
 #include <QList>
 #include <QPair>
@@ -41,11 +42,11 @@ namespace nbm
     QWidget * headerLeft_;
     QWidget * headerRight_;
     QLabel * subtitle_;
-    QHBoxLayout * modes_;
+    FlowLayout * modes_;
     QPushButton * msButton_ {nullptr};
     QLabel * bandHint_ {nullptr};
     bool wspr_ {false};
-    QHBoxLayout * bands_;
+    FlowLayout * bands_;
     QPointer<QComboBox> bandSource_;
     QList<QPushButton *> bandPills_;
     int modeGroups_ {0};
