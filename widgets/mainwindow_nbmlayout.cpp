@@ -364,9 +364,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         {
           n.first->setText (n.second);
           // larghezza ricalcolata col nome nuovo (rc4d: "160 m" tagliato perche' misurato su "160m")
-          QFont f = n.first->font ();
-          f.setBold (true);
-          n.first->setFixedWidth (QFontMetrics {f}.horizontalAdvance (n.second) + 30);
+          nbmFitBandPill (n.first);
         }
   }
   nbmArrangeMenus ();
@@ -1465,6 +1463,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     t->setInterval (500);
     connect (t, &QTimer::timeout, this, [this] {
         nbmSyncMsPills ();                    // D5: pillole dei modi MS allineate al modo e al display MS
+        // pillole delle bande: il foglio di stile cambia col selezionato (grassetto), si rimisura
+        for (auto * b : {ui->pb160, ui->pb80, ui->pb60, ui->pb40, ui->pb30, ui->pb20, ui->pb17, ui->pb15, ui->pb12,
+                         ui->pb10, ui->pb8, ui->pb6, ui->pb50, ui->pb4, ui->pb2, ui->pb144, ui->pb220, ui->pb70,
+                         ui->pb432, ui->pb902, ui->pb23, ui->pb13, ui->pb9, ui->pb5G, ui->pb10G, ui->pb24G})
+          if (b && b->isVisible ()) nbmFitBandPill (b);
         double const rf = double (m_operatingFrequency.rx ());
         if (rf > 0 && rf != m_nbmSdrDial)
           {
@@ -4825,4 +4828,19 @@ void MainWindow::nbmDecodeStatsDone ()
                            .arg (delay >= 0 ? "+" + QString::number (delay, 'f', 1) : QString::number (delay, 'f', 1))
                            .arg (QString::number (avg, 'f', 1))
                            .arg (dt >= 0 ? "+" + QString::number (dt, 'f', 2) : QString::number (dt, 'f', 2)));
+}
+
+// larghezza delle pillole delle bande: la piu' grande fra la misura del testo in grassetto e quella dello
+// stile (sizeHint, col carattere e i margini veri del foglio di stile; su Windows con lo schermo al 125%
+// la sola misura del carattere tagliava «160 m»)
+void MainWindow::nbmFitBandPill (QPushButton * b)
+{
+  if (!b) return;
+  b->ensurePolished ();
+  QFont f = b->font ();
+  f.setBold (true);
+  int const byText = QFontMetrics {f}.horizontalAdvance (b->text ()) + 30;
+  b->setMinimumSize (0, 0);
+  b->setMaximumSize (QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
+  b->setFixedWidth (qMax (byText, b->sizeHint ().width () + 8));
 }
