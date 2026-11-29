@@ -11,6 +11,7 @@
 #include <QMutex>
 #include <QPointer>
 #include <QVariantMap>
+#include <QVector>
 #include <QAudioDeviceInfo>
 #include <complex>
 #include <functional>
@@ -65,6 +66,8 @@ namespace nbm
     Q_SLOT void reset (bool reportDroppedFrames) override;
 
     Q_SIGNAL void sdrStatus (QString text) const;     // riga di stato per la finestra principale
+    // secondo canale (doppio ascolto): audio USB a 12 kHz della seconda frequenza (config ch2DialHz)
+    Q_SIGNAL void secondChannel (QVector<short> samples12k, qint64 utcMs) const;
 
   private:
     void startSdr (AudioDevice * sink);
@@ -78,6 +81,8 @@ namespace nbm
     QMutex mutex_;                                     // protegge channel_ e pending_
     std::unique_ptr<IqChannel> channel_;
     std::vector<short> pending_;
+    std::unique_ptr<IqChannel> channel2_;
+    std::vector<short> pending2_;
     QTimer * timer_;
     QPointer<AudioDevice> sink_;
     QAudioDeviceInfo lastDevice_;                      // ultimo start, per riavviare al cambio di configurazione

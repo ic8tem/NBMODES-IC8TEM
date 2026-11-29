@@ -3650,13 +3650,14 @@ void MainWindow::nbmFastDecodeLine (QString message)
   play_Wanted = play_DXcall = false;
 
   m_bDecoded=true;
-  auto_sequence (decodedtext, ui->sbFtol->value (), std::numeric_limits<unsigned>::max ());
+  if (!m_nbmSecondChannelLine)   // il secondo canale SDR non comanda la sequenza: la TX resta sulla radio
+    auto_sequence (decodedtext, ui->sbFtol->value (), std::numeric_limits<unsigned>::max ());
   postDecode (true, decodedtext.string ());
 //    writeAllTxt(message);
   write_all("Rx",message);
   bool stdMsg = decodedtext.report(m_baseCall,
                 Radio::base_callsign(ui->dxCallEntry->text()),m_rptRcvd);
-  if (stdMsg) pskPost (decodedtext);
+  if (stdMsg && !m_nbmSecondChannelLine) pskPost (decodedtext);
   if(ui->actionEnable_QSY_Popups->isChecked() || m_qsymonitorWidget) showQSYMessage(message);
 }
 
@@ -15926,7 +15927,8 @@ void MainWindow::write_all(QString txRx, QString message,
   auto const specOp = context ? context->specOp : m_specOp;
   auto const superFox = context ? context->superFox : m_config.superFox ();
   auto const diskData = context ? context->diskData : m_diskData;
-  auto const periodFrequency = context ? context->periodFrequency : m_freqNominalPeriod;
+  auto const periodFrequency = context ? context->periodFrequency
+    : (m_nbmFastFreqOverride ? m_nbmFastFreqOverride : m_freqNominalPeriod);   // D5/S: secondo canale SDR
   auto const sequenceStart = context ? context->sequenceStart : m_dateTimeSeqStart;
   QRegularExpression verified_call_regex {"[A-Z0-9/]+\\sverified\\s*"};
 

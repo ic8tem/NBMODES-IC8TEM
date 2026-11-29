@@ -28,6 +28,7 @@ namespace nbm
     // un periodo intero (fine periodo) o una zona cliccata (sinistro = stretta, destro = doppia)
     void decodePeriod (short const * samples12k, int n, QString const& utc);
     void decodePick (short const * samples12k, int n, double t0, double t1, bool wide, QString const& utc);
+    void setAllowMsk144 (bool on) {allowMsk144_ = on;}   // secondo canale SDR: anche MSK144 col decoder di MSHV
     void release ();                          // libera il decoder (cambio a un modo non MSHV)
     static std::vector<int> resample12kTo11025 (short const * x, int n);
 
@@ -39,6 +40,7 @@ namespace nbm
     DecoderMs * dec_ {nullptr};
     QString mode_;
     bool picking_ {false};
+    bool allowMsk144_ {false};
     std::vector<int> buf_;
   };
 }

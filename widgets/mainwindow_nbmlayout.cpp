@@ -1205,6 +1205,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
   // S1-S7: ricezione da SDR (menu File); la frequenza della radio segue nel canale I/Q
   {
+    if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
+      connect (sdr, &nbm::SdrAudioInput::secondChannel, this, &MainWindow::nbmSecondChannel, Qt::QueuedConnection);
     auto * act = new QAction {tr ("SDR receive source…"), this};
     connect (act, &QAction::triggered, this, [this] {nbmSdrDialog ();});
     ui->menuFile->insertAction (ui->menuFile->actions ().value (0), act);
@@ -4148,6 +4150,8 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   c["sdrplayLna"] = m_settings->value ("NBM/Sdr/SdrplayLna", 2).toInt ();
   c["sdrplayGr"] = m_settings->value ("NBM/Sdr/SdrplayGr", 40).toInt ();
   c["sdrplayAgc"] = m_settings->value ("NBM/Sdr/SdrplayAgc", false).toBool ();
+  c["ch2Enabled"] = m_settings->value ("NBM/Sdr/Ch2Enabled", false).toBool ();
+  c["ch2DialHz"] = m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble ();
   QMetaObject::invokeMethod (sdr, "setConfig", Qt::QueuedConnection, Q_ARG (QVariantMap, c));
   LOG_INFO ("SDR: configurazione " << (c["enabled"].toBool () ? "accesa" : "spenta") << ", motore "
             << c["backend"].toString () << ", centro " << c["centerHz"].toDouble () << " Hz, LO transverter "
@@ -4220,6 +4224,22 @@ void MainWindow::nbmSdrDialog ()
   rsp->addWidget (agc);
   rsp->addStretch ();
   form->addRow (tr ("SDRplay RSP"), rsp);
+  auto * ch2 = new QCheckBox {tr ("Second channel (dual listening)")};
+  ch2->setChecked (m_settings->value ("NBM/Sdr/Ch2Enabled", false).toBool ());
+  auto * ch2f = new QDoubleSpinBox;
+  ch2f->setDecimals (6);
+  ch2f->setRange (0.001, 6000.0);
+  ch2f->setSuffix (" MHz");
+  ch2f->setValue (m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble () / 1e6);
+  auto * ch2m = new QComboBox;
+  ch2m->addItems ({"FSK441", "MSK144", "JTMS", "FSK315", "ISCAT-A", "ISCAT-B", "JT6M"});
+  ch2m->setCurrentText (m_settings->value ("NBM/Sdr/Ch2Mode", "FSK441").toString ());
+  auto * c2 = new QHBoxLayout;
+  c2->addWidget (ch2);
+  c2->addWidget (ch2f);
+  c2->addWidget (ch2m);
+  c2->addStretch ();
+  form->addRow (tr ("Dual listening"), c2);
   auto * note = new QLabel {tr ("The SDRplay API and the Icom ExtIO DLL are not included: install them from "
                                 "<a href=\"https://www.sdrplay.com/api/\">sdrplay.com</a> and from the Icom site. "
                                 "Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.")};
@@ -4245,6 +4265,9 @@ void MainWindow::nbmSdrDialog ()
   m_settings->setValue ("NBM/Sdr/SdrplayLna", lna->value ());
   m_settings->setValue ("NBM/Sdr/SdrplayGr", gr->value ());
   m_settings->setValue ("NBM/Sdr/SdrplayAgc", agc->isChecked ());
+  m_settings->setValue ("NBM/Sdr/Ch2Enabled", ch2->isChecked ());
+  m_settings->setValue ("NBM/Sdr/Ch2DialHz", ch2f->value () * 1e6);
+  m_settings->setValue ("NBM/Sdr/Ch2Mode", ch2m->currentText ());
   nbmApplySdrConfig (true);
 }
 
@@ -4271,4 +4294,47 @@ void MainWindow::nbmSyncMsPills ()
     for (auto * b : m_nbmBars->findChildren<QPushButton *> ())
       if (b->text () == "MSK144" && b->isCheckable ())
         b->setChecked (m_mode == "MSK144" && (ms.isEmpty () || ms == "MSK144"));
+}
+
+// venerdi' 4/12: doppio ascolto. Il secondo canale dell'SDR (es. FSK441 a 144,370 mentre la radio e'
+// su MSK144 a 144,360) si accumula per periodi e va al decoder di MSHV; le decodifiche entrano in
+// Attivita' di banda e in ALL.TXT con il loro modo e la loro frequenza, senza comandare la TX.
+void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
+{
+  QString const mode = m_settings->value ("NBM/Sdr/Ch2Mode", "FSK441").toString ();
+  double const tr = (m_mode == "MSK144" || m_mode == "FT8" || m_mode == "FT4") && m_TRperiod >= 15 ? m_TRperiod : 30.0;
+  qint64 const per = qint64 (tr * 1000);
+  qint64 const idx = utcMs / per;
+  if (m_nbmCh2Period >= 0 && idx != m_nbmCh2Period && m_nbmCh2Buf.size () >= 12000)
+    {
+      if (!m_nbmMshv2)
+        {
+          m_nbmMshv2 = new nbm::MshvEngine {this};
+          m_nbmMshv2->setAllowMsk144 (true);
+          connect (m_nbmMshv2.data (), &nbm::MshvEngine::decoded, this,
+                   [this] (QString const& utc, double t, int, int db, int df, QString const& msg, bool) {
+              if (msg.trimmed ().isEmpty ()) return;
+              auto const line = QString::asprintf ("%06d%4d%5.1f%5d &  ", utc.left (6).toInt (), qBound (-99, db, 999), t, df)
+                + msg.trimmed ().left (37).leftJustified (37);
+              m_nbmFastModeLabel = m_nbmMshv2->mode ();
+              m_nbmFastFreqOverride = Frequency (m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble ());
+              m_nbmSecondChannelLine = true;
+              LOG_INFO ("Doppio ascolto, " << m_nbmFastModeLabel << " " << m_nbmFastFreqOverride << " Hz: " << line);
+              nbmFastDecodeLine (line);
+              m_nbmSecondChannelLine = false;
+              m_nbmFastFreqOverride = 0;
+              m_nbmFastModeLabel.clear ();
+            });
+        }
+      if (m_nbmMshv2->mode () != mode.toUpper ()) m_nbmMshv2->setMode (mode);
+      auto const utc = QDateTime::fromMSecsSinceEpoch (m_nbmCh2Period * per, Qt::UTC).toString ("hhmmss");
+      m_nbmMshv2->decodePeriod (m_nbmCh2Buf.constData (), m_nbmCh2Buf.size (), utc);
+      m_nbmCh2Buf.clear ();
+    }
+  else if (idx != m_nbmCh2Period)
+    m_nbmCh2Buf.clear ();
+  m_nbmCh2Period = idx;
+  m_nbmCh2Buf += x;
+  int const cap = int (tr * 12000);
+  if (m_nbmCh2Buf.size () > cap) m_nbmCh2Buf.remove (0, m_nbmCh2Buf.size () - cap);
 }

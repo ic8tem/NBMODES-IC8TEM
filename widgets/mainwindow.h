@@ -1371,7 +1371,13 @@ private:
   QPointer<nbm::PingDisplay> m_nbmPing;   // G3
   nbm::MshvEngine * m_nbmMshv {nullptr};   // D5: modi MS di MSHV
   void nbmFastDecodeLine (QString message);
-  QString m_nbmFastModeLabel;                        // D5: modo da scrivere in ALL.TXT per le righe MSHV
+  QString m_nbmFastModeLabel;
+  Frequency m_nbmFastFreqOverride {0};
+  bool m_nbmSecondChannelLine {false};               // frequenza da scrivere in ALL.TXT per il secondo canale
+  QPointer<nbm::MshvEngine> m_nbmMshv2;              // decoder del secondo canale SDR (doppio ascolto)
+  QVector<short> m_nbmCh2Buf;
+  qint64 m_nbmCh2Period {-1};
+  void nbmSecondChannel (QVector<short> const& samples, qint64 utcMs);                        // D5: modo da scrivere in ALL.TXT per le righe MSHV
   int nbmMsTxModeId () const;                       // D5: 0 = MSK144, 1..6 modi MSHV
   void nbmGenMsTxWave (char const * message, char * msgsent);
   void nbmPingPick (double t0, double t1, bool wide);

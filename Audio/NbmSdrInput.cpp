@@ -202,9 +202,26 @@ namespace nbm
     if (!channel_) return;
     // se il canale esce dalla banda e il motore puo' risintonizzare, sposta il centro
     channel_->setDial (ifHz);
-    if (!channel_->inBand () && backend_->setCenterHz (ifHz + 50000.0))
+    bool const two = config_.value ("ch2Enabled").toBool () && config_.value ("ch2DialHz").toDouble () > 0;
+    double const if2pre = config_.value ("ch2DialHz").toDouble () - config_.value ("loOffsetHz").toDouble ();
+    // centro fuori: lo si sposta 50 kHz sotto la sintonia (fuori dalla riga dello zero) o a meta' dei due canali
+    if (!channel_->inBand () && backend_->setCenterHz (two ? (ifHz + if2pre) / 2.0 - 30000.0 : ifHz - 50000.0))
       channel_->setCenter (backend_->centerHz ());
     channel_->setGain (std::pow (10.0, config_.value ("gainDb", 0.0).toDouble () / 20.0));
+    double const if2 = config_.value ("ch2DialHz").toDouble () - config_.value ("loOffsetHz").toDouble ();
+    if (config_.value ("ch2Enabled").toBool () && config_.value ("ch2DialHz").toDouble () > 0)
+      {
+        if (!channel2_) channel2_.reset (new IqChannel {backend_->sampleRate (), backend_->centerHz (), if2});
+        channel2_->setCenter (backend_->centerHz ());
+        channel2_->setDial (if2);
+        channel2_->setGain (std::pow (10.0, config_.value ("gainDb", 0.0).toDouble () / 20.0));
+        if (!channel2_->inBand ()) LOG_WARN ("SDR: secondo canale " << qint64 (if2) << " Hz fuori dalla banda dell'SDR");
+      }
+    else
+      {
+        channel2_.reset ();
+        pending2_.clear ();
+      }
     LOG_INFO ("SDR: sintonia RF " << qint64 (dialRf_) << " Hz, FI " << qint64 (ifHz) << " Hz, centro "
               << qint64 (backend_->centerHz ()) << " Hz" << (channel_->inBand () ? "" : " (FUORI BANDA)"));
   }
@@ -254,6 +271,11 @@ namespace nbm
         QMutexLocker lock {&mutex_};
         if (!channel_ || suspended_) return;
         channel_->process (x, n, pending_);
+        if (channel2_)
+          {
+            channel2_->process (x, n, pending2_);
+            if (pending2_.size () > 48000 * 2) pending2_.erase (pending2_.begin (), pending2_.end () - 48000);
+          }
         if (pending_.size () > 48000 * 2)          // oltre 2 s non consumati: si perde il piu' vecchio
           {
             pending_.erase (pending_.begin (), pending_.end () - 48000);
@@ -264,6 +286,7 @@ namespace nbm
         {
           QMutexLocker lock {&mutex_};
           if (channel_) channel_->setCenter (hz);
+          if (channel2_) channel2_->setCenter (hz);
         }
         applyDial ();
       };
@@ -316,15 +339,30 @@ namespace nbm
     QMutexLocker lock {&mutex_};
     channel_.reset ();
     pending_.clear ();
+    channel2_.reset ();
+    pending2_.clear ();
   }
 
   void SdrAudioInput::pump ()
   {
-    std::vector<short> out;
+    std::vector<short> out, out2;
     {
       QMutexLocker lock {&mutex_};
       out.swap (pending_);
+      if (channel2_)
+        {
+          // 48 -> 12 kHz: l'uscita di IqChannel e' gia' limitata sotto 5 kHz
+          size_t const n4 = pending2_.size () / 4 * 4;
+          out2.assign (pending2_.begin (), pending2_.begin () + n4);
+          pending2_.erase (pending2_.begin (), pending2_.begin () + n4);
+        }
     }
+    if (!out2.empty () && !suspended_)
+      {
+        QVector<short> v (int (out2.size () / 4));
+        for (int i = 0; i < v.size (); ++i) v[i] = out2[4 * i];
+        Q_EMIT secondChannel (v, QDateTime::currentMSecsSinceEpoch ());
+      }
     if (out.empty () || !sink_ || suspended_) return;
     sink_->write (reinterpret_cast<char const *> (out.data ()), qint64 (out.size () * sizeof (short)));
     frames_ += qint64 (out.size ());

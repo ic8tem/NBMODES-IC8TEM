@@ -40,7 +40,7 @@ namespace nbm
   bool MshvEngine::setMode (QString const& name)
   {
     int const id = mshvModeId (name);
-    if (id <= 0) return false;
+    if (id < 0 || (id == 0 && !allowMsk144_)) return false;
     ensure ();
     dec_->setMode (id);
     mode_ = name.toUpper ();
@@ -85,7 +85,8 @@ namespace nbm
   void MshvEngine::decodePeriod (short const * x, int n, QString const& utc)
   {
     if (!dec_ || mode_.isEmpty () || n < 12000) return;
-    buf_ = resample12kTo11025 (x, n);
+    if (mode_ == "MSK144") buf_.assign (x, x + n);       // MSK144 di MSHV lavora a 12000 Hz
+    else buf_ = resample12kTo11025 (x, n);
     picking_ = false;
     dec_->SetDecode (buf_.data (), int (buf_.size ()), utc, 0, 0, false, false, false);
   }
