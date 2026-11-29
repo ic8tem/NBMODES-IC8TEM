@@ -127,5 +127,5 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | mar 1/12 13:30 | N1 riconoscimento dei ping, N2 filtro false decodifiche (reti piccole su CPU, prova prima/dopo) |
 | mer 2/12 13:30 | Modi MS da MSHV nel display MS: FSK441, JTMS, ISCAT, JT6M (ricezione e trasmissione) |
 | gio 3/12 18:30 | Sorgente SDR (SDRplay/RSP1, TCI SunSDR/Thetis): T2 ascolto FT8/FT4/FT2 a banda larga in HF per le spedizioni, popup 7 doppio ascolto SDR + radio, popup 9 SDRangel |
-| ven 4/12 13:30 | Doppio ascolto MSK144 + FSK441 dall'RSP1 (SDRplay) sull'uscita del transverter: due canali dallo stesso flusso IQ, due decoder in parallelo, due display MS; la trasmissione resta una sola (radio) nel modo della stazione chiamata. Dipende da mer 2/12 (FSK441) e gio 3/12 (sorgente SDR) |
+| ven 4/12 13:30 | Doppio ascolto MSK144 (144.360) + FSK441 (144.370, indicata dall'utente) dall'RSP1 (SDRplay) sull'uscita del transverter: due canali dallo stesso flusso IQ, due decoder in parallelo, due display MS; la trasmissione resta una sola (radio) nel modo della stazione chiamata. Dipende da mer 2/12 (FSK441) e gio 3/12 (sorgente SDR) |
 | dopo | T3 segnalazione DX multimodo (dopo le misure di T1), decoder SD di MSHV, popup 3 LIVETROPOVHF, B1/B2 (frequenze da chiarire), rc5 Multi Answer |
