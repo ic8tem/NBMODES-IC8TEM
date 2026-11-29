@@ -1312,6 +1312,7 @@ private:
   int m_nbmStatDelayN {0};
   void nbmDecodeStatsLine (DecodedText const&);
   void nbmDecodeStatsDone ();
+  void nbmFitBandPill (QPushButton *);
   QAction * m_nbmCall3Auto {nullptr};     // NBMODES-IC8TEM: CALL3.TXT e LoTW ogni giorno
   QTimer * m_nbmDaily {nullptr};
   nbm::Call3Updater * m_nbmCall3 {nullptr};
