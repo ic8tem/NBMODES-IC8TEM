@@ -146,3 +146,4 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 - Decoder in MSHV-IC8TEM 34 (`src/HvDecoderMs`): decoderfsk441.cpp, decoderjtms.cpp, decoderiscat.cpp, decoder6m.cpp, con l'aiuto comune di decoderms.cpp (classe DecoderMs, Qt, pthread; FFT propria, FFTW non usata).
 - Generatori TX in `src/HvMsPlayer/libsound` (genmesage_ms.cpp, HvGenMsk).
 - Piano: libreria statica "mshvms" dentro NBMODES con solo i file MS, decoder in un thread, righe nel display MS e in Attivita' di banda; TX dal generatore MSHV.
+- 29/11 sera, prova di fattibilita': con -std=gnu++11 e -D_LINUX_ tutti i 28 file di HvDecoderMs, dei generatori e di HvPackUnpackMsg si compilano senza errori (anche fuori da MSHV); con moc e un piccolo programma di prova mancano solo: genpom.cpp, HvTxW/hvqthloc.cpp, days/tmoonsub (HvAstroDataW), gen_pulse_gfsk e FFTW in doppia precisione (libfftw3). Nessuna riscrittura dei decoder.
