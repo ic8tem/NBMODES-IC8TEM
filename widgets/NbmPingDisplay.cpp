@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmPingDisplay.hpp"
+#include "lib/nbm_pingfeatures.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -168,6 +169,17 @@ namespace nbm
           p.drawText (x + 3, wfTop + 12, QString {"Dec %1"}.arg (d.number));
           p.setFont (f);
         }
+      // N1: zone trovate dalla rete (arancio: meteora, viola: aereo)
+      for (auto const& z : per.autoZones)
+        {
+          if (z.t1 < a || z.t0 > b) continue;
+          p.setPen (QPen {z.cls == Meteor ? QColor {0xff, 0x9f, 0x1c} : QColor {0xc0, 0x84, 0xfc}, 1, Qt::DotLine});
+          p.setBrush (Qt::NoBrush);
+          p.drawRect (QRectF {X (z.t0), double (wfTop) + 2, std::max (3.0, X (z.t1) - X (z.t0)), double (wfH) - 4});
+          if (!zoom_)
+            p.drawText (QPointF {X (z.t0), double (wfTop + wfH - 4)},
+                        QString {"%1 %2"}.arg (z.cls == Meteor ? QObject::tr ("met.") : QObject::tr ("air.")).arg (z.p, 0, 'f', 2));
+        }
       // finestra scelta: verde = stretta (clic sinistro), azzurra tratteggiata = doppia (clic destro)
       if (!zoom_ && owner_->selT0_ >= 0)
         {
@@ -241,6 +253,11 @@ namespace nbm
         head->addWidget (c);
         connect (c, &QCheckBox::toggled, this, [this] {Q_EMIT cleaningChanged (zap_->isChecked (), nb_->isChecked ());});
       }
+    auto_ = new QCheckBox {tr ("Auto (neural network)"), this};
+    auto_->setToolTip (tr ("N1: at the end of each period a small neural network finds meteor and aircraft pings "
+                           "(not sparks or carriers) and decodes those areas by itself, as with a left click."));
+    head->addWidget (auto_);
+    connect (auto_, &QCheckBox::toggled, this, [this] (bool on) {Q_EMIT autoChanged (on);});
     periodBtn_ = new QPushButton {tr ("Previous period"), this};
     periodBtn_->setCheckable (true);
     connect (periodBtn_, &QPushButton::toggled, this, [this] (bool on) {
@@ -297,6 +314,36 @@ namespace nbm
     nb_->setChecked (nb);
   }
 
+  void PingDisplay::setAuto (bool on)
+  {
+    QSignalBlocker b {auto_};
+    auto_->setChecked (on);
+  }
+
+  bool PingDisplay::autoOn () const {return auto_->isChecked ();}
+
+  void PingDisplay::runAuto (PingPeriod & p)
+  {
+    p.autoZones.clear ();
+    autoPeriod_ = &p;
+    int picks = 0;
+    for (auto const& seg : pingSegments (p.samples.constData (), p.samples.size ()))
+      {
+        float prob[kPingClasses];
+        pingClassify (seg, prob);
+        int best = 0;
+        for (int i = 1; i < kPingClasses; ++i) if (prob[i] > prob[best]) best = i;
+        if ((best != Meteor && best != Aircraft) || prob[best] < 0.6f) continue;
+        p.autoZones << PingPeriod::Auto {seg.t0, seg.t1, best, prob[best]};
+        bool decoded = false;
+        for (auto const& d : p.decodes) decoded = decoded || (d.t > seg.t0 - 0.5 && d.t < seg.t1 + 0.5);
+        if (decoded || picks >= 8) continue;
+        ++picks;
+        Q_EMIT pick (std::max (0.0, seg.t0 - 0.25), std::min (p.trPeriod, seg.t1 + 0.25), false);
+      }
+    autoPeriod_ = nullptr;
+  }
+
   PingPeriod const& PingDisplay::shown () const {return showPrevious_ ? previous_ : current_;}
 
   void PingDisplay::setMode (QString const& mode)
@@ -311,6 +358,7 @@ namespace nbm
       {
         if (current_.columns > 0)
           {
+            if (auto_->isChecked ()) runAuto (current_);
             previous_ = current_;
             if (!showPrevious_) selT0_ = selT1_ = -1;
           }

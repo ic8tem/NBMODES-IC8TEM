@@ -12856,6 +12856,14 @@ Controlla l&apos;antenna</translation>
         <source>waiting for audio (MSK144, monitor on)</source>
         <translation>in attesa dell&apos;audio (MSK144, monitor acceso)</translation>
     </message>
+    <message>
+        <source>met.</source>
+        <translation>met.</translation>
+    </message>
+    <message>
+        <source>air.</source>
+        <translation>aereo</translation>
+    </message>
 </context>
 <context>
     <name>QSYMessage</name>
@@ -18333,6 +18341,14 @@ a cura di Costantino IC8TEM</translation>
     <message>
         <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
         <translation>Si azzerano solo gli impulsi brevi (fino a circa 8 ms) molto sopra il rumore; un aumento più lungo come un ping non si tocca (MSK144).</translation>
+    </message>
+    <message>
+        <source>Auto (neural network)</source>
+        <translation>Auto (rete neurale)</translation>
+    </message>
+    <message>
+        <source>N1: at the end of each period a small neural network finds meteor and aircraft pings (not sparks or carriers) and decodes those areas by itself, as with a left click.</source>
+        <translation>N1: alla fine di ogni periodo una piccola rete neurale trova i ping di meteora e di aereo (non scintille o portanti) e decodifica da sola quelle zone, come con un clic sinistro.</translation>
     </message>
 </context>
 </TS>

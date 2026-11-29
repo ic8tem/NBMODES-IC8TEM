@@ -265,6 +265,7 @@ endif ()
 set (wsjt_CXXSRCS
   lib/nbm_ft8drift.cpp
   lib/nbm_mscleaner.cpp
+  lib/nbm_pingfeatures.cpp
   lib/superldpc/nbm_sldpc.cpp
   lib/superldpc/ldpc_tables.cpp
   Logger.cpp

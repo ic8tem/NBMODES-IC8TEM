@@ -1147,7 +1147,16 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         memcpy (s.data (), raw.constData (), s.size () * 2);
         nbmShowMsDisplaySoon ();
         for (int k = 3584; k <= s.size (); k += 3584) m_nbmPing->feed (s.constData (), k, "094000", 30.0);
-        nbmPingPick (0.0, 30.0, true);      // tutte le decodifiche del periodo (linee rosse)
+        if (qEnvironmentVariableIsSet ("NBM_PING_AUTO"))
+          {
+            m_nbmPing->setAuto (true);
+            m_nbmPing->feed (s.constData (), 3584, "094030", 30.0);   // nuovo periodo: parte la rete (N1)
+            m_nbmPing->findChild<QPushButton *> ()->parentWidget ();
+            for (auto * b : m_nbmPing->findChildren<QPushButton *> ())
+              if (b->isCheckable () && !b->objectName ().startsWith ("nbmPingMode")) b->setChecked (true);   // periodo precedente
+          }
+        else
+          nbmPingPick (0.0, 30.0, true);      // tutte le decodifiche del periodo (linee rosse)
         QTimer::singleShot (500, this, [this] {
             if (auto * full = m_nbmPing->findChildren<QWidget *> ().value (0)) Q_UNUSED (full);
           });
@@ -1504,6 +1513,11 @@ void MainWindow::nbmShowMsDisplaySoon ()
           nbmPingPick (t0, t1, wide);
         });
       m_nbmPing->setCleaning (m_settings->value ("NBM/MsZap", false).toBool (), m_settings->value ("NBM/MsNb", false).toBool ());
+      m_nbmPing->setAuto (m_settings->value ("NBM/MsAutoNet", false).toBool ());
+      connect (m_nbmPing.data (), &nbm::PingDisplay::autoChanged, this, [this] (bool on) {
+          m_settings->setValue ("NBM/MsAutoNet", on);
+          LOG_INFO ("Display MS: decodifica automatica con la rete neurale (N1) " << (on ? "accesa" : "spenta"));
+        });
       connect (m_nbmPing.data (), &nbm::PingDisplay::cleaningChanged, this, [this] (bool zap, bool nb) {
           m_settings->setValue ("NBM/MsZap", zap);
           m_settings->setValue ("NBM/MsNb", nb);
@@ -1521,7 +1535,7 @@ void MainWindow::nbmShowMsDisplaySoon ()
 void MainWindow::nbmPingPick (double t0, double t1, bool wide)
 {
   if (!m_nbmPing || (m_mode != "MSK144" && !qEnvironmentVariableIsSet ("NBM_PING_DEMO"))) return;
-  auto const& per = m_nbmPing->shown ();
+  auto const& per = m_nbmPing->pickSource ();
   if (per.samples.size () < 7168) return;
   QVector<short> audio = per.samples;
   int npts = audio.size ();

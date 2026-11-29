@@ -40,6 +40,8 @@ namespace nbm
     QString utc;
     double trPeriod {30.0};
     QList<PingDecode> decodes;
+    struct Auto {double t0, t1; int cls; float p;};
+    QList<Auto> autoZones;       // N1: zone riconosciute dalla rete
     float noiseDb {0.f};
     void clear ();
   };
@@ -57,8 +59,12 @@ namespace nbm
     void addDecodeLine (QString const& line, bool picked = false);
     void setMode (QString const& mode);
     void setCleaning (bool zap, bool nb);
+    void setAuto (bool on);
+    bool autoOn () const;
     Q_SIGNAL void cleaningChanged (bool zap, bool nb);
+    Q_SIGNAL void autoChanged (bool on);
     PingPeriod const& shown () const;
+    PingPeriod const& pickSource () const {return autoPeriod_ ? *autoPeriod_ : shown ();}
     static constexpr int kHop = 120;      // 10 ms
     static constexpr int kFft = 512;
     static constexpr int kBins = 128;     // 0-3000 Hz
@@ -85,6 +91,9 @@ namespace nbm
     QPushButton * periodBtn_;
     QCheckBox * zap_;
     QCheckBox * nb_;
+    QCheckBox * auto_;
+    void runAuto (PingPeriod & p);
+    PingPeriod const * autoPeriod_ {nullptr};
     friend class PingPanel;
   };
 }

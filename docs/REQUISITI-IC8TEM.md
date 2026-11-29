@@ -110,7 +110,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 ## Rete neurale (richiesta del 29/11, consegna martedi' 1/12 ore 13:30)
 | # | Requisito | Stato |
 |---|-----------|-------|
-| N1 | Rete neurale piccola (solo CPU) che riconosce i ping nel display MS (meteora, aereo, scintilla, portante) e sceglie da sola le zone da ridecodificare; da accendere/spegnere, mai al posto del decoder | NON ANCORA – 1/12 13:30 |
+| N1 | Rete neurale piccola (solo CPU) che riconosce i ping nel display MS (meteora, aereo, scintilla, portante) e sceglie da sola le zone da ridecodificare; da accendere/spegnere, mai al posto del decoder | IN CORSO per 1/12: prima versione funzionante (casella «Auto (rete neurale)» nel display MS, rete 12-24-5 su periodi simulati: meteore 75%, scintille 93%, portanti 90%); da migliorare e misurare prima/dopo |
 | N2 | Rete neurale per il filtro delle false decodifiche (SNR, errori corretti, DT, nominativo in CALL3, locatore plausibile, distanza); prima della consegna, prova su WAV con numeri prima/dopo; si tiene solo se migliora | NON ANCORA – 1/12 13:30 |
 
 ## Lista delle cose da fare (richiesta del 29/11, in ordine di priorita')
