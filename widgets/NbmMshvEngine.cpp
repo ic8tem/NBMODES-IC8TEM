@@ -28,6 +28,7 @@ namespace nbm
   void MshvEngine::ensure ()
   {
     if (dec_) return;
+    DecoderMs::nbm_lazy_subdecoders = true;   // T1: solo i sotto-decoder del modo usato (FSK441: 14 MB invece di 104)
     dec_ = new DecoderMs {""};   // sul heap: l'oggetto ha buffer molto grandi
     connect (dec_, &DecoderMs::EmitDecodetText, this, [this] (QStringList l, bool, bool) {
         // le righe di MSHV cambiano da modo a modo:

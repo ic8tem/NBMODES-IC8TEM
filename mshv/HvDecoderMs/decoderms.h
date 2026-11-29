@@ -747,6 +747,8 @@ class DecoderMs : public QObject
 {
     Q_OBJECT
 public:
+    static bool nbm_lazy_subdecoders;           // NBMODES-IC8TEM (T1): sotto-decoder solo per i modi usati
+    void nbmEnsureSubDecoders (int ident);
     DecoderMs(QString);
     ~DecoderMs();
 
@@ -1344,6 +1346,7 @@ private:
     QString s_R2HisCall; //for fr8 MA QSO Foxs in SetCalsHash decodermsk40
 
     DecoderFt8 *DecFt8_0;
+    QString nbm_q65_path_;                         // NBMODES-IC8TEM (T1)
     DecoderFt8 *DecFt8_1;
     DecoderFt8 *DecFt8_2;
     DecoderFt8 *DecFt8_3;
