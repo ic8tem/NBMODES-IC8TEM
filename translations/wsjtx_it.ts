@@ -12595,6 +12595,10 @@ Controlla l&apos;antenna</translation>
         <source>%1 with the MSHV decoder and generator (LZ2HV), in the MS display</source>
         <translation>%1 con decoder e generatore di MSHV (LZ2HV), nel display MS</translation>
     </message>
+    <message>
+        <source>MS display, second channel: %1 MHz %2</source>
+        <translation>Display MS, secondo canale: %1 MHz %2</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
