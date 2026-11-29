@@ -31,6 +31,16 @@
 #include <QTabBar>
 #include <QTabWidget>
 #include <QDateTime>
+#include <memory>
+#include <QFileInfo>
+#include <QThread>
+#include <QSysInfo>
+#include <QScreen>
+#include <QGuiApplication>
+#include <QAudioFormat>
+#include <QAudioDeviceInfo>
+#include <QSerialPortInfo>
+#include <QHostInfo>
 #include "logbook/WorkedBefore.hpp"
 #include "NbmG7.hpp"
 #include "MessageBox.hpp"
@@ -666,6 +676,16 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       }
   }
 
+  // test di collaudo automatici: al primo avvio di ogni versione installata e dal menu Aiuto
+  {
+    auto * act = new QAction {tr ("Test di collaudo"), this};
+    ui->menuHelp->insertAction (ui->menuHelp->actions ().value (0), act);
+    connect (act, &QAction::triggered, this, [this] {nbmRunSelfTest (true);});
+    if (m_settings->value ("NBM/SelfTestVersion").toString () != QStringLiteral (NBM_VERSION_STR)
+        && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")))
+      QTimer::singleShot (8000, this, [this] {nbmRunSelfTest (false);});
+  }
+
   // barra di stato di WSJT-X: non e' nel bozzetto, si riaccende da Vista › Barra di stato
   {
     auto * act = new QAction {tr ("Barra di stato"), this};
@@ -1073,5 +1093,112 @@ void MainWindow::nbmSetFt8Activity (bool on, bool ask)
       m_settings->setValue ("NBM/Ft8Activity", false);
       LOG_INFO ("FT8 Activity spenta: log completo di nuovo");
       m_logBook.rescan ();
+    }
+}
+
+void MainWindow::nbmRunSelfTest (bool interactive)
+{
+  // Ogni riga va nel log verboso con il prefisso COLLAUDO: e' quello che IC8TEM e i collaboratori
+  // mandano per le correzioni. Niente viene modificato: solo letture e prove.
+  struct Result {int ok {0}; int warn {0}; QStringList problems;};
+  auto res = std::make_shared<Result> ();
+  auto ok = [res] (QString const& what) {++res->ok; LOG_INFO ("COLLAUDO OK: " << what.toStdString ());};
+  auto warn = [res] (QString const& what) {++res->warn; res->problems << what; LOG_WARN ("COLLAUDO AVVISO: " << what.toStdString ());};
+
+  LOG_INFO ("COLLAUDO inizio - NBMODES-IC8TEM " NBM_VERSION_STR " su " << QSysInfo::prettyProductName ().toStdString ()
+            << " (" << QSysInfo::currentCpuArchitecture ().toStdString () << "), Qt " << qVersion ()
+            << ", " << QThread::idealThreadCount () << " thread");
+  for (auto * scr : QGuiApplication::screens ())
+    LOG_INFO ("COLLAUDO schermo " << scr->name ().toStdString () << " " << scr->geometry ().width () << "x"
+              << scr->geometry ().height () << " scala " << scr->devicePixelRatio ());
+
+  // cartelle
+  QStringList dirs;
+  for (auto loc : {QStandardPaths::AppLocalDataLocation, QStandardPaths::DataLocation, QStandardPaths::TempLocation})
+    {
+      auto const path = QStandardPaths::writableLocation (loc);
+      if (dirs.contains (path)) continue;
+      dirs << path;
+      QDir d {path};
+      QFile probe {d.absoluteFilePath (".nbm-collaudo")};
+      if (d.exists () && probe.open (QIODevice::WriteOnly)) {probe.close (); probe.remove (); ok (tr ("cartella scrivibile %1").arg (d.absolutePath ()));}
+      else warn (tr ("cartella non scrivibile %1").arg (d.absolutePath ()));
+    }
+  {
+    QDir data {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
+    if (QFile::exists (data.absoluteFilePath ("CALL3.TXT"))) ok (nbmVerifyCall3 ());
+    else warn (tr ("CALL3.TXT assente (si scarica con Strumenti › aggiornamenti)"));
+  }
+
+  // decoder
+  {
+    QDir app {QCoreApplication::applicationDirPath ()};
+    auto const dec = app.absoluteFilePath (QStringLiteral (NBM_DECODER_EXE)
+#ifdef Q_OS_WIN
+                                           ".exe"
+#endif
+                                           );
+    if (QFileInfo {dec}.isExecutable ()) ok (tr ("decoder presente: %1").arg (QDir::toNativeSeparators (dec)));
+    else warn (tr ("decoder non trovato o non eseguibile: %1").arg (QDir::toNativeSeparators (dec)));
+  }
+
+  // audio
+  {
+    auto check = [&] (QAudio::Mode mode, QAudioDeviceInfo const& dev, char const * what) {
+        QString const name = QString::fromLatin1 (what);
+        if (m_config.is_tci () && ((mode == QAudio::AudioInput && m_config.tci_audio ())
+                                   || (mode == QAudio::AudioOutput && m_config.tci_tx_audio ())))
+          {
+            ok (tr ("%1: audio TCI").arg (name));
+            return;
+          }
+        if (dev.isNull ()) {warn (tr ("%1: nessuna scheda audio scelta").arg (name)); return;}
+        QAudioFormat f;
+        f.setChannelCount (1); f.setCodec ("audio/pcm"); f.setSampleRate (48000);
+        f.setSampleSize (16); f.setSampleType (QAudioFormat::SignedInt);
+        f.setByteOrder (QAudioFormat::Endian (QSysInfo::ByteOrder));
+        bool present = false;
+        for (auto const& d : QAudioDeviceInfo::availableDevices (mode)) present = present || d.deviceName () == dev.deviceName ();
+        if (!present) warn (tr ("%1: «%2» non è collegata").arg (name, dev.deviceName ()));
+        else if (!dev.isFormatSupported (f)) warn (tr ("%1: «%2» non accetta 48 kHz 16 bit").arg (name, dev.deviceName ()));
+        else ok (tr ("%1: «%2» 48 kHz 16 bit").arg (name, dev.deviceName ()));
+      };
+    check (QAudio::AudioInput, m_config.audio_input_device (), "ingresso audio");
+    check (QAudio::AudioOutput, m_config.audio_output_device (), "uscita audio");
+    LOG_INFO ("COLLAUDO dispositivi di ingresso: " << QAudioDeviceInfo::availableDevices (QAudio::AudioInput).size ()
+              << ", di uscita: " << QAudioDeviceInfo::availableDevices (QAudio::AudioOutput).size ());
+  }
+
+  // radio e porte
+  {
+    QStringList ports;
+    for (auto const& p : QSerialPortInfo::availablePorts ()) ports << p.portName () + " (" + p.description () + ")";
+    LOG_INFO ("COLLAUDO porte seriali: " << ports.join (", ").toStdString ());
+    auto const rig = m_config.rig_name ();
+    if (rig.isEmpty () || rig == "None") warn (tr ("nessuna radio scelta (CAT)"));
+    else ok (tr ("radio: %1").arg (rig));
+  }
+
+  // rete: risoluzione dei nomi dei servizi usati
+  auto pending = std::make_shared<int> (0);
+  auto finish = [this, res, interactive] {
+      QString const line = tr ("Test di collaudo: %1 OK, %2 avvisi").arg (res->ok).arg (res->warn);
+      LOG_INFO ("COLLAUDO fine - " << line.toStdString ());
+      m_settings->setValue ("NBM/SelfTestVersion", QStringLiteral (NBM_VERSION_STR));
+      if (res->warn) nbmShowError (tr ("Test di collaudo"), line + "\n" + res->problems.join ("\n"));
+      if (interactive)
+        MessageBox::information_message (this, tr ("Test di collaudo"),
+                                         line + (res->problems.isEmpty () ? QString {} : "\n\n" + res->problems.join ("\n"))
+                                         + tr ("\n\nIl dettaglio è nel log verboso (righe COLLAUDO)."));
+    };
+  for (auto const& host : {QStringLiteral ("lotw.arrl.org"), QStringLiteral ("report.pskreporter.info"),
+                           QStringLiteral ("www.country-files.com")})
+    {
+      ++*pending;
+      QHostInfo::lookupHost (host, this, [=] (QHostInfo const& info) {
+          if (info.error () == QHostInfo::NoError) ok (tr ("rete: %1 raggiungibile").arg (host));
+          else warn (tr ("rete: %1 non risolto (%2)").arg (host, info.errorString ()));
+          if (--*pending == 0) finish ();
+        });
     }
 }

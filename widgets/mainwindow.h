@@ -1335,6 +1335,7 @@ private:
   void nbmSetFt8Activity (bool on, bool ask);   // opzione FT8 Activity del mercoledi'
   QString nbmVerifyCall3 () const;
   QAction * m_nbmFt8Activity {nullptr};
+  void nbmRunSelfTest (bool interactive);   // test di collaudo automatici (log verboso)
   qint64 m_nbmLastRxAudioMs {0};              // ultimo blocco audio ricevuto (controllo "nessun audio")
   bool    m_nbmExitConfirmed=false;  // NBMODES-IC8TEM: chiusura gia' confermata (o chiesta via UDP)
   bool    m_txFirst;
