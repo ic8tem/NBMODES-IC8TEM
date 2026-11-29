@@ -925,6 +925,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       ui->menuTools->addAction (act);
       if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_FILTER_DEMO"))
         QTimer::singleShot (5000, this, [this] {nbmFilterDialog ();});
+      if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_SETTINGS_DEMO"))
+        QTimer::singleShot (5000, this, [this] {on_actionSettings_triggered ();});
     }
     {
       // G4 popup 12: opzioni di decodifica a tendina, dalla piu' leggera alla piu' pesante,
