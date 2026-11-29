@@ -171,6 +171,11 @@ void WavDecodeTestController::prepareWhenReady ()
       || !mode->isEnabled ()
       || (!decode->isEnabled () && !(m_configured && m_mode == Mode::Fst4w)))
     {
+      static int dbg = 0;
+      if (qEnvironmentVariableIsSet ("NBM_WAV_DEBUG") && ++dbg % 40 == 0)
+        std::cerr << "wait: rig=" << rigStatus->property ("state").toString ().toStdString ()
+                  << " backend=" << m_window->decoderBackendRunning () << " busy=" << m_window->decoderBusy ()
+                  << " mode=" << mode->isEnabled () << " decode=" << decode->isEnabled () << std::endl;
       m_prepareTimer.start (50);
       return;
     }
