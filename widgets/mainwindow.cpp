@@ -7215,7 +7215,7 @@ void MainWindow::finishDecodeUi ()
 
   if(m_mode=="Q65" and (m_specOp==SpecOp::NA_VHF or m_specOp==SpecOp::ARRL_DIGI
                         or m_specOp==SpecOp::WW_DIGI or m_specOp==SpecOp::Q65_PILEUP)
-                        and m_ActiveStationsWidget!=NULL) {
+                        and (m_ActiveStationsWidget!=NULL or m_specOp==SpecOp::Q65_PILEUP)) {
     refreshPileupList();
   }
 }
@@ -7247,6 +7247,8 @@ void MainWindow::refreshPileupList()
         m_callers[i]=t0;
         t+=t0;
       }
+      nbmShowPileup (t.split ('\n'));   // NBMODES (D3): anche nella scheda Q65 Pile-up
+      if (!m_ActiveStationsWidget) return;
       m_ActiveStationsWidget->setClickOK(false);
       m_ActiveStationsWidget->displayRecentStations(ActiveStations::DisplayMode::Q65Pileup,t);
       m_ActiveStationsWidget->setClickOK(true);

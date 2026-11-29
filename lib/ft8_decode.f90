@@ -28,6 +28,7 @@ module ft8_decode
      procedure :: initialize => initialize_ft8_decoder
      procedure :: decode
      procedure :: decode_drift
+     procedure :: decode_blanked
      procedure :: reset => reset_ft8_decoder
      procedure :: release_input => release_ft8_input
   end type ft8_decoder
@@ -494,6 +495,108 @@ end subroutine decode
     enddo
     deallocate(ddr)
   end subroutine decode_drift
+
+! NBMODES-IC8TEM (D4): noise blanker NB2 "con e senza" (idea di MSHV-IC8TEM). Gli impulsi
+! (blocchi da 1,3 ms oltre 5 volte il valore mediano) vengono azzerati in una copia
+! dell'audio, poi un passaggio di decodifica sulla copia aggiunge solo i messaggi nuovi
+! (quelli gia' decodificati senza blanker sono in known). nblanked = blocchi azzerati.
+  subroutine decode_blanked(this,callback,iwave,nQSOProgress,nfqso,nftx,nfa,nfb,ndepth,ncontest, &
+       lft8apon,lapcqonly,napwid,mycall12,hiscall12,known,nknown,nblanked,nfound)
+    use ft8_codec_context, only: get_ft8_codec_state
+    include 'ft8/ft8_params.f90'
+    class(ft8_decoder), intent(inout) :: this
+    procedure(ft8_decode_callback) :: callback
+    integer*2, intent(in) :: iwave(NPTS)
+    integer, intent(in) :: nQSOProgress,nfqso,nftx,nfa,nfb,ndepth,ncontest,napwid,nknown
+    logical, intent(in) :: lft8apon,lapcqonly
+    character*12, intent(in) :: mycall12,hiscall12
+    character*37, intent(in) :: known(*)
+    integer, intent(out) :: nblanked,nfound
+    parameter (MAXCAND=600,NBLK=16)
+    real, allocatable :: ddb(:)
+    real sbase(NH1),candidate(3,MAXCAND),brms(NPTS/NBLK),srt(NPTS/NBLK)
+    integer apsym2(58),aph10(10),itone(NN)
+    character*12 my12,his12
+    character*37 msg37,newmsgs(100)
+    logical newdat,lsub,lagain,dupe
+    type(ft8_signal_evidence) :: evidence
+    type(pack77_state), pointer :: codec
+    integer nb,ib,i,j,ncand,maxc,icand,iaptype,nharderrors,nbadcrc,iappass,nsnr,ncont,nprog,nfq,nft,ndep,napw,nnew
+    real f1,xdt,xbase,dmin,xsnr,qual,sync,syncmin,med
+
+    nblanked=0
+    nfound=0
+    nb=NPTS/NBLK
+    do ib=1,nb
+       brms(ib)=sqrt(sum((real(iwave((ib-1)*NBLK+1:ib*NBLK)))**2)/NBLK)
+    enddo
+    srt=brms
+    call shell(nb,srt)
+    med=srt(nb/2)
+    if(med.le.0.0) return
+    allocate(ddb(NPTS))
+    ddb=real(iwave)
+    do ib=1,nb
+       if(brms(ib).gt.5.0*med) then
+          nblanked=nblanked+1
+          i=max(1,(ib-1)*NBLK+1)
+          j=min(NPTS,(ib+1)*NBLK)
+          ddb(i:j)=0.0
+       endif
+    enddo
+    if(nblanked.eq.0 .or. nblanked.gt.nb/3) then
+       deallocate(ddb)
+       return
+    endif
+    codec => this%knowledge
+    if(.not.associated(codec)) codec => get_ft8_codec_state()
+    my12=mycall12
+    his12=hiscall12
+    ncont=ncontest
+    call ft8apset(my12,his12,ncont,apsym2,aph10,codec)
+    this%callback => callback
+    maxc=MAXCAND
+    syncmin=1.3
+    call sync8(ddb,NPTS,nfa,nfb,syncmin,nfqso,maxc,candidate,ncand,sbase)
+    nnew=0
+    newdat=.true.
+    do icand=1,ncand
+       sync=candidate(3,icand)
+       f1=candidate(1,icand)
+       xdt=candidate(2,icand)
+       xbase=10.0**(0.1*(sbase(max(1,nint(f1/3.125)))-40.0))
+       lsub=.false.
+       lagain=.false.
+       nprog=nQSOProgress
+       nfq=nfqso
+       nft=nftx
+       ndep=ndepth
+       napw=napwid
+       msg37=' '
+       call ft8b(ddb,newdat,nprog,nfq,nft,ndep,50,lft8apon,lapcqonly,napw,lsub,lagain, &
+            ncont,1,iaptype,my12,his12,f1,xdt,xbase,apsym2,aph10,nharderrors,dmin,   &
+            nbadcrc,iappass,msg37,xsnr,itone,codec,evidence)
+       newdat=.false.
+       if(nbadcrc.ne.0 .or. msg37(1:1).eq.' ') cycle
+       dupe=.false.
+       do i=1,nknown
+          if(known(i).eq.msg37) dupe=.true.
+       enddo
+       do i=1,nnew
+          if(newmsgs(i).eq.msg37) dupe=.true.
+       enddo
+       if(dupe) cycle
+       if(nnew.lt.100) then
+          nnew=nnew+1
+          newmsgs(nnew)=msg37
+       endif
+       nsnr=nint(xsnr)
+       qual=1.0-(nharderrors+dmin)/60.0
+       call this%callback(sync,nsnr,xdt-0.5,f1,msg37,iaptype,qual,evidence)
+       nfound=nfound+1
+    enddo
+    deallocate(ddb)
+  end subroutine decode_blanked
 
 subroutine timestamp(tsec,tseq,ctime)
   real*8 tsec,tseq

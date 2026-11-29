@@ -138,7 +138,7 @@ contains
     integer :: ft8_range_count,requested_threads,a8_requested_threads,nthr,active_progress_generation
     integer :: ncontest,nfqso
     logical :: nbm_ex,nbm_need
-    integer :: nbm_ios,nbm_enable,nbm_i,nbm_found
+    integer :: nbm_ios,nbm_enable,nbm_i,nbm_found,nbm_nb,nbm_nknown,nbm_blk
     integer(8) :: nbm_dial
     real :: nbm_rate
     ! The distance and age of each caller houndcallers.txt gets (fox_callers).
@@ -496,36 +496,53 @@ contains
         endif       ! end of 'still FT8 but not ft8md'
      endif         ! end of 'if not in SuperFox mode'
 
-     ! NBMODES-IC8TEM (D2): recupero del drift FT8 (MadModem) da 144 MHz in su, dopo i
-     ! passaggi normali, solo se il DX (o, senza DX, un segnale vicino alla frequenza RX)
-     ! non e' stato decodificato. Impostazioni scritte dalla GUI in nbm_drift.cfg.
+     ! NBMODES-IC8TEM (D2, D4): recupero del drift FT8 (MadModem) da 144 MHz in su e noise
+     ! blanker NB2 "con e senza", dopo i passaggi normali. Impostazioni scritte dalla GUI in
+     ! nbm_drift.cfg: drift acceso, drift massimo Hz/s, frequenza in Hz, NB2 acceso.
      if(params%nzhsym.eq.50 .and. .not.params%b_superfox .and. ncontest.ne.6 .and. ncontest.ne.7) then
         inquire(file=trim(temp_dir)//'/nbm_drift.cfg',exist=nbm_ex)
+        nbm_enable=0
+        nbm_nb=0
         if(nbm_ex) then
            open(41,file=trim(temp_dir)//'/nbm_drift.cfg',status='old',iostat=nbm_ios)
            if(nbm_ios.eq.0) then
-              read(41,*,iostat=nbm_ios) nbm_enable,nbm_rate,nbm_dial
-              close(41)
-              if(nbm_ios.eq.0 .and. nbm_enable.eq.1 .and. nbm_dial.ge.144000000_8) then
-                 nbm_need=.true.
-                 if(nbm_period_utc.eq.params%nutc) then
-                    do nbm_i=1,nbm_period_n
-                       if(len_trim(hiscall).ge.3) then
-                          if(index(' '//nbm_period_msgs(nbm_i)//' ',' '//trim(hiscall)//' ').gt.0 .or.   &
-                               index(nbm_period_msgs(nbm_i),'<'//trim(hiscall)//'>').gt.0) nbm_need=.false.
-                       else
-                          if(abs(nbm_period_freqs(nbm_i)-params%nfqso).le.10.0) nbm_need=.false.
-                       endif
-                    enddo
-                 endif
-                 if(nbm_need) then
-                    call timer('ft8drift',0)
-                    call my_ft8%decode_drift(ft8_decoded,id2,params%nQSOProgress,params%nfqso,  &
-                         params%nftx,params%ndepth,ncontest,logical(params%lft8apon),          &
-                         logical(params%lapcqonly),params%napwid,mycall,hiscall,nbm_rate,nbm_found)
-                    call timer('ft8drift',1)
-                 endif
+              read(41,*,iostat=nbm_ios) nbm_enable,nbm_rate,nbm_dial,nbm_nb
+              if(nbm_ios.ne.0) then
+                 nbm_nb=0
+                 rewind(41)
+                 read(41,*,iostat=nbm_ios) nbm_enable,nbm_rate,nbm_dial
+                 if(nbm_ios.ne.0) nbm_enable=0
               endif
+              close(41)
+           endif
+        endif
+        nbm_nknown=0
+        if(nbm_period_utc.eq.params%nutc) nbm_nknown=nbm_period_n
+        if(nbm_nb.eq.1) then
+           call timer('ft8nb2  ',0)
+           call my_ft8%decode_blanked(ft8_decoded,id2,params%nQSOProgress,params%nfqso,      &
+                params%nftx,params%nfa,params%nfb,params%ndepth,ncontest,                  &
+                logical(params%lft8apon),logical(params%lapcqonly),params%napwid,mycall,   &
+                hiscall,nbm_period_msgs,nbm_nknown,nbm_blk,nbm_found)
+           call timer('ft8nb2  ',1)
+           if(nbm_period_utc.eq.params%nutc) nbm_nknown=nbm_period_n
+        endif
+        if(nbm_enable.eq.1 .and. nbm_dial.ge.144000000_8) then
+           nbm_need=.true.
+           do nbm_i=1,nbm_nknown
+              if(len_trim(hiscall).ge.3) then
+                 if(index(' '//nbm_period_msgs(nbm_i)//' ',' '//trim(hiscall)//' ').gt.0 .or.   &
+                      index(nbm_period_msgs(nbm_i),'<'//trim(hiscall)//'>').gt.0) nbm_need=.false.
+              else
+                 if(abs(nbm_period_freqs(nbm_i)-params%nfqso).le.10.0) nbm_need=.false.
+              endif
+           enddo
+           if(nbm_need) then
+              call timer('ft8drift',0)
+              call my_ft8%decode_drift(ft8_decoded,id2,params%nQSOProgress,params%nfqso,  &
+                   params%nftx,params%ndepth,ncontest,logical(params%lft8apon),          &
+                   logical(params%lapcqonly),params%napwid,mycall,hiscall,nbm_rate,nbm_found)
+              call timer('ft8drift',1)
            endif
         endif
      endif

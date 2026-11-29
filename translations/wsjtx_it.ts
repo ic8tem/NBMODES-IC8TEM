@@ -11751,6 +11751,30 @@ Controlla l&apos;antenna</translation>
         <source>FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) is not decoded, NBMODES looks for a linear drift up to ±2 Hz/s, corrects it and decodes again. Lines recovered this way end with &quot;d&quot;. Method of MadModem by IZ6NNH.</source>
         <translation>FT8, dal 144 MHz in su: quando il DX (o, senza nominativo DX, un segnale vicino alla frequenza RX) non viene decodificato, NBMODES cerca un drift lineare fino a ±2 Hz/s, lo corregge e decodifica di nuovo. Le righe recuperate così finiscono con &quot;d&quot;. Metodo di MadModem di IZ6NNH.</translation>
     </message>
+    <message>
+        <source>Click: answer with Tx3 (R + locator) · Ctrl+click: remove from the list · # = has copied you</source>
+        <translation>Clic: rispondi con Tx3 (R + locatore) · Ctrl+clic: togli dall&apos;elenco · # = ti ha ricevuto</translation>
+    </message>
+    <message>
+        <source>Q65 Pile-up: Decode menu (callers appear here)</source>
+        <translation>Q65 Pile-up: menu Decodifica (qui compaiono i chiamanti)</translation>
+    </message>
+    <message>
+        <source>multiple FTOL ±%1 Hz</source>
+        <translation>FTOL multiplo ±%1 Hz</translation>
+    </message>
+    <message>
+        <source>Q65 Pile-up (EME DXpedition)</source>
+        <translation>Q65 Pile-up (DXpedition EME)</translation>
+    </message>
+    <message>
+        <source>FT8: after the normal decode, impulses (sparks, power lines, ignition) are blanked in a copy of the audio and decoded again; only new messages are added.</source>
+        <translation>FT8: dopo la decodifica normale gli impulsi (scintille, linee elettriche, accensioni) vengono azzerati in una copia dell&apos;audio che si decodifica di nuovo; si aggiungono solo i messaggi nuovi.</translation>
+    </message>
+    <message>
+        <source>FT8: a priori decoding with the callsigns already heard (JTDX hint decoding).</source>
+        <translation>FT8: decodifica a priori con i nominativi già sentiti (decodifica hint di JTDX).</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -76,6 +76,7 @@
 #include <QSettings>
 #include <QTextStream>
 #include <QProgressBar>
+#include <QListWidget>
 #include <QActionGroup>
 #include <QPlainTextEdit>
 #include "logbook/NbmLists.hpp"
@@ -196,6 +197,8 @@ struct MainWindow::NbmMockup
   QVBoxLayout * asideLayout {nullptr};
   QHBoxLayout * bigRow {nullptr};
   QPointer<QWidget> qsoTop;
+  QPointer<QListWidget> pileupList;
+  QPointer<QLabel> pileupNote;
   QPointer<QWidget> aside;
   QPointer<QLabel> lhCols;
   QList<QPointer<QWidget>> normalAside;
@@ -246,14 +249,6 @@ namespace
     auto * l = new QLabel {text, parent};
     if (objectName) l->setObjectName (objectName);
     return l;
-  }
-
-  QCheckBox * soonCheck (QString const& text, QWidget * parent)
-  {
-    auto * c = new QCheckBox {text, parent};
-    c->setEnabled (false);
-    c->setToolTip (QObject::tr ("coming in the next versions"));
-    return c;
   }
 
   // toglie un widget o un sotto-layout dal layout che lo contiene, senza distruggerlo
@@ -696,7 +691,19 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     l->setContentsMargins (12, 12, 12, 12);
     l->setSpacing (8);
     l->addWidget (label (tr ("Decode"), "nbmCardTitle", c));
-    l->addWidget (soonCheck (tr ("Noise blanker NB2 (with and without)"), c));
+    {
+      // D4: noise blanker NB2 "con e senza" (FT8): un passaggio in piu' sull'audio senza impulsi
+      auto * nb = new QCheckBox {tr ("Noise blanker NB2 (with and without)"), c};
+      nb->setToolTip (tr ("FT8: after the normal decode, impulses (sparks, power lines, ignition) are blanked "
+                          "in a copy of the audio and decoded again; only new messages are added."));
+      nb->setChecked (m_settings->value ("NBM/NoiseBlanker", false).toBool ());
+      connect (nb, &QCheckBox::toggled, this, [this] (bool on) {
+          m_settings->setValue ("NBM/NoiseBlanker", on);
+          LOG_INFO ("Noise blanker NB2: " << (on ? "acceso" : "spento"));
+          nbmWriteDriftConfig ();
+        });
+      l->addWidget (nb);
+    }
     {
       // D2: recupero del drift (MadModem), dal 144 MHz in su, solo FT8
       auto * drift = new QCheckBox {tr ("Drift recovery ±2 Hz/s (from 144 MHz)"), c};
@@ -711,7 +718,19 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         });
       l->addWidget (drift);
     }
-    l->addWidget (soonCheck (tr ("AP history"), c));
+    {
+      // D4: AP storico = decodifica "hint" di JTDX con i nominativi gia' sentiti (ft8md)
+      auto * ap = new QCheckBox {tr ("AP history"), c};
+      ap->setToolTip (tr ("FT8: a priori decoding with the callsigns already heard (JTDX hint decoding)."));
+      ap->setChecked (m_settings->value ("NBM/ApHistory", true).toBool ());
+      m_hint = ap->isChecked ();
+      connect (ap, &QCheckBox::toggled, this, [this] (bool on) {
+          m_settings->setValue ("NBM/ApHistory", on);
+          m_hint = on;
+          LOG_INFO ("AP storico: " << (on ? "acceso" : "spento"));
+        });
+      l->addWidget (ap);
+    }
     auto * row = new QHBoxLayout;
     row->addWidget (new QLabel {tr ("Depth"), c}, 1);
     mk.depth = new QComboBox {c};
@@ -744,7 +763,28 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * cols = label (tr ("#  Freq  Call    Loc   El  Age"), "nbmMuted", c);
     cols->setFont (QFont {"Courier New", font ().pointSize ()});
     l->addWidget (cols);
-    l->addWidget (label (tr ("coming in the next versions"), "nbmSoonNote", c));
+    // D3: chiamanti del Pile-up Q65 (elenco tsil.3q di WSJT-X, come la finestra di MSHV-IC8TEM):
+    // clic = rispondi con Tx3, Ctrl+clic = togli dall'elenco
+    mk.pileupList = new QListWidget {c};
+    mk.pileupList->setObjectName ("nbmPileupList");
+    {
+      QFont mono {"Courier New", font ().pointSize ()};
+      mono.setStyleHint (QFont::Monospace);
+      mk.pileupList->setFont (mono);
+    }
+    mk.pileupList->setFrameShape (QFrame::NoFrame);
+    mk.pileupList->setMaximumHeight (130);
+    mk.pileupList->setToolTip (tr ("Click: answer with Tx3 (R + locator) · Ctrl+click: remove from the list · # = has copied you"));
+    connect (mk.pileupList, &QListWidget::itemClicked, this, [this] (QListWidgetItem * it) {
+        int const row = m_nbmMock->pileupList->row (it) + 1;
+        bool const ctrl = QGuiApplication::keyboardModifiers () & Qt::ControlModifier;
+        callSandP2 (ctrl ? -row : row);
+      });
+    mk.pileupList->hide ();
+    l->addWidget (mk.pileupList);
+    mk.pileupNote = label (tr ("Q65 Pile-up: Decode menu (callers appear here)"), "nbmSoonNote", c);
+    mk.pileupNote->setWordWrap (true);
+    l->addWidget (mk.pileupNote);
     asideLayout->addWidget (c);    mk.normalAside << c;
   }
   {
@@ -892,6 +932,31 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       });
     ui->menuTools->addAction (act);
     if (act->isChecked ()) m_nbmRigctl->start (port);
+  }
+
+  // D3: Q65 Pile-up dal menu Decodifica (in WSJT-X: Ctrl+clic destro sul pulsante Q65)
+  {
+    auto * act = new QAction {tr ("Q65 Pile-up (EME DXpedition)"), this};
+    connect (act, &QAction::triggered, this, [this] {
+        if (m_specOp != SpecOp::Q65_PILEUP)
+          {
+            m_q65PileupCopiedLastRxCall.clear ();
+            m_q65PileupCopiedCallers.clear ();
+          }
+        m_config.setSpecial_Q65_Pileup ();
+        m_specOp = m_config.special_op_id ();
+        on_actionQ65_triggered ();
+        LOG_INFO ("Q65 Pile-up acceso dal menu Decodifica");
+        refreshPileupList ();
+      });
+    ui->menuDecode->addAction (act);
+    // solo per le schermate di prova (NBM_TEST_GUI + NBM_PILEUP_DEMO): Q65 Pile-up con chiamanti finti
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_PILEUP_DEMO"))
+      QTimer::singleShot (4000, this, [this, act] {
+          act->trigger ();
+          nbmShowPileup ({"0412  -24  K1JT  FN20", "0413  -21  DL7APA  JO62 #", "0413  -26  JA6XED  PM53",
+                          "0414  -19  OZ1LPR  JO55", "0414  -27  VK3UM  QF22"});
+        });
   }
 
   // C7: elenchi Ricercati (W&P) e DXpedition (menu Strumenti)
@@ -1102,7 +1167,13 @@ void MainWindow::nbmRefreshMockup ()
                                .arg (Radio::pretty_frequency_MHz_string (dial - offset)));
         }
     }
-  if (mk.q65Ftol) mk.q65Ftol->setText (tr ("FTOL ±%1 Hz").arg (ui->sbFtol->value ()));
+  {
+    bool const pileup = m_mode == "Q65" && m_config.special_op_id () == SpecOp::Q65_PILEUP;
+    if (mk.q65Ftol)
+      mk.q65Ftol->setText ((pileup ? tr ("multiple FTOL ±%1 Hz") : tr ("FTOL ±%1 Hz")).arg (ui->sbFtol->value ()));
+    if (mk.pileupNote) mk.pileupNote->setVisible (!pileup || !mk.pileupList || !mk.pileupList->count ());
+    if (mk.pileupList) mk.pileupList->setVisible (pileup && mk.pileupList->count ());
+  }
   if (mk.statusCat)
     mk.statusCat->setText (rig.isEmpty () || rig == "None" ? tr ("CAT: no radio")
                            : tr ("CAT: %1 · %2").arg (rig, m_config.is_transceiver_online () ? tr ("connected") : tr ("not connected")));
@@ -2229,6 +2300,30 @@ void MainWindow::nbmWriteDriftConfig ()
   QFile f {QDir {m_config.temp_dir ()}.absoluteFilePath ("nbm_drift.cfg")};
   if (!f.open (QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate)) return;
   bool const on = m_settings->value ("NBM/DriftRecovery", false).toBool () && m_mode == "FT8";
+  bool const nb = m_settings->value ("NBM/NoiseBlanker", false).toBool () && m_mode == "FT8";
   QTextStream out {&f};
-  out << (on ? 1 : 0) << ' ' << 2.0 << ' ' << qint64 (m_operatingFrequency.rx ()) << '\n';
+  out << (on ? 1 : 0) << ' ' << 2.0 << ' ' << qint64 (m_operatingFrequency.rx ()) << ' ' << (nb ? 1 : 0) << '\n';
+}
+
+// D3: righe del Pile-up Q65 nella scheda del bozzetto ("NN.  freq  CALL  LOC  El  Age #")
+void MainWindow::nbmShowPileup (QStringList const& rows)
+{
+  if (!m_nbmMock || !m_nbmMock->pileupList) return;
+  auto * l = m_nbmMock->pileupList.data ();
+  l->clear ();
+  for (auto const& r : rows)
+    {
+      auto t = r;
+      t.remove (QRegularExpression {"[\\r\\n\\x00]"});
+      if (t.trimmed ().isEmpty ()) continue;
+      auto * it = new QListWidgetItem {t.trimmed (), l};
+      if (t.contains ('#')) it->setForeground (QColor {0xd9, 0x7b, 0x00});   // ti ha ricevuto
+      if (t.contains (m_hisCall) && !m_hisCall.isEmpty ())
+        {
+          QFont f = it->font ();
+          f.setBold (true);
+          it->setFont (f);
+        }
+    }
+  nbmRefreshMockup ();
 }

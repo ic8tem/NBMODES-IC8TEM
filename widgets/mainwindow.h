@@ -1340,6 +1340,7 @@ private:
   void nbmShowWsprHeard ();
   void nbmWsprTxStarted (QString const& message);
   void nbmWriteDriftConfig ();   // D2
+  void nbmShowPileup (QStringList const& rows);   // D3
   void nbmAlc (Transceiver::TransceiverState const&);   // R4: ALC letto, Vol TX abbassato se l'ALC lavora
   unsigned m_nbmAlc {0};
   qint64 m_nbmAlcLastStep {0};
