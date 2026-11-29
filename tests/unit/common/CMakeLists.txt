@@ -92,7 +92,7 @@ add_executable (test_nbm_import
   ${CMAKE_SOURCE_DIR}/widgets/NbmImport.cpp
   ${CMAKE_SOURCE_DIR}/Logger.cpp
 )
-target_link_libraries (test_nbm_import wsjt_qt Qt5::Sql Qt5::Test Boost::log_setup)
+target_link_libraries (test_nbm_import wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Sql Qt5::Test Boost::log_setup)
 add_test (NAME test_nbm_import COMMAND test_nbm_import)
 
 add_executable (test_displaytext
@@ -544,5 +544,5 @@ add_executable (test_nbm_colors
   ${CMAKE_SOURCE_DIR}/Logger.cpp
 )
 target_include_directories (test_nbm_colors PRIVATE ${CMAKE_SOURCE_DIR}/lib)
-target_link_libraries (test_nbm_colors wsjt_qt Qt5::Test Qt5::WebSockets Boost::log_setup)
+target_link_libraries (test_nbm_colors wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Test Qt5::WebSockets Boost::log_setup)
 add_test (NAME test_nbm_colors COMMAND test_nbm_colors)
