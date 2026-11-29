@@ -1571,13 +1571,12 @@ QString MainWindow::nbmVerifyCall3 () const
   QDir data {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
   QFile f {data.absoluteFilePath ("CALL3.TXT")};
   if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) return tr ("CALL3.TXT not found");
-  int lines = 0, entries = 0, badCall = 0, badGrid = 0, dupes = 0, noGrid = 0;
+  int entries = 0, badCall = 0, badGrid = 0, dupes = 0, noGrid = 0;
   QSet<QString> seen;
   QRegularExpression const grid {"^[A-R]{2}[0-9]{2}([A-X]{2})?$", QRegularExpression::CaseInsensitiveOption};
   while (!f.atEnd ())
     {
       auto const line = QString::fromLatin1 (f.readLine ()).trimmed ();
-      ++lines;
       if (line.isEmpty () || line.startsWith ("//")) continue;
       auto const parts = line.split (',');
       auto const call = parts.value (0).trimmed ().toUpper ();
@@ -1696,11 +1695,11 @@ void MainWindow::nbmRunSelfTest (bool interactive)
   // decoder
   {
     QDir app {QCoreApplication::applicationDirPath ()};
-    auto const dec = app.absoluteFilePath (QStringLiteral (NBM_DECODER_EXE)
+    QString decName {NBM_DECODER_EXE};
 #ifdef Q_OS_WIN
-                                           ".exe"
+    decName += ".exe";
 #endif
-                                           );
+    auto const dec = app.absoluteFilePath (decName);
     if (QFileInfo {dec}.isExecutable ()) ok (tr ("decoder present: %1").arg (QDir::toNativeSeparators (dec)));
     else warn (tr ("decoder not found or not executable: %1").arg (QDir::toNativeSeparators (dec)));
   }
