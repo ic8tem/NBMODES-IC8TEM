@@ -12699,6 +12699,22 @@ Controlla l&apos;antenna</translation>
         <source>Instance: %1</source>
         <translation>Istanza: %1</translation>
     </message>
+    <message>
+        <source>show only</source>
+        <translation>mostra solo</translation>
+    </message>
+    <message>
+        <source>hide</source>
+        <translation>nascondi</translation>
+    </message>
+    <message>
+        <source>Applies to</source>
+        <translation>Si applica a</translation>
+    </message>
+    <message>
+        <source>Grids</source>
+        <translation>Quadrati</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

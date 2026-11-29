@@ -708,6 +708,7 @@ qt5_add_resources (wsjtx_RESOURCES_RCC
   ${CMAKE_BINARY_DIR}/wsjtx.qrc
   contrib/QDarkStyleSheet/qdarkstyle/style.qrc
   fonts/nbm_fonts.qrc
+  style/nbm_style.qrc
   )
 
 # AX COM servers

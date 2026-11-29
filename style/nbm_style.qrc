@@ -1,0 +1,10 @@
+<!DOCTYPE RCC><RCC version="1.0">
+<qresource prefix="/nbm/style">
+  <file>check.png</file>
+  <file>chevron.png</file>
+  <file>chevron-light.png</file>
+  <file>dot.png</file>
+  <file>chevron-up.png</file>
+  <file>chevron-light-up.png</file>
+</qresource>
+</RCC>
