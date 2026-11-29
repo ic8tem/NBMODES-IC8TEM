@@ -85,6 +85,7 @@ QProgressBar#nbmCycleBar::chunk { background: @accent@; border-radius: 3px; }
 QLabel#nbmCycleSlot { background: @pill@; border: 1px solid @pillborder@; border-radius: 5px; padding: 2px 3px; color: @fore@; font-size: 8pt; }
 QLabel#nbmCycleSlot[nbmTx="true"] { background: #f0e800; color: #202000; border-color: #c8c000; }
 QLabel#nbmCycleSlot[nbmNow="true"] { border: 2px solid @accent@; }
+QLineEdit[nbmNext="true"] { border: 1px solid @accent@; background: @accentsoft@; }
 QLabel#nbmBoxed { border: 1px solid @border@; border-radius: 4px; padding: 3px 8px; background: @card@; }
 QPushButton#nbmHopCell { background: @card@; border: 1px solid @border@; border-radius: 0; padding: 0; color: white; min-width: 34px; }
 QPushButton#nbmHopCell:checked { background: #1e6fd0; border-color: #1e6fd0; }

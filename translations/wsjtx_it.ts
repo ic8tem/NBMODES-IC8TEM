@@ -11671,6 +11671,38 @@ Controlla l&apos;antenna</translation>
         <source>Spectrum controls</source>
         <translation>Comandi dello spettro</translation>
     </message>
+    <message>
+        <source>CAT: no radio</source>
+        <translation>CAT: nessuna radio</translation>
+    </message>
+    <message>
+        <source>CAT: %1 · %2</source>
+        <translation>CAT: %1 · %2</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>collegata</translation>
+    </message>
+    <message>
+        <source>not connected</source>
+        <translation>non collegata</translation>
+    </message>
+    <message>
+        <source>PSK Reporter %1 · LoTW %2</source>
+        <translation>PSK Reporter %1 · LoTW %2</translation>
+    </message>
+    <message>
+        <source>updated (%1 users)</source>
+        <translation>aggiornato (%1 utenti)</translation>
+    </message>
+    <message>
+        <source>not loaded</source>
+        <translation>non caricato</translation>
+    </message>
+    <message>
+        <source>Click: transmit this message now · Right-click: next message to transmit</source>
+        <translation>Clic: trasmetti subito questo messaggio · Clic destro: prossimo messaggio da trasmettere</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

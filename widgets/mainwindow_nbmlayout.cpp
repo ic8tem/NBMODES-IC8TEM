@@ -431,7 +431,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
   // messaggi Tx1-Tx6 (le altre pagine di WSJT-X, Fox/Hound, JTTY, WSPR, Echo, restano qui)
   detach (ui->controls_stack_widget);
-  top->addWidget (ui->controls_stack_widget, 1);
+  top->addWidget (ui->controls_stack_widget, 1, Qt::AlignTop);
   nbmArrangeTxGrid ();
 
   // livello di ricezione (strumento) a destra
@@ -642,6 +642,39 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   ui->lower_panel_widget->hide ();
   ui->lower_panel_widget->setProperty ("nbmWantVisible", true);
   mk.qsoCard = qso;
+  qso->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Maximum);   // bozzetto: pulsanti subito sotto DX Call
+  ui->controls_stack_widget->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Maximum);
+  {
+    // la pila delle pagine (messaggi, Fox, JTTY, WSPR, Echo) prende l'altezza della sola pagina mostrata
+    auto * stack = ui->controls_stack_widget;
+    auto fit = [stack] (int cur) {
+        for (int i = 0; i < stack->count (); ++i)
+          stack->widget (i)->setSizePolicy (i == cur ? QSizePolicy {QSizePolicy::Preferred, QSizePolicy::Maximum}
+                                                     : QSizePolicy {QSizePolicy::Ignored, QSizePolicy::Ignored});
+        stack->adjustSize ();
+      };
+    connect (stack, &QStackedWidget::currentChanged, this, fit);
+    fit (stack->currentIndex ());
+  }
+  {
+    // idem per le pagine Messaggi / Coda Fox / Salti di banda
+    auto * tabs = ui->tabWidget;
+    auto fit = [tabs] (int cur) {
+        for (int i = 0; i < tabs->count (); ++i)
+          tabs->widget (i)->setSizePolicy (i == cur ? QSizePolicy {QSizePolicy::Preferred, QSizePolicy::Maximum}
+                                                    : QSizePolicy {QSizePolicy::Ignored, QSizePolicy::Ignored});
+      };
+    connect (tabs, &QTabWidget::currentChanged, this, fit);
+    fit (tabs->currentIndex ());
+    tabs->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Maximum);
+    // bozzetto: la griglia Tx1-Tx6 e' alta tre righe, i pulsanti grandi stanno subito sotto
+    auto cap = [this] (int cur) {
+        int const row = std::max (ui->tx1->sizeHint ().height (), ui->txb1->sizeHint ().height ());
+        ui->tabWidget->setMaximumHeight (cur == 0 ? 3 * row + 2 * 6 + 8 : QWIDGETSIZE_MAX);
+      };
+    connect (tabs, &QTabWidget::currentChanged, this, cap);
+    cap (tabs->currentIndex ());
+  }
   leftLayout->addWidget (qso, 0);
   bodyLayout->addWidget (left, 3);
 
@@ -892,6 +925,21 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       });
   }
 
+  if (qEnvironmentVariableIsSet ("NBM_LAYOUT_DEBUG"))
+    QTimer::singleShot (12000, this, [this] {
+        auto dump = [] (char const * n, QWidget * w) {
+            if (w) LOG_INFO ("LAYOUTDBG " << n << " h=" << w->height () << " min=" << w->minimumSizeHint ().height ()
+                             << " hint=" << w->sizeHint ().height () << " max=" << w->maximumHeight ());
+          };
+        dump ("qso", m_nbmMock->qsoCard);
+        dump ("qsoTop", m_nbmMock->qsoTop);
+        dump ("stack", ui->controls_stack_widget);
+        dump ("tabs", ui->tabWidget);
+        dump ("splitter", ui->decodes_splitter);
+        dump ("left0", ui->decodes_splitter->widget (0));
+        dump ("dx", ui->DX_controls_widget);
+        dump ("page0", ui->controls_stack_widget->widget (0));
+      });
   mk.timer = new QTimer {this};
   connect (mk.timer, &QTimer::timeout, this, &MainWindow::nbmRefreshMockup);
   mk.timer->start (2000);
@@ -910,7 +958,10 @@ void MainWindow::nbmRefreshMockup ()
     {
       bool const ms = nbmIsMsMode ();
       if (mk.msBar) mk.msBar->setVisible (ms);
-      ui->signal_meter_widget->setVisible (!ms);
+      // G1: lo strumento verticale di WSJT-X lascia il posto alla barretta verde/rossa compatta
+      ui->signal_meter_widget->setVisible (false);
+      if (mk.wsprLevel) mk.wsprLevel->setVisible (!ms);
+      if (mk.wsprLevelLabel) mk.wsprLevelLabel->setVisible (!ms);
       bool const changedToMs = ms && !mk.lastMode.isEmpty () && !(mk.lastMode == m_mode);
       bool const lastWasMs = mk.lastMode == "MSK144" || mk.lastMode == "FSK441" || mk.lastMode == "JTMS"
         || mk.lastMode == "ISCAT" || mk.lastMode == "JT6M" || mk.lastMode == "MSKMS";
@@ -1006,14 +1057,17 @@ void MainWindow::nbmRefreshMockup ()
         }
     }
   if (mk.q65Ftol) mk.q65Ftol->setText (tr ("FTOL ±%1 Hz").arg (ui->sbFtol->value ()));
-  if (mk.statusCat) mk.statusCat->setText (tr ("CAT: %1").arg (rig.isEmpty () ? tr ("no radio") : rig));
+  if (mk.statusCat)
+    mk.statusCat->setText (rig.isEmpty () || rig == "None" ? tr ("CAT: no radio")
+                           : tr ("CAT: %1 · %2").arg (rig, m_config.is_transceiver_online () ? tr ("connected") : tr ("not connected")));
   if (mk.statusTx)
     mk.statusTx->setText (m_nbmAlc ? tr ("TX delay %1 ms · ALC %2 %").arg (qRound (m_config.txDelay () * 1000.)).arg (m_nbmAlc / 10)
                                    : tr ("TX delay %1 ms").arg (qRound (m_config.txDelay () * 1000.)));
   if (mk.statusNet)
-    mk.statusNet->setText (tr ("PSK Reporter %1 · LoTW %2 users")
+    mk.statusNet->setText (tr ("PSK Reporter %1 · LoTW %2")
                            .arg (m_config.spot_to_psk_reporter () ? tr ("on") : tr ("off"))
-                           .arg (m_config.lotw_users ().size ()));
+                           .arg (m_config.lotw_users ().size () ? tr ("updated (%1 users)").arg (m_config.lotw_users ().size ())
+                                                                 : tr ("not loaded")));
   if (mk.statusDoppler) mk.statusDoppler->setText (tr ("Doppler: %1").arg (m_astroWidget ? tr ("Astro window open") : tr ("—")));
 
   // controllo "nessun audio": in ricezione da piu' di 10 s senza blocchi audio -> riquadro rosso e log
@@ -1155,12 +1209,26 @@ void MainWindow::nbmArrangeTxGrid ()
     {
       int const row = i / 2;
       int const col = (i % 2) * 3;
-      rb[i]->setToolTip (tr ("Next message to transmit"));
-      tb[i]->setToolTip (tr ("Transmit this message now"));
+      // bozzetto: niente pallini; il messaggio successivo ha il riquadro evidenziato,
+      // clic su TxN = trasmetti subito, clic destro su TxN = prossimo da trasmettere
+      rb[i]->hide ();
+      tb[i]->setToolTip (tr ("Click: transmit this message now · Right-click: next message to transmit"));
+      tb[i]->setContextMenuPolicy (Qt::CustomContextMenu);
+      auto * radio = qobject_cast<QAbstractButton *> (rb[i]);
+      connect (tb[i], &QWidget::customContextMenuRequested, radio, [radio] {radio->click ();});
+      auto * field = tx[i];
+      auto mark = [field] (bool on) {
+          field->setProperty ("nbmNext", on);
+          field->style ()->unpolish (field);
+          field->style ()->polish (field);
+        };
+      connect (radio, &QAbstractButton::toggled, field, mark);
+      mark (radio->isChecked ());
       g->addWidget (rb[i], row, col);
       g->addWidget (tb[i], row, col + 1);
       g->addWidget (tx[i], row, col + 2);
       tx[i]->setMinimumWidth (150);
+      if (auto * b = qobject_cast<QAbstractButton *> (tb[i])) b->setText (QString {"Tx&%1"}.arg (i + 1));
     }
   g->setColumnStretch (2, 1);
   g->setColumnStretch (5, 1);
@@ -1823,7 +1891,7 @@ void MainWindow::nbmRefreshWspr ()
     {
       mk.wspr = wspr;
       for (auto const& w : mk.normalAside) if (w) w->setVisible (!wspr);
-      for (QWidget * w : std::initializer_list<QWidget *> {mk.cycleCard, mk.txCard, mk.hopCard, mk.wsprLevel, mk.wsprLevelLabel, ui->pbTxNext})
+      for (QWidget * w : std::initializer_list<QWidget *> {mk.cycleCard, mk.txCard, mk.hopCard, ui->pbTxNext})
         if (w) w->setVisible (wspr);
       if (mk.wsprHeardCard) mk.wsprHeardCard->setVisible (wspr && m_settings->value ("NBM/WsprHeard", true).toBool ());
       if (mk.qsoTop) mk.qsoTop->setVisible (!wspr);
