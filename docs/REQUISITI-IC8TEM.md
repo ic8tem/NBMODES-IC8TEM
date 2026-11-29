@@ -112,3 +112,10 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 |---|-----------|-------|
 | N1 | Rete neurale piccola (solo CPU) che riconosce i ping nel display MS (meteora, aereo, scintilla, portante) e sceglie da sola le zone da ridecodificare; da accendere/spegnere, mai al posto del decoder | NON ANCORA – 1/12 13:30 |
 | N2 | Rete neurale per il filtro delle false decodifiche (SNR, errori corretti, DT, nominativo in CALL3, locatore plausibile, distanza); prima della consegna, prova su WAV con numeri prima/dopo; si tiene solo se migliora | NON ANCORA – 1/12 13:30 |
+
+## Lista delle cose da fare (richiesta del 29/11, in ordine di priorita')
+| # | Requisito | Stato |
+|---|-----------|-------|
+| T1 | IN CIMA: ulteriore snellimento dell'uso delle risorse (RAM, CPU), preservando la qualita' delle decodifiche (misure prima/dopo sugli stessi WAV) | NON ANCORA – priorita' 1 |
+| T2 | Ascolto FT8 a banda larga (wideband) con SunSDR, SDRplay, Thetis e simili, per scoprire dove lavorano le spedizioni in FT8, FT4, FT2 in HF | NON ANCORA |
+| T3 | Per l'HF, super sistema di segnalazione DX con l'ascolto contemporaneo di modi diversi (FT8, FT4, FT2); prima valutare quanta RAM e risorse chiedono i tre modi a intervalli diversi, dopo gli snellimenti di T1 | NON ANCORA – dopo T1 |
