@@ -55,6 +55,11 @@ namespace nbm
           }
         Q_EMIT decoded (at (0), at (1).toDouble (), mode_ == "JT6M" ? 0 : at (2).toInt (), at (3).toInt (), df, msg, picking_);
       }, Qt::QueuedConnection);
+    connect (dec_, &DecoderMs::EmitDecode, this, [this] (bool on, int) {
+        if (on) return;
+        busy_ = false;
+        Q_EMIT finished ();
+      }, Qt::QueuedConnection);
     LOG_INFO ("Modi MS di MSHV: decoder creato");
   }
 
@@ -109,6 +114,7 @@ namespace nbm
     if (mode_ == "MSK144" || mode_ == "FT8" || mode_ == "FT4") buf_.assign (x, x + n);   // MSHV: 12000 Hz
     else buf_ = resample12kTo11025 (x, n);
     picking_ = false;
+    busy_ = true;
     dec_->SetDecode (buf_.data (), int (buf_.size ()), utc, 0, 0, false, false, false);
   }
 

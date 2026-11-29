@@ -123,7 +123,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 // extern int volatile icw[NUM_CW_SYMBOLS];	    //Dits for CW ID
 
 //--------------------------------------------------------------- MainWindow
-namespace nbm {class PskHeard; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine;}
+namespace nbm {class PskHeard; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch;}
 namespace Ui {
 class MainWindow;
 }
@@ -1351,6 +1351,8 @@ private:
   void nbmSdrDialog ();          // S1-S7: sorgente SDR
   void nbmSelectMsMode (QString const& mode);   // D5: pillole FSK441/JTMS/ISCAT/JT6M
   void nbmDualSameFreqPopup ();                 // G4 popup 7
+  void nbmWideWatch ();                         // T2 ascolto a banda larga
+  QPointer<nbm::WideWatch> m_nbmWide;
   void nbmSyncMsPills ();
   QMap<QString, QAction *> m_nbmMsPills;
   QPointer<QWidget> m_nbmBars;

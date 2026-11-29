@@ -228,6 +228,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmPingDisplay.cpp
   widgets/NbmResources.cpp
   widgets/NbmMshvEngine.cpp
+  widgets/NbmWideWatch.cpp
   widgets/mainwindow_band.cpp
   widgets/mainwindow_modes.cpp
   widgets/mainwindow_jtty.cpp

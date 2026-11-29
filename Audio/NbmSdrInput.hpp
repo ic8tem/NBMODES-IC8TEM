@@ -69,6 +69,8 @@ namespace nbm
     Q_SIGNAL void sdrStatus (QString text) const;     // riga di stato per la finestra principale
     // secondo canale (doppio ascolto): audio USB a 12 kHz della seconda frequenza (config ch2DialHz)
     Q_SIGNAL void secondChannel (QVector<short> samples12k, qint64 utcMs) const;
+    // T2 ascolto a banda larga: altri canali (config wideDials, frequenze RF) a 12 kHz
+    Q_SIGNAL void wideChannel (int index, QVector<short> samples12k, qint64 utcMs) const;
 
   private:
     void startSdr (AudioDevice * sink, bool main);   // main: l'SDR e' la ricezione principale
@@ -84,6 +86,9 @@ namespace nbm
     std::vector<short> pending_;
     std::unique_ptr<IqChannel> channel2_;
     std::vector<short> pending2_;
+    std::vector<std::unique_ptr<IqChannel>> wide_;
+    std::vector<std::vector<short>> pendingWide_;
+    QVariantList wideDials_;
     QTimer * timer_;
     QPointer<AudioDevice> sink_;
     QAudioDeviceInfo lastDevice_;                      // ultimo start, per riavviare al cambio di configurazione

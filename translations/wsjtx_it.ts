@@ -12639,6 +12639,18 @@ Controlla l&apos;antenna</translation>
         <source>One source only</source>
         <translation>Una fonte sola</translation>
     </message>
+    <message>
+        <source>HF wide listening (SDR)…</source>
+        <translation>Ascolto a banda larga HF (SDR)…</translation>
+    </message>
+    <message>
+        <source>HF wide listening</source>
+        <translation>Ascolto a banda larga HF</translation>
+    </message>
+    <message>
+        <source>Choose the SDR first: File › SDR receive source.</source>
+        <translation>Prima scegli l'SDR: File › Sorgente SDR in ricezione.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -18520,6 +18532,61 @@ a cura di Costantino IC8TEM</translation>
     <message>
         <source>SDR source &quot;%1&quot;: %2</source>
         <translation>Sorgente SDR &quot;%1&quot;: %2</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideWatch</name>
+    <message>
+        <source>HF wide listening (FT8/FT4 from the SDR)</source>
+        <translation>Ascolto a banda larga HF (FT8/FT4 dall'SDR)</translation>
+    </message>
+    <message>
+        <source>Frequencies (MHz)</source>
+        <translation>Frequenze (MHz)</translation>
+    </message>
+    <message>
+        <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band</source>
+        <translation>Frequenze di sintonia in MHz separate da virgole; devono cadere tutte nella banda dell'SDR</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Applica</translation>
+    </message>
+    <message>
+        <source>UTC</source>
+        <translation>UTC</translation>
+    </message>
+    <message>
+        <source>MHz</source>
+        <translation>MHz</translation>
+    </message>
+    <message>
+        <source>dB</source>
+        <translation>dB</translation>
+    </message>
+    <message>
+        <source>Audio Hz</source>
+        <translation>Hz audio</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Messaggio</translation>
+    </message>
+    <message>
+        <source>DXCC</source>
+        <translation>DXCC</translation>
+    </message>
+    <message>
+        <source>Double click: tune the radio there and put the call in DX Call</source>
+        <translation>Doppio clic: porta la radio su quella frequenza e mette il nominativo in DX Call</translation>
+    </message>
+    <message>
+        <source>%1 channels, %2</source>
+        <translation>%1 canali, %2</translation>
+    </message>
+    <message>
+        <source>%1 channels, %2 · %3 decodes · last %4 on %5 MHz</source>
+        <translation>%1 canali, %2 · %3 decodifiche · ultima %4 su %5 MHz</translation>
     </message>
 </context>
 </TS>

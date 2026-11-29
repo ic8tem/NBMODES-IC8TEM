@@ -93,6 +93,7 @@
 #include "NbmMshvEngine.hpp"
 #include "nbm_ms_txgen.hpp"
 #include "Audio/NbmSdrInput.hpp"
+#include "widgets/NbmWideWatch.hpp"
 #include <QFormLayout>
 #include <QDoubleSpinBox>
 #include <QFileDialog>
@@ -1221,7 +1222,12 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // S1-S7: ricezione da SDR (menu File); la frequenza della radio segue nel canale I/Q
   {
     if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
-      connect (sdr, &nbm::SdrAudioInput::secondChannel, this, &MainWindow::nbmSecondChannel, Qt::QueuedConnection);
+      {
+        connect (sdr, &nbm::SdrAudioInput::secondChannel, this, &MainWindow::nbmSecondChannel, Qt::QueuedConnection);
+        connect (sdr, &nbm::SdrAudioInput::wideChannel, this, [this] (int i, QVector<short> x, qint64 ms) {
+            if (m_nbmWide) m_nbmWide->addSamples (i, x, ms);
+          }, Qt::QueuedConnection);
+      }
     auto * act = new QAction {tr ("SDR receive source…"), this};
     connect (act, &QAction::triggered, this, [this] {nbmSdrDialog ();});
     ui->menuFile->insertAction (ui->menuFile->actions ().value (0), act);
@@ -1248,6 +1254,15 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           nbmSelectMsMode (qEnvironmentVariable ("NBM_MSPILL_DEMO"));
           QTimer::singleShot (1500, this, [this] {if (m_nbmPing) m_nbmPing->move (0, 1000); activateWindow ();});
         });
+  }
+
+  // T2: ascolto FT8/FT4 a banda larga in HF dall'SDR (menu Strumenti)
+  {
+    auto * act = new QAction {tr ("HF wide listening (SDR)…"), this};
+    connect (act, &QAction::triggered, this, [this] {nbmWideWatch ();});
+    ui->menuTools->addAction (act);
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_WIDE_DEMO"))
+      QTimer::singleShot (4000, this, [this] {nbmWideWatch ();});
   }
 
   // G4 popup 6: importazione da MSHV-IC8TEM voce per voce (menu File)
@@ -4171,6 +4186,12 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   c["ch2Enabled"] = m_settings->value ("NBM/Sdr/Ch2Enabled", false).toBool ();
   c["ch2DialHz"] = m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble ();
   c["ch2FollowDial"] = m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
+  if (m_nbmWide && m_nbmWide->isVisible ())
+    {
+      QVariantList wd;
+      for (double hz : m_nbmWide->dialsHz ()) wd << hz;
+      c["wideDials"] = wd;
+    }
   if (c["ch2FollowDial"].toBool ()) {c["enabled"] = false; c["ch2Enabled"] = true;}   // popup 7: radio + SDR
   QMetaObject::invokeMethod (sdr, "setConfig", Qt::QueuedConnection, Q_ARG (QVariantMap, c));
   LOG_INFO ("SDR: configurazione " << (c["enabled"].toBool () ? "accesa" : "spenta") << ", motore "
@@ -4467,5 +4488,48 @@ void MainWindow::nbmDualSameFreqPopup ()
   bool const yes = d.exec () == QDialog::Accepted;
   m_settings->setValue ("NBM/Sdr/SameFreq", yes);
   LOG_INFO ("Popup 7: doppio ascolto SDR + radio " << (yes ? "attivato" : "una fonte sola"));
+  nbmApplySdrConfig (true);
+}
+
+// T2: finestra dell'ascolto a banda larga in HF
+void MainWindow::nbmWideWatch ()
+{
+  if (!m_nbmWide)
+    {
+      m_nbmWide = new nbm::WideWatch {this};
+      QList<double> d;
+      for (auto const& v : m_settings->value ("NBM/Wide/DialsMHz").toList ()) d << v.toDouble () * 1e6;
+      if (d.isEmpty ()) for (double mhz : nbm::WideWatch::defaultDialsMHz ()) d << mhz * 1e6;
+      m_nbmWide->setDialsHz (d);
+      m_nbmWide->countryOf = [this] (QString const& call, bool * isNew) {
+          if (call.isEmpty () || call.startsWith ('<')) return QString {};
+          auto const looked = m_logBook.countries ()->lookup (call);
+          auto const view = m_config.include_WAE_entities () ? AD1CCty::EntityView::WAE : AD1CCty::EntityView::DXCC;
+          auto const name = looked.identity (view).name;
+          bool callB4 = false, countryB4 = false, gridB4 = false, contB4 = false, cqB4 = false, ituB4 = false;
+          m_logBook.match (call, "FT8", QString {}, looked, callB4, countryB4, gridB4, contB4, cqB4, ituB4);
+          if (isNew) *isNew = !name.isEmpty () && !countryB4;
+          return name;
+        };
+      connect (m_nbmWide.data (), &nbm::WideWatch::dialsChanged, this, [this] (QList<double> d, QString mode) {
+          QVariantList mhz;
+          for (double hz : d) mhz << hz / 1e6;
+          m_settings->setValue ("NBM/Wide/DialsMHz", mhz);
+          m_settings->setValue ("NBM/Wide/Mode", mode);
+          LOG_INFO ("Ascolto a banda larga: " << d.size () << " frequenze in " << mode);
+          nbmApplySdrConfig (true);
+        });
+      connect (m_nbmWide.data (), &nbm::WideWatch::tuneRequested, this, [this] (double rf, int audio, QString call) {
+          LOG_INFO ("Ascolto a banda larga: QSY " << qint64 (rf) << " Hz, " << call);
+          if (!m_transmitting) requestNominalFrequencyChange (Frequency (qRound64 (rf)), FrequencyRequestOrigin::User);
+          if (audio > 0) ui->RxFreqSpinBox->setValue (audio);
+          if (!call.isEmpty ()) ui->dxCallEntry->setText (call);
+          activateWindow ();
+        });
+    }
+  m_nbmWide->show ();
+  m_nbmWide->raise ();
+  if (!m_settings->value ("NBM/Sdr/Backend").isValid ())
+    nbmShowError (tr ("HF wide listening"), tr ("Choose the SDR first: File › SDR receive source."));
   nbmApplySdrConfig (true);
 }
