@@ -119,3 +119,12 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | T1 | IN CIMA: ulteriore snellimento dell'uso delle risorse (RAM, CPU), preservando la qualita' delle decodifiche (misure prima/dopo sugli stessi WAV) | NON ANCORA – priorita' 1 |
 | T2 | Ascolto FT8 a banda larga (wideband) con SunSDR, SDRplay, Thetis e simili, per scoprire dove lavorano le spedizioni in FT8, FT4, FT2 in HF | NON ANCORA |
 | T3 | Per l'HF, super sistema di segnalazione DX con l'ascolto contemporaneo di modi diversi (FT8, FT4, FT2); prima valutare quanta RAM e risorse chiedono i tre modi a intervalli diversi, dopo gli snellimenti di T1 | NON ANCORA – dopo T1 |
+
+## Scaletta delle consegne (proposta del 29/11)
+| Consegna | Contenuto |
+|----------|-----------|
+| lun 30/11 18:30 | T1 snellimento, primo giro (misure RAM/CPU prima/dopo sugli stessi WAV); ZAP portanti e NB2 per MSK144 nel display MS |
+| mar 1/12 13:30 | N1 riconoscimento dei ping, N2 filtro false decodifiche (reti piccole su CPU, prova prima/dopo) |
+| mer 2/12 13:30 | Modi MS da MSHV nel display MS: FSK441, JTMS, ISCAT, JT6M (ricezione e trasmissione) |
+| gio 3/12 18:30 | Sorgente SDR (SDRplay/RSP1, TCI SunSDR/Thetis): T2 ascolto FT8/FT4/FT2 a banda larga in HF per le spedizioni, popup 7 doppio ascolto SDR + radio, popup 9 SDRangel |
+| dopo | T3 segnalazione DX multimodo (dopo le misure di T1), decoder SD di MSHV, popup 3 LIVETROPOVHF, B1/B2 (frequenze da chiarire), rc5 Multi Answer |
