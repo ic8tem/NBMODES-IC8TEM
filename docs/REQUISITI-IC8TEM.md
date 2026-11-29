@@ -79,6 +79,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | # | Requisito | Stato |
 |---|-----------|-------|
 | X2 | rc4a intermedia entro le 20:30 del 29/11 con cio' che e' pronto, poi la rc4 completa | IN CORSO |
+| X5 | Consegne fissate il 29/11: rc4a domenica 29/11 ore 16:30; prossima consegna lunedi' 30/11 ore 18:30; consegna della rete neurale (N1, N2) martedi' 1/12 ore 13:30 | VINCOLO |
 | X3 | Test di collaudo automatici che partono con l'installazione/primo avvio e scrivono nel log verboso (audio, CAT/TCI, decoder su WAV di prova, cartelle, rete) | FATTO rc4a (test di collaudo al primo avvio di ogni versione e da Aiuto: righe COLLAUDO nel log verboso) |
 | X4 | Il log verboso resta integro e attivo com'e' fino alla versione definitiva | VINCOLO |
 | X1 | Bozza della release su GitHub creata dal workflow: i collaboratori devono poter scaricare l installer | FATTO (rc3, dopo Workflow permissions = Read and write) |
@@ -105,3 +106,9 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | P1 | Sonda GPU in processo separato (-50 MB) | FATTO rc4a (nbmodes --nbm-gpu-probe in un processo figlio; il driver OpenGL entra nel programma solo se il waterfall usa la GPU; ripiego nel processo se la sonda non risponde) |
 | P2 | ALL.TXT mensile, conservazione WAV 3/7/14/30 giorni, finestre memorizzate per famiglia di modi | FATTO rc4a (ALL.TXT diviso per mese di serie, aaaa-mm-ALL.TXT, e «Cancella ALL.TXT» cancella il file in uso; File › Conserva i WAV salvati: per sempre, 3, 7, 14, 30 giorni, di serie per sempre; spettro, display MS, astro ed eco aperti/chiusi e posizione memorizzati per famiglia FT, MS, EME, WSPR) |
 | P3 | Niente spot RBN; credenziali nel portachiavi; API SDRplay mai inclusa; VB-CABLE solo link | VINCOLI SEMPRE VALIDI |
+
+## Rete neurale (richiesta del 29/11, consegna martedi' 1/12 ore 13:30)
+| # | Requisito | Stato |
+|---|-----------|-------|
+| N1 | Rete neurale piccola (solo CPU) che riconosce i ping nel display MS (meteora, aereo, scintilla, portante) e sceglie da sola le zone da ridecodificare; da accendere/spegnere, mai al posto del decoder | NON ANCORA – 1/12 13:30 |
+| N2 | Rete neurale per il filtro delle false decodifiche (SNR, errori corretti, DT, nominativo in CALL3, locatore plausibile, distanza); prima della consegna, prova su WAV con numeri prima/dopo; si tiene solo se migliora | NON ANCORA – 1/12 13:30 |
