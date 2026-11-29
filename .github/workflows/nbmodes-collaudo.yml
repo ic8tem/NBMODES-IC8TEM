@@ -159,4 +159,7 @@ jobs:
           gh release create "v${NBM_VERSION}" --repo "${{ github.repository }}" --draft --prerelease \
             --target "${{ github.sha }}" --title "NBMODES-IC8TEM ${NBM_VERSION} (collaudo)" \
             --notes-file notes.md \
-            out/*.exe
+            out/*.exe \
+          || gh release create "v${NBM_VERSION}" --repo "${{ github.repository }}" --draft --prerelease \
+            --title "NBMODES-IC8TEM ${NBM_VERSION} (collaudo)" --notes-file notes.md out/*.exe \
+          || echo "::warning::Bozza non creata (GitHub ha rifiutato): l'installatore resta negli Artifacts di questa compilazione"
