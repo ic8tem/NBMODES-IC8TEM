@@ -11991,6 +11991,174 @@ Controlla l&apos;antenna</translation>
         <source>✓ on · ☐ off · ▮ CPU load: lightest at the top, heaviest at the bottom</source>
         <translation>✓ attiva · ☐ spenta · ▮ carico CPU: in alto le più leggere, in fondo le più pesanti</translation>
     </message>
+    <message>
+        <source>Add server</source>
+        <translation>Aggiungi server</translation>
+    </message>
+    <message>
+        <source>Add server…</source>
+        <translation>Aggiungi server…</translation>
+    </message>
+    <message>
+        <source>Bands</source>
+        <translation>Bande</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Nominativo</translation>
+    </message>
+    <message>
+        <source>Click = QSY and DX call · double click = QSY and call · row colours as the decodes (JTDX)</source>
+        <translation>Clic = QSY e DX call · doppio clic = QSY e chiamata · colori delle righe come le decodifiche (JTDX)</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
+        <source>Cluster command</source>
+        <translation>Comando cluster</translation>
+    </message>
+    <message>
+        <source>Cluster command…</source>
+        <translation>Comando cluster…</translation>
+    </message>
+    <message>
+        <source>Cluster: %1 · as %2</source>
+        <translation>Cluster: %1 · come %2</translation>
+    </message>
+    <message>
+        <source>Command (e.g. sh/dx 20):</source>
+        <translation>Comando (es. sh/dx 20):</translation>
+    </message>
+    <message>
+        <source>Comment</source>
+        <translation>Commento</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Collega</translation>
+    </message>
+    <message>
+        <source>DX cluster</source>
+        <translation>DX cluster</translation>
+    </message>
+    <message>
+        <source>DX cluster (separate window)</source>
+        <translation>DX cluster (finestra separata)</translation>
+    </message>
+    <message>
+        <source>DX cluster settings…</source>
+        <translation>Impostazioni DX cluster…</translation>
+    </message>
+    <message>
+        <source>DX cluster: settings</source>
+        <translation>DX cluster: impostazioni</translation>
+    </message>
+    <message>
+        <source>DX cluster…</source>
+        <translation>DX cluster…</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>Scollega</translation>
+    </message>
+    <message>
+        <source>Manual spot…</source>
+        <translation>Spot manuale…</translation>
+    </message>
+    <message>
+        <source>Modes</source>
+        <translation>Modi</translation>
+    </message>
+    <message>
+        <source>Not connected to the cluster (Tools › DX cluster…)</source>
+        <translation>Non collegato al cluster (Strumenti › DX cluster…)</translation>
+    </message>
+    <message>
+        <source>Only for this session: it is not written in the settings file (credentials only in the system keychain).</source>
+        <translation>Solo per questa sessione: non viene scritta nel file delle impostazioni (credenziali solo nel portachiavi del sistema).</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Password</translation>
+    </message>
+    <message>
+        <source>Send spot</source>
+        <translation>Invia spot</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Server</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Impostazioni</translation>
+    </message>
+    <message>
+        <source>Spot to DX cluster</source>
+        <translation>Spot al DX cluster</translation>
+    </message>
+    <message>
+        <source>Spot to DX cluster…</source>
+        <translation>Spot al DX cluster…</translation>
+    </message>
+    <message>
+        <source>Startup commands</source>
+        <translation>Comandi all&apos;avvio</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Prova collegamento</translation>
+    </message>
+    <message>
+        <source>add the signal (%1 dB)</source>
+        <translation>aggiungi il segnale (%1 dB)</translation>
+    </message>
+    <message>
+        <source>automatic reconnection</source>
+        <translation>riconnessione automatica</translation>
+    </message>
+    <message>
+        <source>backup server if the first does not answer</source>
+        <translation>server di riserva se il primo non risponde</translation>
+    </message>
+    <message>
+        <source>disconnected</source>
+        <translation>scollegato</translation>
+    </message>
+    <message>
+        <source>host:port</source>
+        <translation>host:porta</translation>
+    </message>
+    <message>
+        <source>host:port, e.g. dxspider.example:7300</source>
+        <translation>host:porta, es. dxspider.example:7300</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>non impostato</translation>
+    </message>
+    <message>
+        <source>only new grids/DXCC</source>
+        <translation>solo nuovi quadrati/DXCC</translation>
+    </message>
+    <message>
+        <source>testing…</source>
+        <translation>prova in corso…</translation>
+    </message>
+    <message>
+        <source>this session only (not saved)</source>
+        <translation>solo per questa sessione (non salvata)</translation>
+    </message>
+    <message>
+        <source>✓ %1 answers</source>
+        <translation>✓ %1 risponde</translation>
+    </message>
+    <message>
+        <source>✗ %1: %2</source>
+        <translation>✗ %1: %2</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -17707,6 +17875,33 @@ a cura di Costantino IC8TEM</translation>
     <message>
         <source>Replace all macros in &quot;%1&quot; with the original ones?</source>
         <translation>Sostituire tutte le macro di &quot;%1&quot; con quelle originali?</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ClusterClient</name>
+    <message>
+        <source>connected</source>
+        <translation>collegato</translation>
+    </message>
+    <message>
+        <source>connected as %1</source>
+        <translation>collegato come %1</translation>
+    </message>
+    <message>
+        <source>connecting to %1</source>
+        <translation>collegamento a %1</translation>
+    </message>
+    <message>
+        <source>disconnected</source>
+        <translation>scollegato</translation>
+    </message>
+    <message>
+        <source>error: %1</source>
+        <translation>errore: %1</translation>
+    </message>
+    <message>
+        <source>no server</source>
+        <translation>nessun server</translation>
     </message>
 </context>
 </TS>

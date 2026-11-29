@@ -85,6 +85,12 @@
 #include "logbook/NbmLists.hpp"
 #include "widegraph.h"
 #include "NbmRigServer.hpp"
+#include "NbmCluster.hpp"
+#include <QTableWidget>
+#include <QHeaderView>
+#include <QInputDialog>
+#include <QPlainTextEdit>
+#include <QTcpSocket>
 #include <QStyle>
 #include <QDesktopServices>
 #include <QUrl>
@@ -1090,6 +1096,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     ui->menuTools->addAction (act);
     if (act->isChecked ()) m_nbmTciServer->start (port);
   }
+
+  // G4 popup 5, 10, 11: DX cluster
+  nbmSetupCluster ();
 
   // D3: Q65 Pile-up dal menu Decodifica (in WSJT-X: Ctrl+clic destro sul pulsante Q65)
   {
@@ -2717,4 +2726,410 @@ void MainWindow::nbmFilterDialog ()
   LOG_INFO ("Filtri aggiornati: continenti " << c.join (' ') << ", DXCC si' " << dxYes->text ()
             << ", DXCC no " << dxNo->text () << ", quadrati si' " << grYes->text () << ", quadrati no " << grNo->text ()
             << ", solo nuovi " << onlyNew->isChecked ());
+}
+
+// ---------------------------------------------------------------- DX cluster (G4 popup 5, 10, 11)
+void MainWindow::nbmApplyClusterSettings ()
+{
+  nbm::ClusterSettings cs;
+  cs.server = m_settings->value ("NBM/Cluster/Server").toString ();
+  cs.backup = m_settings->value ("NBM/Cluster/Backup").toString ();
+  cs.callsign = m_settings->value ("NBM/Cluster/Call", m_config.my_callsign ()).toString ();
+  if (cs.callsign.isEmpty ()) cs.callsign = m_config.my_callsign ();
+  cs.password = m_nbmCluster->settings ().password;   // solo per la sessione
+  cs.startup = m_settings->value ("NBM/Cluster/Startup").toString ().split ('\n', SkipEmptyParts);
+  cs.autoReconnect = m_settings->value ("NBM/Cluster/AutoReconnect", true).toBool ();
+  cs.useBackup = m_settings->value ("NBM/Cluster/UseBackup", false).toBool ();
+  m_nbmCluster->setSettings (cs);
+}
+
+void MainWindow::nbmSetupCluster ()
+{
+  m_nbmCluster = new nbm::ClusterClient {this};
+  nbmApplyClusterSettings ();
+  connect (m_nbmCluster, &nbm::ClusterClient::spot, this, [this] (nbm::ClusterSpot const& s) {
+      m_nbmSpots.prepend ({s.utc, s.kHz, s.dx, s.grid, s.comment, s.spotter, s.band (), s.mode ()});
+      while (m_nbmSpots.size () > 500) m_nbmSpots.removeLast ();
+      nbmClusterRefresh ();
+    });
+  auto * win = new QAction {tr ("DX cluster…"), this};
+  connect (win, &QAction::triggered, this, [this] {nbmClusterWindow ();});
+  ui->menuTools->addAction (win);
+  auto * set = new QAction {tr ("DX cluster settings…"), this};
+  connect (set, &QAction::triggered, this, [this] {nbmClusterSettings ();});
+  ui->menuTools->addAction (set);
+  // G4 popup 5: tasto destro sulle decodifiche = spot al DX cluster
+  auto hook = [this] (QMenu * menu, QString const& text) {
+      if (text.trimmed ().isEmpty ()) return;
+      auto * a = menu->addAction (tr ("Spot to DX cluster…"));
+      connect (a, &QAction::triggered, this, [this, text] {nbmClusterSpotDialog (text);});
+    };
+  ui->decodedTextBrowser->setNbmContextHook (hook);
+  ui->decodedTextBrowser2->setNbmContextHook (hook);
+  if (m_settings->value ("NBM/Cluster/Connected", false).toBool ()
+      && !m_settings->value ("NBM/Cluster/Server").toString ().isEmpty ()
+      && !qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
+    m_nbmCluster->connectToCluster ();
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_CLUSTER_DEMO"))
+    QTimer::singleShot (4000, this, [this] {
+        auto const now = QDateTime::currentDateTimeUtc ();
+        for (auto const& l : {"DX de EA8XYZ:     50313.0  EA8XYZ       IL18 FT8 CQ DX                1325Z",
+                              "DX de I4XYZ:     144174.0  YO2XYZ       KN05 FT8 -08                  1327Z",
+                              "DX de F6XYZ:     432065.0  G4XYZ        IO91 Q65-30A -22              1328Z",
+                              "DX de DL1ABC:    144360.0  OH9ZZZ       KP36 MSK144 ping 140 ms       1330Z",
+                              "DX de IK7XXX:    144174.0  SP9ABC       KN09 FT8 -12 dB               1331Z"})
+          {
+            nbm::ClusterSpot s;
+            if (nbm::ClusterSpot::parse (l, s, now))
+              m_nbmSpots.prepend ({s.utc, s.kHz, s.dx, s.grid, s.comment, s.spotter, s.band (), s.mode ()});
+          }
+        if (qgetenv ("NBM_CLUSTER_DEMO") == "settings") nbmClusterSettings ();
+        else if (qgetenv ("NBM_CLUSTER_DEMO") == "spot") nbmClusterSpotDialog ("133100 -12  0.2 1500 ~  CQ SP9ABC KN09");
+        else nbmClusterWindow ();
+      });
+}
+
+void MainWindow::nbmClusterWindow ()
+{
+  if (m_nbmClusterWin)
+    {
+      m_nbmClusterWin->show ();
+      m_nbmClusterWin->raise ();
+      return;
+    }
+  auto * dlg = new QDialog {this, Qt::Window};
+  m_nbmClusterWin = dlg;
+  dlg->setAttribute (Qt::WA_DeleteOnClose);
+  dlg->setWindowTitle (tr ("DX cluster"));
+  dlg->resize (860, 420);
+  auto * v = new QVBoxLayout {dlg};
+  auto * head = new QHBoxLayout;
+  auto * title = new QLabel {QString {"📡 "} + tr ("DX cluster (separate window)"), dlg};
+  title->setObjectName ("nbmCardTitle");
+  auto * state = new QLabel {dlg};
+  state->setObjectName ("nbmMuted");
+  auto showState = [this, state] (QString const& st = {}) {
+      auto const srv = m_nbmCluster->currentServer ().isEmpty () ? m_settings->value ("NBM/Cluster/Server").toString ()
+                                                                 : m_nbmCluster->currentServer ();
+      state->setText (QString {"%1 · %2 · %3"}.arg (srv.section (':', 0, 0), m_nbmCluster->settings ().callsign,
+                                                    st.isEmpty () ? (m_nbmCluster->isConnected () ? tr ("connected") : tr ("disconnected")) : st));
+    };
+  showState ();
+  connect (m_nbmCluster, &nbm::ClusterClient::stateChanged, state, showState);
+  head->addWidget (title);
+  head->addStretch (1);
+  head->addWidget (state);
+  v->addLayout (head);
+  auto * filters = new QHBoxLayout;
+  filters->addWidget (new QLabel {tr ("Bands"), dlg});
+  auto const bandsOn = m_settings->value ("NBM/Cluster/Bands", QStringList {"6m", "4m", "2m", "70cm", "23cm"}).toStringList ();
+  auto const modesOn = m_settings->value ("NBM/Cluster/Modes", QStringList {"FT8", "MSK144", "Q65", "CW/SSB"}).toStringList ();
+  auto toggle = [this, dlg, filters] (QString const& text, bool on, QString const& key) {
+      auto * b = new QPushButton {text, dlg};
+      b->setCheckable (true);
+      b->setChecked (on);
+      b->setProperty ("nbmKey", key);
+      b->setStyleSheet ("QPushButton:checked {background: #1e6fd9; color: white; border-color: #1e6fd9;}");
+      connect (b, &QPushButton::toggled, this, [this, b, key] (bool) {
+          QStringList list;
+          for (auto * o : b->parentWidget ()->findChildren<QPushButton *> ())
+            if (o->property ("nbmKey").toString () == key && o->isChecked ()) list << o->text ();
+          m_settings->setValue (key, list);
+          nbmClusterRefresh ();
+        });
+      filters->addWidget (b);
+    };
+  for (auto const& b : {"6m", "4m", "2m", "70cm", "23cm"}) toggle (QString {b}.replace ("m", " m").replace ("c m", " cm"), bandsOn.contains (b), "NBM/Cluster/Bands");
+  filters->addSpacing (16);
+  filters->addWidget (new QLabel {tr ("Modes"), dlg});
+  for (auto const& m : {"FT8", "MSK144", "Q65", "CW/SSB"}) toggle (m, modesOn.contains (m), "NBM/Cluster/Modes");
+  filters->addSpacing (16);
+  auto * onlyNew = new QCheckBox {tr ("only new grids/DXCC"), dlg};
+  onlyNew->setChecked (m_settings->value ("NBM/Cluster/OnlyNew", false).toBool ());
+  connect (onlyNew, &QCheckBox::toggled, this, [this] (bool on) {m_settings->setValue ("NBM/Cluster/OnlyNew", on); nbmClusterRefresh ();});
+  filters->addWidget (onlyNew);
+  filters->addStretch (1);
+  v->addLayout (filters);
+  auto * table = new QTableWidget {0, 7, dlg};
+  table->setObjectName ("nbmClusterTable");
+  table->setHorizontalHeaderLabels ({"UTC", "kHz", "DX", "Loc", tr ("Comment"), "Spotter", "LoTW"});
+  table->horizontalHeader ()->setSectionResizeMode (4, QHeaderView::Stretch);
+  table->verticalHeader ()->hide ();
+  table->setSelectionBehavior (QAbstractItemView::SelectRows);
+  table->setEditTriggers (QAbstractItemView::NoEditTriggers);
+  table->setShowGrid (false);
+  v->addWidget (table, 1);
+  auto qsy = [this, table] (int row, bool call) {
+      auto * it = table->item (row, 0);
+      if (!it) return;
+      auto const kHz = table->item (row, 1)->text ().toDouble ();
+      auto const dx = table->item (row, 2)->text ();
+      auto const grid = table->item (row, 3)->text ();
+      LOG_INFO ("DX cluster: QSY " << kHz << " kHz su " << dx << (call ? " e chiamata" : ""));
+      if (!m_transmitting) requestNominalFrequencyChange (Frequency (qRound64 (kHz * 1000.0)), FrequencyRequestOrigin::User);
+      ui->dxCallEntry->setText (dx);
+      if (!grid.isEmpty ()) ui->dxGridEntry->setText (grid);
+      genStdMsgs (m_rpt);
+      if (call)
+        {
+          ui->txrb1->setChecked (true);
+          setAutoTxEnabled (true, TxControlOrigin::Local);
+        }
+    };
+  connect (table, &QTableWidget::cellClicked, this, [qsy] (int r, int) {qsy (r, false);});
+  connect (table, &QTableWidget::cellDoubleClicked, this, [qsy] (int r, int) {qsy (r, true);});
+  auto * hint = new QLabel {tr ("Click = QSY and DX call · double click = QSY and call · row colours as the decodes (JTDX)"), dlg};
+  hint->setObjectName ("nbmMuted");
+  v->addWidget (hint);
+  auto * buttons = new QHBoxLayout;
+  auto * manual = new QPushButton {tr ("Manual spot…"), dlg};
+  auto * command = new QPushButton {tr ("Cluster command…"), dlg};
+  auto * settings = new QPushButton {tr ("Settings"), dlg};
+  auto * link = new QPushButton {m_nbmCluster->isConnected () ? tr ("Disconnect") : tr ("Connect"), dlg};
+  auto * close = new QPushButton {tr ("Close"), dlg};
+  buttons->addWidget (manual);
+  buttons->addWidget (command);
+  buttons->addWidget (settings);
+  buttons->addWidget (link);
+  buttons->addStretch (1);
+  buttons->addWidget (close);
+  v->addLayout (buttons);
+  connect (m_nbmCluster, &nbm::ClusterClient::stateChanged, link, [this, link] {
+      link->setText (m_nbmCluster->isConnected () ? tr ("Disconnect") : tr ("Connect"));
+    });
+  connect (link, &QPushButton::clicked, this, [this] {
+      if (m_nbmCluster->isConnected ())
+        {
+          m_settings->setValue ("NBM/Cluster/Connected", false);
+          m_nbmCluster->disconnectFromCluster ();
+        }
+      else
+        {
+          if (m_settings->value ("NBM/Cluster/Server").toString ().isEmpty ()) {nbmClusterSettings (); return;}
+          m_settings->setValue ("NBM/Cluster/Connected", true);
+          nbmApplyClusterSettings ();
+          m_nbmCluster->connectToCluster ();
+        }
+    });
+  connect (manual, &QPushButton::clicked, this, [this] {nbmClusterSpotDialog ({});});
+  connect (command, &QPushButton::clicked, this, [this, dlg] {
+      bool ok {false};
+      auto const c = QInputDialog::getText (dlg, tr ("Cluster command"), tr ("Command (e.g. sh/dx 20):"), QLineEdit::Normal, {}, &ok);
+      if (ok && !c.trimmed ().isEmpty ()) m_nbmCluster->sendCommand (c.trimmed ());
+    });
+  connect (settings, &QPushButton::clicked, this, [this] {nbmClusterSettings ();});
+  connect (close, &QPushButton::clicked, dlg, &QDialog::close);
+  nbmClusterRefresh ();
+  dlg->show ();
+}
+
+void MainWindow::nbmClusterRefresh ()
+{
+  if (!m_nbmClusterWin) return;
+  auto * table = m_nbmClusterWin->findChild<QTableWidget *> ("nbmClusterTable");
+  if (!table) return;
+  auto const bands = m_settings->value ("NBM/Cluster/Bands", QStringList {"6m", "4m", "2m", "70cm", "23cm"}).toStringList ();
+  auto const modes = m_settings->value ("NBM/Cluster/Modes", QStringList {"FT8", "MSK144", "Q65", "CW/SSB"}).toStringList ();
+  bool const onlyNew = m_settings->value ("NBM/Cluster/OnlyNew", false).toBool ();
+  table->setRowCount (0);
+  for (auto const& s : m_nbmSpots)
+    {
+      auto const dx = s[2].toString ();
+      auto const grid = s[3].toString ();
+      auto const band = s[6].toString ();
+      auto const mode = s[7].toString ();
+      auto modeKey = mode;
+      if (mode == "FT4") modeKey = "FT8";
+      if (!bands.contains (band) || !modes.contains (modeKey)) continue;
+      auto const looked_up = m_logBook.countries ()->lookup (dx);
+      bool callB4, countryB4, gridB4, contB4, cqB4, ituB4;
+      m_logBook.match (dx, m_mode, grid, looked_up, callB4, countryB4, gridB4, contB4, cqB4, ituB4,
+                       band.toLower ());
+      bool const isNew = !countryB4 || (!grid.isEmpty () && !gridB4);
+      if (onlyNew && !isNew) continue;
+      if (m_nbmFilter.enabled && m_nbmFilter.forCluster
+          && !m_nbmFilter.accept (grid.left (4), QString {AD1CCty::continent (looked_up.continent)},
+                                  looked_up.dxcc.name, looked_up.dxcc.primary_prefix, isNew))
+        continue;
+      int const r = table->rowCount ();
+      table->insertRow (r);
+      bool const lotw = m_config.lotw_users ().user (dx);
+      QStringList const cells {s[0].toDateTime ().toString ("hh:mm"), QString::number (s[1].toDouble (), 'f', 1), dx, grid,
+                               s[4].toString (), s[5].toString (), lotw ? QString {"LoTW ●"} : QString {}};
+      for (int c = 0; c < cells.size (); ++c)
+        {
+          auto * it = new QTableWidgetItem {cells[c]};
+          if (c == 2 || isNew)
+            {
+              QFont f = it->font ();
+              f.setBold (c == 2 || isNew);
+              it->setFont (f);
+            }
+          if (!countryB4) it->setForeground (QColor {0xd3, 0x2f, 0x2f});        // DXCC nuovo
+          else if (!grid.isEmpty () && !gridB4) it->setForeground (QColor {0x1e, 0x88, 0xe5});   // quadrato nuovo
+          table->setItem (r, c, it);
+        }
+    }
+  table->resizeColumnsToContents ();
+  table->horizontalHeader ()->setSectionResizeMode (4, QHeaderView::Stretch);
+}
+
+void MainWindow::nbmClusterSettings ()
+{
+  QDialog dlg {this};
+  dlg.setWindowTitle (tr ("DX cluster: settings"));
+  auto * v = new QVBoxLayout {&dlg};
+  auto * title = new QLabel {QString {"📡 "} + tr ("DX cluster: settings"), &dlg};
+  title->setObjectName ("nbmCardTitle");
+  v->addWidget (title);
+  auto * g = new QGridLayout;
+  auto * server = new QComboBox {&dlg};
+  server->setEditable (true);
+  auto servers = m_settings->value ("NBM/Cluster/Servers").toStringList ();
+  auto const current = m_settings->value ("NBM/Cluster/Server").toString ();
+  if (!current.isEmpty () && !servers.contains (current)) servers.prepend (current);
+  server->addItems (servers);
+  server->setCurrentText (current);
+  server->lineEdit ()->setPlaceholderText (tr ("host:port, e.g. dxspider.example:7300"));
+  auto * add = new QPushButton {tr ("Add server…"), &dlg};
+  connect (add, &QPushButton::clicked, &dlg, [&dlg, server] {
+      bool ok {false};
+      auto const s = QInputDialog::getText (&dlg, tr ("Add server"), tr ("host:port"), QLineEdit::Normal, {}, &ok).trimmed ();
+      if (ok && !s.isEmpty ()) {server->addItem (s); server->setCurrentText (s);}
+    });
+  g->addWidget (new QLabel {tr ("Server"), &dlg}, 0, 0);
+  auto * srow = new QHBoxLayout;
+  srow->addWidget (server, 1);
+  srow->addWidget (add);
+  g->addLayout (srow, 0, 1);
+  auto * call = new QLineEdit {m_settings->value ("NBM/Cluster/Call", m_config.my_callsign ()).toString (), &dlg};
+  g->addWidget (new QLabel {tr ("Callsign"), &dlg}, 1, 0);
+  g->addWidget (call, 1, 1);
+  auto * pass = new QLineEdit {m_nbmCluster->settings ().password, &dlg};
+  pass->setEchoMode (QLineEdit::Password);
+  pass->setToolTip (tr ("Only for this session: it is not written in the settings file "
+                        "(credentials only in the system keychain)."));
+  auto * prow = new QHBoxLayout;
+  prow->addWidget (pass, 1);
+  auto * pnote = new QLabel {tr ("this session only (not saved)"), &dlg};
+  pnote->setObjectName ("nbmMuted");
+  prow->addWidget (pnote);
+  g->addWidget (new QLabel {tr ("Password"), &dlg}, 2, 0);
+  g->addLayout (prow, 2, 1);
+  auto * startup = new QPlainTextEdit {m_settings->value ("NBM/Cluster/Startup").toString (), &dlg};
+  startup->setPlaceholderText ("set/ft8\nsh/dx 30");
+  startup->setMaximumHeight (70);
+  g->addWidget (new QLabel {tr ("Startup commands"), &dlg}, 3, 0, Qt::AlignTop);
+  g->addWidget (startup, 3, 1);
+  v->addLayout (g);
+  auto * reconnect = new QCheckBox {tr ("automatic reconnection"), &dlg};
+  reconnect->setChecked (m_settings->value ("NBM/Cluster/AutoReconnect", true).toBool ());
+  v->addWidget (reconnect);
+  auto * brow = new QHBoxLayout;
+  auto * useBackup = new QCheckBox {tr ("backup server if the first does not answer"), &dlg};
+  useBackup->setChecked (m_settings->value ("NBM/Cluster/UseBackup", false).toBool ());
+  auto * backup = new QLineEdit {m_settings->value ("NBM/Cluster/Backup").toString (), &dlg};
+  backup->setPlaceholderText (tr ("host:port"));
+  brow->addWidget (useBackup);
+  brow->addWidget (backup, 1);
+  v->addLayout (brow);
+  auto * result = new QLabel {&dlg};
+  result->setObjectName ("nbmMuted");
+  v->addWidget (result);
+  auto * buttons = new QHBoxLayout;
+  auto * test = new QPushButton {tr ("Test connection"), &dlg};
+  auto * cancel = new QPushButton {tr ("Cancel"), &dlg};
+  auto * save = new QPushButton {tr ("Save"), &dlg};
+  save->setDefault (true);
+  buttons->addWidget (test);
+  buttons->addStretch (1);
+  buttons->addWidget (cancel);
+  buttons->addWidget (save);
+  v->addLayout (buttons);
+  connect (test, &QPushButton::clicked, &dlg, [server, result] {
+      auto const parts = server->currentText ().trimmed ().split (':');
+      QTcpSocket probe;
+      result->setText (tr ("testing…"));
+      result->repaint ();
+      probe.connectToHost (parts.value (0), quint16 (parts.value (1, "7300").toUInt ()));
+      bool const ok = probe.waitForConnected (5000);
+      result->setText (ok ? tr ("✓ %1 answers").arg (server->currentText ()) : tr ("✗ %1: %2").arg (server->currentText (), probe.errorString ()));
+      LOG_INFO ("DX cluster, prova collegamento " << server->currentText () << ": " << (ok ? "OK" : probe.errorString ()));
+      probe.abort ();
+    });
+  connect (cancel, &QPushButton::clicked, &dlg, &QDialog::reject);
+  connect (save, &QPushButton::clicked, &dlg, &QDialog::accept);
+  if (qEnvironmentVariableIsSet ("NBM_CLUSTER_DEMO")) QTimer::singleShot (30000, &dlg, &QDialog::reject);
+  if (dlg.exec () != QDialog::Accepted) return;
+  QStringList list;
+  for (int i = 0; i < server->count (); ++i) list << server->itemText (i);
+  if (!list.contains (server->currentText ().trimmed ())) list.prepend (server->currentText ().trimmed ());
+  m_settings->setValue ("NBM/Cluster/Servers", list);
+  m_settings->setValue ("NBM/Cluster/Server", server->currentText ().trimmed ());
+  m_settings->setValue ("NBM/Cluster/Call", call->text ().trimmed ().toUpper ());
+  m_settings->setValue ("NBM/Cluster/Startup", startup->toPlainText ());
+  m_settings->setValue ("NBM/Cluster/AutoReconnect", reconnect->isChecked ());
+  m_settings->setValue ("NBM/Cluster/UseBackup", useBackup->isChecked ());
+  m_settings->setValue ("NBM/Cluster/Backup", backup->text ().trimmed ());
+  auto cs = m_nbmCluster->settings ();
+  cs.password = pass->text ();
+  m_nbmCluster->setSettings (cs);
+  nbmApplyClusterSettings ();
+  LOG_INFO ("DX cluster: impostazioni salvate, server " << server->currentText ());
+}
+
+void MainWindow::nbmClusterSpotDialog (QString const& decodedLine)
+{
+  QString call, grid, snr;
+  if (!decodedLine.trimmed ().isEmpty ())
+    {
+      DecodedText dt {decodedLine};
+      dt.deCallAndGrid (call, grid);
+      snr = QString {"%1"}.arg (dt.snr (), 0);
+    }
+  double const kHz = m_operatingFrequency.rx () / 1000.0;
+  QDialog dlg {this};
+  dlg.setWindowTitle (tr ("Spot to DX cluster"));
+  auto * v = new QVBoxLayout {&dlg};
+  auto * title = new QLabel {QString {"📡 "} + tr ("Spot to DX cluster"), &dlg};
+  title->setObjectName ("nbmCardTitle");
+  v->addWidget (title);
+  auto * row = new QHBoxLayout;
+  auto * f = new QLineEdit {QString::number (kHz, 'f', 1), &dlg};
+  f->setMaximumWidth (110);
+  auto * c = new QLineEdit {call, &dlg};
+  c->setMaximumWidth (110);
+  QString const base = (grid.isEmpty () ? QString {} : grid + ' ') + m_mode;
+  auto * comment = new QLineEdit {base + (snr.isEmpty () ? QString {} : QString {" %1 dB"}.arg (snr)), &dlg};
+  row->addWidget (f);
+  row->addWidget (c);
+  row->addWidget (comment, 1);
+  v->addLayout (row);
+  auto * withSnr = new QCheckBox {tr ("add the signal (%1 dB)").arg (snr.isEmpty () ? "?" : snr), &dlg};
+  withSnr->setChecked (!snr.isEmpty ());
+  withSnr->setEnabled (!snr.isEmpty ());
+  connect (withSnr, &QCheckBox::toggled, &dlg, [comment, base, snr] (bool on) {
+      comment->setText (base + (on ? QString {" %1 dB"}.arg (snr) : QString {}));
+    });
+  v->addWidget (withSnr);
+  auto const srv = m_settings->value ("NBM/Cluster/Server").toString ();
+  auto * info = new QLabel {tr ("Cluster: %1 · as %2").arg (srv.isEmpty () ? tr ("not set") : srv, m_nbmCluster->settings ().callsign), &dlg};
+  info->setObjectName ("nbmMuted");
+  v->addWidget (info);
+  auto * buttons = new QHBoxLayout;
+  buttons->addStretch (1);
+  auto * send = new QPushButton {tr ("Send spot"), &dlg};
+  auto * cancel = new QPushButton {tr ("Cancel"), &dlg};
+  send->setDefault (true);
+  send->setEnabled (m_nbmCluster->isConnected () || qEnvironmentVariableIsSet ("NBM_CLUSTER_DEMO"));
+  if (!m_nbmCluster->isConnected ()) send->setToolTip (tr ("Not connected to the cluster (Tools › DX cluster…)"));
+  buttons->addWidget (send);
+  buttons->addWidget (cancel);
+  v->addLayout (buttons);
+  connect (send, &QPushButton::clicked, &dlg, &QDialog::accept);
+  connect (cancel, &QPushButton::clicked, &dlg, &QDialog::reject);
+  if (qEnvironmentVariableIsSet ("NBM_CLUSTER_DEMO")) QTimer::singleShot (30000, &dlg, &QDialog::reject);
+  if (dlg.exec () != QDialog::Accepted || c->text ().trimmed ().isEmpty ()) return;
+  LOG_INFO ("DX cluster: spot " << f->text () << ' ' << c->text () << ' ' << comment->text ());
+  m_nbmCluster->sendSpot (f->text ().replace (',', '.').toDouble (), c->text ().trimmed ().toUpper (), comment->text ().trimmed ());
 }

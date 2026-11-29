@@ -10,6 +10,10 @@
 #include "widgets/NbmWspr.hpp"
 #include "widgets/NbmRigServer.hpp"
 #include "logbook/NbmFilters.hpp"
+#include "widgets/NbmCluster.hpp"
+#include <QSignalSpy>
+#include <QTcpServer>
+#include <QTcpSocket>
 #include <QTemporaryDir>
 #include <random>
 #include "nbm_ftdrift.hpp"
@@ -160,6 +164,53 @@ private slots:
     QCOMPARE (s.reply ("T 1"), QString {"RPRT -11\n"});
     QVERIFY (s.reply ("\\dump_state").startsWith ("0\n2\n"));
     QCOMPARE (s.reply ("F abc"), QString {"RPRT -1\n"});
+  }
+
+  // G4 popup 10: righe del DX cluster
+  void clusterSpotParse ()
+  {
+    QDateTime const now {QDate {2026, 11, 29}, QTime {13, 40}, Qt::UTC};
+    nbm::ClusterSpot s;
+    QVERIFY (nbm::ClusterSpot::parse ("DX de IK7XXX:    144174.0  SP9ABC       KN09 FT8 -12 dB               1331Z", s, now));
+    QCOMPARE (s.spotter, QString {"IK7XXX"});
+    QCOMPARE (s.kHz, 144174.0);
+    QCOMPARE (s.dx, QString {"SP9ABC"});
+    QCOMPARE (s.grid, QString {"KN09"});
+    QCOMPARE (s.band (), QString {"2m"});
+    QCOMPARE (s.mode (), QString {"FT8"});
+    QCOMPARE (s.utc.time (), QTime (13, 31));
+    QVERIFY (nbm::ClusterSpot::parse ("DX de DL1ABC-#:  144360.0  OH9ZZZ       ping 140 ms                   2350Z JO62", s, now));
+    QCOMPARE (s.mode (), QString {"MSK144"});
+    QCOMPARE (s.utc.date (), QDate (2026, 11, 28));   // 23:50 di ieri
+    QCOMPARE (s.grid, QString {});
+    QVERIFY (!nbm::ClusterSpot::parse ("Hello IC8TEM, this is DXSpider", s, now));
+  }
+
+  // G4 popup 5, 10: collegamento a un cluster finto: login, comandi all'avvio, spot ricevuto e inviato
+  void clusterClientLive ()
+  {
+    QTcpServer server;
+    QVERIFY (server.listen (QHostAddress::LocalHost));
+    nbm::ClusterClient client;
+    nbm::ClusterSettings cs;
+    cs.server = QString {"127.0.0.1:%1"}.arg (server.serverPort ());
+    cs.callsign = "IC8TEM";
+    cs.startup = QStringList {"sh/dx 5"};
+    client.setSettings (cs);
+    QSignalSpy spots {&client, &nbm::ClusterClient::spot};
+    client.connectToCluster ();
+    QVERIFY (server.waitForNewConnection (3000));
+    auto * peer = server.nextPendingConnection ();
+    peer->write ("Welcome\r\nlogin: ");
+    QTRY_VERIFY_WITH_TIMEOUT (peer->bytesAvailable () || peer->waitForReadyRead (100), 3000);
+    QByteArray got = peer->readAll ();
+    QCOMPARE (got.trimmed (), QByteArray {"IC8TEM"});
+    peer->write ("DX de IK7XXX:    144174.0  SP9ABC       KN09 FT8 -12 dB               1331Z\r\n");
+    QTRY_COMPARE_WITH_TIMEOUT (spots.count (), 1, 3000);
+    QTRY_VERIFY_WITH_TIMEOUT ((peer->waitForReadyRead (100), got += peer->readAll (), got.contains ("sh/dx 5")), 4000);
+    client.sendSpot (144174.0, "SP9ABC", "KN09 FT8 -12 dB");
+    QTRY_VERIFY_WITH_TIMEOUT ((peer->waitForReadyRead (100), got += peer->readAll (), got.contains ("DX 144174.0 SP9ABC KN09 FT8 -12 dB")), 3000);
+    client.disconnectFromCluster ();
   }
 
   // G4 popup 13: filtri DXCC, quadrati, continenti
