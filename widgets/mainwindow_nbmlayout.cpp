@@ -90,6 +90,7 @@
 #include "NbmRigServer.hpp"
 #include "NbmCluster.hpp"
 #include "NbmPingDisplay.hpp"
+#include "NbmResources.hpp"
 #include "lib/nbm_mscleaner.hpp"
 #include "NbmAircraft.hpp"
 #include <QNetworkAccessManager>
@@ -1123,6 +1124,20 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
   // G4 popup 1, 2, 4: aircraft scatter
   nbmSetupAircraft ();
+
+  // T1: misura delle risorse (Aiuto › Risorse, righe RISORSE nel log verboso ogni 5 minuti)
+  {
+    auto * act = new QAction {tr ("Resources (RAM and CPU)…"), this};
+    connect (act, &QAction::triggered, this, [this] {nbmResourcesWindow ();});
+    ui->menuHelp->addAction (act);
+    auto * t = new QTimer {this};
+    t->setInterval (5 * 60 * 1000);
+    connect (t, &QTimer::timeout, this, [this] {nbmLogResources ();});
+    t->start ();
+    QTimer::singleShot (90 * 1000, this, [this] {nbmLogResources ();});
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_RES_DEMO"))
+      QTimer::singleShot (4000, this, [this] {nbmResourcesWindow ();});
+  }
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_PING_DEMO"))
     QTimer::singleShot (4000, this, [this] {
         QFile f {qEnvironmentVariable ("NBM_PING_DEMO")};
@@ -3922,4 +3937,72 @@ void MainWindow::nbmPruneSavedWav ()
       }
   if (removed) LOG_INFO ("WAV salvati: tolti " << removed << " file piu' vecchi di " << days << " giorni (" << bytes / 1048576 << " MB) da "
                          << dir.absolutePath ());
+}
+
+// ---------------------------------------------------------------- T1: misura delle risorse
+void MainWindow::nbmLogResources ()
+{
+  static QHash<qint64, QPair<double, qint64>> last;   // pid -> (CPU s, ms del momento)
+  auto const now = QDateTime::currentMSecsSinceEpoch ();
+  QStringList parts;
+  double ram = 0, commit = 0;
+  for (auto const& u : nbm::measureProcesses ())
+    {
+      QString cpu {"?"};
+      if (last.contains (u.pid) && now > last[u.pid].second)
+        cpu = QString::number (100.0 * (u.cpuSeconds - last[u.pid].first) / ((now - last[u.pid].second) / 1000.0), 'f', 1);
+      last[u.pid] = {u.cpuSeconds, now};
+      parts << QString {"%1 RAM %2 MB impegnata %3 MB CPU %4% thread %5"}.arg (u.name).arg (u.ramMB, 0, 'f', 0)
+               .arg (u.commitMB, 0, 'f', 0).arg (cpu).arg (u.threads);
+      ram += u.ramMB;
+      commit += u.commitMB;
+    }
+  LOG_INFO ("RISORSE modo " << m_mode << ", totale RAM " << qRound (ram) << " MB, impegnata " << qRound (commit) << " MB; "
+            << parts.join ("; ") << " (CPU % su un nucleo, " << nbm::cpuCount () << " nuclei)");
+}
+
+void MainWindow::nbmResourcesWindow ()
+{
+  auto * dlg = new QDialog {this, Qt::Window};
+  dlg->setAttribute (Qt::WA_DeleteOnClose);
+  dlg->setWindowTitle (tr ("Resources (RAM and CPU)"));
+  dlg->resize (720, 300);
+  auto * v = new QVBoxLayout {dlg};
+  auto * title = new QLabel {tr ("Resources (RAM and CPU)"), dlg};
+  title->setObjectName ("nbmCardTitle");
+  v->addWidget (title);
+  auto * table = new QTableWidget {0, 6, dlg};
+  table->setHorizontalHeaderLabels ({tr ("Process"), tr ("RAM in use"), tr ("Committed"), tr ("CPU now"), tr ("CPU total"), tr ("Threads")});
+  table->verticalHeader ()->hide ();
+  table->setEditTriggers (QAbstractItemView::NoEditTriggers);
+  table->horizontalHeader ()->setSectionResizeMode (0, QHeaderView::Stretch);
+  v->addWidget (table, 1);
+  auto * note = new QLabel {tr ("CPU now = percentage of one core in the last 2 s (%1 cores). Every 5 minutes the same values "
+                                "go into the verbose log as RISORSE lines, for before/after comparisons.").arg (nbm::cpuCount ()), dlg};
+  note->setWordWrap (true);
+  note->setObjectName ("nbmMuted");
+  v->addWidget (note);
+  auto * timer = new QTimer {dlg};
+  auto * prev = new QHash<qint64, QPair<double, qint64>>;
+  connect (dlg, &QObject::destroyed, [prev] {delete prev;});
+  auto refresh = [table, prev] {
+      auto const now = QDateTime::currentMSecsSinceEpoch ();
+      auto const list = nbm::measureProcesses ();
+      table->setRowCount (list.size ());
+      for (int r = 0; r < list.size (); ++r)
+        {
+          auto const& u = list[r];
+          QString cpu {"…"};
+          if (prev->contains (u.pid) && now > (*prev)[u.pid].second)
+            cpu = QString::number (100.0 * (u.cpuSeconds - (*prev)[u.pid].first) / ((now - (*prev)[u.pid].second) / 1000.0), 'f', 1) + " %";
+          (*prev)[u.pid] = {u.cpuSeconds, now};
+          QStringList const cells {u.name, QString::number (u.ramMB, 'f', 0) + " MB", QString::number (u.commitMB, 'f', 0) + " MB",
+                                   cpu, QString::number (u.cpuSeconds, 'f', 1) + " s", QString::number (u.threads)};
+          for (int c = 0; c < cells.size (); ++c) table->setItem (r, c, new QTableWidgetItem {cells[c]});
+        }
+    };
+  connect (timer, &QTimer::timeout, dlg, refresh);
+  refresh ();
+  timer->start (2000);
+  dlg->show ();
 }

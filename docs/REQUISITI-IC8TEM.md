@@ -116,7 +116,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 ## Lista delle cose da fare (richiesta del 29/11, in ordine di priorita')
 | # | Requisito | Stato |
 |---|-----------|-------|
-| T1 | IN CIMA: ulteriore snellimento dell'uso delle risorse (RAM, CPU), preservando la qualita' delle decodifiche (misure prima/dopo sugli stessi WAV) | NON ANCORA – priorita' 1 |
+| T1 | IN CIMA: ulteriore snellimento dell'uso delle risorse (RAM, CPU), preservando la qualita' delle decodifiche (misure prima/dopo sugli stessi WAV) | IN CORSO per il 30/11: Aiuto › Risorse (RAM in uso, impegnata, CPU per processo) e righe RISORSE nel log verboso ogni 5 minuti per misurare sul PC vero; misure di partenza: GUI ~1% CPU a riposo, 135-185 MB; decoder FT8 ~65 MB, ~1 s CPU in Deep con 40 stazioni |
 | T2 | Ascolto FT8 a banda larga (wideband) con SunSDR, SDRplay, Thetis e simili, per scoprire dove lavorano le spedizioni in FT8, FT4, FT2 in HF | NON ANCORA |
 | T3 | Per l'HF, super sistema di segnalazione DX con l'ascolto contemporaneo di modi diversi (FT8, FT4, FT2); prima valutare quanta RAM e risorse chiedono i tre modi a intervalli diversi, dopo gli snellimenti di T1 | NON ANCORA – dopo T1 |
 

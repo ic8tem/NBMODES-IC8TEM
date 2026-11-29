@@ -12455,6 +12455,42 @@ Controlla l&apos;antenna</translation>
         <source>Forever</source>
         <translation>Per sempre</translation>
     </message>
+    <message>
+        <source>Resources (RAM and CPU)…</source>
+        <translation>Risorse (RAM e CPU)…</translation>
+    </message>
+    <message>
+        <source>Resources (RAM and CPU)</source>
+        <translation>Risorse (RAM e CPU)</translation>
+    </message>
+    <message>
+        <source>Process</source>
+        <translation>Processo</translation>
+    </message>
+    <message>
+        <source>RAM in use</source>
+        <translation>RAM in uso</translation>
+    </message>
+    <message>
+        <source>Committed</source>
+        <translation>Impegnata</translation>
+    </message>
+    <message>
+        <source>CPU now</source>
+        <translation>CPU ora</translation>
+    </message>
+    <message>
+        <source>CPU total</source>
+        <translation>CPU totale</translation>
+    </message>
+    <message>
+        <source>Threads</source>
+        <translation>Thread</translation>
+    </message>
+    <message>
+        <source>CPU now = percentage of one core in the last 2 s (%1 cores). Every 5 minutes the same values go into the verbose log as RISORSE lines, for before/after comparisons.</source>
+        <translation>CPU ora = percentuale di un nucleo negli ultimi 2 s (%1 nuclei). Ogni 5 minuti gli stessi valori vanno nel log verboso come righe RISORSE, per i confronti prima/dopo.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
