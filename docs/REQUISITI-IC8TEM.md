@@ -79,6 +79,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | # | Requisito | Stato |
 |---|-----------|-------|
 | X2 | rc4a intermedia entro le 20:30 del 29/11 con cio' che e' pronto, poi la rc4 completa | IN CORSO |
+| X5 | Consegne fissate il 29/11: rc4a domenica 29/11 ore 16:30; prossima consegna lunedi' 30/11 ore 18:30; consegna della rete neurale (N1, N2) martedi' 1/12 ore 13:30; altre consegne mercoledi' 2/12 ore 13:30 e giovedi' 3/12 ore 18:30 (contenuto da fissare) | VINCOLO |
 | X3 | Test di collaudo automatici che partono con l'installazione/primo avvio e scrivono nel log verboso (audio, CAT/TCI, decoder su WAV di prova, cartelle, rete) | FATTO rc4a (test di collaudo al primo avvio di ogni versione e da Aiuto: righe COLLAUDO nel log verboso) |
 | X4 | Il log verboso resta integro e attivo com'e' fino alla versione definitiva | VINCOLO |
 | X1 | Bozza della release su GitHub creata dal workflow: i collaboratori devono poter scaricare l installer | FATTO (rc3, dopo Workflow permissions = Read and write) |
@@ -105,3 +106,38 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | P1 | Sonda GPU in processo separato (-50 MB) | FATTO rc4a (nbmodes --nbm-gpu-probe in un processo figlio; il driver OpenGL entra nel programma solo se il waterfall usa la GPU; ripiego nel processo se la sonda non risponde) |
 | P2 | ALL.TXT mensile, conservazione WAV 3/7/14/30 giorni, finestre memorizzate per famiglia di modi | FATTO rc4a (ALL.TXT diviso per mese di serie, aaaa-mm-ALL.TXT, e «Cancella ALL.TXT» cancella il file in uso; File › Conserva i WAV salvati: per sempre, 3, 7, 14, 30 giorni, di serie per sempre; spettro, display MS, astro ed eco aperti/chiusi e posizione memorizzati per famiglia FT, MS, EME, WSPR) |
 | P3 | Niente spot RBN; credenziali nel portachiavi; API SDRplay mai inclusa; VB-CABLE solo link | VINCOLI SEMPRE VALIDI |
+
+## Rete neurale (richiesta del 29/11, consegna martedi' 1/12 ore 13:30)
+| # | Requisito | Stato |
+|---|-----------|-------|
+| N1 | Rete neurale piccola (solo CPU) che riconosce i ping nel display MS (meteora, aereo, scintilla, portante) e sceglie da sola le zone da ridecodificare; da accendere/spegnere, mai al posto del decoder | NON ANCORA – 1/12 13:30 |
+| N2 | Rete neurale per il filtro delle false decodifiche (SNR, errori corretti, DT, nominativo in CALL3, locatore plausibile, distanza); prima della consegna, prova su WAV con numeri prima/dopo; si tiene solo se migliora | NON ANCORA – 1/12 13:30 |
+
+## Lista delle cose da fare (richiesta del 29/11, in ordine di priorita')
+| # | Requisito | Stato |
+|---|-----------|-------|
+| T1 | IN CIMA: ulteriore snellimento dell'uso delle risorse (RAM, CPU), preservando la qualita' delle decodifiche (misure prima/dopo sugli stessi WAV) | NON ANCORA – priorita' 1 |
+| T2 | Ascolto FT8 a banda larga (wideband) con SunSDR, SDRplay, Thetis e simili, per scoprire dove lavorano le spedizioni in FT8, FT4, FT2 in HF | NON ANCORA |
+| T3 | Per l'HF, super sistema di segnalazione DX con l'ascolto contemporaneo di modi diversi (FT8, FT4, FT2); prima valutare quanta RAM e risorse chiedono i tre modi a intervalli diversi, dopo gli snellimenti di T1 | NON ANCORA – dopo T1 |
+
+## Scaletta delle consegne (proposta del 29/11)
+| Consegna | Contenuto |
+|----------|-----------|
+| lun 30/11 18:30 | T1 snellimento, primo giro (misure RAM/CPU prima/dopo sugli stessi WAV); ZAP portanti e NB2 per MSK144 nel display MS |
+| mar 1/12 13:30 | N1 riconoscimento dei ping, N2 filtro false decodifiche (reti piccole su CPU, prova prima/dopo) |
+| mer 2/12 13:30 | Modi MS da MSHV nel display MS: FSK441, JTMS, ISCAT, JT6M (ricezione e trasmissione) |
+| gio 3/12 18:30 | Sorgente SDR: S1 SDRplay/RSP1, S2 TCI I/Q, S5 ExtIO con I/Q dell'IC-7610 (anticipata); T2 ascolto FT8/FT4/FT2 a banda larga in HF per le spedizioni, popup 7 doppio ascolto SDR + radio |
+| ven 4/12 13:30 | Doppio ascolto MSK144 (144.360) + FSK441 (144.370, indicata dall'utente) dall'RSP1 (SDRplay) sull'uscita del transverter: due canali dallo stesso flusso IQ, due decoder in parallelo, due display MS; la trasmissione resta una sola (radio) nel modo della stazione chiamata. Dipende da mer 2/12 (FSK441) e gio 3/12 (sorgente SDR) |
+| dopo | popup 9 SDRangel (spostato per fare posto all'ExtIO dell'IC-7610), T3 segnalazione DX multimodo (dopo le misure di T1), decoder SD di MSHV, popup 3 LIVETROPOVHF, B1/B2 (frequenze da chiarire), rc5 Multi Answer |
+
+## Sorgenti SDR (richiesta del 29/11: inserire tutte le estensioni)
+| # | Requisito | Stato |
+|---|-----------|-------|
+| S1 | SDRplay API diretta (RSP1 e famiglia RSP); l'API non si include nell'installer, solo il collegamento al sito SDRplay | NON ANCORA – gio 3/12 18:30 |
+| S2 | TCI con flusso I/Q (ExpertSDR/SunSDR e compatibili), oltre all'audio gia' presente | NON ANCORA – gio 3/12 18:30 |
+| S3 | SoapySDR: RTL-SDR, Airspy, HackRF, LimeSDR, PlutoSDR e gli altri moduli Soapy | NON ANCORA – dopo 4/12 |
+| S4 | Librerie dirette dove servono: librtlsdr, libairspy / libairspyhf (Airspy HF+), libhackrf, LimeSuite, libiio (PlutoSDR), UHD (USRP) | NON ANCORA – dopo 4/12 |
+| S5 | ExtIO (Windows, DLL di HDSDR), compresa l'uscita I/Q dell'IC-7610 con la DLL Icom (non inclusa nell'installer); anticipata su richiesta del 29/11. Valutare anche la lettura diretta della porta [USB 2] dell'IC-7610 con il driver FTDI D3XX del pacchetto Icom (senza ExtIO, anche su Linux) e l'IC-7760, come fa VKVSkimmer di F5VKV | NON ANCORA – gio 3/12 18:30 |
+| S6 | Protocollo OpenHPSDR 1 e 2 (ANAN, Hermes-Lite 2) senza passare da Thetis | NON ANCORA – dopo 4/12 |
+| S7 | Sorgenti di rete: rtl_tcp, SpyServer (Airspy), KiwiSDR (websocket, anche per l'ascolto remoto delle spedizioni), API REST di SDRangel (popup 9) | NON ANCORA – dopo 4/12 |
+| T4 | Idee da VKVSkimmer di F5VKV (29/11): controllo dei nominativi con cty.dat e Super Check Partial oltre a CALL3 (per T3 e N2); decoder neurale con un secondo parere classico (come DeepCW + Viterbi, per N1/N2); cluster telnet locale con le segnalazioni di T3 per N1MM, DXLog, QLog. Niente invio alla RBN | NON ANCORA – con T3, N1, N2 |
