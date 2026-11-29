@@ -4466,7 +4466,7 @@ void Configuration::impl::normalize_rig_selections (bool restore)
           ui_->CAT_port_combo_box->clear ();
           ui_->CAT_port_combo_box->addItems ({"localhost:40001", "localhost:50001", "localhost:40001#2", "localhost:50001#2"});
           ui_->CAT_port_combo_box->setCurrentText (tci_ports_[tci_client_index (ui_->rig_combo_box->currentText ())]);
-          ui_->CAT_port_label->setText (tr ("Server TCI:"));
+          ui_->CAT_port_label->setText (tr ("TCI server:"));
           ui_->CAT_port_combo_box->setToolTip (tr ("Address and port of the TCI server for this configuration.\nEmpty = localhost:40001.\nExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.\nAdd #2 to use the second receiver (e.g. localhost:40001#2).\nTCI-client1 and TCI-client2 each remember their own address."));
           ui_->CAT_port_combo_box->setEnabled (true);
           break;

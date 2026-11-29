@@ -78,6 +78,15 @@ QPushButton[nbmPill="true"]:checked { background: @accent@; color: @accentfore@;
 QPushButton[nbmPill="true"]:hover { border-color: @accent@; }
 QPushButton[nbmSoon="true"]:disabled { background: transparent; color: @muted@; border: 1px dashed @pillborder@; }
 QLabel#nbmStripHint, QLabel#nbmSpectrumHint { color: @muted@; }
+QPushButton[nbmPill="true"][nbmHop="true"] { border-bottom: 3px solid #e8820c; }
+QProgressBar#nbmCycleBar { background: @pill@; border: 0; border-radius: 3px; }
+QProgressBar#nbmCycleBar::chunk { background: @accent@; border-radius: 3px; }
+QLabel#nbmCycleSlot { background: @pill@; border: 1px solid @pillborder@; border-radius: 5px; padding: 2px 3px; color: @fore@; font-size: 8pt; }
+QLabel#nbmCycleSlot[nbmTx="true"] { background: #f0e800; color: #202000; border-color: #c8c000; }
+QLabel#nbmCycleSlot[nbmNow="true"] { border: 2px solid @accent@; }
+QLabel#nbmBoxed { border: 1px solid @border@; border-radius: 4px; padding: 3px 8px; background: @card@; }
+QPushButton#nbmHopCell { background: @card@; border: 1px solid @border@; border-radius: 0; padding: 0; color: white; min-width: 34px; }
+QPushButton#nbmHopCell:checked { background: #1e6fd0; border-color: #1e6fd0; }
 QMenuBar { background-color: @bar@; color: @barfore@; border-bottom: 1px solid @barborder@; }
 QMenuBar::item { padding: 6px 10px; color: @barfore@; background: transparent; }
 QMenuBar::item:selected { background: @barbtn@; }

@@ -74,6 +74,15 @@
 #include "Audio/RxGain.hpp"
 #include "displaytext.h"
 #include <QSettings>
+#include <QProgressBar>
+#include <QStyle>
+#include <QDesktopServices>
+#include <QUrl>
+#include "NbmWspr.hpp"
+#include "models/Bands.hpp"
+#include "WSPR/WSPRBandHopping.hpp"
+#include "logbook/AD1CCty.hpp"
+#include "models/DecodeHighlightingModel.hpp"
 
 namespace
 {
@@ -122,6 +131,36 @@ namespace
   };
 }
 
+extern "C" void azdist_ (char * MyGrid, char * HisGrid, double * utch, int * nAz, int * nEl,
+                         int * nDmiles, int * nDkm, int * nHotAz, int * nHotABetter,
+                         fortran_charlen_t, fortran_charlen_t);
+
+namespace
+{
+  // barretta di livello del bozzetto WSPR: verde fino al livello giusto, rossa oltre
+  class WsprLevelBar final : public QWidget
+  {
+  public:
+    WsprLevelBar (float const * db, QWidget * parent) : QWidget {parent}, db_ {db}
+    {
+      setFixedSize (72, 12);
+    }
+  protected:
+    void paintEvent (QPaintEvent *) override
+    {
+      QPainter p {this};
+      p.fillRect (rect (), QColor {0xe0, 0xe0, 0xe0});
+      float const v = std::max (0.f, std::min (90.f, *db_));
+      int const w = int (width () * v / 90.f);
+      int const green = int (width () * 0.72);
+      p.fillRect (0, 0, std::min (w, green), height (), QColor {0x1e, 0xc0, 0x1e});
+      if (w > green) p.fillRect (green, 0, w - green, height (), QColor {0xe0, 0x20, 0x20});
+    }
+  private:
+    float const * db_;
+  };
+}
+
 struct MainWindow::NbmMockup
 {
   QPointer<QLabel> rxTitle;
@@ -145,6 +184,45 @@ struct MainWindow::NbmMockup
   bool noAudioWarned {false};
   qint64 monitorSince {0};
   QTimer * timer {nullptr};
+  // ---- bozzetto WSPR (G12)
+  nbm::TopBars * bars {nullptr};
+  QVBoxLayout * leftLayout {nullptr};
+  QVBoxLayout * asideLayout {nullptr};
+  QHBoxLayout * bigRow {nullptr};
+  QPointer<QWidget> qsoTop;
+  QPointer<QWidget> aside;
+  QPointer<QLabel> lhCols;
+  QList<QPointer<QWidget>> normalAside;
+  QPointer<QWidget> legendNormal;
+  QPointer<QWidget> legendWspr;
+  QPointer<QWidget> wsprHeardCard;
+  QPointer<QLabel> wsprHeardText;
+  QPointer<QWidget> cycleCard;
+  QPointer<QLabel> cycleClock;
+  QPointer<QLabel> cycleState;
+  QPointer<QLabel> cycleDecodeAt;
+  QPointer<QProgressBar> cycleBar;
+  QList<QPointer<QLabel>> cycleSlots;
+  QPointer<QSlider> txPct;
+  QPointer<QLabel> txPctValue;
+  QPointer<QLabel> cycleNext;
+  QPointer<QWidget> txCard;
+  QPointer<QLabel> txType;
+  QPointer<QLabel> txBig;
+  QPointer<QLabel> txMsg;
+  QPointer<QLabel> txAbs;
+  QPointer<QLabel> txTrvBadge;
+  QPointer<QLabel> txTrvText;
+  QPointer<QWidget> hopCard;
+  QPointer<QGridLayout> hopGrid;
+  QPointer<QCheckBox> hopActive;
+  QPointer<QLabel> hopNow;
+  QPointer<QWidget> wsprLevel;
+  QPointer<QLabel> wsprLevelLabel;
+  QList<qint64> wsprTxSlots;   // inizio (ms UTC) delle mie trasmissioni WSPR
+  bool wspr {false};
+  bool wsprBuilt {false};
+  float lastDb {0.f};
 };
 
 namespace
@@ -245,6 +323,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   bodyLayout->setSpacing (16);
   auto * left = new QWidget {body};
   auto * leftLayout = new QVBoxLayout {left};
+  mk.leftLayout = leftLayout;
+  mk.bars = bars;
   leftLayout->setContentsMargins (0, 0, 0, 0);
   leftLayout->setSpacing (12);
 
@@ -281,7 +361,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       h.title->setAlignment (Qt::AlignLeft | Qt::AlignVCenter);
       hl->addWidget (h.title);
       hl->addStretch (1);
-      hl->addWidget (label (h.right, "nbmPanelCols", head));
+      auto * cols = label (h.right, "nbmPanelCols", head);
+      if (h.title == ui->lh_decodes_title_label) mk.lhCols = cols;
+      hl->addWidget (cols);
       h.layout->insertWidget (0, head);
       h.headings->hide ();
       h.headings->setMaximumHeight (0);   // WSJT-X la rimostra al cambio modo: resta a zero
@@ -355,7 +437,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       meter->setMaximumHeight (150);
       top->addWidget (meter, 0, Qt::AlignTop);
     }
-  qsoV->addLayout (top, 1);
+  {
+    auto * topW = new QWidget {qso};
+    topW->setLayout (top);
+    top->setContentsMargins (0, 0, 0, 0);
+    mk.qsoTop = topW;
+    qsoV->addWidget (topW, 1);
+  }
 
   // i quattro pulsanti grandi del bozzetto, poi i volumi RX e TX come in MSHV
   QHBoxLayout * bigRow = nullptr;
@@ -375,6 +463,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       }
     big->addStretch (1);
     bigRow = big;
+    mk.bigRow = big;
     qsoV->addLayout (big);
   }
 
@@ -554,9 +643,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
   // ---------------------------------------------------------------- colonna destra
   auto * aside = new QWidget {body};
+  mk.aside = aside;
   aside->setMinimumWidth (260);
   aside->setMaximumWidth (380);
   auto * asideLayout = new QVBoxLayout {aside};
+  mk.asideLayout = asideLayout;
   asideLayout->setContentsMargins (0, 0, 0, 0);
   asideLayout->setSpacing (12);
 
@@ -585,7 +676,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     syncDepth ();
     row->addWidget (mk.depth);
     l->addLayout (row);
-    asideLayout->addWidget (c);
+    asideLayout->addWidget (c);    mk.normalAside << c;
   }
   {
     auto * c = card (aside);
@@ -602,7 +693,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     cols->setFont (QFont {"Courier New", font ().pointSize ()});
     l->addWidget (cols);
     l->addWidget (label (tr ("coming in the next versions"), "nbmSoonNote", c));
-    asideLayout->addWidget (c);
+    asideLayout->addWidget (c);    mk.normalAside << c;
   }
   {
     auto * c = card (aside);
@@ -620,7 +711,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         l->addWidget (w);
       }
 
-    asideLayout->addWidget (c);
+    asideLayout->addWidget (c);    mk.normalAside << c;
   }
   asideLayout->addStretch (1);
   bodyLayout->addWidget (aside, 1);
@@ -643,7 +734,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     l->addStretch (1);
     l->addWidget (new QLabel {QStringLiteral ("NBMODES-IC8TEM " NBM_VERSION_STR), legend});
     ui->verticalLayout_6->addWidget (legend);
+    mk.legendNormal = legend;
   }
+  nbmBuildWsprPanels ();
 
   // ---------------------------------------------------------------- profili radio = configurazioni
   connect (mk.profile, QOverload<int>::of (&QComboBox::activated), this, [this] (int i) {
@@ -724,6 +817,7 @@ void MainWindow::nbmRefreshMockup ()
 {
   if (!m_nbmMock) return;
   auto& mk = *m_nbmMock;
+  nbmRefreshWspr ();
   // cambio di modo: barra MS o strumento di WSJT-X, avviso AGC entrando nei modi MS
   if (mk.lastMode != m_mode)
     {
@@ -1028,6 +1122,8 @@ bool MainWindow::nbmIsMsMode () const
 
 void MainWindow::nbmLevel (float db, float peakDb)
 {
+  if (m_nbmMock) m_nbmMock->lastDb = db;
+  if (m_nbmMock && m_nbmMock->wsprLevel && m_nbmMock->wsprLevel->isVisible ()) m_nbmMock->wsprLevel->update ();
   if (!m_nbmMock || !m_nbmMock->msBar || !m_nbmMock->msBar->isVisible ()) return;
   // 0 dB della barra MS = 30 dB della scala di WSJT-X (rumore di fondo consigliato)
   m_nbmMock->msBar->set (db - 30.f, peakDb - 30.f);
@@ -1307,4 +1403,600 @@ void MainWindow::nbmFirstRun ()
   bool const openSettings = dlg.exec () == QDialog::Accepted;
   m_settings->setValue ("NBM/FirstRunDone", true);
   if (openSettings) QTimer::singleShot (0, ui->actionSettings, &QAction::trigger);
+}
+
+// ======================================================================================
+// NBMODES-IC8TEM: bozzetto WSPR (docs/bozzetti/WSPR-approvato.png), applicato alla lettera
+// ======================================================================================
+void MainWindow::nbmBuildWsprPanels ()
+{
+  if (!m_nbmMock || !m_nbmMock->leftLayout || !m_nbmMock->asideLayout) return;
+  auto& mk = *m_nbmMock;
+  auto * leftW = mk.leftLayout->parentWidget ();
+  auto * asideW = mk.asideLayout->parentWidget ();
+  QFont mono {"Courier New"};
+  mono.setStyleHint (QFont::Monospace);
+  mono.setPointSize (font ().pointSize ());
+
+  {
+    auto const memPath = m_config.writeable_data_dir ().absoluteFilePath ("nbm_wspr_heard.txt");
+    bool const fresh = !QFileInfo::exists (memPath);
+    m_nbmWsprMem = new nbm::WsprMemory {memPath};
+    if (fresh)
+      {
+        // primo avvio: quadrati e DXCC gia' ricevuti presi da ALL_WSPR.TXT, cosi' "nuovo" e' davvero nuovo
+        int const n = m_nbmWsprMem->seed (m_config.writeable_data_dir ().absoluteFilePath ("ALL_WSPR.TXT"),
+          [this] (double mhz) {return m_config.bands ()->find (Frequency (mhz * 1e6 + 0.5));},
+          [this] (QString const& call) {
+            return Radio::is_callsign (call)
+              ? m_logBook.countries ()->lookup (call).identity (AD1CCty::EntityView::DXCC).name : QString {};
+          });
+        LOG_INFO ("WSPR: memoria degli spot avviata da ALL_WSPR.TXT (" << n << " spot)");
+      }
+  }
+  m_nbmWsprHeard = new nbm::WsprHeard {&m_network_manager, this};
+  connect (m_nbmWsprHeard, &nbm::WsprHeard::updated, this, &MainWindow::nbmShowWsprHeard);
+
+  // ---- "Chi ti ha ricevuto (WSPRnet) · ultime 2 ore" sotto gli spot
+  {
+    auto * c = card (leftW);
+    auto * l = new QVBoxLayout {c};
+    l->setContentsMargins (0, 0, 0, 10);
+    l->setSpacing (6);
+    auto * head = new QWidget {c};
+    head->setObjectName ("nbmPanelHead");
+    head->setAttribute (Qt::WA_StyledBackground);
+    auto * hl = new QHBoxLayout {head};
+    hl->setContentsMargins (12, 7, 12, 7);
+    auto * t = label (tr ("Who copied you (WSPRnet) · last 2 hours"), "nbmPanelTitle", head);
+    hl->addWidget (t);
+    hl->addStretch (1);
+    hl->addWidget (label (tr ("UTC · Receiver · Locator · SNR · km · Az · Drift"), "nbmPanelCols", head));
+    l->addWidget (head);
+    mk.wsprHeardText = new QLabel {c};
+    mk.wsprHeardText->setFont (mono);
+    mk.wsprHeardText->setTextFormat (Qt::PlainText);
+    mk.wsprHeardText->setAlignment (Qt::AlignLeft | Qt::AlignTop);
+    mk.wsprHeardText->setTextInteractionFlags (Qt::TextSelectableByMouse);
+    mk.wsprHeardText->setContentsMargins (12, 4, 12, 0);
+    l->addWidget (mk.wsprHeardText);
+    auto * note = label (tr ("read from WSPRnet (via wspr.live) after each of your transmissions (read only, can be turned off in View)"), "nbmMuted", c);
+    note->setWordWrap (true);
+    note->setContentsMargins (12, 0, 12, 0);
+    l->addWidget (note);
+    mk.wsprHeardCard = c;
+    int const at = mk.leftLayout->indexOf (ui->decodes_splitter);
+    mk.leftLayout->insertWidget (at + 1, c, 0);
+    c->hide ();
+    mk.wsprHeardText->setText (tr ("  (nothing yet: the list arrives after your first transmission)"));
+  }
+
+  // ---- colonna destra: Ciclo WSPR, Trasmissione, Salti di banda
+  {
+    auto * c = card (asideW);
+    auto * l = new QVBoxLayout {c};
+    l->setContentsMargins (12, 12, 12, 12);
+    l->setSpacing (8);
+    auto * head = new QHBoxLayout;
+    head->addWidget (label (tr ("WSPR cycle · 2 minutes"), "nbmCardTitle", c));
+    head->addStretch (1);
+    mk.cycleClock = label ({}, "nbmMuted", c);
+    head->addWidget (mk.cycleClock);
+    l->addLayout (head);
+    mk.cycleBar = new QProgressBar {c};
+    mk.cycleBar->setObjectName ("nbmCycleBar");
+    mk.cycleBar->setRange (0, 120);
+    mk.cycleBar->setTextVisible (false);
+    mk.cycleBar->setFixedHeight (6);
+    l->addWidget (mk.cycleBar);
+    auto * st = new QHBoxLayout;
+    mk.cycleState = label ({}, "nbmMuted", c);
+    mk.cycleDecodeAt = label ({}, "nbmMuted", c);
+    st->addWidget (mk.cycleState);
+    st->addStretch (1);
+    st->addWidget (mk.cycleDecodeAt);
+    l->addLayout (st);
+    auto * slotRow = new QHBoxLayout;
+    slotRow->setSpacing (4);
+    for (int i = 0; i < 7; ++i)
+      {
+        auto * s = new QLabel {c};
+        s->setObjectName ("nbmCycleSlot");
+        s->setAlignment (Qt::AlignLeft | Qt::AlignTop);
+        s->setMinimumWidth (36);
+        slotRow->addWidget (s, 1);
+        mk.cycleSlots << s;
+      }
+    l->addLayout (slotRow);
+    auto * pct = new QHBoxLayout;
+    pct->addWidget (new QLabel {tr ("Transmission"), c});
+    mk.txPct = new QSlider {Qt::Horizontal, c};
+    mk.txPct->setRange (0, 100);
+    mk.txPct->setValue (ui->sbTxPercent->value ());
+    mk.txPctValue = label ({}, "nbmCardTitle", c);
+    mk.txPctValue->setMinimumWidth (40);
+    pct->addWidget (mk.txPct, 1);
+    pct->addWidget (mk.txPctValue);
+    l->addLayout (pct);
+    connect (mk.txPct, &QSlider::valueChanged, ui->sbTxPercent, &QSpinBox::setValue);
+    connect (ui->sbTxPercent, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int v) {
+        QSignalBlocker b {m_nbmMock->txPct};
+        m_nbmMock->txPct->setValue (v);
+        m_nbmMock->txPctValue->setText (QString {"%1 %"}.arg (v));
+      });
+    mk.txPctValue->setText (QString {"%1 %"}.arg (ui->sbTxPercent->value ()));
+    mk.cycleNext = label ({}, "nbmMuted", c);
+    mk.cycleNext->setWordWrap (true);
+    l->addWidget (mk.cycleNext);
+    mk.cycleCard = c;
+    mk.asideLayout->insertWidget (0, c);
+    c->hide ();
+  }
+  {
+    auto * c = card (asideW);
+    auto * l = new QVBoxLayout {c};
+    l->setContentsMargins (12, 12, 12, 12);
+    l->setSpacing (8);
+    auto * head = new QHBoxLayout;
+    head->addWidget (label (tr ("Transmission"), "nbmCardTitle", c));
+    head->addStretch (1);
+    mk.txType = label ({}, "nbmMuted", c);
+    head->addWidget (mk.txType);
+    l->addLayout (head);
+    mk.txBig = new QLabel {c};
+    mk.txBig->setObjectName ("nbmBigFreq");
+    {
+      QFont big {"Courier New"};
+      big.setStyleHint (QFont::Monospace);
+      big.setPointSize (font ().pointSize () * 2 + 6);
+      big.setBold (true);
+      mk.txBig->setFont (big);
+    }
+    l->addWidget (mk.txBig);
+    auto * form = new QGridLayout;
+    form->setHorizontalSpacing (10);
+    form->setVerticalSpacing (8);
+    form->addWidget (new QLabel {tr ("Message"), c}, 0, 0);
+    mk.txMsg = new QLabel {c};
+    mk.txMsg->setObjectName ("nbmBoxed");
+    mk.txMsg->setFont (mono);
+    form->addWidget (mk.txMsg, 0, 1, 1, 2, Qt::AlignLeft);
+    form->addWidget (new QLabel {tr ("TX frequency"), c}, 1, 0);
+    detach (ui->WSPRfreqSpinBox);
+    ui->WSPRfreqSpinBox->setParent (c);
+    ui->WSPRfreqSpinBox->setPrefix ({});
+    ui->WSPRfreqSpinBox->setSuffix (QStringLiteral (" Hz"));
+    form->addWidget (ui->WSPRfreqSpinBox, 1, 1, Qt::AlignLeft);
+    mk.txAbs = label ({}, "nbmMuted", c);
+    form->addWidget (mk.txAbs, 1, 2, Qt::AlignLeft);
+    form->addWidget (new QLabel {tr ("Power"), c}, 2, 0);
+    detach (ui->TxPowerComboBox);
+    ui->TxPowerComboBox->setParent (c);
+    form->addWidget (ui->TxPowerComboBox, 2, 1, 1, 2, Qt::AlignLeft);
+    form->setColumnStretch (2, 1);
+    l->addLayout (form);
+    auto * trv = new QHBoxLayout;
+    trv->setSpacing (6);
+    mk.txTrvBadge = label ("TRV", "nbmTrvBadge", c);
+    mk.txTrvText = label ({}, "nbmMuted", c);
+    trv->addWidget (mk.txTrvBadge);
+    trv->addWidget (mk.txTrvText, 1);
+    l->addLayout (trv);
+    ui->cbUploadWSPR_Spots->setText (tr ("Upload spots to WSPRnet"));
+    ui->WSPR_prefer_type_1_check_box->setText (tr ("Prefer type 1 messages"));
+    ui->cbNoOwnCall->setText (tr ("Hide my own decodes"));
+    for (QWidget * w : std::initializer_list<QWidget *> {ui->cbUploadWSPR_Spots, ui->WSPR_prefer_type_1_check_box, ui->cbNoOwnCall})
+      {
+        detach (w);
+        w->setParent (c);
+        l->addWidget (w);
+        w->show ();
+      }
+    mk.txCard = c;
+    mk.asideLayout->insertWidget (1, c);
+    c->hide ();
+  }
+  {
+    auto * c = card (asideW);
+    auto * l = new QVBoxLayout {c};
+    l->setContentsMargins (12, 12, 12, 12);
+    l->setSpacing (8);
+    auto * head = new QHBoxLayout;
+    head->addWidget (label (tr ("Band hopping"), "nbmCardTitle", c));
+    head->addStretch (1);
+    head->addWidget (label (tr ("UTC times"), "nbmMuted", c));
+    l->addLayout (head);
+    mk.hopGrid = new QGridLayout;
+    mk.hopGrid->setHorizontalSpacing (2);
+    mk.hopGrid->setVerticalSpacing (2);
+    l->addLayout (mk.hopGrid);
+    auto * row = new QHBoxLayout;
+    mk.hopActive = new QCheckBox {tr ("Band hopping active"), c};
+    mk.hopActive->setChecked (ui->band_hopping_group_box->isChecked ());
+    connect (mk.hopActive, &QCheckBox::toggled, ui->band_hopping_group_box, &QGroupBox::setChecked);
+    connect (ui->band_hopping_group_box, &QGroupBox::toggled, mk.hopActive, [this] (bool on) {
+        QSignalBlocker b {m_nbmMock->hopActive};
+        m_nbmMock->hopActive->setChecked (on);
+        nbmRefreshWspr ();
+      });
+    row->addWidget (mk.hopActive);
+    row->addStretch (1);
+    mk.hopNow = label ({}, "nbmMuted", c);
+    row->addWidget (mk.hopNow);
+    l->addLayout (row);
+    mk.hopCard = c;
+    mk.asideLayout->insertWidget (2, c);
+    c->hide ();
+  }
+
+  // ---- riga in basso: "Trasmetti al prossimo ciclo" e barretta di livello
+  if (mk.bigRow)
+    {
+      detach (ui->pbTxNext);
+      ui->pbTxNext->setText (tr ("Transmit next cycle"));
+      ui->pbTxNext->setProperty ("nbmBig", true);
+      ui->pbTxNext->setMinimumSize (0, 0);
+      ui->pbTxNext->setMaximumSize (QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
+      ui->pbTxNext->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
+      ui->pbTxNext->setMinimumWidth (ui->pbTxNext->fontMetrics ().horizontalAdvance (ui->pbTxNext->text ()) + 48);
+      ui->pbTxNext->setParent (mk.qsoCard);
+      int const at = mk.bigRow->indexOf (ui->DecodeButton);
+      mk.bigRow->insertWidget (at + 1, ui->pbTxNext);
+      ui->pbTxNext->hide ();
+      mk.wsprLevelLabel = label (tr ("level"), "nbmMuted", mk.qsoCard);
+      mk.wsprLevel = new WsprLevelBar {&mk.lastDb, mk.qsoCard};
+      mk.bigRow->addSpacing (10);
+      mk.bigRow->addWidget (mk.wsprLevelLabel);
+      mk.bigRow->addWidget (mk.wsprLevel);
+      mk.wsprLevelLabel->hide ();
+      mk.wsprLevel->hide ();
+    }
+
+  // ---- legenda WSPR
+  {
+    auto * legend = new QWidget {ui->centralWidget};
+    legend->setObjectName ("nbmLegend");
+    legend->setAttribute (Qt::WA_StyledBackground);
+    auto * l = new QHBoxLayout {legend};
+    l->setContentsMargins (20, 6, 20, 6);
+    l->setSpacing (18);
+    l->addWidget (new QLabel {tr ("Legend:"), legend});
+    auto chip = [legend, l] (QString const& text, QColor const& color) {
+        auto * w = new QLabel {QString {"<span style='color:%1'>■</span> %2"}.arg (color.name (), text.toHtmlEscaped ()), legend};
+        w->setTextFormat (Qt::RichText);
+        l->addWidget (w);
+      };
+    chip (tr ("new grid"), QColor {0x00, 0xa0, 0xa0});
+    chip (tr ("new DXCC"), QColor {0xc0, 0x00, 0xc0});
+    chip (tr ("distance record"), QColor {0xc0, 0x80, 0x00});
+    chip (tr ("already received (struck)"), QColor {0x00, 0xd0, 0x00});
+    l->addWidget (new QLabel {tr ("● LoTW user"), legend});
+    l->addStretch (1);
+    l->addWidget (new QLabel {QStringLiteral ("NBMODES-IC8TEM " NBM_VERSION_STR), legend});
+    ui->verticalLayout_6->addWidget (legend);
+    legend->hide ();
+    mk.legendWspr = legend;
+  }
+
+  // "Chi ti ha ricevuto": si spegne dal menu Vista
+  {
+    auto * act = new QAction {tr ("WSPR: who copied you (WSPRnet)"), this};
+    act->setCheckable (true);
+    act->setChecked (m_settings->value ("NBM/WsprHeard", true).toBool ());
+    ui->menuView->addAction (act);
+    connect (act, &QAction::toggled, this, [this] (bool on) {
+        m_settings->setValue ("NBM/WsprHeard", on);
+        nbmRefreshWspr ();
+      });
+  }
+
+  // orologio del ciclo: ogni secondo, solo in WSPR
+  auto * tick = new QTimer {this};
+  connect (tick, &QTimer::timeout, this, [this] {if (m_nbmMock && m_nbmMock->wspr) nbmRefreshWspr ();});
+  tick->start (1000);
+  mk.wsprBuilt = true;
+
+  // solo per le schermate di prova (NBM_TEST_GUI + NBM_WSPR_DEMO): alcuni spot finti
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_WSPR_DEMO"))
+    QTimer::singleShot (6000, this, [this] {
+        QStringList const demo {
+          "2304 -21 0.4 7.040091 0 DL1ABC JO62 23", "2304 -26 0.6 7.040122 -1 EA8XYZ IL18 37",
+          "2304 -19 0.9 7.040183 1 OK1XYZ JN79 27", "2306 -14 0.2 7.040145 0 DL1ABC JO62 23",
+          "2308 -28 1.1 7.040066 -2 VK2XYZ QF56 37", "2308 -24 0.3 7.040171 0 W1XYZ FN42 30"};
+        for (auto const& d : demo)
+          {
+            auto const f = d.split (' ');
+            auto line = QString {"%1 %2 %3 %4 %5   %6  %7  %8"}.arg (f[0], 4).arg (f[1], 4).arg (f[2], 5).arg (f[3], 11)
+              .arg (f[4], 4).arg (f[5].leftJustified (12)).arg (f[6], -6).arg (f[7], 3);
+            double utch = 0.0;
+            int nAz, nEl, nDmiles, nDkm, nHotAz, nHotABetter;
+            azdist_ (const_cast<char *> ((m_config.my_grid () + "      ").left (6).toLatin1 ().constData ()),
+                     const_cast<char *> ((f[6] + "      ").left (6).toLatin1 ().constData ()), &utch,
+                     &nAz, &nEl, &nDmiles, &nDkm, &nHotAz, &nHotABetter, (fortran_charlen_t)6, (fortran_charlen_t)6);
+            line += QString {"%1%2"}.arg (nDkm, 7).arg (nAz, 5);
+            QColor bg, fg;
+            bool strike {false}, bold {false};
+            line = nbmWsprSpotLine (f, line, &bg, &fg, &strike, &bold);
+            ui->decodedTextBrowser->nbmNextLineStyle (strike, bold);
+            ui->decodedTextBrowser->insertText (line, bg, fg);
+          }
+      });
+}
+
+void MainWindow::nbmRefreshWspr ()
+{
+  if (!m_nbmMock || !m_nbmMock->wsprBuilt) return;
+  auto& mk = *m_nbmMock;
+  bool const wspr = m_mode == "WSPR";
+  if (wspr != mk.wspr)
+    {
+      mk.wspr = wspr;
+      for (auto const& w : mk.normalAside) if (w) w->setVisible (!wspr);
+      for (QWidget * w : std::initializer_list<QWidget *> {mk.cycleCard, mk.txCard, mk.hopCard, mk.wsprLevel, mk.wsprLevelLabel, ui->pbTxNext})
+        if (w) w->setVisible (wspr);
+      if (mk.wsprHeardCard) mk.wsprHeardCard->setVisible (wspr && m_settings->value ("NBM/WsprHeard", true).toBool ());
+      if (mk.qsoTop) mk.qsoTop->setVisible (!wspr);
+      if (mk.aside) mk.aside->setMinimumWidth (wspr ? 340 : 260);
+      if (mk.rxGain) mk.rxGain->setFixedWidth (wspr ? 80 : 110);
+      ui->pbTxNext->setMinimumWidth (ui->pbTxNext->fontMetrics ().horizontalAdvance (ui->pbTxNext->text ()) + 48);
+      ui->outAttenuation->setFixedWidth (wspr ? 80 : 120);
+      if (mk.legendNormal) mk.legendNormal->setVisible (!wspr);
+      if (mk.legendWspr) mk.legendWspr->setVisible (wspr);
+      ui->DecodeButton->setVisible (!wspr);
+      if (mk.rxGainValue) mk.rxGainValue->setVisible (!wspr);
+      ui->label->setText (wspr ? tr ("Pwr TX") : tr ("Vol TX"));
+      if (auto * second = ui->decodes_splitter->widget (1)) second->setVisible (!wspr);
+      if (mk.lhCols)
+        mk.lhCols->setText (wspr ? tr ("UTC · dB · DT · Freq MHz · Drift · Call · Locator · dBm · km · Az")
+                                 : tr ("UTC · dB · DT · Freq · Message"));
+      if (mk.bars) mk.bars->setWsprLook (wspr);
+      if (!wspr) ui->lh_decodes_title_label->setText (tr ("Band activity"));
+      LOG_INFO ("Disposizione " << (wspr ? "WSPR" : "Main") << " del bozzetto");
+    }
+  if (!wspr) return;
+  if (mk.wsprHeardCard) mk.wsprHeardCard->setVisible (m_settings->value ("NBM/WsprHeard", true).toBool ());
+
+  auto const band = m_config.bands ()->find (m_operatingFrequency.rx ());
+  auto const bandLabel = QString {band}.replace (QRegularExpression {"(\\d)([a-z])"}, "\\1 \\2");
+  ui->lh_decodes_title_label->setText (tr ("WSPR spots · %1").arg (bandLabel.trimmed ()));
+  ui->lh_decodes_title_label->show ();
+  ui->label->setText (tr ("Pwr TX"));
+
+  // ---- ciclo di 2 minuti
+  auto const now = QDateTime::currentDateTimeUtc ();
+  qint64 const ms = now.toMSecsSinceEpoch ();
+  qint64 const cycle = 120000;
+  qint64 const start = ms - ms % cycle;
+  int const sec = int ((ms - start) / 1000);
+  if (mk.cycleClock) mk.cycleClock->setText (now.toString ("HH:mm:ss"));
+  if (mk.cycleBar) mk.cycleBar->setValue (sec);
+  bool const txNow = m_transmitting;
+  if (mk.cycleState) mk.cycleState->setText (txNow ? tr ("transmitting") : tr ("receiving"));
+  if (mk.cycleDecodeAt) mk.cycleDecodeAt->setText (tr ("decode at 1:54"));
+  auto const& txs = mk.wsprTxSlots;
+  for (int i = 0; i < mk.cycleSlots.size (); ++i)
+    {
+      auto * s = mk.cycleSlots[i].data ();
+      if (!s) continue;
+      qint64 const slot = start + (i - 2) * cycle;
+      bool const tx = txs.contains (slot) || (i == 2 && txNow) || (i == 3 && ui->pbTxNext->isChecked ());
+      s->setText (QDateTime::fromMSecsSinceEpoch (slot, Qt::UTC).toString ("HH:mm") + "\n" + (tx ? "TX" : "RX"));
+      s->setProperty ("nbmTx", tx);
+      s->setProperty ("nbmNow", i == 2);
+      s->style ()->unpolish (s);
+      s->style ()->polish (s);
+    }
+  if (mk.cycleNext)
+    {
+      int const pct = ui->sbTxPercent->value ();
+      QString next;
+      if (pct > 0)
+        {
+          qint64 const last = txs.isEmpty () ? start : txs.last ();
+          qint64 every = qint64 (std::max (1, qRound (100.0 / pct))) * cycle;
+          qint64 t = last + every;
+          while (t <= start) t += cycle;
+          next = tr ("next TX planned %1").arg (QDateTime::fromMSecsSinceEpoch (t, Qt::UTC).toString ("HH:mm"));
+        }
+      else
+        next = tr ("no transmission (0 %)");
+      if (pct > 0 && pct < 40) next += tr (" · never two TX in a row");
+      mk.cycleNext->setText (next);
+    }
+
+  // ---- trasmissione
+  if (mk.txBig)
+    {
+      auto f = Radio::pretty_frequency_MHz_string (m_operatingFrequency.rx ());   // 7.038 600
+      mk.txBig->setText (QString {f}.replace (',', '.'));
+    }
+  if (mk.txMsg)
+    {
+      auto const sdBm = QString::number (m_dBm);
+      auto const msg = m_config.my_callsign () + " " + m_config.my_grid ().left (4) + " " + sdBm;
+      mk.txMsg->setText (msg.trimmed ());
+      bool const type2 = m_config.my_callsign ().contains ('/');
+      bool const type3 = !type2 && m_config.my_grid ().size () == 6 && !ui->WSPR_prefer_type_1_check_box->isChecked ();
+      if (mk.txType) mk.txType->setText (type2 ? tr ("type 2") : type3 ? tr ("types 1 and 3") : tr ("type 1"));
+    }
+  if (mk.txAbs)
+    mk.txAbs->setText (QString {"%1 MHz"}.arg ((m_operatingFrequency.rx () + ui->WSPRfreqSpinBox->value ()) / 1e6, 0, 'f', 6));
+  {
+    auto const offset = m_config.stations () ? m_config.stations ()->offset (m_operatingFrequency.rx ()) : 0;
+    bool const trv = offset != 0;
+    if (mk.txTrvBadge) mk.txTrvBadge->setVisible (trv);
+    if (mk.txTrvText)
+      {
+        mk.txTrvText->setVisible (trv);
+        if (trv)
+          mk.txTrvText->setText (tr ("in %1: at the radio %2").arg (bandLabel.trimmed ())
+                                 .arg (Radio::pretty_frequency_MHz_string (m_operatingFrequency.rx () - offset)));
+      }
+  }
+
+  // ---- salti di banda: bande WSPR della configurazione x notte, alba, giorno, tramonto
+  if (mk.hopGrid && mk.hopGrid->count () == 0)
+    {
+      auto * parent = mk.hopCard.data ();
+      QStringList const heads {tr ("night"), tr ("dawn"), tr ("day"), tr ("dusk")};
+      int const periodOf[] = {3, 0, 1, 2};
+      for (int c = 0; c < 4; ++c)
+        {
+          auto * h = label (heads[c], "nbmMuted", parent);
+          h->setAlignment (Qt::AlignCenter);
+          mk.hopGrid->addWidget (h, 0, c + 1);
+        }
+      // righe: le bande gia' nel giro piu' quelle del bozzetto (160, 80, 40, 30, 20 m)
+      QStringList shown;
+      auto const all = m_WSPR_band_hopping.wspr_bands ();
+      for (auto const& b : QStringList {"160m", "80m", "60m", "40m", "30m", "20m", "17m", "15m", "12m", "10m", "6m", "4m", "2m", "70cm", "23cm"})
+        if (all.contains (b) && (m_WSPR_band_hopping.band_in_rotation (b)
+                                 || QStringList {"160m", "80m", "40m", "30m", "20m"}.contains (b)))
+          shown << b;
+      int r = 1;
+      for (auto const& b : shown)
+        {
+          auto * name = label (QString {b}.remove ('m'), "nbmMuted", parent);
+          name->setAlignment (Qt::AlignRight | Qt::AlignVCenter);
+          mk.hopGrid->addWidget (name, r, 0);
+          for (int c = 0; c < 4; ++c)
+            {
+              auto * cell = new QPushButton {parent};
+              cell->setObjectName ("nbmHopCell");
+              cell->setCheckable (true);
+              cell->setFocusPolicy (Qt::NoFocus);
+              cell->setFixedHeight (20);
+              cell->setSizePolicy (QSizePolicy::Expanding, QSizePolicy::Fixed);
+              int const period = periodOf[c];
+              cell->setChecked (m_WSPR_band_hopping.band_in_period (period, b));
+              cell->setText (cell->isChecked () ? QStringLiteral ("●") : QString {});
+              cell->setToolTip (tr ("%1 in the period: %2").arg (b, heads[c]));
+              connect (cell, &QPushButton::toggled, this, [this, cell, period, b] (bool on) {
+                  m_WSPR_band_hopping.set_band_in_period (period, b, on);
+                  cell->setText (on ? QStringLiteral ("●") : QString {});
+                  if (m_nbmMock && m_nbmMock->bars) m_nbmMock->bars->setWsprLook (true);
+                  nbmRefreshWspr ();
+                });
+              mk.hopGrid->addWidget (cell, r, c + 1);
+            }
+          ++r;
+        }
+    }
+  if (mk.hopNow)
+    {
+      static char const * const names[] = {QT_TR_NOOP ("dawn"), QT_TR_NOOP ("day"), QT_TR_NOOP ("dusk"), QT_TR_NOOP ("night")};
+      int const p = m_WSPR_band_hopping.current_period ();
+      mk.hopNow->setText (tr ("now: %1").arg (p >= 0 && p < 4 ? tr (names[p]) : QString {}));
+    }
+  // bande nel giro dei salti: sottolineate arancio nella fascia Banda
+  QList<QPair<QPushButton *, QString>> const pills {
+    {ui->pb160, "160m"}, {ui->pb80, "80m"}, {ui->pb60, "60m"}, {ui->pb40, "40m"}, {ui->pb30, "30m"},
+    {ui->pb20, "20m"}, {ui->pb17, "17m"}, {ui->pb15, "15m"}, {ui->pb12, "12m"}, {ui->pb10, "10m"},
+    {ui->pb6, "6m"}, {ui->pb50, "6m"}, {ui->pb4, "4m"}, {ui->pb2, "2m"}, {ui->pb144, "2m"}, {ui->pb70, "70cm"}, {ui->pb432, "70cm"}};
+  for (auto const& p : pills)
+    {
+      if (!p.first) continue;
+      bool const hop = ui->band_hopping_group_box->isChecked () && m_WSPR_band_hopping.band_in_rotation (p.second);
+      if (p.first->property ("nbmHop").toBool () != hop)
+        {
+          p.first->setProperty ("nbmHop", hop);
+          p.first->style ()->unpolish (p.first);
+          p.first->style ()->polish (p.first);
+        }
+    }
+}
+
+void MainWindow::nbmShowWsprHeard ()
+{
+  if (!m_nbmMock || !m_nbmMock->wsprHeardText || !m_nbmWsprHeard) return;
+  auto const& reps = m_nbmWsprHeard->reports ();
+  if (reps.isEmpty ())
+    {
+      m_nbmMock->wsprHeardText->setText (tr ("  nobody yet in the last 2 hours"));
+      return;
+    }
+  int farthest = 0;
+  auto const today = QDateTime::currentDateTimeUtc ().date ();
+  for (int i = 1; i < reps.size (); ++i)
+    if (reps[i].time.date () == today && reps[i].km > reps[farthest].km) farthest = i;
+  QStringList lines;
+  lines << QString {"%1  %2 %3 %4 %5 %6 %7"}.arg ("  UTC", -5).arg (tr ("Receiver"), -13).arg (tr ("Locator"), -9)
+                 .arg ("SNR", 5).arg ("km", 7).arg ("Az", 5).arg ("Drift", 7);
+  for (int i = 0; i < reps.size () && i < 12; ++i)
+    {
+      auto const& r = reps[i];
+      auto line = QString {"%1  %2 %3 %4 %5 %6 %7"}.arg (r.time.toString ("HHmm"), 5).arg (r.receiver, -13).arg (r.grid, -9)
+        .arg (r.snr, 5).arg (r.km, 7).arg (r.az, 5).arg (r.drift, 7);
+      if (i == farthest) line += tr ("   farthest today");
+      lines << line;
+    }
+  m_nbmMock->wsprHeardText->setText (lines.join ('\n'));
+}
+
+void MainWindow::nbmWsprTxStarted (QString const& message)
+{
+  if (!m_nbmMock) return;
+  auto& mk = *m_nbmMock;
+  qint64 const ms = QDateTime::currentDateTimeUtc ().toMSecsSinceEpoch ();
+  qint64 const slot = ms - ms % 120000;
+  if (!mk.wsprTxSlots.contains (slot)) mk.wsprTxSlots << slot;
+  while (mk.wsprTxSlots.size () > 20) mk.wsprTxSlots.removeFirst ();
+  // riga di separazione nello spazio degli spot: "---- 2306 (tuo TX, 37 dBm) ----"
+  auto const hhmm = QDateTime::fromMSecsSinceEpoch (slot, Qt::UTC).toString ("HHmm");
+  auto const sep = tr ("%1 (your TX, %2 dBm)").arg (hhmm).arg (m_dBm);
+  ui->decodedTextBrowser->insertLineSpacer (QString {" %1 "}.arg (sep).rightJustified (48, '-').leftJustified (66, '-'));
+  LOG_INFO ("WSPR TX: " << message.trimmed ());
+  // chi mi ha ricevuto: WSPRnet riceve gli spot entro qualche minuto dalla fine della TX
+  if (m_nbmWsprHeard && m_settings->value ("NBM/WsprHeard", true).toBool ())
+    QTimer::singleShot (5 * 60 * 1000, this, [this] {
+        if (m_nbmWsprHeard) m_nbmWsprHeard->fetch (m_config.my_callsign ());
+      });
+}
+
+QString MainWindow::nbmWsprSpotLine (QStringList const& rxFields, QString const& rxLine, QColor * bg, QColor * fg,
+                                     bool * strike, bool * bold)
+{
+  if (!m_nbmWsprMem || rxFields.size () < 7) return rxLine;
+  auto call = rxFields.at (5);
+  call.remove ('<').remove ('>');
+  QString const grid = rxFields.size () == 8 ? rxFields.at (6) : QString {};
+  Frequency const f = 1000000.0 * rxFields.at (3).toDouble () + 0.5;
+  auto const band = m_config.bands ()->find (f);
+  int km = 0;
+  if (!grid.isEmpty ())
+    {
+      auto const parts = rxLine.split (' ', Qt::SkipEmptyParts);
+      if (parts.size () >= 2) km = parts.at (parts.size () - 2).toInt ();
+    }
+  QString entity;
+  if (Radio::is_callsign (call))
+    entity = m_logBook.countries ()->lookup (call).identity (AD1CCty::EntityView::DXCC).name;
+  auto const kind = m_nbmWsprMem->classify (band, call, grid, entity, km);
+  m_nbmWsprMem->save ();
+  using H = DecodeHighlightingModel::Highlight;
+  auto colour = [this, bg, fg] (H type) {
+      auto const r = DecodeHighlightingModel::resolve_colors (m_config.decode_highlighting ().items (), {type}, QColor {}, QColor {});
+      *bg = r.background_;
+      *fg = r.foreground_;
+    };
+  QString line = rxLine;
+  switch (kind)
+    {
+    case nbm::WsprClass::NewGrid: colour (H::Grid); *bold = true; line += "  " + tr ("new grid"); break;
+    case nbm::WsprClass::NewDxcc: colour (H::DXCC); *bold = true; line += "  " + tr ("new DXCC"); break;
+    case nbm::WsprClass::Record:
+      colour (H::CQZone);
+      *bold = true;
+      line += "  " + tr ("distance record");
+      break;
+    case nbm::WsprClass::Heard:
+      *bg = nbm::workedStyle ().color;
+      *strike = true;
+      break;
+    default:
+      break;
+    }
+  if (bg->isValid ()) *fg = bg->lightness () > 110 ? QColor {Qt::black} : QColor {Qt::white};
+  if (m_config.lotw_users ().user (call)) line += "  ●";
+  return line;
 }

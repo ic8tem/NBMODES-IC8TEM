@@ -122,7 +122,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 // extern int volatile icw[NUM_CW_SYMBOLS];	    //Dits for CW ID
 
 //--------------------------------------------------------------- MainWindow
-namespace nbm {class PskHeard;}
+namespace nbm {class PskHeard; class WsprMemory; class WsprHeard;}
 namespace Ui {
 class MainWindow;
 }
@@ -1332,6 +1332,13 @@ private:
   void nbmApplyDecodeColors (QString const& theme);
   void nbmApplyWorkedStyle ();
   nbm::PskHeard * m_nbmPsk {nullptr};
+  nbm::WsprMemory * m_nbmWsprMem {nullptr};      // bozzetto WSPR: nuovo quadrato/DXCC/record
+  nbm::WsprHeard * m_nbmWsprHeard {nullptr};     // bozzetto WSPR: chi mi ha ricevuto (WSPRnet)
+  void nbmBuildWsprPanels ();
+  void nbmRefreshWspr ();
+  void nbmShowWsprHeard ();
+  void nbmWsprTxStarted (QString const& message);
+  QString nbmWsprSpotLine (QStringList const& rxFields, QString const& rxLine, QColor * bg, QColor * fg, bool * strike, bool * bold);
   void nbmLevel (float db, float peakDb);   // barra di livello MS (0 dB = rumore giusto)
   bool nbmIsMsMode () const;
   void nbmSetFt8Activity (bool on, bool ask);   // opzione FT8 Activity del mercoledi'

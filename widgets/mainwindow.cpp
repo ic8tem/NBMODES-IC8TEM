@@ -1940,7 +1940,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   // NBMODES-IC8TEM: popup di adattamento al computer (solo se il computer o i monitor sono cambiati)
   // e voce di menu per rivederlo.
   {
-    auto adapt = new QAction {tr ("Adattamento a questo computer..."), this};
+    auto adapt = new QAction {tr ("Adapt to this computer..."), this};
     connect (adapt, &QAction::triggered, this, [this] { nbm::showHostAdaptation (this, m_settings, true); });
     ui->menuHelp->addSeparator ();
     ui->menuHelp->addAction (adapt);
@@ -1965,9 +1965,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
     connect (m_nbmHideNonLotw, &QAction::toggled, this, [this] (bool on) { m_settings->setValue ("NBM/HideNonLotw", on); });
     if (auto * m = menu_of (ui->actionHideIgnored)) insert_after (m, ui->actionHideIgnored, m_nbmHideNonLotw);
 
-    auto edit = new QAction {tr ("Modifica elenco esclusi..."), this};
+    auto edit = new QAction {tr ("Edit ignore list..."), this};
     connect (edit, &QAction::triggered, this, &MainWindow::nbmEditIgnoreList);
-    auto call3_now = new QAction {tr ("Aggiorna CALL3.TXT adesso"), this};
+    auto call3_now = new QAction {tr ("Update CALL3.TXT now"), this};
     connect (call3_now, &QAction::triggered, this, [this] { nbmUpdateCall3 (true); });
     m_nbmCall3Auto = new QAction {tr ("Update CALL3.TXT and LoTW every day"), this};
     m_nbmCall3Auto->setCheckable (true);
@@ -2006,9 +2006,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
 
     // Waterfall: GPU automatico / sempre GPU / sempre CPU (menu Visualizza)
     {
-      auto * sub = ui->menuView->addMenu (tr ("Disegno di waterfall e spettro"));
+      auto * sub = ui->menuView->addMenu (tr ("Waterfall and spectrum drawing"));
       auto * grp = new QActionGroup {sub};
-      QStringList const names {tr ("Automatico (GPU se adatta)"), tr ("Always with the GPU"), tr ("Always with the CPU")};
+      QStringList const names {tr ("Automatic (GPU if suitable)"), tr ("Always with the GPU"), tr ("Always with the CPU")};
       int const cur = int (nbm::gpuWaterfallSetting (m_settings));
       for (int i = 0; i < names.size (); ++i)
         {
@@ -2041,13 +2041,17 @@ MainWindow::MainWindow(QDir const& temp_directory,
         bars->addModeGroup (QList<MI> {{"PI4", nullptr}, {"WSPR", ui->actionWSPR}, {"Echo", ui->actionEcho}});
         connect (bars, &nbm::TopBars::openSpectrum, this, &MainWindow::on_actionWide_Waterfall_triggered);
         connect (bars, &nbm::TopBars::openMsDisplay, this, &MainWindow::nbmShowMsDisplaySoon);
+        connect (bars, &nbm::TopBars::openSpotMap, this, [this] {
+            // mappa degli spot WSPR del mio nominativo (pagina pubblica di wspr.rocks)
+            QDesktopServices::openUrl (QUrl {QString {"https://wspr.rocks/livequery/?callsign=%1"}.arg (m_config.my_callsign ())});
+          });
         ui->verticalLayout_6->insertWidget (0, bars);
         nbmBuildMockupLayout (bars);
         // schermi piccoli (1366x768 e simili): fascia compatta
         if (auto * scr = screen ()) bars->setCompact (scr->availableGeometry ().height () < 800);
       }
     {
-      auto * sub = ui->menuView->addMenu (tr ("Tema"));
+      auto * sub = ui->menuView->addMenu (tr ("Theme"));
       auto * grp = new QActionGroup {sub};
       auto const cur = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
       for (auto const& name : nbm::themeNames ())
@@ -8309,6 +8313,7 @@ void MainWindow::guiUpdate()
 
     if(m_mode=="WSPR") {
       ba=WSPR_message().toLatin1();
+      nbmWsprTxStarted (QString::fromLatin1 (ba));
     } else {
         if(SpecOp::HOUND == m_specOp and m_ntx!=3) {   //Hound transmits only Tx1 or Tx3
         m_ntx=1;
@@ -12590,7 +12595,7 @@ void MainWindow::updateRigMeters (Transceiver::TransceiverState const& s)
   if (enabled && s.online () && s.power () && (s.ptt () || m_transmitting || m_tune))
     {
       auto const power = round (s.power () / 1000.);
-      ui->label->setText (tr ("Vol TX %1 W").arg (power));
+      ui->label->setText ((m_mode == "WSPR" ? tr ("Pwr TX %1 W") : tr ("Vol TX %1 W")).arg (power));
       if (power >= 100)
         {
           auto const point_size = m_config.text_font ().pointSizeF ();
@@ -12600,7 +12605,7 @@ void MainWindow::updateRigMeters (Transceiver::TransceiverState const& s)
     }
   else
     {
-      ui->label->setText (tr ("Vol TX"));
+      ui->label->setText (m_mode == "WSPR" ? tr ("Pwr TX") : tr ("Vol TX"));
     }
 
   auto const swr = enabled && s.online () ? s.swr () : 0;
@@ -13728,6 +13733,7 @@ void MainWindow::p1ReadFromStdout()                        //p1readFromStdout
           t1 = t1.asprintf("%7d",nDkm);
         }
         rxLine += t1;
+        rxLine += QString {"%1"}.arg (nAz, 5);   // NBMODES: azimut, come nel bozzetto WSPR
       }
 
       if (rxLine.left (4) != m_tBlankLine) {
@@ -13762,7 +13768,14 @@ void MainWindow::p1ReadFromStdout()                        //p1readFromStdout
         m_tBlankLine = rxLine.left(4);
       }
       m_nWSPRdecodes += 1;
-      ui->decodedTextBrowser->insertText(rxLine);
+      {
+        // NBMODES (bozzetto WSPR): nuovo quadrato, nuovo DXCC, record di distanza, gia' ricevuto
+        QColor bg, fg;
+        bool strike {false}, bold {false};
+        rxLine = nbmWsprSpotLine (rxFields, rxLine, &bg, &fg, &strike, &bold);
+        ui->decodedTextBrowser->nbmNextLineStyle (strike, bold);
+        ui->decodedTextBrowser->insertText(rxLine, bg, fg);
+      }
     }
   if(m_position != 0) ui->decodedTextBrowser->horizontalScrollBar()->setValue(m_position);
   }

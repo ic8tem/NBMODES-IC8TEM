@@ -43,6 +43,8 @@ public:
   void setContentFont (QFont const&);
   QFont contentFont () const {return char_font_;}
   void insertLineSpacer(QString const&);
+  // NBMODES: barrato / grassetto per la prossima riga scritta con insertText (spot WSPR)
+  void nbmNextLineStyle (bool strike, bool bold) {m_nbmStrike = strike; m_nbmBold = bold;}
   bool displayDecodedText(DecodedText const& decodedText, QString const& myCall, QString const& mode,
                           bool displayDXCCEntity, LogBook const& logBook,
                           QString const& currentBand=QString {}, bool ppfx=false, bool bCQonly=false,

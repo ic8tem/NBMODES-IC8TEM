@@ -537,6 +537,7 @@ set_tests_properties (test_widegraph_palette PROPERTIES
 add_executable (test_nbm_colors
   test_nbm_colors.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmPskHeard.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmWspr.cpp
 )
 target_link_libraries (test_nbm_colors wsjt_qt Qt5::Test)
 add_test (NAME test_nbm_colors COMMAND test_nbm_colors)

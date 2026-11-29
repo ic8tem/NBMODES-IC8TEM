@@ -81,7 +81,10 @@ namespace nbm
     auto * ms = new QPushButton {tr ("Open MS display"), headerRight_};
     for (auto * b : {spectrum, ms}) b->setFocusPolicy (Qt::NoFocus);
     connect (spectrum, &QPushButton::clicked, this, &TopBars::openSpectrum);
-    connect (ms, &QPushButton::clicked, this, &TopBars::openMsDisplay);
+    connect (ms, &QPushButton::clicked, this, [this] {
+        if (wspr_) Q_EMIT openSpotMap (); else Q_EMIT openMsDisplay ();
+      });
+    msButton_ = ms;
     hr->addWidget (spectrum);
     hr->addWidget (ms);
 
@@ -185,6 +188,7 @@ namespace nbm
       }
     auto * hint = new QLabel {tr ("bands chosen in Configuration"), parent};
     hint->setObjectName ("nbmStripHint");
+    bandHint_ = hint;
     bands_->addWidget (hint);
   }
 
@@ -225,6 +229,14 @@ namespace nbm
         bands_->insertWidget (bands_->count () - 1, b);
         bandPills_ << b;
       }
+  }
+
+  void TopBars::setWsprLook (bool wspr)
+  {
+    wspr_ = wspr;
+    if (msButton_) msButton_->setText (wspr ? tr ("Spot map") : tr ("Open MS display"));
+    if (bandHint_) bandHint_->setText (wspr ? tr ("underlined orange = in the band hopping rotation")
+                                            : tr ("bands chosen in Configuration"));
   }
 
   void TopBars::setCompact (bool compact)

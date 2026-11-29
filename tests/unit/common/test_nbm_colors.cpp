@@ -6,6 +6,8 @@
 #include "logbook/DirectedCq.hpp"
 #include "models/DecodeHighlightingModel.hpp"
 #include "widgets/NbmPskHeard.hpp"
+#include "widgets/NbmWspr.hpp"
+#include <QTemporaryDir>
 
 class TestNbmColors : public QObject
 {
@@ -84,6 +86,42 @@ private slots:
     QCOMPARE (r.size (), 2);
     QVERIFY (r.contains ("DL1ABC"));
     QVERIFY (r.contains ("G4XYZ"));
+  }
+
+  void wsprMemory ()
+  {
+    QTemporaryDir dir;
+    auto const path = dir.filePath ("mem.txt");
+    {
+      nbm::WsprMemory m {path};
+      QCOMPARE (m.classify ("40m", "DL1ABC", "JO62", "Germany", 1300), nbm::WsprClass::NewDxcc);
+      QCOMPARE (m.classify ("40m", "DL2XYZ", "JO31", "Germany", 1100), nbm::WsprClass::NewGrid);
+      QCOMPARE (m.classify ("40m", "DL1ABC", "JO62", "Germany", 1300), nbm::WsprClass::Heard);
+      QCOMPARE (m.classify ("40m", "W1XYZ", "JO62", "Germany", 6900), nbm::WsprClass::Record);
+      QCOMPARE (m.classify ("20m", "DL1ABC", "JO62", "Germany", 1300), nbm::WsprClass::NewDxcc);
+      m.save ();
+    }
+    nbm::WsprMemory again {path};
+    QCOMPARE (again.record ("40m"), 6900);
+    QCOMPARE (again.classify ("40m", "DL9ZZZ", "JO62", "Germany", 100), nbm::WsprClass::Normal);
+  }
+
+  void wsprSeedAndLive ()
+  {
+    QTemporaryDir dir;
+    QFile all {dir.filePath ("ALL_WSPR.TXT")};
+    QVERIFY (all.open (QIODevice::WriteOnly));
+    all.write ("260101 2304 -21  0.40   7.0400910  DL1ABC JO62 23  0  0.12  1  1    0  0  37\n");
+    all.close ();
+    nbm::WsprMemory m {dir.filePath ("mem.txt")};
+    QCOMPARE (m.seed (all.fileName (), [] (double) {return QString {"40m"};},
+                      [] (QString const&) {return QString {"Germany"};}), 1);
+    QCOMPARE (m.classify ("40m", "DL5AAA", "JO62", "Germany", 10), nbm::WsprClass::Normal);
+    auto const reps = nbm::parseWsprLive ("2026-11-28 23:06:00\tK1JT\tFN20\t-25\t7280\t301\t0\n");
+    QCOMPARE (reps.size (), 1);
+    QCOMPARE (reps[0].receiver, QString {"K1JT"});
+    QCOMPARE (reps[0].km, 7280);
+    QCOMPARE (reps[0].time.time ().hour (), 23);
   }
 };
 

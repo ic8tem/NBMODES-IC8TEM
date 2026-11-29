@@ -625,7 +625,7 @@ void TestConfigurationDialogLayout::colorsPageOwnsVerticalScrolling ()
 
   auto * page_scroll_area = SettingsDialogLayout::pageScrollArea (ui.colors_tab);
   auto * page_scroll_bar = page_scroll_area->verticalScrollBar ();
-  QCOMPARE (ui.highlighting_list_view->model ()->rowCount (), 16);
+  QCOMPARE (ui.highlighting_list_view->model ()->rowCount (), 20);   // NBMODES: + nuovo prefisso e nuovo nel gruppo (DXCC, quadrato, nominativo)
   QCOMPARE (ui.highlighting_list_view->verticalScrollBarPolicy (), Qt::ScrollBarAlwaysOff);
   QCOMPARE (ui.highlighting_list_view->verticalScrollBar ()->maximum (), 0);
   QVERIFY (page_scroll_bar->maximum () > 0);

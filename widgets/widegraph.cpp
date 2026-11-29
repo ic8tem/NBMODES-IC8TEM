@@ -55,7 +55,7 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
     ui->verticalLayout->addWidget (hint);
   }
 
-  setWindowTitle (QApplication::applicationName () + " - " + tr ("Spettro"));
+  setWindowTitle (QApplication::applicationName () + " - " + tr ("Spectrum"));
   setWindowFlags (Qt::WindowCloseButtonHint | Qt::WindowMinimizeButtonHint);
   setMaximumWidth (MAX_SCREENSIZE);
   setMaximumHeight (880);
