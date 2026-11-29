@@ -90,6 +90,7 @@
 #include "NbmRigServer.hpp"
 #include "NbmCluster.hpp"
 #include "NbmPingDisplay.hpp"
+#include "NbmMshvEngine.hpp"
 #include "NbmResources.hpp"
 #include "lib/nbm_mscleaner.hpp"
 #include "NbmAircraft.hpp"
@@ -1146,7 +1147,16 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         QVector<short> s (raw.size () / 2);
         memcpy (s.data (), raw.constData (), s.size () * 2);
         nbmShowMsDisplaySoon ();
+        if (qEnvironmentVariableIsSet ("NBM_PING_MODE"))
+          if (auto * b = m_nbmPing->findChild<QPushButton *> ("nbmPingMode_" + qEnvironmentVariable ("NBM_PING_MODE"))) b->click ();
         for (int k = 3584; k <= s.size (); k += 3584) m_nbmPing->feed (s.constData (), k, "094000", 30.0);
+        if (qEnvironmentVariableIsSet ("NBM_PING_MODE"))
+          {
+            m_nbmPing->feed (s.constData (), 3584, "094030", 30.0);   // fine periodo: decodifica MSHV
+            for (auto * b : m_nbmPing->findChildren<QPushButton *> ())
+              if (b->isCheckable () && !b->objectName ().startsWith ("nbmPingMode")) b->setChecked (true);
+            return;
+          }
         if (qEnvironmentVariableIsSet ("NBM_PING_AUTO"))
           {
             m_nbmPing->setAuto (true);
@@ -1513,6 +1523,30 @@ void MainWindow::nbmShowMsDisplaySoon ()
           nbmPingPick (t0, t1, wide);
         });
       m_nbmPing->setCleaning (m_settings->value ("NBM/MsZap", false).toBool (), m_settings->value ("NBM/MsNb", false).toBool ());
+      // D5: modi MS di MSHV in ricezione dal display (FSK441, JTMS, ISCAT, JT6M)
+      m_nbmMshv = new nbm::MshvEngine {this};
+      connect (m_nbmPing.data (), &nbm::PingDisplay::msModeChanged, this, [this] (QString const& mode) {
+          if (mode == "MSK144") m_nbmMshv->release ();
+          else m_nbmMshv->setMode (mode);
+          LOG_INFO ("Display MS: modo di ricezione " << mode);
+        });
+      connect (m_nbmPing.data (), &nbm::PingDisplay::periodCompleted, this, [this] (nbm::PingPeriod const& p) {
+          if (m_nbmPing->msMode () != "MSK144")
+            m_nbmMshv->decodePeriod (p.samples.constData (), p.samples.size (), p.utc);
+        });
+      connect (m_nbmMshv, &nbm::MshvEngine::decoded, this,
+               [this] (QString const& utc, double t, int ms, int db, int df, QString const& msg, bool picked) {
+          nbm::PingDecode d;
+          d.utc = utc;
+          d.t = t;
+          d.durationMs = ms;
+          d.snr = db;
+          d.df = df;
+          d.message = msg;
+          d.picked = picked;
+          if (m_nbmPing) m_nbmPing->addDecode (d);
+          LOG_INFO ("Display MS, " << m_nbmMshv->mode () << ": " << utc << ' ' << t << " s " << db << " dB " << ms << " ms " << msg);
+        });
       m_nbmPing->setAuto (m_settings->value ("NBM/MsAutoNet", false).toBool ());
       connect (m_nbmPing.data (), &nbm::PingDisplay::autoChanged, this, [this] (bool on) {
           m_settings->setValue ("NBM/MsAutoNet", on);
@@ -1534,6 +1568,13 @@ void MainWindow::nbmShowMsDisplaySoon ()
 
 void MainWindow::nbmPingPick (double t0, double t1, bool wide)
 {
+  if (m_nbmPing && m_nbmMshv && m_nbmPing->msMode () != "MSK144")
+    {
+      auto const& per = m_nbmPing->pickSource ();
+      LOG_INFO ("Display MS, " << m_nbmMshv->mode () << ": clic " << (wide ? "destro " : "sinistro ") << t0 << "-" << t1 << " s");
+      m_nbmMshv->decodePick (per.samples.constData (), per.samples.size (), t0, t1, wide, per.utc);
+      return;
+    }
   if (!m_nbmPing || (m_mode != "MSK144" && !qEnvironmentVariableIsSet ("NBM_PING_DEMO"))) return;
   auto const& per = m_nbmPing->pickSource ();
   if (per.samples.size () < 7168) return;

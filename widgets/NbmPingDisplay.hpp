@@ -57,6 +57,9 @@ namespace nbm
     void feed (short const * d2, int k, QString const& utc, double trPeriod);
     // riga di mskrtd "(i6,i4,f5.1,i5,a4,a37)"
     void addDecodeLine (QString const& line, bool picked = false);
+    void addDecode (PingDecode d);
+    QString msMode () const {return msMode_;}   // MSK144 o un modo di MSHV
+    Q_SIGNAL void msModeChanged (QString const& mode);
     void setMode (QString const& mode);
     void setCleaning (bool zap, bool nb);
     void setAuto (bool on);
@@ -71,6 +74,7 @@ namespace nbm
 
     Q_SIGNAL void pick (double t0, double t1, bool wide);
     Q_SIGNAL void mainWindowRequested ();
+    Q_SIGNAL void periodCompleted (nbm::PingPeriod const& period);
 
   private:
     void compute (PingPeriod & p, int upTo);
@@ -92,6 +96,7 @@ namespace nbm
     QCheckBox * zap_;
     QCheckBox * nb_;
     QCheckBox * auto_;
+    QString msMode_ {"MSK144"};
     void runAuto (PingPeriod & p);
     PingPeriod const * autoPeriod_ {nullptr};
     friend class PingPanel;

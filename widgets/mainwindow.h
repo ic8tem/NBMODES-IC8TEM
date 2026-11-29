@@ -123,7 +123,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 // extern int volatile icw[NUM_CW_SYMBOLS];	    //Dits for CW ID
 
 //--------------------------------------------------------------- MainWindow
-namespace nbm {class PskHeard; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay;}
+namespace nbm {class PskHeard; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine;}
 namespace Ui {
 class MainWindow;
 }
@@ -1362,6 +1362,7 @@ private:
   void nbmAircraftKst ();
   QObject * m_nbmAs {nullptr};
   QPointer<nbm::PingDisplay> m_nbmPing;   // G3
+  nbm::MshvEngine * m_nbmMshv {nullptr};   // D5: modi MS di MSHV
   void nbmPingPick (double t0, double t1, bool wide);
   void nbmLoadFilter ();
   void nbmFilterDialog ();

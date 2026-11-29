@@ -20,7 +20,7 @@ endif ()
 find_package (Threads REQUIRED)
 add_library (mshvms STATIC ${mshvms_SRCS})
 wsjt_enable_qt_automoc (mshvms)
-target_compile_definitions (mshvms PRIVATE _LINUX_)
+target_compile_definitions (mshvms PRIVATE _LINUX_ q65_llh=mshv_q65_llh)
 target_include_directories (mshvms PUBLIC ${CMAKE_SOURCE_DIR}/mshv PRIVATE ${FFTW3_INCLUDE_DIRS})
 target_link_libraries (mshvms PUBLIC Qt5::Widgets Qt5::Core ${NBM_FFTW3_DOUBLE_LIBRARY} Threads::Threads)
 # il codice di MSHV non e' nostro: niente avvisi a valanga

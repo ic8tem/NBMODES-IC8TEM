@@ -232,8 +232,16 @@ namespace nbm
         b->setObjectName (QString {"nbmPingMode_"} + m);
         b->setCheckable (true);
         b->setChecked (QString {m} == "MSK144");
-        b->setEnabled (QString {m} == "MSK144");
-        if (QString {m} != "MSK144") b->setToolTip (tr ("coming in the next versions"));
+        b->setAutoExclusive (true);
+        bool const mshv = QString {m} != "MSK144" && QString {m} != "MSKMS";
+        b->setEnabled (QString {m} != "MSKMS");
+        if (QString {m} == "MSKMS") b->setToolTip (tr ("coming in the next versions"));
+        if (mshv) b->setToolTip (tr ("Reception with the MSHV decoder (LZ2HV); the radio stays on the MSK144 frequency settings"));
+        connect (b, &QPushButton::toggled, this, [this, m] (bool on) {
+            if (!on) return;
+            msMode_ = QString {m} == "ISCAT" ? QString {"ISCAT-B"} : QString {m};
+            Q_EMIT msModeChanged (msMode_);
+          });
         b->setStyleSheet (QString {"QPushButton#nbmPingMode_%1 {border-radius: 11px; padding: 3px 12px;} "
                                    "QPushButton#nbmPingMode_%1:checked {background: #1e6fd9; color: white; border-color: #1e6fd9;}"}.arg (m));
         head->addWidget (b);
@@ -346,6 +354,19 @@ namespace nbm
 
   PingPeriod const& PingDisplay::shown () const {return showPrevious_ ? previous_ : current_;}
 
+  void PingDisplay::addDecode (PingDecode d)
+  {
+    auto & per = (current_.utc == d.utc || previous_.utc != d.utc) ? current_ : previous_;
+    for (auto const& e : per.decodes)
+      if (e.message == d.message && std::fabs (e.t - d.t) < 0.3) return;
+    d.number = per.decodes.size () + 1;
+    if (!d.durationMs) d.durationMs = pingDurationMs (per, d.t);
+    per.decodes << d;
+    refreshList ();
+    zoom_->update ();
+    full_->update ();
+  }
+
   void PingDisplay::setMode (QString const& mode)
   {
     if (auto * b = findChild<QPushButton *> ("nbmPingMode_MSK144")) b->setChecked (mode == "MSK144");
@@ -359,6 +380,7 @@ namespace nbm
         if (current_.columns > 0)
           {
             if (auto_->isChecked ()) runAuto (current_);
+            Q_EMIT periodCompleted (current_);
             previous_ = current_;
             if (!showPrevious_) selT0_ = selT1_ = -1;
           }

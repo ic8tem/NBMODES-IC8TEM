@@ -223,6 +223,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmAircraft.cpp
   widgets/NbmPingDisplay.cpp
   widgets/NbmResources.cpp
+  widgets/NbmMshvEngine.cpp
   widgets/mainwindow_band.cpp
   widgets/mainwindow_modes.cpp
   widgets/mainwindow_jtty.cpp

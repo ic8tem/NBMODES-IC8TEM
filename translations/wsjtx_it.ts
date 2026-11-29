@@ -18350,5 +18350,9 @@ a cura di Costantino IC8TEM</translation>
         <source>N1: at the end of each period a small neural network finds meteor and aircraft pings (not sparks or carriers) and decodes those areas by itself, as with a left click.</source>
         <translation>N1: alla fine di ogni periodo una piccola rete neurale trova i ping di meteora e di aereo (non scintille o portanti) e decodifica da sola quelle zone, come con un clic sinistro.</translation>
     </message>
+    <message>
+        <source>Reception with the MSHV decoder (LZ2HV); the radio stays on the MSK144 frequency settings</source>
+        <translation>Ricezione con il decoder di MSHV (LZ2HV); la radio resta sulle impostazioni di frequenza di MSK144</translation>
+    </message>
 </context>
 </TS>

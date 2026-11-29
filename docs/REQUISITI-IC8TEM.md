@@ -97,7 +97,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | D2 | FT8 recupero drift (MadModem) | FATTO rc4a (metodo MadModem nel decoder FT8: da 144 MHz, solo se il DX o un segnale vicino a RX non e' decodificato; ricerca sui sincronismi, de-chirp, LDPC+CRC normali; righe con "d". Simulazioni: drift 1,0 Hz/s 1->10/10, 1,8 Hz/s 0->10/10, -1,5 Hz/s a -20 dB 0->9/10, nessuna decodifica falsa in piu', +0,07 s) |
 | D3 | Q65 Pile-up da MSHV-IC8TEM | FATTO rc4a: menu Decodifica › Q65 Pile-up, elenco chiamanti nella scheda Q65 (clic = chiama, # = ti ha copiato, FTOL multiplo) |
 | D4 | NB2 con e senza, AP storico, decoder SD MSHV, superldpc Decodium | PARZIALE rc4a: NB2 "con e senza" FT8 (impulsi 0/10 → 10/10 in simulazione, nessun falso), AP storico = hint JTDX; decoder SD MSHV e superldpc Decodium da verificare |
-| D5 | Modi MSKMS, FSK441, JTMS, ISCAT, JT6M | NON ANCORA (grigi) |
+| D5 | Modi MSKMS, FSK441, JTMS, ISCAT, JT6M | IN CORSO per 2/12: ricezione FSK441, JTMS, ISCAT, JT6M dal display MS con i decoder di MSHV (LZ2HV) dentro NBMODES; FSK441 provato (ping a 7,3 e 16,1 s decodificati da un WAV a 12 kHz ricampionato a 11025 Hz); mancano trasmissione, prove degli altri modi e righe in Attivita' di banda |
 | D6 | Modi tolti: FST4, FST4W, JT4, QRA64, JTTY e JT9 (29/11) – niente nella fascia Modo ne' nei menu | FATTO rc4a (FST4, FST4W, JT4, JTTY, JT9 nascosti da fascia Modo e menu; QRA64; JT9 salvato torna a FT8) |
 
 ## Prestazioni e varie
