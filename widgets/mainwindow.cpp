@@ -2043,8 +2043,18 @@ MainWindow::MainWindow(QDir const& temp_directory,
         using MI = nbm::TopBars::ModeItem;
         bars->addModeGroup (QList<MI> {{"FT8", ui->actionFT8}, {"FT4", ui->actionFT4}, {"FT2", nullptr},
                                        {"Q65", ui->actionQ65}, {"JT65", ui->actionJT65}});
-        bars->addModeGroup (QList<MI> {{"MSK144", ui->actionMSK144}, {"MSKMS", nullptr}, {"FSK441", nullptr},
-                                       {"JTMS", nullptr}, {"ISCAT", nullptr}, {"JT6M", nullptr}});
+        // D5: FSK441, JTMS, ISCAT, JT6M = MSK144 come modo della radio + modo MS di MSHV nel display MS
+        auto msPill = [this] (QString const& m) {
+            auto * a = new QAction {m, this};
+            a->setCheckable (true);
+            a->setToolTip (tr ("%1 with the MSHV decoder and generator (LZ2HV), in the MS display").arg (m));
+            connect (a, &QAction::triggered, this, [this, m] {nbmSelectMsMode (m);});
+            m_nbmMsPills[m] = a;
+            return a;
+          };
+        bars->addModeGroup (QList<MI> {{"MSK144", ui->actionMSK144}, {"MSKMS", nullptr}, {"FSK441", msPill ("FSK441")},
+                                       {"JTMS", msPill ("JTMS")}, {"ISCAT", msPill ("ISCAT")}, {"JT6M", msPill ("JT6M")}});
+        m_nbmBars = bars;
         bars->addModeGroup (QList<MI> {{"PI4", nullptr}, {"WSPR", ui->actionWSPR}, {"Echo", ui->actionEcho}});
         connect (bars, &nbm::TopBars::openSpectrum, this, &MainWindow::on_actionWide_Waterfall_triggered);
         connect (bars, &nbm::TopBars::openMsDisplay, this, &MainWindow::nbmShowMsDisplaySoon);

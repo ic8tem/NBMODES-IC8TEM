@@ -1349,6 +1349,10 @@ private:
   void nbmImportMshv ();   // G4 popup 6
   void nbmResourcesWindow ();   // T1: Aiuto › Risorse
   void nbmSdrDialog ();          // S1-S7: sorgente SDR
+  void nbmSelectMsMode (QString const& mode);   // D5: pillole FSK441/JTMS/ISCAT/JT6M
+  void nbmSyncMsPills ();
+  QMap<QString, QAction *> m_nbmMsPills;
+  QPointer<QWidget> m_nbmBars;
   void nbmApplySdrConfig (bool restart);
   double m_nbmSdrDial {0};
   void nbmLogResources ();

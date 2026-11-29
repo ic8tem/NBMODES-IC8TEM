@@ -1212,6 +1212,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * t = new QTimer {this};
     t->setInterval (500);
     connect (t, &QTimer::timeout, this, [this] {
+        nbmSyncMsPills ();                    // D5: pillole dei modi MS allineate al modo e al display MS
         double const rf = double (m_operatingFrequency.rx ());
         if (rf > 0 && rf != m_nbmSdrDial)
           {
@@ -1223,6 +1224,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     t->start ();
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_SDR_DEMO"))
       QTimer::singleShot (4000, this, [this] {nbmSdrDialog ();});
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_MSPILL_DEMO"))
+      QTimer::singleShot (4000, this, [this] {
+          nbmSelectMsMode (qEnvironmentVariable ("NBM_MSPILL_DEMO"));
+          QTimer::singleShot (1500, this, [this] {if (m_nbmPing) m_nbmPing->move (0, 1000); activateWindow ();});
+        });
   }
 
   // G4 popup 6: importazione da MSHV-IC8TEM voce per voce (menu File)
@@ -1505,7 +1511,9 @@ void MainWindow::nbmRefreshMockup ()
         if (!mk.noAudioWarned)
           {
             mk.noAudioWarned = true;
-            QString const source = m_tci_audio ? tr ("the radio's TCI audio")
+            auto * sdrIn = qobject_cast<nbm::SdrAudioInput *> (m_soundInput);
+            QString const source = (sdrIn && m_settings->value ("NBM/Sdr/Enabled", false).toBool ()) ? tr ("the SDR")
+              : m_tci_audio ? tr ("the radio's TCI audio")
               : tr ("sound card «%1»").arg (m_config.audio_input_device ().isNull ()
                                               ? tr ("none chosen") : m_config.audio_input_device ().deviceName ());
             LOG_WARN ("Nessun audio in ricezione da " << (now - last) / 1000 << " s: sorgente "
@@ -1556,6 +1564,7 @@ void MainWindow::nbmShowMsDisplaySoon ()
       connect (m_nbmPing.data (), &nbm::PingDisplay::msModeChanged, this, [this] (QString const& mode) {
           if (mode == "MSK144") m_nbmMshv->release ();
           else m_nbmMshv->setMode (mode);
+          nbmSyncMsPills ();
           LOG_INFO ("Display MS: modo di ricezione " << mode);
         });
       connect (m_nbmPing.data (), &nbm::PingDisplay::periodCompleted, this, [this] (nbm::PingPeriod const& p) {
@@ -4136,6 +4145,9 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   c["rate"] = m_settings->value ("NBM/Sdr/Rate", 192000.0).toDouble ();
   c["loOffsetHz"] = m_settings->value ("NBM/Sdr/LoOffsetHz", 0.0).toDouble ();
   c["gainDb"] = m_settings->value ("NBM/Sdr/GainDb", 0.0).toDouble ();
+  c["sdrplayLna"] = m_settings->value ("NBM/Sdr/SdrplayLna", 2).toInt ();
+  c["sdrplayGr"] = m_settings->value ("NBM/Sdr/SdrplayGr", 40).toInt ();
+  c["sdrplayAgc"] = m_settings->value ("NBM/Sdr/SdrplayAgc", false).toBool ();
   QMetaObject::invokeMethod (sdr, "setConfig", Qt::QueuedConnection, Q_ARG (QVariantMap, c));
   LOG_INFO ("SDR: configurazione " << (c["enabled"].toBool () ? "accesa" : "spenta") << ", motore "
             << c["backend"].toString () << ", centro " << c["centerHz"].toDouble () << " Hz, LO transverter "
@@ -4190,6 +4202,23 @@ void MainWindow::nbmSdrDialog ()
   gain->setSuffix (" dB");
   gain->setValue (m_settings->value ("NBM/Sdr/GainDb", 0.0).toDouble ());
   form->addRow (tr ("Audio gain"), gain);
+  auto * lna = new QSpinBox;
+  lna->setRange (0, 27);
+  lna->setValue (m_settings->value ("NBM/Sdr/SdrplayLna", 2).toInt ());
+  auto * gr = new QSpinBox;
+  gr->setRange (20, 59);
+  gr->setSuffix (" dB");
+  gr->setValue (m_settings->value ("NBM/Sdr/SdrplayGr", 40).toInt ());
+  auto * agc = new QCheckBox {tr ("AGC")};
+  agc->setChecked (m_settings->value ("NBM/Sdr/SdrplayAgc", false).toBool ());
+  auto * rsp = new QHBoxLayout;
+  rsp->addWidget (new QLabel {tr ("LNA state")});
+  rsp->addWidget (lna);
+  rsp->addWidget (new QLabel {tr ("gain reduction")});
+  rsp->addWidget (gr);
+  rsp->addWidget (agc);
+  rsp->addStretch ();
+  form->addRow (tr ("SDRplay RSP"), rsp);
   auto * note = new QLabel {tr ("The SDRplay API and the Icom ExtIO DLL are not included: install them from "
                                 "<a href=\"https://www.sdrplay.com/api/\">sdrplay.com</a> and from the Icom site. "
                                 "Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.")};
@@ -4203,7 +4232,7 @@ void MainWindow::nbmSdrDialog ()
   v->addLayout (form);
   v->addWidget (buttons);
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_SDR_DEMO"))
-    QTimer::singleShot (3000, &d, &QDialog::reject);
+    QTimer::singleShot (25000, &d, &QDialog::reject);
   if (d.exec () != QDialog::Accepted) return;
   m_settings->setValue ("NBM/Sdr/Enabled", enabled->isChecked ());
   m_settings->setValue ("NBM/Sdr/Backend", backend->currentData ());
@@ -4212,5 +4241,33 @@ void MainWindow::nbmSdrDialog ()
   m_settings->setValue ("NBM/Sdr/Rate", rate->currentData ());
   m_settings->setValue ("NBM/Sdr/LoOffsetHz", lo->value () * 1e6);
   m_settings->setValue ("NBM/Sdr/GainDb", gain->value ());
+  m_settings->setValue ("NBM/Sdr/SdrplayLna", lna->value ());
+  m_settings->setValue ("NBM/Sdr/SdrplayGr", gr->value ());
+  m_settings->setValue ("NBM/Sdr/SdrplayAgc", agc->isChecked ());
   nbmApplySdrConfig (true);
+}
+
+// D5: una pillola FSK441/JTMS/ISCAT/JT6M porta la radio in MSK144 e il display MS nel modo MSHV
+void MainWindow::nbmSelectMsMode (QString const& mode)
+{
+  LOG_INFO ("Modo MS " << mode << " dalla fascia dei modi");
+  if (!ui->actionMSK144->isChecked ()) ui->actionMSK144->trigger ();
+  nbmShowMsDisplaySoon ();
+  QTimer::singleShot (0, this, [this, mode] {
+      if (m_nbmPing)
+        if (auto * b = m_nbmPing->findChild<QPushButton *> ("nbmPingMode_" + mode)) b->click ();
+      nbmSyncMsPills ();
+    });
+}
+
+void MainWindow::nbmSyncMsPills ()
+{
+  QString const ms = (m_mode == "MSK144" && m_nbmPing) ? m_nbmPing->msMode () : QString {};
+  for (auto it = m_nbmMsPills.begin (); it != m_nbmMsPills.end (); ++it)
+    it.value ()->setChecked (!ms.isEmpty () && ms.startsWith (it.key ()));
+  // la pillola MSK144 resta accesa solo se il modo MS e' davvero MSK144
+  if (m_nbmBars)
+    for (auto * b : m_nbmBars->findChildren<QPushButton *> ())
+      if (b->text () == "MSK144" && b->isCheckable ())
+        b->setChecked (m_mode == "MSK144" && (ms.isEmpty () || ms == "MSK144"));
 }

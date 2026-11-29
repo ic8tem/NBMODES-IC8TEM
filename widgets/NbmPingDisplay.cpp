@@ -236,7 +236,7 @@ namespace nbm
         bool const mshv = QString {m} != "MSK144" && QString {m} != "MSKMS";
         b->setEnabled (QString {m} != "MSKMS");
         if (QString {m} == "MSKMS") b->setToolTip (tr ("coming in the next versions"));
-        if (mshv) b->setToolTip (tr ("Reception with the MSHV decoder (LZ2HV); the radio stays on the MSK144 frequency settings"));
+        if (mshv) b->setToolTip (tr ("Reception and transmission with the MSHV decoder and generator (LZ2HV); the radio stays on the MSK144 frequency settings"));
         connect (b, &QPushButton::toggled, this, [this, m] (bool on) {
             if (!on) return;
             msMode_ = QString {m} == "ISCAT" ? QString {"ISCAT-B"} : QString {m};
