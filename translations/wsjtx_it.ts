@@ -12576,8 +12576,8 @@ Controlla l&apos;antenna</translation>
         <translation>SDRplay RSP</translation>
     </message>
     <message>
-        <source>Second channel (dual listening)</source>
-        <translation>Secondo canale (doppio ascolto)</translation>
+        <source>Second channel (dual listening; also with the radio as main receiver)</source>
+        <translation>Secondo canale (doppio ascolto; anche con la radio come ricevitore principale)</translation>
     </message>
     <message>
         <source>Dual listening</source>
@@ -12594,6 +12594,10 @@ Controlla l&apos;antenna</translation>
     <message>
         <source>%1 with the MSHV decoder and generator (LZ2HV), in the MS display</source>
         <translation>%1 con decoder e generatore di MSHV (LZ2HV), nel display MS</translation>
+    </message>
+    <message>
+        <source>MS display, second channel: %1 MHz %2</source>
+        <translation>Display MS, secondo canale: %1 MHz %2</translation>
     </message>
 </context>
 <context>

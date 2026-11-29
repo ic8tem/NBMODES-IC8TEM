@@ -162,7 +162,7 @@ namespace nbm
     connect (card_, &AudioInputSource::error, this, &AudioInputSource::error);
     connect (card_, &AudioInputSource::status, this, &AudioInputSource::status);
     connect (card_, &AudioInputSource::streamDescriptorChanged, this, [this] (AudioStreamDescriptor d) {
-        if (!backend_) setStreamDescriptor (d);
+        if (!sdrMain_) setStreamDescriptor (d);
       });
     timer_->setTimerType (Qt::PreciseTimer);
     timer_->setInterval (20);
@@ -178,7 +178,8 @@ namespace nbm
   {
     auto const key = [] (QVariantMap const& c) {
         return QStringList {c.value ("enabled").toString (), c.value ("backend").toString (),
-                            c.value ("device").toString (), c.value ("rate").toString ()}.join ('|');
+                            c.value ("device").toString (), c.value ("rate").toString (),
+                            c.value ("ch2Enabled").toString ()}.join ('|');
       };
     bool const changed = key (config) != key (config_);
     config_ = config;
@@ -187,6 +188,12 @@ namespace nbm
       start (lastDevice_, lastFrames_, lastSink_.data (), lastDownSample_, lastChannel_);
     else
       applyDial ();
+  }
+
+  void SdrAudioInput::startSecondOnly ()
+  {
+    if (sdrMain_ || backend_ || !config_.value ("ch2Enabled").toBool ()) return;
+    startSdr (nullptr, false);
   }
 
   void SdrAudioInput::setDial (double rfHz)
@@ -200,21 +207,22 @@ namespace nbm
     if (!backend_) return;
     double const ifHz = dialRf_ - config_.value ("loOffsetHz").toDouble ();
     QMutexLocker lock {&mutex_};
-    if (!channel_) return;
-    // se il canale esce dalla banda e il motore puo' risintonizzare, sposta il centro
-    channel_->setDial (ifHz);
+    if (channel_) channel_->setDial (ifHz);
     bool const two = config_.value ("ch2Enabled").toBool () && config_.value ("ch2DialHz").toDouble () > 0;
     double const if2pre = config_.value ("ch2DialHz").toDouble () - config_.value ("loOffsetHz").toDouble ();
     // centro fuori: lo si sposta 50 kHz sotto la sintonia (fuori dalla riga dello zero) o a meta' dei due canali
-    if (!channel_->inBand () && backend_->setCenterHz (two ? (ifHz + if2pre) / 2.0 - 30000.0 : ifHz - 50000.0))
+    if (channel_ && !channel_->inBand () && backend_->setCenterHz (two ? (ifHz + if2pre) / 2.0 - 30000.0 : ifHz - 50000.0))
       channel_->setCenter (backend_->centerHz ());
-    channel_->setGain (std::pow (10.0, config_.value ("gainDb", 0.0).toDouble () / 20.0));
+    if (channel_) channel_->setGain (std::pow (10.0, config_.value ("gainDb", 0.0).toDouble () / 20.0));
     double const if2 = config_.value ("ch2DialHz").toDouble () - config_.value ("loOffsetHz").toDouble ();
     if (config_.value ("ch2Enabled").toBool () && config_.value ("ch2DialHz").toDouble () > 0)
       {
         if (!channel2_) channel2_.reset (new IqChannel {backend_->sampleRate (), backend_->centerHz (), if2});
         channel2_->setCenter (backend_->centerHz ());
         channel2_->setDial (if2);
+        // popup 7 (solo secondo canale, ricezione principale dalla radio): il centro segue il secondo canale
+        if (!channel_ && !channel2_->inBand () && backend_->setCenterHz (if2 - 30000.0))
+          channel2_->setCenter (backend_->centerHz ());
         channel2_->setGain (std::pow (10.0, config_.value ("gainDb", 0.0).toDouble () / 20.0));
         if (!channel2_->inBand ()) LOG_WARN ("SDR: secondo canale " << qint64 (if2) << " Hz fuori dalla banda dell'SDR");
       }
@@ -223,8 +231,9 @@ namespace nbm
         channel2_.reset ();
         pending2_.clear ();
       }
-    LOG_INFO ("SDR: sintonia RF " << qint64 (dialRf_) << " Hz, FI " << qint64 (ifHz) << " Hz, centro "
-              << qint64 (backend_->centerHz ()) << " Hz" << (channel_->inBand () ? "" : " (FUORI BANDA)"));
+    if (channel_)
+      LOG_INFO ("SDR: sintonia RF " << qint64 (dialRf_) << " Hz, FI " << qint64 (ifHz) << " Hz, centro "
+                << qint64 (backend_->centerHz ()) << " Hz" << (channel_->inBand () ? "" : " (FUORI BANDA)"));
   }
 
   void SdrAudioInput::start (QAudioDeviceInfo const& device, int framesPerBuffer,
@@ -240,6 +249,8 @@ namespace nbm
       {
         stopSdr ();
         card_->start (device, framesPerBuffer, sink, downSampleFactor, channel);
+        // popup 7: ricezione principale dalla radio, l'SDR solo per il secondo canale
+        if (config_.value ("ch2Enabled").toBool ()) startSdr (nullptr, false);
         return;
       }
     card_->stop ();
@@ -248,12 +259,13 @@ namespace nbm
         Q_EMIT error (tr ("SDR input needs the 48 kHz audio path (downsample factor 4)."));
         return;
       }
-    startSdr (sink);
+    startSdr (sink, true);
   }
 
-  void SdrAudioInput::startSdr (AudioDevice * sink)
+  void SdrAudioInput::startSdr (AudioDevice * sink, bool main)
   {
     stopSdr ();
+    sdrMain_ = main;
     auto const name = config_.value ("backend", "file").toString ();
     backend_ = makeIqBackend (name);
     if (!backend_)
@@ -261,19 +273,19 @@ namespace nbm
         Q_EMIT error (tr ("SDR source \"%1\" is not available on this computer.").arg (name));
         return;
       }
-    if (!sink || !sink->initialize (QIODevice::WriteOnly, AudioDevice::Mono))
+    if (main && (!sink || !sink->initialize (QIODevice::WriteOnly, AudioDevice::Mono)))
       {
         backend_.reset ();
         Q_EMIT error (tr ("Failed to initialize audio sink device"));
         return;
       }
-    sink_ = sink;
+    sink_ = main ? sink : nullptr;
     backend_->onSamples = [this] (std::complex<float> const * x, int n) {
         QElapsedTimer pt;
         pt.start ();
         QMutexLocker lock {&mutex_};
-        if (!channel_ || suspended_) return;
-        channel_->process (x, n, pending_);
+        if (suspended_ || (!channel_ && !channel2_)) return;
+        if (channel_) channel_->process (x, n, pending_);
         static int slow = 0;
         if (pt.elapsed () > 15 && ++slow % 50 == 1) LOG_WARN ("SDR: canalizzazione lenta, " << pt.elapsed () << " ms per " << n << " campioni");
         if (channel2_)
@@ -306,8 +318,9 @@ namespace nbm
       }
     {
       QMutexLocker lock {&mutex_};
-      channel_.reset (new IqChannel {backend_->sampleRate (), backend_->centerHz (),
-                                     dialRf_ - config_.value ("loOffsetHz").toDouble ()});
+      if (main)
+        channel_.reset (new IqChannel {backend_->sampleRate (), backend_->centerHz (),
+                                       dialRf_ - config_.value ("loOffsetHz").toDouble ()});
       pending_.clear ();
       suspended_ = false;
     }
@@ -323,7 +336,7 @@ namespace nbm
     d.channel_layout = AudioStreamDescriptor::ChannelLayout::Mono;
     d.clock_domain = AudioStreamDescriptor::ClockDomain::SystemClock;
     d.timing_evidence = AudioStreamDescriptor::TimingEvidence::CaptureTimeAnchored;
-    setStreamDescriptor (d);
+    if (main) setStreamDescriptor (d);
     timer_->start ();
     auto const text = QString {"SDR %1: %2 kS/s, centro %3 MHz"}
       .arg (name).arg (backend_->sampleRate () / 1000.0, 0, 'f', 1).arg (backend_->centerHz () / 1e6, 0, 'f', 4);
@@ -335,6 +348,7 @@ namespace nbm
   void SdrAudioInput::stopSdr ()
   {
     timer_->stop ();
+    sdrMain_ = false;
     if (backend_)
       {
         backend_->close ();
@@ -368,7 +382,7 @@ namespace nbm
         for (int i = 0; i < v.size (); ++i) v[i] = out2[4 * i];
         Q_EMIT secondChannel (v, QDateTime::currentMSecsSinceEpoch ());
       }
-    if (out.empty () || !sink_ || suspended_) return;
+    if (out.empty () || !sink_ || !sdrMain_ || suspended_) return;
     QElapsedTimer w;
     w.start ();
     sink_->write (reinterpret_cast<char const *> (out.data ()), qint64 (out.size () * sizeof (short)));
@@ -385,7 +399,13 @@ namespace nbm
 
   void SdrAudioInput::suspend ()
   {
-    if (!backend_) {card_->suspend (); return;}
+    if (!sdrMain_)
+      {
+        card_->suspend ();
+        QMutexLocker lock {&mutex_};
+        suspended_ = true;
+        return;
+      }
     {
       QMutexLocker lock {&mutex_};
       suspended_ = true;
@@ -396,7 +416,13 @@ namespace nbm
 
   void SdrAudioInput::resume ()
   {
-    if (!backend_) {card_->resume (); return;}
+    if (!sdrMain_)
+      {
+        card_->resume ();
+        QMutexLocker lock {&mutex_};
+        suspended_ = false;
+        return;
+      }
     if (sink_) sink_->reset ();
     QMutexLocker lock {&mutex_};
     suspended_ = false;
@@ -405,7 +431,7 @@ namespace nbm
   void SdrAudioInput::stop ()
   {
     lastSink_ = nullptr;
-    if (!backend_) {card_->stop (); return;}
+    if (!sdrMain_) {card_->stop (); stopSdr (); return;}
     if (sink_) sink_->finishInput ();
     stopSdr ();
     sink_ = nullptr;
@@ -414,7 +440,7 @@ namespace nbm
 
   void SdrAudioInput::reset (bool reportDroppedFrames)
   {
-    if (!backend_) {card_->reset (reportDroppedFrames); return;}
+    if (!sdrMain_) {card_->reset (reportDroppedFrames); return;}
     if (sink_) sink_->reset ();
   }
 }

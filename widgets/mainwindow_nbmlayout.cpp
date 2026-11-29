@@ -2072,7 +2072,8 @@ void MainWindow::nbmFirstRun ()
   connect (bL4, &QPushButton::clicked, this, [this] {nbmImportQsosDialog (1);});
   connect (bAdif, &QPushButton::clicked, this, [this] {nbmImportQsosDialog (2);});
 
-  bool const noAudio = m_config.audio_input_device ().isNull () && !(m_config.is_tci () && m_config.tci_audio ());
+  bool const noAudio = m_config.audio_input_device ().isNull () && !(m_config.is_tci () && m_config.tci_audio ())
+    && !m_settings->value ("NBM/Sdr/Enabled", false).toBool ();   // con l'SDR l'audio arriva da li'
   if (noAudio)
     {
       auto * warn = new QLabel {tr ("⚠ No input sound card has been chosen: without audio nothing is decoded. Choose it in Settings › Audio (or use the radio's TCI audio)."), &dlg};
@@ -4157,6 +4158,9 @@ void MainWindow::nbmApplySdrConfig (bool restart)
             << c["backend"].toString () << ", centro " << c["centerHz"].toDouble () << " Hz, LO transverter "
             << c["loOffsetHz"].toDouble () << " Hz");
   if (restart && m_monitoring && !m_tci_audio) startSoundcardInputStream ();
+  // popup 7: ricezione dalla radio via TCI + secondo canale dall'SDR
+  if (m_tci_audio && !c["enabled"].toBool () && c["ch2Enabled"].toBool ())
+    QMetaObject::invokeMethod (sdr, "startSecondOnly", Qt::QueuedConnection);
 }
 
 void MainWindow::nbmSdrDialog ()
@@ -4224,7 +4228,7 @@ void MainWindow::nbmSdrDialog ()
   rsp->addWidget (agc);
   rsp->addStretch ();
   form->addRow (tr ("SDRplay RSP"), rsp);
-  auto * ch2 = new QCheckBox {tr ("Second channel (dual listening)")};
+  auto * ch2 = new QCheckBox {tr ("Second channel (dual listening; also with the radio as main receiver)")};
   ch2->setChecked (m_settings->value ("NBM/Sdr/Ch2Enabled", false).toBool ());
   auto * ch2f = new QDoubleSpinBox;
   ch2f->setDecimals (6);
@@ -4302,8 +4306,8 @@ void MainWindow::nbmSyncMsPills ()
 void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
 {
   QString const mode = m_settings->value ("NBM/Sdr/Ch2Mode", "FSK441").toString ();
-  double const tr = (m_mode == "MSK144" || m_mode == "FT8" || m_mode == "FT4") && m_TRperiod >= 15 ? m_TRperiod : 30.0;
-  qint64 const per = qint64 (tr * 1000);
+  double const trs = (m_mode == "MSK144" || m_mode == "FT8" || m_mode == "FT4") && m_TRperiod >= 15 ? m_TRperiod : 30.0;
+  qint64 const per = qint64 (trs * 1000);
   qint64 const idx = utcMs / per;
   if (m_nbmCh2Period >= 0 && idx != m_nbmCh2Period && m_nbmCh2Buf.size () >= 12000)
     {
@@ -4319,6 +4323,16 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
               m_nbmFastModeLabel = m_nbmMshv2->mode ();
               m_nbmFastFreqOverride = Frequency (m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble ());
               m_nbmSecondChannelLine = true;
+              if (m_nbmPing2)
+                {
+                  nbm::PingDecode d;
+                  d.utc = utc;
+                  d.t = t;
+                  d.snr = db;
+                  d.df = df;
+                  d.message = msg;
+                  m_nbmPing2->addDecode (d);
+                }
               LOG_INFO ("Doppio ascolto, " << m_nbmFastModeLabel << " " << m_nbmFastFreqOverride << " Hz: " << line);
               nbmFastDecodeLine (line);
               m_nbmSecondChannelLine = false;
@@ -4336,6 +4350,33 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
     m_nbmCh2Buf.clear ();
   m_nbmCh2Period = idx;
   m_nbmCh2Buf += x;
-  int const cap = int (tr * 12000);
+  int const cap = int (trs * 12000);
   if (m_nbmCh2Buf.size () > cap) m_nbmCh2Buf.remove (0, m_nbmCh2Buf.size () - cap);
+  // secondo display MS (ven 4/12: "due display MS"), con i ping cliccabili del secondo canale
+  if (!m_nbmPing2 && m_settings->value ("NBM/Sdr/Ch2Display", true).toBool ())
+    {
+      m_nbmPing2 = new nbm::PingDisplay {this};
+      m_nbmPing2->setMode ("MSK144");
+      m_nbmPing2->setWindowTitle (tr ("MS display, second channel: %1 MHz %2")
+                                  .arg (m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble () / 1e6, 0, 'f', 3).arg (mode));
+      if (auto * b = m_nbmPing2->findChild<QPushButton *> ("nbmPingMode_" + QString {mode}.replace ("ISCAT-A", "ISCAT").replace ("ISCAT-B", "ISCAT")))
+        {
+          QSignalBlocker block {m_nbmPing2.data ()};
+          b->setChecked (true);
+        }
+      for (auto * b : m_nbmPing2->findChildren<QPushButton *> ())
+        if (b->objectName ().startsWith ("nbmPingMode_")) b->setEnabled (false);   // il modo si sceglie in Sorgente SDR
+      connect (m_nbmPing2.data (), &nbm::PingDisplay::pick, this, [this] (double t0, double t1, bool wide) {
+          if (m_nbmMshv2 && !m_nbmCh2Buf.isEmpty ())
+            m_nbmMshv2->decodePick (m_nbmCh2Buf.constData (), m_nbmCh2Buf.size (), t0, t1, wide,
+                                    QDateTime::currentDateTimeUtc ().toString ("hhmmss"));
+        });
+      auto const g = m_settings->value ("NBM/PingDisplay2Geometry").toByteArray ();
+      if (!g.isEmpty ()) m_nbmPing2->restoreGeometry (g);
+      m_nbmPing2->show ();
+      LOG_INFO ("Doppio ascolto: aperto il display MS del secondo canale");
+    }
+  if (m_nbmPing2)
+    m_nbmPing2->feed (m_nbmCh2Buf.constData (), m_nbmCh2Buf.size (),
+                      QDateTime::fromMSecsSinceEpoch (idx * per, Qt::UTC).toString ("hhmmss"), trs);
 }
