@@ -1061,7 +1061,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   }
 
   // R7: server TCI per i programmi che parlano solo TCI (Strumenti), spento di serie.
-  // Porta di serie 50001: la 40001 e' quella dei server TCI delle radio (SunSDR, ANAN...)
+  // Porta di serie 41001: 40001 (ExpertSDR) e 50001 (Thetis) sono quelle dei server TCI delle radio
   {
     nbm::RigView view;
     view.frequency = [this] {return qint64 (m_operatingFrequency.rx ());};
@@ -1072,7 +1072,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     view.mode = [] {return QString {"PKTUSB"};};
     view.ptt = [this] {return m_transmitting || m_tune;};
     m_nbmTciServer = new nbm::TciServer {view, this};
-    auto const port = quint16 (m_settings->value ("NBM/TciServerPort", 50001).toUInt ());
+    auto const port = quint16 (m_settings->value ("NBM/TciServerPort", 41001).toUInt ());
     auto * act = new QAction {tr ("TCI server for other programs (ws://127.0.0.1:%1)").arg (port), this};
     act->setCheckable (true);
     act->setChecked (m_settings->value ("NBM/TciServer", false).toBool ());
