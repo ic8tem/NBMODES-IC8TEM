@@ -2108,7 +2108,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
       connect (under, &QAction::toggled, strike, [strike] (bool on) {if (on) strike->setChecked (false);});
       sub->addSeparator ();
       add (tr ("Yellow underline: has copied me (PSKReporter)"), "NBM/PskUnderline", true);
-      add (tr ("LoTW mark at the end of the line"), "NBM/LotwMark", false);
+      add (tr ("LoTW mark at the end of the line"), "NBM/LotwMark", true);
       m_nbmPsk = new nbm::PskHeard {&m_network_manager, this};
       nbmApplyWorkedStyle ();
     }

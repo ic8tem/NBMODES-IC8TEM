@@ -2081,7 +2081,7 @@ o contattare l&apos;assistenza DXLab all&apos;indirizzo DXLab@groups.io.</transl
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="347"/>
         <source>LoTW User</source>
-        <translation>Utente LoTW</translation>
+        <translation>Utente LoTW (pallino ● a destra, senza colore)</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="529"/>
