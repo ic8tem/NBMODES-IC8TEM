@@ -4158,6 +4158,9 @@ void MainWindow::nbmApplySdrConfig (bool restart)
             << c["backend"].toString () << ", centro " << c["centerHz"].toDouble () << " Hz, LO transverter "
             << c["loOffsetHz"].toDouble () << " Hz");
   if (restart && m_monitoring && !m_tci_audio) startSoundcardInputStream ();
+  // popup 7: ricezione dalla radio via TCI + secondo canale dall'SDR
+  if (m_tci_audio && !c["enabled"].toBool () && c["ch2Enabled"].toBool ())
+    QMetaObject::invokeMethod (sdr, "startSecondOnly", Qt::QueuedConnection);
 }
 
 void MainWindow::nbmSdrDialog ()
@@ -4225,7 +4228,7 @@ void MainWindow::nbmSdrDialog ()
   rsp->addWidget (agc);
   rsp->addStretch ();
   form->addRow (tr ("SDRplay RSP"), rsp);
-  auto * ch2 = new QCheckBox {tr ("Second channel (dual listening)")};
+  auto * ch2 = new QCheckBox {tr ("Second channel (dual listening; also with the radio as main receiver)")};
   ch2->setChecked (m_settings->value ("NBM/Sdr/Ch2Enabled", false).toBool ());
   auto * ch2f = new QDoubleSpinBox;
   ch2f->setDecimals (6);

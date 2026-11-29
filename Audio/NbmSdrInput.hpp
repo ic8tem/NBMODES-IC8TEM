@@ -54,8 +54,9 @@ namespace nbm
     // config: enabled (bool), backend (QString), device (file o DLL), centerHz, rate,
     // loOffsetHz (RF - FI del transverter), gainDb
     Q_SLOT void setConfig (QVariantMap config);
-    Q_SLOT void setDial (double rfHz);                 // frequenza della radio (RF)
-    bool sdrActive () const {return backend_ != nullptr;}
+    Q_SLOT void setDial (double rfHz);
+    Q_SLOT void startSecondOnly ();                    // popup 7 con audio TCI: solo il secondo canale dall'SDR                 // frequenza della radio (RF)
+    bool sdrActive () const {return sdrMain_;}
 
     Q_SLOT void start (QAudioDeviceInfo const&, int framesPerBuffer,
                        AudioDevice * sink, unsigned downSampleFactor,
@@ -70,7 +71,7 @@ namespace nbm
     Q_SIGNAL void secondChannel (QVector<short> samples12k, qint64 utcMs) const;
 
   private:
-    void startSdr (AudioDevice * sink);
+    void startSdr (AudioDevice * sink, bool main);   // main: l'SDR e' la ricezione principale
     void stopSdr ();
     void pump ();
     void applyDial ();
@@ -92,6 +93,7 @@ namespace nbm
     AudioDevice::Channel lastChannel_ {AudioDevice::Mono};
     double dialRf_ {0};
     bool suspended_ {false};
+    bool sdrMain_ {false};
     qint64 frames_ {0};
     int overflows_ {0};
   };

@@ -12576,8 +12576,8 @@ Controlla l&apos;antenna</translation>
         <translation>SDRplay RSP</translation>
     </message>
     <message>
-        <source>Second channel (dual listening)</source>
-        <translation>Secondo canale (doppio ascolto)</translation>
+        <source>Second channel (dual listening; also with the radio as main receiver)</source>
+        <translation>Secondo canale (doppio ascolto; anche con la radio come ricevitore principale)</translation>
     </message>
     <message>
         <source>Dual listening</source>
