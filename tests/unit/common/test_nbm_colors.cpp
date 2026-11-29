@@ -11,6 +11,8 @@
 #include "widgets/NbmRigServer.hpp"
 #include "logbook/NbmFilters.hpp"
 #include "widgets/NbmCluster.hpp"
+#include "widgets/NbmMshvImport.hpp"
+#include <QTemporaryDir>
 #include <QSignalSpy>
 #include <QTcpServer>
 #include <QTcpSocket>
@@ -164,6 +166,35 @@ private slots:
     QCOMPARE (s.reply ("T 1"), QString {"RPRT -11\n"});
     QVERIFY (s.reply ("\\dump_state").startsWith ("0\n2\n"));
     QCOMPARE (s.reply ("F abc"), QString {"RPRT -1\n"});
+  }
+
+  // G4 popup 6: lettura delle impostazioni di MSHV-IC8TEM
+  void mshvSettingsRead ()
+  {
+    QTemporaryDir dir;
+    QVERIFY (dir.isValid ());
+    QDir {dir.path ()}.mkpath ("settings");
+    {
+      QFile f {dir.filePath ("settings/ms_settings")};
+      QVERIFY (f.open (QIODevice::WriteOnly | QIODevice::Text));
+      f.write ("[ms_settings]\ncom_port_name=COM5\ncom_port_baud=19200\ncom_port_ptt_rts_dtr=2\n"
+               "def_dec_depth=MSK144=2#FT8=3#Q65=1\noffset_trsv_rig_parms=6m=0|0#2m=1|116000000\n");
+    }
+    {
+      QFile f {dir.filePath ("settings/ms_macros")};
+      QVERIFY (f.open (QIODevice::WriteOnly | QIODevice::Text));
+      f.write ("macr_my_call=IC8TEM\nmacr_my_loc=JN70CN\n");
+    }
+    nbm::MshvSettings ms;
+    QVERIFY (ms.load (dir.path ()));
+    QCOMPARE (ms.value ("com_port_name"), QString {"COM5"});
+    QCOMPARE (ms.value ("macr_my_call"), QString {"IC8TEM"});
+    QCOMPARE (ms.ptt (), QString {"CAT"});
+    QCOMPARE (ms.depth (), QString {"Deep"});
+    QCOMPARE (ms.depth ("Q65"), QString {"Fast"});
+    QCOMPARE (ms.transverterOffsets ().value ("2m"), QString {"116000000"});
+    QVERIFY (!ms.transverterOffsets ().contains ("6m"));
+    QVERIFY (!nbm::MshvSettings {}.load (dir.filePath ("nothing")));
   }
 
   // G4 popup 10: righe del DX cluster

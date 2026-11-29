@@ -86,6 +86,7 @@
 #include "widegraph.h"
 #include "NbmRigServer.hpp"
 #include "NbmCluster.hpp"
+#include "NbmMshvImport.hpp"
 #include <QTableWidget>
 #include <QHeaderView>
 #include <QInputDialog>
@@ -1099,6 +1100,20 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
   // G4 popup 5, 10, 11: DX cluster
   nbmSetupCluster ();
+
+  // G4 popup 6: importazione da MSHV-IC8TEM voce per voce (menu File)
+  {
+    auto * act = new QAction {tr ("Import settings from MSHV-IC8TEM…"), this};
+    connect (act, &QAction::triggered, this, [this] {nbmImportMshv ();});
+    ui->menuFile->insertAction (ui->menuFile->actions ().value (0), act);
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_MSHV_DEMO"))
+      QTimer::singleShot (5000, this, [this] {nbmImportMshv ();});
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_PREFILL_DEMO"))
+      QTimer::singleShot (5000, this, [this] {
+          m_config.nbm_set_prefill ({{"callsign", "IC8TEM"}, {"grid", "JN70CN"}, {"ptt", "CAT"}, {"cat_baud", "19200"}});
+          ui->actionSettings->trigger ();
+        });
+  }
 
   // D3: Q65 Pile-up dal menu Decodifica (in WSJT-X: Ctrl+clic destro sul pulsante Q65)
   {
@@ -3132,4 +3147,238 @@ void MainWindow::nbmClusterSpotDialog (QString const& decodedLine)
   if (dlg.exec () != QDialog::Accepted || c->text ().trimmed ().isEmpty ()) return;
   LOG_INFO ("DX cluster: spot " << f->text () << ' ' << c->text () << ' ' << comment->text ());
   m_nbmCluster->sendSpot (f->text ().replace (',', '.').toDouble (), c->text ().trimmed ().toUpper (), comment->text ().trimmed ());
+}
+
+// ---------------------------------------------------------------- G4 popup 6: importazione da MSHV-IC8TEM
+void MainWindow::nbmImportMshv ()
+{
+  // cartella di MSHV-IC8TEM: posti abituali, altrimenti la sceglie l'operatore
+  QStringList guesses;
+  for (auto const& base : {QDir::homePath (), QString {"C:/"}, QString {"D:/"}, QDir::homePath () + "/Desktop",
+                           QCoreApplication::applicationDirPath () + "/.."})
+    for (auto const& name : {"MSHV-IC8TEM", "MSHV_IC8TEM", "MSHV-IC8TEM-2", "MSHV"})
+      guesses << QDir {base}.absoluteFilePath (name);
+  QString folder;
+  for (auto const& g : guesses) if (!nbm::MshvSettings::settingsFolder (g).isEmpty ()) {folder = g; break;}
+  if (folder.isEmpty () || !qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
+    {
+      auto const chosen = qEnvironmentVariableIsSet ("NBM_MSHV_DEMO") ? qEnvironmentVariable ("NBM_MSHV_DEMO")
+        : QFileDialog::getExistingDirectory (this, tr ("MSHV-IC8TEM folder (the one with settings/ms_settings)"),
+                                             folder.isEmpty () ? QDir::homePath () : folder);
+      if (chosen.isEmpty ()) return;
+      folder = chosen;
+    }
+  nbm::MshvSettings ms;
+  if (!ms.load (folder))
+    {
+      nbmShowError (tr ("Import from MSHV-IC8TEM"), tr ("No MSHV-IC8TEM settings in %1 (settings/ms_settings not found)")
+                    .arg (QDir::toNativeSeparators (folder)));
+      return;
+    }
+  LOG_INFO ("Importazione da MSHV-IC8TEM: " << folder << ", " << ms.values.size () << " voci lette (sola lettura)");
+
+  struct Item
+  {
+    Item (QString const& n, QString const& m, QString const& b) : name {n}, mshv {m}, nbm {b} {}
+    QString name, mshv, nbm, status;
+    bool importable {true};
+    bool safe {false};
+    std::function<void (QVariantMap &)> apply;
+  };
+  QList<Item> items;
+  QRegularExpression const callRe {"^[A-Z0-9]{1,3}[0-9][A-Z0-9]{0,4}(/[A-Z0-9]{1,4})?$", QRegularExpression::CaseInsensitiveOption};
+  QRegularExpression const gridRe {"^[A-R]{2}[0-9]{2}([A-X]{2})?$", QRegularExpression::CaseInsensitiveOption};
+  auto const ok = [] (QString const& t) {return QString {"✓ "} + t;};
+  auto const warn = [] (QString const& t) {return QString {"⚠ "} + t;};
+  {
+    auto const v = ms.value ("macr_my_call").toUpper ();
+    Item it {tr ("Callsign"), v, m_config.my_callsign ()};
+    it.safe = callRe.match (v).hasMatch ();
+    it.importable = !v.isEmpty ();
+    it.status = it.safe ? ok (tr ("valid callsign: importable")) : warn (tr ("callsign not valid or empty"));
+    it.apply = [v] (QVariantMap & m) {m["callsign"] = v;};
+    items << it;
+  }
+  {
+    auto const v = ms.value ("macr_my_loc").toUpper ();
+    Item it {tr ("Locator"), v, m_config.my_grid ()};
+    it.safe = gridRe.match (v).hasMatch ();
+    it.importable = !v.isEmpty ();
+    it.status = it.safe ? ok (tr ("valid locator: importable")) : warn (tr ("locator not valid or empty"));
+    it.apply = [v] (QVariantMap & m) {m["grid"] = v;};
+    items << it;
+  }
+  {
+    auto const v = ms.value ("default_rig_name");
+    Item it {tr ("Radio"), v, m_config.rig_name ()};
+    it.importable = !v.isEmpty () && !v.contains ("None", Qt::CaseInsensitive);
+    it.safe = it.importable;
+    it.status = it.importable ? ok (tr ("check the model in Settings › Radio before OK")) : warn (tr ("no radio in MSHV-IC8TEM"));
+    it.apply = [v] (QVariantMap & m) {m["rig"] = v;};
+    items << it;
+  }
+  {
+    auto const port = ms.value ("com_port_name");
+    auto const baud = ms.value ("com_port_baud");
+    bool present {false};
+    for (auto const& p : QSerialPortInfo::availablePorts ())
+      if (p.portName ().compare (port, Qt::CaseInsensitive) == 0 || p.systemLocation () == port) present = true;
+    Item it {tr ("CAT port"), QString {"%1 · %2 · %3"}.arg (ms.value ("default_rig_name"), port, baud),
+             QString {"%1 · %2 · %3"}.arg (m_config.rig_name (), m_settings->value ("CATSerialPort").toString (),
+                                           m_settings->value ("CATSerialRate").toString ())};
+    it.importable = !port.isEmpty ();
+    it.safe = present;
+    it.status = present ? ok (tr ("%1 present: importable").arg (port))
+                        : warn (tr ("%1 not found on this computer: import only if you connect it later").arg (port));
+    it.apply = [port, baud] (QVariantMap & m) {m["cat_port"] = port; if (!baud.isEmpty ()) m["cat_baud"] = baud;};
+    items << it;
+  }
+  {
+    auto const v = ms.ptt ();
+    Item it {tr ("PTT"), v, {}};
+    it.importable = !v.isEmpty ();
+    it.safe = it.importable;
+    it.status = it.importable ? ok (tr ("PTT method: importable")) : warn (tr ("not set"));
+    it.apply = [v] (QVariantMap & m) {m["ptt"] = v;};
+    items << it;
+  }
+  auto audioItem = [&] (QString const& name, QString const& key, QAudio::Mode mode, QString const& nbmName, QString const& prefillKey) {
+      auto const v = ms.value (key);
+      bool present {false};
+      for (auto const& d : QAudioDeviceInfo::availableDevices (mode)) if (d.deviceName () == v) present = true;
+      Item it {name, v, nbmName};
+      it.importable = !v.isEmpty ();
+      it.safe = present;
+      it.status = present ? ok (tr ("sound card present: importable")) : warn (tr ("sound card not found with this name"));
+      it.apply = [v, prefillKey] (QVariantMap & m) {m[prefillKey] = v;};
+      items << it;
+    };
+  audioItem (tr ("Sound card input"), "default_device_alsa", QAudio::AudioInput, m_config.audio_input_device ().deviceName (), "audio_in");
+  audioItem (tr ("Sound card output"), "default_out_dev", QAudio::AudioOutput, m_config.audio_output_device ().deviceName (), "audio_out");
+  {
+    auto const v = ms.depth ();
+    QString cur = ui->actionDeepestDecode->isChecked () ? "Deep" : ui->actionMediumDecode->isChecked () ? "Normal" : "Fast";
+    Item it {tr ("FT8 decode depth"), v, cur};
+    it.importable = !v.isEmpty ();
+    it.safe = it.importable;
+    it.status = it.importable ? ok (tr ("importable")) : warn (tr ("not set"));
+    it.apply = [v] (QVariantMap & m) {m["nbm_depth"] = v;};
+    items << it;
+  }
+  {
+    auto const off = ms.transverterOffsets ();
+    QStringList t;
+    for (auto i = off.begin (); i != off.end (); ++i) t << i.key () + " " + i.value ();
+    Item it {tr ("Transverter offsets"), t.isEmpty () ? tr ("none") : t.join (", "), tr ("Settings › Frequencies › Station information")};
+    it.importable = false;
+    it.status = t.isEmpty () ? ok (tr ("nothing to import")) : warn (tr ("to be entered by hand (with the TX offset column)"));
+    items << it;
+  }
+  {
+    auto const v = ms.value ("net_rig_srv_port");
+    Item it {tr ("Network rig server port"), v, m_settings->value ("NBM/RigctldPort", 4532).toString ()};
+    bool num {false};
+    auto const port = v.toUInt (&num);
+    it.importable = num && port > 0 && port < 65536;
+    it.safe = it.importable;
+    it.status = it.importable ? ok (tr ("importable (rigctld server, Tools)")) : warn (tr ("not set"));
+    it.apply = [port] (QVariantMap & m) {m["nbm_rigctld_port"] = port;};
+    items << it;
+  }
+
+  QVariantMap chosen;
+  QStringList imported, skipped;
+  QDialog dlg {this};
+  dlg.setWindowTitle (tr ("Import from MSHV-IC8TEM item by item"));
+  dlg.setMinimumWidth (560);
+  auto * v = new QVBoxLayout {&dlg};
+  auto * title = new QLabel {QString {"⇪ "} + tr ("Import from MSHV-IC8TEM item by item"), &dlg};
+  title->setObjectName ("nbmCardTitle");
+  v->addWidget (title);
+  auto * counter = new QLabel {&dlg};
+  counter->setObjectName ("nbmMuted");
+  auto * name = new QLabel {&dlg};
+  name->setStyleSheet ("font-weight: 600;");
+  auto * grid = new QGridLayout;
+  auto * mshvVal = new QLabel {&dlg};
+  auto * nbmVal = new QLabel {&dlg};
+  mshvVal->setTextInteractionFlags (Qt::TextSelectableByMouse);
+  grid->addWidget (new QLabel {"MSHV-IC8TEM", &dlg}, 0, 0);
+  grid->addWidget (mshvVal, 0, 1);
+  grid->addWidget (new QLabel {"NBMODES", &dlg}, 1, 0);
+  grid->addWidget (nbmVal, 1, 1);
+  grid->setColumnStretch (1, 1);
+  auto * status = new QLabel {&dlg};
+  status->setWordWrap (true);
+  v->addWidget (counter);
+  v->addWidget (name);
+  v->addLayout (grid);
+  v->addWidget (status);
+  auto * buttons = new QHBoxLayout;
+  auto * importBtn = new QPushButton {tr ("Import"), &dlg};
+  auto * skipBtn = new QPushButton {tr ("Skip"), &dlg};
+  auto * safeBtn = new QPushButton {tr ("Import all the safe ones"), &dlg};
+  buttons->addWidget (importBtn);
+  buttons->addWidget (skipBtn);
+  buttons->addStretch (1);
+  buttons->addWidget (safeBtn);
+  v->addLayout (buttons);
+  int index = 0;
+  std::function<void ()> show;
+  show = [&] {
+      if (index >= items.size ()) {dlg.accept (); return;}
+      auto const& it = items[index];
+      counter->setText (tr ("Item %1 of %2").arg (index + 1).arg (items.size ()));
+      name->setText (it.name);
+      mshvVal->setText (it.mshv.isEmpty () ? "—" : it.mshv);
+      nbmVal->setText (it.nbm.isEmpty () ? "—" : it.nbm);
+      status->setText (it.status);
+      status->setStyleSheet (it.safe || !it.importable ? QString {} : QString {"color: #b26a00;"});
+      importBtn->setEnabled (it.importable);
+    };
+  connect (importBtn, &QPushButton::clicked, &dlg, [&] {
+      auto const& it = items[index];
+      if (it.apply) it.apply (chosen);
+      imported << it.name;
+      ++index;
+      show ();
+    });
+  connect (skipBtn, &QPushButton::clicked, &dlg, [&] {
+      skipped << items[index].name;
+      ++index;
+      show ();
+    });
+  connect (safeBtn, &QPushButton::clicked, &dlg, [&] {
+      for (; index < items.size (); ++index)
+        {
+          auto const& it = items[index];
+          if (it.importable && it.safe && it.apply) {it.apply (chosen); imported << it.name;}
+          else skipped << it.name;
+        }
+      dlg.accept ();
+    });
+  show ();
+  if (qEnvironmentVariableIsSet ("NBM_MSHV_DEMO"))
+    QTimer::singleShot (6000, &dlg, [&] {index = 3; show ();});
+  if (qEnvironmentVariableIsSet ("NBM_MSHV_DEMO")) QTimer::singleShot (30000, &dlg, &QDialog::reject);
+  if (dlg.exec () != QDialog::Accepted && imported.isEmpty ()) return;
+  LOG_INFO ("Importazione da MSHV-IC8TEM: importate " << imported.join (", ") << "; saltate " << skipped.join (", "));
+  // voci di NBMODES applicate subito
+  if (chosen.contains ("nbm_depth"))
+    {
+      auto const d = chosen.take ("nbm_depth").toString ();
+      auto * a = d == "Deep" ? ui->actionDeepestDecode : d == "Normal" ? ui->actionMediumDecode : ui->actionQuickDecode;
+      if (!a->isChecked ()) a->trigger ();
+    }
+  if (chosen.contains ("nbm_rigctld_port"))
+    m_settings->setValue ("NBM/RigctldPort", chosen.take ("nbm_rigctld_port").toUInt ());
+  // voci delle Impostazioni: si aprono gia' compilate, l'operatore controlla e conferma con OK
+  if (!chosen.isEmpty ())
+    {
+      m_config.nbm_set_prefill (chosen);
+      MessageBox::information_message (this, tr ("Import from MSHV-IC8TEM"),
+        tr ("Settings will now open with the imported values already filled in (%1). Check them and press OK to keep them, "
+            "Cancel to discard them. MSHV-IC8TEM's files have not been changed.").arg (chosen.keys ().join (", ")));
+      if (!qEnvironmentVariableIsSet ("NBM_TEST_GUI")) ui->actionSettings->trigger ();
+    }
 }

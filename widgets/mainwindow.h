@@ -1346,6 +1346,7 @@ private:
   void nbmClusterRefresh ();
   void nbmClusterSpotDialog (QString const& decodedLine);
   void nbmApplyClusterSettings ();
+  void nbmImportMshv ();   // G4 popup 6
   void nbmLoadFilter ();
   void nbmFilterDialog ();
   bool nbmFilterAccepts (DecodedText const&);

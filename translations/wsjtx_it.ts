@@ -12159,6 +12159,146 @@ Controlla l&apos;antenna</translation>
         <source>✗ %1: %2</source>
         <translation>✗ %1: %2</translation>
     </message>
+    <message>
+        <source>%1 not found on this computer: import only if you connect it later</source>
+        <translation>%1 non trovata su questo computer: importala solo se la colleghi dopo</translation>
+    </message>
+    <message>
+        <source>%1 present: importable</source>
+        <translation>%1 presente: importabile</translation>
+    </message>
+    <message>
+        <source>CAT port</source>
+        <translation>Porta CAT</translation>
+    </message>
+    <message>
+        <source>FT8 decode depth</source>
+        <translation>Profondità di decodifica FT8</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Importa</translation>
+    </message>
+    <message>
+        <source>Import all the safe ones</source>
+        <translation>Importa tutte le sicure</translation>
+    </message>
+    <message>
+        <source>Import from MSHV-IC8TEM</source>
+        <translation>Importazione da MSHV-IC8TEM</translation>
+    </message>
+    <message>
+        <source>Import from MSHV-IC8TEM item by item</source>
+        <translation>Importazione da MSHV-IC8TEM voce per voce</translation>
+    </message>
+    <message>
+        <source>Import settings from MSHV-IC8TEM…</source>
+        <translation>Importa impostazioni da MSHV-IC8TEM…</translation>
+    </message>
+    <message>
+        <source>Item %1 of %2</source>
+        <translation>Voce %1 di %2</translation>
+    </message>
+    <message>
+        <source>MSHV-IC8TEM folder (the one with settings/ms_settings)</source>
+        <translation>Cartella di MSHV-IC8TEM (quella con settings/ms_settings)</translation>
+    </message>
+    <message>
+        <source>Network rig server port</source>
+        <translation>Porta del server radio di rete</translation>
+    </message>
+    <message>
+        <source>No MSHV-IC8TEM settings in %1 (settings/ms_settings not found)</source>
+        <translation>Nessuna impostazione di MSHV-IC8TEM in %1 (settings/ms_settings non trovato)</translation>
+    </message>
+    <message>
+        <source>PTT</source>
+        <translation>PTT</translation>
+    </message>
+    <message>
+        <source>PTT method: importable</source>
+        <translation>metodo PTT: importabile</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Radio</translation>
+    </message>
+    <message>
+        <source>Settings will now open with the imported values already filled in (%1). Check them and press OK to keep them, Cancel to discard them. MSHV-IC8TEM&apos;s files have not been changed.</source>
+        <translation>Ora si aprono le Impostazioni con i valori importati già compilati (%1). Controllali e premi OK per tenerli, Annulla per scartarli. I file di MSHV-IC8TEM non sono stati modificati.</translation>
+    </message>
+    <message>
+        <source>Settings › Frequencies › Station information</source>
+        <translation>Impostazioni › Frequenze › Stazioni</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <translation>Salta</translation>
+    </message>
+    <message>
+        <source>Sound card input</source>
+        <translation>Scheda audio ingresso</translation>
+    </message>
+    <message>
+        <source>Sound card output</source>
+        <translation>Scheda audio uscita</translation>
+    </message>
+    <message>
+        <source>Transverter offsets</source>
+        <translation>Offset del transverter</translation>
+    </message>
+    <message>
+        <source>callsign not valid or empty</source>
+        <translation>nominativo non valido o vuoto</translation>
+    </message>
+    <message>
+        <source>check the model in Settings › Radio before OK</source>
+        <translation>controlla il modello in Impostazioni › Radio prima di OK</translation>
+    </message>
+    <message>
+        <source>importable</source>
+        <translation>importabile</translation>
+    </message>
+    <message>
+        <source>importable (rigctld server, Tools)</source>
+        <translation>importabile (server rigctld, Strumenti)</translation>
+    </message>
+    <message>
+        <source>locator not valid or empty</source>
+        <translation>locatore non valido o vuoto</translation>
+    </message>
+    <message>
+        <source>no radio in MSHV-IC8TEM</source>
+        <translation>nessuna radio in MSHV-IC8TEM</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>nessuno</translation>
+    </message>
+    <message>
+        <source>nothing to import</source>
+        <translation>niente da importare</translation>
+    </message>
+    <message>
+        <source>sound card not found with this name</source>
+        <translation>scheda audio non trovata con questo nome</translation>
+    </message>
+    <message>
+        <source>sound card present: importable</source>
+        <translation>scheda audio presente: importabile</translation>
+    </message>
+    <message>
+        <source>to be entered by hand (with the TX offset column)</source>
+        <translation>da inserire a mano (con la colonna offset TX)</translation>
+    </message>
+    <message>
+        <source>valid callsign: importable</source>
+        <translation>nominativo valido: importabile</translation>
+    </message>
+    <message>
+        <source>valid locator: importable</source>
+        <translation>locatore valido: importabile</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -744,6 +744,8 @@ private:
 
   void find_audio_devices ();
   QAudioDeviceInfo find_audio_device (QAudio::Mode, QComboBox *, QString const& device_name);
+  void nbm_apply_prefill ();
+  QVariantMap nbm_prefill_;
   void load_audio_devices (QAudio::Mode, QComboBox *, QAudioDeviceInfo *);
   void update_audio_channels (QComboBox const *, int, QComboBox *, bool);
 
@@ -4918,8 +4920,45 @@ int Configuration::impl::exec ()
   fill_port_combo_box (ui_->footswitch_port_combo_box);
 
   initialize_models ();
+  nbm_apply_prefill ();
 
   return QDialog::exec();
+}
+
+void Configuration::nbm_set_prefill (QVariantMap const& values) {m_->nbm_prefill_ = values;}
+
+void Configuration::impl::nbm_apply_prefill ()
+{
+  if (nbm_prefill_.isEmpty ()) return;
+  auto const v = nbm_prefill_;
+  nbm_prefill_.clear ();
+  if (v.contains ("callsign")) ui_->callsign_line_edit->setText (v["callsign"].toString ());
+  if (v.contains ("grid")) ui_->grid_line_edit->setText (v["grid"].toString ());
+  if (v.contains ("rig"))
+    {
+      auto const i = ui_->rig_combo_box->findText (v["rig"].toString (), Qt::MatchFixedString);
+      if (i >= 0) ui_->rig_combo_box->setCurrentIndex (i);
+    }
+  if (v.contains ("cat_port")) ui_->CAT_port_combo_box->setCurrentText (v["cat_port"].toString ());
+  if (v.contains ("cat_baud")) ui_->CAT_serial_baud_combo_box->setCurrentText (v["cat_baud"].toString ());
+  if (v.contains ("ptt"))
+    {
+      static QMap<QString, int> const ids {{"VOX", TransceiverFactory::PTT_method_VOX}, {"CAT", TransceiverFactory::PTT_method_CAT},
+                                           {"DTR", TransceiverFactory::PTT_method_DTR}, {"RTS", TransceiverFactory::PTT_method_RTS}};
+      auto const id = ids.value (v["ptt"].toString (), -1);
+      if (id >= 0 && ui_->PTT_method_button_group->button (id)) ui_->PTT_method_button_group->button (id)->setChecked (true);
+    }
+  if (v.contains ("audio_in"))
+    {
+      next_audio_input_device_ = find_audio_device (QAudio::AudioInput, ui_->sound_input_combo_box, v["audio_in"].toString ());
+      update_audio_channels (ui_->sound_input_combo_box, ui_->sound_input_combo_box->currentIndex (), ui_->sound_input_channel_combo_box, false);
+    }
+  if (v.contains ("audio_out"))
+    {
+      next_audio_output_device_ = find_audio_device (QAudio::AudioOutput, ui_->sound_output_combo_box, v["audio_out"].toString ());
+      update_audio_channels (ui_->sound_output_combo_box, ui_->sound_output_combo_box->currentIndex (), ui_->sound_output_channel_combo_box, true);
+    }
+  LOG_INFO ("Impostazioni: valori importati da MSHV-IC8TEM gia' compilati, da confermare con OK");
 }
 
 TransceiverFactory::ParameterPack Configuration::impl::gather_rig_data ()
