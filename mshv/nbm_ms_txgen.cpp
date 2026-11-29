@@ -7,6 +7,7 @@
 #include <ctype.h>
 #include <vector>
 #include <QString>
+#include "HvMsPlayer/libsound/HvGenMsk/genmesage_msk.h"
 #define _FSK441_DH_
 #define _JTMS_DH_
 #define _ISCAT_DH_
@@ -429,6 +430,23 @@ int nbm_ms_txgen (char const * message, int modeId, std::vector<float> & out4410
 
 int nbm_ms_txgen_48k (char const * message, int modeId, std::vector<float> & out48000)
 {
+  if (modeId == 12)
+    {
+      // MSKMS (MSK144 con i rapporti in dB dei modi MS, MSHV): genmsk lavora gia' a 12000*4 = 48000 Hz
+      char msg[430];
+      memset (msg, ' ', sizeof msg);
+      int const n0 = int (strlen (message));
+      for (int i = 0; i < n0 && i < 420; ++i) msg[i] = char (toupper (message[i]));
+      msg[37] = 0;
+      std::vector<int> w (48000);
+      int i4tone[234] {};
+      GenMsk gen {false};
+      int const n = gen.genmsk (msg, 1.0, i4tone, true, w.data (), 48000.0, 4.0, 0, 12, true);
+      if (n <= 0) return 0;
+      out48000.resize (30 * 48000);
+      for (int i = 0; i < 30 * 48000; ++i) out48000[i] = float (w[i % n] / 8388607.0);
+      return 30 * 48000;
+    }
   std::vector<float> a;
   int const n = nbm_ms_txgen (message, modeId, a);
   if (n <= 0) return 0;

@@ -2052,7 +2052,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
             m_nbmMsPills[m] = a;
             return a;
           };
-        bars->addModeGroup (QList<MI> {{"MSK144", ui->actionMSK144}, {"MSKMS", nullptr}, {"FSK441", msPill ("FSK441")},
+        bars->addModeGroup (QList<MI> {{"MSK144", ui->actionMSK144}, {"MSKMS", msPill ("MSKMS")}, {"FSK441", msPill ("FSK441")},
                                        {"JTMS", msPill ("JTMS")}, {"ISCAT", msPill ("ISCAT")}, {"JT6M", msPill ("JT6M")}});
         m_nbmBars = bars;
         bars->addModeGroup (QList<MI> {{"PI4", nullptr}, {"WSPR", ui->actionWSPR}, {"Echo", ui->actionEcho}});

@@ -22,6 +22,7 @@ namespace nbm
     auto const u = n.toUpper ();
     if (u == "FT8") return 11;     // MSHV: FT8 e FT4 (per il secondo canale e l'ascolto a banda larga)
     if (u == "FT4") return 13;
+    if (u == "MSKMS") return 12;   // MSK144 con rapporti in dB dei modi MS (MSHV)
     return ids.indexOf (u);
   }
 
@@ -112,7 +113,7 @@ namespace nbm
   void MshvEngine::decodePeriod (short const * x, int n, QString const& utc)
   {
     if (!dec_ || mode_.isEmpty () || n < 12000) return;
-    if (mode_ == "MSK144" || mode_ == "FT8" || mode_ == "FT4") buf_.assign (x, x + n);   // MSHV: 12000 Hz
+    if (mode_ == "MSK144" || mode_ == "MSKMS" || mode_ == "FT8" || mode_ == "FT4") buf_.assign (x, x + n);   // MSHV: 12000 Hz
     else buf_ = resample12kTo11025 (x, n);
     picking_ = false;
     busy_ = true;
