@@ -34,6 +34,8 @@ namespace nbm
 
     // utc, t (s), durata (ms), dB, DF (Hz), messaggio
     Q_SIGNAL void decoded (QString const& utc, double t, int ms, int db, int df, QString const& message, bool picked);
+    Q_SIGNAL void finished ();               // fine di una decodifica (per mettere in fila piu' periodi o canali)
+    bool busy () const {return busy_;}
 
   private:
     void ensure ();
@@ -41,6 +43,7 @@ namespace nbm
     QString mode_;
     bool picking_ {false};
     bool allowMsk144_ {false};
+    bool busy_ {false};
     std::vector<int> buf_;
   };
 }

@@ -13,15 +13,16 @@
 static bool roundTrip (int mode, char const * msg, bool cont)
 {
   std::vector<float> w;
-  int const n = nbm_ms_txgen (msg, mode, w);
-  if (n < 30 * 44100) return false;
-  std::vector<int> raw (15 * 11025);
+  bool const msk = mode == 12;                       // MSKMS: 48 kHz -> 12 kHz
+  int const n = msk ? nbm_ms_txgen_48k (msg, mode, w) : nbm_ms_txgen (msg, mode, w);
+  if (n < 30 * (msk ? 48000 : 44100)) return false;
+  std::vector<int> raw (15 * (msk ? 12000 : 11025));
   std::mt19937 rng (1);
   std::normal_distribution<double> g (0, 300);
   for (size_t i = 0; i < raw.size (); i++)
     {
       double const s = (w[4*i] + w[4*i+1] + w[4*i+2] + w[4*i+3]) / 4;
-      double const t = i / 11025.0;
+      double const t = i / (msk ? 12000.0 : 11025.0);
       double const env = cont ? 1.0 : ((t > 4 && t < 4.6) || (t > 10 && t < 10.8) ? 1.0 : 0.0);
       raw[i] = int (g (rng) + env * 3000 * s);
     }
@@ -45,7 +46,7 @@ int main (int argc, char ** argv)
 {
   QCoreApplication app (argc, argv);
   struct {int id; char const * name; bool cont;} const modes[] {
-    {1, "JTMS", false}, {2, "FSK441", false}, {3, "FSK315", false},
+    {12, "MSKMS", false}, {1, "JTMS", false}, {2, "FSK441", false}, {3, "FSK315", false},
     {4, "ISCAT-A", true}, {5, "ISCAT-B", true}, {6, "JT6M", true}};
   int bad = 0;
   for (auto const& m : modes)

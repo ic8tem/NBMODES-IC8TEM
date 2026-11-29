@@ -19,20 +19,48 @@ namespace nbm
   {
     // ordine di ModeStr in MSHV: MSK144, JTMS, FSK441, FSK315, ISCAT-A, ISCAT-B, JT6M
     static QStringList const ids {"MSK144", "JTMS", "FSK441", "FSK315", "ISCAT-A", "ISCAT-B", "JT6M"};
-    return ids.indexOf (n.toUpper ());
+    auto const u = n.toUpper ();
+    if (u == "FT8") return 11;     // MSHV: FT8 e FT4 (per il secondo canale e l'ascolto a banda larga)
+    if (u == "FT4") return 13;
+    if (u == "MSKMS") return 12;   // MSK144 con rapporti in dB dei modi MS (MSHV)
+    return ids.indexOf (u);
   }
 
   void MshvEngine::ensure ()
   {
     if (dec_) return;
+    DecoderMs::nbm_lazy_subdecoders = true;   // T1: solo i sotto-decoder del modo usato (FSK441: 14 MB invece di 104)
     dec_ = new DecoderMs {""};   // sul heap: l'oggetto ha buffer molto grandi
     connect (dec_, &DecoderMs::EmitDecodetText, this, [this] (QStringList l, bool, bool) {
-        // MSHV: utc, t, durata ms, dB, rpt, ..., messaggio, DF
-        if (l.size () < 7) return;
-        auto const msg = l.value (6).trimmed ();
+        // le righe di MSHV cambiano da modo a modo:
+        //  MS (MSK144, JTMS, FSK, ISCAT): utc, t, durata ms, dB, ..., messaggio (6), DF (7)
+        //  JT6M: utc, t, ..., messaggio (5)
+        //  FT8/FT4: utc, dB, dt, DF, messaggio (4), ..., frequenza audio (ultimo)
+        auto const at = [&l] (int i) {return l.value (i).trimmed ();};
+        if (mode_ == "FT8" || mode_ == "FT4")
+          {
+            if (l.size () < 5 || at (4).isEmpty ()) return;
+            Q_EMIT decoded (at (0), at (2).toDouble (), 0, at (1).toInt (), at (l.size () - 1).toInt (), at (4), picking_);
+            return;
+          }
+        int const mi = mode_ == "JT6M" ? 5 : 6;
+        if (l.size () <= mi) return;
+        auto const msg = at (mi);
         if (msg.isEmpty ()) return;
-        Q_EMIT decoded (l.value (0).trimmed (), l.value (1).toDouble (), l.value (2).toInt (), l.value (3).toInt (),
-                        l.value (7).toInt (), msg, picking_);
+        int df = 0;
+        if (l.size () > mi + 1)
+          {
+            auto d = at (l.size () - 1);
+            d.remove ('*');
+            df = d.trimmed ().toInt ();
+            if (mode_ != "JT6M" && mode_ != "MSK144") df = at (mi + 1).remove ('*').trimmed ().toInt ();
+          }
+        Q_EMIT decoded (at (0), at (1).toDouble (), mode_ == "JT6M" ? 0 : at (2).toInt (), at (3).toInt (), df, msg, picking_);
+      }, Qt::QueuedConnection);
+    connect (dec_, &DecoderMs::EmitDecode, this, [this] (bool on, int) {
+        if (on) return;
+        busy_ = false;
+        Q_EMIT finished ();
       }, Qt::QueuedConnection);
     LOG_INFO ("Modi MS di MSHV: decoder creato");
   }
@@ -85,9 +113,10 @@ namespace nbm
   void MshvEngine::decodePeriod (short const * x, int n, QString const& utc)
   {
     if (!dec_ || mode_.isEmpty () || n < 12000) return;
-    if (mode_ == "MSK144") buf_.assign (x, x + n);       // MSK144 di MSHV lavora a 12000 Hz
+    if (mode_ == "MSK144" || mode_ == "MSKMS" || mode_ == "FT8" || mode_ == "FT4") buf_.assign (x, x + n);   // MSHV: 12000 Hz
     else buf_ = resample12kTo11025 (x, n);
     picking_ = false;
+    busy_ = true;
     dec_->SetDecode (buf_.data (), int (buf_.size ()), utc, 0, 0, false, false, false);
   }
 

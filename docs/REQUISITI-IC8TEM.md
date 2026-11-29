@@ -97,7 +97,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | D2 | FT8 recupero drift (MadModem) | FATTO rc4a (metodo MadModem nel decoder FT8: da 144 MHz, solo se il DX o un segnale vicino a RX non e' decodificato; ricerca sui sincronismi, de-chirp, LDPC+CRC normali; righe con "d". Simulazioni: drift 1,0 Hz/s 1->10/10, 1,8 Hz/s 0->10/10, -1,5 Hz/s a -20 dB 0->9/10, nessuna decodifica falsa in piu', +0,07 s) |
 | D3 | Q65 Pile-up da MSHV-IC8TEM | FATTO rc4a: menu Decodifica › Q65 Pile-up, elenco chiamanti nella scheda Q65 (clic = chiama, # = ti ha copiato, FTOL multiplo) |
 | D4 | NB2 con e senza, AP storico, decoder SD MSHV, superldpc Decodium | PARZIALE rc4a: NB2 "con e senza" FT8 (impulsi 0/10 → 10/10 in simulazione, nessun falso), AP storico = hint JTDX; decoder SD MSHV e superldpc Decodium da verificare |
-| D5 | Modi MSKMS, FSK441, JTMS, ISCAT, JT6M | FATTO per 2/12 (MSKMS escluso): ricezione e trasmissione di JTMS, FSK441, FSK315, ISCAT-A/B, JT6M con i decoder e i generatori di MSHV (LZ2HV) dentro NBMODES; il modo scelto nel display MS vale in RX e TX; righe in Attivita' di banda e in ALL.TXT col nome del modo; collaudo automatico andata/ritorno dei 6 modi (nbm_ms_txgen_roundtrip) e test del Modulator. MSKMS (MSK144 a 30 s di MSHV) da valutare |
+| D5 | Modi MSKMS, FSK441, JTMS, ISCAT, JT6M | FATTO per 2/12 (MSKMS escluso): ricezione e trasmissione di JTMS, FSK441, FSK315, ISCAT-A/B, JT6M con i decoder e i generatori di MSHV (LZ2HV) dentro NBMODES; il modo scelto nel display MS vale in RX e TX; righe in Attivita' di banda e in ALL.TXT col nome del modo; collaudo automatico andata/ritorno dei 6 modi (nbm_ms_txgen_roundtrip) e test del Modulator. MSKMS (MSK144 con rapporti in dB dei modi MS, MSHV) fatto il 29/11 sera in RX e TX, collaudo andata/ritorno OK |
 | D6 | Modi tolti: FST4, FST4W, JT4, QRA64, JTTY e JT9 (29/11) – niente nella fascia Modo ne' nei menu | FATTO rc4a (FST4, FST4W, JT4, JTTY, JT9 nascosti da fascia Modo e menu; QRA64; JT9 salvato torna a FT8) |
 
 ## Prestazioni e varie
@@ -116,8 +116,8 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 ## Lista delle cose da fare (richiesta del 29/11, in ordine di priorita')
 | # | Requisito | Stato |
 |---|-----------|-------|
-| T1 | IN CIMA: ulteriore snellimento dell'uso delle risorse (RAM, CPU), preservando la qualita' delle decodifiche (misure prima/dopo sugli stessi WAV) | IN CORSO per il 30/11: Aiuto › Risorse (RAM in uso, impegnata, CPU per processo) e righe RISORSE nel log verboso ogni 5 minuti per misurare sul PC vero; misure di partenza: GUI ~1% CPU a riposo, 135-185 MB; decoder FT8 ~65 MB, ~1 s CPU in Deep con 40 stazioni |
-| T2 | Ascolto FT8 a banda larga (wideband) con SunSDR, SDRplay, Thetis e simili, per scoprire dove lavorano le spedizioni in FT8, FT4, FT2 in HF | NON ANCORA |
+| T1 | IN CIMA: ulteriore snellimento dell'uso delle risorse (RAM, CPU), preservando la qualita' delle decodifiche (misure prima/dopo sugli stessi WAV) | IN CORSO per il 30/11: Aiuto › Risorse (RAM in uso, impegnata, CPU per processo) e righe RISORSE nel log verboso ogni 5 minuti per misurare sul PC vero; misure di partenza: GUI ~1% CPU a riposo, 135-185 MB; decoder FT8 ~65 MB, ~1 s CPU in Deep con 40 stazioni; 29/11 sera: canalizzatore I/Q 12 volte piu' veloce (2 canali a 192 kS/s ~1% di un core); decoder MSHV con sotto-decoder solo per il modo usato (FSK441: 14 MB invece di 104 MB) |
+| T2 | Ascolto FT8 a banda larga (wideband) con SunSDR, SDRplay, Thetis e simili, per scoprire dove lavorano le spedizioni in FT8, FT4, FT2 in HF | PARZIALE (29/11 sera, nbm-base 3f9345d): Strumenti > Ascolto a banda larga HF: elenco di frequenze (FT8 standard e F/H), un canale I/Q per frequenza, decoder FT8/FT4 di MSHV in fila, tabella con DXCC nuovo evidenziato, doppio clic = QSY. Mancano FT2, scansione automatica dei segmenti, segnalazione al cluster/mappa |
 | T3 | Per l'HF, super sistema di segnalazione DX con l'ascolto contemporaneo di modi diversi (FT8, FT4, FT2); prima valutare quanta RAM e risorse chiedono i tre modi a intervalli diversi, dopo gli snellimenti di T1 | NON ANCORA – dopo T1 |
 
 ## Scaletta delle consegne (proposta del 29/11)
@@ -140,6 +140,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | S5 | ExtIO (Windows, DLL di HDSDR), compresa l'uscita I/Q dell'IC-7610 con la DLL Icom (non inclusa nell'installer); anticipata su richiesta del 29/11. Valutare anche la lettura diretta della porta [USB 2] dell'IC-7610 con il driver FTDI D3XX del pacchetto Icom (senza ExtIO, anche su Linux) e l'IC-7760, come fa VKVSkimmer di F5VKV | FATTO rc4b (ExtIO Windows, formati 16/24/32 bit e float, SetHWLO per risintonizzare); da provare con la DLL Icom dell'IC-7610; D3XX diretto e IC-7760 dopo |
 | S6 | Protocollo OpenHPSDR 1 e 2 (ANAN, Hermes-Lite 2) senza passare da Thetis | NON ANCORA – dopo 4/12 |
 | S7 | Sorgenti di rete: rtl_tcp, SpyServer (Airspy), KiwiSDR (websocket, anche per l'ascolto remoto delle spedizioni), API REST di SDRangel (popup 9) | NON ANCORA – dopo 4/12 |
+| S8 | Decisione 29/11: gli SDR comandabili direttamente li serve NBMODES, gli altri si comandano con SDRangel; scritto in README, Informazioni su, dialogo Sorgente SDR e note delle versioni. Censimento degli apparecchi (soprattutto solo ricezione) che possono fare da canale secondario (richiesta del 29/11): docs/CENSIMENTO-RICEVITORI.md; S8b ponte a 32 bit per le ExtIO (NBMODES e' a 64 bit, le ExtIO per HDSDR quasi tutte a 32 bit); SDRangel via API come ponte per i dispositivi che supporta (non carica le ExtIO) | IN CORSO: censimento scritto il 29/11; IC-7610 diretto (D3XX) fatto in nbm-base |
 | T4 | Idee da VKVSkimmer di F5VKV (29/11): controllo dei nominativi con cty.dat e Super Check Partial oltre a CALL3 (per T3 e N2); decoder neurale con un secondo parere classico (come DeepCW + Viterbi, per N1/N2); cluster telnet locale con le segnalazioni di T3 per N1MM, DXLog, QLog. Niente invio alla RBN | NON ANCORA – con T3, N1, N2 |
 
 ## Note di lavoro per mercoledi' 2/12 (modi MS da MSHV)
@@ -148,3 +149,19 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 - Piano: libreria statica "mshvms" dentro NBMODES con solo i file MS, decoder in un thread, righe nel display MS e in Attivita' di banda; TX dal generatore MSHV.
 - 29/11 sera, prova di fattibilita': con -std=gnu++11 e -D_LINUX_ tutti i 28 file di HvDecoderMs, dei generatori e di HvPackUnpackMsg si compilano senza errori (anche fuori da MSHV); con moc e un piccolo programma di prova mancano solo: genpom.cpp, HvTxW/hvqthloc.cpp, days/tmoonsub (HvAstroDataW), gen_pulse_gfsk e FFTW in doppia precisione (libfftw3). Nessuna riscrittura dei decoder.
 - 29/11 18:00: sorgenti copiati in `mshv/` (con COPYING di MSHV e crediti); FFTW di sistema in doppia precisione, funzioni astronomiche estratte senza la finestra. Collegamento completo riuscito: un DecoderMs si crea e si distrugge. Pesa 117 MB (buffer di tutti i modi): in NBMODES va creato solo quando si passa a un modo MS di MSHV e liberato all'uscita (T1).
+
+## Note del 29/11 sera (rc4b)
+
+- Doppio ascolto (ven 4/12) gia' funzionante nella rc4b: secondo canale dallo stesso I/Q (File > Sorgente SDR >
+  Doppio ascolto: frequenza e modo), decoder di MSHV, secondo display MS, righe in Attivita' di banda e ALL.TXT con
+  modo e frequenza propri, senza comandare la TX. Anche con la radio come ricevitore principale e l'SDR solo per
+  il secondo canale.
+- Popup 7 del bozzetto e' un'altra cosa: la STESSA frequenza da due fonti (SDR + radio), decodifiche unite con
+  S, R o S+R, carico doppio, riga "Doppio ascolto SDR + radio" nel menu Decodifica. Da fare per mer 2/12:
+  secondo canale agganciato alla frequenza della radio + unione delle decodifiche (stesso messaggio entro
+  +-1 s e +-10 Hz = S+R). Per FT8/FT4/Q65 il secondo decoder puo' essere quello di MSHV (DecoderMs: FT8 id 11,
+  FT4 id 13, Q65 14-..): stessa strada per T2 (ascolto HF a banda larga, piu' fette dallo stesso I/Q).
+- Canalizzatore I/Q: 2 canali a 192 kS/s circa 1% di un core (tabella polifase); a 2 MS/s lo stadio FIR
+  intero pesa di piu': per T1 valutare un decimatore a meta' banda in cascata.
+- MSHV DecoderMs occupa ~117 MB per istanza: con doppio ascolto e display MS in un modo MSHV sono due istanze.
+  Per T1 valutare di ridurre i buffer statici (STATIC_DAT_COUNT 12000*130) per i soli modi MS.

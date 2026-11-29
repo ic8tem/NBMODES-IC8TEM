@@ -93,6 +93,7 @@
 #include "NbmMshvEngine.hpp"
 #include "nbm_ms_txgen.hpp"
 #include "Audio/NbmSdrInput.hpp"
+#include "widgets/NbmWideWatch.hpp"
 #include <QFormLayout>
 #include <QDoubleSpinBox>
 #include <QFileDialog>
@@ -896,7 +897,21 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       boxRow (tr ("Double noise blanker"), tr ("decode with and without NB, then merge"), 3, nbBox);
       boxRow (tr ("Drift recovery (MadModem)"), tr ("from 144 MHz up · max ±2 Hz/s · quadratic dechirp"), 3, driftBox);
       addRow (tr ("Multiple FTOL Q65"), tr ("narrow windows: 4 (1–8)"), 4, true, [] {return false;}, {}, later);
-      addRow (tr ("Dual listening SDR + radio"), tr ("doubles the load"), 4, true, [] {return false;}, {}, later);
+      // G4 popup 7: doppio ascolto SDR + radio sulla stessa frequenza (S, R, S+R)
+      addRow (tr ("Dual listening SDR + radio"), tr ("doubles the load"), 4, true,
+              [this] {return m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();},
+              [this] {
+                  bool const on = !m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
+                  auto const backend = m_settings->value ("NBM/Sdr/Backend", "file").toString ();
+                  if (on && backend == "file" && m_settings->value ("NBM/Sdr/Device").toString ().isEmpty ())
+                    {
+                      QTimer::singleShot (0, this, [this] {nbmSdrDialog ();});   // prima si sceglie l'SDR
+                      return;
+                    }
+                  m_settings->setValue ("NBM/Sdr/SameFreq", on);
+                  LOG_INFO ("Menu Decodifica: doppio ascolto SDR + radio " << (on ? "acceso" : "spento"));
+                  nbmApplySdrConfig (true);
+                });
       menu->addSeparator ();
       auto * foot = new QLabel {tr ("✓ on · ☐ off · ▮ CPU load: lightest at the top, heaviest at the bottom"), menu};
       foot->setContentsMargins (10, 2, 10, 4);
@@ -982,6 +997,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     l->addWidget (new QLabel {tr ("Legend:"), legend});
     l->addWidget (new QLabel {tr ("● LoTW user"), legend});
     l->addWidget (new QLabel {tr ("d recovered with drift"), legend});
+    l->addWidget (new QLabel {tr ("S only from the SDR (dual listening)"), legend});
     l->addWidget (new QLabel {tr ("AP2 = a priori"), legend});
     l->addWidget (new QLabel {tr ("# = has copied you (Pile-up)"), legend});
     l->addStretch (1);
@@ -1206,7 +1222,12 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // S1-S7: ricezione da SDR (menu File); la frequenza della radio segue nel canale I/Q
   {
     if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
-      connect (sdr, &nbm::SdrAudioInput::secondChannel, this, &MainWindow::nbmSecondChannel, Qt::QueuedConnection);
+      {
+        connect (sdr, &nbm::SdrAudioInput::secondChannel, this, &MainWindow::nbmSecondChannel, Qt::QueuedConnection);
+        connect (sdr, &nbm::SdrAudioInput::wideChannel, this, [this] (int i, QVector<short> x, qint64 ms) {
+            if (m_nbmWide) m_nbmWide->addSamples (i, x, ms);
+          }, Qt::QueuedConnection);
+      }
     auto * act = new QAction {tr ("SDR receive source…"), this};
     connect (act, &QAction::triggered, this, [this] {nbmSdrDialog ();});
     ui->menuFile->insertAction (ui->menuFile->actions ().value (0), act);
@@ -1226,11 +1247,22 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     t->start ();
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_SDR_DEMO"))
       QTimer::singleShot (4000, this, [this] {nbmSdrDialog ();});
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_P7_DEMO"))
+      QTimer::singleShot (4000, this, [this] {nbmDualSameFreqPopup ();});
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_MSPILL_DEMO"))
       QTimer::singleShot (4000, this, [this] {
           nbmSelectMsMode (qEnvironmentVariable ("NBM_MSPILL_DEMO"));
           QTimer::singleShot (1500, this, [this] {if (m_nbmPing) m_nbmPing->move (0, 1000); activateWindow ();});
         });
+  }
+
+  // T2: ascolto FT8/FT4 a banda larga in HF dall'SDR (menu Strumenti)
+  {
+    auto * act = new QAction {tr ("HF wide listening (SDR)…"), this};
+    connect (act, &QAction::triggered, this, [this] {nbmWideWatch ();});
+    ui->menuTools->addAction (act);
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_WIDE_DEMO"))
+      QTimer::singleShot (4000, this, [this] {nbmWideWatch ();});
   }
 
   // G4 popup 6: importazione da MSHV-IC8TEM voce per voce (menu File)
@@ -4153,6 +4185,14 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   c["sdrplayAgc"] = m_settings->value ("NBM/Sdr/SdrplayAgc", false).toBool ();
   c["ch2Enabled"] = m_settings->value ("NBM/Sdr/Ch2Enabled", false).toBool ();
   c["ch2DialHz"] = m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble ();
+  c["ch2FollowDial"] = m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
+  if (m_nbmWide && m_nbmWide->isVisible ())
+    {
+      QVariantList wd;
+      for (double hz : m_nbmWide->dialsHz ()) wd << hz;
+      c["wideDials"] = wd;
+    }
+  if (c["ch2FollowDial"].toBool ()) {c["enabled"] = false; c["ch2Enabled"] = true;}   // popup 7: radio + SDR
   QMetaObject::invokeMethod (sdr, "setConfig", Qt::QueuedConnection, Q_ARG (QVariantMap, c));
   LOG_INFO ("SDR: configurazione " << (c["enabled"].toBool () ? "accesa" : "spenta") << ", motore "
             << c["backend"].toString () << ", centro " << c["centerHz"].toDouble () << " Hz, LO transverter "
@@ -4173,7 +4213,9 @@ void MainWindow::nbmSdrDialog ()
   form->addRow (enabled);
   auto * backend = new QComboBox;
   QMap<QString, QString> labels {{"file", tr ("I/Q WAV file (I left, Q right)")},
-                                 {"extio", tr ("ExtIO DLL (HDSDR; IC-7610 I/Q with the Icom DLL)")},
+                                 {"extio", tr ("ExtIO DLL, 64-bit only (most ExtIO for HDSDR are 32-bit)")},
+                                 {"ic7610", tr ("IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver from the Icom package)")},
+                                 {"soundiq", tr ("I/Q from a stereo sound card (FUNcube, Softrock, FiFi-SDR; sound card name in File or DLL)")},
                                  {"sdrplay", tr ("SDRplay RSP (SDRplay API 3.x)")},
                                  {"tci", tr ("TCI I/Q (ExpertSDR, SunSDR; address in File or DLL, e.g. localhost:40001)")}};
   for (auto const& n : nbm::iqBackendNames ()) backend->addItem (labels.value (n, n), n);
@@ -4244,8 +4286,10 @@ void MainWindow::nbmSdrDialog ()
   c2->addWidget (ch2m);
   c2->addStretch ();
   form->addRow (tr ("Dual listening"), c2);
-  auto * note = new QLabel {tr ("The SDRplay API and the Icom ExtIO DLL are not included: install them from "
-                                "<a href=\"https://www.sdrplay.com/api/\">sdrplay.com</a> and from the Icom site. "
+  auto * note = new QLabel {tr ("SDRs listed here are controlled directly by NBMODES-IC8TEM; all other SDRs through SDRangel "
+                                "(separate program, not included). The SDRplay API, the FTDI D3XX driver (Icom USB I/Q package) "
+                                "and ExtIO DLLs are not included: install them from "
+                                "<a href=\"https://www.sdrplay.com/api/\">sdrplay.com</a> and from the makers' sites. "
                                 "Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.")};
   note->setWordWrap (true);
   note->setOpenExternalLinks (true);
@@ -4272,6 +4316,12 @@ void MainWindow::nbmSdrDialog ()
   m_settings->setValue ("NBM/Sdr/Ch2Enabled", ch2->isChecked ());
   m_settings->setValue ("NBM/Sdr/Ch2DialHz", ch2f->value () * 1e6);
   m_settings->setValue ("NBM/Sdr/Ch2Mode", ch2m->currentText ());
+  if (enabled->isChecked () && !m_config.rig_name ().isEmpty () && m_config.rig_name () != "None")
+    {
+      nbmDualSameFreqPopup ();   // popup 7: SDR e radio insieme sulla stessa frequenza?
+      return;
+    }
+  m_settings->setValue ("NBM/Sdr/SameFreq", false);
   nbmApplySdrConfig (true);
 }
 
@@ -4305,8 +4355,10 @@ void MainWindow::nbmSyncMsPills ()
 // Attivita' di banda e in ALL.TXT con il loro modo e la loro frequenza, senza comandare la TX.
 void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
 {
-  QString const mode = m_settings->value ("NBM/Sdr/Ch2Mode", "FSK441").toString ();
-  double const trs = (m_mode == "MSK144" || m_mode == "FT8" || m_mode == "FT4") && m_TRperiod >= 15 ? m_TRperiod : 30.0;
+  bool const same = m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
+  if (same && m_mode != "MSK144" && m_mode != "FT8" && m_mode != "FT4") return;   // popup 7: modi gestiti
+  QString const mode = same ? m_mode : m_settings->value ("NBM/Sdr/Ch2Mode", "FSK441").toString ();
+  double const trs = same ? m_TRperiod : (m_mode == "MSK144" || m_mode == "FT8" || m_mode == "FT4") && m_TRperiod >= 15 ? m_TRperiod : 30.0;
   qint64 const per = qint64 (trs * 1000);
   qint64 const idx = utcMs / per;
   if (m_nbmCh2Period >= 0 && idx != m_nbmCh2Period && m_nbmCh2Buf.size () >= 12000)
@@ -4318,10 +4370,24 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
           connect (m_nbmMshv2.data (), &nbm::MshvEngine::decoded, this,
                    [this] (QString const& utc, double t, int, int db, int df, QString const& msg, bool) {
               if (msg.trimmed ().isEmpty ()) return;
+              bool const same = m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
+              if (same)
+                {
+                  // popup 7: gia' decodificata dalla radio = S+R (resta la riga della radio), altrimenti riga "S"
+                  qint64 const seen = m_nbmRadioMsgs.value (msg.trimmed (), 0);
+                  if (seen && QDateTime::currentMSecsSinceEpoch () - seen < 2 * 60000)
+                    {
+                      ++m_nbmSrBoth;
+                      LOG_INFO ("Doppio ascolto SDR + radio: S+R " << msg.trimmed () << " (S+R " << m_nbmSrBoth << ", solo S " << m_nbmSrSdrOnly << ")");
+                      return;
+                    }
+                  ++m_nbmSrSdrOnly;
+                }
               auto const line = QString::asprintf ("%06d%4d%5.1f%5d &  ", utc.left (6).toInt (), qBound (-99, db, 999), t, df)
-                + msg.trimmed ().left (37).leftJustified (37);
+                + msg.trimmed ().left (37).leftJustified (37) + (same ? " S" : "");
               m_nbmFastModeLabel = m_nbmMshv2->mode ();
-              m_nbmFastFreqOverride = Frequency (m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble ());
+              m_nbmFastFreqOverride = same ? Frequency (0)
+                : Frequency (m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble ());
               m_nbmSecondChannelLine = true;
               if (m_nbmPing2)
                 {
@@ -4353,7 +4419,7 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
   int const cap = int (trs * 12000);
   if (m_nbmCh2Buf.size () > cap) m_nbmCh2Buf.remove (0, m_nbmCh2Buf.size () - cap);
   // secondo display MS (ven 4/12: "due display MS"), con i ping cliccabili del secondo canale
-  if (!m_nbmPing2 && m_settings->value ("NBM/Sdr/Ch2Display", true).toBool ())
+  if (!m_nbmPing2 && !same && m_settings->value ("NBM/Sdr/Ch2Display", true).toBool ())
     {
       m_nbmPing2 = new nbm::PingDisplay {this};
       m_nbmPing2->setMode ("MSK144");
@@ -4379,4 +4445,95 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
   if (m_nbmPing2)
     m_nbmPing2->feed (m_nbmCh2Buf.constData (), m_nbmCh2Buf.size (),
                       QDateTime::fromMSecsSinceEpoch (idx * per, Qt::UTC).toString ("hhmmss"), trs);
+}
+
+// G4 popup 7: decodifiche della radio annotate per riconoscere le S+R del secondo canale
+void MainWindow::nbmNoteRadioDecode (QString const& message)
+{
+  if (!m_settings->value ("NBM/Sdr/SameFreq", false).toBool ()) return;
+  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+  m_nbmRadioMsgs[message.trimmed ()] = now;
+  if (m_nbmRadioMsgs.size () > 2000)
+    for (auto it = m_nbmRadioMsgs.begin (); it != m_nbmRadioMsgs.end ();)
+      {
+        if (now - it.value () > 5 * 60000) it = m_nbmRadioMsgs.erase (it);
+        else ++it;
+      }
+}
+
+// G4 popup 7 del bozzetto: "Doppio ascolto disponibile"
+void MainWindow::nbmDualSameFreqPopup ()
+{
+  QDialog d {this};
+  d.setWindowTitle (tr ("Dual listening available"));
+  auto * v = new QVBoxLayout {&d};
+  auto * head = new QLabel {tr ("🎧 Dual listening available")};
+  head->setObjectName ("nbmCardTitle");
+  v->addWidget (head);
+  QMap<QString, QString> names {{"sdrplay", "SDRplay RSP"}, {"extio", "ExtIO"}, {"tci", "TCI I/Q"}, {"file", tr ("I/Q file")}};
+  auto const backend = m_settings->value ("NBM/Sdr/Backend", "file").toString ();
+  QString const rig = (m_config.rig_name ().isEmpty () || m_config.rig_name () == "None") ? tr ("the radio") : m_config.rig_name ();
+  v->addWidget (new QLabel {tr ("The profile uses <b>%1</b> and there is also the radio <b>%2</b>.").arg (names.value (backend, backend), rig)});
+  auto * q = new QLabel {tr ("Do you want to decode both sources together? The decodes are merged and show S, R or S+R.")};
+  q->setWordWrap (true);
+  v->addWidget (q);
+  auto * cpu = new QLabel {tr ("CPU load about double (Raspberry Pi: not advised in Q65 Deep).")};
+  cpu->setWordWrap (true);
+  v->addWidget (cpu);
+  auto * buttons = new QDialogButtonBox;
+  auto * on = buttons->addButton (tr ("Enable dual listening"), QDialogButtonBox::AcceptRole);
+  buttons->addButton (tr ("One source only"), QDialogButtonBox::RejectRole);
+  on->setDefault (true);
+  connect (buttons, &QDialogButtonBox::accepted, &d, &QDialog::accept);
+  connect (buttons, &QDialogButtonBox::rejected, &d, &QDialog::reject);
+  v->addWidget (buttons);
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_P7_DEMO"))
+    QTimer::singleShot (25000, &d, &QDialog::reject);
+  bool const yes = d.exec () == QDialog::Accepted;
+  m_settings->setValue ("NBM/Sdr/SameFreq", yes);
+  LOG_INFO ("Popup 7: doppio ascolto SDR + radio " << (yes ? "attivato" : "una fonte sola"));
+  nbmApplySdrConfig (true);
+}
+
+// T2: finestra dell'ascolto a banda larga in HF
+void MainWindow::nbmWideWatch ()
+{
+  if (!m_nbmWide)
+    {
+      m_nbmWide = new nbm::WideWatch {this};
+      QList<double> d;
+      for (auto const& v : m_settings->value ("NBM/Wide/DialsMHz").toList ()) d << v.toDouble () * 1e6;
+      if (d.isEmpty ()) for (double mhz : nbm::WideWatch::defaultDialsMHz ()) d << mhz * 1e6;
+      m_nbmWide->setDialsHz (d);
+      m_nbmWide->countryOf = [this] (QString const& call, bool * isNew) {
+          if (call.isEmpty () || call.startsWith ('<')) return QString {};
+          auto const looked = m_logBook.countries ()->lookup (call);
+          auto const view = m_config.include_WAE_entities () ? AD1CCty::EntityView::WAE : AD1CCty::EntityView::DXCC;
+          auto const name = looked.identity (view).name;
+          bool callB4 = false, countryB4 = false, gridB4 = false, contB4 = false, cqB4 = false, ituB4 = false;
+          m_logBook.match (call, "FT8", QString {}, looked, callB4, countryB4, gridB4, contB4, cqB4, ituB4);
+          if (isNew) *isNew = !name.isEmpty () && !countryB4;
+          return name;
+        };
+      connect (m_nbmWide.data (), &nbm::WideWatch::dialsChanged, this, [this] (QList<double> d, QString mode) {
+          QVariantList mhz;
+          for (double hz : d) mhz << hz / 1e6;
+          m_settings->setValue ("NBM/Wide/DialsMHz", mhz);
+          m_settings->setValue ("NBM/Wide/Mode", mode);
+          LOG_INFO ("Ascolto a banda larga: " << d.size () << " frequenze in " << mode);
+          nbmApplySdrConfig (true);
+        });
+      connect (m_nbmWide.data (), &nbm::WideWatch::tuneRequested, this, [this] (double rf, int audio, QString call) {
+          LOG_INFO ("Ascolto a banda larga: QSY " << qint64 (rf) << " Hz, " << call);
+          if (!m_transmitting) requestNominalFrequencyChange (Frequency (qRound64 (rf)), FrequencyRequestOrigin::User);
+          if (audio > 0) ui->RxFreqSpinBox->setValue (audio);
+          if (!call.isEmpty ()) ui->dxCallEntry->setText (call);
+          activateWindow ();
+        });
+    }
+  m_nbmWide->show ();
+  m_nbmWide->raise ();
+  if (!m_settings->value ("NBM/Sdr/Backend").isValid ())
+    nbmShowError (tr ("HF wide listening"), tr ("Choose the SDR first: File › SDR receive source."));
+  nbmApplySdrConfig (true);
 }

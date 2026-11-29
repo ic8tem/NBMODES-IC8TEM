@@ -12584,8 +12584,8 @@ Controlla l&apos;antenna</translation>
         <translation>Doppio ascolto</translation>
     </message>
     <message>
-        <source>The SDRplay API and the Icom ExtIO DLL are not included: install them from &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; and from the Icom site. Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.</source>
-        <translation>L'API SDRplay e la DLL ExtIO Icom non sono incluse: installale da &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; e dal sito Icom. Esempio per i 144 MHz con transverter a 28 MHz: centro 28,350 MHz, offset 116 MHz.</translation>
+        <source>SDRs listed here are controlled directly by NBMODES-IC8TEM; all other SDRs through SDRangel (separate program, not included). The SDRplay API, the FTDI D3XX driver (Icom USB I/Q package) and ExtIO DLLs are not included: install them from &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; and from the makers' sites. Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.</source>
+        <translation>Gli SDR di questo elenco li comanda direttamente NBMODES-IC8TEM; tutti gli altri SDR si comandano con SDRangel (programma separato, non incluso). L'API SDRplay, il driver FTDI D3XX (pacchetto USB I/Q di Icom) e le DLL ExtIO non sono inclusi: installali da &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; e dai siti dei costruttori. Esempio per i 144 MHz con transverter a 28 MHz: centro 28,350 MHz, offset 116 MHz.</translation>
     </message>
     <message>
         <source>the SDR</source>
@@ -12598,6 +12598,70 @@ Controlla l&apos;antenna</translation>
     <message>
         <source>MS display, second channel: %1 MHz %2</source>
         <translation>Display MS, secondo canale: %1 MHz %2</translation>
+    </message>
+    <message>
+        <source>S only from the SDR (dual listening)</source>
+        <translation>S solo dall'SDR (doppio ascolto)</translation>
+    </message>
+    <message>
+        <source>Dual listening available</source>
+        <translation>Doppio ascolto disponibile</translation>
+    </message>
+    <message>
+        <source>🎧 Dual listening available</source>
+        <translation>🎧 Doppio ascolto disponibile</translation>
+    </message>
+    <message>
+        <source>I/Q file</source>
+        <translation>file I/Q</translation>
+    </message>
+    <message>
+        <source>the radio</source>
+        <translation>la radio</translation>
+    </message>
+    <message>
+        <source>The profile uses &lt;b&gt;%1&lt;/b&gt; and there is also the radio &lt;b&gt;%2&lt;/b&gt;.</source>
+        <translation>Il profilo usa &lt;b&gt;%1&lt;/b&gt; e c'è anche la radio &lt;b&gt;%2&lt;/b&gt;.</translation>
+    </message>
+    <message>
+        <source>Do you want to decode both sources together? The decodes are merged and show S, R or S+R.</source>
+        <translation>Vuoi decodificare entrambe le fonti insieme? Le decodifiche si uniscono e mostrano S, R o S+R.</translation>
+    </message>
+    <message>
+        <source>CPU load about double (Raspberry Pi: not advised in Q65 Deep).</source>
+        <translation>Carico CPU circa doppio (Raspberry Pi: sconsigliato in Q65 Deep).</translation>
+    </message>
+    <message>
+        <source>Enable dual listening</source>
+        <translation>Attiva doppio ascolto</translation>
+    </message>
+    <message>
+        <source>One source only</source>
+        <translation>Una fonte sola</translation>
+    </message>
+    <message>
+        <source>HF wide listening (SDR)…</source>
+        <translation>Ascolto a banda larga HF (SDR)…</translation>
+    </message>
+    <message>
+        <source>HF wide listening</source>
+        <translation>Ascolto a banda larga HF</translation>
+    </message>
+    <message>
+        <source>Choose the SDR first: File › SDR receive source.</source>
+        <translation>Prima scegli l'SDR: File › Sorgente SDR in ricezione.</translation>
+    </message>
+    <message>
+        <source>ExtIO DLL, 64-bit only (most ExtIO for HDSDR are 32-bit)</source>
+        <translation>DLL ExtIO, solo a 64 bit (quasi tutte le ExtIO per HDSDR sono a 32 bit)</translation>
+    </message>
+    <message>
+        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver from the Icom package)</source>
+        <translation>IC-7610 diretto, porta I/Q [USB 2] (driver FTDI D3XX del pacchetto Icom)</translation>
+    </message>
+    <message>
+        <source>I/Q from a stereo sound card (FUNcube, Softrock, FiFi-SDR; sound card name in File or DLL)</source>
+        <translation>I/Q da scheda audio stereo (FUNcube, Softrock, FiFi-SDR; nome della scheda in File o DLL)</translation>
     </message>
 </context>
 <context>
@@ -18480,6 +18544,61 @@ a cura di Costantino IC8TEM</translation>
     <message>
         <source>SDR source &quot;%1&quot;: %2</source>
         <translation>Sorgente SDR &quot;%1&quot;: %2</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::WideWatch</name>
+    <message>
+        <source>HF wide listening (FT8/FT4 from the SDR)</source>
+        <translation>Ascolto a banda larga HF (FT8/FT4 dall'SDR)</translation>
+    </message>
+    <message>
+        <source>Frequencies (MHz)</source>
+        <translation>Frequenze (MHz)</translation>
+    </message>
+    <message>
+        <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band</source>
+        <translation>Frequenze di sintonia in MHz separate da virgole; devono cadere tutte nella banda dell'SDR</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Applica</translation>
+    </message>
+    <message>
+        <source>UTC</source>
+        <translation>UTC</translation>
+    </message>
+    <message>
+        <source>MHz</source>
+        <translation>MHz</translation>
+    </message>
+    <message>
+        <source>dB</source>
+        <translation>dB</translation>
+    </message>
+    <message>
+        <source>Audio Hz</source>
+        <translation>Hz audio</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Messaggio</translation>
+    </message>
+    <message>
+        <source>DXCC</source>
+        <translation>DXCC</translation>
+    </message>
+    <message>
+        <source>Double click: tune the radio there and put the call in DX Call</source>
+        <translation>Doppio clic: porta la radio su quella frequenza e mette il nominativo in DX Call</translation>
+    </message>
+    <message>
+        <source>%1 channels, %2</source>
+        <translation>%1 canali, %2</translation>
+    </message>
+    <message>
+        <source>%1 channels, %2 · %3 decodes · last %4 on %5 MHz</source>
+        <translation>%1 canali, %2 · %3 decodifiche · ultima %4 su %5 MHz</translation>
     </message>
 </context>
 </TS>

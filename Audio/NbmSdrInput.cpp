@@ -132,6 +132,8 @@ namespace nbm
   std::unique_ptr<IqBackend> makeExtIoBackend ();
   std::unique_ptr<IqBackend> makeSdrplayBackend ();
   std::unique_ptr<IqBackend> makeTciIqBackend ();
+  std::unique_ptr<IqBackend> makeIcomD3xxBackend ();
+  std::unique_ptr<IqBackend> makeSoundIqBackend ();
 
   QStringList iqBackendNames ()
   {
@@ -139,7 +141,7 @@ namespace nbm
 #if defined (Q_OS_WIN)
     names << "extio";
 #endif
-    names << "sdrplay" << "tci";
+    names << "sdrplay" << "tci" << "ic7610" << "soundiq";
     return names;
   }
 
@@ -151,6 +153,8 @@ namespace nbm
 #endif
     if (name == "sdrplay") return makeSdrplayBackend ();
     if (name == "tci") return makeTciIqBackend ();
+    if (name == "ic7610") return makeIcomD3xxBackend ();
+    if (name == "soundiq") return makeSoundIqBackend ();
     return {};
   }
 
@@ -179,7 +183,8 @@ namespace nbm
     auto const key = [] (QVariantMap const& c) {
         return QStringList {c.value ("enabled").toString (), c.value ("backend").toString (),
                             c.value ("device").toString (), c.value ("rate").toString (),
-                            c.value ("ch2Enabled").toString ()}.join ('|');
+                            c.value ("ch2Enabled").toString (),
+                            QString::number (c.value ("wideDials").toList ().size ())}.join ('|');
       };
     bool const changed = key (config) != key (config_);
     config_ = config;
@@ -192,7 +197,7 @@ namespace nbm
 
   void SdrAudioInput::startSecondOnly ()
   {
-    if (sdrMain_ || backend_ || !config_.value ("ch2Enabled").toBool ()) return;
+    if (sdrMain_ || backend_ || !(config_.value ("ch2Enabled").toBool () || !config_.value ("wideDials").toList ().isEmpty ())) return;
     startSdr (nullptr, false);
   }
 
@@ -207,6 +212,12 @@ namespace nbm
     if (!backend_) return;
     double const ifHz = dialRf_ - config_.value ("loOffsetHz").toDouble ();
     QMutexLocker lock {&mutex_};
+    if (backend_->name () == "ic7610" && dialRf_ > 0)
+      {
+        // IC-7610: l'I/Q e' centrato sul Main, che e' la frequenza della radio
+        backend_->setCenterHz (ifHz);
+        if (channel_) channel_->setCenter (ifHz);
+      }
     if (channel_) channel_->setDial (ifHz);
     bool const two = config_.value ("ch2Enabled").toBool () && config_.value ("ch2DialHz").toDouble () > 0;
     double const if2pre = config_.value ("ch2DialHz").toDouble () - config_.value ("loOffsetHz").toDouble ();
@@ -214,8 +225,10 @@ namespace nbm
     if (channel_ && !channel_->inBand () && backend_->setCenterHz (two ? (ifHz + if2pre) / 2.0 - 30000.0 : ifHz - 50000.0))
       channel_->setCenter (backend_->centerHz ());
     if (channel_) channel_->setGain (std::pow (10.0, config_.value ("gainDb", 0.0).toDouble () / 20.0));
-    double const if2 = config_.value ("ch2DialHz").toDouble () - config_.value ("loOffsetHz").toDouble ();
-    if (config_.value ("ch2Enabled").toBool () && config_.value ("ch2DialHz").toDouble () > 0)
+    // popup 7: il secondo canale segue la frequenza della radio (stessa frequenza da due fonti)
+    bool const follow = config_.value ("ch2FollowDial").toBool ();
+    double const if2 = (follow ? dialRf_ : config_.value ("ch2DialHz").toDouble ()) - config_.value ("loOffsetHz").toDouble ();
+    if (config_.value ("ch2Enabled").toBool () && (follow ? dialRf_ > 0 : config_.value ("ch2DialHz").toDouble () > 0))
       {
         if (!channel2_) channel2_.reset (new IqChannel {backend_->sampleRate (), backend_->centerHz (), if2});
         channel2_->setCenter (backend_->centerHz ());
@@ -231,6 +244,21 @@ namespace nbm
         channel2_.reset ();
         pending2_.clear ();
       }
+    // T2: canali a banda larga (frequenze RF fisse, es. le frequenze delle spedizioni in HF)
+    auto const wd = config_.value ("wideDials").toList ();
+    if (wd != wideDials_ || wide_.size () != size_t (wd.size ()))
+      {
+        wideDials_ = wd;
+        wide_.clear ();
+        pendingWide_.assign (wd.size (), {});
+        for (auto const& v : wd)
+          wide_.emplace_back (new IqChannel {backend_->sampleRate (), backend_->centerHz (),
+                                             v.toDouble () - config_.value ("loOffsetHz").toDouble ()});
+        int out = 0;
+        for (auto const& w : wide_) if (!w->inBand ()) ++out;
+        if (!wd.isEmpty ()) LOG_INFO ("SDR: " << wd.size () << " canali a banda larga, fuori banda " << out);
+      }
+    for (auto& w : wide_) w->setCenter (backend_->centerHz ());
     if (channel_)
       LOG_INFO ("SDR: sintonia RF " << qint64 (dialRf_) << " Hz, FI " << qint64 (ifHz) << " Hz, centro "
                 << qint64 (backend_->centerHz ()) << " Hz" << (channel_->inBand () ? "" : " (FUORI BANDA)"));
@@ -250,7 +278,7 @@ namespace nbm
         stopSdr ();
         card_->start (device, framesPerBuffer, sink, downSampleFactor, channel);
         // popup 7: ricezione principale dalla radio, l'SDR solo per il secondo canale
-        if (config_.value ("ch2Enabled").toBool ()) startSdr (nullptr, false);
+        if (config_.value ("ch2Enabled").toBool () || !config_.value ("wideDials").toList ().isEmpty ()) startSdr (nullptr, false);
         return;
       }
     card_->stop ();
@@ -284,7 +312,13 @@ namespace nbm
         QElapsedTimer pt;
         pt.start ();
         QMutexLocker lock {&mutex_};
-        if (suspended_ || (!channel_ && !channel2_)) return;
+        if (suspended_ || (!channel_ && !channel2_ && wide_.empty ())) return;
+        for (size_t w = 0; w < wide_.size (); ++w)
+          if (wide_[w]->inBand ())
+            {
+              wide_[w]->process (x, n, pendingWide_[w]);
+              if (pendingWide_[w].size () > 48000 * 2) pendingWide_[w].erase (pendingWide_[w].begin (), pendingWide_[w].end () - 48000);
+            }
         if (channel_) channel_->process (x, n, pending_);
         static int slow = 0;
         if (pt.elapsed () > 15 && ++slow % 50 == 1) LOG_WARN ("SDR: canalizzazione lenta, " << pt.elapsed () << " ms per " << n << " campioni");
@@ -360,6 +394,9 @@ namespace nbm
     pending_.clear ();
     channel2_.reset ();
     pending2_.clear ();
+    wide_.clear ();
+    pendingWide_.clear ();
+    wideDials_.clear ();
   }
 
   void SdrAudioInput::pump ()
@@ -376,6 +413,21 @@ namespace nbm
           pending2_.erase (pending2_.begin (), pending2_.begin () + n4);
         }
     }
+    std::vector<QVector<short>> wideOut;
+    {
+      QMutexLocker lock {&mutex_};
+      for (auto& p : pendingWide_)
+        {
+          size_t const n4 = p.size () / 4 * 4;
+          QVector<short> v (int (n4 / 4));
+          for (int i = 0; i < v.size (); ++i) v[i] = p[4 * size_t (i)];
+          p.erase (p.begin (), p.begin () + n4);
+          wideOut.push_back (v);
+        }
+    }
+    if (!suspended_)
+      for (size_t w = 0; w < wideOut.size (); ++w)
+        if (!wideOut[w].isEmpty ()) Q_EMIT wideChannel (int (w), wideOut[w], QDateTime::currentMSecsSinceEpoch ());
     if (!out2.empty () && !suspended_)
       {
         QVector<short> v (int (out2.size () / 4));

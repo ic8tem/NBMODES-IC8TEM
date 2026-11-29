@@ -45,43 +45,8 @@ DecoderMs::DecoderMs(QString p)//QObject *parent
     //f_multi_answer_mod = false;
     //s_ncontest_ft8_2 = 0;
     /////////// FT4 ///////////////////////////////////////////////////////////
-    DecFt4_0 = new DecoderFt4(0);
-    connect(DecFt4_0, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
-    connect(DecFt4_0, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
-    DecFt4_1 = new DecoderFt4(1);
-    connect(DecFt4_1, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
-    connect(DecFt4_1, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
-    DecFt4_2 = new DecoderFt4(2);
-    connect(DecFt4_2, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
-    connect(DecFt4_2, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
-    DecFt4_3 = new DecoderFt4(3);
-    connect(DecFt4_3, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
-    connect(DecFt4_3, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
-    DecFt4_4 = new DecoderFt4(4);
-    connect(DecFt4_4, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
-    connect(DecFt4_4, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
-    DecFt4_5 = new DecoderFt4(5);
-    connect(DecFt4_5, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
-    connect(DecFt4_5, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
-    /////////// FT4 END ///////////////////////////////////////////////////////
-    DecFt2_0 = new DecoderFt2(0);
-    connect(DecFt2_0, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
-    connect(DecFt2_0, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));  
-    DecFt2_1 = new DecoderFt2(1);
-    connect(DecFt2_1, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
-    connect(DecFt2_1, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
-    DecFt2_2 = new DecoderFt2(2);
-    connect(DecFt2_2, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
-    connect(DecFt2_2, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
-    DecFt2_3 = new DecoderFt2(3);
-    connect(DecFt2_3, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
-    connect(DecFt2_3, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor())); 
-    DecFt2_4 = new DecoderFt2(4);
-    connect(DecFt2_4, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
-    connect(DecFt2_4, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
-    DecFt2_5 = new DecoderFt2(5);
-    connect(DecFt2_5, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
-    connect(DecFt2_5, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor())); 
+    DecFt4_0 = DecFt4_1 = DecFt4_2 = DecFt4_3 = DecFt4_4 = DecFt4_5 = nullptr;   // NBMODES-IC8TEM (T1)
+    DecFt2_0 = DecFt2_1 = DecFt2_2 = DecFt2_3 = DecFt2_4 = DecFt2_5 = nullptr;
     /////////// FT8 ///////////////////////////////////////////////////////////
     //ft8 3 dec
     fromBufFt = false;
@@ -92,39 +57,17 @@ DecoderMs::DecoderMs(QString p)//QObject *parent
     is_stat_ftb[1] = false;
     is_ftBuff = false;
 
-    DecFt8_0 = new DecoderFt8(0);
-    connect(DecFt8_0, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
-    connect(DecFt8_0, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
-    DecFt8_1 = new DecoderFt8(1);
-    connect(DecFt8_1, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
-    connect(DecFt8_1, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
-    DecFt8_2 = new DecoderFt8(2);
-    connect(DecFt8_2, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
-    connect(DecFt8_2, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
-    DecFt8_3 = new DecoderFt8(3);
-    connect(DecFt8_3, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
-    connect(DecFt8_3, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
-    DecFt8_4 = new DecoderFt8(4);
-    connect(DecFt8_4, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
-    connect(DecFt8_4, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
-    DecFt8_5 = new DecoderFt8(5);
-    connect(DecFt8_5, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
-    connect(DecFt8_5, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
+    DecFt8_0 = DecFt8_1 = DecFt8_2 = DecFt8_3 = DecFt8_4 = DecFt8_5 = nullptr;   // NBMODES-IC8TEM (T1)
     /////////// END FT8 ///////////////////////////////////////////////////////////
 
     allq65 = false;
-    DecQ65 = new DecoderQ65(p);
-    connect(DecQ65, SIGNAL(EmitDecodetText(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
-    connect(DecQ65, SIGNAL(EmitBackColor()), this, SLOT(SetBackColorQ65()));
-    connect(DecQ65, SIGNAL(EmitAvgSavesQ65(int,int)), this, SIGNAL(EmitAvgSavesQ65(int,int)));
-    connect(DecQ65, SIGNAL(EmitPileupList(QStringList)), this, SIGNAL(EmitQ65PileupList(QStringList)));//IC8TEM v34
-    connect(DecQ65, SIGNAL(EmitQ65CopiedDx(QString)), this, SIGNAL(EmitQ65CopiedDx(QString)));//IC8TEM v34
+    DecQ65 = nullptr;    // NBMODES-IC8TEM (T1)
+    nbm_q65_path_ = p;
 
     id_mshf = 0;
     f_dec_sfox = false;
-	DecSFox = new DecoderSFox();
-    connect(DecSFox, SIGNAL(EmitDecodetText(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
-    connect(DecSFox, SIGNAL(EmitBackColor()), this, SLOT(SetBackColorQ65()));
+    DecSFox = nullptr;   // NBMODES-IC8TEM (T1): creato solo quando serve, vedi nbmEnsureSubDecoders
+    if (!nbm_lazy_subdecoders) nbmEnsureSubDecoders (-1);   // come MSHV: tutti subito
 
     /////////// PI4 ///////////////////////////////////////////////////////////
     first_pi4 = true;
@@ -305,35 +248,35 @@ DecoderMs::~DecoderMs()
 }
 void DecoderMs::SetMaxDrift(bool f)
 {
-    DecQ65->SetMaxDrift(f);
+    { if (DecQ65) DecQ65->SetMaxDrift(f); }
 }
 void DecoderMs::AutoClrAvgChanged(bool f)
 {
-    DecQ65->AutoClrAvgChanged(f);
+    { if (DecQ65) DecQ65->AutoClrAvgChanged(f); }
 }
 void DecoderMs::SetClearAvgQ65()
 {
-    DecQ65->SetClearAvgQ65();
+    { if (DecQ65) DecQ65->SetClearAvgQ65(); }
 }
 void DecoderMs::SetQ65Pileup(bool f)//IC8TEM v34
 {
-    DecQ65->SetStQ65Pileup(f);
+    { if (DecQ65) DecQ65->SetStQ65Pileup(f); }
 }
 void DecoderMs::RequestQ65PileupList()//IC8TEM v34
 {
-    DecQ65->RequestPileupList();
+    { if (DecQ65) DecQ65->RequestPileupList(); }
 }
 void DecoderMs::RemoveQ65PileupCaller(QString c)//IC8TEM v34
 {
-    DecQ65->RemovePileupCaller(c);
+    { if (DecQ65) DecQ65->RemovePileupCaller(c); }
 }
 void DecoderMs::EraseQ65PileupCallers()//IC8TEM v34
 {
-    DecQ65->ErasePileupCallers();
+    { if (DecQ65) DecQ65->ErasePileupCallers(); }
 }
 void DecoderMs::SetPerodTime(int i)
 {
-    DecQ65->SetPeriod(i);
+    { if (DecQ65) DecQ65->SetPeriod(i); }
 }
 void DecoderMs::SetMsh(uint8_t id)
 {
@@ -341,29 +284,29 @@ void DecoderMs::SetMsh(uint8_t id)
 }
 void DecoderMs::Decode3intFt(bool f)//2.39 remm
 {
-    DecFt8_0->Decode3intFt(f);//2.39 remm
+    { if (DecFt8_0) DecFt8_0->Decode3intFt(f); }//2.39 remm
 }
 void DecoderMs::SetVarDecodeFtPar(bool f,int dcyc,int dsens)
 {
-	DecFt8_0->SetVarDecodeFtPar(f,dcyc,dsens);
+	{ if (DecFt8_0) DecFt8_0->SetVarDecodeFtPar(f,dcyc,dsens); }
 }
 void DecoderMs::SetMAMCalls(QStringList ls)
 {
-    DecFt4_0->SetMAMCalls(ls);// static no need more
-    DecFt2_0->SetMAMCalls(ls);
+    { if (DecFt4_0) DecFt4_0->SetMAMCalls(ls); }// static no need more
+    { if (DecFt2_0) DecFt2_0->SetMAMCalls(ls); }
 }
 void DecoderMs::SetTxFreq(double f)
 {
     s_nftx = f;
-    DecFt8_0->SetStTxFreq(f);
-    DecFt4_0->SetStTxFreq(f);
-    DecFt2_0->SetStTxFreq(f);
-    DecQ65->SetTxFreq(f);
-    DecSFox->SetTxFreq(f);
+    { if (DecFt8_0) DecFt8_0->SetStTxFreq(f); }
+    { if (DecFt4_0) DecFt4_0->SetStTxFreq(f); }
+    { if (DecFt2_0) DecFt2_0->SetStTxFreq(f); }
+    { if (DecQ65) DecQ65->SetTxFreq(f); }
+    { if (DecSFox) DecSFox->SetTxFreq(f); }
 }
 void DecoderMs::SetDecAftEMEDelay(bool f)
 {
-    DecQ65->SetDecAftEMEDelay(f);
+    { if (DecQ65) DecQ65->SetDecAftEMEDelay(f); }
 }
 void DecoderMs::SetQSOProgress(int i)
 {
@@ -371,10 +314,10 @@ void DecoderMs::SetQSOProgress(int i)
     else s_nQSOProgress = i+1; //MSHV +1  CQ LZ2HV 237 for +AP
 	int nlasttx = i+1;
 	if (i==5 || i==6) nlasttx=6;    
-    DecFt8_0->SetStQSOProgress(s_nQSOProgress,nlasttx);//2.51 i=error
-    DecFt4_0->SetStQSOProgress(s_nQSOProgress);//2.51 i=error
-    DecFt2_0->SetStQSOProgress(s_nQSOProgress);//2.51 i=error
-    DecQ65->SetStQSOProgress(s_nQSOProgress);//2.51 i=error       
+    { if (DecFt8_0) DecFt8_0->SetStQSOProgress(s_nQSOProgress,nlasttx); }//2.51 i=error
+    { if (DecFt4_0) DecFt4_0->SetStQSOProgress(s_nQSOProgress); }//2.51 i=error
+    { if (DecFt2_0) DecFt2_0->SetStQSOProgress(s_nQSOProgress); }//2.51 i=error
+    { if (DecQ65) DecQ65->SetStQSOProgress(s_nQSOProgress); }//2.51 i=error       
         /*!nlasttx  last TX message
     !  0       Tx was halted
     !  1      AA1AA BB1BB PL35
@@ -403,14 +346,14 @@ void DecoderMs::SetQSOProgress(int i)
 }
 void DecoderMs::SetFreqGlobal(QString s)//2.76.5
 {
-	DecFt8_0->SetFreqGlobal(s); //qDebug()<<s;
+	{ if (DecFt8_0) DecFt8_0->SetFreqGlobal(s); } //qDebug()<<s;
 }
 void DecoderMs::SetMultiAnswerMod(bool f)
 {
-    DecFt8_0->SetStMultiAnswerMod(f);
-    DecFt4_0->SetStMultiAnswerMod(f); //qDebug()<<"f_multi_answer_mod="<<f;
-    DecFt2_0->SetStMultiAnswerMod(f); //qDebug()<<"f_multi_answer_mod="<<f;
-    DecQ65->SetStMultiAnswerMod(f);
+    { if (DecFt8_0) DecFt8_0->SetStMultiAnswerMod(f); }
+    { if (DecFt4_0) DecFt4_0->SetStMultiAnswerMod(f); } //qDebug()<<"f_multi_answer_mod="<<f;
+    { if (DecFt2_0) DecFt2_0->SetStMultiAnswerMod(f); } //qDebug()<<"f_multi_answer_mod="<<f;
+    { if (DecQ65) DecQ65->SetStMultiAnswerMod(f); }
 }
 void DecoderMs::SetThrLevel(int i)//0=1 1=th/2 2=all
 {
@@ -423,23 +366,23 @@ void DecoderMs::SetThrLevel(int i)//0=1 1=th/2 2=all
 void DecoderMs::SetApDecode(bool f)
 {
     s_lapon = f;//Ap decoding ?
-    DecFt8_0->SetStApDecode(f);
-    DecFt4_0->SetStApDecode(f);// only in mshv
-    DecFt2_0->SetStApDecode(f);// only in mshv
-    DecQ65->SetStApDecode(f);// only in mshv
+    { if (DecFt8_0) DecFt8_0->SetStApDecode(f); }
+    { if (DecFt4_0) DecFt4_0->SetStApDecode(f); }// only in mshv
+    { if (DecFt2_0) DecFt2_0->SetStApDecode(f); }// only in mshv
+    { if (DecQ65) DecQ65->SetStApDecode(f); }// only in mshv
     //qDebug()<<"ft8 s_lapon="<<s_lapon;
 }
 void DecoderMs::SetDecoderDeep(int d)
 {
     s_decoder_deep = d;
-    DecFt8_0->SetStDecoderDeep(d);
-    DecFt4_0->SetStDecoderDeep(d);
-    DecFt2_0->SetStDecoderDeep(d);
-    DecQ65->SetStDecoderDeep(d);  //qDebug()<<"s_decoder_deep="<<s_decoder_deep;
+    { if (DecFt8_0) DecFt8_0->SetStDecoderDeep(d); }
+    { if (DecFt4_0) DecFt4_0->SetStDecoderDeep(d); }
+    { if (DecFt2_0) DecFt2_0->SetStDecoderDeep(d); }
+    { if (DecQ65) DecQ65->SetStDecoderDeep(d); }  //qDebug()<<"s_decoder_deep="<<s_decoder_deep;
 }
 void DecoderMs::SetSingleDecQ65(bool f)
 {
-    DecQ65->SetSingleDecQ65(f);
+    { if (DecQ65) DecQ65->SetSingleDecQ65(f); }
 }
 QString DecoderMs::CharToQString(char* ch, int count)
 {
@@ -606,10 +549,10 @@ void DecoderMs::SetWords(QStringList lst,int cont_cq,int cont_type)
     //"ARRL Inter. EME Contest"		16	6		16 CQ 		 0			0 = CQ
     //"FT Challenge"				17  6       17 CQ FTC    0          9 = CQ FTC
 
-    DecFt8_0->SetStWords(s_MyCall,s_MyBaseCall,cont_cq,cont_type,lst.at(2));
-    DecFt4_0->SetStWords(s_MyCall,s_MyBaseCall,cont_cq,cont_type,lst.at(2));
-    DecFt2_0->SetStWords(s_MyCall,s_MyBaseCall,cont_cq,cont_type,lst.at(2));
-    DecQ65->SetStWords(s_MyCall,s_MyBaseCall,cont_cq,cont_type,lst.at(2));
+    { if (DecFt8_0) DecFt8_0->SetStWords(s_MyCall,s_MyBaseCall,cont_cq,cont_type,lst.at(2)); }
+    { if (DecFt4_0) DecFt4_0->SetStWords(s_MyCall,s_MyBaseCall,cont_cq,cont_type,lst.at(2)); }
+    { if (DecFt2_0) DecFt2_0->SetStWords(s_MyCall,s_MyBaseCall,cont_cq,cont_type,lst.at(2)); }
+    { if (DecQ65) DecQ65->SetStWords(s_MyCall,s_MyBaseCall,cont_cq,cont_type,lst.at(2)); }
     //qDebug()<<"CQ="<<cont_cq<<"type="<<cont_type<<lst.at(2);
 }
 void DecoderMs::SetRxFreqF0F1(double frq,double f00,double f01)
@@ -633,12 +576,101 @@ void DecoderMs::setBand(int ident)//2.76.7 for reset ap7
 	if (prev_band==ident) return;
 	prev_band=ident;
 	uint8_t iu8 = (uint8_t)prev_band;
-	DecFt2_0->SetBandChangedStaticAll(iu8); //qDebug()<<"BandChenged="<<ident;
-	DecFt4_0->SetBandChangedStaticAll(iu8);
-	DecFt8_0->SetBandChangedStaticAll(iu8);
+	{ if (DecFt2_0) DecFt2_0->SetBandChangedStaticAll(iu8); } //qDebug()<<"BandChenged="<<ident;
+	{ if (DecFt4_0) DecFt4_0->SetBandChangedStaticAll(iu8); }
+	{ if (DecFt8_0) DecFt8_0->SetBandChangedStaticAll(iu8); }
 }
+// NBMODES-IC8TEM (T1): i sotto-decoder FT8 (6 x ~19 MB toccati nel costruttore), FT4, FT2, Q65 e SuperFox
+// si creano solo per i modi che li usano quando nbm_lazy_subdecoders e' vero (MshvEngine di NBMODES).
+bool DecoderMs::nbm_lazy_subdecoders = false;
+
+void DecoderMs::nbmEnsureSubDecoders (int ident)
+{
+    bool const all = ident < 0;
+    if ((all || ident == 13) && !DecFt4_0)
+    {
+    DecFt4_0 = new DecoderFt4(0);
+    connect(DecFt4_0, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
+    connect(DecFt4_0, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
+    DecFt4_1 = new DecoderFt4(1);
+    connect(DecFt4_1, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
+    connect(DecFt4_1, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
+    DecFt4_2 = new DecoderFt4(2);
+    connect(DecFt4_2, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
+    connect(DecFt4_2, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
+    DecFt4_3 = new DecoderFt4(3);
+    connect(DecFt4_3, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
+    connect(DecFt4_3, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
+    DecFt4_4 = new DecoderFt4(4);
+    connect(DecFt4_4, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
+    connect(DecFt4_4, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
+    DecFt4_5 = new DecoderFt4(5);
+    connect(DecFt4_5, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
+    connect(DecFt4_5, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
+    }
+    if ((all || ident == 18) && !DecFt2_0)
+    {
+    DecFt2_0 = new DecoderFt2(0);
+    connect(DecFt2_0, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
+    connect(DecFt2_0, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));  
+    DecFt2_1 = new DecoderFt2(1);
+    connect(DecFt2_1, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
+    connect(DecFt2_1, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
+    DecFt2_2 = new DecoderFt2(2);
+    connect(DecFt2_2, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
+    connect(DecFt2_2, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
+    DecFt2_3 = new DecoderFt2(3);
+    connect(DecFt2_3, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
+    connect(DecFt2_3, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor())); 
+    DecFt2_4 = new DecoderFt2(4);
+    connect(DecFt2_4, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
+    connect(DecFt2_4, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
+    DecFt2_5 = new DecoderFt2(5);
+    connect(DecFt2_5, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
+    connect(DecFt2_5, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor())); 
+    }
+    if ((all || ident == 11) && !DecFt8_0)
+    {
+    DecFt8_0 = new DecoderFt8(0);
+    connect(DecFt8_0, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
+    connect(DecFt8_0, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
+    DecFt8_1 = new DecoderFt8(1);
+    connect(DecFt8_1, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
+    connect(DecFt8_1, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
+    DecFt8_2 = new DecoderFt8(2);
+    connect(DecFt8_2, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
+    connect(DecFt8_2, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
+    DecFt8_3 = new DecoderFt8(3);
+    connect(DecFt8_3, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
+    connect(DecFt8_3, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
+    DecFt8_4 = new DecoderFt8(4);
+    connect(DecFt8_4, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
+    connect(DecFt8_4, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
+    DecFt8_5 = new DecoderFt8(5);
+    connect(DecFt8_5, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
+    connect(DecFt8_5, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
+    }
+    if ((all || (ident >= 14 && ident <= 17)) && !DecQ65)
+    {
+        QString const p = nbm_q65_path_;
+    DecQ65 = new DecoderQ65(p);
+    connect(DecQ65, SIGNAL(EmitDecodetText(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
+    connect(DecQ65, SIGNAL(EmitBackColor()), this, SLOT(SetBackColorQ65()));
+    connect(DecQ65, SIGNAL(EmitAvgSavesQ65(int,int)), this, SIGNAL(EmitAvgSavesQ65(int,int)));
+    connect(DecQ65, SIGNAL(EmitPileupList(QStringList)), this, SIGNAL(EmitQ65PileupList(QStringList)));//IC8TEM v34
+    connect(DecQ65, SIGNAL(EmitQ65CopiedDx(QString)), this, SIGNAL(EmitQ65CopiedDx(QString)));//IC8TEM v34
+    }
+    if ((all || ident == 11) && !DecSFox)
+    {
+	DecSFox = new DecoderSFox();
+    connect(DecSFox, SIGNAL(EmitDecodetText(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
+    connect(DecSFox, SIGNAL(EmitBackColor()), this, SLOT(SetBackColorQ65()));
+    }
+}
+
 void DecoderMs::setMode(int ident)
 {
+    nbmEnsureSubDecoders (ident);   // NBMODES-IC8TEM (T1)
     static int prev_mod = 2;
     s_mode = ident;
     if (s_mode == 14 || s_mode == 15 || s_mode == 16 || s_mode == 17) allq65 = true;
@@ -650,9 +682,9 @@ void DecoderMs::setMode(int ident)
     is_new_rpt_msk = false;//reset s_list_rpt_msk QStringList
     f2a.DestroyPlansAll(true);//2.09  true inidiatly
 
-    if (prev_mod == 14 || prev_mod == 15 || prev_mod == 16 || prev_mod == 17) DecQ65->SetClearAvgQ65all();
+    if (prev_mod == 14 || prev_mod == 15 || prev_mod == 16 || prev_mod == 17) { if (DecQ65) DecQ65->SetClearAvgQ65all(); }
     prev_mod = ident;
-    DecFt8_0->SetModeChangedStaticAll();
+    { if (DecFt8_0) DecFt8_0->SetModeChangedStaticAll(); }
 }
 void DecoderMs::analytic(double *d,int d_count_begin,int npts,int nfft,double *s,double complex *c)
 {
@@ -2083,26 +2115,26 @@ void DecoderMs::StrtDecode()
     }
     else if (s_mode == 11)//one thread ft8
     {                
-        if (f_dec_sfox) DecSFox->sfox_decode(static_dat0,s_f00,s_f01,s_nfqso_all,have_dec0_);
-        else DecFt8_0->ft8_decode(static_dat0,s_static_dat_count,s_f00,s_f01,s_nfqso_all,have_dec0_,id3decFt,s_f00,s_f01);        
+        if (f_dec_sfox) { if (DecSFox) DecSFox->sfox_decode(static_dat0,s_f00,s_f01,s_nfqso_all,have_dec0_); }
+        else { if (DecFt8_0) DecFt8_0->ft8_decode(static_dat0,s_static_dat_count,s_f00,s_f01,s_nfqso_all,have_dec0_,id3decFt,s_f00,s_f01); }        
         ResetDupThr();
         goto c990;
     }
     else if (s_mode == 13)//ft4
     {
-        DecFt4_0->ft4_decode(static_dat0,s_f00,s_f01,s_f00,s_f01,s_nfqso_all,have_dec0_);
+        { if (DecFt4_0) DecFt4_0->ft4_decode(static_dat0,s_f00,s_f01,s_f00,s_f01,s_nfqso_all,have_dec0_); }
         ResetDupThr();
         goto c990;
     }
     else if (s_mode == 18)//ft4
     {
-        DecFt2_0->ft2_decode(static_dat0,s_f00,s_f01,s_f00,s_f01,s_nfqso_all,have_dec0_);
+        { if (DecFt2_0) DecFt2_0->ft2_decode(static_dat0,s_f00,s_f01,s_f00,s_f01,s_nfqso_all,have_dec0_); }
         ResetDupThr();
         goto c990;
     }
     else if (allq65)//q65
     {
-        DecQ65->q65_decode(static_dat0,s_f00,s_f01,s_nfqso_all,s_mode,have_dec0_);
+        { if (DecQ65) DecQ65->q65_decode(static_dat0,s_f00,s_f01,s_nfqso_all,s_mode,have_dec0_); }
         if (is_thrTime)
         {       	
             if (have_dec0_)
@@ -2349,17 +2381,17 @@ void DecoderMs::ResetDupThr()
         dup_camsgf_thr = 0;
 
         thr_only_one_color = true;//2.56
-        DecFt8_0->SetNewP(true);
-        DecFt8_1->SetNewP(true);
-        DecFt8_2->SetNewP(true);
-        DecFt8_3->SetNewP(true);
-        DecFt8_4->SetNewP(true);
-        DecFt8_5->SetNewP(true);
+        { if (DecFt8_0) DecFt8_0->SetNewP(true); }
+        { if (DecFt8_1) DecFt8_1->SetNewP(true); }
+        { if (DecFt8_2) DecFt8_2->SetNewP(true); }
+        { if (DecFt8_3) DecFt8_3->SetNewP(true); }
+        { if (DecFt8_4) DecFt8_4->SetNewP(true); }
+        { if (DecFt8_5) DecFt8_5->SetNewP(true); }
 
         f2a.DestroyPlansAll(false);
         emit EmitDecodeInProgresPskRep(false);
         have_decALL3_ = false; //qDebug()<<"END-DestroyPlansAll"<<ddd;  ddd = 0;
-        DecFt8_0->SetEndPStaticAll();//2.76.5
+        { if (DecFt8_0) DecFt8_0->SetEndPStaticAll(); }//2.76.5
     }
 }//2.56 stop  static bool thr_only_one_color = true;
 void DecoderMs::ThrSetBackColor()
@@ -2399,9 +2431,9 @@ static double _f01_ = 700;
 void DecoderMs::StrtDec0()
 {
     usleep(17000); //qDebug()<<"0";
-    if      (s_mode == 11) DecFt8_0->ft8_decode(static_dat0,s_static_dat_count,_f00_,_f01_,s_nfqso_all,have_dec0_,id3decFt,s_f00,s_f01);
-    else if (s_mode == 13) DecFt4_0->ft4_decode(static_dat0,_f00_,_f01_,s_f00,s_f01,s_nfqso_all,have_dec0_);
-    else if (s_mode == 18) DecFt2_0->ft2_decode(static_dat0,_f00_,_f01_,s_f00,s_f01,s_nfqso_all,have_dec0_);
+    if      (s_mode == 11) { if (DecFt8_0) DecFt8_0->ft8_decode(static_dat0,s_static_dat_count,_f00_,_f01_,s_nfqso_all,have_dec0_,id3decFt,s_f00,s_f01); }
+    else if (s_mode == 13) { if (DecFt4_0) DecFt4_0->ft4_decode(static_dat0,_f00_,_f01_,s_f00,s_f01,s_nfqso_all,have_dec0_); }
+    else if (s_mode == 18) { if (DecFt2_0) DecFt2_0->ft2_decode(static_dat0,_f00_,_f01_,s_f00,s_f01,s_nfqso_all,have_dec0_); }
     end_dec0_ = true;
     TryEndThr();
 }
@@ -2412,9 +2444,9 @@ static double _f02_ = 1200;
 void DecoderMs::StrtDec1()
 {
     usleep(18000); //qDebug()<<"1";
-    if      (s_mode == 11) DecFt8_1->ft8_decode(static_dat1,s_static_dat_count,(_f01_-CORFT8),_f02_,s_nfqso_all,have_dec1_,id3decFt,s_f00,s_f01);
-    else if (s_mode == 13) DecFt4_1->ft4_decode(static_dat1,(_f01_-CORFT4),_f02_,s_f00,s_f01,s_nfqso_all,have_dec1_);
-    else if (s_mode == 18) DecFt2_1->ft2_decode(static_dat1,(_f01_-CORFT2),_f02_,s_f00,s_f01,s_nfqso_all,have_dec1_);
+    if      (s_mode == 11) { if (DecFt8_1) DecFt8_1->ft8_decode(static_dat1,s_static_dat_count,(_f01_-CORFT8),_f02_,s_nfqso_all,have_dec1_,id3decFt,s_f00,s_f01); }
+    else if (s_mode == 13) { if (DecFt4_1) DecFt4_1->ft4_decode(static_dat1,(_f01_-CORFT4),_f02_,s_f00,s_f01,s_nfqso_all,have_dec1_); }
+    else if (s_mode == 18) { if (DecFt2_1) DecFt2_1->ft2_decode(static_dat1,(_f01_-CORFT2),_f02_,s_f00,s_f01,s_nfqso_all,have_dec1_); }
     end_dec1_ = true;
     TryEndThr();
 }
@@ -2422,9 +2454,9 @@ static double _f03_ = 1700;
 void DecoderMs::StrtDec2()
 {
     usleep(19000); //qDebug()<<"2";
-    if      (s_mode == 11) DecFt8_2->ft8_decode(static_dat2,s_static_dat_count,(_f02_-CORFT8),_f03_,s_nfqso_all,have_dec2_,id3decFt,s_f00,s_f01);
-    else if (s_mode == 13) DecFt4_2->ft4_decode(static_dat2,(_f02_-CORFT4),_f03_,s_f00,s_f01,s_nfqso_all,have_dec2_);
-    else if (s_mode == 18) DecFt2_2->ft2_decode(static_dat2,(_f02_-CORFT2),_f03_,s_f00,s_f01,s_nfqso_all,have_dec2_);
+    if      (s_mode == 11) { if (DecFt8_2) DecFt8_2->ft8_decode(static_dat2,s_static_dat_count,(_f02_-CORFT8),_f03_,s_nfqso_all,have_dec2_,id3decFt,s_f00,s_f01); }
+    else if (s_mode == 13) { if (DecFt4_2) DecFt4_2->ft4_decode(static_dat2,(_f02_-CORFT4),_f03_,s_f00,s_f01,s_nfqso_all,have_dec2_); }
+    else if (s_mode == 18) { if (DecFt2_2) DecFt2_2->ft2_decode(static_dat2,(_f02_-CORFT2),_f03_,s_f00,s_f01,s_nfqso_all,have_dec2_); }
     end_dec2_ = true;
     TryEndThr();
 }
@@ -2432,9 +2464,9 @@ static double _f04_ = 2200;
 void DecoderMs::StrtDec3()
 {
     usleep(20000); //qDebug()<<"3";
-    if      (s_mode == 11) DecFt8_3->ft8_decode(static_dat3,s_static_dat_count,(_f03_-CORFT8),_f04_,s_nfqso_all,have_dec3_,id3decFt,s_f00,s_f01);
-    else if (s_mode == 13) DecFt4_3->ft4_decode(static_dat3,(_f03_-CORFT4),_f04_,s_f00,s_f01,s_nfqso_all,have_dec3_);
-    else if (s_mode == 18) DecFt2_3->ft2_decode(static_dat3,(_f03_-CORFT2),_f04_,s_f00,s_f01,s_nfqso_all,have_dec3_);
+    if      (s_mode == 11) { if (DecFt8_3) DecFt8_3->ft8_decode(static_dat3,s_static_dat_count,(_f03_-CORFT8),_f04_,s_nfqso_all,have_dec3_,id3decFt,s_f00,s_f01); }
+    else if (s_mode == 13) { if (DecFt4_3) DecFt4_3->ft4_decode(static_dat3,(_f03_-CORFT4),_f04_,s_f00,s_f01,s_nfqso_all,have_dec3_); }
+    else if (s_mode == 18) { if (DecFt2_3) DecFt2_3->ft2_decode(static_dat3,(_f03_-CORFT2),_f04_,s_f00,s_f01,s_nfqso_all,have_dec3_); }
     end_dec3_ = true;
     TryEndThr();
 }
@@ -2442,9 +2474,9 @@ static double _f05_ = 2700;
 void DecoderMs::StrtDec4()
 {
     usleep(21000); //qDebug()<<"4";
-    if      (s_mode == 11) DecFt8_4->ft8_decode(static_dat4,s_static_dat_count,(_f04_-CORFT8),_f05_,s_nfqso_all,have_dec4_,id3decFt,s_f00,s_f01);
-    else if (s_mode == 13) DecFt4_4->ft4_decode(static_dat4,(_f04_-CORFT4),_f05_,s_f00,s_f01,s_nfqso_all,have_dec3_);
-    else if (s_mode == 18) DecFt2_4->ft2_decode(static_dat4,(_f04_-CORFT2),_f05_,s_f00,s_f01,s_nfqso_all,have_dec3_);
+    if      (s_mode == 11) { if (DecFt8_4) DecFt8_4->ft8_decode(static_dat4,s_static_dat_count,(_f04_-CORFT8),_f05_,s_nfqso_all,have_dec4_,id3decFt,s_f00,s_f01); }
+    else if (s_mode == 13) { if (DecFt4_4) DecFt4_4->ft4_decode(static_dat4,(_f04_-CORFT4),_f05_,s_f00,s_f01,s_nfqso_all,have_dec3_); }
+    else if (s_mode == 18) { if (DecFt2_4) DecFt2_4->ft2_decode(static_dat4,(_f04_-CORFT2),_f05_,s_f00,s_f01,s_nfqso_all,have_dec3_); }
     end_dec4_ = true;
     TryEndThr();
 }
@@ -2452,9 +2484,9 @@ static double _f06_ = 3200;
 void DecoderMs::StrtDec5()
 {
     usleep(22000); //qDebug()<<"5";
-    if      (s_mode == 11) DecFt8_5->ft8_decode(static_dat5,s_static_dat_count,(_f05_-CORFT8),_f06_,s_nfqso_all,have_dec4_,id3decFt,s_f00,s_f01);
-    else if (s_mode == 13) DecFt4_5->ft4_decode(static_dat5,(_f05_-CORFT4),_f06_,s_f00,s_f01,s_nfqso_all,have_dec3_);
-    else if (s_mode == 18) DecFt2_5->ft2_decode(static_dat5,(_f05_-CORFT2),_f06_,s_f00,s_f01,s_nfqso_all,have_dec3_);
+    if      (s_mode == 11) { if (DecFt8_5) DecFt8_5->ft8_decode(static_dat5,s_static_dat_count,(_f05_-CORFT8),_f06_,s_nfqso_all,have_dec4_,id3decFt,s_f00,s_f01); }
+    else if (s_mode == 13) { if (DecFt4_5) DecFt4_5->ft4_decode(static_dat5,(_f05_-CORFT4),_f06_,s_f00,s_f01,s_nfqso_all,have_dec3_); }
+    else if (s_mode == 18) { if (DecFt2_5) DecFt2_5->ft2_decode(static_dat5,(_f05_-CORFT2),_f06_,s_f00,s_f01,s_nfqso_all,have_dec3_); }
     end_dec5_ = true;
     TryEndThr();
 }
@@ -2651,11 +2683,11 @@ void DecoderMs::SetDecode(int *raw,int count_q,QString time,int t_istart,int mou
     s_in_istart = (double)t_istart;
     //s_time = time;
     s_mousebutton = mousebutton; //mousebutton Left=1, Right=3 fullfile=0 rtd=2 ft8=4,5,6
-    DecFt8_0->SetStDecode(time,mousebutton,s_fopen);//2.66 for ap7 s_fopen8
-    DecFt4_0->SetStDecode(time,mousebutton,s_fopen);
-    DecFt2_0->SetStDecode(time,mousebutton,s_fopen);
-    DecQ65->SetStDecode(time,mousebutton,s_fopen);//2.72 for ap pileup
-    DecSFox->SetStDecode(time,mousebutton,s_fopen);
+    { if (DecFt8_0) DecFt8_0->SetStDecode(time,mousebutton,s_fopen); }//2.66 for ap7 s_fopen8
+    { if (DecFt4_0) DecFt4_0->SetStDecode(time,mousebutton,s_fopen); }
+    { if (DecFt2_0) DecFt2_0->SetStDecode(time,mousebutton,s_fopen); }
+    { if (DecQ65) DecQ65->SetStDecode(time,mousebutton,s_fopen); }//2.72 for ap pileup
+    { if (DecSFox) DecSFox->SetStDecode(time,mousebutton,s_fopen); }
 
     s_f_rtd = f_rtd;
     s_end_rtd = end_rtd;

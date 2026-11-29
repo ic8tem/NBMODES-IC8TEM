@@ -123,7 +123,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 // extern int volatile icw[NUM_CW_SYMBOLS];	    //Dits for CW ID
 
 //--------------------------------------------------------------- MainWindow
-namespace nbm {class PskHeard; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine;}
+namespace nbm {class PskHeard; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch;}
 namespace Ui {
 class MainWindow;
 }
@@ -1350,6 +1350,9 @@ private:
   void nbmResourcesWindow ();   // T1: Aiuto › Risorse
   void nbmSdrDialog ();          // S1-S7: sorgente SDR
   void nbmSelectMsMode (QString const& mode);   // D5: pillole FSK441/JTMS/ISCAT/JT6M
+  void nbmDualSameFreqPopup ();                 // G4 popup 7
+  void nbmWideWatch ();                         // T2 ascolto a banda larga
+  QPointer<nbm::WideWatch> m_nbmWide;
   void nbmSyncMsPills ();
   QMap<QString, QAction *> m_nbmMsPills;
   QPointer<QWidget> m_nbmBars;
@@ -1378,7 +1381,10 @@ private:
   QPointer<nbm::PingDisplay> m_nbmPing2;             // display MS del secondo canale              // decoder del secondo canale SDR (doppio ascolto)
   QVector<short> m_nbmCh2Buf;
   qint64 m_nbmCh2Period {-1};
-  void nbmSecondChannel (QVector<short> const& samples, qint64 utcMs);                        // D5: modo da scrivere in ALL.TXT per le righe MSHV
+  void nbmSecondChannel (QVector<short> const& samples, qint64 utcMs);
+  void nbmNoteRadioDecode (QString const& message);  // popup 7: decodifiche della radio del periodo
+  QHash<QString, qint64> m_nbmRadioMsgs;             // messaggio -> ms dell'ultima decodifica dalla radio
+  int m_nbmSrBoth {0}, m_nbmSrSdrOnly {0};           // statistiche S+R e solo S                        // D5: modo da scrivere in ALL.TXT per le righe MSHV
   int nbmMsTxModeId () const;                       // D5: 0 = MSK144, 1..6 modi MSHV
   void nbmGenMsTxWave (char const * message, char * msgsent);
   void nbmPingPick (double t0, double t1, bool wide);

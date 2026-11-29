@@ -233,9 +233,7 @@ namespace nbm
         b->setCheckable (true);
         b->setChecked (QString {m} == "MSK144");
         b->setAutoExclusive (true);
-        bool const mshv = QString {m} != "MSK144" && QString {m} != "MSKMS";
-        b->setEnabled (QString {m} != "MSKMS");
-        if (QString {m} == "MSKMS") b->setToolTip (tr ("coming in the next versions"));
+        bool const mshv = QString {m} != "MSK144";
         if (mshv) b->setToolTip (tr ("Reception and transmission with the MSHV decoder and generator (LZ2HV); the radio stays on the MSK144 frequency settings"));
         connect (b, &QPushButton::toggled, this, [this, m] (bool on) {
             if (!on) return;

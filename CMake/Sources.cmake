@@ -175,6 +175,8 @@ set (wsjtx_CXXSRCS
   Audio/NbmSdrExtIo.cpp
   Audio/NbmSdrPlay.cpp
   Audio/NbmSdrTci.cpp
+  Audio/NbmSdrIcomD3xx.cpp
+  Audio/NbmSdrSoundIq.cpp
   widgets/meterwidget.cpp
   widgets/signalmeter.cpp
   widgets/TxDriveSlider.cpp
@@ -228,6 +230,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmPingDisplay.cpp
   widgets/NbmResources.cpp
   widgets/NbmMshvEngine.cpp
+  widgets/NbmWideWatch.cpp
   widgets/mainwindow_band.cpp
   widgets/mainwindow_modes.cpp
   widgets/mainwindow_jtty.cpp
