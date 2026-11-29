@@ -12715,6 +12715,18 @@ Controlla l&apos;antenna</translation>
         <source>Grids</source>
         <translation>Quadrati</translation>
     </message>
+    <message>
+        <source>%1 UTC · %2 · %3 s</source>
+        <translation>%1 UTC · %2 · %3 s</translation>
+    </message>
+    <message>
+        <source>1st even</source>
+        <translation>1° pari</translation>
+    </message>
+    <message>
+        <source>2nd odd</source>
+        <translation>2° dispari</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

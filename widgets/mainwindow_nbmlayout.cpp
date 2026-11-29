@@ -355,7 +355,15 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       {ui->pb8, "8 m"}, {ui->pb6, "6 m"}, {ui->pb50, "6 m"}, {ui->pb4, "4 m"}, {ui->pb2, "2 m"}, {ui->pb144, "2 m"},
       {ui->pb220, "1,25 m"}, {ui->pb70, "70 cm"}, {ui->pb432, "70 cm"}, {ui->pb902, "33 cm"}, {ui->pb23, "23 cm"},
       {ui->pb13, "13 cm"}, {ui->pb9, "9 cm"}, {ui->pb5G, "6 cm"}, {ui->pb10G, "3 cm"}, {ui->pb24G, "1,25 cm"}};
-    for (auto const& n : names) if (n.first) n.first->setText (n.second);
+    for (auto const& n : names)
+      if (n.first)
+        {
+          n.first->setText (n.second);
+          // larghezza ricalcolata col nome nuovo (rc4d: "160 m" tagliato perche' misurato su "160m")
+          QFont f = n.first->font ();
+          f.setBold (true);
+          n.first->setFixedWidth (QFontMetrics {f}.horizontalAdvance (n.second) + 30);
+        }
   }
   nbmArrangeMenus ();
 
@@ -446,6 +454,12 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     per->setRange (0, 1000);
     per->setTextVisible (true);
     per->setMinimumHeight (22);
+    {
+      // larga quanto il testo piu' lungo, in grassetto (rc4d: l'orario veniva tagliato a sinistra)
+      QFont f = per->font ();
+      f.setBold (true);
+      per->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (tr ("%1 UTC · %2 · %3 s").arg ("00:00:00", tr ("2nd odd"), "30")) + 24);
+    }
     per->setToolTip (tr ("UTC time and T/R period: green = my transmit period, grey = receive"));
     info->addWidget (per);
     auto * tick = new QTimer {this};
@@ -460,8 +474,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         bool const mine = ui->txFirstCheckBox->isChecked () == even;
         per->setValue (int (into * 1000));
         int const left = int (std::ceil ((1.0 - into) * trp));
-        per->setFormat (tr ("%1 UTC  ·  %2 period  ·  %3 s").arg (QDateTime::currentDateTimeUtc ().toString ("hh:mm:ss"))
-                        .arg (even ? tr ("1st (even)") : tr ("2nd (odd)")).arg (left));
+        per->setFormat (tr ("%1 UTC · %2 · %3 s").arg (QDateTime::currentDateTimeUtc ().toString ("hh:mm:ss"))
+                        .arg (even ? tr ("1st even") : tr ("2nd odd")).arg (left));
         QString const color = mine ? "#2e9e48" : "#9aa0a6";
         if (per->property ("nbmColor").toString () != color)
           {
