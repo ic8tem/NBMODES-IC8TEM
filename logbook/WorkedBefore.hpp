@@ -2,6 +2,7 @@
 #define WORKWED_BEFORE_HPP_
 
 #include <QObject>
+#include <QDateTime>
 #include <QStringList>
 #include <QSet>
 #include <QDate>
@@ -13,6 +14,13 @@ class Configuration;
 class CountryDat;
 class QString;
 class QByteArray;
+
+// NBMODES-IC8TEM: annullamento fittizio del log (serata FT8 Activity): QSO precedenti ignorati
+namespace nbm
+{
+  void setWorkedCutoffUtc (QDateTime const&);   // non valida = nessun annullamento
+  QDateTime workedCutoffUtc ();
+}
 
 class WorkedBefore final
   : public QObject

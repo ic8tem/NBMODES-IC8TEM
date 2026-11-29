@@ -79,6 +79,7 @@ private Q_SLOTS:
   void primary_rescan_recovers_records_and_preserves_live_qsos ();
   void comment_cannot_supply_a_missing_band ();
   void call_worked_on_days_uses_every_qso_date ();
+  void ft8_activity_cutoff_ignores_earlier_qsos ();
   void added_qso_carries_its_date ();
   void qmap_contest_views_from_a_history_log ();
   void country_views_survive_loading_and_live_additions ();
@@ -1852,3 +1853,35 @@ void TestWorkedBeforeAdif::chosen_log_location_receives_new_qsos ()
 QTEST_MAIN (TestWorkedBeforeAdif)
 
 #include "test_worked_before_adif.moc"
+
+// NBMODES-IC8TEM: annullamento fittizio del log (FT8 Activity) per data e ora
+void TestWorkedBeforeAdif::ft8_activity_cutoff_ignores_earlier_qsos ()
+{
+  QVERIFY (write_data_file ("nbmodes_log.adi", QByteArray {
+    "<CALL:5>K1ABC<BAND:2>2m<MODE:3>FT8<QSO_DATE:8>20261125<TIME_ON:6>175900<EOR>\n"
+    "<CALL:5>W2UYH<BAND:2>2m<MODE:3>FT8<QSO_DATE:8>20261125<TIME_ON:4>1801<EOR>\n"
+    "<CALL:5>K3XYZ<BAND:2>2m<MODE:3>FT8<QSO_DATE:8>20261124<TIME_ON:6>200000<EOR>\n"}));
+  {
+    QFile station {settings_dir_.filePath ("station.adi")};
+    QVERIFY (station.open (QIODevice::WriteOnly));
+  }
+  nbm::setWorkedCutoffUtc (QDateTime {QDate {2026, 11, 25}, QTime {18, 0}, Qt::UTC});
+  {
+    WorkedBefore worked {supplemental_configuration_.get ()};
+    int count {0};
+    QString error;
+    QVERIFY2 (wait_for_load (worked, count, error), qPrintable (error));
+    QSet<QDate> const any;
+    QVERIFY (!worked.call_worked_on_days ("K1ABC", {}, "2m", any));   // 17:59, prima della serata
+    QVERIFY (worked.call_worked_on_days ("W2UYH", {}, "2m", any));    // 18:01, durante la serata
+    QVERIFY (!worked.call_worked_on_days ("K3XYZ", {}, "2m", any));   // giorno prima
+  }
+  nbm::setWorkedCutoffUtc ({});
+  {
+    WorkedBefore worked {supplemental_configuration_.get ()};
+    int count {0};
+    QString error;
+    QVERIFY2 (wait_for_load (worked, count, error), qPrintable (error));
+    QVERIFY (worked.call_worked_on_days ("K1ABC", {}, "2m", {}));      // senza annullamento conta tutto
+  }
+}

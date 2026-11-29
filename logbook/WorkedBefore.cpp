@@ -1,4 +1,7 @@
 #include "WorkedBefore.hpp"
+#include <QMutex>
+#include <QMutexLocker>
+#include <QTime>
 
 #include <algorithm>
 #include <atomic>
@@ -279,6 +282,17 @@ typedef multi_index_container<
                                      member<worked_entry, QString, &worked_entry::band_> > > >
   > worked_before_database_type;
 
+namespace nbm
+{
+  namespace
+  {
+    QMutex& cutoffMutex () {static QMutex m; return m;}
+    QDateTime& cutoffValue () {static QDateTime v; return v;}
+  }
+  void setWorkedCutoffUtc (QDateTime const& t) {QMutexLocker l {&cutoffMutex ()}; cutoffValue () = t;}
+  QDateTime workedCutoffUtc () {QMutexLocker l {&cutoffMutex ()}; return cutoffValue ();}
+}
+
 namespace
 {
   // Insert an entry, or, if an equal entry is already there, add its QSO
@@ -321,7 +335,7 @@ namespace
   bool used_adif_field (QString const& name)
   {
     return name == "CALL" || name == "BAND" || name == "MODE" || name == "SUBMODE"
-      || name == "GRIDSQUARE" || name == "QSO_DATE";
+      || name == "GRIDSQUARE" || name == "QSO_DATE" || name == "TIME_ON";
   }
 
   struct adif_field
@@ -834,7 +848,23 @@ namespace
                     if (!header)
                       {
                         check_load_cancelled (stop, character_lengths ? "record_characters" : "record");
-                        if (!call.trimmed ().isEmpty ())
+                        bool const before_cutoff = [&record] {
+                            // NBMODES-IC8TEM: annullamento fittizio del log (FT8 Activity): i QSO
+                            // precedenti alla data/ora scelta non contano come "gia' lavorato"
+                            auto const cutoff = nbm::workedCutoffUtc ();
+                            if (!cutoff.isValid ()) return false;
+                            auto const date = QDate::fromString (record.fields.value ("QSO_DATE"), "yyyyMMdd");
+                            if (!date.isValid ()) return false;
+                            auto t = record.fields.value ("TIME_ON").left (6);
+                            while (t.size () < 6) t += '0';
+                            auto const time = QTime::fromString (t, "hhmmss");
+                            return QDateTime {date, time.isValid () ? time : QTime {0, 0}, Qt::UTC} < cutoff;
+                          } ();
+                        if (!call.trimmed ().isEmpty () && before_cutoff)
+                          {
+                            outcome = QCoreApplication::translate ("WorkedBefore", "Contact before the log reset time (FT8 Activity)");
+                          }
+                        else if (!call.trimmed ().isEmpty ())
                           {
                             insert_worked (worked, worked_entry {call.toUpper (), record.fields.value ("GRIDSQUARE").left (4).toUpper (),
                               record.fields.value ("BAND").toUpper (), record.mode (), prefixes->lookup (call),

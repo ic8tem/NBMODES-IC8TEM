@@ -31,6 +31,15 @@
 #include <QTabBar>
 #include <QTabWidget>
 #include <QDateTime>
+#include "logbook/WorkedBefore.hpp"
+#include "NbmG7.hpp"
+#include "MessageBox.hpp"
+#include <QSet>
+#include <QDir>
+#include <QFile>
+#include <QRegularExpression>
+#include <QDialogButtonBox>
+#include <QDateTimeEdit>
 #include <QPainter>
 #include <QMessageBox>
 #include <QTime>
@@ -641,6 +650,22 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   if (!QStandardPaths::isTestModeEnabled () || qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
     nbmApplyDecodeColors (m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ());
 
+  // opzione FT8 Activity del mercoledi' (ft8activity.it) nel menu Strumenti
+  {
+    m_nbmFt8Activity = new QAction {tr ("FT8 Activity del mercoledì"), this};
+    m_nbmFt8Activity->setCheckable (true);
+    m_nbmFt8Activity->setToolTip (tr ("Già lavorato solo dall'inizio della serata, niente doppio slot né SMSG, "
+                                      "verifica di CALL3.TXT e tutti gli aggiornamenti"));
+    ui->menuTools->insertAction (ui->menuTools->actions ().value (0), m_nbmFt8Activity);
+    ui->menuTools->insertSeparator (ui->menuTools->actions ().value (1));
+    connect (m_nbmFt8Activity, &QAction::triggered, this, [this] (bool on) {nbmSetFt8Activity (on, true);});
+    if (m_settings->value ("NBM/Ft8Activity", false).toBool ())
+      {
+        m_nbmFt8Activity->setChecked (true);
+        nbmSetFt8Activity (true, false);
+      }
+  }
+
   // barra di stato di WSJT-X: non e' nel bozzetto, si riaccende da Vista › Barra di stato
   {
     auto * act = new QAction {tr ("Barra di stato"), this};
@@ -953,4 +978,100 @@ void MainWindow::nbmLevel (float db, float peakDb)
   if (!m_nbmMock || !m_nbmMock->msBar || !m_nbmMock->msBar->isVisible ()) return;
   // 0 dB della barra MS = 30 dB della scala di WSJT-X (rumore di fondo consigliato)
   m_nbmMock->msBar->set (db - 30.f, peakDb - 30.f);
+}
+
+QString MainWindow::nbmVerifyCall3 () const
+{
+  // verifica generale di CALL3.TXT con le regole di LIVETROPOVHF: righe NOMINATIVO,LOCATORE,...;
+  // nominativo valido, locatore a 4 o 6 caratteri, nessun nominativo ripetuto
+  QDir data {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
+  QFile f {data.absoluteFilePath ("CALL3.TXT")};
+  if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) return tr ("CALL3.TXT non trovato");
+  int lines = 0, entries = 0, badCall = 0, badGrid = 0, dupes = 0, noGrid = 0;
+  QSet<QString> seen;
+  QRegularExpression const grid {"^[A-R]{2}[0-9]{2}([A-X]{2})?$", QRegularExpression::CaseInsensitiveOption};
+  while (!f.atEnd ())
+    {
+      auto const line = QString::fromLatin1 (f.readLine ()).trimmed ();
+      ++lines;
+      if (line.isEmpty () || line.startsWith ("//")) continue;
+      auto const parts = line.split (',');
+      auto const call = parts.value (0).trimmed ().toUpper ();
+      auto const loc = parts.value (1).trimmed ();
+      ++entries;
+      if (!Radio::is_callsign (call)) ++badCall;
+      if (loc.isEmpty ()) ++noGrid;
+      else if (!grid.match (loc).hasMatch ()) ++badGrid;
+      if (seen.contains (call)) ++dupes; else seen.insert (call);
+    }
+  return tr ("CALL3.TXT: %1 nominativi, %2 nominativi non validi, %3 locatori non validi, %4 senza locatore, %5 ripetuti")
+    .arg (entries).arg (badCall).arg (badGrid).arg (noGrid).arg (dupes);
+}
+
+void MainWindow::nbmSetFt8Activity (bool on, bool ask)
+{
+  if (on)
+    {
+      auto cutoff = m_settings->value ("NBM/Ft8ActivityCutoff").toDateTime ();
+      if (ask || !cutoff.isValid ())
+        {
+          QDialog dlg {this};
+          dlg.setWindowTitle (tr ("FT8 Activity del mercoledì"));
+          auto * l = new QVBoxLayout {&dlg};
+          l->addWidget (new QLabel {tr ("Inizio della serata (UTC): i QSO precedenti non contano come già lavorati.\n"
+                                        "Il log non viene modificato."), &dlg});
+          auto * edit = new QDateTimeEdit {&dlg};
+          edit->setTimeSpec (Qt::UTC);
+          edit->setDisplayFormat ("dd/MM/yyyy HH:mm 'UTC'");
+          auto const now = QDateTime::currentDateTimeUtc ();
+          edit->setDateTime (cutoff.isValid () && cutoff.date () == now.date () ? cutoff
+                             : QDateTime {now.date (), QTime {now.time ().hour (), 0}, Qt::UTC});
+          l->addWidget (edit);
+          auto * buttons = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg};
+          connect (buttons, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
+          connect (buttons, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+          l->addWidget (buttons);
+          if (dlg.exec () != QDialog::Accepted)
+            {
+              m_nbmFt8Activity->setChecked (false);
+              return;
+            }
+          cutoff = edit->dateTime ().toUTC ();
+          m_settings->setValue ("NBM/Ft8ActivityCutoff", cutoff);
+        }
+      nbm::setWorkedCutoffUtc (cutoff);
+      m_settings->setValue ("NBM/Ft8Activity", true);
+      LOG_INFO ("FT8 Activity attiva: annullamento fittizio del log dalle " << cutoff.toString (Qt::ISODate).toStdString ());
+      m_logBook.rescan ();
+      if (ask)
+        {
+          // verifica di CALL3.TXT e tutti gli aggiornamenti in fila
+          QString const check = nbmVerifyCall3 ();
+          LOG_INFO ("FT8 Activity: " << check.toStdString ());
+          QStringList summary {tr ("Già lavorato dalle %1 UTC").arg (cutoff.toString ("dd/MM HH:mm")), check};
+          if (!QStandardPaths::isTestModeEnabled ())
+            {
+              bool const lotw = m_config.refresh_lotw_if_stale (0);
+              summary << (lotw ? tr ("Elenco utenti LoTW: aggiornamento avviato") : tr ("Elenco utenti LoTW: già aggiornato"));
+              nbmUpdateCall3 (true);   // al termine mostra il proprio riepilogo (fonti, locatori, doppioni)
+              summary << tr ("CALL3.TXT: aggiornamento avviato (riepilogo a parte quando finisce)");
+              if (m_nbmG7)
+                {
+                  m_nbmG7->setEnabled (true);
+                  summary << tr ("Ricerca G7VRD dei locatori mancanti: attiva");
+                }
+              summary << tr ("Correzioni dal cluster: arrivano con la finestra DX cluster (rc4)");
+            }
+          summary << tr ("Doppio slot e SMSG: spenti (arrivano con il Multi Answer, rc5)");
+          for (auto const& line : summary) LOG_INFO ("FT8 Activity: " << line.toStdString ());
+          MessageBox::information_message (this, tr ("FT8 Activity del mercoledì"), summary.join ('\n'));
+        }
+    }
+  else
+    {
+      nbm::setWorkedCutoffUtc ({});
+      m_settings->setValue ("NBM/Ft8Activity", false);
+      LOG_INFO ("FT8 Activity spenta: log completo di nuovo");
+      m_logBook.rescan ();
+    }
 }
