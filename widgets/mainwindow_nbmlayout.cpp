@@ -896,7 +896,21 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       boxRow (tr ("Double noise blanker"), tr ("decode with and without NB, then merge"), 3, nbBox);
       boxRow (tr ("Drift recovery (MadModem)"), tr ("from 144 MHz up · max ±2 Hz/s · quadratic dechirp"), 3, driftBox);
       addRow (tr ("Multiple FTOL Q65"), tr ("narrow windows: 4 (1–8)"), 4, true, [] {return false;}, {}, later);
-      addRow (tr ("Dual listening SDR + radio"), tr ("doubles the load"), 4, true, [] {return false;}, {}, later);
+      // G4 popup 7: doppio ascolto SDR + radio sulla stessa frequenza (S, R, S+R)
+      addRow (tr ("Dual listening SDR + radio"), tr ("doubles the load"), 4, true,
+              [this] {return m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();},
+              [this] {
+                  bool const on = !m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
+                  auto const backend = m_settings->value ("NBM/Sdr/Backend", "file").toString ();
+                  if (on && backend == "file" && m_settings->value ("NBM/Sdr/Device").toString ().isEmpty ())
+                    {
+                      QTimer::singleShot (0, this, [this] {nbmSdrDialog ();});   // prima si sceglie l'SDR
+                      return;
+                    }
+                  m_settings->setValue ("NBM/Sdr/SameFreq", on);
+                  LOG_INFO ("Menu Decodifica: doppio ascolto SDR + radio " << (on ? "acceso" : "spento"));
+                  nbmApplySdrConfig (true);
+                });
       menu->addSeparator ();
       auto * foot = new QLabel {tr ("✓ on · ☐ off · ▮ CPU load: lightest at the top, heaviest at the bottom"), menu};
       foot->setContentsMargins (10, 2, 10, 4);
