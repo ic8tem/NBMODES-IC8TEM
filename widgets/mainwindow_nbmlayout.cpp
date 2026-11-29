@@ -4166,7 +4166,8 @@ void MainWindow::nbmSdrDialog ()
   auto * backend = new QComboBox;
   QMap<QString, QString> labels {{"file", tr ("I/Q WAV file (I left, Q right)")},
                                  {"extio", tr ("ExtIO DLL (HDSDR; IC-7610 I/Q with the Icom DLL)")},
-                                 {"sdrplay", tr ("SDRplay RSP (SDRplay API 3.x)")}};
+                                 {"sdrplay", tr ("SDRplay RSP (SDRplay API 3.x)")},
+                                 {"tci", tr ("TCI I/Q (ExpertSDR, SunSDR; address in File or DLL, e.g. localhost:40001)")}};
   for (auto const& n : nbm::iqBackendNames ()) backend->addItem (labels.value (n, n), n);
   backend->setCurrentIndex (qMax (0, backend->findData (m_settings->value ("NBM/Sdr/Backend", "file"))));
   form->addRow (tr ("Source"), backend);

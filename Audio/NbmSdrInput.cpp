@@ -130,6 +130,7 @@ namespace nbm
   // definiti nei file dei singoli motori (Windows/ExtIO, SDRplay, TCI); qui solo il registro
   std::unique_ptr<IqBackend> makeExtIoBackend ();
   std::unique_ptr<IqBackend> makeSdrplayBackend ();
+  std::unique_ptr<IqBackend> makeTciIqBackend ();
 
   QStringList iqBackendNames ()
   {
@@ -137,7 +138,7 @@ namespace nbm
 #if defined (Q_OS_WIN)
     names << "extio";
 #endif
-    names << "sdrplay";
+    names << "sdrplay" << "tci";
     return names;
   }
 
@@ -148,6 +149,7 @@ namespace nbm
     if (name == "extio") return makeExtIoBackend ();
 #endif
     if (name == "sdrplay") return makeSdrplayBackend ();
+    if (name == "tci") return makeTciIqBackend ();
     return {};
   }
 
@@ -257,6 +259,13 @@ namespace nbm
             pending_.erase (pending_.begin (), pending_.end () - 48000);
             ++overflows_;
           }
+      };
+    backend_->onCenterChanged = [this] (double hz) {
+        {
+          QMutexLocker lock {&mutex_};
+          if (channel_) channel_->setCenter (hz);
+        }
+        applyDial ();
       };
     QString err;
     if (!backend_->open (config_, &err))

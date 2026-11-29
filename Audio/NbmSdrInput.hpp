@@ -35,6 +35,7 @@ namespace nbm
     virtual double centerHz () const = 0;                                 // centro reale del flusso
     virtual bool setCenterHz (double) {return false;}                     // se il motore puo' risintonizzare
     std::function<void (std::complex<float> const *, int)> onSamples;
+    std::function<void (double)> onCenterChanged;                       // il centro cambia da solo (TCI)
   };
 
   // nomi dei motori disponibili su questa piattaforma (file sempre; extio solo Windows; ...)
