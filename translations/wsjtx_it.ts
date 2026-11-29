@@ -18290,5 +18290,13 @@ a cura di Costantino IC8TEM</translation>
         <source>zoom of the area clicked below (%1–%2 s)</source>
         <translation>ingrandimento della zona cliccata sotto (%1–%2 s)</translation>
     </message>
+    <message>
+        <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
+        <translation>Le portanti fisse (birdie, spurie) nella banda audio si trovano dallo spettro medio e si tolgono con notch stretti prima del decoder (MSK144).</translation>
+    </message>
+    <message>
+        <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
+        <translation>Si azzerano solo gli impulsi brevi (fino a circa 8 ms) molto sopra il rumore; un aumento più lungo come un ping non si tocca (MSK144).</translation>
+    </message>
 </context>
 </TS>

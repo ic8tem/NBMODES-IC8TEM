@@ -127,6 +127,7 @@
 #include "colorhighlighting.h"
 #include "widegraph.h"
 #include "NbmPingDisplay.hpp"
+#include "lib/nbm_mscleaner.hpp"
 #include "logqso.h"
 #include "Decoder/decodedtext.h"
 #include "Radio.hpp"
@@ -3240,7 +3241,30 @@ void MainWindow::fastSink(qint64 frames)
   float pxmax = 0;
   float rmsNoGain = 0;
   int ftol = ui->sbFtol->value ();
-  hspec_(dec_data.d2,&k,&nutc0,&nTRpDepth,&RxFreq,&ftol,&bmsk144,
+  // NBMODES (display MS): ZAP portanti e NB2 che risparmia i ping, su una copia dell'audio per MSK144
+  short * hspecAudio = dec_data.d2;
+  if (bmsk144 && (m_settings->value ("NBM/MsZap", false).toBool () || m_settings->value ("NBM/MsNb", false).toBool ()))
+    {
+      static QVector<short> clean;
+      static int done = 0;
+      if (clean.size () != int (sizeof dec_data.d2 / sizeof dec_data.d2[0])) clean.resize (int (sizeof dec_data.d2 / sizeof dec_data.d2[0]));
+      if (k < done) {done = 0; nbm_mscleaner_reset ();}
+      if (k > done)
+        {
+          int const r = nbm_mscleaner_process (dec_data.d2 + done, clean.data () + done, k - done,
+                                               m_settings->value ("NBM/MsZap", false).toBool (),
+                                               m_settings->value ("NBM/MsNb", false).toBool ());
+          static int lastCarriers = -1;
+          if ((r & 0xff) != lastCarriers)
+            {
+              lastCarriers = r & 0xff;
+              LOG_INFO ("Display MS: ZAP, portanti tolte " << lastCarriers);
+            }
+          done = k;
+        }
+      hspecAudio = clean.data ();
+    }
+  hspec_(hspecAudio,&k,&nutc0,&nTRpDepth,&RxFreq,&ftol,&bmsk144,
       &m_bTrain,m_phaseEqCoefficients.constData(),&m_inGain,&dec_data.params.mycall[0],
       &dec_data.params.hiscall[0],&bshmsg,&bswl,
       data_dir.constData (),fast_green,fast_s,&fast_jh,&pxmax,&rmsNoGain,&line[0],(FCL)12,

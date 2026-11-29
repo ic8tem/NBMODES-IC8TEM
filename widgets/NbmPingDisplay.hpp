@@ -56,6 +56,8 @@ namespace nbm
     // riga di mskrtd "(i6,i4,f5.1,i5,a4,a37)"
     void addDecodeLine (QString const& line, bool picked = false);
     void setMode (QString const& mode);
+    void setCleaning (bool zap, bool nb);
+    Q_SIGNAL void cleaningChanged (bool zap, bool nb);
     PingPeriod const& shown () const;
     static constexpr int kHop = 120;      // 10 ms
     static constexpr int kFft = 512;
@@ -81,6 +83,8 @@ namespace nbm
     QLabel * zoomTitle_;
     QPlainTextEdit * list_;
     QPushButton * periodBtn_;
+    QCheckBox * zap_;
+    QCheckBox * nb_;
     friend class PingPanel;
   };
 }

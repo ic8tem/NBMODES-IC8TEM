@@ -13,6 +13,8 @@
 #include "widgets/NbmCluster.hpp"
 #include "widgets/NbmMshvImport.hpp"
 #include "widgets/NbmAircraft.hpp"
+#include "lib/nbm_mscleaner.hpp"
+#include <random>
 #include <QTemporaryDir>
 #include <QSignalSpy>
 #include <QTcpServer>
@@ -172,6 +174,35 @@ private slots:
     QCOMPARE (s.reply ("T 1"), QString {"RPRT -11\n"});
     QVERIFY (s.reply ("\\dump_state").startsWith ("0\n2\n"));
     QCOMPARE (s.reply ("F abc"), QString {"RPRT -1\n"});
+  }
+
+  // Display MS: ZAP portanti e NB2 che risparmia i ping
+  void msCleaner ()
+  {
+    int const n = 12000 * 6;
+    std::vector<short> x (n), y (n);
+    std::mt19937 rng {7};
+    std::normal_distribution<double> noise {0.0, 300.0};
+    auto power = [] (std::vector<short> const& v, int a, int b, double f) {   // potenza a una frequenza (DFT)
+        double re = 0, im = 0;
+        for (int i = a; i < b; ++i) {re += v[i] * std::cos (2 * M_PI * f * i / 12000); im += v[i] * std::sin (2 * M_PI * f * i / 12000);}
+        return (re * re + im * im) / double (b - a);
+      };
+    for (int i = 0; i < n; ++i) x[i] = short (noise (rng) + 3000 * std::sin (2 * M_PI * 1730.0 * i / 12000));
+    // un "ping" di 200 ms a 1500 Hz e un impulso di 2 ms
+    for (int i = 36000; i < 38400; ++i) x[i] = short (x[i] + 4000 * std::sin (2 * M_PI * 1500.0 * i / 12000));
+    for (int i = 50000; i < 50024; ++i) x[i] = 30000;
+    nbm_mscleaner_reset ();
+    int r = 0;
+    for (int i = 0; i < n; i += 3584) r = nbm_mscleaner_process (x.data () + i, y.data () + i, std::min (3584, n - i), 1, 1);
+    QCOMPARE (r & 0xff, 1);                                                      // una portante trovata
+    QVERIFY (power (y, 48000, 60000, 1730) < power (x, 48000, 60000, 1730) / 100);   // -20 dB almeno
+    QVERIFY (power (y, 36200, 38200, 1500) > power (x, 36200, 38200, 1500) * 0.5);   // il ping resta
+    for (int i = 50000; i < 50024; ++i) QCOMPARE (int (y[i]), 0);                   // l'impulso no
+    // spento = copia identica
+    nbm_mscleaner_reset ();
+    nbm_mscleaner_process (x.data (), y.data (), 3584, 0, 0);
+    QVERIFY (std::equal (x.begin (), x.begin () + 3584, y.begin ()));
   }
 
   // G4 popup 1, 2: aircraft scatter

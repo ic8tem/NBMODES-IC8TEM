@@ -14,6 +14,7 @@
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QRegularExpression>
+#include <QSignalBlocker>
 #include <QVBoxLayout>
 
 namespace nbm
@@ -229,13 +230,16 @@ namespace nbm
     note->setObjectName ("nbmMuted");
     head->addWidget (note);
     head->addStretch (1);
-    auto * zap = new QCheckBox {tr ("ZAP carriers"), this};
-    auto * nb = new QCheckBox {tr ("NB2 (spares the pings)"), this};
-    for (auto * c : {zap, nb})
+    zap_ = new QCheckBox {tr ("ZAP carriers"), this};
+    zap_->setToolTip (tr ("Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum "
+                          "and removed with narrow notches before the decoder (MSK144)."));
+    nb_ = new QCheckBox {tr ("NB2 (spares the pings)"), this};
+    nb_->setToolTip (tr ("Only short impulses (up to about 8 ms) far above the noise are blanked; "
+                         "a longer rise like a ping is left untouched (MSK144)."));
+    for (auto * c : {zap_, nb_})
       {
-        c->setEnabled (false);
-        c->setToolTip (tr ("coming in the next versions (MSK144)"));
         head->addWidget (c);
+        connect (c, &QCheckBox::toggled, this, [this] {Q_EMIT cleaningChanged (zap_->isChecked (), nb_->isChecked ());});
       }
     periodBtn_ = new QPushButton {tr ("Previous period"), this};
     periodBtn_->setCheckable (true);
@@ -284,6 +288,13 @@ namespace nbm
     list_->setMaximumHeight (150);
     v->addWidget (list_);
     refreshList ();
+  }
+
+  void PingDisplay::setCleaning (bool zap, bool nb)
+  {
+    QSignalBlocker b1 {zap_}, b2 {nb_};
+    zap_->setChecked (zap);
+    nb_->setChecked (nb);
   }
 
   PingPeriod const& PingDisplay::shown () const {return showPrevious_ ? previous_ : current_;}

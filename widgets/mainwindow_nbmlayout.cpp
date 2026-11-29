@@ -90,6 +90,7 @@
 #include "NbmRigServer.hpp"
 #include "NbmCluster.hpp"
 #include "NbmPingDisplay.hpp"
+#include "lib/nbm_mscleaner.hpp"
 #include "NbmAircraft.hpp"
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
@@ -1487,6 +1488,13 @@ void MainWindow::nbmShowMsDisplaySoon ()
       connect (m_nbmPing.data (), &nbm::PingDisplay::pick, this, [this] (double t0, double t1, bool wide) {
           nbmPingPick (t0, t1, wide);
         });
+      m_nbmPing->setCleaning (m_settings->value ("NBM/MsZap", false).toBool (), m_settings->value ("NBM/MsNb", false).toBool ());
+      connect (m_nbmPing.data (), &nbm::PingDisplay::cleaningChanged, this, [this] (bool zap, bool nb) {
+          m_settings->setValue ("NBM/MsZap", zap);
+          m_settings->setValue ("NBM/MsNb", nb);
+          nbm_mscleaner_reset ();
+          LOG_INFO ("Display MS: ZAP portanti " << (zap ? "acceso" : "spento") << ", NB2 " << (nb ? "acceso" : "spento"));
+        });
       auto const g = m_settings->value ("NBM/PingDisplayGeometry").toByteArray ();
       if (!g.isEmpty ()) m_nbmPing->restoreGeometry (g);
     }
@@ -1502,6 +1510,8 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
   if (per.samples.size () < 7168) return;
   QVector<short> audio = per.samples;
   int npts = audio.size ();
+  bool const zap = m_settings->value ("NBM/MsZap", false).toBool (), nb = m_settings->value ("NBM/MsNb", false).toBool ();
+  if (zap || nb) nbm_mscleaner_process_once (per.samples.constData (), audio.data (), npts, zap, nb);
   float ft0 = float (t0), ft1 = float (t1);
   int nutc = per.utc.toInt ();
   int ntol = ui->sbFtol->value ();
