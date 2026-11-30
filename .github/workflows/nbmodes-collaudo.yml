@@ -44,6 +44,8 @@ jobs:
           sui rapporti. Registro dettagliato: caratteristiche del PC all'avvio e, a ogni decodifica, righe per
           sistema (normali, AP, bassa fiducia, drift) con RAM e CPU di programma e decoder. Locatori e DXCC:
           i confermati si leggono dai campi LoTW del log (aggiungere lotwreport.adi alle fonti dello storico).
+          Nel registro: ogni messaggio per me con l'esito dell'auto-sequenza (SEGUITA / NON SEGUITA) e ogni
+          doppio clic con nominativo e locatore letti.
 
           1.0.0-rc4h (30/11 mattina). Carattere Inter di YA-NEC (13 px) in tutta l'interfaccia, anche se nella
           configurazione era salvato un carattere di sistema. Installatore: la finestra si chiude subito dopo

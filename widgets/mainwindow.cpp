@@ -8150,11 +8150,32 @@ void MainWindow::auto_sequence(DecodedText const& message, unsigned start_tolera
                                unsigned stop_tolerance)
 {
   auto const snapshot = qsoReactionSnapshot();
+  // NBMODES-IC8TEM (30/11): ogni messaggio indirizzato a me finisce nel registro con l'esito
+  // dell'auto-sequenza, cosi' una risposta non seguita si vede nel verbose
+  auto const words = message.messageWords ();
+  bool const forMe = words.size () > 1 && Radio::base_callsign (words.value (1)) == Radio::base_callsign (m_config.my_callsign ());
+  QString const hisBefore = m_hisCall;
+  int const ntxBefore = m_ntx;
   applyQsoReactionPlan(
     DecodedMessageReaction::planAutoSequence(
       message, snapshot, DecodedMessageReaction::AutoSequencePhase::StandardDecode,
       start_tolerance, stop_tolerance),
     message);
+  if (forMe)
+    {
+      QString deCall, deGrid;
+      message.deCallAndGrid (deCall, deGrid);
+      bool const followed = m_ntx != ntxBefore || m_hisCall != hisBefore;
+      LOG_INFO ("PER ME: \"" << message.string ().left (message.string ().indexOf (QChar::Nbsp) < 0 ? message.string ().size () : message.string ().indexOf (QChar::Nbsp)).trimmed ().toStdString ()
+                << "\" da " << deCall.toStdString () << " · DX attuale " << hisBefore.toStdString ()
+                << " · Tx" << ntxBefore << " -> Tx" << m_ntx << " · auto-seq " << (ui->cbAutoSeq->isChecked () ? "si" : "no")
+                << " · Tx abilitata " << (m_auto ? "si" : "no") << " · freq " << message.frequencyOffset ()
+                << " (Rx " << ui->RxFreqSpinBox->value () << ", Tx " << ui->TxFreqSpinBox->value () << ", toll. " << start_tolerance << ")"
+                << (followed ? " · SEGUITA" : " · NON SEGUITA"));
+      if (!followed && Radio::base_callsign (deCall) != Radio::base_callsign (hisBefore))
+        LOG_INFO ("PER ME NON SEGUITA: " << deCall.toStdString () << " risponde mentre il DX e' " << hisBefore.toStdString ()
+                  << " (serve il doppio clic sulla riga)");
+    }
 }
 void MainWindow::pskPost (DecodedText const& decodedtext)
 {
@@ -9851,6 +9872,8 @@ void MainWindow::handleDecodeSelection(
   QString hiscall;
   QString hisgrid;
   message.deCallAndGrid(/*out*/hiscall,hisgrid);
+  LOG_INFO ("DOPPIO CLIC: \"" << nbmLine.trimmed ().left (80).toStdString () << "\" -> nominativo \""
+            << hiscall.toStdString () << "\" locatore \"" << hisgrid.toStdString () << "\"" << (hiscall.isEmpty () ? " · NON RICONOSCIUTO" : ""));
   if (is77BitMode () && modifiers!=Qt::AltModifier
       && Radio::is_77bit_nonstandard_callsign (m_config.my_callsign ())
       && Radio::is_77bit_nonstandard_callsign (hiscall)) {
