@@ -152,6 +152,7 @@ namespace nbm
 }
 
 #include "nbm_pingnet_weights.hpp"
+#include "nbm_pingdec_weights.hpp"
 
 namespace nbm
 {
@@ -176,5 +177,26 @@ namespace nbm
     float sum = 0;
     for (int k = 0; k < kOut; ++k) {prob[k] = std::exp (prob[k] - mx); sum += prob[k];}
     for (int k = 0; k < kOut; ++k) prob[k] /= sum;
+  }
+
+  float pingDecodability (PingSegment const& s, float const prob[kPingClasses])
+  {
+    using namespace pingdec;
+    int best = 0;
+    for (int i = 1; i < kPingClasses; ++i) if (prob[i] > prob[best]) best = i;
+    float x[kIn];
+    for (int i = 0; i < 12; ++i) x[i] = s.f[i];
+    x[12] = float (s.peakDb / 20.);
+    x[13] = float (s.t1 - s.t0);
+    x[14] = prob[best];
+    for (int k = 0; k < 5; ++k) x[15 + k] = k == best ? 1.f : 0.f;
+    float z = B2;
+    for (int j = 0; j < kHid; ++j)
+      {
+        float a = B1[j];
+        for (int i = 0; i < kIn; ++i) a += (x[i] - kMean[i]) / kStd[i] * W1[i * kHid + j];
+        z += std::tanh (a) * W2[j];
+      }
+    return 1.f / (1.f + std::exp (-z));
   }
 }
