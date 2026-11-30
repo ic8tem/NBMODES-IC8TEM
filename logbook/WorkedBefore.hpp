@@ -5,6 +5,8 @@
 #include <QDateTime>
 #include <QStringList>
 #include <QSet>
+#include <QMap>
+#include <QVector>
 #include <QDate>
 #include "AD1CCty.hpp"
 #include "HistoryFolder.hpp"
@@ -70,6 +72,12 @@ public:
   bool CQ_zone_worked (int CQ_zone, QString const& mode, QString const& band) const;
   bool ITU_zone_worked (int ITU_zone, QString const& mode, QString const& band) const;
   QString cty_version () const;
+
+  // NBMODES-IC8TEM: QSO per banda (chiave BAND ADIF maiuscola, es. "40M") divisi in FT8, FT4, altri,
+  // per un locatore, un DXCC (nome), un nominativo, una zona CQ/ITU (number) o un continente
+  enum class CountKind {Grid, Dxcc, Call, CQZone, ITUZone, Continent};
+  QMap<QString, QVector<int>> counts (CountKind, QString const& value, int number, Continent continent,
+                                      bool confirmed_only) const;
 
   Q_SIGNAL void finished_loading (int worked_before_record_count, QString const, QString const& error) const;
   Q_SIGNAL void loading_started () const;

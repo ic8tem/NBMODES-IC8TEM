@@ -17,7 +17,7 @@ jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: 1.0.0-rc4f
+      version: 1.0.0-rc4g
       hamlib_branch: "4.7.2"
       artifact_retention_days: 30
 
@@ -25,11 +25,11 @@ jobs:
     needs: windows
     runs-on: ubuntu-latest
     env:
-      NBM_VERSION: 1.0.0-rc4f
+      NBM_VERSION: 1.0.0-rc4g
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.0.0-rc4f-windows-x86_64-installer
+          name: wsjtx-1.0.0-rc4g-windows-x86_64-installer
           path: out
       - name: Draft release (owner only)
         env:
@@ -38,6 +38,10 @@ jobs:
           ls -la out
           cat > notes.md <<'NOTE'
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
+
+          1.0.0-rc4g (consegna lunedi' 30/11 ore 7:00). Tutto della rc4f piu': finestra «Locatori e DXCC» come
+          quella di JTDX (bozzetto approvato: FT8, FT4, Altri, Totale per banda; righe verdi = quadrato nuovo,
+          viola = DXCC nuovo; solo confermati LoTW); watchdog TX sulla finestra principale; Monitor sempre verde.
 
           1.0.0-rc4f (consegna lunedi' 30/11 ore 7:00). Bozzetto Main-comandi approvato: i comandi della finestra
           «Altri comandi» nella scheda del QSO (Tx pari/1°, Blocca Freq Tx, Tx/Rx, Rapporto, Auto Seq, CQ:, Genera

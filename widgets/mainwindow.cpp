@@ -17091,7 +17091,8 @@ void MainWindow::check_button_color()
       "QPushButton:disabled {color: palette(mid);}"};
     set_style_sheet_if_changed(ui->monitorButton, monitor_button_style);
     set_button_style_state_if_changed(ui->monitorButton,
-      ui->monitorButton->isChecked() ? (m_saveAll or m_saveDecoded ? "saving" : "active")
+      // NBMODES (30/11): Monitor acceso sempre verde, anche quando si salvano i WAV (prima giallo)
+      ui->monitorButton->isChecked() ? "active"
                                      : (m_useDarkStyle ? "dark" : "idle"));
     if (ui->pbBandHopping->isChecked()) {
       keep_last_tx_label = false;

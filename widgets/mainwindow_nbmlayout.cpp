@@ -17,9 +17,11 @@
 #include <QCheckBox>
 #include <QApplication>
 #include <QGroupBox>
+#include <QSpinBox>
 #include <QInputDialog>
 #include <QLineEdit>
 #include "NbmNtp.hpp"
+#include "NbmGridWindow.hpp"
 #include <QComboBox>
 #include <QDialog>
 #include <QFrame>
@@ -750,6 +752,25 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     detach (ui->cbMenus);
     ui->cbMenus->setParent (more);
     row3->addWidget (ui->cbMenus);
+    {
+      // watchdog TX sulla finestra principale (richiesta del 30/11): minuti senza attivita' prima di
+      // fermare la trasmissione, 0 = spento; e' lo stesso valore di Impostazioni › Generale
+      row3->addSpacing (12);
+      row3->addWidget (label (tr ("Watchdog TX"), "nbmMuted", more));
+      auto * wd = new QSpinBox {more};
+      wd->setObjectName ("nbmWatchdog");
+      wd->setRange (0, 99);
+      wd->setSuffix (tr (" min"));
+      wd->setSpecialValueText (tr ("off"));
+      wd->setValue (m_config.watchdog ());
+      wd->setToolTip (tr ("TX watchdog: stops transmitting after this many minutes without operator activity (0 = off)"));
+      connect (wd, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int m) {
+          m_config.set_watchdog (m);
+          LOG_INFO ("Watchdog TX: " << m << " minuti");
+        });
+      row3->addWidget (wd);
+      m_nbmWatchdogSpin = wd;
+    }
     row3->addStretch (1);
     // noise blanker di WSJT-X: NBMODES ha il suo NB2 nella colonna Decodifica
     if (auto * misc = detachLayout (ui->gridLayout_5, ui->verticalLayout_11)) misc->setParent (nullptr);
@@ -992,6 +1013,21 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           connect (m_nbmHideNonLotw, &QAction::toggled, lotw, [lotw] (bool on) {QSignalBlocker b {lotw}; lotw->setChecked (on);});
           l->addWidget (lotw);
         }
+      {
+        // finestra «Locatori e DXCC» (bozzetto Locatori approvato il 30/11)
+        if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_GRID_DEMO"))
+          QTimer::singleShot (18000, this, [this] {
+              ui->dxCallEntry->setText ("KJ4KFJ");
+              ui->dxGridEntry->setText ("EN74");
+              nbmGridWindow ();
+            });
+        auto * gw = new QPushButton {tr ("Locators and DXCC…"), c};
+        connect (gw, &QPushButton::clicked, this, [this] {nbmGridWindow ();});
+        l->addWidget (gw, 0, Qt::AlignLeft);
+        auto * act = new QAction {tr ("Locators and DXCC…"), this};
+        connect (act, &QAction::triggered, this, [this] {nbmGridWindow ();});
+        ui->menuView->addAction (act);
+      }
       auto * act = new QAction {tr ("Filters: DXCC, grids, continents…"), this};
       connect (act, &QAction::triggered, this, [this] {nbmFilterDialog ();});
       ui->menuTools->addAction (act);
@@ -1463,6 +1499,16 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     t->setInterval (500);
     connect (t, &QTimer::timeout, this, [this] {
         nbmSyncMsPills ();                    // D5: pillole dei modi MS allineate al modo e al display MS
+        if (m_nbmGridWin && m_nbmGridWin->isVisible ())
+          {
+            m_nbmGridWin->setStation (ui->dxCallEntry->text (), ui->dxGridEntry->text ());
+            m_nbmGridWin->setBand (m_config.bands ()->find (m_operatingFrequency.rx ()));
+          }
+        if (m_nbmWatchdogSpin && !m_nbmWatchdogSpin->hasFocus () && m_nbmWatchdogSpin->value () != m_config.watchdog ())
+          {
+            QSignalBlocker b {m_nbmWatchdogSpin};
+            m_nbmWatchdogSpin->setValue (m_config.watchdog ());   // cambiato dalle Impostazioni
+          }
         // pillole delle bande: il foglio di stile cambia col selezionato (grassetto), si rimisura
         for (auto * b : {ui->pb160, ui->pb80, ui->pb60, ui->pb40, ui->pb30, ui->pb20, ui->pb17, ui->pb15, ui->pb12,
                          ui->pb10, ui->pb8, ui->pb6, ui->pb50, ui->pb4, ui->pb2, ui->pb144, ui->pb220, ui->pb70,
@@ -4848,4 +4894,23 @@ void MainWindow::nbmFitBandPill (QPushButton * b)
   b->setMinimumSize (0, 0);
   b->setMaximumSize (QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
   b->setFixedWidth (qMax (byText, b->sizeHint ().width () + 8));
+}
+
+void MainWindow::nbmGridWindow ()
+{
+  if (!m_nbmGridWin)
+    {
+      m_nbmGridWin = new nbm::GridWindow {m_logBook, this};
+      auto const g = m_settings->value ("NBM/GridWindowGeometry").toByteArray ();
+      if (!g.isEmpty ()) m_nbmGridWin->restoreGeometry (g);
+      connect (m_nbmGridWin.data (), &QDialog::finished, this, [this] {
+          m_settings->setValue ("NBM/GridWindowGeometry", m_nbmGridWin->saveGeometry ());
+        });
+      LOG_INFO ("Finestra Locatori e DXCC aperta");
+    }
+  m_nbmGridWin->setStation (ui->dxCallEntry->text (), ui->dxGridEntry->text ());
+  m_nbmGridWin->setBand (m_config.bands ()->find (m_operatingFrequency.rx ()));
+  m_nbmGridWin->refresh ();
+  m_nbmGridWin->show ();
+  m_nbmGridWin->raise ();
 }

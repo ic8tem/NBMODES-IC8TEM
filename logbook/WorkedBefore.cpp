@@ -62,7 +62,7 @@ struct worked_entry
 {
   explicit worked_entry (QString const& call, QString const& grid, QString const& band
                          , QString const& mode, AD1CCty::Record const& entity
-                         , QDate const& date = {})
+                         , QDate const& date = {}, bool confirmed = false)
     : call_ {call}
     , grid_ {grid}
     , band_ {band}
@@ -74,6 +74,7 @@ struct worked_entry
     , ITU_zone_ {entity.ITU_zone}
   {
     add_date (date);
+    confirmed_ = confirmed ? 1 : 0;
   }
 
   // Note a QSO_DATE for this entry (invalid dates are ignored).
@@ -109,6 +110,9 @@ struct worked_entry
   // records had none). Not part of the entry's identity or of any index, so
   // it may be updated in place; see insert_worked().
   mutable QVector<QDate> dates_;
+  // NBMODES (finestra Locatori e DXCC): QSO uniti in questa voce e quanti confermati su LoTW
+  mutable int qsos_ {1};
+  mutable int confirmed_ {0};
 };
 
 bool operator == (worked_entry const& lhs, worked_entry const& rhs)
@@ -304,6 +308,8 @@ namespace
     if (!result.second)
       {
         for (auto const& date : entry.dates_) result.first->add_date (date);
+        result.first->qsos_ += entry.qsos_;
+        result.first->confirmed_ += entry.confirmed_;
       }
   }
 
@@ -869,7 +875,8 @@ namespace
                           {
                             insert_worked (worked, worked_entry {call.toUpper (), record.fields.value ("GRIDSQUARE").left (4).toUpper (),
                               record.fields.value ("BAND").toUpper (), record.mode (), prefixes->lookup (call),
-                              QDate::fromString (record.fields.value ("QSO_DATE"), "yyyyMMdd")});
+                              QDate::fromString (record.fields.value ("QSO_DATE"), "yyyyMMdd"),
+                              record.fields.value ("LOTW_QSL_RCVD").trimmed ().toUpper ().startsWith ('Y')});
                             ++result.imported_records;
                             if (record.partial) ++result.partial_records;
                             outcome = record.partial ? QCoreApplication::translate ("WorkedBefore", "Contact imported with unavailable fields")
@@ -1899,4 +1906,33 @@ bool WorkedBefore::ITU_zone_worked (int ITU_zone, QString const& mode, QString c
             != m_->worked_.get<ITU_zone_band> ().find (ITU_zone);
         }
     }
+}
+
+// NBMODES-IC8TEM: conteggi per la finestra «Locatori e DXCC» (come quella di JTDX)
+QMap<QString, QVector<int>> WorkedBefore::counts (CountKind kind, QString const& value, int number,
+                                                  Continent continent, bool confirmed_only) const
+{
+  QMap<QString, QVector<int>> out;
+  auto const wanted = value.trimmed ().toUpper ();
+  for (auto const& e : m_->worked_)
+    {
+      bool match {false};
+      switch (kind)
+        {
+        case CountKind::Grid: match = !wanted.isEmpty () && e.grid_ == wanted.left (4); break;
+        case CountKind::Dxcc: match = !wanted.isEmpty () && e.dxcc_country_.toUpper () == wanted; break;
+        case CountKind::Call: match = !wanted.isEmpty () && e.call_ == wanted; break;
+        case CountKind::CQZone: match = number > 0 && e.CQ_zone_ == number; break;
+        case CountKind::ITUZone: match = number > 0 && e.ITU_zone_ == number; break;
+        case CountKind::Continent: match = e.continent_ == continent; break;
+        }
+      if (!match) continue;
+      int const n = confirmed_only ? e.confirmed_ : e.qsos_;
+      if (!n) continue;
+      auto& row = out[e.band_];
+      if (row.isEmpty ()) row = QVector<int> (3, 0);
+      int const col = e.mode_ == "FT8" ? 0 : e.mode_ == "FT4" ? 1 : 2;
+      row[col] += n;
+    }
+  return out;
 }

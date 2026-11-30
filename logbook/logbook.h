@@ -37,6 +37,7 @@ public:
             , QString const& mode
             , QByteArray const& ADIF_record);
   AD1CCty const * countries () const {return worked_before_.countries ();}
+  WorkedBefore const& worked_before () const {return worked_before_;}
   // Call worked on band (any mode; any band if band is empty), counting only
   // QSOs made on one of days (UTC) when the set is not empty.
   bool call_worked_on_band (QString const& call, QString const& band, QSet<QDate> const& days) const
