@@ -38,6 +38,8 @@ namespace
   // (Abilita TX, Halt, Tune...) hanno un loro foglio di stile per widget e restano come in WSJT-X.
   char const * const kTemplate = R"QSS(
 QMainWindow, QDialog { background-color: @back@; }
+QMainWindow#MainWindow { background-color: @barborder@; }
+QMainWindow#MainWindow > QWidget#centralWidget { background-color: @back@; }
 QMainWindow > QWidget, QDialog > QWidget { color: @fore@; }
 QLabel, QCheckBox, QRadioButton, QGroupBox { color: @fore@; }
 QGroupBox { border: 1px solid @border@; border-radius: 6px; margin-top: 8px; padding-top: 6px; }

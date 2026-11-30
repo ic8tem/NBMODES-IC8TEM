@@ -1,4 +1,5 @@
 #include <iostream>
+#include "widgets/NbmResizeBorder.hpp"
 #include <cstdlib>
 #include <exception>
 #include <stdexcept>
@@ -347,6 +348,7 @@ int main(int argc, char *argv[])
       a.setApplicationName ("NBMODES-IC8TEM"); // IC8TEM: own name, own settings folder, UDP id
       a.setApplicationVersion (QStringLiteral (NBM_VERSION_STR)); // IC8TEM: NBMODES-IC8TEM version; WSJT-X base in program_title
       a.setWindowIcon (QIcon {QStringLiteral (":/icon_128x128.png")}); // IC8TEM: icona NBM in tutte le finestre
+      nbm::installResizeBorder ();   // IC8TEM: bordi delle finestre piu' facili da prendere (Windows)
 
       QCommandLineParser parser;
       parser.setApplicationDescription ("\n" PROJECT_DESCRIPTION);
