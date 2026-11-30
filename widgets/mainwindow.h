@@ -1312,6 +1312,7 @@ private:
   void nbmGridWindow ();
   QString m_nbmStatKey;          // hhmmss del periodo che sto contando
   int m_nbmStatN {0};
+  int m_nbmStatShown {0};
   QMap<QString, int> m_nbmStatBy;
   nbm::JtdxCompanion * m_nbmJtdx {nullptr};
   QAction * m_nbmJtdxAct {nullptr};

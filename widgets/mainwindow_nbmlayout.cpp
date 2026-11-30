@@ -1017,6 +1017,15 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           l->addWidget (lotw);
         }
       {
+        // «Nascondi gia' lavorati» a portata di mano (30/11): stessa voce dei Filtri (gia' lavorati sulla banda)
+        auto * b4 = new QCheckBox {tr ("Hide worked before"), c};
+        b4->setToolTip (tr ("Hides stations already worked on this band (same option as in the Filters window)."));
+        b4->setChecked (ui->actionHideB4->isChecked ());
+        connect (b4, &QCheckBox::toggled, this, [this] (bool on) {if (ui->actionHideB4->isChecked () != on) ui->actionHideB4->trigger ();});
+        connect (ui->actionHideB4, &QAction::toggled, b4, [b4] (bool on) {QSignalBlocker b {b4}; b4->setChecked (on);});
+        l->addWidget (b4);
+      }
+      {
         // finestra «Locatori e DXCC» (bozzetto Locatori approvato il 30/11)
         if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_GRID_DEMO"))
           QTimer::singleShot (18000, this, [this] {
@@ -4908,6 +4917,7 @@ void MainWindow::nbmDecodeStatsLine (DecodedText const& d)
     {
       m_nbmStatKey = key;
       m_nbmStatN = 0;
+      m_nbmStatShown = 0;
       m_nbmStatDtSum = 0.;
     }
   ++m_nbmStatN;
@@ -4971,8 +4981,12 @@ void MainWindow::nbmDecodeStatsDone ()
   if (m_nbmStatDelayN > 20) {m_nbmStatDelaySum *= 20. / m_nbmStatDelayN; m_nbmStatDelayN = 20;}
   auto const avg = m_nbmStatDelaySum / m_nbmStatDelayN;
   auto const dt = m_nbmStatN ? m_nbmStatDtSum / m_nbmStatN : 0.;
-  m_nbmStatLabel->setText (tr ("%1 decodes · delivered %2 s (avg %3 s) · avg DT %4 s")
-                           .arg (m_nbmStatN)
+  // tutte le decodifiche del periodo, comprese quelle filtrate o nascoste (richiesta del 30/11)
+  QString const count = m_nbmStatShown < m_nbmStatN
+    ? tr ("%1 decodes (%2 shown)").arg (m_nbmStatN).arg (m_nbmStatShown)
+    : tr ("%1 decodes").arg (m_nbmStatN);
+  m_nbmStatLabel->setText (tr ("%1 · delivered %2 s (avg %3 s) · avg DT %4 s")
+                           .arg (count)
                            .arg (delay >= 0 ? "+" + QString::number (delay, 'f', 1) : QString::number (delay, 'f', 1))
                            .arg (QString::number (avg, 'f', 1))
                            .arg (dt >= 0 ? "+" + QString::number (dt, 'f', 2) : QString::number (dt, 'f', 2)));
