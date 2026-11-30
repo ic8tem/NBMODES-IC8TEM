@@ -945,6 +945,14 @@ int main(int argc, char *argv[])
               }
           }
 
+        // NBMODES (30/11): con i temi NBMODES il carattere e' sempre Inter come in YA-NEC; un carattere di
+        // sistema salvato da una configurazione precedente (Segoe UI, MS Shell Dlg...) lo copriva
+        if (!nbm::themeStyleSheet (nbm_theme).isEmpty () && nbm::loadInterFont ()
+            && font.family () != QLatin1String {"Inter"})
+          {
+            font.setFamily (QStringLiteral ("Inter"));
+            font.setPointSizeF (9.75);   // 13 px a 96 dpi, come YA-NEC
+          }
         auto const style_sheet = nbm::applyThemeTo (main_window_style_sheet (
           original_style_sheet, dark_style_sheet, dark_style, font), nbm_theme);
         if (a.font () != font) a.setFont (font);
