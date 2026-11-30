@@ -35,7 +35,13 @@ namespace
     using QStyledItemDelegate::QStyledItemDelegate;
     void paint (QPainter * p, QStyleOptionViewItem const& o, QModelIndex const& i) const override
     {
-      QStyledItemDelegate::paint (p, o, i);
+      // sfondo della riga disegnato qui: il foglio di stile e la cella corrente lo coprivano (riga in uso bianca)
+      auto const bg = i.data (Qt::BackgroundRole).value<QBrush> ();
+      if (bg.style () != Qt::NoBrush) p->fillRect (o.rect, bg);
+      QStyleOptionViewItem opt {o};
+      opt.state &= ~(QStyle::State_Selected | QStyle::State_HasFocus);
+      opt.backgroundBrush = Qt::NoBrush;
+      QStyledItemDelegate::paint (p, opt, i);
       if (!i.data (Qt::UserRole + 1).toBool ()) return;
       p->save ();
       p->setPen (QPen {kAccent, 2});
