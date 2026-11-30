@@ -1510,6 +1510,21 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
   // aggiornamenti silenziosi con riavvio automatico (Aiuto › Aggiornamenti automatici)
   nbmSetupUpdater ();
+  // rc5: collaudo automatico completo (Aiuto, oppure avvio con --collaudo-auto)
+  {
+    auto * act = new QAction {tr ("Complete automatic test…"), this};
+    act->setToolTip (tr ("Runs alone, without the radio and never transmitting: decoders (also against JTDX), "
+                         "LIVETROPOVHF data, updates, windows with screenshots; report and zip in C:\\nbtests."));
+    connect (act, &QAction::triggered, this, [this] {
+        if (QMessageBox::question (this, tr ("Complete automatic test"),
+                                   tr ("The test runs alone for some minutes and never transmits. Enable Tx is switched off. Start?"))
+            == QMessageBox::Yes)
+          nbmAutoTestStart (false);
+      });
+    ui->menuHelp->addAction (act);
+    if (qEnvironmentVariableIsSet ("NBM_AUTOTEST"))
+      QTimer::singleShot (20000, this, [this] {nbmAutoTestStart (true);});
+  }
   // G4 popup 9: SDRangel non avviato (i passi arrivano dal thread dell'audio)
   connect (&nbm::SdrAngelStatus::instance (), &nbm::SdrAngelStatus::failed, this,
            [this] (QStringList lines, QString logPath) {nbmSdrAngelFailed (lines, logPath);}, Qt::QueuedConnection);
@@ -5447,7 +5462,7 @@ void MainWindow::nbmSetupUpdater ()
   // di dialogo aperta, per almeno 2 minuti di fila (controllo ogni 20 s)
   auto * t = new QTimer {this};
   connect (t, &QTimer::timeout, this, [this] {
-      if (!m_nbmUpdater || !m_nbmUpdater->ready () || !m_nbmUpdater->enabled ()) {m_nbmUpdateIdleTicks = 0; return;}
+      if (!m_nbmUpdater || !m_nbmUpdater->ready () || !m_nbmUpdater->enabled () || m_nbmAutoTestRunning) {m_nbmUpdateIdleTicks = 0; return;}
       bool const idle = !m_transmitting && !m_auto && !m_tune && g_iptt == 0
         && !QApplication::activeModalWidget () && !m_closing;
       m_nbmUpdateIdleTicks = idle ? m_nbmUpdateIdleTicks + 1 : 0;
@@ -5515,7 +5530,9 @@ void MainWindow::nbmUpdaterDialog ()
   connect (box, &QDialogButtonBox::accepted, &dlg, [&dlg, apply] {apply (); dlg.accept ();});
   connect (box, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
   l->addWidget (box);
-  dlg.resize (560, dlg.sizeHint ().height ());
+  help->setMinimumHeight (help->heightForWidth (540));
+  dlg.setMinimumWidth (580);
+  dlg.adjustSize ();
   dlg.exec ();
 }
 

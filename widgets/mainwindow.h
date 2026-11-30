@@ -1413,6 +1413,19 @@ private:
   void nbmSetupAircraft ();
   void nbmAircraftPoll ();
   void nbmLiveTropoOffer ();   // G4 popup 3
+  // rc5: collaudo automatico completo (widgets/mainwindow_autotest.cpp)
+  struct NbmAutoTest;
+  std::shared_ptr<NbmAutoTest> m_nbmAuto;
+  bool m_nbmAutoTestRunning {false};
+  void nbmAutoTestStart (bool exitAtEnd);
+  void nbmAutoTestNext ();
+  void nbmAutoTestLine (QString const& kind, QString const& text);
+  void nbmAutoTestDecoders (std::function<void ()> next);
+  void nbmAutoTestLiveTropo ();
+  void nbmAutoTestUpdater (std::function<void ()> next);
+  void nbmAutoTestScreens (std::function<void ()> next);
+  void nbmAutoTestShot (QWidget *, QString const& name);
+  void nbmAutoTestFinish ();
   void nbmSdrAngelFailed (QStringList const& lines, QString const& logPath);   // G4 popup 9
   QPointer<QDialog> m_nbmAngelDlg;
   std::unique_ptr<nbm::LiveTropoData> m_nbmLt;

@@ -392,6 +392,11 @@ int main(int argc, char *argv[])
         "Start the application, process initial GUI events, and exit.");
       parser.addOption (startup_smoke_test_option);
 
+      // NBMODES-IC8TEM (rc5): collaudo automatico completo, senza radio, risultati in C:\nbtests
+      QCommandLineOption nbm_autotest_option (QStringList {} << "collaudo-auto",
+        "NBMODES: run the unattended test suite (no radio, never transmits), then exit.");
+      parser.addOption (nbm_autotest_option);
+
 #ifdef WSJT_ENABLE_LIVE_AUDIO_TEST
       QCommandLineOption live_audio_test_option (
         QStringList {} << "live-audio-test",
@@ -687,6 +692,7 @@ int main(int argc, char *argv[])
       };
       smoke_phase ("command line accepted");
       QStandardPaths::setTestModeEnabled (parser.isSet (test_option) || automated_test);
+      if (parser.isSet (nbm_autotest_option)) qputenv ("NBM_AUTOTEST", "1");
 
       // support for multiple instances running from a single installation
       if (parser.isSet (rig_option) || parser.isSet (test_option) || automated_test)
@@ -763,6 +769,16 @@ int main(int argc, char *argv[])
           settings_file = qso_test_directory->filePath ("settings.ini");
         }
 #endif
+      // NBMODES rc5: il collaudo automatico usa un profilo suo, copiato da quello principale la prima volta,
+      // con la radio tolta (scelta di IC8TEM: senza radio, niente CAT ne' TCI)
+      bool const nbm_autotest = parser.isSet (nbm_autotest_option);
+      if (nbm_autotest && settings_file.isEmpty ())
+        {
+          QDir const cfg {QStandardPaths::writableLocation (QStandardPaths::ConfigLocation)};
+          auto const mine = cfg.absoluteFilePath (a.applicationName () + ".ini");
+          auto const base = cfg.absoluteFilePath (a.applicationName ().section (" - ", 0, 0) + ".ini");
+          if (!QFileInfo::exists (mine) && QFileInfo::exists (base) && mine != base) QFile::copy (base, mine);
+        }
       MultiSettings multi_settings {parser.value (cfg_option), settings_file};
 #ifdef WSJT_ENABLE_LIVE_AUDIO_TEST
       if (best_sp_test || wait_features_test || operating_band_test)
@@ -775,6 +791,15 @@ int main(int argc, char *argv[])
           if (!error.isEmpty ()) throw std::runtime_error {error.toStdString ()};
         }
 #endif
+      if (nbm_autotest)
+        {
+          auto * st = multi_settings.settings ();
+          st->setValue ("Configuration/Rig", "None");
+          st->setValue ("NBM/JtdxParallel", false);
+          st->setValue ("NBM/AS/On", false);
+          st->setValue ("NBM/Sdr/Enabled", false);
+          st->sync ();
+        }
 
       // find the temporary files path
       QDir temp_dir {QStandardPaths::writableLocation (QStandardPaths::TempLocation)};

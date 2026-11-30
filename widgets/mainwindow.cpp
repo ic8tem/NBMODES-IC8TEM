@@ -9225,6 +9225,11 @@ void MainWindow::useNextCall()
 
 bool MainWindow::startTx2()
 {
+  if (m_nbmAutoTestRunning)
+    {
+      LOG_WARN ("TX: bloccata durante il collaudo automatico");
+      return false;
+    }
   if (!m_config.radio_mode_ready () && (g_iptt != 1 || m_config.radio_mode_yielded ()))
     {
       LOG_WARN ("TX: audio non avviato, la radio non e' pronta (controllo del modo in corso o ceduto)");
