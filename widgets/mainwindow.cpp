@@ -12735,8 +12735,13 @@ bool MainWindow::stopForHighSWR (Transceiver::TransceiverState const& s)
   // NBMODES (R4): soglia scelta dall'utente (Strumenti › ROS), controllo spento con il
   // transverter: il ROS letto dalla radio e' quello dell'uscita verso il transverter
   auto const limit = m_settings->value ("NBM/SwrLimit", 250).toUInt ();
+  // (30/11) una sola lettura alta all'inizio della TX e' un transitorio (ROS 3,65 e poi 0 nel registro):
+  // si ferma solo con due letture alte di fila
+  static int highReads = 0;
+  if (s.swr () <= limit) highReads = 0;
+  else if (s.ptt ()) ++highReads;
   if (!m_config.PWR_and_SWR () || !m_config.check_SWR () || !s.online ()
-      || s.swr () <= limit
+      || s.swr () <= limit || highReads < 2
       || !(s.ptt () || g_iptt == 1 || m_transmitting || m_tune
            || m_tx_when_ready || ptt1Timer.isActive ()))
     {
@@ -16596,42 +16601,42 @@ void MainWindow::check_button_color()
         ui->autoButton->setChecked(false);  // ensure auoButton is unchecked
     }
     if (m_config.Territory1()=="") {
-      ui->actionHideTerritory1->setText("Hide stations from Territory 1");
-      ui->actionHighlightTerritory1->setText("Highlight stations from Territory 1");
+      ui->actionHideTerritory1->setText(tr("Hide stations from Territory 1"));
+      ui->actionHighlightTerritory1->setText(tr("Highlight stations from Territory 1"));
     } else {
-      ui->actionHideTerritory1->setText("Hide stations from " + m_config.Territory1());
-      ui->actionHighlightTerritory1->setText("Highlight stations from " + m_config.Territory1());
+      ui->actionHideTerritory1->setText(tr("Hide stations from %1").arg(m_config.Territory1()));
+      ui->actionHighlightTerritory1->setText(tr("Highlight stations from %1").arg(m_config.Territory1()));
     }
     if (m_config.Territory2()=="") {
-      ui->actionHideTerritory2->setText("Hide stations from Territory 2");
-      ui->actionHighlightTerritory2->setText("Highlight stations from Territory 2");
+      ui->actionHideTerritory2->setText(tr("Hide stations from Territory 2"));
+      ui->actionHighlightTerritory2->setText(tr("Highlight stations from Territory 2"));
     } else {
-      ui->actionHideTerritory2->setText("Hide stations from " + m_config.Territory2());
-      ui->actionHighlightTerritory2->setText("Highlight stations from " + m_config.Territory2());
+      ui->actionHideTerritory2->setText(tr("Hide stations from %1").arg(m_config.Territory2()));
+      ui->actionHighlightTerritory2->setText(tr("Highlight stations from %1").arg(m_config.Territory2()));
     }
     if (m_config.Territory3()=="") {
-      ui->actionHideTerritory3->setText("Hide stations from Territory 3");
-      ui->actionHighlightTerritory3->setText("Highlight stations from Territory 3");
+      ui->actionHideTerritory3->setText(tr("Hide stations from Territory 3"));
+      ui->actionHighlightTerritory3->setText(tr("Highlight stations from Territory 3"));
     } else {
-      ui->actionHideTerritory3->setText("Hide stations from " + m_config.Territory3());
-      ui->actionHighlightTerritory3->setText("Highlight stations from " + m_config.Territory3());
+      ui->actionHideTerritory3->setText(tr("Hide stations from %1").arg(m_config.Territory3()));
+      ui->actionHighlightTerritory3->setText(tr("Highlight stations from %1").arg(m_config.Territory3()));
     }
     if (m_config.Territory4()=="") {
-      ui->actionHideTerritory4->setText("Hide stations from Territory 4");
-      ui->actionHighlightTerritory4->setText("Highlight stations from Territory 4");
+      ui->actionHideTerritory4->setText(tr("Hide stations from Territory 4"));
+      ui->actionHighlightTerritory4->setText(tr("Highlight stations from Territory 4"));
     } else {
-      ui->actionHideTerritory4->setText("Hide stations from " + m_config.Territory4());
-      ui->actionHighlightTerritory4->setText("Highlight stations from " + m_config.Territory4());
+      ui->actionHideTerritory4->setText(tr("Hide stations from %1").arg(m_config.Territory4()));
+      ui->actionHighlightTerritory4->setText(tr("Highlight stations from %1").arg(m_config.Territory4()));
     }
 
     if (m_config.twoDays()) {
-      ui->actionHideToday->setText("Hide stations worked today or yesterday");
-      ui->actionIgnoreToday->setText("Ignore stations worked today or yesterday");
-      ui->actionHighlightToday->setText("Highlight callsigns worked today or yesterday");
+      ui->actionHideToday->setText(tr("Hide stations worked today or yesterday"));
+      ui->actionIgnoreToday->setText(tr("Ignore stations worked today or yesterday"));
+      ui->actionHighlightToday->setText(tr("Highlight callsigns worked today or yesterday"));
     } else {
-      ui->actionHideToday->setText("Hide stations worked today");
-      ui->actionIgnoreToday->setText("Ignore stations worked today");
-      ui->actionHighlightToday->setText("Highlight callsigns worked today");
+      ui->actionHideToday->setText(tr("Hide stations worked today"));
+      ui->actionIgnoreToday->setText(tr("Ignore stations worked today"));
+      ui->actionHighlightToday->setText(tr("Highlight callsigns worked today"));
     }
 
     if (!m_config.button_coloring_disabled()) {

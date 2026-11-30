@@ -144,6 +144,7 @@ void DisplayText::set_configuration (Configuration const * configuration, bool h
 
 void DisplayText::clear ()
 {
+  m_nbmLastBySender.clear ();
   if (click_state_ == ClickState::Captured)
     {
       click_state_ = ClickState::Canceled;
@@ -986,6 +987,36 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       // bordo del pannello e serviva la barra di scorrimento (rc4d)
       message = message.trimmed () + QStringLiteral ("  ●");
     }
+  // stesso mittente nello stesso periodo e sulla stessa frequenza (±10 Hz): due decodifiche diverse
+  // (spesso una a priori, a3/a9) non possono essere entrambe vere; resta solo l'ultima riga, cioe'
+  // quella che il collega ha voluto trasmettere
+  QString const nbmPeriod = decodedText.string ().left (6).trimmed ();
+  int const nbmFreq = decodedText.frequencyOffset ();
+  if (!facts.sender.isEmpty ())
+    {
+      auto it = m_nbmLastBySender.find (facts.sender);
+      if (it != m_nbmLastBySender.end () && it->period == nbmPeriod && qAbs (it->freq - nbmFreq) <= 10
+          && !it->at.isNull () && it->at.block ().isValid ()
+          && it->at.block ().text ().startsWith (nbmPeriod)
+          && it->at.block ().text ().contains (facts.sender))
+        {
+          auto c = it->at;
+          c.movePosition (QTextCursor::StartOfBlock);
+          c.movePosition (QTextCursor::EndOfBlock, QTextCursor::KeepAnchor);
+          c.removeSelectedText ();
+          if (!c.atStart ()) c.deletePreviousChar ();   // toglie anche l'a capo
+          else c.deleteChar ();
+          LOG_INFO ("Decodifica sostituita (stesso mittente, periodo e frequenza): " << facts.sender.toStdString ());
+        }
+    }
+  auto const nbmRemember = [this, &facts, &nbmPeriod, nbmFreq] {
+      if (facts.sender.isEmpty ()) return;
+      QTextCursor c {document ()};
+      c.movePosition (QTextCursor::End);
+      c.movePosition (QTextCursor::StartOfBlock);
+      m_nbmLastBySender[facts.sender] = {nbmPeriod, nbmFreq, c};
+      if (m_nbmLastBySender.size () > 500) m_nbmLastBySender.clear ();
+    };
   // messaggio composto della DXpedition (Fox/Hound): «A RR73; B <FOX> -10» su due righe come JTDX,
   // unite da una sottolineatura tratteggiata
   {
@@ -1014,6 +1045,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       }
   }
   insertText (message.trimmed (), bg, fg, decodedText.call (), dxCall);
+  if (!decodesFromTop ()) nbmRemember ();
   return true;
 }
 

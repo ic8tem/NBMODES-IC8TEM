@@ -537,7 +537,15 @@ HamlibTransceiver::HamlibTransceiver (logger_type * logger,
     }
 
   // Make Icom CAT split commands less glitchy
-  m_->set_conf ("no_xchg", "1");
+  // (30/11) con l'Hamlib di Windows l'IC-7300 rifiuta no_xchg: non e' un errore che deve fermare il CAT
+  try
+    {
+      m_->set_conf ("no_xchg", "1");
+    }
+  catch (std::exception const& e)
+    {
+      LOG_INFO ("Hamlib: no_xchg non accettato dalla radio, si prosegue: " << e.what ());
+    }
 
   // do this late to allow any configuration option to be overriden
   load_user_settings ();

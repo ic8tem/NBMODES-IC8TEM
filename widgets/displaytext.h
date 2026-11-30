@@ -103,7 +103,10 @@ private:
   bool m_nbmPskUnderline {false};
   bool m_nbmUnderline {false};
   bool m_nbmBold {false};
-  int m_nbmBlockMark {0};   // bit 1 linea gialla spessa, 2 rombo giallo, 4 tratteggio (doppia riga Fox)
+  int m_nbmBlockMark {0};
+  // stesso mittente, stesso periodo, stessa frequenza: resta solo l'ultima decodifica (30/11)
+  struct NbmLastLine {QString period; int freq; QTextCursor at;};
+  QHash<QString, NbmLastLine> m_nbmLastBySender;   // bit 1 linea gialla spessa, 2 rombo giallo, 4 tratteggio (doppia riga Fox)
   QString appendWorkedB4(QString message, DecodeClassification const& classification
                          , QColor * bg, QColor * fg, QString extra
                          , QString const& state = QString {}
