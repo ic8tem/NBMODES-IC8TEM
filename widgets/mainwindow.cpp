@@ -9813,7 +9813,10 @@ void MainWindow::handleDecodeSelection(
       m_deCall, selection_origin == DecodedMessageReaction::SelectionOrigin::ManualLeftPane);
     return;
   }
-  DecodedText message {line.trimmed().left(61).remove("TU; ")};
+  // NBMODES-IC8TEM: segni grafici aggiunti alla riga (pallino LoTW, rombo) non fanno parte del messaggio
+  QString nbmLine = line;
+  nbmLine.remove (QChar (0x25CF)).remove (QChar (0x25C6));
+  DecodedText message {nbmLine.trimmed().left(61).remove("TU; ")};
   if(SpecOp::HOUND==m_specOp && (message.string().mid(4,2).contains("15") or message.string().mid(4,2).contains("45"))) {
     statusBar()->showMessage(tr("Hound: select a Fox at :00 or :30."), 5000);
     return;

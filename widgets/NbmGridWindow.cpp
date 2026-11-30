@@ -118,6 +118,13 @@ namespace nbm
     row->addWidget (confirmed_);
     row->addStretch (1);
     v->addLayout (row);
+    hint_ = new QLabel {tr ("No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, "
+                            "with QSL details) and add it in Settings › Colors › History sources…: confirmations are "
+                            "read from it without counting the QSOs twice."), this};
+    hint_->setWordWrap (true);
+    hint_->setObjectName ("nbmMuted");
+    hint_->hide ();
+    v->addWidget (hint_);
 
     table_ = new QTableWidget {kRows + 1, 5, this};
     table_->setHorizontalHeaderLabels ({tr ("Band"), "FT8", "FT4", tr ("Others"), tr ("Tot.")});
@@ -224,6 +231,7 @@ namespace nbm
     using K = WorkedBefore::CountKind;
     auto const& wb = log_.worked_before ();
     bool const conf = confirmed_->isChecked ();
+    hint_->setVisible (conf && !wb.has_confirmations ());
     auto const kind = static_cast<K> (what_->currentData ().toInt ());
     auto const counts = wb.distinct_counts (kind, conf);
     // novita' sulla banda per la stazione scelta: quadrato e DXCC

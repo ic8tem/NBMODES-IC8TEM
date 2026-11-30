@@ -38,6 +38,7 @@ namespace nbm
     QLabel * itu_label_;
     QComboBox * what_;
     QCheckBox * confirmed_;
+    QLabel * hint_;
     QTableWidget * table_;
   };
 }

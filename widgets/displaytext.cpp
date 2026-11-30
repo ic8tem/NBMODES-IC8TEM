@@ -801,7 +801,9 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     }
   else
     {
-      if (m_config->show_country_names())
+      // NBMODES-IC8TEM (30/11): l'entita' DXCC va scritta su ogni riga (anche rapporti R-xx/-xx),
+      // non solo su CQ e 73, quando la visualizzazione DXCC e' attiva
+      if ((m_config->show_country_names() || displayDXCCEntity) && facts.entity && !facts.sender.isEmpty ())
         {
           auto const& looked_up = dxRecord;
           if (m_bPrincipalPrefix) {
@@ -985,7 +987,9 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     {
       // pallino in fondo alla riga, subito dopo il testo: con una colonna fissa finiva oltre il
       // bordo del pannello e serviva la barra di scorrimento (rc4d)
-      message = message.trimmed () + QStringLiteral ("  ●");
+      // il pallino deve stare dopo il separatore (nbsp) delle aggiunte, altrimenti il doppio clic
+      // lo legge come parola del messaggio e non ricopia nominativo e locatore (30/11)
+      message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ●") : QString {QChar::Nbsp} + QStringLiteral (" ●"));
     }
   // stesso mittente nello stesso periodo e sulla stessa frequenza (±10 Hz): due decodifiche diverse
   // (spesso una a priori, a3/a9) non possono essere entrambe vere; resta solo l'ultima riga, cioe'

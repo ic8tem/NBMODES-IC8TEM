@@ -342,7 +342,10 @@ namespace
   bool used_adif_field (QString const& name)
   {
     return name == "CALL" || name == "BAND" || name == "MODE" || name == "SUBMODE"
-      || name == "GRIDSQUARE" || name == "QSO_DATE" || name == "TIME_ON";
+      || name == "GRIDSQUARE" || name == "QSO_DATE" || name == "TIME_ON"
+      // NBMODES: conferme LoTW (finestra Locatori e DXCC, «solo confermati»)
+      || name == "LOTW_QSL_RCVD" || name == "QSL_RCVD" || name == "APP_LOTW_RXQSL"
+      || name == "APP_LOTW_MODEGROUP" || name == "APP_LOTW_QSO_TIMESTAMP";
   }
 
   struct adif_field
@@ -873,10 +876,18 @@ namespace
                           }
                         else if (!call.trimmed ().isEmpty ())
                           {
-                            insert_worked (worked, worked_entry {call.toUpper (), record.fields.value ("GRIDSQUARE").left (4).toUpper (),
+                            // conferma LoTW: nel log (LOTW_QSL_RCVD=Y) oppure nel rapporto scaricato da LoTW
+                            // (lotwreport.adi: QSL_RCVD=Y con i campi APP_LoTW_*). I QSO del rapporto LoTW
+                            // confermano ma non si contano due volte (30/11)
+                            bool const lotwReport = record.fields.contains ("APP_LOTW_RXQSL") || record.fields.contains ("APP_LOTW_QSO_TIMESTAMP")
+                              || record.fields.contains ("APP_LOTW_MODEGROUP");
+                            bool const confirmed = record.fields.value ("LOTW_QSL_RCVD").trimmed ().toUpper ().startsWith ('Y')
+                              || (lotwReport && record.fields.value ("QSL_RCVD").trimmed ().toUpper ().startsWith ('Y'));
+                            worked_entry e {call.toUpper (), record.fields.value ("GRIDSQUARE").left (4).toUpper (),
                               record.fields.value ("BAND").toUpper (), record.mode (), prefixes->lookup (call),
-                              QDate::fromString (record.fields.value ("QSO_DATE"), "yyyyMMdd"),
-                              record.fields.value ("LOTW_QSL_RCVD").trimmed ().toUpper ().startsWith ('Y')});
+                              QDate::fromString (record.fields.value ("QSO_DATE"), "yyyyMMdd"), confirmed};
+                            if (lotwReport) e.qsos_ = 0;
+                            insert_worked (worked, e);
                             ++result.imported_records;
                             if (record.partial) ++result.partial_records;
                             outcome = record.partial ? QCoreApplication::translate ("WorkedBefore", "Contact imported with unavailable fields")
@@ -1970,4 +1981,10 @@ QMap<QString, QVector<int>> WorkedBefore::distinct_counts (CountKind kind, bool 
   for (auto it = sets.cbegin (); it != sets.cend (); ++it)
     out[it.key ()] = {it.value ()[0].size (), it.value ()[1].size (), it.value ()[2].size (), it.value ()[3].size ()};
   return out;
+}
+
+bool WorkedBefore::has_confirmations () const
+{
+  for (auto const& e : m_->worked_) if (e.confirmed_) return true;
+  return false;
 }
