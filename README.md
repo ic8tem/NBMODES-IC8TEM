@@ -6,7 +6,7 @@ NBMODES-IC8TEM è un programma per i modi digitali a banda stretta del radioamat
 
 > **Lavori in corso: esistono solo versioni di collaudo.** Le versioni di collaudo sono release in bozza, visibili solo all'autore e ai collaboratori del repository; l'aggiornamento automatico non le offre.
 >
-> **Avanzamento al 30/11/2026: circa 63%** delle funzioni richieste (collaudo 1.0.0-rc4m). Dettaglio per area e funzioni mancanti in [docs/REQUISITI-IC8TEM.md](docs/REQUISITI-IC8TEM.md#avanzamento-al-3011-sera-stima-della-compilazione-delle-funzioni-rc4m).
+> **Avanzamento al 30/11/2026: circa 64%** delle funzioni richieste (collaudo 1.0.0-rc4m). Dettaglio per area e funzioni mancanti in [docs/REQUISITI-IC8TEM.md](docs/REQUISITI-IC8TEM.md#avanzamento-al-3011-sera-stima-della-compilazione-delle-funzioni-rc4m).
 
 ## Versione modificata di WSJT-X
 
@@ -48,7 +48,7 @@ NBMODES-IC8TEM può ricevere da un SDR al posto della scheda audio (la trasmissi
 
 Librerie e driver dei costruttori **non inclusi** in NBMODES-IC8TEM, da installare dai siti dei costruttori e caricati solo se presenti: API SDRplay (licenza SDRplay, <https://www.sdrplay.com/api/>), driver FTDI D3XX del pacchetto USB I/Q di Icom, DLL ExtIO dei rispettivi autori. Elenco degli apparecchi e della strada per ciascuno: [docs/CENSIMENTO-RICEVITORI.md](docs/CENSIMENTO-RICEVITORI.md).
 
-**Dati scaricati o inclusi:** CALL3.TXT (WSJT-X Improved DG2YCB, W7GJ, JTDX), cty.dat (AD1C, vedi `cty.dat_copyright.txt`), elenco utenti LoTW (ARRL), locatori G7VRD, report PSKReporter (N1DQ). Restano dei rispettivi autori.
+**Dati scaricati o inclusi:** CALL3.TXT (WSJT-X Improved DG2YCB, W7GJ, JTDX), cty.dat (AD1C, vedi `cty.dat_copyright.txt`), state_data.bin con gli stati USA per locatore (team JTDX, <https://sourceforge.net/projects/jtdx/files/>), elenco utenti LoTW (ARRL), locatori G7VRD, report PSKReporter (N1DQ). Restano dei rispettivi autori.
 
 Se trovi un tuo lavoro qui senza il giusto riconoscimento, scrivi a IC8TEM: verrà corretto.
 
@@ -65,7 +65,7 @@ NBMODES-IC8TEM is a program for narrow-band amateur radio digital modes (FT8, FT
 
 > **Work in progress: test builds only.** Test builds are draft releases, visible only to the author and the repository collaborators, and never offered by the automatic updater.
 >
-> **Progress on 30 Nov 2026: about 63%** of the requested features (test build 1.0.0-rc4m); details per area in [docs/REQUISITI-IC8TEM.md](docs/REQUISITI-IC8TEM.md) (Italian).
+> **Progress on 30 Nov 2026: about 64%** of the requested features (test build 1.0.0-rc4m); details per area in [docs/REQUISITI-IC8TEM.md](docs/REQUISITI-IC8TEM.md) (Italian).
 
 ### A modified version of WSJT-X
 
@@ -81,7 +81,7 @@ NBMODES-IC8TEM is **based on WSJT-X 3.3.0-beta8** (Joe Taylor K1JT and the WSJT 
 
 Free software under the **GNU General Public License version 3** (see [COPYING](COPYING)), like WSJT-X. Every published version is built by GitHub Actions from the source in this repository, which stays available for every version. No warranty.
 
-WSJT-X © 2001-2026 K1JT, G4WJS and the WSJT Development Group (GPLv3); changes and new code © 2026 Costantino Cerrotta IC8TEM (GPLv3). Third-party code and data: see the table above (JTDX, Decodium, MadModem, MSHV, ic7610ftdi by DF7CB (MIT), Hamlib, QCustomPlot; CALL3.TXT, cty.dat, LoTW, G7VRD, PSKReporter).
+WSJT-X © 2001-2026 K1JT, G4WJS and the WSJT Development Group (GPLv3); changes and new code © 2026 Costantino Cerrotta IC8TEM (GPLv3). Third-party code and data: see the table above (JTDX, Decodium, MadModem, MSHV, ic7610ftdi by DF7CB (MIT), Hamlib, QCustomPlot; CALL3.TXT, cty.dat, state_data.bin (JTDX), LoTW, G7VRD, PSKReporter).
 
 ### SDR receivers
 

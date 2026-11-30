@@ -22,6 +22,8 @@
 #include <QRegularExpression>
 #include "Configuration.hpp"
 #include "Radio.hpp"
+#include <QDataStream>
+#include <QHash>
 #include "pimpl_impl.hpp"
 #include "Logger.hpp"
 #include "qt_helpers.hpp"
@@ -171,6 +173,25 @@ struct entity
 
 QString gridPrefix [maxPrefix];        //NJ0A
 QString gridState [maxPrefix] [maxIndex];   //NJ0A
+// NBMODES-IC8TEM (30/11): stati USA dal file state_data.bin di JTDX (team JTDX, GPLv3): 92058 locatori
+// a 6 caratteri con lo stato esatto e 696 quadrati a 4 caratteri, anche con piu' stati («KS-MO»).
+// Formato: qCompress di un QHash<QString,QString> (QDataStream). In memoria: codice del locatore ->
+// indice dello stato, circa 2 MB.
+QHash<quint32, quint8> jtdxStateByGrid;
+QStringList jtdxStateNames;
+namespace
+{
+  quint32 jtdxGridCode (QString const& g)
+  {
+    // 4 o 6 caratteri: AA00 / AA00aa (maiuscole o minuscole)
+    auto const u = g.toUpper ();
+    if (u.size () < 4) return 0;
+    quint32 c = (u[0].unicode () - 'A') * 18 + (u[1].unicode () - 'A');
+    c = c * 100 + (u[2].unicode () - '0') * 10 + (u[3].unicode () - '0');
+    if (u.size () >= 6) c = (c * 24 + (u[4].unicode () - 'A')) * 24 + (u[5].unicode () - 'A') + 1u * 32400 * 1000;
+    return c + 1;
+  }
+}
 int gridNumPrefix;          //NJ0A
 
 #if !defined (QT_NO_DEBUG_STREAM)
@@ -799,6 +820,28 @@ AD1CCty::AD1CCty (Configuration const * configuration)
 
   m_->path_ = m_->impl::get_cty_path (configuration);
 
+  {
+    // NBMODES-IC8TEM: stati USA come JTDX (state_data.bin), se c'e'; altrimenti resta grid.dat
+    auto const sdPath = writable_override_or_installed_file_path (configuration->writeable_data_dir (),
+                                                                  configuration->data_dir (), "state_data.bin");
+    QFile sd {sdPath};
+    if (jtdxStateByGrid.isEmpty () && sd.open (QFile::ReadOnly))
+      {
+        auto const raw = qUncompress (sd.readAll ());
+        QDataStream ds {raw};
+        QHash<QString, QString> h;
+        ds >> h;
+        for (auto it = h.cbegin (); it != h.cend (); ++it)
+          {
+            if (it.key ().size () != 4 && it.key ().size () != 6) continue;
+            int idx = jtdxStateNames.indexOf (it.value ());
+            if (idx < 0) {idx = jtdxStateNames.size (); jtdxStateNames << it.value ();}
+            if (idx < 255) jtdxStateByGrid.insert (jtdxGridCode (it.key ()), quint8 (idx));
+          }
+        LOG_INFO ("Stati USA da state_data.bin (JTDX): " << jtdxStateByGrid.size () << " locatori, " << jtdxStateNames.size () << " stati o gruppi");
+      }
+  }
+
   QString path = writable_override_or_installed_file_path (configuration->writeable_data_dir (),
                                                           configuration->data_dir (), grid_file_name);
 
@@ -935,6 +978,17 @@ auto AD1CCty::version () const -> QString
 // NJ0A
 auto AD1CCty::findState ( QString const& grid) const -> QString
 {
+  if (!jtdxStateByGrid.isEmpty () && grid.size () >= 4)
+    {
+      // prima il locatore a 6 caratteri (stato esatto), poi il quadrato a 4 (anche «KS-MO»)
+      if (grid.size () >= 6)
+        {
+          auto const it = jtdxStateByGrid.constFind (jtdxGridCode (grid.left (6)));
+          if (it != jtdxStateByGrid.cend ()) return jtdxStateNames.value (it.value ());
+        }
+      auto const it = jtdxStateByGrid.constFind (jtdxGridCode (grid.left (4)));
+      if (it != jtdxStateByGrid.cend ()) return jtdxStateNames.value (it.value ());
+    }
 
 
     auto const& prefix = grid.left(2);

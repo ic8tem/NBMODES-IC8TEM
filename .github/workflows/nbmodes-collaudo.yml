@@ -24,7 +24,7 @@ jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: 1.0.0-rc4m${{ inputs.suffix }}
+      version: 1.0.0-rc4n${{ inputs.suffix }}
       hamlib_branch: ${{ inputs.hamlib_branch || '4.7.2' }}
       artifact_retention_days: 30
 
@@ -32,11 +32,11 @@ jobs:
     needs: windows
     runs-on: ubuntu-latest
     env:
-      NBM_VERSION: 1.0.0-rc4m${{ inputs.suffix }}
+      NBM_VERSION: 1.0.0-rc4n${{ inputs.suffix }}
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.0.0-rc4m${{ inputs.suffix }}-windows-x86_64-installer
+          name: wsjtx-1.0.0-rc4n${{ inputs.suffix }}-windows-x86_64-installer
           path: out
       - name: Draft release (owner only)
         env:
@@ -45,6 +45,10 @@ jobs:
           ls -la out
           cat > notes.md <<'NOTE'
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
+
+          1.0.0-rc4n (30/11 sera). Stati USA come JTDX: il file state_data.bin del team JTDX e' incluso; con il
+          locatore a 6 caratteri lo stato esatto, con quello a 4 anche i quadrati a cavallo («KS-MO»). Messaggi
+          della DXpedition su due righe: anche la seconda riga ha ora, dB, DT e DF.
 
           1.0.0-rc4m (30/11 sera). N1 con una seconda rete che stima se una zona MSK144 si decodifica: il periodo
           si taglia a 1,5 dB, le zone si ordinano per probabilita' e si provano le prime 4; su 60 periodi simulati
