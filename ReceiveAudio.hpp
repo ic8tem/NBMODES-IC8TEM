@@ -56,6 +56,7 @@ public:
   {
     data_->params.kin = frames;
     source_->frames = frames;
+    if (frames > dirtyEnd_) dirtyEnd_ = frames;
   }
 
   void reset (double period)
@@ -65,7 +66,12 @@ public:
     auto const capacity = sizeof data_->d2 / sizeof data_->d2[0];
     auto const periodFrames = static_cast<std::size_t> (
       std::ceil (period * RX_SAMPLE_RATE));
-    std::fill_n (data_->d2, std::min (capacity, periodFrames), qint16 {0});
+    // NBMODES-IC8TEM (T1, 30/11): le pagine mai scritte sono gia' a zero (memoria su richiesta):
+    // si azzera solo fin dove l'audio e' arrivato. Prima il Detector nasceva con il periodo massimo
+    // (1800 s) e il primo azzeramento rendeva residenti tutti i 43 MB del buffer.
+    auto const toClear = std::min ({capacity, periodFrames, static_cast<std::size_t> (dirtyEnd_)});
+    std::fill_n (data_->d2, toClear, qint16 {0});
+    if (periodFrames >= static_cast<std::size_t> (dirtyEnd_)) dirtyEnd_ = 0;
     setFrames (0);
   }
 
@@ -88,6 +94,7 @@ private:
   std::unique_ptr<dec_data_t, nbm::LazyDelete<dec_data_t>> data_;
   std::shared_ptr<ReceiveAudioSourceState> source_;
   int capturedEnd_ = 0;
+  int dirtyEnd_ = 0;     // fin dove d2 puo' contenere audio vecchio
 };
 
 // GUI-owned assembly. Reject obsolete periods (their timestamps and settings
