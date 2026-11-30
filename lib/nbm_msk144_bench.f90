@@ -1,5 +1,6 @@
 ! NBMODES-IC8TEM: prova da riga di comando della pulizia MS (ZAP e NB2) sui WAV MSK144.
-! Uso: nbm_msk144_bench file.wav zap(0/1) nb(0/1)  ->  righe decodificate e conteggio
+! Uso: nbm_msk144_bench file.wav zap(0/1) nb(0/1) [t0 t1]  ->  righe decodificate e conteggio
+! (t0 t1 in secondi: decodifica solo quella zona, come il clic sul ping o la scelta della rete N1)
 program nbm_msk144_bench
   integer*2, allocatable :: id2(:),cl(:)
   character*256 fname
@@ -7,6 +8,7 @@ program nbm_msk144_bench
   character*80 lines(20)
   real*8 pcoeffs(5)
   integer nzap,nnb,npts,nlines,ires,i,nhdr
+  real tz0,tz1
   call getarg(1,fname)
   call getarg(2,arg); read(arg,*) nzap
   call getarg(3,arg); read(arg,*) nnb
@@ -23,7 +25,13 @@ program nbm_msk144_bench
      n=min(3584,npts-i+1)
      call nbm_mscleaner_process(id2(i),cl(i),n,nzap,nnb,ires)
   enddo
-  call nbm_msk144_pick(cl,npts,0.0,real(npts)/12000.0,0,200,1500,3,pcoeffs,      &
+  tz0=0.0
+  tz1=real(npts)/12000.0
+  if(iargc().ge.5) then
+     call getarg(4,arg); read(arg,*) tz0
+     call getarg(5,arg); read(arg,*) tz1
+  endif
+  call nbm_msk144_pick(cl,npts,tz0,tz1,0,200,1500,3,pcoeffs,      &
        'IC8TEM      ','OK1XYZ      ','.',lines,nlines)
   do i=1,nlines
      write(*,'(a)') trim(lines(i))

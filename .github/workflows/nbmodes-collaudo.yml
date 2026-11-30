@@ -24,7 +24,7 @@ jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: 1.0.0-rc4k${{ inputs.suffix }}
+      version: 1.0.0-rc4l${{ inputs.suffix }}
       hamlib_branch: ${{ inputs.hamlib_branch || '4.7.2' }}
       artifact_retention_days: 30
 
@@ -32,11 +32,11 @@ jobs:
     needs: windows
     runs-on: ubuntu-latest
     env:
-      NBM_VERSION: 1.0.0-rc4k${{ inputs.suffix }}
+      NBM_VERSION: 1.0.0-rc4l${{ inputs.suffix }}
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.0.0-rc4k${{ inputs.suffix }}-windows-x86_64-installer
+          name: wsjtx-1.0.0-rc4l${{ inputs.suffix }}-windows-x86_64-installer
           path: out
       - name: Draft release (owner only)
         env:
@@ -45,6 +45,13 @@ jobs:
           ls -la out
           cat > notes.md <<'NOTE'
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
+
+          1.0.0-rc4l (30/11 sera). N2: una rete piccola stima le decodifiche FT8/FT4 false e le mostra in grigio
+          con ⚠ (Colori › Decodifiche dubbie: mostra / grigie / nascondi); mai giudicati i messaggi per me, quelli
+          della DXpedition, i portatili e il testo libero normale; ogni riga dubbia nel registro («N2 DUBBIA»).
+          Su dati simulati: 50 false su 51 riconosciute, 1 vera su 4467 persa. N1 nel display MS: la rete taglia
+          il periodo a 2 dB invece di 4 e sceglie fino a 12 zone: 43 periodi su 60 decodificati invece di 39,
+          con il 2% della CPU della decodifica Deep del periodo intero.
 
           1.0.0-rc4k (30/11 pomeriggio). T1, meno memoria: il buffer audio di ricezione non diventa piu'
           tutto residente all'avvio (43 MB per 30 minuti di audio, di cui in FT8 servono 15 secondi): circa

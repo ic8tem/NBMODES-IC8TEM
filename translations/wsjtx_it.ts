@@ -4628,6 +4628,18 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Doubtful decodes (N2): show normally</source>
+        <translation>Decodifiche dubbie (N2): mostra normalmente</translation>
+    </message>
+    <message>
+        <source>Doubtful decodes (N2): grey with ⚠</source>
+        <translation>Decodifiche dubbie (N2): grigie con ⚠</translation>
+    </message>
+    <message>
+        <source>Doubtful decodes (N2): hide</source>
+        <translation>Decodifiche dubbie (N2): nascondi</translation>
+    </message>
+    <message>
         <source>JTDX in parallel (comparison)</source>
         <translation>JTDX in parallelo (confronto)</translation>
     </message>
