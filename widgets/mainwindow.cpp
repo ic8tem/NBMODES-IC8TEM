@@ -7839,6 +7839,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
         QString text = decodedtext.string().replace("<", "").replace(">", "");
 
 
+        nbmDecodeStatsLine (decodedtext);   // NBMODES (30/11): nel conto anche le righe filtrate o nascoste
         if (!applyFiltering(decodedtext, filtered, &classification)) return;
 
 
@@ -17993,7 +17994,6 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
                                        bool haveFSpread, float fSpread, bool bDisplayPoints,
                                        DecodeClassification const& classification)
 {
-  nbmDecodeStatsLine (decodedtext);
   // G4 popup 13: righe filtrate (DXCC, quadrati, continenti) solo in ALL.TXT
   if (m_nbmFilter.enabled && m_nbmFilter.forDecodes && !nbmFilterAccepts (decodedtext)) return;
   nbmNoteRadioDecode (decodedtext.message ());   // popup 7: unione S / R / S+R
@@ -18026,6 +18026,7 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
   }
   if (displayed)
     {
+      ++m_nbmStatShown;
       Q_EMIT decodedMessageDisplayed (decodedtext.message ().simplified ());
     }
 }

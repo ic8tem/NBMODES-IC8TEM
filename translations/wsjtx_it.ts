@@ -4628,6 +4628,26 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>%1 decodes (%2 shown)</source>
+        <translation>%1 decodifiche (%2 mostrate)</translation>
+    </message>
+    <message>
+        <source>%1 decodes</source>
+        <translation>%1 decodifiche</translation>
+    </message>
+    <message>
+        <source>%1 · delivered %2 s (avg %3 s) · avg DT %4 s</source>
+        <translation>%1 · consegna %2 s (media %3 s) · DT medio %4 s</translation>
+    </message>
+    <message>
+        <source>Hide worked before</source>
+        <translation>Nascondi già lavorati</translation>
+    </message>
+    <message>
+        <source>Hides stations already worked on this band (same option as in the Filters window).</source>
+        <translation>Nasconde le stazioni già lavorate su questa banda (la stessa opzione della finestra Filtri).</translation>
+    </message>
+    <message>
         <source>Doubtful decodes (N2): show normally</source>
         <translation>Decodifiche dubbie (N2): mostra normalmente</translation>
     </message>
