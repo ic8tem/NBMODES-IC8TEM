@@ -251,6 +251,7 @@ set (wsjtx_CXXSRCS
   Modulator/JttyTxStream.cpp
   widgets/mainwindow_settings.cpp
   widgets/mainwindow_nbmlayout.cpp
+  widgets/mainwindow_autotest.cpp
   widgets/NbmImport.cpp
   widgets/mainwindow_show_messages.cpp
   widgets/mainwindow_arrl_digi.cpp

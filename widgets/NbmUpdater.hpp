@@ -49,7 +49,7 @@ namespace nbm
     static int compareVersions (QString const& a, QString const& b);   // <0, 0, >0
     static QString suffixOf (QString const& version);                    // "-h5" o vuoto
     static bool unpack (QByteArray const& package, QString const& dir, QString * error);
-    static bool installDirWritable (QString * dir);
+    static bool installDirWritable (QString * dir = nullptr);
     static int runningInstances ();
 
     Q_SIGNAL void stateChanged ();

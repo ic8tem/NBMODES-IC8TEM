@@ -11778,6 +11778,34 @@ Se altre istanze condividono questo log, perdono anche loro questi contatti.</tr
         <translation>fonte SDR</translation>
     </message>
     <message>
+        <source>Complete automatic test…</source>
+        <translation>Collaudo automatico completo…</translation>
+    </message>
+    <message>
+        <source>Complete automatic test</source>
+        <translation>Collaudo automatico completo</translation>
+    </message>
+    <message>
+        <source>Runs alone, without the radio and never transmitting: decoders (also against JTDX), LIVETROPOVHF data, updates, windows with screenshots; report and zip in C:\nbtests.</source>
+        <translation>Gira da solo, senza radio e senza mai trasmettere: decoder (anche contro JTDX), dati di LIVETROPOVHF, aggiornamenti, finestre con le schermate; rapporto e zip in C:\nbtests.</translation>
+    </message>
+    <message>
+        <source>The test runs alone for some minutes and never transmits. Enable Tx is switched off. Start?</source>
+        <translation>Il collaudo gira da solo per qualche minuto e non trasmette mai. Abilita Tx viene spento. Avvio?</translation>
+    </message>
+    <message>
+        <source>Automatic test finished: %1 OK, %2 warnings, %3 errors.
+Send Claude the file:
+%4</source>
+        <translation>Collaudo automatico finito: %1 OK, %2 avvisi, %3 errori.
+Manda a Claude il file:
+%4</translation>
+    </message>
+    <message>
+        <source>Automatic test</source>
+        <translation>Collaudo automatico</translation>
+    </message>
+    <message>
         <source>TX power %1 · SWR %2</source>
         <translation>Potenza TX %1 · ROS %2</translation>
     </message>

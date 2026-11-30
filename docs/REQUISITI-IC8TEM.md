@@ -31,6 +31,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | R9 IC-7610 Main+Sub insieme | 0% | 0% | nel piano |
 | R10 Hamlib 5 facoltativo (IC-7610/IC-9700 LAN) | 100% | 100% | rc4k-h5 (prova) |
 | U2 Aggiornamenti silenziosi con riavvio automatico (30/11 notte): controllo ogni 30 min su GitHub, pacchetto .nbmpkg con SHA-256, riavvio solo a stazione ferma (niente TX, Abilita Tx spento, 2 min), stessa radio; bozze di collaudo col token nel portachiavi; cartella di installazione modificabile dagli utenti autenticati (scelta IC8TEM) | 100% | 100% | rc4r |
+| A6 rc5 collaudo automatico completo (30/11 notte, scelta IC8TEM: senza radio, programmi su C:\ e C:\nbtests): collegamento «NBMODES collaudo automatico» (profilo COLLAUDOAUTO copiato dal principale, radio tolta, TX bloccata); decoder NBMODES multithread e a un thread e jt9 di JTDX sugli stessi WAV con differenze riga per riga; dati LIVETROPOVHF (quota, k, vista libera in 8 direzioni); aggiornamenti senza installare; schermate di finestre e popup; rapporto.txt, decoder.csv e zip | 100% | 100% | rc5 |
 | C13 Scheda Notifiche come JTDX (30/11 notte): per ogni categoria controlla/per banda/per modo/bip, stato (tabella JTDX), prefisso per banda, gia' lavorato barrato/sottolineato/nascosto, tabella colori con anteprime CQ e mio nominativo; colori del bozzetto predefiniti; colori per gruppo di bande tolti (C5 eliminato). Non fatti: «Other standard message», RR73/73, testo/sfondo invertiti, riga Markers, Show DX | 90% | 90% | rc4s |
 | U3 Barra di stato tolta, tutto nel riquadro Stato (potenza, ROS, periodo, WD, ultimo TX); link «Bande: File › Impostazioni › Frequenze» | 100% | 100% | rc4q |
 | M3 FT8 Activity del mercoledi' | 100% | 100% | rc4a |
@@ -247,7 +248,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | mer 2/12 13:30 | Modi MS da MSHV nel display MS: FSK441, JTMS, ISCAT, JT6M (ricezione e trasmissione) |
 | gio 3/12 18:30 | Sorgente SDR: S1 SDRplay/RSP1, S2 TCI I/Q, S5 ExtIO con I/Q dell'IC-7610 (anticipata); T2 ascolto FT8/FT4/FT2 a banda larga in HF per le spedizioni, popup 7 doppio ascolto SDR + radio |
 | ven 4/12 13:30 | Doppio ascolto MSK144 (144.360) + FSK441 (144.370, indicata dall'utente) dall'RSP1 (SDRplay) sull'uscita del transverter: due canali dallo stesso flusso IQ, due decoder in parallelo, due display MS; la trasmissione resta una sola (radio) nel modo della stazione chiamata. Dipende da mer 2/12 (FSK441) e gio 3/12 (sorgente SDR) |
-| dopo | popup 9 SDRangel (spostato per fare posto all'ExtIO dell'IC-7610), T3 segnalazione DX multimodo (dopo le misure di T1), decoder SD di MSHV, popup 3 LIVETROPOVHF, B1/B2 (frequenze da chiarire), rc5 Multi Answer |
+| dopo | popup 9 SDRangel (spostato per fare posto all'ExtIO dell'IC-7610), T3 segnalazione DX multimodo (dopo le misure di T1), decoder SD di MSHV, popup 3 LIVETROPOVHF, B1/B2 (frequenze da chiarire), rc6 Multi Answer |
 
 ## Sorgenti SDR (richiesta del 29/11: inserire tutte le estensioni)
 | # | Requisito | Stato |
