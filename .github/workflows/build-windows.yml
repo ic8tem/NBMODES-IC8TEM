@@ -260,6 +260,7 @@ jobs:
           FFTW_PREFIX="${{ steps.windows-deps.outputs.fftw_prefix }}"
           . .github/scripts/fftw-version.sh
           cmake -G "MSYS Makefiles" -S . -B wsjtx-build \
+            -DNBM_VERSION="${VERSION}" \
             -DCMAKE_PREFIX_PATH="${BOOST_PREFIX};${HAMLIB_PREFIX}" \
             -DFFTW3_ROOT_DIR="${FFTW_PREFIX}" \
             -DFFTW3_INCLUDE_DIR="${FFTW_PREFIX}/include" \
@@ -496,6 +497,21 @@ jobs:
             done
             exit "${cpack_status}"
           fi
+
+      # NBMODES-IC8TEM: pacchetto per gli aggiornamenti silenziosi, stessi file dell'installatore
+      - name: Package silent update (.nbmpkg)
+        shell: pwsh
+        run: |
+          $payload = Get-ChildItem "wsjtx-build/_CPack_Packages/*/NSIS/wsjtx-${{ inputs.version }}-win64" -Directory | Select-Object -First 1
+          if (-not $payload) { throw "payload NSIS non trovato" }
+          python .github/scripts/make-nbm-update-pkg.py $payload.FullName "wsjtx-build/NBMODES-IC8TEM-${{ inputs.version }}-windows-x64-update.nbmpkg"
+
+      - name: Upload update package artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: wsjtx-${{ inputs.version }}-windows-x86_64-update
+          path: wsjtx-build/NBMODES-IC8TEM-${{ inputs.version }}-windows-x64-update.nbmpkg
+          retention-days: ${{ inputs.artifact_retention_days }}
 
       - name: Upload NSIS failure diagnostics
         if: ${{ failure() && steps.package_installer.outcome == 'failure' }}

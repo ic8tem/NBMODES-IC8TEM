@@ -905,6 +905,11 @@ Section "-Core installation"
 
 @CPACK_NSIS_EXTRA_INSTALL_COMMANDS@
 
+  ; NBMODES-IC8TEM: aggiornamenti silenziosi senza richiesta di amministratore (scelta di IC8TEM
+  ; del 30/11: permesso di modifica a tutti gli utenti autenticati, SID S-1-5-11)
+  nsExec::Exec 'icacls "$INSTDIR" /grant *S-1-5-11:(OI)(CI)M /T /C /Q'
+  Pop $R9
+
   Goto install_done
 install_failed:
   SetErrorLevel 1

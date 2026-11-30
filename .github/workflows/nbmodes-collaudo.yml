@@ -1,6 +1,6 @@
 # NBMODES-IC8TEM - collaudo build (IC8TEM). A push to branch "collaudo" builds the Windows x64 installer
 # with the WSJT-X 3.3 Windows pipeline (Windows 7 API floor 0x0601) and puts it in a DRAFT release,
-# visible only to the repository owner and never offered by the automatic updater.
+# visible only to the repository owner and collaborators; the silent updater offers it only to who saved a GitHub token.
 name: NBMODES-IC8TEM collaudo
 
 on:
@@ -24,7 +24,7 @@ jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: 1.0.0-rc4q${{ inputs.suffix }}
+      version: 1.0.0-rc4r${{ inputs.suffix }}
       hamlib_branch: ${{ inputs.hamlib_branch || '4.7.2' }}
       artifact_retention_days: 30
 
@@ -32,11 +32,15 @@ jobs:
     needs: windows
     runs-on: ubuntu-latest
     env:
-      NBM_VERSION: 1.0.0-rc4q${{ inputs.suffix }}
+      NBM_VERSION: 1.0.0-rc4r${{ inputs.suffix }}
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.0.0-rc4q${{ inputs.suffix }}-windows-x86_64-installer
+          name: wsjtx-1.0.0-rc4r${{ inputs.suffix }}-windows-x86_64-installer
+          path: out
+      - uses: actions/download-artifact@v8
+        with:
+          name: wsjtx-1.0.0-rc4r${{ inputs.suffix }}-windows-x86_64-update
           path: out
       - name: Draft release (owner only)
         env:
@@ -45,6 +49,12 @@ jobs:
           ls -la out
           cat > notes.md <<'NOTE'
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
+
+          1.0.0-rc4r (30/11 notte). Aggiornamenti silenziosi con riavvio automatico (Aiuto › Aggiornamenti
+          automatici): controllo su GitHub ogni 30 minuti, pacchetto verificato con SHA-256, riavvio da solo con la
+          stessa radio quando non trasmetti e Abilita Tx e' spento da 2 minuti. Le versioni di collaudo sono bozze:
+          per riceverle serve un token GitHub, salvato solo nel portachiavi di Windows. Questa va installata a mano
+          una volta: rende la cartella C:\NBMODES-IC8TEM modificabile senza amministratore.
 
           1.0.0-rc4q (30/11 notte). Barra di stato tolta definitivamente: il numero di decodifiche di WSJT-X
           si sommava tra periodi (azzerato solo al passaggio 50, il decoder NBM chiude al 49); vale quello in alto.
@@ -249,7 +259,7 @@ jobs:
           gh release create "v${NBM_VERSION}" --repo "${{ github.repository }}" --draft --prerelease \
             --target "${{ github.sha }}" --title "NBMODES-IC8TEM ${NBM_VERSION} (collaudo)" \
             --notes-file notes.md \
-            out/*.exe \
+            out/*.exe out/*.nbmpkg \
           || gh release create "v${NBM_VERSION}" --repo "${{ github.repository }}" --draft --prerelease \
-            --title "NBMODES-IC8TEM ${NBM_VERSION} (collaudo)" --notes-file notes.md out/*.exe \
+            --title "NBMODES-IC8TEM ${NBM_VERSION} (collaudo)" --notes-file notes.md out/*.exe out/*.nbmpkg \
           || echo "::warning::Bozza non creata (GitHub ha rifiutato): l'installatore resta negli Artifacts di questa compilazione"

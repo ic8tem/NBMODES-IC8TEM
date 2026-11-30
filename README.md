@@ -4,7 +4,7 @@
 
 NBMODES-IC8TEM è un programma per i modi digitali a banda stretta del radioamatore (FT8, FT4, Q65, MSK144, FSK441, JT65, WSPR e altri), a cura di **Costantino Cerrotta • IC8TEM**.
 
-> **Lavori in corso: esistono solo versioni di collaudo.** Le versioni di collaudo sono release in bozza, visibili solo all'autore e ai collaboratori del repository; l'aggiornamento automatico non le offre.
+> **Lavori in corso: esistono solo versioni di collaudo.** Le versioni di collaudo sono release in bozza, visibili solo all'autore e ai collaboratori del repository; l'aggiornamento silenzioso le offre solo a chi ha salvato un token GitHub (Aiuto › Aggiornamenti automatici).
 >
 > **Avanzamento al 30/11/2026: circa 65%** delle funzioni richieste (collaudo 1.0.0-rc4m). Dettaglio per area e funzioni mancanti in [docs/REQUISITI-IC8TEM.md](docs/REQUISITI-IC8TEM.md#avanzamento-al-3011-sera-stima-della-compilazione-delle-funzioni-rc4m).
 
@@ -63,7 +63,7 @@ ccerrotta@gmail.com · ic8tem@gmail.com · [qrz.com/db/ic8tem](https://www.qrz.c
 
 NBMODES-IC8TEM is a program for narrow-band amateur radio digital modes (FT8, FT4, Q65, MSK144, FSK441, JT65, WSPR and more), by **Costantino Cerrotta • IC8TEM**.
 
-> **Work in progress: test builds only.** Test builds are draft releases, visible only to the author and the repository collaborators, and never offered by the automatic updater.
+> **Work in progress: test builds only.** Test builds are draft releases, visible only to the author and the repository collaborators, offered by the silent updater only to those who saved a GitHub token (Help › Automatic updates).
 >
 > **Progress on 30 Nov 2026: about 65%** of the requested features (test build 1.0.0-rc4m); details per area in [docs/REQUISITI-IC8TEM.md](docs/REQUISITI-IC8TEM.md) (Italian).
 
