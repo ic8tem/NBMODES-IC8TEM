@@ -44,7 +44,7 @@ class QDialog;
 class QHBoxLayout;
 class WaitFeaturesApplicationTestController;
 namespace DecoderIpc {class Session;}
-namespace nbm {class GridWindow;}
+namespace nbm {class GridWindow; class JtdxCompanion;}
 namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "NbmDecodeLoad.hpp"
 
@@ -1313,6 +1313,9 @@ private:
   QString m_nbmStatKey;          // hhmmss del periodo che sto contando
   int m_nbmStatN {0};
   QMap<QString, int> m_nbmStatBy;
+  nbm::JtdxCompanion * m_nbmJtdx {nullptr};
+  QAction * m_nbmJtdxAct {nullptr};
+  void nbmJtdxParallel (bool on, bool interactive);
   double m_nbmStatDtSum {0.};
   double m_nbmStatDelaySum {0.};
   int m_nbmStatDelayN {0};
