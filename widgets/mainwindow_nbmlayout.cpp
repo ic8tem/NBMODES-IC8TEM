@@ -23,6 +23,7 @@
 #include "NbmNtp.hpp"
 #include "NbmGridWindow.hpp"
 #include "NbmSysStats.hpp"
+#include "NbmJtdx.hpp"
 #include <QThread>
 #include <QComboBox>
 #include <QDialog>
@@ -1648,6 +1649,19 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     if (m_settings->value ("NBM/SelfTestVersion").toString () != QStringLiteral (NBM_VERSION_STR)
         && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")))
       QTimer::singleShot (8000, this, [this] {nbmRunSelfTest (false);});
+  }
+
+  // JTDX in parallelo per i collaudi (30/11): lo apre NBMODES con una copia della configurazione
+  // senza CAT ne' PTT; le sue decodifiche finiscono nel registro e vengono confrontate periodo per periodo
+  {
+    m_nbmJtdxAct = new QAction {tr ("JTDX in parallel (comparison)"), this};
+    m_nbmJtdxAct->setCheckable (true);
+    m_nbmJtdxAct->setToolTip (tr ("Opens JTDX with a copy of its settings without CAT and PTT, compares its decodes with NBMODES in the verbose log and restores everything on close"));
+    ui->menuHelp->insertAction (ui->menuHelp->actions ().value (1), m_nbmJtdxAct);
+    connect (m_nbmJtdxAct, &QAction::triggered, this, [this] (bool on) {nbmJtdxParallel (on, true);});
+    if (m_settings->value ("NBM/JtdxParallel", false).toBool ()
+        && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")))
+      QTimer::singleShot (6000, this, [this] {nbmJtdxParallel (true, false);});
   }
 
   // barra di stato di WSJT-X: non e' nel bozzetto, si riaccende da Vista › Barra di stato
@@ -4897,6 +4911,11 @@ void MainWindow::nbmDecodeStatsLine (DecodedText const& d)
     }
   ++m_nbmStatN;
   m_nbmStatDtSum += d.dt ();
+  {
+    auto const full = d.string ();
+    LOG_INFO ("RX " << m_mode.toStdString () << ": " << full.left (full.indexOf (QChar::Nbsp) < 0 ? full.size () : full.indexOf (QChar::Nbsp)).trimmed ().toStdString ());
+    if (m_nbmJtdx && m_nbmJtdx->running ()) m_nbmJtdx->addNbm (key, full);
+  }
   // per il registro: quante decodifiche da ciascun sistema
   auto const t = d.string ();
   static QRegularExpression const apRe {R"(\sa(\d)\s*$)"};
@@ -4935,6 +4954,11 @@ void MainWindow::nbmDecodeStatsDone ()
     lastMs = now;
     m_nbmStatBy.clear ();
   }
+  if (m_nbmJtdx && m_nbmJtdx->running ())
+    {
+      auto const period = m_nbmStatKey;
+      QTimer::singleShot (6000, this, [this, period] {if (m_nbmJtdx) m_nbmJtdx->comparePeriod (period);});
+    }
   double const trp = m_TRperiod > 0 ? m_TRperiod : 15.;
   qint64 const perMs = qint64 (trp * 1000);
   qint64 into = QDateTime::currentMSecsSinceEpoch () % perMs;
@@ -4985,4 +5009,37 @@ void MainWindow::nbmGridWindow ()
   m_nbmGridWin->refresh ();
   m_nbmGridWin->show ();
   m_nbmGridWin->raise ();
+}
+
+void MainWindow::nbmJtdxParallel (bool on, bool interactive)
+{
+  m_settings->setValue ("NBM/JtdxParallel", on);
+  if (!on)
+    {
+      if (m_nbmJtdx) m_nbmJtdx->stop ();
+      if (m_nbmJtdxAct) m_nbmJtdxAct->setChecked (false);
+      return;
+    }
+  if (!m_nbmJtdx)
+    {
+      m_nbmJtdx = new nbm::JtdxCompanion {m_settings, this};
+      connect (m_nbmJtdx, &nbm::JtdxCompanion::finished, this, [this] {
+          // chiuso a mano da JTDX: si spegne anche la voce, la copia si cancella
+          LOG_INFO ("JTDX parallelo: JTDX chiuso dall'utente, confronto spento");
+          QTimer::singleShot (0, this, [this] {nbmJtdxParallel (false, false);});
+        });
+    }
+  auto exe = nbm::JtdxCompanion::findExecutable (m_settings);
+  if (exe.isEmpty () && interactive)
+    exe = QFileDialog::getOpenFileName (this, tr ("Where is jtdx.exe?"), QStringLiteral ("C:/"), tr ("JTDX (jtdx.exe jtdx)"));
+  QString error;
+  if (!m_nbmJtdx->start (exe, &error))
+    {
+      LOG_WARN ("JTDX parallelo: non avviato - " << error.toStdString ());
+      if (m_nbmJtdxAct) m_nbmJtdxAct->setChecked (false);
+      if (interactive) MessageBox::warning_message (this, tr ("JTDX in parallel"), tr ("JTDX could not be started: %1").arg (error));
+      if (!interactive) m_settings->setValue ("NBM/JtdxParallel", true);   // al prossimo avvio si riprova
+      return;
+    }
+  if (m_nbmJtdxAct) m_nbmJtdxAct->setChecked (true);
 }
