@@ -8039,7 +8039,23 @@ void MainWindow::readFromStdout()                             //readFromStdout
       if(m_mode!="FT8" or (SpecOp::HOUND != m_specOp) or (SpecOp::HOUND == m_specOp and m_config.superFox())) {
         if (!deferCQSelection && (m_mode=="FT8" or m_mode=="FT4" or m_mode=="Q65"
            or m_mode=="JT4" or m_mode=="JT65" or m_mode=="JT9" or m_mode=="FST4")) {
-          auto_sequence (decodedtext, 25, 50);
+          // NBMODES (30/11): messaggio composto della DXpedition fuori dal modo Hound
+          // («A RR73; B <FOX> -10»): ad A arriva RR73, a B il rapporto. Lo riscrivo come messaggio
+          // normale per la sequenza automatica (prima serviva abilitare il 73 a mano)
+          static QRegularExpression const compound {R"(^(.*?)(\S+) RR73; (\S+) <([^>]+)>\s*([+-]\d+)?\s*$)"};
+          auto const my = Radio::base_callsign (m_config.my_callsign ());
+          auto const cm = compound.match (decodedtext.string ().left (decodedtext.string ().indexOf (QChar::Nbsp)).trimmed ());
+          if (m_mode == "FT8" && SpecOp::HOUND != m_specOp && cm.hasMatch () && !my.isEmpty ()
+              && (Radio::base_callsign (cm.captured (2)) == my || Radio::base_callsign (cm.captured (3)) == my))
+            {
+              bool const first = Radio::base_callsign (cm.captured (2)) == my;
+              auto const text = cm.captured (1) + (first ? cm.captured (2) : cm.captured (3)) + ' ' + cm.captured (4)
+                + ' ' + (first ? QStringLiteral ("RR73") : cm.captured (5));
+              LOG_INFO ("DXpedition: messaggio composto letto come «" << text.mid (cm.captured (1).size ()).toStdString () << "»");
+              auto_sequence (DecodedText {text}, 25, 50);
+            }
+          else
+            auto_sequence (decodedtext, 25, 50);
         }
 
 // find and extract any report for myCall, but save in m_rptRcvd only if it's from DXcall

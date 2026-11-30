@@ -46,6 +46,7 @@ jobs:
           tratteggio. Segno «mi ha ricevuto» a scelta: linea gialla, linea spessa, rombo. Dallo stesso mittente
           nello stesso periodo resta solo l'ultima decodifica. ROS: stop con due letture alte di fila. CAT IC-7300:
           l'errore Hamlib «no_xchg» all'avvio non ferma piu' il collegamento. PSKReporter interrogato ogni 10 minuti.
+          DXpedition fuori dal modo Hound: «A RR73; B <FOX> -10» chiude il QSO in automatico (73 senza intervento).
 
           1.0.0-rc4g (consegna lunedi' 30/11 ore 7:00). Tutto della rc4f piu': finestra «Locatori e DXCC» come
           quella di JTDX (bozzetto approvato: FT8, FT4, Altri, Totale per banda; righe verdi = quadrato nuovo,
