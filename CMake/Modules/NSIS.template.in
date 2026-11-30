@@ -708,6 +708,9 @@ SectionEnd
 !ifdef MUI_FINISHPAGE_RUN
   !define MUI_FINISHPAGE_RUN_FUNCTION LaunchAsDesktopUser
   Function LaunchAsDesktopUser
+    ; IC8TEM: la finestra si chiude subito; l'avvio come utente del desktop (tramite Esplora risorse)
+    ; puo' richiedere qualche secondo e prima sembrava un blocco dell'installatore dopo «Fine»
+    HideWindow
     InitPluginsDir
     ClearErrors
     File "/oname=$PLUGINSDIR\wsjtx-launch-user.exe" "@WSJTX_NSIS_LAUNCHER@"
