@@ -24,6 +24,11 @@
 #include "NbmGridWindow.hpp"
 #include "NbmSysStats.hpp"
 #include "NbmJtdx.hpp"
+#include "NbmHunt.hpp"
+#include <QPainter>
+#include <QScopedValueRollback>
+#include "DecodedMessageReaction.hpp"
+#include "DecodeClassification.hpp"
 #include <QThread>
 #include <QComboBox>
 #include <QDialog>
@@ -745,6 +750,54 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         row2->addWidget (w);
       }
     row2->addStretch (1);
+    {
+      // Caccia W&P+ (bozzetto approvato 30/11): un pulsante accende/spegne tutto, ⚙ apre le opzioni
+      m_nbmHunt.load (m_settings);
+      nbm::installUserActivityWatch ();
+      ui->txb2->installEventFilter (this);   // RR73 rapido (doppio clic su Tx2)
+      m_nbmHuntBtn = new QPushButton {tr ("Hunt W&&P+"), more};
+      m_nbmHuntBtn->setObjectName ("nbmHuntButton");
+      m_nbmHuntBtn->setCheckable (true);
+      m_nbmHuntBtn->setToolTip (tr ("Hunt W&P+ (from WSJT-Z): Pounce, priority queue, Auto Call Next, Auto CQ, Auto Answer. Off = NBMODES behaves as before"));
+      auto led = [] (QColor const& c) {
+          QPixmap pm {14, 14};
+          pm.fill (Qt::transparent);
+          QPainter p {&pm};
+          p.setRenderHint (QPainter::Antialiasing);
+          p.setPen (Qt::NoPen);
+          p.setBrush (c);
+          p.drawEllipse (QRectF {2.5, 2.5, 9, 9});
+          return QIcon {pm};
+        };
+      auto restyle = [this, led] (bool on) {
+          m_nbmHuntBtn->setIcon (led (on ? QColor {0x7C, 0xFC, 0x9A} : QColor {0xBB, 0xBB, 0xBB}));
+          m_nbmHuntBtn->setStyleSheet (on
+              ? "QPushButton#nbmHuntButton {background: #1F6FD1; color: #fff; border: 1px solid #1F6FD1; border-radius: 6px; padding: 6px 14px; font-weight: 600;}"
+              : "QPushButton#nbmHuntButton {background: #fff; color: #2554A0; border: 1px solid #D5DCEA; border-radius: 6px; padding: 6px 14px; font-weight: 600;}");
+        };
+      restyle (false);
+      connect (m_nbmHuntBtn, &QPushButton::toggled, this, [this, restyle] (bool on) {
+          restyle (on);
+          if (on != m_nbmHuntOn) nbmHuntSet (on, on ? tr ("button") : tr ("button"));
+        });
+      m_nbmHuntBtn->setProperty ("nbmRow3", true);
+      auto * gear = new QPushButton {QStringLiteral ("⚙"), more};
+      gear->setToolTip (tr ("Hunt W&P+ options"));
+      gear->setFixedWidth (gear->fontMetrics ().horizontalAdvance ("⚙") + 28);
+      connect (gear, &QPushButton::clicked, this, [this] {
+          if (!m_nbmHuntDlg)
+            {
+              m_nbmHuntDlg = new nbm::HuntDialog {&m_nbmHunt, this};
+              connect (m_nbmHuntDlg.data (), &nbm::HuntDialog::changed, this, [this] {
+                  m_nbmHunt.save (m_settings);
+                  nbmHuntUpdate ();
+                });
+            }
+          m_nbmHuntDlg->show ();
+          m_nbmHuntDlg->raise ();
+        });
+      gear->setObjectName ("nbmHuntGear");
+    }
 
     // riga 3: CQ/73 e BP (dal riquadro della banda: la tendina della banda e «S» non servono,
     // le bande sono nella fascia in alto), Menu'
@@ -783,6 +836,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       m_nbmWatchdogSpin = wd;
     }
     row3->addStretch (1);
+    // Caccia W&P+ a destra, sotto la riga dei comandi (come nel bozzetto)
+    if (m_nbmHuntBtn) row3->addWidget (m_nbmHuntBtn);
+    if (auto * gear = more->findChild<QPushButton *> ("nbmHuntGear")) row3->addWidget (gear);
     // noise blanker di WSJT-X: NBMODES ha il suo NB2 nella colonna Decodifica
     if (auto * misc = detachLayout (ui->gridLayout_5, ui->verticalLayout_11)) misc->setParent (nullptr);
     detach (ui->sbNB);
@@ -792,6 +848,12 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     detach (ui->QSO_controls_widget);
     moreV->addWidget (ui->QSO_controls_widget);
     moreV->addLayout (row2);
+    m_nbmHuntStatus = new QLabel {more};
+    m_nbmHuntStatus->setWordWrap (true);
+    m_nbmHuntStatus->setTextFormat (Qt::RichText);
+    m_nbmHuntStatus->setStyleSheet ("QLabel {background: #EBF5FF; border: 1px solid #cfe3fb; border-radius: 6px; padding: 6px 10px; color: #1B2430;}");
+    m_nbmHuntStatus->hide ();
+    moreV->addWidget (m_nbmHuntStatus);
     moreV->addLayout (row3);
     auto syncQso = [this] (int page) {ui->QSO_controls_widget->setVisible (page == 0);};
     connect (ui->controls_stack_widget, &QStackedWidget::currentChanged, this, syncQso);
@@ -5065,4 +5127,223 @@ void MainWindow::nbmJtdxParallel (bool on, bool interactive)
       return;
     }
   if (m_nbmJtdxAct) m_nbmJtdxAct->setChecked (true);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Caccia W&P+ (bozzetto «Caccia-proposta» approvato il 30/11; funzioni studiate da WSJT-Z, GPLv3)
+
+void MainWindow::nbmHuntCollect (DecodedText const& d)
+{
+  if (!m_nbmHuntOn) return;
+  auto const period = d.string ().left (6).trimmed ();
+  if (period != m_nbmHuntPeriod)
+    {
+      m_nbmHuntPeriod = period;
+      m_nbmHuntCands.clear ();
+    }
+  if (d.message ().startsWith (QStringLiteral ("CQ ")) && !d.isLowConfidence ()) m_nbmHuntCands.push_back (d);
+}
+
+void MainWindow::nbmHuntSet (bool on, QString const& why)
+{
+  if (on == m_nbmHuntOn) return;
+  m_nbmHuntOn = on;
+  if (m_nbmHuntBtn && m_nbmHuntBtn->isChecked () != on)
+    {
+      QSignalBlocker b {m_nbmHuntBtn};
+      m_nbmHuntBtn->setChecked (on);
+      // il pulsante bloccato non si ricolora da solo: si ricolora con il prossimo toggled
+      m_nbmHuntBtn->setStyleSheet (on
+          ? "QPushButton#nbmHuntButton {background: #1F6FD1; color: #fff; border: 1px solid #1F6FD1; border-radius: 6px; padding: 6px 14px; font-weight: 600;}"
+          : "QPushButton#nbmHuntButton {background: #fff; color: #2554A0; border: 1px solid #D5DCEA; border-radius: 6px; padding: 6px 14px; font-weight: 600;}");
+    }
+  m_nbmHuntCands.clear ();
+  m_nbmHuntTarget.clear ();
+  m_nbmHuntTries = 0;
+  m_nbmHuntCq = 0;
+  m_nbmHuntListen = 0;
+  if (on) m_nbmHuntQsos = 0;
+  LOG_INFO ("CACCIA " << (on ? "accesa" : "spenta") << (why.isEmpty () ? "" : " (" + why.toStdString () + ")"));
+  if (!on && m_auto && !m_transmitting) auto_tx_mode (false);
+  nbmHuntUpdate ();
+}
+
+void MainWindow::nbmHuntQueueAdd (QString const& call)
+{
+  if (call.isEmpty () || m_nbmHunt.queue.contains (call)) return;
+  m_nbmHunt.queue << call;
+  m_nbmHunt.save (m_settings);
+  if (m_nbmHuntDlg) m_nbmHuntDlg->refreshQueue ();
+  LOG_INFO ("CACCIA coda: aggiunto " << call.toStdString () << " (" << m_nbmHunt.queue.size () << ")");
+  nbmHuntUpdate ();
+}
+
+void MainWindow::nbmHuntQsoLogged ()
+{
+  if (!m_nbmHuntOn) return;
+  ++m_nbmHuntQsos;
+  m_nbmHuntCq = 0;
+  if (!m_nbmHuntTarget.isEmpty () && m_nbmHunt.queue.removeAll (m_nbmHuntTarget))
+    {
+      m_nbmHunt.save (m_settings);
+      if (m_nbmHuntDlg) m_nbmHuntDlg->refreshQueue ();
+    }
+  m_nbmHuntTarget.clear ();
+  m_nbmHuntTries = 0;
+  if (m_nbmHunt.listenEvery > 0 && m_nbmHunt.listenCycles > 0 && m_nbmHuntQsos % m_nbmHunt.listenEvery == 0)
+    m_nbmHuntListen = m_nbmHunt.listenCycles;
+  LOG_INFO ("CACCIA QSO " << m_nbmHuntQsos << "/" << m_nbmHunt.qsoLimit);
+  nbmHuntUpdate ();
+}
+
+void MainWindow::nbmHuntComplete ()
+{
+  if (!m_nbmHuntOn) return;
+  if (m_mode != "FT8" && m_mode != "FT4") return;
+  auto const now = QDateTime::currentMSecsSinceEpoch ();
+  // sicurezza: inattivita' dell'operatore e limite dei QSO
+  if (m_nbmHunt.idleStop && now - nbm::lastUserInputMs () > qint64 (m_nbmHunt.idleMinutes) * 60000)
+    {
+      nbmHuntSet (false, tr ("no operator activity for %1 min").arg (m_nbmHunt.idleMinutes));
+      if (m_auto) auto_tx_mode (false);
+      return;
+    }
+  if (m_nbmHuntQsos >= m_nbmHunt.qsoLimit)
+    {
+      nbmHuntSet (false, tr ("%1 QSOs reached").arg (m_nbmHunt.qsoLimit));
+      if (m_auto) auto_tx_mode (false);
+      return;
+    }
+  // QSO in corso: lo porta avanti l'auto-sequenza
+  if (m_QSOProgress != CALLING)
+    {
+      nbmHuntUpdate ();
+      return;
+    }
+  // fase di solo ascolto
+  if (m_nbmHuntListen > 0)
+    {
+      --m_nbmHuntListen;
+      if (m_auto) auto_tx_mode (false);
+      LOG_INFO ("CACCIA ascolto senza TX, restano " << m_nbmHuntListen << " cicli");
+      nbmHuntUpdate ();
+      return;
+    }
+  // l'operatore sta chiamando qualcuno di sua scelta: non si interviene
+  bool const callingCq = m_ntx == 6;
+  if (!callingCq && !m_hisCall.isEmpty () && m_hisCall != m_nbmHuntTarget)
+    {
+      nbmHuntUpdate ();
+      return;
+    }
+  // Pounce: si resta sul bersaglio fino a fine QSO (al massimo 8 chiamate senza risposta, 3 senza Pounce)
+  if (!m_nbmHuntTarget.isEmpty () && m_hisCall == m_nbmHuntTarget && !callingCq)
+    {
+      ++m_nbmHuntTries;
+      int const maxTries = m_nbmHunt.pounce ? 8 : 3;
+      if (m_nbmHuntTries < maxTries)
+        {
+          nbmHuntUpdate ();
+          return;
+        }
+      LOG_INFO ("CACCIA " << m_nbmHuntTarget.toStdString () << " non risponde dopo " << m_nbmHuntTries << " chiamate");
+      m_nbmHuntTarget.clear ();
+      m_nbmHuntTries = 0;
+    }
+  // scelta del prossimo
+  DecodedText const * best = nullptr;
+  int bestScore = -1;
+  QString bestReason;
+  if (m_nbmHunt.autoAnswer && !(m_nbmHunt.alternate && !m_nbmHuntLastCq && m_nbmHunt.autoCq))
+    {
+      for (auto const& d : m_nbmHuntCands)
+        {
+          auto const facts = classifyDecode (d, m_mode, m_currentBandPeriod, m_logBook, &m_config.lotw_users ());
+          if (facts.sender.isEmpty () || facts.sender == m_config.my_callsign ()) continue;
+          nbm::HuntCandidate c;
+          c.call = facts.sender;
+          c.snr = d.snr ();
+          c.newDxcc = facts.worked && !facts.worked->entity;
+          c.newGridBand = facts.workedOnBand && !facts.workedOnBand->grid && !facts.grid.isEmpty ();
+          c.newCallBand = facts.workedOnBand && !facts.workedOnBand->call;
+          c.workedCallBand = facts.workedOnBand && facts.workedOnBand->call;
+          c.lotw = std::find (facts.highlights.begin (), facts.highlights.end (), DecodeHighlightingModel::Highlight::LotW) != facts.highlights.end ();
+          c.heardMe = nbm::pskHeardMe ().contains (facts.sender);
+          c.continent = facts.entity ? AD1CCty::continent (facts.entity->continent) : QString {};
+          QString reason;
+          int const sc = nbm::huntScore (m_nbmHunt, c, &reason);
+          if (sc > bestScore) {bestScore = sc; best = &d; bestReason = reason;}
+        }
+    }
+  if (best && bestScore >= 0)
+    {
+      QString call, grid;
+      best->deCallAndGrid (call, grid);
+      m_nbmHuntTarget = call;
+      m_nbmHuntTries = 0;
+      m_nbmHuntCq = 0;
+      m_nbmHuntLastCq = false;
+      m_nbmHuntReason = bestReason;
+      LOG_INFO ("CACCIA chiamo " << call.toStdString () << " (" << bestReason.toStdString () << ", " << best->snr () << " dB)");
+      {
+        QScopedValueRollback<bool> selectionContext {m_bDoubleClicked, true};
+        processSyntheticMessage (*best, DecodedMessageReaction::SelectionOrigin::AutomaticSelection);
+      }
+      if (!m_auto) auto_tx_mode (true);
+      nbmHuntUpdate ();
+      return;
+    }
+  if (m_nbmHunt.autoCq)
+    {
+      if (m_nbmHuntCq < m_nbmHunt.autoCqTimes)
+        {
+          ++m_nbmHuntCq;
+          m_nbmHuntLastCq = true;
+          m_nbmHuntTarget.clear ();
+          if (!m_hisCall.isEmpty ())
+            {
+              ui->dxCallEntry->clear ();
+              ui->dxGridEntry->clear ();
+            }
+          genStdMsgs (m_rpt);
+          selectTx6Message ();
+          if (!m_auto) auto_tx_mode (true);
+          LOG_INFO ("CACCIA Auto CQ " << m_nbmHuntCq << "/" << m_nbmHunt.autoCqTimes);
+        }
+      else if (m_auto && callingCq)
+        {
+          auto_tx_mode (false);
+          LOG_INFO ("CACCIA Auto CQ: " << m_nbmHunt.autoCqTimes << " CQ senza risposta, TX spenta");
+        }
+    }
+  else m_nbmHuntLastCq = false;
+  nbmHuntUpdate ();
+}
+
+void MainWindow::nbmHuntUpdate ()
+{
+  auto& st = nbm::workedStyle ();
+  st.huntOn = m_nbmHuntOn;
+  st.huntPsk = m_nbmHunt.pskFirst;
+  st.huntQueue = m_nbmHunt.queueOn ? m_nbmHunt.queue : QStringList {};
+  if (!m_nbmHuntStatus) return;
+  m_nbmHuntStatus->setVisible (m_nbmHuntOn);
+  if (!m_nbmHuntOn) return;
+  QStringList parts;
+  parts << QStringLiteral ("<b style='color:#1F6FD1'>%1</b>").arg (tr ("Hunt active"));
+  if (!m_nbmHuntTarget.isEmpty ())
+    {
+      int const q = m_nbmHunt.queue.indexOf (m_nbmHuntTarget);
+      parts << (q >= 0 ? tr ("target <b style='color:#1F6FD1'>%1</b> (queue %2 of %3)").arg (m_nbmHuntTarget).arg (q + 1).arg (m_nbmHunt.queue.size ())
+                       : tr ("target <b style='color:#1F6FD1'>%1</b> (%2)").arg (m_nbmHuntTarget, m_nbmHuntReason));
+    }
+  QStringList crit;
+  if (m_nbmHunt.newDxcc) crit << tr ("new DXCC");
+  if (m_nbmHunt.newGridBand) crit << tr ("new grid/band");
+  parts << tr ("next criterion: %1 on %2").arg (crit.isEmpty () ? tr ("priority queue only") : crit.join (", "), m_currentBandPeriod);
+  parts << tr ("QSOs in this session %1 / %2").arg (m_nbmHuntQsos).arg (m_nbmHunt.qsoLimit);
+  if (m_nbmHunt.autoCq) parts << tr ("Auto CQ %1/%2").arg (m_nbmHuntCq).arg (m_nbmHunt.autoCqTimes);
+  parts << tr ("listening: %1 cycles").arg (m_nbmHuntListen);
+  if (m_nbmHunt.idleStop) parts << QStringLiteral ("<span style='color:#c0392b'>%1</span>").arg (tr ("stops by itself if you press nothing for %1 minutes").arg (m_nbmHunt.idleMinutes));
+  m_nbmHuntStatus->setText (parts.join (QStringLiteral (" · ")));
 }

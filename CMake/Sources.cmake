@@ -237,6 +237,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmJtdx.cpp
   widgets/NbmFalseDecode.cpp
   widgets/NbmResizeBorder.cpp
+  widgets/NbmHunt.cpp
   widgets/mainwindow_band.cpp
   widgets/mainwindow_modes.cpp
   widgets/mainwindow_jtty.cpp

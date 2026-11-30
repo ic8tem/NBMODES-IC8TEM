@@ -4548,6 +4548,15 @@ void MainWindow::statusChanged()
 
 bool MainWindow::eventFilter (QObject * object, QEvent * event)
 {
+  if (object == ui->txb2 && event->type () == QEvent::MouseButtonDblClick && m_nbmHuntOn && m_nbmHunt.rr73
+      && !m_hisCall.isEmpty ())
+    {
+      // Caccia W&P+ (WSJT-Z): doppio clic su Tx2 = RR73 subito, per lo scambio senza rapporto
+      ui->tx4->setText (m_hisCall + ' ' + m_config.my_callsign () + QStringLiteral (" RR73"));
+      ui->txb4->click ();
+      LOG_INFO ("CACCIA RR73 rapido a " << m_hisCall.toStdString ());
+      return true;
+    }
   if (!m_event_filter_ready)
     {
       return QObject::eventFilter (object, event);
@@ -7841,6 +7850,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
 
         nbmDecodeStatsLine (decodedtext);   // NBMODES (30/11): nel conto anche le righe filtrate o nascoste
         if (!applyFiltering(decodedtext, filtered, &classification)) return;
+        if (!filtered) nbmHuntCollect (decodedtext);   // Caccia W&P+: i CQ del periodo
 
 
         // insert blank line, but only if not filtered and no decodes
@@ -8146,6 +8156,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
             m_activeJt9Decode.ft8Stage, m_activeJt9Decode.ft8Period);
           m_decoderCompletedSinceStart = true;
           completeBestSP (completedRequest);
+          nbmHuntComplete ();
           m_activeJt9Decode = {};
           finishDecodeUi ();
           endDecode (DecodeOwner::Jt9);
@@ -9837,6 +9848,16 @@ void MainWindow::handleDecodeSelection(
     ui->jttyNextCallEntry->setText (Jtty::trimJttyChatPunctuation (clicked_token).toUpper ());
     return;
   }
+  // Caccia W&P+: Ctrl + doppio clic aggiunge il nominativo alla coda di priorita'
+  if (m_nbmHuntOn && modifiers == Qt::ControlModifier && (m_mode == "FT8" || m_mode == "FT4"))
+    {
+      QString nl = line;
+      nl.remove (QChar (0x25CF)).remove (QChar (0x25C6)).remove (QChar (0x26A0)).remove (QChar (0x25B6));
+      DecodedText const d {nl.trimmed ().left (61)};
+      QString call, grid;
+      d.deCallAndGrid (call, grid);
+      if (!call.isEmpty ()) {nbmHuntQueueAdd (call); return;}
+    }
   setBestSPArmed (false);
   m_bMyCallStd=stdCall(m_config.my_callsign()); //ft8md
   m_bHisCallStd=stdCall(m_hisCall); //ft8md
@@ -9856,7 +9877,7 @@ void MainWindow::handleDecodeSelection(
   }
   // NBMODES-IC8TEM: segni grafici aggiunti alla riga (pallino LoTW, rombo) non fanno parte del messaggio
   QString nbmLine = line;
-  nbmLine.remove (QChar (0x25CF)).remove (QChar (0x25C6)).remove (QChar (0x26A0));
+  nbmLine.remove (QChar (0x25CF)).remove (QChar (0x25C6)).remove (QChar (0x26A0)).remove (QChar (0x25B6)).remove (QStringLiteral ("📶"));
   DecodedText message {nbmLine.trimmed().left(61).remove("TU; ")};
   if(SpecOp::HOUND==m_specOp && (message.string().mid(4,2).contains("15") or message.string().mid(4,2).contains("45"))) {
     statusBar()->showMessage(tr("Hound: select a Fox at :00 or :30."), 5000);
@@ -11298,6 +11319,7 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
                             , QString const& satmode
                             , QString const& freqRx, QByteArray const& ADIF)
 {
+  nbmHuntQsoLogged ();   // Caccia W&P+: conto dei QSO, fase di ascolto
   auto const request = m_openLogQso;
   if (request) request->context->logState = QsoCompletion::LogState::Accepted;
   QString date = QSO_date_on.toString("yyyyMMdd");
