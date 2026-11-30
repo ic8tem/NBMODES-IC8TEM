@@ -18914,5 +18914,9 @@ a cura di Costantino IC8TEM</translation>
         <source>Continents</source>
         <translation>Continenti</translation>
     </message>
+    <message>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Nel log non ci sono conferme LoTW. Scarica da LoTW il tuo rapporto (lotwreport.adi, con i dettagli QSL) e aggiungilo in Impostazioni › Colori › Fonti dello storico…: le conferme si leggono da lì senza contare due volte i QSO.</translation>
+    </message>
 </context>
 </TS>

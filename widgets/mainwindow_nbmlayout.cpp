@@ -22,6 +22,8 @@
 #include <QLineEdit>
 #include "NbmNtp.hpp"
 #include "NbmGridWindow.hpp"
+#include "NbmSysStats.hpp"
+#include <QThread>
 #include <QComboBox>
 #include <QDialog>
 #include <QFrame>
@@ -2237,6 +2239,7 @@ void MainWindow::nbmRunSelfTest (bool interactive)
   auto ok = [res] (QString const& what) {++res->ok; LOG_INFO ("COLLAUDO OK: " << what.toStdString ());};
   auto warn = [res] (QString const& what) {++res->warn; res->problems << what; LOG_WARN ("COLLAUDO AVVISO: " << what.toStdString ());};
 
+  LOG_INFO ("PC: " << nbm::systemSpecs ().toStdString ());
   LOG_INFO ("COLLAUDO inizio - NBMODES-IC8TEM " NBM_VERSION_STR " su " << QSysInfo::prettyProductName ().toStdString ()
             << " (" << QSysInfo::currentCpuArchitecture ().toStdString () << "), Qt " << qVersion ()
             << ", " << QThread::idealThreadCount () << " thread");
@@ -4894,11 +4897,44 @@ void MainWindow::nbmDecodeStatsLine (DecodedText const& d)
     }
   ++m_nbmStatN;
   m_nbmStatDtSum += d.dt ();
+  // per il registro: quante decodifiche da ciascun sistema
+  auto const t = d.string ();
+  static QRegularExpression const apRe {R"(\sa(\d)\s*$)"};
+  auto const ap = apRe.match (t.left (t.indexOf (QChar::Nbsp) < 0 ? t.size () : t.indexOf (QChar::Nbsp)).trimmed ());
+  if (ap.hasMatch ()) m_nbmStatBy[QStringLiteral ("AP a%1").arg (ap.captured (1))]++;
+  else m_nbmStatBy[QStringLiteral ("normali")]++;
+  if (d.isLowConfidence ()) m_nbmStatBy[QStringLiteral ("bassa fiducia (?)")]++;
+  if (t.contains (QStringLiteral (" d "))) m_nbmStatBy[QStringLiteral ("drift (d)")]++;
 }
 
 void MainWindow::nbmDecodeStatsDone ()
 {
   if (!m_nbmStatLabel || m_diskData) return;
+  {
+    // registro dettagliato (30/11): decodifiche per sistema, CPU e RAM del programma e del decoder
+    static double lastGui = -1, lastDec = -1;
+    static qint64 lastMs = 0;
+    nbm::ProcStat gui, dec;
+    nbm::processStat (0, gui);
+    QString decName {NBM_DECODER_EXE};
+#ifdef Q_OS_WIN
+    decName += ".exe";
+#endif
+    static qint64 decPid = 0;
+    if (!decPid || !nbm::processStat (decPid, dec)) {decPid = nbm::childProcessNamed (decName); nbm::processStat (decPid, dec);}
+    qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+    double const wall = lastMs ? (now - lastMs) / 1000. : 0.;
+    QStringList by;
+    for (auto it = m_nbmStatBy.cbegin (); it != m_nbmStatBy.cend (); ++it) by << QStringLiteral ("%1 %2").arg (it.key ()).arg (it.value ());
+    LOG_INFO ("DECODIFICA " << m_mode.toStdString () << ": " << m_nbmStatN << " righe (" << by.join (", ").toStdString () << ")"
+              << " · programma " << gui.ramKb / 1024 << " MB, CPU " << (lastGui >= 0 && wall > 0 ? 100. * (gui.cpuSeconds - lastGui) / wall : 0.)
+              << "% · decoder " << dec.ramKb / 1024 << " MB, CPU " << (lastDec >= 0 && wall > 0 ? 100. * (dec.cpuSeconds - lastDec) / wall : 0.)
+              << "% (su " << wall << " s, " << QThread::idealThreadCount () << " thread)");
+    lastGui = gui.cpuSeconds;
+    lastDec = dec.cpuSeconds;
+    lastMs = now;
+    m_nbmStatBy.clear ();
+  }
   double const trp = m_TRperiod > 0 ? m_TRperiod : 15.;
   qint64 const perMs = qint64 (trp * 1000);
   qint64 into = QDateTime::currentMSecsSinceEpoch () % perMs;

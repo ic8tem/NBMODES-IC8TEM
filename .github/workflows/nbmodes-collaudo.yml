@@ -17,7 +17,7 @@ jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: 1.0.0-rc4h
+      version: 1.0.0-rc4i
       hamlib_branch: "4.7.2"
       artifact_retention_days: 30
 
@@ -25,11 +25,11 @@ jobs:
     needs: windows
     runs-on: ubuntu-latest
     env:
-      NBM_VERSION: 1.0.0-rc4h
+      NBM_VERSION: 1.0.0-rc4i
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.0.0-rc4h-windows-x86_64-installer
+          name: wsjtx-1.0.0-rc4i-windows-x86_64-installer
           path: out
       - name: Draft release (owner only)
         env:
@@ -38,6 +38,12 @@ jobs:
           ls -la out
           cat > notes.md <<'NOTE'
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
+
+          1.0.0-rc4i (30/11 ore 8). Doppio clic su una riga con il pallino LoTW: di nuovo ricopia nominativo e
+          locatore (il pallino veniva letto come parte del messaggio). Entita' DXCC scritta su ogni riga, anche
+          sui rapporti. Registro dettagliato: caratteristiche del PC all'avvio e, a ogni decodifica, righe per
+          sistema (normali, AP, bassa fiducia, drift) con RAM e CPU di programma e decoder. Locatori e DXCC:
+          i confermati si leggono dai campi LoTW del log (aggiungere lotwreport.adi alle fonti dello storico).
 
           1.0.0-rc4h (30/11 mattina). Carattere Inter di YA-NEC (13 px) in tutta l'interfaccia, anche se nella
           configurazione era salvato un carattere di sistema. Installatore: la finestra si chiude subito dopo
