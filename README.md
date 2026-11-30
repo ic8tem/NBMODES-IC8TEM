@@ -4,7 +4,9 @@
 
 NBMODES-IC8TEM è un programma per i modi digitali a banda stretta del radioamatore (FT8, FT4, Q65, MSK144, FSK441, JT65, WSPR e altri), a cura di **Costantino Cerrotta • IC8TEM**.
 
-> **Lavori in corso: esistono solo versioni di collaudo.** Le versioni di collaudo sono release in bozza, visibili solo all'autore; l'aggiornamento automatico non le offre.
+> **Lavori in corso: esistono solo versioni di collaudo.** Le versioni di collaudo sono release in bozza, visibili solo all'autore e ai collaboratori del repository; l'aggiornamento automatico non le offre.
+>
+> **Avanzamento al 30/11/2026: circa 63%** delle funzioni richieste (collaudo 1.0.0-rc4m). Dettaglio per area e funzioni mancanti in [docs/REQUISITI-IC8TEM.md](docs/REQUISITI-IC8TEM.md#avanzamento-al-3011-sera-stima-della-compilazione-delle-funzioni-rc4m).
 
 ## Versione modificata di WSJT-X
 
@@ -35,6 +37,7 @@ NBMODES-IC8TEM è software libero distribuito con la **GNU General Public Licens
 | Lettura dell'I/Q dell'IC-7610 dalla porta [USB 2] (`Audio/NbmSdrIcomD3xx.cpp`) | ic7610ftdi — Christoph Berg DF7CB — <https://github.com/df7cb/ic7610ftdi> | MIT | protocollo ripreso |
 | Controllo delle radio | Hamlib — The Hamlib Group — <https://hamlib.github.io> | LGPL 2.1 o successiva | libreria |
 | Grafici | QCustomPlot — Emanuel Eichhammer | GPLv3 | già in WSJT-X |
+| Funzioni della Caccia W&P+ (Pounce, coda di priorità, Auto CQ/Auto Answer, Auto Call Next) — in preparazione | WSJT-Z — SQ9FVE e collaboratori (SpudGunMan, sblanchard) — <https://github.com/sq9fve/wsjt-z> | GPLv3 | funzioni studiate, codice da portare dopo l'approvazione del bozzetto |
 
 ## Ricevitori SDR
 
@@ -60,7 +63,9 @@ ccerrotta@gmail.com · ic8tem@gmail.com · [qrz.com/db/ic8tem](https://www.qrz.c
 
 NBMODES-IC8TEM is a program for narrow-band amateur radio digital modes (FT8, FT4, Q65, MSK144, FSK441, JT65, WSPR and more), by **Costantino Cerrotta • IC8TEM**.
 
-> **Work in progress: test builds only.** Test builds are draft releases, visible only to the author and never offered by the automatic updater.
+> **Work in progress: test builds only.** Test builds are draft releases, visible only to the author and the repository collaborators, and never offered by the automatic updater.
+>
+> **Progress on 30 Nov 2026: about 63%** of the requested features (test build 1.0.0-rc4m); details per area in [docs/REQUISITI-IC8TEM.md](docs/REQUISITI-IC8TEM.md) (Italian).
 
 ### A modified version of WSJT-X
 
