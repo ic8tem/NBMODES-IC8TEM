@@ -4,6 +4,7 @@
 
 #include <vector>
 #include "widgets/NbmHunt.hpp"
+#include "widgets/NbmLiveTropo.hpp"
 #include <QMainWindow>
 #include <QByteArray>
 #include <QString>
@@ -46,7 +47,7 @@ class QDialog;
 class QHBoxLayout;
 class WaitFeaturesApplicationTestController;
 namespace DecoderIpc {class Session;}
-namespace nbm {class GridWindow; class JtdxCompanion; class HuntDialog; class Updater;}
+namespace nbm {class GridWindow; class JtdxCompanion; class HuntDialog; class Updater; class LiveTropoData;}
 namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "NbmDecodeLoad.hpp"
 
@@ -1411,6 +1412,10 @@ private:
   // G4 popup 1, 2, 4: aircraft scatter
   void nbmSetupAircraft ();
   void nbmAircraftPoll ();
+  void nbmLiveTropoOffer ();   // G4 popup 3
+  void nbmSdrAngelFailed (QStringList const& lines, QString const& logPath);   // G4 popup 9
+  QPointer<QDialog> m_nbmAngelDlg;
+  std::unique_ptr<nbm::LiveTropoData> m_nbmLt;
   void nbmAircraftAlert (QVariant const& window);
   void nbmAircraftKst ();
   QObject * m_nbmAs {nullptr};

@@ -26,6 +26,8 @@
 #include "NbmJtdx.hpp"
 #include "NbmHunt.hpp"
 #include "NbmUpdater.hpp"
+#include "NbmLiveTropo.hpp"
+#include "Audio/NbmSdrAngel.hpp"
 #include "logbook/NbmNotify.hpp"
 #include <QPainter>
 #include <QScopedValueRollback>
@@ -1203,7 +1205,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               [rf] {return rf->isChecked ();}, [rf] {rf->trigger ();});
       boxRow (tr ("AP history"), tr ("callsigns heard recently"), 2, apBox);
       QString const later {tr ("coming in the next versions")};
-      addRow (tr ("SD decoder (MSHV)"), tr ("FT8, one more pass"), 2, true, [] {return false;}, {}, later);
+      // D4: il decoder SD (ft8s/ft8sd di JTDX, lo stesso che MSHV ha portato in C++) e' gia' nel decoder
+      // multithread ft8var: gira da solo nel QSO col DX (messaggio atteso), come superldpc e' sempre acceso
+      addRow (tr ("SD decoder (MSHV)"), tr ("FT8, in the QSO with the DX · always on"), 2, false,
+              [] {return true;}, {}, tr ("always on"));
       addRow (tr ("superldpc + OSD (Decodium)"), tr ("FT8/FT4/FT2, OSD order 0–3 · always on"), 3, false,
               [] {return true;}, {}, tr ("always on"));
       boxRow (tr ("Double noise blanker"), tr ("decode with and without NB, then merge"), 3, nbBox);
@@ -1505,6 +1510,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
   // aggiornamenti silenziosi con riavvio automatico (Aiuto › Aggiornamenti automatici)
   nbmSetupUpdater ();
+  // G4 popup 9: SDRangel non avviato (i passi arrivano dal thread dell'audio)
+  connect (&nbm::SdrAngelStatus::instance (), &nbm::SdrAngelStatus::failed, this,
+           [this] (QStringList lines, QString logPath) {nbmSdrAngelFailed (lines, logPath);}, Qt::QueuedConnection);
 
   // T1: misura delle risorse (Aiuto › Risorse, righe RISORSE nel log verboso ogni 5 minuti)
   {
@@ -4163,12 +4171,13 @@ void MainWindow::nbmSetupAircraft ()
   auto * act = new QAction {tr ("Aircraft scatter (ADS-B windows to the DX)"), this};
   act->setCheckable (true);
   act->setChecked (m_settings->value ("NBM/AS/On", false).toBool ());
+  if (act->isChecked ()) QTimer::singleShot (8000, this, [this] {nbmLiveTropoOffer ();});
   act->setToolTip (tr ("From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) "
                        "and an alert when a plane crosses the common volume."));
   connect (act, &QAction::toggled, this, [this, st] (bool on) {
       m_settings->setValue ("NBM/AS/On", on);
       LOG_INFO ("Aircraft scatter: " << (on ? "acceso" : "spento"));
-      if (on) {st->timer->start (); nbmAircraftPoll ();}
+      if (on) {nbmLiveTropoOffer (); st->timer->start (); nbmAircraftPoll ();}
       else st->timer->stop ();
     });
   ui->menuTools->addAction (act);
@@ -4272,7 +4281,7 @@ void MainWindow::nbmAircraftPoll ()
     }
   if (demo) return;
   st->busy = true;
-  auto finish = [this, st, me, dx] (QList<nbm::Aircraft> const& planes, bool ok) {
+  auto finish = [this, st, me, dx, mid] (QList<nbm::Aircraft> const& planes, bool ok) {
       st->busy = false;
       auto const now = QDateTime::currentDateTimeUtc ();
       if (!ok)
@@ -4282,7 +4291,22 @@ void MainWindow::nbmAircraftPoll ()
         }
       st->lastOk = now;
       st->planes = planes;
-      st->windows = nbm::aircraft::windows (me, dx, planes, now, 900, m_settings->value ("NBM/AS/CorridorKm", 25.0).toDouble ());
+      // G4 popup 3: quote del terreno e rifrazione dai dati di LIVETROPOVHF, se l'utente ha detto si'
+      nbm::AsEnvironment env;
+      QString envNote {"terra liscia, k 4/3"};
+      if (m_nbmLt && m_settings->value ("NBM/AS/LtUse", false).toBool ())
+        {
+          QString detail;
+          double const k = m_nbmLt->kFactor (mid.lat, mid.lon, now, &detail);
+          if (!std::isnan (k)) env.k = k;
+          auto * lt = m_nbmLt.get ();
+          env.elevM = [lt] (double la, double lo) {return lt->elevationM (la, lo);};
+          env.antennaM = m_settings->value ("NBM/AS/AntennaM", 10.0).toDouble ();
+          envNote = QString {"terreno LIVETROPOVHF (antenna %1 m), %2"}.arg (env.antennaM)
+            .arg (std::isnan (k) ? QStringLiteral ("k 4/3 (GFS assente)") : detail);
+        }
+      st->windows = nbm::aircraft::windows (me, dx, planes, now, 900, m_settings->value ("NBM/AS/CorridorKm", 25.0).toDouble (), &env);
+      LOG_INFO ("Aircraft scatter: modello " << envNote.toStdString ());
       LOG_INFO ("Aircraft scatter: " << planes.size () << " aerei, " << st->windows.size () << " finestre verso " << ui->dxGridEntry->text ());
       int const lead = m_settings->value ("NBM/AS/AlertLeadS", 60).toInt ();
       for (auto const& w : st->windows)
@@ -4645,6 +4669,8 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   c["loOffsetHz"] = m_settings->value ("NBM/Sdr/LoOffsetHz", 0.0).toDouble ();
   c["gainDb"] = m_settings->value ("NBM/Sdr/GainDb", 0.0).toDouble ();
   c["sdrplayLna"] = m_settings->value ("NBM/Sdr/SdrplayLna", 2).toInt ();
+  c["angelApi"] = m_settings->value ("NBM/Sdr/AngelApi", "127.0.0.1:8091").toString ();   // popup 9: SDRangel
+  c["angelUdp"] = m_settings->value ("NBM/Sdr/AngelUdp", 9998).toInt ();
   c["sdrplayGr"] = m_settings->value ("NBM/Sdr/SdrplayGr", 40).toInt ();
   c["sdrplayAgc"] = m_settings->value ("NBM/Sdr/SdrplayAgc", false).toBool ();
   c["ch2Enabled"] = m_settings->value ("NBM/Sdr/Ch2Enabled", false).toBool ();
@@ -4681,7 +4707,8 @@ void MainWindow::nbmSdrDialog ()
                                  {"ic7610", tr ("IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver from the Icom package)")},
                                  {"soundiq", tr ("I/Q from a stereo sound card (FUNcube, Softrock, FiFi-SDR; sound card name in File or DLL)")},
                                  {"sdrplay", tr ("SDRplay RSP (SDRplay API 3.x)")},
-                                 {"tci", tr ("TCI I/Q (ExpertSDR, SunSDR; address in File or DLL, e.g. localhost:40001)")}};
+                                 {"tci", tr ("TCI I/Q (ExpertSDR, SunSDR; address in File or DLL, e.g. localhost:40001)")},
+                                 {"sdrangel", tr ("SDRangel (all other SDRs; its program or start script in File or DLL, API 127.0.0.1:8091, I/Q on UDP 9998)")}};
   for (auto const& n : nbm::iqBackendNames ()) backend->addItem (labels.value (n, n), n);
   backend->setCurrentIndex (qMax (0, backend->findData (m_settings->value ("NBM/Sdr/Backend", "file"))));
   form->addRow (tr ("Source"), backend);
@@ -4934,7 +4961,7 @@ void MainWindow::nbmDualSameFreqPopup ()
   auto * head = new QLabel {tr ("🎧 Dual listening available")};
   head->setObjectName ("nbmCardTitle");
   v->addWidget (head);
-  QMap<QString, QString> names {{"sdrplay", "SDRplay RSP"}, {"extio", "ExtIO"}, {"tci", "TCI I/Q"}, {"file", tr ("I/Q file")}};
+  QMap<QString, QString> names {{"sdrplay", "SDRplay RSP"}, {"extio", "ExtIO"}, {"tci", "TCI I/Q"}, {"file", tr ("I/Q file")}, {"sdrangel", "SDRangel"}};
   auto const backend = m_settings->value ("NBM/Sdr/Backend", "file").toString ();
   QString const rig = (m_config.rig_name ().isEmpty () || m_config.rig_name () == "None") ? tr ("the radio") : m_config.rig_name ();
   v->addWidget (new QLabel {tr ("The profile uses <b>%1</b> and there is also the radio <b>%2</b>.").arg (names.value (backend, backend), rig)});
@@ -5530,4 +5557,150 @@ void MainWindow::nbmNotifyBeep (DecodedText const& d, std::vector<DecodeHighligh
   m_nbmLastBeepMs = now;
   QApplication::beep ();
   LOG_INFO ("BIP (" << why.toStdString () << "): " << d.message ().simplified ().toStdString ());
+}
+
+// ------------------------------------------------------------------ G4 popup 3: dati di LIVETROPOVHF
+void MainWindow::nbmLiveTropoOffer ()
+{
+  // gia' scelto: si ricarica la cartella e basta
+  auto const chosen = m_settings->value ("NBM/AS/LtDir").toString ();
+  if (m_settings->value ("NBM/AS/LtAsked", false).toBool ())
+    {
+      if (m_settings->value ("NBM/AS/LtUse", false).toBool () && !chosen.isEmpty () && (!m_nbmLt || m_nbmLt->dir () != chosen))
+        m_nbmLt.reset (new nbm::LiveTropoData {chosen});
+      return;
+    }
+  auto dir = nbm::LiveTropoData::findDir ();
+  if (dir.isEmpty ()) {LOG_INFO ("LIVETROPOVHF: cartella Dati non trovata (" << nbm::LiveTropoData::candidateDirs ().join (", ").toStdString () << ")"); return;}
+  auto describe = [] (QString const& d) {
+      auto const s = nbm::LiveTropoData::describe (d);
+      QStringList parts;
+      if (s.tiles)
+        parts << tr ("COP30: %n Copernicus tile(s) (%1)", "", s.tiles).arg (s.tileNames.mid (0, 2).join (", ") + (s.tiles > 2 ? "…" : ""));
+      if (s.gfsRun.isValid ())
+        {
+          auto const today = QDateTime::currentDateTimeUtc ().date ();
+          QString const when = s.gfsRun.date () == today ? tr ("today") : s.gfsRun.date () == today.addDays (-1) ? tr ("yesterday")
+            : s.gfsRun.toString ("dd/MM");
+          parts << tr ("GFS: %1Z run of %2").arg (s.gfsRun.toString ("HH"), when);
+        }
+      return qMakePair (s, parts.join (" · "));
+    };
+  auto info = describe (dir);
+  if (!info.first.valid ()) return;
+
+  QDialog dlg {this};
+  dlg.setWindowTitle (tr ("LIVETROPOVHF data found"));
+  auto * v = new QVBoxLayout {&dlg};
+  auto * head = new QHBoxLayout;
+  auto * title = new QLabel {QString {"🗺 "} + tr ("LIVETROPOVHF data found"), &dlg};
+  title->setObjectName ("nbmCardTitle");
+  auto * tag = new QLabel {tr ("permission"), &dlg};
+  tag->setObjectName ("nbmMuted");
+  head->addWidget (title, 1);
+  head->addWidget (tag);
+  v->addLayout (head);
+  auto * where = new QLabel {&dlg};
+  auto * what = new QLabel {&dlg};
+  what->setObjectName ("nbmMuted");
+  what->setWordWrap (true);
+  auto show = [where, what] (QString const& d, QString const& text) {
+      where->setText (tr ("In %1 there are:").arg ("<b>" + QDir::toNativeSeparators (d).toHtmlEscaped () + "</b>"));
+      what->setText (text);
+    };
+  show (dir, info.second);
+  v->addWidget (where);
+  v->addWidget (what);
+  auto * ask = new QLabel {tr ("May I read them for aircraft scatter? <b>Read only</b>, nothing is changed."), &dlg};
+  ask->setWordWrap (true);
+  v->addWidget (ask);
+  auto * row = new QHBoxLayout;
+  row->addStretch (1);
+  auto * yes = new QPushButton {tr ("Yes, read"), &dlg};
+  auto * pick = new QPushButton {tr ("Choose folder"), &dlg};
+  auto * no = new QPushButton {tr ("No, I download"), &dlg};
+  no->setToolTip (tr ("Do not use LIVETROPOVHF data: aircraft scatter keeps the smooth 4/3 earth "
+                      "(NBMODES' own download of terrain and GFS is coming in the next versions)."));
+  yes->setDefault (true);
+  row->addWidget (yes);
+  row->addWidget (pick);
+  row->addWidget (no);
+  v->addLayout (row);
+  int choice = 0;
+  connect (yes, &QPushButton::clicked, &dlg, [&] {choice = 1; dlg.accept ();});
+  connect (no, &QPushButton::clicked, &dlg, [&] {choice = 2; dlg.accept ();});
+  connect (pick, &QPushButton::clicked, &dlg, [&] {
+      auto const d = QFileDialog::getExistingDirectory (&dlg, tr ("LIVETROPOVHF Dati folder"), dir);
+      if (d.isEmpty ()) return;
+      auto const i = describe (d);
+      if (!i.first.valid ())
+        {
+          what->setText (tr ("No COP30 tiles or GFS cache in this folder."));
+          return;
+        }
+      dir = d;
+      info = i;
+      show (dir, info.second);
+    });
+  dlg.exec ();
+  m_settings->setValue ("NBM/AS/LtAsked", choice != 0);
+  m_settings->setValue ("NBM/AS/LtUse", choice == 1);
+  if (choice == 1)
+    {
+      m_settings->setValue ("NBM/AS/LtDir", dir);
+      m_nbmLt.reset (new nbm::LiveTropoData {dir});
+      LOG_INFO ("LIVETROPOVHF: dati in sola lettura da " << dir.toStdString () << " (" << info.second.toStdString () << ")");
+    }
+  else
+    {
+      m_nbmLt.reset ();
+      LOG_INFO ("LIVETROPOVHF: dati non usati (" << (choice == 2 ? "scelta dell'utente" : "finestra chiusa") << ")");
+    }
+}
+
+// ------------------------------------------------------------------ G4 popup 9: SDRangel non avviato
+void MainWindow::nbmSdrAngelFailed (QStringList const& lines, QString const& logPath)
+{
+  LOG_WARN ("SDRangel: avvio non riuscito: " << lines.join (" | ").toStdString () << " (registro " << logPath.toStdString () << ")");
+  if (m_nbmAngelDlg) {m_nbmAngelDlg->close (); m_nbmAngelDlg->deleteLater ();}
+  auto * dlg = new QDialog {this};
+  m_nbmAngelDlg = dlg;
+  dlg->setAttribute (Qt::WA_DeleteOnClose);
+  dlg->setWindowTitle (tr ("SDRangel: start failed"));
+  auto * v = new QVBoxLayout {dlg};
+  auto * head = new QHBoxLayout;
+  auto * title = new QLabel {QString {"⚙ "} + tr ("SDRangel: start failed"), dlg};
+  title->setObjectName ("nbmCardTitle");
+  auto * tag = new QLabel {tr ("SDR source", "popup 9 tag"), dlg};
+  tag->setObjectName ("nbmMuted");
+  head->addWidget (title, 1);
+  head->addWidget (tag);
+  v->addLayout (head);
+  auto * box = new QLabel {lines.join ('\n'), dlg};
+  box->setFont (QFont {"Courier New", font ().pointSize ()});
+  box->setFrameShape (QFrame::StyledPanel);
+  box->setMargin (8);
+  box->setTextInteractionFlags (Qt::TextSelectableByMouse);
+  v->addWidget (box);
+  auto * reg = new QLabel {tr ("Log: %1").arg (QFileInfo {logPath}.fileName ()), dlg};
+  reg->setObjectName ("nbmMuted");
+  v->addWidget (reg);
+  auto * row = new QHBoxLayout;
+  row->addStretch (1);
+  auto * again = new QPushButton {tr ("Run the script again"), dlg};
+  auto * open = new QPushButton {tr ("Open log"), dlg};
+  auto * closeB = new QPushButton {tr ("Close"), dlg};
+  again->setDefault (true);
+  row->addWidget (again);
+  row->addWidget (open);
+  row->addWidget (closeB);
+  v->addLayout (row);
+  connect (again, &QPushButton::clicked, dlg, [this, dlg] {
+      LOG_INFO ("SDRangel: nuovo avvio chiesto dall'utente");
+      dlg->close ();
+      nbmApplySdrConfig (true);
+    });
+  connect (open, &QPushButton::clicked, dlg, [logPath] {QDesktopServices::openUrl (QUrl::fromLocalFile (logPath));});
+  connect (closeB, &QPushButton::clicked, dlg, &QDialog::close);
+  dlg->show ();
 }

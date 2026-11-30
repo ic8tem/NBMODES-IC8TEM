@@ -11,7 +11,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | Funzione | Codifica | Release | Dove |
 |---|---|---|---|
 | G1-G3, G6-G18 finestra principale, bozzetti Main/Main-comandi/Spettro/PingMS/WSPR/Locatori, temi, barre, orologio NTP, popup di chiusura | 100% | 100% | rc4a-rc4g |
-| G4 popup del bozzetto Popup (13 voci) | 80% | 80% | rc4a-rc4f (mancano 3 LIVETROPOVHF e 9 SDRangel) |
+| G4 popup del bozzetto Popup (13 voci) | 100% | 100% | rc4a-rc4f; 3 LIVETROPOVHF e 9 SDRangel nella rc4t (SDRangel da provare con il programma vero) |
 | G5 Impostazioni nello stile dei bozzetti | 0% | 0% | manca il bozzetto |
 | G19 orologio/periodo come JTDX | 50% | 50% | rc4f; da chiarire cosa vuoi |
 | Bordi: pannelli stretti e visibili, cornice e presa di ridimensionamento | 100% | 0% | rc4n (in compilazione) |
@@ -43,7 +43,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | L2 altre 24 lingue | 0% | 0% | — |
 | L3 Fox e Hound mai tradotti | 100% | 100% | rc4f |
 | D1-D3, D5, D6 Q65, drift, Pile-up, modi MS di MSHV, modi tolti | 100% | 100% | rc4a-rc4b |
-| D4 NB2 e AP storico (fatti); decoder SD MSHV e superldpc | 50% | 50% | rc4a; SD e superldpc da portare |
+| D4 NB2 e AP storico, decoder SD (ft8s/ft8sd di JTDX, lo stesso portato in MSHV) e superldpc di Decodium | 100% | 100% | rc4a-rc4k; verificato il 30/11: SD gia' nel decoder multithread ft8var, superldpc dal commit b7750b7 |
 | P1, P2 sonda GPU, ALL.TXT mensile, WAV | 100% | 100% | rc4a |
 | T1 meno RAM/CPU (GUI -40 MB) | 80% | 80% | rc4k; secondo giro sul tuo PC |
 | N1 rete dei ping MSK144 (prima versione, 2 dB) | 100% | 100% | rc4l |
