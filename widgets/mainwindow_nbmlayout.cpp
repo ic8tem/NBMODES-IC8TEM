@@ -430,6 +430,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       hl->addStretch (1);
       auto * cols = label (h.right, "nbmPanelCols", head);
       if (h.title == ui->lh_decodes_title_label) mk.lhCols = cols;
+      // 30/11: l'elenco delle colonne a destra della testata dell'Attivita' di banda non si vuole
+      if (h.title == ui->lh_decodes_title_label) cols->hide ();
       hl->addWidget (cols);
       h.layout->insertWidget (0, head);
       h.headings->hide ();
