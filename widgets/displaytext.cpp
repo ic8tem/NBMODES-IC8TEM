@@ -999,19 +999,22 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   }
   // N2 (30/11): rete piccola che stima le decodifiche false; non cancella mai da sola, segna in grigio
   // con ⚠ (o nasconde, se scelto in Impostazioni) e scrive nel registro
-  if (nbm::workedStyle ().n2Mode > 0 && (mode == "FT8" || mode == "FT4"))
+  if ((mode == "FT8" || mode == "FT4"))
     {
       auto const raw = decodedText.string ();
       auto const line = raw.left (raw.indexOf (QChar::Nbsp) < 0 ? raw.size () : raw.indexOf (QChar::Nbsp));
       float const p = nbm::n2TrueProbability (line, logBook.countries (), myCall);
       if (p < nbm::kN2Threshold)
         {
-          LOG_INFO ("N2 DUBBIA (p=" << p << ", " << (nbm::workedStyle ().n2Mode == 2 ? "nascosta" : "segnata") << "): " << line.trimmed ().toStdString ());
+          LOG_INFO ("N2 DUBBIA (p=" << p << ", solo registro): " << line.trimmed ().toStdString ());
           if (nbm::workedStyle ().n2Mode == 2) return false;
-          fg = QColor {0x9a, 0x9a, 0x9a};
-          bg = QColor {};
-          m_nbmBold = false;
-          message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ⚠") : QString {QChar::Nbsp} + QStringLiteral (" ⚠"));
+          if (nbm::workedStyle ().n2Mode == 1)
+            {
+              fg = QColor {0x9a, 0x9a, 0x9a};
+              bg = QColor {};
+              m_nbmBold = false;
+              message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ⚠") : QString {QChar::Nbsp} + QStringLiteral (" ⚠"));
+            }
         }
     }
   if (nbmLotwDot)

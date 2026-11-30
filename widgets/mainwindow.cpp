@@ -2127,25 +2127,6 @@ MainWindow::MainWindow(QDir const& temp_directory,
           }
       }
       add (tr ("LoTW mark at the end of the line"), "NBM/LotwMark", true);
-      sub->addSeparator ();
-      {
-        // N2: decodifiche probabilmente false (rete piccola su CPU)
-        auto * group = new QActionGroup {sub};
-        int const cur = m_settings->value ("NBM/N2Mode", 1).toInt ();
-        int i = 0;
-        for (auto const& t : {tr ("Doubtful decodes (N2): show normally"), tr ("Doubtful decodes (N2): grey with ⚠"), tr ("Doubtful decodes (N2): hide")})
-          {
-            auto * a = sub->addAction (t);
-            a->setCheckable (true);
-            a->setChecked (i == cur);
-            group->addAction (a);
-            connect (a, &QAction::triggered, this, [this, i] {
-                m_settings->setValue ("NBM/N2Mode", i);
-                nbmApplyWorkedStyle ();
-              });
-            ++i;
-          }
-      }
       m_nbmPsk = new nbm::PskHeard {&m_network_manager, this};
       nbmApplyWorkedStyle ();
     }
