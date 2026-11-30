@@ -4628,6 +4628,26 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>JTDX in parallel (comparison)</source>
+        <translation>JTDX in parallelo (confronto)</translation>
+    </message>
+    <message>
+        <source>Opens JTDX with a copy of its settings without CAT and PTT, compares its decodes with NBMODES in the verbose log and restores everything on close</source>
+        <translation>Apre JTDX con una copia delle sue impostazioni senza CAT e PTT, confronta le sue decodifiche con NBMODES nel registro dettagliato e ripristina tutto alla chiusura</translation>
+    </message>
+    <message>
+        <source>Where is jtdx.exe?</source>
+        <translation>Dov'è jtdx.exe?</translation>
+    </message>
+    <message>
+        <source>JTDX in parallel</source>
+        <translation>JTDX in parallelo</translation>
+    </message>
+    <message>
+        <source>JTDX could not be started: %1</source>
+        <translation>Impossibile avviare JTDX: %1</translation>
+    </message>
+    <message>
         <source>WSJT-X   by K1JT</source>
         <translation type="vanished">WSJT-X   di K1JT</translation>
     </message>
