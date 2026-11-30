@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // N2 per i modi MS: periodo simulato a 11025 Hz con i generatori TX di MSHV (come il collaudo D5).
-// Uso: nbm_ms_gen <modo> "<messaggio>" <ampiezza> <seme> <file.wav>   (ampiezza 0 = solo rumore)
+// Uso: nbm_ms_gen <modo> "<messaggio>" <ampiezza> <seme> <file.wav> [qrm]   (ampiezza 0 = solo rumore;
+// qrm=1 aggiunge scintille, impulsi e portanti come i periodi di N1)
 #include "nbm_ms_txgen.hpp"
 #include <cstdio>
 #include <cstdlib>
@@ -34,6 +35,32 @@ int main (int argc, char ** argv)
       for (int j = 0; j < k; ++j) if (t >= t0[j]) env += std::exp (-(t - t0[j]) / ta[j]);
       double const x = g (rng) + amp * env * s;
       raw[i] = short (std::max (-32767.0, std::min (32767.0, x)));
+    }
+  if (argc > 6 && atoi (argv[6]))
+    {
+      std::uniform_real_distribution<double> r01 (0, 1);
+      std::vector<double> q (N, 0.);
+      int const bursts = int (r01 (rng) * 5);
+      for (int b = 0; b < bursts; ++b)          // scintille: gruppi di impulsi brevi e forti
+        {
+          double const tb = r01 (rng) * 14.5;
+          int const nimp = 1 + int (r01 (rng) * 15);
+          for (int i = 0; i < nimp; ++i)
+            {
+              int const j = int ((tb + i * (0.005 + 0.045 * r01 (rng))) * 11025);
+              int const L = 10 + int (r01 (rng) * 40);
+              double const a = 300 * (10 + 50 * r01 (rng)) * (r01 (rng) < 0.5 ? -1 : 1);
+              double const w0 = 0.5 + 2 * r01 (rng);
+              for (int m = 0; m < L && j + m < N; ++m) q[j + m] += a * std::exp (-m / 8.) * std::cos (m * w0);
+            }
+        }
+      if (r01 (rng) < 0.4)                        // portante
+        {
+          double const a0 = r01 (rng) * 10, a1 = std::min (15., a0 + 2 + r01 (rng) * 12);
+          double const fr = 300 + 2400 * r01 (rng), amp = 300 * std::sqrt (2 * 0.42 * std::pow (10., (3 + 17 * r01 (rng)) / 10.));
+          for (int i = int (a0 * 11025); i < int (a1 * 11025) && i < N; ++i) q[i] += amp * std::sin (2 * M_PI * fr * i / 11025.);
+        }
+      for (int i = 0; i < N; ++i) raw[i] = short (std::max (-32767.0, std::min (32767.0, raw[i] + q[i])));
     }
   FILE * f = std::fopen (argv[5], "wb");
   if (!f) return 1;
