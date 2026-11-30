@@ -1,5 +1,7 @@
 #include "Configuration.hpp"
 #include "logbook/BandGroups.hpp"
+#include "widgets/NbmNotifyPage.hpp"
+#include <QScrollArea>
 #include <QHash>
 #include <map>
 #include <memory>
@@ -1045,6 +1047,7 @@ private:
   DecodeHighlightingModel::HighlightItems next_general_items_;
   QString editing_group_;
   QComboBox * group_combo_ {nullptr};
+  nbm::NotifyPage * notify_page_ {nullptr};
   QCheckBox * group_separate_ {nullptr};
   void nbm_stash_group ();
   void nbm_load_group (QString const& group);
@@ -1485,9 +1488,8 @@ DecodeHighlightingModel const& Configuration::decode_highlighting () const {retu
 
 DecodeHighlightingModel const& Configuration::decode_highlighting_for_band (QString const& band) const
 {
-  auto const group = nbm::bandGroupName (nbm::bandGroup (band));
-  auto const it = m_->group_models_.find (group);
-  return it != m_->group_models_.end () ? *it->second : m_->decode_highlighing_model_;
+  Q_UNUSED (band);   // colori per gruppo di bande tolti (30/11 notte): stessi colori per tutte le bande
+  return m_->decode_highlighing_model_;
 }
 
 void Configuration::apply_nbm_decode_colors (bool dark)
@@ -1498,10 +1500,9 @@ void Configuration::apply_nbm_decode_colors (bool dark)
       return;
     }
   {
-    // come JTDX: tutte le categorie attive (l'utente puo' spegnerle in Impostazioni › Colori)
-    auto items = m_->decode_highlighing_model_.items ();
-    for (auto& item : items) item.enabled_ = true;
-    m_->decode_highlighing_model_.items (items);
+    // come il bozzetto della scheda Notifications di JTDX (30/11 notte): DXCC, stato, quadrato e
+    // nominativo accesi (i primi tre anche per banda), CQZ, ITUZ e prefissi spenti
+    m_->decode_highlighing_model_.items (nbm::NotifyPage::jtdxOrder (m_->decode_highlighing_model_.items (), true));
   }
   m_->next_decode_highlighing_model_.items (m_->decode_highlighing_model_.items ());
   {
@@ -3088,6 +3089,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     PerformanceTrace::Phase settings_read {"configuration.settings_read"};
     read_settings ();
   }
+  nbm::NotifyPage::loadRules (settings_);   // per modo / bip della scheda Notifiche
   {
     SettingsGroup g {settings_, "Configuration"};
     suggestion_notice_state_ = FrequencySuggestions::NoticeState {
@@ -3357,39 +3359,26 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   //
   ui_->highlighting_list_view->setModel (&next_decode_highlighing_model_);
   ui_->highlighting_list_view->setTabKeyNavigation (false);
-  if (auto * box = qobject_cast<QBoxLayout *> (ui_->highlighting_list_view->parentWidget ()->layout ()))
-    {
-      // C5: "Colori per: tutte le bande / HF / VHF / UHF / Up" sopra l'elenco delle regole
-      auto * row = new QHBoxLayout;
-      row->addWidget (new QLabel {tr ("Colours for:")});
-      group_combo_ = new QComboBox;
-      group_combo_->addItem (tr ("All bands"), QString {});
-      group_combo_->addItem (tr ("HF (1.8-30 MHz, with 5 MHz)"), QStringLiteral ("HF"));
-      group_combo_->addItem (tr ("VHF (40, 50, 70, 144 MHz)"), QStringLiteral ("VHF"));
-      group_combo_->addItem (tr ("UHF (432, 1296 MHz)"), QStringLiteral ("UHF"));
-      group_combo_->addItem (tr ("Up (2.3 GHz and above, QO-100)"), QStringLiteral ("Up"));
-      group_separate_ = new QCheckBox {tr ("Own colours for this band group")};
-      group_separate_->setEnabled (false);
-      row->addWidget (group_combo_);
-      row->addWidget (group_separate_);
-      row->addStretch (1);
-      box->insertLayout (box->indexOf (ui_->highlighting_list_view), row);
-      connect (group_combo_, QOverload<int>::of (&QComboBox::activated), this, [this] (int i) {
-          nbm_stash_group ();
-          nbm_load_group (group_combo_->itemData (i).toString ());
-        });
-      connect (group_separate_, &QCheckBox::toggled, this, [this] (bool on) {
-          if (editing_group_.isEmpty ()) return;
-          if (on)
-            next_group_items_[editing_group_] = next_decode_highlighing_model_.items ();
-          else
-            {
-              next_group_items_.remove (editing_group_);
-              next_decode_highlighing_model_.items (next_general_items_);
-            }
-          ui_->highlighting_list_view->setEnabled (on);
-        });
-    }
+  // NBMODES (30/11 notte): scheda «Notifiche» come JTDX al posto dell'elenco dei colori di WSJT-X;
+  // i colori per gruppo di bande (C5) sono tolti. La vecchia scheda resta per il registro e LoTW.
+  {
+    auto const theme = settings_->value ("NBM/Theme").toString ();
+    bool const dark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
+    notify_page_ = new nbm::NotifyPage {&next_decode_highlighing_model_, settings_, dark};
+    auto * scroll = new QScrollArea;
+    scroll->setWidgetResizable (true);
+    scroll->setFrameShape (QFrame::NoFrame);
+    scroll->setWidget (notify_page_);
+    int const at = ui_->configuration_tabs->indexOf (ui_->colors_tab);
+    ui_->configuration_tabs->insertTab (at, scroll, tr ("Notifications"));
+    ui_->configuration_tabs->setTabText (at + 1, tr ("Log and LoTW"));
+    for (QWidget * w : {static_cast<QWidget *> (ui_->highlighting_list_view), static_cast<QWidget *> (ui_->highlighting_actions_tool_button),
+                        static_cast<QWidget *> (ui_->move_highlighting_up_push_button), static_cast<QWidget *> (ui_->move_highlighting_down_push_button),
+                        static_cast<QWidget *> (ui_->color_presets_tool_button), static_cast<QWidget *> (ui_->reset_highlighting_tool_button),
+                        static_cast<QWidget *> (ui_->highlight_by_mode_check_box)})
+      w->hide ();
+    ui_->groupBox_12->setTitle (tr ("Worked before"));
+  }
   auto highlighting_actions_menu = new QMenu {ui_->highlighting_actions_tool_button};
   highlighting_actions_menu->addActions (ui_->highlighting_list_view->actions ());
   connect (highlighting_actions_menu, &QMenu::aboutToShow, this, [this, highlighting_actions_menu] {
@@ -3719,6 +3708,7 @@ void Configuration::impl::initialize_models ()
   next_general_items_ = decode_highlighing_model_.items ();
   next_group_items_ = group_items_;
   editing_group_.clear ();
+  if (notify_page_) notify_page_->load ();
   if (group_combo_) group_combo_->setCurrentIndex (0);
   if (group_separate_) {QSignalBlocker b {group_separate_}; group_separate_->setChecked (false); group_separate_->setEnabled (false);}
   ui_->highlighting_list_view->setEnabled (true);
@@ -4026,14 +4016,7 @@ void Configuration::impl::read_settings ()
   auto highlight_items = settings_->value ("DecodeHighlighting", QVariant::fromValue (DecodeHighlightingModel::default_items ())).value<DecodeHighlightingModel::HighlightItems> ();
   if (!highlight_items.size ()) highlight_items = DecodeHighlightingModel::default_items ();
   highlight_items = DecodeHighlightingModel::complete_items (highlight_items);
-  group_items_.clear ();
-  for (auto const& g : {"HF", "VHF", "UHF", "Up"})   // NBMODES (C5)
-    {
-      auto const key = QString {"DecodeHighlighting_%1"}.arg (g);
-      if (settings_->contains (key))
-        group_items_.insert (g, DecodeHighlightingModel::complete_items (
-          settings_->value (key).value<DecodeHighlightingModel::HighlightItems> ()));
-    }
+  group_items_.clear ();   // NBMODES: colori per gruppo di bande tolti (30/11 notte); le chiavi vecchie si cancellano al salvataggio
   nbm_rebuild_group_models ();
   decode_highlighing_model_.items (highlight_items);
   auto selection_setting = [&] (char const * key, DecodeHighlightingModel::Highlight type) {
@@ -5372,8 +5355,9 @@ void Configuration::impl::accept ()
       stations_.sort (StationList::band_column);
     }
 
+  bool const notifyChanged = notify_page_ && notify_page_->save ();
   nbm_stash_group ();
-  if (decode_highlighing_model_.items () != next_general_items_ || group_items_ != next_group_items_)
+  if (notifyChanged || decode_highlighing_model_.items () != next_general_items_ || group_items_ != next_group_items_)
     {
       decode_highlighing_model_.items (next_general_items_);
       group_items_ = next_group_items_;

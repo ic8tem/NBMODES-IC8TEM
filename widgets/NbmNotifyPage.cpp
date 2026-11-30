@@ -1,0 +1,383 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#include "NbmNotifyPage.hpp"
+#include "logbook/NbmNotify.hpp"
+
+#include <QCheckBox>
+#include <QColorDialog>
+#include <QGridLayout>
+#include <QGroupBox>
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QPushButton>
+#include <QSettings>
+#include <QVBoxLayout>
+#include <algorithm>
+
+namespace
+{
+  using H = DecodeHighlightingModel::Highlight;
+
+  struct CatDef
+  {
+    nbm::NotifyCat cat;
+    H base;
+    H band;
+    char const * key;
+    bool defOn;
+    bool defBand;
+  };
+
+  // ordine e valori iniziali del bozzetto (scheda Notifications di JTDX, 30/11)
+  CatDef const kCats[] = {
+    {nbm::NotifyCQZone, H::CQZone, H::CQZoneBand, "CQZ", false, false},
+    {nbm::NotifyITUZone, H::ITUZone, H::ITUZoneBand, "ITUZ", false, false},
+    {nbm::NotifyDXCC, H::DXCC, H::DXCCBand, "DXCC", true, true},
+    {nbm::NotifyState, H::State, H::StateBand, "State", true, true},
+    {nbm::NotifyGrid, H::Grid, H::GridBand, "Grid", true, true},
+    {nbm::NotifyPrefix, H::NewPrefix, H::PrefixBand, "Prefix", false, false},
+    {nbm::NotifyCall, H::Call, H::CallBand, "Call", true, false},
+  };
+
+  QString catText (nbm::NotifyCat c)
+  {
+    switch (c)
+      {
+      case nbm::NotifyCQZone: return nbm::NotifyPage::tr ("Check and highlight new CQZ");
+      case nbm::NotifyITUZone: return nbm::NotifyPage::tr ("Check and highlight new ITUZ");
+      case nbm::NotifyDXCC: return nbm::NotifyPage::tr ("Check and highlight new DXCC");
+      case nbm::NotifyState: return nbm::NotifyPage::tr ("Check and highlight new state");
+      case nbm::NotifyGrid: return nbm::NotifyPage::tr ("Check and highlight new grids");
+      case nbm::NotifyPrefix: return nbm::NotifyPage::tr ("Check and highlight new prefixes");
+      case nbm::NotifyCall: return nbm::NotifyPage::tr ("Check and highlight new calls");
+      default: return {};
+      }
+  }
+
+  QString rowText (H h)
+  {
+    switch (h)
+      {
+      case H::CQZone: return nbm::NotifyPage::tr ("New CQZ");
+      case H::CQZoneBand: return nbm::NotifyPage::tr ("New CQZ on Band/Mode");
+      case H::ITUZone: return nbm::NotifyPage::tr ("New ITUZ");
+      case H::ITUZoneBand: return nbm::NotifyPage::tr ("New ITUZ on Band/Mode");
+      case H::DXCC: return nbm::NotifyPage::tr ("New DXCC");
+      case H::DXCCBand: return nbm::NotifyPage::tr ("New DXCC on Band/Mode");
+      case H::State: return nbm::NotifyPage::tr ("New State");
+      case H::StateBand: return nbm::NotifyPage::tr ("New State on Band/Mode");
+      case H::Grid: return nbm::NotifyPage::tr ("New Grid");
+      case H::GridBand: return nbm::NotifyPage::tr ("New Grid on Band/Mode");
+      case H::NewPrefix: return nbm::NotifyPage::tr ("New Prefix");
+      case H::PrefixBand: return nbm::NotifyPage::tr ("New Prefix on Band/Mode");
+      case H::Call: return nbm::NotifyPage::tr ("New Call");
+      case H::CallBand: return nbm::NotifyPage::tr ("New Call on Band/Mode");
+      default: return {};
+      }
+  }
+
+  QString swatchStyle (QColor const& bg, QColor const& fg, bool strike)
+  {
+    return QString {"QLabel{background:%1;color:%2;border-radius:3px;font-weight:bold;%3}"}
+      .arg (bg.isValid () ? bg.name () : QStringLiteral ("transparent"), fg.name (),
+            strike ? QStringLiteral ("text-decoration:line-through;") : QString {});
+  }
+
+  QString const kGroup {"NBM/Notify/"};
+}
+
+namespace nbm
+{
+  NotifyPage::NotifyPage (DecodeHighlightingModel * model, QSettings * settings, bool dark, QWidget * parent)
+    : QWidget {parent}
+    , model_ {model}
+    , settings_ {settings}
+    , dark_ {dark}
+  {
+    auto * outer = new QVBoxLayout {this};
+    auto * box = new QGroupBox {tr ("'New one' and 'worked B4' status notifications"), this};
+    auto * g = new QGridLayout {box};
+    g->setVerticalSpacing (4);
+    int r = 0;
+    for (auto const& d : kCats)
+      {
+        Row row {d.base, d.band, new QCheckBox {catText (d.cat), box}, new QCheckBox {tr ("per band"), box},
+                 new QCheckBox {tr ("per mode"), box}, new QCheckBox {tr ("Beep as well"), box}};
+        g->addWidget (row.on, r, 0);
+        g->addWidget (row.perBand, r, 1);
+        g->addWidget (row.perMode, r, 2);
+        g->addWidget (row.beep, r, 3);
+        auto sync = [row, this] {
+            bool const on = row.on->isChecked ();
+            row.perBand->setEnabled (on);
+            row.perMode->setEnabled (on);
+            row.beep->setEnabled (on);
+            refreshPreview ();
+          };
+        connect (row.on, &QCheckBox::toggled, this, sync);
+        connect (row.perBand, &QCheckBox::toggled, this, [this] {refreshPreview ();});
+        rows_ << row;
+        ++r;
+      }
+    workedOn_ = new QCheckBox {tr ("Highlight worked ones"), box};
+    strike_ = new QCheckBox {tr ("strike it"), box};
+    underline_ = new QCheckBox {tr ("underline it"), box};
+    hide_ = new QCheckBox {tr ("don't show it"), box};
+    g->addWidget (workedOn_, r, 0);
+    g->addWidget (strike_, r, 1);
+    g->addWidget (underline_, r, 2);
+    g->addWidget (hide_, r, 3);
+    ++r;
+    connect (strike_, &QCheckBox::toggled, this, [this] (bool on) {if (on) underline_->setChecked (false); refreshPreview ();});
+    connect (underline_, &QCheckBox::toggled, this, [this] (bool on) {if (on) strike_->setChecked (false); refreshPreview ();});
+    connect (workedOn_, &QCheckBox::toggled, this, [this] {refreshPreview ();});
+    beepMyCall_ = new QCheckBox {tr ("Beep on my call"), box};
+    beepFirst_ = new QCheckBox {tr ("Beep on 1st decoded message"), box};
+    g->addWidget (beepMyCall_, r, 2);
+    g->addWidget (beepFirst_, r, 3);
+    g->setColumnStretch (4, 1);
+    outer->addWidget (box);
+
+    // tabella dei colori: pulsante (sceglie il colore) e due anteprime come in JTDX
+    auto * tips = new QLabel {tr ("Configuration tips: click a button to choose its colour"), this};
+    outer->addWidget (tips);
+    auto * tableBox = new QWidget {this};
+    table_ = new QGridLayout {tableBox};
+    table_->setHorizontalSpacing (4);
+    table_->setVerticalSpacing (3);
+    auto button = [this, tableBox] (QString const& text) {
+        auto * b = new QPushButton {text, tableBox};
+        b->setMinimumWidth (150);
+        return b;
+      };
+    auto swatch = [tableBox] {
+        auto * l = new QLabel {"K1ABC", tableBox};
+        l->setAlignment (Qt::AlignCenter);
+        l->setMinimumSize (150, 20);
+        return l;
+      };
+    int t = 0;
+    {
+      auto * b = button (tr ("Transmitted message"));
+      txSwatch_ = swatch ();
+      table_->addWidget (b, t, 0);
+      table_->addWidget (txSwatch_, t, 1);
+      connect (b, &QPushButton::clicked, this, [this] {pick (H::Tx, true, tr ("Transmitted message"));});
+      ++t;
+    }
+    {
+      auto * cq = button (tr ("CQ/73 in message"));
+      auto * my = button (tr ("My Call in message"));
+      table_->addWidget (cq, t, 1);
+      table_->addWidget (my, t, 2);
+      connect (cq, &QPushButton::clicked, this, [this] {pick (H::CQ, false, tr ("CQ/73 in message"));});
+      connect (my, &QPushButton::clicked, this, [this] {pick (H::MyCall, false, tr ("My Call in message"));});
+      ++t;
+      cqText_ = swatch ();
+      myText_ = swatch ();
+      table_->addWidget (cqText_, t, 1);
+      table_->addWidget (myText_, t, 2);
+      ++t;
+    }
+    for (auto const& d : kCats)
+      for (H h : {d.base, d.band})
+        {
+          auto * b = button (rowText (h));
+          auto * s1 = swatch ();
+          auto * s2 = swatch ();
+          table_->addWidget (b, t, 0);
+          table_->addWidget (s1, t, 1);
+          table_->addWidget (s2, t, 2);
+          swatches_.insert (int (h), {s1, s2});
+          connect (b, &QPushButton::clicked, this, [this, h] {pick (h, true, rowText (h));});
+          ++t;
+        }
+    {
+      auto * b = button (tr ("Worked one"));
+      workedSwatch_ = {swatch (), swatch ()};
+      table_->addWidget (b, t, 0);
+      table_->addWidget (workedSwatch_.first, t, 1);
+      table_->addWidget (workedSwatch_.second, t, 2);
+      connect (b, &QPushButton::clicked, this, [this] {
+          auto const c = QColorDialog::getColor (workedColor_.isValid () ? workedColor_ : QColor {Qt::white}, this, tr ("Worked one"));
+          if (c.isValid ()) {workedColor_ = c; refreshPreview ();}
+        });
+    }
+    table_->setColumnStretch (3, 1);
+    outer->addWidget (tableBox);
+    outer->addStretch (1);
+  }
+
+  QColor NotifyPage::colorOf (H type, bool background) const
+  {
+    for (auto const& i : items_)
+      if (i.type_ == type)
+        {
+          auto const& b = background ? i.background_ : i.foreground_;
+          return b.style () == Qt::NoBrush ? QColor {} : b.color ();
+        }
+    return {};
+  }
+
+  void NotifyPage::setColor (H type, bool background, QColor const& c)
+  {
+    for (auto& i : items_)
+      if (i.type_ == type) (background ? i.background_ : i.foreground_) = QBrush {c};
+  }
+
+  void NotifyPage::pick (H type, bool background, QString const& title)
+  {
+    auto const cur = colorOf (type, background);
+    auto const c = QColorDialog::getColor (cur.isValid () ? cur : QColor {Qt::white}, this, title);
+    if (!c.isValid ()) return;
+    setColor (type, background, c);
+    refreshPreview ();
+  }
+
+  void NotifyPage::refreshPreview ()
+  {
+    QColor const cqFg = colorOf (H::CQ, false).isValid () ? colorOf (H::CQ, false) : palette ().text ().color ();
+    QColor const myFg = colorOf (H::MyCall, false).isValid () ? colorOf (H::MyCall, false) : QColor {Qt::red};
+    txSwatch_->setStyleSheet (swatchStyle (colorOf (H::Tx, true), colorOf (H::Tx, false).isValid () ? colorOf (H::Tx, false) : cqFg, false));
+    cqText_->setStyleSheet (swatchStyle ({}, cqFg, false));
+    myText_->setStyleSheet (swatchStyle ({}, myFg, false));
+    for (auto const& row : rows_)
+      {
+        bool const on = row.on->isChecked ();
+        for (H h : {row.base, row.band})
+          {
+            bool const visible = on && (h == row.base || row.perBand->isChecked ());
+            auto const s = swatches_.value (int (h));
+            auto const bg = colorOf (h, true);
+            auto const fg = colorOf (h, false).isValid () ? colorOf (h, false) : cqFg;
+            s.first->setVisible (visible);
+            s.second->setVisible (visible);
+            s.first->setStyleSheet (swatchStyle (bg, fg, false));
+            s.second->setStyleSheet (swatchStyle (bg, myFg, false));
+          }
+      }
+    bool const w = workedOn_->isChecked ();
+    workedSwatch_.first->setVisible (w);
+    workedSwatch_.second->setVisible (w);
+    workedSwatch_.first->setStyleSheet (swatchStyle (workedColor_, cqFg, strike_->isChecked ()));
+    workedSwatch_.second->setStyleSheet (swatchStyle (workedColor_, myFg, strike_->isChecked ()));
+    auto f = workedSwatch_.first->font ();
+    f.setStrikeOut (strike_->isChecked ());
+    f.setUnderline (underline_->isChecked ());
+    workedSwatch_.first->setFont (f);
+    workedSwatch_.second->setFont (f);
+  }
+
+  void NotifyPage::load ()
+  {
+    items_ = model_->items ();
+    auto enabled = [this] (H h) {
+        for (auto const& i : items_) if (i.type_ == h) return i.enabled_;
+        return false;
+      };
+    for (int k = 0; k < rows_.size (); ++k)
+      {
+        auto const& row = rows_[k];
+        auto const key = kGroup + kCats[k].key;
+        QSignalBlocker b1 {row.on}, b2 {row.perBand}, b3 {row.perMode}, b4 {row.beep};
+        row.on->setChecked (enabled (row.base));
+        row.perBand->setChecked (enabled (row.band));
+        row.perMode->setChecked (settings_->value (key + "/PerMode", false).toBool ());
+        row.beep->setChecked (settings_->value (key + "/Beep", false).toBool ());
+        row.perBand->setEnabled (row.on->isChecked ());
+        row.perMode->setEnabled (row.on->isChecked ());
+        row.beep->setEnabled (row.on->isChecked ());
+      }
+    QSignalBlocker b1 {strike_}, b2 {underline_};
+    workedOn_->setChecked (settings_->value ("NBM/WorkedBackground", true).toBool ());
+    strike_->setChecked (settings_->value ("NBM/WorkedStrike", true).toBool ());
+    underline_->setChecked (!strike_->isChecked () && settings_->value ("NBM/WorkedUnderline", false).toBool ());
+    hide_->setChecked (settings_->value ("NBM/HideWorked", false).toBool ());
+    beepMyCall_->setChecked (settings_->value (kGroup + "BeepMyCall", false).toBool ());
+    beepFirst_->setChecked (settings_->value (kGroup + "BeepFirst", false).toBool ());
+    workedColor_ = settings_->value ("NBM/WorkedColor").value<QColor> ();
+    if (!workedColor_.isValid ()) workedColor_ = dark_ ? QColor {0x26, 0x26, 0x26} : QColor {0xe8, 0xe8, 0xe8};
+    refreshPreview ();
+  }
+
+  bool NotifyPage::save ()
+  {
+    for (auto const& row : rows_)
+      for (auto& i : items_)
+        {
+          if (i.type_ == row.base) i.enabled_ = row.on->isChecked ();
+          if (i.type_ == row.band) i.enabled_ = row.on->isChecked () && row.perBand->isChecked ();
+        }
+    auto const ordered = jtdxOrder (items_, false);
+    bool changed = ordered != model_->items ();
+    model_->items (ordered);
+    auto set = [this, &changed] (QString const& key, QVariant const& v) {
+        if (settings_->value (key) != v) {settings_->setValue (key, v); changed = true;}
+      };
+    for (int k = 0; k < rows_.size (); ++k)
+      {
+        auto const key = kGroup + kCats[k].key;
+        set (key + "/PerMode", rows_[k].perMode->isChecked ());
+        set (key + "/Beep", rows_[k].beep->isChecked ());
+      }
+    set ("NBM/WorkedBackground", workedOn_->isChecked ());
+    set ("NBM/WorkedStrike", strike_->isChecked ());
+    set ("NBM/WorkedUnderline", underline_->isChecked ());
+    set ("NBM/HideWorked", hide_->isChecked ());
+    set ("NBM/WorkedColor", workedColor_);
+    set (kGroup + "BeepMyCall", beepMyCall_->isChecked ());
+    set (kGroup + "BeepFirst", beepFirst_->isChecked ());
+    loadRules (settings_);
+    return changed;
+  }
+
+  void NotifyPage::loadRules (QSettings * settings)
+  {
+    auto& rules = notifyRules ();
+    for (auto const& d : kCats)
+      {
+        auto const key = kGroup + d.key;
+        rules.perMode[d.cat] = settings->value (key + "/PerMode", false).toBool ();
+        rules.beep[d.cat] = settings->value (key + "/Beep", false).toBool ();
+      }
+    rules.beepMyCall = settings->value (kGroup + "BeepMyCall", false).toBool ();
+    rules.beepFirstDecode = settings->value (kGroup + "BeepFirst", false).toBool ();
+  }
+
+  DecodeHighlightingModel::HighlightItems NotifyPage::jtdxOrder (DecodeHighlightingModel::HighlightItems items, bool defaults)
+  {
+    static H const order[] = {
+      H::MyCall, H::DXpedition, H::Wanted,
+      H::DXCC, H::DXCCBand, H::State, H::StateBand, H::CQZone, H::CQZoneBand, H::ITUZone, H::ITUZoneBand,
+      H::Grid, H::GridBand, H::NewPrefix, H::PrefixBand, H::Call, H::CallBand,
+      H::Continent, H::ContinentBand, H::DXCCGroup, H::GridGroup, H::CallGroup,
+      H::LotW, H::Uncertain, H::CQ, H::Tx};
+    DecodeHighlightingModel::HighlightItems out;
+    for (H h : order)
+      for (auto const& i : items)
+        if (i.type_ == h) out << i;
+    for (auto const& i : items)   // tipi non elencati (non dovrebbero esserci): in fondo
+      if (std::find (std::begin (order), std::end (order), i.type_) == std::end (order)) out << i;
+    for (auto& i : out)
+      {
+        switch (i.type_)
+          {
+          case H::Continent: case H::ContinentBand:
+          case H::DXCCGroup: case H::GridGroup: case H::CallGroup:
+            i.enabled_ = false;   // non ci sono nel bozzetto JTDX; i gruppi di bande sono tolti (30/11)
+            break;
+          default:
+            break;
+          }
+        if (!defaults) continue;
+        for (auto const& d : kCats)
+          {
+            if (i.type_ == d.base) i.enabled_ = d.defOn;
+            if (i.type_ == d.band) i.enabled_ = d.defOn && d.defBand;
+          }
+        if (i.type_ == H::MyCall || i.type_ == H::CQ || i.type_ == H::Tx || i.type_ == H::Wanted
+            || i.type_ == H::DXpedition || i.type_ == H::Uncertain)
+          i.enabled_ = true;
+      }
+    return out;
+  }
+}

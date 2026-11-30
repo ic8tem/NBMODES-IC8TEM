@@ -55,6 +55,12 @@ public:
               AD1CCty::Record const&, bool& callB4, bool& countryB4,
               bool &gridB4, bool &continentB4, bool& CQZoneB4, bool& ITUZoneB4,
               QString const& currentBand = QString {}) const;
+  // NBMODES: come match, ma il modo da controllare e' quello passato (vuoto = qualunque modo),
+  // per le notifiche «per modo» scelte categoria per categoria
+  void match_exact (QString const& call, QString const& mode_to_check, QString const& grid,
+                    AD1CCty::Record const&, bool& callB4, bool& countryB4,
+                    bool &gridB4, bool &continentB4, bool& CQZoneB4, bool& ITUZoneB4,
+                    QString const& band) const;
   // NBMODES: gia' lavorato su una qualunque banda del gruppo (HF/VHF/UHF/Up)
   void match_group (QString const& call, QString const& mode, QString const& grid,
                     AD1CCty::Record const&, bool& callB4, bool& countryB4, bool& gridB4,

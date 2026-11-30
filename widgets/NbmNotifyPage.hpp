@@ -1,0 +1,72 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// NBMODES-IC8TEM: scheda «Notifiche» delle Impostazioni, fatta come la scheda Notifications di JTDX
+// (richiesta IC8TEM 30/11 notte): per ogni categoria «controlla ed evidenzia», «per banda», «per modo»,
+// «bip»; stile del gia' lavorato; tabella dei colori con le anteprime (riga di CQ e riga col mio
+// nominativo). I colori stanno nel DecodeHighlightingModel; le scelte per banda/modo/bip in QSettings.
+#ifndef NBM_NOTIFY_PAGE_HPP
+#define NBM_NOTIFY_PAGE_HPP
+
+#include <QWidget>
+#include <QColor>
+#include <QMap>
+#include "models/DecodeHighlightingModel.hpp"
+
+class QCheckBox;
+class QGridLayout;
+class QLabel;
+class QPushButton;
+class QSettings;
+
+namespace nbm
+{
+  class NotifyPage : public QWidget
+  {
+    Q_OBJECT
+  public:
+    NotifyPage (DecodeHighlightingModel * model, QSettings * settings, bool dark, QWidget * parent = nullptr);
+
+    void load ();          // dal modello «next» e da QSettings
+    bool save ();          // nel modello «next», in QSettings e nelle regole; true se qualcosa e' cambiato
+
+    // ordine (priorita') e categorie accese del bozzetto JTDX; i gruppi di bande e i continenti spenti
+    static DecodeHighlightingModel::HighlightItems jtdxOrder (DecodeHighlightingModel::HighlightItems items, bool defaults);
+    static void loadRules (QSettings * settings);   // regole per modo/bip lette all'avvio
+
+  private:
+    using H = DecodeHighlightingModel::Highlight;
+    struct Row
+    {
+      H base;
+      H band;
+      QCheckBox * on;
+      QCheckBox * perBand;
+      QCheckBox * perMode;
+      QCheckBox * beep;
+    };
+    void refreshPreview ();
+    QColor colorOf (H type, bool background) const;
+    void setColor (H type, bool background, QColor const&);
+    void pick (H type, bool background, QString const& title);
+
+    DecodeHighlightingModel * model_;
+    QSettings * settings_;
+    bool dark_;
+    DecodeHighlightingModel::HighlightItems items_;
+    QList<Row> rows_;
+    QCheckBox * workedOn_;
+    QCheckBox * strike_;
+    QCheckBox * underline_;
+    QCheckBox * hide_;
+    QCheckBox * beepMyCall_;
+    QCheckBox * beepFirst_;
+    QColor workedColor_;
+    QGridLayout * table_;
+    QMap<int, QPair<QLabel *, QLabel *>> swatches_;   // tipo -> (anteprima CQ, anteprima mio nominativo)
+    QLabel * txSwatch_;
+    QLabel * cqText_;
+    QLabel * myText_;
+    QPair<QLabel *, QLabel *> workedSwatch_;
+  };
+}
+
+#endif

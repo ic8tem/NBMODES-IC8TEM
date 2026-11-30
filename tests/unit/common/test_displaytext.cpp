@@ -207,8 +207,9 @@ private slots:
     QFETCH (bool, includeWae);
     createConfiguration (false, includeWae);
     configuration_.reset ();
-    settings_->setValue ("Configuration/HighlightByMode", byMode);
     configuration_.reset (new Configuration {&network_, QDir {directory_.path ()}, settings_.get (), nullptr});
+    // NBMODES: «per modo» scelto riga per riga nella scheda Notifiche (come JTDX)
+    nbm::notifyRules ().perMode.fill (byMode);
     LogBook logbook {configuration_.get ()};
     QSignalSpy loaded {&logbook, &LogBook::finished_loading};
     QTRY_VERIFY (!loaded.isEmpty ());
@@ -222,6 +223,7 @@ private slots:
                                               "FT4", "20m", logbook);
     QVERIFY (otherEntity.worked);
     QCOMPARE (otherEntity.worked->entity, !byMode && !includeWae);
+    nbm::notifyRules ().perMode.fill (false);
   }
 
   // NBMODES-IC8TEM: colore su tutte le righe (anche rapporti) e "gia' lavorato" barrato
@@ -236,8 +238,8 @@ private slots:
       settings_->sync ();
       configuration_.reset (new Configuration {&network_, QDir {directory_.path ()}, settings_.get (), nullptr});
     }
-    auto const& vhf = configuration_->decode_highlighting_for_band ("2m").items ();
-    QVERIFY (std::none_of (vhf.cbegin (), vhf.cend (), [] (auto const& h) {return h.enabled_;}));
+    // colori per gruppo di bande tolti (30/11 notte): le chiavi vecchie non contano piu'
+    QCOMPARE (configuration_->decode_highlighting_for_band ("2m").items (), configuration_->decode_highlighting ().items ());
     QCOMPARE (configuration_->decode_highlighting_for_band ("20m").items (), configuration_->decode_highlighting ().items ());
     QCOMPARE (configuration_->decode_highlighting_for_band ("70cm").items (), configuration_->decode_highlighting ().items ());
     configuration_.reset ();

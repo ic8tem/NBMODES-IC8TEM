@@ -24,7 +24,8 @@ public:
   enum class Highlight : char {CQ, MyCall, Tx, DXCC, DXCCBand, Grid, GridBand, Call, CallBand
                                , Continent, ContinentBand, CQZone, CQZoneBand, ITUZone, ITUZoneBand
                                , LotW, NewPrefix, DXCCGroup, GridGroup, CallGroup
-                               , Wanted, DXpedition, Uncertain};
+                               , Wanted, DXpedition, Uncertain
+                               , State, StateBand, PrefixBand};   // NBMODES: notifiche come JTDX
   Q_ENUM (Highlight)
   static QString highlight_name (Highlight h);
 

@@ -11,6 +11,7 @@
 #include "models/DecodeHighlightingModel.hpp"
 #include "logbook/BandGroups.hpp"
 #include "logbook/NbmLists.hpp"
+#include "logbook/NbmNotify.hpp"
 
 struct DecodeClassification
 {
@@ -49,52 +50,75 @@ inline DecodeClassification classifyDecode (DecodedText const& decoded, QString 
     }
   if (!result.grid.contains (Radio::decoded_grid_pattern ())) result.grid.clear ();
   result.entity = logbook.countries ()->lookup (result.sender);
-  auto match = [&] (QString const& onBand) {
+  // NBMODES: notifiche come JTDX: «per modo» scelto categoria per categoria
+  auto const& rules = nbm::notifyRules ();
+  bool anyPerMode = false;
+  for (bool b : rules.perMode) anyPerMode = anyPerMode || b;
+  auto match = [&] (QString const& modeToCheck, QString const& onBand) {
     DecodeClassification::WorkedBefore facts;
-    logbook.match (result.sender, mode, result.grid, *result.entity,
-                    facts.call, facts.entity, facts.grid, facts.continent,
-                    facts.cqZone, facts.ituZone, onBand);
+    logbook.match_exact (result.sender, modeToCheck, result.grid, *result.entity,
+                         facts.call, facts.entity, facts.grid, facts.continent,
+                         facts.cqZone, facts.ituZone, onBand);
     if (result.grid.isEmpty ()) facts.grid = true;
     return facts;
   };
-  result.worked = match ({});
-  if (!band.isEmpty ()) result.workedOnBand = match (band);
+  auto const anyAll = match ({}, {});
+  auto const modeAll = anyPerMode ? match (mode, {}) : anyAll;
+  std::optional<DecodeClassification::WorkedBefore> anyBand, modeBand;
+  if (!band.isEmpty ())
+    {
+      anyBand = match ({}, band);
+      modeBand = anyPerMode ? match (mode, band) : anyBand;
+    }
+  // gia' lavorato (barrato / nascosto): segue il «per modo» della riga dei nominativi
+  result.worked = rules.perMode[nbm::NotifyCall] ? modeAll : anyAll;
+  result.workedOnBand = rules.perMode[nbm::NotifyCall] ? modeBand : anyBand;
   using Highlight = DecodeHighlightingModel::Highlight;
   auto add = [&] (bool worked, Highlight type) {
     if (!worked) result.highlights.push_back (type);
   };
-  add (result.worked->entity, Highlight::DXCC);
-  add (result.worked->grid, Highlight::Grid);
-  add (result.worked->call, Highlight::Call);
-  add (result.worked->continent, Highlight::Continent);
-  add (result.worked->cqZone, Highlight::CQZone);
-  add (result.worked->ituZone, Highlight::ITUZone);
-  if (result.workedOnBand)
+  auto pick = [&] (nbm::NotifyCat c, bool onBand) -> DecodeClassification::WorkedBefore const& {
+    if (onBand) return rules.perMode[c] ? *modeBand : *anyBand;
+    return rules.perMode[c] ? modeAll : anyAll;
+  };
+  add (pick (nbm::NotifyDXCC, false).entity, Highlight::DXCC);
+  add (pick (nbm::NotifyGrid, false).grid, Highlight::Grid);
+  add (pick (nbm::NotifyCall, false).call, Highlight::Call);
+  add (anyAll.continent, Highlight::Continent);
+  add (pick (nbm::NotifyCQZone, false).cqZone, Highlight::CQZone);
+  add (pick (nbm::NotifyITUZone, false).ituZone, Highlight::ITUZone);
+  if (anyBand)
     {
-      add (result.workedOnBand->entity, Highlight::DXCCBand);
-      add (result.workedOnBand->grid, Highlight::GridBand);
-      add (result.workedOnBand->call, Highlight::CallBand);
-      add (result.workedOnBand->continent, Highlight::ContinentBand);
-      add (result.workedOnBand->cqZone, Highlight::CQZoneBand);
-      add (result.workedOnBand->ituZone, Highlight::ITUZoneBand);
+      add (pick (nbm::NotifyDXCC, true).entity, Highlight::DXCCBand);
+      add (pick (nbm::NotifyGrid, true).grid, Highlight::GridBand);
+      add (pick (nbm::NotifyCall, true).call, Highlight::CallBand);
+      add (anyBand->continent, Highlight::ContinentBand);
+      add (pick (nbm::NotifyCQZone, true).cqZone, Highlight::CQZoneBand);
+      add (pick (nbm::NotifyITUZone, true).ituZone, Highlight::ITUZoneBand);
     }
-  // NBMODES: nuovo nel gruppo di bande e nuovo prefisso (C5, C6, C12)
-  auto const group = nbm::bandGroup (band);
-  if (group != nbm::BandGroup::None)
+  // stato dal locatore (tabella di JTDX); i colori per gruppo di bande sono tolti (30/11)
+  if (!result.grid.isEmpty ())
     {
-      DecodeClassification::WorkedBefore g {true, true, true, true, true, true};
-      logbook.match_group (result.sender, mode, result.grid, *result.entity, g.call, g.entity, g.grid,
-                           nbm::bandsIn (group));
-      result.workedInGroup = g;
-      add (g.entity, Highlight::DXCCGroup);
-      add (g.grid, Highlight::GridGroup);
-      add (g.call, Highlight::CallGroup);
+      auto const state = logbook.countries ()->findState (result.grid);
+      if (!state.isEmpty ())
+        {
+          auto const& wb = logbook.worked_before ();
+          QString const m = rules.perMode[nbm::NotifyState] ? mode : QString {};
+          add (wb.state_worked (state, m, {}), Highlight::State);
+          if (!band.isEmpty ()) add (wb.state_worked (state, m, band), Highlight::StateBand);
+        }
     }
   result.prefix = nbm::wpxPrefix (result.sender);
-  if (!result.prefix.isEmpty () && !logbook.prefix_worked (result.prefix, mode))
+  if (!result.prefix.isEmpty ())
     {
-      result.newPrefix = true;
-      result.highlights.push_back (Highlight::NewPrefix);
+      auto const& wb = logbook.worked_before ();
+      QString const m = rules.perMode[nbm::NotifyPrefix] ? mode : QString {};
+      if (!wb.prefix_worked (result.prefix, m, {}))
+        {
+          result.newPrefix = true;
+          result.highlights.push_back (Highlight::NewPrefix);
+        }
+      if (!band.isEmpty () && !wb.prefix_worked (result.prefix, m, {band})) result.highlights.push_back (Highlight::PrefixBand);
     }
   // NBMODES (C7): Ricercato, DXpedition, decodifica incerta
   {
