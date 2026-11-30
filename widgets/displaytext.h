@@ -29,7 +29,8 @@ namespace nbm
     bool everyLine {true};           // colore su tutte le righe (CQ, rapporti, RRR, 73)
     bool pskUnderline {true};        // sottolineatura gialla: mi ha ricevuto (PSKReporter)
     bool lotwMark {false};           // segno ● a fine riga per gli utenti LoTW
-    int pskMark {0};                 // segno «mi ha ricevuto»: 0 linea gialla, 1 linea spessa (3x), 2 rombo
+    int pskMark {0};
+    int n2Mode {1};                  // N2 decodifiche dubbie: 0 spento, 1 segna, 2 nasconde                 // segno «mi ha ricevuto»: 0 linea gialla, 1 linea spessa (3x), 2 rombo
   };
   WorkedStyle& workedStyle ();
   QString& colourBand ();      // C5: banda della riga in corso (colori del suo gruppo)

@@ -2126,6 +2126,7 @@ void MainWindow::nbmApplyWorkedStyle ()
   st.pskUnderline = m_settings->value ("NBM/PskUnderline", true).toBool ();
   st.lotwMark = m_settings->value ("NBM/LotwMark", true).toBool ();
   st.pskMark = qBound (0, m_settings->value ("NBM/PskMark", 0).toInt (), 2);
+  st.n2Mode = qBound (0, m_settings->value ("NBM/N2Mode", 1).toInt (), 2);
   if (m_nbmPsk)
     {
       m_nbmPsk->setMyCall (m_config.my_callsign ());

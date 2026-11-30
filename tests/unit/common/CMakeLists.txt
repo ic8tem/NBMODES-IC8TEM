@@ -99,6 +99,7 @@ add_executable (test_displaytext
   test_displaytext.cpp
   ${CMAKE_SOURCE_DIR}/widgets/displaytext.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmPskHeard.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmFalseDecode.cpp
 )
 target_link_libraries (test_displaytext wsjt_qt wsjt_fort_common Qt5::Test)
 add_test (NAME test_displaytext COMMAND test_displaytext)
@@ -537,6 +538,7 @@ set_tests_properties (test_widegraph_palette PROPERTIES
 add_executable (test_nbm_colors
   test_nbm_colors.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmPskHeard.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmFalseDecode.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmWspr.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmRigServer.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmCluster.cpp
