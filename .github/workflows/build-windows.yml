@@ -158,6 +158,35 @@ jobs:
             mingw-w64-ucrt-x86_64-ruby
             autoconf automake libtool
 
+      # NBMODES-IC8TEM (30/11/2026): winpthreads 14.0.0.r757 importa WaitOnAddress/WakeByAddress*
+      # (Windows 8+) e l'audit per Windows 7 lo blocca. Si torna all'ultima versione precedente presente
+      # nel repository MSYS2 (stessa ABI); se l'installata e' gia' compatibile non si tocca nulla.
+      - name: Pin winpthreads compatible with Windows 7
+        run: |
+          set -euo pipefail
+          dll=/ucrt64/bin/libwinpthread-1.dll
+          if ! objdump -p "$dll" | grep -q "api-ms-win-core-synch-l1-2-0"; then
+            echo "libwinpthread-1.dll already Windows 7 compatible"; exit 0
+          fi
+          cur=$(pacman -Q mingw-w64-ucrt-x86_64-libwinpthread | awk '{print $2}')
+          repo=https://repo.msys2.org/mingw/ucrt64
+          listing=$(curl -fsSL "$repo/")
+          for v in $(printf '%s\n' "$listing" | grep -o 'mingw-w64-ucrt-x86_64-libwinpthread-[^"<>]*-any\.pkg\.tar\.zst' \
+                     | sed -E 's/^mingw-w64-ucrt-x86_64-libwinpthread-(.*)-any\.pkg\.tar\.zst$/\1/' | sort -uV -r); do
+            [ "$v" = "$cur" ] && continue
+            [ "$(printf '%s\n%s\n' "$v" "$cur" | sort -V | head -1)" = "$v" ] || continue   # solo versioni precedenti
+            echo "trying winpthreads $v (installed $cur)"
+            curl -fsSLO "$repo/mingw-w64-ucrt-x86_64-libwinpthread-$v-any.pkg.tar.zst" || continue
+            curl -fsSLO "$repo/mingw-w64-ucrt-x86_64-winpthreads-$v-any.pkg.tar.zst" || continue
+            pacman -Udd --noconfirm "mingw-w64-ucrt-x86_64-libwinpthread-$v-any.pkg.tar.zst" "mingw-w64-ucrt-x86_64-winpthreads-$v-any.pkg.tar.zst"
+            rm -f mingw-w64-ucrt-x86_64-*winpthread*-any.pkg.tar.zst
+            if ! objdump -p "$dll" | grep -q "api-ms-win-core-synch-l1-2-0"; then
+              echo "::notice::winpthreads pinned to $v for Windows 7 compatibility"; exit 0
+            fi
+          done
+          echo "::error::no Windows 7 compatible winpthreads found in $repo"
+          exit 1
+
       # asciidoctor is a Ruby gem (no native MSYS2 package) — needed by
       # doc/CMakeLists.txt to build the WSJT-X user guide HTML referenced
       # by Help → Local User Guide.
