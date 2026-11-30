@@ -442,7 +442,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   mk.rxTitle = ui->rh_decodes_title_label;
   ui->verticalLayout_6->removeWidget (ui->decodes_splitter);
   ui->decodes_splitter->setParent (left);
-  ui->decodes_splitter->setHandleWidth (16);
+  // 30/11: bordo fra i due pannelli stretto e visibile, per trascinarlo
+  ui->decodes_splitter->setHandleWidth (6);
+  ui->decodes_splitter->setStyleSheet (QStringLiteral (
+      "QSplitter::handle:horizontal {background: #9AA8C0; margin: 0px 1px; border-radius: 2px;}"
+      "QSplitter::handle:horizontal:hover {background: #1F6FD1;}"));
   leftLayout->addWidget (ui->decodes_splitter, 1);
   // opzioni sotto le decodifiche (minuscole, campi JTTY): restano sotto i pannelli, non sopra
   if (auto * opts = detachLayout (ui->verticalLayout_6, ui->horizontalLayout_decodeOptions))
