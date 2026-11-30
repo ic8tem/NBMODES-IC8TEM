@@ -4,6 +4,58 @@ Lista di controllo obbligatoria: prima di ogni versione di collaudo (RC) ogni vo
 come FATTO, PARZIALE o NON ANCORA, e l'elenco va riportato a IC8TEM con la versione.
 Stato aggiornato al 29/11/2026 (rc3).
 
+## Elenco delle funzioni: codifica e inserimento nelle release (30/11 21:05)
+Codifica = quanta parte della funzione e' scritta e compilata (con prove in simulazione o nei test automatici).
+Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (bozza su GitHub).
+
+| Funzione | Codifica | Release | Dove |
+|---|---|---|---|
+| G1-G3, G6-G18 finestra principale, bozzetti Main/Main-comandi/Spettro/PingMS/WSPR/Locatori, temi, barre, orologio NTP, popup di chiusura | 100% | 100% | rc4a-rc4g |
+| G4 popup del bozzetto Popup (13 voci) | 80% | 80% | rc4a-rc4f (mancano 3 LIVETROPOVHF e 9 SDRangel) |
+| G5 Impostazioni nello stile dei bozzetti | 0% | 0% | manca il bozzetto |
+| G19 orologio/periodo come JTDX | 50% | 50% | rc4f; da chiarire cosa vuoi |
+| Bordi: pannelli stretti e visibili, cornice e presa di ridimensionamento | 100% | 0% | rc4n (in compilazione) |
+| Testata: conteggio di tutte le decodifiche, niente elenco colonne | 100% | 0% | rc4n (in compilazione) |
+| C1-C12 colori delle decodifiche come JTDX | 100% | 100% | rc4a |
+| A2 doppio clic con pallino LoTW, DXCC su ogni riga | 100% | 100% | rc4i |
+| A3 registro dettagliato (PC, CPU/RAM, ogni decodifica, messaggi per me, doppio clic) | 100% | 100% | rc4i-rc4j |
+| A4 JTDX in parallelo per i collaudi | 100% | 100% | rc4j (da provare con JTDX) |
+| A5 intestazione anche sul secondo rigo della DXpedition | 100% | 0% | rc4n (in compilazione) |
+| U1 stati USA come JTDX (state_data.bin) | 100% | 0% | rc4n (in compilazione) |
+| Nascondi gia' lavorati sulla schermata principale | 100% | 0% | rc4n (in compilazione) |
+| W1 Caccia W&P+ (bozzetto approvato) | 90% | 0% | rc4o (in compilazione); 10% = prova in aria |
+| W2 auto-sequenza che segue chi risponde dopo un cambio di chiamata | 0% | 0% | da decidere |
+| R1-R5, R7 TCI, split, ALC/ROS, offset transverter, server rigctld e TCI | 100% | 100% | rc2-rc4a |
+| R6 elenco radio WSJT-X+JTDX+MSHV, driver nativi | 0% | 0% | — |
+| R8 QMAP/MAP65 con I/Q TCI | 0% | 0% | nel piano |
+| R9 IC-7610 Main+Sub insieme | 0% | 0% | nel piano |
+| R10 Hamlib 5 facoltativo (IC-7610/IC-9700 LAN) | 100% | 100% | rc4k-h5 (prova) |
+| M3 FT8 Activity del mercoledi' | 100% | 100% | rc4a |
+| M1, M2, M4 Multi Answer di MSHV | 0% | 0% | rc5 |
+| B1, B2 bande nuove e coppie RX/TX | 0% | 0% | frequenze da chiarire |
+| E1-E5 errori, log, primo avvio, importazione | 100% | 100% | rc3-rc4a |
+| X1, X3, X7 bozze, collaudi automatici, CI per Windows 7 | 100% | 100% | rc3-rc4j |
+| X8 collaboratori l-papadopol e IZ0JNY | 50% | — | serve la tua conferma GitHub |
+| L1 italiano e inglese | 100% | 100% | rc4a |
+| L2 altre 24 lingue | 0% | 0% | — |
+| L3 Fox e Hound mai tradotti | 100% | 100% | rc4f |
+| D1-D3, D5, D6 Q65, drift, Pile-up, modi MS di MSHV, modi tolti | 100% | 100% | rc4a-rc4b |
+| D4 NB2 e AP storico (fatti); decoder SD MSHV e superldpc | 50% | 50% | rc4a; SD e superldpc da portare |
+| P1, P2 sonda GPU, ALL.TXT mensile, WAV | 100% | 100% | rc4a |
+| T1 meno RAM/CPU (GUI -40 MB) | 80% | 80% | rc4k; secondo giro sul tuo PC |
+| N1 rete dei ping MSK144 (prima versione, 2 dB) | 100% | 100% | rc4l |
+| N1 seconda rete: zona decodificabile (48/60, 4% CPU) | 100% | 100% | rc4m |
+| N2 decodifiche dubbie FT8/FT4 | 100% | 100% | rc4l; dalla rc4p solo nel registro (richiesta 30/11 21:01) |
+| N5 decodifiche false nei modi MS | 15% | 0% | in simulazione poche false: servono disturbi o registrazioni |
+| N6 canali dell'ascolto a banda larga | 0% | 0% | — |
+| T2 ascolto HF a banda larga | 80% | 60% | rc4b + rc4m (segmento intero); manca la segnalazione |
+| T3 segnalazione DX multimodo HF | 0% | 0% | — |
+| T4 idee VKVSkimmer | 0% | 0% | — |
+| S1, S2, S5 SDRplay, TCI I/Q, ExtIO | 100% | 100% | rc4b (ExtIO da provare con la DLL Icom) |
+| S8 IC-7610 diretto (D3XX) e censimento | 70% | 70% | rc4b |
+| S3, S4, S6, S7 SoapySDR, librerie dirette, OpenHPSDR, rtl_tcp/SpyServer/KiwiSDR | 0% | 0% | dopo il 4/12 |
+| **Media delle 43 righe** | **65%** | **51%** | rc4n e rc4o in compilazione stasera |
+
 ## Avanzamento al 30/11 sera (stima della compilazione delle funzioni, rc4m)
 Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno in simulazione o in CI.
 100% = fatta e consegnata in una rc; le prove sul campo dell'utente restano a parte.
@@ -173,7 +225,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | # | Requisito | Stato |
 |---|-----------|-------|
 | N1 | Rete neurale piccola (solo CPU) che riconosce i ping nel display MS (meteora, aereo, scintilla, portante) e sceglie da sola le zone da ridecodificare; da accendere/spegnere, mai al posto del decoder | IN CORSO per 1/12: prima versione funzionante (casella «Auto (rete neurale)» nel display MS, rete 12-24-5 su periodi simulati: meteore 75%, scintille 93%, portanti 90%); da migliorare e misurare prima/dopo Misura 30/11 sera (60 periodi MSK144 simulati, 30 s, meteore/aerei/scintille/portanti, bench nbm_msk144_bench con zona): decodifica Deep del periodo intero 46/60 (48/60 con ZAP+NB2) in 686 s di CPU; solo le zone scelte dalla rete (meteora/aereo) 39/60 (40/60) in 9 s, cioe' l'85% delle decodifiche con l'1,3% della CPU; tutte le zone tranne le portanti 41/60 (42/60) in 50 s. I periodi mancanti avevano ping sotto la soglia di 4 dB della segmentazione: con 3 dB 41/60 (42), con 2 dB 43/60 (44/60 con ZAP+NB2) in 13-17 s, cioe' il 93% delle decodifiche con il 2% della CPU; nel programma la rete ora usa 2 dB e fino a 12 zone per periodo. Seconda rete (30/11 sera, richiesta di IC8TEM): impara se una zona si decodifica (200 periodi simulati, 3123 zone provate nel decoder, rete 20-16-1); il periodo si taglia a 1,5 dB, le zone si ordinano per probabilita' e si provano le prime 4: 48/60 decodificati con ZAP+NB2, uguale alla decodifica Deep del periodo intero (48/60), in 30 s invece di 686 s. |
-| N2 | Rete neurale per il filtro delle false decodifiche (SNR, errori corretti, DT, nominativo in CALL3, locatore plausibile, distanza); prima della consegna, prova su WAV con numeri prima/dopo; si tiene solo se migliora | PRIMA VERSIONE 30/11 sera (nbm-base): rete 21-8-1 su CPU (widgets/NbmFalseDecode, strumenti in tools/n2). Addestrata su 400 periodi FT8 simulati (8-35 stazioni di CALL3 per periodo, SNR -25..-3) + 200 periodi di solo rumore, decodificati con jt9 Deep: 4467 vere, 51 false. Prova incrociata 5 parti: false riconosciute 50/51, vere perse 1/4467 (una regola semplice sulle cifre ne perdeva 1632). Mai giudicati: messaggi per me, DXpedition «RR73;», portatili «/», testo libero normale. Colori › Decodifiche dubbie: mostra / grigie con ⚠ (predefinito) / nascondi; ogni riga dubbia nel registro «N2 DUBBIA». Da confermare sul campo con JTDX in parallelo prima di renderla piu' severa |
+| N2 | Rete neurale per il filtro delle false decodifiche (SNR, errori corretti, DT, nominativo in CALL3, locatore plausibile, distanza); prima della consegna, prova su WAV con numeri prima/dopo; si tiene solo se migliora | PRIMA VERSIONE 30/11 sera (nbm-base): rete 21-8-1 su CPU (widgets/NbmFalseDecode, strumenti in tools/n2). Addestrata su 400 periodi FT8 simulati (8-35 stazioni di CALL3 per periodo, SNR -25..-3) + 200 periodi di solo rumore, decodificati con jt9 Deep: 4467 vere, 51 false. Prova incrociata 5 parti: false riconosciute 50/51, vere perse 1/4467 (una regola semplice sulle cifre ne perdeva 1632). Mai giudicati: messaggi per me, DXpedition «RR73;», portatili «/», testo libero normale. Colori › Decodifiche dubbie: mostra / grigie con ⚠ (predefinito) / nascondi; ogni riga dubbia nel registro «N2 DUBBIA». Da confermare sul campo con JTDX in parallelo prima di renderla piu' severa. 30/11 21:01 IC8TEM: in aria le righe grigie erano troppe e, controllate, buone: regola tolta dallo schermo (rc4p); la rete scrive solo nel registro («N2 DUBBIA») per riaddestrarla sui dati veri |
 | N5 | (accettata 30/11) N2 per i modi MS di MSHV (FSK441, FSK315, JTMS, ISCAT, JT6M): rete che stima le righe false, riaddestrata su periodi simulati con i generatori e i decoder di MSHV; segna, non cancella; misura prima/dopo | IN CORSO 30/11 sera: strumenti nbm_ms_gen e nbm_ms_ndecode, 600 periodi FSK441 (meta' solo rumore) |
 | N6 | (accettata 30/11) T2/T3: rete leggera che guarda lo spettro di ogni canale dell'ascolto a banda larga prima di decodificarlo e da' la precedenza a quelli con segnale FT8/FT4/FT2 | NON ANCORA |
 
