@@ -24,6 +24,7 @@
 #include <QAbstractSocket>
 #include <QHostAddress>
 #include <QPointer>
+#include <QSpinBox>
 class QDialog;
 #include <QSet>
 #include <QHash>
@@ -43,6 +44,7 @@ class QDialog;
 class QHBoxLayout;
 class WaitFeaturesApplicationTestController;
 namespace DecoderIpc {class Session;}
+namespace nbm {class GridWindow;}
 namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "NbmDecodeLoad.hpp"
 
@@ -1305,6 +1307,9 @@ private:
   QAction * m_nbmHideNonLotw {nullptr};   // NBMODES-IC8TEM: nascondi chi non usa LoTW
   // NBMODES: rapporto delle decodifiche nella testata «Attivita' di banda»
   QPointer<QLabel> m_nbmStatLabel;
+  QPointer<QSpinBox> m_nbmWatchdogSpin;
+  QPointer<nbm::GridWindow> m_nbmGridWin;
+  void nbmGridWindow ();
   QString m_nbmStatKey;          // hhmmss del periodo che sto contando
   int m_nbmStatN {0};
   double m_nbmStatDtSum {0.};

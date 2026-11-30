@@ -1404,6 +1404,12 @@ bool Configuration::disable_TX_on_73 () const {return m_->disable_TX_on_73_;}
 bool Configuration::force_call_1st() const {return m_->force_call_1st_;}
 bool Configuration::alternate_bindings() const {return m_->alternate_bindings_;}
 int Configuration::watchdog () const {return m_->watchdog_;}
+void Configuration::set_watchdog (int minutes)
+{
+  m_->watchdog_ = minutes;
+  m_->ui_->tx_watchdog_spin_box->setValue (minutes);
+  m_->settings_->setValue ("TxWatchdog", minutes);
+}
 int Configuration::tune_watchdog_time () const {return m_->tune_watchdog_time_;}
 bool Configuration::tune_watchdog () const {return m_->tune_watchdog_;}
 bool Configuration::footswitch_enabled () const {return m_->footswitch_enabled_;}

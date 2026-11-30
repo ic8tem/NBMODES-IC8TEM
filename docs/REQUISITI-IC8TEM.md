@@ -27,6 +27,9 @@ Stato aggiornato al 29/11/2026 (rc3).
 | G13 | Carattere e stile YA-NEC (Inter, Fluent) ovunque: finestre di dialogo e finestra principale | FATTO rc4f |
 | G14 | Barra del periodo rossa mentre si trasmette (verde nel mio periodo, grigia in ascolto) | FATTO rc4f |
 | G15 | Popup di chiusura alla lettera con l'icona NBM (non il globo di WSJT-X) | FATTO rc4f |
+| G16 | Finestra «Locatori e DXCC» come JTDX (bozzetto Locatori approvato 30/11 00:54): stazione, tendina Locatore/DXCC/Nominativo/Zone/Continente, colonne FT8 FT4 Altri Tot., righe verdi = quadrato nuovo sulla banda, viola = DXCC nuovo, banda in uso col bordo blu, «solo confermati (LoTW)» da LOTW_QSL_RCVD | FATTO rc4g |
+| G17 | Watchdog TX sulla finestra principale (stesso valore delle Impostazioni) | FATTO rc4g |
+| G18 | Pulsante Monitor verde (non giallo anche col salvataggio dei WAV) | FATTO rc4g |
 | L3 | Fox e Hound non si traducono mai (niente «volpe», «cane da caccia») | FATTO rc4f |
 | X6 | Consegna rc4f lunedi' 30/11 ore 7:00 (funzioni FT8 immediate prima di T1) | VINCOLO |
 

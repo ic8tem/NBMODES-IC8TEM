@@ -12775,6 +12775,22 @@ Controlla l&apos;antenna</translation>
         <source>Choose the cluster in Tools › DX cluster…</source>
         <translation>Scegli il cluster in Strumenti › DX cluster…</translation>
     </message>
+    <message>
+        <source>Watchdog TX</source>
+        <translation>Watchdog TX</translation>
+    </message>
+    <message>
+        <source> min</source>
+        <translation> min</translation>
+    </message>
+    <message>
+        <source>TX watchdog: stops transmitting after this many minutes without operator activity (0 = off)</source>
+        <translation>Watchdog TX: ferma la trasmissione dopo questi minuti senza attività dell'operatore (0 = spento)</translation>
+    </message>
+    <message>
+        <source>Locators and DXCC…</source>
+        <translation>Locatori e DXCC…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -18738,6 +18754,89 @@ a cura di Costantino IC8TEM</translation>
     <message>
         <source>server not found</source>
         <translation>server non trovato</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::GridWindow</name>
+    <message>
+        <source>Locators and DXCC</source>
+        <translation>Locatori e DXCC</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Nominativo</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Locatore</translation>
+    </message>
+    <message>
+        <source>DXCC</source>
+        <translation>DXCC</translation>
+    </message>
+    <message>
+        <source>Cont.</source>
+        <translation>Cont.</translation>
+    </message>
+    <message>
+        <source>CQ zone</source>
+        <translation>Zona CQ</translation>
+    </message>
+    <message>
+        <source>ITU zone</source>
+        <translation>Zona ITU</translation>
+    </message>
+    <message>
+        <source>confirmed only (LoTW)</source>
+        <translation>solo confermati (LoTW)</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Banda</translation>
+    </message>
+    <message>
+        <source>Others</source>
+        <translation>Altri</translation>
+    </message>
+    <message>
+        <source>Tot.</source>
+        <translation>Tot.</translation>
+    </message>
+    <message>
+        <source>new grid on the band</source>
+        <translation>quadrato nuovo sulla banda</translation>
+    </message>
+    <message>
+        <source>new DXCC on the band</source>
+        <translation>DXCC nuovo sulla banda</translation>
+    </message>
+    <message>
+        <source>band in use</source>
+        <translation>banda in uso</translation>
+    </message>
+    <message>
+        <source>Locator %1</source>
+        <translation>Locatore %1</translation>
+    </message>
+    <message>
+        <source>DXCC %1</source>
+        <translation>DXCC %1</translation>
+    </message>
+    <message>
+        <source>Callsign %1</source>
+        <translation>Nominativo %1</translation>
+    </message>
+    <message>
+        <source>CQ zone %1</source>
+        <translation>Zona CQ %1</translation>
+    </message>
+    <message>
+        <source>ITU zone %1</source>
+        <translation>Zona ITU %1</translation>
+    </message>
+    <message>
+        <source>Continent %1</source>
+        <translation>Continente %1</translation>
     </message>
 </context>
 </TS>
