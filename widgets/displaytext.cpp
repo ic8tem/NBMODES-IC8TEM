@@ -984,6 +984,19 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     }
   }
 
+  // Caccia W&P+ (bozzetto approvato 30/11): ▶ n per chi e' nella coda di priorita', 📶 per chi mi riceve
+  {
+    auto const& st = nbm::workedStyle ();
+    if (st.huntOn && !facts.sender.isEmpty ())
+      {
+        QString mark;
+        int const q = st.huntQueue.indexOf (facts.sender);
+        if (q >= 0) mark += QStringLiteral ("▶ %1").arg (q + 1);
+        if (st.huntPsk && nbm::pskHeardMe ().contains (facts.sender)) mark += (mark.isEmpty () ? "" : "  ") + QStringLiteral ("📶");
+        if (!mark.isEmpty ())
+          message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ") : QString {QChar::Nbsp} + ' ') + mark;
+      }
+  }
   // N2 (30/11): rete piccola che stima le decodifiche false; non cancella mai da sola, segna in grigio
   // con ⚠ (o nasconde, se scelto in Impostazioni) e scrive nel registro
   if (nbm::workedStyle ().n2Mode > 0 && (mode == "FT8" || mode == "FT4"))

@@ -1,0 +1,81 @@
+// NBMODES-IC8TEM - Caccia W&P+ (GPLv3)
+// Funzioni studiate da WSJT-Z (SQ9FVE e collaboratori, GPLv3, https://github.com/sq9fve/wsjt-z):
+// Pounce, coda di priorita', Auto Call Next, priorita' PSKReporter, Auto CQ, Auto Answer, alternanza,
+// limiti di sessione, fase di solo ascolto, RR73 rapido. Bozzetto «Caccia-proposta» approvato il 30/11.
+// Qui le impostazioni, la finestra delle opzioni e la scelta del prossimo da chiamare; l'azione
+// (chiamata, CQ, TX) resta alla finestra principale.
+#ifndef NBM_HUNT_HPP
+#define NBM_HUNT_HPP
+
+#include <QDialog>
+#include <QObject>
+#include <QString>
+#include <QStringList>
+
+class QSettings;
+class QHBoxLayout;
+
+namespace nbm
+{
+  struct HuntSettings
+  {
+    bool pounce {true};
+    bool queueOn {true};
+    QStringList queue;
+    bool newDxcc {true};
+    bool newGridBand {true};
+    bool lotwOnly {false};
+    bool pskFirst {true};
+    int minSnr {-18};
+    QString continents {"*"};      // "*" = tutti, altrimenti sigle separate da spazio (EU AS ...)
+    bool autoCq {true};
+    int autoCqTimes {10};
+    bool autoAnswer {true};
+    bool alternate {false};
+    int qsoLimit {20};
+    int listenEvery {10};
+    int listenCycles {2};
+    bool rr73 {true};
+    bool idleStop {true};
+    int idleMinutes {10};
+
+    void load (QSettings * s);
+    void save (QSettings * s) const;
+  };
+
+  // candidato del periodo: un CQ decodificato con i fatti gia' noti
+  struct HuntCandidate
+  {
+    QString call;
+    int snr {-99};
+    bool newDxcc {false};
+    bool newGridBand {false};
+    bool newCallBand {false};
+    bool workedCallBand {false};
+    bool lotw {false};
+    bool heardMe {false};
+    QString continent;
+  };
+
+  // posizione nella coda (0 = primo) o -1; punteggio per gli altri (piu' alto = prima); <0 = da scartare
+  int huntScore (HuntSettings const&, HuntCandidate const&, QString * reason);
+
+  // ultimo tasto o clic dell'operatore (per lo stop per inattivita')
+  qint64 lastUserInputMs ();
+  void installUserActivityWatch ();
+
+  class HuntDialog : public QDialog
+  {
+    Q_OBJECT
+  public:
+    HuntDialog (HuntSettings * s, QWidget * parent);
+    void refreshQueue ();
+  Q_SIGNALS:
+    void changed ();
+  private:
+    HuntSettings * s_;
+    QHBoxLayout * chips_ {nullptr};
+  };
+}
+
+#endif

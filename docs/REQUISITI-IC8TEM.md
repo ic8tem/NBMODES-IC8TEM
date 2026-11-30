@@ -23,11 +23,11 @@ Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno
 | Reti neurali (N1, N2, N5, N6) | N1 100% (due reti, 48/60 come il periodo intero con il 4% della CPU); N2 FT8/FT4 90% (manca la prova sul campo con JTDX); N5 MS 15% (in simulazione FSK441 quasi senza false: servono disturbi o registrazioni vere); N6 0% | 50% |
 | Ascolto a banda larga e DX (T2, T3, T4) | T2 80% (manca la segnalazione); T3 0% (misura RAM/CPU dei tre modi insieme); T4 0% | 30% |
 | Sorgenti SDR (S1-S8) | S1, S2, S5 fatte; S3, S4, S6, S7 dopo il 4/12 | 45% |
-| Richieste del 30/11 (W, U, A, R10, X7, X8, G19) | A2-A5, U1, R10, X7 fatte; W1 bozzetto; W2, G19 da decidere; X8 in attesa | 65% |
-| **Totale (media delle aree)** | | **circa 64%** |
+| Richieste del 30/11 (W, U, A, R10, X7, X8, G19) | A2-A5, U1, R10, X7 fatte; W1 Caccia fatta (da provare sul campo); W2, G19 da decidere; X8 in attesa | 80% |
+| **Totale (media delle aree)** | | **circa 65%** |
 
 ### Funzioni mancanti, in ordine di scaletta
-1. W1 Caccia W&P+ (dopo l'approvazione del bozzetto) e W2 auto-sequenza come JTDX (da decidere)
+1. W1 Caccia W&P+: prova sul campo; W2 auto-sequenza come JTDX (da decidere)
 3. N5 decodifiche false nei modi MS (disturbi simulati o registrazioni vere), N6 canali T2
 4. T3 segnalazione DX multimodo HF (FT8+FT4+FT2 insieme) e misura RAM/CPU; T2 segnalazione; T4 idee VKVSkimmer
 5. M1, M2, M4 Multi Answer di MSHV con bozzetto (rc5)
@@ -70,7 +70,7 @@ Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno
 ## Richieste del 30/11 (giornata)
 | # | Requisito | Stato |
 |---|-----------|-------|
-| W1 | Caccia W&P+ (dai fork di WSJT-Z: sq9fve/wsjt-z, SpudGunMan/WSJT-Zed, sblanchard/wsjt-z, alanmimms/WSJT-Z; W7PP/Fork vuoto): un pulsante accende/spegne Pounce, coda di priorita', Auto Call Next (nuovo DXCC/quadrato/banda, LoTW, SNR, continenti), prima chi mi riceve (PSKReporter), Auto CQ, Auto Answer, alternanza, limiti QSO, ascolto senza TX, RR73 rapido, stop per inattivita' (facoltativo) | BOZZETTO in attesa di approvazione (docs/bozzetti/Caccia-proposta.*) |
+| W1 | Caccia W&P+ (dai fork di WSJT-Z: sq9fve/wsjt-z, SpudGunMan/WSJT-Zed, sblanchard/wsjt-z, alanmimms/WSJT-Z; W7PP/Fork vuoto): un pulsante accende/spegne Pounce, coda di priorita', Auto Call Next (nuovo DXCC/quadrato/banda, LoTW, SNR, continenti), prima chi mi riceve (PSKReporter), Auto CQ, Auto Answer, alternanza, limiti QSO, ascolto senza TX, RR73 rapido, stop per inattivita' (facoltativo) | BOZZETTO APPROVATO 30/11 20:29; FATTO in nbm-base (rc4o): pulsante «Caccia W&P+» con spia e ⚙ nella scheda QSO, riga di stato, finestra delle opzioni come il bozzetto, coda con Ctrl+doppio clic (▶ n a fine riga), 📶 per chi mi riceve, Pounce (8 chiamate, 3 senza), scelta del prossimo per nuovo DXCC / quadrato / banda con SNR, LoTW, continenti e priorita' PSKReporter, mai doppi sulla banda, Auto CQ N volte, Auto Answer, alternanza, limite QSO, ascolto senza TX, RR73 rapido, stop per inattivita'; ogni scelta nel registro (righe CACCIA). Da provare sul campo |
 | W2 | Auto-sequenza come JTDX: seguire chi risponde poco dopo che ho cambiato chiamata | DA DECIDERE (chiesto all'utente) |
 | U1 | Stati USA corretti con state_data.bin di JTDX | FATTO in nbm-base (rc4n): il file (qCompress di un QHash locatore -> stato) e' incluso; 92058 locatori a 6 caratteri con lo stato esatto e 696 quadrati a 4 caratteri, anche a cavallo («KS-MO») come JTDX; senza il file resta grid.dat |
 | A5 | Messaggi DXpedition su due righe: anche la seconda riga con la stessa intestazione (ora, dB, DT, DF) | FATTO in nbm-base (rc4n) |

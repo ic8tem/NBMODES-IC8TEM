@@ -2,6 +2,8 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include <vector>
+#include "widgets/NbmHunt.hpp"
 #include <QMainWindow>
 #include <QByteArray>
 #include <QString>
@@ -44,7 +46,7 @@ class QDialog;
 class QHBoxLayout;
 class WaitFeaturesApplicationTestController;
 namespace DecoderIpc {class Session;}
-namespace nbm {class GridWindow; class JtdxCompanion;}
+namespace nbm {class GridWindow; class JtdxCompanion; class HuntDialog;}
 namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "NbmDecodeLoad.hpp"
 
@@ -1313,6 +1315,27 @@ private:
   QString m_nbmStatKey;          // hhmmss del periodo che sto contando
   int m_nbmStatN {0};
   int m_nbmStatShown {0};
+  // Caccia W&P+ (bozzetto approvato 30/11)
+  void nbmHuntCollect (DecodedText const&);
+  void nbmHuntComplete ();
+  void nbmHuntSet (bool on, QString const& why = {});
+  void nbmHuntUpdate ();
+  void nbmHuntQueueAdd (QString const& call);
+  void nbmHuntQsoLogged ();
+  nbm::HuntSettings m_nbmHunt;
+  bool m_nbmHuntOn {false};
+  QPushButton * m_nbmHuntBtn {nullptr};
+  QLabel * m_nbmHuntStatus {nullptr};
+  QPointer<nbm::HuntDialog> m_nbmHuntDlg;
+  std::vector<DecodedText> m_nbmHuntCands;
+  QString m_nbmHuntPeriod;
+  QString m_nbmHuntTarget;
+  QString m_nbmHuntReason;
+  int m_nbmHuntTries {0};
+  int m_nbmHuntCq {0};
+  int m_nbmHuntQsos {0};
+  int m_nbmHuntListen {0};
+  bool m_nbmHuntLastCq {false};
   QMap<QString, int> m_nbmStatBy;
   nbm::JtdxCompanion * m_nbmJtdx {nullptr};
   QAction * m_nbmJtdxAct {nullptr};

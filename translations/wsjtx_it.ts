@@ -4628,6 +4628,82 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Hunt W&amp;&amp;P+</source>
+        <translation>Caccia W&amp;&amp;P+</translation>
+    </message>
+    <message>
+        <source>Hunt W&amp;P+</source>
+        <translation>Caccia W&amp;P+</translation>
+    </message>
+    <message>
+        <source>Hunt W&amp;P+ (from WSJT-Z): Pounce, priority queue, Auto Call Next, Auto CQ, Auto Answer. Off = NBMODES behaves as before</source>
+        <translation>Caccia W&amp;P+ (da WSJT-Z): Pounce, coda di priorità, Auto Call Next, Auto CQ, Auto Answer. Spento = NBMODES si comporta come prima</translation>
+    </message>
+    <message>
+        <source>button</source>
+        <translation>pulsante</translation>
+    </message>
+    <message>
+        <source>Hunt W&amp;P+ options</source>
+        <translation>Opzioni della Caccia W&amp;P+</translation>
+    </message>
+    <message>
+        <source> min</source>
+        <translation> min</translation>
+    </message>
+    <message>
+        <source>no operator activity for %1 min</source>
+        <translation>nessuna attività dell'operatore per %1 min</translation>
+    </message>
+    <message>
+        <source>%1 QSOs reached</source>
+        <translation>raggiunti %1 QSO</translation>
+    </message>
+    <message>
+        <source>Hunt active</source>
+        <translation>Caccia attiva</translation>
+    </message>
+    <message>
+        <source>target &lt;b style='color:#1F6FD1'&gt;%1&lt;/b&gt; (queue %2 of %3)</source>
+        <translation>obiettivo &lt;b style='color:#1F6FD1'&gt;%1&lt;/b&gt; (coda %2 di %3)</translation>
+    </message>
+    <message>
+        <source>target &lt;b style='color:#1F6FD1'&gt;%1&lt;/b&gt; (%2)</source>
+        <translation>obiettivo &lt;b style='color:#1F6FD1'&gt;%1&lt;/b&gt; (%2)</translation>
+    </message>
+    <message>
+        <source>new DXCC</source>
+        <translation>nuovo DXCC</translation>
+    </message>
+    <message>
+        <source>new grid/band</source>
+        <translation>nuovo quadrato/banda</translation>
+    </message>
+    <message>
+        <source>next criterion: %1 on %2</source>
+        <translation>prossimo criterio: %1 su %2</translation>
+    </message>
+    <message>
+        <source>priority queue only</source>
+        <translation>solo coda di priorità</translation>
+    </message>
+    <message>
+        <source>QSOs in this session %1 / %2</source>
+        <translation>QSO in questa sessione %1 / %2</translation>
+    </message>
+    <message>
+        <source>Auto CQ %1/%2</source>
+        <translation>Auto CQ %1/%2</translation>
+    </message>
+    <message>
+        <source>listening: %1 cycles</source>
+        <translation>ascolto: %1 cicli</translation>
+    </message>
+    <message>
+        <source>stops by itself if you press nothing for %1 minutes</source>
+        <translation>si ferma da sola se non premi nulla per %1 minuti</translation>
+    </message>
+    <message>
         <source>%1 decodes (%2 shown)</source>
         <translation>%1 decodifiche (%2 mostrate)</translation>
     </message>
@@ -13058,6 +13134,22 @@ Controlla l&apos;antenna</translation>
 <context>
     <name>QObject</name>
     <message>
+        <source>priority queue %1</source>
+        <translation>coda di priorità %1</translation>
+    </message>
+    <message>
+        <source>new DXCC</source>
+        <translation>nuovo DXCC</translation>
+    </message>
+    <message>
+        <source>new grid on the band</source>
+        <translation>nuovo quadrato sulla banda</translation>
+    </message>
+    <message>
+        <source>new on the band</source>
+        <translation>nuovo sulla banda</translation>
+    </message>
+    <message>
         <location filename="../Network/LotWUsers.cpp" line="120"/>
         <source>Failed to open LotW users CSV file: &apos;%1&apos;</source>
         <translation>Impossibile aprire ilf file CSV LotW degli utenti: &apos;%1&apos;</translation>
@@ -18985,6 +19077,153 @@ a cura di Costantino IC8TEM</translation>
     <message>
         <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
         <translation>Nel log non ci sono conferme LoTW. Scarica da LoTW il tuo rapporto (lotwreport.adi, con i dettagli QSL) e aggiungilo in Impostazioni › Colori › Fonti dello storico…: le conferme si leggono da lì senza contare due volte i QSO.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::HuntDialog</name>
+    <message>
+        <source>priority queue %1</source>
+        <translation>coda di priorità %1</translation>
+    </message>
+    <message>
+        <source>new DXCC</source>
+        <translation>nuovo DXCC</translation>
+    </message>
+    <message>
+        <source>new grid on the band</source>
+        <translation>nuovo quadrato sulla banda</translation>
+    </message>
+    <message>
+        <source>new on the band</source>
+        <translation>nuovo sulla banda</translation>
+    </message>
+    <message>
+        <source>Hunt W&amp;P+</source>
+        <translation>Caccia W&amp;P+</translation>
+    </message>
+    <message>
+        <source>opens with ⚙ next to the button</source>
+        <translation>si apre con ⚙ accanto al pulsante</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Bersaglio</translation>
+    </message>
+    <message>
+        <source>Lock on a callsign until the QSO ends (Pounce)</source>
+        <translation>Aggancia un nominativo fino a fine QSO (Pounce)</translation>
+    </message>
+    <message>
+        <source>Priority queue</source>
+        <translation>Coda di priorità</translation>
+    </message>
+    <message>
+        <source>Ctrl + double click = add</source>
+        <translation>doppio clic + Ctrl = aggiungi</translation>
+    </message>
+    <message>
+        <source>Who to call next (Auto Call Next)</source>
+        <translation>Chi chiamare dopo (Auto Call Next)</translation>
+    </message>
+    <message>
+        <source>New DXCC</source>
+        <translation>Nuovo DXCC</translation>
+    </message>
+    <message>
+        <source>New grid / new band</source>
+        <translation>Nuovo quadrato / nuova banda</translation>
+    </message>
+    <message>
+        <source>LoTW users only</source>
+        <translation>Solo utenti LoTW</translation>
+    </message>
+    <message>
+        <source>Stations hearing me first (PSKReporter) 📶</source>
+        <translation>Prima chi mi riceve (PSKReporter) 📶</translation>
+    </message>
+    <message>
+        <source>Minimum SNR</source>
+        <translation>SNR minimo</translation>
+    </message>
+    <message>
+        <source> dB</source>
+        <translation> dB</translation>
+    </message>
+    <message>
+        <source>Continents</source>
+        <translation>Continenti</translation>
+    </message>
+    <message>
+        <source>all</source>
+        <translation>tutti</translation>
+    </message>
+    <message>
+        <source>outside Europe</source>
+        <translation>fuori Europa</translation>
+    </message>
+    <message>
+        <source>Automatic (Auto CQ / Auto Answer)</source>
+        <translation>Automatico (Auto CQ / Auto Answer)</translation>
+    </message>
+    <message>
+        <source>Auto CQ: calls CQ by itself</source>
+        <translation>Auto CQ: chiama CQ da solo</translation>
+    </message>
+    <message>
+        <source> times</source>
+        <translation> volte</translation>
+    </message>
+    <message>
+        <source>Auto Answer: answers the filtered stations by itself</source>
+        <translation>Auto Answer: risponde da solo ai filtrati</translation>
+    </message>
+    <message>
+        <source>Alternate CQ and answers</source>
+        <translation>Alterna CQ e risposte</translation>
+    </message>
+    <message>
+        <source>Limits and safety</source>
+        <translation>Limiti e sicurezza</translation>
+    </message>
+    <message>
+        <source>QSOs per session</source>
+        <translation>QSO per sessione</translation>
+    </message>
+    <message>
+        <source>Listen without TX every</source>
+        <translation>Ascolto senza TX ogni</translation>
+    </message>
+    <message>
+        <source> QSOs</source>
+        <translation> QSO</translation>
+    </message>
+    <message>
+        <source>for</source>
+        <translation>per</translation>
+    </message>
+    <message>
+        <source> cycles</source>
+        <translation> cicli</translation>
+    </message>
+    <message>
+        <source>Quick RR73 (double click on Tx2)</source>
+        <translation>RR73 rapido (doppio clic su Tx2)</translation>
+    </message>
+    <message>
+        <source>Stop if the operator touches nothing for</source>
+        <translation>Fermati se l'operatore non tocca nulla per</translation>
+    </message>
+    <message>
+        <source> min</source>
+        <translation> min</translation>
+    </message>
+    <message>
+        <source>The TX watchdog and the inactivity stop stay always at hand; they can be switched off.</source>
+        <translation>Il watchdog TX e lo stop per inattività restano sempre a portata di mano; si spengono a scelta.</translation>
+    </message>
+    <message>
+        <source>Click to remove %1 from the queue</source>
+        <translation>Clic per togliere %1 dalla coda</translation>
     </message>
 </context>
 </TS>

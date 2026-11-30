@@ -24,7 +24,7 @@ jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: 1.0.0-rc4n${{ inputs.suffix }}
+      version: 1.0.0-rc4o${{ inputs.suffix }}
       hamlib_branch: ${{ inputs.hamlib_branch || '4.7.2' }}
       artifact_retention_days: 30
 
@@ -32,11 +32,11 @@ jobs:
     needs: windows
     runs-on: ubuntu-latest
     env:
-      NBM_VERSION: 1.0.0-rc4n${{ inputs.suffix }}
+      NBM_VERSION: 1.0.0-rc4o${{ inputs.suffix }}
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.0.0-rc4n${{ inputs.suffix }}-windows-x86_64-installer
+          name: wsjtx-1.0.0-rc4o${{ inputs.suffix }}-windows-x86_64-installer
           path: out
       - name: Draft release (owner only)
         env:
@@ -45,6 +45,13 @@ jobs:
           ls -la out
           cat > notes.md <<'NOTE'
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
+
+          1.0.0-rc4o (30/11 sera). Caccia W&P+ (bozzetto approvato, funzioni studiate da WSJT-Z di SQ9FVE e
+          collaboratori): pulsante con spia e ⚙ nella scheda QSO, riga di stato, opzioni come il bozzetto. Coda di
+          priorita' con Ctrl+doppio clic (▶ n a fine riga), 📶 per chi ti riceve su PSKReporter; Pounce; a fine periodo
+          sceglie chi chiamare (nuovo DXCC, quadrato o banda, SNR minimo, LoTW, continenti), mai doppi sulla banda;
+          Auto CQ, Auto Answer, alternanza; limite di QSO, ascolto senza TX, RR73 rapido (doppio clic su Tx2), stop
+          se non tocchi nulla. Ogni scelta nel registro dettagliato (righe CACCIA).
 
           1.0.0-rc4n (30/11 sera). Stati USA come JTDX: il file state_data.bin del team JTDX e' incluso; con il
           locatore a 6 caratteri lo stato esatto, con quello a 4 anche i quadrati a cavallo («KS-MO»). Messaggi
