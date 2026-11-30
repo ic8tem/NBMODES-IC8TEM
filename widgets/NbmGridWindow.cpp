@@ -173,7 +173,7 @@ namespace nbm
 
     connect (what_, QOverload<int>::of (&QComboBox::activated), this, [this] {refresh ();});
     connect (confirmed_, &QCheckBox::toggled, this, [this] {refresh ();});
-    setFixedWidth (380);
+    setFixedWidth (420);
     refresh ();
   }
 
@@ -198,20 +198,14 @@ namespace nbm
 
   void GridWindow::fillCombo ()
   {
-    int const keep = what_->currentData ().isValid () ? what_->currentData ().toInt () : 0;
-    QSignalBlocker block {what_};
-    what_->clear ();
-    AD1CCty::Record rec {};
-    if (!call_.isEmpty () && log_.countries ()) rec = log_.countries ()->lookup (call_);
-    auto const dxcc = rec.identity (AD1CCty::EntityView::DXCC).name;
-    what_->addItem (tr ("Locator %1").arg (grid_), 0);
-    what_->addItem (tr ("DXCC %1").arg (dxcc), 1);
-    what_->addItem (tr ("Callsign %1").arg (call_), 2);
-    what_->addItem (tr ("CQ zone %1").arg (rec.CQ_zone), 3);
-    what_->addItem (tr ("ITU zone %1").arg (rec.ITU_zone), 4);
-    what_->addItem (tr ("Continent %1").arg (QString {AD1CCty::continent (rec.continent)}), 5);
-    int const at = what_->findData (keep);
-    what_->setCurrentIndex (at < 0 ? 0 : at);
+    // stato del log come JTDX: quanti locatori (o DXCC, nominativi...) diversi per banda e modo
+    if (what_->count ()) return;
+    what_->addItem (tr ("Grids"), 0);
+    what_->addItem (tr ("DXCC"), 1);
+    what_->addItem (tr ("Callsigns"), 2);
+    what_->addItem (tr ("CQ zones"), 3);
+    what_->addItem (tr ("ITU zones"), 4);
+    what_->addItem (tr ("Continents"), 5);
   }
 
   void GridWindow::refresh ()
@@ -231,33 +225,19 @@ namespace nbm
     auto const& wb = log_.worked_before ();
     bool const conf = confirmed_->isChecked ();
     auto const kind = static_cast<K> (what_->currentData ().toInt ());
-    QString valueText;
-    int number {0};
-    switch (kind)
-      {
-      case K::Grid: valueText = grid_; break;
-      case K::Dxcc: valueText = dxcc; break;
-      case K::Call: valueText = call_; break;
-      case K::CQZone: number = rec.CQ_zone; break;
-      case K::ITUZone: number = rec.ITU_zone; break;
-      case K::Continent: break;
-      }
-    bool const empty = call_.isEmpty () && grid_.isEmpty ();
-    auto const counts = empty ? QMap<QString, QVector<int>> {} : wb.counts (kind, valueText, number, rec.continent, conf);
-    // novita' sulla banda: quadrato e DXCC, indipendenti da cosa si sta contando
+    auto const counts = wb.distinct_counts (kind, conf);
+    // novita' sulla banda per la stazione scelta: quadrato e DXCC
     auto const gridCounts = grid_.isEmpty () ? QMap<QString, QVector<int>> {} : wb.counts (K::Grid, grid_, 0, rec.continent, conf);
     auto const dxccCounts = dxcc.isEmpty () ? QMap<QString, QVector<int>> {} : wb.counts (K::Dxcc, dxcc, 0, rec.continent, conf);
     auto sum = [] (QVector<int> const& r) {int s = 0; for (int x : r) s += x; return s;};
 
-    QVector<int> tot (3, 0);
     for (int i = 0; i <= kRows; ++i)
       {
         bool const last = i == kRows;
-        QVector<int> r = last ? tot : counts.value (kBands[i].adif, QVector<int> (3, 0));
-        if (!last) for (int k = 0; k < 3; ++k) tot[k] += r[k];
+        // colonne: FT8, FT4, altri, totale della banda (elementi diversi, non la somma)
+        QVector<int> r = counts.value (last ? QString {} : QString {kBands[i].adif}, QVector<int> (4, 0));
         QStringList cells {last ? tr ("Tot.") : QString::fromUtf8 (kBands[i].label)};
-        for (int k = 0; k < 3; ++k) cells << QString::number (r[k]);
-        cells << QString::number (sum (r));
+        for (int k = 0; k < 4; ++k) cells << QString::number (r[k]);
         QColor bg = Qt::white;
         bool current {false};
         if (last) bg = QColor {0xe6, 0xe8, 0xf0};
