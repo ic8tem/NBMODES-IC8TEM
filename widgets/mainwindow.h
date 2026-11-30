@@ -1445,6 +1445,9 @@ private:
   bool nbmTxLimitsOk ();   // G4 popup 8: true = trasmetti
   void nbmAlc (Transceiver::TransceiverState const&);   // R4: ALC letto, Vol TX abbassato se l'ALC lavora
   unsigned m_nbmAlc {0};
+  int m_nbmPowerW {0};
+  unsigned m_nbmSwr {0};
+  void nbmRefreshStatusCard ();
   qint64 m_nbmAlcLastStep {0};
   QString nbmWsprSpotLine (QStringList const& rxFields, QString const& rxLine, QColor * bg, QColor * fg, bool * strike, bool * bold);
   void nbmLevel (float db, float peakDb);   // barra di livello MS (0 dB = rumore giusto)

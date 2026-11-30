@@ -24,7 +24,7 @@ jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: 1.0.0-rc4p${{ inputs.suffix }}
+      version: 1.0.0-rc4q${{ inputs.suffix }}
       hamlib_branch: ${{ inputs.hamlib_branch || '4.7.2' }}
       artifact_retention_days: 30
 
@@ -32,11 +32,11 @@ jobs:
     needs: windows
     runs-on: ubuntu-latest
     env:
-      NBM_VERSION: 1.0.0-rc4p${{ inputs.suffix }}
+      NBM_VERSION: 1.0.0-rc4q${{ inputs.suffix }}
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.0.0-rc4p${{ inputs.suffix }}-windows-x86_64-installer
+          name: wsjtx-1.0.0-rc4q${{ inputs.suffix }}-windows-x86_64-installer
           path: out
       - name: Draft release (owner only)
         env:
@@ -45,6 +45,12 @@ jobs:
           ls -la out
           cat > notes.md <<'NOTE'
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
+
+          1.0.0-rc4q (30/11 notte). Barra di stato tolta definitivamente: il numero di decodifiche di WSJT-X
+          si sommava tra periodi (azzerato solo al passaggio 50, il decoder NBM chiude al 49); vale quello in alto.
+          Riquadro Stato: potenza TX e ROS (non piu' accanto a Vol TX), ricezione/trasmissione, periodo n/15 s,
+          watchdog WD e ultimo messaggio trasmesso. Fascia bande: «Bande: File › Impostazioni › Frequenze»
+          cliccabile, apre la scheda giusta. Log verboso: testo di ogni TX con contatore del watchdog e riga WATCHDOG.
 
           1.0.0-rc4p (30/11 sera). N2: le righe grigie delle decodifiche dubbie erano troppe e, controllate in aria,
           buone: la regola e' tolta dallo schermo. La rete scrive solo nel registro dettagliato («N2 DUBBIA»), per

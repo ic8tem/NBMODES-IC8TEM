@@ -97,6 +97,7 @@ public:
   Q_SIGNAL void ui_language_preference_changed (QString const&) const;
 
   void select_tab (int);
+  void select_frequencies_tab ();   // NBMODES: link «bande» della fascia in alto
   int exec ();
   bool is_active () const;
 

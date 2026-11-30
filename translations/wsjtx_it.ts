@@ -11528,6 +11528,18 @@ Se altre istanze condividono questo log, perdono anche loro questi contatti.</tr
         <translation>CAT: %1</translation>
     </message>
     <message>
+        <source>TX power %1 · SWR %2</source>
+        <translation>Potenza TX %1 · ROS %2</translation>
+    </message>
+    <message>
+        <source>period %1/%2 s</source>
+        <translation>periodo %1/%2 s</translation>
+    </message>
+    <message>
+        <source>%1 W</source>
+        <translation>%1 W</translation>
+    </message>
+    <message>
         <source>TX delay %1 ms</source>
         <translation>TX delay %1 ms</translation>
     </message>
@@ -18602,6 +18614,16 @@ a cura di Costantino IC8TEM</translation>
     <message>
         <source>%1: coming in the next versions</source>
         <translation>%1: in arrivo nelle prossime versioni</translation>
+    </message>
+    <message>
+        <source>Bands: File › Settings › Frequencies</source>
+        <translation>Bande: File › Impostazioni › Frequenze</translation>
+    </message>
+    <message>
+        <source>The bands shown are those with a working frequency for the current mode.
+Click to add or remove them: File › Settings › Frequencies tab.</source>
+        <translation>Le bande mostrate sono quelle con una frequenza di lavoro per il modo attuale.
+Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.</translation>
     </message>
     <message>
         <source>bands chosen in Configuration</source>

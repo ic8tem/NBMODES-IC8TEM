@@ -2058,6 +2058,10 @@ MainWindow::MainWindow(QDir const& temp_directory,
         bars->addModeGroup (QList<MI> {{"PI4", nullptr}, {"WSPR", ui->actionWSPR}, {"Echo", ui->actionEcho}});
         connect (bars, &nbm::TopBars::openSpectrum, this, &MainWindow::on_actionWide_Waterfall_triggered);
         connect (bars, &nbm::TopBars::openMsDisplay, this, &MainWindow::nbmShowMsDisplaySoon);
+        connect (bars, &nbm::TopBars::openBandSettings, this, [this] {
+            m_config.select_frequencies_tab ();
+            QTimer::singleShot (0, this, SLOT (on_actionSettings_triggered ()));
+          });
         connect (bars, &nbm::TopBars::openSpotMap, this, [this] {
             // mappa degli spot WSPR del mio nominativo (pagina pubblica di wspr.rocks)
             QDesktopServices::openUrl (QUrl {QString {"https://wspr.rocks/livequery/?callsign=%1"}.arg (m_config.my_callsign ())});
@@ -8809,6 +8813,10 @@ void MainWindow::guiUpdate()
 
   if (g_iptt == 1 && m_iptt0 == 0) {
     auto const& current_message = QString::fromLatin1 (msgsent);
+    // NBMODES: il testo trasmesso resta nel log verboso, con il contatore del watchdog
+    LOG_INFO ("TX: messaggio \"" << current_message.trimmed ().toStdString () << "\" a " << ui->TxFreqSpinBox->value ()
+              << " Hz, watchdog " << m_idleMinutes << "/" << m_config.watchdog () << " min"
+              << (current_message != m_msgSent0 ? " (messaggio nuovo: watchdog azzerato)" : ""));
     if(m_config.watchdog () && m_mode!="WSPR" && m_mode!="FST4W"
        && current_message != m_msgSent0) {
       tx_watchdog (false);  // in case we are auto sequencing
@@ -12766,21 +12774,13 @@ void MainWindow::updateRigMeters (Transceiver::TransceiverState const& s)
 
   if (enabled && s.online () && s.power () && (s.ptt () || m_transmitting || m_tune))
     {
-      auto const power = round (s.power () / 1000.);
-      ui->label->setText ((m_mode == "WSPR" ? tr ("Pwr TX %1 W") : tr ("Vol TX %1 W")).arg (power));
-      if (power >= 100)
-        {
-          auto const point_size = m_config.text_font ().pointSizeF ();
-          ui->label->setMinimumWidth (2.8 * point_size + 16);
-          ui->outAttenuation->setMinimumWidth (2.8 * point_size + 16);
-        }
+      // NBMODES: la potenza va nel riquadro Stato, non accanto a Vol TX
+      m_nbmPowerW = round (s.power () / 1000.);
     }
-  else
-    {
-      ui->label->setText (m_mode == "WSPR" ? tr ("Pwr TX") : tr ("Vol TX"));
-    }
+  ui->label->setText (m_mode == "WSPR" ? tr ("Pwr TX") : tr ("Vol TX"));
 
   auto const swr = enabled && s.online () ? s.swr () : 0;
+  if (swr) m_nbmSwr = swr;   // in RX resta l'ultimo valore letto in TX
   QString style;
   if (swr > 200)
     {
@@ -14603,6 +14603,8 @@ void MainWindow::tx_watchdog (bool triggered)
   m_tx_watchdog = triggered;
   if (triggered)
     {
+      LOG_WARN ("WATCHDOG: TX fermata dopo " << m_idleMinutes << " min con lo stesso messaggio \""
+                << m_msgSent0.trimmed ().toStdString () << "\" (limite " << m_config.watchdog () << " min)");
       noteTxStopReason (TxEvidence::TxStopReason::Watchdog);
       m_bTxTime=false;
       if (m_tune) stop_tuning ();
