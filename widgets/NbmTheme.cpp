@@ -230,8 +230,7 @@ namespace nbm
     if (loadInterFont ())
       {
         f.setFamily ("Inter");
-        auto const size = systemFont.pointSizeF () > 0 ? systemFont.pointSizeF () : 9.;
-        f.setPointSizeF (size * 0.9);
+        f.setPointSizeF (9.75);   // 13 px a 96 dpi, come YA-NEC
       }
     return f;
   }

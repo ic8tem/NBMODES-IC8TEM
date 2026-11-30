@@ -908,8 +908,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // ---------------------------------------------------------------- colonna destra
   auto * aside = new QWidget {body};
   mk.aside = aside;
-  aside->setMinimumWidth (260);
-  aside->setMaximumWidth (380);
+  aside->setMinimumWidth (310);
+  aside->setMaximumWidth (400);
   auto * asideLayout = new QVBoxLayout {aside};
   mk.asideLayout = asideLayout;
   asideLayout->setContentsMargins (0, 0, 0, 0);
