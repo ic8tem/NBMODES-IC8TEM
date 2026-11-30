@@ -24,7 +24,7 @@ jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: 1.0.0-rc4j${{ inputs.suffix }}
+      version: 1.0.0-rc4k${{ inputs.suffix }}
       hamlib_branch: ${{ inputs.hamlib_branch || '4.7.2' }}
       artifact_retention_days: 30
 
@@ -32,11 +32,11 @@ jobs:
     needs: windows
     runs-on: ubuntu-latest
     env:
-      NBM_VERSION: 1.0.0-rc4j${{ inputs.suffix }}
+      NBM_VERSION: 1.0.0-rc4k${{ inputs.suffix }}
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.0.0-rc4j${{ inputs.suffix }}-windows-x86_64-installer
+          name: wsjtx-1.0.0-rc4k${{ inputs.suffix }}-windows-x86_64-installer
           path: out
       - name: Draft release (owner only)
         env:
@@ -45,6 +45,11 @@ jobs:
           ls -la out
           cat > notes.md <<'NOTE'
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
+
+          1.0.0-rc4k (30/11 pomeriggio). T1, meno memoria: il buffer audio di ricezione non diventa piu'
+          tutto residente all'avvio (43 MB per 30 minuti di audio, di cui in FT8 servono 15 secondi): circa
+          40 MB in meno per NBMODES, stesse decodifiche e stessa CPU. Prova facoltativa con Hamlib 5
+          (compilazione separata «-h5»).
 
           1.0.0-rc4j (30/11 ore 9). Aiuto › JTDX in parallelo (confronto): NBMODES apre JTDX con una copia della sua
           configurazione senza CAT ne' PTT (VOX), senza UDP e PSKReporter; nel registro le decodifiche di JTDX e,

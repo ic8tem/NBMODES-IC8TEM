@@ -12,10 +12,19 @@ script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 git clone --depth 1 --branch "$branch" \
   https://github.com/Hamlib/Hamlib.git hamlib-src
-git -C hamlib-src apply --check "$script_dir/../patches/hamlib-funcube-windows-hid.patch"
-git -C hamlib-src apply "$script_dir/../patches/hamlib-funcube-windows-hid.patch"
-git -C hamlib-src apply --check "$script_dir/../patches/hamlib-windows-precise-time.patch"
-git -C hamlib-src apply "$script_dir/../patches/hamlib-windows-precise-time.patch"
+# NBMODES-IC8TEM: sulla 4.7.x le patch si applicano esatte; su Hamlib 5 (master) il codice si e'
+# spostato di qualche riga, quindi si riprova con patch e un po' di tolleranza (fuzz 3).
+apply_patch () {
+  local p="$script_dir/../patches/$1"
+  if git -C hamlib-src apply --check "$p" 2>/dev/null; then
+    git -C hamlib-src apply "$p"
+  else
+    echo "::warning::$1: git apply fails on $branch, retrying with patch -F3"
+    (cd hamlib-src && patch -p1 -F3 --no-backup-if-mismatch < "$p")
+  fi
+}
+apply_patch hamlib-funcube-windows-hid.patch
+apply_patch hamlib-windows-precise-time.patch
 python3 "$script_dir/tests/test_hamlib_funcube_patch.py" hamlib-src
 cd hamlib-src
 ./bootstrap

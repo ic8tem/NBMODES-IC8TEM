@@ -1,0 +1,127 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>NBMODES – Caccia (Wait &amp; Pounce+) da WSJT-Z – proposta 30/11</title>
+<style>
+@font-face{font-family:Inter;src:url(../../fonts/Inter-Regular.ttf);font-weight:400}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-Medium.ttf);font-weight:500}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-Bold.ttf);font-weight:700}
+:root{--back:#F0F0F0;--panel:#fff;--head:#E6E8F0;--border:#D5DCEA;--fore:#000;--fore2:#1B2430;--muted:#6D6D6D;--bar:#1E293B;--barborder:#2C384F;--barfore:#E2E8F0;--barmuted:#94A3B8;--barbtn:#475569;--accent:#1F6FD1;--accentsoft:#EBF5FF;--pill:#fff;--pillfore:#2554A0;--pillborder:#D5DCEA;--green:#139650}
+*{box-sizing:border-box}
+body{margin:0;background:var(--back);color:var(--fore);font-family:Inter,'Segoe UI',sans-serif;font-size:13px;width:1440px}
+.bar{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--bar);color:var(--barfore)}
+.bar .t{font-size:22px;font-weight:700}.bar .s{color:var(--barmuted);line-height:1.25;font-size:12px}
+.bar nav a{color:var(--barfore);padding:6px 10px;text-decoration:none}
+.bar .r{margin-left:auto;display:flex;gap:8px}.bar .r a{color:var(--barfore);border:1px solid var(--barbtn);border-radius:6px;padding:7px 12px;text-decoration:none}
+.strip{display:flex;align-items:center;gap:6px;padding:9px 20px;border-bottom:1px solid var(--border)}
+.strip .l{color:var(--muted);width:44px}
+.pill{background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit}
+.pill.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.sep{width:1px;height:18px;background:var(--border);margin:0 4px}
+.body{display:grid;grid-template-columns:1.25fr 0.85fr 300px;gap:16px;padding:16px 20px}
+.card{min-width:0;overflow:hidden;background:var(--panel);border:1px solid var(--border);border-radius:8px}
+.ph{display:flex;align-items:center;gap:14px;background:var(--head);padding:8px 12px;border-radius:8px 8px 0 0;border-bottom:1px solid var(--border)}
+.ph b{color:var(--fore2);white-space:nowrap}.ph .c{white-space:nowrap;margin-left:auto;color:var(--muted);font-size:12px}
+.stat{white-space:nowrap;font-size:11.5px;color:var(--fore2);background:#fff;border:1px solid var(--border);border-radius:10px;padding:2px 9px}
+.stat em{font-style:normal;color:var(--green);font-weight:600}
+.dec{font-family:"Courier New",monospace;font-size:13px;line-height:20px;padding:8px 12px;height:250px}
+.dec div{white-space:pre}
+.dot{color:var(--green)}
+.new{background:#2fb7a6}.tx{background:#f0e800}.me{color:#d00;font-weight:700}.gray{color:#888}
+.side .card{padding:12px 14px;margin-bottom:14px}
+.side h4{margin:0 0 8px;font-size:13px}
+.row{display:flex;align-items:center;gap:8px;margin:7px 0}
+.cb{width:16px;height:16px;border-radius:4px;border:1px solid var(--muted);display:inline-block;background:#fff;vertical-align:middle}
+.cb.on{background:var(--accent);border-color:var(--accent);position:relative}
+.cb.on:after{content:"";position:absolute;left:4.5px;top:1.5px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.sel{border:1px solid var(--pillborder);border-bottom-color:var(--muted);border-radius:4px;padding:4px 26px 4px 8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M1.5 3.5 5 7l3.5-3.5' fill='none' stroke='%23465060' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 8px center;display:inline-block;min-width:60px}
+.btn{white-space:nowrap;border:1px solid var(--pillborder);border-bottom-color:var(--muted);border-radius:4px;padding:5px 12px;background:#fff;font:inherit;display:inline-block}
+.btn.acc{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ml{margin-left:auto}
+.qso{grid-column:1 / 3;padding:14px 16px;display:grid;grid-template-columns:330px 1fr;gap:18px}
+.freq{font-family:"Courier New",monospace;font-size:28px;font-weight:700;letter-spacing:1px}
+.per{height:24px;border:1px solid #c6cbd2;border-radius:4px;position:relative;background:#fff;margin:6px 0;font-weight:600;font-size:12px;display:flex;align-items:center;justify-content:center}
+.per i{position:absolute;left:0;top:0;bottom:0;width:46%;background:#13965033;border-radius:3px}
+.per span{position:relative}
+.lbl{color:var(--muted);font-size:12px;margin:8px 0 3px}
+.in{border:1px solid var(--pillborder);border-bottom-color:var(--muted);border-radius:4px;padding:5px 8px;background:#fff;font-family:"Courier New",monospace}
+.txg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.txg .in{font-size:12px}
+.txg .in b{font-family:Inter;font-weight:500;color:var(--muted);margin-right:6px;font-size:11px}
+.cmds{border-top:1px solid var(--border);margin-top:10px;padding-top:10px}
+.cmds .row{flex-wrap:wrap;gap:10px;margin:6px 0}
+.spin{border:1px solid var(--pillborder);border-bottom-color:var(--muted);border-radius:4px;padding:4px 22px 4px 8px;background:#fff;position:relative;display:inline-block;min-width:74px}
+.spin:after{content:"⌃\a⌄";white-space:pre;position:absolute;right:6px;top:-2px;font-size:9px;line-height:10px;color:#465060}
+.big{display:flex;gap:8px;margin-top:12px;align-items:center}
+.big .btn{padding:8px 18px;font-size:14px;border-radius:6px}
+.y{background:#ffef3a}
+.vol{white-space:nowrap;display:flex;gap:16px;align-items:center;margin-top:10px;color:var(--muted);font-size:12px}
+.sl{width:110px;height:4px;background:var(--accent);border-radius:2px;position:relative}.sl:after{content:"";position:absolute;left:50%;top:-6px;width:12px;height:16px;border-radius:6px;background:#fff;border:1px solid var(--accent)}
+.legend{display:flex;gap:18px;align-items:center;background:var(--bar);color:var(--barmuted);padding:7px 20px;font-size:12px}
+.clock{margin-left:auto;color:var(--barfore);font-weight:700;font-size:13px}
+.clock small{font-weight:600;color:#7fe0a6;margin-left:8px}
+.nt{position:absolute;background:#fff4c2;border:1px solid #e0b400;border-radius:6px;padding:4px 8px;font-size:11px;color:#5a4500;max-width:210px;box-shadow:0 2px 6px #0002}
+.n{display:inline-block;width:18px;height:18px;border-radius:9px;background:#e0b400;color:#fff;font-weight:700;font-size:11px;text-align:center;line-height:18px;margin-right:4px}
+</style><style>
+body{width:1180px}
+.wrap{display:grid;grid-template-columns:1fr 360px;gap:16px;padding:16px 20px}
+.tog{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--accent);border-radius:6px;padding:8px 16px;font-weight:600;color:#fff;background:var(--accent);font-size:14px}
+.tog .led{width:9px;height:9px;border-radius:50%;background:#7CFC9A;box-shadow:0 0 6px #7CFC9A}
+.togoff{background:#fff;color:var(--pillfore);border-color:var(--pillborder)}
+.togoff .led{background:#bbb;box-shadow:none}
+.hint{font-size:11.5px;color:var(--muted);line-height:1.4}
+.chip{display:inline-block;font-family:"Courier New",monospace;border:1px solid var(--pillborder);border-radius:10px;padding:1px 8px;margin:2px 3px 2px 0;background:#fff}
+.chip.first{background:#ffef3a;border-color:#d6c500}
+.sec{font-size:12px;font-weight:600;color:var(--fore2);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.4px}
+.st{font-size:12px;background:var(--accentsoft);border:1px solid #cfe3fb;border-radius:6px;padding:7px 10px;margin-top:10px;line-height:1.5}
+.st b{color:var(--accent)}
+.n{font-size:10px;color:#fff;background:#c0392b;border-radius:8px;padding:1px 6px;margin-left:6px}
+h3{margin:0 0 2px;font-size:15px}
+.cap{font-size:12px;color:var(--muted);margin:0 20px}
+</style></head><body>
+<div class="bar"><span class="t">NBMODES-IC8TEM</span><span class="s">Caccia (Wait &amp; Pounce+)<br>funzioni studiate da WSJT-Z (SQ9FVE e coll., GPLv3)</span></div>
+<p class="cap" style="margin-top:12px">1) Nella scheda QSO, accanto ad «Auto Seq»: un solo pulsante accende o spegne tutte le funzioni di caccia. Spento = NBMODES si comporta come oggi.</p>
+<div class="wrap">
+ <div>
+  <div class="card qso" style="grid-template-columns:1fr;display:block">
+   <div class="row" style="gap:12px;flex-wrap:wrap">
+    <span><span class="cb on"></span> Auto Seq</span><span class="sel">CQ: nessuno</span>
+    <span class="btn">Genera messaggi standard</span><span class="btn">Log QSO</span><span class="btn">Cancella</span>
+    <span class="tog ml"><span class="led"></span>Caccia W&amp;P+</span>
+    <span class="btn">⚙</span>
+   </div>
+   <div class="st"><b>Caccia attiva</b> · obiettivo <b>JA2ORW</b> (coda 1 di 3) · prossimo criterio: nuovo DXCC su 15m · QSO in questa sessione 4 / 20 · Auto CQ 3/10 · ascolto: 0 cicli · <span style="color:#c0392b">si ferma da sola se non premi nulla per 10 minuti</span></div>
+  </div>
+  <p class="cap" style="margin:14px 0 6px">2) Righe dell'Attività di banda: chi è in coda ha il segno ▶ e chi mi ha ricevuto (PSKReporter) ha la priorità.</p>
+  <div class="card"><div class="ph"><b>Attività di banda</b><span class="c">UTC · dB · DT · Freq · Messaggio</span></div>
+   <div class="dec" style="height:auto">
+<div>071100 -13 -0.6 1527 ~  CQ JA2ORW PM95          Japan   ▶ 1</div>
+<div class="gray">071100 -18  0.1 2806 ~  YT7DX JI1CNA -20             ●</div>
+<div>071100  -4  0.1 2664 ~  CQ VK3ABC QF22          Australia ▶ 2  📶</div>
+<div class="gray">071130 -10  0.2  341 ~  OM5BS 3D2USU -02</div>
+<div>071130  -9  0.1 1910 ~  CQ DX 5H3XYZ KI93       Tanzania ▶ 3</div>
+   </div></div>
+ </div>
+ <div class="side">
+  <div class="card"><h3>Caccia W&amp;P+</h3><div class="hint">si apre con ⚙ accanto al pulsante</div>
+   <div class="sec">Bersaglio</div>
+   <div class="row"><span class="cb on"></span> Aggancia un nominativo fino a fine QSO (Pounce)</div>
+   <div class="row"><span class="cb on"></span> Coda di priorità <span class="ml note">doppio clic + Ctrl = aggiungi</span></div>
+   <div><span class="chip first">JA2ORW</span><span class="chip">VK3ABC</span><span class="chip">5H3XYZ</span></div>
+   <div class="sec">Chi chiamare dopo (Auto Call Next)</div>
+   <div class="row"><span class="cb on"></span> Nuovo DXCC</div>
+   <div class="row"><span class="cb on"></span> Nuovo quadrato / nuova banda</div>
+   <div class="row"><span class="cb"></span> Solo utenti LoTW</div>
+   <div class="row"><span class="cb on"></span> Prima chi mi riceve (PSKReporter) 📶</div>
+   <div class="row">SNR minimo <span class="spin">-18 dB</span> Continenti <span class="sel">tutti</span></div>
+   <div class="sec">Automatico (Auto CQ / Auto Answer)</div>
+   <div class="row"><span class="cb on"></span> Auto CQ: chiama CQ da solo <span class="spin">10 volte</span></div>
+   <div class="row"><span class="cb on"></span> Auto Answer: risponde da solo ai filtrati</div>
+   <div class="row"><span class="cb"></span> Alterna CQ e risposte</div>
+   <div class="sec">Limiti e sicurezza</div>
+   <div class="row">QSO per sessione <span class="spin">20</span></div>
+   <div class="row">Ascolto senza TX ogni <span class="spin">10 QSO</span> per <span class="spin">2 cicli</span></div>
+   <div class="row"><span class="cb on"></span> RR73 rapido (doppio clic su Tx2)</div>
+   <div class="row"><span class="cb on"></span> Fermati se l'operatore non tocca nulla per <span class="spin">10 min</span></div>
+   <div class="hint" style="margin-top:8px">Il watchdog TX e lo stop per inattività restano sempre a portata di mano; si spengono a scelta.</div>
+  </div>
+ </div>
+</div></body></html>
