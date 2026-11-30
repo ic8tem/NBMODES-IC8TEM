@@ -202,7 +202,7 @@ runs:
     - name: Verify Hamlib prefix
       shell: msys2 {0}
       run: |
-        test -f "${{ steps.paths.outputs.hamlib_prefix }}/bin/libhamlib-4.dll"
+        ls "${{ steps.paths.outputs.hamlib_prefix }}"/bin/libhamlib-*.dll   # 4 (4.7.x) o 5 (Hamlib 5, NBMODES opzionale)
         test -f "${{ steps.paths.outputs.hamlib_prefix }}/bin/rigctl.exe"
         test -f "${{ steps.paths.outputs.hamlib_prefix }}/bin/rigctld.exe"
         test -f "${{ steps.paths.outputs.hamlib_prefix }}/bin/rigctlcom.exe"

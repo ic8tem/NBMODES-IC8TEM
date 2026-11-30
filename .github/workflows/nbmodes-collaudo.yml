@@ -7,6 +7,13 @@ on:
   push:
     branches: [collaudo]
   workflow_dispatch:
+    inputs:
+      hamlib_branch:
+        description: "Hamlib (4.7.2 = ufficiale; master = Hamlib 5 in sviluppo)"
+        default: "4.7.2"
+      suffix:
+        description: "suffisso della versione per le compilazioni di prova (es. -h5)"
+        default: ""
 
 permissions:
   contents: write
@@ -17,19 +24,19 @@ jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: 1.0.0-rc4j
-      hamlib_branch: "4.7.2"
+      version: 1.0.0-rc4j${{ inputs.suffix }}
+      hamlib_branch: ${{ inputs.hamlib_branch || '4.7.2' }}
       artifact_retention_days: 30
 
   draft:
     needs: windows
     runs-on: ubuntu-latest
     env:
-      NBM_VERSION: 1.0.0-rc4j
+      NBM_VERSION: 1.0.0-rc4j${{ inputs.suffix }}
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.0.0-rc4j-windows-x86_64-installer
+          name: wsjtx-1.0.0-rc4j${{ inputs.suffix }}-windows-x86_64-installer
           path: out
       - name: Draft release (owner only)
         env:
