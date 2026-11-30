@@ -2110,6 +2110,7 @@ void MainWindow::nbmApplyWorkedStyle ()
   st.color = dark ? QColor {0x00, 0xbf, 0x00} : QColor {0x00, 0xff, 0x00};   // JTDX colorWorkedCall(_dark)
   st.pskUnderline = m_settings->value ("NBM/PskUnderline", true).toBool ();
   st.lotwMark = m_settings->value ("NBM/LotwMark", true).toBool ();
+  st.pskMark = qBound (0, m_settings->value ("NBM/PskMark", 0).toInt (), 2);
   if (m_nbmPsk)
     {
       m_nbmPsk->setMyCall (m_config.my_callsign ());

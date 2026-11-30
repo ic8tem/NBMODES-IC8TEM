@@ -2108,6 +2108,24 @@ MainWindow::MainWindow(QDir const& temp_directory,
       connect (under, &QAction::toggled, strike, [strike] (bool on) {if (on) strike->setChecked (false);});
       sub->addSeparator ();
       add (tr ("Yellow underline: has copied me (PSKReporter)"), "NBM/PskUnderline", true);
+      {
+        // come segnare «mi ha ricevuto»: linea gialla, linea gialla spessa (3x) o rombo giallo
+        auto * group = new QActionGroup {sub};
+        int const cur = m_settings->value ("NBM/PskMark", 0).toInt ();
+        int i = 0;
+        for (auto const& t : {tr ("   as a thin yellow line"), tr ("   as a thick yellow line (3x)"), tr ("   as a yellow diamond")})
+          {
+            auto * a = sub->addAction (t);
+            a->setCheckable (true);
+            a->setChecked (i == cur);
+            group->addAction (a);
+            connect (a, &QAction::triggered, this, [this, i] {
+                m_settings->setValue ("NBM/PskMark", i);
+                nbmApplyWorkedStyle ();
+              });
+            ++i;
+          }
+      }
       add (tr ("LoTW mark at the end of the line"), "NBM/LotwMark", true);
       m_nbmPsk = new nbm::PskHeard {&m_network_manager, this};
       nbmApplyWorkedStyle ();

@@ -29,6 +29,7 @@ namespace nbm
     bool everyLine {true};           // colore su tutte le righe (CQ, rapporti, RRR, 73)
     bool pskUnderline {true};        // sottolineatura gialla: mi ha ricevuto (PSKReporter)
     bool lotwMark {false};           // segno ● a fine riga per gli utenti LoTW
+    int pskMark {0};                 // segno «mi ha ricevuto»: 0 linea gialla, 1 linea spessa (3x), 2 rombo
   };
   WorkedStyle& workedStyle ();
   QString& colourBand ();      // C5: banda della riga in corso (colori del suo gruppo)
@@ -86,6 +87,7 @@ private:
   void mousePressEvent (QMouseEvent *) override;
   void mouseDoubleClickEvent (QMouseEvent *) override;
   void resizeEvent (QResizeEvent *) override;
+  void paintEvent (QPaintEvent *) override;   // NBMODES: linea spessa, rombo, tratteggio delle doppie righe
 
   bool decodesFromTop () const;
   bool stickyScrollEnabled () const;
@@ -101,6 +103,7 @@ private:
   bool m_nbmPskUnderline {false};
   bool m_nbmUnderline {false};
   bool m_nbmBold {false};
+  int m_nbmBlockMark {0};   // bit 1 linea gialla spessa, 2 rombo giallo, 4 tratteggio (doppia riga Fox)
   QString appendWorkedB4(QString message, DecodeClassification const& classification
                          , QColor * bg, QColor * fg, QString extra
                          , QString const& state = QString {}

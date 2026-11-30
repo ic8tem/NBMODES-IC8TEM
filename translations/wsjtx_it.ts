@@ -12791,6 +12791,18 @@ Controlla l&apos;antenna</translation>
         <source>Locators and DXCC…</source>
         <translation>Locatori e DXCC…</translation>
     </message>
+    <message>
+        <source>   as a thin yellow line</source>
+        <translation>   come linea gialla sottile</translation>
+    </message>
+    <message>
+        <source>   as a thick yellow line (3x)</source>
+        <translation>   come linea gialla spessa (3x)</translation>
+    </message>
+    <message>
+        <source>   as a yellow diamond</source>
+        <translation>   come rombo giallo</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -18837,6 +18849,26 @@ a cura di Costantino IC8TEM</translation>
     <message>
         <source>Continent %1</source>
         <translation>Continente %1</translation>
+    </message>
+    <message>
+        <source>Grids</source>
+        <translation>Quadrati</translation>
+    </message>
+    <message>
+        <source>Callsigns</source>
+        <translation>Nominativi</translation>
+    </message>
+    <message>
+        <source>CQ zones</source>
+        <translation>Zone CQ</translation>
+    </message>
+    <message>
+        <source>ITU zones</source>
+        <translation>Zone ITU</translation>
+    </message>
+    <message>
+        <source>Continents</source>
+        <translation>Continenti</translation>
     </message>
 </context>
 </TS>
