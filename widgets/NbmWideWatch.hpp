@@ -49,6 +49,7 @@ namespace nbm
     QVector<QVector<short>> bufs_;
     QVector<qint64> periods_;
     QQueue<Job> jobs_;
+    int skipped_ {0};
     int current_ {-1};
     QPointer<MshvEngine> engine_;
     QTableWidget * table_;

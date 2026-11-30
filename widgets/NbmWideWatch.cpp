@@ -42,6 +42,30 @@ namespace nbm
     auto * apply = new QPushButton {tr ("Apply"), this};
     row->addWidget (apply);
     v->addLayout (row);
+    // T2 (30/11): un intero segmento di banda a passi di 2,8 kHz (l'audio 200-3000 Hz di ogni canale
+    // copre il passo), per scoprire le spedizioni fuori dalle frequenze standard
+    auto * segRow = new QHBoxLayout;
+    segRow->addWidget (new QLabel {tr ("Whole segment"), this});
+    auto * segBox = new QComboBox {this};
+    struct Seg {char const * name; double lo, hi;};
+    static Seg const segs[] = {{"40 m  7.040-7.080", 7.040, 7.080}, {"30 m  10.130-10.145", 10.130, 10.145},
+                               {"20 m  14.070-14.100", 14.070, 14.100}, {"17 m  18.090-18.110", 18.090, 18.110},
+                               {"15 m  21.070-21.100", 21.070, 21.100}, {"12 m  24.905-24.925", 24.905, 24.925},
+                               {"10 m  28.060-28.100", 28.060, 28.100}};
+    for (auto const& g : segs) segBox->addItem (QString::fromLatin1 (g.name));
+    segRow->addWidget (segBox);
+    auto * fill = new QPushButton {tr ("Fill"), this};
+    fill->setToolTip (tr ("Puts in the list one channel every 2.8 kHz over the whole segment; then press Apply. Channels the decoder cannot follow in time are skipped, the status line says how many"));
+    segRow->addWidget (fill);
+    segRow->addStretch (1);
+    v->addLayout (segRow);
+    connect (fill, &QPushButton::clicked, this, [this, segBox] {
+        auto const& g = segs[qBound (0, segBox->currentIndex (), int (sizeof segs / sizeof segs[0]) - 1)];
+        QStringList t;
+        for (double f = g.lo; f < g.hi - 0.0005; f += 0.0028) t << QString::number (f, 'f', 4);
+        edit_->setText (t.join (", "));
+        LOG_INFO ("Ascolto a banda larga: segmento " << g.name << ", " << t.size () << " canali");
+      });
     table_ = new QTableWidget {0, 6, this};
     table_->setHorizontalHeaderLabels ({tr ("UTC"), tr ("MHz"), tr ("dB"), tr ("Audio Hz"), tr ("Message"), tr ("DXCC")});
     table_->horizontalHeader ()->setSectionResizeMode (4, QHeaderView::Stretch);
@@ -89,6 +113,7 @@ namespace nbm
     bufs_.fill ({}, d.size ());
     periods_.fill (-1, d.size ());
     jobs_.clear ();
+    skipped_ = 0;
     status_->setText (tr ("%1 channels, %2").arg (d.size ()).arg (mode_));
   }
 
@@ -103,7 +128,12 @@ namespace nbm
         if (b.size () > int (per * 12 * 0.8))   // 80% del periodo a 12 kHz
           {
             jobs_.enqueue ({index, QDateTime::fromMSecsSinceEpoch (periods_[index] * per, Qt::UTC).toString ("hhmmss"), b});
-            if (jobs_.size () > 2 * bufs_.size ()) jobs_.dequeue ();   // il decoder non sta al passo: si salta il piu' vecchio
+            if (jobs_.size () > 2 * bufs_.size ())   // il decoder non sta al passo: si salta il piu' vecchio
+              {
+                jobs_.dequeue ();
+                ++skipped_;
+                status_->setText (tr ("%1 channels, %2 - %3 periods skipped: too many channels for this PC").arg (dials_.size ()).arg (mode_).arg (skipped_));
+              }
           }
         b.clear ();
       }
