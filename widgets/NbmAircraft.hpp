@@ -10,6 +10,7 @@
 #include <QDateTime>
 #include <QList>
 #include <QString>
+#include <functional>
 
 namespace nbm
 {
@@ -45,6 +46,14 @@ namespace nbm
     double elevation {0.0};
   };
 
+  // G4 popup 3: dati di LIVETROPOVHF (quote del terreno Copernicus e rifrazione dal GFS); senza, terra 4/3 liscia
+  struct AsEnvironment
+  {
+    double k {4.0 / 3.0};                                  // fattore del raggio terrestre equivalente
+    std::function<double (double lat, double lon)> elevM;  // quota del terreno (m), vuota = terra liscia
+    double antennaM {10.0};                                // antenna sopra il terreno
+  };
+
   namespace aircraft
   {
     // JSON di airplanes.live (v2: {"ac":[{"hex","flight","t","lat","lon","alt_baro","gs","track"}]})
@@ -61,7 +70,10 @@ namespace nbm
 
     // finestre nei prossimi horizonS secondi; corridor = distanza massima dal cammino (km)
     QList<AsWindow> windows (GeoPoint const& me, GeoPoint const& dx, QList<Aircraft> const& planes,
-                             QDateTime const& now, int horizonS = 900, double corridorKm = 25.0);
+                             QDateTime const& now, int horizonS = 900, double corridorKm = 25.0,
+                             AsEnvironment const* env = nullptr);
+    // vista libera dal terreno tra la stazione (quota del suolo + antenna) e l'aereo
+    bool lineOfSight (GeoPoint const& station, GeoPoint const& plane, double planeAltM, AsEnvironment const& env);
 
     // messaggio per la chat KST: "/CQ I4XYZ AS 14:21:05(18s) 14:24:40(12s) 144.174 FT8 1st de IC8TEM"
     QString kstMessage (QString const& dxCall, QList<AsWindow> const& windows, double dialMHz,

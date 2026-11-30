@@ -172,9 +172,33 @@ namespace nbm
       return std::sqrt (2.0 * kReff * h);
     }
 
-    QList<AsWindow> windows (GeoPoint const& me, GeoPoint const& dx, QList<Aircraft> const& planes,
-                             QDateTime const& now, int horizonS, double corridorKm)
+    bool lineOfSight (GeoPoint const& station, GeoPoint const& plane, double planeAltM, AsEnvironment const& env)
     {
+      if (!env.elevM) return true;
+      double const d = distanceKm (station, plane);
+      if (d < 0.5) return true;
+      double const reff = kR * env.k;
+      double const h1 = std::max (0.0, env.elevM (station.lat, station.lon)) + env.antennaM;   // m
+      double const brg = bearingDeg (station, plane);
+      // passo di 250 m vicino alla stazione, poi piu' largo; il terreno oltre 200 km non puo' coprire un aereo in quota
+      double const reach = std::min (d, 200.0);
+      for (double x = 0.25; x < reach; x += (x < 20.0 ? 0.25 : x < 60.0 ? 0.5 : 1.0))
+        {
+          auto const p = destination (station, brg, x);
+          double const ground = std::max (0.0, env.elevM (p.lat, p.lon));
+          double const bulge = x * (d - x) / (2.0 * reff) * 1000.0;           // m
+          double const ray = h1 + (planeAltM - h1) * x / d;
+          if (ground + bulge > ray) return false;
+        }
+      return true;
+    }
+
+    QList<AsWindow> windows (GeoPoint const& me, GeoPoint const& dx, QList<Aircraft> const& planes,
+                             QDateTime const& now, int horizonS, double corridorKm, AsEnvironment const* env)
+    {
+      AsEnvironment const flat;
+      AsEnvironment const& e = env ? *env : flat;
+      double const reffK = kR * e.k;
       QList<AsWindow> out;
       if (!me.valid || !dx.valid) return out;
       double const path = distanceKm (me, dx);
@@ -185,9 +209,11 @@ namespace nbm
         {
           if (a.altFt < 5000.0 || a.gsKt < 60.0) continue;   // solo aerei in volo di crociera o in salita
           double const kmPerS = a.gsKt * 1.852 / 3600.0;
-          double const hor = radioHorizonKm (a.altFt);
+          double const hor = std::sqrt (2.0 * reffK * std::max (0.0, a.altFt * 0.3048 / 1000.0));
           GeoPoint const start {a.lat, a.lon, true};
           int inside = -1;
+          int losAt = -1;
+          bool losOk = true;
           auto close = [&] (int t0, int t1) {
               AsWindow w;
               w.ac = a;
@@ -205,7 +231,7 @@ namespace nbm
               auto const pm = destination (start, a.trackDeg, kmPerS * mid);
               w.azimuth = bearingDeg (me, pm);
               double const d = distanceKm (me, pm);
-              w.elevation = deg (std::atan2 (altKm - d * d / (2.0 * kReff), d));
+              w.elevation = deg (std::atan2 (altKm - d * d / (2.0 * reffK), d));
               out << w;
             };
           for (int t = 0; t <= horizonS; ++t)
@@ -214,7 +240,18 @@ namespace nbm
               double const d1 = distanceKm (me, p), d2 = distanceKm (dx, p);
               double const xt = std::fabs (crossTrackKm (me, dx, p));
               double const at = alongTrackKm (me, dx, p);
-              bool const ok = d1 < hor && d2 < hor && xt < corridorKm && at > 0.0 && at < path;
+              bool ok = d1 < hor && d2 < hor && xt < corridorKm && at > 0.0 && at < path;
+              if (ok && e.elevM)
+                {
+                  // terreno: si ricontrolla ogni 10 s (l'aereo fa 2-3 km), in mezzo vale l'ultimo esito
+                  if (t - losAt >= 10 || losAt < 0)
+                    {
+                      double const altM = a.altFt * 0.3048;
+                      losOk = lineOfSight (me, p, altM, e) && lineOfSight (dx, p, altM, e);
+                      losAt = t;
+                    }
+                  ok = losOk;
+                }
               if (ok && inside < 0) inside = t;
               if (!ok && inside >= 0) {close (inside, t); inside = -1;}
             }

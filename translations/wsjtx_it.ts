@@ -11686,16 +11686,104 @@ Se altre istanze condividono questo log, perdono anche loro questi contatti.</tr
         <translation>Il portachiavi del sistema non è disponibile: il token non è stato salvato.</translation>
     </message>
     <message>
+        <source>LIVETROPOVHF data found</source>
+        <translation>Dati di LIVETROPOVHF trovati</translation>
+    </message>
+    <message>
+        <source>permission</source>
+        <translation>permesso</translation>
+    </message>
+    <message>
+        <source>In %1 there are:</source>
+        <translation>In %1 ci sono:</translation>
+    </message>
+    <message>
+        <source>May I read them for aircraft scatter? &lt;b&gt;Read only&lt;/b&gt;, nothing is changed.</source>
+        <translation>Posso leggerli per l'aircraft scatter? &lt;b&gt;Solo lettura&lt;/b&gt;, niente viene modificato.</translation>
+    </message>
+    <message>
+        <source>Yes, read</source>
+        <translation>Sì, leggi</translation>
+    </message>
+    <message>
+        <source>Choose folder</source>
+        <translation>Scegli cartella</translation>
+    </message>
+    <message>
+        <source>No, I download</source>
+        <translation>No, scarico io</translation>
+    </message>
+    <message>
+        <source>Do not use LIVETROPOVHF data: aircraft scatter keeps the smooth 4/3 earth (NBMODES' own download of terrain and GFS is coming in the next versions).</source>
+        <translation>Non usare i dati di LIVETROPOVHF: l'aircraft scatter resta con la terra liscia 4/3 (lo scaricamento di terreno e GFS da parte di NBMODES arriva nelle prossime versioni).</translation>
+    </message>
+    <message>
+        <source>LIVETROPOVHF Dati folder</source>
+        <translation>Cartella Dati di LIVETROPOVHF</translation>
+    </message>
+    <message>
+        <source>No COP30 tiles or GFS cache in this folder.</source>
+        <translation>In questa cartella non ci sono riquadri COP30 né la cache GFS.</translation>
+    </message>
+    <message>
+        <source>today</source>
+        <translation>oggi</translation>
+    </message>
+    <message>
+        <source>yesterday</source>
+        <translation>ieri</translation>
+    </message>
+    <message>
+        <source>GFS: %1Z run of %2</source>
+        <translation>GFS: corsa %1Z di %2</translation>
+    </message>
+    <message>
+        <source>SDRangel: start failed</source>
+        <translation>SDRangel: avvio non riuscito</translation>
+    </message>
+    <message>
+        <source>Log: %1</source>
+        <translation>Registro: %1</translation>
+    </message>
+    <message>
+        <source>Run the script again</source>
+        <translation>Rilancia lo script</translation>
+    </message>
+    <message>
+        <source>Open log</source>
+        <translation>Apri registro</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
+        <source>SDRangel (all other SDRs; its program or start script in File or DLL, API 127.0.0.1:8091, I/Q on UDP 9998)</source>
+        <translation>SDRangel (tutti gli altri SDR; il programma o lo script di avvio in File o DLL, API 127.0.0.1:8091, I/Q su UDP 9998)</translation>
+    </message>
+    <message>
+        <source>FT8, in the QSO with the DX · always on</source>
+        <translation>FT8, nel QSO col DX · sempre attivo</translation>
+    </message>
+    <message numerus="yes">
+        <source>COP30: %n Copernicus tile(s) (%1)</source>
+        <translation>
+            <numerusform>COP30: %n riquadro Copernicus (%1)</numerusform>
+            <numerusform>COP30: %n riquadri Copernicus (%1)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>SDR source</source>
+        <comment>popup 9 tag</comment>
+        <translation>fonte SDR</translation>
+    </message>
+    <message>
         <source>TX power %1 · SWR %2</source>
         <translation>Potenza TX %1 · ROS %2</translation>
     </message>
     <message>
         <source>period %1/%2 s</source>
         <translation>periodo %1/%2 s</translation>
-    </message>
-    <message>
-        <source>%1 W</source>
-        <translation>%1 W</translation>
     </message>
     <message>
         <source>TX delay %1 ms</source>
@@ -13303,6 +13391,58 @@ Controlla l&apos;antenna</translation>
 </context>
 <context>
     <name>QObject</name>
+    <message>
+        <source>SDRangel: UDP port %1 busy (%2)</source>
+        <translation>SDRangel: porta UDP %1 occupata (%2)</translation>
+    </message>
+    <message>
+        <source>SDRangel running (API %1%2)</source>
+        <translation>SDRangel avviato (API %1%2)</translation>
+    </message>
+    <message>
+        <source>SDRangel not answering on API %1 (start it, or set the program/script in File or DLL)</source>
+        <translation>SDRangel non risponde sull'API %1 (avvialo, o indica il programma/script in File o DLL)</translation>
+    </message>
+    <message>
+        <source>SDRangel not answering on API %1 after starting the script</source>
+        <translation>SDRangel non risponde sull'API %1 dopo l'avvio dello script</translation>
+    </message>
+    <message>
+        <source>no receiving device in SDRangel device set 0 (choose it in SDRangel and save the configuration)</source>
+        <translation>nessun dispositivo di ricezione nel device set 0 di SDRangel (sceglilo in SDRangel e salva la configurazione)</translation>
+    </message>
+    <message>
+        <source>%1: centre frequency not accepted</source>
+        <translation>%1: frequenza centrale non accettata</translation>
+    </message>
+    <message>
+        <source>device %1 not started</source>
+        <translation>dispositivo %1 non avviato</translation>
+    </message>
+    <message>
+        <source>device %1 started</source>
+        <translation>dispositivo %1 avviato</translation>
+    </message>
+    <message>
+        <source>UDP Sink channel not configured</source>
+        <translation>canale UDP Sink non configurato</translation>
+    </message>
+    <message>
+        <source>UDP Sink channel, I/Q 48 kHz on %1 MHz</source>
+        <translation>canale UDP Sink, I/Q 48 kHz su %1 MHz</translation>
+    </message>
+    <message>
+        <source>UDP Sink channel not created (plugin missing in SDRangel?)</source>
+        <translation>canale UDP Sink non creato (manca il plugin in SDRangel?)</translation>
+    </message>
+    <message>
+        <source>I/Q over UDP arriving (port %1)</source>
+        <translation>I/Q via UDP in arrivo (porta %1)</translation>
+    </message>
+    <message>
+        <source>UDP: no packets for 5 s</source>
+        <translation>UDP: nessun pacchetto da 5 s</translation>
+    </message>
     <message>
         <source>priority queue %1</source>
         <translation>coda di priorità %1</translation>

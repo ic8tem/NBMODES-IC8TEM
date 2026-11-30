@@ -176,6 +176,7 @@ set (wsjtx_CXXSRCS
   Audio/NbmSdrExtIo.cpp
   Audio/NbmSdrPlay.cpp
   Audio/NbmSdrTci.cpp
+  Audio/NbmSdrAngel.cpp
   Audio/NbmSdrIcomD3xx.cpp
   Audio/NbmSdrSoundIq.cpp
   widgets/meterwidget.cpp
@@ -228,6 +229,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmCluster.cpp
   widgets/NbmKeychain.cpp
   widgets/NbmUpdater.cpp
+  widgets/NbmLiveTropo.cpp
   widgets/NbmAircraft.cpp
   widgets/NbmPingDisplay.cpp
   widgets/NbmResources.cpp

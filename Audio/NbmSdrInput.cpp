@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+#include "Audio/NbmSdrAngel.hpp"
 #include "Audio/NbmSdrInput.hpp"
 
 #include "Audio/soundin.h"
@@ -141,7 +142,7 @@ namespace nbm
 #if defined (Q_OS_WIN)
     names << "extio";
 #endif
-    names << "sdrplay" << "tci" << "ic7610" << "soundiq";
+    names << "sdrplay" << "tci" << "ic7610" << "soundiq" << "sdrangel";
     return names;
   }
 
@@ -155,6 +156,7 @@ namespace nbm
     if (name == "tci") return makeTciIqBackend ();
     if (name == "ic7610") return makeIcomD3xxBackend ();
     if (name == "soundiq") return makeSoundIqBackend ();
+    if (name == "sdrangel") return makeSdrAngelBackend ();
     return {};
   }
 
