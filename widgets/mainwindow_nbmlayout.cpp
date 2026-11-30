@@ -442,6 +442,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   mk.rxTitle = ui->rh_decodes_title_label;
   ui->verticalLayout_6->removeWidget (ui->decodes_splitter);
   ui->decodes_splitter->setParent (left);
+  // 30/11: cornice di 5 pixel attorno alla finestra, colore del tema, da prendere per ridimensionare
+  setContentsMargins (5, 5, 5, 5);
   // 30/11: bordo fra i due pannelli stretto e visibile, per trascinarlo
   ui->decodes_splitter->setHandleWidth (6);
   ui->decodes_splitter->setStyleSheet (QStringLiteral (
