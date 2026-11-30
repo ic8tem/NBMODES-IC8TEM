@@ -4,6 +4,41 @@ Lista di controllo obbligatoria: prima di ogni versione di collaudo (RC) ogni vo
 come FATTO, PARZIALE o NON ANCORA, e l'elenco va riportato a IC8TEM con la versione.
 Stato aggiornato al 29/11/2026 (rc3).
 
+## Avanzamento al 30/11 sera (stima della compilazione delle funzioni, rc4m)
+Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno in simulazione o in CI.
+100% = fatta e consegnata in una rc; le prove sul campo dell'utente restano a parte.
+
+| Area | Funzioni | Avanzamento |
+|------|----------|-------------|
+| Finestra principale e bozzetti (G1-G18) | tutte fatte tranne G5 (Impostazioni nello stile, bozzetto mancante), G4 popup 3 e 9, G19 da chiarire | 90% |
+| Colori delle decodifiche (C1-C12) | tutte | 100% |
+| Radio, audio, TCI (R1-R10) | mancano R6 (elenco radio WSJT-X+JTDX+MSHV, driver nativi), R8 (QMAP/MAP65), R9 (IC-7610 Main+Sub insieme) | 70% |
+| Multi Answer MSHV (M1-M4) | solo M3 FT8 Activity; M1, M2, M4 nella rc5 | 25% |
+| Bande (B1-B2) | 5/40/70 MHz e crossband da chiarire; coppie RX/TX | 0% |
+| Errori, log, avvio (E1-E5, A3) | tutte | 100% |
+| Distribuzione e collaudo (X1-X8) | X8 in attesa della conferma GitHub | 95% |
+| Lingue (L1-L3) | IT/EN fatte; mancano le altre 24 lingue (L2) | 40% |
+| Decoder e modi (D1-D6) | manca D4: decoder SD di MSHV e superldpc da portare | 85% |
+| Prestazioni (P1-P2, T1) | T1 primo giro fatto (GUI -40 MB); secondo giro sul PC vero | 80% |
+| Reti neurali (N1, N2, N5, N6) | N1 100% (due reti, 48/60 come il periodo intero con il 4% della CPU); N2 FT8/FT4 90% (manca la prova sul campo con JTDX); N5 MS 15% (in simulazione FSK441 quasi senza false: servono disturbi o registrazioni vere); N6 0% | 50% |
+| Ascolto a banda larga e DX (T2, T3, T4) | T2 80% (manca la segnalazione); T3 0% (misura RAM/CPU dei tre modi insieme); T4 0% | 30% |
+| Sorgenti SDR (S1-S8) | S1, S2, S5 fatte; S3, S4, S6, S7 dopo il 4/12 | 45% |
+| Richieste del 30/11 (W, U, A, R10, X7, X8, G19) | A2-A4, R10, X7 fatte; W1 bozzetto; W2, G19 da decidere; U1 in attesa del file | 55% |
+| **Totale (media delle aree)** | | **circa 63%** |
+
+### Funzioni mancanti, in ordine di scaletta
+1. W1 Caccia W&P+ (dopo l'approvazione del bozzetto) e W2 auto-sequenza come JTDX (da decidere)
+2. U1 stati USA (serve state_data.bin)
+3. N5 decodifiche false nei modi MS (disturbi simulati o registrazioni vere), N6 canali T2
+4. T3 segnalazione DX multimodo HF (FT8+FT4+FT2 insieme) e misura RAM/CPU; T2 segnalazione; T4 idee VKVSkimmer
+5. M1, M2, M4 Multi Answer di MSHV con bozzetto (rc5)
+6. D4 decoder SD di MSHV e superldpc
+7. R6 elenco radio completo e driver nativi; R9 IC-7610 Main+Sub; R8 QMAP/MAP65
+8. G5 Impostazioni nello stile (serve il bozzetto); G4 popup 3 (LIVETROPOVHF) e 9 (SDRangel); G19 orologio da chiarire
+9. S3, S4, S6, S7 altre sorgenti SDR (SoapySDR, librerie dirette, OpenHPSDR, rete)
+10. B1, B2 bande e coppie RX/TX (frequenze da chiarire)
+11. L2 le altre 24 lingue
+
 ## Finestra principale e bozzetti
 | # | Requisito | Stato |
 |---|-----------|-------|
@@ -32,6 +67,20 @@ Stato aggiornato al 29/11/2026 (rc3).
 | G18 | Pulsante Monitor verde (non giallo anche col salvataggio dei WAV) | FATTO rc4g |
 | L3 | Fox e Hound non si traducono mai (niente «volpe», «cane da caccia») | FATTO rc4f |
 | X6 | Consegna rc4f lunedi' 30/11 ore 7:00 (funzioni FT8 immediate prima di T1) | VINCOLO |
+
+## Richieste del 30/11 (giornata)
+| # | Requisito | Stato |
+|---|-----------|-------|
+| W1 | Caccia W&P+ (dai fork di WSJT-Z: sq9fve/wsjt-z, SpudGunMan/WSJT-Zed, sblanchard/wsjt-z, alanmimms/WSJT-Z; W7PP/Fork vuoto): un pulsante accende/spegne Pounce, coda di priorita', Auto Call Next (nuovo DXCC/quadrato/banda, LoTW, SNR, continenti), prima chi mi riceve (PSKReporter), Auto CQ, Auto Answer, alternanza, limiti QSO, ascolto senza TX, RR73 rapido, stop per inattivita' (facoltativo) | BOZZETTO in attesa di approvazione (docs/bozzetti/Caccia-proposta.*) |
+| W2 | Auto-sequenza come JTDX: seguire chi risponde poco dopo che ho cambiato chiamata | DA DECIDERE (chiesto all'utente) |
+| U1 | Stati USA corretti con state_data.bin di JTDX | IN ATTESA del file (SourceForge non raggiungibile da qui; sorgenti JTDX pubblici fermi al 2022) |
+| A2 | Doppio clic che ricopia nominativo e locatore anche con il pallino LoTW; DXCC su ogni riga (anche rapporti) | FATTO rc4i |
+| A3 | Registro dettagliato: caratteristiche del PC all'avvio, CPU/RAM per decodifica, righe per sistema, ogni decodifica per intero (RX), messaggi per me con esito dell'auto-sequenza, doppio clic | FATTO rc4i/rc4j |
+| A4 | JTDX in parallelo nei collaudi, aperto in automatico senza CAT/PTT, confronto per periodo, ripristino alla chiusura | FATTO rc4j (da provare sul PC con JTDX) |
+| R10 | Hamlib 5 facoltativo (compilazione separata «-h5»: IC-7610/IC-9700 in rete LAN) | FATTO rc4k-h5 (prova; Hamlib 5 non ancora pubblicata) |
+| X7 | CI: libwinpthread 14.0.0.r757 di MSYS2 importa API di Windows 8: riportata alla versione compatibile con Windows 7 | FATTO (passo «Pin winpthreads») |
+| X8 | Collaboratori l-papadopol e IZ0JNY con permesso Write su NBMODES-IC8TEM | IN ATTESA della conferma di accesso GitHub dell'utente |
+| G19 | Orologio/periodo «come JTDX»: la versione fatta non e' quella voluta | DA CHIARIRE con l'utente |
 
 ## Colori delle decodifiche (stile JTDX, bozzetto Colori)
 | # | Requisito | Stato |
@@ -125,6 +174,8 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 |---|-----------|-------|
 | N1 | Rete neurale piccola (solo CPU) che riconosce i ping nel display MS (meteora, aereo, scintilla, portante) e sceglie da sola le zone da ridecodificare; da accendere/spegnere, mai al posto del decoder | IN CORSO per 1/12: prima versione funzionante (casella «Auto (rete neurale)» nel display MS, rete 12-24-5 su periodi simulati: meteore 75%, scintille 93%, portanti 90%); da migliorare e misurare prima/dopo Misura 30/11 sera (60 periodi MSK144 simulati, 30 s, meteore/aerei/scintille/portanti, bench nbm_msk144_bench con zona): decodifica Deep del periodo intero 46/60 (48/60 con ZAP+NB2) in 686 s di CPU; solo le zone scelte dalla rete (meteora/aereo) 39/60 (40/60) in 9 s, cioe' l'85% delle decodifiche con l'1,3% della CPU; tutte le zone tranne le portanti 41/60 (42/60) in 50 s. I periodi mancanti avevano ping sotto la soglia di 4 dB della segmentazione: con 3 dB 41/60 (42), con 2 dB 43/60 (44/60 con ZAP+NB2) in 13-17 s, cioe' il 93% delle decodifiche con il 2% della CPU; nel programma la rete ora usa 2 dB e fino a 12 zone per periodo. Seconda rete (30/11 sera, richiesta di IC8TEM): impara se una zona si decodifica (200 periodi simulati, 3123 zone provate nel decoder, rete 20-16-1); il periodo si taglia a 1,5 dB, le zone si ordinano per probabilita' e si provano le prime 4: 48/60 decodificati con ZAP+NB2, uguale alla decodifica Deep del periodo intero (48/60), in 30 s invece di 686 s. |
 | N2 | Rete neurale per il filtro delle false decodifiche (SNR, errori corretti, DT, nominativo in CALL3, locatore plausibile, distanza); prima della consegna, prova su WAV con numeri prima/dopo; si tiene solo se migliora | PRIMA VERSIONE 30/11 sera (nbm-base): rete 21-8-1 su CPU (widgets/NbmFalseDecode, strumenti in tools/n2). Addestrata su 400 periodi FT8 simulati (8-35 stazioni di CALL3 per periodo, SNR -25..-3) + 200 periodi di solo rumore, decodificati con jt9 Deep: 4467 vere, 51 false. Prova incrociata 5 parti: false riconosciute 50/51, vere perse 1/4467 (una regola semplice sulle cifre ne perdeva 1632). Mai giudicati: messaggi per me, DXpedition «RR73;», portatili «/», testo libero normale. Colori › Decodifiche dubbie: mostra / grigie con ⚠ (predefinito) / nascondi; ogni riga dubbia nel registro «N2 DUBBIA». Da confermare sul campo con JTDX in parallelo prima di renderla piu' severa |
+| N5 | (accettata 30/11) N2 per i modi MS di MSHV (FSK441, FSK315, JTMS, ISCAT, JT6M): rete che stima le righe false, riaddestrata su periodi simulati con i generatori e i decoder di MSHV; segna, non cancella; misura prima/dopo | IN CORSO 30/11 sera: strumenti nbm_ms_gen e nbm_ms_ndecode, 600 periodi FSK441 (meta' solo rumore) |
+| N6 | (accettata 30/11) T2/T3: rete leggera che guarda lo spettro di ogni canale dell'ascolto a banda larga prima di decodificarlo e da' la precedenza a quelli con segnale FT8/FT4/FT2 | NON ANCORA |
 
 ## Lista delle cose da fare (richiesta del 29/11, in ordine di priorita')
 | # | Requisito | Stato |
