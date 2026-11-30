@@ -78,6 +78,8 @@ public:
   enum class CountKind {Grid, Dxcc, Call, CQZone, ITUZone, Continent};
   QMap<QString, QVector<int>> counts (CountKind, QString const& value, int number, Continent continent,
                                       bool confirmed_only) const;
+  // quanti elementi diversi (locatori, DXCC...) per banda: FT8, FT4, altri, tutti; chiave "" = tutte le bande
+  QMap<QString, QVector<int>> distinct_counts (CountKind, bool confirmed_only) const;
 
   Q_SIGNAL void finished_loading (int worked_before_record_count, QString const, QString const& error) const;
   Q_SIGNAL void loading_started () const;

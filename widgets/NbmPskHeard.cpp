@@ -40,7 +40,7 @@ namespace nbm
     , nam_ {nam}
     , timer_ {new QTimer {this}}
   {
-    timer_->setInterval (5 * 60 * 1000);
+    timer_->setInterval (10 * 60 * 1000);   // (30/11) ogni 5 min PSKReporter rispondeva «Too Many Requests»
     connect (timer_, &QTimer::timeout, this, &PskHeard::fetch);
   }
 
@@ -89,8 +89,15 @@ namespace nbm
       if (reply->error () != QNetworkReply::NoError)
         {
           LOG_WARN (QString {"PSKReporter (chi mi riceve): %1"}.arg (reply->errorString ()));
+          // troppe richieste (anche da altri programmi sullo stesso collegamento): si rallenta fino a 40 minuti
+          if (reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt () == 429)
+            {
+              timer_->setInterval (qMin (timer_->interval () * 2, 40 * 60 * 1000));
+              LOG_INFO ("PSKReporter: prossima richiesta fra " << timer_->interval () / 60000 << " minuti");
+            }
           return;
         }
+      timer_->setInterval (10 * 60 * 1000);
       auto const heard = parsePskReceivers (reply->readAll ());
       pskHeardMe () = heard;
       LOG_INFO (QString {"PSKReporter: %1 stazioni mi hanno ricevuto negli ultimi 30 minuti"}.arg (heard.size ()));

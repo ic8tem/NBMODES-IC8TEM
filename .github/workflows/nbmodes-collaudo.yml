@@ -41,7 +41,11 @@ jobs:
 
           1.0.0-rc4h (30/11 mattina). Carattere Inter di YA-NEC (13 px) in tutta l'interfaccia, anche se nella
           configurazione era salvato un carattere di sistema. Installatore: la finestra si chiude subito dopo
-          «Chiudi» mentre NBMODES parte.
+          «Chiudi» mentre NBMODES parte. Finestra Filtri con tutte le voci del vecchio menu Decodifica › Filtri
+          (menu tolto). Locatori e DXCC con lo stato del log come JTDX. Messaggi della DXpedition su due righe con
+          tratteggio. Segno «mi ha ricevuto» a scelta: linea gialla, linea spessa, rombo. Dallo stesso mittente
+          nello stesso periodo resta solo l'ultima decodifica. ROS: stop con due letture alte di fila. CAT IC-7300:
+          l'errore Hamlib «no_xchg» all'avvio non ferma piu' il collegamento. PSKReporter interrogato ogni 10 minuti.
 
           1.0.0-rc4g (consegna lunedi' 30/11 ore 7:00). Tutto della rc4f piu': finestra «Locatori e DXCC» come
           quella di JTDX (bozzetto approvato: FT8, FT4, Altri, Totale per banda; righe verdi = quadrato nuovo,

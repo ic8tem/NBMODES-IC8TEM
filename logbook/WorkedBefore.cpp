@@ -1936,3 +1936,38 @@ QMap<QString, QVector<int>> WorkedBefore::counts (CountKind kind, QString const&
     }
   return out;
 }
+
+// NBMODES-IC8TEM: stato del log per la finestra «Locatori e DXCC» (come JTDX): quanti locatori, DXCC,
+// nominativi, zone o continenti DIVERSI per banda, divisi in FT8, FT4, altri e tutti i modi.
+// Chiave "" = totale su tutte le bande.
+QMap<QString, QVector<int>> WorkedBefore::distinct_counts (CountKind kind, bool confirmed_only) const
+{
+  QMap<QString, QVector<QSet<QString>>> sets;
+  for (auto const& e : m_->worked_)
+    {
+      if (confirmed_only && !e.confirmed_) continue;
+      QString key;
+      switch (kind)
+        {
+        case CountKind::Grid: key = e.grid_; break;
+        case CountKind::Dxcc: key = e.dxcc_country_; break;
+        case CountKind::Call: key = e.call_; break;
+        case CountKind::CQZone: key = e.CQ_zone_ > 0 ? QString::number (e.CQ_zone_) : QString {}; break;
+        case CountKind::ITUZone: key = e.ITU_zone_ > 0 ? QString::number (e.ITU_zone_) : QString {}; break;
+        case CountKind::Continent: key = AD1CCty::continent (e.continent_); break;
+        }
+      if (key.isEmpty () || key == "--") continue;
+      int const col = e.mode_ == "FT8" ? 0 : e.mode_ == "FT4" ? 1 : 2;
+      for (auto const& b : {e.band_, QString {}})
+        {
+          auto& v = sets[b];
+          if (v.isEmpty ()) v.resize (4);
+          v[col].insert (key);
+          v[3].insert (key);
+        }
+    }
+  QMap<QString, QVector<int>> out;
+  for (auto it = sets.cbegin (); it != sets.cend (); ++it)
+    out[it.key ()] = {it.value ()[0].size (), it.value ()[1].size (), it.value ()[2].size (), it.value ()[3].size ()};
+  return out;
+}

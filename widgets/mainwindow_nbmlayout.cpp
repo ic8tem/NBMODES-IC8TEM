@@ -2014,13 +2014,12 @@ void MainWindow::nbmArrangeMenus ()
   if (!decActs.isEmpty ())
     {
       ui->menuDecode->insertMenu (decActs.first (), ui->menuMode);
-      ui->menuDecode->insertMenu (decActs.first (), ui->menuFilters);
+      // (30/11) le voci di «Filtri» stanno nella finestra Filtri, non piu' in un menu a tendina
       ui->menuDecode->insertSeparator (decActs.first ());
     }
   else
     {
       ui->menuDecode->addMenu (ui->menuMode);
-      ui->menuDecode->addMenu (ui->menuFilters);
     }
 }
 
@@ -2110,6 +2109,7 @@ void MainWindow::nbmApplyWorkedStyle ()
   st.color = dark ? QColor {0x00, 0xbf, 0x00} : QColor {0x00, 0xff, 0x00};   // JTDX colorWorkedCall(_dark)
   st.pskUnderline = m_settings->value ("NBM/PskUnderline", true).toBool ();
   st.lotwMark = m_settings->value ("NBM/LotwMark", true).toBool ();
+  st.pskMark = qBound (0, m_settings->value ("NBM/PskMark", 0).toInt (), 2);
   if (m_nbmPsk)
     {
       m_nbmPsk->setMyCall (m_config.my_callsign ());
@@ -3200,7 +3200,7 @@ void MainWindow::nbmFilterDialog ()
   // da accendere, campi alti, pulsante principale blu in basso a destra
   QDialog dlg {this};
   dlg.setWindowTitle (tr ("Filters: DXCC, grids, continents"));
-  dlg.setMinimumWidth (620);
+  dlg.setMinimumWidth (940);
   auto * v = new QVBoxLayout {&dlg};
   v->setSpacing (10);
   v->setContentsMargins (16, 14, 16, 14);
@@ -3266,6 +3266,42 @@ void MainWindow::nbmFilterDialog ()
   auto * fSnd = check (tr ("sound alerts"), "NBM/Filter/ForSounds", false);
   auto * onlyNew = check (tr ("only new (band)"), "NBM/Filter/OnlyNew", false);
   v->addWidget (optBox);
+  {
+    // le voci del vecchio menu Decodifica › Filtri (nascondi, ignora, territori, continenti, evidenzia),
+    // ora qui come caselle: restano le stesse azioni, quindi tutto il resto del codice non cambia
+    QStringList const titles {tr ("Hide"), tr ("Ignore"), tr ("Hide by territory"), tr ("Hide by continent"),
+                              tr ("Highlight"), tr ("Highlight by territory"), tr ("Whitelist")};
+    QList<QList<QAction *>> blocks {{}};
+    for (auto * a : ui->menuFilters->actions ())
+      {
+        if (a->isSeparator ()) {if (!blocks.last ().isEmpty ()) blocks << QList<QAction *> {}; continue;}
+        if (a->isCheckable () && a->isVisible ()) blocks.last () << a;
+      }
+    auto * grid = new QGridLayout;
+    grid->setHorizontalSpacing (10);
+    grid->setVerticalSpacing (8);
+    int bi = 0;
+    for (auto const& block : blocks)
+      {
+        if (block.isEmpty ()) continue;
+        auto * box = new QGroupBox {bi < titles.size () ? titles[bi] : QString {}, &dlg};
+        auto * bv = new QVBoxLayout {box};
+        bv->setSpacing (4);
+        for (auto * a : block)
+          {
+            auto * cb = new QCheckBox {a->text (), box};
+            cb->setChecked (a->isChecked ());
+            cb->setToolTip (a->toolTip ());
+            // subito, come faceva il menu
+            connect (cb, &QCheckBox::toggled, a, [a] (bool on) {if (a->isChecked () != on) a->trigger ();});
+            bv->addWidget (cb);
+          }
+        bv->addStretch (1);
+        grid->addWidget (box, bi / 3, bi % 3);
+        ++bi;
+      }
+    v->addLayout (grid);
+  }
   auto * note = new QLabel {tr ("Grids with 4 or 6 characters, with * as wildcard. Filtered lines stay in ALL.TXT. "
                                 "«Filters» box on the main window to switch them on and off."), &dlg};
   note->setWordWrap (true);

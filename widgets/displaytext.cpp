@@ -1,4 +1,6 @@
 #include "displaytext.h"
+#include <QAbstractTextDocumentLayout>
+#include <QPainter>
 
 #include <vector>
 #include <algorithm>
@@ -142,6 +144,7 @@ void DisplayText::set_configuration (Configuration const * configuration, bool h
 
 void DisplayText::clear ()
 {
+  m_nbmLastBySender.clear ();
   if (click_state_ == ClickState::Captured)
     {
       click_state_ = ClickState::Canceled;
@@ -406,14 +409,20 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
     }
   // NBMODES: barrato / sottolineato / grassetto decisi da displayDecodedText per questa riga
   format.setFontStrikeOut (m_nbmStrike);
-  format.setFontUnderline (m_nbmUnderline || m_nbmPskUnderline);
-  if (m_nbmPskUnderline)
+  int const pskMark = nbm::workedStyle ().pskMark;
+  if (m_nbmPskUnderline && pskMark == 1) m_nbmBlockMark |= 1;
+  if (m_nbmPskUnderline && pskMark == 2) m_nbmBlockMark |= 2;
+  bool const pskLine = m_nbmPskUnderline && pskMark == 0;
+  format.setFontUnderline (m_nbmUnderline || pskLine);
+  if (pskLine)
     {
       format.setUnderlineStyle (QTextCharFormat::SingleUnderline);
       format.setUnderlineColor (QColor {0xff, 0xc8, 0x00});   // giallo PSKReporter
     }
   format.setFontWeight (m_nbmBold ? QFont::Bold : char_font_.weight ());
   m_nbmStrike = m_nbmUnderline = m_nbmBold = m_nbmPskUnderline = false;
+  int const blockMark = m_nbmBlockMark;
+  m_nbmBlockMark = 0;
   if (cursor.position ())
     {
       cursor.insertBlock (block_format, format);
@@ -423,6 +432,7 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
       cursor.setBlockFormat (block_format);
       cursor.setBlockCharFormat (format);
     }
+  cursor.block ().setUserState (blockMark ? blockMark : -1);
 
   int text_index {0};
   auto temp_format = format;
@@ -977,7 +987,65 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       // bordo del pannello e serviva la barra di scorrimento (rc4d)
       message = message.trimmed () + QStringLiteral ("  ●");
     }
+  // stesso mittente nello stesso periodo e sulla stessa frequenza (±10 Hz): due decodifiche diverse
+  // (spesso una a priori, a3/a9) non possono essere entrambe vere; resta solo l'ultima riga, cioe'
+  // quella che il collega ha voluto trasmettere
+  QString const nbmPeriod = decodedText.string ().left (6).trimmed ();
+  int const nbmFreq = decodedText.frequencyOffset ();
+  if (!facts.sender.isEmpty ())
+    {
+      auto it = m_nbmLastBySender.find (facts.sender);
+      if (it != m_nbmLastBySender.end () && it->period == nbmPeriod && qAbs (it->freq - nbmFreq) <= 10
+          && !it->at.isNull () && it->at.block ().isValid ()
+          && it->at.block ().text ().startsWith (nbmPeriod)
+          && it->at.block ().text ().contains (facts.sender))
+        {
+          auto c = it->at;
+          c.movePosition (QTextCursor::StartOfBlock);
+          c.movePosition (QTextCursor::EndOfBlock, QTextCursor::KeepAnchor);
+          c.removeSelectedText ();
+          if (!c.atStart ()) c.deletePreviousChar ();   // toglie anche l'a capo
+          else c.deleteChar ();
+          LOG_INFO ("Decodifica sostituita (stesso mittente, periodo e frequenza): " << facts.sender.toStdString ());
+        }
+    }
+  auto const nbmRemember = [this, &facts, &nbmPeriod, nbmFreq] {
+      if (facts.sender.isEmpty ()) return;
+      QTextCursor c {document ()};
+      c.movePosition (QTextCursor::End);
+      c.movePosition (QTextCursor::StartOfBlock);
+      m_nbmLastBySender[facts.sender] = {nbmPeriod, nbmFreq, c};
+      if (m_nbmLastBySender.size () > 500) m_nbmLastBySender.clear ();
+    };
+  // messaggio composto della DXpedition (Fox/Hound): «A RR73; B <FOX> -10» su due righe come JTDX,
+  // unite da una sottolineatura tratteggiata
+  {
+    static QRegularExpression const compound {R"(^(.*?)(\S+) RR73; (\S+) (<[^>]+>)\s*([+-]\d+)?(.*)$)"};
+    auto const m = compound.match (message.trimmed ());
+    if (m.hasMatch ())
+      {
+        auto const prefix = m.captured (1);
+        auto const fox = m.captured (4);
+        auto const keepPsk = m_nbmPskUnderline;
+        auto const keepStrike = m_nbmStrike;
+        auto const keepBold = m_nbmBold;
+        auto const keepUnder = m_nbmUnderline;
+        m_nbmBlockMark |= 4;
+        insertText (prefix + m.captured (2) + ' ' + fox + " RR73", bg, fg, decodedText.call (), dxCall);
+        m_nbmPskUnderline = keepPsk;
+        m_nbmStrike = keepStrike;
+        m_nbmBold = keepBold;
+        m_nbmUnderline = keepUnder;
+        m_nbmBlockMark |= 4;
+        auto second = QString (prefix.size (), ' ') + m.captured (3) + ' ' + fox;
+        if (m.captured (5).size ()) second += ' ' + m.captured (5);
+        second += m.captured (6);
+        insertText (second, bg, fg, decodedText.call (), dxCall);
+        return true;
+      }
+  }
   insertText (message.trimmed (), bg, fg, decodedText.call (), dxCall);
+  if (!decodesFromTop ()) nbmRemember ();
   return true;
 }
 
@@ -1486,4 +1554,49 @@ void DisplayText::AudioAlerts()
             return;
         }
   }
+}
+
+// NBMODES: segni disegnati sopra il testo (Qt non ha sottolineature di spessore a scelta)
+void DisplayText::paintEvent (QPaintEvent * e)
+{
+  QTextEdit::paintEvent (e);
+  QPainter p {viewport ()};
+  auto * layout = document ()->documentLayout ();
+  int const dy = verticalScrollBar ()->value ();
+  int const dx = horizontalScrollBar ()->value ();
+  auto const top = cursorForPosition (QPoint {0, 0}).block ();
+  for (auto b = top; b.isValid (); b = b.next ())
+    {
+      auto const r = layout->blockBoundingRect (b).translated (-dx, -dy);
+      if (r.top () > viewport ()->height ()) break;
+      int const st = b.userState ();
+      if (st <= 0) continue;
+      qreal const y = r.bottom () - 1.5;
+      if (st & 1)
+        {
+          // gialla spessa: 3 volte la sottolineatura normale
+          QFontMetricsF fm {char_font_};
+          qreal const w = qMax (3.0, 3 * fm.lineWidth ());
+          p.fillRect (QRectF {r.left () + 2, y - w + 1, r.width () - 4, w}, QColor {0xff, 0xc8, 0x00});
+        }
+      if (st & 2)
+        {
+          // rombo giallo subito dopo il testo della riga
+          qreal textEnd = r.left () + document ()->documentMargin ();
+          if (b.layout () && b.layout ()->lineCount ()) textEnd += b.layout ()->lineAt (b.layout ()->lineCount () - 1).naturalTextWidth ();
+          qreal const h = r.height () * 0.6, cx = textEnd + 6 + h / 2, cy = r.center ().y ();
+          QPolygonF d;
+          d << QPointF {cx, cy - h / 2} << QPointF {cx + h / 2, cy} << QPointF {cx, cy + h / 2} << QPointF {cx - h / 2, cy};
+          p.setRenderHint (QPainter::Antialiasing);
+          p.setPen (QPen {QColor {0x9a, 0x6a, 0x00}, 1});
+          p.setBrush (QColor {0xff, 0xc8, 0x00});
+          p.drawPolygon (d);
+        }
+      if (st & 4)
+        {
+          QPen pen {QColor {0x50, 0x50, 0x50}, 1, Qt::DashLine};
+          p.setPen (pen);
+          p.drawLine (QPointF {r.left () + 2, y}, QPointF {r.right () - 2, y});
+        }
+    }
 }

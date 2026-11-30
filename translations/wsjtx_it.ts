@@ -6482,7 +6482,7 @@ elenco. L&apos;elenco può essere gestito in Impostazioni (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1229"/>
         <source>Ignore</source>
-        <translation>Ignorare</translation>
+        <translation>Ignora</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1263"/>
@@ -7239,22 +7239,22 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="6045"/>
         <source>Hide stations from Territory 1</source>
-        <translation>Nascondi le stazioni dal Territorio 1</translation>
+        <translation>Nascondi le stazioni del territorio 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6053"/>
         <source>Hide stations from Territory 2</source>
-        <translation>Nascondi le stazioni dal Territorio 2</translation>
+        <translation>Nascondi le stazioni del territorio 2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6061"/>
         <source>Hide stations from Territory 3</source>
-        <translation>Nascondi le stazioni dal Territorio 3</translation>
+        <translation>Nascondi le stazioni del territorio 3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6069"/>
         <source>Hide stations from Territory 4</source>
-        <translation>Nascondi le stazioni dal Territorio 4</translation>
+        <translation>Nascondi le stazioni del territorio 4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6077"/>
@@ -7422,22 +7422,22 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="6479"/>
         <source>Highlight stations from Territory 1</source>
-        <translation>Evidenzia le stazioni del Territorio 1</translation>
+        <translation>Evidenzia le stazioni del territorio 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6487"/>
         <source>Highlight stations from Territory 2</source>
-        <translation>Evidenzia le stazioni del Territorio 2</translation>
+        <translation>Evidenzia le stazioni del territorio 2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6495"/>
         <source>Highlight stations from Territory 3</source>
-        <translation>Evidenzia le stazioni del Territorio 3</translation>
+        <translation>Evidenzia le stazioni del territorio 3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6503"/>
         <source>Highlight stations from Territory 4</source>
-        <translation>Evidenzia le stazioni del Territorio 4</translation>
+        <translation>Evidenzia le stazioni del territorio 4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6511"/>
@@ -12790,6 +12790,62 @@ Controlla l&apos;antenna</translation>
     <message>
         <source>Locators and DXCC…</source>
         <translation>Locatori e DXCC…</translation>
+    </message>
+    <message>
+        <source>   as a thin yellow line</source>
+        <translation>   come linea gialla sottile</translation>
+    </message>
+    <message>
+        <source>   as a thick yellow line (3x)</source>
+        <translation>   come linea gialla spessa (3x)</translation>
+    </message>
+    <message>
+        <source>   as a yellow diamond</source>
+        <translation>   come rombo giallo</translation>
+    </message>
+    <message>
+        <source>Hide</source>
+        <translation>Nascondi</translation>
+    </message>
+    <message>
+        <source>Hide by territory</source>
+        <translation>Nascondi per territorio</translation>
+    </message>
+    <message>
+        <source>Hide by continent</source>
+        <translation>Nascondi per continente</translation>
+    </message>
+    <message>
+        <source>Highlight</source>
+        <translation>Evidenzia</translation>
+    </message>
+    <message>
+        <source>Highlight by territory</source>
+        <translation>Evidenzia per territorio</translation>
+    </message>
+    <message>
+        <source>Whitelist</source>
+        <translation>Lista bianca</translation>
+    </message>
+    <message>
+        <source>Hide stations from %1</source>
+        <translation>Nascondi le stazioni di %1</translation>
+    </message>
+    <message>
+        <source>Highlight stations from %1</source>
+        <translation>Evidenzia le stazioni di %1</translation>
+    </message>
+    <message>
+        <source>Hide stations worked today</source>
+        <translation>Nascondi le stazioni lavorate oggi</translation>
+    </message>
+    <message>
+        <source>Ignore stations worked today</source>
+        <translation>Ignora le stazioni lavorate oggi</translation>
+    </message>
+    <message>
+        <source>Highlight callsigns worked today</source>
+        <translation>Evidenzia i nominativi lavorati oggi</translation>
     </message>
 </context>
 <context>
@@ -18837,6 +18893,26 @@ a cura di Costantino IC8TEM</translation>
     <message>
         <source>Continent %1</source>
         <translation>Continente %1</translation>
+    </message>
+    <message>
+        <source>Grids</source>
+        <translation>Quadrati</translation>
+    </message>
+    <message>
+        <source>Callsigns</source>
+        <translation>Nominativi</translation>
+    </message>
+    <message>
+        <source>CQ zones</source>
+        <translation>Zone CQ</translation>
+    </message>
+    <message>
+        <source>ITU zones</source>
+        <translation>Zone ITU</translation>
+    </message>
+    <message>
+        <source>Continents</source>
+        <translation>Continenti</translation>
     </message>
 </context>
 </TS>
