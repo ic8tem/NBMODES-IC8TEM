@@ -3744,6 +3744,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
   SpecOp nContest0=m_specOp;
   auto psk_on = m_config.spot_to_psk_reporter ();
   if (QDialog::Accepted == m_config.exec ()) {
+    nbmApplyWorkedStyle ();   // scheda Notifiche: gia' lavorato (sfondo, barrato, nascondi)
     nbmApplyWorkedStyle ();   // NBMODES: nominativo per PSKReporter (sottolineato giallo)
     cancelPendingFt8Decode ("settings changed");
     updateJttySentExchange ();  // the contest exchange may have changed
@@ -7756,6 +7757,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
                                                  m_logBook, &m_config.lotw_users ());
     m_bestSP.observe ({m_decodeCycleGeneration, static_cast<quint64> (output.request), decodeContext},
                        decodedtext0);
+    if (!decodeContext.diskData) nbmNotifyBeep (decodedtext0, classification.highlights);
     bool const deferCQSelection = m_bestSP.armed () && decodeContext.mode == "FT4"
       && decodedtext0.isStandardMessage () && parseDecodedMessage (decodedtext0.message ()).cq;
     if (!decodeContext.diskData) m_decodedGridHistory.observe(decodedtext0);

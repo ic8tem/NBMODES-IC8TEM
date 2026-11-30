@@ -1446,6 +1446,9 @@ private:
   void nbmAlc (Transceiver::TransceiverState const&);   // R4: ALC letto, Vol TX abbassato se l'ALC lavora
   unsigned m_nbmAlc {0};
   int m_nbmPowerW {0};
+  qint64 m_nbmLastBeepMs {0};
+  QString m_nbmBeepPeriod;
+  void nbmNotifyBeep (DecodedText const&, std::vector<DecodeHighlightingModel::Highlight> const&);
   nbm::Updater * m_nbmUpdater {nullptr};
   int m_nbmUpdateIdleTicks {0};
   void nbmSetupUpdater ();

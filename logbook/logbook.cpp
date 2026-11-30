@@ -46,6 +46,24 @@ void LogBook::match (QString const& call, QString const& mode, QString const& gr
   if (call.size() > 0)
     {
       auto const& mode_to_check = (config_ && !config_->highlight_by_mode ()) ? QString {} : mode;
+      match_exact (call, mode_to_check, grid, looked_up, callB4, countryB4, gridB4, continentB4, CQZoneB4, ITUZoneB4, band);
+    }
+}
+
+void LogBook::match_exact (QString const& call, QString const& mode_to_check, QString const& grid,
+                           AD1CCty::Record const& looked_up,
+                           bool& callB4, bool& countryB4, bool& gridB4,
+                           bool& continentB4, bool& CQZoneB4, bool& ITUZoneB4,
+                           QString const& band) const
+{
+  callB4 = false;
+  gridB4 = false;
+  countryB4 = true;
+  continentB4 = true;
+  CQZoneB4 = true;
+  ITUZoneB4 = true;
+  if (call.size() > 0)
+    {
       callB4 = worked_before_.call_worked (call, mode_to_check, band);
       gridB4 = worked_before_.grid_worked(grid, mode_to_check, band);
       auto const view = config_ && config_->include_WAE_entities ()

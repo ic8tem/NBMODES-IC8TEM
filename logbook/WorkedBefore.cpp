@@ -1319,6 +1319,9 @@ public:
   QFuture<load_result> async_loader_;
   std::atomic_bool stop_requested_ {false};
   worked_before_database_type worked_;
+  // NBMODES: stati gia' lavorati (dal locatore, tabella di JTDX), ricostruiti quando il log cambia
+  mutable QHash<QString, QSet<QString>> state_cache_;
+  mutable std::size_t state_cache_size_ {std::size_t (-1)};
   worked_before_database_type added_during_load_;
   QString load_status_;
   QString load_errors_;
@@ -1765,6 +1768,31 @@ bool WorkedBefore::call_worked (QString const& call, QString const& mode, QStrin
             != m_->worked_.get<call_band> ().find (std::make_tuple (call.toUpper ()));
         }
     }
+}
+
+bool WorkedBefore::state_worked (QString const& state, QString const& mode, QString const& band) const
+{
+  if (state.isEmpty ()) return true;   // stato sconosciuto: niente da segnalare
+  if (m_->state_cache_size_ != m_->worked_.size ())
+    {
+      m_->state_cache_.clear ();
+      for (worked_entry const& w : m_->worked_)
+        {
+          if (w.grid_.size () < 4) continue;
+          auto const st = m_->prefixes_.findState (w.grid_);
+          if (!st.isEmpty ()) m_->state_cache_[st].insert (w.mode_ + '|' + w.band_);
+        }
+      m_->state_cache_size_ = m_->worked_.size ();
+    }
+  auto const it = m_->state_cache_.constFind (state);
+  if (it == m_->state_cache_.cend ()) return false;
+  auto const m = mode.toUpper (), b = band.toUpper ();
+  for (auto const& key : *it)
+    {
+      int const bar = key.indexOf ('|');
+      if ((m.isEmpty () || key.left (bar) == m) && (b.isEmpty () || key.mid (bar + 1) == b)) return true;
+    }
+  return false;
 }
 
 bool WorkedBefore::prefix_worked (QString const& prefix, QString const& mode, QStringList const& bands) const

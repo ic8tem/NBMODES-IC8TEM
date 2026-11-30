@@ -26,6 +26,7 @@
 #include "NbmJtdx.hpp"
 #include "NbmHunt.hpp"
 #include "NbmUpdater.hpp"
+#include "logbook/NbmNotify.hpp"
 #include <QPainter>
 #include <QScopedValueRollback>
 #include "DecodedMessageReaction.hpp"
@@ -1096,6 +1097,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         b4->setChecked (ui->actionHideB4->isChecked ());
         connect (b4, &QCheckBox::toggled, this, [this] (bool on) {if (ui->actionHideB4->isChecked () != on) ui->actionHideB4->trigger ();});
         connect (ui->actionHideB4, &QAction::toggled, b4, [b4] (bool on) {QSignalBlocker b {b4}; b4->setChecked (on);});
+        connect (ui->actionHideB4, &QAction::toggled, this, [this] (bool on) {m_settings->setValue ("NBM/HideWorked", on);});
         l->addWidget (b4);
       }
       {
@@ -2193,8 +2195,15 @@ void MainWindow::nbmApplyDecodeColors (QString const& theme)
   // dall'utente in Impostazioni › Colori restano finche' non si passa da tema chiaro a scuro
   if (nbm::themeStyleSheet (theme).isEmpty ()) return;   // "WSJT-X classico": colori di WSJT-X
   bool const dark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
-  QString const want = dark ? QStringLiteral ("scuro-v3") : QStringLiteral ("chiaro-v3");
+  QString const want = dark ? QStringLiteral ("scuro-v4") : QStringLiteral ("chiaro-v4");   // v4: colori del bozzetto JTDX (30/11)
   if (m_settings->value ("NBM/DecodeColors").toString () == want) return;
+  if (!m_settings->value ("NBM/DecodeColors").toString ().endsWith ("-v4"))
+    {
+      // primo passaggio al bozzetto: gia' lavorato senza sfondo verde, solo barrato
+      m_settings->setValue ("NBM/WorkedBackground", true);
+      m_settings->setValue ("NBM/WorkedStrike", true);
+      m_settings->remove ("NBM/WorkedColor");
+    }
   m_config.apply_nbm_decode_colors (dark);
   m_settings->setValue ("NBM/DecodeColors", want);
 }
@@ -2208,7 +2217,11 @@ void MainWindow::nbmApplyWorkedStyle ()
   st.background = m_settings->value ("NBM/WorkedBackground", true).toBool ();
   st.strike = m_settings->value ("NBM/WorkedStrike", true).toBool ();
   st.underline = !st.strike && m_settings->value ("NBM/WorkedUnderline", false).toBool ();
-  st.color = dark ? QColor {0x00, 0xbf, 0x00} : QColor {0x00, 0xff, 0x00};   // JTDX colorWorkedCall(_dark)
+  // colore del «gia' lavorato» scelto nella scheda Notifiche; predefinito del bozzetto JTDX (30/11)
+  st.color = m_settings->value ("NBM/WorkedColor").value<QColor> ();
+  if (!st.color.isValid ()) st.color = dark ? QColor {0x26, 0x26, 0x26} : QColor {0xe8, 0xe8, 0xe8};
+  if (ui->actionHideB4->isChecked () != m_settings->value ("NBM/HideWorked", ui->actionHideB4->isChecked ()).toBool ())
+    ui->actionHideB4->trigger ();
   st.pskUnderline = m_settings->value ("NBM/PskUnderline", true).toBool ();
   st.lotwMark = m_settings->value ("NBM/LotwMark", true).toBool ();
   st.pskMark = qBound (0, m_settings->value ("NBM/PskMark", 0).toInt (), 2);
@@ -5477,4 +5490,44 @@ void MainWindow::nbmUpdaterDialog ()
   l->addWidget (box);
   dlg.resize (560, dlg.sizeHint ().height ());
   dlg.exec ();
+}
+
+// ------------------------------------------------------------------ bip della scheda Notifiche (JTDX)
+void MainWindow::nbmNotifyBeep (DecodedText const& d, std::vector<DecodeHighlightingModel::Highlight> const& types)
+{
+  using H = DecodeHighlightingModel::Highlight;
+  auto const& rules = nbm::notifyRules ();
+  auto const& items = m_config.decode_highlighting ().items ();
+  auto on = [&items] (H h) {
+      for (auto const& i : items) if (i.type_ == h) return i.enabled_;
+      return false;
+    };
+  auto has = [&types] (H h) {return std::find (types.begin (), types.end (), h) != types.end ();};
+  QString why;
+  auto const period = d.string ().left (6).trimmed ();
+  if (rules.beepFirstDecode && period != m_nbmBeepPeriod) why = "prima decodifica del periodo";
+  m_nbmBeepPeriod = period;
+  if (why.isEmpty () && rules.beepMyCall && !m_config.my_callsign ().isEmpty ()
+      && d.message ().contains (Radio::base_callsign (m_config.my_callsign ())))
+    why = "il mio nominativo";
+  if (why.isEmpty ())
+    {
+      static struct {nbm::NotifyCat cat; H base; H band; char const * name;} const cats[] = {
+        {nbm::NotifyCQZone, H::CQZone, H::CQZoneBand, "CQZ"}, {nbm::NotifyITUZone, H::ITUZone, H::ITUZoneBand, "ITUZ"},
+        {nbm::NotifyDXCC, H::DXCC, H::DXCCBand, "DXCC"}, {nbm::NotifyState, H::State, H::StateBand, "stato"},
+        {nbm::NotifyGrid, H::Grid, H::GridBand, "quadrato"}, {nbm::NotifyPrefix, H::NewPrefix, H::PrefixBand, "prefisso"},
+        {nbm::NotifyCall, H::Call, H::CallBand, "nominativo"}};
+      for (auto const& c : cats)
+        if (rules.beep[c.cat] && ((on (c.base) && has (c.base)) || (on (c.band) && has (c.band))))
+          {
+            why = QString {"nuovo %1"}.arg (c.name);
+            break;
+          }
+    }
+  if (why.isEmpty ()) return;
+  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+  if (now - m_nbmLastBeepMs < 2000) return;   // un bip ogni 2 s al massimo
+  m_nbmLastBeepMs = now;
+  QApplication::beep ();
+  LOG_INFO ("BIP (" << why.toStdString () << "): " << d.message ().simplified ().toStdString ());
 }

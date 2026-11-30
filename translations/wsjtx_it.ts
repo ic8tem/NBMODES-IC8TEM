@@ -762,6 +762,18 @@
 <context>
     <name>Configuration::impl</name>
     <message>
+        <source>Notifications</source>
+        <translation>Notifiche</translation>
+    </message>
+    <message>
+        <source>Log and LoTW</source>
+        <translation>Registro e LoTW</translation>
+    </message>
+    <message>
+        <source>Worked before</source>
+        <translation>Già lavorati</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="2096"/>
         <location filename="../Configuration.cpp" line="2746"/>
         <location filename="../Configuration.cpp" line="2776"/>
@@ -2003,6 +2015,18 @@ o contattare l&apos;assistenza DXLab all&apos;indirizzo DXLab@groups.io.</transl
 </context>
 <context>
     <name>DecodeHighlightingModel</name>
+    <message>
+        <source>New State</source>
+        <translation>Nuovo stato</translation>
+    </message>
+    <message>
+        <source>New State on Band/Mode</source>
+        <translation>Nuovo stato in banda/modo</translation>
+    </message>
+    <message>
+        <source>New Prefix on Band/Mode</source>
+        <translation>Nuovo prefisso in banda/modo</translation>
+    </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="332"/>
         <source>CQ in message</source>
@@ -19380,6 +19404,153 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <source>Click to remove %1 from the queue</source>
         <translation>Clic per togliere %1 dalla coda</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::NotifyPage</name>
+    <message>
+        <source>&apos;New one&apos; and &apos;worked B4&apos; status notifications</source>
+        <translation>Notifiche «nuovo» e «già lavorato»</translation>
+    </message>
+    <message>
+        <source>Check and highlight new CQZ</source>
+        <translation>Controlla ed evidenzia nuova zona CQ</translation>
+    </message>
+    <message>
+        <source>Check and highlight new ITUZ</source>
+        <translation>Controlla ed evidenzia nuova zona ITU</translation>
+    </message>
+    <message>
+        <source>Check and highlight new DXCC</source>
+        <translation>Controlla ed evidenzia nuovo DXCC</translation>
+    </message>
+    <message>
+        <source>Check and highlight new state</source>
+        <translation>Controlla ed evidenzia nuovo stato</translation>
+    </message>
+    <message>
+        <source>Check and highlight new grids</source>
+        <translation>Controlla ed evidenzia nuovi quadrati</translation>
+    </message>
+    <message>
+        <source>Check and highlight new prefixes</source>
+        <translation>Controlla ed evidenzia nuovi prefissi</translation>
+    </message>
+    <message>
+        <source>Check and highlight new calls</source>
+        <translation>Controlla ed evidenzia nuovi nominativi</translation>
+    </message>
+    <message>
+        <source>per band</source>
+        <translation>per banda</translation>
+    </message>
+    <message>
+        <source>per mode</source>
+        <translation>per modo</translation>
+    </message>
+    <message>
+        <source>Beep as well</source>
+        <translation>anche bip</translation>
+    </message>
+    <message>
+        <source>Highlight worked ones</source>
+        <translation>Evidenzia i già lavorati</translation>
+    </message>
+    <message>
+        <source>strike it</source>
+        <translation>barrato</translation>
+    </message>
+    <message>
+        <source>underline it</source>
+        <translation>sottolineato</translation>
+    </message>
+    <message>
+        <source>don&apos;t show it</source>
+        <translation>non mostrarli</translation>
+    </message>
+    <message>
+        <source>Beep on my call</source>
+        <translation>Bip col mio nominativo</translation>
+    </message>
+    <message>
+        <source>Beep on 1st decoded message</source>
+        <translation>Bip alla prima decodifica</translation>
+    </message>
+    <message>
+        <source>Configuration tips: click a button to choose its colour</source>
+        <translation>Suggerimento: clicca un pulsante per sceglierne il colore</translation>
+    </message>
+    <message>
+        <source>Transmitted message</source>
+        <translation>Messaggio trasmesso</translation>
+    </message>
+    <message>
+        <source>CQ/73 in message</source>
+        <translation>CQ/73 nel messaggio</translation>
+    </message>
+    <message>
+        <source>My Call in message</source>
+        <translation>Mio nominativo nel messaggio</translation>
+    </message>
+    <message>
+        <source>New CQZ</source>
+        <translation>Nuova zona CQ</translation>
+    </message>
+    <message>
+        <source>New CQZ on Band/Mode</source>
+        <translation>Nuova zona CQ in banda/modo</translation>
+    </message>
+    <message>
+        <source>New ITUZ</source>
+        <translation>Nuova zona ITU</translation>
+    </message>
+    <message>
+        <source>New ITUZ on Band/Mode</source>
+        <translation>Nuova zona ITU in banda/modo</translation>
+    </message>
+    <message>
+        <source>New DXCC</source>
+        <translation>Nuovo DXCC</translation>
+    </message>
+    <message>
+        <source>New DXCC on Band/Mode</source>
+        <translation>Nuovo DXCC in banda/modo</translation>
+    </message>
+    <message>
+        <source>New State</source>
+        <translation>Nuovo stato</translation>
+    </message>
+    <message>
+        <source>New State on Band/Mode</source>
+        <translation>Nuovo stato in banda/modo</translation>
+    </message>
+    <message>
+        <source>New Grid</source>
+        <translation>Nuovo quadrato</translation>
+    </message>
+    <message>
+        <source>New Grid on Band/Mode</source>
+        <translation>Nuovo quadrato in banda/modo</translation>
+    </message>
+    <message>
+        <source>New Prefix</source>
+        <translation>Nuovo prefisso</translation>
+    </message>
+    <message>
+        <source>New Prefix on Band/Mode</source>
+        <translation>Nuovo prefisso in banda/modo</translation>
+    </message>
+    <message>
+        <source>New Call</source>
+        <translation>Nuovo nominativo</translation>
+    </message>
+    <message>
+        <source>New Call on Band/Mode</source>
+        <translation>Nuovo nominativo in banda/modo</translation>
+    </message>
+    <message>
+        <source>Worked one</source>
+        <translation>Già lavorato</translation>
     </message>
 </context>
 </TS>

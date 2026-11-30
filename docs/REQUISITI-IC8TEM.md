@@ -31,6 +31,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | R9 IC-7610 Main+Sub insieme | 0% | 0% | nel piano |
 | R10 Hamlib 5 facoltativo (IC-7610/IC-9700 LAN) | 100% | 100% | rc4k-h5 (prova) |
 | U2 Aggiornamenti silenziosi con riavvio automatico (30/11 notte): controllo ogni 30 min su GitHub, pacchetto .nbmpkg con SHA-256, riavvio solo a stazione ferma (niente TX, Abilita Tx spento, 2 min), stessa radio; bozze di collaudo col token nel portachiavi; cartella di installazione modificabile dagli utenti autenticati (scelta IC8TEM) | 100% | 100% | rc4r |
+| C13 Scheda Notifiche come JTDX (30/11 notte): per ogni categoria controlla/per banda/per modo/bip, stato (tabella JTDX), prefisso per banda, gia' lavorato barrato/sottolineato/nascosto, tabella colori con anteprime CQ e mio nominativo; colori del bozzetto predefiniti; colori per gruppo di bande tolti (C5 eliminato). Non fatti: «Other standard message», RR73/73, testo/sfondo invertiti, riga Markers, Show DX | 90% | 90% | rc4s |
 | U3 Barra di stato tolta, tutto nel riquadro Stato (potenza, ROS, periodo, WD, ultimo TX); link «Bande: File › Impostazioni › Frequenze» | 100% | 100% | rc4q |
 | M3 FT8 Activity del mercoledi' | 100% | 100% | rc4a |
 | M1, M2, M4 Multi Answer di MSHV | 0% | 0% | rc5 |

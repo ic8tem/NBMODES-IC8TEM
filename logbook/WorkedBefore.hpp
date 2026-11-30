@@ -61,6 +61,8 @@ public:
   bool call_worked (QString const& call, QString const& mode, QString const& band) const;
   // NBMODES: prefisso WPX gia' lavorato (bands vuoto = qualunque banda)
   bool prefix_worked (QString const& prefix, QString const& mode, QStringList const& bands) const;
+  // NBMODES: stato (USA, Canada, Russia, Giappone... tabella di JTDX) gia' lavorato
+  bool state_worked (QString const& state, QString const& mode, QString const& band) const;
   // As call_worked, counting only QSOs made on one of days (their QSO_DATE,
   // UTC); an empty set counts every QSO.
   bool call_worked_on_days (QString const& call, QString const& mode, QString const& band,
