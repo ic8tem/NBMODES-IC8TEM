@@ -180,3 +180,4 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
   Per T1 valutare di ridurre i buffer statici (STATIC_DAT_COUNT 12000*130) per i soli modi MS.
 
 - 30/11 07:32: IC-7300, audio TX insieme al PTT CONFERMATO dall'utente sul campo (rc4e e successive).
+- 30/11 08:00 misura T1 di partenza (rc4g, Windows, i5 9a gen., FT8 40 m in ricezione): nbmodes.exe 212,5 MB e 4% CPU, nbmodes-decoder.exe 70,8 MB e 0% CPU fra un periodo e l'altro.
