@@ -50,7 +50,7 @@ jobs:
           locatore a 6 caratteri lo stato esatto, con quello a 4 anche i quadrati a cavallo («KS-MO»). Messaggi
           della DXpedition su due righe: anche la seconda riga ha ora, dB, DT e DF. Testata dell'Attivita' di banda:
           contate tutte le decodifiche, anche quelle filtrate («36 decodifiche (28 mostrate)»). Casella «Nascondi
-          gia' lavorati» sulla schermata principale, accanto a «Solo stazioni LoTW».
+          gia' lavorati» sulla schermata principale, accanto a «Solo stazioni LoTW». Tolto l'elenco delle colonne a destra nella testata.
 
           1.0.0-rc4m (30/11 sera). N1 con una seconda rete che stima se una zona MSK144 si decodifica: il periodo
           si taglia a 1,5 dB, le zone si ordinano per probabilita' e si provano le prime 4; su 60 periodi simulati
