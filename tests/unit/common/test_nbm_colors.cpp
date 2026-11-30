@@ -13,6 +13,7 @@
 #include "widgets/NbmCluster.hpp"
 #include "widgets/NbmMshvImport.hpp"
 #include "widgets/NbmAircraft.hpp"
+#include "widgets/NbmFalseDecode.hpp"
 #include "lib/nbm_mscleaner.hpp"
 #include "lib/nbm_iqchan.hpp"
 #include <random>
@@ -35,6 +36,19 @@ class TestNbmColors : public QObject
 {
   Q_OBJECT
 private slots:
+  void n2DoubtfulDecodes ()
+  {
+    // N2: casi che non devono mai essere giudicati dubbi, e il testo senza senso che invece lo e'
+    auto p = [] (char const * m) {return nbm::n2TrueProbability (QString {"071130 -15  0.2 1500 ~  "} + m, nullptr, "IC8TEM");};
+    QCOMPARE (p ("VP2V/WE9G RR73; K1ABC <VP2V/WE9G> -10"), 1.f);
+    QCOMPARE (p ("IC8TEM HA230A R-05"), 1.f);           // per me: mai
+    QCOMPARE (p ("DL1ABC W1AW/7 RR73"), 1.f);           // portatile
+    QCOMPARE (p ("TNX 73 GL"), 1.f);                    // testo libero normale
+    QVERIFY (p ("UZQ9QTK6IFP1I") < nbm::kN2Threshold);  // testo senza senso
+    QCOMPARE (int (nbm::n2Features ("071130 -15  0.2 1500 ~  CQ JA2ORW PM95", nullptr).size ()), 21);
+    QCOMPARE (nbm::n2TrueProbability ("riga qualsiasi", nullptr), 1.f);
+  }
+
   void bandGroups ()
   {
     QCOMPARE (nbm::bandGroup ("60m"), nbm::BandGroup::HF);
