@@ -11528,6 +11528,140 @@ Se altre istanze condividono questo log, perdono anche loro questi contatti.</tr
         <translation>CAT: %1</translation>
     </message>
     <message>
+        <source>Not checked yet</source>
+        <translation>Non ancora controllato</translation>
+    </message>
+    <message>
+        <source>Automatic updates are only available on Windows</source>
+        <translation>Gli aggiornamenti automatici ci sono solo su Windows</translation>
+    </message>
+    <message>
+        <source>Checking GitHub…</source>
+        <translation>Controllo su GitHub…</translation>
+    </message>
+    <message>
+        <source>The GitHub token is not valid or has expired</source>
+        <translation>Il token GitHub non è valido o è scaduto</translation>
+    </message>
+    <message>
+        <source>GitHub not reachable: %1</source>
+        <translation>GitHub non raggiungibile: %1</translation>
+    </message>
+    <message>
+        <source>Up to date among public versions; test versions need the GitHub token</source>
+        <translation>Aggiornato tra le versioni pubbliche; per le versioni di collaudo serve il token GitHub</translation>
+    </message>
+    <message>
+        <source>Up to date (%1), checked at %2</source>
+        <translation>Aggiornato (%1), controllato alle %2</translation>
+    </message>
+    <message>
+        <source>Version %1 ready: NBMODES restarts by itself when you are not transmitting</source>
+        <translation>Versione %1 pronta: NBMODES si riavvia da solo quando non trasmetti</translation>
+    </message>
+    <message>
+        <source>Downloading %1…</source>
+        <translation>Scarico la %1…</translation>
+    </message>
+    <message>
+        <source>Download of %1 failed: %2</source>
+        <translation>Scaricamento della %1 non riuscito: %2</translation>
+    </message>
+    <message>
+        <source>Package %1 discarded: checksum does not match</source>
+        <translation>Pacchetto %1 scartato: lo SHA-256 non corrisponde</translation>
+    </message>
+    <message>
+        <source>Package %1 not valid: %2</source>
+        <translation>Pacchetto %1 non valido: %2</translation>
+    </message>
+    <message>
+        <source>The folder %1 is not writable: install once by hand a version from rc4r on, then updates are silent</source>
+        <translation>La cartella %1 non è scrivibile: installa a mano una volta una versione dalla rc4r in poi, poi gli aggiornamenti sono silenziosi</translation>
+    </message>
+    <message>
+        <source>Version %1 ready: waiting until the other NBMODES windows are closed</source>
+        <translation>Versione %1 pronta: aspetto che si chiudano le altre finestre di NBMODES</translation>
+    </message>
+    <message>
+        <source>Cannot write the update script</source>
+        <translation>Non riesco a scrivere lo script di aggiornamento</translation>
+    </message>
+    <message>
+        <source>Cannot start the update script</source>
+        <translation>Non riesco ad avviare lo script di aggiornamento</translation>
+    </message>
+    <message>
+        <source>Updated from %1 to %2</source>
+        <translation>Aggiornato dalla %1 alla %2</translation>
+    </message>
+    <message>
+        <source>Update to %1 failed twice: it will not be retried (see the verbose log)</source>
+        <translation>Aggiornamento alla %1 non riuscito due volte: non lo riprovo (vedi il log verboso)</translation>
+    </message>
+    <message>
+        <source>Update to %1 did not complete: retrying</source>
+        <translation>Aggiornamento alla %1 non completato: riprovo</translation>
+    </message>
+    <message>
+        <source>Automatic updates…</source>
+        <translation>Aggiornamenti automatici…</translation>
+    </message>
+    <message>
+        <source>Automatic updates</source>
+        <translation>Aggiornamenti automatici</translation>
+    </message>
+    <message>
+        <source>Update by itself and restart (only when not transmitting and Enable Tx is off)</source>
+        <translation>Aggiorna da solo e riavvia (solo quando non trasmetti e Abilita Tx è spento)</translation>
+    </message>
+    <message>
+        <source>Test versions (drafts, need the token)</source>
+        <translation>Versioni di collaudo (bozze, serve il token)</translation>
+    </message>
+    <message>
+        <source>Public versions only</source>
+        <translation>Solo versioni pubbliche</translation>
+    </message>
+    <message>
+        <source>Versions:</source>
+        <translation>Versioni:</translation>
+    </message>
+    <message>
+        <source>saved in the system keychain (write a new one to replace it)</source>
+        <translation>salvato nel portachiavi del sistema (scrivine uno nuovo per sostituirlo)</translation>
+    </message>
+    <message>
+        <source>github_pat_…</source>
+        <translation>github_pat_…</translation>
+    </message>
+    <message>
+        <source>GitHub token:</source>
+        <translation>Token GitHub:</translation>
+    </message>
+    <message>
+        <source>Test versions are draft releases, visible only to the author and the collaborators. To see them NBMODES needs a personal GitHub token: github.com › Settings › Developer settings › Fine-grained tokens, repository NBMODES-IC8TEM only, permission Contents: Read and write (GitHub shows drafts only to those who can write). The token stays only in the system keychain.</source>
+        <translation>Le versioni di collaudo sono release in bozza, visibili solo all'autore e ai collaboratori. Per vederle NBMODES ha bisogno di un token GitHub personale: github.com › Settings › Developer settings › Fine-grained tokens, solo il repository NBMODES-IC8TEM, permesso Contents: Read and write (GitHub mostra le bozze solo a chi può scrivere). Il token resta solo nel portachiavi del sistema.</translation>
+    </message>
+    <message>
+        <source>Installed version: %1
+%2</source>
+        <translation>Versione installata: %1
+%2</translation>
+    </message>
+    <message>
+        <source>Check now</source>
+        <translation>Controlla ora</translation>
+    </message>
+    <message>
+        <source>GitHub token</source>
+        <translation>Token GitHub</translation>
+    </message>
+    <message>
+        <source>The system keychain is not available: the token was not saved.</source>
+        <translation>Il portachiavi del sistema non è disponibile: il token non è stato salvato.</translation>
+    </message>
+    <message>
         <source>TX power %1 · SWR %2</source>
         <translation>Potenza TX %1 · ROS %2</translation>
     </message>

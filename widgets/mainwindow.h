@@ -46,7 +46,7 @@ class QDialog;
 class QHBoxLayout;
 class WaitFeaturesApplicationTestController;
 namespace DecoderIpc {class Session;}
-namespace nbm {class GridWindow; class JtdxCompanion; class HuntDialog;}
+namespace nbm {class GridWindow; class JtdxCompanion; class HuntDialog; class Updater;}
 namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "NbmDecodeLoad.hpp"
 
@@ -1446,6 +1446,10 @@ private:
   void nbmAlc (Transceiver::TransceiverState const&);   // R4: ALC letto, Vol TX abbassato se l'ALC lavora
   unsigned m_nbmAlc {0};
   int m_nbmPowerW {0};
+  nbm::Updater * m_nbmUpdater {nullptr};
+  int m_nbmUpdateIdleTicks {0};
+  void nbmSetupUpdater ();
+  void nbmUpdaterDialog ();
   unsigned m_nbmSwr {0};
   void nbmRefreshStatusCard ();
   qint64 m_nbmAlcLastStep {0};

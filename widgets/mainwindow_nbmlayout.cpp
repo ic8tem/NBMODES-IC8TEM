@@ -25,6 +25,7 @@
 #include "NbmSysStats.hpp"
 #include "NbmJtdx.hpp"
 #include "NbmHunt.hpp"
+#include "NbmUpdater.hpp"
 #include <QPainter>
 #include <QScopedValueRollback>
 #include "DecodedMessageReaction.hpp"
@@ -1499,6 +1500,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
   // G4 popup 1, 2, 4: aircraft scatter
   nbmSetupAircraft ();
+
+  // aggiornamenti silenziosi con riavvio automatico (Aiuto › Aggiornamenti automatici)
+  nbmSetupUpdater ();
 
   // T1: misura delle risorse (Aiuto › Risorse, righe RISORSE nel log verboso ogni 5 minuti)
   {
@@ -5386,4 +5390,91 @@ void MainWindow::nbmRefreshStatusCard ()
       if (!last.isEmpty ()) text += "<br>" + last.toHtmlEscaped ();
       if (mk.statusOp->text () != text) mk.statusOp->setText (text);
     }
+}
+
+// ------------------------------------------------------------------ aggiornamenti silenziosi
+void MainWindow::nbmSetupUpdater ()
+{
+  if (m_nbmUpdater) return;
+  m_nbmUpdater = new nbm::Updater {m_settings, NBM_VERSION_STR, this};
+  m_nbmUpdater->reportPreviousUpdate ();
+  {
+    auto * act = new QAction {tr ("Automatic updates…"), this};
+    connect (act, &QAction::triggered, this, [this] {nbmUpdaterDialog ();});
+    ui->menuHelp->addAction (act);
+  }
+  // il riavvio avviene solo a stazione ferma: niente TX, Abilita TX spento, nessuna finestra
+  // di dialogo aperta, per almeno 2 minuti di fila (controllo ogni 20 s)
+  auto * t = new QTimer {this};
+  connect (t, &QTimer::timeout, this, [this] {
+      if (!m_nbmUpdater || !m_nbmUpdater->ready () || !m_nbmUpdater->enabled ()) {m_nbmUpdateIdleTicks = 0; return;}
+      bool const idle = !m_transmitting && !m_auto && !m_tune && g_iptt == 0
+        && !QApplication::activeModalWidget () && !m_closing;
+      m_nbmUpdateIdleTicks = idle ? m_nbmUpdateIdleTicks + 1 : 0;
+      if (m_nbmUpdateIdleTicks < 6) return;
+      m_nbmUpdateIdleTicks = 0;
+      if (m_nbmUpdater->applyAndRestart (QCoreApplication::arguments ().mid (1)))
+        {
+          m_nbmExitConfirmed = true;   // niente popup di chiusura
+          close ();
+        }
+    });
+  t->start (20000);
+  if (!QStandardPaths::isTestModeEnabled ()) m_nbmUpdater->start ();
+}
+
+void MainWindow::nbmUpdaterDialog ()
+{
+  if (!m_nbmUpdater) return;
+  QDialog dlg {this};
+  dlg.setWindowTitle (tr ("Automatic updates"));
+  auto * l = new QVBoxLayout {&dlg};
+  auto * on = new QCheckBox {tr ("Update by itself and restart (only when not transmitting and Enable Tx is off)"), &dlg};
+  on->setChecked (m_nbmUpdater->enabled ());
+  l->addWidget (on);
+  auto * form = new QFormLayout;
+  auto * chan = new QComboBox {&dlg};
+  chan->addItem (tr ("Test versions (drafts, need the token)"), "collaudo");
+  chan->addItem (tr ("Public versions only"), "stabile");
+  chan->setCurrentIndex (qMax (0, chan->findData (m_nbmUpdater->channel ())));
+  form->addRow (tr ("Versions:"), chan);
+  auto * tok = new QLineEdit {&dlg};
+  tok->setEchoMode (QLineEdit::Password);
+  bool const hadToken = !m_nbmUpdater->token ().isEmpty ();
+  tok->setPlaceholderText (hadToken ? tr ("saved in the system keychain (write a new one to replace it)")
+                                    : tr ("github_pat_…"));
+  form->addRow (tr ("GitHub token:"), tok);
+  l->addLayout (form);
+  auto * help = new QLabel {tr ("Test versions are draft releases, visible only to the author and the collaborators. "
+                                "To see them NBMODES needs a personal GitHub token: github.com › Settings › Developer settings › "
+                                "Fine-grained tokens, repository NBMODES-IC8TEM only, permission Contents: Read and write "
+                                "(GitHub shows drafts only to those who can write). The token stays only in the system keychain."), &dlg};
+  help->setWordWrap (true);
+  l->addWidget (help);
+  auto * status = new QLabel {&dlg};
+  status->setWordWrap (true);
+  auto refresh = [this, status] {
+      status->setText (tr ("Installed version: %1\n%2").arg (m_nbmUpdater->currentVersion (), m_nbmUpdater->statusText ()));
+    };
+  refresh ();
+  connect (m_nbmUpdater, &nbm::Updater::stateChanged, status, refresh);
+  l->addWidget (status);
+  auto * box = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg};
+  auto * check = box->addButton (tr ("Check now"), QDialogButtonBox::ActionRole);
+  auto apply = [this, on, chan, tok] {
+      m_nbmUpdater->setEnabled (on->isChecked ());
+      m_nbmUpdater->setChannel (chan->currentData ().toString ());
+      if (!tok->text ().trimmed ().isEmpty ())
+        {
+          if (!m_nbmUpdater->setToken (tok->text ()))
+            nbmShowError (tr ("GitHub token"), tr ("The system keychain is not available: the token was not saved."));
+          tok->clear ();
+        }
+    };
+  connect (check, &QPushButton::clicked, &dlg, [this, apply] {apply (); m_nbmUpdater->checkNow (true);});
+  connect (box, &QDialogButtonBox::accepted, &dlg, [&dlg, apply] {apply (); dlg.accept ();});
+  connect (box, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+  l->addWidget (box);
+  dlg.resize (560, dlg.sizeHint ().height ());
+  dlg.exec ();
 }

@@ -226,6 +226,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmRigServer.cpp
   widgets/NbmCluster.cpp
   widgets/NbmKeychain.cpp
+  widgets/NbmUpdater.cpp
   widgets/NbmAircraft.cpp
   widgets/NbmPingDisplay.cpp
   widgets/NbmResources.cpp
