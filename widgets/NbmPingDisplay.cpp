@@ -333,7 +333,9 @@ namespace nbm
     p.autoZones.clear ();
     autoPeriod_ = &p;
     int picks = 0;
-    for (auto const& seg : pingSegments (p.samples.constData (), p.samples.size ()))
+    // soglia 2 dB (30/11): con 4 dB sfuggivano i ping deboli; misura su 60 periodi: 39 -> 43 decodificati
+    // contro 46 della decodifica Deep del periodo intero, con il 2% della CPU
+    for (auto const& seg : pingSegments (p.samples.constData (), p.samples.size (), 2.0))
       {
         float prob[kPingClasses];
         pingClassify (seg, prob);
@@ -343,7 +345,7 @@ namespace nbm
         p.autoZones << PingPeriod::Auto {seg.t0, seg.t1, best, prob[best]};
         bool decoded = false;
         for (auto const& d : p.decodes) decoded = decoded || (d.t > seg.t0 - 0.5 && d.t < seg.t1 + 0.5);
-        if (decoded || picks >= 8) continue;
+        if (decoded || picks >= 12) continue;
         ++picks;
         Q_EMIT pick (std::max (0.0, seg.t0 - 0.25), std::min (p.trPeriod, seg.t1 + 0.25), false);
       }
