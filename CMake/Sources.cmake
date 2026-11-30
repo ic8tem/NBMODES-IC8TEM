@@ -889,6 +889,7 @@ set (WSJTX_DATA_FILES
   cty.dat
   cty.dat_copyright.txt
   grid.dat
+  state_data.bin
   sat.dat
   contrib/Ephemeris/JPLEPH
   eclipse.txt

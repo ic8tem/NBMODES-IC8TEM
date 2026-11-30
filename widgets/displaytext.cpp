@@ -1059,7 +1059,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         m_nbmBold = keepBold;
         m_nbmUnderline = keepUnder;
         m_nbmBlockMark |= 4;
-        auto second = QString (prefix.size (), ' ') + m.captured (3) + ' ' + fox;
+        auto second = prefix + m.captured (3) + ' ' + fox;   // stessa intestazione (ora, dB, DT, DF) anche sul secondo rigo (30/11)
         if (m.captured (5).size ()) second += ' ' + m.captured (5);
         second += m.captured (6);
         insertText (second, bg, fg, decodedText.call (), dxCall);
