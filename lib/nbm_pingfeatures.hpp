@@ -25,6 +25,8 @@ namespace nbm
   enum PingClass {Meteor = 0, Aircraft = 1, Spark = 2, Carrier = 3, Noise = 4, kPingClasses = 5};
   // probabilita' delle classi con i pesi addestrati (nbm_pingnet_weights.hpp)
   void pingClassify (PingSegment const&, float prob[kPingClasses]);
+  // N1 seconda rete (30/11): probabilita' che la zona si decodifichi (usa anche la classe trovata)
+  float pingDecodability (PingSegment const&, float const prob[kPingClasses]);
 }
 
 #endif

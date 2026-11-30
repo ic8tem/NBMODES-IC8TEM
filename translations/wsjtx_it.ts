@@ -18781,6 +18781,22 @@ a cura di Costantino IC8TEM</translation>
 <context>
     <name>nbm::WideWatch</name>
     <message>
+        <source>Whole segment</source>
+        <translation>Segmento intero</translation>
+    </message>
+    <message>
+        <source>Fill</source>
+        <translation>Riempi</translation>
+    </message>
+    <message>
+        <source>Puts in the list one channel every 2.8 kHz over the whole segment; then press Apply. Channels the decoder cannot follow in time are skipped, the status line says how many</source>
+        <translation>Mette nell'elenco un canale ogni 2,8 kHz su tutto il segmento; poi premi Applica. I canali che il decoder non riesce a seguire in tempo vengono saltati e la riga di stato dice quanti</translation>
+    </message>
+    <message>
+        <source>%1 channels, %2 - %3 periods skipped: too many channels for this PC</source>
+        <translation>%1 canali, %2 - %3 periodi saltati: troppi canali per questo PC</translation>
+    </message>
+    <message>
         <source>HF wide listening (FT8/FT4 from the SDR)</source>
         <translation>Ascolto a banda larga HF (FT8/FT4 dall'SDR)</translation>
     </message>

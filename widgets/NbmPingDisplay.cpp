@@ -330,24 +330,35 @@ namespace nbm
 
   void PingDisplay::runAuto (PingPeriod & p)
   {
+    // N1 (30/11 sera): la prima rete dice che cos'e' ogni zona (meteora, aereo, scintilla, portante),
+    // la seconda quanto e' probabile che si decodifichi; si provano le 4 zone piu' promettenti.
+    // Misura su 60 periodi simulati con ZAP+NB2: 48/60 decodificati come il periodo intero in Deep
+    // (prima 44/60 con la sola classe), in 30 s di CPU invece di 686 s.
     p.autoZones.clear ();
     autoPeriod_ = &p;
-    int picks = 0;
-    // soglia 2 dB (30/11): con 4 dB sfuggivano i ping deboli; misura su 60 periodi: 39 -> 43 decodificati
-    // contro 46 della decodifica Deep del periodo intero, con il 2% della CPU
-    for (auto const& seg : pingSegments (p.samples.constData (), p.samples.size (), 2.0))
+    struct Cand {double q; PingSegment seg; int cls; float prob;};
+    QVector<Cand> cands;
+    for (auto const& seg : pingSegments (p.samples.constData (), p.samples.size (), 1.5))
       {
         float prob[kPingClasses];
         pingClassify (seg, prob);
         int best = 0;
         for (int i = 1; i < kPingClasses; ++i) if (prob[i] > prob[best]) best = i;
-        if ((best != Meteor && best != Aircraft) || prob[best] < 0.6f) continue;
-        p.autoZones << PingPeriod::Auto {seg.t0, seg.t1, best, prob[best]};
+        float const q = pingDecodability (seg, prob);
+        if (q < 0.05f) continue;
+        cands << Cand {q, seg, best, prob[best]};
+      }
+    std::sort (cands.begin (), cands.end (), [] (Cand const& a, Cand const& b) {return a.q > b.q;});
+    int picks = 0;
+    for (auto const& c : cands)
+      {
+        if (picks >= 4) break;
+        p.autoZones << PingPeriod::Auto {c.seg.t0, c.seg.t1, c.cls, c.prob};
         bool decoded = false;
-        for (auto const& d : p.decodes) decoded = decoded || (d.t > seg.t0 - 0.5 && d.t < seg.t1 + 0.5);
-        if (decoded || picks >= 12) continue;
+        for (auto const& d : p.decodes) decoded = decoded || (d.t > c.seg.t0 - 0.5 && d.t < c.seg.t1 + 0.5);
+        if (decoded) continue;
         ++picks;
-        Q_EMIT pick (std::max (0.0, seg.t0 - 0.25), std::min (p.trPeriod, seg.t1 + 0.25), false);
+        Q_EMIT pick (std::max (0.0, c.seg.t0 - 0.1), std::min (p.trPeriod, c.seg.t1 + 0.1), false);
       }
     autoPeriod_ = nullptr;
   }
