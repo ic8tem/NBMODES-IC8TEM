@@ -197,8 +197,14 @@ namespace nbm
             bands_->insertWidget (insertAt++, b);
           }
       }
-    auto * hint = new QLabel {tr ("bands chosen in Configuration"), parent};
+    auto * hint = new QLabel {parent};
     hint->setObjectName ("nbmStripHint");
+    hint->setTextFormat (Qt::RichText);
+    hint->setCursor (Qt::PointingHandCursor);
+    hint->setToolTip (tr ("The bands shown are those with a working frequency for the current mode.\n"
+                          "Click to add or remove them: File › Settings › Frequencies tab."));
+    hint->setText (bandHintText ());
+    connect (hint, &QLabel::linkActivated, this, [this] (QString const&) {Q_EMIT openBandSettings ();});
     bandHint_ = hint;
     bands_->addWidget (hint);
   }
@@ -247,7 +253,13 @@ namespace nbm
     wspr_ = wspr;
     if (msButton_) msButton_->setText (wspr ? tr ("Spot map") : tr ("Open MS display"));
     if (bandHint_) bandHint_->setText (wspr ? tr ("underlined orange = in the band hopping rotation")
-                                            : tr ("bands chosen in Configuration"));
+                                            : bandHintText ());
+  }
+
+  QString TopBars::bandHintText () const
+  {
+    return QString {"<a href='bands' style='color:#5f6b7a'>⚙ %1</a>"}
+      .arg (tr ("Bands: File › Settings › Frequencies").toHtmlEscaped ());
   }
 
   void TopBars::setCompact (bool compact)

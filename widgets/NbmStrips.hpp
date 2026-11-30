@@ -37,8 +37,10 @@ namespace nbm
     Q_SIGNAL void openSpectrum ();
     Q_SIGNAL void openMsDisplay ();
     Q_SIGNAL void openSpotMap ();
+    Q_SIGNAL void openBandSettings ();
   private:
     void rebuildBands ();
+    QString bandHintText () const;
     QWidget * headerLeft_;
     QWidget * headerRight_;
     QLabel * subtitle_;

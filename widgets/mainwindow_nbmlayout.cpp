@@ -232,6 +232,8 @@ struct MainWindow::NbmMockup
   QPointer<QComboBox> profile;
   QPointer<QLabel> statusCat;
   QPointer<QLabel> statusTx;
+  QPointer<QLabel> statusRig;
+  QPointer<QLabel> statusOp;
   QPointer<QLabel> statusNet;
   QPointer<QLabel> statusDoppler;
   QPointer<QLabel> q65Ftol;
@@ -1278,9 +1280,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     l->addWidget (label (tr ("Status"), "nbmCardTitle", c));
     mk.statusCat = new QLabel {c};
     mk.statusTx = new QLabel {c};
+    mk.statusRig = new QLabel {c};
+    mk.statusOp = new QLabel {c};
     mk.statusNet = new QLabel {c};
     mk.statusDoppler = new QLabel {c};
-    for (auto * w : {mk.statusCat.data (), mk.statusTx.data (), mk.statusNet.data (), mk.statusDoppler.data ()})
+    mk.statusRig->setTextFormat (Qt::RichText);
+    mk.statusOp->setTextFormat (Qt::RichText);
+    for (auto * w : {mk.statusCat.data (), mk.statusTx.data (), mk.statusRig.data (), mk.statusOp.data (),
+                     mk.statusNet.data (), mk.statusDoppler.data ()})
       {
         w->setWordWrap (true);
         l->addWidget (w);
@@ -1743,17 +1750,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       QTimer::singleShot (6000, this, [this] {nbmJtdxParallel (true, false);});
   }
 
-  // barra di stato di WSJT-X: non e' nel bozzetto, si riaccende da Vista › Barra di stato
+  // barra di stato di WSJT-X tolta definitivamente: stato RX/TX, ultimo TX, avanzamento del
+  // periodo, watchdog, potenza e ROS sono nel riquadro Stato (aggiornato ogni 500 ms)
+  statusBar ()->hide ();
   {
-    auto * act = new QAction {tr ("Status bar"), this};
-    act->setCheckable (true);
-    act->setChecked (m_settings->value ("NBM/StatusBar", false).toBool ());
-    ui->menuView->addAction (act);
-    statusBar ()->setVisible (act->isChecked ());
-    connect (act, &QAction::toggled, this, [this] (bool on) {
-        statusBar ()->setVisible (on);
-        m_settings->setValue ("NBM/StatusBar", on);
-      });
+    auto * t = new QTimer {this};
+    connect (t, &QTimer::timeout, this, [this] {nbmRefreshStatusCard ();});
+    t->start (500);
   }
 
   if (qEnvironmentVariableIsSet ("NBM_LAYOUT_DEBUG"))
@@ -5348,4 +5351,39 @@ void MainWindow::nbmHuntUpdate ()
   parts << tr ("listening: %1 cycles").arg (m_nbmHuntListen);
   if (m_nbmHunt.idleStop) parts << QStringLiteral ("<span style='color:#c0392b'>%1</span>").arg (tr ("stops by itself if you press nothing for %1 minutes").arg (m_nbmHunt.idleMinutes));
   m_nbmHuntStatus->setText (parts.join (QStringLiteral (" · ")));
+}
+
+void MainWindow::nbmRefreshStatusCard ()
+{
+  if (statusBar ()->isVisible ()) statusBar ()->hide ();
+  if (!m_nbmMock) return;
+  auto& mk = *m_nbmMock;
+  if (mk.statusRig)
+    {
+      bool const on = m_config.PWR_and_SWR () && m_config.is_transceiver_online ();
+      mk.statusRig->setVisible (on);
+      if (on)
+        {
+          QString pwr = m_nbmPowerW > 0 ? tr ("%1 W").arg (m_nbmPowerW) : tr ("—");
+          QString ros = m_nbmSwr ? QString::number (m_nbmSwr / 100., 'f', m_nbmSwr < 1000 ? 2 : 1) : tr ("—");
+          QString col = m_nbmSwr > 200 ? "#c62828" : m_nbmSwr > 150 ? "#b26a00" : QString {};
+          if (!col.isEmpty ()) ros = QString {"<b style='color:%1'>%2</b>"}.arg (col, ros);
+          mk.statusRig->setText (tr ("TX power %1 · SWR %2").arg (pwr, ros));
+        }
+    }
+  if (mk.statusOp)
+    {
+      QString state = tx_status_label.text ().trimmed ();
+      if (m_transmitting || m_tune) state = QString {"<b style='color:#c62828'>%1</b>"}.arg (state.toHtmlEscaped ());
+      else state = state.toHtmlEscaped ();
+      QStringList parts {state};
+      if (progressBar.maximum () > 0)
+        parts << tr ("period %1/%2 s").arg (progressBar.value ()).arg (progressBar.maximum ());
+      auto const wd = watchdog_label.text ().trimmed ();
+      if (!wd.isEmpty ()) parts << wd.toHtmlEscaped ();
+      QString text = parts.join (" · ");
+      auto const last = last_tx_label.text ().trimmed ();
+      if (!last.isEmpty ()) text += "<br>" + last.toHtmlEscaped ();
+      if (mk.statusOp->text () != text) mk.statusOp->setText (text);
+    }
 }
