@@ -178,3 +178,5 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
   intero pesa di piu': per T1 valutare un decimatore a meta' banda in cascata.
 - MSHV DecoderMs occupa ~117 MB per istanza: con doppio ascolto e display MS in un modo MSHV sono due istanze.
   Per T1 valutare di ridurre i buffer statici (STATIC_DAT_COUNT 12000*130) per i soli modi MS.
+
+- 30/11 07:32: IC-7300, audio TX insieme al PTT CONFERMATO dall'utente sul campo (rc4e e successive).
