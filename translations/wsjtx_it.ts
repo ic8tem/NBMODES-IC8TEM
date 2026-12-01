@@ -762,6 +762,30 @@
 <context>
     <name>Configuration::impl</name>
     <message>
+        <source>Latitude:</source>
+        <translation>Latitudine:</translation>
+    </message>
+    <message>
+        <source>Longitude:</source>
+        <translation>Longitudine:</translation>
+    </message>
+    <message>
+        <source>Language (requires restart):</source>
+        <translation>Lingua (serve il riavvio):</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X.</source>
+        <translation>Le modifiche valgono dopo il riavvio di NBMODES.</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation>Le modifiche valgono dopo il riavvio di NBMODES. Valgono per tutte le configurazioni di stazione.</translation>
+    </message>
+    <message>
+        <source>YYYYMMDDHHMMSS</source>
+        <translation>AAAAMMGGHHMMSS</translation>
+    </message>
+    <message>
         <source>Notifications</source>
         <translation>Notifiche</translation>
     </message>
@@ -15659,6 +15683,26 @@ Errore (%2):%3</translation>
 <context>
     <name>configuration_dialog</name>
     <message>
+        <source>Latitude:</source>
+        <translation>Latitudine:</translation>
+    </message>
+    <message>
+        <source>Longitude:</source>
+        <translation>Longitudine:</translation>
+    </message>
+    <message>
+        <source>Language (requires restart):</source>
+        <translation>Lingua (serve il riavvio):</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X.</source>
+        <translation>Le modifiche valgono dopo il riavvio di NBMODES.</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation>Le modifiche valgono dopo il riavvio di NBMODES. Valgono per tutte le configurazioni di stazione.</translation>
+    </message>
+    <message>
         <location filename="../Configuration.ui" line="20"/>
         <source>Settings</source>
         <translation>Impostazioni</translation>
@@ -15691,7 +15735,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../Configuration.ui" line="70"/>
         <source>M&amp;y Grid:</source>
-        <translation>&amp;Mia Griglia:</translation>
+        <translation>Mio &amp;locatore:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="82"/>
@@ -15706,7 +15750,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../Configuration.ui" line="92"/>
         <source>AutoGrid</source>
-        <translation>Griglia Auto</translation>
+        <translation>Locatore automatico</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="105"/>
@@ -15721,7 +15765,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../Configuration.ui" line="128"/>
         <source>Message generation for type 2 compound callsign holders:</source>
-        <translation>Generazione di messaggi per titolari di nominativi composti di tipo 2:</translation>
+        <translation>Messaggi per i nominativi composti di tipo 2:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="144"/>
@@ -15756,7 +15800,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../Configuration.ui" line="284"/>
         <source>&amp;Tx messages to Rx frequency window</source>
-        <translation>&amp;Tx messaggi alla finestra della frequenza Rx</translation>
+        <translation>&amp;Messaggi TX nella finestra della frequenza RX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="187"/>
@@ -15775,7 +15819,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../Configuration.ui" line="257"/>
         <source>Start new period decodes at top</source>
-        <translation>Inizia nuovo periodo decodifiche in alto</translation>
+        <translation>Nuovo periodo in alto</translation>
     </message>
     <message>
         <source>Show principal prefix instead of country name</source>
@@ -15881,12 +15925,12 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../Configuration.ui" line="330"/>
         <source>Monitor returns to last used frequency</source>
-        <translation>Il monitor ritorna all&apos;ultima frequenza utilizzata</translation>
+        <translation>Il monitor torna all&apos;ultima frequenza usata</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="344"/>
         <source>Alternate F1-F6 bindings</source>
-        <translation>Attacchi F1-F6 alternati</translation>
+        <translation>Tasti F1-F6 alternativi</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="361"/>
@@ -15933,12 +15977,12 @@ periodo di quiete al termine della decodifica.</translation>
     <message>
         <location filename="../Configuration.ui" line="354"/>
         <source>Doubl&amp;e-click on call sets Tx enable</source>
-        <translation>Far&amp;e doppio clic sul nominativo Abilita il Tx</translation>
+        <translation>Doppio clic sul nominativo: abilita il &amp;TX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="382"/>
         <source>Calling CQ forces Call 1st</source>
-        <translation>Chiamando CQ forza Call 1º</translation>
+        <translation>Il CQ forza la chiamata nel 1° periodo</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="435"/>
@@ -15952,7 +15996,7 @@ periodo di quiete al termine della decodifica.</translation>
     <message>
         <location filename="../Configuration.ui" line="647"/>
         <source>Alternate Erase button behavior</source>
-        <translation>Comportamento alternativo del pulsante Cancella</translation>
+        <translation>Pulsante Cancella alternativo</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="583"/>
@@ -15962,7 +16006,7 @@ periodo di quiete al termine della decodifica.</translation>
     <message>
         <location filename="../Configuration.ui" line="589"/>
         <source>Set Rx frequency to Tx frequency after QSO</source>
-        <translation>Imposta la frequenza RX uguale alla frequenza TX dopo i QSO</translation>
+        <translation>Frequenza RX = TX dopo il QSO</translation>
     </message>
     <message>
         <source>Erase Band Activity window after band change</source>
@@ -15971,7 +16015,7 @@ periodo di quiete al termine della decodifica.</translation>
     <message>
         <location filename="../Configuration.ui" line="630"/>
         <source>Map Grid locator to U.S. State</source>
-        <translation>Mappare il locatore della griglia su uno stato USA</translation>
+        <translation>Stato USA ricavato dal locatore</translation>
     </message>
     <message>
         <source>Show U.S. States in all messages with grid</source>
@@ -15980,12 +16024,12 @@ periodo di quiete al termine della decodifica.</translation>
     <message>
         <location filename="../Configuration.ui" line="654"/>
         <source>Clear DX Call after QSO</source>
-        <translation>Pulire il nominativo DX dopo un QSO</translation>
+        <translation>Cancella il nominativo DX dopo il QSO</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="274"/>
         <source>Show principal prefix instead of country name        </source>
-        <translation>Mostra il prefisso principale invece del nome del country        </translation>
+        <translation>Prefisso principale al posto del nome del paese</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="190"/>
@@ -16000,7 +16044,7 @@ periodo di quiete al termine della decodifica.</translation>
     <message>
         <location filename="../Configuration.ui" line="616"/>
         <source>Clear DX Grid after QSO</source>
-        <translation>Pulire la griglia DX dopo un QSO</translation>
+        <translation>Cancella il locatore DX dopo il QSO</translation>
     </message>
     <message>
         <source>Disable Tx warning</source>
@@ -16009,7 +16053,7 @@ periodo di quiete al termine della decodifica.</translation>
     <message>
         <location filename="../Configuration.ui" line="680"/>
         <source>Enable Wait features</source>
-        <translation>Abilita le funzionalità di attesa</translation>
+        <translation>Funzioni di attesa (Wait)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="687"/>
@@ -16019,7 +16063,7 @@ periodo di quiete al termine della decodifica.</translation>
     <message>
         <location filename="../Configuration.ui" line="690"/>
         <source>Show azimuth in messages with grid</source>
-        <translation>Mostra l&apos;azimut nei messaggi con griglia</translation>
+        <translation>Azimut nei messaggi con locatore</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="697"/>
@@ -16034,7 +16078,7 @@ periodo di quiete al termine della decodifica.</translation>
     <message>
         <location filename="../Configuration.ui" line="713"/>
         <source>Less button coloring (restart required)</source>
-        <translation>Meno colorazione dei pulsanti (riavvio richiesto)</translation>
+        <translation>Pulsanti meno colorati (serve il riavvio)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="737"/>
@@ -16654,7 +16698,7 @@ entrambi qui.</translation>
     <message>
         <location filename="../Configuration.ui" line="220"/>
         <source>Highlight DX Grid in message</source>
-        <translation>Evidenzia Griglia DX nel messaggio</translation>
+        <translation>Evidenzia il locatore DX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="227"/>
@@ -16674,7 +16718,7 @@ entrambi qui.</translation>
     <message>
         <location filename="../Configuration.ui" line="291"/>
         <source>Highlight DX Call in message</source>
-        <translation>Evidenzia Nominativo DX nel messaggio</translation>
+        <translation>Evidenzia il nominativo DX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="372"/>
@@ -16684,7 +16728,7 @@ entrambi qui.</translation>
     <message>
         <location filename="../Configuration.ui" line="375"/>
         <source>Auto-open/close Astronomical data window</source>
-        <translation>Apertura/chiusura automatica della finestra dei dati astronomici</translation>
+        <translation>Apri e chiudi da sola la finestra Astro</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="389"/>
@@ -16699,7 +16743,7 @@ entrambi qui.</translation>
     <message>
         <location filename="../Configuration.ui" line="402"/>
         <source>kHz entry without k (restart required)</source>
-        <translation>ingresso kHz senza k (riavvio richiesto)</translation>
+        <translation>kHz senza «k» (serve il riavvio)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="409"/>
@@ -16709,7 +16753,7 @@ entrambi qui.</translation>
     <message>
         <location filename="../Configuration.ui" line="412"/>
         <source>Allow Tx-frequency corrections while transmitting</source>
-        <translation>Consentire correzioni della frequenza di trasmissione durante la trasmissione</translation>
+        <translation>Correggi la frequenza TX durante la TX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="438"/>
@@ -16759,7 +16803,7 @@ entrambi qui.</translation>
     <message>
         <location filename="../Configuration.ui" line="560"/>
         <source>Turn progress bar red while transmitting</source>
-        <translation>Rendere rossa la barra di avanzamento durante la trasmissione</translation>
+        <translation>Barra di avanzamento rossa in TX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="596"/>
@@ -16769,7 +16813,7 @@ entrambi qui.</translation>
     <message>
         <location filename="../Configuration.ui" line="599"/>
         <source>Show distance in messages with grid</source>
-        <translation>Mostra la distanza nei messaggi con la griglia</translation>
+        <translation>Distanza nei messaggi con locatore</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="606"/>
@@ -16779,12 +16823,12 @@ entrambi qui.</translation>
     <message>
         <location filename="../Configuration.ui" line="609"/>
         <source>Erase decodes after band change</source>
-        <translation>Cancella le decodificazioni dopo il cambio di banda</translation>
+        <translation>Cancella le decodifiche al cambio di banda</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="623"/>
         <source>Show U.S. States in messages with grid</source>
-        <translation>Mostra gli stati degli Stati Uniti nei messaggi con griglia</translation>
+        <translation>Stati USA nei messaggi con locatore</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="637"/>
@@ -19354,6 +19398,30 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
 </context>
 <context>
     <name>Configuration</name>
+    <message>
+        <source>Latitude:</source>
+        <translation>Latitudine:</translation>
+    </message>
+    <message>
+        <source>Longitude:</source>
+        <translation>Longitudine:</translation>
+    </message>
+    <message>
+        <source>Language (requires restart):</source>
+        <translation>Lingua (serve il riavvio):</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X.</source>
+        <translation>Le modifiche valgono dopo il riavvio di NBMODES.</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation>Le modifiche valgono dopo il riavvio di NBMODES. Valgono per tutte le configurazioni di stazione.</translation>
+    </message>
+    <message>
+        <source>YYYYMMDDHHMMSS</source>
+        <translation>AAAAMMGGHHMMSS</translation>
+    </message>
     <message>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Apri Fonti dello storico per il resoconto completo della lettura e i dettagli diagnostici.</translation>

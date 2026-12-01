@@ -1208,6 +1208,25 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                 if (auto * t = w->findChild<QTabWidget *> ("configuration_tabs"))
                   t->setCurrentIndex (qEnvironmentVariableIntValue ("NBM_SETTINGS_DEMO"));
             });
+          if (qEnvironmentVariableIsSet ("NBM_SETTINGS_GRAB"))
+            QTimer::singleShot (11000, this, [] {
+                for (auto * w : QApplication::topLevelWidgets ())
+                  if (auto * t = w->findChild<QTabWidget *> ("configuration_tabs"))
+                    if (auto * d = qobject_cast<QDialog *> (t->window ()))
+                      {
+                        if (qEnvironmentVariableIsSet ("NBM_SETTINGS_W"))
+                          d->resize (qEnvironmentVariableIntValue ("NBM_SETTINGS_W"), qEnvironmentVariableIntValue ("NBM_SETTINGS_H"));
+                        QTimer::singleShot (800, d, [d] {
+                            d->grab ().save (qEnvironmentVariable ("NBM_SETTINGS_GRAB"));
+                            if (qEnvironmentVariableIsSet ("NBM_SETTINGS_DEBUG"))
+                              for (auto * c : d->findChildren<QWidget *> ())
+                                if (c->isVisible () && c->minimumSizeHint ().width () > 500)
+                                  LOG_INFO ("LARGHEZZA " << c->metaObject ()->className () << " " << c->objectName ().toStdString ()
+                                            << " min " << c->minimumSizeHint ().width () << " minW " << c->minimumWidth ());
+                          });
+                        return;
+                      }
+              });
         }
     }
     {

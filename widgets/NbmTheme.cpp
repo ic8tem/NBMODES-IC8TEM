@@ -142,11 +142,18 @@ QDialog QCheckBox, QMainWindow QCheckBox, QDialog QRadioButton, QMainWindow QRad
 QDialog QCheckBox::indicator, QMainWindow QCheckBox::indicator { width: 16px; height: 16px; border: 1px solid @muted@; border-radius: 4px; background: @panel@; }
 QDialog QCheckBox::indicator:hover, QMainWindow QCheckBox::indicator:hover { border-color: @accent@; }
 QDialog QCheckBox::indicator:checked, QMainWindow QCheckBox::indicator:checked { background: @accent@; border-color: @accent@; image: url(:/nbm/style/check.png); }
-QDialog QCheckBox::indicator:disabled, QMainWindow QCheckBox::indicator:disabled { border-color: @pillborder@; background: @back@; }
+QDialog QCheckBox::indicator:disabled, QMainWindow QCheckBox::indicator:disabled { border-color: @pillborder@; background: transparent; }
+QDialog QCheckBox::indicator:checked:disabled, QMainWindow QCheckBox::indicator:checked:disabled { border-color: @muted@; background: @muted@; image: url(:/nbm/style/check.png); }
+QDialog QCheckBox:disabled, QMainWindow QCheckBox:disabled, QDialog QRadioButton:disabled, QDialog QLabel:disabled { color: @muted@; }
 QDialog QRadioButton::indicator, QMainWindow QRadioButton::indicator { width: 16px; height: 16px; border: 1px solid @muted@; border-radius: 8px; background: @panel@; }
 QDialog QRadioButton::indicator:checked, QMainWindow QRadioButton::indicator:checked { background: @accent@; border-color: @accent@; image: url(:/nbm/style/dot.png); }
-QDialog QGroupBox { background-color: @card@; border: 1px solid @border@; border-radius: 8px; margin-top: 14px; padding: 10px 8px 8px 8px; font-weight: 600; }
-QDialog QGroupBox::title { subcontrol-origin: margin; subcontrol-position: top left; left: 10px; padding: 0 4px; color: @fore2@; }
+QDialog QGroupBox { background-color: @card@; border: 1px solid @border@; border-radius: 8px; margin-top: 22px; padding: 10px 8px 8px 8px; font-weight: 600; }
+QDialog QGroupBox::title { subcontrol-origin: margin; subcontrol-position: top left; left: 10px; top: 2px; padding: 0 4px; color: @fore@; background: transparent; }
+QDialog QScrollArea { background: transparent; border: 0; }
+QDialog QAbstractScrollArea::corner { background: @back@; border: 0; }
+QDialog QSizeGrip { image: none; background: transparent; width: 10px; height: 10px; }
+QDialog Line, QDialog QFrame[frameShape="4"], QDialog QFrame[frameShape="5"] { color: @border@; background: transparent; border: 0; max-height: 1px; }
+QDialog QScrollArea > QWidget#qt_scrollarea_viewport, QDialog QScrollArea > QWidget > QWidget, QDialog QTabWidget > QStackedWidget > QWidget { background-color: @back@; }
 QDialog QGroupBox QWidget { font-weight: normal; }
 QDialog QPushButton, QMainWindow QPushButton { min-height: 22px; padding: 4px 14px; border-radius: 4px; border: 1px solid @pillborder@; border-bottom: 1px solid @muted@; }
 QDialog QPushButton:hover, QMainWindow QPushButton:hover { background-color: @accentsoft@; border-color: @accent@; }
