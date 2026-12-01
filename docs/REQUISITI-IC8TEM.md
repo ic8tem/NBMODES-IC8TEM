@@ -89,21 +89,28 @@ Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno
 | Richieste del 30/11 (W, U, A, R10, X7, X8, G19) | A2-A5, U1, R10, X7 fatte; W1 Caccia fatta (da provare sul campo); W2, G19 da decidere; X8 in attesa | 80% |
 | **Totale (media delle aree)** | | **circa 65%** |
 
-### Funzioni mancanti, in ordine di scaletta (aggiornata 1/12 09:30)
-1. Prova in aria della rc5d: falsi a9 (D7), Caccia (W1), orologio e cifre della frequenza (G19), filtro del log (L5), aggiornamenti silenziosi (U2)
-2. G21 meno colori nella rc5e, insieme alle correzioni che arrivano dalla prova
-3. M1, M2, M4 Multi Answer di MSHV (rc6), nella scheda «Code e liste»
-4. W2 auto-sequenza come JTDX (da decidere)
-5. C13 voci che mancano nella scheda Notifiche (Other standard message, RR73/73, invertiti, Markers, Show DX)
-6. G5 Impostazioni nello stile dei bozzetti (il bozzetto va disegnato e approvato)
-7. N5 decodifiche false nei modi MS, N6 canali di T2
-8. T3 segnalazione DX multimodo HF e misura RAM/CPU; T2 segnalazione; T4 idee VKVSkimmer
-9. R6 elenco radio completo e driver nativi; R9 IC-7610 Main+Sub; R8 QMAP/MAP65
-10. S3, S4, S6 altre sorgenti SDR; S7 SDRangel provato con il programma vero
-11. B1, B2 coppie RX/TX (frequenze da chiarire)
-12. L2 traduzioni nelle 37 lingue di YA-NEC
-13. L4 riscrittura completa del manuale in tutte le lingue
-14. X8 collaboratori (serve la tua conferma GitHub); zip «save» da analizzare a fine progetto
+### Funzioni mancanti, in ordine di scaletta (aggiornata 1/12 15:45)
+**1.0.1 — consegna mercoledi' 2/12 ore 13:30 (collaudo in 144 MHz con il K3)**
+1. M1, M2, M4 Multi Answer completo (slot simultanei, SMSG, sblocco) — FATTO, da provare in aria
+2. C14 colore che resta — FATTO (rc5f)
+3. T1 meno RAM/CPU — onda di TX ridotta, registro piu' leggero; resta la misura sul tuo PC
+4. N5 decodifiche false nei modi MS — servono registrazioni vere (WAV MSK144/FSK441 con false)
+5. Correzioni gia' fatte: Caccia dal registro, cluster S50CLX, IC-7300 CI-V, decodifiche nere, tema scuro, scheda Registro e LoTW, «Avvisi sonori»
+
+**1.0.2**
+6. T2 segnalazione dell'ascolto HF a banda larga
+7. S7 SDRangel provato con il programma vero
+8. B1, B2 bande nuove e coppie RX/TX (servono le frequenze: 5, 40, 70 MHz, crossband Corea)
+
+**Dopo (1.0.3 e seguenti)**
+9. W1 prova in aria della Caccia; C13 voci mancanti in Notifiche (Other standard message, RR73/73, invertiti, Markers, Show DX)
+10. G5 Impostazioni nello stile dei bozzetti (il bozzetto va disegnato)
+11. C15 rete neurale dei locatori cambiati (quando le righe LOCATORI bastano)
+12. N6, T3, T4 ascolto e segnalazione a banda larga
+13. R6 elenco radio e driver nativi; R9 IC-7610 Main+Sub; R8 QMAP/MAP65
+14. S3, S4, S6 altre sorgenti SDR
+15. L2 traduzioni nelle 37 lingue di YA-NEC; L4 manuale riscritto in tutte le lingue
+16. X8 collaboratori (serve la tua conferma GitHub); zip «save» a fine progetto
 
 ## Finestra principale e bozzetti
 | # | Requisito | Stato |
