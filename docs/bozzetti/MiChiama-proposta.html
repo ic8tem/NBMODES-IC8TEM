@@ -1,0 +1,127 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>NBMODES – avviso «mi chiama» – proposta 1/12</title>
+<style>
+@font-face{font-family:Inter;src:url(../../fonts/Inter-Regular.ttf);font-weight:400}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-Bold.ttf);font-weight:700}
+:root{--back:#F0F0F0;--panel:#fff;--head:#E6E8F0;--border:#D5DCEA;--fore:#000;--fore2:#1B2430;--muted:#6D6D6D;--bar:#1E293B;--barfore:#E2E8F0;--barmuted:#94A3B8;--accent:#1F6FD1;--accentsoft:#EBF5FF;--green:#139650}
+*{box-sizing:border-box}
+body{margin:0;background:var(--back);color:var(--fore);font-family:Inter,'Segoe UI',sans-serif;font-size:13px;width:1240px}
+.bar{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--bar);color:var(--barfore)}
+.bar .t{font-size:22px;font-weight:700}.bar .s{color:var(--barmuted);line-height:1.25;font-size:12px}
+.cap{font-size:12px;color:var(--muted);margin:12px 20px 0;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:12px 20px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.ph{background:var(--head);padding:7px 12px;border-bottom:1px solid var(--border);font-weight:600;color:var(--fore2);display:flex;gap:8px;align-items:center}
+.ph .n{display:inline-block;width:20px;height:20px;border-radius:10px;background:var(--accent);color:#fff;text-align:center;line-height:20px;font-size:11px}
+.in{padding:10px 12px}
+.row{display:flex;gap:6px;align-items:center}
+.clk{background:#2e300c;color:#9fdcff;border:2px solid #6f6f1f;border-radius:5px;font:700 24px "Courier New",monospace;padding:1px 8px}
+.txb{border:1px solid #7a8a7a;border-radius:4px;font-weight:700;font-size:15px;padding:5px 9px;background:#c8d8c0;color:#1d2a1d;white-space:nowrap}
+.txb.red{background:#d93025;color:#fff}
+.txb.call{background:#ff8c00;color:#fff;border-color:#b35f00;box-shadow:0 0 0 3px #ffb86655}
+.txb.call2{background:#fff1c2;color:#7a4300;border-color:#e0a000}
+.txb.two{display:flex;flex-direction:column;line-height:1.05;padding:2px 9px;font-size:14px}.txb.two small{font-size:9.5px;letter-spacing:.5px}
+.per{height:20px;border:1px solid #c6cbd2;border-radius:4px;position:relative;background:#fff;margin:7px 0 0;font-weight:600;font-size:11px;display:flex;align-items:center;justify-content:center}
+.per i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.per span{position:relative}
+.who{margin-top:8px;font-size:12px;line-height:1.5}
+.chip{display:inline-block;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:600}
+.chip.o{background:#ff8c00;color:#fff}.chip.g{background:#e6e8f0;color:#3b4658}.chip.b{background:#0096ff;color:#fff}
+.dec{font-family:"Courier New",monospace;font-size:11.5px;line-height:17px;padding:6px 10px;border-top:1px solid var(--border);height:150px;overflow:hidden;background:#fff}
+.dec div{white-space:pre}
+.me{color:#d00;font-weight:700}.tx{background:#f0e800}.gray{color:#999}.hl{outline:2px solid #ff8c00;outline-offset:-1px}
+.list{margin-top:6px;border:1px solid var(--border);border-radius:6px;font-size:12px}
+.list div{display:flex;gap:8px;padding:3px 8px;border-bottom:1px solid #eef1f6;font-family:"Courier New",monospace}
+.list div:last-child{border-bottom:0}
+.list b{font-family:Inter;color:var(--muted);font-weight:400;margin-left:auto;font-size:11px}
+.note{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:8px}
+.box{margin:0 20px 16px;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px 16px;display:grid;grid-template-columns:1fr 1fr;gap:6px 30px;font-size:12.5px;line-height:1.5}
+.box h4{grid-column:1/3;margin:0 0 2px;font-size:13px}
+.cb{width:15px;height:15px;border-radius:4px;border:1px solid var(--muted);display:inline-block;vertical-align:-3px;margin-right:6px}
+.cb.on{background:var(--accent);border-color:var(--accent)}
+.sel{border:1px solid var(--border);border-radius:5px;padding:1px 8px;background:#fff}
+</style></head><body>
+<div class="bar"><span class="t">NBMODES-IC8TEM</span><span class="s">Avviso «mi chiama» (proposta del 1/12, da approvare prima del codice)<br>riquadro «TX 15/45» della scheda QSO, accanto all'orologio UTC grande</span></div>
+<p class="cap">Lo scenario: sono in CQ o in caccia, le decodifiche scorrono veloci e chi mi chiama finisce fuori vista. Il riquadro «TX 15/45» diventa l'avviso: lampeggia in arancio e mostra il nominativo, che resta lì anche quando la riga è scorsa via. Un clic sul riquadro = rispondo (come il doppio clic sulla riga).</p>
+<div class="grid">
+
+ <div class="card"><div class="ph"><span class="n">1</span>Normale: chiamo CQ</div>
+  <div class="in">
+   <div class="row"><span class="clk">07:46:12</span><span class="txb">TX 00/30</span></div>
+   <div class="per"><i style="width:80%;background:#13965033"></i><span>07:46:12 · ricevo</span></div>
+   <div class="who">Nessuno mi chiama. Il riquadro ha il colore di sempre (verde chiaro), rosso quando trasmetto.</div>
+  </div>
+  <div class="dec">
+<div class="tx">074600 Tx  1500 ~ CQ IC8TEM JN70</div>
+<div>074615 -12 1204 ~ CQ DL1ABC JO62</div>
+<div>074615  -6  610 ~ EA3XYZ OH2BH KP20</div>
+<div>074615 -18 2201 ~ CQ UA9OPQ MO05</div>
+<div>074615  -3  845 ~ LZ1AA IZ0RRR JN61</div>
+<div>074615 -21 1988 ~ JA1ZZZ 9A4ZM JN85</div>
+<div>074615  -9  300 ~ CQ F5AAA IN94</div>
+<div>074615 -14 2612 ~ K1JT W1AW FN31</div>
+  </div>
+ </div>
+
+ <div class="card"><div class="ph"><span class="n">2</span>Mi chiama una stazione</div>
+  <div class="in">
+   <div class="row"><span class="clk">07:46:31</span><span class="txb call two"><small>MI CHIAMA</small>SP9HWY</span></div>
+   <div class="per"><i style="width:8%;background:#13965033"></i><span>07:46:31 · ricevo</span></div>
+   <div class="who"><span class="chip o">SP9HWY</span> −14 dB · 1512 Hz · JO90 · 1280 km · az 22° <span class="chip b">nuovo quadrato</span></div>
+   <div class="note">Lampeggia (arancio ⇄ giallo chiaro, 1 volta al secondo) finché rispondo, lo tolgo con Esc o passano 2 periodi. Suono facoltativo da «Avvisi sonori».</div>
+  </div>
+  <div class="dec">
+<div>074630 -18 2201 ~ CQ UA9OPQ MO05</div>
+<div class="me hl">074630 -14 1512 ~ IC8TEM SP9HWY JO90</div>
+<div>074630  -3  845 ~ LZ1AA IZ0RRR R-05</div>
+<div>074630 -21 1988 ~ JA1ZZZ 9A4ZM R-18</div>
+<div>074630  -9  300 ~ CQ F5AAA IN94</div>
+<div>074630 -14 2612 ~ K1JT W1AW -12</div>
+<div>074630 -10  420 ~ CQ OK1DEF JN79</div>
+<div>074630 -16 1722 ~ CQ YO3GNF KN34</div>
+  </div>
+ </div>
+
+ <div class="card"><div class="ph"><span class="n">3</span>La riga è scorsa via</div>
+  <div class="in">
+   <div class="row"><span class="clk">07:46:33</span><span class="txb call2 two"><small>MI CHIAMA</small>SP9HWY</span></div>
+   <div class="per"><i style="width:12%;background:#13965033"></i><span>07:46:33 · ricevo</span></div>
+   <div class="who">Stesso avviso nella fase chiara del lampeggio. La riga non è più in vista, ma il nominativo resta nel riquadro: <b>clic = rispondo</b>, tasto destro = mostra la riga nell'elenco.</div>
+  </div>
+  <div class="dec">
+<div>074630 -12 2402 ~ CQ SV1ABC KM18</div>
+<div>074630  -8  990 ~ EA7DGC IK8DYE 73</div>
+<div>074630 -19 2750 ~ CQ RA3SI LO04</div>
+<div>074630 -11 1302 ~ YD1GNL R3KAB LN09</div>
+<div>074630  -5  655 ~ CQ HA1BF JN86</div>
+<div>074630 -20 2088 ~ PE1JFS PA3GAE JO21</div>
+<div>074630 -15 1802 ~ CQ YO9CXE KN35</div>
+<div>074630  -7  510 ~ G3VAO UA3GDJ KO92</div>
+  </div>
+ </div>
+
+ <div class="card"><div class="ph"><span class="n">4</span>Più stazioni, o in caccia</div>
+  <div class="in">
+   <div class="row"><span class="clk">07:46:34</span><span class="txb call two"><small>MI CHIAMANO</small>3 stazioni</span></div>
+   <div class="per"><i style="width:14%;background:#13965033"></i><span>07:46:34 · ricevo</span></div>
+   <div class="list">
+    <div>SP9HWY −14 1512<b>nuovo quadrato</b></div>
+    <div>OH2BH −6 1490<b>1980 km</b></div>
+    <div>DL6GT −8 1230<b class="gray">già lavorato</b></div>
+   </div>
+   <div class="note">Sotto il riquadro compare l'elenco (in ordine come la coda di Multi Answer): clic su un nominativo = rispondo a lui. In caccia (W&amp;P+) e con Multi Answer acceso l'avviso compare uguale, con la scritta <b>«in coda»</b> accanto a chi è già preso in carico automaticamente.</div>
+  </div>
+ </div>
+</div>
+
+<div class="box">
+ <h4>Impostazioni (scheda Avvisi sonori › Mi chiama)</h4>
+ <div><span class="cb on"></span>Avviso «mi chiama» nel riquadro TX</div>
+ <div>Durata <span class="sel">2 periodi</span> <span style="color:var(--muted)">(1-4, oppure finché rispondo)</span></div>
+ <div><span class="cb on"></span>Lampeggio <span style="color:var(--muted)">(spento = arancio fisso)</span></div>
+ <div><span class="cb"></span>Suono quando mi chiama una stazione nuova</div>
+ <div><span class="cb on"></span>Mostra km, azimut e locatore (anche dalla memoria)</div>
+ <div><span class="cb"></span>Ignora chi è già lavorato sulla banda</div>
+ <div style="grid-column:1/3;color:var(--muted);font-size:11.5px">Quando trasmetto il riquadro resta rosso come oggi; se nel frattempo qualcuno mi chiama, l'avviso riparte alla fine della mia trasmissione. Chi mi manda solo RR73/73 di un QSO già chiuso non fa scattare l'avviso.</div>
+</div>
+</body></html>

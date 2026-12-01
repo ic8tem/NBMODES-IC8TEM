@@ -4700,6 +4700,36 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Open folder</source>
+        <translation>Apri cartella</translation>
+    </message>
+    <message>
+        <source>⚑ Report a problem</source>
+        <translation>⚑ Segnala problema</translation>
+    </message>
+    <message>
+        <source>Creates a zip with the detailed log of the last 15 minutes, the recent ALL.TXT and a screenshot of every open window, to send to Claude. Nothing is sent automatically.</source>
+        <translation>Crea uno zip con il registro dettagliato degli ultimi 15 minuti, l'ALL.TXT recente e una schermata di ogni finestra aperta, da mandare a Claude. Non viene inviato niente da solo.</translation>
+    </message>
+    <message>
+        <source>Report a problem…</source>
+        <translation>Segnala problema…</translation>
+    </message>
+    <message>
+        <source>Report a problem</source>
+        <translation>Segnala problema</translation>
+    </message>
+    <message>
+        <source>What happened? (optional; the zip will contain the detailed log of the last 15 minutes, the recent ALL.TXT and a screenshot of every open window)</source>
+        <translation>Cosa è successo? (facoltativo; lo zip conterrà il registro dettagliato degli ultimi 15 minuti, l'ALL.TXT recente e una schermata di ogni finestra aperta)</translation>
+    </message>
+    <message>
+        <source>Ready. Send this file (nothing has been sent automatically):
+%1</source>
+        <translation>Pronto. Manda questo file (non è stato inviato niente da solo):
+%1</translation>
+    </message>
+    <message>
         <source>Hunt W&amp;&amp;P+</source>
         <translation>Caccia W&amp;&amp;P+</translation>
     </message>

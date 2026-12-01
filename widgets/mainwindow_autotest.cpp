@@ -17,7 +17,11 @@
 #include <QApplication>
 #include <QCoreApplication>
 #include <QDateTime>
+#include <QDesktopServices>
 #include <QDialog>
+#include <QInputDialog>
+#include <QSysInfo>
+#include <QUrl>
 #include <QDir>
 #include <QDirIterator>
 #include <QElapsedTimer>
@@ -417,4 +421,125 @@ void MainWindow::nbmAutoTestFinish ()
     {
       QMessageBox::information (this, tr ("Automatic test"), msg);
     }
+}
+
+// ------------------------------------------------------------------ Segnala problema (approvato 1/12 20:09)
+// Un clic: zip con il registro dettagliato degli ultimi 15 minuti, ALL.TXT recente, una schermata di
+// ogni finestra aperta e una scheda con versione, modo, frequenza e radio. Niente viene inviato da solo.
+void MainWindow::nbmReportProblem ()
+{
+  bool ok {false};
+  auto const note = QInputDialog::getMultiLineText (this, tr ("Report a problem"),
+      tr ("What happened? (optional; the zip will contain the detailed log of the last 15 minutes, "
+          "the recent ALL.TXT and a screenshot of every open window)"), QString {}, &ok);
+  if (!ok) return;
+  auto const now = QDateTime::currentDateTime ();
+  QDir base {QStandardPaths::writableLocation (QStandardPaths::DocumentsLocation)};
+  base.mkpath ("NBMODES-segnalazioni");
+  base.cd ("NBMODES-segnalazioni");
+  auto const name = QStringLiteral ("segnalazione_") + now.toString ("yyyyMMdd_HHmmss");
+  base.mkpath (name);
+  QDir out {base.filePath (name)};
+  QApplication::setOverrideCursor (Qt::WaitCursor);
+  // 1) schermate (prima di tutto, cosi' si vede lo stato di adesso)
+  int shot = 0;
+  for (auto * w : QApplication::topLevelWidgets ())
+    {
+      if (!w->isVisible () || w->windowType () == Qt::ToolTip || w->width () < 50 || w->height () < 50) continue;
+      auto const t = w->windowTitle ().isEmpty () ? QString {w->metaObject ()->className ()} : w->windowTitle ();
+      auto fn = QStringLiteral ("schermata_%1_%2.png").arg (++shot, 2, 10, QChar ('0'))
+        .arg (QString {t}.replace (QRegularExpression {"[^A-Za-z0-9._-]+"}, "_").left (40));
+      w->grab ().save (out.filePath (fn));
+    }
+  // 2) registro dettagliato: righe degli ultimi 15 minuti, dal file attuale e dai ruotati recenti
+  auto const data = QDir {QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation)};
+  auto const cutoff = now.addSecs (-15 * 60);
+  QStringList sources;
+  QDir rot {data.filePath ("verbose-logs")};
+  for (auto const& fi : rot.entryInfoList ({"NBMODES-verbose_*.log"}, QDir::Files, QDir::Time | QDir::Reversed))
+    if (fi.lastModified () >= cutoff) sources << fi.absoluteFilePath ();
+  if (QFileInfo::exists (data.filePath ("NBMODES-verbose.log"))) sources << data.filePath ("NBMODES-verbose.log");
+  qint64 lines = 0;
+  {
+    QFile dst {out.filePath ("NBMODES-verbose-ultimi-15-minuti.log")};
+    if (dst.open (QIODevice::WriteOnly | QIODevice::Text))
+      {
+        QRegularExpression const ts {R"(^\[(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d))"};
+        for (auto const& s : sources)
+          {
+            QFile f {s};
+            if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) continue;
+            bool keep = false;
+            while (!f.atEnd ())
+              {
+                auto const l = f.readLine ();
+                auto const m = ts.match (QString::fromLatin1 (l.left (24)));
+                if (m.hasMatch ()) keep = QDateTime::fromString (m.captured (1), "yyyy-MM-dd hh:mm:ss") >= cutoff;
+                if (keep) {dst.write (l); ++lines;}
+              }
+          }
+      }
+  }
+  // 3) ALL.TXT piu' recente: ultime 400 righe
+  {
+    auto const dd = m_config.writeable_data_dir ();
+    auto const all = dd.entryInfoList ({"ALL*.TXT"}, QDir::Files, QDir::Time);
+    if (!all.isEmpty ())
+      {
+        QFile f {all.first ().absoluteFilePath ()};
+        if (f.open (QIODevice::ReadOnly | QIODevice::Text))
+          {
+            if (f.size () > 400 * 120) f.seek (f.size () - 400 * 120);
+            auto tail = f.readAll ();
+            auto const nl = tail.indexOf ('\n');
+            if (f.pos () > 0 && nl >= 0 && f.size () > 400 * 120) tail = tail.mid (nl + 1);
+            QFile d {out.filePath ("ALL-ultime-righe.txt")};
+            if (d.open (QIODevice::WriteOnly)) d.write (tail);
+          }
+      }
+  }
+  // 4) scheda della stazione e del problema
+  {
+    QFile f {out.filePath ("segnalazione.txt")};
+    if (f.open (QIODevice::WriteOnly | QIODevice::Text))
+      {
+        QTextStream s {&f};
+        s << "NBMODES-IC8TEM " NBM_VERSION_STR "\n"
+          << "Data: " << now.toString (Qt::ISODate) << " (UTC " << now.toUTC ().toString ("hh:mm:ss") << ")\n"
+          << "Sistema: " << QSysInfo::prettyProductName () << " · Qt " << qVersion () << "\n"
+          << "Nominativo: " << m_config.my_callsign () << "\n"
+          << "Radio: " << m_config.rig_name () << "\n"
+          << "Modo: " << m_mode << " · frequenza: " << ui->labDialFreq->text ().simplified () << "\n"
+          << "Abilita TX: " << (ui->autoButton->isChecked () ? "si" : "no")
+          << " · Caccia W&P+: " << (m_nbmHuntOn ? "si" : "no")
+          << " · Multi Answer: " << (m_nbmMaOn ? "si" : "no") << "\n"
+          << "Righe del registro dettagliato: " << lines << " (dalle " << cutoff.toString ("hh:mm:ss") << ")\n"
+          << "Schermate: " << shot << "\n\n"
+          << "Cosa e' successo:\n" << (note.trimmed ().isEmpty () ? QStringLiteral ("(non scritto)") : note.trimmed ()) << "\n";
+      }
+  }
+  // 5) zip
+  QString const zip = out.absolutePath () + ".zip";
+#ifdef Q_OS_WIN
+  QProcess::execute ("powershell", {"-NoProfile", "-Command",
+                                    QString {"Compress-Archive -Path '%1\\*' -DestinationPath '%2' -Force"}
+                                    .arg (QDir::toNativeSeparators (out.absolutePath ()), QDir::toNativeSeparators (zip))});
+#else
+  {
+    QProcess p;
+    p.setWorkingDirectory (out.absolutePath ());
+    p.start ("zip", {"-qr", zip, "."});
+    p.waitForFinished (60000);
+  }
+#endif
+  QApplication::restoreOverrideCursor ();
+  bool const zipped = QFileInfo::exists (zip);
+  auto const shown = QDir::toNativeSeparators (zipped ? zip : out.absolutePath ());
+  LOG_INFO ("SEGNALA PROBLEMA: " << shown.toStdString () << " · righe del registro " << lines << " · schermate " << shot);
+  QMessageBox box {QMessageBox::Information, tr ("Report a problem"),
+                   tr ("Ready. Send this file (nothing has been sent automatically):\n%1").arg (shown), QMessageBox::NoButton, this};
+  auto * open = box.addButton (tr ("Open folder"), QMessageBox::ActionRole);
+  box.addButton (QMessageBox::Close);
+  box.exec ();
+  if (box.clickedButton () == open) QDesktopServices::openUrl (QUrl::fromLocalFile (base.absolutePath ()));
 }

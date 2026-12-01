@@ -60,7 +60,9 @@ jobs:
           Registro dettagliato 12 volte piu' piccolo (CAT solo da info in su, 30 file). IC-7300: il CAT riprova 3 volte
           (consiglio: CI-V Transceive OFF). Onda di trasmissione da 348 a 58 MB di RAM. Decodifiche in nero (colore del
           tema), "Usa stile scuro" = tema Notte, scheda Log e LoTW riordinata, scheda Avvisi sonori, tolto l'orologio
-          della legenda. N5 (false decodifiche MS) aspetta i WAV veri.
+          della legenda. Pulsante "Segnala problema" nella barra in basso (zip con registro degli ultimi 15 minuti,
+          ALL.TXT e schermate; non invia niente). Orologio UTC piu' grande e leggibile. N5 (false decodifiche MS)
+          aspetta i WAV veri.
 
           1.0.0-rc5f (1/12, per il collaudo di mercoledi' 2/12 in 144 MHz). Come la rc5e, in piu': Multi Answer
           (menu Decodifica › Multi Answer e Opzioni Multi Answer, bozzetto M4 approvato): chi mi chiama dopo il CQ
