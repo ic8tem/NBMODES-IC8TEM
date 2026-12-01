@@ -1897,6 +1897,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         d->show ();
       });
     ui->menuDecode->addAction (maOpts);
+    connect (m_wideGraph.data (), &WideGraph::nbmMarkClicked, this, &MainWindow::nbmMaMarkClicked);
     // D9 (1/12 20:20): FT8 in tre tempi, fase tardiva sullo stesso audio nel periodo successivo
     m_nbmLateAct = new QAction {tr ("FT8 late phase (3rd decode)"), this};
     m_nbmLateAct->setCheckable (true);

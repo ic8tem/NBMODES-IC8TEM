@@ -889,6 +889,8 @@ void CPlotter::DrawOverlay()                   //DrawOverlay()
       f.setPixelSize (11);
       QFontMetrics const fm {f};
       int row = 0;
+      m_nbmMarkBoxes.clear ();
+      m_nbmMarkLabels.clear ();
       for (auto const& mk : m_nbmMarks)
         {
           int const xa = drawablePixel (XfromFreq (mk.hz), m_DialOverlayPixmap.width ());
@@ -920,6 +922,8 @@ void CPlotter::DrawOverlay()                   //DrawOverlay()
           mp.drawRoundedRect (box, 3, 3);
           mp.setPen (mk.dashed ? QColor {0xd5, 0xdc, 0xea} : QColor {Qt::white});
           mp.drawText (box, Qt::AlignCenter, mk.text);
+          m_nbmMarkBoxes << QRect {xa - 2, 0, xb - xa + 4, bottom};
+          m_nbmMarkLabels << box;
         }
       mp.restore ();
     }
@@ -1093,6 +1097,17 @@ void CPlotter::setRxFreq (int x)                               //setRxFreq
 
 int CPlotter::rxFreq() {return m_rxFreq;}                      //rxFreq
 
+// bozzetto Multi Answer 4: la tacca (o la sua etichetta) sotto il mouse, -1 se nessuna
+int CPlotter::nbmMarkAt (int x, int y) const
+{
+  if (!m_bars || y > m_h - 30) return -1;
+  for (int i = m_nbmMarkLabels.size () - 1; i >= 0; --i)
+    if (m_nbmMarkLabels[i].contains (x, y)) return i;
+  for (int i = 0; i < m_nbmMarkBoxes.size (); ++i)
+    if (x >= m_nbmMarkBoxes[i].left () && x <= m_nbmMarkBoxes[i].right ()) return i;
+  return -1;
+}
+
 void CPlotter::leaveEvent(QEvent *event)
 {
     m_lastMouseX = -1;
@@ -1110,6 +1125,13 @@ void CPlotter::mouseMoveEvent (QMouseEvent * event)
   refresh ();
 
   event->ignore();
+  int const mk = nbmMarkAt (x, event->y ());
+  if (mk >= 0 && mk < m_nbmMarks.size ())
+    {
+      QToolTip::showText (event->globalPos (), m_nbmMarks[mk].tip.isEmpty () ? m_nbmMarks[mk].text : m_nbmMarks[mk].tip, this);
+      QWidget::mouseMoveEvent (event);
+      return;
+    }
   if(m_freq) {
     if (!m_bTotalPower){
         QToolTip::showText(event->globalPos(),QString::number(int(FreqfromX(x))),this);
@@ -1133,6 +1155,16 @@ void CPlotter::mouseReleaseEvent (QMouseEvent * event)
   bool rightbutton = (event->button() & Qt::RightButton);
   bool leftbutton = (event->button() & Qt::LeftButton);
   bool shift = (event->modifiers() & Qt::ShiftModifier);
+  // bozzetto Multi Answer 4: clic su una tacca = seleziona lo slot, tasto destro = menu dello slot
+  if (!(event->modifiers () & (Qt::ControlModifier | Qt::ShiftModifier)))
+    {
+      int const mk = nbmMarkAt (event->x (), event->y ());
+      if (mk >= 0 && mk < m_nbmMarks.size () && !m_nbmMarks[mk].key.isEmpty ())
+        {
+          emit nbmMarkClicked (m_nbmMarks[mk].key, rightbutton, event->globalPos ());
+          return;
+        }
+    }
   if (rightbutton) {
      leftbutton = true;
      shift = true;

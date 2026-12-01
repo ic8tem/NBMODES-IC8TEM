@@ -69,7 +69,8 @@ public:
   void setNsps(double trperiod, int nsps);
   void setTxFreq(int n);
   // NBMODES-IC8TEM (bozzetto Multi Answer 4, approvato 1/12 20:11): tacche degli slot e della coda sul waterfall
-  struct NbmMark {int hz {0}; QString text; QColor color; bool dashed {false}; QString tip;};
+  struct NbmMark {int hz {0}; QString text; QColor color; bool dashed {false}; QString tip; QString key;};
+  int nbmMarkAt (int x, int y) const;
   void setNbmMarks (QVector<NbmMark> const& marks);
   void setMode(QString mode);
   void setSubMode(int n);
@@ -116,6 +117,7 @@ public:
 signals:
   void freezeDecode1(int n);
   void setFreq1(int rxFreq, int txFreq);
+  void nbmMarkClicked (QString const& key, bool right, QPoint const& globalPos);
   void jttyDecodeAgainAtSample (quint64 reception, qint64 endSample);
 
 protected:
@@ -222,6 +224,8 @@ private:
   qint32  m_rxFreq0=0;
   qint32  m_txFreq;
   QVector<NbmMark> m_nbmMarks;
+  QVector<QRect> m_nbmMarkBoxes;   // per mark: [xa..xb] e riquadro dell'etichetta
+  QVector<QRect> m_nbmMarkLabels;
   qint32  m_tol;
   qint32  m_lastMouseX;
   qint32  m_lastPaintedX;

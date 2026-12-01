@@ -4724,6 +4724,44 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Slot %1: %2%3
+Step: %4 · try %5 of %6
+Last message sent: %7
+Click: select · right click: close, repeat, back to queue</source>
+        <translation>Slot %1: %2%3
+Passo: %4 · prova %5 di %6
+Ultimo messaggio inviato: %7
+Clic: seleziona · tasto destro: chiudi, ripeti, rimetti in coda</translation>
+    </message>
+    <message>
+        <source>In queue, position %1: %2
+%3 dB · %4 Hz%5%6
+Click: select · right click: answer now, remove</source>
+        <translation>In coda, posizione %1: %2
+%3 dB · %4 Hz%5%6
+Clic: seleziona · tasto destro: rispondi subito, togli</translation>
+    </message>
+    <message>
+        <source>Close the slot of %1</source>
+        <translation>Chiudi lo slot di %1</translation>
+    </message>
+    <message>
+        <source>Repeat (tries start again)</source>
+        <translation>Ripeti (le prove ripartono)</translation>
+    </message>
+    <message>
+        <source>Back to the queue</source>
+        <translation>Rimetti in coda</translation>
+    </message>
+    <message>
+        <source>Answer %1 now</source>
+        <translation>Rispondi subito a %1</translation>
+    </message>
+    <message>
+        <source>Remove from the queue</source>
+        <translation>Togli dalla coda</translation>
+    </message>
+    <message>
         <source>wait</source>
         <translation>attesa</translation>
     </message>

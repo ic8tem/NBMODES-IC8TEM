@@ -78,6 +78,7 @@ signals:
   void freezeDecode2(int n);
   void f11f12(int n);
   void setXIT2(int n);
+  void nbmMarkClicked (QString const& key, bool right, QPoint const& globalPos);
   void setFreq3(int rxFreq, int txFreq);
   void jttyDecodeAgainAtSample (quint64 reception, qint64 endSample);
 

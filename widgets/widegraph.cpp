@@ -101,6 +101,7 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
   ui->cbControls->setCursor(Qt::ArrowCursor);
   ui->cbBars->setCursor(Qt::ArrowCursor);
 
+  connect (ui->widePlot, &CPlotter::nbmMarkClicked, this, &WideGraph::nbmMarkClicked);
   connect(ui->widePlot, SIGNAL(freezeDecode1(int)),this,
           SLOT(wideFreezeDecode(int)));
 

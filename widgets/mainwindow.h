@@ -1509,6 +1509,7 @@ private:
   void nbmAutoTestShot (QWidget *, QString const& name);
   void nbmAutoTestFinish ();
   void nbmReportProblem ();
+  void nbmMaMarkClicked (QString const& key, bool right, QPoint const& globalPos);
   // D9 (1/12 20:20, priorita'): FT8 in tre tempi, fase tardiva sullo stesso audio nel periodo successivo
   void nbmLateSnapshot ();
   void nbmLateMaybeStart ();

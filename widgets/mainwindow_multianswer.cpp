@@ -254,6 +254,15 @@ void MainWindow::nbmMaRefresh ()
               m.color = state == 2 ? grey : state == 1 ? green : tries > 0 ? orange : blue;
               QString const step = state == 2 ? tr ("wait") : state == 1 ? QStringLiteral ("RR73") : tr ("report");
               m.text = QStringLiteral ("%1 %2 · %3 · %4/%5").arg (k).arg (call, step).arg (tries + 1).arg (m_nbmMa.tries);
+              m.key = QStringLiteral ("slot:") + call;
+              QString last;
+              for (auto const& t : m_nbmMaTxMsgs)
+                if (t.first.contains (Radio::base_callsign (call))) {last = t.first; break;}
+              QString grid;
+              for (auto const& sl : m_nbmMaSlots) if (sl.call == call) grid = sl.grid;
+              m.tip = tr ("Slot %1: %2%3\nStep: %4 · try %5 of %6\nLast message sent: %7\nClick: select · right click: close, repeat, back to queue")
+                .arg (k).arg (call).arg (grid.isEmpty () ? QString {} : QStringLiteral ("  ") + grid)
+                .arg (step).arg (tries + 1).arg (m_nbmMa.tries).arg (last.isEmpty () ? QStringLiteral ("—") : last);
               return m;
             };
           int const txHz = ui->TxFreqSpinBox->value ();
@@ -282,6 +291,11 @@ void MainWindow::nbmMaRefresh ()
               m.dashed = true;
               m.color = QColor {0x8a, 0x94, 0xa6};
               m.text = tr ("queue %1 · %2").arg (n).arg (e.call);
+              m.key = QStringLiteral ("queue:") + e.call;
+              m.tip = tr ("In queue, position %1: %2\n%3 dB · %4 Hz%5%6\nClick: select · right click: answer now, remove")
+                .arg (n).arg (e.call).arg (e.snr).arg (e.hz)
+                .arg (e.km >= 0 ? QStringLiteral (" · %1 km").arg (e.km) : QString {})
+                .arg (e.tag.isEmpty () ? QString {} : QStringLiteral (" · ") + e.tag);
               marks << m;
             }
         }
@@ -499,4 +513,77 @@ bool MainWindow::nbmMaMultiWave (char * msgsent, int * itone)
   LOG_INFO ("MULTI ANSWER TX " << sent.size () << " slot: " << sent.join (QStringLiteral (" | ")).toStdString ()
             << " · potenza per slot " << QString::number (20.0 * std::log10 (1.0 / sent.size ()), 'f', 1).toStdString () << " dB");
   return true;
+}
+
+// bozzetto Multi Answer 4: clic sulle tacche del waterfall
+void MainWindow::nbmMaMarkClicked (QString const& key, bool right, QPoint const& globalPos)
+{
+  auto const kind = key.section (':', 0, 0);
+  auto const call = key.section (':', 1);
+  if (m_nbmMaList)
+    for (int i = 0; i < m_nbmMaList->count (); ++i)
+      if (m_nbmMaList->item (i)->text ().contains (call)) {m_nbmMaList->setCurrentRow (i); break;}
+  if (!right) return;
+  QMenu menu;
+  if (kind == "slot")
+    {
+      int idx = -1;
+      for (int i = 0; i < m_nbmMaSlots.size (); ++i) if (m_nbmMaSlots[i].call == call) idx = i;
+      bool const single = idx < 0 && m_nbmMaTarget == call;
+      auto * close = menu.addAction (tr ("Close the slot of %1").arg (call));
+      auto * repeat = menu.addAction (tr ("Repeat (tries start again)"));
+      auto * back = menu.addAction (tr ("Back to the queue"));
+      auto * got = menu.exec (globalPos);
+      if (!got) return;
+      NbmMaEntry e;
+      e.call = call;
+      e.ms = QDateTime::currentMSecsSinceEpoch ();
+      if (idx >= 0)
+        {
+          auto const sl = m_nbmMaSlots[idx];
+          if (got == repeat) {m_nbmMaSlots[idx].tries = 0; LOG_INFO ("MULTI ANSWER slot " << call.toStdString () << ": ripeti (tacca)");}
+          else
+            {
+              m_nbmMaSlots.removeAt (idx);
+              if (got == back) m_nbmMaQueue.prepend (e);
+              LOG_INFO ("MULTI ANSWER slot " << call.toStdString () << (got == back ? ": in coda" : ": chiuso") << " (tacca)");
+            }
+        }
+      else if (single)
+        {
+          if (got == repeat) m_nbmMaTries = 0;
+          else
+            {
+              m_nbmMaTarget.clear ();
+              m_nbmMaTries = 0;
+              if (got == back) m_nbmMaQueue.prepend (e);
+            }
+          LOG_INFO ("MULTI ANSWER " << call.toStdString () << ": " << (got == repeat ? "ripeti" : got == back ? "in coda" : "chiuso") << " (tacca)");
+        }
+      (void) close;
+    }
+  else
+    {
+      int row = -1;
+      for (int i = 0; i < m_nbmMaQueue.size (); ++i) if (m_nbmMaQueue[i].call == call) row = i;
+      if (row < 0) return;
+      auto * now = menu.addAction (tr ("Answer %1 now").arg (call));
+      auto * remove = menu.addAction (tr ("Remove from the queue"));
+      auto * got = menu.exec (globalPos);
+      if (got == now)
+        {
+          auto const e = m_nbmMaQueue.takeAt (row);
+          m_nbmMaTarget = e.call;
+          m_nbmMaTries = 0;
+          LOG_INFO ("MULTI ANSWER rispondo subito a " << e.call.toStdString () << " (tacca)");
+          if (!e.line.isEmpty ())
+            processSyntheticMessage (DecodedText {e.line}, DecodedMessageReaction::SelectionOrigin::AutomaticSelection);
+        }
+      else if (got == remove)
+        {
+          LOG_INFO ("MULTI ANSWER tolto dalla coda " << call.toStdString () << " (tacca)");
+          m_nbmMaQueue.removeAt (row);
+        }
+    }
+  nbmMaRefresh ();
 }
