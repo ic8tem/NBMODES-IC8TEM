@@ -112,6 +112,42 @@ td.m{font-family:"Courier New",monospace}
    <div class="st"><b>Multi Answer attivo</b> · 3 slot su 3 in uso · in coda <b>4</b> · QSO in questa sessione 12 · potenza per slot −4,8 dB · <span style="color:#c0392b">gli slot si spengono da soli se nessuno risponde per 3 periodi</span></div>
   </div>
   <p class="cap" style="margin:14px 0 6px">3) Doppio clic su una riga di chi mi chiama = in coda; Ctrl + doppio clic = subito in uno slot libero. Tasto destro su uno slot: chiudi, ripeti, sposta in coda.</p>
+  <p class="cap" style="margin:14px 0 6px">4) Waterfall (finestra principale e finestra Spettro separata): una tacca colorata su ogni frequenza di TX con numero dello slot, nominativo e passo del QSO; chi è in coda ha una tacca tratteggiata grigia. Il colore dice il passo: <b style="color:#1F6FD1">blu</b> rapporto, <b style="color:#139650">verde</b> RR73/73 (QSO chiuso), <b style="color:#d98a00">arancio</b> nessuna risposta (2ª prova o più), <b style="color:#8a94a6">grigio</b> in attesa di un periodo. Si vede subito chi è servito e chi aspetta.</p>
+  <div class="card" style="padding:10px 12px 8px">
+   <div style="position:relative;height:210px;border:1px solid var(--border);border-radius:6px;overflow:hidden;background:linear-gradient(180deg,#0b1430,#0e1a3d 40%,#0a1228)">
+    <!-- segnali ricevuti -->
+    <div style="position:absolute;top:0;height:100%;left:7.4%;width:1.6%;background:linear-gradient(180deg,#ffd76a,#e8892a 50%,#ffd76a);opacity:.55"></div>
+    <div style="position:absolute;top:10%;height:90%;left:24.6%;width:1.6%;background:#c9752a;opacity:.5"></div>
+    <div style="position:absolute;top:0;height:70%;left:49.6%;width:1.6%;background:#3f6fd8;opacity:.6"></div>
+    <div style="position:absolute;top:30%;height:70%;left:.4%;width:1.4%;background:#3f6fd8;opacity:.55"></div>
+    <div style="position:absolute;top:0;height:100%;left:57.4%;width:1.4%;background:#5a8bf0;opacity:.5"></div>
+    <div style="position:absolute;top:15%;height:85%;left:75%;width:1.4%;background:#3f6fd8;opacity:.45"></div>
+    <div style="position:absolute;top:0;height:100%;left:36.4%;width:1.6%;background:#e8892a;opacity:.5"></div>
+    <!-- RX -->
+    <div style="position:absolute;top:0;bottom:0;left:46.4%;width:2px;background:#3fd17d"></div>
+    <div style="position:absolute;bottom:6px;left:calc(46.4% - 30px);background:#0d3b23;color:#9ff0c2;border-radius:4px;padding:2px 6px;font-size:11px">RX 1500</div>
+    <!-- slot TX: banda piena larga 50 Hz + etichetta -->
+    <div style="position:absolute;top:0;bottom:0;left:7.8%;width:1.8%;border-left:2px solid #3fd17d;border-right:2px solid #3fd17d;background:rgba(63,209,125,.18)"></div>
+    <div style="position:absolute;top:6px;left:calc(7.8% - 4px);background:#139650;color:#fff;border-radius:4px;padding:2px 6px;font-size:11px;white-space:nowrap"><b>1</b> LY1NM · RR73 · 1/4</div>
+    <div style="position:absolute;top:0;bottom:0;left:25.1%;width:1.8%;border-left:2px solid #f0a020;border-right:2px solid #f0a020;background:rgba(240,160,32,.18)"></div>
+    <div style="position:absolute;top:30px;left:calc(25.1% - 4px);background:#d98a00;color:#fff;border-radius:4px;padding:2px 6px;font-size:11px;white-space:nowrap"><b>2</b> RA9FEL · -07 · 2/4</div>
+    <div style="position:absolute;top:0;bottom:0;left:50%;width:1.8%;border-left:2px solid #3fd17d;border-right:2px solid #3fd17d;background:rgba(63,209,125,.18)"></div>
+    <div style="position:absolute;top:6px;left:calc(50% - 4px);background:#139650;color:#fff;border-radius:4px;padding:2px 6px;font-size:11px;white-space:nowrap"><b>3</b> BI6LWM · 73 · 1/4</div>
+    <!-- coda: tacche tratteggiate -->
+    <div style="position:absolute;top:0;bottom:0;left:.75%;width:1.6%;border-left:1px dashed #aab4c8;border-right:1px dashed #aab4c8"></div>
+    <div style="position:absolute;top:58px;left:.3%;background:rgba(40,50,70,.85);color:#d5dcea;border-radius:4px;padding:1px 5px;font-size:10.5px;white-space:nowrap">coda 1 · RV9WJP</div>
+    <div style="position:absolute;top:0;bottom:0;left:57.8%;width:1.6%;border-left:1px dashed #aab4c8;border-right:1px dashed #aab4c8"></div>
+    <div style="position:absolute;top:58px;left:calc(57.8% - 4px);background:rgba(40,50,70,.85);color:#d5dcea;border-radius:4px;padding:1px 5px;font-size:10.5px;white-space:nowrap">coda 2 · JH2BJL</div>
+    <div style="position:absolute;top:0;bottom:0;left:75.4%;width:1.6%;border-left:1px dashed #aab4c8;border-right:1px dashed #aab4c8"></div>
+    <div style="position:absolute;top:82px;left:calc(75.4% - 4px);background:rgba(40,50,70,.85);color:#d5dcea;border-radius:4px;padding:1px 5px;font-size:10.5px;white-space:nowrap">coda 3 · VK1GWC</div>
+    <!-- nota -->
+    <div class="nt" style="right:10px;bottom:8px;max-width:250px"><span class="n">i</span>passando il mouse su una tacca: nominativo, locatore, km, azimut, prove e ultimo messaggio inviato</div>
+   </div>
+   <div style="display:flex;justify-content:space-between;margin:4px 2px 0;color:var(--muted);font-size:11.5px">
+    <span>200</span><span>500</span><span>800</span><span>1100</span><span>1400</span><span>1700</span><span>2000</span><span>2300</span><span>2600</span><span>3000 Hz</span>
+   </div>
+   <div class="hint" style="margin-top:6px">Clic su una tacca = seleziona lo slot nella tabella a destra · tasto destro = chiudi, ripeti, sposta in coda (come nella tabella) · con Multi Answer spento le tacche non compaiono e resta la sola linea TX rossa.</div>
+  </div>
  </div>
  <div class="side">
   <div class="card"><div style="display:flex;align-items:center"><h3>Multi Answer</h3><span style="margin-left:auto" class="sw"></span></div>
