@@ -59,7 +59,8 @@ jobs:
           Fase tardiva corretta dal registro del 1/12 sera: le righe che i filtri nascondono (solo LoTW, gia' lavorati,
           Filtri) non vengono piu' ripresentate come "nuove" e le righe L passano dagli stessi filtri (sui 20 WAV delle
           22:16-22:25: +40 righe vere su 1027, +3,9%). Registro dettagliato: ogni opzione cambiata durante l'uso compare
-          come "OPZIONE nome: prima -> dopo".
+          come "OPZIONE nome: prima -> dopo". Popup di chiusura: la riga "Grazie per avermi usato" ora si legge anche
+          con il tema scuro.
           Ricorda: in VHF piu' QSO insieme solo con "Sblocca gli slot TX" acceso (Decodifica > Opzioni Multi Answer).
 
           1.0.1 (1/12 sera, per il collaudo di mercoledi' 2/12 in 144 MHz con il K3). Da qui le versioni sono 1.0.1, 1.0.2...
