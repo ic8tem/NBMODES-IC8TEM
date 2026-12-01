@@ -216,6 +216,9 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 |---|-----------|-------|
 | L1 | IT/EN complete; testi NBM come sorgenti tr() in inglese | FATTO rc4a (testi NBM con sorgente inglese; italiano 2380 messaggi; restano in inglese solo messaggi interni dei test) |
 | L2 | Traduzioni nelle lingue di YA-NEC (1/12 09:25; prima erano 24 lingue di WSJT-X): it en de fr es pt pt-br nl sv nb da is et lv lt pl cs hu ro el ru uk tr af ar he ur hi bn id tl zh zh-tw th ja ko sk (37, con le scritture da destra a sinistra di arabo, ebraico e urdu) | NON ANCORA |
+| C14 | Colore che resta (1/12 12:10): se una stazione ha preso un colore per una condizione (es. nuovo quadrato), le sue righe successive senza locatore lo mantengono; locatore dal database | FATTO rc5f (locatore dalla memoria: prima quello sentito in aria in questa sessione, poi CALL3.TXT) |
+| C15 | Locatori cambiati imparati dalle decodifiche e tenuti aggiornati in CALL3.TXT (1/12 12:10, rete neurale richiesta) | PARZIALE rc5f: regola con le prove (3 periodi in 2 minuti diversi, mai incerte; voci a mano e del cluster intoccabili), ogni caso nel registro (righe LOCATORI). La rete neurale si addestra su queste righe quando ce ne sono abbastanza (come N2) |
+| L6 | Utenti LoTW per data (1/12 12:15): chi ha l'ultimo caricamento prima di una data scelta non conta come utente LoTW | FATTO rc5f (Impostazioni › Registro e LoTW: «oppure caricato dal» + data) |
 | L4 | Riscrittura completa del manuale in tutte le lingue di L2 (1/12 09:25) | NON ANCORA |
 | G21 | Meno colori (1/12 09:24, «arlecchino eccessivo»): colori solo per le cose da lavorare | FATTO rc5e (colori solo sulle righe CQ, 73 e di chi mi chiama; «nuovo nominativo» spento; gia' lavorato senza sfondo, solo barrato; si riattiva in Impostazioni › Notifiche) |
 

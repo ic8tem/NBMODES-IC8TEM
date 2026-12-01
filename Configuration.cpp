@@ -1,6 +1,7 @@
 #include "Configuration.hpp"
 #include "logbook/BandGroups.hpp"
 #include "widgets/NbmNotifyPage.hpp"
+#include <QDateEdit>
 #include <QBoxLayout>
 #include <QCheckBox>
 #include <QGridLayout>
@@ -1053,6 +1054,14 @@ private:
   QComboBox * group_combo_ {nullptr};
   nbm::NotifyPage * notify_page_ {nullptr};
   QCheckBox * log_current_call_ {nullptr};   // 1/12: filtro del log come JTDX
+  QCheckBox * lotw_since_on_ {nullptr};      // 1/12: utenti LoTW solo se l'ultimo caricamento e' da una data in poi
+  QDateEdit * lotw_since_date_ {nullptr};
+  int nbm_lotw_days (int spinDays) const
+  {
+    if (!settings_->value ("NBM/LotwSinceOn", false).toBool ()) return spinDays;
+    auto const d = settings_->value ("NBM/LotwSince").toDate ();
+    return d.isValid () ? qMax (0, int (d.daysTo (QDate::currentDate ()))) : spinDays;
+  }
   QLineEdit * log_filter_from_ {nullptr};
   QCheckBox * group_separate_ {nullptr};
   void nbm_stash_group ();
@@ -3370,6 +3379,22 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   {
     auto const theme = settings_->value ("NBM/Theme").toString ();
     bool const dark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
+    // 1/12: utenti LoTW per data (come MSHV-IC8TEM): chi ha l'ultimo caricamento prima della data non conta
+    if (auto * lay = ui_->LotW_days_since_upload_spin_box->parentWidget () ? ui_->LotW_Layout_2 : nullptr)
+      {
+        lotw_since_on_ = new QCheckBox {tr ("or uploaded since")};
+        lotw_since_on_->setToolTip (tr ("Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)"));
+        lotw_since_date_ = new QDateEdit;
+        lotw_since_date_->setDisplayFormat ("dd/MM/yyyy");
+        lotw_since_date_->setCalendarPopup (true);
+        lotw_since_date_->setDate (QDate::currentDate ().addYears (-1));
+        lay->addWidget (lotw_since_on_);
+        lay->addWidget (lotw_since_date_);
+        connect (lotw_since_on_, &QCheckBox::toggled, this, [this] (bool on) {
+            lotw_since_date_->setEnabled (on);
+            ui_->LotW_days_since_upload_spin_box->setEnabled (!on);
+          });
+      }
     // 1/12: «Filtro del log» di JTDX, sotto i dati della stazione
     {
       auto * box = new QGroupBox {tr ("Logbook filtering")};
@@ -3757,6 +3782,14 @@ void Configuration::impl::initialize_models ()
   ui_->highlight_blue_check_box->setChecked (highlight_blue_);
   ui_->alternate_erase_button_check_box->setChecked (alternate_erase_button_);
   ui_->LotW_days_since_upload_spin_box->setValue (LotW_days_since_upload_);
+  if (lotw_since_on_)
+    {
+      auto const d = settings_->value ("NBM/LotwSince").toDate ();
+      if (d.isValid ()) lotw_since_date_->setDate (d);
+      lotw_since_on_->setChecked (settings_->value ("NBM/LotwSinceOn", false).toBool ());
+      lotw_since_date_->setEnabled (lotw_since_on_->isChecked ());
+      ui_->LotW_days_since_upload_spin_box->setEnabled (!lotw_since_on_->isChecked ());
+    }
   ui_->cbHighlightDXcall->setChecked(highlight_DXcall_);
   ui_->cbClearDXcall->setChecked(clear_DXcall_);
   ui_->cbHighlightDXgrid->setChecked(highlight_DXgrid_);
@@ -4101,7 +4134,7 @@ void Configuration::impl::read_settings ()
   alternate_erase_button_ = settings_->value("AlternateEraseButtonBehavior", true).toBool ();
   show_country_names_ = settings_->value("AlwaysShowCountryNames", false).toBool ();
   LotW_days_since_upload_ = settings_->value ("LotWDaysSinceLastUpload", 365).toInt ();
-  lotw_users_.set_age_constraint (LotW_days_since_upload_);
+  lotw_users_.set_age_constraint (nbm_lotw_days (LotW_days_since_upload_));
 
   log_as_RTTY_ = settings_->value ("toRTTY", false).toBool ();
   report_in_comments_ = settings_->value("dBtoComments", false).toBool ();
@@ -5421,7 +5454,12 @@ void Configuration::impl::accept ()
   alternate_erase_button_ = ui_->alternate_erase_button_check_box->isChecked ();
   show_country_names_ = ui_->show_country_names_check_box->isChecked ();
   LotW_days_since_upload_ = ui_->LotW_days_since_upload_spin_box->value ();
-  lotw_users_.set_age_constraint (LotW_days_since_upload_);
+  if (lotw_since_on_)
+    {
+      settings_->setValue ("NBM/LotwSinceOn", lotw_since_on_->isChecked ());
+      settings_->setValue ("NBM/LotwSince", lotw_since_date_->date ());
+    }
+  lotw_users_.set_age_constraint (nbm_lotw_days (LotW_days_since_upload_));
 
   if (ui_->use_dynamic_grid->isChecked() && !use_dynamic_grid_ )
   {

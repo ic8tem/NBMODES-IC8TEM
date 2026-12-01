@@ -2,6 +2,7 @@
 #ifndef DECODE_CLASSIFICATION_HPP
 #define DECODE_CLASSIFICATION_HPP
 
+#include <functional>
 #include <optional>
 
 #include "Decoder/decodedtext.h"
@@ -12,6 +13,17 @@
 #include "logbook/BandGroups.hpp"
 #include "logbook/NbmLists.hpp"
 #include "logbook/NbmNotify.hpp"
+
+namespace nbm
+{
+  // 1/12 (IC8TEM: «se assegni un colore per una condizione, la devi mantenere»): locatore noto di un nominativo
+  // quando la riga non lo contiene (prima quelli sentiti in aria in questa sessione, poi CALL3.TXT)
+  inline std::function<QString (QString const&)>& knownGridLookup ()
+  {
+    static std::function<QString (QString const&)> f;
+    return f;
+  }
+}
 
 struct DecodeClassification
 {
@@ -49,6 +61,11 @@ inline DecodeClassification classifyDecode (DecodedText const& decoded, QString 
       return result;
     }
   if (!result.grid.contains (Radio::decoded_grid_pattern ())) result.grid.clear ();
+  if (result.grid.isEmpty () && nbm::knownGridLookup ())
+    {
+      auto const g = nbm::knownGridLookup () (result.sender).left (4).toUpper ();
+      if (g.size () == 4 && g.contains (Radio::decoded_grid_pattern ())) result.grid = g;
+    }
   result.entity = logbook.countries ()->lookup (result.sender);
   // NBMODES: notifiche come JTDX: «per modo» scelto categoria per categoria
   auto const& rules = nbm::notifyRules ();
