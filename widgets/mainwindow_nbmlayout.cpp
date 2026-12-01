@@ -1698,6 +1698,39 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
   // aggiornamenti silenziosi con riavvio automatico (Aiuto › Aggiornamenti automatici)
   nbmSetupUpdater ();
+  // 1/12 23:25 (IC8TEM: «scrivi anche le opzioni che cambi?»): all'avvio il registro dettagliato elenca gia'
+  // tutte le opzioni; da qui ogni cambio (Impostazioni, menu, pulsanti, adattamenti automatici) finisce nel
+  // registro come "OPZIONE nome: prima -> dopo", controllato ogni 10 s
+  {
+    auto snap = [this] {
+        QHash<QString, QString> h;
+        for (auto const& k : m_settings->allKeys ())
+          {
+            static QRegularExpression const skip {R"((geometry|Geometry|state$|State$|SplitterState|MRU|^General/|RxFreq|TxFreq|DialFreq|SerialNumber|DXcall|DXgrid|Call3Last|HostProfile|SeenSuggested|Frequencies|DecodeHighlighting|stations|Hunt/Queue|Wanted|DXpeditions|PhaseEqualization))"};
+            if (skip.match (k).hasMatch ()) continue;
+            auto const v = m_settings->value (k);
+            h.insert (k, v.canConvert<QString> () ? v.toString () : QStringLiteral ("<%1>").arg (v.typeName ()));
+          }
+        return h;
+      };
+    auto * last = new QHash<QString, QString> {snap ()};
+    auto * t = new QTimer {this};
+    t->setInterval (10000);
+    connect (t, &QTimer::timeout, this, [this, last, snap] {
+        auto const now = snap ();
+        for (auto it = now.cbegin (); it != now.cend (); ++it)
+          {
+            auto const old = last->value (it.key (), QStringLiteral ("(assente)"));
+            if (old != it.value ())
+              LOG_INFO ("OPZIONE " << it.key ().toStdString () << ": " << old.left (120).toStdString () << " -> " << it.value ().left (120).toStdString ());
+          }
+        for (auto it = last->cbegin (); it != last->cend (); ++it)
+          if (!now.contains (it.key ())) LOG_INFO ("OPZIONE " << it.key ().toStdString () << ": tolta");
+        *last = now;
+      });
+    connect (this, &QObject::destroyed, t, [last] {delete last;});
+    t->start ();
+  }
   // rc5: collaudo automatico completo (Aiuto, oppure avvio con --collaudo-auto)
   {
     auto * act = new QAction {tr ("Complete automatic test…"), this};

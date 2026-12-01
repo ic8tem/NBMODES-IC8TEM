@@ -142,7 +142,7 @@ void MainWindow::nbmLateFinished ()
   if (m_mode != "FT8") return;
   ++m_nbmLatePeriods;
   QRegularExpression const re {R"(^(\d{6})\s+(-?\d+)\s+(-?[\d.]+)\s+(\d+)\s+~\s+(.*)$)"};
-  int lines = 0, added = 0, known = 0, rejected = 0;
+  int lines = 0, added = 0, known = 0, rejected = 0, hidden = 0;
   for (auto const& raw : out.split ('\n'))
     {
       auto const l = raw.trimmed ();
@@ -159,9 +159,20 @@ void MainWindow::nbmLateFinished ()
           LOG_INFO ("FASE TARDIVA " << utc.toStdString () << ": scartata dal filtro anti-falsi (" << why.toStdString () << "): " << l.toStdString ());
           continue;
         }
+      m_nbmLateSeen[msg] = QDateTime::currentMSecsSinceEpoch ();
+      // gli stessi filtri delle righe normali (LoTW, gia' lavorati, continenti, Filtri, parole chiave)
+      {
+        DecodedText const dt {raw.trimmed ()};
+        auto const f = decodeFilterDecision (dt, false, nullptr);
+        if (!f.continueProcessing || f.filtered || (m_nbmFilter.enabled && m_nbmFilter.forDecodes && !nbmFilterAccepts (dt)))
+          {
+            ++hidden;
+            LOG_INFO ("FASE TARDIVA " << utc.toStdString () << ": nuova ma nascosta dai filtri: " << l.toStdString ());
+            continue;
+          }
+      }
       ++added;
       ++m_nbmLateAdded;
-      m_nbmLateSeen[msg] = QDateTime::currentMSecsSinceEpoch ();
       // stessa riga del decoder con la marca "L" (tardiva): Attivita' di banda e ALL.TXT, niente auto-sequenza ne' PSK Reporter
       auto const line = raw.trimmed () + " L";
       LOG_INFO ("FASE TARDIVA " << utc.toStdString () << ": nuova " << line.toStdString ());
@@ -172,7 +183,7 @@ void MainWindow::nbmLateFinished ()
       m_nbmSecondChannelLine = false;
     }
   LOG_INFO ("FASE TARDIVA " << utc.toStdString () << ": " << ms << " ms, " << lines << " righe, " << known << " gia' viste, "
-            << added << " nuove, " << rejected << " scartate; in sessione " << m_nbmLateAdded << " nuove in "
+            << added << " nuove, " << hidden << " nascoste dai filtri, " << rejected << " scartate; in sessione " << m_nbmLateAdded << " nuove in "
             << m_nbmLatePeriods << " periodi, " << m_nbmLateRejected << " scartate");
 }
 
