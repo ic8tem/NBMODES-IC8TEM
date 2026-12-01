@@ -2493,14 +2493,16 @@ void MainWindow::nbmApplyDecodeColors (QString const& theme)
   // dall'utente in Impostazioni › Colori restano finche' non si passa da tema chiaro a scuro
   if (nbm::themeStyleSheet (theme).isEmpty ()) return;   // "WSJT-X classico": colori di WSJT-X
   bool const dark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
-  QString const want = dark ? QStringLiteral ("scuro-v4") : QStringLiteral ("chiaro-v4");   // v4: colori del bozzetto JTDX (30/11)
+  // v5 (1/12, IC8TEM: «colori solo per le cose da lavorare, altrimenti e' un arlecchino»): colori solo sulle
+  // righe lavorabili (CQ, 73, chi mi chiama), «nuovo nominativo» spento, gia' lavorato senza sfondo (solo barrato)
+  QString const want = dark ? QStringLiteral ("scuro-v5") : QStringLiteral ("chiaro-v5");
   if (m_settings->value ("NBM/DecodeColors").toString () == want) return;
-  if (!m_settings->value ("NBM/DecodeColors").toString ().endsWith ("-v4"))
+  if (!m_settings->value ("NBM/DecodeColors").toString ().endsWith ("-v5"))
     {
-      // primo passaggio al bozzetto: gia' lavorato senza sfondo verde, solo barrato
-      m_settings->setValue ("NBM/WorkedBackground", true);
+      m_settings->setValue ("NBM/ColorEveryLine", false);
+      m_settings->setValue ("NBM/WorkedBackground", false);
       m_settings->setValue ("NBM/WorkedStrike", true);
-      m_settings->remove ("NBM/WorkedColor");
+      LOG_INFO ("Colori v5: solo le righe da lavorare, nuovo nominativo spento, gia' lavorato solo barrato");
     }
   m_config.apply_nbm_decode_colors (dark);
   m_settings->setValue ("NBM/DecodeColors", want);
@@ -2511,8 +2513,8 @@ void MainWindow::nbmApplyWorkedStyle ()
   auto& st = nbm::workedStyle ();
   auto const theme = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
   bool const dark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
-  st.everyLine = m_settings->value ("NBM/ColorEveryLine", true).toBool ();
-  st.background = m_settings->value ("NBM/WorkedBackground", true).toBool ();
+  st.everyLine = m_settings->value ("NBM/ColorEveryLine", false).toBool ();
+  st.background = m_settings->value ("NBM/WorkedBackground", false).toBool ();
   st.strike = m_settings->value ("NBM/WorkedStrike", true).toBool ();
   st.underline = !st.strike && m_settings->value ("NBM/WorkedUnderline", false).toBool ();
   // colore del «gia' lavorato» scelto nella scheda Notifiche; predefinito del bozzetto JTDX (30/11)

@@ -4,45 +4,51 @@ Lista di controllo obbligatoria: prima di ogni versione di collaudo (RC) ogni vo
 come FATTO, PARZIALE o NON ANCORA, e l'elenco va riportato a IC8TEM con la versione.
 Stato aggiornato al 29/11/2026 (rc3).
 
-## Elenco delle funzioni: codifica e inserimento nelle release (1/12 07:15)
+## Elenco delle funzioni: codifica e inserimento nelle release (1/12 09:30)
 Codifica = quanta parte della funzione e' scritta e compilata (con prove in simulazione o nei test automatici).
-Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (bozza su GitHub). Ultima pronta: rc4q.
+Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (bozza su GitHub). Ultima pronta: rc4q; rc5d in compilazione, rc5e (colori) pronta per la prossima.
 
 | Funzione | Codifica | Release | Dove |
 |---|---|---|---|
 | G1-G3, G6-G18 finestra principale, bozzetti Main/Main-comandi/Spettro/PingMS/WSPR/Locatori, temi, barre, orologio NTP, popup di chiusura | 100% | 100% | rc4a-rc4g |
-| G4 popup del bozzetto Popup (13 voci) | 100% | 85% | 1-2, 4-8, 10-13 dalla rc4a; 3 LIVETROPOVHF e 9 SDRangel nella rc5b (SDRangel da provare con il programma vero) |
-| G5 Impostazioni nello stile dei bozzetti | 0% | 0% | il bozzetto non esiste: cercato nel repository e nelle chat il 1/12, va disegnato |
-| G19 orologio/periodo come JTDX | 100% | 0% | rc5d: orologio UTC grande, riquadro «TX 15/45», clic sulle cifre della frequenza (sinistro giu', destro su) |
-| Bordi stretti e visibili, presa di ridimensionamento; testata con tutte le decodifiche; A5 intestazione sul secondo rigo; U1 stati come JTDX; nascondi gia' lavorati | 100% | 100% | rc4n |
-| U3 barra di stato tolta, potenza/ROS/periodo/WD/ultimo TX nel riquadro Stato, link Bande | 100% | 100% | rc4q |
-| Filtri in stile YA-NEC: pillole al posto delle caselle, «Nascondi per continente» tolto (lo fanno le pillole dei continenti) | 100% | 0% | rc5b |
-| WAV registrati di partenza (Salva tutto, conservati 7 giorni) | 100% | 0% | rc5b |
+| G4 popup del bozzetto Popup (13 voci) | 100% | 85% | 1-2, 4-8, 10-13 dalla rc4a; 3 LIVETROPOVHF e 9 SDRangel dalla rc5d (SDRangel da provare con il programma vero) |
+| G5 Impostazioni nello stile dei bozzetti | 0% | 0% | il bozzetto non esiste: va disegnato |
+| G19 orologio UTC grande, riquadro «TX 15/45», clic sulle cifre della frequenza come JTDX | 100% | 0% | rc5d |
+| G20 pulsante Cancella nei due pannelli, fumetti di spiegazione | 100% | 0% | rc5d |
+| G21 colori solo per le cose da lavorare (niente arlecchino) | 100% | 0% | rc5e |
+| Bordi, testata con le decodifiche, A5, U1 stati come JTDX, nascondi gia' lavorati | 100% | 100% | rc4n |
+| U3 barra di stato tolta, riquadro Stato compatto in cima, scheda «Code e liste» (coda Fox) | 100% | 50% | rc4q; Stato in cima e Code e liste dalla rc5d |
+| Filtri in stile YA-NEC (pillole) | 100% | 0% | rc5d |
+| WAV registrati di partenza (7 giorni) | 100% | 0% | rc5d |
+| Modi tolti fuori dalle frequenze; 8 m e 4 m; pulsanti dei modi come MSHV | 100% | 0% | rc5d |
 | C1-C12 colori delle decodifiche come JTDX | 100% | 100% | rc4a |
-| C13 scheda Notifiche come JTDX, colori del bozzetto, stato e prefisso per banda, gruppi di bande tolti. Mancano «Other standard message», RR73/73, testo/sfondo invertiti, Markers, Show DX | 90% | 0% | rc5b |
+| C13 scheda Notifiche come JTDX. Mancano «Other standard message», RR73/73, invertiti, Markers, Show DX | 90% | 0% | rc5d |
 | A2-A4 doppio clic con LoTW, DXCC su ogni riga, registro dettagliato, JTDX in parallelo | 100% | 100% | rc4i-rc4j |
-| A6 collaudo automatico completo (senza radio, confronto con JTDX sugli stessi WAV, LIVETROPOVHF, aggiornamenti, schermate, zip) | 100% | 0% | rc5b |
-| W1 Caccia W&P+ | 90% | 90% | rc4o; 10% = prova in aria |
+| A6 collaudo automatico completo (senza radio) | 100% | 0% | rc5d (con ALLCALL7 al decoder) |
+| L5 filtro del log come JTDX (nominativo attuale, da data/ora) | 100% | 0% | rc5d |
+| W1 Caccia W&P+ | 95% | 90% | rc4o; rc5d: fuori dal mio continente, il piu' lontano, chi mi chiama, RR73 tenuto; 5% = prova in aria |
 | W2 auto-sequenza che segue chi risponde dopo un cambio di chiamata | 0% | 0% | da decidere |
-| U2 aggiornamenti silenziosi con riavvio automatico | 100% | 0% | rc5b (la rc5b va installata a mano una volta) |
+| U2 aggiornamenti silenziosi con riavvio automatico | 100% | 0% | rc5d (va installata a mano una volta) |
 | R1-R5, R7 TCI, split, ALC/ROS, offset transverter, server rigctld e TCI | 100% | 100% | rc2-rc4a |
 | R6 elenco radio WSJT-X+JTDX+MSHV, driver nativi | 0% | 0% | — |
 | R8 QMAP/MAP65 con I/Q TCI | 0% | 0% | nel piano |
 | R9 IC-7610 Main+Sub insieme | 0% | 0% | nel piano |
 | R10 Hamlib 5 facoltativo | 100% | 100% | rc4k-h5 (prova) |
 | M3 FT8 Activity del mercoledi' | 100% | 100% | rc4a |
-| M1, M2, M4 Multi Answer di MSHV | 0% | 0% | rc6 |
-| B1, B2 bande nuove e coppie RX/TX | 0% | 0% | frequenze da chiarire |
+| M1, M2, M4 Multi Answer di MSHV | 0% | 0% | rc6 (la scheda «Code e liste» e' pronta ad accoglierlo) |
+| B1, B2 bande nuove e coppie RX/TX | 30% | 0% | 40 e 70 MHz in elenco (rc5d); coppie RX/TX da chiarire |
 | E1-E5 errori, log, primo avvio, importazione | 100% | 100% | rc3-rc4a |
-| X1, X3, X7 bozze, collaudi automatici, CI per Windows 7 | 100% | 100% | rc3-rc4j; rc4r-rc5 fallite in CI (versione dell'installatore e un test), corrette nella rc5b |
+| X1, X3, X7 bozze, collaudi automatici, CI per Windows 7 | 100% | 100% | rc3-rc4j; rc5c fermata al pacchetto .nbmpkg, corretta nella rc5d |
 | X8 collaboratori l-papadopol e IZ0JNY | 50% | — | serve la tua conferma GitHub |
 | L1 italiano e inglese | 100% | 100% | rc4a |
-| L2 altre 24 lingue | 0% | 0% | — |
+| L2 le 37 lingue di YA-NEC | 0% | 0% | da fare |
+| L4 riscrittura completa del manuale in tutte le lingue | 0% | 0% | da fare |
 | L3 Fox e Hound mai tradotti | 100% | 100% | rc4f |
-| D1-D6 Q65, drift, Pile-up, modi MS di MSHV, NB2, AP storico, decoder SD, superldpc | 100% | 100% | rc4a-rc4k (SD gia' nel decoder multithread, verificato il 30/11) |
+| D1-D6 Q65, drift, Pile-up, modi MS di MSHV, NB2, AP storico, decoder SD, superldpc | 100% | 100% | rc4a-rc4k |
+| D7 controllo contro i falsi a9 (zip delle decodifiche dubbie) | 100% | 0% | rc5d; da confermare in aria |
 | P1, P2 sonda GPU, ALL.TXT mensile, WAV | 100% | 100% | rc4a |
 | T1 meno RAM/CPU (GUI -40 MB) | 80% | 80% | rc4k; secondo giro sul tuo PC |
-| N1 reti dei ping MSK144 (ping e zona decodificabile) | 100% | 100% | rc4l-rc4m |
+| N1 reti dei ping MSK144 | 100% | 100% | rc4l-rc4m |
 | N2 decodifiche dubbie FT8/FT4 (solo nel registro) | 100% | 100% | rc4l-rc4p |
 | N5 decodifiche false nei modi MS | 15% | 0% | servono disturbi o registrazioni vere |
 | N6 canali dell'ascolto a banda larga | 0% | 0% | — |
@@ -50,10 +56,10 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | T3 segnalazione DX multimodo HF | 0% | 0% | — |
 | T4 idee VKVSkimmer | 0% | 0% | — |
 | S1, S2, S5 SDRplay, TCI I/Q, ExtIO | 100% | 100% | rc4b (ExtIO da provare con la DLL Icom) |
-| S7 SDRangel (API REST + I/Q UDP) | 80% | 0% | rc5b; da provare con SDRangel vero |
+| S7 SDRangel (API REST + I/Q UDP) | 80% | 0% | rc5d; da provare con SDRangel vero |
 | S8 IC-7610 diretto (D3XX) e censimento | 70% | 70% | rc4b |
 | S3, S4, S6 SoapySDR, librerie dirette, OpenHPSDR; rtl_tcp/SpyServer/KiwiSDR | 0% | 0% | dopo il 4/12 |
-| **Media delle 43 righe** | **65%** | **51%** | rc5b in compilazione |
+| **Media delle 49 righe** | **69%** | **42%** | rc5d in compilazione |
 
 ## Avanzamento al 30/11 sera (stima della compilazione delle funzioni, rc4m)
 Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno in simulazione o in CI.
@@ -68,7 +74,7 @@ Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno
 | Bande (B1-B2) | 5/40/70 MHz e crossband da chiarire; coppie RX/TX | 0% |
 | Errori, log, avvio (E1-E5, A3) | tutte | 100% |
 | Distribuzione e collaudo (X1-X8) | X8 in attesa della conferma GitHub | 95% |
-| Lingue (L1-L3) | IT/EN fatte; mancano le altre 24 lingue (L2) | 40% |
+| Lingue e manuale (L1-L4) | IT/EN fatte; mancano le altre lingue di YA-NEC (L2) e il manuale riscritto in tutte (L4) | 30% |
 | Decoder e modi (D1-D6) | manca D4: decoder SD di MSHV e superldpc da portare | 85% |
 | Prestazioni (P1-P2, T1) | T1 primo giro fatto (GUI -40 MB); secondo giro sul PC vero | 80% |
 | Reti neurali (N1, N2, N5, N6) | N1 100% (due reti, 48/60 come il periodo intero con il 4% della CPU); N2 FT8/FT4 90% (manca la prova sul campo con JTDX); N5 MS 15% (in simulazione FSK441 quasi senza false: servono disturbi o registrazioni vere); N6 0% | 50% |
@@ -77,17 +83,21 @@ Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno
 | Richieste del 30/11 (W, U, A, R10, X7, X8, G19) | A2-A5, U1, R10, X7 fatte; W1 Caccia fatta (da provare sul campo); W2, G19 da decidere; X8 in attesa | 80% |
 | **Totale (media delle aree)** | | **circa 65%** |
 
-### Funzioni mancanti, in ordine di scaletta
-1. W1 Caccia W&P+: prova sul campo; W2 auto-sequenza come JTDX (da decidere)
-3. N5 decodifiche false nei modi MS (disturbi simulati o registrazioni vere), N6 canali T2
-4. T3 segnalazione DX multimodo HF (FT8+FT4+FT2 insieme) e misura RAM/CPU; T2 segnalazione; T4 idee VKVSkimmer
-5. M1, M2, M4 Multi Answer di MSHV con bozzetto (rc5)
-6. D4 decoder SD di MSHV e superldpc
-7. R6 elenco radio completo e driver nativi; R9 IC-7610 Main+Sub; R8 QMAP/MAP65
-8. G5 Impostazioni nello stile (serve il bozzetto); G4 popup 3 (LIVETROPOVHF) e 9 (SDRangel); G19 orologio da chiarire
-9. S3, S4, S6, S7 altre sorgenti SDR (SoapySDR, librerie dirette, OpenHPSDR, rete)
-10. B1, B2 bande e coppie RX/TX (frequenze da chiarire)
-11. L2 le altre 24 lingue
+### Funzioni mancanti, in ordine di scaletta (aggiornata 1/12 09:30)
+1. Prova in aria della rc5d: falsi a9 (D7), Caccia (W1), orologio e cifre della frequenza (G19), filtro del log (L5), aggiornamenti silenziosi (U2)
+2. G21 meno colori nella rc5e, insieme alle correzioni che arrivano dalla prova
+3. M1, M2, M4 Multi Answer di MSHV (rc6), nella scheda «Code e liste»
+4. W2 auto-sequenza come JTDX (da decidere)
+5. C13 voci che mancano nella scheda Notifiche (Other standard message, RR73/73, invertiti, Markers, Show DX)
+6. G5 Impostazioni nello stile dei bozzetti (il bozzetto va disegnato e approvato)
+7. N5 decodifiche false nei modi MS, N6 canali di T2
+8. T3 segnalazione DX multimodo HF e misura RAM/CPU; T2 segnalazione; T4 idee VKVSkimmer
+9. R6 elenco radio completo e driver nativi; R9 IC-7610 Main+Sub; R8 QMAP/MAP65
+10. S3, S4, S6 altre sorgenti SDR; S7 SDRangel provato con il programma vero
+11. B1, B2 coppie RX/TX (frequenze da chiarire)
+12. L2 traduzioni nelle 37 lingue di YA-NEC
+13. L4 riscrittura completa del manuale in tutte le lingue
+14. X8 collaboratori (serve la tua conferma GitHub); zip «save» da analizzare a fine progetto
 
 ## Finestra principale e bozzetti
 | # | Requisito | Stato |
@@ -205,7 +215,9 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | # | Requisito | Stato |
 |---|-----------|-------|
 | L1 | IT/EN complete; testi NBM come sorgenti tr() in inglese | FATTO rc4a (testi NBM con sorgente inglese; italiano 2380 messaggi; restano in inglese solo messaggi interni dei test) |
-| L2 | Altre 24 lingue (bg ca cs da de es et fr hr hu ja lv nb nl pl pt-BR pt-PT ro ru sv uk zh-CN zh-HK zh-TW) | NON ANCORA |
+| L2 | Traduzioni nelle lingue di YA-NEC (1/12 09:25; prima erano 24 lingue di WSJT-X): it en de fr es pt pt-br nl sv nb da is et lv lt pl cs hu ro el ru uk tr af ar he ur hi bn id tl zh zh-tw th ja ko sk (37, con le scritture da destra a sinistra di arabo, ebraico e urdu) | NON ANCORA |
+| L4 | Riscrittura completa del manuale in tutte le lingue di L2 (1/12 09:25) | NON ANCORA |
+| G21 | Meno colori (1/12 09:24, «arlecchino eccessivo»): colori solo per le cose da lavorare | FATTO rc5e (colori solo sulle righe CQ, 73 e di chi mi chiama; «nuovo nominativo» spento; gia' lavorato senza sfondo, solo barrato; si riattiva in Impostazioni › Notifiche) |
 
 ## Decoder e modi
 | # | Requisito | Stato |

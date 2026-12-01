@@ -35,7 +35,7 @@ namespace
     {nbm::NotifyState, H::State, H::StateBand, "State", true, true},
     {nbm::NotifyGrid, H::Grid, H::GridBand, "Grid", true, true},
     {nbm::NotifyPrefix, H::NewPrefix, H::PrefixBand, "Prefix", false, false},
-    {nbm::NotifyCall, H::Call, H::CallBand, "Call", true, false},
+    {nbm::NotifyCall, H::Call, H::CallBand, "Call", false, false},   // 1/12: spento, colorava quasi tutto
   };
 
   QString catText (nbm::NotifyCat c)
@@ -288,7 +288,7 @@ namespace nbm
         row.beep->setEnabled (row.on->isChecked ());
       }
     QSignalBlocker b1 {strike_}, b2 {underline_};
-    workedOn_->setChecked (settings_->value ("NBM/WorkedBackground", true).toBool ());
+    workedOn_->setChecked (settings_->value ("NBM/WorkedBackground", false).toBool ());
     strike_->setChecked (settings_->value ("NBM/WorkedStrike", true).toBool ());
     underline_->setChecked (!strike_->isChecked () && settings_->value ("NBM/WorkedUnderline", false).toBool ());
     hide_->setChecked (settings_->value ("NBM/HideWorked", false).toBool ());

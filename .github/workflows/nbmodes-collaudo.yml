@@ -24,7 +24,7 @@ jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: 1.0.0-rc5d${{ inputs.suffix }}
+      version: 1.0.0-rc5e${{ inputs.suffix }}
       hamlib_branch: ${{ inputs.hamlib_branch || '4.7.2' }}
       artifact_retention_days: 30
 
@@ -32,15 +32,15 @@ jobs:
     needs: windows
     runs-on: ubuntu-latest
     env:
-      NBM_VERSION: 1.0.0-rc5d${{ inputs.suffix }}
+      NBM_VERSION: 1.0.0-rc5e${{ inputs.suffix }}
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.0.0-rc5d${{ inputs.suffix }}-windows-x86_64-installer
+          name: wsjtx-1.0.0-rc5e${{ inputs.suffix }}-windows-x86_64-installer
           path: out
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.0.0-rc5d${{ inputs.suffix }}-windows-x86_64-update
+          name: wsjtx-1.0.0-rc5e${{ inputs.suffix }}-windows-x86_64-update
           path: out
       - name: Draft release (owner only)
         env:
@@ -49,6 +49,10 @@ jobs:
           ls -la out
           cat > notes.md <<'NOTE'
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
+
+          1.0.0-rc5e (1/12 mattina). Come la rc5d, con meno colori: si colorano solo le righe da lavorare (CQ, 73,
+          chi mi chiama); «nuovo nominativo» spento; le stazioni gia' lavorate sono solo barrate, senza sfondo.
+          Si riattiva tutto in Impostazioni › Notifiche e con «Colora ogni riga».
 
           1.0.0-rc5d (1/12 mattina). Come la rc5c, in piu': controllo di coerenza dopo ogni decodifica AP o
           suggerita, contro i falsi «a9» che coprivano un segnale reale (sui 184 WAV dello zip nessuna decodifica vera
