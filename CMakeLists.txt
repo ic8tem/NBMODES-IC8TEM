@@ -95,6 +95,8 @@ project (wsjtx
 if (NOT NBM_VERSION)
   set (NBM_VERSION 1.0.0)
 endif ()
+# parte numerica (X.Y.Z) per l'installatore: NSIS vuole VIFileVersion nel formato X.X.X.X
+string (REGEX REPLACE "-.*$" "" NBM_VERSION_NUMERIC "${NBM_VERSION}")
 # NBMODES-IC8TEM: log verboso NBMODES-verbose.log (acceso nelle versioni di collaudo).
 option (NBM_VERBOSE_LOG "Write the verbose NBMODES-verbose.log (test builds)" ON)
 if (NBM_VERBOSE_LOG)

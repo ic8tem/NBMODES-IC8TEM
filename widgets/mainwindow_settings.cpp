@@ -1,5 +1,6 @@
 #include <QStandardPaths>
 #include "mainwindow.h"
+#include "Logger.hpp"
 #include "RoundRobinSelection.hpp"
 #include "ui_mainwindow.h"
 #include "widegraph.h"
@@ -463,9 +464,20 @@ void MainWindow::readSettings()
   ui->actionHideAN->setChecked(m_settings->value("HideAN", false).toBool());
   ui->actionHighlight_Whitelist_entries->setChecked(m_settings->value("HighlightWhitelistEntries", false).toBool());
 //  m_mode=m_settings->value("Mode","FT8").toString();
-  ui->actionNone->setChecked(m_settings->value("SaveNone",true).toBool());
+  // NBMODES-IC8TEM (1/12): registrazione WAV attiva di partenza (Salva tutto, conservati 7 giorni).
+  // Una volta sola anche sui profili gia' esistenti; poi resta la scelta dell'utente nel menu File.
+  if (!m_settings->value("NBM/WavOnByDefault", false).toBool())
+    {
+      m_settings->setValue("SaveNone", false);
+      m_settings->setValue("SaveDecoded", false);
+      m_settings->setValue("SaveAll", true);
+      if (m_settings->value("NBM/WavKeepDays", 0).toInt() == 0) m_settings->setValue("NBM/WavKeepDays", 7);
+      m_settings->setValue("NBM/WavOnByDefault", true);
+      LOG_INFO ("WAV: registrazione attivata di partenza (Salva tutto, conservati 7 giorni)");
+    }
+  ui->actionNone->setChecked(m_settings->value("SaveNone",false).toBool());
   ui->actionSave_decoded->setChecked(m_settings->value("SaveDecoded",false).toBool());
-  ui->actionSave_all->setChecked(m_settings->value("SaveAll",false).toBool());
+  ui->actionSave_all->setChecked(m_settings->value("SaveAll",true).toBool());
   ui->actionRemove_after_30days->setChecked(m_settings->value("RemoveAudioFiles",false).toBool());
   ui->RxFreqSpinBox->setValue(0); // ensure a change is signaled
   ui->RxFreqSpinBox->setValue(m_settings->value("RxFreq",1500).toInt());
