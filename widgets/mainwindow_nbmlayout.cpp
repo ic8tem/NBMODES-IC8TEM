@@ -244,6 +244,9 @@ struct MainWindow::NbmMockup
   QPointer<QLabel> statusOp;
   QPointer<QLabel> statusNet;
   QPointer<QLabel> statusDoppler;
+  QPointer<QLabel> statusAudio;   // 1.0.3: spia del livello audio
+  float audioAvg {-1.f};
+  int audioState {-1};
   QPointer<QLabel> q65Ftol;
   QPointer<QComboBox> depth;
   QPointer<QWidget> qsoCard;
@@ -1446,6 +1449,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     mk.statusOp = new QLabel {c};
     mk.statusNet = new QLabel {c};
     mk.statusDoppler = new QLabel {c};
+    mk.statusAudio = new QLabel {c};
+    mk.statusAudio->setTextFormat (Qt::RichText);
+    mk.statusAudio->setToolTip (tr ("Audio input level on the WSJT-X scale, averaged over a few seconds. "
+                                    "Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) "
+                                    "or too high (overload, decodes lost for everybody)."));
     mk.statusRig->setTextFormat (Qt::RichText);
     mk.statusOp->setTextFormat (Qt::RichText);
     auto * g = new QGridLayout;
@@ -1454,7 +1462,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     QFont small = font ();
     small.setPointSizeF (small.pointSizeF () * 0.9);
     for (auto * w : {mk.statusCat.data (), mk.statusTx.data (), mk.statusRig.data (), mk.statusOp.data (),
-                     mk.statusNet.data (), mk.statusDoppler.data ()})
+                     mk.statusNet.data (), mk.statusDoppler.data (), mk.statusAudio.data ()})
       {
         w->setWordWrap (true);
         w->setFont (small);
@@ -1465,6 +1473,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     g->addWidget (mk.statusDoppler, 1, 1);
     g->addWidget (mk.statusOp, 2, 0, 1, 2);
     g->addWidget (mk.statusNet, 3, 0, 1, 2);
+    g->addWidget (mk.statusAudio, 4, 0, 1, 2);
     g->setColumnStretch (0, 1);
     g->setColumnStretch (1, 1);
     l->addLayout (g);
@@ -2711,6 +2720,35 @@ bool MainWindow::nbmIsMsMode () const
 
 void MainWindow::nbmLevel (float db, float peakDb)
 {
+  // 1.0.3 (suggerimento d'ascolto 3, scelto il 1/12 23:50): spia del livello audio nel riquadro Stato,
+  // media di qualche secondo; colore e consiglio cambiano solo quando cambia la fascia (anche nel registro)
+  if (m_nbmMock && m_nbmMock->statusAudio)
+    {
+      auto& mk = *m_nbmMock;
+      mk.audioAvg = mk.audioAvg < 0 ? db : 0.9f * mk.audioAvg + 0.1f * db;
+      float const a = mk.audioAvg;
+      int const st = (a < 10.f) ? 0 : (a < 20.f) ? 1 : (peakDb >= 85.f || a > 65.f) ? 4 : (a > 45.f) ? 3 : 2;
+      if (st != mk.audioState)
+        {
+          static char const * const col[] = {"#d93025", "#d98a00", "#139650", "#d98a00", "#d93025"};
+          QString const advice[] = {tr ("too low: raise the receiver or sound card level"),
+                                    tr ("low: a little more level would help"),
+                                    tr ("OK"),
+                                    tr ("high: lower it a little"),
+                                    tr ("too high: overload, lower the level")};
+          mk.statusAudio->setText (tr ("Audio <b style='color:%1'>● %2 dB</b> · %3").arg (col[st]).arg (int (a + 0.5)).arg (advice[st]));
+          if (mk.audioState >= 0)
+            LOG_INFO ("AUDIO livello " << int (a + 0.5) << " dB (picco " << int (peakDb + 0.5) << "): " << advice[st].toStdString ());
+          mk.audioState = st;
+        }
+      else if (int (a + 0.5) != mk.statusAudio->property ("db").toInt ())
+        {
+          auto t = mk.statusAudio->text ();
+          t.replace (QRegularExpression {"● -?\\d+ dB"}, QStringLiteral ("● %1 dB").arg (int (a + 0.5)));
+          mk.statusAudio->setText (t);
+        }
+      mk.statusAudio->setProperty ("db", int (a + 0.5));
+    }
   if (m_nbmMock) m_nbmMock->lastDb = db;
   if (m_nbmMock && m_nbmMock->wsprLevel && m_nbmMock->wsprLevel->isVisible ()) m_nbmMock->wsprLevel->update ();
   if (!m_nbmMock || !m_nbmMock->msBar || !m_nbmMock->msBar->isVisible ()) return;
