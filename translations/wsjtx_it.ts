@@ -11754,10 +11754,6 @@ Se altre istanze condividono questo log, perdono anche loro questi contatti.</tr
         <translation>Apri registro</translation>
     </message>
     <message>
-        <source>Close</source>
-        <translation>Chiudi</translation>
-    </message>
-    <message>
         <source>SDRangel (all other SDRs; its program or start script in File or DLL, API 127.0.0.1:8091, I/Q on UDP 9998)</source>
         <translation>SDRangel (tutti gli altri SDR; il programma o lo script di avvio in File o DLL, API 127.0.0.1:8091, I/Q su UDP 9998)</translation>
     </message>
@@ -11836,6 +11832,42 @@ Manda a Claude il file:
     <message>
         <source>the territories are set in Settings</source>
         <translation>i territori si impostano nelle Impostazioni</translation>
+    </message>
+    <message>
+        <source>Mode buttons…</source>
+        <translation>Pulsanti dei modi…</translation>
+    </message>
+    <message>
+        <source>Mode buttons</source>
+        <translation>Pulsanti dei modi</translation>
+    </message>
+    <message>
+        <source>Lit buttons appear in the Mode strip; switched off ones disappear (the mode stays in the Mode menu). Bands: two sets of buttons, HF or VHF/UHF, switched in View › VHF / UHF Buttons; the frequency of each band and mode is in File › Settings › Frequencies.</source>
+        <translation>I pulsanti accesi compaiono nella fascia Modo; quelli spenti spariscono (il modo resta nel menu Modo). Bande: due gruppi di pulsanti, HF o VHF/UHF, che si cambiano in Vista › Pulsanti VHF / UHF; la frequenza di ogni banda e modo è in File › Impostazioni › Frequenze.</translation>
+    </message>
+    <message>
+        <source>Fox: stations in QSO (▶) and Hounds in the queue, in order</source>
+        <translation>Fox: stazioni in QSO (▶) e Hound in coda, in ordine</translation>
+    </message>
+    <message>
+        <source>Lists: Q65 Pile-up (Decode menu) · Hound queue when you are Fox · Multi Answer (rc6)</source>
+        <translation>Liste: Q65 Pile-up (menu Decodifica) · coda degli Hound quando sei Fox · Multi Answer (rc6)</translation>
+    </message>
+    <message>
+        <source>Fox · Hounds</source>
+        <translation>Fox · Hound</translation>
+    </message>
+    <message>
+        <source>Queues and lists</source>
+        <translation>Code e liste</translation>
+    </message>
+    <message>
+        <source>Fox: no Hound in the queue yet</source>
+        <translation>Fox: ancora nessun Hound in coda</translation>
+    </message>
+    <message>
+        <source>Q65 Pile-up: callers appear here</source>
+        <translation>Q65 Pile-up: qui compaiono i chiamanti</translation>
     </message>
     <message>
         <source>TX power %1 · SWR %2</source>
@@ -18947,6 +18979,28 @@ Per usare un'altra radio insieme, dai un nome a questa istanza (es. IC9700). Ogn
 </context>
 <context>
     <name>nbm::TopBars</name>
+    <message>
+        <source>Two sets of band buttons: HF (160 m - 70 cm, with 8 m and 4 m) or VHF/UHF (8 m - 1,25 cm),
+switched in View › VHF / UHF Buttons. The frequency used on each band comes from
+File › Settings › Frequencies (click here to open it).</source>
+        <translation>Due gruppi di pulsanti delle bande: HF (160 m - 70 cm, con 8 m e 4 m) o VHF/UHF (8 m - 1,25 cm),
+si cambiano in Vista › Pulsanti VHF / UHF. La frequenza usata su ogni banda viene da
+File › Impostazioni › Frequenze (clic qui per aprirla).</translation>
+    </message>
+    <message>
+        <source>Bands: View › VHF / UHF Buttons · frequencies: File › Settings › Frequencies</source>
+        <translation>Bande: Vista › Pulsanti VHF / UHF · frequenze: File › Impostazioni › Frequenze</translation>
+    </message>
+    <message>
+        <source>Choose which mode buttons appear here (like the Mode Switcher Buttons of MSHV).
+Click, or View › Mode buttons.</source>
+        <translation>Scegli quali pulsanti dei modi compaiono qui (come i Mode Switcher Buttons di MSHV).
+Clic qui, oppure Vista › Pulsanti dei modi.</translation>
+    </message>
+    <message>
+        <source>Modes: View › Mode buttons</source>
+        <translation>Modi: Vista › Pulsanti dei modi</translation>
+    </message>
     <message>
         <source>narrow-band digital modes
 by Costantino IC8TEM</source>

@@ -2056,6 +2056,15 @@ MainWindow::MainWindow(QDir const& temp_directory,
                                        {"JTMS", msPill ("JTMS")}, {"ISCAT", msPill ("ISCAT")}, {"JT6M", msPill ("JT6M")}});
         m_nbmBars = bars;
         bars->addModeGroup (QList<MI> {{"PI4", nullptr}, {"WSPR", ui->actionWSPR}, {"Echo", ui->actionEcho}});
+        // pulsanti dei modi scelti dall'utente, come i Mode Switcher Buttons di MSHV (1/12)
+        bars->addModeHint ();
+        bars->setHiddenModes (m_settings->value ("NBM/HiddenModes").toStringList ());
+        connect (bars, &nbm::TopBars::openModeSettings, this, [this] {nbmModeButtonsDialog ();});
+        {
+          auto * act = new QAction {tr ("Mode buttons…"), this};
+          connect (act, &QAction::triggered, this, [this] {nbmModeButtonsDialog ();});
+          ui->menuView->addAction (act);
+        }
         connect (bars, &nbm::TopBars::openSpectrum, this, &MainWindow::on_actionWide_Waterfall_triggered);
         connect (bars, &nbm::TopBars::openMsDisplay, this, &MainWindow::nbmShowMsDisplaySoon);
         connect (bars, &nbm::TopBars::openBandSettings, this, [this] {
@@ -17007,12 +17016,12 @@ void MainWindow::check_button_color()
         ui->pb15->setVisible(true);
         ui->pb12->setVisible(true);
         ui->pb10->setVisible(true);
-        ui->pb8->setVisible(false);
+        ui->pb8->setVisible(true);   // NBMODES (1/12): 8 m anche con i pulsanti HF
         ui->pb6->setVisible(true);
         ui->pb2->setVisible(true);
         ui->pb70->setVisible(true);
         ui->pb50->setVisible(false);
-        ui->pb4->setVisible(false);
+        ui->pb4->setVisible(true);   // NBMODES (1/12): 4 m anche con i pulsanti HF
         ui->pb144->setVisible(false);
         ui->pb220->setVisible(false);
         ui->pb432->setVisible(false);
@@ -17122,6 +17131,8 @@ void MainWindow::check_button_color()
                set_style_sheet_if_changed(ui->pb6, g_nbmIdle);
             }
         }
+        for (auto const& pb : {qMakePair (ui->pb8, QString {"8m"}), qMakePair (ui->pb4, QString {"4m"})})
+          set_style_sheet_if_changed (pb.first, band == pb.second ? g_nbmSel : (m_useDarkStyle ? g_nbmIdleDark : g_nbmIdle));
         if (band=="4m" or band=="1.25m" ) {
             set_style_sheet_if_changed(ui->pb2, "QPushButton {background-color: #ffff00; color: #000000; border: 1px solid #32414B; border-radius: 5px; padding: 3px; outline: none;}");
         } else {

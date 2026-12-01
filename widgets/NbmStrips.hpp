@@ -8,6 +8,8 @@
 // nella fascia: restano visibili solo quelle scelte in Configurazione.
 #include "widgets/NbmFlowLayout.hpp"
 #include <QWidget>
+#include <QMap>
+#include <QStringList>
 #include <QList>
 #include <QPair>
 #include <QPointer>
@@ -38,9 +40,16 @@ namespace nbm
     Q_SIGNAL void openMsDisplay ();
     Q_SIGNAL void openSpotMap ();
     Q_SIGNAL void openBandSettings ();
+    Q_SIGNAL void openModeSettings ();
+    // pulsanti dei modi scelti dall'utente (come i Mode Switcher Buttons di MSHV): nomi da nascondere
+    QStringList modeNames () const {return modeOrder_;}
+    void setHiddenModes (QStringList const& hidden);
+    void addModeHint ();
   private:
     void rebuildBands ();
     QString bandHintText () const;
+    QMap<QString, QPushButton *> modePills_;
+    QStringList modeOrder_;
     QWidget * headerLeft_;
     QWidget * headerRight_;
     QLabel * subtitle_;

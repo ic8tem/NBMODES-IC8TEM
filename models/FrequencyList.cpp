@@ -317,6 +317,10 @@ namespace
       {50318000, Modes::FT4, IARURegions::ALL, "","", QDateTime(), QDateTime(), true}, // provisional
       {50323000, Modes::FT8, IARURegions::ALL, "","", QDateTime(), QDateTime(), false}, // intercontinental
       
+      // NBMODES (1/12): 8 m, attivita' FT8 e WSPR su 40,680 e 40,662 MHz (EI7GL, G3XBM, K9JMS)
+      {40662000, Modes::WSPR, IARURegions::ALL, "","", QDateTime(), QDateTime(), false},
+      {40680000, Modes::FT8, IARURegions::ALL, "","", QDateTime(), QDateTime(), true},
+      {40680000, Modes::FT4, IARURegions::ALL, "","", QDateTime(), QDateTime(), false},
       {70102000, Modes::JT65, IARURegions::R1, "","", QDateTime(), QDateTime(), false},
       {70104000, Modes::JT9, IARURegions::R1, "","", QDateTime(), QDateTime(), false},
       {70091000, Modes::WSPR, IARURegions::R1, "","", QDateTime(), QDateTime(), false},
@@ -682,8 +686,21 @@ bool FrequencyList_v2_101::filterAcceptsRow (int source_row, QModelIndex const& 
 }
 
 
+namespace
+{
+  // NBMODES-IC8TEM: modi tolti dal programma (FST4, FST4W, JT4, JT9, JTTY; QRA64 non c'e' piu' gia' in WSJT-X):
+  // le loro frequenze non compaiono ne' nell'elenco di partenza ne' in quelli salvati o importati (1/12)
+  bool nbmRemovedMode (Modes::Mode m)
+  {
+    return m == Modes::FST4 || m == Modes::FST4W || m == Modes::JT4 || m == Modes::JT9 || m == Modes::JTTY;
+  }
+}
+
 auto FrequencyList_v2_101::impl::frequency_list (FrequencyItems frequency_list) -> FrequencyItems
 {
+  frequency_list.erase (std::remove_if (frequency_list.begin (), frequency_list.end (),
+                                        [] (Item const& f) {return nbmRemovedMode (f.mode_);}),
+                        frequency_list.end ());
   beginResetModel ();
   std::swap (frequency_list_, frequency_list);
   endResetModel ();
@@ -693,6 +710,7 @@ auto FrequencyList_v2_101::impl::frequency_list (FrequencyItems frequency_list) 
 // add a frequency returning the new model index
 QModelIndex FrequencyList_v2_101::impl::add (Item f)
 {
+  if (nbmRemovedMode (f.mode_)) return {};
   // Any Frequency that isn't in the list may be added
   if (!frequency_list_.contains (f))
     {
@@ -715,7 +733,7 @@ void FrequencyList_v2_101::impl::add (FrequencyItems items)
   // Any Frequency that isn't in the list may be added
   for (auto p = items.begin (); p != items.end ();)
     {
-      if (frequency_list_.contains (*p))
+      if (frequency_list_.contains (*p) || nbmRemovedMode (p->mode_))
         {
           p = items.erase (p);
         }

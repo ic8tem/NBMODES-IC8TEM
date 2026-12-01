@@ -138,6 +138,8 @@ namespace nbm
         connect (a, &QAction::toggled, b, &QPushButton::setChecked);
         connect (a, &QAction::changed, b, [a, b] { b->setVisible (a->isVisible ()); b->setEnabled (a->isEnabled ()); });
         modes_->insertWidget (insertAt++, b);
+        modePills_.insert (b->text (), b);
+        modeOrder_ << b->text ();
       }
   }
 
@@ -161,6 +163,8 @@ namespace nbm
             connect (a, &QAction::toggled, b, &QPushButton::setChecked);
             connect (a, &QAction::changed, b, [a, b] { b->setEnabled (a->isEnabled ()); });
             modes_->insertWidget (insertAt++, b);
+            modePills_.insert (it.first, b);
+            modeOrder_ << it.first;
           }
         else
           {
@@ -170,8 +174,30 @@ namespace nbm
             b->setProperty ("nbmSoon", true);
             b->setToolTip (tr ("%1: coming in the next versions").arg (it.first));
             modes_->insertWidget (insertAt++, b);
+            modePills_.insert (it.first, b);
+            modeOrder_ << it.first;
           }
       }
+  }
+
+  void TopBars::setHiddenModes (QStringList const& hidden)
+  {
+    for (auto it = modePills_.begin (); it != modePills_.end (); ++it)
+      it.value ()->setVisible (!hidden.contains (it.key ()));
+  }
+
+  void TopBars::addModeHint ()
+  {
+    auto * parent = modes_->parentWidget ();
+    auto * hint = new QLabel {parent};
+    hint->setObjectName ("nbmStripHint");
+    hint->setTextFormat (Qt::RichText);
+    hint->setCursor (Qt::PointingHandCursor);
+    hint->setToolTip (tr ("Choose which mode buttons appear here (like the Mode Switcher Buttons of MSHV).\n"
+                          "Click, or View › Mode buttons."));
+    hint->setText (QString {"<a href='modes' style='color:#5f6b7a'>⚙ %1</a>"}.arg (tr ("Modes: View › Mode buttons").toHtmlEscaped ()));
+    connect (hint, &QLabel::linkActivated, this, [this] (QString const&) {Q_EMIT openModeSettings ();});
+    modes_->insertWidget (modes_->count () - 1, hint);
   }
 
   void TopBars::adoptBandButtons (QList<QList<QPushButton *>> const& groups)
@@ -201,8 +227,9 @@ namespace nbm
     hint->setObjectName ("nbmStripHint");
     hint->setTextFormat (Qt::RichText);
     hint->setCursor (Qt::PointingHandCursor);
-    hint->setToolTip (tr ("The bands shown are those with a working frequency for the current mode.\n"
-                          "Click to add or remove them: File › Settings › Frequencies tab."));
+    hint->setToolTip (tr ("Two sets of band buttons: HF (160 m - 70 cm, with 8 m and 4 m) or VHF/UHF (8 m - 1,25 cm),\n"
+                          "switched in View › VHF / UHF Buttons. The frequency used on each band comes from\n"
+                          "File › Settings › Frequencies (click here to open it)."));
     hint->setText (bandHintText ());
     connect (hint, &QLabel::linkActivated, this, [this] (QString const&) {Q_EMIT openBandSettings ();});
     bandHint_ = hint;
@@ -259,7 +286,7 @@ namespace nbm
   QString TopBars::bandHintText () const
   {
     return QString {"<a href='bands' style='color:#5f6b7a'>⚙ %1</a>"}
-      .arg (tr ("Bands: File › Settings › Frequencies").toHtmlEscaped ());
+      .arg (tr ("Bands: View › VHF / UHF Buttons · frequencies: File › Settings › Frequencies").toHtmlEscaped ());
   }
 
   void TopBars::setCompact (bool compact)
