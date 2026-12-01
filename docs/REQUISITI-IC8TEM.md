@@ -65,6 +65,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | X9 cluster S50CLX: accessi troppo rapidi e blocco del server | 100% | 100% | 1.0.1: attese crescenti, rispetto del «banned for N s», avviso se un altro programma usa lo stesso nominativo |
 | G22 decodifiche nere, stile scuro = tema Notte, orologio tolto dalla legenda, scheda Registro e LoTW riordinata e tradotta | 100% | 100% | 1.0.1 |
 | C15 locatori cambiati (dal registro 1/12: UX7QV, 9A4ZM, PD1UM aggiornati in aria) | 60% | 60% | rc5f regola; rete neurale nella 1.0.2 (anticipata il 1/12 15:42) |
+| D9 FT8 in tre tempi: fase tardiva sul periodo completo (idea JTDX_CONTEST), PRIORITA' 1/12 20:20 | 10% | 0% | prove sui WAV 1/12 sera |
 | D8 FT8 multithread: recuperare le righe che la passata singola trova e il multithread perde (confronto dei 5 decoder del 1/12: 181 righe in 350 periodi) | 0% | 0% | 1.0.2 |
 | **Media delle 56 righe** | **74%** | **73%** | 1.0.1 in compilazione (consegna 2/12 ore 13:30) |
 
@@ -92,6 +93,7 @@ Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno
 
 ### Funzioni mancanti, in ordine di scaletta (aggiornata 1/12 15:45)
 **1.0.1 — consegna mercoledi' 2/12 ore 13:30 (collaudo in 144 MHz con il K3)**
+0. **PRIORITA' (1/12 20:20, richiesta di IC8TEM): D9 decodifica FT8 in tre tempi** — vedi D9 in «Decoder e modi» (era D7 nel commit 23850da; rinominata perche' D7 e' gia' il controllo dei falsi a9)
 1. M1, M2, M4 Multi Answer completo (slot simultanei, SMSG, sblocco) — FATTO, da provare in aria
 2. C14 colore che resta — FATTO (rc5f)
 3. T1 meno RAM/CPU — onda di TX ridotta, registro piu' leggero; resta la misura sul tuo PC
@@ -245,6 +247,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | D4 | NB2 con e senza, AP storico, decoder SD MSHV, superldpc Decodium | PARZIALE rc4a: NB2 "con e senza" FT8 (impulsi 0/10 → 10/10 in simulazione, nessun falso), AP storico = hint JTDX; decoder SD MSHV e superldpc Decodium da verificare |
 | D5 | Modi MSKMS, FSK441, JTMS, ISCAT, JT6M | FATTO per 2/12 (MSKMS escluso): ricezione e trasmissione di JTMS, FSK441, FSK315, ISCAT-A/B, JT6M con i decoder e i generatori di MSHV (LZ2HV) dentro NBMODES; il modo scelto nel display MS vale in RX e TX; righe in Attivita' di banda e in ALL.TXT col nome del modo; collaudo automatico andata/ritorno dei 6 modi (nbm_ms_txgen_roundtrip) e test del Modulator. MSKMS (MSK144 con rapporti in dB dei modi MS, MSHV) fatto il 29/11 sera in RX e TX, collaudo andata/ritorno OK |
 | D6 | Modi tolti: FST4, FST4W, JT4, QRA64, JTTY e JT9 (29/11) – niente nella fascia Modo ne' nei menu | FATTO rc4a (FST4, FST4W, JT4, JTTY, JT9 nascosti da fascia Modo e menu; QRA64; JT9 salvato torna a FT8) |
+| D9 | FT8 in tre tempi (1/12 20:20, PRIORITA' per la prossima compilazione): 1) decodifiche anticipate a ~11,8 e ~13,5 s come oggi, per vedere subito i forti e preparare la risposta; 2) decodifica finale a ~14,7 s come oggi, entro i 4 s utili, per l'auto-sequenza; 3) NUOVA fase in piu' facoltativa (idea di JTDX_CONTEST, +24% FT8 nella prova sui 66 periodi): continua sullo stesso audio completo durante il periodo successivo, su un thread separato, senza togliere tempo alle fasi 1 e 2; righe marcate come «tardive», filtro anti-falsi (formato + database + storico) attivo solo su quelle; si accende solo se il PC ha margine (governatore del carico), spenta sui PC lenti; tutto nel registro verboso. Verificare nel sorgente beta8 i tempi reali delle passate (nzhsym) | NON ANCORA |
 
 ## Prestazioni e varie
 | # | Requisito | Stato |

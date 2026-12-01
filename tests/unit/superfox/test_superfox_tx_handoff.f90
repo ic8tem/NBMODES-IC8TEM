@@ -3,7 +3,7 @@ program test_superfox_tx_handoff
   implicit none
 
   integer, parameter :: NN=79
-  integer, parameter :: NWAVE=(160+2)*134400*4
+  integer, parameter :: NWAVE=(85+2)*41472*4
   real :: wave(NWAVE)
   integer :: nslots, nfreq, i3bit(5), itone2(NN), itone3(151)
   integer :: nslots2, nDataSlots
