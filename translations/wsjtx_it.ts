@@ -1864,6 +1864,50 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <source>Own colours for this band group</source>
         <translation>Colori propri per questo gruppo di bande</translation>
     </message>
+    <message>
+        <source>Open History sources for the full scan report and diagnostic details.</source>
+        <translation>Apri Fonti dello storico per il resoconto completo della lettura e i dettagli diagnostici.</translation>
+    </message>
+    <message>
+        <source>Logbook filtering</source>
+        <translation>Filtro del log</translation>
+    </message>
+    <message>
+        <source>Use current callsign</source>
+        <translation>Usa il nominativo attuale</translation>
+    </message>
+    <message>
+        <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
+        <translation>«Già collegato» conta solo i QSO fatti con il Mio nominativo (campi ADIF STATION_CALLSIGN o OPERATOR); i QSO senza questi campi contano lo stesso</translation>
+    </message>
+    <message>
+        <source>Only the contacts from this UTC date/time count as worked before (empty = all the log)</source>
+        <translation>Contano come già collegati solo i QSO da questa data/ora UTC (vuoto = tutto il log)</translation>
+    </message>
+    <message>
+        <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
+        <translation>Filtra il log a partire da data/ora (AAAAMMGGHHMMSS)</translation>
+    </message>
+    <message>
+        <source>or uploaded since</source>
+        <translation>oppure caricato dal</translation>
+    </message>
+    <message>
+        <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
+        <translation>I nominativi con l'ultimo caricamento su LoTW più vecchio di questa data non contano come utenti LoTW (il campo dei giorni non conta)</translation>
+    </message>
+    <message>
+        <source>Rescan the ADIF log</source>
+        <translation>Rileggi il registro ADIF</translation>
+    </message>
+    <message>
+        <source>LoTW user if uploaded within:</source>
+        <translation>Utente LoTW se ha caricato negli ultimi:</translation>
+    </message>
+    <message>
+        <source>or since</source>
+        <translation>oppure dal</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -18513,6 +18557,10 @@ per valutare la propagazione e le prestazioni del sistema.</translation>
         <location filename="../Configuration.ui" line="3648"/>
         <source>Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors.</source>
         <translation>Il confronto con i già lavorati segue &apos;Evidenzia per modo&apos; e &apos;Includi le entità WAE aggiuntive&apos; nella scheda Colori.</translation>
+    </message>
+    <message>
+        <source>History sources...</source>
+        <translation>Fonti dello storico…</translation>
     </message>
 </context>
 <context>

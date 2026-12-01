@@ -958,6 +958,10 @@ int main(int argc, char *argv[])
             font = original_font;
           }
 
+        // 1/12: chi aveva acceso lo stile scuro di WSJT-X e non ha mai scelto un tema NBMODES parte con il tema Notte
+        if (!multi_settings.settings ()->contains ("NBM/Theme")
+            && multi_settings.settings ()->value ("Common/DarkStyle", false).toBool ())
+          multi_settings.settings ()->setValue ("NBM/Theme", QStringLiteral ("Notte"));
         auto const nbm_theme = (QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")) ? QString {"WSJT-X classico"}
           : multi_settings.settings ()->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
         auto const dark_style = multi_settings.settings ()->value (

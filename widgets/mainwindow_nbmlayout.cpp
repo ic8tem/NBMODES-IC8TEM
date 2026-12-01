@@ -1500,17 +1500,18 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       });
     auto * clockTick = new QTimer {clock};
     connect (clockTick, &QTimer::timeout, clock, [this, clock, ntp] {
-        QString t = QDateTime::currentDateTimeUtc ().toString ("hh:mm:ss") + " UTC";
+        // 1/12: l'ora sta nell'orologio grande della scheda QSO; qui resta solo lo scarto NTP
+        QString t;
         QString css = QStringLiteral ("QLabel#nbmClock {font-weight: 700; padding: 0 4px;}");
         if (ntp->valid ())
           {
             double const off = ntp->offsetSeconds ();
-            t += QStringLiteral ("  ·  NTP %1%2 s").arg (off >= 0 ? "+" : "").arg (off, 0, 'f', off > -1 && off < 1 ? 2 : 1);
+            t += QStringLiteral ("NTP %1%2 s").arg (off >= 0 ? "+" : "").arg (off, 0, 'f', off > -1 && off < 1 ? 2 : 1);
             if (qAbs (off) > 0.5)
               css = QStringLiteral ("QLabel#nbmClock {font-weight: 700; padding: 0 6px; color: white; background: #c0392b; border-radius: 4px;}");
           }
         else if (!ntp->error ().isEmpty ())
-          t += QStringLiteral ("  ·  NTP ?");
+          t += QStringLiteral ("NTP ?");
         if (clock->styleSheet () != css) clock->setStyleSheet (css);
         clock->setText (t);
         clock->setToolTip (ntp->valid () ? tr ("PC clock offset from %1: %2 s (positive = PC ahead). FT8 needs it within ±0.5 s.")

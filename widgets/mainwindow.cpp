@@ -2098,6 +2098,11 @@ MainWindow::MainWindow(QDir const& temp_directory,
           grp->addAction (a);
           connect (a, &QAction::triggered, this, [this, name] {
               m_settings->setValue ("NBM/Theme", name);
+              {
+                bool const dark = name == "Notte" || name == "Nero" || name == "Scia meteorica";
+                QSignalBlocker blk {ui->actionUse_Dark_Style};
+                if (name != "WSJT-X classico") ui->actionUse_Dark_Style->setChecked (dark);
+              }
               applyApplicationStyle (m_config.text_font (), ui->actionUse_Dark_Style->isChecked ());
               nbmApplyDecodeColors (name);
               nbmApplyWorkedStyle ();
@@ -16539,6 +16544,25 @@ void MainWindow::on_actionDisable_event_logging_triggered()
 
 void MainWindow::on_actionUse_Dark_Style_triggered (bool checked)
 {
+    // 1/12 (IC8TEM: «non sta inserendo il tema scuro»): con i temi NBMODES lo stile scuro di WSJT-X era ignorato.
+    // Ora la casella sceglie il tema: acceso = Notte, spento = Chiaro (tranne con «WSJT-X classico»)
+    {
+      auto const cur = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
+      if (!nbm::themeStyleSheet (cur).isEmpty ())
+        {
+          bool const curDark = cur == "Notte" || cur == "Nero" || cur == "Scia meteorica";
+          if (checked != curDark)
+            {
+              QString const name = checked ? QStringLiteral ("Notte") : QStringLiteral ("Chiaro");
+              m_settings->setValue ("NBM/Theme", name);
+              for (auto * a : ui->menuView->findChildren<QAction *> ())
+                if (a->isCheckable () && nbm::themeNames ().contains (a->text ())) a->setChecked (a->text () == name);
+              nbmApplyDecodeColors (name);
+              nbmApplyWorkedStyle ();
+              LOG_INFO ("Tema " << name.toStdString () << " dallo stile scuro");
+            }
+        }
+    }
     applyApplicationStyle (m_config.text_font (), checked);
     statusChanged();
     guiUpdate();
