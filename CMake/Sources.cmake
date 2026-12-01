@@ -253,6 +253,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_settings.cpp
   widgets/mainwindow_nbmlayout.cpp
   widgets/mainwindow_autotest.cpp
+  widgets/mainwindow_late.cpp
   widgets/mainwindow_multianswer.cpp
   widgets/NbmImport.cpp
   widgets/mainwindow_show_messages.cpp

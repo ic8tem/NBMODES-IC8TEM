@@ -1,0 +1,242 @@
+// NBMODES-IC8TEM, D9 (richiesta di IC8TEM del 1/12 20:20, priorita'): FT8 in tre tempi.
+//   1) decodifiche anticipate (~11,8 e ~13,5 s) e 2) decodifica finale (~14,4 s): come prima, entro i 4 s utili;
+//   3) fase tardiva, facoltativa: a decodifica finale conclusa lo stesso audio del periodo passa, in un
+//      processo separato (nbmodes-decoder), al decoder della beta8 a una passata, profondita' Deep, mentre
+//      si registra gia' il periodo successivo. Sui 350 periodi del 1/12 il decoder a una passata trova il
+//      4-5% di righe che il multithread non trova (e viceversa): le nuove arrivano marcate "L" (tardive),
+//      solo dopo il filtro anti-falsi (formato + database ALLCALL7/CALL3 + nominativi sentiti nell'ultima ora),
+//      e non comandano l'auto-sequenza ne' PSK Reporter. Un regolatore la salta se il PC non ha margine.
+//      Ogni passo nel registro dettagliato (righe "FASE TARDIVA").
+#include "mainwindow.h"
+#include "ui_mainwindow.h"
+#include "Logger.hpp"
+#include <QCoreApplication>
+#include <QDateTime>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QRegularExpression>
+#include <QStandardPaths>
+#include <QTextStream>
+#include <QThread>
+#include "commons.h"
+
+extern dec_data_t& dec_data;
+
+namespace
+{
+  constexpr int kLateSamples = 15 * 12000;
+  constexpr int kHsymSamples = 3456;            // un mezzo simbolo FT8 = 0,288 s a 12 kHz
+
+  QString lateNorm (QString const& msg)
+  {
+    QStringList w;
+    for (auto const& x : msg.simplified ().split (' ', Qt::SkipEmptyParts))
+      {
+        static QRegularExpression const tag {R"(^(a\d+|[?^*.]|\d+%|L|S|d)$)"};
+        if (!tag.match (x).hasMatch ()) w << x;
+      }
+    return w.mid (0, 3).join (' ').remove ('<').remove ('>');
+  }
+
+  bool writeWav (QString const& path, QVector<short> const& x)
+  {
+    QFile f {path};
+    if (!f.open (QIODevice::WriteOnly)) return false;
+    QByteArray h;
+    auto le32 = [&h] (quint32 v) {for (int i = 0; i < 4; ++i) h.append (char ((v >> (8 * i)) & 0xff));};
+    auto le16 = [&h] (quint16 v) {h.append (char (v & 0xff)); h.append (char (v >> 8));};
+    quint32 const n = kLateSamples;
+    h.append ("RIFF"); le32 (36 + 2 * n); h.append ("WAVEfmt "); le32 (16); le16 (1); le16 (1);
+    le32 (12000); le32 (24000); le16 (2); le16 (16); h.append ("data"); le32 (2 * n);
+    f.write (h);
+    QVector<short> y {x};
+    y.resize (kLateSamples);
+    f.write (reinterpret_cast<char const *> (y.constData ()), 2 * kLateSamples);
+    return true;
+  }
+}
+
+// chiamata da dataSink quando parte la decodifica finale FT8: copia l'audio prima che il periodo
+// successivo lo sovrascriva
+void MainWindow::nbmLateSnapshot ()
+{
+  if (!m_nbmLateAct || !m_nbmLateAct->isChecked () || m_mode != "FT8" || m_diskData) return;
+  int const n = qBound (0, m_ihsym * kHsymSamples, kLateSamples);
+  if (n < 12 * 12000) return;
+  m_nbmLateBuf = QVector<short> (dec_data.d2, dec_data.d2 + n);
+  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+  qint64 const per = qint64 (m_TRperiod > 0 ? m_TRperiod * 1000 : 15000);
+  m_nbmLateUtc = QDateTime::fromMSecsSinceEpoch ((now / per) * per, Qt::UTC).toString ("hhmmss");
+  m_nbmLateSnapMs = now;
+  m_nbmLatePending = true;
+}
+
+// chiamata a decodifica conclusa: la fase tardiva parte solo dopo la finale, cosi' non le ruba CPU
+void MainWindow::nbmLateMaybeStart ()
+{
+  if (!m_nbmLatePending) return;
+  m_nbmLatePending = false;
+  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+  qint64 const finalMs = now - m_nbmLateSnapMs;
+  auto skip = [this] (QString const& why) {
+      LOG_INFO ("FASE TARDIVA " << m_nbmLateUtc.toStdString () << ": saltata (" << why.toStdString () << ")");
+      m_nbmLateBuf.clear ();
+    };
+  if (m_nbmLateSkip > 0) {--m_nbmLateSkip; skip ("regolatore: PC al limite, pausa ancora " + QString::number (m_nbmLateSkip) + " periodi"); return;}
+  if (m_nbmLateProc && m_nbmLateProc->state () != QProcess::NotRunning)
+    {
+      m_nbmLateSkip = 2;
+      skip ("la fase tardiva precedente non ha ancora finito");
+      return;
+    }
+  if (finalMs > 3500) {skip (QString {"la decodifica finale ha impiegato %1 ms su 4000 utili"}.arg (finalMs)); return;}
+  if (QThread::idealThreadCount () < 2) {skip ("processore a un solo thread"); return;}
+
+  QDir tmp {QStandardPaths::writableLocation (QStandardPaths::TempLocation)};
+  tmp.mkpath ("NBMODES-tardiva");
+  tmp.cd ("NBMODES-tardiva");
+  // il decoder prende l'ora del periodo dal nome del file (aammgg_hhmmss.wav)
+  for (auto const& old : tmp.entryList ({"*.wav"}, QDir::Files)) tmp.remove (old);
+  auto const wav = tmp.filePath (QDateTime::currentDateTimeUtc ().toString ("yyMMdd") + "_" + m_nbmLateUtc + ".wav");
+  if (!writeWav (wav, m_nbmLateBuf)) {skip ("non riesco a scrivere " + wav); return;}
+  m_nbmLateBuf.clear ();
+  auto const exe = QDir {QCoreApplication::applicationDirPath ()}.filePath (
+#ifdef Q_OS_WIN
+    "nbmodes-decoder.exe"
+#else
+    "nbmodes-decoder"
+#endif
+    );
+  QStringList args {"-8", "-p", "15", "-d", "3", "-c", m_config.my_callsign (), "-G", m_config.my_grid ().left (4)};
+  auto const dx = ui->dxCallEntry->text ().trimmed ();
+  auto const dxg = ui->dxGridEntry->text ().trimmed ();
+  if (dx.size () >= 3) args << "-x" << dx;
+  if (dxg.size () >= 4) args << "-g" << dxg.left (4);
+  args << "-r" << m_decoderDataDir.absolutePath () << "-a" << tmp.absolutePath () << "-t" << tmp.absolutePath () << wav;
+  if (!m_nbmLateProc)
+    {
+      m_nbmLateProc = new QProcess {this};
+      connect (m_nbmLateProc.data (), QOverload<int, QProcess::ExitStatus>::of (&QProcess::finished), this,
+               [this] (int, QProcess::ExitStatus) {nbmLateFinished ();});
+    }
+  m_nbmLateProc->setProperty ("utc", m_nbmLateUtc);
+  m_nbmLateProc->setWorkingDirectory (tmp.absolutePath ());
+  m_nbmLateStartMs = now;
+  m_nbmLateProc->start (exe, args);
+  LOG_INFO ("FASE TARDIVA " << m_nbmLateUtc.toStdString () << ": avviata (finale in " << finalMs << " ms, "
+            << m_nbmLateSeen.size () << " righe note)");
+}
+
+void MainWindow::nbmLateFinished ()
+{
+  if (!m_nbmLateProc) return;
+  qint64 const ms = QDateTime::currentMSecsSinceEpoch () - m_nbmLateStartMs;
+  auto const utc = m_nbmLateProc->property ("utc").toString ();
+  auto const out = QString::fromLocal8Bit (m_nbmLateProc->readAllStandardOutput ());
+  if (ms > 10000)
+    {
+      m_nbmLateSkip = 4;
+      LOG_INFO ("FASE TARDIVA " << utc.toStdString () << ": " << ms << " ms, troppo lenta: pausa di 4 periodi");
+    }
+  if (m_mode != "FT8") return;
+  ++m_nbmLatePeriods;
+  QRegularExpression const re {R"(^(\d{6})\s+(-?\d+)\s+(-?[\d.]+)\s+(\d+)\s+~\s+(.*)$)"};
+  int lines = 0, added = 0, known = 0, rejected = 0;
+  for (auto const& raw : out.split ('\n'))
+    {
+      auto const l = raw.trimmed ();
+      auto const m = re.match (l);
+      if (!m.hasMatch () || m.captured (1) != utc) continue;
+      ++lines;
+      auto const msg = lateNorm (m.captured (5));
+      if (m_nbmLateSeen.contains (msg)) {++known; continue;}
+      QString why;
+      if (!nbmLatePlausible (msg, &why))
+        {
+          ++rejected;
+          ++m_nbmLateRejected;
+          LOG_INFO ("FASE TARDIVA " << utc.toStdString () << ": scartata dal filtro anti-falsi (" << why.toStdString () << "): " << l.toStdString ());
+          continue;
+        }
+      ++added;
+      ++m_nbmLateAdded;
+      m_nbmLateSeen[msg] = QDateTime::currentMSecsSinceEpoch ();
+      // stessa riga del decoder con la marca "L" (tardiva): Attivita' di banda e ALL.TXT, niente auto-sequenza ne' PSK Reporter
+      auto const line = raw.trimmed () + " L";
+      LOG_INFO ("FASE TARDIVA " << utc.toStdString () << ": nuova " << line.toStdString ());
+      m_nbmSecondChannelLine = true;
+      m_nbmLateLine = true;
+      nbmFastDecodeLine (line);
+      m_nbmLateLine = false;
+      m_nbmSecondChannelLine = false;
+    }
+  LOG_INFO ("FASE TARDIVA " << utc.toStdString () << ": " << ms << " ms, " << lines << " righe, " << known << " gia' viste, "
+            << added << " nuove, " << rejected << " scartate; in sessione " << m_nbmLateAdded << " nuove in "
+            << m_nbmLatePeriods << " periodi, " << m_nbmLateRejected << " scartate");
+}
+
+// ogni decodifica mostrata (finale e anticipate): serve per non ripeterla e come storico dei nominativi
+void MainWindow::nbmLateNoteDecode (QString const& message)
+{
+  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+  auto const msg = lateNorm (message);
+  if (msg.isEmpty ()) return;
+  m_nbmLateSeen[msg] = now;
+  for (auto const& w : msg.split (' '))
+    if (w.size () >= 3 && w.contains (QRegularExpression {"\\d"}) && w.contains (QRegularExpression {"[A-Z]"})) m_nbmLateCalls[w] = now;
+  if (m_nbmLateSeen.size () > 4000 || m_nbmLateCalls.size () > 8000)
+    {
+      for (auto it = m_nbmLateSeen.begin (); it != m_nbmLateSeen.end ();)
+        if (now - it.value () > 2 * 60000) it = m_nbmLateSeen.erase (it); else ++it;
+      for (auto it = m_nbmLateCalls.begin (); it != m_nbmLateCalls.end ();)
+        if (now - it.value () > 60 * 60000) it = m_nbmLateCalls.erase (it); else ++it;
+    }
+}
+
+// filtro anti-falsi delle sole righe tardive: formato standard, ogni nominativo noto
+// (ALLCALL7, CALL3 o sentito nell'ultima ora)
+bool MainWindow::nbmLatePlausible (QString const& message, QString * why)
+{
+  if (!m_nbmLateDbLoaded)
+    {
+      m_nbmLateDbLoaded = true;
+      for (auto const& path : {m_decoderDataDir.absoluteFilePath ("ALLCALL7.TXT"),
+                               m_config.writeable_data_dir ().absoluteFilePath ("ALLCALL7.TXT"),
+                               m_config.writeable_data_dir ().absoluteFilePath ("CALL3.TXT")})
+        {
+          QFile f {path};
+          if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) continue;
+          while (!f.atEnd ())
+            {
+              auto const l = f.readLine ().trimmed ();
+              if (l.isEmpty () || l.startsWith ("//")) continue;
+              auto const c = QString::fromLatin1 (l.left (l.indexOf (',') < 0 ? l.size () : l.indexOf (','))).toUpper ();
+              if (c.size () >= 3) m_nbmLateDb.insert (c);
+            }
+        }
+      LOG_INFO ("FASE TARDIVA: database dei nominativi caricato, " << m_nbmLateDb.size () << " nominativi");
+    }
+  auto const w = message.split (' ', Qt::SkipEmptyParts);
+  if (w.size () < 2) {*why = "messaggio corto"; return false;}
+  if (message.contains ("...")) {*why = "nominativo non risolto"; return false;}
+  static QRegularExpression const callRe {R"(^[A-Z0-9]{1,3}/?[A-Z0-9]*\d[A-Z0-9/]*$)"};
+  static QRegularExpression const gridRe {R"(^[A-R]{2}\d\d$)"};
+  static QRegularExpression const rptRe {R"(^R?[+-]\d\d$|^(RR73|RRR|73)$)"};
+  int calls = 0;
+  for (int i = 0; i < w.size (); ++i)
+    {
+      auto const& x = w[i];
+      if (i == 0 && (x == "CQ" || x == "QRZ" || x == "DE")) continue;
+      if (i == 2 && (gridRe.match (x).hasMatch () || rptRe.match (x).hasMatch ())) continue;
+      if (i >= 2 && x.size () <= 4 && !x.contains (QRegularExpression {"\\d"})) continue;   // CQ DX / CQ EU ...
+      if (!callRe.match (x).hasMatch () || x.size () > 11) {*why = "formato: " + x; return false;}
+      ++calls;
+      auto const base = x.contains ('/') ? x.section ('/', 0, 0).size () >= 3 ? x.section ('/', 0, 0) : x.section ('/', 1, 1) : x;
+      if (!m_nbmLateDb.contains (x) && !m_nbmLateDb.contains (base) && !m_nbmLateCalls.contains (x) && !m_nbmLateCalls.contains (base)
+          && x != m_config.my_callsign ())
+        {*why = "nominativo sconosciuto: " + x; return false;}
+    }
+  if (!calls) {*why = "nessun nominativo"; return false;}
+  return true;
+}

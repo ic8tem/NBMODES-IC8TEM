@@ -51,6 +51,11 @@ jobs:
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
 
           1.0.1 (1/12 sera, per il collaudo di mercoledi' 2/12 in 144 MHz con il K3). Da qui le versioni sono 1.0.1, 1.0.2...
+          NOVITA' PRIORITARIA (D9, FT8 in tre tempi, idea di JTDX_CONTEST): dopo la decodifica finale lo stesso audio
+          viene riletto, durante il periodo successivo e in un processo separato, dal decoder della beta8 a una passata;
+          le righe nuove compaiono marcate "L" (tardive), dopo il filtro anti-falsi, senza auto-sequenza ne' PSK Reporter.
+          Sui 350 periodi registrati: +3,9% di decodifiche FT8. Si salta da sola se il PC non ha margine.
+          Decodifica > Fase tardiva FT8 (accesa di default).
           Multi Answer: slot simultanei (fino a 5, segnali sommati a 60 Hz come il Fox) e messaggio composto SMSG
           "C1 RR73; C2 <MIO> rapporto"; casella Sblocca (senza sblocco 1 slot, salvo VHF da 50 MHz, fuori di 4 kHz dalle
           frequenze standard o FT8 Activity). Caccia (W&P+): chi mi chiama ha la precedenza sul CQ, RR73/73 restano fino
