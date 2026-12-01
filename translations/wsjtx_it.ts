@@ -4700,6 +4700,18 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>wait</source>
+        <translation>attesa</translation>
+    </message>
+    <message>
+        <source>report</source>
+        <translation>rapporto</translation>
+    </message>
+    <message>
+        <source>queue %1 · %2</source>
+        <translation>coda %1 · %2</translation>
+    </message>
+    <message>
         <source>FT8 late phase (3rd decode)</source>
         <translation>Fase tardiva FT8 (3ª decodifica)</translation>
     </message>

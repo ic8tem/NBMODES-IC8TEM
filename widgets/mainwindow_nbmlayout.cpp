@@ -1905,6 +1905,25 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           nbmLateMaybeStart ();
         });
     if (m_settings->value ("NBM/MultiAnswer/On", false).toBool ()) m_nbmMaAct->setChecked (true);
+    // solo per le schermate di prova: NBM_MA_DEMO=<png> riempie slot e coda e salva il waterfall
+    if (qEnvironmentVariableIsSet ("NBM_MA_DEMO"))
+      QTimer::singleShot (2500, this, [this] {
+          m_nbmMaOn = true;
+          m_nbmMa.tries = 4;
+          NbmMaSlot a; a.call = "LY1NM"; a.state = 1;
+          NbmMaSlot b; b.call = "RA9FEL"; b.state = 0; b.tries = 1;
+          NbmMaSlot c; c.call = "BI6LWM"; c.state = 2;
+          m_nbmMaSlots = {a, b, c};
+          m_nbmMaTxMsgs = {qMakePair (QString {"LY1NM IC8TEM RR73"}, 419), qMakePair (QString {"RA9FEL IC8TEM -07"}, 904),
+                           qMakePair (QString {"BI6LWM IC8TEM 73"}, 1601)};
+          NbmMaEntry e1; e1.call = "RV9WJP"; e1.hz = 221;
+          NbmMaEntry e2; e2.call = "JH2BJL"; e2.hz = 1817;
+          NbmMaEntry e3; e3.call = "VK1GWC"; e3.hz = 2310;
+          m_nbmMaQueue = {e1, e2, e3};
+          m_wideGraph->show ();
+          nbmMaRefresh ();
+          QTimer::singleShot (2500, this, [this] {m_wideGraph->grab ().save (qEnvironmentVariable ("NBM_MA_DEMO"));});
+        });
     // solo per le schermate di prova (NBM_TEST_GUI + NBM_PILEUP_DEMO): Q65 Pile-up con chiamanti finti
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_TXLIMIT_DEMO"))
       QTimer::singleShot (5000, this, [this] {nbmTxLimitsOk ();});

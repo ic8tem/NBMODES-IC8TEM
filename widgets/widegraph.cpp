@@ -460,6 +460,11 @@ void WideGraph::setPeriod(double trperiod, int nsps)                  //SetPerio
   ui->widePlot->setNsps(trperiod, nsps);
 }
 
+void WideGraph::setNbmMarks (QVector<CPlotter::NbmMark> const& marks)
+{
+  ui->widePlot->setNbmMarks (marks);
+}
+
 void WideGraph::setTxFreq(int n)                                   //setTxFreq
 {
   emit setXIT2(n);

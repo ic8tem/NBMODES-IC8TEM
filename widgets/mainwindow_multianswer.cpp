@@ -3,6 +3,7 @@
 // In questa versione gli slot trasmettono uno alla volta: la coda di chi mi chiama viene servita in ordine,
 // senza CQ in mezzo; gli slot simultanei (come il Fox) arrivano con la rc6b.
 #include "mainwindow.h"
+#include "widgets/widegraph.h"
 #include "ui_mainwindow.h"
 
 #include <QAction>
@@ -238,6 +239,54 @@ bool MainWindow::nbmMaComplete ()
 
 void MainWindow::nbmMaRefresh ()
 {
+  // bozzetto Multi Answer 4 (approvato 1/12 20:11): tacche sul waterfall. Colore = passo del QSO:
+  // blu rapporto, verde RR73/73, arancio nessuna risposta (2a prova o piu'), grigio attesa di un periodo;
+  // chi e' in coda: tacca tratteggiata grigia
+  if (m_wideGraph)
+    {
+      QVector<CPlotter::NbmMark> marks;
+      if (m_nbmMaOn && (m_mode == "FT8" || m_mode == "FT4"))
+        {
+          auto mark = [this] (int k, QString const& call, int state, int tries, int hz) {
+              CPlotter::NbmMark m;
+              m.hz = hz;
+              QColor const blue {0x1F, 0x6F, 0xD1}, green {0x13, 0x96, 0x50}, orange {0xd9, 0x8a, 0x00}, grey {0x8a, 0x94, 0xa6};
+              m.color = state == 2 ? grey : state == 1 ? green : tries > 0 ? orange : blue;
+              QString const step = state == 2 ? tr ("wait") : state == 1 ? QStringLiteral ("RR73") : tr ("report");
+              m.text = QStringLiteral ("%1 %2 · %3 · %4/%5").arg (k).arg (call, step).arg (tries + 1).arg (m_nbmMa.tries);
+              return m;
+            };
+          int const txHz = ui->TxFreqSpinBox->value ();
+          if (!m_nbmMaSlots.isEmpty ())
+            {
+              int k = 0;
+              for (auto const& sl : m_nbmMaSlots)
+                {
+                  ++k;
+                  int hz = txHz + 60 * (k - 1);
+                  for (auto const& t : m_nbmMaTxMsgs)
+                    if (t.first.startsWith (sl.call + ' ') || t.first.contains (' ' + Radio::base_callsign (sl.call) + ' ')
+                        || t.first.startsWith (Radio::base_callsign (sl.call) + ' '))
+                      {hz = t.second + m_operatingFrequency.audioOffset (); break;}
+                  marks << mark (k, sl.call, sl.state, sl.tries, hz);
+                }
+            }
+          else if (!m_nbmMaTarget.isEmpty ())
+            marks << mark (1, m_nbmMaTarget, 0, m_nbmMaTries, txHz);
+          int n = 0;
+          for (auto const& e : m_nbmMaQueue)
+            {
+              if (++n > 6) break;
+              CPlotter::NbmMark m;
+              m.hz = e.hz;
+              m.dashed = true;
+              m.color = QColor {0x8a, 0x94, 0xa6};
+              m.text = tr ("queue %1 · %2").arg (n).arg (e.call);
+              marks << m;
+            }
+        }
+      m_wideGraph->setNbmMarks (marks);
+    }
   if (m_nbmMaList)
     {
       QStringList rows;
