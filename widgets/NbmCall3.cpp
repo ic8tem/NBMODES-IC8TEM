@@ -103,7 +103,7 @@ namespace nbm
   }
 
   Call3MergeResult Call3Updater::merge (QList<Call3Source> const& srcs, QList<QByteArray> const& data,
-                                        QByteArray const& previous)
+                                        QByteArray const& previous, QByteArray const& learned)
   {
     Call3MergeResult res;
     // file precedente: blocchi a mano e cluster tenuti così come sono, il resto come voci precedenti
@@ -155,6 +155,25 @@ namespace nbm
           {m.value () = it.value (); ++six;}
       }
     parts << QString {"dal CALL3.TXT precedente: %1 (+%2 a 6 caratteri)"}.arg (num (kept), num (six));
+    // C15: locatori cambiati confermati in aria (CALL3-imparati.txt), sopra le fonti, per due anni
+    {
+      int applied = 0;
+      auto const limit = QDate::currentDate ().addYears (-2);
+      for (auto const& raw : QString::fromLatin1 (learned).split ('\n'))
+        {
+          auto const t = raw.trimmed ();
+          if (t.isEmpty () || t.startsWith ("//")) continue;
+          auto const p = t.split (',');
+          if (p.size () < 2) continue;
+          auto const c = p[0].trimmed ().toUpper (), g = p[1].trimmed ().toUpper ();
+          if (!looks_like_call (c) || !valid_grid (g) || pinned.contains (c)) continue;
+          auto const d = QDate::fromString (p.value (2).trimmed (), "yyyy-MM-dd");
+          if (d.isValid () && d < limit) continue;
+          merged.insert (c, g);
+          ++applied;
+        }
+      if (applied) parts << QString {"locatori imparati in aria: %1"}.arg (num (applied));
+    }
     for (auto const& c : pinned) merged.remove (c);
 
     QStringList keys = merged.keys ();
@@ -238,7 +257,12 @@ namespace nbm
           QFile f {path};
           if (f.open (QIODevice::ReadOnly)) previous = f.readAll ();
         }
-        auto const r = merge (sources (), data, previous);
+        QByteArray learned;
+        {
+          QFile f {QFileInfo {path}.absolutePath () + "/CALL3-imparati.txt"};
+          if (f.open (QIODevice::ReadOnly)) learned = f.readAll ();
+        }
+        auto const r = merge (sources (), data, previous, learned);
         if (!r.ok) return {false, r.summary};
         if (!previous.isEmpty ())
           {

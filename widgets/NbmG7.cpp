@@ -3,6 +3,9 @@
 
 #include <QCryptographicHash>
 #include <QFile>
+#include <QFileInfo>
+#include <QDateTime>
+#include <cmath>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -81,6 +84,7 @@ namespace nbm
     QFile f {path};
     if (!f.open (QIODevice::ReadOnly)) return idx;
     idx->entries_.reserve (1100000);
+    QHash<QString, int> counts;
     bool pinned = false;
     QString call, grid;
     while (!f.atEnd ())
@@ -90,6 +94,7 @@ namespace nbm
         if (t == kManual || t == kCluster) {pinned = true; continue;}
         if (t == kBody) {pinned = false; continue;}
         if (!split_line (raw, call, grid)) continue;
+        if (grid.size () == 6) ++counts[grid];
         Entry e {hash (call), {}, quint8 (grid.size ()), quint8 (pinned)};
         std::memcpy (e.grid, grid.toLatin1 ().constData (), std::min<int> (6, grid.size ()));
         idx->entries_.push_back (e);
@@ -101,6 +106,8 @@ namespace nbm
                                       [] (Entry const& a, Entry const& b) {return a.key == b.key;}),
                          idx->entries_.end ());
     idx->entries_.shrink_to_fit ();
+    for (auto it = counts.cbegin (); it != counts.cend (); ++it)
+      if (it.value () >= 50) idx->placeholders_.insert (it.key ());
     return idx;
   }
 
@@ -202,13 +209,49 @@ namespace nbm
     if (lowConfidence) ++m.low;
     LOG_INFO ("LOCATORI " << call.toStdString () << ": in CALL3 " << have.toStdString () << ", in aria " << grid.toStdString ()
               << " (" << m.periods.size () << " periodi, " << m.minutes.size () << " minuti, incerte " << m.low << ")");
-    if (m.low == 0 && m.periods.size () >= 3 && m.minutes.size () >= 2)
+    // C15 (1/12, «rete neurale che impara i locatori cambiati»): un neurone (regressione logistica) che pesa
+    // le prove invece della soglia fissa. Pesi fissati a mano sui casi del registro del 1/12: 3 periodi in
+    // 2 minuti con SNR buono bastano (come prima); se il locatore in CALL3 e' un segnaposto ne bastano 2;
+    // con decodifiche incerte o SNR al limite ne servono di piu'. Ogni stima va nel registro.
+    double const snrMean = double (m.snrSum) / qMax (1, int (m.periods.size ()));
+    bool const placeholder = index_->placeholder (have);
+    double const z = -3.5 + 1.1 * std::min<int> (6, m.periods.size ()) + 0.8 * std::min<int> (4, m.minutes.size ())
+                     - 2.5 * m.low + 1.5 * (placeholder ? 1 : 0) + 0.4 * (snrMean > -20.0 ? 1 : 0);
+    double const p = 1.0 / (1.0 + std::exp (-z));
+    LOG_INFO ("LOCATORI " << call.toStdString () << ": probabilita' di cambio " << int (100 * p + 0.5) << "%"
+              << (placeholder ? " (in CALL3 un segnaposto)" : ""));
+    if (p >= 0.85 && m.periods.size () >= 2)
       {
         learned_.insert (call, QLatin1Char ('!') + m.grid);
         overlay_.insert (call, m.grid);
         LOG_INFO ("LOCATORI cambiato in CALL3: " << call.toStdString () << " " << have.toStdString () << " -> " << m.grid.toStdString ()
                   << " (SNR medio " << m.snrSum / qMax (1, int (m.periods.size ())) << " dB)");
         moved_.remove (call);
+        rememberLearned (call, m.grid);
+      }
+  }
+
+  // C15: i locatori cambiati confermati in aria restano anche quando CALL3.TXT viene riscritto dalle fonti
+  // (prima la riscrittura rimetteva il locatore vecchio delle fonti): CALL3-imparati.txt accanto a CALL3.TXT
+  void G7Locator::rememberLearned (QString const& call, QString const& grid)
+  {
+    QFileInfo const fi {path_};
+    QString const file = fi.absolutePath () + "/CALL3-imparati.txt";
+    QStringList lines;
+    {
+      QFile f {file};
+      if (f.open (QIODevice::ReadOnly | QIODevice::Text))
+        for (auto const& l : QString::fromLatin1 (f.readAll ()).split ('\n'))
+          if (!l.trimmed ().isEmpty () && !l.startsWith (call + ',')) lines << l.trimmed ();
+    }
+    if (lines.isEmpty () || !lines.first ().startsWith ("//"))
+      lines.prepend ("// Locatori cambiati imparati in aria da NBMODES-IC8TEM (nominativo,locatore,data UTC): valgono sopra le fonti");
+    lines << call + ',' + grid + ',' + QDateTime::currentDateTimeUtc ().toString ("yyyy-MM-dd");
+    QSaveFile sf {file};
+    if (sf.open (QIODevice::WriteOnly | QIODevice::Text))
+      {
+        sf.write ((lines.join ('\n') + '\n').toLatin1 ());
+        sf.commit ();
       }
   }
 

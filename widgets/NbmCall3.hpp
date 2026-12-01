@@ -35,7 +35,7 @@ namespace nbm
     Call3Updater (QNetworkAccessManager *, QString const& call3_path, QObject * parent = nullptr);
     static QList<Call3Source> sources ();
     static Call3MergeResult merge (QList<Call3Source> const& srcs, QList<QByteArray> const& data,
-                                   QByteArray const& previous);
+                                   QByteArray const& previous, QByteArray const& learned = {});
     bool busy () const {return busy_;}
     void start ();
     Q_SIGNAL void finished (bool ok, QString const& summary);
