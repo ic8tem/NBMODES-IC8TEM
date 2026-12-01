@@ -1208,6 +1208,25 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                 if (auto * t = w->findChild<QTabWidget *> ("configuration_tabs"))
                   t->setCurrentIndex (qEnvironmentVariableIntValue ("NBM_SETTINGS_DEMO"));
             });
+          if (qEnvironmentVariableIsSet ("NBM_SETTINGS_GRAB"))
+            QTimer::singleShot (11000, this, [] {
+                for (auto * w : QApplication::topLevelWidgets ())
+                  if (auto * t = w->findChild<QTabWidget *> ("configuration_tabs"))
+                    if (auto * d = qobject_cast<QDialog *> (t->window ()))
+                      {
+                        if (qEnvironmentVariableIsSet ("NBM_SETTINGS_W"))
+                          d->resize (qEnvironmentVariableIntValue ("NBM_SETTINGS_W"), qEnvironmentVariableIntValue ("NBM_SETTINGS_H"));
+                        QTimer::singleShot (800, d, [d] {
+                            d->grab ().save (qEnvironmentVariable ("NBM_SETTINGS_GRAB"));
+                            if (qEnvironmentVariableIsSet ("NBM_SETTINGS_DEBUG"))
+                              for (auto * c : d->findChildren<QWidget *> ())
+                                if (c->isVisible () && c->minimumSizeHint ().width () > 500)
+                                  LOG_INFO ("LARGHEZZA " << c->metaObject ()->className () << " " << c->objectName ().toStdString ()
+                                            << " min " << c->minimumSizeHint ().width () << " minW " << c->minimumWidth ());
+                          });
+                        return;
+                      }
+              });
         }
     }
     {
@@ -1679,6 +1698,39 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
   // aggiornamenti silenziosi con riavvio automatico (Aiuto › Aggiornamenti automatici)
   nbmSetupUpdater ();
+  // 1/12 23:25 (IC8TEM: «scrivi anche le opzioni che cambi?»): all'avvio il registro dettagliato elenca gia'
+  // tutte le opzioni; da qui ogni cambio (Impostazioni, menu, pulsanti, adattamenti automatici) finisce nel
+  // registro come "OPZIONE nome: prima -> dopo", controllato ogni 10 s
+  {
+    auto snap = [this] {
+        QHash<QString, QString> h;
+        for (auto const& k : m_settings->allKeys ())
+          {
+            static QRegularExpression const skip {R"((geometry|Geometry|state$|State$|SplitterState|MRU|^General/|RxFreq|TxFreq|DialFreq|SerialNumber|DXcall|DXgrid|Call3Last|HostProfile|SeenSuggested|Frequencies|DecodeHighlighting|stations|Hunt/Queue|Wanted|DXpeditions|PhaseEqualization))"};
+            if (skip.match (k).hasMatch ()) continue;
+            auto const v = m_settings->value (k);
+            h.insert (k, v.canConvert<QString> () ? v.toString () : QStringLiteral ("<%1>").arg (v.typeName ()));
+          }
+        return h;
+      };
+    auto * last = new QHash<QString, QString> {snap ()};
+    auto * t = new QTimer {this};
+    t->setInterval (10000);
+    connect (t, &QTimer::timeout, this, [this, last, snap] {
+        auto const now = snap ();
+        for (auto it = now.cbegin (); it != now.cend (); ++it)
+          {
+            auto const old = last->value (it.key (), QStringLiteral ("(assente)"));
+            if (old != it.value ())
+              LOG_INFO ("OPZIONE " << it.key ().toStdString () << ": " << old.left (120).toStdString () << " -> " << it.value ().left (120).toStdString ());
+          }
+        for (auto it = last->cbegin (); it != last->cend (); ++it)
+          if (!now.contains (it.key ())) LOG_INFO ("OPZIONE " << it.key ().toStdString () << ": tolta");
+        *last = now;
+      });
+    connect (this, &QObject::destroyed, t, [last] {delete last;});
+    t->start ();
+  }
   // rc5: collaudo automatico completo (Aiuto, oppure avvio con --collaudo-auto)
   {
     auto * act = new QAction {tr ("Complete automatic test…"), this};
@@ -1878,6 +1930,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         d->show ();
       });
     ui->menuDecode->addAction (maOpts);
+    connect (m_wideGraph.data (), &WideGraph::nbmMarkClicked, this, &MainWindow::nbmMaMarkClicked);
     // D9 (1/12 20:20): FT8 in tre tempi, fase tardiva sullo stesso audio nel periodo successivo
     m_nbmLateAct = new QAction {tr ("FT8 late phase (3rd decode)"), this};
     m_nbmLateAct->setCheckable (true);
@@ -1905,6 +1958,25 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           nbmLateMaybeStart ();
         });
     if (m_settings->value ("NBM/MultiAnswer/On", false).toBool ()) m_nbmMaAct->setChecked (true);
+    // solo per le schermate di prova: NBM_MA_DEMO=<png> riempie slot e coda e salva il waterfall
+    if (qEnvironmentVariableIsSet ("NBM_MA_DEMO"))
+      QTimer::singleShot (2500, this, [this] {
+          m_nbmMaOn = true;
+          m_nbmMa.tries = 4;
+          NbmMaSlot a; a.call = "LY1NM"; a.state = 1;
+          NbmMaSlot b; b.call = "RA9FEL"; b.state = 0; b.tries = 1;
+          NbmMaSlot c; c.call = "BI6LWM"; c.state = 2;
+          m_nbmMaSlots = {a, b, c};
+          m_nbmMaTxMsgs = {qMakePair (QString {"LY1NM IC8TEM RR73"}, 419), qMakePair (QString {"RA9FEL IC8TEM -07"}, 904),
+                           qMakePair (QString {"BI6LWM IC8TEM 73"}, 1601)};
+          NbmMaEntry e1; e1.call = "RV9WJP"; e1.hz = 221;
+          NbmMaEntry e2; e2.call = "JH2BJL"; e2.hz = 1817;
+          NbmMaEntry e3; e3.call = "VK1GWC"; e3.hz = 2310;
+          m_nbmMaQueue = {e1, e2, e3};
+          m_wideGraph->show ();
+          nbmMaRefresh ();
+          QTimer::singleShot (2500, this, [this] {m_wideGraph->grab ().save (qEnvironmentVariable ("NBM_MA_DEMO"));});
+        });
     // solo per le schermate di prova (NBM_TEST_GUI + NBM_PILEUP_DEMO): Q65 Pile-up con chiamanti finti
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_TXLIMIT_DEMO"))
       QTimer::singleShot (5000, this, [this] {nbmTxLimitsOk ();});
@@ -5440,6 +5512,22 @@ void MainWindow::nbmWideWatch ()
           m_settings->setValue ("NBM/Wide/Mode", mode);
           LOG_INFO ("Ascolto a banda larga: " << d.size () << " frequenze in " << mode);
           nbmApplySdrConfig (true);
+        });
+      // T2 (manca la segnalazione): spot al cluster solo a mano, sempre con conferma e commento modificabile
+      connect (m_nbmWide.data (), &nbm::WideWatch::spotRequested, this, [this] (double rf, QString call, QString msg, int db) {
+          if (!m_nbmCluster || !m_nbmCluster->isConnected ())
+            {
+              nbmShowError (tr ("DX cluster"), tr ("The DX cluster is not connected: connect it from Tools › DX cluster, then try again."));
+              return;
+            }
+          bool ok {false};
+          auto const mode = msg.contains (QRegularExpression {"^CQ\\b"}) ? QStringLiteral ("FT8 CQ") : QStringLiteral ("FT8");
+          auto const comment = QInputDialog::getText (this, tr ("Spot to the DX cluster"),
+              tr ("Spot %1 on %2 kHz. Comment (sent as written):").arg (call).arg (rf / 1000.0, 0, 'f', 1),
+              QLineEdit::Normal, QStringLiteral ("%1 %2 dB").arg (mode).arg (db), &ok).trimmed ();
+          if (!ok) return;
+          m_nbmCluster->sendSpot (rf / 1000.0, call, comment);
+          LOG_INFO ("Ascolto a banda larga: spot al cluster " << call.toStdString () << " " << qint64 (rf) << " Hz \"" << comment.toStdString () << "\"");
         });
       connect (m_nbmWide.data (), &nbm::WideWatch::tuneRequested, this, [this] (double rf, int audio, QString call) {
           LOG_INFO ("Ascolto a banda larga: QSY " << qint64 (rf) << " Hz, " << call);

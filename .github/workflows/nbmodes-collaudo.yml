@@ -24,7 +24,7 @@ jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: 1.0.1${{ inputs.suffix }}
+      version: 1.0.2${{ inputs.suffix }}
       hamlib_branch: ${{ inputs.hamlib_branch || '4.7.2' }}
       artifact_retention_days: 30
 
@@ -32,15 +32,15 @@ jobs:
     needs: windows
     runs-on: ubuntu-latest
     env:
-      NBM_VERSION: 1.0.1${{ inputs.suffix }}
+      NBM_VERSION: 1.0.2${{ inputs.suffix }}
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.0.1${{ inputs.suffix }}-windows-x86_64-installer
+          name: wsjtx-1.0.2${{ inputs.suffix }}-windows-x86_64-installer
           path: out
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.0.1${{ inputs.suffix }}-windows-x86_64-update
+          name: wsjtx-1.0.2${{ inputs.suffix }}-windows-x86_64-update
           path: out
       - name: Draft release (owner only)
         env:
@@ -50,6 +50,18 @@ jobs:
           cat > notes.md <<'NOTE'
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
 
+          1.0.2 (2/12 notte, per il collaudo di mercoledi' 2/12 in 144 MHz con il K3). Contiene tutta la 1.0.1, compresa la
+          fase tardiva D9 (la bozza 1.0.1 rimasta su GitHub e' quella SENZA D9: usare questa). In piu': tacche di Multi
+          Answer sul waterfall (bozzetto 4: colore = passo del QSO, coda tratteggiata, fumetto col mouse, clic = seleziona,
+          tasto destro = chiudi/ripeti/rimetti in coda); Impostazioni ripulite (titoli dei riquadri leggibili, sfondo scuro
+          nel tema Notte, caselle disattivate, scheda Generale non piu' piu' larga della finestra, traduzioni corrette e
+          accorciate); ascolto a banda larga HF: tasto destro su una riga = spot al DX cluster, solo a mano e con conferma.
+          Fase tardiva corretta dal registro del 1/12 sera: le righe che i filtri nascondono (solo LoTW, gia' lavorati,
+          Filtri) non vengono piu' ripresentate come "nuove" e le righe L passano dagli stessi filtri (sui 20 WAV delle
+          22:16-22:25: +40 righe vere su 1027, +3,9%). Registro dettagliato: ogni opzione cambiata durante l'uso compare
+          come "OPZIONE nome: prima -> dopo".
+          Ricorda: in VHF piu' QSO insieme solo con "Sblocca gli slot TX" acceso (Decodifica > Opzioni Multi Answer).
+
           1.0.1 (1/12 sera, per il collaudo di mercoledi' 2/12 in 144 MHz con il K3). Da qui le versioni sono 1.0.1, 1.0.2...
           NOVITA' PRIORITARIA (D9, FT8 in tre tempi, idea di JTDX_CONTEST): dopo la decodifica finale lo stesso audio
           viene riletto, durante il periodo successivo e in un processo separato, dal decoder della beta8 a una passata;
@@ -57,8 +69,8 @@ jobs:
           Sui 350 periodi registrati: +3,9% di decodifiche FT8. Si salta da sola se il PC non ha margine.
           Decodifica > Fase tardiva FT8 (accesa di default).
           Multi Answer: slot simultanei (fino a 5, segnali sommati a 60 Hz come il Fox) e messaggio composto SMSG
-          "C1 RR73; C2 <MIO> rapporto"; casella Sblocca (senza sblocco 1 slot, salvo VHF da 50 MHz, fuori di 4 kHz dalle
-          frequenze standard o FT8 Activity). Caccia (W&P+): chi mi chiama ha la precedenza sul CQ, RR73/73 restano fino
+          "C1 RR73; C2 <MIO> rapporto"; casella Sblocca (senza sblocco: piu' slot solo in HF a oltre 4 kHz dalle frequenze
+          standard; in VHF, vicino alle frequenze standard e con FT8 Activity un solo slot). Caccia (W&P+): chi mi chiama ha la precedenza sul CQ, RR73/73 restano fino
           a fine periodo, un QSO conta una volta sola, chi mi chiamava resta in memoria 4 periodi, il controllo di TX non
           ferma piu' la caccia, criteri "il piu' lontano" e "rispondi a chi mi chiama", "fuori dal mio continente".
           Cluster: attesa crescente fra i tentativi (30 s fino a 15 min), avvisi di ban e doppio accesso (S50CLX).

@@ -876,6 +876,58 @@ void CPlotter::DrawOverlay()                   //DrawOverlay()
     painter0.drawLine(x2,yTxTop,x2,yTxTop+yh);
   }
 
+  // NBMODES-IC8TEM (bozzetto Multi Answer 4): una tacca per slot in TX (colore = passo del QSO)
+  // e una tratteggiata grigia per chi e' in coda, con l'etichetta in alto
+  if (m_bars && overPainter.isActive () && !m_nbmMarks.isEmpty () && (m_mode == "FT8" || m_mode == "FT4"))
+    {
+      QPainter& mp = overPainter;
+      mp.save ();
+      mp.setCompositionMode (QPainter::CompositionMode_SourceOver);
+      mp.setRenderHint (QPainter::Antialiasing, false);
+      int const bottom = drawablePixel (m_h, m_h);
+      QFont f = mp.font ();
+      f.setPixelSize (11);
+      QFontMetrics const fm {f};
+      int row = 0;
+      m_nbmMarkBoxes.clear ();
+      m_nbmMarkLabels.clear ();
+      for (auto const& mk : m_nbmMarks)
+        {
+          int const xa = drawablePixel (XfromFreq (mk.hz), m_DialOverlayPixmap.width ());
+          int const xb = drawablePixel (XfromFreq (mk.hz + (m_mode == "FT4" ? 83.3 : 50.0)), m_DialOverlayPixmap.width ());
+          QColor edge {mk.color};
+          if (mk.dashed)
+            {
+              mp.setPen (QPen {QColor {0xaa, 0xb4, 0xc8}, 1, Qt::DashLine});
+              mp.drawLine (xa, 0, xa, bottom);
+              mp.drawLine (xb, 0, xb, bottom);
+            }
+          else
+            {
+              QColor fill {edge};
+              fill.setAlpha (45);
+              mp.fillRect (QRect {xa, 0, qMax (2, xb - xa), bottom}, fill);
+              mp.setPen (QPen {edge, 2});
+              mp.drawLine (xa, 0, xa, bottom);
+              mp.drawLine (xb, 0, xb, bottom);
+            }
+          // etichette su tre righe sfalsate, per non sovrapporsi
+          mp.setFont (f);
+          int const w = fm.horizontalAdvance (mk.text) + 10;
+          int const y = 4 + (row++ % 3) * 18 + (mk.dashed ? 54 : 0);
+          QRect box {qBound (0, xa - 3, qMax (0, m_DialOverlayPixmap.width () - w)), y, w, 16};
+          QColor bg = mk.dashed ? QColor {40, 50, 70, 215} : edge;
+          mp.setPen (Qt::NoPen);
+          mp.setBrush (bg);
+          mp.drawRoundedRect (box, 3, 3);
+          mp.setPen (mk.dashed ? QColor {0xd5, 0xdc, 0xea} : QColor {Qt::white});
+          mp.drawText (box, Qt::AlignCenter, mk.text);
+          m_nbmMarkBoxes << QRect {xa - 2, 0, xb - xa + 4, bottom};
+          m_nbmMarkLabels << box;
+        }
+      mp.restore ();
+    }
+
   // NBMODES-IC8TEM (bozzetto Spettro): finestra FTOL tratteggiata attorno a RX ed
   // etichette "RX 1500" verde e "TX 1560" rossa in alto sul waterfall
   if (m_bars && overPainter.isActive ())
@@ -1045,6 +1097,17 @@ void CPlotter::setRxFreq (int x)                               //setRxFreq
 
 int CPlotter::rxFreq() {return m_rxFreq;}                      //rxFreq
 
+// bozzetto Multi Answer 4: la tacca (o la sua etichetta) sotto il mouse, -1 se nessuna
+int CPlotter::nbmMarkAt (int x, int y) const
+{
+  if (!m_bars || y > m_h - 30) return -1;
+  for (int i = m_nbmMarkLabels.size () - 1; i >= 0; --i)
+    if (m_nbmMarkLabels[i].contains (x, y)) return i;
+  for (int i = 0; i < m_nbmMarkBoxes.size (); ++i)
+    if (x >= m_nbmMarkBoxes[i].left () && x <= m_nbmMarkBoxes[i].right ()) return i;
+  return -1;
+}
+
 void CPlotter::leaveEvent(QEvent *event)
 {
     m_lastMouseX = -1;
@@ -1062,6 +1125,13 @@ void CPlotter::mouseMoveEvent (QMouseEvent * event)
   refresh ();
 
   event->ignore();
+  int const mk = nbmMarkAt (x, event->y ());
+  if (mk >= 0 && mk < m_nbmMarks.size ())
+    {
+      QToolTip::showText (event->globalPos (), m_nbmMarks[mk].tip.isEmpty () ? m_nbmMarks[mk].text : m_nbmMarks[mk].tip, this);
+      QWidget::mouseMoveEvent (event);
+      return;
+    }
   if(m_freq) {
     if (!m_bTotalPower){
         QToolTip::showText(event->globalPos(),QString::number(int(FreqfromX(x))),this);
@@ -1085,6 +1155,16 @@ void CPlotter::mouseReleaseEvent (QMouseEvent * event)
   bool rightbutton = (event->button() & Qt::RightButton);
   bool leftbutton = (event->button() & Qt::LeftButton);
   bool shift = (event->modifiers() & Qt::ShiftModifier);
+  // bozzetto Multi Answer 4: clic su una tacca = seleziona lo slot, tasto destro = menu dello slot
+  if (!(event->modifiers () & (Qt::ControlModifier | Qt::ShiftModifier)))
+    {
+      int const mk = nbmMarkAt (event->x (), event->y ());
+      if (mk >= 0 && mk < m_nbmMarks.size () && !m_nbmMarks[mk].key.isEmpty ())
+        {
+          emit nbmMarkClicked (m_nbmMarks[mk].key, rightbutton, event->globalPos ());
+          return;
+        }
+    }
   if (rightbutton) {
      leftbutton = true;
      shift = true;
@@ -1157,6 +1237,17 @@ void CPlotter::setNsps(double trperiod, int nsps)                    //setNsps
   m_scale.setFftBinWidthHz(fftBinWidth);
   DrawOverlay();                         //Redraw scales and ticks
   refresh ();                              //trigger a new paintEvent}
+}
+
+void CPlotter::setNbmMarks (QVector<NbmMark> const& marks)
+{
+  bool same = marks.size () == m_nbmMarks.size ();
+  for (int i = 0; same && i < marks.size (); ++i)
+    same = marks[i].hz == m_nbmMarks[i].hz && marks[i].text == m_nbmMarks[i].text && marks[i].color == m_nbmMarks[i].color;
+  if (same) return;
+  m_nbmMarks = marks;
+  DrawOverlay ();
+  refresh ();
 }
 
 void CPlotter::setTxFreq(int n)                                 //setTxFreq

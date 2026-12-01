@@ -7754,6 +7754,14 @@ void MainWindow::readFromStdout()                             //readFromStdout
     ignored = false;
     m_muted = false;
     auto const raw_line = output.text;
+    // D9: ogni riga del decoder (anche quelle che i filtri poi nascondono) vale come "gia' vista" per la fase
+    // tardiva, che altrimenti la ripresenterebbe come nuova (registro del 1/12 sera: 657 "nuove" in 72 periodi)
+    if (decodeContext.mode == "FT8")
+      {
+        auto const t = QString::fromUtf8 (raw_line);
+        int const p = t.indexOf (QStringLiteral (" ~ "));
+        if (p > 0) nbmLateNoteDecode (t.mid (p + 3));
+      }
 #if defined (WSJT_ENABLE_LIVE_AUDIO_TEST)
     Q_EMIT decoderOutputLine (raw_line);
 #endif

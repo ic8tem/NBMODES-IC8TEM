@@ -38,6 +38,7 @@ namespace nbm
     std::function<QString (QString const& call, bool * isNew)> countryOf;
     Q_SIGNAL void dialsChanged (QList<double> dialsHz, QString mode);
     Q_SIGNAL void tuneRequested (double rfHz, int audioHz, QString call);
+    Q_SIGNAL void spotRequested (double rfHz, QString call, QString message, int db);   // T2: spot al cluster, a mano
     Q_SIGNAL void spotted (QString utc, double rfHz, int db, QString message);
 
   private:

@@ -3403,7 +3403,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       log_current_call_->setToolTip (tr ("Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); "
                                          "contacts without these fields still count"));
       log_filter_from_ = new QLineEdit;
-      log_filter_from_->setPlaceholderText (QStringLiteral ("YYYYMMDDHHMMSS"));
+      log_filter_from_->setPlaceholderText (tr ("YYYYMMDDHHMMSS"));
       log_filter_from_->setMaxLength (14);
       log_filter_from_->setValidator (new QRegularExpressionValidator {QRegularExpression {QStringLiteral ("^\\d{0,14}$")}, log_filter_from_});
       log_filter_from_->setToolTip (tr ("Only the contacts from this UTC date/time count as worked before (empty = all the log)"));
@@ -3419,6 +3419,22 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
           gl->addWidget (box, gl->rowCount (), 0, 1, gl->columnCount ());
         }
     }
+    // 1/12 23:08 (IC8TEM: errori di grafica): la riga 4 delle Funzionalita' aggiuntive aveva 5 colonne
+    // (allineamento + due caselle numeriche) e allargava tutta la scheda Generale oltre la finestra:
+    // le due caselle stanno ora nella stessa cella di "Allinea"
+    if (auto * gl = qobject_cast<QGridLayout *> (ui_->additional_features_box->layout ()))
+      {
+        gl->removeWidget (ui_->cb_Align);
+        gl->removeWidget (ui_->align_spin_box);
+        gl->removeWidget (ui_->align_spin_box2);
+        auto * h = new QHBoxLayout;
+        h->setSpacing (6);
+        h->addWidget (ui_->cb_Align);
+        h->addWidget (ui_->align_spin_box);
+        h->addWidget (ui_->align_spin_box2);
+        h->addStretch (1);
+        gl->addLayout (h, 4, 2);
+      }
     notify_page_ = new nbm::NotifyPage {&next_decode_highlighing_model_, settings_, dark};
     auto * scroll = new QScrollArea;
     scroll->setWidgetResizable (true);

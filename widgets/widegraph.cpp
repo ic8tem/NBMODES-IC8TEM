@@ -101,6 +101,7 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
   ui->cbControls->setCursor(Qt::ArrowCursor);
   ui->cbBars->setCursor(Qt::ArrowCursor);
 
+  connect (ui->widePlot, &CPlotter::nbmMarkClicked, this, &WideGraph::nbmMarkClicked);
   connect(ui->widePlot, SIGNAL(freezeDecode1(int)),this,
           SLOT(wideFreezeDecode(int)));
 
@@ -458,6 +459,11 @@ void WideGraph::setPeriod(double trperiod, int nsps)                  //SetPerio
   m_TRperiod=trperiod;
   m_nsps=nsps;
   ui->widePlot->setNsps(trperiod, nsps);
+}
+
+void WideGraph::setNbmMarks (QVector<CPlotter::NbmMark> const& marks)
+{
+  ui->widePlot->setNbmMarks (marks);
 }
 
 void WideGraph::setTxFreq(int n)                                   //setTxFreq

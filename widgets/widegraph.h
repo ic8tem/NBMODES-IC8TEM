@@ -9,6 +9,7 @@
 #include <QVariant>
 #include "WFPalette.hpp"
 #include "JttySpectrum.hpp"
+#include "widgets/plotter.h"
 
 #define MAX_SCREENSIZE 2048
 
@@ -51,6 +52,7 @@ public:
   void   setFsample(int n);
   void   setPeriod(double trperiod, int nsps);
   void   setTxFreq(int n);
+  void   setNbmMarks (QVector<CPlotter::NbmMark> const& marks);
   void   setMode(QString mode);
   void   setSubMode(int n);
   bool   flatten();
@@ -76,6 +78,7 @@ signals:
   void freezeDecode2(int n);
   void f11f12(int n);
   void setXIT2(int n);
+  void nbmMarkClicked (QString const& key, bool right, QPoint const& globalPos);
   void setFreq3(int rxFreq, int txFreq);
   void jttyDecodeAgainAtSample (quint64 reception, qint64 endSample);
 
