@@ -90,6 +90,8 @@ namespace nbm
     hr->setSpacing (8);
     auto * spectrum = new QPushButton {tr ("Open spectrum"), headerRight_};
     auto * ms = new QPushButton {tr ("Open MS display"), headerRight_};
+    spectrum->setToolTip (tr ("Open the wide spectrum and waterfall window"));
+    ms->setToolTip (tr ("Open the meteor scatter display (pings and their decodes)"));
     for (auto * b : {spectrum, ms}) b->setFocusPolicy (Qt::NoFocus);
     connect (spectrum, &QPushButton::clicked, this, &TopBars::openSpectrum);
     connect (ms, &QPushButton::clicked, this, [this] {

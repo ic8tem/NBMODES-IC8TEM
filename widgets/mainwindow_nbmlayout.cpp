@@ -80,6 +80,10 @@
 #include <QTimer>
 #include <QLineEdit>
 #include <QToolButton>
+#include <QMouseEvent>
+#include <QLocale>
+#include <QAbstractButton>
+#include <QAbstractSpinBox>
 #include <QWidgetAction>
 #include <QVBoxLayout>
 #include <QAbstractItemView>
@@ -448,6 +452,23 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       // 30/11: l'elenco delle colonne a destra della testata dell'Attivita' di banda non si vuole
       if (h.title == ui->lh_decodes_title_label) cols->hide ();
       hl->addWidget (cols);
+      // 1/12: pulsante Cancella nella testata di ciascun pannello (prima solo col tasto destro)
+      {
+        auto * clr = new QToolButton {head};
+        clr->setObjectName ("nbmPanelErase");
+        clr->setText (tr ("Clear"));
+        clr->setCursor (Qt::PointingHandCursor);
+        clr->setAutoRaise (true);
+        bool const band = h.title == ui->lh_decodes_title_label;
+        clr->setToolTip (band ? tr ("Clear the Band activity window (the decodes stay in ALL.TXT)")
+                              : tr ("Clear the RX frequency window (the decodes stay in ALL.TXT)"));
+        connect (clr, &QToolButton::clicked, this, [this, band] {
+            if (band) ui->decodedTextBrowser->erase ();
+            else ui->decodedTextBrowser2->erase ();
+          });
+        hl->addSpacing (8);
+        hl->addWidget (clr);
+      }
       h.layout->insertWidget (0, head);
       h.headings->hide ();
       h.headings->setMaximumHeight (0);   // WSJT-X la rimostra al cambio modo: resta a zero
@@ -484,6 +505,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   info->setSpacing (5);
   detach (ui->labDialFreq);
   ui->labDialFreq->setAlignment (Qt::AlignLeft | Qt::AlignVCenter);
+  // 1/12 (G19, come JTDX): clic sinistro su una cifra la abbassa di uno, clic destro la alza
+  ui->labDialFreq->installEventFilter (this);
+  ui->labDialFreq->setContextMenuPolicy (Qt::PreventContextMenu);
+  ui->labDialFreq->setCursor (Qt::PointingHandCursor);
+  ui->labDialFreq->setToolTip (tr ("Dial frequency: left click on a digit lowers it by one, right click raises it"));
   info->addWidget (ui->labDialFreq);
   // orario UTC e periodo come JTDX: barra del periodo con pari/dispari e secondi che restano;
   // verde se e' il periodo in cui trasmetto, grigia se ascolto
@@ -500,9 +526,55 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       per->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (tr ("%1 UTC · %2 · %3 s").arg ("00:00:00", tr ("2nd odd"), "30")) + 24);
     }
     per->setToolTip (tr ("UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive"));
+    // 1/12 (G19): orologio UTC grande e riquadro "TX 15/45" come JTDX, sopra la barra del periodo
+    auto * clkRow = new QHBoxLayout;
+    clkRow->setSpacing (6);
+    auto * bigClock = new QLabel {qso};
+    bigClock->setObjectName ("nbmBigClock");
+    bigClock->setAlignment (Qt::AlignCenter);
+    bigClock->setStyleSheet (QStringLiteral ("QLabel#nbmBigClock {background: #6f6f1f; color: #3d7bff; border: 1px solid #4a4a10; border-radius: 4px;"
+                                             " font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: 20pt; font-weight: 700; padding: 1px 10px;}"));
+    auto * txBox = new QLabel {qso};
+    txBox->setObjectName ("nbmTxBox");
+    txBox->setAlignment (Qt::AlignCenter);
+    txBox->setToolTip (tr ("Seconds of the minute at which I transmit (Tx even/1st sets them)"));
+    bigClock->setToolTip (tr ("UTC time of this PC"));
+    {
+      QFont f {QStringLiteral ("Courier New")};
+      f.setStyleHint (QFont::Monospace);
+      f.setPointSize (20);
+      f.setBold (true);
+      bigClock->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (QStringLiteral ("00:00:00")) + 26);
+    }
+    clkRow->addWidget (bigClock);
+    clkRow->addWidget (txBox);
+    clkRow->addStretch (1);
+    info->addLayout (clkRow);
     info->addWidget (per);
     auto * tick = new QTimer {this};
     tick->setInterval (200);
+    connect (tick, &QTimer::timeout, this, [this, bigClock, txBox] {
+        auto const t = QDateTime::currentDateTimeUtc ().toString ("hh:mm:ss");
+        if (bigClock->text () != t) bigClock->setText (t);
+        double const trp = m_TRperiod > 0 ? m_TRperiod : 15.0;
+        bool const first = ui->txFirstCheckBox->isChecked ();
+        QString secs;
+        if (trp >= 60.0)
+          secs = first ? tr ("even min") : tr ("odd min");
+        else
+          {
+            QStringList l;
+            for (double x = first ? 0.0 : trp; x < 59.999; x += 2 * trp)
+              l << (std::fmod (x, 1.0) > 0.01 ? QString::number (x, 'f', 1) : QStringLiteral ("%1").arg (int (x), 2, 10, QChar ('0')));
+            secs = l.join ('/');
+          }
+        auto const txt = QStringLiteral ("TX ") + secs;
+        bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
+        auto const css = QStringLiteral ("QLabel#nbmTxBox {background: %1; color: %2; border: 1px solid #7a8a7a; border-radius: 4px; font-size: 13pt; font-weight: 700; padding: 4px 10px;}")
+            .arg (txNow ? "#d93025" : "#c8d8c0", txNow ? "white" : "#1d2a1d");
+        if (txBox->text () != txt) txBox->setText (txt);
+        if (txBox->styleSheet () != css) txBox->setStyleSheet (css);
+      });
     connect (tick, &QTimer::timeout, this, [this, per] {
         qint64 const ms = QDateTime::currentMSecsSinceEpoch ();
         double const trp = m_TRperiod > 0 ? m_TRperiod : 15.0;
@@ -1082,6 +1154,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           LOG_INFO ("Filtri decodifiche: " << (on ? "accesi" : "spenti"));
         });
       auto * fbtn = new QPushButton {tr ("Filters…"), c};
+      fbtn->setToolTip (tr ("Hide, ignore or highlight stations by continent, worked status and lists"));
       connect (fbtn, &QPushButton::clicked, this, [this] {nbmFilterDialog ();});
       frow->addWidget (fbox, 1);
       frow->addWidget (fbtn);
@@ -1115,6 +1188,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               nbmGridWindow ();
             });
         auto * gw = new QPushButton {tr ("Locators and DXCC…"), c};
+        gw->setToolTip (tr ("Map of the locators and DXCC entities heard and worked"));
         connect (gw, &QPushButton::clicked, this, [this] {nbmGridWindow ();});
         l->addWidget (gw, 0, Qt::AlignLeft);
         auto * act = new QAction {tr ("Locators and DXCC…"), this};
@@ -1141,6 +1215,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       // con il carico CPU di ognuna (bozzetto Popup approvato il 29/11)
       auto * btn = new QToolButton {c};
       btn->setText (tr ("Decode ▾"));
+      btn->setToolTip (tr ("Decoders in use and their CPU load; choose which ones to run"));
       btn->setPopupMode (QToolButton::InstantPopup);
       btn->setToolButtonStyle (Qt::ToolButtonTextOnly);
       auto * menu = new QMenu {btn};
@@ -1858,7 +1933,113 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   mk.timer->start (2000);
   connect (ui->RxFreqSpinBox, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int) {nbmRefreshMockup ();});
   nbmRefreshMockup ();
+  QTimer::singleShot (0, this, [this] {nbmApplyTooltips ();});
   LOG_INFO ("Finestra principale disposta come il bozzetto Main.dc");
+}
+
+// 1/12 (G19): clic su una cifra della frequenza come in JTDX: sinistro = cifra giu', destro = cifra su
+bool MainWindow::nbmDialDigitClick (QMouseEvent * e)
+{
+  auto * lab = ui->labDialFreq;
+  auto const text = lab->text ();
+  if (text.isEmpty ()) return false;
+  QFontMetrics const fm {lab->font ()};
+  auto const r = lab->contentsRect ();
+  int x = r.left () + lab->margin () + lab->indent ();
+  if (lab->alignment () & Qt::AlignHCenter) x = r.left () + (r.width () - fm.horizontalAdvance (text)) / 2;
+  else if (lab->alignment () & Qt::AlignRight) x = r.right () - fm.horizontalAdvance (text);
+  int hit = -1;
+  for (int i = 0; i < text.size (); ++i)
+    {
+      int const w = fm.horizontalAdvance (text.at (i));
+      if (e->pos ().x () >= x && e->pos ().x () < x + w) {hit = i; break;}
+      x += w;
+    }
+  if (hit < 0 || !text.at (hit).isDigit ()) return false;
+  QChar const dp = QLocale {}.decimalPoint ();
+  int const dot = text.indexOf (dp);
+  // peso della cifra in Hz: a sinistra del punto 10^6, 10^7...; a destra 10^5, 10^4...
+  double weight = 1.0;
+  if (dot < 0 || hit < dot)
+    {
+      int n = 0;
+      for (int i = hit + 1; i < (dot < 0 ? text.size () : dot); ++i) if (text.at (i).isDigit ()) ++n;
+      weight = std::pow (10.0, 6 + n);
+    }
+  else
+    {
+      int n = 0;
+      for (int i = dot + 1; i <= hit; ++i) if (text.at (i).isDigit ()) ++n;
+      weight = std::pow (10.0, 6 - n);
+    }
+  QString digits;
+  for (auto c : text) if (c.isDigit ()) digits += c; else if (c == dp) digits += '.';
+  bool ok = false;
+  double const mhz = digits.toDouble (&ok);
+  if (!ok) return false;
+  qint64 const cur = qRound64 (mhz * 1e6);
+  qint64 const delta = qint64 (weight) * (e->button () == Qt::RightButton ? 1 : -1);
+  qint64 const nf = cur + delta;
+  if (nf <= 0) return true;
+  LOG_INFO ("Frequenza: clic sulla cifra da " << qint64 (weight) << " Hz, " << cur << " -> " << nf);
+  requestBandChange (Frequency (nf), FrequencyRequestOrigin::User);
+  return true;
+}
+
+// 1/12: fumetti di spiegazione sui comandi della finestra principale che non ne hanno.
+// Non sovrascrive quelli esistenti; nel registro dettagliato elenca i comandi visibili ancora senza fumetto.
+void MainWindow::nbmApplyTooltips ()
+{
+  auto tip = [] (QWidget * w, QString const& t) {if (w && w->toolTip ().isEmpty ()) w->setToolTip (t);};
+  struct B {QPushButton * b; char const * band;};
+  for (auto const& x : {B {ui->pb160, "160 m"}, B {ui->pb80, "80 m"}, B {ui->pb60, "60 m"}, B {ui->pb40, "40 m"},
+                        B {ui->pb30, "30 m"}, B {ui->pb20, "20 m"}, B {ui->pb17, "17 m"}, B {ui->pb15, "15 m"},
+                        B {ui->pb12, "12 m"}, B {ui->pb10, "10 m"}, B {ui->pb6, "6 m"}, B {ui->pb4, "4 m (70 MHz)"},
+                        B {ui->pb8, "8 m (40 MHz)"}, B {ui->pb2, "2 m"}, B {ui->pb70, "70 cm"}, B {ui->pb23, "23 cm"},
+                        B {ui->pb13, "13 cm"}, B {ui->pb9, "9 cm"}, B {ui->pb144, "2 m"}, B {ui->pb432, "70 cm"},
+                        B {ui->pb50, "6 m"}, B {ui->pb220, "1.25 m"}, B {ui->pb902, "33 cm"}, B {ui->pb5G, "6 cm"},
+                        B {ui->pb10G, "3 cm"}, B {ui->pb24G, "1.2 cm"}})
+    tip (x.b, tr ("Go to the %1 band on the frequency of the current mode (frequencies: File › Settings › Frequencies)").arg (QString::fromLatin1 (x.band)));
+  tip (ui->tx1, tr ("Message 1: his call, my call and my locator"));
+  tip (ui->tx2, tr ("Message 2: report"));
+  tip (ui->tx3, tr ("Message 3: R plus report"));
+  tip (ui->tx4, tr ("Message 4: RRR or RR73"));
+  tip (ui->tx6, tr ("Message 6: CQ (click the text to edit it)"));
+  tip (ui->sbNB, tr ("Noise blanker: percentage of the impulses to remove (0 = off)"));
+  tip (ui->sbSerialNumber, tr ("Serial number sent in contests"));
+  tip (ui->sbF_Low, tr ("Lowest audio frequency searched by the decoder"));
+  tip (ui->sbF_High, tr ("Highest audio frequency searched by the decoder"));
+  tip (ui->cbWorkDupes, tr ("Also answer stations already worked"));
+  tip (ui->cbNoOwnCall, tr ("Do not show the decodes containing my call in Band activity"));
+  tip (ui->cbMenus, tr ("Show or hide the menu bar"));
+  tip (ui->RoundRobin, tr ("Transmission sequence among the stations (round robin)"));
+  tip (ui->WSPRfreqSpinBox, tr ("WSPR transmit audio frequency"));
+  for (auto * b : {ui->pbSF1, ui->pbSF2, ui->pbSF3, ui->pbSF4, ui->pbSF5, ui->pbSF6, ui->pbSF7, ui->pbSF8})
+    tip (b, tr ("Superfox: choose this slot"));
+
+  // prova senza schermo: NBM_GRAB=<file.png> salva la finestra principale dopo 6 s
+  if (qEnvironmentVariableIsSet ("NBM_GRAB"))
+    QTimer::singleShot (5000, this, [this] {
+        resize (1500, 950);
+        QTimer::singleShot (1500, this, [this] {grab ().save (qEnvironmentVariable ("NBM_GRAB"));});
+      });
+  // registro dettagliato: una riga all'avvio
+    {
+      QStringList missing;
+      for (auto * w : findChildren<QWidget *> ())
+        {
+          if (!w->isVisibleTo (this) || !w->toolTip ().isEmpty ()) continue;
+          if (!(qobject_cast<QAbstractButton *> (w) || qobject_cast<QComboBox *> (w)
+                || qobject_cast<QAbstractSpinBox *> (w) || qobject_cast<QLineEdit *> (w)
+                || qobject_cast<QSlider *> (w))) continue;
+          if (w->parentWidget () && (qobject_cast<QComboBox *> (w->parentWidget ())
+                                     || qobject_cast<QAbstractSpinBox *> (w->parentWidget ()))) continue;
+          auto name = w->objectName ();
+          if (auto * b = qobject_cast<QAbstractButton *> (w)) name += QStringLiteral (" \"%1\"").arg (b->text ());
+          missing << name;
+        }
+      LOG_INFO ("Fumetti: " << missing.size () << " comandi visibili senza spiegazione: " << missing.join (QStringLiteral (", ")));
+    }
 }
 
 void MainWindow::nbmRefreshMockup ()

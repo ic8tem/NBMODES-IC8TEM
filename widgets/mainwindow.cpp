@@ -4543,6 +4543,11 @@ void MainWindow::statusChanged()
 
 bool MainWindow::eventFilter (QObject * object, QEvent * event)
 {
+  if (object == ui->labDialFreq && event->type () == QEvent::MouseButtonPress)
+    {
+      auto * me = static_cast<QMouseEvent *> (event);
+      if ((me->button () == Qt::LeftButton || me->button () == Qt::RightButton) && nbmDialDigitClick (me)) return true;
+    }
   if (object == ui->txb2 && event->type () == QEvent::MouseButtonDblClick && m_nbmHuntOn && m_nbmHunt.rr73
       && !m_hisCall.isEmpty ())
     {

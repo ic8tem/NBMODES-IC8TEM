@@ -13325,6 +13325,114 @@ Controlla l&apos;antenna</translation>
         <source>Highlight callsigns worked today</source>
         <translation>Evidenzia i nominativi lavorati oggi</translation>
     </message>
+    <message>
+        <source>Clear</source>
+        <translation>Cancella</translation>
+    </message>
+    <message>
+        <source>Clear the Band activity window (the decodes stay in ALL.TXT)</source>
+        <translation>Cancella la finestra Attività di banda (le decodifiche restano in ALL.TXT)</translation>
+    </message>
+    <message>
+        <source>Clear the RX frequency window (the decodes stay in ALL.TXT)</source>
+        <translation>Cancella la finestra Frequenza RX (le decodifiche restano in ALL.TXT)</translation>
+    </message>
+    <message>
+        <source>Go to the %1 band on the frequency of the current mode (frequencies: File › Settings › Frequencies)</source>
+        <translation>Vai sulla banda dei %1, alla frequenza del modo attuale (frequenze: File › Impostazioni › Frequenze)</translation>
+    </message>
+    <message>
+        <source>Message 1: his call, my call and my locator</source>
+        <translation>Messaggio 1: il suo nominativo, il mio e il mio locatore</translation>
+    </message>
+    <message>
+        <source>Message 2: report</source>
+        <translation>Messaggio 2: rapporto</translation>
+    </message>
+    <message>
+        <source>Message 3: R plus report</source>
+        <translation>Messaggio 3: R e rapporto</translation>
+    </message>
+    <message>
+        <source>Message 4: RRR or RR73</source>
+        <translation>Messaggio 4: RRR o RR73</translation>
+    </message>
+    <message>
+        <source>Message 6: CQ (click the text to edit it)</source>
+        <translation>Messaggio 6: CQ (clic sul testo per modificarlo)</translation>
+    </message>
+    <message>
+        <source>Noise blanker: percentage of the impulses to remove (0 = off)</source>
+        <translation>Noise blanker: percentuale degli impulsi da togliere (0 = spento)</translation>
+    </message>
+    <message>
+        <source>Serial number sent in contests</source>
+        <translation>Numero progressivo inviato nei contest</translation>
+    </message>
+    <message>
+        <source>Lowest audio frequency searched by the decoder</source>
+        <translation>Frequenza audio più bassa cercata dal decoder</translation>
+    </message>
+    <message>
+        <source>Highest audio frequency searched by the decoder</source>
+        <translation>Frequenza audio più alta cercata dal decoder</translation>
+    </message>
+    <message>
+        <source>Also answer stations already worked</source>
+        <translation>Rispondi anche alle stazioni già collegate</translation>
+    </message>
+    <message>
+        <source>Do not show the decodes containing my call in Band activity</source>
+        <translation>Non mostrare in Attività di banda le decodifiche con il mio nominativo</translation>
+    </message>
+    <message>
+        <source>Show or hide the menu bar</source>
+        <translation>Mostra o nascondi la barra dei menu</translation>
+    </message>
+    <message>
+        <source>Transmission sequence among the stations (round robin)</source>
+        <translation>Turno di trasmissione fra le stazioni (round robin)</translation>
+    </message>
+    <message>
+        <source>WSPR transmit audio frequency</source>
+        <translation>Frequenza audio di trasmissione WSPR</translation>
+    </message>
+    <message>
+        <source>Superfox: choose this slot</source>
+        <translation>Superfox: scegli questa posizione</translation>
+    </message>
+    <message>
+        <source>UTC time of this PC</source>
+        <translation>Ora UTC di questo PC</translation>
+    </message>
+    <message>
+        <source>Seconds of the minute at which I transmit (Tx even/1st sets them)</source>
+        <translation>Secondi del minuto in cui trasmetto (li decide Tx pari/1°)</translation>
+    </message>
+    <message>
+        <source>even min</source>
+        <translation>min pari</translation>
+    </message>
+    <message>
+        <source>odd min</source>
+        <translation>min dispari</translation>
+    </message>
+    <message>
+        <source>Dial frequency: left click on a digit lowers it by one, right click raises it</source>
+        <translation>Frequenza della radio: clic sinistro su una cifra la abbassa di uno, clic destro la alza</translation>
+    </message>
+    <message>
+        <source>Hide, ignore or highlight stations by continent, worked status and lists</source>
+        <translation>Nascondi, ignora o evidenzia le stazioni per continente, stato collegato ed elenchi</translation>
+    </message>
+    <message>
+        <source>Map of the locators and DXCC entities heard and worked</source>
+        <translation>Mappa dei locatori e delle entità DXCC ascoltati e collegati</translation>
+    </message>
+    <message>
+        <source>Decoders in use and their CPU load; choose which ones to run</source>
+        <translation>Decoder in uso e loro carico di CPU; scegli quali far girare</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -19048,6 +19156,14 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <source>underlined orange = in the band hopping rotation</source>
         <translation>sottolineate arancio = nel giro dei salti di banda</translation>
+    </message>
+    <message>
+        <source>Open the wide spectrum and waterfall window</source>
+        <translation>Apri la finestra dello spettro largo e del waterfall</translation>
+    </message>
+    <message>
+        <source>Open the meteor scatter display (pings and their decodes)</source>
+        <translation>Apri il display meteor scatter (ping e loro decodifiche)</translation>
     </message>
 </context>
 <context>

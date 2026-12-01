@@ -13,7 +13,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | G1-G3, G6-G18 finestra principale, bozzetti Main/Main-comandi/Spettro/PingMS/WSPR/Locatori, temi, barre, orologio NTP, popup di chiusura | 100% | 100% | rc4a-rc4g |
 | G4 popup del bozzetto Popup (13 voci) | 100% | 85% | 1-2, 4-8, 10-13 dalla rc4a; 3 LIVETROPOVHF e 9 SDRangel nella rc5b (SDRangel da provare con il programma vero) |
 | G5 Impostazioni nello stile dei bozzetti | 0% | 0% | il bozzetto non esiste: cercato nel repository e nelle chat il 1/12, va disegnato |
-| G19 orologio/periodo come JTDX | 50% | 50% | rc4f; da chiarire cosa vuoi |
+| G19 orologio/periodo come JTDX | 100% | 0% | rc5d: orologio UTC grande, riquadro «TX 15/45», clic sulle cifre della frequenza (sinistro giu', destro su) |
 | Bordi stretti e visibili, presa di ridimensionamento; testata con tutte le decodifiche; A5 intestazione sul secondo rigo; U1 stati come JTDX; nascondi gia' lavorati | 100% | 100% | rc4n |
 | U3 barra di stato tolta, potenza/ROS/periodo/WD/ultimo TX nel riquadro Stato, link Bande | 100% | 100% | rc4q |
 | Filtri in stile YA-NEC: pillole al posto delle caselle, «Nascondi per continente» tolto (lo fanno le pillole dei continenti) | 100% | 0% | rc5b |
@@ -131,7 +131,9 @@ Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno
 | R10 | Hamlib 5 facoltativo (compilazione separata «-h5»: IC-7610/IC-9700 in rete LAN) | FATTO rc4k-h5 (prova; Hamlib 5 non ancora pubblicata) |
 | X7 | CI: libwinpthread 14.0.0.r757 di MSYS2 importa API di Windows 8: riportata alla versione compatibile con Windows 7 | FATTO (passo «Pin winpthreads») |
 | X8 | Collaboratori l-papadopol e IZ0JNY con permesso Write su NBMODES-IC8TEM | IN ATTESA della conferma di accesso GitHub dell'utente |
-| G19 | Orologio/periodo «come JTDX»: la versione fatta non e' quella voluta | DA CHIARIRE con l'utente |
+| G19 | Orologio/periodo «come JTDX» (chiarito 1/12 07:38: orologio di JTDX, clic sinistro su una cifra della QRG la abbassa, destro la alza) | FATTO rc5d (orologio UTC grande, riquadro «TX 15/45», barra del periodo sotto) |
+| G20 | Pulsante Cancella le decodifiche (1/12 07:30: c'era solo il tasto destro) e fumetti di spiegazione | FATTO rc5d (pulsante «Cancella» nella testata di Attivita' di banda e di Frequenza RX; fumetti su bande, Tx1-6, NB, filtri, decoder, spettro, display MS; nel registro l'elenco dei comandi ancora senza fumetto) |
+| D7 | Decodifiche dubbie (zip del 1/12, «NO ANTICIPA»): falsi a9 che coprono un segnale reale | FATTO rc5d: controllo di coerenza dopo ogni decodifica AP/suggerita (accordo dei toni sui 58 simboli dati, soglie per SNR 0,35/0,28/0,22); sui 184 WAV dello zip nessuna decodifica vera persa; NBM_APCHK=0 lo spegne, =2 lo traccia |
 
 ## Colori delle decodifiche (stile JTDX, bozzetto Colori)
 | # | Requisito | Stato |

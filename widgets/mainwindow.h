@@ -29,6 +29,7 @@
 #include <QPointer>
 #include <QSpinBox>
 class QDialog;
+class QMouseEvent;
 #include <QSet>
 #include <QHash>
 #include <QVector>
@@ -1375,6 +1376,8 @@ private:
   void nbmShowError (QString const& title, QString const& text);   // riquadro rosso degli errori
   void nbmArrangeMenus ();
   void nbmArrangeTxGrid ();
+  void nbmApplyTooltips ();
+  bool nbmDialDigitClick (QMouseEvent *);
   void nbmApplyDecodeColors (QString const& theme);
   void nbmApplyWorkedStyle ();
   nbm::PskHeard * m_nbmPsk {nullptr};
