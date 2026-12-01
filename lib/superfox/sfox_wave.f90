@@ -3,7 +3,7 @@ subroutine sfox_wave(fname)
 ! Called by WSJT-X when it's time for SuperFox to transmit.  Reads array
 ! itone(1:151) from disk file 'sfox_2.dat' in the writable data directory.
 
-  parameter (NWAVE=(160+2)*134400*4) !Max WSJT-X waveform (FST4-1800 at 48kHz)
+  parameter (NWAVE=(85+2)*41472*4) !Max WSJT-X waveform (FST4-1800 at 48kHz)
   parameter (NN=151,NSPS=1024)
   character*(*) fname
   integer itone(151)

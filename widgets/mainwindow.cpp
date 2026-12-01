@@ -2098,6 +2098,11 @@ MainWindow::MainWindow(QDir const& temp_directory,
           grp->addAction (a);
           connect (a, &QAction::triggered, this, [this, name] {
               m_settings->setValue ("NBM/Theme", name);
+              {
+                bool const dark = name == "Notte" || name == "Nero" || name == "Scia meteorica";
+                QSignalBlocker blk {ui->actionUse_Dark_Style};
+                if (name != "WSJT-X classico") ui->actionUse_Dark_Style->setChecked (dark);
+              }
               applyApplicationStyle (m_config.text_font (), ui->actionUse_Dark_Style->isChecked ());
               nbmApplyDecodeColors (name);
               nbmApplyWorkedStyle ();
@@ -8541,7 +8546,9 @@ void MainWindow::guiUpdate()
         }
 
         if(m_mode=="FT8") {
-          if(SpecOp::FOX==m_specOp and ui->tabWidget->currentIndex()==fox_queue_tab_index) {
+          if(SpecOp::FOX!=m_specOp && nbmMaMultiWave (msgsent, const_cast<int *> (itone))) {
+            // Multi Answer, slot simultanei: onda gia' pronta in foxcom_.wave (come il Fox)
+          } else if(SpecOp::FOX==m_specOp and ui->tabWidget->currentIndex()==fox_queue_tab_index) {
             if (!foxTxSequencer()) return;
           } else {
             int i3=0;
@@ -8633,6 +8640,11 @@ void MainWindow::guiUpdate()
             if(m_mode=="FST4W") f0=ui->WSPRfreqSpinBox->value() - m_operatingFrequency.audioOffset () + 1.5*dfreq;
             int nwave=(nsym+2)*nsps;
             int icmplx=0;
+            if (nwave > int (sizeof foxcom_.wave / sizeof foxcom_.wave[0]))   // T1: FST4 lunghi tolti (D6)
+              {
+                LOG_WARN ("TX FST4: periodo troppo lungo per NBMODES (" << m_TRperiod << " s), trasmissione rifiutata");
+                return;
+              }
             gen_fst4wave_(const_cast<int *>(itone),&nsym,&nsps,&nwave,
                           &fsample,&hmod,&f0,&icmplx,foxcom_.wave,foxcom_.wave);
           }
@@ -9935,7 +9947,7 @@ void MainWindow::handleDecodeSelection(
   QString hisgrid;
   message.deCallAndGrid(/*out*/hiscall,hisgrid);
   LOG_INFO ("DOPPIO CLIC: \"" << nbmLine.trimmed ().left (80).toStdString () << "\" -> nominativo \""
-            << hiscall.toStdString () << "\" locatore \"" << hisgrid.toStdString () << "\"" << (hiscall.isEmpty () ? " · NON RICONOSCIUTO" : ""));
+            << hiscall.toStdString () << "\" locatore \"" << (hisgrid.contains (Radio::decoded_grid_pattern ()) ? hisgrid.toStdString () : std::string {"-"}) << "\"" << (hiscall.isEmpty () ? " · NON RICONOSCIUTO" : ""));
   if (is77BitMode () && modifiers!=Qt::AltModifier
       && Radio::is_77bit_nonstandard_callsign (m_config.my_callsign ())
       && Radio::is_77bit_nonstandard_callsign (hiscall)) {
@@ -16537,6 +16549,25 @@ void MainWindow::on_actionDisable_event_logging_triggered()
 
 void MainWindow::on_actionUse_Dark_Style_triggered (bool checked)
 {
+    // 1/12 (IC8TEM: «non sta inserendo il tema scuro»): con i temi NBMODES lo stile scuro di WSJT-X era ignorato.
+    // Ora la casella sceglie il tema: acceso = Notte, spento = Chiaro (tranne con «WSJT-X classico»)
+    {
+      auto const cur = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
+      if (!nbm::themeStyleSheet (cur).isEmpty ())
+        {
+          bool const curDark = cur == "Notte" || cur == "Nero" || cur == "Scia meteorica";
+          if (checked != curDark)
+            {
+              QString const name = checked ? QStringLiteral ("Notte") : QStringLiteral ("Chiaro");
+              m_settings->setValue ("NBM/Theme", name);
+              for (auto * a : ui->menuView->findChildren<QAction *> ())
+                if (a->isCheckable () && nbm::themeNames ().contains (a->text ())) a->setChecked (a->text () == name);
+              nbmApplyDecodeColors (name);
+              nbmApplyWorkedStyle ();
+              LOG_INFO ("Tema " << name.toStdString () << " dallo stile scuro");
+            }
+        }
+    }
     applyApplicationStyle (m_config.text_font (), checked);
     statusChanged();
     guiUpdate();

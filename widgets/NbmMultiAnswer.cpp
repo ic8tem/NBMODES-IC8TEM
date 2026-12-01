@@ -78,7 +78,7 @@ namespace nbm
     slotSpin->setRange (1, 5);
     slotSpin->setValue (s_->maxSlots);
     connect (slotSpin, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int x) {s_->maxSlots = x; Q_EMIT changed ();});
-    row (tr ("TX slotSpin at most"), slotSpin, tr ("(1-5)"));
+    row (tr ("TX slots at most"), slotSpin, tr ("(1-5)"));
     check (tr ("Compound message SMSG (RR73 + report, like the Fox)"), &s_->smsg);
     auto * proto = new QComboBox {this};
     proto->addItem (tr ("standard"));
@@ -99,11 +99,11 @@ namespace nbm
     connect (tries, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int x) {s_->tries = x; Q_EMIT changed ();});
     row (tr ("Tries per slot before leaving it"), tries);
     check (tr ("Skip who is already worked on the band"), &s_->skipWorked);
-    check (tr ("Unlock the TX slotSpin (MSHV-IC8TEM)"), &s_->unlock);
+    check (tr ("Unlock the TX slots (MSHV-IC8TEM)"), &s_->unlock);
     check (tr ("Auto-sequence follows who answers after I changed call (like JTDX)"), &s_->followAnswer);
     auto * warn = new QLabel {tr ("Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, "
                                   "and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. "
-                                  "In this version the slotSpin transmit one at a time; simultaneous slotSpin come with rc6b."), this};
+                                  "With more slots (FT8) the power is shared among them, like the Fox."), this};
     warn->setWordWrap (true);
     warn->setStyleSheet ("QLabel {color: #8a5a00; background: #fff6e0; border: 1px solid #f0d28a; border-radius: 6px; padding: 6px 9px;}");
     v->addWidget (warn);

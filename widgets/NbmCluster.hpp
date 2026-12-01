@@ -74,6 +74,10 @@ namespace nbm
     QStringList pending_;   // comandi (spot) dati prima del login
     bool wanted_ {false};
     int failures_ {0};
+    qint64 connectedMs_ {0};    // 1/12: per riconoscere i collegamenti chiusi subito dal server
+    qint64 bannedUntilMs_ {0};  // 1/12: «banned for N seconds» / «login delayed for N secs» del server
+    int quickDrops_ {0};        // chiusure entro 20 s dal collegamento (altro programma con lo stesso nominativo?)
+    void checkServerNotice (QString const& text);
   };
 }
 

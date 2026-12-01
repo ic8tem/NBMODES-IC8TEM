@@ -70,7 +70,7 @@ extern struct {
 } echocom_;
 
 extern struct {
-  float wave[(160+2)*134400*4]; /* (nsym+2)*nsps scaled up to 48kHz */
+  float wave[(85+2)*41472*4]; /* NBMODES (T1): Q65-300 a 48 kHz, il piu' lungo dopo aver tolto FST4/FST4W (era FST4-1800, 348 MB) */
   int   nslots;
   int   nfreq;
   int   i3bit[5];

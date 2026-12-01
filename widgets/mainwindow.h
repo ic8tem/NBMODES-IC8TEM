@@ -1355,6 +1355,25 @@ private:
   qint64 m_nbmMaHoldUntil {0};
   QAction * m_nbmMaAct {nullptr};
   QPointer<QListWidget> m_nbmMaList;
+  // slot simultanei (come il Fox): uno stato di QSO per slot, un'onda sola con tutti i messaggi
+  struct NbmMaSlot
+  {
+    QString call;
+    QString grid;
+    QString sent;      // rapporto mandato
+    QString rcvd;      // rapporto ricevuto (R-xx)
+    int state {0};     // 0 mando il rapporto, 1 mando RR73, 2 RR73 mandato: aspetto un periodo
+    int tries {0};
+    bool logged {false};
+  };
+  QList<NbmMaSlot> m_nbmMaSlots;
+  QHash<QString, QString> m_nbmMaSlotRx;               // nel periodo: nominativo dello slot -> terza parola
+  QList<QPair<QString, int>> m_nbmMaTxMsgs;            // messaggi del prossimo periodo e frequenza audio
+  QString m_nbmMaMultiPeriod;
+  int nbmMaSlotsEffective () const;
+  bool nbmMaMultiStep ();
+  bool nbmMaMultiWave (char * msgsent, int * itone);
+  void nbmMaLogSlot (NbmMaSlot const&);
   QPointer<QLabel> m_nbmMaStatus;
   void nbmHuntComplete ();
   void nbmHuntSet (bool on, QString const& why = {});
@@ -1367,6 +1386,9 @@ private:
   QLabel * m_nbmHuntStatus {nullptr};
   QPointer<nbm::HuntDialog> m_nbmHuntDlg;
   std::vector<DecodedText> m_nbmHuntCands;
+  std::vector<std::pair<qint64, DecodedText>> m_nbmHuntCallers;   // chi mi chiama, ultimi 4 periodi
+  QString m_nbmHuntLastLogged;
+  qint64 m_nbmHuntLastLoggedMs {0};
   QString m_nbmHuntPeriod;
   QString m_nbmHuntTarget;
   QString m_nbmHuntReason;

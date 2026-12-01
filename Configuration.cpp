@@ -3382,7 +3382,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     // 1/12: utenti LoTW per data (come MSHV-IC8TEM): chi ha l'ultimo caricamento prima della data non conta
     if (auto * lay = ui_->LotW_days_since_upload_spin_box->parentWidget () ? ui_->LotW_Layout_2 : nullptr)
       {
-        lotw_since_on_ = new QCheckBox {tr ("or uploaded since")};
+        lotw_since_on_ = new QCheckBox {tr ("or since")};
         lotw_since_on_->setToolTip (tr ("Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)"));
         lotw_since_date_ = new QDateEdit;
         lotw_since_date_->setDisplayFormat ("dd/MM/yyyy");
@@ -3426,6 +3426,8 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     scroll->setWidget (notify_page_);
     int const at = ui_->configuration_tabs->indexOf (ui_->colors_tab);
     ui_->configuration_tabs->insertTab (at, scroll, tr ("Notifications"));
+    // 1/12: la scheda «Alerts» di WSJT-X era tradotta anch'essa «Notifiche»: due schede con lo stesso nome
+    ui_->configuration_tabs->setTabText (ui_->configuration_tabs->indexOf (ui_->alerts_tab), tr ("Alert sounds"));
     ui_->configuration_tabs->setTabText (at + 1, tr ("Log and LoTW"));
     for (QWidget * w : {static_cast<QWidget *> (ui_->highlighting_list_view), static_cast<QWidget *> (ui_->highlighting_actions_tool_button),
                         static_cast<QWidget *> (ui_->move_highlighting_up_push_button), static_cast<QWidget *> (ui_->move_highlighting_down_push_button),
@@ -3433,6 +3435,32 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
                         static_cast<QWidget *> (ui_->highlight_by_mode_check_box)})
       w->hide ();
     ui_->groupBox_12->setTitle (tr ("Worked before"));
+    // 1/12 (IC8TEM: «riordina e riformatta» la scheda Registro e LoTW): riquadri compatti in alto,
+    // esito della lettura come testo, giorni e data LoTW sulla stessa riga, conteggio LoTW sotto
+    ui_->worked_before_status_line_edit->setFrame (false);
+    ui_->worked_before_status_line_edit->setStyleSheet ("QLineEdit {background: transparent; border: 0; color: palette(mid);}");
+    ui_->rescan_log_push_button->setText (tr ("Rescan the ADIF log"));
+    ui_->label_14->setText (tr ("LoTW user if uploaded within:"));
+    if (auto * h = ui_->LotW_Layout_2)
+      {
+        for (int i = h->count () - 1; i >= 0; --i)
+          if (h->itemAt (i)->spacerItem ()) delete h->takeAt (i);
+        h->removeWidget (ui_->LotW_CSV_status_label);
+        h->addStretch (1);
+        if (auto * form = qobject_cast<QFormLayout *> (ui_->groupBox_11->layout ()))
+          form->addRow (QString {}, ui_->LotW_CSV_status_label);
+        ui_->LotW_CSV_status_label->setStyleSheet ("QLabel {color: palette(mid);}");
+      }
+    if (auto * v = qobject_cast<QBoxLayout *> (ui_->colors_tab->layout ()))
+      {
+        for (int i = v->count () - 1; i >= 0; --i)
+          if (v->itemAt (i)->spacerItem ()) delete v->takeAt (i);
+        for (QWidget * g : {static_cast<QWidget *> (ui_->groupBox_12), static_cast<QWidget *> (ui_->groupBox_11),
+                            static_cast<QWidget *> (ui_->cty_groupBox), static_cast<QWidget *> (ui_->call3_groupBox)})
+          g->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Maximum);
+        v->addStretch (1);
+        v->setSpacing (10);
+      }
   }
   auto highlighting_actions_menu = new QMenu {ui_->highlighting_actions_tool_button};
   highlighting_actions_menu->addActions (ui_->highlighting_list_view->actions ());

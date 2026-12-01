@@ -1864,6 +1864,54 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <source>Own colours for this band group</source>
         <translation>Colori propri per questo gruppo di bande</translation>
     </message>
+    <message>
+        <source>Open History sources for the full scan report and diagnostic details.</source>
+        <translation>Apri Fonti dello storico per il resoconto completo della lettura e i dettagli diagnostici.</translation>
+    </message>
+    <message>
+        <source>Logbook filtering</source>
+        <translation>Filtro del log</translation>
+    </message>
+    <message>
+        <source>Use current callsign</source>
+        <translation>Usa il nominativo attuale</translation>
+    </message>
+    <message>
+        <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
+        <translation>«Già collegato» conta solo i QSO fatti con il Mio nominativo (campi ADIF STATION_CALLSIGN o OPERATOR); i QSO senza questi campi contano lo stesso</translation>
+    </message>
+    <message>
+        <source>Only the contacts from this UTC date/time count as worked before (empty = all the log)</source>
+        <translation>Contano come già collegati solo i QSO da questa data/ora UTC (vuoto = tutto il log)</translation>
+    </message>
+    <message>
+        <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
+        <translation>Filtra il log a partire da data/ora (AAAAMMGGHHMMSS)</translation>
+    </message>
+    <message>
+        <source>or uploaded since</source>
+        <translation>oppure caricato dal</translation>
+    </message>
+    <message>
+        <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
+        <translation>I nominativi con l'ultimo caricamento su LoTW più vecchio di questa data non contano come utenti LoTW (il campo dei giorni non conta)</translation>
+    </message>
+    <message>
+        <source>Rescan the ADIF log</source>
+        <translation>Rileggi il registro ADIF</translation>
+    </message>
+    <message>
+        <source>LoTW user if uploaded within:</source>
+        <translation>Utente LoTW se ha caricato negli ultimi:</translation>
+    </message>
+    <message>
+        <source>or since</source>
+        <translation>oppure dal</translation>
+    </message>
+    <message>
+        <source>Alert sounds</source>
+        <translation>Avvisi sonori</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -13477,6 +13525,26 @@ Controlla l&apos;antenna</translation>
         <source>Lists: Q65 Pile-up and Multi Answer (Decode menu) · Hound queue when you are Fox</source>
         <translation>Liste: Q65 Pile-up e Multi Answer (menu Decodifica) · coda degli Hound quando sei Fox</translation>
     </message>
+    <message>
+        <source>▶ slot %1 %2 %3 · try %4/%5</source>
+        <translation>▶ slot %1 %2 %3 · prova %4/%5</translation>
+    </message>
+    <message>
+        <source>report</source>
+        <translation>rapporto</translation>
+    </message>
+    <message>
+        <source>closing</source>
+        <translation>in chiusura</translation>
+    </message>
+    <message>
+        <source>&lt;b style='color:#1F6FD1'&gt;Multi Answer active&lt;/b&gt; · %1 slots of %2 in use · in queue &lt;b&gt;%3&lt;/b&gt; · QSOs in this session %4 · power per slot %5 dB</source>
+        <translation>&lt;b style='color:#1F6FD1'&gt;Multi Answer attivo&lt;/b&gt; · %1 slot su %2 in uso · in coda &lt;b&gt;%3&lt;/b&gt; · QSO in questa sessione %4 · potenza per slot %5 dB</translation>
+    </message>
+    <message>
+        <source>&lt;b style='color:#1F6FD1'&gt;Multi Answer active&lt;/b&gt; · in queue &lt;b&gt;%1&lt;/b&gt; · QSOs in this session %2 · 1 slot (LZ2HV limits, FT8 Activity or 1 chosen)</source>
+        <translation>&lt;b style='color:#1F6FD1'&gt;Multi Answer attivo&lt;/b&gt; · in coda &lt;b&gt;%1&lt;/b&gt; · QSO in questa sessione %2 · 1 slot (limiti di LZ2HV, FT8 Activity o 1 scelto)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -18494,6 +18562,10 @@ per valutare la propagazione e le prestazioni del sistema.</translation>
         <source>Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors.</source>
         <translation>Il confronto con i già lavorati segue &apos;Evidenzia per modo&apos; e &apos;Includi le entità WAE aggiuntive&apos; nella scheda Colori.</translation>
     </message>
+    <message>
+        <source>History sources...</source>
+        <translation>Fonti dello storico…</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -20092,6 +20164,10 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. In this version the slots transmit one at a time; simultaneous slots come with rc6b.</source>
         <translation>Senza sblocco valgono i limiti di LZ2HV: 1 solo slot nelle sottobande HF, in Q65 e in VHF Europa, e solo protocollo standard. Con «FT8 Activity del mercoledì» acceso: 1 slot e niente SMSG. In questa versione gli slot trasmettono uno alla volta; gli slot simultanei arrivano con la rc6b.</translation>
+    </message>
+    <message>
+        <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
+        <translation>Senza sblocco valgono i limiti di LZ2HV: 1 solo slot nelle sottobande HF, in Q65 e in VHF Europa, e solo protocollo standard. Con «FT8 Activity del mercoledì» acceso: 1 slot e niente SMSG. Con più slot (FT8) la potenza si divide fra gli slot, come nel Fox.</translation>
     </message>
 </context>
 </TS>
