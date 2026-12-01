@@ -80,6 +80,7 @@ private Q_SLOTS:
   void comment_cannot_supply_a_missing_band ();
   void call_worked_on_days_uses_every_qso_date ();
   void ft8_activity_cutoff_ignores_earlier_qsos ();
+  void log_filter_current_call_and_date ();
   void added_qso_carries_its_date ();
   void qmap_contest_views_from_a_history_log ();
   void country_views_survive_loading_and_live_additions ();
@@ -1884,4 +1885,34 @@ void TestWorkedBeforeAdif::ft8_activity_cutoff_ignores_earlier_qsos ()
     QVERIFY2 (wait_for_load (worked, count, error), qPrintable (error));
     QVERIFY (worked.call_worked_on_days ("K1ABC", {}, "2m", {}));      // senza annullamento conta tutto
   }
+}
+
+// NBMODES-IC8TEM (1/12): filtro del log come JTDX, nominativo attuale e data/ora di partenza
+void TestWorkedBeforeAdif::log_filter_current_call_and_date ()
+{
+  QVERIFY (write_data_file ("nbmodes_log.adi", QByteArray {
+    "<CALL:5>K1ABC<BAND:2>2m<MODE:3>FT8<QSO_DATE:8>20261125<TIME_ON:6>120000<STATION_CALLSIGN:6>IC8TEM<EOR>\n"
+    "<CALL:5>W2UYH<BAND:2>2m<MODE:3>FT8<QSO_DATE:8>20261125<TIME_ON:6>120000<STATION_CALLSIGN:8>IC8TEM/P<EOR>\n"
+    "<CALL:5>K3XYZ<BAND:2>2m<MODE:3>FT8<QSO_DATE:8>20261125<TIME_ON:6>120000<OPERATOR:5>IK8XX<EOR>\n"
+    "<CALL:5>K4OLD<BAND:2>2m<MODE:3>FT8<QSO_DATE:8>20200101<TIME_ON:6>120000<EOR>\n"
+    "<CALL:5>K5NUL<BAND:2>2m<MODE:3>FT8<QSO_DATE:8>20261125<TIME_ON:6>120000<EOR>\n"}));
+  {
+    QFile station {settings_dir_.filePath ("station.adi")};
+    QVERIFY (station.open (QIODevice::WriteOnly));
+  }
+  QVERIFY (nbm::setWorkedFilter ("ic8tem", QDateTime {QDate {2021, 1, 1}, QTime {0, 0}, Qt::UTC}));
+  {
+    WorkedBefore worked {supplemental_configuration_.get ()};
+    int count {0};
+    QString error;
+    QVERIFY2 (wait_for_load (worked, count, error), qPrintable (error));
+    QSet<QDate> const any;
+    QVERIFY (worked.call_worked_on_days ("K1ABC", {}, "2m", any));    // fatto con IC8TEM
+    QVERIFY (!worked.call_worked_on_days ("W2UYH", {}, "2m", any));   // altro nominativo
+    QVERIFY (!worked.call_worked_on_days ("K3XYZ", {}, "2m", any));   // altro operatore
+    QVERIFY (!worked.call_worked_on_days ("K4OLD", {}, "2m", any));   // prima della data
+    QVERIFY (worked.call_worked_on_days ("K5NUL", {}, "2m", any));    // senza nominativo: conta
+  }
+  QVERIFY (nbm::setWorkedFilter ({}, {}));
+  QVERIFY (!nbm::setWorkedFilter ({}, {}));
 }

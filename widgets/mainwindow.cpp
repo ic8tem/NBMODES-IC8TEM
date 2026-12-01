@@ -2142,6 +2142,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
       add (tr ("LoTW mark at the end of the line"), "NBM/LotwMark", true);
       m_nbmPsk = new nbm::PskHeard {&m_network_manager, this};
       nbmApplyWorkedStyle ();
+      nbmApplyLogFilter ();
     }
 
     m_nbmDaily = new QTimer {this};
@@ -3755,6 +3756,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
   if (QDialog::Accepted == m_config.exec ()) {
     nbmApplyWorkedStyle ();   // scheda Notifiche: gia' lavorato (sfondo, barrato, nascondi)
     nbmApplyWorkedStyle ();   // NBMODES: nominativo per PSKReporter (sottolineato giallo)
+    nbmApplyLogFilter ();     // filtro del log come JTDX (nominativo attuale, da data/ora)
     cancelPendingFt8Decode ("settings changed");
     updateJttySentExchange ();  // the contest exchange may have changed
     applyFootswitchSettings ();
