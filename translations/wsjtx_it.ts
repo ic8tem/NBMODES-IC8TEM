@@ -4700,6 +4700,10 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Open folder</source>
+        <translation>Apri cartella</translation>
+    </message>
+    <message>
         <source>⚑ Report a problem</source>
         <translation>⚑ Segnala problema</translation>
     </message>
