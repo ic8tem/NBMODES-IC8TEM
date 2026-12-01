@@ -11,6 +11,20 @@
 #include <QListWidget>
 #include <QScopedValueRollback>
 #include <QSettings>
+#include <QRegularExpression>
+#include <QPair>
+
+#include <algorithm>
+#include <cmath>
+#include <cstring>
+#include <vector>
+
+extern "C" {
+  void genft8_(char* msg, int* i3, int* n3, char* msgsent, char ft8msgbits[],
+               int itone[], fortran_charlen_t, fortran_charlen_t);
+  void gen_ft8wave_(int itone[], int* nsym, int* nsps, float* bt, float* fsample, float* f0,
+                    float xjunk[], float wave[], int* icmplx, int* nwave);
+}
 
 #include "Logger.hpp"
 #include "Radio.hpp"
@@ -35,6 +49,8 @@ void MainWindow::nbmMaSet (bool on)
   m_nbmMaQueue.clear ();
   m_nbmMaTarget.clear ();
   m_nbmMaTries = 0;
+  m_nbmMaSlots.clear ();
+  m_nbmMaTxMsgs.clear ();
   if (on) m_nbmMaQsos = 0;
   LOG_INFO ("MULTI ANSWER " << (on ? "acceso" : "spento") << ": slot " << m_nbmMa.maxSlots << ", SMSG " << m_nbmMa.smsg
             << ", sblocco " << m_nbmMa.unlock << ", prove " << m_nbmMa.tries);
@@ -48,6 +64,7 @@ void MainWindow::nbmMaCollect (DecodedText const& d)
     {
       m_nbmMaPeriod = period;
       m_nbmMaToMe.clear ();
+      m_nbmMaSlotRx.clear ();
       m_nbmMaHeardTarget = false;
     }
   if (d.isLowConfidence ()) return;
@@ -58,6 +75,8 @@ void MainWindow::nbmMaCollect (DecodedText const& d)
   if (to != my && to != Radio::base_callsign (my)) return;
   auto const sender = stripBrackets (w[1]);
   if (sender.isEmpty () || sender == my) return;
+  for (auto const& sl : m_nbmMaSlots)
+    if (sl.call == sender) {m_nbmMaSlotRx.insert (sender, w.value (2)); return;}
   if (sender == m_hisCall || sender == m_nbmMaTarget) {m_nbmMaHeardTarget = true; return;}
   if (w.size () >= 3 && isSignoff (w[2])) return;   // chi chiude un QSO non va seguito ne' messo in coda
   m_nbmMaToMe.insert (sender, d.string ());
@@ -113,6 +132,7 @@ void MainWindow::nbmMaTxStarted ()
 void MainWindow::nbmMaQsoLogged ()
 {
   if (!m_nbmMaOn) return;
+  if (nbmMaSlotsEffective () > 1) {++m_nbmMaQsos; nbmMaRefresh (); return;}   // slot simultanei: li gestisce nbmMaMultiStep
   ++m_nbmMaQsos;
   auto const call = m_hisCall.isEmpty () ? m_nbmMaTarget : m_hisCall;
   for (int i = m_nbmMaQueue.size () - 1; i >= 0; --i)
@@ -160,6 +180,7 @@ bool MainWindow::nbmMaComplete ()
     }
 
   if (!m_nbmMaOn) return false;
+  if (nbmMaSlotsEffective () > 1) return nbmMaMultiStep ();
   if (now < m_nbmMaHoldUntil || (m_transmitting && (m_ntx == 4 || m_ntx == 5)))
     {
       LOG_INFO ("MULTI ANSWER attendo la fine dell'RR73/73");
@@ -220,7 +241,15 @@ void MainWindow::nbmMaRefresh ()
   if (m_nbmMaList)
     {
       QStringList rows;
-      if (!m_nbmMaTarget.isEmpty ())
+      if (!m_nbmMaSlots.isEmpty ())
+        {
+          int k = 0;
+          for (auto const& sl : m_nbmMaSlots)
+            rows << tr ("▶ slot %1 %2 %3 · try %4/%5").arg (++k).arg (sl.call, -10)
+                      .arg (sl.state == 0 ? tr ("report") : sl.state == 1 ? QStringLiteral ("RR73") : tr ("closing"))
+                      .arg (sl.tries + 1).arg (m_nbmMa.tries);
+        }
+      else if (!m_nbmMaTarget.isEmpty ())
         rows << tr ("▶ %1  slot 1 · try %2/%3").arg (m_nbmMaTarget).arg (m_nbmMaTries + 1).arg (m_nbmMa.tries);
       int n = 0;
       for (auto const& e : m_nbmMaQueue)
@@ -234,7 +263,191 @@ void MainWindow::nbmMaRefresh ()
   if (m_nbmMaStatus)
     {
       m_nbmMaStatus->setVisible (m_nbmMaOn);
-      m_nbmMaStatus->setText (tr ("<b style='color:#1F6FD1'>Multi Answer active</b> · in queue <b>%1</b> · QSOs in this session %2 · slots %3 (one at a time)")
-                              .arg (m_nbmMaQueue.size ()).arg (m_nbmMaQsos).arg (m_nbmMa.maxSlots));
+      int const eff = nbmMaSlotsEffective ();
+      m_nbmMaStatus->setText (eff > 1
+          ? tr ("<b style='color:#1F6FD1'>Multi Answer active</b> · %1 slots of %2 in use · in queue <b>%3</b> · QSOs in this session %4 · power per slot %5 dB")
+              .arg (m_nbmMaSlots.size ()).arg (eff).arg (m_nbmMaQueue.size ()).arg (m_nbmMaQsos)
+              .arg (QString::number (20.0 * std::log10 (1.0 / qMax (1, int (m_nbmMaSlots.size ()))), 'f', 1))
+          : tr ("<b style='color:#1F6FD1'>Multi Answer active</b> · in queue <b>%1</b> · QSOs in this session %2 · 1 slot (LZ2HV limits, FT8 Activity or 1 chosen)")
+              .arg (m_nbmMaQueue.size ()).arg (m_nbmMaQsos));
     }
+}
+
+// ------------------------------------------------------------------------------------------------
+// Slot simultanei (M1/M2): come il Fox di WSJT-X, piu' QSO nello stesso periodo, ognuno sulla sua frequenza
+// audio (60 Hz l'uno dall'altro), in un'onda sola. Senza sblocco valgono i limiti di LZ2HV.
+
+int MainWindow::nbmMaSlotsEffective () const
+{
+  if (!m_nbmMaOn || m_mode != "FT8") return 1;
+  if (m_nbmFt8Activity && m_nbmFt8Activity->isChecked ()) return 1;          // FT8 Activity: un solo slot
+  int const n = qBound (1, m_nbmMa.maxSlots, 5);
+  if (n <= 1 || m_nbmMa.unlock) return n;
+  // limiti di LZ2HV: VHF e oltre (Europa) e sottobande HF standard (entro 4 kHz da una frequenza dell'elenco)
+  auto const dial = m_operatingFrequency.rx ();
+  if (dial >= 50000000ull) return 1;
+  for (auto const& f : m_config.frequencies ()->frequency_list ())
+    {
+      auto const d = f.frequency_ > dial ? f.frequency_ - dial : dial - f.frequency_;
+      if (d < 4000) return 1;
+    }
+  return n;
+}
+
+void MainWindow::nbmMaLogSlot (NbmMaSlot const& sl)
+{
+  // come il Fox: si registra quando parte l'RR73
+  m_hisCall = sl.call;
+  m_hisGrid = sl.grid;
+  m_rptSent = sl.sent;
+  m_rptRcvd = sl.rcvd;
+  LOG_INFO ("MULTI ANSWER registro " << sl.call.toStdString () << " " << sl.grid.toStdString () << " mandato " << sl.sent.toStdString ()
+            << " ricevuto " << sl.rcvd.toStdString ());
+  on_logQSOButton_clicked ();
+}
+
+bool MainWindow::nbmMaMultiStep ()
+{
+  if (m_nbmMaPeriod == m_nbmMaMultiPeriod) return true;     // una volta per periodo (piu' passate del decoder)
+  m_nbmMaMultiPeriod = m_nbmMaPeriod;
+  int const nmax = nbmMaSlotsEffective ();
+  auto const my = m_config.my_callsign ();
+  static QRegularExpression const rptRe {R"(^R?[+-]\d\d$)"};
+  // 1) avanzamento degli slot con quello che e' arrivato nel periodo
+  for (int i = m_nbmMaSlots.size () - 1; i >= 0; --i)
+    {
+      auto& sl = m_nbmMaSlots[i];
+      auto const it = m_nbmMaSlotRx.constFind (sl.call);
+      QString const w = it == m_nbmMaSlotRx.cend () ? QString {} : it.value ();
+      bool const roger = w.startsWith ('R') && (rptRe.match (w).hasMatch () || w == QLatin1String ("RRR"));
+      if (sl.state == 2)
+        {
+          if (roger) {sl.state = 1; sl.tries = 0; continue;}   // non ha copiato l'RR73: si ripete (senza registrare di nuovo)
+          LOG_INFO ("MULTI ANSWER chiuso " << sl.call.toStdString ());
+          m_nbmMaSlots.removeAt (i);
+          continue;
+        }
+      if (sl.state == 0 && roger)
+        {
+          sl.rcvd = w == QLatin1String ("RRR") ? sl.rcvd : w.mid (1);
+          sl.state = 1;
+          sl.tries = 0;
+          continue;
+        }
+      if (sl.state == 0 && rptRe.match (w).hasMatch ()) sl.rcvd = w;   // ha mandato il rapporto: il prossimo resta il mio
+      if (++sl.tries >= m_nbmMa.tries)
+        {
+          LOG_INFO ("MULTI ANSWER " << sl.call.toStdString () << " non risponde dopo " << sl.tries << " prove: slot libero");
+          m_nbmMaSlots.removeAt (i);
+        }
+    }
+  // 2) slot liberi: i primi della coda
+  while (m_nbmMaSlots.size () < nmax && !m_nbmMaQueue.isEmpty ())
+    {
+      int best = 0;
+      for (int i = 1; i < m_nbmMaQueue.size (); ++i)
+        if (m_nbmMaQueue[i].score > m_nbmMaQueue[best].score
+            || (m_nbmMaQueue[i].score == m_nbmMaQueue[best].score && m_nbmMaQueue[i].ms < m_nbmMaQueue[best].ms))
+          best = i;
+      auto const e = m_nbmMaQueue.takeAt (best);
+      NbmMaSlot sl;
+      sl.call = e.call;
+      {
+        DecodedText const d {e.line};
+        QString dc, dg;
+        d.deCallAndGrid (dc, dg);
+        if (dg.contains (Radio::decoded_grid_pattern ())) sl.grid = dg;
+      }
+      int const r = qBound (-30, e.snr, 49);
+      sl.sent = QStringLiteral ("%1%2").arg (r < 0 ? '-' : '+').arg (qAbs (r), 2, 10, QChar ('0'));
+      m_nbmMaSlots << sl;
+      LOG_INFO ("MULTI ANSWER slot " << m_nbmMaSlots.size () << "/" << nmax << ": " << sl.call.toStdString () << " " << sl.sent.toStdString ());
+    }
+  // 3) messaggi del prossimo periodo (SMSG: un RR73 e un rapporto nuovo nello stesso messaggio)
+  m_nbmMaTxMsgs.clear ();
+  int const base = ui->TxFreqSpinBox->value () - m_operatingFrequency.audioOffset ();
+  QList<int> reportIdx, rr73Idx;
+  for (int i = 0; i < m_nbmMaSlots.size (); ++i)
+    (m_nbmMaSlots[i].state == 1 ? rr73Idx : reportIdx) << i;
+  QStringList msgs;
+  auto baseCall = [] (QString const& c) {return Radio::base_callsign (c);};
+  for (int k : rr73Idx)
+    {
+      auto& sl = m_nbmMaSlots[k];
+      if (m_nbmMa.smsg && !reportIdx.isEmpty ())
+        {
+          auto& nx = m_nbmMaSlots[reportIdx.takeFirst ()];
+          msgs << QStringLiteral ("%1 RR73; %2 <%3> %4").arg (baseCall (sl.call), baseCall (nx.call), my, nx.sent);
+        }
+      else msgs << QStringLiteral ("%1 %2 RR73").arg (sl.call, my);
+      if (!sl.logged) {nbmMaLogSlot (sl); sl.logged = true;}
+      sl.state = 2;
+    }
+  for (int k : reportIdx)
+    {
+      auto const& sl = m_nbmMaSlots[k];
+      msgs << QStringLiteral ("%1 %2 %3").arg (sl.call, my, sl.sent);
+    }
+  for (int i = 0; i < msgs.size () && i < nmax; ++i) m_nbmMaTxMsgs << qMakePair (msgs[i], base + 60 * i);
+  if (m_nbmMaTxMsgs.isEmpty ())
+    {
+      // niente QSO in corso: si torna al CQ normale
+      if (m_ntx != 6)
+        {
+          ui->dxCallEntry->clear ();
+          ui->dxGridEntry->clear ();
+          genStdMsgs (m_rpt);
+          selectTx6Message ();
+        }
+      nbmMaRefresh ();
+      return false;
+    }
+  QStringList logLine;
+  for (auto const& m : m_nbmMaTxMsgs) logLine << QStringLiteral ("%1 Hz «%2»").arg (m.second).arg (m.first);
+  LOG_INFO ("MULTI ANSWER prossimo periodo, " << m_nbmMaTxMsgs.size () << " slot: " << logLine.join (QStringLiteral (" · ")).toStdString ());
+  if (!m_auto) auto_tx_mode (true);
+  if (m_transmitting) m_restart = true;   // il decoder finisce a TX gia' partita: l'onda si rigenera subito
+  nbmMaRefresh ();
+  return true;
+}
+
+// onda dei slot simultanei: ogni messaggio sulla sua frequenza, sommati e riportati al picco di uno
+bool MainWindow::nbmMaMultiWave (char * msgsent, int * itone)
+{
+  if (m_nbmMaTxMsgs.isEmpty () || nbmMaSlotsEffective () <= 1 || m_tune) return false;
+  int nsym = 79, nsps = 4 * 1920, icmplx = 0;
+  float fsample = 48000.0f, bt = 2.0f;
+  int nwave = nsym * nsps;
+  std::vector<float> one (size_t (nwave) + 16, 0.0f), sum (size_t (nwave) + 16, 0.0f);
+  QStringList sent;
+  int first[79] {};
+  for (int i = 0; i < m_nbmMaTxMsgs.size (); ++i)
+    {
+      char msg[38], ms[38], bits[77];
+      auto const txt = m_nbmMaTxMsgs[i].first.leftJustified (37, ' ', true).toLatin1 ();
+      std::memcpy (msg, txt.constData (), 37);
+      msg[37] = 0;
+      int i3 = 0, n3 = 0;
+      int tones[79];
+      genft8_ (msg, &i3, &n3, ms, bits, tones, (fortran_charlen_t)37, (fortran_charlen_t)37);
+      ms[37] = 0;
+      if (i == 0) std::memcpy (first, tones, sizeof first);
+      float f0 = float (m_nbmMaTxMsgs[i].second);
+      std::fill (one.begin (), one.end (), 0.0f);
+      gen_ft8wave_ (tones, &nsym, &nsps, &bt, &fsample, &f0, one.data (), one.data (), &icmplx, &nwave);
+      for (int k = 0; k < nwave; ++k) sum[size_t (k)] += one[size_t (k)];
+      sent << QString::fromLatin1 (ms).trimmed ();
+    }
+  float peak = 0.0f;
+  for (int k = 0; k < nwave; ++k) peak = std::max (peak, std::abs (sum[size_t (k)]));
+  float const g = peak > 0.0f ? 1.0f / peak : 1.0f;
+  for (int k = 0; k < nwave; ++k) foxcom_.wave[k] = sum[size_t (k)] * g;
+  std::memcpy (itone, first, sizeof first);
+  auto const shown = (sent.value (0) + (sent.size () > 1 ? QStringLiteral (" +%1").arg (sent.size () - 1) : QString {}))
+      .leftJustified (37, ' ', true).toLatin1 ();
+  std::memcpy (msgsent, shown.constData (), 37);
+  msgsent[37] = 0;
+  LOG_INFO ("MULTI ANSWER TX " << sent.size () << " slot: " << sent.join (QStringLiteral (" | ")).toStdString ()
+            << " · potenza per slot " << QString::number (20.0 * std::log10 (1.0 / sent.size ()), 'f', 1).toStdString () << " dB");
+  return true;
 }

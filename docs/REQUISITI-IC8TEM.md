@@ -35,7 +35,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | R9 IC-7610 Main+Sub insieme | 0% | 0% | nel piano |
 | R10 Hamlib 5 facoltativo | 100% | 100% | rc4k-h5 (prova) |
 | M3 FT8 Activity del mercoledi' | 100% | 100% | rc4a |
-| M1, M2, M4 Multi Answer di MSHV | 60% | 0% | rc5f: bozzetto approvato, coda di chi mi chiama servita in ordine senza CQ in mezzo, opzioni; slot simultanei e SMSG nella rc6b |
+| M1, M2, M4 Multi Answer di MSHV | 90% | 0% | rc5f coda e uno slot alla volta; 1.0.1 slot simultanei FT8 come il Fox (onda unica, 60 Hz fra gli slot, verificata con il decoder: 3 messaggi su 3, SMSG compreso), SMSG, sblocco; 10% = prova in aria |
 | B1, B2 bande nuove e coppie RX/TX | 30% | 0% | 40 e 70 MHz in elenco (rc5d); coppie RX/TX da chiarire |
 | E1-E5 errori, log, primo avvio, importazione | 100% | 100% | rc3-rc4a |
 | X1, X3, X7 bozze, collaudi automatici, CI per Windows 7 | 100% | 100% | rc3-rc4j; rc5c fermata al pacchetto .nbmpkg, corretta nella rc5d |

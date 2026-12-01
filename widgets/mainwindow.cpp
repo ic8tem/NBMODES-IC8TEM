@@ -8541,7 +8541,9 @@ void MainWindow::guiUpdate()
         }
 
         if(m_mode=="FT8") {
-          if(SpecOp::FOX==m_specOp and ui->tabWidget->currentIndex()==fox_queue_tab_index) {
+          if(SpecOp::FOX!=m_specOp && nbmMaMultiWave (msgsent, const_cast<int *> (itone))) {
+            // Multi Answer, slot simultanei: onda gia' pronta in foxcom_.wave (come il Fox)
+          } else if(SpecOp::FOX==m_specOp and ui->tabWidget->currentIndex()==fox_queue_tab_index) {
             if (!foxTxSequencer()) return;
           } else {
             int i3=0;
