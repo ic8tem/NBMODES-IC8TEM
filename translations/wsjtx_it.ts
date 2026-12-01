@@ -19252,6 +19252,14 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
         <translation>Filtra il log a partire da data/ora (AAAAMMGGHHMMSS)</translation>
     </message>
+    <message>
+        <source>or uploaded since</source>
+        <translation>oppure caricato dal</translation>
+    </message>
+    <message>
+        <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
+        <translation>I nominativi con l'ultimo caricamento su LoTW più vecchio di questa data non contano come utenti LoTW (il campo dei giorni non conta)</translation>
+    </message>
 </context>
 <context>
     <name>DaysCalendar</name>

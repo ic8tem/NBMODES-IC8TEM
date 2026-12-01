@@ -11,6 +11,7 @@
 #include <QDateTime>
 #include <QFutureWatcher>
 #include <QHash>
+#include <QSet>
 #include <QString>
 #include <QStringList>
 #include <functional>
@@ -54,6 +55,12 @@ namespace nbm
     // scrive in CALL3.TXT i locatori, con le regole di LIVETROPOVHF; restituisce quanti sono entrati
     static int applyLearned (QString const& path, QHash<QString, QString> const& learned);
     static QString pick (QString const& json_value_or_text);
+    // 1/12: locatore noto (scritti o in attesa, poi l'indice di CALL3.TXT); vuoto se non c'e'
+    QString known (QString const& call) const;
+    // 1/12: impara dai locatori decodificati in aria. Nominativo assente: entra. Locatore diverso da CALL3.TXT
+    // (stazione spostata o portatile): entra solo se sentito in almeno 3 periodi diversi, in 2 minuti diversi,
+    // mai con una decodifica incerta; le voci a mano e del cluster non si toccano. Ogni caso nel registro.
+    void observe (QString const& call, QString const& grid, QString const& period, int snr, bool lowConfidence);
   private:
     void tick ();
     QNetworkAccessManager * nam_;
@@ -67,6 +74,9 @@ namespace nbm
     QStringList queue_;
     QHash<QString, QString> learned_;      // in attesa di scrittura
     QHash<QString, QString> overlay_;      // già scritti o in attesa: valgono sopra l'indice
+    struct Moved {QString grid; QSet<QString> periods; QSet<QString> minutes; int low {0}; int snrSum {0};};
+    QHash<QString, Moved> moved_;
+    QHash<QString, QString> heard_;        // sentiti in aria, assenti da CALL3.TXT (solo per questa sessione)          // prove di locatore cambiato, per nominativo
     QTimer * tick_;
     QTimer * flushTimer_;
     QString status_;

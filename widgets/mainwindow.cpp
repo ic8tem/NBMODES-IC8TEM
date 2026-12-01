@@ -2002,6 +2002,12 @@ MainWindow::MainWindow(QDir const& temp_directory,
       QDir data {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
       m_nbmG7 = new nbm::G7Locator {&m_network_manager, data.absoluteFilePath ("CALL3.TXT"), this};
       m_nbmG7->canWrite = [this] { return !(m_nbmCall3 && m_nbmCall3->busy ()); };
+      // 1/12: il locatore di chi non lo scrive nella riga viene dalla memoria (in aria, poi CALL3.TXT): i colori restano
+      nbm::knownGridLookup () = [this] (QString const& call) {
+          auto g = m_decodedGridHistory.lookup (call);
+          if (g.isEmpty () && m_nbmG7) g = m_nbmG7->known (call);
+          return g;
+        };
       auto g7 = new QAction {tr ("Fill in missing locators from G7VRD"), this};
       g7->setCheckable (true);
       g7->setToolTip (tr ("For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT."));
@@ -5041,6 +5047,7 @@ void MainWindow::closeEvent(QCloseEvent * e)
   }
   // NBMODES-IC8TEM: i locatori trovati su G7VRD entrano in CALL3.TXT anche alla chiusura
   if (m_nbmG7 && !m_nbmG7->writing () && !(m_nbmCall3 && m_nbmCall3->busy ())) m_nbmG7->flushNow ();
+  nbm::knownGridLookup () = {};   // la finestra si chiude: niente piu' ricerche dei locatori
   if(m_astroWidget) m_astroWidget.reset ();
   if(m_QSYMessageCreatorWidget) {
     QCloseEvent closeEvent;
@@ -17528,6 +17535,9 @@ bool MainWindow::applyFiltering(const DecodedText& decodedtext, bool& filtered,
       QString deCall, deGrid;
       decodedtext.deCallAndGrid (deCall, deGrid);
       m_nbmG7->request (deCall);
+      // 1/12: locatori cambiati imparati dalle decodifiche (stazioni spostate, portatili)
+      if (!deGrid.isEmpty ())
+        m_nbmG7->observe (deCall, deGrid, decodedtext.string ().left (6).trimmed (), decodedtext.snr (), decodedtext.isLowConfidence ());
     }
   auto const decision = decodeFilterDecision (decodedtext, filtered, classification);
   filtered = decision.filtered;

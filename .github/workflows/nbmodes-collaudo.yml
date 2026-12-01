@@ -55,6 +55,9 @@ jobs:
           entra in coda nella colonna destra e viene servito in ordine, senza CQ in mezzo; uno slot alla volta (gli
           slot simultanei e l'SMSG arrivano con la rc6b). W2: se chi chiamo non risponde ma risponde una stazione che
           avevo chiamato poco prima, l'auto-sequenza passa a lei, come JTDX.
+          Colori che restano: le righe di una stazione senza locatore prendono quello noto (sentito in aria, poi
+          CALL3.TXT). Locatori cambiati imparati in aria e scritti in CALL3.TXT dopo 3 conferme (righe LOCATORI nel
+          registro). Utenti LoTW per data: Impostazioni › Registro e LoTW › «oppure caricato dal».
 
           1.0.0-rc5e (1/12 mattina). Come la rc5d, con meno colori: si colorano solo le righe da lavorare (CQ, 73,
           chi mi chiama); «nuovo nominativo» spento; le stazioni gia' lavorate sono solo barrate, senza sfondo.

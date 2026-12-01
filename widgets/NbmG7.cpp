@@ -1,4 +1,5 @@
 #include "NbmG7.hpp"
+#include "Logger.hpp"
 
 #include <QCryptographicHash>
 #include <QFile>
@@ -158,6 +159,59 @@ namespace nbm
     queue_ << call;
   }
 
+  QString G7Locator::known (QString const& call) const
+  {
+    auto const c = call.trimmed ().toUpper ();
+    auto const o = overlay_.constFind (c);
+    if (o != overlay_.cend ()) return o.value ().startsWith ('!') ? o.value ().mid (1) : o.value ();
+    QString g;
+    if (index_ && index_->lookup (c, &g)) return g;
+    return heard_.value (c);
+  }
+
+  void G7Locator::observe (QString const& raw, QString const& rawGrid, QString const& period, int snr, bool lowConfidence)
+  {
+    if (!index_) return;
+    auto const call = raw.trimmed ().toUpper ();
+    auto const grid = rawGrid.trimmed ().toUpper ();
+    if (call.size () < 3 || call.contains ('<') || (grid.size () != 4 && grid.size () != 6) || grid == QLatin1String ("RR73")) return;
+    if (!valid_grid (grid.left (4)) || (grid.size () == 6 && !valid_grid (grid))) return;
+    QString have;
+    bool pinned = false;
+    {
+      auto const o = overlay_.constFind (call);
+      if (o != overlay_.cend ()) have = o.value ().startsWith ('!') ? o.value ().mid (1) : o.value ();
+      else index_->lookup (call, &have, &pinned);
+    }
+    if (pinned) return;
+    if (have.isEmpty ())
+      {
+        // nominativo che CALL3.TXT non conosce: il locatore decodificato vale per i colori di questa sessione;
+        // nel file entra solo dalle fonti di LIVETROPOVHF (e da G7VRD, se la ricerca e' accesa)
+        if (!lowConfidence) heard_.insert (call, grid);
+        return;
+      }
+    if (have.left (4) == grid.left (4)) {moved_.remove (call); return;}
+    // locatore diverso: si accumulano le prove
+    auto& m = moved_[call];
+    if (m.grid.left (4) != grid.left (4)) m = Moved {grid, {}, {}, 0, 0};
+    if (grid.size () == 6) m.grid = grid;
+    m.periods.insert (period);
+    m.minutes.insert (period.left (4));
+    m.snrSum += snr;
+    if (lowConfidence) ++m.low;
+    LOG_INFO ("LOCATORI " << call.toStdString () << ": in CALL3 " << have.toStdString () << ", in aria " << grid.toStdString ()
+              << " (" << m.periods.size () << " periodi, " << m.minutes.size () << " minuti, incerte " << m.low << ")");
+    if (m.low == 0 && m.periods.size () >= 3 && m.minutes.size () >= 2)
+      {
+        learned_.insert (call, QLatin1Char ('!') + m.grid);
+        overlay_.insert (call, m.grid);
+        LOG_INFO ("LOCATORI cambiato in CALL3: " << call.toStdString () << " " << have.toStdString () << " -> " << m.grid.toStdString ()
+                  << " (SNR medio " << m.snrSum / qMax (1, int (m.periods.size ())) << " dB)");
+        moved_.remove (call);
+      }
+  }
+
   void G7Locator::tick ()
   {
     if (!enabled_ || busy_ || queue_.isEmpty ()) return;
@@ -262,6 +316,12 @@ namespace nbm
     for (auto it = learned.cbegin (); it != learned.cend (); ++it)
       {
         if (pinned.contains (it.key ())) continue;
+        if (it.value ().startsWith ('!'))   // 1/12: stazione spostata, confermata in aria: si sostituisce
+          {
+            body.insert (it.key (), it.value ().mid (1));
+            ++n;
+            continue;
+          }
         auto b = body.find (it.key ());
         if (b == body.end ()) {body.insert (it.key (), it.value ()); ++n;}
         else if (b.value ().size () == 4 && it.value ().startsWith (b.value ())) {b.value () = it.value (); ++n;}
