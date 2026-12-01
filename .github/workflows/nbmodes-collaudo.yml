@@ -54,7 +54,9 @@ jobs:
           suggerita, contro i falsi «a9» che coprivano un segnale reale (sui 184 WAV dello zip nessuna decodifica vera
           persa); pulsante «Cancella» nella testata di Attivita' di banda e di Frequenza RX; fumetti di spiegazione sui
           comandi che non li avevano; orologio UTC grande e riquadro «TX 15/45» come JTDX; clic sinistro su una cifra
-          della frequenza la abbassa di uno, clic destro la alza; il collaudo automatico passa ALLCALL7 al decoder.
+          della frequenza la abbassa di uno, clic destro la alza; filtro del log come JTDX in Impostazioni › Generale
+          («Usa il nominativo attuale», «Filtra il log a partire da data/ora»); il collaudo automatico passa ALLCALL7
+          al decoder.
 
           1.0.0-rc5c (1/12 mattina). Come la rc5b, in piu': i modi tolti (FST4, FST4W, JT4, JT9, JTTY) escono
           dall'elenco delle frequenze; 8 m (40,680 FT8, 40,662 WSPR) e 4 m nell'elenco e nei pulsanti delle bande HF;

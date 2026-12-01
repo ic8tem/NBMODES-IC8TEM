@@ -15473,6 +15473,10 @@ Errore (%2):%3</translation>
         <source>Loading history… Previous results remain in use until loading completes.</source>
         <translation>Caricamento dello storico… I risultati precedenti restano in uso fino alla fine.</translation>
     </message>
+    <message>
+        <source>Contact made with another callsign (log filter)</source>
+        <translation>QSO fatto con un altro nominativo (filtro del log)</translation>
+    </message>
 </context>
 <context>
     <name>configuration_dialog</name>
@@ -19171,6 +19175,26 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Apri Fonti dello storico per il resoconto completo della lettura e i dettagli diagnostici.</translation>
+    </message>
+    <message>
+        <source>Logbook filtering</source>
+        <translation>Filtro del log</translation>
+    </message>
+    <message>
+        <source>Use current callsign</source>
+        <translation>Usa il nominativo attuale</translation>
+    </message>
+    <message>
+        <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
+        <translation>«Già collegato» conta solo i QSO fatti con il Mio nominativo (campi ADIF STATION_CALLSIGN o OPERATOR); i QSO senza questi campi contano lo stesso</translation>
+    </message>
+    <message>
+        <source>Only the contacts from this UTC date/time count as worked before (empty = all the log)</source>
+        <translation>Contano come già collegati solo i QSO da questa data/ora UTC (vuoto = tutto il log)</translation>
+    </message>
+    <message>
+        <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
+        <translation>Filtra il log a partire da data/ora (AAAAMMGGHHMMSS)</translation>
     </message>
 </context>
 <context>

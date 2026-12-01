@@ -296,6 +296,22 @@ namespace nbm
   }
   void setWorkedCutoffUtc (QDateTime const& t) {QMutexLocker l {&cutoffMutex ()}; cutoffValue () = t;}
   QDateTime workedCutoffUtc () {QMutexLocker l {&cutoffMutex ()}; return cutoffValue ();}
+  namespace
+  {
+    QString& filterCall () {static QString v; return v;}
+    QDateTime& filterFrom () {static QDateTime v; return v;}
+  }
+  bool setWorkedFilter (QString const& call, QDateTime const& from)
+  {
+    QMutexLocker l {&cutoffMutex ()};
+    auto const c = call.trimmed ().toUpper ();
+    if (c == filterCall () && from == filterFrom ()) return false;
+    filterCall () = c;
+    filterFrom () = from;
+    return true;
+  }
+  QString workedFilterCall () {QMutexLocker l {&cutoffMutex ()}; return filterCall ();}
+  QDateTime workedFilterFrom () {QMutexLocker l {&cutoffMutex ()}; return filterFrom ();}
 }
 
 namespace
@@ -343,6 +359,8 @@ namespace
   {
     return name == "CALL" || name == "BAND" || name == "MODE" || name == "SUBMODE"
       || name == "GRIDSQUARE" || name == "QSO_DATE" || name == "TIME_ON"
+      // NBMODES (1/12, come JTDX): filtro del log per nominativo usato
+      || name == "STATION_CALLSIGN" || name == "OPERATOR"
       // NBMODES: conferme LoTW (finestra Locatori e DXCC, «solo confermati»)
       || name == "LOTW_QSL_RCVD" || name == "QSL_RCVD" || name == "APP_LOTW_RXQSL"
       || name == "APP_LOTW_MODEGROUP" || name == "APP_LOTW_QSO_TIMESTAMP";
@@ -861,7 +879,10 @@ namespace
                         bool const before_cutoff = [&record] {
                             // NBMODES-IC8TEM: annullamento fittizio del log (FT8 Activity): i QSO
                             // precedenti alla data/ora scelta non contano come "gia' lavorato"
-                            auto const cutoff = nbm::workedCutoffUtc ();
+                            // 1/12 (JTDX «Filter logbook starting from date/time»): vale la data piu' recente
+                            auto cutoff = nbm::workedCutoffUtc ();
+                            auto const from = nbm::workedFilterFrom ();
+                            if (from.isValid () && (!cutoff.isValid () || from > cutoff)) cutoff = from;
                             if (!cutoff.isValid ()) return false;
                             auto const date = QDate::fromString (record.fields.value ("QSO_DATE"), "yyyyMMdd");
                             if (!date.isValid ()) return false;
@@ -873,6 +894,17 @@ namespace
                         if (!call.trimmed ().isEmpty () && before_cutoff)
                           {
                             outcome = QCoreApplication::translate ("WorkedBefore", "Contact before the log reset time (FT8 Activity)");
+                          }
+                        else if (!call.trimmed ().isEmpty () && [&record] {
+                            // 1/12 (JTDX «Use current callsign»): QSO fatti con un altro nominativo non contano
+                            auto const mine = nbm::workedFilterCall ();
+                            if (mine.isEmpty ()) return false;
+                            auto station = record.fields.value ("STATION_CALLSIGN").trimmed ().toUpper ();
+                            if (station.isEmpty ()) station = record.fields.value ("OPERATOR").trimmed ().toUpper ();
+                            return !station.isEmpty () && station != mine;
+                          } ())
+                          {
+                            outcome = QCoreApplication::translate ("WorkedBefore", "Contact made with another callsign (log filter)");
                           }
                         else if (!call.trimmed ().isEmpty ())
                           {

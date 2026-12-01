@@ -1377,6 +1377,7 @@ private:
   void nbmArrangeMenus ();
   void nbmArrangeTxGrid ();
   void nbmApplyTooltips ();
+  void nbmApplyLogFilter ();
   bool nbmDialDigitClick (QMouseEvent *);
   void nbmApplyDecodeColors (QString const& theme);
   void nbmApplyWorkedStyle ();

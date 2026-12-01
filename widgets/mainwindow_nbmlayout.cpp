@@ -1986,6 +1986,27 @@ bool MainWindow::nbmDialDigitClick (QMouseEvent * e)
   return true;
 }
 
+// 1/12: filtro del log come JTDX (Impostazioni › Generale › Filtro del log)
+void MainWindow::nbmApplyLogFilter ()
+{
+  QString const call = m_settings->value ("NBM/LogUseCurrentCall", false).toBool () ? m_config.my_callsign () : QString {};
+  QDateTime from;
+  auto const txt = m_settings->value ("NBM/LogFilterFrom").toString ().trimmed ();
+  if (txt.size () >= 8)
+    {
+      auto t = txt.left (14);
+      while (t.size () < 14) t += '0';
+      from = QDateTime::fromString (t, "yyyyMMddHHmmss");
+      from.setTimeSpec (Qt::UTC);
+    }
+  if (nbm::setWorkedFilter (call, from))
+    {
+      LOG_INFO ("Filtro del log: nominativo " << (call.isEmpty () ? std::string {"tutti"} : call.toStdString ())
+                << ", da " << (from.isValid () ? from.toString (Qt::ISODate).toStdString () : std::string {"sempre"}));
+      m_logBook.rescan ();
+    }
+}
+
 // 1/12: fumetti di spiegazione sui comandi della finestra principale che non ne hanno.
 // Non sovrascrive quelli esistenti; nel registro dettagliato elenca i comandi visibili ancora senza fumetto.
 void MainWindow::nbmApplyTooltips ()

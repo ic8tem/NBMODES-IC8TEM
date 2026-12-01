@@ -22,6 +22,11 @@ namespace nbm
 {
   void setWorkedCutoffUtc (QDateTime const&);   // non valida = nessun annullamento
   QDateTime workedCutoffUtc ();
+  // filtro del log come JTDX: solo il nominativo attuale (vuoto = tutti) e QSO da una data/ora (non valida = tutti).
+  // Restituisce true se e' cambiato (serve rileggere il log)
+  bool setWorkedFilter (QString const& call, QDateTime const& from);
+  QString workedFilterCall ();
+  QDateTime workedFilterFrom ();
 }
 
 class WorkedBefore final

@@ -1,6 +1,10 @@
 #include "Configuration.hpp"
 #include "logbook/BandGroups.hpp"
 #include "widgets/NbmNotifyPage.hpp"
+#include <QBoxLayout>
+#include <QCheckBox>
+#include <QGridLayout>
+#include <QGroupBox>
 #include <QScrollArea>
 #include <QHash>
 #include <map>
@@ -1048,6 +1052,8 @@ private:
   QString editing_group_;
   QComboBox * group_combo_ {nullptr};
   nbm::NotifyPage * notify_page_ {nullptr};
+  QCheckBox * log_current_call_ {nullptr};   // 1/12: filtro del log come JTDX
+  QLineEdit * log_filter_from_ {nullptr};
   QCheckBox * group_separate_ {nullptr};
   void nbm_stash_group ();
   void nbm_load_group (QString const& group);
@@ -3364,6 +3370,30 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   {
     auto const theme = settings_->value ("NBM/Theme").toString ();
     bool const dark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
+    // 1/12: «Filtro del log» di JTDX, sotto i dati della stazione
+    {
+      auto * box = new QGroupBox {tr ("Logbook filtering")};
+      auto * g = new QGridLayout {box};
+      log_current_call_ = new QCheckBox {tr ("Use current callsign")};
+      log_current_call_->setToolTip (tr ("Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); "
+                                         "contacts without these fields still count"));
+      log_filter_from_ = new QLineEdit;
+      log_filter_from_->setPlaceholderText (QStringLiteral ("YYYYMMDDHHMMSS"));
+      log_filter_from_->setMaxLength (14);
+      log_filter_from_->setValidator (new QRegularExpressionValidator {QRegularExpression {QStringLiteral ("^\\d{0,14}$")}, log_filter_from_});
+      log_filter_from_->setToolTip (tr ("Only the contacts from this UTC date/time count as worked before (empty = all the log)"));
+      g->addWidget (log_current_call_, 0, 0, 1, 2);
+      g->addWidget (new QLabel {tr ("Filter logbook starting from date/time (YYYYMMDDHHMMSS)")}, 1, 0);
+      g->addWidget (log_filter_from_, 1, 1);
+      if (auto * pl = qobject_cast<QBoxLayout *> (ui_->station_group_box->parentWidget ()->layout ()))
+        pl->insertWidget (pl->indexOf (ui_->station_group_box) + 1, box);
+      else if (auto * gl = qobject_cast<QGridLayout *> (ui_->station_group_box->parentWidget ()->layout ()))
+        {
+          int idx = gl->indexOf (ui_->station_group_box), r, c, rs, cs;
+          gl->getItemPosition (idx, &r, &c, &rs, &cs);
+          gl->addWidget (box, gl->rowCount (), 0, 1, gl->columnCount ());
+        }
+    }
     notify_page_ = new nbm::NotifyPage {&next_decode_highlighing_model_, settings_, dark};
     auto * scroll = new QScrollArea;
     scroll->setWidgetResizable (true);
@@ -3709,6 +3739,8 @@ void Configuration::impl::initialize_models ()
   next_group_items_ = group_items_;
   editing_group_.clear ();
   if (notify_page_) notify_page_->load ();
+  if (log_current_call_) log_current_call_->setChecked (settings_->value ("NBM/LogUseCurrentCall", false).toBool ());
+  if (log_filter_from_) log_filter_from_->setText (settings_->value ("NBM/LogFilterFrom").toString ());
   if (group_combo_) group_combo_->setCurrentIndex (0);
   if (group_separate_) {QSignalBlocker b {group_separate_}; group_separate_->setChecked (false); group_separate_->setEnabled (false);}
   ui_->highlighting_list_view->setEnabled (true);
@@ -5367,6 +5399,8 @@ void Configuration::impl::accept ()
       stations_.sort (StationList::band_column);
     }
 
+  if (log_current_call_) settings_->setValue ("NBM/LogUseCurrentCall", log_current_call_->isChecked ());
+  if (log_filter_from_) settings_->setValue ("NBM/LogFilterFrom", log_filter_from_->text ().trimmed ());
   bool const notifyChanged = notify_page_ && notify_page_->save ();
   nbm_stash_group ();
   if (notifyChanged || decode_highlighing_model_.items () != next_general_items_ || group_items_ != next_group_items_)
