@@ -22,6 +22,7 @@
 #include <QGuiApplication>
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QGraphicsOpacityEffect>
 #include <QPushButton>
 #include <QScreen>
 #include <QSettings>
@@ -80,11 +81,13 @@ namespace nbm
     QString nbmName () { return QString::fromUtf8 ("NBMODES\u2011IC8TEM"); }
 
     // Colore attenuato per il ringraziamento, leggibile su temi chiari e scuri.
+    // 1/12 23:44: il colore preso dalla tavolozza era quello scuro di Qt anche col tema Notte (testo grigio
+    // scuro su fondo scuro): ora l'etichetta tiene il colore del tema ed e' solo attenuata
     void muted (QLabel * l)
     {
-      auto c = l->palette ().color (QPalette::WindowText);
-      c.setAlphaF (0.70);
-      l->setStyleSheet (QString {"color: rgba(%1,%2,%3,%4);"}.arg (c.red ()).arg (c.green ()).arg (c.blue ()).arg (c.alphaF ()));
+      auto * fx = new QGraphicsOpacityEffect {l};
+      fx->setOpacity (0.72);
+      l->setGraphicsEffect (fx);
     }
 
     // Le etichette a capo vanno misurate dopo aver fissato la larghezza, altrimenti Qt taglia l'ultima riga.
