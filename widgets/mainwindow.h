@@ -1367,6 +1367,9 @@ private:
   QLabel * m_nbmHuntStatus {nullptr};
   QPointer<nbm::HuntDialog> m_nbmHuntDlg;
   std::vector<DecodedText> m_nbmHuntCands;
+  std::vector<std::pair<qint64, DecodedText>> m_nbmHuntCallers;   // chi mi chiama, ultimi 4 periodi
+  QString m_nbmHuntLastLogged;
+  qint64 m_nbmHuntLastLoggedMs {0};
   QString m_nbmHuntPeriod;
   QString m_nbmHuntTarget;
   QString m_nbmHuntReason;

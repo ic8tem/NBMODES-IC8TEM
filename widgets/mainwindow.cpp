@@ -9935,7 +9935,7 @@ void MainWindow::handleDecodeSelection(
   QString hisgrid;
   message.deCallAndGrid(/*out*/hiscall,hisgrid);
   LOG_INFO ("DOPPIO CLIC: \"" << nbmLine.trimmed ().left (80).toStdString () << "\" -> nominativo \""
-            << hiscall.toStdString () << "\" locatore \"" << hisgrid.toStdString () << "\"" << (hiscall.isEmpty () ? " · NON RICONOSCIUTO" : ""));
+            << hiscall.toStdString () << "\" locatore \"" << (hisgrid.contains (Radio::decoded_grid_pattern ()) ? hisgrid.toStdString () : std::string {"-"}) << "\"" << (hiscall.isEmpty () ? " · NON RICONOSCIUTO" : ""));
   if (is77BitMode () && modifiers!=Qt::AltModifier
       && Radio::is_77bit_nonstandard_callsign (m_config.my_callsign ())
       && Radio::is_77bit_nonstandard_callsign (hiscall)) {

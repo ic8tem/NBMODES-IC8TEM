@@ -5583,7 +5583,14 @@ void MainWindow::nbmHuntCollect (DecodedText const& d)
   auto const w = msg.split (' ', Qt::SkipEmptyParts);
   if (m_nbmHunt.answerCallers && w.size () >= 2 && w[0] == m_config.my_callsign ()
       && !(w.size () >= 3 && (w[2] == QLatin1String ("73") || w[2] == QLatin1String ("RR73") || w[2] == QLatin1String ("RRR"))))
-    m_nbmHuntCands.push_back (d);
+    {
+      // 1/12 (registro del mattino: JH5HDA chiamava insieme a US1VAA e dopo il QSO era dimenticato):
+      // chi mi chiama resta in memoria per 4 periodi, non solo per quello in corso
+      auto const call = w[1];
+      for (auto it = m_nbmHuntCallers.begin (); it != m_nbmHuntCallers.end ();)
+        it = it->second.message ().split (' ', Qt::SkipEmptyParts).value (1) == call ? m_nbmHuntCallers.erase (it) : std::next (it);
+      m_nbmHuntCallers.emplace_back (QDateTime::currentMSecsSinceEpoch (), d);
+    }
 }
 
 void MainWindow::nbmHuntSet (bool on, QString const& why)
@@ -5623,6 +5630,20 @@ void MainWindow::nbmHuntQueueAdd (QString const& call)
 void MainWindow::nbmHuntQsoLogged ()
 {
   if (!m_nbmHuntOn) return;
+  {
+    // 1/12 (registro del mattino: QSO 3/20 e 4/20 erano lo stesso JH2BJL, registrato due volte): un QSO si conta una volta
+    auto const call = m_hisCall.isEmpty () ? m_nbmHuntTarget : m_hisCall;
+    auto const now = QDateTime::currentMSecsSinceEpoch ();
+    for (auto it = m_nbmHuntCallers.begin (); it != m_nbmHuntCallers.end ();)
+      it = it->second.message ().split (' ', Qt::SkipEmptyParts).value (1) == call ? m_nbmHuntCallers.erase (it) : std::next (it);
+    if (!call.isEmpty () && call == m_nbmHuntLastLogged && now - m_nbmHuntLastLoggedMs < 10 * 60000)
+      {
+        LOG_INFO ("CACCIA " << call.toStdString () << " gia' contato: QSO registrato di nuovo, non si conta due volte");
+        return;
+      }
+    m_nbmHuntLastLogged = call;
+    m_nbmHuntLastLoggedMs = now;
+  }
   ++m_nbmHuntQsos;
   m_nbmHuntCq = 0;
   if (!m_nbmHuntTarget.isEmpty () && m_nbmHunt.queue.removeAll (m_nbmHuntTarget))
@@ -5691,7 +5712,15 @@ void MainWindow::nbmHuntComplete ()
   if (!m_nbmHuntTarget.isEmpty () && m_hisCall == m_nbmHuntTarget && !callingCq)
     {
       ++m_nbmHuntTries;
-      int const maxTries = m_nbmHunt.pounce ? 8 : 3;
+      int maxTries = m_nbmHunt.pounce ? 8 : 3;
+      // 1/12 (registro del mattino: il watchdog fermava la TX prima del cambio di bersaglio): le chiamate a vuoto
+      // finiscono un periodo prima del watchdog, cosi' la Caccia passa al prossimo invece di fermarsi
+      if (m_config.watchdog () > 0)
+        {
+          double const trp = m_TRperiod > 0 ? m_TRperiod : 15.0;
+          int const byWatchdog = qMax (1, int (m_config.watchdog () * 60.0 / (2.0 * trp)) - 1);
+          maxTries = qMin (maxTries, byWatchdog);
+        }
       if (m_nbmHuntTries < maxTries)
         {
           nbmHuntUpdate ();
@@ -5707,9 +5736,23 @@ void MainWindow::nbmHuntComplete ()
   QString bestReason;
   bool const answerCq = m_nbmHunt.autoAnswer && !(m_nbmHunt.alternate && !m_nbmHuntLastCq && m_nbmHunt.autoCq);
   if (m_logBook.countries ()) m_nbmHunt.myContinent = AD1CCty::continent (m_logBook.countries ()->lookup (m_config.my_callsign ()).continent);
+  std::vector<DecodedText> cands;   // vive fino alla scelta (best punta qui)
   if (answerCq || m_nbmHunt.answerCallers)
     {
-      for (auto const& d : m_nbmHuntCands)
+      cands = m_nbmHuntCands;
+      {
+        auto const now = QDateTime::currentMSecsSinceEpoch ();
+        qint64 const keep = qint64 (4 * (m_TRperiod > 0 ? m_TRperiod : 15.0) * 1000.0);
+        for (auto it = m_nbmHuntCallers.begin (); it != m_nbmHuntCallers.end ();)
+          it = now - it->first > keep ? m_nbmHuntCallers.erase (it) : std::next (it);
+        for (auto const& c : m_nbmHuntCallers)
+          {
+            bool dup = false;
+            for (auto const& d : cands) dup = dup || d.string () == c.second.string ();
+            if (!dup) cands.push_back (c.second);
+          }
+      }
+      for (auto const& d : cands)
         {
           bool const callsMe = !d.message ().startsWith (QStringLiteral ("CQ "));
           if (callsMe ? !m_nbmHunt.answerCallers : !answerCq) continue;
