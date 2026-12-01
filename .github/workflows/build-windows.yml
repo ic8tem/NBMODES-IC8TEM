@@ -502,8 +502,10 @@ jobs:
       - name: Package silent update (.nbmpkg)
         shell: pwsh
         run: |
-          $payload = Get-ChildItem "wsjtx-build/_CPack_Packages/*/NSIS" -Directory | Where-Object { Test-Path (Join-Path $_.FullName "bin/nbmodes.exe") } | Select-Object -First 1
-          if (-not $payload) { throw "payload NSIS non trovato" }
+          $exe = Get-ChildItem -Path "wsjtx-build/_CPack_Packages" -Recurse -File -Filter "nbmodes.exe" | Where-Object { $_.Directory.Name -eq "bin" } | Select-Object -First 1
+          if (-not $exe) { Get-ChildItem -Path "wsjtx-build/_CPack_Packages" -Recurse -Depth 3 -Directory | ForEach-Object { $_.FullName }; throw "payload NSIS non trovato" }
+          $payload = $exe.Directory.Parent
+          Write-Host "payload: $($payload.FullName)"
           python .github/scripts/make-nbm-update-pkg.py $payload.FullName "wsjtx-build/NBMODES-IC8TEM-${{ inputs.version }}-windows-x64-update.nbmpkg"
 
       - name: Upload update package artifact
