@@ -29,6 +29,8 @@
 #include <QPointer>
 #include <QSpinBox>
 class QDialog;
+class QListWidget;
+class QAction;
 class QMouseEvent;
 #include <QSet>
 #include <QHash>
@@ -100,6 +102,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "JttyTransmitHistory.hpp"
 #include "JttyTransmitQueue.hpp"
 #include "QsoProgress.hpp"
+#include "widgets/NbmMultiAnswer.hpp"
 #include "DecodeOperatingContext.hpp"
 #include "DecodeOutputPlan.hpp"
 #include "BestSPController.hpp"
@@ -1319,6 +1322,40 @@ private:
   int m_nbmStatShown {0};
   // Caccia W&P+ (bozzetto approvato 30/11)
   void nbmHuntCollect (DecodedText const&);
+  // Multi Answer (M1, M2, M4) e W2 (auto-sequenza che segue chi risponde), mainwindow_multianswer.cpp
+  struct NbmMaEntry
+  {
+    QString call;
+    QString line;      // riga decodificata (per rispondere come un doppio clic)
+    int snr {-99};
+    int hz {0};
+    int km {-1};
+    QString tag;       // novita' (nuovo DXCC, quadrato...) o vuoto
+    int score {0};
+    qint64 ms {0};
+  };
+  void nbmMaSetup ();
+  void nbmMaSet (bool on);
+  void nbmMaCollect (DecodedText const&);
+  bool nbmMaComplete ();               // true se ha gia' deciso la prossima trasmissione
+  void nbmMaQsoLogged ();
+  void nbmMaTxStarted ();
+  void nbmMaRefresh ();
+  bool m_nbmMaOn {false};
+  nbm::MultiAnswerSettings m_nbmMa;
+  QList<NbmMaEntry> m_nbmMaQueue;
+  QHash<QString, qint64> m_nbmMaRecent;      // W2: chi ho chiamato e quando
+  QHash<QString, QString> m_nbmMaToMe;       // W2: nel periodo, chi mi ha risposto (nominativo -> riga)
+  QString m_nbmMaPeriod;
+  QString m_nbmMaTarget;
+  int m_nbmMaTries {0};
+  QString m_nbmMaTriedPeriod;
+  int m_nbmMaQsos {0};
+  bool m_nbmMaHeardTarget {false};
+  qint64 m_nbmMaHoldUntil {0};
+  QAction * m_nbmMaAct {nullptr};
+  QPointer<QListWidget> m_nbmMaList;
+  QPointer<QLabel> m_nbmMaStatus;
   void nbmHuntComplete ();
   void nbmHuntSet (bool on, QString const& why = {});
   void nbmHuntUpdate ();

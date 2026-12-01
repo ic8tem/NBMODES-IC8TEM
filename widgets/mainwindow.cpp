@@ -7854,6 +7854,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
         nbmDecodeStatsLine (decodedtext);   // NBMODES (30/11): nel conto anche le righe filtrate o nascoste
         if (!applyFiltering(decodedtext, filtered, &classification)) return;
         if (!filtered) nbmHuntCollect (decodedtext);   // Caccia W&P+: i CQ del periodo
+        nbmMaCollect (decodedtext);                     // Multi Answer e W2: chi mi chiama
 
 
         // insert blank line, but only if not filtered and no decodes
@@ -8159,7 +8160,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
             m_activeJt9Decode.ft8Stage, m_activeJt9Decode.ft8Period);
           m_decoderCompletedSinceStart = true;
           completeBestSP (completedRequest);
-          nbmHuntComplete ();
+          if (!nbmMaComplete ()) nbmHuntComplete ();   // Multi Answer e W2 prima della Caccia
           m_activeJt9Decode = {};
           finishDecodeUi ();
           endDecode (DecodeOwner::Jt9);
@@ -8832,6 +8833,7 @@ void MainWindow::guiUpdate()
   if (g_iptt == 1 && m_iptt0 == 0) {
     auto const& current_message = QString::fromLatin1 (msgsent);
     // NBMODES: il testo trasmesso resta nel log verboso, con il contatore del watchdog
+    nbmMaTxStarted ();   // W2: chi ho chiamato e quando
     LOG_INFO ("TX: messaggio \"" << current_message.trimmed ().toStdString () << "\" a " << ui->TxFreqSpinBox->value ()
               << " Hz, watchdog " << m_idleMinutes << "/" << m_config.watchdog () << " min"
               << (current_message != m_msgSent0 ? " (messaggio nuovo: watchdog azzerato)" : ""));
@@ -11332,6 +11334,7 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
                             , QString const& freqRx, QByteArray const& ADIF)
 {
   nbmHuntQsoLogged ();   // Caccia W&P+: conto dei QSO, fase di ascolto
+  nbmMaQsoLogged ();     // Multi Answer: il prossimo della coda dopo l'RR73
   auto const request = m_openLogQso;
   if (request) request->context->logState = QsoCompletion::LogState::Accepted;
   QString date = QSO_date_on.toString("yyyyMMdd");

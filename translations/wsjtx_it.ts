@@ -13441,6 +13441,42 @@ Controlla l&apos;antenna</translation>
         <source>who calls me</source>
         <translation>chi mi chiama</translation>
     </message>
+    <message>
+        <source>new DXCC on the band</source>
+        <translation>nuovo DXCC sulla banda</translation>
+    </message>
+    <message>
+        <source>worked</source>
+        <translation>già lavorato</translation>
+    </message>
+    <message>
+        <source>▶ %1  slot 1 · try %2/%3</source>
+        <translation>▶ %1  slot 1 · prova %2/%3</translation>
+    </message>
+    <message>
+        <source>&lt;b style='color:#1F6FD1'&gt;Multi Answer active&lt;/b&gt; · in queue &lt;b&gt;%1&lt;/b&gt; · QSOs in this session %2 · slots %3 (one at a time)</source>
+        <translation>&lt;b style='color:#1F6FD1'&gt;Multi Answer attivo&lt;/b&gt; · in coda &lt;b&gt;%1&lt;/b&gt; · QSO in questa sessione %2 · slot %3 (uno alla volta)</translation>
+    </message>
+    <message>
+        <source>Multi Answer: ▶ station in QSO, then the queue of who calls me (order chosen in the options). Double click: answer now · Ctrl+click: remove</source>
+        <translation>Multi Answer: ▶ stazione in QSO, poi la coda di chi mi chiama (ordine scelto nelle opzioni). Doppio clic: rispondi subito · Ctrl+clic: togli</translation>
+    </message>
+    <message>
+        <source>Multi Answer</source>
+        <translation>Multi Answer</translation>
+    </message>
+    <message>
+        <source>Answers in turn whoever calls me after my CQ, without CQ in between (MSHV protocol)</source>
+        <translation>Risponde a turno a chi mi chiama dopo il mio CQ, senza CQ in mezzo (protocollo di MSHV)</translation>
+    </message>
+    <message>
+        <source>Multi Answer options…</source>
+        <translation>Opzioni Multi Answer…</translation>
+    </message>
+    <message>
+        <source>Lists: Q65 Pile-up and Multi Answer (Decode menu) · Hound queue when you are Fox</source>
+        <translation>Liste: Q65 Pile-up e Multi Answer (menu Decodifica) · coda degli Hound quando sei Fox</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -19977,6 +20013,77 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <source>Worked one</source>
         <translation>Già lavorato</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MultiAnswerDialog</name>
+    <message>
+        <source>Multi Answer</source>
+        <translation>Multi Answer</translation>
+    </message>
+    <message>
+        <source>Multi Answer Auto Seq protocol of MSHV (LZ2HV) with the slot unlock of MSHV-IC8TEM</source>
+        <translation>Protocollo Multi Answer Auto Seq di MSHV (LZ2HV) con lo sblocco degli slot di MSHV-IC8TEM</translation>
+    </message>
+    <message>
+        <source>TX slots at most</source>
+        <translation>Slot TX al massimo</translation>
+    </message>
+    <message>
+        <source>(1-5)</source>
+        <translation>(1-5)</translation>
+    </message>
+    <message>
+        <source>Compound message SMSG (RR73 + report, like the Fox)</source>
+        <translation>Messaggio composto SMSG (RR73 + rapporto, come il Fox)</translation>
+    </message>
+    <message>
+        <source>standard</source>
+        <translation>standard</translation>
+    </message>
+    <message>
+        <source>non-standard</source>
+        <translation>non standard</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Protocollo</translation>
+    </message>
+    <message>
+        <source>new ones, then the farthest</source>
+        <translation>novità, poi il più lontano</translation>
+    </message>
+    <message>
+        <source>the strongest</source>
+        <translation>il più forte</translation>
+    </message>
+    <message>
+        <source>order of arrival</source>
+        <translation>ordine di arrivo</translation>
+    </message>
+    <message>
+        <source>Queue order</source>
+        <translation>Ordine della coda</translation>
+    </message>
+    <message>
+        <source>Tries per slot before leaving it</source>
+        <translation>Prove per slot prima di lasciarlo</translation>
+    </message>
+    <message>
+        <source>Skip who is already worked on the band</source>
+        <translation>Salta chi è già lavorato sulla banda</translation>
+    </message>
+    <message>
+        <source>Unlock the TX slots (MSHV-IC8TEM)</source>
+        <translation>Sblocca gli slot TX (MSHV-IC8TEM)</translation>
+    </message>
+    <message>
+        <source>Auto-sequence follows who answers after I changed call (like JTDX)</source>
+        <translation>L'auto-sequenza segue chi risponde dopo un cambio di chiamata (come JTDX)</translation>
+    </message>
+    <message>
+        <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. In this version the slots transmit one at a time; simultaneous slots come with rc6b.</source>
+        <translation>Senza sblocco valgono i limiti di LZ2HV: 1 solo slot nelle sottobande HF, in Q65 e in VHF Europa, e solo protocollo standard. Con «FT8 Activity del mercoledì» acceso: 1 slot e niente SMSG. In questa versione gli slot trasmettono uno alla volta; gli slot simultanei arrivano con la rc6b.</translation>
     </message>
 </context>
 </TS>
