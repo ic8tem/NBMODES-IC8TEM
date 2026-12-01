@@ -242,6 +242,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmFalseDecode.cpp
   widgets/NbmResizeBorder.cpp
   widgets/NbmHunt.cpp
+  widgets/NbmMultiAnswer.cpp
   widgets/mainwindow_band.cpp
   widgets/mainwindow_modes.cpp
   widgets/mainwindow_jtty.cpp
@@ -252,6 +253,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_settings.cpp
   widgets/mainwindow_nbmlayout.cpp
   widgets/mainwindow_autotest.cpp
+  widgets/mainwindow_multianswer.cpp
   widgets/NbmImport.cpp
   widgets/mainwindow_show_messages.cpp
   widgets/mainwindow_arrl_digi.cpp

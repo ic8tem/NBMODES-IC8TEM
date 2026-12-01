@@ -1,0 +1,147 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>NBMODES – Multi Answer da MSHV – proposta 1/12 (M4)</title>
+<style>
+@font-face{font-family:Inter;src:url(../../fonts/Inter-Regular.ttf);font-weight:400}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-Medium.ttf);font-weight:500}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-Bold.ttf);font-weight:700}
+:root{--back:#F0F0F0;--panel:#fff;--head:#E6E8F0;--border:#D5DCEA;--fore:#000;--fore2:#1B2430;--muted:#6D6D6D;--bar:#1E293B;--barborder:#2C384F;--barfore:#E2E8F0;--barmuted:#94A3B8;--barbtn:#475569;--accent:#1F6FD1;--accentsoft:#EBF5FF;--pill:#fff;--pillfore:#2554A0;--pillborder:#D5DCEA;--green:#139650}
+*{box-sizing:border-box}
+body{margin:0;background:var(--back);color:var(--fore);font-family:Inter,'Segoe UI',sans-serif;font-size:13px;width:1440px}
+.bar{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--bar);color:var(--barfore)}
+.bar .t{font-size:22px;font-weight:700}.bar .s{color:var(--barmuted);line-height:1.25;font-size:12px}
+.bar nav a{color:var(--barfore);padding:6px 10px;text-decoration:none}
+.bar .r{margin-left:auto;display:flex;gap:8px}.bar .r a{color:var(--barfore);border:1px solid var(--barbtn);border-radius:6px;padding:7px 12px;text-decoration:none}
+.strip{display:flex;align-items:center;gap:6px;padding:9px 20px;border-bottom:1px solid var(--border)}
+.strip .l{color:var(--muted);width:44px}
+.pill{background:var(--pill);color:var(--pillfore);border:1px solid var(--pillborder);border-radius:14px;padding:4px 11px;font:inherit}
+.pill.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.sep{width:1px;height:18px;background:var(--border);margin:0 4px}
+.body{display:grid;grid-template-columns:1.25fr 0.85fr 300px;gap:16px;padding:16px 20px}
+.card{min-width:0;overflow:hidden;background:var(--panel);border:1px solid var(--border);border-radius:8px}
+.ph{display:flex;align-items:center;gap:14px;background:var(--head);padding:8px 12px;border-radius:8px 8px 0 0;border-bottom:1px solid var(--border)}
+.ph b{color:var(--fore2);white-space:nowrap}.ph .c{white-space:nowrap;margin-left:auto;color:var(--muted);font-size:12px}
+.stat{white-space:nowrap;font-size:11.5px;color:var(--fore2);background:#fff;border:1px solid var(--border);border-radius:10px;padding:2px 9px}
+.stat em{font-style:normal;color:var(--green);font-weight:600}
+.dec{font-family:"Courier New",monospace;font-size:13px;line-height:20px;padding:8px 12px;height:250px}
+.dec div{white-space:pre}
+.dot{color:var(--green)}
+.new{background:#2fb7a6}.tx{background:#f0e800}.me{color:#d00;font-weight:700}.gray{color:#888}
+.side .card{padding:12px 14px;margin-bottom:14px}
+.side h4{margin:0 0 8px;font-size:13px}
+.row{display:flex;align-items:center;gap:8px;margin:7px 0}
+.cb{width:16px;height:16px;border-radius:4px;border:1px solid var(--muted);display:inline-block;background:#fff;vertical-align:middle}
+.cb.on{background:var(--accent);border-color:var(--accent);position:relative}
+.cb.on:after{content:"";position:absolute;left:4.5px;top:1.5px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.sel{border:1px solid var(--pillborder);border-bottom-color:var(--muted);border-radius:4px;padding:4px 26px 4px 8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M1.5 3.5 5 7l3.5-3.5' fill='none' stroke='%23465060' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 8px center;display:inline-block;min-width:60px}
+.btn{white-space:nowrap;border:1px solid var(--pillborder);border-bottom-color:var(--muted);border-radius:4px;padding:5px 12px;background:#fff;font:inherit;display:inline-block}
+.btn.acc{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ml{margin-left:auto}
+.qso{grid-column:1 / 3;padding:14px 16px;display:grid;grid-template-columns:330px 1fr;gap:18px}
+.freq{font-family:"Courier New",monospace;font-size:28px;font-weight:700;letter-spacing:1px}
+.per{height:24px;border:1px solid #c6cbd2;border-radius:4px;position:relative;background:#fff;margin:6px 0;font-weight:600;font-size:12px;display:flex;align-items:center;justify-content:center}
+.per i{position:absolute;left:0;top:0;bottom:0;width:46%;background:#13965033;border-radius:3px}
+.per span{position:relative}
+.lbl{color:var(--muted);font-size:12px;margin:8px 0 3px}
+.in{border:1px solid var(--pillborder);border-bottom-color:var(--muted);border-radius:4px;padding:5px 8px;background:#fff;font-family:"Courier New",monospace}
+.txg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.txg .in{font-size:12px}
+.txg .in b{font-family:Inter;font-weight:500;color:var(--muted);margin-right:6px;font-size:11px}
+.cmds{border-top:1px solid var(--border);margin-top:10px;padding-top:10px}
+.cmds .row{flex-wrap:wrap;gap:10px;margin:6px 0}
+.spin{border:1px solid var(--pillborder);border-bottom-color:var(--muted);border-radius:4px;padding:4px 22px 4px 8px;background:#fff;position:relative;display:inline-block;min-width:74px}
+.spin:after{content:"⌃\a⌄";white-space:pre;position:absolute;right:6px;top:-2px;font-size:9px;line-height:10px;color:#465060}
+.big{display:flex;gap:8px;margin-top:12px;align-items:center}
+.big .btn{padding:8px 18px;font-size:14px;border-radius:6px}
+.y{background:#ffef3a}
+.vol{white-space:nowrap;display:flex;gap:16px;align-items:center;margin-top:10px;color:var(--muted);font-size:12px}
+.sl{width:110px;height:4px;background:var(--accent);border-radius:2px;position:relative}.sl:after{content:"";position:absolute;left:50%;top:-6px;width:12px;height:16px;border-radius:6px;background:#fff;border:1px solid var(--accent)}
+.legend{display:flex;gap:18px;align-items:center;background:var(--bar);color:var(--barmuted);padding:7px 20px;font-size:12px}
+.clock{margin-left:auto;color:var(--barfore);font-weight:700;font-size:13px}
+.clock small{font-weight:600;color:#7fe0a6;margin-left:8px}
+.nt{position:absolute;background:#fff4c2;border:1px solid #e0b400;border-radius:6px;padding:4px 8px;font-size:11px;color:#5a4500;max-width:210px;box-shadow:0 2px 6px #0002}
+.n{display:inline-block;width:18px;height:18px;border-radius:9px;background:#e0b400;color:#fff;font-weight:700;font-size:11px;text-align:center;line-height:18px;margin-right:4px}
+</style><style>
+body{width:1240px}
+.wrap{display:grid;grid-template-columns:1fr 380px;gap:16px;padding:16px 20px}
+.hint{font-size:11.5px;color:var(--muted);line-height:1.4}
+.sec{font-size:12px;font-weight:600;color:var(--fore2);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.4px}
+.st{font-size:12px;background:var(--accentsoft);border:1px solid #cfe3fb;border-radius:6px;padding:7px 10px;margin-top:10px;line-height:1.5}
+.st b{color:var(--accent)}
+h3{margin:0 0 2px;font-size:15px}
+.cap{font-size:12px;color:var(--muted);margin:0 20px}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font-weight:600;color:var(--muted);text-align:left;padding:3px 4px;border-bottom:1px solid var(--border)}
+td{padding:3px 4px;border-bottom:1px solid #eef1f6;white-space:nowrap}
+td.m{font-family:"Courier New",monospace}
+.slot{display:inline-block;width:20px;height:20px;border-radius:5px;background:var(--accent);color:#fff;text-align:center;line-height:20px;font-weight:700;font-size:11px}
+.slot.off{background:#d8dde6;color:#777}
+.prog{display:inline-block;height:6px;border-radius:3px;background:#139650}
+.tag{font-size:10.5px;border-radius:8px;padding:1px 6px;background:#ff9973;color:#fff}
+.tag.g{background:#0096ff}
+.sw{display:inline-block;width:30px;height:16px;border-radius:8px;background:var(--accent);position:relative;vertical-align:middle}
+.sw:after{content:"";position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff}
+.sw.off{background:#c9cfda}.sw.off:after{left:2px;right:auto}
+.cb{width:16px;height:16px;border-radius:4px;border:1px solid var(--muted);display:inline-block;vertical-align:middle}
+.cb.on{background:var(--accent);border-color:var(--accent)}
+.spin,.sel{border:1px solid var(--border);border-radius:5px;padding:2px 8px;background:#fff}
+.btn{border:1px solid var(--border);border-radius:6px;padding:5px 10px;background:#fff}
+.warn{font-size:11.5px;color:#8a5a00;background:#fff6e0;border:1px solid #f0d28a;border-radius:6px;padding:6px 9px;margin-top:8px;line-height:1.4}
+.tx{background:#f0e800}
+</style></head><body>
+<div class="bar"><span class="t">NBMODES-IC8TEM</span><span class="s">Multi Answer Auto Seq (M1, M2, M4)<br>protocollo di MSHV (LZ2HV, GPLv3) e sblocco di MSHV-IC8TEM</span></div>
+<p class="cap" style="margin-top:12px">Proposta del 1/12 da approvare prima del codice. La scheda «Code e liste» della colonna destra diventa la finestra Multi Answer quando l'opzione è accesa (Decodifica › Multi Answer, o il pulsante nella scheda).</p>
+<div class="wrap">
+ <div>
+  <p class="cap" style="margin:0 0 6px">1) Frequenza RX: le mie trasmissioni a più slot nello stesso periodo, come il Fox. Con SMSG le chiusure e i rapporti escono in un solo messaggio composto.</p>
+  <div class="card"><div class="ph"><b>Frequenza RX · 1500 Hz</b><span class="c">per me e QSO in corso</span></div>
+   <div class="dec" style="height:auto">
+<div class="tx">074600 Tx      419 ~  CQ IC8TEM JN70</div>
+<div class="me">074615  -2  0.1  420 ~  IC8TEM LY1NM KO24</div>
+<div class="me">074615  -7  0.1  904 ~  IC8TEM RA9FEL LO88</div>
+<div class="me">074615 -20  0.1 1601 ~  IC8TEM BI6LWM -12</div>
+<div class="tx">074630 Tx      419 ~  LY1NM IC8TEM -03            slot 1</div>
+<div class="tx">074630 Tx      904 ~  RA9FEL IC8TEM -07           slot 2</div>
+<div class="tx">074630 Tx     1601 ~  BI6LWM IC8TEM R-20          slot 3</div>
+<div class="me">074645  -3  0.1  420 ~  IC8TEM LY1NM R-02</div>
+<div class="me">074645 -19  0.2 1601 ~  IC8TEM BI6LWM RR73</div>
+<div class="tx">074700 Tx      419 ~  LY1NM RR73; RV9WJP &lt;IC8TEM&gt; -16   SMSG</div>
+<div class="tx">074700 Tx     1601 ~  BI6LWM IC8TEM 73            slot 3</div>
+   </div></div>
+  <p class="cap" style="margin:14px 0 6px">2) Scheda QSO: riga di stato quando Multi Answer è acceso (come quella della Caccia).</p>
+  <div class="card" style="padding:10px 12px">
+   <div class="st"><b>Multi Answer attivo</b> · 3 slot su 3 in uso · in coda <b>4</b> · QSO in questa sessione 12 · potenza per slot −4,8 dB · <span style="color:#c0392b">gli slot si spengono da soli se nessuno risponde per 3 periodi</span></div>
+  </div>
+  <p class="cap" style="margin:14px 0 6px">3) Doppio clic su una riga di chi mi chiama = in coda; Ctrl + doppio clic = subito in uno slot libero. Tasto destro su uno slot: chiudi, ripeti, sposta in coda.</p>
+ </div>
+ <div class="side">
+  <div class="card"><div style="display:flex;align-items:center"><h3>Multi Answer</h3><span style="margin-left:auto" class="sw"></span></div>
+   <div class="hint">nella colonna destra, al posto di «Code e liste» · Fox/Hound e Q65 Pile-up restano come oggi</div>
+   <div class="sec">Slot in trasmissione</div>
+   <table>
+    <tr><th></th><th>Nominativo</th><th>Hz</th><th>Passo</th><th>Prove</th></tr>
+    <tr><td><span class="slot">1</span></td><td class="m">LY1NM</td><td>419</td><td>R-02 → RR73</td><td><span class="prog" style="width:20px"></span> 1/4</td></tr>
+    <tr><td><span class="slot">2</span></td><td class="m">RA9FEL</td><td>904</td><td>rapporto</td><td><span class="prog" style="width:40px;background:#e0a000"></span> 2/4</td></tr>
+    <tr><td><span class="slot">3</span></td><td class="m">BI6LWM</td><td>1601</td><td>73</td><td><span class="prog" style="width:20px"></span> 1/4</td></tr>
+    <tr><td><span class="slot off">4</span></td><td class="hint">libero</td><td></td><td></td><td></td></tr>
+   </table>
+   <div class="sec">Coda (chi mi chiama)</div>
+   <table>
+    <tr><th>Nominativo</th><th>dB</th><th>Hz</th><th>km</th><th></th></tr>
+    <tr><td class="m">RV9WJP</td><td>-16</td><td>221</td><td>3870</td><td><span class="tag g">nuovo quadrato</span></td></tr>
+    <tr><td class="m">JH2BJL</td><td>-19</td><td>1817</td><td>9650</td><td><span class="tag">nuovo DXCC</span></td></tr>
+    <tr><td class="m">VK1GWC</td><td>-22</td><td>2310</td><td>16030</td><td></td></tr>
+    <tr><td class="m">DL6GT</td><td>-8</td><td>1230</td><td>1120</td><td class="hint">già lavorato</td></tr>
+   </table>
+   <div class="sec">Impostazioni</div>
+   <div class="row">Slot TX al massimo <span class="spin">3</span> <span class="hint">(1-5)</span></div>
+   <div class="row"><span class="cb on"></span> Messaggio composto SMSG (RR73 + rapporto, come il Fox)</div>
+   <div class="row">Protocollo <span class="sel">standard</span> <span class="hint">standard / non standard</span></div>
+   <div class="row">Ordine della coda <span class="sel">novità, poi il più lontano</span></div>
+   <div class="row">Prove per slot prima di lasciarlo <span class="spin">4</span></div>
+   <div class="row"><span class="cb on"></span> Salta chi è già lavorato sulla banda</div>
+   <div class="row"><span class="cb"></span> Sblocca gli slot TX (MSHV-IC8TEM)</div>
+   <div class="warn">Senza sblocco valgono i limiti di LZ2HV: 1 solo slot nelle sottobande HF, in Q65 e in VHF Europa, e solo protocollo standard. Con «FT8 Activity del mercoledì» acceso: 1 slot e niente SMSG.</div>
+  </div>
+ </div>
+</div>
+</body></html>

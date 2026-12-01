@@ -1351,6 +1351,42 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     mk.foxList->setToolTip (tr ("Fox: stations in QSO (▶) and Hounds in the queue, in order"));
     mk.foxList->hide ();
     l->addWidget (mk.foxList);
+    // Multi Answer (bozzetto M4 approvato il 1/12): stato, slot in uso e coda di chi mi chiama
+    m_nbmMaStatus = new QLabel {c};
+    m_nbmMaStatus->setWordWrap (true);
+    m_nbmMaStatus->setTextFormat (Qt::RichText);
+    m_nbmMaStatus->setObjectName ("nbmMuted");
+    m_nbmMaStatus->hide ();
+    l->addWidget (m_nbmMaStatus);
+    m_nbmMaList = new QListWidget {c};
+    {
+      QFont mono {"Courier New", font ().pointSize ()};
+      mono.setStyleHint (QFont::Monospace);
+      m_nbmMaList->setFont (mono);
+    }
+    m_nbmMaList->setFrameShape (QFrame::NoFrame);
+    m_nbmMaList->setMaximumHeight (170);
+    m_nbmMaList->setToolTip (tr ("Multi Answer: ▶ station in QSO, then the queue of who calls me (order chosen in the options). Double click: answer now · Ctrl+click: remove"));
+    m_nbmMaList->hide ();
+    connect (m_nbmMaList, &QListWidget::itemDoubleClicked, this, [this] (QListWidgetItem * it) {
+        int const row = m_nbmMaList->row (it) - (m_nbmMaTarget.isEmpty () ? 0 : 1);
+        if (row < 0 || row >= m_nbmMaQueue.size ()) return;
+        auto const e = m_nbmMaQueue.takeAt (row);
+        m_nbmMaTarget = e.call;
+        m_nbmMaTries = 0;
+        LOG_INFO ("MULTI ANSWER rispondo subito a " << e.call.toStdString () << " (doppio clic)");
+        processSyntheticMessage (DecodedText {e.line}, DecodedMessageReaction::SelectionOrigin::AutomaticSelection);
+        nbmMaRefresh ();
+      });
+    connect (m_nbmMaList, &QListWidget::itemClicked, this, [this] (QListWidgetItem * it) {
+        if (!(QGuiApplication::keyboardModifiers () & Qt::ControlModifier)) return;
+        int const row = m_nbmMaList->row (it) - (m_nbmMaTarget.isEmpty () ? 0 : 1);
+        if (row < 0 || row >= m_nbmMaQueue.size ()) return;
+        LOG_INFO ("MULTI ANSWER tolto dalla coda " << m_nbmMaQueue[row].call.toStdString ());
+        m_nbmMaQueue.removeAt (row);
+        nbmMaRefresh ();
+      });
+    l->addWidget (m_nbmMaList);
     // D3: chiamanti del Pile-up Q65 (elenco tsil.3q di WSJT-X, come la finestra di MSHV-IC8TEM):
     // clic = rispondi con Tx3, Ctrl+clic = togli dall'elenco
     mk.pileupList = new QListWidget {c};
@@ -1370,7 +1406,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       });
     mk.pileupList->hide ();
     l->addWidget (mk.pileupList);
-    mk.pileupNote = label (tr ("Lists: Q65 Pile-up (Decode menu) · Hound queue when you are Fox · Multi Answer (rc6)"), "nbmSoonNote", c);
+    mk.pileupNote = label (tr ("Lists: Q65 Pile-up and Multi Answer (Decode menu) · Hound queue when you are Fox"), "nbmSoonNote", c);
     mk.pileupNote->setWordWrap (true);
     l->addWidget (mk.pileupNote);
     asideLayout->addWidget (c);    mk.normalAside << c;
@@ -1812,6 +1848,22 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         refreshPileupList ();
       });
     ui->menuDecode->addAction (act);
+    // Multi Answer (M1, M2, M4) e le sue opzioni
+    m_nbmMa.load (m_settings);
+    m_nbmMaAct = new QAction {tr ("Multi Answer"), this};
+    m_nbmMaAct->setCheckable (true);
+    m_nbmMaAct->setToolTip (tr ("Answers in turn whoever calls me after my CQ, without CQ in between (MSHV protocol)"));
+    connect (m_nbmMaAct, &QAction::toggled, this, [this] (bool on) {nbmMaSet (on); nbmRefreshMockup ();});
+    ui->menuDecode->addAction (m_nbmMaAct);
+    auto * maOpts = new QAction {tr ("Multi Answer options…"), this};
+    connect (maOpts, &QAction::triggered, this, [this] {
+        auto * d = new nbm::MultiAnswerDialog {&m_nbmMa, this};
+        d->setAttribute (Qt::WA_DeleteOnClose);
+        connect (d, &nbm::MultiAnswerDialog::changed, this, [this] {m_nbmMa.save (m_settings); nbmMaRefresh ();});
+        d->show ();
+      });
+    ui->menuDecode->addAction (maOpts);
+    if (m_settings->value ("NBM/MultiAnswer/On", false).toBool ()) m_nbmMaAct->setChecked (true);
     // solo per le schermate di prova (NBM_TEST_GUI + NBM_PILEUP_DEMO): Q65 Pile-up con chiamanti finti
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_TXLIMIT_DEMO"))
       QTimer::singleShot (5000, this, [this] {nbmTxLimitsOk ();});
@@ -2176,7 +2228,8 @@ void MainWindow::nbmRefreshMockup ()
     if (mk.q65Ftol)
       mk.q65Ftol->setText ((pileup ? tr ("multiple FTOL ±%1 Hz") : tr ("FTOL ±%1 Hz")).arg (ui->sbFtol->value ()));
     bool const fox = m_config.special_op_id () == SpecOp::FOX;
-    if (mk.listsTitle) mk.listsTitle->setText (fox ? tr ("Fox · Hounds") : pileup ? tr ("Q65 Pile-up") : tr ("Queues and lists"));
+    bool const ma = m_nbmMaOn && !fox && !pileup;
+    if (mk.listsTitle) mk.listsTitle->setText (fox ? tr ("Fox · Hounds") : pileup ? tr ("Q65 Pile-up") : ma ? tr ("Multi Answer") : tr ("Queues and lists"));
     if (mk.q65Ftol) mk.q65Ftol->setVisible (!fox && m_mode == "Q65");
     if (auto * cols = mk.listsCard ? mk.listsCard->findChild<QLabel *> ("nbmPileupCols") : nullptr) cols->setVisible (pileup);
     if (mk.foxList)
@@ -2195,9 +2248,9 @@ void MainWindow::nbmRefreshMockup ()
       }
     if (mk.pileupNote)
       {
-        mk.pileupNote->setVisible (fox ? !mk.foxList || !mk.foxList->count () : (!pileup || !mk.pileupList || !mk.pileupList->count ()));
+        mk.pileupNote->setVisible (!ma && (fox ? !mk.foxList || !mk.foxList->count () : (!pileup || !mk.pileupList || !mk.pileupList->count ())));
         mk.pileupNote->setText (fox ? tr ("Fox: no Hound in the queue yet") : pileup ? tr ("Q65 Pile-up: callers appear here")
-                                    : tr ("Lists: Q65 Pile-up (Decode menu) · Hound queue when you are Fox · Multi Answer (rc6)"));
+                                    : tr ("Lists: Q65 Pile-up and Multi Answer (Decode menu) · Hound queue when you are Fox"));
       }
     if (mk.pileupList) mk.pileupList->setVisible (!fox && pileup && mk.pileupList->count ());
   }

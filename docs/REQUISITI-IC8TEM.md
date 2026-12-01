@@ -27,7 +27,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | A6 collaudo automatico completo (senza radio) | 100% | 0% | rc5d (con ALLCALL7 al decoder) |
 | L5 filtro del log come JTDX (nominativo attuale, da data/ora) | 100% | 0% | rc5d |
 | W1 Caccia W&P+ | 95% | 90% | rc4o; rc5d: fuori dal mio continente, il piu' lontano, chi mi chiama, RR73 tenuto; 5% = prova in aria |
-| W2 auto-sequenza che segue chi risponde dopo un cambio di chiamata | 0% | 0% | da decidere |
+| W2 auto-sequenza che segue chi risponde dopo un cambio di chiamata | 100% | 0% | rc5f (per il collaudo di mercoledi' 2/12 in 144 con il K3) |
 | U2 aggiornamenti silenziosi con riavvio automatico | 100% | 0% | rc5d (va installata a mano una volta) |
 | R1-R5, R7 TCI, split, ALC/ROS, offset transverter, server rigctld e TCI | 100% | 100% | rc2-rc4a |
 | R6 elenco radio WSJT-X+JTDX+MSHV, driver nativi | 0% | 0% | — |
@@ -35,7 +35,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | R9 IC-7610 Main+Sub insieme | 0% | 0% | nel piano |
 | R10 Hamlib 5 facoltativo | 100% | 100% | rc4k-h5 (prova) |
 | M3 FT8 Activity del mercoledi' | 100% | 100% | rc4a |
-| M1, M2, M4 Multi Answer di MSHV | 0% | 0% | rc6 (la scheda «Code e liste» e' pronta ad accoglierlo) |
+| M1, M2, M4 Multi Answer di MSHV | 60% | 0% | rc5f: bozzetto approvato, coda di chi mi chiama servita in ordine senza CQ in mezzo, opzioni; slot simultanei e SMSG nella rc6b |
 | B1, B2 bande nuove e coppie RX/TX | 30% | 0% | 40 e 70 MHz in elenco (rc5d); coppie RX/TX da chiarire |
 | E1-E5 errori, log, primo avvio, importazione | 100% | 100% | rc3-rc4a |
 | X1, X3, X7 bozze, collaudi automatici, CI per Windows 7 | 100% | 100% | rc3-rc4j; rc5c fermata al pacchetto .nbmpkg, corretta nella rc5d |
@@ -132,7 +132,7 @@ Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno
 | # | Requisito | Stato |
 |---|-----------|-------|
 | W1 | Caccia W&P+ (dai fork di WSJT-Z: sq9fve/wsjt-z, SpudGunMan/WSJT-Zed, sblanchard/wsjt-z, alanmimms/WSJT-Z; W7PP/Fork vuoto): un pulsante accende/spegne Pounce, coda di priorita', Auto Call Next (nuovo DXCC/quadrato/banda, LoTW, SNR, continenti), prima chi mi riceve (PSKReporter), Auto CQ, Auto Answer, alternanza, limiti QSO, ascolto senza TX, RR73 rapido, stop per inattivita' (facoltativo) | BOZZETTO APPROVATO 30/11 20:29; FATTO in nbm-base (rc4o): pulsante «Caccia W&P+» con spia e ⚙ nella scheda QSO, riga di stato, finestra delle opzioni come il bozzetto, coda con Ctrl+doppio clic (▶ n a fine riga), 📶 per chi mi riceve, Pounce (8 chiamate, 3 senza), scelta del prossimo per nuovo DXCC / quadrato / banda con SNR, LoTW, continenti e priorita' PSKReporter, mai doppi sulla banda, Auto CQ N volte, Auto Answer, alternanza, limite QSO, ascolto senza TX, RR73 rapido, stop per inattivita'; ogni scelta nel registro (righe CACCIA). Da provare sul campo |
-| W2 | Auto-sequenza come JTDX: seguire chi risponde poco dopo che ho cambiato chiamata | DA DECIDERE (chiesto all'utente) |
+| W2 | Auto-sequenza come JTDX: seguire chi risponde poco dopo che ho cambiato chiamata | FATTO rc5f (se chi chiamo non risponde e risponde una stazione chiamata negli ultimi 2 minuti, l'auto-sequenza passa a lei; non segue chi manda 73/RR73; opzione nelle opzioni Multi Answer, accesa; righe W2 nel registro). Richiesto per il collaudo del 2/12 |
 | U1 | Stati USA corretti con state_data.bin di JTDX | FATTO in nbm-base (rc4n): il file (qCompress di un QHash locatore -> stato) e' incluso; 92058 locatori a 6 caratteri con lo stato esatto e 696 quadrati a 4 caratteri, anche a cavallo («KS-MO») come JTDX; senza il file resta grid.dat |
 | A5 | Messaggi DXpedition su due righe: anche la seconda riga con la stessa intestazione (ora, dB, DT, DF) | FATTO in nbm-base (rc4n) |
 | A2 | Doppio clic che ricopia nominativo e locatore anche con il pallino LoTW; DXCC su ogni riga (anche rapporti) | FATTO rc4i |
@@ -181,11 +181,11 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 
 | # | Requisito | Stato |
 |---|-----------|-------|
-| M1 | Multi Answer Auto Seq Protocol di MSHV (risposta a piu' stazioni, TX Slots, messaggio composto SMSG come il Fox di WSJT-X, protocollo standard e non standard) – richiesto il 29/11 | NON ANCORA – rc5 |
+| M1 | Multi Answer Auto Seq Protocol di MSHV (risposta a piu' stazioni, TX Slots, messaggio composto SMSG come il Fox di WSJT-X, protocollo standard e non standard) – richiesto il 29/11 | PARZIALE rc5f: Decodifica › Multi Answer; coda di chi mi chiama (novita' poi il piu' lontano, il piu' forte o in ordine di arrivo), uno slot alla volta senza CQ in mezzo, prove per slot, salta i gia' lavorati, doppio clic = subito, Ctrl+clic = togli, tutto nel registro (righe MULTI ANSWER). Slot simultanei e SMSG: rc6b |
 | M2 | Con lo sblocco di MSHV-IC8TEM: casella "Unlock TX Slots" che toglie i limiti di LZ2HV (1 slot su sottobande HF, Q65, VHF EU, protocollo standard) – stesso comportamento di MSHV-IC8TEM | NON ANCORA – rc5 |
 | M3 | Opzione "FT8 Activity del mercoledi'" (ft8activity.it): niente doppio slot in TX FT8/FT4, niente SMSG; annullamento fittizio del log alla data/ora della serata (gia' lavorato dalla serata) | FATTO rc4a (Strumenti › FT8 Activity del mercoledi': orario di inizio serata, gia' lavorato solo da allora, doppio slot e SMSG spenti) |
 | M3b | All'attivazione dell'opzione FT8 Activity: verifica generale di CALL3.TXT (formato, doppioni, locatori, regole di LIVETROPOVHF) e avvio di TUTTI gli aggiornamenti: CSV LoTW, CALL3, ricerca G7VRD dei locatori mancanti, correzioni da cluster; esito in un riepilogo e nel log verboso | FATTO rc4a (verifica di CALL3.TXT, CSV LoTW, aggiornamento CALL3, G7VRD; riepilogo a video e nel log) |
-| M4 | Bozzetto della finestra Multi Answer da approvare prima del codice | NON ANCORA – rc5 |
+| M4 | Bozzetto della finestra Multi Answer da approvare prima del codice | APPROVATO 1/12 10:32 (docs/bozzetti/MultiAnswer-proposta.*) |
 
 ## Bande
 | # | Requisito | Stato |

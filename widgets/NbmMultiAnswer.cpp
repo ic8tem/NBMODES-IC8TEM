@@ -1,0 +1,111 @@
+// NBMODES-IC8TEM - Multi Answer (GPLv3), vedi NbmMultiAnswer.hpp
+#include "NbmMultiAnswer.hpp"
+
+#include <QCheckBox>
+#include <QComboBox>
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QSettings>
+#include <QSpinBox>
+#include <QVBoxLayout>
+
+namespace nbm
+{
+  void MultiAnswerSettings::load (QSettings * s)
+  {
+    s->beginGroup ("NBM/MultiAnswer");
+    maxSlots = qBound (1, s->value ("MaxSlots", maxSlots).toInt (), 5);
+    smsg = s->value ("Smsg", smsg).toBool ();
+    standardProtocol = s->value ("Standard", standardProtocol).toBool ();
+    order = qBound (0, s->value ("Order", order).toInt (), 2);
+    tries = qBound (1, s->value ("Tries", tries).toInt (), 20);
+    skipWorked = s->value ("SkipWorked", skipWorked).toBool ();
+    unlock = s->value ("Unlock", unlock).toBool ();
+    followAnswer = s->value ("FollowAnswer", followAnswer).toBool ();
+    s->endGroup ();
+  }
+
+  void MultiAnswerSettings::save (QSettings * s) const
+  {
+    s->beginGroup ("NBM/MultiAnswer");
+    s->setValue ("MaxSlots", maxSlots);
+    s->setValue ("Smsg", smsg);
+    s->setValue ("Standard", standardProtocol);
+    s->setValue ("Order", order);
+    s->setValue ("Tries", tries);
+    s->setValue ("SkipWorked", skipWorked);
+    s->setValue ("Unlock", unlock);
+    s->setValue ("FollowAnswer", followAnswer);
+    s->endGroup ();
+  }
+
+  MultiAnswerDialog::MultiAnswerDialog (MultiAnswerSettings * s, QWidget * parent)
+    : QDialog {parent, Qt::Tool}
+    , s_ {s}
+  {
+    setWindowTitle (tr ("Multi Answer"));
+    setMinimumWidth (400);
+    auto * v = new QVBoxLayout {this};
+    v->setSpacing (6);
+    auto * title = new QLabel {tr ("Multi Answer"), this};
+    QFont tf = title->font (); tf.setBold (true); tf.setPointSizeF (tf.pointSizeF () * 1.15); title->setFont (tf);
+    v->addWidget (title);
+    auto * sub = new QLabel {tr ("Multi Answer Auto Seq protocol of MSHV (LZ2HV) with the slot unlock of MSHV-IC8TEM"), this};
+    sub->setObjectName ("nbmMuted");
+    sub->setWordWrap (true);
+    v->addWidget (sub);
+    auto check = [&] (QString const& t, bool * value) {
+        auto * c = new QCheckBox {t, this};
+        c->setChecked (*value);
+        connect (c, &QCheckBox::toggled, this, [this, value] (bool on) {*value = on; Q_EMIT changed ();});
+        v->addWidget (c);
+        return c;
+      };
+    auto row = [&] (QString const& t, QWidget * w, QString const& hint = {}) {
+        auto * h = new QHBoxLayout;
+        h->addWidget (new QLabel {t, this});
+        h->addWidget (w);
+        if (!hint.isEmpty ())
+          {
+            auto * l = new QLabel {hint, this};
+            l->setObjectName ("nbmMuted");
+            h->addWidget (l);
+          }
+        h->addStretch (1);
+        v->addLayout (h);
+      };
+    auto * slotSpin = new QSpinBox {this};
+    slotSpin->setRange (1, 5);
+    slotSpin->setValue (s_->maxSlots);
+    connect (slotSpin, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int x) {s_->maxSlots = x; Q_EMIT changed ();});
+    row (tr ("TX slotSpin at most"), slotSpin, tr ("(1-5)"));
+    check (tr ("Compound message SMSG (RR73 + report, like the Fox)"), &s_->smsg);
+    auto * proto = new QComboBox {this};
+    proto->addItem (tr ("standard"));
+    proto->addItem (tr ("non-standard"));
+    proto->setCurrentIndex (s_->standardProtocol ? 0 : 1);
+    connect (proto, QOverload<int>::of (&QComboBox::currentIndexChanged), this, [this] (int i) {s_->standardProtocol = i == 0; Q_EMIT changed ();});
+    row (tr ("Protocol"), proto);
+    auto * order = new QComboBox {this};
+    order->addItem (tr ("new ones, then the farthest"));
+    order->addItem (tr ("the strongest"));
+    order->addItem (tr ("order of arrival"));
+    order->setCurrentIndex (s_->order);
+    connect (order, QOverload<int>::of (&QComboBox::currentIndexChanged), this, [this] (int i) {s_->order = i; Q_EMIT changed ();});
+    row (tr ("Queue order"), order);
+    auto * tries = new QSpinBox {this};
+    tries->setRange (1, 20);
+    tries->setValue (s_->tries);
+    connect (tries, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int x) {s_->tries = x; Q_EMIT changed ();});
+    row (tr ("Tries per slot before leaving it"), tries);
+    check (tr ("Skip who is already worked on the band"), &s_->skipWorked);
+    check (tr ("Unlock the TX slotSpin (MSHV-IC8TEM)"), &s_->unlock);
+    check (tr ("Auto-sequence follows who answers after I changed call (like JTDX)"), &s_->followAnswer);
+    auto * warn = new QLabel {tr ("Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, "
+                                  "and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. "
+                                  "In this version the slotSpin transmit one at a time; simultaneous slotSpin come with rc6b."), this};
+    warn->setWordWrap (true);
+    warn->setStyleSheet ("QLabel {color: #8a5a00; background: #fff6e0; border: 1px solid #f0d28a; border-radius: 6px; padding: 6px 9px;}");
+    v->addWidget (warn);
+  }
+}

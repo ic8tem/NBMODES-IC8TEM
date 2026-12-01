@@ -1,0 +1,42 @@
+// NBMODES-IC8TEM - Multi Answer (GPLv3)
+// Protocollo Multi Answer Auto Seq di MSHV (LZ2HV, GPLv3) e sblocco degli slot di MSHV-IC8TEM.
+// Bozzetto M4 «MultiAnswer-proposta» approvato il 1/12. Qui le impostazioni e la finestra delle opzioni;
+// la coda, gli slot e la trasmissione stanno nella finestra principale (mainwindow_multianswer.cpp).
+#ifndef NBM_MULTI_ANSWER_HPP
+#define NBM_MULTI_ANSWER_HPP
+
+#include <QDialog>
+#include <QString>
+
+class QSettings;
+
+namespace nbm
+{
+  struct MultiAnswerSettings
+  {
+    int maxSlots {1};              // 1-5; con piu' di 1 servono lo sblocco o le bande dove LZ2HV lo consente
+    bool smsg {true};              // messaggio composto (RR73 + rapporto), come il Fox
+    bool standardProtocol {true};
+    int order {0};                 // 0 novita' poi il piu' lontano, 1 il piu' forte, 2 in ordine di arrivo
+    int tries {4};                 // prove per slot prima di lasciarlo
+    bool skipWorked {true};        // salta chi e' gia' lavorato sulla banda
+    bool unlock {false};           // sblocco degli slot TX (MSHV-IC8TEM)
+    bool followAnswer {true};      // W2: l'auto-sequenza segue chi risponde dopo un cambio di chiamata (come JTDX)
+
+    void load (QSettings *);
+    void save (QSettings *) const;
+  };
+
+  class MultiAnswerDialog : public QDialog
+  {
+    Q_OBJECT
+  public:
+    MultiAnswerDialog (MultiAnswerSettings *, QWidget * parent);
+  Q_SIGNALS:
+    void changed ();
+  private:
+    MultiAnswerSettings * s_;
+  };
+}
+
+#endif
