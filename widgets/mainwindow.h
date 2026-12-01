@@ -1338,6 +1338,7 @@ private:
   int m_nbmHuntQsos {0};
   int m_nbmHuntListen {0};
   bool m_nbmHuntLastCq {false};
+  qint64 m_nbmHuntHoldUntil {0};
   QMap<QString, int> m_nbmStatBy;
   nbm::JtdxCompanion * m_nbmJtdx {nullptr};
   QAction * m_nbmJtdxAct {nullptr};

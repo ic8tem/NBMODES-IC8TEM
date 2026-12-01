@@ -13,6 +13,8 @@
 #include <QToolButton>
 #include <QVBoxLayout>
 
+#include <cmath>
+
 namespace nbm
 {
   void HuntSettings::load (QSettings * s)
@@ -27,6 +29,9 @@ namespace nbm
     pskFirst = s->value ("PskFirst", pskFirst).toBool ();
     minSnr = s->value ("MinSnr", minSnr).toInt ();
     continents = s->value ("Continents", continents).toString ();
+    if (continents == "AF AS NA SA OC AN") continents = "!MY";   // «fuori Europa» diventa «fuori dal mio continente»
+    farthest = s->value ("Farthest", farthest).toBool ();
+    answerCallers = s->value ("AnswerCallers", answerCallers).toBool ();
     autoCq = s->value ("AutoCq", autoCq).toBool ();
     autoCqTimes = s->value ("AutoCqTimes", autoCqTimes).toInt ();
     autoAnswer = s->value ("AutoAnswer", autoAnswer).toBool ();
@@ -52,6 +57,8 @@ namespace nbm
     s->setValue ("PskFirst", pskFirst);
     s->setValue ("MinSnr", minSnr);
     s->setValue ("Continents", continents);
+    s->setValue ("Farthest", farthest);
+    s->setValue ("AnswerCallers", answerCallers);
     s->setValue ("AutoCq", autoCq);
     s->setValue ("AutoCqTimes", autoCqTimes);
     s->setValue ("AutoAnswer", autoAnswer);
@@ -63,6 +70,28 @@ namespace nbm
     s->setValue ("IdleStop", idleStop);
     s->setValue ("IdleMinutes", idleMinutes);
     s->endGroup ();
+  }
+
+  int gridDistanceKm (QString const& a, QString const& b)
+  {
+    auto toLatLon = [] (QString g, double& lat, double& lon) {
+        g = g.trimmed ().toUpper ();
+        if (g.size () < 4 || g[0] < 'A' || g[0] > 'R' || g[1] < 'A' || g[1] > 'R' || !g[2].isDigit () || !g[3].isDigit ()) return false;
+        lon = (g[0].unicode () - 'A') * 20.0 - 180.0 + (g[2].unicode () - '0') * 2.0;
+        lat = (g[1].unicode () - 'A') * 10.0 - 90.0 + (g[3].unicode () - '0') * 1.0;
+        if (g.size () >= 6 && g[4] >= 'A' && g[4] <= 'X' && g[5] >= 'A' && g[5] <= 'X')
+          {
+            lon += (g[4].unicode () - 'A' + 0.5) * (2.0 / 24.0);
+            lat += (g[5].unicode () - 'A' + 0.5) * (1.0 / 24.0);
+          }
+        else {lon += 1.0; lat += 0.5;}
+        return true;
+      };
+    double la1, lo1, la2, lo2;
+    if (!toLatLon (a, la1, lo1) || !toLatLon (b, la2, lo2)) return -1;
+    double const r = M_PI / 180.0;
+    double const c = std::sin (la1 * r) * std::sin (la2 * r) + std::cos (la1 * r) * std::cos (la2 * r) * std::cos ((lo2 - lo1) * r);
+    return int (std::acos (qBound (-1.0, c, 1.0)) * 6371.0 + 0.5);
   }
 
   int huntScore (HuntSettings const& s, HuntCandidate const& c, QString * reason)
@@ -77,19 +106,37 @@ namespace nbm
             return 100000 - q;                                         // la coda viene prima di tutto
           }
       }
+    // ordine fra pari: il piu' lontano (se scelto) oppure il piu' forte
+    int const order = s.farthest ? qBound (0, c.km, 20000) / 50 : qBound (-30, c.snr, 30);
+    if (c.callsMe)
+      {
+        // chi mi chiama dopo il mio CQ: subito dopo la coda, senza i filtri di continente e novita'
+        if (!s.answerCallers) return -1;
+        if (reason) *reason = s.farthest && c.km >= 0 ? QObject::tr ("calls me, %1 km").arg (c.km) : QObject::tr ("calls me");
+        return 50000 + order;
+      }
     if (c.snr < s.minSnr) return -1;
     if (s.lotwOnly && !c.lotw) return -1;
-    if (s.continents != "*" && !s.continents.split (' ', Qt::SkipEmptyParts).contains (c.continent)) return -1;
+    if (s.continents == QLatin1String ("!MY"))
+      {
+        if (!s.myContinent.isEmpty () && c.continent == s.myContinent) return -1;
+      }
+    else if (s.continents != "*" && !s.continents.split (' ', Qt::SkipEmptyParts).contains (c.continent)) return -1;
     int score = 0;
-    if (s.newDxcc && c.newDxcc) {score += 1000; if (reason) *reason = QObject::tr ("new DXCC");}
+    if (s.newDxcc && c.newDxcc) {score += 3000; if (reason) *reason = QObject::tr ("new DXCC");}
     else if (s.newGridBand && (c.newGridBand || c.newCallBand))
       {
-        score += c.newGridBand ? 500 : 300;
+        score += c.newGridBand ? 2000 : 1500;
         if (reason) *reason = c.newGridBand ? QObject::tr ("new grid on the band") : QObject::tr ("new on the band");
       }
+    else if (s.farthest && c.km >= 0)
+      {
+        if (reason) *reason = QObject::tr ("farthest, %1 km").arg (c.km);
+      }
     else return -1;                                                    // niente di nuovo: non si chiama
-    if (s.pskFirst && c.heardMe) score += 200;
-    score += qBound (-30, c.snr, 30);
+    if (s.farthest && c.km >= 0 && reason && !reason->contains (QStringLiteral ("km"))) *reason += QStringLiteral (", %1 km").arg (c.km);
+    if (s.pskFirst && c.heardMe) score += 450;
+    score += order;
     return score;
   }
 
@@ -180,6 +227,8 @@ namespace nbm
     section (tr ("Who to call next (Auto Call Next)"));
     check (tr ("New DXCC"), &s_->newDxcc);
     check (tr ("New grid / new band"), &s_->newGridBand);
+    check (tr ("Farthest first (distance from my locator)"), &s_->farthest);
+    check (tr ("Answer who calls me (replies to my CQ come first)"), &s_->answerCallers);
     check (tr ("LoTW users only"), &s_->lotwOnly);
     check (tr ("Stations hearing me first (PSKReporter) 📶"), &s_->pskFirst);
     {
@@ -190,7 +239,7 @@ namespace nbm
       auto * cont = new QComboBox {this};
       cont->addItem (tr ("all"), "*");
       for (auto const& c : {"EU", "AF", "AS", "NA", "SA", "OC", "AN"}) cont->addItem (c, c);
-      cont->addItem (tr ("outside Europe"), "AF AS NA SA OC AN");
+      cont->addItem (tr ("outside my continent"), "!MY");
       int const i = cont->findData (s_->continents);
       cont->setCurrentIndex (i < 0 ? 0 : i);
       connect (cont, QOverload<int>::of (&QComboBox::currentIndexChanged), this, [this, cont] (int) {
