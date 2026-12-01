@@ -4,31 +4,31 @@ Lista di controllo obbligatoria: prima di ogni versione di collaudo (RC) ogni vo
 come FATTO, PARZIALE o NON ANCORA, e l'elenco va riportato a IC8TEM con la versione.
 Stato aggiornato al 29/11/2026 (rc3).
 
-## Elenco delle funzioni: codifica e inserimento nelle release (1/12 09:30)
+## Elenco delle funzioni: codifica e inserimento nelle release (1/12 13:10)
 Codifica = quanta parte della funzione e' scritta e compilata (con prove in simulazione o nei test automatici).
-Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (bozza su GitHub). Ultima pronta: rc4q; rc5d in compilazione, rc5e (colori) pronta per la prossima.
+Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (bozza su GitHub). Pronte: rc5d e rc5e (bozze); rc5f in compilazione (stato al 1/12 13:10).
 
 | Funzione | Codifica | Release | Dove |
 |---|---|---|---|
 | G1-G3, G6-G18 finestra principale, bozzetti Main/Main-comandi/Spettro/PingMS/WSPR/Locatori, temi, barre, orologio NTP, popup di chiusura | 100% | 100% | rc4a-rc4g |
 | G4 popup del bozzetto Popup (13 voci) | 100% | 85% | 1-2, 4-8, 10-13 dalla rc4a; 3 LIVETROPOVHF e 9 SDRangel dalla rc5d (SDRangel da provare con il programma vero) |
 | G5 Impostazioni nello stile dei bozzetti | 0% | 0% | il bozzetto non esiste: va disegnato |
-| G19 orologio UTC grande, riquadro «TX 15/45», clic sulle cifre della frequenza come JTDX | 100% | 0% | rc5d |
-| G20 pulsante Cancella nei due pannelli, fumetti di spiegazione | 100% | 0% | rc5d |
-| G21 colori solo per le cose da lavorare (niente arlecchino) | 100% | 0% | rc5e |
+| G19 orologio UTC grande, riquadro «TX 15/45», clic sulle cifre della frequenza come JTDX | 100% | 100% | rc5d |
+| G20 pulsante Cancella nei due pannelli, fumetti di spiegazione | 100% | 100% | rc5d |
+| G21 colori solo per le cose da lavorare (niente arlecchino) | 100% | 100% | rc5e |
 | Bordi, testata con le decodifiche, A5, U1 stati come JTDX, nascondi gia' lavorati | 100% | 100% | rc4n |
-| U3 barra di stato tolta, riquadro Stato compatto in cima, scheda «Code e liste» (coda Fox) | 100% | 50% | rc4q; Stato in cima e Code e liste dalla rc5d |
-| Filtri in stile YA-NEC (pillole) | 100% | 0% | rc5d |
-| WAV registrati di partenza (7 giorni) | 100% | 0% | rc5d |
-| Modi tolti fuori dalle frequenze; 8 m e 4 m; pulsanti dei modi come MSHV | 100% | 0% | rc5d |
+| U3 barra di stato tolta, riquadro Stato compatto in cima, scheda «Code e liste» (coda Fox) | 100% | 100% | rc4q; Stato in cima e Code e liste dalla rc5d |
+| Filtri in stile YA-NEC (pillole) | 100% | 100% | rc5d |
+| WAV registrati di partenza (7 giorni) | 100% | 100% | rc5d |
+| Modi tolti fuori dalle frequenze; 8 m e 4 m; pulsanti dei modi come MSHV | 100% | 100% | rc5d |
 | C1-C12 colori delle decodifiche come JTDX | 100% | 100% | rc4a |
-| C13 scheda Notifiche come JTDX. Mancano «Other standard message», RR73/73, invertiti, Markers, Show DX | 90% | 0% | rc5d |
+| C13 scheda Notifiche come JTDX. Mancano «Other standard message», RR73/73, invertiti, Markers, Show DX | 90% | 90% | rc5d |
 | A2-A4 doppio clic con LoTW, DXCC su ogni riga, registro dettagliato, JTDX in parallelo | 100% | 100% | rc4i-rc4j |
-| A6 collaudo automatico completo (senza radio) | 100% | 0% | rc5d (con ALLCALL7 al decoder) |
-| L5 filtro del log come JTDX (nominativo attuale, da data/ora) | 100% | 0% | rc5d |
+| A6 collaudo automatico completo (senza radio) | 100% | 100% | rc5d (con ALLCALL7 al decoder) |
+| L5 filtro del log come JTDX (nominativo attuale, da data/ora) | 100% | 100% | rc5d |
 | W1 Caccia W&P+ | 95% | 90% | rc4o; rc5d: fuori dal mio continente, il piu' lontano, chi mi chiama, RR73 tenuto; 5% = prova in aria |
 | W2 auto-sequenza che segue chi risponde dopo un cambio di chiamata | 100% | 0% | rc5f (per il collaudo di mercoledi' 2/12 in 144 con il K3) |
-| U2 aggiornamenti silenziosi con riavvio automatico | 100% | 0% | rc5d (va installata a mano una volta) |
+| U2 aggiornamenti silenziosi con riavvio automatico | 100% | 100% | rc5d (va installata a mano una volta) |
 | R1-R5, R7 TCI, split, ALC/ROS, offset transverter, server rigctld e TCI | 100% | 100% | rc2-rc4a |
 | R6 elenco radio WSJT-X+JTDX+MSHV, driver nativi | 0% | 0% | — |
 | R8 QMAP/MAP65 con I/Q TCI | 0% | 0% | nel piano |
@@ -45,7 +45,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | L4 riscrittura completa del manuale in tutte le lingue | 0% | 0% | da fare |
 | L3 Fox e Hound mai tradotti | 100% | 100% | rc4f |
 | D1-D6 Q65, drift, Pile-up, modi MS di MSHV, NB2, AP storico, decoder SD, superldpc | 100% | 100% | rc4a-rc4k |
-| D7 controllo contro i falsi a9 (zip delle decodifiche dubbie) | 100% | 0% | rc5d; da confermare in aria |
+| D7 controllo contro i falsi a9 (zip delle decodifiche dubbie) | 100% | 100% | rc5d; da confermare in aria |
 | P1, P2 sonda GPU, ALL.TXT mensile, WAV | 100% | 100% | rc4a |
 | T1 meno RAM/CPU (GUI -40 MB) | 80% | 80% | rc4k; secondo giro sul tuo PC |
 | N1 reti dei ping MSK144 | 100% | 100% | rc4l-rc4m |
@@ -56,10 +56,13 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | T3 segnalazione DX multimodo HF | 0% | 0% | — |
 | T4 idee VKVSkimmer | 0% | 0% | — |
 | S1, S2, S5 SDRplay, TCI I/Q, ExtIO | 100% | 100% | rc4b (ExtIO da provare con la DLL Icom) |
-| S7 SDRangel (API REST + I/Q UDP) | 80% | 0% | rc5d; da provare con SDRangel vero |
+| S7 SDRangel (API REST + I/Q UDP) | 80% | 80% | rc5d; da provare con SDRangel vero |
 | S8 IC-7610 diretto (D3XX) e censimento | 70% | 70% | rc4b |
 | S3, S4, S6 SoapySDR, librerie dirette, OpenHPSDR; rtl_tcp/SpyServer/KiwiSDR | 0% | 0% | dopo il 4/12 |
-| **Media delle 49 righe** | **69%** | **42%** | rc5d in compilazione |
+| C14 colore che resta: locatore dalla memoria (in aria, poi CALL3.TXT) | 100% | 0% | rc5f |
+| C15 locatori cambiati imparati e scritti in CALL3.TXT (regola ora, rete neurale dopo, sui dati raccolti) | 60% | 0% | rc5f |
+| L6 utenti LoTW per data dell'ultimo caricamento | 100% | 0% | rc5f |
+| **Media delle 52 righe** | **73%** | **64%** | rc5f in compilazione |
 
 ## Avanzamento al 30/11 sera (stima della compilazione delle funzioni, rc4m)
 Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno in simulazione o in CI.
