@@ -1491,6 +1491,7 @@ private:
   void nbmAutoTestScreens (std::function<void ()> next);
   void nbmAutoTestShot (QWidget *, QString const& name);
   void nbmAutoTestFinish ();
+  void nbmReportProblem ();
   void nbmSdrAngelFailed (QStringList const& lines, QString const& logPath);   // G4 popup 9
   QPointer<QDialog> m_nbmAngelDlg;
   std::unique_ptr<nbm::LiveTropoData> m_nbmLt;

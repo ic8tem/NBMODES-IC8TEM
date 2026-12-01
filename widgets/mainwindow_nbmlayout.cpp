@@ -532,8 +532,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * bigClock = new QLabel {qso};
     bigClock->setObjectName ("nbmBigClock");
     bigClock->setAlignment (Qt::AlignCenter);
-    bigClock->setStyleSheet (QStringLiteral ("QLabel#nbmBigClock {background: #6f6f1f; color: #3d7bff; border: 1px solid #4a4a10; border-radius: 4px;"
-                                             " font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: 20pt; font-weight: 700; padding: 1px 10px;}"));
+    bigClock->setStyleSheet (QStringLiteral ("QLabel#nbmBigClock {background: #2e300c; color: #9fdcff; border: 2px solid #6f6f1f; border-radius: 5px;"
+                                             " font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: 24pt; font-weight: 700; padding: 1px 10px;}"));
     auto * txBox = new QLabel {qso};
     txBox->setObjectName ("nbmTxBox");
     txBox->setAlignment (Qt::AlignCenter);
@@ -542,7 +542,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     {
       QFont f {QStringLiteral ("Courier New")};
       f.setStyleHint (QFont::Monospace);
-      f.setPointSize (20);
+      f.setPointSize (24);
       f.setBold (true);
       bigClock->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (QStringLiteral ("00:00:00")) + 26);
     }
@@ -1480,6 +1480,16 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     l->addWidget (new QLabel {tr ("AP2 = a priori"), legend});
     l->addWidget (new QLabel {tr ("# = has copied you (Pile-up)"), legend});
     l->addStretch (1);
+    // 1/12 20:09 (approvato): Segnala problema, un clic = zip con registro, ALL.TXT e schermate
+    auto * report = new QToolButton {legend};
+    report->setObjectName ("nbmReportButton");
+    report->setText (tr ("⚑ Report a problem"));
+    report->setToolTip (tr ("Creates a zip with the detailed log of the last 15 minutes, the recent ALL.TXT and a screenshot "
+                            "of every open window, to send to Claude. Nothing is sent automatically."));
+    report->setStyleSheet (QStringLiteral ("QToolButton#nbmReportButton {color: #ffd76a; background: transparent; border: 1px solid #6b5a20; border-radius: 4px; padding: 1px 8px;}"
+                                           "QToolButton#nbmReportButton:hover {background: #3a3418;}"));
+    connect (report, &QToolButton::clicked, this, [this] {nbmReportProblem ();});
+    l->addWidget (report);
     l->addWidget (new QLabel {QStringLiteral ("NBMODES-IC8TEM " NBM_VERSION_STR), legend});
     // orologio UTC in basso a destra con lo scarto dal server NTP (tasto destro: scegli il server)
     auto * clock = new QLabel {legend};
@@ -1680,6 +1690,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           nbmAutoTestStart (false);
       });
     ui->menuHelp->addAction (act);
+    auto * rep = new QAction {tr ("Report a problem…"), this};
+    connect (rep, &QAction::triggered, this, [this] {nbmReportProblem ();});
+    ui->menuHelp->addAction (rep);
     if (qEnvironmentVariableIsSet ("NBM_AUTOTEST"))
       QTimer::singleShot (20000, this, [this] {nbmAutoTestStart (true);});
   }
