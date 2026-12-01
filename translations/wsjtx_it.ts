@@ -4700,6 +4700,18 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>FT8 late phase (3rd decode)</source>
+        <translation>Fase tardiva FT8 (3ª decodifica)</translation>
+    </message>
+    <message>
+        <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
+        <translation>Dopo la decodifica finale lo stesso audio viene decodificato di nuovo, durante il periodo successivo, da un decoder separato; le righe nuove arrivano marcate L (tardive), solo dopo il filtro anti-falsi, e non avviano mai l'auto-sequenza. Si salta da sola quando il PC non ha tempo libero.</translation>
+    </message>
+    <message>
+        <source>L = late (3rd FT8 decode)</source>
+        <translation>L = tardiva (3ª decodifica FT8)</translation>
+    </message>
+    <message>
         <source>Open folder</source>
         <translation>Apri cartella</translation>
     </message>

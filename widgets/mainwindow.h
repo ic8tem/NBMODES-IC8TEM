@@ -1342,6 +1342,23 @@ private:
   void nbmMaTxStarted ();
   void nbmMaRefresh ();
   bool m_nbmMaOn {false};
+  // D9 fase tardiva FT8
+  QAction * m_nbmLateAct {nullptr};
+  QVector<short> m_nbmLateBuf;
+  QString m_nbmLateUtc;
+  bool m_nbmLatePending {false};
+  bool m_nbmLateLine {false};
+  qint64 m_nbmLateSnapMs {0};
+  qint64 m_nbmLateStartMs {0};
+  QPointer<QProcess> m_nbmLateProc;
+  int m_nbmLateSkip {0};
+  int m_nbmLatePeriods {0};
+  int m_nbmLateAdded {0};
+  int m_nbmLateRejected {0};
+  QHash<QString, qint64> m_nbmLateSeen;
+  QHash<QString, qint64> m_nbmLateCalls;
+  QSet<QString> m_nbmLateDb;
+  bool m_nbmLateDbLoaded {false};
   nbm::MultiAnswerSettings m_nbmMa;
   QList<NbmMaEntry> m_nbmMaQueue;
   QHash<QString, qint64> m_nbmMaRecent;      // W2: chi ho chiamato e quando
@@ -1492,6 +1509,12 @@ private:
   void nbmAutoTestShot (QWidget *, QString const& name);
   void nbmAutoTestFinish ();
   void nbmReportProblem ();
+  // D9 (1/12 20:20, priorita'): FT8 in tre tempi, fase tardiva sullo stesso audio nel periodo successivo
+  void nbmLateSnapshot ();
+  void nbmLateMaybeStart ();
+  void nbmLateFinished ();
+  void nbmLateNoteDecode (QString const& message);
+  bool nbmLatePlausible (QString const& message, QString * why);
   void nbmSdrAngelFailed (QStringList const& lines, QString const& logPath);   // G4 popup 9
   QPointer<QDialog> m_nbmAngelDlg;
   std::unique_ptr<nbm::LiveTropoData> m_nbmLt;

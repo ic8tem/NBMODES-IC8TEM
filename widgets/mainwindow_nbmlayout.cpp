@@ -1479,6 +1479,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     l->addWidget (new QLabel {tr ("S only from the SDR (dual listening)"), legend});
     l->addWidget (new QLabel {tr ("AP2 = a priori"), legend});
     l->addWidget (new QLabel {tr ("# = has copied you (Pile-up)"), legend});
+    l->addWidget (new QLabel {tr ("L = late (3rd FT8 decode)"), legend});
     l->addStretch (1);
     // 1/12 20:09 (approvato): Segnala problema, un clic = zip con registro, ALL.TXT e schermate
     auto * report = new QToolButton {legend};
@@ -1877,6 +1878,32 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         d->show ();
       });
     ui->menuDecode->addAction (maOpts);
+    // D9 (1/12 20:20): FT8 in tre tempi, fase tardiva sullo stesso audio nel periodo successivo
+    m_nbmLateAct = new QAction {tr ("FT8 late phase (3rd decode)"), this};
+    m_nbmLateAct->setCheckable (true);
+    m_nbmLateAct->setToolTip (tr ("After the final decode, the same audio is decoded again during the next period by a "
+                                  "separate decoder; new lines arrive marked L (late), only after the anti-false filter, "
+                                  "and never start the auto-sequence. Skipped automatically when the PC has no spare time."));
+    m_nbmLateAct->setChecked (m_settings->value ("NBM/Late/On", true).toBool ());
+    connect (m_nbmLateAct, &QAction::toggled, this, [this] (bool on) {
+        m_settings->setValue ("NBM/Late/On", on);
+        LOG_INFO ("FASE TARDIVA " << (on ? "accesa" : "spenta") << " dal menu Decodifica");
+      });
+    ui->menuDecode->addAction (m_nbmLateAct);
+    // solo per le prove senza radio: NBM_LATE_SELFTEST=<wav FT8> fa girare la fase tardiva su quel periodo
+    if (qEnvironmentVariableIsSet ("NBM_LATE_SELFTEST"))
+      QTimer::singleShot (1500, this, [this] {
+          QFile f {qEnvironmentVariable ("NBM_LATE_SELFTEST")};
+          if (!f.open (QIODevice::ReadOnly)) return;
+          f.seek (44);
+          auto const b = f.readAll ();
+          m_nbmLateBuf = QVector<short> (reinterpret_cast<short const *> (b.constData ()),
+                                         reinterpret_cast<short const *> (b.constData ()) + b.size () / 2);
+          m_nbmLateUtc = QFileInfo {f.fileName ()}.baseName ().right (6);
+          m_nbmLateSnapMs = QDateTime::currentMSecsSinceEpoch ();
+          m_nbmLatePending = true;
+          nbmLateMaybeStart ();
+        });
     if (m_settings->value ("NBM/MultiAnswer/On", false).toBool ()) m_nbmMaAct->setChecked (true);
     // solo per le schermate di prova (NBM_TEST_GUI + NBM_PILEUP_DEMO): Q65 Pile-up con chiamanti finti
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_TXLIMIT_DEMO"))

@@ -3173,6 +3173,7 @@ void MainWindow::dataSink(qint64 frames)
 #endif
       if (!deferLiveAudioTestFinal)
         {
+          if (m_mode == "FT8" && !m_diskData && m_ihsym == m_hsymStop) nbmLateSnapshot ();   // D9: audio per la fase tardiva
           decode (ft8Stage, liveAudioTestFinalPeriod); //Start decoder
         }
     }
@@ -3526,7 +3527,7 @@ void MainWindow::nbmFastDecodeLine (QString message)
 
       // insert blank line for MSK144
       int ntime=6;
-      if ((m_config.insert_blank() or m_config.alert_Enabled()) && !BlankLineInserted && (text.left(ntime) != m_tBlankLine) && text.left(4).contains(four_digit_regexp) && !m_diskData) {
+      if (!m_nbmLateLine && (m_config.insert_blank() or m_config.alert_Enabled()) && !BlankLineInserted && (text.left(ntime) != m_tBlankLine) && text.left(4).contains(four_digit_regexp) && !m_diskData) {
         ui->decodedTextBrowser->new_period ();
         if (m_config.insert_blank () && (!filtered or m_config.filters_for_Wait_and_Pounce_only())) {
           QString band;
@@ -8173,6 +8174,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
           m_decoderCompletedSinceStart = true;
           completeBestSP (completedRequest);
           if (!nbmMaComplete ()) nbmHuntComplete ();   // Multi Answer e W2 prima della Caccia
+          if (decodeContext.mode == "FT8") nbmLateMaybeStart ();   // D9: fase tardiva dopo la finale
           m_activeJt9Decode = {};
           finishDecodeUi ();
           endDecode (DecodeOwner::Jt9);
@@ -18068,6 +18070,7 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
                                        bool haveFSpread, float fSpread, bool bDisplayPoints,
                                        DecodeClassification const& classification)
 {
+  if (m_mode == "FT8") nbmLateNoteDecode (decodedtext.message ());   // D9: righe gia' viste e storico dei nominativi
   // G4 popup 13: righe filtrate (DXCC, quadrati, continenti) solo in ALL.TXT
   if (m_nbmFilter.enabled && m_nbmFilter.forDecodes && !nbmFilterAccepts (decodedtext)) return;
   nbmNoteRadioDecode (decodedtext.message ());   // popup 7: unione S / R / S+R
