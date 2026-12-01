@@ -10,12 +10,14 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "Logger.hpp"
+#include "widgets/NbmMshvEngine.hpp"
 #include <QCoreApplication>
 #include <QDateTime>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
 #include <QRegularExpression>
+#include <QSettings>
 #include <QStandardPaths>
 #include <QTextStream>
 #include <QThread>
@@ -100,6 +102,37 @@ void MainWindow::nbmLateMaybeStart ()
   for (auto const& old : tmp.entryList ({"*.wav"}, QDir::Files)) tmp.remove (old);
   auto const wav = tmp.filePath (QDateTime::currentDateTimeUtc ().toString ("yyMMdd") + "_" + m_nbmLateUtc + ".wav");
   if (!writeWav (wav, m_nbmLateBuf)) {skip ("non riesco a scrivere " + wav); return;}
+  // 1.0.3: seconda fonte, il decoder FT8 di MSHV (LZ2HV, GPLv3) gia' dentro NBMODES: sui 350 periodi del 1/12
+  // aggiunge altre righe (+2,1%) rispetto a multithread + beta8 a una passata
+  if (m_settings->value ("NBM/Late/Mshv", true).toBool ())
+    {
+      if (!m_nbmLateMshv)
+        {
+          m_nbmLateMshv = new nbm::MshvEngine {this};
+          connect (m_nbmLateMshv.data (), &nbm::MshvEngine::decoded, this,
+                   [this] (QString const& u, double t, int, int db, int df, QString const& msg, bool) {
+              if (msg.trimmed ().isEmpty ()) return;
+              m_nbmLateMshvLines << QString::asprintf ("%06d%4d%5.1f%5d ~  ", u.left (6).toInt (), qBound (-99, db, 99), t, df)
+                + msg.trimmed ();
+            });
+          connect (m_nbmLateMshv.data (), &nbm::MshvEngine::finished, this, [this] {
+              if (m_mode == "FT8")
+                nbmLateIngest (m_nbmLateMshvUtc, m_nbmLateMshvLines, QStringLiteral ("MSHV"),
+                               QDateTime::currentMSecsSinceEpoch () - m_nbmLateMshvStartMs);
+              m_nbmLateMshvLines.clear ();
+            });
+        }
+      if (m_nbmLateMshv->busy ())
+        LOG_INFO ("FASE TARDIVA " << m_nbmLateUtc.toStdString () << " (MSHV): saltata, il periodo precedente non ha ancora finito");
+      else
+        {
+          if (m_nbmLateMshv->mode () != "FT8") m_nbmLateMshv->setMode ("FT8");
+          m_nbmLateMshvLines.clear ();
+          m_nbmLateMshvUtc = m_nbmLateUtc;
+          m_nbmLateMshvStartMs = now;
+          m_nbmLateMshv->decodePeriod (m_nbmLateBuf.constData (), m_nbmLateBuf.size (), m_nbmLateUtc);
+        }
+    }
   m_nbmLateBuf.clear ();
   auto const exe = QDir {QCoreApplication::applicationDirPath ()}.filePath (
 #ifdef Q_OS_WIN
@@ -141,9 +174,15 @@ void MainWindow::nbmLateFinished ()
     }
   if (m_mode != "FT8") return;
   ++m_nbmLatePeriods;
+  nbmLateIngest (utc, out.split ('\n'), QStringLiteral ("beta8"), ms);
+}
+
+// righe di una fonte della fase tardiva (decoder della beta8 a una passata o FT8 di MSHV), nel formato del decoder
+void MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, QString const& src, qint64 ms)
+{
   QRegularExpression const re {R"(^(\d{6})\s+(-?\d+)\s+(-?[\d.]+)\s+(\d+)\s+~\s+(.*)$)"};
   int lines = 0, added = 0, known = 0, rejected = 0, hidden = 0;
-  for (auto const& raw : out.split ('\n'))
+  for (auto const& raw : rawLines)
     {
       auto const l = raw.trimmed ();
       auto const m = re.match (l);
@@ -156,33 +195,33 @@ void MainWindow::nbmLateFinished ()
         {
           ++rejected;
           ++m_nbmLateRejected;
-          LOG_INFO ("FASE TARDIVA " << utc.toStdString () << ": scartata dal filtro anti-falsi (" << why.toStdString () << "): " << l.toStdString ());
+          LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): scartata dal filtro anti-falsi (" << why.toStdString () << "): " << l.toStdString ());
           continue;
         }
       m_nbmLateSeen[msg] = QDateTime::currentMSecsSinceEpoch ();
       // gli stessi filtri delle righe normali (LoTW, gia' lavorati, continenti, Filtri, parole chiave)
       {
-        DecodedText const dt {raw.trimmed ()};
+        DecodedText const dt {l};
         auto const f = decodeFilterDecision (dt, false, nullptr);
         if (!f.continueProcessing || f.filtered || (m_nbmFilter.enabled && m_nbmFilter.forDecodes && !nbmFilterAccepts (dt)))
           {
             ++hidden;
-            LOG_INFO ("FASE TARDIVA " << utc.toStdString () << ": nuova ma nascosta dai filtri: " << l.toStdString ());
+            LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): nuova ma nascosta dai filtri: " << l.toStdString ());
             continue;
           }
       }
       ++added;
       ++m_nbmLateAdded;
       // stessa riga del decoder con la marca "L" (tardiva): Attivita' di banda e ALL.TXT, niente auto-sequenza ne' PSK Reporter
-      auto const line = raw.trimmed () + " L";
-      LOG_INFO ("FASE TARDIVA " << utc.toStdString () << ": nuova " << line.toStdString ());
+      auto const line = l + " L";
+      LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): nuova " << line.toStdString ());
       m_nbmSecondChannelLine = true;
       m_nbmLateLine = true;
       nbmFastDecodeLine (line);
       m_nbmLateLine = false;
       m_nbmSecondChannelLine = false;
     }
-  LOG_INFO ("FASE TARDIVA " << utc.toStdString () << ": " << ms << " ms, " << lines << " righe, " << known << " gia' viste, "
+  LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): " << ms << " ms, " << lines << " righe, " << known << " gia' viste, "
             << added << " nuove, " << hidden << " nascoste dai filtri, " << rejected << " scartate; in sessione " << m_nbmLateAdded << " nuove in "
             << m_nbmLatePeriods << " periodi, " << m_nbmLateRejected << " scartate");
 }

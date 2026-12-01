@@ -1348,6 +1348,10 @@ private:
   QString m_nbmLateUtc;
   bool m_nbmLatePending {false};
   bool m_nbmLateLine {false};
+  QPointer<nbm::MshvEngine> m_nbmLateMshv;
+  QStringList m_nbmLateMshvLines;
+  QString m_nbmLateMshvUtc;
+  qint64 m_nbmLateMshvStartMs {0};
   qint64 m_nbmLateSnapMs {0};
   qint64 m_nbmLateStartMs {0};
   QPointer<QProcess> m_nbmLateProc;
@@ -1516,6 +1520,7 @@ private:
   void nbmLateFinished ();
   void nbmLateNoteDecode (QString const& message);
   bool nbmLatePlausible (QString const& message, QString * why);
+  void nbmLateIngest (QString const& utc, QStringList const& rawLines, QString const& src, qint64 ms);
   void nbmSdrAngelFailed (QStringList const& lines, QString const& logPath);   // G4 popup 9
   QPointer<QDialog> m_nbmAngelDlg;
   std::unique_ptr<nbm::LiveTropoData> m_nbmLt;
