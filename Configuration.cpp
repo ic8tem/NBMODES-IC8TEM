@@ -4010,6 +4010,18 @@ void Configuration::impl::read_settings ()
         }
     }
 
+  // NBMODES (1/12): 8 m (40 MHz) e 4 m (70 MHz) nell'elenco delle frequenze, una volta sola anche sugli elenchi gia' salvati
+  if (!settings_->value ("NbmBands40_70", false).toBool ())
+    {
+      FrequencyList_v2_101::FrequencyItems add;
+      for (auto const& item : FrequencyList_v2_101::default_items ())
+        if ((item.frequency_ >= 40000000u && item.frequency_ < 41000000u) || (item.frequency_ >= 70000000u && item.frequency_ < 71000000u))
+          add << item;
+      frequencies_.frequency_list_merge (add);
+      settings_->setValue ("NbmBands40_70", true);
+      LOG_INFO ("Frequenze: aggiunte " << add.size () << " voci degli 8 m (40 MHz) e dei 4 m (70 MHz)");
+    }
+
   stations_.station_list (settings_->value ("stations").value<StationList::Stations> ());
   stations_.set_tx_offsets (settings_->value ("stationsTxOffset").toMap ());   // NBMODES (R5)
 

@@ -1413,6 +1413,7 @@ private:
   void nbmSetupAircraft ();
   void nbmAircraftPoll ();
   void nbmLiveTropoOffer ();   // G4 popup 3
+  void nbmModeButtonsDialog ();   // pulsanti dei modi (come MSHV)
   // rc5: collaudo automatico completo (widgets/mainwindow_autotest.cpp)
   struct NbmAutoTest;
   std::shared_ptr<NbmAutoTest> m_nbmAuto;

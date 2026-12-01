@@ -261,6 +261,10 @@ struct MainWindow::NbmMockup
   QPointer<QWidget> qsoTop;
   QPointer<QListWidget> pileupList;
   QPointer<QLabel> pileupNote;
+  QPointer<QWidget> listsCard;
+  QPointer<QWidget> statusCard;
+  QPointer<QLabel> listsTitle;
+  QPointer<QListWidget> foxList;
   QPointer<QWidget> aside;
   QPointer<QLabel> lhCols;
   QList<QPointer<QWidget>> normalAside;
@@ -1248,14 +1252,30 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     l->setContentsMargins (12, 12, 12, 12);
     l->setSpacing (6);
     auto * head = new QHBoxLayout;
-    head->addWidget (label (tr ("Q65 Pile-up"), "nbmCardTitle", c));
+    // scheda «Code e liste» (1/12): Q65 Pile-up, coda degli Hound quando sei Fox, Multi Answer (rc6)
+    mk.listsCard = c;
+    mk.listsTitle = label (tr ("Q65 Pile-up"), "nbmCardTitle", c);
+    head->addWidget (mk.listsTitle);
     head->addStretch (1);
     mk.q65Ftol = label ({}, "nbmMuted", c);
     head->addWidget (mk.q65Ftol);
     l->addLayout (head);
     auto * cols = label (tr ("#  Freq  Call    Loc   El  Age"), "nbmMuted", c);
+    cols->setObjectName ("nbmPileupCols");
     cols->setFont (QFont {"Courier New", font ().pointSize ()});
     l->addWidget (cols);
+    // Fox: chi chiama (coda) e chi e' in QSO, come le liste di WSJT-X in modalita' Fox
+    mk.foxList = new QListWidget {c};
+    {
+      QFont mono {"Courier New", font ().pointSize ()};
+      mono.setStyleHint (QFont::Monospace);
+      mk.foxList->setFont (mono);
+    }
+    mk.foxList->setFrameShape (QFrame::NoFrame);
+    mk.foxList->setMaximumHeight (160);
+    mk.foxList->setToolTip (tr ("Fox: stations in QSO (▶) and Hounds in the queue, in order"));
+    mk.foxList->hide ();
+    l->addWidget (mk.foxList);
     // D3: chiamanti del Pile-up Q65 (elenco tsil.3q di WSJT-X, come la finestra di MSHV-IC8TEM):
     // clic = rispondi con Tx3, Ctrl+clic = togli dall'elenco
     mk.pileupList = new QListWidget {c};
@@ -1275,7 +1295,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       });
     mk.pileupList->hide ();
     l->addWidget (mk.pileupList);
-    mk.pileupNote = label (tr ("Q65 Pile-up: Decode menu (callers appear here)"), "nbmSoonNote", c);
+    mk.pileupNote = label (tr ("Lists: Q65 Pile-up (Decode menu) · Hound queue when you are Fox · Multi Answer (rc6)"), "nbmSoonNote", c);
     mk.pileupNote->setWordWrap (true);
     l->addWidget (mk.pileupNote);
     asideLayout->addWidget (c);    mk.normalAside << c;
@@ -1285,6 +1305,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * l = new QVBoxLayout {c};
     l->setContentsMargins (12, 12, 12, 12);
     l->setSpacing (6);
+    // Stato compatto, in cima alla colonna (richiesta 1/12): due colonne, carattere piu' piccolo
+    mk.statusCard = c;
+    l->setContentsMargins (12, 8, 12, 8);
+    l->setSpacing (2);
     l->addWidget (label (tr ("Status"), "nbmCardTitle", c));
     mk.statusCat = new QLabel {c};
     mk.statusTx = new QLabel {c};
@@ -1294,15 +1318,37 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     mk.statusDoppler = new QLabel {c};
     mk.statusRig->setTextFormat (Qt::RichText);
     mk.statusOp->setTextFormat (Qt::RichText);
+    auto * g = new QGridLayout;
+    g->setHorizontalSpacing (12);
+    g->setVerticalSpacing (1);
+    QFont small = font ();
+    small.setPointSizeF (small.pointSizeF () * 0.9);
     for (auto * w : {mk.statusCat.data (), mk.statusTx.data (), mk.statusRig.data (), mk.statusOp.data (),
                      mk.statusNet.data (), mk.statusDoppler.data ()})
       {
         w->setWordWrap (true);
-        l->addWidget (w);
+        w->setFont (small);
       }
+    g->addWidget (mk.statusCat, 0, 0);
+    g->addWidget (mk.statusTx, 0, 1);
+    g->addWidget (mk.statusRig, 1, 0);
+    g->addWidget (mk.statusDoppler, 1, 1);
+    g->addWidget (mk.statusOp, 2, 0, 1, 2);
+    g->addWidget (mk.statusNet, 3, 0, 1, 2);
+    g->setColumnStretch (0, 1);
+    g->setColumnStretch (1, 1);
+    l->addLayout (g);
 
     asideLayout->addWidget (c);    mk.normalAside << c;
   }
+  // ordine della colonna (1/12): Stato in alto, poi Code e liste, poi Decodifica
+  if (mk.statusCard && mk.listsCard)
+    {
+      asideLayout->removeWidget (mk.statusCard);
+      asideLayout->removeWidget (mk.listsCard);
+      asideLayout->insertWidget (0, mk.statusCard);
+      asideLayout->insertWidget (1, mk.listsCard);
+    }
   asideLayout->addStretch (1);
   bodyLayout->addWidget (aside, 1);
 
@@ -1784,7 +1830,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   statusBar ()->hide ();
   {
     auto * t = new QTimer {this};
-    connect (t, &QTimer::timeout, this, [this] {nbmRefreshStatusCard ();});
+    connect (t, &QTimer::timeout, this, [this] {
+        nbmRefreshStatusCard ();
+        static int tick = 0;
+        if (++tick % 4 == 0) nbmRefreshMockup ();   // ogni 2 s: Code e liste (coda Fox), CAT, PSK Reporter
+      });
     t->start (500);
   }
 
@@ -1923,8 +1973,31 @@ void MainWindow::nbmRefreshMockup ()
     bool const pileup = m_mode == "Q65" && m_config.special_op_id () == SpecOp::Q65_PILEUP;
     if (mk.q65Ftol)
       mk.q65Ftol->setText ((pileup ? tr ("multiple FTOL ±%1 Hz") : tr ("FTOL ±%1 Hz")).arg (ui->sbFtol->value ()));
-    if (mk.pileupNote) mk.pileupNote->setVisible (!pileup || !mk.pileupList || !mk.pileupList->count ());
-    if (mk.pileupList) mk.pileupList->setVisible (pileup && mk.pileupList->count ());
+    bool const fox = m_config.special_op_id () == SpecOp::FOX;
+    if (mk.listsTitle) mk.listsTitle->setText (fox ? tr ("Fox · Hounds") : pileup ? tr ("Q65 Pile-up") : tr ("Queues and lists"));
+    if (mk.q65Ftol) mk.q65Ftol->setVisible (!fox && m_mode == "Q65");
+    if (auto * cols = mk.listsCard ? mk.listsCard->findChild<QLabel *> ("nbmPileupCols") : nullptr) cols->setVisible (pileup);
+    if (mk.foxList)
+      {
+        if (fox)
+          {
+            QStringList rows;
+            for (auto const& c : m_foxQSOinProgress) rows << QString {"▶ %1"}.arg (c);
+            int n = 0;
+            for (auto const& h : m_houndQueue) rows << QString {"%1 %2"}.arg (++n, 2).arg (h.simplified ());
+            QStringList now;
+            for (int i = 0; i < mk.foxList->count (); ++i) now << mk.foxList->item (i)->text ();
+            if (now != rows) {mk.foxList->clear (); mk.foxList->addItems (rows);}
+          }
+        mk.foxList->setVisible (fox && mk.foxList->count ());
+      }
+    if (mk.pileupNote)
+      {
+        mk.pileupNote->setVisible (fox ? !mk.foxList || !mk.foxList->count () : (!pileup || !mk.pileupList || !mk.pileupList->count ()));
+        mk.pileupNote->setText (fox ? tr ("Fox: no Hound in the queue yet") : pileup ? tr ("Q65 Pile-up: callers appear here")
+                                    : tr ("Lists: Q65 Pile-up (Decode menu) · Hound queue when you are Fox · Multi Answer (rc6)"));
+      }
+    if (mk.pileupList) mk.pileupList->setVisible (!fox && pileup && mk.pileupList->count ());
   }
   if (mk.statusCat)
     mk.statusCat->setText (rig.isEmpty () || rig == "None" ? tr ("CAT: no radio")
@@ -5761,4 +5834,60 @@ void MainWindow::nbmSdrAngelFailed (QStringList const& lines, QString const& log
   connect (open, &QPushButton::clicked, dlg, [logPath] {QDesktopServices::openUrl (QUrl::fromLocalFile (logPath));});
   connect (closeB, &QPushButton::clicked, dlg, &QDialog::close);
   dlg->show ();
+}
+
+// ------------------------------------------------------------------ pulsanti dei modi (come i Mode Switcher Buttons di MSHV)
+void MainWindow::nbmModeButtonsDialog ()
+{
+  auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
+  if (!bars) return;
+  QDialog dlg {this};
+  dlg.setWindowTitle (tr ("Mode buttons"));
+  auto * v = new QVBoxLayout {&dlg};
+  v->setContentsMargins (16, 14, 16, 14);
+  auto * title = new QLabel {tr ("Mode buttons"), &dlg};
+  title->setObjectName ("nbmCardTitle");
+  v->addWidget (title);
+  auto * hint = new QLabel {tr ("Lit buttons appear in the Mode strip; switched off ones disappear (the mode stays in the Mode menu). "
+                                "Bands: two sets of buttons, HF or VHF/UHF, switched in View › VHF / UHF Buttons; the frequency "
+                                "of each band and mode is in File › Settings › Frequencies."), &dlg};
+  hint->setWordWrap (true);
+  hint->setObjectName ("nbmMuted");
+  v->addWidget (hint);
+  auto * box = new QGroupBox {tr ("Modes"), &dlg};
+  auto * flow = new QHBoxLayout {box};
+  flow->setSpacing (6);
+  auto const hidden = m_settings->value ("NBM/HiddenModes").toStringList ();
+  QList<QPushButton *> pills;
+  for (auto const& m : bars->modeNames ())
+    {
+      auto * b = new QPushButton {m, box};
+      b->setCheckable (true);
+      b->setProperty ("nbmPill", true);
+      b->setChecked (!hidden.contains (m));
+      b->setMinimumWidth (b->sizeHint ().width () + 8);
+      flow->addWidget (b);
+      pills << b;
+    }
+  flow->addStretch (1);
+  v->addWidget (box);
+  auto * row = new QHBoxLayout;
+  auto * all = new QPushButton {tr ("All"), &dlg};
+  auto * cancel = new QPushButton {tr ("Cancel"), &dlg};
+  auto * ok = new QPushButton {tr ("Apply"), &dlg};
+  ok->setDefault (true);
+  row->addWidget (all);
+  row->addStretch (1);
+  row->addWidget (cancel);
+  row->addWidget (ok);
+  v->addLayout (row);
+  connect (all, &QPushButton::clicked, &dlg, [&pills] {for (auto * b : pills) b->setChecked (true);});
+  connect (cancel, &QPushButton::clicked, &dlg, &QDialog::reject);
+  connect (ok, &QPushButton::clicked, &dlg, &QDialog::accept);
+  if (dlg.exec () != QDialog::Accepted) return;
+  QStringList off;
+  for (auto * b : pills) if (!b->isChecked ()) off << b->text ();
+  m_settings->setValue ("NBM/HiddenModes", off);
+  bars->setHiddenModes (off);
+  LOG_INFO ("Pulsanti dei modi: nascosti " << (off.isEmpty () ? QString {"nessuno"} : off.join (", ")).toStdString ());
 }
