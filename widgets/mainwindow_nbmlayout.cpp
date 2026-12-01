@@ -5521,7 +5521,14 @@ void MainWindow::nbmHuntCollect (DecodedText const& d)
       m_nbmHuntPeriod = period;
       m_nbmHuntCands.clear ();
     }
-  if (d.message ().startsWith (QStringLiteral ("CQ ")) && !d.isLowConfidence ()) m_nbmHuntCands.push_back (d);
+  if (d.isLowConfidence ()) return;
+  auto const msg = d.message ().trimmed ();
+  if (msg.startsWith (QStringLiteral ("CQ "))) {m_nbmHuntCands.push_back (d); return;}
+  // 1/12: chi mi chiama (risposta al mio CQ: locatore o rapporto, non la chiusura di un QSO)
+  auto const w = msg.split (' ', Qt::SkipEmptyParts);
+  if (m_nbmHunt.answerCallers && w.size () >= 2 && w[0] == m_config.my_callsign ()
+      && !(w.size () >= 3 && (w[2] == QLatin1String ("73") || w[2] == QLatin1String ("RR73") || w[2] == QLatin1String ("RRR"))))
+    m_nbmHuntCands.push_back (d);
 }
 
 void MainWindow::nbmHuntSet (bool on, QString const& why)
@@ -5570,6 +5577,8 @@ void MainWindow::nbmHuntQsoLogged ()
     }
   m_nbmHuntTarget.clear ();
   m_nbmHuntTries = 0;
+  // 1/12: l'RR73 (o il 73) appena partito resta in aria per tutto il periodo: niente CQ ne' nuove chiamate
+  m_nbmHuntHoldUntil = QDateTime::currentMSecsSinceEpoch () + qint64 ((m_TRperiod > 0 ? m_TRperiod : 15.0) * 1000.0) + 500;
   if (m_nbmHunt.listenEvery > 0 && m_nbmHunt.listenCycles > 0 && m_nbmHuntQsos % m_nbmHunt.listenEvery == 0)
     m_nbmHuntListen = m_nbmHunt.listenCycles;
   LOG_INFO ("CACCIA QSO " << m_nbmHuntQsos << "/" << m_nbmHunt.qsoLimit);
@@ -5592,6 +5601,13 @@ void MainWindow::nbmHuntComplete ()
     {
       nbmHuntSet (false, tr ("%1 QSOs reached").arg (m_nbmHunt.qsoLimit));
       if (m_auto) auto_tx_mode (false);
+      return;
+    }
+  // 1/12: QSO appena chiuso, il messaggio finale sta ancora andando in aria (prima passava al CQ dopo 1 s)
+  if (now < m_nbmHuntHoldUntil || (m_transmitting && (m_ntx == 4 || m_ntx == 5)))
+    {
+      LOG_INFO ("CACCIA attendo la fine dell'RR73/73 prima di cambiare messaggio");
+      nbmHuntUpdate ();
       return;
     }
   // QSO in corso: lo porta avanti l'auto-sequenza
@@ -5634,10 +5650,14 @@ void MainWindow::nbmHuntComplete ()
   DecodedText const * best = nullptr;
   int bestScore = -1;
   QString bestReason;
-  if (m_nbmHunt.autoAnswer && !(m_nbmHunt.alternate && !m_nbmHuntLastCq && m_nbmHunt.autoCq))
+  bool const answerCq = m_nbmHunt.autoAnswer && !(m_nbmHunt.alternate && !m_nbmHuntLastCq && m_nbmHunt.autoCq);
+  if (m_logBook.countries ()) m_nbmHunt.myContinent = AD1CCty::continent (m_logBook.countries ()->lookup (m_config.my_callsign ()).continent);
+  if (answerCq || m_nbmHunt.answerCallers)
     {
       for (auto const& d : m_nbmHuntCands)
         {
+          bool const callsMe = !d.message ().startsWith (QStringLiteral ("CQ "));
+          if (callsMe ? !m_nbmHunt.answerCallers : !answerCq) continue;
           auto const facts = classifyDecode (d, m_mode, m_currentBandPeriod, m_logBook, &m_config.lotw_users ());
           if (facts.sender.isEmpty () || facts.sender == m_config.my_callsign ()) continue;
           nbm::HuntCandidate c;
@@ -5650,6 +5670,13 @@ void MainWindow::nbmHuntComplete ()
           c.lotw = std::find (facts.highlights.begin (), facts.highlights.end (), DecodeHighlightingModel::Highlight::LotW) != facts.highlights.end ();
           c.heardMe = nbm::pskHeardMe ().contains (facts.sender);
           c.continent = facts.entity ? AD1CCty::continent (facts.entity->continent) : QString {};
+          c.callsMe = callsMe;
+          {
+            QString dc, dg;
+            d.deCallAndGrid (dc, dg);
+            auto const grid = facts.grid.isEmpty () ? dg : facts.grid;
+            c.km = nbm::gridDistanceKm (m_config.my_grid (), grid);
+          }
           QString reason;
           int const sc = nbm::huntScore (m_nbmHunt, c, &reason);
           if (sc > bestScore) {bestScore = sc; best = &d; bestReason = reason;}
@@ -5720,6 +5747,8 @@ void MainWindow::nbmHuntUpdate ()
   QStringList crit;
   if (m_nbmHunt.newDxcc) crit << tr ("new DXCC");
   if (m_nbmHunt.newGridBand) crit << tr ("new grid/band");
+  if (m_nbmHunt.farthest) crit << tr ("farthest");
+  if (m_nbmHunt.answerCallers) crit.prepend (tr ("who calls me"));
   parts << tr ("next criterion: %1 on %2").arg (crit.isEmpty () ? tr ("priority queue only") : crit.join (", "), m_currentBandPeriod);
   parts << tr ("QSOs in this session %1 / %2").arg (m_nbmHuntQsos).arg (m_nbmHunt.qsoLimit);
   if (m_nbmHunt.autoCq) parts << tr ("Auto CQ %1/%2").arg (m_nbmHuntCq).arg (m_nbmHunt.autoCqTimes);

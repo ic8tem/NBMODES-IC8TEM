@@ -57,6 +57,8 @@ jobs:
           della frequenza la abbassa di uno, clic destro la alza; filtro del log come JTDX in Impostazioni › Generale
           («Usa il nominativo attuale», «Filtra il log a partire da data/ora»); il collaudo automatico passa ALLCALL7
           al decoder.
+          Caccia W&P+: «fuori dal mio continente» al posto di «fuori Europa», criterio «il più lontano», risposta a
+          chi mi chiama dopo il CQ; dopo l'RR73 o il 73 non passa più al CQ a metà periodo. Crediti del decoder LDPC.
 
           1.0.0-rc5c (1/12 mattina). Come la rc5b, in piu': i modi tolti (FST4, FST4W, JT4, JT9, JTTY) escono
           dall'elenco delle frequenze; 8 m (40,680 FT8, 40,662 WSPR) e 4 m nell'elenco e nei pulsanti delle bande HF;

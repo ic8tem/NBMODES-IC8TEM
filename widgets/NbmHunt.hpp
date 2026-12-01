@@ -27,7 +27,10 @@ namespace nbm
     bool lotwOnly {false};
     bool pskFirst {true};
     int minSnr {-18};
-    QString continents {"*"};      // "*" = tutti, altrimenti sigle separate da spazio (EU AS ...)
+    QString continents {"*"};      // "*" = tutti, "!MY" = fuori dal proprio continente, altrimenti sigle (EU AS ...)
+    bool farthest {false};         // 1/12: criterio «il piu' lontano» (distanza dal mio locatore)
+    bool answerCallers {true};     // 1/12: rispondi a chi mi chiama dopo il mio CQ
+    QString myContinent;           // non salvato: continente del mio nominativo
     bool autoCq {true};
     int autoCqTimes {10};
     bool autoAnswer {true};
@@ -54,11 +57,15 @@ namespace nbm
     bool workedCallBand {false};
     bool lotw {false};
     bool heardMe {false};
+    bool callsMe {false};          // mi chiama (risposta al mio CQ)
+    int km {-1};                   // distanza dal mio locatore, -1 se non nota
     QString continent;
   };
 
   // posizione nella coda (0 = primo) o -1; punteggio per gli altri (piu' alto = prima); <0 = da scartare
   int huntScore (HuntSettings const&, HuntCandidate const&, QString * reason);
+  // distanza in km fra due locatori (4 o 6 caratteri), -1 se uno non e' valido
+  int gridDistanceKm (QString const& a, QString const& b);
 
   // ultimo tasto o clic dell'operatore (per lo stop per inattivita')
   qint64 lastUserInputMs ();

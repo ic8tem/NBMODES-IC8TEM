@@ -13433,6 +13433,14 @@ Controlla l&apos;antenna</translation>
         <source>Decoders in use and their CPU load; choose which ones to run</source>
         <translation>Decoder in uso e loro carico di CPU; scegli quali far girare</translation>
     </message>
+    <message>
+        <source>farthest</source>
+        <translation>il più lontano</translation>
+    </message>
+    <message>
+        <source>who calls me</source>
+        <translation>chi mi chiama</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -13873,6 +13881,18 @@ Controlla l&apos;antenna</translation>
     <message>
         <source>air.</source>
         <translation>aereo</translation>
+    </message>
+    <message>
+        <source>calls me, %1 km</source>
+        <translation>mi chiama, %1 km</translation>
+    </message>
+    <message>
+        <source>calls me</source>
+        <translation>mi chiama</translation>
+    </message>
+    <message>
+        <source>farthest, %1 km</source>
+        <translation>il più lontano, %1 km</translation>
     </message>
 </context>
 <context>
@@ -19798,6 +19818,18 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <source>Click to remove %1 from the queue</source>
         <translation>Clic per togliere %1 dalla coda</translation>
+    </message>
+    <message>
+        <source>outside my continent</source>
+        <translation>fuori dal mio continente</translation>
+    </message>
+    <message>
+        <source>Farthest first (distance from my locator)</source>
+        <translation>Prima il più lontano (distanza dal mio locatore)</translation>
+    </message>
+    <message>
+        <source>Answer who calls me (replies to my CQ come first)</source>
+        <translation>Rispondi a chi mi chiama (le risposte al mio CQ vengono prima)</translation>
     </message>
 </context>
 <context>
