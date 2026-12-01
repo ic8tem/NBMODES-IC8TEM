@@ -4724,6 +4724,34 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
+        <translation>Livello dell&apos;audio in ingresso sulla scala di WSJT-X, medio di qualche secondo. Ideale a banda tranquilla: circa 20-45 dB. Rosso: troppo basso (si perdono i deboli) o troppo alto (saturazione, si perdono decodifiche di tutti).</translation>
+    </message>
+    <message>
+        <source>too low: raise the receiver or sound card level</source>
+        <translation>troppo basso: alza il livello del ricevitore o della scheda audio</translation>
+    </message>
+    <message>
+        <source>low: a little more level would help</source>
+        <translation>basso: un po&apos; più di livello aiuterebbe</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>high: lower it a little</source>
+        <translation>alto: abbassalo un poco</translation>
+    </message>
+    <message>
+        <source>too high: overload, lower the level</source>
+        <translation>troppo alto: saturazione, abbassa il livello</translation>
+    </message>
+    <message>
+        <source>Audio &lt;b style=&apos;color:%1&apos;&gt;● %2 dB&lt;/b&gt; · %3</source>
+        <translation>Audio &lt;b style=&apos;color:%1&apos;&gt;● %2 dB&lt;/b&gt; · %3</translation>
+    </message>
+    <message>
         <source>DX cluster</source>
         <translation>DX cluster</translation>
     </message>

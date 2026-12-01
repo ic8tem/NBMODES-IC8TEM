@@ -33,8 +33,12 @@ namespace nbm
     // 0 = assente, altrimenti 4 o 6; pinned = voce a mano o dal cluster
     int lookup (QString const& call, QString * grid = nullptr, bool * pinned = nullptr) const;
     int size () const {return int (entries_.size ());}
+    // C15: locatore a 6 caratteri dato a moltissimi nominativi (es. PM86TF a 447 JA): e' un segnaposto
+    // di qualche fonte, non la posizione vera della stazione
+    bool placeholder (QString const& grid) const {return grid.size () == 6 && placeholders_.contains (grid);}
   private:
     std::vector<Entry> entries_;
+    QSet<QString> placeholders_;
   };
 
   class G7Locator : public QObject
@@ -61,6 +65,7 @@ namespace nbm
     // (stazione spostata o portatile): entra solo se sentito in almeno 3 periodi diversi, in 2 minuti diversi,
     // mai con una decodifica incerta; le voci a mano e del cluster non si toccano. Ogni caso nel registro.
     void observe (QString const& call, QString const& grid, QString const& period, int snr, bool lowConfidence);
+    void rememberLearned (QString const& call, QString const& grid);
   private:
     void tick ();
     QNetworkAccessManager * nam_;

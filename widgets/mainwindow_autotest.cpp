@@ -150,13 +150,26 @@ void MainWindow::nbmAutoTestDecoders (std::function<void ()> next)
 {
   // WAV: C:\nbtests (anche sottocartelle) e la cartella Save di NBMODES, al massimo 80, dai piu' recenti
   QFileInfoList wavs;
-  for (auto const& root : {nbtestsRoot (), m_config.save_directory ().absolutePath ()})
+  // 2/12: solo periodi registrati (aammgg_hhmmss.wav, 7,5 o 15 s a 12 kHz): nel collaudo del 1/12 sera
+  // erano finiti nell'elenco i suoni degli avvisi (CQ.wav, Wanted.wav...) e il decoder risultava a 0
+  QStringList roots {nbtestsRoot (), m_config.save_directory ().absolutePath ()};
+  // anche la cartella Save del profilo normale, quando il collaudo gira nel profilo separato
+  {
+    QDir local {QStandardPaths::writableLocation (QStandardPaths::GenericDataLocation)};
+    if (local.exists ("NBMODES-IC8TEM/save")) roots << local.absoluteFilePath ("NBMODES-IC8TEM/save");
+  }
+  QRegularExpression const period {R"(^\d{6}_\d{4,6}\.wav$)", QRegularExpression::CaseInsensitiveOption};
+  for (auto const& root : roots)
     {
       QDirIterator it {root, {"*.wav", "*.WAV"}, QDir::Files, QDirIterator::Subdirectories};
       while (it.hasNext ())
         {
           it.next ();
-          if (!it.filePath ().contains ("/risultati_")) wavs << it.fileInfo ();
+          auto const fi = it.fileInfo ();
+          if (it.filePath ().contains ("/risultati_")) continue;
+          if (!period.match (fi.fileName ()).hasMatch ()) continue;
+          if (fi.size () < 150000 || fi.size () > 400000) continue;
+          wavs << fi;
         }
     }
   std::sort (wavs.begin (), wavs.end (), [] (QFileInfo const& a, QFileInfo const& b) {return a.fileName () > b.fileName ();});
@@ -180,7 +193,12 @@ void MainWindow::nbmAutoTestDecoders (std::function<void ()> next)
 #endif
     );
   QString jtdx;
-  for (auto const& c : {"C:/JTDX64/bin/jt9.exe", "C:/JTDX64/jt9.exe", "C:/JTDX_contest/bin/jt9.exe", "C:/JTDX/bin/jt9.exe"})
+  QStringList jtdxCandidates;
+  // 2/12: prima il jt9.exe accanto al JTDX scelto per l'ascolto in parallelo (es. C:/JTDX64/160-rc9/bin)
+  auto const jtdxGui = m_settings->value ("NBM/JtdxPath").toString ();
+  if (!jtdxGui.isEmpty ()) jtdxCandidates << QFileInfo {jtdxGui}.absoluteDir ().filePath ("jt9.exe");
+  jtdxCandidates << "C:/JTDX64/bin/jt9.exe" << "C:/JTDX64/jt9.exe" << "C:/JTDX_contest/bin/jt9.exe" << "C:/JTDX/bin/jt9.exe";
+  for (auto const& c : jtdxCandidates)
     if (QFileInfo::exists (c)) {jtdx = c; break;}
   nbmAutoTestLine ("INFO", QString {"decoder: %1 WAV; NBMODES %2; JTDX %3"}.arg (wavs.size ())
                    .arg (QDir::toNativeSeparators (nbmDecoder), jtdx.isEmpty () ? QStringLiteral ("non trovato") : QDir::toNativeSeparators (jtdx)));
