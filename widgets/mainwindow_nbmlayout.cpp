@@ -5480,6 +5480,22 @@ void MainWindow::nbmWideWatch ()
           LOG_INFO ("Ascolto a banda larga: " << d.size () << " frequenze in " << mode);
           nbmApplySdrConfig (true);
         });
+      // T2 (manca la segnalazione): spot al cluster solo a mano, sempre con conferma e commento modificabile
+      connect (m_nbmWide.data (), &nbm::WideWatch::spotRequested, this, [this] (double rf, QString call, QString msg, int db) {
+          if (!m_nbmCluster || !m_nbmCluster->isConnected ())
+            {
+              nbmShowError (tr ("DX cluster"), tr ("The DX cluster is not connected: connect it from Tools › DX cluster, then try again."));
+              return;
+            }
+          bool ok {false};
+          auto const mode = msg.contains (QRegularExpression {"^CQ\\b"}) ? QStringLiteral ("FT8 CQ") : QStringLiteral ("FT8");
+          auto const comment = QInputDialog::getText (this, tr ("Spot to the DX cluster"),
+              tr ("Spot %1 on %2 kHz. Comment (sent as written):").arg (call).arg (rf / 1000.0, 0, 'f', 1),
+              QLineEdit::Normal, QStringLiteral ("%1 %2 dB").arg (mode).arg (db), &ok).trimmed ();
+          if (!ok) return;
+          m_nbmCluster->sendSpot (rf / 1000.0, call, comment);
+          LOG_INFO ("Ascolto a banda larga: spot al cluster " << call.toStdString () << " " << qint64 (rf) << " Hz \"" << comment.toStdString () << "\"");
+        });
       connect (m_nbmWide.data (), &nbm::WideWatch::tuneRequested, this, [this] (double rf, int audio, QString call) {
           LOG_INFO ("Ascolto a banda larga: QSY " << qint64 (rf) << " Hz, " << call);
           if (!m_transmitting) requestNominalFrequencyChange (Frequency (qRound64 (rf)), FrequencyRequestOrigin::User);

@@ -4724,6 +4724,22 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>DX cluster</source>
+        <translation>DX cluster</translation>
+    </message>
+    <message>
+        <source>The DX cluster is not connected: connect it from Tools › DX cluster, then try again.</source>
+        <translation>Il DX cluster non è collegato: collegalo da Strumenti › DX cluster e riprova.</translation>
+    </message>
+    <message>
+        <source>Spot to the DX cluster</source>
+        <translation>Spot al DX cluster</translation>
+    </message>
+    <message>
+        <source>Spot %1 on %2 kHz. Comment (sent as written):</source>
+        <translation>Spot di %1 su %2 kHz. Commento (inviato così com&apos;è):</translation>
+    </message>
+    <message>
         <source>Slot %1: %2%3
 Step: %4 · try %5 of %6
 Last message sent: %7
@@ -19762,6 +19778,18 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
 </context>
 <context>
     <name>nbm::WideWatch</name>
+    <message>
+        <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
+        <translation>Doppio clic: porta la radio lì e il nominativo in DX Call · tasto destro: spot al DX cluster</translation>
+    </message>
+    <message>
+        <source>Spot %1 to the DX cluster…</source>
+        <translation>Spot di %1 al DX cluster…</translation>
+    </message>
+    <message>
+        <source>Tune the radio there</source>
+        <translation>Porta la radio lì</translation>
+    </message>
     <message>
         <source>Whole segment</source>
         <translation>Segmento intero</translation>

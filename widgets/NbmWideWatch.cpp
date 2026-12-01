@@ -11,6 +11,7 @@
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QTableWidget>
+#include <QMenu>
 #include <QVBoxLayout>
 #include "Logger.hpp"
 #include "qt_helpers.hpp"
@@ -74,7 +75,26 @@ namespace nbm
     table_->setShowGrid (false);
     table_->setEditTriggers (QAbstractItemView::NoEditTriggers);
     table_->setSelectionBehavior (QAbstractItemView::SelectRows);
-    table_->setToolTip (tr ("Double click: tune the radio there and put the call in DX Call"));
+    table_->setToolTip (tr ("Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster"));
+    table_->setContextMenuPolicy (Qt::CustomContextMenu);
+    connect (table_, &QWidget::customContextMenuRequested, this, [this] (QPoint const& p) {
+        int const r = table_->rowAt (p.y ());
+        if (r < 0) return;
+        double const mhz = table_->item (r, 1)->text ().toDouble ();
+        int const audio = table_->item (r, 3)->text ().toInt ();
+        int const db = table_->item (r, 2)->text ().toInt ();
+        auto const msg = table_->item (r, 4)->text ();
+        auto const words = msg.split (' ', SkipEmptyParts);
+        QString call;
+        if (words.size () >= 2) call = words[0] == "CQ" ? words.value (words.size () >= 3 && words[1].size () <= 3 ? 2 : 1) : words[1];
+        if (call.isEmpty () || call.startsWith ('<')) return;
+        QMenu m;
+        auto * spot = m.addAction (tr ("Spot %1 to the DX cluster…").arg (call));
+        auto * tune = m.addAction (tr ("Tune the radio there"));
+        auto * got = m.exec (table_->viewport ()->mapToGlobal (p));
+        if (got == spot) Q_EMIT spotRequested (mhz * 1e6 + audio, call, msg, db);
+        else if (got == tune) Q_EMIT tuneRequested (mhz * 1e6, audio, call);
+      });
     v->addWidget (table_, 1);
     status_ = new QLabel {this};
     status_->setObjectName ("nbmMuted");
