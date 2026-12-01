@@ -199,7 +199,7 @@ namespace
       (
        sinks::file::make_collector
        (
-        keywords::max_files = 10
+        keywords::max_files = 30
         , keywords::target = app_data.absoluteFilePath ("verbose-logs").toStdWString ()
         )
        );
@@ -212,8 +212,12 @@ namespace
        << "][" << trivial::severity
        << "] " << expr::message
        );
-    // Hamlib "trace" polling is extremely chatty: keep its debug and above.
-    nbm_sink->set_filter (!(channel == "RIGCTRL" && severity < trivial::debug));
+    // Hamlib: il polling a livello debug era il 92% del registro (1 MB ogni 3 minuti, registro del 1/12):
+    // si tiene da info in su; NBM_RIG_DEBUG=1 rimette il debug per chi deve studiare il CAT.
+    if (qEnvironmentVariableIsSet ("NBM_RIG_DEBUG"))
+      nbm_sink->set_filter (!(channel == "RIGCTRL" && severity < trivial::debug));
+    else
+      nbm_sink->set_filter (!(channel == "RIGCTRL" && severity < trivial::info));
     core->add_sink (nbm_sink);
 #endif
 

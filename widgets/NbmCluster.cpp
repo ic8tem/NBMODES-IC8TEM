@@ -4,6 +4,7 @@
 #include <QRegularExpression>
 #include <QTcpSocket>
 #include <QTimer>
+#include <QDateTime>
 
 #include "Logger.hpp"
 #include "qt_helpers.hpp"
@@ -120,7 +121,9 @@ namespace nbm
 
   void ClusterClient::onConnected ()
   {
-    failures_ = 0;
+    // 1/12 (S50CLX: «logging in too quickly, banned»): i tentativi si azzerano solo dopo un collegamento
+    // rimasto su almeno 2 minuti, non appena il server accetta la connessione
+    connectedMs_ = QDateTime::currentMSecsSinceEpoch ();
     LOG_INFO ("DX cluster: collegato a " << current_);
     Q_EMIT stateChanged (tr ("connected"));
   }
@@ -129,13 +132,26 @@ namespace nbm
   {
     loggedIn_ = false;
     if (!wanted_) return;
+    auto const now = QDateTime::currentMSecsSinceEpoch ();
+    if (connectedMs_ && now - connectedMs_ > 120000) {failures_ = 0; quickDrops_ = 0;}
+    else if (connectedMs_ && now - connectedMs_ < 20000) ++quickDrops_;
+    connectedMs_ = 0;
     ++failures_;
     Q_EMIT stateChanged (tr ("disconnected"));
     if (settings_.autoReconnect && !retry_->isActive ())
       {
-        int const wait = qMin (60, 5 * failures_);
-        LOG_INFO ("DX cluster: nuovo tentativo tra " << wait << " s");
-        retry_->start (wait * 1000);
+        // attesa crescente: 30 s, 1, 2, 4, 8 minuti, poi 15 minuti; mai prima della fine del blocco del server
+        qint64 wait = qMin<qint64> (900, 30LL << qMin (failures_ - 1, 5));
+        if (bannedUntilMs_ > now) wait = qMax<qint64> (wait, (bannedUntilMs_ - now) / 1000 + 30);
+        if (quickDrops_ >= 2)
+          {
+            LOG_WARN ("DX cluster " << current_ << ": il server chiude subito il collegamento (" << quickDrops_
+                      << " volte). Se un altro programma usa lo stesso nominativo su questo cluster, i due si scalzano a vicenda: "
+                         "usa un SSID diverso (es. " << settings_.callsign.toStdString () << "-2)");
+            Q_EMIT stateChanged (tr ("closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)").arg (settings_.callsign));
+          }
+        LOG_INFO ("DX cluster: nuovo tentativo tra " << wait << " s (tentativo " << failures_ << ")");
+        retry_->start (int (wait * 1000));
       }
   }
 
@@ -168,6 +184,7 @@ namespace nbm
     buffer_ += socket_->readAll ();
     // prompt senza a capo: "login:", "Please enter your call:", "password:"
     auto const pending = QString::fromLatin1 (buffer_).toLower ();
+    checkServerNotice (pending);
     if (!loggedIn_ && (pending.contains ("login:") || pending.contains ("your call") || pending.contains ("call:")))
       {
         socket_->write (settings_.callsign.toLatin1 () + "\r\n");
@@ -193,9 +210,26 @@ namespace nbm
       {
         auto const text = QString::fromLatin1 (buffer_.left (nl)).remove ('\r').remove (QChar {7});
         buffer_.remove (0, nl + 1);
+        checkServerNotice (text);
         Q_EMIT line (text);
         ClusterSpot s;
         if (ClusterSpot::parse (text, s)) Q_EMIT spot (s);
+      }
+  }
+
+  // 1/12: avvisi del server (DXSpider/CC Cluster): blocco per accessi troppo rapidi
+  void ClusterClient::checkServerNotice (QString const& text)
+  {
+    static QRegularExpression const re {R"((?:banned for|delayed for)\s+(\d+)\s*sec)", QRegularExpression::CaseInsensitiveOption};
+    auto const m = re.match (text);
+    if (!m.hasMatch () && !text.contains ("too quickly", Qt::CaseInsensitive)) return;
+    int const secs = m.hasMatch () ? m.captured (1).toInt () : 300;
+    auto const until = QDateTime::currentMSecsSinceEpoch () + qint64 (secs) * 1000;
+    if (until > bannedUntilMs_)
+      {
+        bannedUntilMs_ = until;
+        LOG_WARN ("DX cluster " << current_ << ": il server blocca gli accessi per " << secs << " s (troppi collegamenti ravvicinati): si riprova dopo");
+        Q_EMIT stateChanged (tr ("the server blocks logins for %1 s: retrying later").arg (secs));
       }
   }
 }
