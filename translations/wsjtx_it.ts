@@ -1908,6 +1908,10 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <source>or since</source>
         <translation>oppure dal</translation>
     </message>
+    <message>
+        <source>Alert sounds</source>
+        <translation>Avvisi sonori</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

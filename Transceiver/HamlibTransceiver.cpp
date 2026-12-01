@@ -477,6 +477,10 @@ HamlibTransceiver::HamlibTransceiver (logger_type * logger,
                   m_->set_conf ("rts_state", params.rts_high ? "ON" : "OFF");
                 }
             }
+          // NBMODES (1/12, registro IC-7300 13:19:48 UTC): una sola risposta persa del CI-V («Communication bus
+          // error» dopo 1 s, con trame asincrone CI-V Transceive in mezzo) chiudeva il controllo della radio.
+          // Hamlib riprova la lettura 3 volte invece di 1 prima di dare errore.
+          try {m_->set_conf ("retry", "3");} catch (...) {}
           break;
 
         case RIG_PORT_NETWORK:

@@ -8640,6 +8640,11 @@ void MainWindow::guiUpdate()
             if(m_mode=="FST4W") f0=ui->WSPRfreqSpinBox->value() - m_operatingFrequency.audioOffset () + 1.5*dfreq;
             int nwave=(nsym+2)*nsps;
             int icmplx=0;
+            if (nwave > int (sizeof foxcom_.wave / sizeof foxcom_.wave[0]))   // T1: FST4 lunghi tolti (D6)
+              {
+                LOG_WARN ("TX FST4: periodo troppo lungo per NBMODES (" << m_TRperiod << " s), trasmissione rifiutata");
+                return;
+              }
             gen_fst4wave_(const_cast<int *>(itone),&nsym,&nsps,&nwave,
                           &fsample,&hmod,&f0,&icmplx,foxcom_.wave,foxcom_.wave);
           }

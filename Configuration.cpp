@@ -3426,6 +3426,8 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     scroll->setWidget (notify_page_);
     int const at = ui_->configuration_tabs->indexOf (ui_->colors_tab);
     ui_->configuration_tabs->insertTab (at, scroll, tr ("Notifications"));
+    // 1/12: la scheda «Alerts» di WSJT-X era tradotta anch'essa «Notifiche»: due schede con lo stesso nome
+    ui_->configuration_tabs->setTabText (ui_->configuration_tabs->indexOf (ui_->alerts_tab), tr ("Alert sounds"));
     ui_->configuration_tabs->setTabText (at + 1, tr ("Log and LoTW"));
     for (QWidget * w : {static_cast<QWidget *> (ui_->highlighting_list_view), static_cast<QWidget *> (ui_->highlighting_actions_tool_button),
                         static_cast<QWidget *> (ui_->move_highlighting_up_push_button), static_cast<QWidget *> (ui_->move_highlighting_down_push_button),

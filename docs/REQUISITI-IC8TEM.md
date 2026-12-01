@@ -4,9 +4,9 @@ Lista di controllo obbligatoria: prima di ogni versione di collaudo (RC) ogni vo
 come FATTO, PARZIALE o NON ANCORA, e l'elenco va riportato a IC8TEM con la versione.
 Stato aggiornato al 29/11/2026 (rc3).
 
-## Elenco delle funzioni: codifica e inserimento nelle release (1/12 13:10)
+## Elenco delle funzioni: codifica e inserimento nelle release (1/12 15:45)
 Codifica = quanta parte della funzione e' scritta e compilata (con prove in simulazione o nei test automatici).
-Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (bozza su GitHub). Pronte: rc5d e rc5e (bozze); rc5f in compilazione (stato al 1/12 13:10).
+Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (bozza su GitHub). Pronte: rc5d, rc5e, rc5f (bozze). Prossime: 1.0.1 (2/12 13:30: C14, N5, T1, M1, M2, M4 + correzioni), 1.0.2 (T2, S7, B1, B2), poi 1.0.3...
 
 | Funzione | Codifica | Release | Dove |
 |---|---|---|---|
@@ -22,11 +22,11 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | WAV registrati di partenza (7 giorni) | 100% | 100% | rc5d |
 | Modi tolti fuori dalle frequenze; 8 m e 4 m; pulsanti dei modi come MSHV | 100% | 100% | rc5d |
 | C1-C12 colori delle decodifiche come JTDX | 100% | 100% | rc4a |
-| C13 scheda Notifiche come JTDX. Mancano «Other standard message», RR73/73, invertiti, Markers, Show DX | 90% | 90% | rc5d |
+| C13 scheda Notifiche come JTDX. Mancano «Other standard message», RR73/73, invertiti, Markers, Show DX | 90% | 90% | rc5d; 1.0.1: scheda «Alerts» rinominata «Avvisi sonori» (c'erano due «Notifiche»); «non mostrarli» e «Nascondi gia' lavorati» sono la stessa opzione (verificato) |
 | A2-A4 doppio clic con LoTW, DXCC su ogni riga, registro dettagliato, JTDX in parallelo | 100% | 100% | rc4i-rc4j |
 | A6 collaudo automatico completo (senza radio) | 100% | 100% | rc5d (con ALLCALL7 al decoder) |
 | L5 filtro del log come JTDX (nominativo attuale, da data/ora) | 100% | 100% | rc5d |
-| W1 Caccia W&P+ | 95% | 90% | rc4o; rc5d: fuori dal mio continente, il piu' lontano, chi mi chiama, RR73 tenuto; 5% = prova in aria |
+| W1 Caccia W&P+ | 98% | 90% | rc4o-rc5d; 1.0.1 dal registro del 1/12: chi chiama resta 4 periodi, QSO contato una volta, prove entro il watchdog; 2% = prova in aria |
 | W2 auto-sequenza che segue chi risponde dopo un cambio di chiamata | 100% | 0% | rc5f (per il collaudo di mercoledi' 2/12 in 144 con il K3) |
 | U2 aggiornamenti silenziosi con riavvio automatico | 100% | 100% | rc5d (va installata a mano una volta) |
 | R1-R5, R7 TCI, split, ALC/ROS, offset transverter, server rigctld e TCI | 100% | 100% | rc2-rc4a |
@@ -35,7 +35,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | R9 IC-7610 Main+Sub insieme | 0% | 0% | nel piano |
 | R10 Hamlib 5 facoltativo | 100% | 100% | rc4k-h5 (prova) |
 | M3 FT8 Activity del mercoledi' | 100% | 100% | rc4a |
-| M1, M2, M4 Multi Answer di MSHV | 90% | 0% | rc5f coda e uno slot alla volta; 1.0.1 slot simultanei FT8 come il Fox (onda unica, 60 Hz fra gli slot, verificata con il decoder: 3 messaggi su 3, SMSG compreso), SMSG, sblocco; 10% = prova in aria |
+| M1, M2, M4 Multi Answer di MSHV | 90% | 0% | rc5f coda e uno slot; 1.0.1 slot simultanei FT8 come il Fox, SMSG, sblocco (3 messaggi su 3 decodificati); 10% = prova in aria |
 | B1, B2 bande nuove e coppie RX/TX | 30% | 0% | 40 e 70 MHz in elenco (rc5d); coppie RX/TX da chiarire |
 | E1-E5 errori, log, primo avvio, importazione | 100% | 100% | rc3-rc4a |
 | X1, X3, X7 bozze, collaudi automatici, CI per Windows 7 | 100% | 100% | rc3-rc4j; rc5c fermata al pacchetto .nbmpkg, corretta nella rc5d |
@@ -47,10 +47,10 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | D1-D6 Q65, drift, Pile-up, modi MS di MSHV, NB2, AP storico, decoder SD, superldpc | 100% | 100% | rc4a-rc4k |
 | D7 controllo contro i falsi a9 (zip delle decodifiche dubbie) | 100% | 100% | rc5d; da confermare in aria |
 | P1, P2 sonda GPU, ALL.TXT mensile, WAV | 100% | 100% | rc4a |
-| T1 meno RAM/CPU (GUI -40 MB) | 80% | 80% | rc4k; secondo giro sul tuo PC |
+| T1 meno RAM/CPU (GUI -40 MB) | 90% | 80% | rc4k; 1.0.1: onda di trasmissione da 348 a 58 MB (FST4 lunghi tolti), registro dettagliato 12 volte piu' piccolo; misura sul tuo PC |
 | N1 reti dei ping MSK144 | 100% | 100% | rc4l-rc4m |
 | N2 decodifiche dubbie FT8/FT4 (solo nel registro) | 100% | 100% | rc4l-rc4p |
-| N5 decodifiche false nei modi MS | 15% | 0% | servono disturbi o registrazioni vere |
+| N5 decodifiche false nei modi MS | 15% | 0% | servono registrazioni vere dei modi MS con false decodifiche; in 1.0.1 se arrivano i WAV |
 | N6 canali dell'ascolto a banda larga | 0% | 0% | — |
 | T2 ascolto HF a banda larga | 80% | 60% | rc4b + rc4m; manca la segnalazione |
 | T3 segnalazione DX multimodo HF | 0% | 0% | — |
@@ -60,9 +60,12 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | S8 IC-7610 diretto (D3XX) e censimento | 70% | 70% | rc4b |
 | S3, S4, S6 SoapySDR, librerie dirette, OpenHPSDR; rtl_tcp/SpyServer/KiwiSDR | 0% | 0% | dopo il 4/12 |
 | C14 colore che resta: locatore dalla memoria (in aria, poi CALL3.TXT) | 100% | 0% | rc5f |
-| C15 locatori cambiati imparati e scritti in CALL3.TXT (regola ora, rete neurale dopo, sui dati raccolti) | 60% | 0% | rc5f |
 | L6 utenti LoTW per data dell'ultimo caricamento | 100% | 0% | rc5f |
-| **Media delle 52 righe** | **73%** | **64%** | rc5f in compilazione |
+| R11 IC-7300: un errore isolato del CI-V chiudeva il controllo della radio (13:19:48 UTC) | 100% | 0% | 1.0.1: Hamlib riprova 3 volte invece di 1; consiglio: CI-V Transceive OFF e nessun altro programma sullo stesso CI-V |
+| X9 cluster S50CLX: accessi troppo rapidi e blocco del server | 100% | 0% | 1.0.1: attese crescenti, rispetto del «banned for N s», avviso se un altro programma usa lo stesso nominativo |
+| G22 decodifiche nere, stile scuro = tema Notte, orologio tolto dalla legenda, scheda Registro e LoTW riordinata e tradotta | 100% | 0% | 1.0.1 |
+| C15 locatori cambiati (dal registro 1/12: UX7QV, 9A4ZM, PD1UM aggiornati in aria) | 60% | 100% | rc5f regola; rete neurale quando ci sono abbastanza righe LOCATORI |
+| **Media delle 55 righe** | **76%** | **62%** | 1.0.1 in preparazione (consegna 2/12 ore 13:30) |
 
 ## Avanzamento al 30/11 sera (stima della compilazione delle funzioni, rc4m)
 Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno in simulazione o in CI.

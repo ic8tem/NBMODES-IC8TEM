@@ -80,7 +80,7 @@ subroutine foxgen(bSuperFox,fname)
   use ft8_codec_context, only: get_ft8_codec_state
   use packjt77, only: pack77_state
   parameter (NN=79,ND=58,NSPS=4*1920)
-  parameter (NWAVE=(160+2)*134400*4) !the biggest waveform we generate (FST4-1800 at 48kHz)
+  parameter (NWAVE=(85+2)*41472*4) !the biggest waveform we generate (FST4-1800 at 48kHz)
   logical*1 bSuperFox,bMoreCQs,bSendMsg
   character*(*) fname
   character*40 cmsg,cmsg2
