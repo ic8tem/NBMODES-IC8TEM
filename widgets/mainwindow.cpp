@@ -2112,9 +2112,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
             });
           return a;
         };
-      add (tr ("Colour every line (CQ, reports, RRR, 73)"), "NBM/ColorEveryLine", true);
+      add (tr ("Colour every line (CQ, reports, RRR, 73)"), "NBM/ColorEveryLine", false);
       sub->addSeparator ();
-      add (tr ("Green background"), "NBM/WorkedBackground", true);
+      add (tr ("Green background"), "NBM/WorkedBackground", false);
       auto * strike = add (tr ("Strikethrough"), "NBM/WorkedStrike", true);
       auto * under = add (tr ("Underline"), "NBM/WorkedUnderline", false);
       connect (strike, &QAction::toggled, under, [under] (bool on) {if (on) under->setChecked (false);});
