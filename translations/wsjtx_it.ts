@@ -11806,6 +11806,38 @@ Manda a Claude il file:
         <translation>Collaudo automatico</translation>
     </message>
     <message>
+        <source>Worked and ignored stations</source>
+        <translation>Stazioni lavorate e ignorate</translation>
+    </message>
+    <message>
+        <source>not on LoTW</source>
+        <translation>non su LoTW</translation>
+    </message>
+    <message>
+        <source>whitelist</source>
+        <translation>lista bianca</translation>
+    </message>
+    <message>
+        <source>worked before</source>
+        <translation>lavorati prima</translation>
+    </message>
+    <message>
+        <source>worked today</source>
+        <translation>lavorati oggi</translation>
+    </message>
+    <message>
+        <source>ignore list</source>
+        <translation>elenco ignorati</translation>
+    </message>
+    <message>
+        <source>Territories</source>
+        <translation>Territori</translation>
+    </message>
+    <message>
+        <source>the territories are set in Settings</source>
+        <translation>i territori si impostano nelle Impostazioni</translation>
+    </message>
+    <message>
         <source>TX power %1 · SWR %2</source>
         <translation>Potenza TX %1 · ROS %2</translation>
     </message>

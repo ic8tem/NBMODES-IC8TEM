@@ -3391,15 +3391,16 @@ void MainWindow::nbmFilterDialog ()
   auto * dxNo = dx.second;
   auto * grYes = gr.first;
   auto * grNo = gr.second;
+  // «Si applica a»: pillole come i continenti (stile YA-NEC, 1/12)
   auto * optBox = new QGroupBox {tr ("Applies to"), &dlg};
-  auto * og = new QGridLayout {optBox};
-  og->setHorizontalSpacing (18);
-  int oi = 0;
+  auto * og = new QHBoxLayout {optBox};
+  og->setSpacing (6);
   auto check = [&] (QString const& text, QString const& key, bool def) {
-      auto * b = new QCheckBox {text, optBox};
+      auto * b = new QPushButton {text, optBox};
+      b->setCheckable (true);
+      b->setProperty ("nbmPill", true);
       b->setChecked (m_settings->value (key, def).toBool ());
-      og->addWidget (b, oi / 3, oi % 3);
-      ++oi;
+      og->addWidget (b);
       return b;
     };
   auto * fDec = check (tr ("decodes"), "NBM/Filter/ForDecodes", true);
@@ -3407,42 +3408,79 @@ void MainWindow::nbmFilterDialog ()
   auto * fWp = check (tr ("Wait and Pounce"), "NBM/Filter/ForWaitPounce", false);
   auto * fSnd = check (tr ("sound alerts"), "NBM/Filter/ForSounds", false);
   auto * onlyNew = check (tr ("only new (band)"), "NBM/Filter/OnlyNew", false);
+  og->addStretch (1);
   v->addWidget (optBox);
   {
-    // le voci del vecchio menu Decodifica › Filtri (nascondi, ignora, territori, continenti, evidenzia),
-    // ora qui come caselle: restano le stesse azioni, quindi tutto il resto del codice non cambia
-    QStringList const titles {tr ("Hide"), tr ("Ignore"), tr ("Hide by territory"), tr ("Hide by continent"),
-                              tr ("Highlight"), tr ("Highlight by territory"), tr ("Whitelist")};
-    QList<QList<QAction *>> blocks {{}};
-    for (auto * a : ui->menuFilters->actions ())
+    // le voci del vecchio menu Decodifica › Filtri, in stile YA-NEC (1/12): due schede con una tabella di
+    // pillole da accendere al posto delle lunghe caselle. «Nascondi per continente» non c'e' piu': lo fanno
+    // le pillole dei continenti qui sopra (le vecchie voci si spengono all'Applica).
+    auto pill = [] (QAction * a, QString const& text, QWidget * parent) {
+        auto * b = new QPushButton {text, parent};
+        b->setCheckable (true);
+        b->setProperty ("nbmPill", true);
+        b->setChecked (a->isChecked ());
+        b->setToolTip (a->text ().remove ('&'));
+        b->setMinimumWidth (qMax (40, b->sizeHint ().width () + 8));
+        QObject::connect (b, &QPushButton::toggled, a, [a] (bool on) {if (a->isChecked () != on) a->trigger ();});
+        return b;
+      };
+    auto rowLabel = [] (QString const& t, QWidget * parent) {
+        auto * l = new QLabel {t, parent};
+        l->setStyleSheet ("font-weight: 600;");
+        return l;
+      };
+    auto * cards = new QHBoxLayout;
+    cards->setSpacing (10);
+
+    // scheda 1: nascondi / ignora / evidenzia × lavorati prima sulla banda, oggi, elenco ignorati
+    auto * who = new QGroupBox {tr ("Worked and ignored stations"), &dlg};
+    auto * wg = new QGridLayout {who};
+    wg->setHorizontalSpacing (6);
+    wg->setVerticalSpacing (8);
+    struct Row {QString label; QList<QAction *> acts; QAction * extra; QString extraText;};
+    QList<Row> const rows {
+      {tr ("Hide"), {ui->actionHideB4, ui->actionHideToday, ui->actionHideIgnored}, m_nbmHideNonLotw, tr ("not on LoTW")},
+      {tr ("Ignore"), {ui->actionIgnoreB4, ui->actionIgnoreToday, ui->actionIgnoreIgnored}, nullptr, {}},
+      {tr ("Highlight"), {ui->actionHighlightB4, ui->actionHighlightToday, ui->actionHighlightIgnored},
+       ui->actionHighlight_Whitelist_entries, tr ("whitelist")}};
+    QStringList const cell {tr ("worked before"), tr ("worked today"), tr ("ignore list")};
+    for (int r = 0; r < rows.size (); ++r)
       {
-        if (a->isSeparator ()) {if (!blocks.last ().isEmpty ()) blocks << QList<QAction *> {}; continue;}
-        if (a->isCheckable () && a->isVisible ()) blocks.last () << a;
+        wg->addWidget (rowLabel (rows[r].label, who), r + 1, 0);
+        for (int c = 0; c < rows[r].acts.size (); ++c)
+          if (rows[r].acts[c]) wg->addWidget (pill (rows[r].acts[c], cell[c], who), r + 1, c + 1);
+        if (rows[r].extra) wg->addWidget (pill (rows[r].extra, rows[r].extraText, who), r + 1, 4);
       }
-    auto * grid = new QGridLayout;
-    grid->setHorizontalSpacing (10);
-    grid->setVerticalSpacing (8);
-    int bi = 0;
-    for (auto const& block : blocks)
+    wg->setColumnStretch (5, 1);
+    cards->addWidget (who, 1);
+
+    // scheda 2: territori 1-4 (definiti in Impostazioni), nascondi o evidenzia
+    auto * terr = new QGroupBox {tr ("Territories"), &dlg};
+    auto * tg = new QGridLayout {terr};
+    tg->setHorizontalSpacing (6);
+    tg->setVerticalSpacing (8);
+    for (int c = 0; c < 4; ++c)
       {
-        if (block.isEmpty ()) continue;
-        auto * box = new QGroupBox {bi < titles.size () ? titles[bi] : QString {}, &dlg};
-        auto * bv = new QVBoxLayout {box};
-        bv->setSpacing (4);
-        for (auto * a : block)
-          {
-            auto * cb = new QCheckBox {a->text (), box};
-            cb->setChecked (a->isChecked ());
-            cb->setToolTip (a->toolTip ());
-            // subito, come faceva il menu
-            connect (cb, &QCheckBox::toggled, a, [a] (bool on) {if (a->isChecked () != on) a->trigger ();});
-            bv->addWidget (cb);
-          }
-        bv->addStretch (1);
-        grid->addWidget (box, bi / 3, bi % 3);
-        ++bi;
+        auto * h = new QLabel {QString::number (c + 1), terr};
+        h->setObjectName ("nbmMuted");
+        h->setAlignment (Qt::AlignCenter);
+        tg->addWidget (h, 0, c + 1);
       }
-    v->addLayout (grid);
+    QList<QAction *> const hideT {ui->actionHideTerritory1, ui->actionHideTerritory2, ui->actionHideTerritory3, ui->actionHideTerritory4};
+    QList<QAction *> const hiT {ui->actionHighlightTerritory1, ui->actionHighlightTerritory2, ui->actionHighlightTerritory3, ui->actionHighlightTerritory4};
+    tg->addWidget (rowLabel (tr ("Hide"), terr), 1, 0);
+    tg->addWidget (rowLabel (tr ("Highlight"), terr), 2, 0);
+    for (int c = 0; c < 4; ++c)
+      {
+        tg->addWidget (pill (hideT[c], QString::number (c + 1), terr), 1, c + 1);
+        tg->addWidget (pill (hiT[c], QString::number (c + 1), terr), 2, c + 1);
+      }
+    auto * tnote = new QLabel {tr ("the territories are set in Settings"), terr};
+    tnote->setObjectName ("nbmMuted");
+    tg->addWidget (tnote, 3, 0, 1, 5);
+    tg->setColumnStretch (5, 1);
+    cards->addWidget (terr, 0);
+    v->addLayout (cards);
   }
   auto * note = new QLabel {tr ("Grids with 4 or 6 characters, with * as wildcard. Filtered lines stay in ALL.TXT. "
                                 "«Filters» box on the main window to switch them on and off."), &dlg};
@@ -3476,6 +3514,9 @@ void MainWindow::nbmFilterDialog ()
       else all = false;
     }
   m_settings->setValue ("NBM/Filter/Continents", all ? QStringList {} : c);
+  // «Nascondi per continente» del vecchio menu: ora lo fanno le pillole dei continenti, le vecchie voci si spengono
+  for (auto * old : {ui->actionHideEU, ui->actionHideNA, ui->actionHideSA, ui->actionHideAS, ui->actionHideAF, ui->actionHideOC, ui->actionHideAN})
+    if (old && old->isChecked ()) old->trigger ();
   m_settings->setValue ("NBM/Filter/DxccYes", dxYes->text ());
   m_settings->setValue ("NBM/Filter/DxccNo", dxNo->text ());
   m_settings->setValue ("NBM/Filter/GridYes", grYes->text ());
