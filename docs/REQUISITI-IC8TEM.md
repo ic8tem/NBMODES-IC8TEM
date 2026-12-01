@@ -64,7 +64,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | R11 IC-7300: un errore isolato del CI-V chiudeva il controllo della radio (13:19:48 UTC) | 100% | 0% | 1.0.1: Hamlib riprova 3 volte invece di 1; consiglio: CI-V Transceive OFF e nessun altro programma sullo stesso CI-V |
 | X9 cluster S50CLX: accessi troppo rapidi e blocco del server | 100% | 0% | 1.0.1: attese crescenti, rispetto del «banned for N s», avviso se un altro programma usa lo stesso nominativo |
 | G22 decodifiche nere, stile scuro = tema Notte, orologio tolto dalla legenda, scheda Registro e LoTW riordinata e tradotta | 100% | 0% | 1.0.1 |
-| C15 locatori cambiati (dal registro 1/12: UX7QV, 9A4ZM, PD1UM aggiornati in aria) | 60% | 100% | rc5f regola; rete neurale quando ci sono abbastanza righe LOCATORI |
+| C15 locatori cambiati (dal registro 1/12: UX7QV, 9A4ZM, PD1UM aggiornati in aria) | 60% | 100% | rc5f regola; rete neurale nella 1.0.2 (anticipata il 1/12 15:42) |
 | **Media delle 55 righe** | **76%** | **62%** | 1.0.1 in preparazione (consegna 2/12 ore 13:30) |
 
 ## Avanzamento al 30/11 sera (stima della compilazione delle funzioni, rc4m)
@@ -101,11 +101,11 @@ Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno
 6. T2 segnalazione dell'ascolto HF a banda larga
 7. S7 SDRangel provato con il programma vero
 8. B1, B2 bande nuove e coppie RX/TX (servono le frequenze: 5, 40, 70 MHz, crossband Corea)
+8b. C15 rete neurale dei locatori cambiati (anticipata alla 1.0.2 il 1/12 15:42)
 
 **Dopo (1.0.3 e seguenti)**
 9. W1 prova in aria della Caccia; C13 voci mancanti in Notifiche (Other standard message, RR73/73, invertiti, Markers, Show DX)
 10. G5 Impostazioni nello stile dei bozzetti (il bozzetto va disegnato)
-11. C15 rete neurale dei locatori cambiati (quando le righe LOCATORI bastano)
 12. N6, T3, T4 ascolto e segnalazione a banda larga
 13. R6 elenco radio e driver nativi; R9 IC-7610 Main+Sub; R8 QMAP/MAP65
 14. S3, S4, S6 altre sorgenti SDR
