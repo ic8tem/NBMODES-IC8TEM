@@ -3,3 +3,11 @@ Fonte: https://github.com/iu8lmc/Decodium-4.0-Core-Shannon, cartella Detector/su
 File copiati senza modifiche: *.hpp, decodium_bridge.cpp, decodium_bridge_sse2.cpp, README.md.
 ldpc_tables.cpp: tabelle Mn/Nm/nrw estratte da Detector/FtxLdpc.cpp di Decodium (stesse di WSJT-X).
 nbm_sldpc.cpp: scritto per NBMODES-IC8TEM (scelta AVX2/SSE2 a runtime e innesto nel decoder FT8 multithread).
+
+Autori (dalla storia git di Decodium, Detector/fastldpc e Detector/superldpc):
+- scritto da Martino Merola IU8LMC (28 commit come fastldpc dal 28/08/2026, rinominato superldpc il 17/09), con assistenza di Claude (Anthropic);
+- 17/09: correzione delle licenze e attribuzioni dopo una revisione esterna dei sorgenti (revisore non nominato nel commit);
+- 17/11: revisioni del codice (OSD (174,77), cancello sul margine, correzioni del ponte), commit di Claude;
+- 25/11: versione SSE2 per CPU senza AVX2, IU8LMC;
+- integrazione nei rilasci: Salvatore Raccampo 9H1SR (elisir80).
+Codice LDPC(174,91) e CRC-14: protocollo FT8 di Steve Franke K9AN e Joe Taylor K1JT; tabelle verificate su ft8_lib (Karlis Goba YL3JG, MIT).
