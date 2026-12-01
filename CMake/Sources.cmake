@@ -673,6 +673,7 @@ set (wsjt_FSRCS
   lib/ft8var/ft4_mod1.f90
   lib/ft8var/ft8apsetvar.f90
   lib/ft8var/ft8bvar.f90
+  lib/ft8var/nbm_apchk.f90
   lib/ft8var/ft8_downsamplevar.f90
   lib/ft8var/ft8_mod1.f90
   lib/ft8var/ft8mf1var.f90

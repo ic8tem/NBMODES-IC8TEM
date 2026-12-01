@@ -114,6 +114,8 @@ QWidget#nbmPanelHead { background-color: @head@; border: 1px solid @border@; bor
 QWidget#nbmPanelHead QLabel { background: transparent; }
 QLabel#nbmPanelTitle { color: @fore2@; font-weight: 600; }
 QLabel#nbmPanelCols { color: @muted@; }
+QToolButton#nbmPanelErase { color: @muted@; background: transparent; border: 1px solid @border@; border-radius: 5px; padding: 1px 8px; }
+QToolButton#nbmPanelErase:hover { color: @accent@; border-color: @accent@; }
 QPushButton[nbmFieldLabel="true"], QLabel[nbmFieldLabel="true"] { background: transparent; border: 0; color: @muted@; padding: 0; text-align: left; }
 QWidget#nbmMoreBar { border-top: 1px solid @border@; }
 QWidget#nbmMoreBar QLabel { color: @muted@; }

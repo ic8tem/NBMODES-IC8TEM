@@ -184,9 +184,12 @@ void MainWindow::nbmAutoTestDecoders (std::function<void ()> next)
   QString const tmp = QDir {m_nbmAuto->out}.filePath ("tmp");
   QDir {}.mkpath (tmp);
 
-  auto run = [tmp] (QString const& exe, QStringList args, QString const& wav, qint64 * ms) {
+  auto const share = m_decoderDataDir.absolutePath ();
+  auto run = [tmp, share] (QString const& exe, QStringList args, QString const& wav, qint64 * ms) {
       QProcess p;
       p.setWorkingDirectory (QFileInfo {exe}.absolutePath ());
+      // nbmodes-decoder: cartella dei dati in sola lettura (ALLCALL7.TXT per i controlli dei nominativi)
+      if (QFileInfo {exe}.baseName ().startsWith (QStringLiteral ("nbmodes"))) args << "-r" << share;
       args << "-a" << tmp << "-t" << tmp << wav;
       QElapsedTimer t;
       t.start ();

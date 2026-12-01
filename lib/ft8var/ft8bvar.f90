@@ -75,6 +75,9 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
        lcqdxcsig,lcqdxcnssig,lqsocandave,lcall1hash,lqsosigtype3,lqso73,lqsorr73, &
        lqsorrr,lfoxspecrpt,lfoxstdr73,lapcqonly,lcall2hash,lskipnotap
   integer iaptype2
+  integer nagree
+  real fagree
+  integer, external :: nbm_apchk_mode
   type(pack77_state), target, optional, intent(inout) :: knowledge
   type(pack77_state), pointer :: codec
   type(ft8_signal_evidence), optional, intent(out) :: evidence
@@ -2445,6 +2448,28 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
         if(xsnr.lt.-23.0) xsnr=-23.0
      else
         if(xsnr.lt.-24.0) xsnr=-24.0
+     endif
+! NBM: controllo di coerenza per le decodifiche AP/suggerite (falsi a9 su segnali reali)
+     if(iaptype.gt.0 .or. iaptype2.eq.99 .or. lft8s .or. lft8sd) then
+        nagree=0
+        do i=1,79
+           if((i.ge.1 .and. i.le.7) .or. (i.ge.37 .and. i.le.43) .or. (i.ge.73)) cycle
+           if(maxloc(s8(0:7,i),1)-1 .eq. itone(i)) nagree=nagree+1
+        enddo
+        fagree=nagree/58.0
+        if(nbm_apchk_mode().ne.0) then
+           if((xsnr.ge.-14.0 .and. fagree.lt.0.35) .or.                      &
+              (xsnr.lt.-14.0 .and. xsnr.ge.-20.0 .and. fagree.lt.0.28) .or.  &
+              (xsnr.lt.-20.0 .and. fagree.lt.0.22)) then
+              if(nbm_apchk_mode().eq.2) write(0,'(a,i3,i3,f6.1,f6.2,1x,a)')     &
+                   'APCHK rifiuta ',iaptype,iaptype2,xsnr,fagree,trim(msg37)
+              msg37=''
+              nbadcrc=1
+              return
+           endif
+           if(nbm_apchk_mode().eq.2) write(0,'(a,i3,i3,f6.1,f6.2,1x,a)')        &
+                'APCHK accetta ',iaptype,iaptype2,xsnr,fagree,trim(msg37)
+        endif
      endif
      if(lft8s .or. lft8sd) then
         if(xsnr.lt.-22.0) xsnr=xsnrs-1.0 ! correction offset
