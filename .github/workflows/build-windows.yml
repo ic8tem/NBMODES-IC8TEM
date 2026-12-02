@@ -152,7 +152,8 @@ jobs:
           cd decodium-src && git checkout -q 94c6f44 && cd ..
           python tools/decodium-jt9-patch.py decodium-src
           cmake -G Ninja -S decodium-src -B decodium-build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$PWD/hamlib-prefix" \
-            -DDECODIUM_ENABLE_HAMDRM=OFF -DDECODIUM_ENABLE_RTLSDR=OFF -DWSJT_BUILD_UTILS=ON -DBUILD_TESTING=OFF -Wno-dev
+            -DDECODIUM_ENABLE_HAMDRM=OFF -DDECODIUM_ENABLE_RTLSDR=OFF -DWSJT_BUILD_UTILS=ON -DBUILD_TESTING=OFF \
+            -DWSJT_GENERATE_DOCS=OFF -DWSJT_SKIP_MANPAGES=ON -Wno-dev
           cmake --build decodium-build --target jt9 -j 4
       - name: Stage Decodium
         run: |
