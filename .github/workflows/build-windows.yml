@@ -138,10 +138,13 @@ jobs:
           curl -fsSL -o hamlib.tar.gz https://github.com/Hamlib/Hamlib/releases/download/4.6.5/hamlib-4.6.5.tar.gz
           tar xzf hamlib.tar.gz
           cd hamlib-4.6.5
+          # GCC recente: C23 e dichiarazioni implicite sono errori; Hamlib 4.6.5 va compilato in gnu17
+          export CFLAGS="-O2 -std=gnu17 -include assert.h -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion"
           ./configure --prefix="$PWD/../hamlib-prefix" --disable-static --without-cxx-binding --without-perl-binding \
             --without-python-binding --without-tcl-binding --without-lua-binding --without-readline --without-xml-support >/dev/null
-          make -j 4 >/dev/null
+          make -j 4 2>&1 | grep -E "error|Error" || true
           make install >/dev/null
+          test -f ../hamlib-prefix/include/hamlib/rig.h
           ls ../hamlib-prefix/lib ../hamlib-prefix/bin | head -20
       - name: Build Decodium jt9
         run: |
