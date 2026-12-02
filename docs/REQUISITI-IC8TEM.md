@@ -332,7 +332,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 
 ## Rotella sulla frequenza ed EME (richiesta del 2/12 07:43: funzioni di MSHV-IC8TEM da avere anche in NBMODES)
 Funzioni gia' fatte in MSHV-IC8TEM e chieste in pubblico a LZ2HV o su Moon-Net: IC8TEM le assegna anche a NBMODES.
-Versione proposta: 1.0.4 (da confermare da IC8TEM). Da riportare nell'elenco in cima al prossimo aggiornamento dello stato.
+Versione proposta: la prossima dopo la 1.0.6 (la 1.0.4 e' uscita il 2/12 alle 8:00 senza queste voci; da confermare da IC8TEM). Da riportare nell'elenco in cima al prossimo aggiornamento dello stato.
 Stato del codice verificato il 2/12 sul commit f0789a1 (1.0.3).
 
 | # | Requisito | Stato |
@@ -357,9 +357,9 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
 | V2 | Controllo degli aggiornamenti come quello di VU2CPL, dentro l'aggiornamento silenzioso U2: se GitHub non risponde tace e riprova dopo un'ora; versioni in ordine anche con rc o collaudo (rc1 < rc2 < finale, 1.0.3 < 1.0.4 < 1.0.10); le compilazioni di sviluppo non controllano da sole; una finestra aperta dal controllo automatico non ruba la tastiera e non ha pulsante predefinito (Invio non installa) | DA CONFRONTARE con widgets/NbmUpdater.cpp (primo controllo a 90 s, poi a intervalli) |
 | V3 | Versione esatta, con il numero di collaudo o la rc, nel titolo della finestra e nell'About, per sapere sempre quale versione gira | DA VERIFICARE (branded_program_title) |
 | V4 | Errori di rete (UDP verso i log, PSK Reporter, cluster, TCI, rigctld) nel riquadro Stato con l'ora dell'ultimo invio riuscito e un pulsante Riconnetti, mai un popup a ogni invio; indirizzi e porte controllati quando si finisce di scriverli (editingFinished), non a ogni tasto | NON ANCORA |
-| V5 | Riconnessione automatica ogni 5 s (CAT di rete, TCI, cluster) con TX fermata, messaggio di stato e ritorno all'ultima frequenza; controllo dell'audio ricevuto: 10 s senza audio (trasmissione esclusa) -> lo richiede una volta, poi lo segnala | NON ANCORA |
+| V5 | Riconnessione automatica ogni 5 s (CAT di rete, TCI, cluster) con TX fermata, messaggio di stato e ritorno all'ultima frequenza; controllo dell'audio ricevuto: 10 s senza audio (trasmissione esclusa) -> lo richiede una volta, poi lo segnala. 2/12 08:32 IC8TEM: il controllo dell'audio della **scheda audio** (non solo TCI) va fatto in NBMODES; in MSHV-IC8TEM .39 c'e' solo quello del TCI (audio_stop + audio_start dopo 10 s, avviso dopo 20 s) e la riconnessione ogni 5 s delle radio di rete | NON ANCORA |
 | V6 | Schermi piccoli: Impostazioni e finestre di dialogo che stanno in 1366x768 e scorrono; la rotella cambia caselle numeriche e tendine solo dopo un clic sul campo (scorrendo la pagina non si cambia niente per sbaglio) | DA VERIFICARE (c'e' il test wheelEventsScrollThePage) |
-| V7 | Righe nuove di serie (frequenze, bande, modi) aggiunte una volta sola agli elenchi gia' personalizzati, senza rimettere quelle che l'utente ha cancellato | NON ANCORA |
+| V7 | Righe nuove di serie (frequenze, bande, modi) aggiunte una volta sola agli elenchi gia' personalizzati, senza rimettere quelle che l'utente ha cancellato. 2/12 08:32 IC8TEM: assegnata a NBMODES (in MSHV-IC8TEM non si fa) | NON ANCORA |
 
 **B. Log e DXCC**
 | # | Requisito | Stato |
