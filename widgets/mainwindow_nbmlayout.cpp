@@ -63,6 +63,7 @@
 #include <QSerialPortInfo>
 #include <QHostInfo>
 #include "logbook/WorkedBefore.hpp"
+#include "logbook/logbook.h"
 #include "NbmG7.hpp"
 #include "MessageBox.hpp"
 #include <QSet>
@@ -1181,6 +1182,19 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         connect (ui->actionHideB4, &QAction::toggled, b4, [b4] (bool on) {QSignalBlocker b {b4}; b4->setChecked (on);});
         connect (ui->actionHideB4, &QAction::toggled, this, [this] (bool on) {m_settings->setValue ("NBM/HideWorked", on);});
         l->addWidget (b4);
+        // 1.1.0 (2/12 08:39): «gia' lavorato» per gruppi di bande: HF 1,8-28 MHz e VHF-up da 50 MHz in su
+        auto * grp = new QCheckBox {tr ("Worked = whole band group (HF / VHF-up)"), c};
+        grp->setToolTip (tr ("A station worked on any HF band (1.8-28 MHz) counts as worked on all HF bands; the same for "
+                             "50 MHz and up. Used by Hide/Ignore worked before and by the new-call colours. 8 m (40 MHz) stays band by band."));
+        bool const byGroup = m_settings->value ("NBM/WorkedByGroup", false).toBool ();
+        LogBook::setCallWorkedByGroup (byGroup);
+        grp->setChecked (byGroup);
+        connect (grp, &QCheckBox::toggled, this, [this] (bool on) {
+            LogBook::setCallWorkedByGroup (on);
+            m_settings->setValue ("NBM/WorkedByGroup", on);
+            LOG_INFO ("Gia' lavorati per gruppi di bande (HF / VHF-up): " << (on ? "acceso" : "spento"));
+          });
+        l->addWidget (grp);
       }
       {
         // finestra «Locatori e DXCC» (bozzetto Locatori approvato il 30/11)

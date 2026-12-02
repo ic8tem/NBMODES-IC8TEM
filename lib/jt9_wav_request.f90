@@ -138,6 +138,16 @@ contains
        request%ft8%ap_enabled=1
        if(args%multift8) then
           request%ft8%candidate_thinning=100
+          ! NBMODES-IC8TEM 1.1.0: solo per le misure del candidate list thinning (NBM_CANDTHIN=10..100)
+          block
+            character(len=16) :: ctv
+            integer :: ctl, cti, ctst, ctval
+            call get_environment_variable('NBM_CANDTHIN', ctv, ctl, ctst)
+            if (ctst == 0 .and. ctl > 0) then
+               read (ctv(1:ctl), *, iostat=cti) ctval
+               if (cti == 0 .and. ctval >= 10 .and. ctval <= 100) request%ft8%candidate_thinning=ctval
+            end if
+          end block
           request%ft8%cycles=args%ncycles
           request%ft8%threads=args%nmt
           request%ft8%receive_sensitivity=args%nft8rxfsens

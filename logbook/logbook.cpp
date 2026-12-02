@@ -1,4 +1,5 @@
 #include "logbook.h"
+#include "BandGroups.hpp"
 
 #include <QDateTime>
 #include "Configuration.hpp"
@@ -65,6 +66,9 @@ void LogBook::match_exact (QString const& call, QString const& mode_to_check, QS
   if (call.size() > 0)
     {
       callB4 = worked_before_.call_worked (call, mode_to_check, band);
+      if (!callB4 && callByGroup_ && band.size ())
+        for (auto const& b : nbm::workedGroupBands (band))
+          if (worked_before_.call_worked (call, mode_to_check, b)) {callB4 = true; break;}
       gridB4 = worked_before_.grid_worked(grid, mode_to_check, band);
       auto const view = config_ && config_->include_WAE_entities ()
         ? AD1CCty::EntityView::WAE : AD1CCty::EntityView::DXCC;

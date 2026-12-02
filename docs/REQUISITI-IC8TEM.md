@@ -71,7 +71,9 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | T4 idee VKVSkimmer | 0% | 0% | — |
 | S3, S4, S6 SoapySDR, librerie dirette, OpenHPSDR; rtl_tcp/SpyServer/KiwiSDR | 0% | 0% | dopo il 4/12 |
 | U7 avviso «mi chiama» nel riquadro TX (bozzetto MiChiama, da approvare) | 0% | 0% | |
-| D10 Decodium (Qt6) nella fase tardiva | 90% | 0% | 1.0.4: jt9 di Decodium 94c6f44 compilato a parte con Qt6 dalla CI (cartella decodium), terza fonte della fase tardiva FT8/FT4, regolatore proprio; Windows 7: non parte (Qt6), la fase tardiva va avanti con beta8 e MSHV; 10% = prova in aria |
+| D10 Decodium (Qt6) nella fase tardiva | 90% | 90% | 1.0.7: jt9 di Decodium 94c6f44 compilato a parte con Qt6 dalla CI (cartella decodium, Hamlib 4.6.5 compilato apposta), terza fonte della fase tardiva FT8/FT4, regolatore proprio; Windows 7: non parte (Qt6), la fase tardiva va avanti con beta8 e MSHV; 10% = prova in aria |
+| C16 Gia' lavorati per gruppi di bande (HF 1,8-28 MHz / VHF-up da 50 MHz), richiesta 2/12 08:39 | 95% | 0% | 1.1.0: casella nel riquadro Filtri «Lavorato = tutto il gruppo di bande»: un nominativo lavorato su una banda del gruppo vale come lavorato su tutte (Nascondi/Ignora gia' lavorati, colori nuovo nominativo); 8 m resta banda per banda; 5% = prova col tuo log |
+| D11 Candidate list thinning (JTDX) per PC lenti, richiesta 2/12 08:39 | 95% | 0% | 1.1.0: primi tre gradini del regolatore (60/40/25% dei candidati) prima di togliere sensibilita' e cicli; menu Decodifica › Riduzione dei candidati FT8: Automatica, Spenta o fissa; misura 40 WAV: 40% -13% tempo -0,2% righe, 25% -26% tempo -0,9% righe; 5% = prova su un PC lento |
 | R12 rotore: clic su un nominativo = antenna verso il suo azimut (rotctld di Hamlib); avviso quando il DX e' fuori dal lobo (2/12 07:04) | 0% | 0% | |
 | U8 profili di stazione con un clic (HF IC-7300, 144 K3 + transverter, EME/Q65 IC-9700: radio, audio, potenza, filtri, decoder) (2/12 07:04) | 0% | 0% | |
 | N7 «chi mi sente» da PSK Reporter: paese, distanza, SNR medio per banda e direzione d'antenna, ultima mezz'ora (2/12 07:04) | 0% | 0% | |

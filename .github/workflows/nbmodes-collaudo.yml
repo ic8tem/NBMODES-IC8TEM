@@ -24,7 +24,7 @@ jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: 1.0.7${{ inputs.suffix }}
+      version: 1.1.0${{ inputs.suffix }}
       hamlib_branch: ${{ inputs.hamlib_branch || '4.7.2' }}
       artifact_retention_days: 30
 
@@ -32,15 +32,15 @@ jobs:
     needs: windows
     runs-on: ubuntu-latest
     env:
-      NBM_VERSION: 1.0.7${{ inputs.suffix }}
+      NBM_VERSION: 1.1.0${{ inputs.suffix }}
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.0.7${{ inputs.suffix }}-windows-x86_64-installer
+          name: wsjtx-1.1.0${{ inputs.suffix }}-windows-x86_64-installer
           path: out
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.0.7${{ inputs.suffix }}-windows-x86_64-update
+          name: wsjtx-1.1.0${{ inputs.suffix }}-windows-x86_64-update
           path: out
       - name: Draft release (owner only)
         env:
@@ -49,6 +49,18 @@ jobs:
           ls -la out
           cat > notes.md <<'NOTE'
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
+
+          1.1.0 (2/12 mattina). Contiene tutto fino alla 1.0.7 (chiusura improvvisa al primo locatore cambiato
+          corretta, Decodium nella fase tardiva FT8/FT4, ascolto a banda larga N6). Gia' fatte nel codice e da provare
+          in aria: T1, D9, D10, M1, M2, M4, W1. Novita':
+          - C16 gia' lavorati per gruppi di bande: nel riquadro Filtri la casella «Lavorato = tutto il gruppo di bande
+            (HF / VHF-up)»: un nominativo lavorato su una banda HF (1,8-28 MHz) vale come lavorato su tutte le HF, lo
+            stesso da 50 MHz in su; vale per Nascondi/Ignora gia' lavorati e per i colori del nominativo nuovo.
+            Gli 8 m (40 MHz) restano banda per banda;
+          - D11 riduzione dei candidati FT8 (candidate list thinning di JTDX) per i PC lenti: in Automatica sono i
+            primi tre gradini del regolatore (60%, 40%, 25% dei candidati) prima di togliere sensibilita' e cicli;
+            menu Decodifica > Riduzione dei candidati FT8 per Spenta o un valore fisso. Misura su 40 periodi:
+            40% = 13% di tempo in meno per lo 0,2% di righe in meno; 25% = 26% di tempo in meno per lo 0,9%.
 
           1.0.7 (2/12 mattina). Come la 1.0.6 (con la correzione della chiusura improvvisa), in piu' Decodium nella
           cartella decodium: nella 1.0.6 si era fermato sulla documentazione di Decodium (ora non si genera).

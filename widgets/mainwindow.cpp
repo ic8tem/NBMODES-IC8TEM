@@ -1997,6 +1997,29 @@ MainWindow::MainWindow(QDir const& temp_directory,
         showStatusMessage (on ? tr ("Decoder adaptation to the PC on") : tr ("Decoder adaptation to the PC off: your settings apply"));
       });
     if (auto * m = menu_of (ui->actionDeepestDecode)) {m->addSeparator (); m->addAction (m_nbmAdaptLoad);}
+    // 1.1.0: candidate list thinning di JTDX (FT8 multithread): Automatico = primi gradini del regolatore
+    // (60%, 40%, 25% dei candidati prima di togliere sensibilita' e cicli), oppure un valore fisso per PC lenti
+    if (auto * m = menu_of (ui->actionDeepestDecode))
+      {
+        auto * sub = m->addMenu (tr ("FT8 candidate thinning (slow PCs)"));
+        sub->setToolTip (tr ("Fewer FT8 candidates per pass, chosen by sync strength and distance from DT 0. On 40 test periods: 40% = 13% less time for 0.2% fewer decodes; 25% = 26% less time for 0.9% fewer."));
+        sub->setToolTipsVisible (true);
+        auto * grp = new QActionGroup {sub};
+        int const cur = m_settings->value ("NBM/CandThin", 0).toInt ();
+        for (auto const& v : QList<QPair<int, QString>> {{0, tr ("Automatic (only when the PC is at its limit)")},
+                                                       {100, tr ("Off: all candidates")}, {60, "60%"}, {40, "40%"}, {25, "25%"}})
+          {
+            auto * a = sub->addAction (v.second);
+            a->setCheckable (true);
+            a->setChecked (cur == v.first);
+            grp->addAction (a);
+            int const val = v.first;
+            connect (a, &QAction::triggered, this, [this, val, a] {
+                m_settings->setValue ("NBM/CandThin", val);
+                LOG_INFO ("OPZIONE riduzione dei candidati FT8: " << a->text ().toStdString ());
+              });
+          }
+      }
 
     {
       QDir data {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
@@ -6028,6 +6051,11 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
     auto const nbmWork = nbmAdaptActive () ? nbm::ft8_work_at (m_nFT8Cycles, m_ft8Sensitivity, m_nbmLoad.level ())
                                            : nbm::Ft8Work {m_nFT8Cycles, m_ft8Sensitivity};
     dec_data.params.nft8cycles = std::min<int> (dec_data.params.nft8cycles, nbmWork.cycles);
+    // 1.1.0: candidate list thinning (JTDX): Automatico = gradini del regolatore; oppure valore fisso scelto
+    {
+      int const fixedThin = m_settings->value ("NBM/CandThin", 0).toInt ();   // 0 = automatico
+      dec_data.params.ncandthin = fixedThin >= 10 && fixedThin <= 100 ? fixedThin : nbmWork.candthin;
+    }
     if(m_houndMode) { dec_data.params.nft8rxfsens=1; } else { dec_data.params.nft8rxfsens=m_nFT8RXfSens; }
     dec_data.params.nft4depth=m_nFT4depth;
     if(nbmWork.sensitivity==1) dec_data.params.lft8lowth=false;
@@ -18254,6 +18282,7 @@ void MainWindow::nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, do
     {
       auto const w = nbm::ft8_work_at (m_nFT8Cycles, m_ft8Sensitivity, level);
       what = tr ("cycles %1, sensitivity %2").arg (w.cycles).arg (w.sensitivity);
+      if (w.candthin < 100) what += tr (", candidates %1%").arg (w.candthin);
     }
   else
     {
