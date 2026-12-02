@@ -4,7 +4,7 @@ Lista di controllo obbligatoria: prima di ogni versione di collaudo (RC) ogni vo
 come FATTO, PARZIALE o NON ANCORA, e l'elenco va riportato a IC8TEM con la versione.
 Stato aggiornato al 29/11/2026 (rc3).
 
-## Elenco delle funzioni: codifica e inserimento nelle release (1/12 20:00)
+## Elenco delle funzioni: codifica e inserimento nelle release (2/12 07:00)
 Codifica = quanta parte della funzione e' scritta e compilata (con prove in simulazione o nei test automatici).
 Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (bozza su GitHub). Pronte: rc5d, rc5e, rc5f (bozze). Prossime: 1.0.1 (2/12 13:30: C14, N5, T1, M1, M2, M4 + correzioni), 1.0.2 (T2, S7, B1, B2), poi 1.0.3...
 
@@ -52,7 +52,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | N2 decodifiche dubbie FT8/FT4 (solo nel registro) | 100% | 100% | rc4l-rc4p |
 | N5 decodifiche false nei modi MS | 15% | 0% | servono registrazioni vere dei modi MS con false decodifiche; in 1.0.1 se arrivano i WAV |
 | N6 canali dell'ascolto a banda larga | 0% | 0% | — |
-| T2 ascolto HF a banda larga | 80% | 60% | rc4b + rc4m; manca la segnalazione |
+| T2 ascolto HF a banda larga | 90% | 90% | rc4b + rc4m; manca la segnalazione |
 | T3 segnalazione DX multimodo HF | 0% | 0% | — |
 | T4 idee VKVSkimmer | 0% | 0% | — |
 | S1, S2, S5 SDRplay, TCI I/Q, ExtIO | 100% | 100% | rc4b (ExtIO da provare con la DLL Icom) |
@@ -64,10 +64,15 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | R11 IC-7300: un errore isolato del CI-V chiudeva il controllo della radio (13:19:48 UTC) | 100% | 100% | 1.0.1: Hamlib riprova 3 volte invece di 1; consiglio: CI-V Transceive OFF e nessun altro programma sullo stesso CI-V |
 | X9 cluster S50CLX: accessi troppo rapidi e blocco del server | 100% | 100% | 1.0.1: attese crescenti, rispetto del «banned for N s», avviso se un altro programma usa lo stesso nominativo |
 | G22 decodifiche nere, stile scuro = tema Notte, orologio tolto dalla legenda, scheda Registro e LoTW riordinata e tradotta | 100% | 100% | 1.0.1 |
-| C15 locatori cambiati (dal registro 1/12: UX7QV, 9A4ZM, PD1UM aggiornati in aria) | 90% | 60% | 1.0.3: un neurone (regressione logistica, pesi a mano) al posto della soglia fissa, segnaposto di CALL3 riconosciuti (es. PM86TF su 447 JA), CALL3-imparati.txt tenuto sopra le fonti quando CALL3.TXT si riscrive; 10% = addestramento su dati veri |
-| D9 FT8 in tre tempi: fase tardiva sul periodo completo (idea JTDX_CONTEST), PRIORITA' 1/12 20:20 | 90% | 0% | 1.0.1: Decodifica › Fase tardiva FT8 (accesa); decoder beta8 a una passata in un processo separato dopo la finale, righe L, filtro anti-falsi, regolatore; +3,9% sui 350 periodi; 10% = prova in aria |
-| D8 FT8 multithread: recuperare le righe che la passata singola trova e il multithread perde (confronto dei 5 decoder del 1/12: 181 righe in 350 periodi) | 0% | 0% | 1.0.2 |
-| **Media delle 56 righe** | **74%** | **73%** | 1.0.1 in compilazione (consegna 2/12 ore 13:30) |
+| C15 locatori cambiati (dal registro 1/12: UX7QV, 9A4ZM, PD1UM aggiornati in aria) | 90% | 90% | 1.0.3: un neurone (regressione logistica, pesi a mano) al posto della soglia fissa, segnaposto di CALL3 riconosciuti (es. PM86TF su 447 JA), CALL3-imparati.txt tenuto sopra le fonti quando CALL3.TXT si riscrive; 10% = addestramento su dati veri |
+| D9 FT8 in tre tempi: fase tardiva sul periodo completo (idea JTDX_CONTEST), PRIORITA' 1/12 20:20 | 90% | 90% | 1.0.1: Decodifica › Fase tardiva FT8 (accesa); decoder beta8 a una passata in un processo separato dopo la finale, righe L, filtro anti-falsi, regolatore; +3,9% sui 350 periodi; 10% = prova in aria |
+| U4 spia del livello audio nel riquadro Stato (1.0.3) | 100% | 90% | da vedere in aria |
+| U5 Segnala problema (zip con registro, ALL.TXT e schermate) | 100% | 100% | 1.0.1 |
+| U6 ogni opzione cambiata nel registro dettagliato (OPZIONE prima -> dopo) | 100% | 100% | 1.0.2 |
+| U7 avviso «mi chiama» nel riquadro TX (bozzetto MiChiama, da approvare) | 0% | 0% | |
+| D10 Decodium (Qt6) nella fase tardiva | 0% | 0% | dopo; per ora MSHV |
+| D8 FT8 multithread: recuperare le righe che la passata singola trova e il multithread perde (confronto dei 5 decoder del 1/12: 181 righe in 350 periodi) | 100% | 100% | 1.0.2 |
+| **Media delle 62 righe** | **76%** | **75%** | 1.0.3 consegnata il 2/12 alle 01:06 |
 
 ## Avanzamento al 30/11 sera (stima della compilazione delle funzioni, rc4m)
 Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno in simulazione o in CI.
