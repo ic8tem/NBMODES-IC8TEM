@@ -133,6 +133,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 
 //--------------------------------------------------------------- MainWindow
 namespace nbm {class PskHeard; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch;}
+namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload;}
 namespace Ui {
 class MainWindow;
 }
@@ -1471,6 +1472,18 @@ private:
   nbm::TciServer * m_nbmTciServer {nullptr};   // R7
   nbm::DecodeFilter m_nbmFilter;   // G4 popup 13
   nbm::ClusterClient * m_nbmCluster {nullptr};   // G4 popup 5, 10, 11
+
+  // 1.1.1 (bozzetto approvato 2/12 10:56): 5 nuove funzioni con interfaccia
+  void nbmSetupNewFeatures ();
+  bool nbmGridDistAz (QString const& hisGrid, int * km, int * az) const;
+  void nbmWhoHearsMeWindow ();
+  void nbmTropoObserve (QString const& call, QString const& grid, QString const& band, int snr);
+  QPointer<nbm::WhoHearsMe> m_nbmWho;
+  QPointer<QWidget> m_nbmWhoWin;
+  nbm::TropoAlert * m_nbmTropo {nullptr};
+  QPointer<nbm::Rotator> m_nbmRotator;
+  QPointer<nbm::LogUpload> m_nbmLogUpload;
+  int m_nbmRotorAz {-1};
   QPointer<QDialog> m_nbmClusterWin;
   QList<QVariantList> m_nbmSpots;   // UTC, kHz, DX, Loc, commento, spotter
   void nbmSetupCluster ();

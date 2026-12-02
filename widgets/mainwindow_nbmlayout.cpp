@@ -1185,7 +1185,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         // 1.1.0 (2/12 08:39): «gia' lavorato» per gruppi di bande: HF 1,8-28 MHz e VHF-up da 50 MHz in su
         auto * grp = new QCheckBox {tr ("Worked = whole band group (HF / VHF-up)"), c};
         grp->setToolTip (tr ("A station worked on any HF band (1.8-28 MHz) counts as worked on all HF bands; the same for "
-                             "50 MHz and up. Used by Hide/Ignore worked before and by the new-call colours. 8 m (40 MHz) stays band by band."));
+                             "50 MHz and up. Used by Hide/Ignore worked before and by the new-call colours. From 50 MHz up a station that is a "
+                             "new DXCC or a new locator on this band is never counted as worked. 8 m (40 MHz) stays band by band."));
         bool const byGroup = m_settings->value ("NBM/WorkedByGroup", false).toBool ();
         LogBook::setCallWorkedByGroup (byGroup);
         grp->setChecked (byGroup);
@@ -1721,6 +1722,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
   // aggiornamenti silenziosi con riavvio automatico (Aiuto › Aggiornamenti automatici)
   nbmSetupUpdater ();
+
+  // 1.1.1: 5 nuove funzioni con interfaccia (N7 chi mi sente, N8 tropo/Es, R12 rotore, L7 invio log)
+  nbmSetupNewFeatures ();
   // 1/12 23:25 (IC8TEM: «scrivi anche le opzioni che cambi?»): all'avvio il registro dettagliato elenca gia'
   // tutte le opzioni; da qui ogni cambio (Impostazioni, menu, pulsanti, adattamenti automatici) finisce nel
   // registro come "OPZIONE nome: prima -> dopo", controllato ogni 10 s
@@ -5614,6 +5618,14 @@ void MainWindow::nbmDecodeStatsLine (DecodedText const& d)
     LOG_INFO ("RX " << m_mode.toStdString () << ": " << full.left (full.indexOf (QChar::Nbsp) < 0 ? full.size () : full.indexOf (QChar::Nbsp)).trimmed ().toStdString ());
     if (m_nbmJtdx && m_nbmJtdx->running ()) m_nbmJtdx->addNbm (key, full);
   }
+  // N8: avviso tropo/Es dalle decodifiche ricevute (solo FT8/FT4, solo le bande con soglia)
+  if ((m_mode == "FT8" || m_mode == "FT4") && !m_diskData)
+    {
+      QString deCall, deGrid;
+      d.deCallAndGrid (deCall, deGrid);
+      if (!deCall.isEmpty () && deGrid.contains (Radio::decoded_grid_pattern ()))
+        nbmTropoObserve (deCall, deGrid, nominalRxBand (), d.snr ());
+    }
   // per il registro: quante decodifiche da ciascun sistema
   auto const t = d.string ();
   static QRegularExpression const apRe {R"(\sa(\d)\s*$)"};

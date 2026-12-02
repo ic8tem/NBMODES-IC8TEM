@@ -24,7 +24,7 @@ jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: 1.1.0${{ inputs.suffix }}
+      version: 1.1.1${{ inputs.suffix }}
       hamlib_branch: ${{ inputs.hamlib_branch || '4.7.2' }}
       artifact_retention_days: 30
 
@@ -32,15 +32,15 @@ jobs:
     needs: windows
     runs-on: ubuntu-latest
     env:
-      NBM_VERSION: 1.1.0${{ inputs.suffix }}
+      NBM_VERSION: 1.1.1${{ inputs.suffix }}
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.1.0${{ inputs.suffix }}-windows-x86_64-installer
+          name: wsjtx-1.1.1${{ inputs.suffix }}-windows-x86_64-installer
           path: out
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.1.0${{ inputs.suffix }}-windows-x86_64-update
+          name: wsjtx-1.1.1${{ inputs.suffix }}-windows-x86_64-update
           path: out
       - name: Draft release (owner only)
         env:
@@ -49,6 +49,21 @@ jobs:
           ls -la out
           cat > notes.md <<'NOTE'
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
+
+          1.1.1 (2/12 primo pomeriggio). In piu' rispetto alla 1.1.0:
+          - CORREZIONE: le righe «L» della fase tardiva ora si cliccano sempre (nello slot opposto il doppio clic
+            veniva bloccato in silenzio, era un controllo pensato per il solo MSK144; registro del 2/12, HS8PRF);
+          - una riga «L» indirizzata a me e dal DX del QSO in corso guida l'auto-sequenza (prima si continuava col rapporto);
+          - C16: da 50 MHz in su «gia' lavorato per gruppi» non si sovrappone a DXCC e quadrati (un DXCC o un
+            quadrato nuovo sulla banda resta da lavorare);
+          - MARCA DELLA BUILD in Aiuto > Informazioni e nel registro: commit, ramo, data, numero/link della
+            compilazione CI, etichetta «ufficiale / di prova / modificata»;
+          - FIRMA SHA-256 di ogni file pubblicata accanto alla release (file ...-SHA256.txt e .sha256; su Windows
+            si verifica con certutil -hashfile <file> SHA256);
+          - 4 funzioni nuove (bozzetto approvato il 2/12), tutte da accendere a mano, niente rete senza il tuo via:
+            N7 «chi mi sente» (PSK Reporter, finestra nel menu Vista), N8 avviso tropo/Es dalle decodifiche,
+            R12 rotore (doppio clic gira l'antenna, rotctld di Hamlib), L7 invio del log a QRZ Logbook e Club Log
+            (credenziali nel portachiavi). U8 profili di stazione: bozzetto approvato, codice nella prossima.
 
           1.1.0 (2/12 mattina). Contiene tutto fino alla 1.0.7 (chiusura improvvisa al primo locatore cambiato
           corretta, Decodium nella fase tardiva FT8/FT4, ascolto a banda larga N6). Gia' fatte nel codice e da provare
@@ -188,11 +203,22 @@ jobs:
           NOTE
           sed -i 's/^          //' notes.md
           for f in out/*.exe; do mv "$f" "out/NBMODES-IC8TEM-${NBM_VERSION}-windows-x64-setup.exe"; done
+          # NBMODES-IC8TEM: firma SHA-256 di ogni file, per verificare che il download non sia stato alterato.
+          # Si pubblica il file .sha256 accanto a ciascun file e si riportano le firme nelle note.
+          ( cd out && sha256sum NBMODES-IC8TEM-*.exe NBMODES-IC8TEM-*.nbmpkg > NBMODES-IC8TEM-${NBM_VERSION}-SHA256.txt
+            for f in NBMODES-IC8TEM-*.exe NBMODES-IC8TEM-*.nbmpkg; do sha256sum "$f" > "$f.sha256"; done )
+          {
+            echo ''
+            echo 'Firme SHA-256 (per verificare che il file scaricato non sia stato alterato; su Windows: `certutil -hashfile <file> SHA256`):'
+            echo '```'
+            cat "out/NBMODES-IC8TEM-${NBM_VERSION}-SHA256.txt"
+            echo '```'
+          } >> notes.md
           gh release delete "v${NBM_VERSION}" --repo "${{ github.repository }}" --yes --cleanup-tag 2>/dev/null || true
           gh release create "v${NBM_VERSION}" --repo "${{ github.repository }}" --draft --prerelease \
             --target "${{ github.sha }}" --title "NBMODES-IC8TEM ${NBM_VERSION} (collaudo)" \
             --notes-file notes.md \
-            out/*.exe out/*.nbmpkg \
+            out/*.exe out/*.nbmpkg out/*.sha256 out/NBMODES-IC8TEM-${NBM_VERSION}-SHA256.txt \
           || gh release create "v${NBM_VERSION}" --repo "${{ github.repository }}" --draft --prerelease \
-            --title "NBMODES-IC8TEM ${NBM_VERSION} (collaudo)" --notes-file notes.md out/*.exe out/*.nbmpkg \
+            --title "NBMODES-IC8TEM ${NBM_VERSION} (collaudo)" --notes-file notes.md out/*.exe out/*.nbmpkg out/*.sha256 \
           || echo "::warning::Bozza non creata (GitHub ha rifiutato): l'installatore resta negli Artifacts di questa compilazione"

@@ -96,6 +96,8 @@
 #include "helper_functions.h"
 #include "PerformanceTrace.hpp"
 #include "revision_utils.hpp"
+#include "widgets/NbmRotator.hpp"
+#include "widgets/NbmLogUpload.hpp"
 #include "qt_helpers.hpp"
 #include "CompactButtonSize.hpp"
 #include "FormColumnAlignment.hpp"
@@ -3718,7 +3720,20 @@ void MainWindow::nbmFastDecodeLine (QString message)
   play_Wanted = play_DXcall = false;
 
   m_bDecoded=true;
-  if (!m_nbmSecondChannelLine)   // il secondo canale SDR non comanda la sequenza: la TX resta sulla radio
+  // il secondo canale SDR non comanda la sequenza: la TX resta sulla radio. 1.1.0 (registro del 2/12 08:19,
+  // JJ2CJB): una riga della fase tardiva che e' per me e viene dal DX del QSO in corso (es. il suo RR73
+  // trovato solo nella fase tardiva) comanda la sequenza, altrimenti si continuava a mandare R-13
+  bool lateForMyQso = false;
+  if (m_nbmLateLine)
+    {
+      auto const w = decodedtext.message ().simplified ().split (' ');
+      auto const dx = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ().toUpper ());
+      lateForMyQso = w.size () >= 2 && !dx.isEmpty ()
+        && Radio::base_callsign (w.value (0)) == Radio::base_callsign (m_config.my_callsign ())
+        && Radio::base_callsign (w.value (1).remove ('<').remove ('>')) == dx;
+      if (lateForMyQso) LOG_INFO ("FASE TARDIVA: riga per il QSO in corso, guida la sequenza: " << decodedtext.message ().toStdString ());
+    }
+  if (!m_nbmSecondChannelLine || lateForMyQso)
     auto_sequence (decodedtext, ui->sbFtol->value (), std::numeric_limits<unsigned>::max ());
   postDecode (true, decodedtext.string ());
 //    writeAllTxt(message);
@@ -9995,7 +10010,10 @@ void MainWindow::handleDecodeSelection(
     return;
   }
   int nmod = fmod(double(message.timeInSeconds()),2.0*m_TRperiod);
-  if(nbm::shown (ui->txFirstCheckBox) && !ui->txFirstCheckBox->isEnabled() && (
+  // Questo blocco dello slot vale solo per MSK144 (dove il riquadro «Tx 1°» puo' essere congelato):
+  // per FT8/FT4 il doppio clic non va mai bloccato in silenzio, altrimenti certe righe (es. le righe
+  // «L» della fase tardiva nello slot opposto) sembrano «non cliccabili» (registro del 2/12, HS8PRF).
+  if(m_mode=="MSK144" && nbm::shown (ui->txFirstCheckBox) && !ui->txFirstCheckBox->isEnabled() && (
         (nmod!=0 && !ui->txFirstCheckBox->isChecked()) or
         (nmod==0 && ui->txFirstCheckBox->isChecked()))) {
       auto const& msg = tr("This station transmits in the same time slot as you do.\n\n"
@@ -10003,7 +10021,7 @@ void MainWindow::handleDecodeSelection(
                            "or Tx odd/2nd, while the Tx even/1st checkbox is disabled.\n\n"
                            "Click the MSK144 mode button to re-enable the Tx even/1st\n"
                            "checkbox, or choose another station.");
-      if(m_mode=="MSK144") MessageBox::warning_message (this, msg);
+      MessageBox::warning_message (this, msg);
       return;    // don't allow a QSO when both stations Tx 1st or Tx 2nd, and the Tx 1st checkbox is frozen
   } else {
     m_muted = true;  // Don't play alert sounds again
@@ -10011,6 +10029,17 @@ void MainWindow::handleDecodeSelection(
     m_bDoubleClicked = true;
     m_hisCall0 = m_hisCall;
     processMessage (message, modifiers, selection_origin);
+    // R12 (1.1.1): se il rotore e' acceso, gira l'antenna verso il DX appena scelto
+    if (m_nbmRotator && m_settings->value ("NBM/Rotor/On", false).toBool () && !m_hisGrid.isEmpty ())
+      {
+        int az = 0;
+        if (nbmGridDistAz (m_hisGrid, nullptr, &az))
+          {
+            m_nbmRotator->turnTo (az);
+            if (nbm::Rotator::outsideLobe (m_nbmRotorAz, az, m_settings->value ("NBM/Rotor/Lobe", 25).toInt ()))
+              showStatusMessage (tr ("%1 is outside the antenna lobe (antenna %2°, DX %3°)").arg (m_hisCall).arg (m_nbmRotorAz).arg (az));
+          }
+      }
     // pressing ALT while double-clicking on a call only adds the callsign to DX Call Box
     if(SpecOp::FOX!=m_specOp && modifiers==Qt::AltModifier) {
         m_bDoubleClicked = false;
@@ -11406,6 +11435,9 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
                                , tx_power, comments, name, QSO_date_on, operator_call, my_call, my_grid
                                , exchange_sent, exchange_rcvd, propmode, satellite, satmode, freqRx);
   m_messageClient->logged_ADIF (ADIF);
+
+  // L7 (1.1.1): invio del QSO a QRZ Logbook e Club Log, se acceso (credenziali nel portachiavi)
+  if (m_nbmLogUpload) m_nbmLogUpload->submit (QString::fromUtf8 (ADIF));
 
   // Log to N1MM Logger
   if (m_config.broadcast_to_n1mm () && m_config.valid_n1mm_info ())

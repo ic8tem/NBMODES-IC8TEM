@@ -55,6 +55,7 @@
 #include "PerformanceTrace.hpp"
 #include "prerelease_expiry.h"
 #include "revision_utils.hpp"
+#include "nbm_build_info.h"
 #include "widgets/NbmGpu.hpp"
 #include <cstring>
 #include "widgets/NbmTheme.hpp"
@@ -754,6 +755,9 @@ int main(int argc, char *argv[])
       // now we have the application name we can open the logging and settings
       WSJTXLogging lg;
       LOG_INFO (program_title (revision ()) << " - Program startup");
+      // NBMODES-IC8TEM: marca di provenienza della build (commit, ramo, data, CI, ufficiale/modificata)
+      LOG_INFO ("BUILD commit " NBM_BUILD_COMMIT " ramo " NBM_BUILD_BRANCH " del " NBM_BUILD_DATE
+                << " (" NBM_BUILD_KIND ")" << (NBM_BUILD_CI_RUN[0] ? " CI #" NBM_BUILD_CI_RUN " " NBM_BUILD_CI_URL : ""));
       process_bootstrap.finish ();
       PerformanceTrace::milestone ("logging.ready");
       PerformanceTrace::Phase process_prepare {"process.prepare"};

@@ -104,6 +104,10 @@ if (NBM_VERBOSE_LOG)
 endif ()
 add_compile_definitions (NBM_VERSION_STR="${NBM_VERSION}")
 
+# NBMODES-IC8TEM: marca di provenienza della build (commit, ramo, data, CI, ufficiale/modificata)
+include (${CMAKE_SOURCE_DIR}/CMake/NbmBuildInfo.cmake)
+include_directories (${CMAKE_BINARY_DIR}/generated)
+
 # NBMODES-IC8TEM: nomi degli eseguibili lanciati dal programma (vedi in fondo OUTPUT_NAME)
 if (APPLE)
   set (NBM_DECODER_OUTPUT_NAME jt9)

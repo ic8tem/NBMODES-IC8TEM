@@ -4952,8 +4952,8 @@ Clic: seleziona · tasto destro: rispondi subito, togli</translation>
         <translation>Lavorato = tutto il gruppo di bande (HF / VHF-up)</translation>
     </message>
     <message>
-        <source>A station worked on any HF band (1.8-28 MHz) counts as worked on all HF bands; the same for 50 MHz and up. Used by Hide/Ignore worked before and by the new-call colours. 8 m (40 MHz) stays band by band.</source>
-        <translation>Una stazione lavorata su una qualsiasi banda HF (1,8-28 MHz) vale come lavorata su tutte le HF; lo stesso da 50 MHz in su. Vale per Nascondi/Ignora gia&apos; lavorati e per i colori dei nominativi nuovi. Gli 8 m (40 MHz) restano banda per banda.</translation>
+        <source>A station worked on any HF band (1.8-28 MHz) counts as worked on all HF bands; the same for 50 MHz and up. Used by Hide/Ignore worked before and by the new-call colours. From 50 MHz up a station that is a new DXCC or a new locator on this band is never counted as worked. 8 m (40 MHz) stays band by band.</source>
+        <translation>Una stazione lavorata su una qualsiasi banda HF (1,8-28 MHz) vale come lavorata su tutte le HF; lo stesso da 50 MHz in su. Vale per Nascondi/Ignora gia&apos; lavorati e per i colori dei nominativi nuovi. Da 50 MHz in su una stazione che e&apos; un DXCC nuovo o un quadrato nuovo su questa banda non conta mai come lavorata. Gli 8 m (40 MHz) restano banda per banda.</translation>
     </message>
     <message>
         <source>Hide worked before</source>

@@ -4,6 +4,7 @@
 #include <QString>
 
 #include "revision_utils.hpp"
+#include "nbm_build_info.h"
 
 #include "ui_about.h"
 
@@ -19,6 +20,10 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
 
     "Programma per i modi digitali a banda stretta del radioamatore.<br />"
     "&copy; 2026 Costantino Cerrotta, IC8TEM &mdash; GPLv3<br /><br />"
+    "Marca della build: commit " NBM_BUILD_SHORT ", ramo " NBM_BUILD_BRANCH ", " NBM_BUILD_DATE ", build " NBM_BUILD_KIND
+    + QString {NBM_BUILD_CI_RUN[0] ? QStringLiteral (", CI #%1").arg (NBM_BUILD_CI_RUN) : QString {}}
+    + "<br /><br />"
+
     "<b>Basato su WSJT-X 3.3.0-beta8</b> &mdash; versione modificata da IC8TEM dal 26/11/2026.<br />"
     "Non e' il WSJT-X ufficiale: i problemi vanno segnalati a IC8TEM, non al WSJT Development Team.<br />"
     "WSJT-X&trade; e' un marchio del WSJT Development Team.<br /><br />"

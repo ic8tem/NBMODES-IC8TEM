@@ -1,0 +1,11 @@
+// Generato da CMake/NbmBuildInfo.cmake: marca di provenienza della build NBMODES-IC8TEM.
+#ifndef NBM_BUILD_INFO_H
+#define NBM_BUILD_INFO_H
+#define NBM_BUILD_COMMIT   "@NBM_GIT_COMMIT@"
+#define NBM_BUILD_SHORT    "@NBM_GIT_SHORT@@NBM_GIT_DIRTY@"
+#define NBM_BUILD_BRANCH   "@NBM_GIT_BRANCH@"
+#define NBM_BUILD_DATE     "@NBM_BUILD_DATE@"
+#define NBM_BUILD_KIND     "@NBM_BUILD_KIND@"
+#define NBM_BUILD_CI_RUN   "@NBM_CI_RUN@"
+#define NBM_BUILD_CI_URL   "@NBM_CI_URL@"
+#endif
