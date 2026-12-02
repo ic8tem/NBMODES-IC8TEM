@@ -331,3 +331,36 @@ Stato del codice verificato il 2/12 sul commit f0789a1 (1.0.3).
 | F2 | Doppler tracking EME con gli stessi risultati di MSHV-IC8TEM. Origine: richieste su Moon-Net di SM7FWZ (ottobre 2025, tracking Doppler con MSHV) e F2CT (26/4/2026, Q65D, CFOM ed eco). Formule di MSHV-IC8TEM (D = Doppler di andata me-Luna-DX, E = Doppler della mia eco): Full Doppler RX = Sked + D, TX = Sked - D; Own Echo RX = Sked + E, TX = Sked; CFOM RX = Sked + E/2, TX = Sked - E/2; On DX Echo RX = Sked + D, TX = Sked + eco del DX (fissata all'inizio) - D; Call DX: Sked = RX attuale - D, poi come On DX Echo. Collaudo automatico senza radio che calcola RX e TX per ogni metodo, per una data e due locatori fissi, e li confronta con quelli di MSHV-IC8TEM | DA VERIFICARE. I metodi ci sono gia' dalla base WSJT-X (finestra Astro: Full Doppler to DX Grid, Own Echo, Constant frequency on Moon, On DX Echo, Call DX, None); manca il confronto dei numeri |
 | F3 | Tx Shift della finestra Astro (CFOM con frequenze di trasmissione e ricezione diverse) fino a +/-999,999 MHz a passi di 1 kHz come MSHV-IC8TEM; minimo richiesto +/-100 MHz (in 10 GHz lo shift del bandplan arriva a circa 82 MHz; in 13 cm i giapponesi stanno oltre 2425 MHz contro 2320). Con lo shift acceso va mostrata la frequenza di trasmissione vera | NON ANCORA. Oggi sbibShift va da -30 a +30 MHz a passi di 1 MHz (QSpinBox intero) e con lo shift acceso la frequenza TX mostra «N/A Tx Shift!» |
 | F4 | Echo e Q65-60D (Q65D) per l'EME, come chiesto da F2CT: eco con CFOM e Q65-60D nel collaudo automatico (eco simulata, WAV Q65-60D) e prova in aria | PRESENTI dalla base WSJT-X (modo Echo con il suo grafico, pulsante 60D); manca il collaudo automatico |
+
+## Base comune da VU2CPL (approvata da IC8TEM il 2/12: gruppi A, B e D)
+Modifiche viste nei port di VU2CPL (Manoj Kumar R): MSHV per macOS (github.com/vu2cpl/mshv-macos-port, GPLv3) e
+JTDX-VU (github.com/vu2cpl/jtdx-vu, JTDX per macOS, Windows e Raspberry). IC8TEM le vuole di base in tutti i suoi
+programmi. Crediti a VU2CPL nel README, nel wiki e nell'About per ogni voce ripresa, dicendo se e' un'idea o codice.
+Il gruppo C (TX tardiva solo nel primo quinto del periodo, spia del modo della radio, cambio banda che spegne gli
+automatismi, «ignora» e «ferma e metti in coda») NON e' stato approvato il 2/12: non riproporlo.
+Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stessi codici V in MSHV-IC8TEM.
+
+**A. Base comune**
+| # | Requisito | Stato |
+|---|-----------|-------|
+| V1 | Impostazioni che non perdono le chiavi che non conoscono: chi riscrive un file di impostazioni conserva le voci che non sa leggere (versione piu' vecchia o piu' nuova, due copie che condividono un file) | DA VERIFICARE: QSettings di WSJT-X le conserva gia'; controllare i file propri NBM che si riscrivono interi |
+| V2 | Controllo degli aggiornamenti come quello di VU2CPL, dentro l'aggiornamento silenzioso U2: se GitHub non risponde tace e riprova dopo un'ora; versioni in ordine anche con rc o collaudo (rc1 < rc2 < finale, 1.0.3 < 1.0.4 < 1.0.10); le compilazioni di sviluppo non controllano da sole; una finestra aperta dal controllo automatico non ruba la tastiera e non ha pulsante predefinito (Invio non installa) | DA CONFRONTARE con widgets/NbmUpdater.cpp (primo controllo a 90 s, poi a intervalli) |
+| V3 | Versione esatta, con il numero di collaudo o la rc, nel titolo della finestra e nell'About, per sapere sempre quale versione gira | DA VERIFICARE (branded_program_title) |
+| V4 | Errori di rete (UDP verso i log, PSK Reporter, cluster, TCI, rigctld) nel riquadro Stato con l'ora dell'ultimo invio riuscito e un pulsante Riconnetti, mai un popup a ogni invio; indirizzi e porte controllati quando si finisce di scriverli (editingFinished), non a ogni tasto | NON ANCORA |
+| V5 | Riconnessione automatica ogni 5 s (CAT di rete, TCI, cluster) con TX fermata, messaggio di stato e ritorno all'ultima frequenza; controllo dell'audio ricevuto: 10 s senza audio (trasmissione esclusa) -> lo richiede una volta, poi lo segnala | NON ANCORA |
+| V6 | Schermi piccoli: Impostazioni e finestre di dialogo che stanno in 1366x768 e scorrono; la rotella cambia caselle numeriche e tendine solo dopo un clic sul campo (scorrendo la pagina non si cambia niente per sbaglio) | DA VERIFICARE (c'e' il test wheelEventsScrollThePage) |
+| V7 | Righe nuove di serie (frequenze, bande, modi) aggiunte una volta sola agli elenchi gia' personalizzati, senza rimettere quelle che l'utente ha cancellato | NON ANCORA |
+
+**B. Log e DXCC**
+| # | Requisito | Stato |
+|---|-----------|-------|
+| V8 | Club Log: scarico dello stato DXCC (tutti i log dell'utente su Club Log) e avvisi per ATNO, nuova banda, nuova banda+modo, con notifica sul desktop e su Telegram (bot e chat dell'utente; chiave API di Club Log e token Telegram nel portachiavi del sistema) | NON ANCORA |
+| V9 | QO-100 nel log come lo vuole LoTW: FREQ e BAND = salita (2400 MHz, 13cm), FREQ_RX e BAND_RX = discesa (10489 MHz, 3cm), PROP_MODE SAT, SAT_NAME QO-100; nuova banda, avvisi e colori calcolati sulla salita (13cm), non sulla discesa | NON ANCORA (oggi PROP_MODE e SAT_NAME si leggono solo nell'EME Cabrillo) |
+| V10 | Zone «*» di cty.dat (solo WAE: IT9, IG9, IH9, GM/s, 4U1V...) contate come il loro DXCC (Italia ecc.) per «nuovo DXCC», avvisi e colori | PROBABILMENTE GIA' COSI' (AD1CCty separa le viste DXCC e WAE): aggiungere un test con IT9, IG9 e IH9 |
+| V11 | Niente doppio log automatico: lo stesso nominativo, banda e modo entro 10 minuti si registra una volta sola (chi non ha sentito l'RR73 e ripete R+rapporto); il pulsante Log QSO registra sempre | PARZIALE (solo nella Caccia W1) |
+
+**D. TCI e radio**
+| # | Requisito | Stato |
+|---|-----------|-------|
+| V12 | TCI robusto come in JTDX-VU: riconnessione automatica ogni 5 s quando il programma SDR si chiude o riparte (TX fermata, messaggio); audio di trasmissione di nuovo attivo dopo la riconnessione; attesa del programma SDR ancora in avvio; un cambio di frequenza rifiutato dal programma SDR non fa cadere il collegamento; Fake It: l'eco della frequenza TX all'inizio della trasmissione non va presa come nuova frequenza RX (la frequenza scivolava verso l'alto); il cursore TX mostra la potenza del programma SDR e la cambia solo quando lo si muove | NON ANCORA (Transceiver/TCITransceiver.cpp: onDisconnected segna solo «disconnesso») |
+| V13 | FlexRadio VITA-49 senza SmartSDR (pannello Flex, antenne per banda, accordatore, piu' copie sulla stessa radio) | ESCLUSO finche' IC8TEM non lo chiede (in MSHV-IC8TEM c'e' gia' da LZ2HV 2.76.7) |
