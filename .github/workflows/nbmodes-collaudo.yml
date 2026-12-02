@@ -24,7 +24,7 @@ jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: 1.0.3${{ inputs.suffix }}
+      version: 1.0.4${{ inputs.suffix }}
       hamlib_branch: ${{ inputs.hamlib_branch || '4.7.2' }}
       artifact_retention_days: 30
 
@@ -32,15 +32,15 @@ jobs:
     needs: windows
     runs-on: ubuntu-latest
     env:
-      NBM_VERSION: 1.0.3${{ inputs.suffix }}
+      NBM_VERSION: 1.0.4${{ inputs.suffix }}
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.0.3${{ inputs.suffix }}-windows-x86_64-installer
+          name: wsjtx-1.0.4${{ inputs.suffix }}-windows-x86_64-installer
           path: out
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.0.3${{ inputs.suffix }}-windows-x86_64-update
+          name: wsjtx-1.0.4${{ inputs.suffix }}-windows-x86_64-update
           path: out
       - name: Draft release (owner only)
         env:
@@ -49,6 +49,16 @@ jobs:
           ls -la out
           cat > notes.md <<'NOTE'
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
+
+          1.0.4 (2/12 mattina). Come la 1.0.3, in piu':
+          - D10: terza fonte della fase tardiva, il jt9 di Decodium 4.0 Core Shannon (IU8LMC, GPLv3, commit 94c6f44),
+            compilato a parte con Qt6 nella cartella decodium; serve Windows 10 o successivo (su Windows 7 non parte
+            e la fase tardiva continua con beta8 e MSHV); regolatore proprio (se supera 12 s si ferma 4 periodi);
+          - D9: la fase tardiva vale anche per FT4 (periodo 7,5 s) con la stessa catena: 3 tempi di WSJT-X, poi beta8
+            a una passata, MSHV e Decodium; menu Decodifica > Fase tardiva FT8/FT4;
+          - N6: ascolto a banda larga, un neurone guarda lo spettro di ogni canale e decodifica prima quelli con
+            segnale; se il PC non sta al passo salta i canali vuoti (uno su cinque lo prova lo stesso, per imparare).
+          Crediti GPLv3 di IU8LMC in Aiuto > Informazioni e nel README.
 
           1.0.3 (2/12 notte). Come la 1.0.2, in piu' le tre richieste del 1/12 23:50:
           - fase tardiva con una seconda fonte, il decoder FT8 di MSHV (LZ2HV, GPLv3) gia' dentro NBMODES: sui 350

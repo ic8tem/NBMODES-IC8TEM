@@ -41,7 +41,7 @@ namespace
     return w.mid (0, 3).join (' ').remove ('<').remove ('>');
   }
 
-  bool writeWav (QString const& path, QVector<short> const& x)
+  bool writeWav (QString const& path, QVector<short> const& x, int kLateSamples)
   {
     QFile f {path};
     if (!f.open (QIODevice::WriteOnly)) return false;
@@ -61,16 +61,20 @@ namespace
 
 // chiamata da dataSink quando parte la decodifica finale FT8: copia l'audio prima che il periodo
 // successivo lo sovrascriva
-void MainWindow::nbmLateSnapshot ()
+void MainWindow::nbmLateSnapshot (int samples)
 {
-  if (!m_nbmLateAct || !m_nbmLateAct->isChecked () || m_mode != "FT8" || m_diskData) return;
-  int const n = qBound (0, m_ihsym * kHsymSamples, kLateSamples);
-  if (n < 12 * 12000) return;
+  // 1.0.4: anche FT4 (periodo 7,5 s); per FT8 e FT4 la stessa catena: 3 tempi di WSJT-X, poi beta8 a una
+  // passata, MSHV e Decodium sullo stesso audio
+  if (!m_nbmLateAct || !m_nbmLateAct->isChecked () || !(m_mode == "FT8" || m_mode == "FT4") || m_diskData) return;
+  int const full = m_mode == "FT4" ? 90000 : kLateSamples;
+  int const n = qBound (0, samples > 0 ? samples : m_ihsym * kHsymSamples, full);
+  if (n < (m_mode == "FT4" ? 6 * 12000 : 12 * 12000)) return;
   m_nbmLateBuf = QVector<short> (dec_data.d2, dec_data.d2 + n);
   qint64 const now = QDateTime::currentMSecsSinceEpoch ();
   qint64 const per = qint64 (m_TRperiod > 0 ? m_TRperiod * 1000 : 15000);
   m_nbmLateUtc = QDateTime::fromMSecsSinceEpoch ((now / per) * per, Qt::UTC).toString ("hhmmss");
   m_nbmLateSnapMs = now;
+  m_nbmLateMode = m_mode;
   m_nbmLatePending = true;
 }
 
@@ -101,7 +105,8 @@ void MainWindow::nbmLateMaybeStart ()
   // il decoder prende l'ora del periodo dal nome del file (aammgg_hhmmss.wav)
   for (auto const& old : tmp.entryList ({"*.wav"}, QDir::Files)) tmp.remove (old);
   auto const wav = tmp.filePath (QDateTime::currentDateTimeUtc ().toString ("yyMMdd") + "_" + m_nbmLateUtc + ".wav");
-  if (!writeWav (wav, m_nbmLateBuf)) {skip ("non riesco a scrivere " + wav); return;}
+  bool const ft4 = m_nbmLateMode == "FT4";
+  if (!writeWav (wav, m_nbmLateBuf, ft4 ? 90000 : kLateSamples)) {skip ("non riesco a scrivere " + wav); return;}
   // 1.0.3: seconda fonte, il decoder FT8 di MSHV (LZ2HV, GPLv3) gia' dentro NBMODES: sui 350 periodi del 1/12
   // aggiunge altre righe (+2,1%) rispetto a multithread + beta8 a una passata
   if (m_settings->value ("NBM/Late/Mshv", true).toBool ())
@@ -112,11 +117,11 @@ void MainWindow::nbmLateMaybeStart ()
           connect (m_nbmLateMshv.data (), &nbm::MshvEngine::decoded, this,
                    [this] (QString const& u, double t, int, int db, int df, QString const& msg, bool) {
               if (msg.trimmed ().isEmpty ()) return;
-              m_nbmLateMshvLines << QString::asprintf ("%06d%4d%5.1f%5d ~  ", u.left (6).toInt (), qBound (-99, db, 99), t, df)
+              m_nbmLateMshvLines << QString::asprintf (m_nbmLateMode == "FT4" ? "%06d%4d%5.1f%5d +  " : "%06d%4d%5.1f%5d ~  ", u.left (6).toInt (), qBound (-99, db, 99), t, df)
                 + msg.trimmed ();
             });
           connect (m_nbmLateMshv.data (), &nbm::MshvEngine::finished, this, [this] {
-              if (m_mode == "FT8")
+              if (m_mode == m_nbmLateMode)
                 nbmLateIngest (m_nbmLateMshvUtc, m_nbmLateMshvLines, QStringLiteral ("MSHV"),
                                QDateTime::currentMSecsSinceEpoch () - m_nbmLateMshvStartMs);
               m_nbmLateMshvLines.clear ();
@@ -126,11 +131,65 @@ void MainWindow::nbmLateMaybeStart ()
         LOG_INFO ("FASE TARDIVA " << m_nbmLateUtc.toStdString () << " (MSHV): saltata, il periodo precedente non ha ancora finito");
       else
         {
-          if (m_nbmLateMshv->mode () != "FT8") m_nbmLateMshv->setMode ("FT8");
+          if (m_nbmLateMshv->mode () != m_nbmLateMode) m_nbmLateMshv->setMode (m_nbmLateMode);
           m_nbmLateMshvLines.clear ();
           m_nbmLateMshvUtc = m_nbmLateUtc;
           m_nbmLateMshvStartMs = now;
           m_nbmLateMshv->decodePeriod (m_nbmLateBuf.constData (), m_nbmLateBuf.size (), m_nbmLateUtc);
+        }
+    }
+  // 1.0.4 (D10): terza fonte, il jt9 di Decodium 4.0 Core Shannon (IU8LMC, GPLv3) compilato con Qt6 e installato
+  // in una cartella a parte (decodium/ accanto a bin/) per non mescolare le DLL Qt6 con le Qt5 di NBMODES
+  if (m_settings->value ("NBM/Late/Decodium", true).toBool ())
+    {
+      QDir app {QCoreApplication::applicationDirPath ()};
+      QString dexe;
+      for (auto const& cand : {app.filePath ("../decodium/nbmodes-decodium.exe"), app.filePath ("decodium/nbmodes-decodium.exe"),
+                               app.filePath ("../decodium/nbmodes-decodium"), app.filePath ("decodium/nbmodes-decodium")})
+        if (QFileInfo::exists (cand)) {dexe = QFileInfo {cand}.absoluteFilePath (); break;}
+      if (dexe.isEmpty ())
+        {
+          static bool told = false;
+          if (!told) {told = true; LOG_INFO ("FASE TARDIVA: Decodium non installato (cartella decodium), si usano solo beta8 e MSHV");}
+        }
+      else if (m_nbmLateDecSkip > 0)
+        --m_nbmLateDecSkip;
+      else if (m_nbmLateDecProc && m_nbmLateDecProc->state () != QProcess::NotRunning)
+        LOG_INFO ("FASE TARDIVA " << m_nbmLateUtc.toStdString () << ": Decodium ancora occupato col periodo prima, saltato");
+      else
+        {
+          if (!m_nbmLateDecProc)
+            {
+              m_nbmLateDecProc = new QProcess {this};
+              m_nbmLateDecProc->setProcessChannelMode (QProcess::SeparateChannels);
+              connect (m_nbmLateDecProc.data (), QOverload<int, QProcess::ExitStatus>::of (&QProcess::finished), this,
+                       [this] (int code, QProcess::ExitStatus st) {
+                         if (!m_nbmLateDecProc) return;
+                         qint64 const ms = QDateTime::currentMSecsSinceEpoch () - m_nbmLateDecStartMs;
+                         auto const utc = m_nbmLateDecProc->property ("utc").toString ();
+                         auto const out = QString::fromLocal8Bit (m_nbmLateDecProc->readAllStandardOutput ());
+                         m_nbmLateDecProc->readAllStandardError ();
+                         if (ms > (m_nbmLateMode == "FT4" ? 6000 : 12000))
+                           {
+                             m_nbmLateDecSkip = 4;
+                             LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (Decodium): " << ms << " ms, troppo lento: pausa di 4 periodi");
+                           }
+                         if (st != QProcess::NormalExit || code != 0)
+                           LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (Decodium): uscito con codice " << code);
+                         if (m_mode == m_nbmLateMode) nbmLateIngest (utc, out.split ('\n'), QStringLiteral ("Decodium"), ms);
+                       });
+              connect (m_nbmLateDecProc.data (), &QProcess::errorOccurred, this, [this] (QProcess::ProcessError e) {
+                  if (e == QProcess::FailedToStart)
+                    LOG_INFO ("FASE TARDIVA: Decodium non parte (serve Windows 10 o successivo per Qt6)");
+                });
+            }
+          QDir dtmp {tmp};
+          dtmp.mkpath ("decodium");
+          dtmp.cd ("decodium");
+          m_nbmLateDecProc->setProperty ("utc", m_nbmLateUtc);
+          m_nbmLateDecProc->setWorkingDirectory (dtmp.absolutePath ());
+          m_nbmLateDecStartMs = now;
+          m_nbmLateDecProc->start (dexe, {ft4 ? "-5" : "-8", "-p", ft4 ? "7" : "15", "-d", "3", wav});
         }
     }
   m_nbmLateBuf.clear ();
@@ -141,7 +200,7 @@ void MainWindow::nbmLateMaybeStart ()
     "nbmodes-decoder"
 #endif
     );
-  QStringList args {"-8", "-p", "15", "-d", "3", "-c", m_config.my_callsign (), "-G", m_config.my_grid ().left (4)};
+  QStringList args {ft4 ? "-5" : "-8", "-p", ft4 ? "7" : "15", "-d", "3", "-c", m_config.my_callsign (), "-G", m_config.my_grid ().left (4)};
   auto const dx = ui->dxCallEntry->text ().trimmed ();
   auto const dxg = ui->dxGridEntry->text ().trimmed ();
   if (dx.size () >= 3) args << "-x" << dx;
@@ -172,7 +231,7 @@ void MainWindow::nbmLateFinished ()
       m_nbmLateSkip = 4;
       LOG_INFO ("FASE TARDIVA " << utc.toStdString () << ": " << ms << " ms, troppo lenta: pausa di 4 periodi");
     }
-  if (m_mode != "FT8") return;
+  if (m_mode != m_nbmLateMode) return;
   ++m_nbmLatePeriods;
   nbmLateIngest (utc, out.split ('\n'), QStringLiteral ("beta8"), ms);
 }
@@ -180,7 +239,7 @@ void MainWindow::nbmLateFinished ()
 // righe di una fonte della fase tardiva (decoder della beta8 a una passata o FT8 di MSHV), nel formato del decoder
 void MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, QString const& src, qint64 ms)
 {
-  QRegularExpression const re {R"(^(\d{6})\s+(-?\d+)\s+(-?[\d.]+)\s+(\d+)\s+~\s+(.*)$)"};
+  QRegularExpression const re {R"(^(\d{6})\s+(-?\d+)\s+(-?[\d.]+)\s+(\d+)\s+[~+]\s+(.*)$)"};
   int lines = 0, added = 0, known = 0, rejected = 0, hidden = 0;
   for (auto const& raw : rawLines)
     {

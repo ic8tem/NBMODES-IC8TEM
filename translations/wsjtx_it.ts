@@ -4818,8 +4818,8 @@ Clic: seleziona · tasto destro: rispondi subito, togli</translation>
         <translation>coda %1 · %2</translation>
     </message>
     <message>
-        <source>FT8 late phase (3rd decode)</source>
-        <translation>Fase tardiva FT8 (3ª decodifica)</translation>
+        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
+        <translation>Fase tardiva FT8/FT4 (3ª decodifica: beta8, MSHV, Decodium)</translation>
     </message>
     <message>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>

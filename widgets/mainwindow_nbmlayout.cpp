@@ -1941,7 +1941,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     ui->menuDecode->addAction (maOpts);
     connect (m_wideGraph.data (), &WideGraph::nbmMarkClicked, this, &MainWindow::nbmMaMarkClicked);
     // D9 (1/12 20:20): FT8 in tre tempi, fase tardiva sullo stesso audio nel periodo successivo
-    m_nbmLateAct = new QAction {tr ("FT8 late phase (3rd decode)"), this};
+    m_nbmLateAct = new QAction {tr ("FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)"), this};
     m_nbmLateAct->setCheckable (true);
     m_nbmLateAct->setToolTip (tr ("After the final decode, the same audio is decoded again during the next period by a "
                                   "separate decoder; new lines arrive marked L (late), only after the anti-false filter, "
@@ -1963,6 +1963,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                                          reinterpret_cast<short const *> (b.constData ()) + b.size () / 2);
           m_nbmLateUtc = QFileInfo {f.fileName ()}.baseName ().right (6);
           m_nbmLateSnapMs = QDateTime::currentMSecsSinceEpoch ();
+          m_nbmLateMode = m_mode;
           m_nbmLatePending = true;
           nbmLateMaybeStart ();
         });

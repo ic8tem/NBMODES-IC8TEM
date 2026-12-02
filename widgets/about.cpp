@@ -41,6 +41,8 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
     "con assistenza di Claude (Anthropic); revisioni del 17/11/2026 e versione SSE2; integrazione e rilasci<br />"
     "di Salvatore Raccampo, 9H1SR (elisir80); tabelle verificate su ft8_lib di Karlis Goba, YL3JG (MIT).<br />"
     "Adattamento a NBMODES (scelta AVX2/SSE2, innesto nel decoder multithread, controllo AP): IC8TEM. GPLv3<br />"
+    "Fase tardiva FT8/FT4: programma jt9 di Decodium 4.0 Core Shannon (commit 94c6f44) &mdash; Martino Merola, IU8LMC,<br />"
+    "GPLv3, eseguito a parte nella cartella decodium (Qt6, Windows 10 o successivo); minima modifica per compilarlo: IC8TEM<br />"
     "MSHV &mdash; LZ2HV, GPLv3; MSHV-IC8TEM &mdash; IC8TEM, GPLv3<br />"
     "MadModem (algoritmo e routine DSP della correzione del drift) &mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3;<br />"
     "grazie a IZ6NNH anche per la condivisione di idee<br />"

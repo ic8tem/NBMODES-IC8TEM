@@ -1355,6 +1355,10 @@ private:
   qint64 m_nbmLateSnapMs {0};
   qint64 m_nbmLateStartMs {0};
   QPointer<QProcess> m_nbmLateProc;
+  QString m_nbmLateMode {"FT8"};
+  QPointer<QProcess> m_nbmLateDecProc;   // D10: jt9 di Decodium (IU8LMC, GPLv3), Qt6, in cartella separata
+  qint64 m_nbmLateDecStartMs {0};
+  int m_nbmLateDecSkip {0};
   int m_nbmLateSkip {0};
   int m_nbmLatePeriods {0};
   int m_nbmLateAdded {0};
@@ -1515,7 +1519,7 @@ private:
   void nbmReportProblem ();
   void nbmMaMarkClicked (QString const& key, bool right, QPoint const& globalPos);
   // D9 (1/12 20:20, priorita'): FT8 in tre tempi, fase tardiva sullo stesso audio nel periodo successivo
-  void nbmLateSnapshot ();
+  void nbmLateSnapshot (int samples = 0);
   void nbmLateMaybeStart ();
   void nbmLateFinished ();
   void nbmLateNoteDecode (QString const& message);

@@ -3173,7 +3173,7 @@ void MainWindow::dataSink(qint64 frames)
 #endif
       if (!deferLiveAudioTestFinal)
         {
-          if (m_mode == "FT8" && !m_diskData && m_ihsym == m_hsymStop) nbmLateSnapshot ();   // D9: audio per la fase tardiva
+          if ((m_mode == "FT8" || m_mode == "FT4") && !m_diskData && m_ihsym == m_hsymStop) nbmLateSnapshot (k);   // D9: audio per la fase tardiva
           decode (ft8Stage, liveAudioTestFinalPeriod); //Start decoder
         }
     }
@@ -7756,10 +7756,10 @@ void MainWindow::readFromStdout()                             //readFromStdout
     auto const raw_line = output.text;
     // D9: ogni riga del decoder (anche quelle che i filtri poi nascondono) vale come "gia' vista" per la fase
     // tardiva, che altrimenti la ripresenterebbe come nuova (registro del 1/12 sera: 657 "nuove" in 72 periodi)
-    if (decodeContext.mode == "FT8")
+    if (decodeContext.mode == "FT8" || decodeContext.mode == "FT4")
       {
         auto const t = QString::fromUtf8 (raw_line);
-        int const p = t.indexOf (QStringLiteral (" ~ "));
+        int const p = t.indexOf (decodeContext.mode == "FT4" ? QStringLiteral (" + ") : QStringLiteral (" ~ "));
         if (p > 0) nbmLateNoteDecode (t.mid (p + 3));
       }
 #if defined (WSJT_ENABLE_LIVE_AUDIO_TEST)
@@ -8182,7 +8182,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
           m_decoderCompletedSinceStart = true;
           completeBestSP (completedRequest);
           if (!nbmMaComplete ()) nbmHuntComplete ();   // Multi Answer e W2 prima della Caccia
-          if (decodeContext.mode == "FT8") nbmLateMaybeStart ();   // D9: fase tardiva dopo la finale
+          if (decodeContext.mode == "FT8" || decodeContext.mode == "FT4") nbmLateMaybeStart ();   // D9: fase tardiva dopo la finale
           m_activeJt9Decode = {};
           finishDecodeUi ();
           endDecode (DecodeOwner::Jt9);
@@ -18078,7 +18078,7 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
                                        bool haveFSpread, float fSpread, bool bDisplayPoints,
                                        DecodeClassification const& classification)
 {
-  if (m_mode == "FT8") nbmLateNoteDecode (decodedtext.message ());   // D9: righe gia' viste e storico dei nominativi
+  if (m_mode == "FT8" || m_mode == "FT4") nbmLateNoteDecode (decodedtext.message ());   // D9: righe gia' viste e storico dei nominativi
   // G4 popup 13: righe filtrate (DXCC, quadrati, continenti) solo in ALL.TXT
   if (m_nbmFilter.enabled && m_nbmFilter.forDecodes && !nbmFilterAccepts (decodedtext)) return;
   nbmNoteRadioDecode (decodedtext.message ());   // popup 7: unione S / R / S+R

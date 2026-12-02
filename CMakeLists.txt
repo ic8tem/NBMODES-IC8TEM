@@ -2008,3 +2008,10 @@ if (NOT APPLE)
   set_target_properties (wsprd PROPERTIES OUTPUT_NAME nbmodes-wsprd)
   set_target_properties (message_aggregator PROPERTIES OUTPUT_NAME nbmodes-message-aggregator)
 endif ()
+
+# NBMODES-IC8TEM 1.0.4 (D10): jt9 di Decodium 4.0 Core Shannon (IU8LMC, GPLv3), compilato a parte con Qt6 dalla CI
+# e messo nella cartella decodium/ accanto a bin/ (le DLL Qt6 restano separate dalle Qt5 di NBMODES)
+set (NBM_DECODIUM_DIR "" CACHE PATH "Cartella con nbmodes-decodium e le sue DLL (facoltativa)")
+if (NBM_DECODIUM_DIR AND EXISTS "${NBM_DECODIUM_DIR}")
+  install (DIRECTORY "${NBM_DECODIUM_DIR}/" DESTINATION decodium USE_SOURCE_PERMISSIONS)
+endif ()
