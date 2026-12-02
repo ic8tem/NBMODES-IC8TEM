@@ -75,8 +75,9 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | U8 profili di stazione con un clic (HF IC-7300, 144 K3 + transverter, EME/Q65 IC-9700: radio, audio, potenza, filtri, decoder) (2/12 07:04) | 0% | 0% | |
 | N7 «chi mi sente» da PSK Reporter: paese, distanza, SNR medio per banda e direzione d'antenna, ultima mezz'ora (2/12 07:04) | 0% | 0% | |
 | L7 caricamento automatico del log su QRZ Logbook e Club Log (oltre a LoTW) a fine QSO, credenziali nel portachiavi (2/12 07:04) | 0% | 0% | |
+| N8 avviso di apertura tropo/Es: grafico delle distanze dell'ultima ora per banda, avviso con direzione (2 m oltre 800-1000 km, 6 m oltre 1500 km); meno di 3 MB, niente rete (2/12 07:05) | 0% | 0% | |
 | D8 FT8 multithread: recuperare le righe che la passata singola trova e il multithread perde (confronto dei 5 decoder del 1/12: 181 righe in 350 periodi) | 100% | 100% | 1.0.2 |
-| **Media delle 66 righe** | **71%** | **70%** | 1.0.3 consegnata il 2/12 alle 01:06 |
+| **Media delle 67 righe** | **70%** | **69%** | 1.0.3 consegnata il 2/12 alle 01:06 |
 
 ## Avanzamento al 30/11 sera (stima della compilazione delle funzioni, rc4m)
 Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno in simulazione o in CI.
