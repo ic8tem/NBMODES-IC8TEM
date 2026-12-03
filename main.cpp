@@ -56,6 +56,7 @@
 #include "prerelease_expiry.h"
 #include "revision_utils.hpp"
 #include "nbm_build_info.h"
+#include "nbm_variant.h"   // IC8TEM-Claude 4/12: nome dell'applicazione (normale o COLLAUDO)
 #include "widgets/NbmGpu.hpp"
 #include <cstring>
 #include "widgets/NbmTheme.hpp"
@@ -346,7 +347,7 @@ int main(int argc, char *argv[])
       std::locale::global (std::locale::classic ());
 
       // Override programs executable basename as application name.
-      a.setApplicationName ("NBMODES-IC8TEM"); // IC8TEM: own name, own settings folder, UDP id
+      a.setApplicationName (NBM_APP_NAME); // IC8TEM: own name, own settings folder, UDP id (NBMODES-COLLAUDO nella build di collaudo)
       a.setApplicationVersion (QStringLiteral (NBM_VERSION_STR)); // IC8TEM: NBMODES-IC8TEM version; WSJT-X base in program_title
       a.setWindowIcon (QIcon {QStringLiteral (":/icon_128x128.png")}); // IC8TEM: icona NBM in tutte le finestre
       nbm::installResizeBorder ();   // IC8TEM: bordi delle finestre piu' facili da prendere (Windows)
@@ -729,8 +730,8 @@ int main(int argc, char *argv[])
               && probe.getLockInfo (&pid, &host, &app) && pid > 0)
             {
               bool ok = false;
-              auto const name = QInputDialog::getText (nullptr, "NBMODES-IC8TEM",
-                  a.translate ("main", "NBMODES-IC8TEM is already open.\n\n"
+              auto const name = QInputDialog::getText (nullptr, NBM_APP_LABEL,
+                  a.translate ("main", NBM_APP_LABEL " is already open.\n\n"
                                        "To use another radio at the same time, give this instance a name "
                                        "(e.g. IC9700). Each instance keeps its own settings; next time you can "
                                        "start it directly with  -r <name>."),
@@ -783,6 +784,29 @@ int main(int argc, char *argv[])
           auto const base = cfg.absoluteFilePath (a.applicationName ().section (" - ", 0, 0) + ".ini");
           if (!QFileInfo::exists (mine) && QFileInfo::exists (base) && mine != base) QFile::copy (base, mine);
         }
+#ifdef NBM_COLLAUDO
+      // IC8TEM-Claude 4/12: la build di collaudo ha ini e cartella dati propri (NBMODES-COLLAUDO).
+      // La prima volta copia la configurazione e il log ADIF della versione normale, cosi' radio,
+      // audio, nominativo e «gia' collegati» sono gia' quelli dell'utente.
+      bool nbm_collaudo_first = false;
+      if (settings_file.isEmpty () && a.applicationName () == NBM_APP_NAME)
+        {
+          QDir const cfg {QStandardPaths::writableLocation (QStandardPaths::ConfigLocation)};
+          auto const mine = cfg.absoluteFilePath (QStringLiteral (NBM_APP_NAME ".ini"));
+          auto const base = cfg.absoluteFilePath (QStringLiteral ("NBMODES-IC8TEM.ini"));
+          if (!QFileInfo::exists (mine))
+            {
+              nbm_collaudo_first = true;
+              if (QFileInfo::exists (base)) QFile::copy (base, mine);
+              QDir const data {QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation)};
+              QDir const normal {QString {data.absolutePath ()}.replace (QStringLiteral (NBM_APP_NAME), QStringLiteral ("NBMODES-IC8TEM"))};
+              data.mkpath (QStringLiteral ("."));
+              for (auto const& f : normal.entryList ({QStringLiteral ("*.adi")}, QDir::Files))
+                if (!QFileInfo::exists (data.absoluteFilePath (f)))
+                  QFile::copy (normal.absoluteFilePath (f), data.absoluteFilePath (f));
+            }
+        }
+#endif
       MultiSettings multi_settings {parser.value (cfg_option), settings_file};
 #ifdef WSJT_ENABLE_LIVE_AUDIO_TEST
       if (best_sp_test || wait_features_test || operating_band_test)
@@ -804,6 +828,25 @@ int main(int argc, char *argv[])
           st->setValue ("NBM/Sdr/Enabled", false);
           st->sync ();
         }
+#ifdef NBM_COLLAUDO
+      // IC8TEM-Claude 4/12: collaudo mirato Multi Answer + MAP. Al primo avvio: Multi Answer acceso
+      // (2 slot, SMSG), tutto il resto che puo' confondere il collaudo spento. La radio resta
+      // quella dell'utente. Dopo il primo avvio l'utente puo' cambiare tutto liberamente.
+      if (nbm_collaudo_first || !multi_settings.settings ()->value ("NBM/CollaudoInit", false).toBool ())
+        {
+          auto * st = multi_settings.settings ();
+          st->setValue ("NBM/MultiAnswer/On", true);
+          st->setValue ("NBM/MultiAnswer/MaxSlots", 2);
+          st->setValue ("NBM/MultiAnswer/Smsg", true);
+          for (auto const * key : {"NBM/Late/On", "NBM/Late/Decodium", "NBM/Late/Mshv", "NBM/Ft8Activity",
+                                   "NBM/Activity/On", "NBM/PskUnderline", "NBM/Rotor/On", "NBM/Upload/Qrz",
+                                   "NBM/Upload/ClubLog", "NBM/AS/On", "NBM/Update/Enabled",
+                                   "NBM/Cluster/Connected", "NBM/JtdxParallel", "NBM/Sdr/Enabled"})
+            st->setValue (key, false);
+          st->setValue ("NBM/CollaudoInit", true);
+          st->sync ();
+        }
+#endif
 
       // find the temporary files path
       QDir temp_dir {QStandardPaths::writableLocation (QStandardPaths::TempLocation)};

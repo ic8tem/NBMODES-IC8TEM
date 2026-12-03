@@ -12,6 +12,7 @@
 
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include "nbm_variant.h"   // IC8TEM-Claude 4/12: NBM_COLLAUDO (niente aggiornamenti, finestra Collaudo)
 
 #include <QAction>
 #include <QCheckBox>
@@ -2066,7 +2067,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   nbmSetupEme ();
 
   // aggiornamenti silenziosi con riavvio automatico (Aiuto › Aggiornamenti automatici)
+#ifndef NBM_COLLAUDO
   nbmSetupUpdater ();
+#else
+  // IC8TEM-Claude 4/12: la build di collaudo non si aggiorna da sola (non deve diventare la versione
+  // normale) e apre la finestra Collaudo con la checklist Multi Answer + MAP
+  nbmSetupCollaudo ();
+#endif
 
   // 1.1.1: 5 nuove funzioni con interfaccia (N7 chi mi sente, N8 tropo/Es, R12 rotore, L7 invio log)
   nbmSetupNewFeatures ();

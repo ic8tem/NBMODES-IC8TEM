@@ -1650,6 +1650,8 @@ private:
   nbm::Updater * m_nbmUpdater {nullptr};
   int m_nbmUpdateIdleTicks {0};
   void nbmSetupUpdater ();
+  void nbmSetupCollaudo ();   // IC8TEM-Claude 4/12: solo nella build di collaudo (NBM_COLLAUDO)
+  QWidget * m_nbmCollaudoWin {nullptr};
   void nbmUpdaterDialog ();
   unsigned m_nbmSwr {0};
   void nbmRefreshStatusCard ();

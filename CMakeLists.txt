@@ -108,6 +108,24 @@ add_compile_definitions (NBM_VERSION_STR="${NBM_VERSION}")
 include (${CMAKE_SOURCE_DIR}/CMake/NbmBuildInfo.cmake)
 include_directories (${CMAKE_BINARY_DIR}/generated)
 
+# IC8TEM-Claude (4/12): build di «collaudo mirato» (Multi Answer + MAP) installabile accanto alla
+# normale: nome applicazione diverso (ini, AppData, lock, memoria condivisa), installatore e chiave
+# di registro diversi, niente aggiornamento automatico, finestra Collaudo con la checklist.
+# Il nome sta in nbm_variant.h, incluso solo dai file che servono (ccache riusa il resto).
+option (NBM_COLLAUDO "Build di collaudo mirato Multi Answer + MAP (installabile accanto)" OFF)
+if (NBM_COLLAUDO)
+  set (NBM_APP_NAME "NBMODES-COLLAUDO")
+  set (NBM_APP_LABEL "NBMODES-IC8TEM COLLAUDO MA-MAP")
+  set (NBM_COLLAUDO_DEFINE "#define NBM_COLLAUDO 1")
+else ()
+  set (NBM_APP_NAME "NBMODES-IC8TEM")
+  set (NBM_APP_LABEL "NBMODES-IC8TEM")
+  set (NBM_COLLAUDO_DEFINE "/* build normale */")
+endif ()
+configure_file ("${CMAKE_SOURCE_DIR}/CMake/nbm_variant.h.in"
+                "${CMAKE_BINARY_DIR}/generated/nbm_variant.h" @ONLY)
+message (STATUS "Variante NBMODES: ${NBM_APP_LABEL}")
+
 # NBMODES-IC8TEM: nomi degli eseguibili lanciati dal programma (vedi in fondo OUTPUT_NAME)
 if (APPLE)
   set (NBM_DECODER_OUTPUT_NAME jt9)
@@ -1928,7 +1946,7 @@ set (CPACK_MONOLITHIC_INSTALL 1)
 # dell'installatore e nelle stringhe NSIS/DEB/RPM che ne derivano. Non rinomino project()
 # (toccherebbe nomi binari, target e cartelle dati): cambio solo la dicitura del pacchetto.
 # La versione base resta accreditata a parte come "(WSJT-X x.y.z)" nei metadati.
-set (CPACK_PACKAGE_NAME "NBMODES-IC8TEM")
+set (CPACK_PACKAGE_NAME "${NBM_APP_NAME}")   # IC8TEM-Claude 4/12: NBMODES-COLLAUDO nella build di collaudo
 set (CPACK_PACKAGE_VERSION_MAJOR ${PROJECT_VERSION_MAJOR})
 set (CPACK_PACKAGE_VERSION_MINOR ${PROJECT_VERSION_MINOR})
 set (CPACK_PACKAGE_VERSION_PATCH "${PROJECT_VERSION_PATCH}${BUILD_TYPE_REVISION}")
