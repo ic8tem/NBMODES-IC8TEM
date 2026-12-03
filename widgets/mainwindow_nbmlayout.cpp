@@ -1536,6 +1536,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     connect (allbtn, &QPushButton::clicked, this, [this] {nbmActivityFiltersOff ();});
     l->addWidget (allbtn);
     nbmActivityRefresh ();
+    m_nbmActCard = c;                                   // #19
+    m_nbmActActive = m_settings->value ("NBM/Activity/On", false).toBool ();
+    c->setVisible (m_nbmActActive);                     // visibile solo quando l'Attivita' FT8 e' accesa
     asideLayout->addWidget (c);    mk.normalAside << c;
   }
   asideLayout->addStretch (1);
@@ -4798,6 +4801,18 @@ void MainWindow::nbmSetupAircraft ()
   auto * opt = new QAction {tr ("Aircraft scatter options…"), this};   // #5/#7 maschera a linguette
   connect (opt, &QAction::triggered, this, [this] {nbmAircraftOptions ();});
   ui->menuTools->addAction (opt);
+  // #19: l'Attivita' FT8 (tabellone) si accende/spegne da qui; conta solo da accesa
+  auto * ftActivityAction = new QAction {tr ("FT8 Activity (Wednesday)"), this};
+  ftActivityAction->setCheckable (true);
+  ftActivityAction->setChecked (m_settings->value ("NBM/Activity/On", false).toBool ());
+  connect (ftActivityAction, &QAction::toggled, this, [this] (bool on) {
+      m_nbmActActive = on;
+      m_settings->setValue ("NBM/Activity/On", on);
+      if (m_nbmActCard) m_nbmActCard->setVisible (on);
+      if (on) nbmActivityRefresh ();
+      showStatusMessage (on ? tr ("FT8 Activity on") : tr ("FT8 Activity off"));
+    });
+  ui->menuTools->addAction (ftActivityAction);
   if (act->isChecked () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")) st->timer->start ();
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_AS_DEMO"))
     QTimer::singleShot (4000, this, [this, st] {
@@ -5793,6 +5808,7 @@ void MainWindow::nbmActivityRefresh ()
 
 void MainWindow::nbmActivityLogged (QString const& grid)
 {
+  if (!m_nbmActActive) return;   // #19: conta solo quando l'Attivita' FT8 e' accesa dal menu
   ++m_nbmActQso;
   auto const g = grid.trimmed ().toUpper ();
   // moltiplicatore = quadrato a 4 (JN70, JM67...); i QSO senza locatore valido contano come QSO ma non come mult

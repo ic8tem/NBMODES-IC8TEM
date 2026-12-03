@@ -50,7 +50,9 @@ jobs:
           cat > notes.md <<'NOTE'
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
 
-          1.2.1 (3/12 mattina). Rifiniture su nomi e crediti:
+          1.2.1 (3/12 mattina). Rifiniture su nomi, crediti e tabellone:
+          - #19 TABELLONE FT8 ACTIVITY ora si accende/spegne dal menu Strumenti > «FT8 Activity (Wednesday)»:
+            conta i QSO solo quando e' acceso e la scheda compare solo allora (prima contava sempre).
           - L'INSTALLATORE E L'ESEGUIBILE nominano solo NBMODES-IC8TEM: le descrizioni di file dell'app e dei
             decoder e l'introduzione della descrizione del pacchetto non dicono piu' «WSJT-X» come nome del
             programma (cartella, menu Start, titolo, chiave di registro e Publisher erano gia' NBMODES). I crediti

@@ -1560,6 +1560,8 @@ private:
   int m_nbmWheelAccum {0};                           // F1: accumulo dei 120 per notch (rotelle hi-res, touchpad)
   Frequency m_nbmWheelTarget {0};                    // F1: frequenza di dial (corretta) in corso di modifica con la rotella
   QTimer * m_nbmWheelTimer {nullptr};                // F1: invio alla radio 150 ms dopo l'ultimo scatto
+  bool m_nbmActActive {false};                       // #19: tabellone FT8 Activity attivo solo se acceso dal menu
+  QPointer<QWidget> m_nbmActCard;                     // #19: scheda del tabellone (mostrata solo quando attivo)
   int m_nbmActQso {0};                               // #1: QSO del tabellone FT8 Activity
   QSet<QString> m_nbmActMults;                       // #1: quadrati a 4 lavorati (moltiplicatori)
   QPointer<QLabel> m_nbmActScore;                    // #1: riga QSO/Mult/Punti
