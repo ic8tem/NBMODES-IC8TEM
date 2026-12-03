@@ -222,12 +222,16 @@ namespace nbm
               << (placeholder ? " (in CALL3 un segnaposto)" : ""));
     if (p >= 0.85 && m.periods.size () >= 2)
       {
-        learned_.insert (call, QLatin1Char ('!') + m.grid);
-        overlay_.insert (call, m.grid);
-        LOG_INFO ("LOCATORI cambiato in CALL3: " << call.toStdString () << " " << have.toStdString () << " -> " << m.grid.toStdString ()
-                  << " (SNR medio " << m.snrSum / qMax (1, int (m.periods.size ())) << " dB)");
+        // 1.0.5: copia prima di togliere la voce da moved_ (m e' un riferimento dentro moved_: la 1.0.3 lo
+        // usava dopo remove() e il programma si chiudeva da solo al primo locatore cambiato, registro del 2/12 07:12)
+        QString const newGrid = m.grid;
+        int const snrAvg = m.snrSum / qMax (1, int (m.periods.size ()));
+        learned_.insert (call, QLatin1Char ('!') + newGrid);
+        overlay_.insert (call, newGrid);
+        LOG_INFO ("LOCATORI cambiato in CALL3: " << call.toStdString () << " " << have.toStdString () << " -> " << newGrid.toStdString ()
+                  << " (SNR medio " << snrAvg << " dB)");
         moved_.remove (call);
-        rememberLearned (call, m.grid);
+        rememberLearned (call, newGrid);
       }
   }
 

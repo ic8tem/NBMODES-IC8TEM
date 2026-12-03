@@ -51,6 +51,7 @@
 #include <QDesktopServices>
 #include <QNetworkAccessManager> // TCI
 #include "NbmPskHeard.hpp"
+#include "NbmPskValidate.hpp"
 #include "logbook/DirectedCq.hpp"
 #include <QNetworkRequest> // TCI
 #include <QNetworkReply> // TCI
@@ -96,6 +97,9 @@
 #include "helper_functions.h"
 #include "PerformanceTrace.hpp"
 #include "revision_utils.hpp"
+#include "nbm_build_info.h"   // V3: marca della build nel titolo (ufficiale/di prova/modificata + CI)
+#include "widgets/NbmRotator.hpp"
+#include "widgets/NbmLogUpload.hpp"
 #include "qt_helpers.hpp"
 #include "CompactButtonSize.hpp"
 #include "FormColumnAlignment.hpp"
@@ -1286,7 +1290,10 @@ MainWindow::MainWindow(QDir const& temp_directory,
       setDecodedTextFont (jttyDisplayFont ());
     });
 
-  setWindowTitle (branded_program_title ());
+  // V3: nel titolo anche la marca della build, cosi' si sa sempre quale versione gira
+  setWindowTitle (branded_program_title (QString {NBM_BUILD_CI_RUN[0]
+      ? QStringLiteral ("· %1 #%2").arg (QStringLiteral (NBM_BUILD_KIND), QStringLiteral (NBM_BUILD_CI_RUN))
+      : QStringLiteral ("· %1 %2").arg (QStringLiteral (NBM_BUILD_KIND), QStringLiteral (NBM_BUILD_SHORT))}));
 
   connect(m_decoderBackend.get (), &DecoderBackend::processStarted, this, [this] {
       if (!m_startup_decoder_reported)
@@ -1997,6 +2004,29 @@ MainWindow::MainWindow(QDir const& temp_directory,
         showStatusMessage (on ? tr ("Decoder adaptation to the PC on") : tr ("Decoder adaptation to the PC off: your settings apply"));
       });
     if (auto * m = menu_of (ui->actionDeepestDecode)) {m->addSeparator (); m->addAction (m_nbmAdaptLoad);}
+    // 1.1.0: candidate list thinning di JTDX (FT8 multithread): Automatico = primi gradini del regolatore
+    // (60%, 40%, 25% dei candidati prima di togliere sensibilita' e cicli), oppure un valore fisso per PC lenti
+    if (auto * m = menu_of (ui->actionDeepestDecode))
+      {
+        auto * sub = m->addMenu (tr ("FT8 candidate thinning (slow PCs)"));
+        sub->setToolTip (tr ("Fewer FT8 candidates per pass, chosen by sync strength and distance from DT 0. On 40 test periods: 40% = 13% less time for 0.2% fewer decodes; 25% = 26% less time for 0.9% fewer."));
+        sub->setToolTipsVisible (true);
+        auto * grp = new QActionGroup {sub};
+        int const cur = m_settings->value ("NBM/CandThin", 0).toInt ();
+        for (auto const& v : QList<QPair<int, QString>> {{0, tr ("Automatic (only when the PC is at its limit)")},
+                                                       {100, tr ("Off: all candidates")}, {60, "60%"}, {40, "40%"}, {25, "25%"}})
+          {
+            auto * a = sub->addAction (v.second);
+            a->setCheckable (true);
+            a->setChecked (cur == v.first);
+            grp->addAction (a);
+            int const val = v.first;
+            connect (a, &QAction::triggered, this, [this, val, a] {
+                m_settings->setValue ("NBM/CandThin", val);
+                LOG_INFO ("OPZIONE riduzione dei candidati FT8: " << a->text ().toStdString ());
+              });
+          }
+      }
 
     {
       QDir data {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
@@ -2152,6 +2182,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
       }
       add (tr ("LoTW mark at the end of the line"), "NBM/LotwMark", true);
       m_nbmPsk = new nbm::PskHeard {&m_network_manager, this};
+      m_nbmPskVal = new nbm::PskValidate {&m_network_manager, this};   // #9
       nbmApplyWorkedStyle ();
       nbmApplyLogFilter ();
     }
@@ -3173,7 +3204,7 @@ void MainWindow::dataSink(qint64 frames)
 #endif
       if (!deferLiveAudioTestFinal)
         {
-          if (m_mode == "FT8" && !m_diskData && m_ihsym == m_hsymStop) nbmLateSnapshot ();   // D9: audio per la fase tardiva
+          if ((m_mode == "FT8" || m_mode == "FT4") && !m_diskData && m_ihsym == m_hsymStop) nbmLateSnapshot (k);   // D9: audio per la fase tardiva
           decode (ft8Stage, liveAudioTestFinalPeriod); //Start decoder
         }
     }
@@ -3520,6 +3551,25 @@ void MainWindow::nbmFastDecodeLine (QString message)
               if (distance.length()) distance += " / ";
               distance += QString::number(nAz) + "°";
           }
+          // NBMODES-IC8TEM (3/12): angoli HOT A/B per il puntamento d'antenna nei modi MS.
+          // Metodo AMS (J. Richardson, "Some Notes and Equations for Forward Scatter",
+          // riportata da DJ5HG), come in YA-MS e MSHV: l'hot spot classico sta a
+          // (D/2)*tan(delta) ai lati del punto medio, perpendicolare alla tratta; visto da
+          // casa l'antenna va puntata ad azimut_diretto +/- delta, con delta dalla tabella
+          // AMS (13 gradi a 1000 km, 11 a 1250, 10 a >=1500 km). A sinistra Hot A, a destra Hot B.
+          if ((m_mode == "MSK144" || m_mode == "FSK441" || m_mode == "JTMS"
+               || m_mode == "JT6M" || m_mode == "ISCAT") && nDkm > 0) {
+              double const d = nDkm;
+              double delta;
+              if (d <= 1000.0) delta = 13.0;
+              else if (d <= 1250.0) delta = 13.0 + (11.0 - 13.0) * (d - 1000.0) / 250.0;
+              else if (d <= 1500.0) delta = 11.0 + (10.0 - 11.0) * (d - 1250.0) / 250.0;
+              else delta = 10.0;
+              int const hotA = ((qRound (nAz - delta) % 360) + 360) % 360;
+              int const hotB = ((qRound (nAz + delta) % 360) + 360) % 360;
+              if (distance.length()) distance += " / ";
+              distance += QStringLiteral ("HOT A %1° B %2°").arg (hotA).arg (hotB);
+          }
       }
 
       // mute audible alerts when callsign is on the Ignored List for MSK144
@@ -3695,7 +3745,20 @@ void MainWindow::nbmFastDecodeLine (QString message)
   play_Wanted = play_DXcall = false;
 
   m_bDecoded=true;
-  if (!m_nbmSecondChannelLine)   // il secondo canale SDR non comanda la sequenza: la TX resta sulla radio
+  // il secondo canale SDR non comanda la sequenza: la TX resta sulla radio. 1.1.0 (registro del 2/12 08:19,
+  // JJ2CJB): una riga della fase tardiva che e' per me e viene dal DX del QSO in corso (es. il suo RR73
+  // trovato solo nella fase tardiva) comanda la sequenza, altrimenti si continuava a mandare R-13
+  bool lateForMyQso = false;
+  if (m_nbmLateLine)
+    {
+      auto const w = decodedtext.message ().simplified ().split (' ');
+      auto const dx = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ().toUpper ());
+      lateForMyQso = w.size () >= 2 && !dx.isEmpty ()
+        && Radio::base_callsign (w.value (0)) == Radio::base_callsign (m_config.my_callsign ())
+        && Radio::base_callsign (w.value (1).remove ('<').remove ('>')) == dx;
+      if (lateForMyQso) LOG_INFO ("FASE TARDIVA: riga per il QSO in corso, guida la sequenza: " << decodedtext.message ().toStdString ());
+    }
+  if (!m_nbmSecondChannelLine || lateForMyQso)
     auto_sequence (decodedtext, ui->sbFtol->value (), std::numeric_limits<unsigned>::max ());
   postDecode (true, decodedtext.string ());
 //    writeAllTxt(message);
@@ -5155,7 +5218,8 @@ void MainWindow::on_actionEcho_Graph_triggered()
 
 void MainWindow::on_actionFast_Graph_triggered()
 {
-  m_fastGraph->showNormal();
+  // #11: la vecchia FastGraph di WSJT-X non si apre piu'; apro il display MS ideato per NBMODES
+  nbmShowMsDisplaySoon ();
 }
 
 void MainWindow::on_actionSolve_FreqCal_triggered()
@@ -6028,6 +6092,11 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
     auto const nbmWork = nbmAdaptActive () ? nbm::ft8_work_at (m_nFT8Cycles, m_ft8Sensitivity, m_nbmLoad.level ())
                                            : nbm::Ft8Work {m_nFT8Cycles, m_ft8Sensitivity};
     dec_data.params.nft8cycles = std::min<int> (dec_data.params.nft8cycles, nbmWork.cycles);
+    // 1.1.0: candidate list thinning (JTDX): Automatico = gradini del regolatore; oppure valore fisso scelto
+    {
+      int const fixedThin = m_settings->value ("NBM/CandThin", 0).toInt ();   // 0 = automatico
+      dec_data.params.ncandthin = fixedThin >= 10 && fixedThin <= 100 ? fixedThin : nbmWork.candthin;
+    }
     if(m_houndMode) { dec_data.params.nft8rxfsens=1; } else { dec_data.params.nft8rxfsens=m_nFT8RXfSens; }
     dec_data.params.nft4depth=m_nFT4depth;
     if(nbmWork.sensitivity==1) dec_data.params.lft8lowth=false;
@@ -7756,10 +7825,10 @@ void MainWindow::readFromStdout()                             //readFromStdout
     auto const raw_line = output.text;
     // D9: ogni riga del decoder (anche quelle che i filtri poi nascondono) vale come "gia' vista" per la fase
     // tardiva, che altrimenti la ripresenterebbe come nuova (registro del 1/12 sera: 657 "nuove" in 72 periodi)
-    if (decodeContext.mode == "FT8")
+    if (decodeContext.mode == "FT8" || decodeContext.mode == "FT4")
       {
         auto const t = QString::fromUtf8 (raw_line);
-        int const p = t.indexOf (QStringLiteral (" ~ "));
+        int const p = t.indexOf (decodeContext.mode == "FT4" ? QStringLiteral (" + ") : QStringLiteral (" ~ "));
         if (p > 0) nbmLateNoteDecode (t.mid (p + 3));
       }
 #if defined (WSJT_ENABLE_LIVE_AUDIO_TEST)
@@ -8182,7 +8251,8 @@ void MainWindow::readFromStdout()                             //readFromStdout
           m_decoderCompletedSinceStart = true;
           completeBestSP (completedRequest);
           if (!nbmMaComplete ()) nbmHuntComplete ();   // Multi Answer e W2 prima della Caccia
-          if (decodeContext.mode == "FT8") nbmLateMaybeStart ();   // D9: fase tardiva dopo la finale
+          if (decodeContext.mode == "FT8" || decodeContext.mode == "FT4") nbmLateMaybeStart ();   // D9: fase tardiva dopo la finale
+          nbmActivityCheckWindow ();   // FT8 Activity: stop automatico a fine orario (se confinata)
           m_activeJt9Decode = {};
           finishDecodeUi ();
           endDecode (DecodeOwner::Jt9);
@@ -9967,7 +10037,10 @@ void MainWindow::handleDecodeSelection(
     return;
   }
   int nmod = fmod(double(message.timeInSeconds()),2.0*m_TRperiod);
-  if(nbm::shown (ui->txFirstCheckBox) && !ui->txFirstCheckBox->isEnabled() && (
+  // Questo blocco dello slot vale solo per MSK144 (dove il riquadro «Tx 1°» puo' essere congelato):
+  // per FT8/FT4 il doppio clic non va mai bloccato in silenzio, altrimenti certe righe (es. le righe
+  // «L» della fase tardiva nello slot opposto) sembrano «non cliccabili» (registro del 2/12, HS8PRF).
+  if(m_mode=="MSK144" && nbm::shown (ui->txFirstCheckBox) && !ui->txFirstCheckBox->isEnabled() && (
         (nmod!=0 && !ui->txFirstCheckBox->isChecked()) or
         (nmod==0 && ui->txFirstCheckBox->isChecked()))) {
       auto const& msg = tr("This station transmits in the same time slot as you do.\n\n"
@@ -9975,7 +10048,7 @@ void MainWindow::handleDecodeSelection(
                            "or Tx odd/2nd, while the Tx even/1st checkbox is disabled.\n\n"
                            "Click the MSK144 mode button to re-enable the Tx even/1st\n"
                            "checkbox, or choose another station.");
-      if(m_mode=="MSK144") MessageBox::warning_message (this, msg);
+      MessageBox::warning_message (this, msg);
       return;    // don't allow a QSO when both stations Tx 1st or Tx 2nd, and the Tx 1st checkbox is frozen
   } else {
     m_muted = true;  // Don't play alert sounds again
@@ -9983,6 +10056,17 @@ void MainWindow::handleDecodeSelection(
     m_bDoubleClicked = true;
     m_hisCall0 = m_hisCall;
     processMessage (message, modifiers, selection_origin);
+    // R12 (1.1.1): se il rotore e' acceso, gira l'antenna verso il DX appena scelto
+    if (m_nbmRotator && m_settings->value ("NBM/Rotor/On", false).toBool () && !m_hisGrid.isEmpty ())
+      {
+        int az = 0;
+        if (nbmGridDistAz (m_hisGrid, nullptr, &az))
+          {
+            m_nbmRotator->turnTo (az);
+            if (nbm::Rotator::outsideLobe (m_nbmRotorAz, az, m_settings->value ("NBM/Rotor/Lobe", 25).toInt ()))
+              showStatusMessage (tr ("%1 is outside the antenna lobe (antenna %2°, DX %3°)").arg (m_hisCall).arg (m_nbmRotorAz).arg (az));
+          }
+      }
     // pressing ALT while double-clicking on a call only adds the callsign to DX Call Box
     if(SpecOp::FOX!=m_specOp && modifiers==Qt::AltModifier) {
         m_bDoubleClicked = false;
@@ -10973,24 +11057,36 @@ void MainWindow::on_RoundRobin_currentTextChanged(QString)
 
 void MainWindow::wheelEvent(QWheelEvent *event)         // mouse wheel events
 {
-  if(ui->labDialFreq->hasFocus()) {                         // kHz + or -
-    Frequency dial_frequency {m_rigState.ptt () ?
-        (m_rigState.split () ? m_operatingFrequency.correctedTx ()
-                            : m_operatingFrequency.tx ()) :
-        m_operatingFrequency.correctedRx ()};
-    if (event->angleDelta().x() > 2 or event->angleDelta().y() > 2) {
-      dial_frequency = dial_frequency + 1000;
-    } else if (event->angleDelta().x() < -2 or event->angleDelta().y() < -2) {
-      dial_frequency = dial_frequency - 1000;
+  // F1 (come MSHV-IC8TEM, richiesta DK5EW): la rotella sulla frequenza funziona appena il mouse e'
+  // sopra la QRG, senza clic prima. Sopra una cifra cambia quella cifra (coerente con i clic G19),
+  // altrove +/-1 kHz. Niente in trasmissione. I 120 per scatto si sommano (rotelle hi-res e touchpad
+  // mandano frazioni). La frequenza nuova si vede subito; va alla radio 150 ms dopo l'ultimo scatto,
+  // una sola volta e per il solo valore (il Doppler la tratta come una frequenza scritta).
+  if (ui->labDialFreq->underMouse () && !m_rigState.ptt ()) {
+    int const dy = event->angleDelta ().y () ? event->angleDelta ().y () : event->angleDelta ().x ();
+    if (dy == 0) { QMainWindow::wheelEvent (event); return; }
+    m_nbmWheelAccum += dy;
+    int const steps = m_nbmWheelAccum / 120;              // un notch = 120
+    if (steps == 0) { event->accept (); return; }         // sotto un notch: accumula e aspetta
+    m_nbmWheelAccum -= steps * 120;
+    Frequency const base = m_nbmWheelTarget ? m_nbmWheelTarget : m_operatingFrequency.correctedRx ();
+    double weight = 1000.0;                               // altrove: 1 kHz a scatto
+    double const w = nbmFreqDigitWeightAt (ui->labDialFreq->mapFromGlobal (event->globalPosition ().toPoint ()).x ());
+    if (w > 0.0) weight = w;                              // sopra una cifra: quella cifra
+    qint64 nf = qint64 (base) + qint64 (weight) * steps;
+    if (nf < 1) nf = 1;
+    m_nbmWheelTarget = Frequency (nf);
+    ui->labDialFreq->setText (Radio::pretty_frequency_MHz_string (m_nbmWheelTarget));   // subito a video
+    if (!m_nbmWheelTimer) {
+      m_nbmWheelTimer = new QTimer (this);
+      m_nbmWheelTimer->setSingleShot (true);
+      connect (m_nbmWheelTimer, &QTimer::timeout, this, [this] {nbmWheelApply ();});
     }
-    Frequency requested_frequency = dial_frequency;
-    requested_frequency -= m_operatingFrequency.correctedRx () - m_operatingFrequency.rx ();
-    if (requestNominalFrequencyChange (requested_frequency, FrequencyRequestOrigin::User)) {
-      ui->labDialFreq->setText (Radio::pretty_frequency_MHz_string (dial_frequency));
-      setXIT (ui->TxFreqSpinBox->value ());
-    }
-    ui->labDialFreq->clearFocus();
+    m_nbmWheelTimer->start (150);
+    event->accept ();
+    return;
   }
+  QMainWindow::wheelEvent (event);
 }
 
 void MainWindow::mousePressEvent(QMouseEvent *event)    // mouse press events
@@ -11374,10 +11470,16 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
                                    tr ("Cannot write to \"%1\"").arg (m_logBook.path ()));
     }
 
+  // #1 FT8 Activity: ogni QSO loggato in FT8/FT4 entra nel tabellone (QSO e moltiplicatori)
+  if (mode.startsWith ("FT", Qt::CaseInsensitive)) nbmActivityLogged (grid);
+
   m_messageClient->qso_logged (QSO_date_off, call, grid, dial_freq, mode, rpt_sent, rpt_received
                                , tx_power, comments, name, QSO_date_on, operator_call, my_call, my_grid
                                , exchange_sent, exchange_rcvd, propmode, satellite, satmode, freqRx);
   m_messageClient->logged_ADIF (ADIF);
+
+  // L7 (1.1.1): invio del QSO a QRZ Logbook e Club Log, se acceso (credenziali nel portachiavi)
+  if (m_nbmLogUpload) m_nbmLogUpload->submit (QString::fromUtf8 (ADIF));
 
   // Log to N1MM Logger
   if (m_config.broadcast_to_n1mm () && m_config.valid_n1mm_info ())
@@ -12074,7 +12176,7 @@ void MainWindow::fast_config(bool b)
   setTrPeriodVisible(b);
   if(b and (m_bFast9 or m_mode=="MSK144")) {
     m_wideGraph->hide();
-    m_fastGraph->showNormal();
+    nbmShowMsDisplaySoon ();   // #11: display MS al posto della FastGraph
   } else {
     m_wideGraph->showNormal();
     m_fastGraph->hide();
@@ -18078,7 +18180,7 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
                                        bool haveFSpread, float fSpread, bool bDisplayPoints,
                                        DecodeClassification const& classification)
 {
-  if (m_mode == "FT8") nbmLateNoteDecode (decodedtext.message ());   // D9: righe gia' viste e storico dei nominativi
+  if (m_mode == "FT8" || m_mode == "FT4") nbmLateNoteDecode (decodedtext.message ());   // D9: righe gia' viste e storico dei nominativi
   // G4 popup 13: righe filtrate (DXCC, quadrati, continenti) solo in ALL.TXT
   if (m_nbmFilter.enabled && m_nbmFilter.forDecodes && !nbmFilterAccepts (decodedtext)) return;
   nbmNoteRadioDecode (decodedtext.message ());   // popup 7: unione S / R / S+R
@@ -18254,6 +18356,7 @@ void MainWindow::nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, do
     {
       auto const w = nbm::ft8_work_at (m_nFT8Cycles, m_ft8Sensitivity, level);
       what = tr ("cycles %1, sensitivity %2").arg (w.cycles).arg (w.sensitivity);
+      if (w.candthin < 100) what += tr (", candidates %1%").arg (w.candthin);
     }
   else
     {

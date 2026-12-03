@@ -4,6 +4,7 @@
 #include <QString>
 
 #include "revision_utils.hpp"
+#include "nbm_build_info.h"
 
 #include "ui_about.h"
 
@@ -19,6 +20,10 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
 
     "Programma per i modi digitali a banda stretta del radioamatore.<br />"
     "&copy; 2026 Costantino Cerrotta, IC8TEM &mdash; GPLv3<br /><br />"
+    "Marca della build: commit " NBM_BUILD_SHORT ", ramo " NBM_BUILD_BRANCH ", " NBM_BUILD_DATE ", build " NBM_BUILD_KIND
+    + QString {NBM_BUILD_CI_RUN[0] ? QStringLiteral (", CI #%1").arg (NBM_BUILD_CI_RUN) : QString {}}
+    + "<br /><br />"
+
     "<b>Basato su WSJT-X 3.3.0-beta8</b> &mdash; versione modificata da IC8TEM dal 26/11/2026.<br />"
     "Non e' il WSJT-X ufficiale: i problemi vanno segnalati a IC8TEM, non al WSJT Development Team.<br />"
     "WSJT-X&trade; e' un marchio del WSJT Development Team.<br /><br />"
@@ -41,9 +46,13 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
     "con assistenza di Claude (Anthropic); revisioni del 17/11/2026 e versione SSE2; integrazione e rilasci<br />"
     "di Salvatore Raccampo, 9H1SR (elisir80); tabelle verificate su ft8_lib di Karlis Goba, YL3JG (MIT).<br />"
     "Adattamento a NBMODES (scelta AVX2/SSE2, innesto nel decoder multithread, controllo AP): IC8TEM. GPLv3<br />"
+    "Fase tardiva FT8/FT4: programma jt9 di Decodium 4.0 Core Shannon (commit 94c6f44) &mdash; Martino Merola, IU8LMC,<br />"
+    "GPLv3, eseguito a parte nella cartella decodium (Qt6, Windows 10 o successivo); minima modifica per compilarlo: IC8TEM<br />"
     "MSHV &mdash; LZ2HV, GPLv3; MSHV-IC8TEM &mdash; IC8TEM, GPLv3<br />"
     "MadModem (algoritmo e routine DSP della correzione del drift) &mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3;<br />"
     "grazie a IZ6NNH anche per la condivisione di idee<br />"
+    "Funzioni di base e idee riprese dai port di Manoj Kumar R, VU2CPL "
+    "(mshv-macos-port e jtdx-vu, GPLv3)<br />"
     "Hamlib &mdash; The Hamlib Group, LGPL 2.1 o successiva<br />"
     "ic7610ftdi (I/Q dell'IC-7610) &mdash; Christoph Berg, DF7CB, MIT<br />"
     "SDR: SDRplay, IC-7610, TCI I/Q ed ExtIO a 64 bit comandati da NBMODES-IC8TEM;<br />"

@@ -1,0 +1,224 @@
+# NBMODES-IC8TEM - collaudo build (IC8TEM). A push to branch "collaudo" builds the Windows x64 installer
+# with the WSJT-X 3.3 Windows pipeline (Windows 7 API floor 0x0601) and puts it in a DRAFT release,
+# visible only to the repository owner and collaborators; the silent updater offers it only to who saved a GitHub token.
+name: NBMODES-IC8TEM collaudo
+
+on:
+  push:
+    branches: [collaudo]
+  workflow_dispatch:
+    inputs:
+      hamlib_branch:
+        description: "Hamlib (4.7.2 = ufficiale; master = Hamlib 5 in sviluppo)"
+        default: "4.7.2"
+      suffix:
+        description: "suffisso della versione per le compilazioni di prova (es. -h5)"
+        default: ""
+
+permissions:
+  contents: write
+  packages: read
+  actions: read
+
+jobs:
+  windows:
+    uses: ./.github/workflows/build-windows.yml
+    with:
+      version: 1.1.1${{ inputs.suffix }}
+      hamlib_branch: ${{ inputs.hamlib_branch || '4.7.2' }}
+      artifact_retention_days: 30
+
+  draft:
+    needs: windows
+    runs-on: ubuntu-latest
+    env:
+      NBM_VERSION: 1.1.1${{ inputs.suffix }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: wsjtx-1.1.1${{ inputs.suffix }}-windows-x86_64-installer
+          path: out
+      - uses: actions/download-artifact@v8
+        with:
+          name: wsjtx-1.1.1${{ inputs.suffix }}-windows-x86_64-update
+          path: out
+      - name: Draft release (owner only)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ls -la out
+          cat > notes.md <<'NOTE'
+          Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
+
+          1.1.1 (2/12 primo pomeriggio). In piu' rispetto alla 1.1.0:
+          - CORREZIONE: le righe «L» della fase tardiva ora si cliccano sempre (nello slot opposto il doppio clic
+            veniva bloccato in silenzio, era un controllo pensato per il solo MSK144; registro del 2/12, HS8PRF);
+          - una riga «L» indirizzata a me e dal DX del QSO in corso guida l'auto-sequenza (prima si continuava col rapporto);
+          - C16: da 50 MHz in su «gia' lavorato per gruppi» non si sovrappone a DXCC e quadrati (un DXCC o un
+            quadrato nuovo sulla banda resta da lavorare);
+          - MARCA DELLA BUILD in Aiuto > Informazioni e nel registro: commit, ramo, data, numero/link della
+            compilazione CI, etichetta «ufficiale / di prova / modificata»;
+          - FIRMA SHA-256 di ogni file pubblicata accanto alla release (file ...-SHA256.txt e .sha256; su Windows
+            si verifica con certutil -hashfile <file> SHA256);
+          - 4 funzioni nuove (bozzetto approvato il 2/12), tutte da accendere a mano, niente rete senza il tuo via:
+            N7 «chi mi sente» (PSK Reporter, finestra nel menu Vista), N8 avviso tropo/Es dalle decodifiche,
+            R12 rotore (doppio clic gira l'antenna, rotctld di Hamlib), L7 invio del log a QRZ Logbook e Club Log
+            (credenziali nel portachiavi). U8 profili di stazione: bozzetto approvato, codice nella prossima.
+
+          1.1.0 (2/12 mattina). Contiene tutto fino alla 1.0.7 (chiusura improvvisa al primo locatore cambiato
+          corretta, Decodium nella fase tardiva FT8/FT4, ascolto a banda larga N6). Gia' fatte nel codice e da provare
+          in aria: T1, D9, D10, M1, M2, M4, W1. Novita':
+          - C16 gia' lavorati per gruppi di bande: nel riquadro Filtri la casella «Lavorato = tutto il gruppo di bande
+            (HF / VHF-up)»: un nominativo lavorato su una banda HF (1,8-28 MHz) vale come lavorato su tutte le HF, lo
+            stesso da 50 MHz in su; vale per Nascondi/Ignora gia' lavorati e per i colori del nominativo nuovo.
+            Gli 8 m (40 MHz) restano banda per banda;
+          - D11 riduzione dei candidati FT8 (candidate list thinning di JTDX) per i PC lenti: in Automatica sono i
+            primi tre gradini del regolatore (60%, 40%, 25% dei candidati) prima di togliere sensibilita' e cicli;
+            menu Decodifica > Riduzione dei candidati FT8 per Spenta o un valore fisso. Misura su 40 periodi:
+            40% = 13% di tempo in meno per lo 0,2% di righe in meno; 25% = 26% di tempo in meno per lo 0,9%.
+
+          1.0.7 (2/12 mattina). Come la 1.0.6 (con la correzione della chiusura improvvisa), in piu' Decodium nella
+          cartella decodium: nella 1.0.6 si era fermato sulla documentazione di Decodium (ora non si genera).
+
+          1.0.6 (2/12 mattina). CORREZIONE IMPORTANTE: la 1.0.3, 1.0.4 e 1.0.5 si chiudono da sole la prima volta che
+          un locatore cambiato viene confermato (C15, registro del 2/12 07:12, IK5CHL JN62KS -> JN53): il programma
+          leggeva una voce gia' cancellata. Corretto. In piu' Decodium: Hamlib compilato con le opzioni per il GCC
+          recente (nella 1.0.5 si era fermato su un errore di Hamlib, quindi anche la 1.0.5 e' senza Decodium).
+
+          1.0.5 (2/12 mattina). Uguale alla 1.0.4, con Decodium davvero dentro: nella 1.0.4 la compilazione di
+          Decodium e' fallita (MSYS2 non ha Hamlib) e la bozza 1.0.4 e' uscita senza la cartella decodium.
+
+          1.0.4 (2/12 mattina). Come la 1.0.3, in piu':
+          - D10: terza fonte della fase tardiva, il jt9 di Decodium 4.0 Core Shannon (IU8LMC, GPLv3, commit 94c6f44),
+            compilato a parte con Qt6 nella cartella decodium; serve Windows 10 o successivo (su Windows 7 non parte
+            e la fase tardiva continua con beta8 e MSHV); regolatore proprio (se supera 12 s si ferma 4 periodi);
+          - D9: la fase tardiva vale anche per FT4 (periodo 7,5 s) con la stessa catena: 3 tempi di WSJT-X, poi beta8
+            a una passata, MSHV e Decodium; menu Decodifica > Fase tardiva FT8/FT4;
+          - N6: ascolto a banda larga, un neurone guarda lo spettro di ogni canale e decodifica prima quelli con
+            segnale; se il PC non sta al passo salta i canali vuoti (uno su cinque lo prova lo stesso, per imparare).
+          Crediti GPLv3 di IU8LMC in Aiuto > Informazioni e nel README.
+
+          1.0.3 (2/12 notte). Come la 1.0.2, in piu' le tre richieste del 1/12 23:50:
+          - fase tardiva con una seconda fonte, il decoder FT8 di MSHV (LZ2HV, GPLv3) gia' dentro NBMODES: sui 350
+            periodi aggiunge un altro +2% circa oltre al decoder della beta8 (Decodium richiede Qt6: piu' avanti);
+          - C15 locatori cambiati: un neurone (regressione logistica) pesa le prove al posto della soglia fissa; i
+            locatori "segnaposto" di CALL3 (es. PM86TF dato a 447 JA) bastano 2 periodi; i locatori imparati restano
+            in CALL3-imparati.txt e non vengono piu' cancellati quando CALL3.TXT si riscrive dalle fonti;
+          - spia del livello audio nel riquadro Stato (verde 20-45 dB, giallo basso/alto, rosso troppo basso o
+            saturazione), cambi di fascia nel registro.
+          Collaudo automatico: usa solo i WAV dei periodi registrati (prima prendeva i suoni degli avvisi e dava 0
+          decodifiche) e cerca jt9.exe accanto al JTDX scelto.
+
+          1.0.2 (2/12 notte, per il collaudo di mercoledi' 2/12 in 144 MHz con il K3). Contiene tutta la 1.0.1, compresa la
+          fase tardiva D9 (la bozza 1.0.1 rimasta su GitHub e' quella SENZA D9: usare questa). In piu': tacche di Multi
+          Answer sul waterfall (bozzetto 4: colore = passo del QSO, coda tratteggiata, fumetto col mouse, clic = seleziona,
+          tasto destro = chiudi/ripeti/rimetti in coda); Impostazioni ripulite (titoli dei riquadri leggibili, sfondo scuro
+          nel tema Notte, caselle disattivate, scheda Generale non piu' piu' larga della finestra, traduzioni corrette e
+          accorciate); ascolto a banda larga HF: tasto destro su una riga = spot al DX cluster, solo a mano e con conferma.
+          Fase tardiva corretta dal registro del 1/12 sera: le righe che i filtri nascondono (solo LoTW, gia' lavorati,
+          Filtri) non vengono piu' ripresentate come "nuove" e le righe L passano dagli stessi filtri (sui 20 WAV delle
+          22:16-22:25: +40 righe vere su 1027, +3,9%). Registro dettagliato: ogni opzione cambiata durante l'uso compare
+          come "OPZIONE nome: prima -> dopo". Popup di chiusura: la riga "Grazie per avermi usato" ora si legge anche
+          con il tema scuro.
+          Ricorda: in VHF piu' QSO insieme solo con "Sblocca gli slot TX" acceso (Decodifica > Opzioni Multi Answer).
+
+          1.0.1 (1/12 sera, per il collaudo di mercoledi' 2/12 in 144 MHz con il K3). Da qui le versioni sono 1.0.1, 1.0.2...
+          NOVITA' PRIORITARIA (D9, FT8 in tre tempi, idea di JTDX_CONTEST): dopo la decodifica finale lo stesso audio
+          viene riletto, durante il periodo successivo e in un processo separato, dal decoder della beta8 a una passata;
+          le righe nuove compaiono marcate "L" (tardive), dopo il filtro anti-falsi, senza auto-sequenza ne' PSK Reporter.
+          Sui 350 periodi registrati: +3,9% di decodifiche FT8. Si salta da sola se il PC non ha margine.
+          Decodifica > Fase tardiva FT8 (accesa di default).
+          Multi Answer: slot simultanei (fino a 5, segnali sommati a 60 Hz come il Fox) e messaggio composto SMSG
+          "C1 RR73; C2 <MIO> rapporto"; casella Sblocca (senza sblocco: piu' slot solo in HF a oltre 4 kHz dalle frequenze
+          standard; in VHF, vicino alle frequenze standard e con FT8 Activity un solo slot). Caccia (W&P+): chi mi chiama ha la precedenza sul CQ, RR73/73 restano fino
+          a fine periodo, un QSO conta una volta sola, chi mi chiamava resta in memoria 4 periodi, il controllo di TX non
+          ferma piu' la caccia, criteri "il piu' lontano" e "rispondi a chi mi chiama", "fuori dal mio continente".
+          Cluster: attesa crescente fra i tentativi (30 s fino a 15 min), avvisi di ban e doppio accesso (S50CLX).
+          Registro dettagliato 12 volte piu' piccolo (CAT solo da info in su, 30 file). IC-7300: il CAT riprova 3 volte
+          (consiglio: CI-V Transceive OFF). Onda di trasmissione da 348 a 58 MB di RAM. Decodifiche in nero (colore del
+          tema), "Usa stile scuro" = tema Notte, scheda Log e LoTW riordinata, scheda Avvisi sonori, tolto l'orologio
+          della legenda. Pulsante "Segnala problema" nella barra in basso (zip con registro degli ultimi 15 minuti,
+          ALL.TXT e schermate; non invia niente). Orologio UTC piu' grande e leggibile. N5 (false decodifiche MS)
+          aspetta i WAV veri.
+
+          1.0.0-rc5f (1/12, per il collaudo di mercoledi' 2/12 in 144 MHz). Come la rc5e, in piu': Multi Answer
+          (menu Decodifica › Multi Answer e Opzioni Multi Answer, bozzetto M4 approvato): chi mi chiama dopo il CQ
+          entra in coda nella colonna destra e viene servito in ordine, senza CQ in mezzo; uno slot alla volta (gli
+          slot simultanei e l'SMSG arrivano con la rc6b). W2: se chi chiamo non risponde ma risponde una stazione che
+          avevo chiamato poco prima, l'auto-sequenza passa a lei, come JTDX.
+          Colori che restano: le righe di una stazione senza locatore prendono quello noto (sentito in aria, poi
+          CALL3.TXT). Locatori cambiati imparati in aria e scritti in CALL3.TXT dopo 3 conferme (righe LOCATORI nel
+          registro). Utenti LoTW per data: Impostazioni › Registro e LoTW › «oppure caricato dal».
+
+          1.0.0-rc5e (1/12 mattina). Come la rc5d, con meno colori: si colorano solo le righe da lavorare (CQ, 73,
+          chi mi chiama); «nuovo nominativo» spento; le stazioni gia' lavorate sono solo barrate, senza sfondo.
+          Si riattiva tutto in Impostazioni › Notifiche e con «Colora ogni riga».
+
+          1.0.0-rc5d (1/12 mattina). Come la rc5c, in piu': controllo di coerenza dopo ogni decodifica AP o
+          suggerita, contro i falsi «a9» che coprivano un segnale reale (sui 184 WAV dello zip nessuna decodifica vera
+          persa); pulsante «Cancella» nella testata di Attivita' di banda e di Frequenza RX; fumetti di spiegazione sui
+          comandi che non li avevano; orologio UTC grande e riquadro «TX 15/45» come JTDX; clic sinistro su una cifra
+          della frequenza la abbassa di uno, clic destro la alza; filtro del log come JTDX in Impostazioni › Generale
+          («Usa il nominativo attuale», «Filtra il log a partire da data/ora»); il collaudo automatico passa ALLCALL7
+          al decoder.
+          Caccia W&P+: «fuori dal mio continente» al posto di «fuori Europa», criterio «il più lontano», risposta a
+          chi mi chiama dopo il CQ; dopo l'RR73 o il 73 non passa più al CQ a metà periodo. Crediti del decoder LDPC.
+
+          1.0.0-rc5c (1/12 mattina). Come la rc5b, in piu': i modi tolti (FST4, FST4W, JT4, JT9, JTTY) escono
+          dall'elenco delle frequenze; 8 m (40,680 FT8, 40,662 WSPR) e 4 m nell'elenco e nei pulsanti delle bande HF;
+          scelta dei pulsanti dei modi come in MSHV (Vista › Pulsanti dei modi) e spiegazione di dove si scelgono le
+          bande; riquadro Stato compatto in cima alla colonna destra, sotto la scheda «Code e liste» (Q65 Pile-up,
+          coda degli Hound quando sei Fox, Multi Answer nella rc6), poi Decodifica.
+
+          1.0.0-rc5b (1/12 mattina). Come la rc5, che non si era compilata (le rc4r-rc5 si fermavano per il numero di
+          versione dell'installatore e per un test dei colori). In piu': finestra Filtri in stile YA-NEC con le pillole
+          al posto delle caselle e senza «Nascondi per continente»; registrazione dei WAV attiva di partenza (Salva
+          tutto, conservati 7 giorni). Contiene tutto delle rc4r, rc4s, rc4t e rc5: va installata a mano una volta.
+
+          1.0.0-rc5 (1/12 notte). Collaudo automatico completo: menu Start › «NBMODES collaudo automatico» (oppure
+          Aiuto › Collaudo automatico completo). Gira da solo, senza radio e senza mai trasmettere: decoder di NBMODES
+          e di JTDX sugli stessi WAV di C:\nbtests e della cartella Save, dati di LIVETROPOVHF, aggiornamenti (solo
+          controllo), schermate di finestre e popup. Alla fine scrive C:\nbtests\risultati_<data>.zip da mandare a
+          Claude e si chiude. Contiene tutto della rc4t. La Multi Answer passa alla rc6.
+
+          1.0.0-rc4t (30/11 notte). Popup 3: l'aircraft scatter legge in sola lettura i dati di LIVETROPOVHF
+          (quote del terreno Copernicus COP30 per la vista libera stazione-aereo, fattore k dal GFS al posto di 4/3).
+          Popup 9 e sorgente SDRangel: NBMODES avvia SDRangel (programma o script), lo comanda con l'API REST
+          (8091) e riceve l'I/Q da un canale UDP Sink (9998); se un passo fallisce, popup con l'elenco dei passi,
+          «Rilancia lo script» e «Apri registro». Decoder SD (ft8s/ft8sd, lo stesso di MSHV) segnato attivo.
+
+          1.0.0-rc4s (30/11 notte). Impostazioni › Notifiche come la scheda di JTDX: per ogni categoria (zona CQ,
+          zona ITU, DXCC, stato, quadrato, prefisso, nominativo) controlla, per banda, per modo e bip; gia' lavorato
+          barrato, sottolineato o nascosto; tabella dei colori con le anteprime e i colori del bozzetto come
+          predefiniti. Colori per gruppo di bande tolti. Nuovo stato dal locatore (tabella di JTDX).
+
+          1.0.0-rc4r (30/11 notte). Aggiornamenti silenziosi con riavvio automatico (Aiuto › Aggiornamenti
+          automatici): controllo su GitHub ogni 30 minuti, pacchetto verificato con SHA-256, riavvio da solo con la
+          stessa radio quando non trasmetti e Abilita Tx e' spento da 2 minuti. Le versioni di collaudo sono bozze:
+          per riceverle serve un token GitHub, salvato solo nel portachiavi di Windows. Questa va installata a mano
+          una volta: rende la cartella C:\NBMODES-IC8TEM modificabile senza amministratore.
+
+          Le note delle versioni precedenti (rc2 - rc4q) sono in docs/NOTE-COLLAUDO-PRECEDENTI.md del ramo collaudo.
+
+          NOTE
+          sed -i 's/^          //' notes.md
+          for f in out/*.exe; do mv "$f" "out/NBMODES-IC8TEM-${NBM_VERSION}-windows-x64-setup.exe"; done
+          # NBMODES-IC8TEM: firma SHA-256 di ogni file, per verificare che il download non sia stato alterato.
+          # Si pubblica il file .sha256 accanto a ciascun file e si riportano le firme nelle note.
+          ( cd out && sha256sum NBMODES-IC8TEM-*.exe NBMODES-IC8TEM-*.nbmpkg > NBMODES-IC8TEM-${NBM_VERSION}-SHA256.txt
+            for f in NBMODES-IC8TEM-*.exe NBMODES-IC8TEM-*.nbmpkg; do sha256sum "$f" > "$f.sha256"; done )
+          {
+            echo ''
+            echo 'Firme SHA-256 (per verificare che il file scaricato non sia stato alterato; su Windows: `certutil -hashfile <file> SHA256`):'
+            echo '```'
+            cat "out/NBMODES-IC8TEM-${NBM_VERSION}-SHA256.txt"
+            echo '```'
+          } >> notes.md
+          gh release delete "v${NBM_VERSION}" --repo "${{ github.repository }}" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "v${NBM_VERSION}" --repo "${{ github.repository }}" --draft --prerelease \
+            --target "${{ github.sha }}" --title "NBMODES-IC8TEM ${NBM_VERSION} (collaudo)" \
+            --notes-file notes.md \
+            out/*.exe out/*.nbmpkg out/*.sha256 out/NBMODES-IC8TEM-${NBM_VERSION}-SHA256.txt \
+          || gh release create "v${NBM_VERSION}" --repo "${{ github.repository }}" --draft --prerelease \
+            --title "NBMODES-IC8TEM ${NBM_VERSION} (collaudo)" --notes-file notes.md out/*.exe out/*.nbmpkg out/*.sha256 \
+          || echo "::warning::Bozza non creata (GitHub ha rifiutato): l'installatore resta negli Artifacts di questa compilazione"

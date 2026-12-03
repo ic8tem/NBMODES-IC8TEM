@@ -326,6 +326,7 @@ namespace
       {70091000, Modes::WSPR, IARURegions::R1, "","", QDateTime(), QDateTime(), false},
       {70091000, Modes::FST4W, IARURegions::R1, "","", QDateTime(), QDateTime(), false},
       {70154000, Modes::FT8, IARURegions::R1, "","", QDateTime(), QDateTime(), true},
+      {70194000, Modes::FT4, IARURegions::R1, "","", QDateTime(), QDateTime(), false}, // NBMODES (3/12): 4 m FT4 (EUROPEAN_SUGGESTED_FREQUENCIES)
       {70230000, Modes::MSK144, IARURegions::R1, "","", QDateTime(), QDateTime(), false},
       
       {144116000, Modes::Q65, IARURegions::ALL, "EME","", QDateTime(), QDateTime(), false},

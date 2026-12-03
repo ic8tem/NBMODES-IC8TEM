@@ -1,0 +1,223 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#include "NbmKstChat.hpp"
+
+#include <QRegularExpression>
+#include <QTcpSocket>
+#include <QTimer>
+
+#include "Logger.hpp"
+#include "qt_helpers.hpp"
+
+namespace nbm
+{
+  // "1421 IK7XYZ Ciao a tutti" / "IK7XYZ: hello" / "2143Z DL1ABC> good evening"
+  // Il secondo gruppo deve somigliare a un nominativo (contiene una cifra).
+  bool parseKstMessage (QString const& line, KstMessage & out)
+  {
+    static QRegularExpression const re {
+      R"(^\s*(?:(\d{3,4})Z?\s+)?([A-Z]{0,2}\d[A-Z0-9]*[A-Z](?:/[A-Z0-9]+)?)\s*[:>]?\s+(.*\S)\s*$)",
+      QRegularExpression::CaseInsensitiveOption};
+    auto const m = re.match (line);
+    if (!m.hasMatch ()) return false;
+    auto const call = m.captured (2).toUpper ();
+    // scarta i falsi positivi piu' comuni delle righe di servizio
+    if (call.size () < 3) return false;
+    out.from = call;
+    out.text = m.captured (3).trimmed ();
+    auto const hhmm = m.captured (1);
+    if (hhmm.size () >= 3)
+      {
+        auto const h = hhmm.left (hhmm.size () - 2).toInt ();
+        auto const mi = hhmm.right (2).toInt ();
+        out.utc = QDateTime {QDateTime::currentDateTimeUtc ().date (), QTime {h, mi}, Qt::UTC};
+      }
+    else
+      out.utc = QDateTime::currentDateTimeUtc ();
+    return !out.text.isEmpty ();
+  }
+
+  // riga della tabella utenti: nominativo + locatore (4/6 caratteri) da qualche parte
+  bool parseKstUser (QString const& line, KstUser & out)
+  {
+    static QRegularExpression const reCall {R"(^\s*([A-Z]{0,2}\d[A-Z0-9]*[A-Z](?:/[A-Z0-9]+)?)\b)",
+                                            QRegularExpression::CaseInsensitiveOption};
+    static QRegularExpression const reGrid {R"(\b([A-R]{2}\d{2}(?:[A-X]{2})?)\b)",
+                                            QRegularExpression::CaseInsensitiveOption};
+    auto const mc = reCall.match (line);
+    if (!mc.hasMatch ()) return false;
+    out.call = mc.captured (1).toUpper ();
+    if (out.call.size () < 3) return false;
+    auto const mg = reGrid.match (line);
+    out.grid = mg.hasMatch () ? mg.captured (1).toUpper () : QString {};
+    return !out.grid.isEmpty ();     // una riga utente utile ha il locatore
+  }
+
+  KstChat::KstChat (QObject * parent)
+    : QObject {parent}
+    , socket_ {new QTcpSocket {this}}
+    , retry_ {new QTimer {this}}
+    , userFlush_ {new QTimer {this}}
+  {
+    retry_->setSingleShot (true);
+    userFlush_->setSingleShot (true);
+    connect (socket_, &QTcpSocket::readyRead, this, &KstChat::onReadyRead);
+    connect (socket_, &QTcpSocket::connected, this, &KstChat::onConnected);
+    connect (socket_, &QTcpSocket::disconnected, this, &KstChat::onDisconnected);
+    connect (socket_, &QAbstractSocket::errorOccurred, this, [this] (QAbstractSocket::SocketError) {
+        LOG_INFO ("Chat KST " << current_ << ": " << socket_->errorString ());
+        Q_EMIT stateChanged (tr ("error: %1").arg (socket_->errorString ()));
+        if (socket_->state () == QAbstractSocket::UnconnectedState) onDisconnected ();
+      });
+    connect (retry_, &QTimer::timeout, this, [this] {if (wanted_) openServer (settings_.server);});
+    connect (userFlush_, &QTimer::timeout, this, &KstChat::flushUserTable);
+  }
+
+  void KstChat::setSettings (KstSettings const& s) {settings_ = s;}
+
+  bool KstChat::isConnected () const {return socket_->state () == QAbstractSocket::ConnectedState;}
+
+  void KstChat::connectToChat ()
+  {
+    wanted_ = true;
+    failures_ = 0;
+    openServer (settings_.server);
+  }
+
+  void KstChat::openServer (QString const& hostPort)
+  {
+    socket_->abort ();
+    buffer_.clear ();
+    loggedIn_ = false;
+    joined_ = false;
+    inUserTable_ = false;
+    userTable_.clear ();
+    current_ = hostPort.trimmed ();
+    auto const parts = current_.split (':');
+    auto const host = parts.value (0);
+    auto const port = quint16 (parts.value (1, "23000").toUInt ());
+    if (host.isEmpty () || !port) {Q_EMIT stateChanged (tr ("no server")); return;}
+    LOG_INFO ("Chat KST: collegamento a " << host << ':' << port);
+    Q_EMIT stateChanged (tr ("connecting to %1").arg (current_));
+    socket_->connectToHost (host, port);
+  }
+
+  void KstChat::disconnectFromChat ()
+  {
+    wanted_ = false;
+    retry_->stop ();
+    if (isConnected ()) socket_->write ("/quit\r\n");
+    socket_->disconnectFromHost ();
+    Q_EMIT stateChanged (tr ("disconnected"));
+  }
+
+  void KstChat::onConnected ()
+  {
+    connectedMs_ = QDateTime::currentMSecsSinceEpoch ();
+    LOG_INFO ("Chat KST: collegato a " << current_);
+    Q_EMIT stateChanged (tr ("connected"));
+  }
+
+  void KstChat::onDisconnected ()
+  {
+    loggedIn_ = joined_ = false;
+    if (!wanted_) return;
+    auto const now = QDateTime::currentMSecsSinceEpoch ();
+    if (connectedMs_ && now - connectedMs_ > 120000) failures_ = 0;
+    connectedMs_ = 0;
+    ++failures_;
+    Q_EMIT stateChanged (tr ("disconnected"));
+    if (settings_.autoReconnect && !retry_->isActive ())
+      {
+        qint64 const wait = qMin<qint64> (900, 30LL << qMin (failures_ - 1, 5));
+        LOG_INFO ("Chat KST: nuovo tentativo tra " << wait << " s (tentativo " << failures_ << ")");
+        retry_->start (int (wait * 1000));
+      }
+  }
+
+  void KstChat::sendChat (QString const& text)
+  {
+    if (text.trimmed ().isEmpty ()) return;
+    if (!isConnected () || !joined_)
+      {
+        pending_ << text;
+        if (socket_->state () == QAbstractSocket::UnconnectedState) {wanted_ = true; failures_ = 0; openServer (settings_.server);}
+        return;
+      }
+    socket_->write (text.toUtf8 () + "\r\n");
+  }
+
+  void KstChat::sendCommand (QString const& cmd)
+  {
+    if (!isConnected ()) return;
+    socket_->write (cmd.toUtf8 () + "\r\n");
+  }
+
+  void KstChat::requestUsers ()
+  {
+    if (!isConnected () || !joined_ || settings_.usersCommand.trimmed ().isEmpty ()) return;
+    inUserTable_ = true;
+    userTable_.clear ();
+    sendCommand (settings_.usersCommand.trimmed ());
+    userFlush_->start (2500);   // chiude la tabella se non arrivano altre righe
+  }
+
+  void KstChat::flushUserTable ()
+  {
+    inUserTable_ = false;
+    if (!userTable_.isEmpty ()) {Q_EMIT users (userTable_); userTable_.clear ();}
+  }
+
+  void KstChat::onReadyRead ()
+  {
+    buffer_ += socket_->readAll ();
+    auto const pending = QString::fromLatin1 (buffer_).toLower ();
+
+    // login ON4KST: prima il nominativo, poi la password
+    if (!loggedIn_ && (pending.contains ("login") || pending.contains ("call") || pending.contains ("user name")))
+      {
+        socket_->write (settings_.callsign.toLatin1 () + "\r\n");
+        loggedIn_ = true;
+        buffer_.clear ();
+        Q_EMIT stateChanged (tr ("logging in as %1").arg (settings_.callsign));
+        // selezione del gruppo e comandi di avvio poco dopo la password (prompt non garantiti)
+        QTimer::singleShot (2500, this, [this] {
+            if (!isConnected ()) return;
+            if (!settings_.chatGroup.trimmed ().isEmpty ()) socket_->write (settings_.chatGroup.trimmed ().toLatin1 () + "\r\n");
+            if (!settings_.name.trimmed ().isEmpty ()) socket_->write (QString {"/name %1\r\n"}.arg (settings_.name.trimmed ()).toUtf8 ());
+            if (!settings_.qth.trimmed ().isEmpty ()) socket_->write (QString {"/qth %1\r\n"}.arg (settings_.qth.trimmed ()).toUtf8 ());
+            for (auto const& c : settings_.startup) if (!c.trimmed ().isEmpty ()) socket_->write (c.trimmed ().toUtf8 () + "\r\n");
+            joined_ = true;
+            auto const queued = pending_; pending_.clear ();
+            for (auto const& t : queued) sendChat (t);
+            Q_EMIT stateChanged (tr ("in chat as %1").arg (settings_.callsign));
+          });
+        return;
+      }
+    if (loggedIn_ && pending.contains ("password") && !settings_.password.isEmpty ())
+      {
+        socket_->write (settings_.password.toLatin1 () + "\r\n");
+        buffer_.clear ();
+        return;
+      }
+
+    int nl;
+    while ((nl = buffer_.indexOf ('\n')) >= 0)
+      {
+        auto const raw = QString::fromUtf8 (buffer_.left (nl)).remove ('\r').remove (QChar {7});
+        buffer_.remove (0, nl + 1);
+        if (raw.trimmed ().isEmpty ()) continue;
+        Q_EMIT line (raw);
+
+        // mentre arriva la tabella utenti, accumula le righe-utente e non mostrarle in chat
+        if (inUserTable_)
+          {
+            KstUser u;
+            if (parseKstUser (raw, u)) {userTable_ << u; userFlush_->start (2500); continue;}
+          }
+
+        KstMessage msg;
+        if (parseKstMessage (raw, msg)) Q_EMIT message (msg);
+        else Q_EMIT message (KstMessage {QDateTime::currentDateTimeUtc (), QString {}, raw.trimmed ()});  // riga di servizio
+      }
+  }
+}

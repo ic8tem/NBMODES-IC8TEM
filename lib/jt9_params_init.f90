@@ -219,6 +219,16 @@ contains
     params%nmt             = args%nmt
     params%ndecoderstart   = args%ndecoderstart
     params%ncandthin       = 100
+    ! NBMODES-IC8TEM 1.1.0: solo per le misure del candidate list thinning (NBM_CANDTHIN=10..100)
+    block
+      character(len=16) :: ctv
+      integer :: ctl, cti, ctst
+      call get_environment_variable('NBM_CANDTHIN', ctv, ctl, ctst)
+      if (ctst == 0 .and. ctl > 0) then
+         read (ctv(1:ctl), *, iostat=cti) ctst
+         if (cti == 0 .and. ctst >= 10 .and. ctst <= 100) params%ncandthin = ctst
+      end if
+    end block
     params%ndtcenter       = 0
     params%nharmonicsdepth = 0
     params%nprepass        = 4

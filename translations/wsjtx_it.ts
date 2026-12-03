@@ -4818,8 +4818,8 @@ Clic: seleziona · tasto destro: rispondi subito, togli</translation>
         <translation>coda %1 · %2</translation>
     </message>
     <message>
-        <source>FT8 late phase (3rd decode)</source>
-        <translation>Fase tardiva FT8 (3ª decodifica)</translation>
+        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
+        <translation>Fase tardiva FT8/FT4 (3ª decodifica: beta8, MSHV, Decodium)</translation>
     </message>
     <message>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
@@ -4946,6 +4946,14 @@ Clic: seleziona · tasto destro: rispondi subito, togli</translation>
     <message>
         <source>%1 · delivered %2 s (avg %3 s) · avg DT %4 s</source>
         <translation>%1 · consegna %2 s (media %3 s) · DT medio %4 s</translation>
+    </message>
+    <message>
+        <source>Worked = whole band group (HF / VHF-up)</source>
+        <translation>Lavorato = tutto il gruppo di bande (HF / VHF-up)</translation>
+    </message>
+    <message>
+        <source>A station worked on any HF band (1.8-28 MHz) counts as worked on all HF bands; the same for 50 MHz and up. Used by Hide/Ignore worked before and by the new-call colours. From 50 MHz up a station that is a new DXCC or a new locator on this band is never counted as worked. 8 m (40 MHz) stays band by band.</source>
+        <translation>Una stazione lavorata su una qualsiasi banda HF (1,8-28 MHz) vale come lavorata su tutte le HF; lo stesso da 50 MHz in su. Vale per Nascondi/Ignora gia&apos; lavorati e per i colori dei nominativi nuovi. Da 50 MHz in su una stazione che e&apos; un DXCC nuovo o un quadrato nuovo su questa banda non conta mai come lavorata. Gli 8 m (40 MHz) restano banda per banda.</translation>
     </message>
     <message>
         <source>Hide worked before</source>
@@ -10790,6 +10798,26 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <source>Update CALL3.TXT and LoTW every day</source>
         <translation>Aggiorna CALL3.TXT e LoTW ogni giorno</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (slow PCs)</source>
+        <translation>Riduzione dei candidati FT8 (PC lenti)</translation>
+    </message>
+    <message>
+        <source>Fewer FT8 candidates per pass, chosen by sync strength and distance from DT 0. On 40 test periods: 40% = 13% less time for 0.2% fewer decodes; 25% = 26% less time for 0.9% fewer.</source>
+        <translation>Meno candidati FT8 per passaggio, scelti per forza del sincronismo e distanza dal DT 0. Su 40 periodi di prova: 40% = 13% di tempo in meno per lo 0,2% di decodifiche in meno; 25% = 26% di tempo in meno per lo 0,9%.</translation>
+    </message>
+    <message>
+        <source>Automatic (only when the PC is at its limit)</source>
+        <translation>Automatica (solo quando il PC e&apos; al limite)</translation>
+    </message>
+    <message>
+        <source>Off: all candidates</source>
+        <translation>Spenta: tutti i candidati</translation>
+    </message>
+    <message>
+        <source>, candidates %1%</source>
+        <translation>, candidati %1%</translation>
     </message>
     <message>
         <source>Adapt the decoder to the PC&apos;s power</source>

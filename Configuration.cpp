@@ -2542,6 +2542,27 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     ui_->setupUi (this);
   }
 
+  // Strumento di audit (gated): con NBM_DUMP_TABS=<cartella> salva ogni linguetta delle
+  // Impostazioni come PNG, per rivedere formattazione e porzioni vuote. Non tocca l'uso normale.
+  if (qEnvironmentVariableIsSet ("NBM_DUMP_TABS"))
+    {
+      QTimer::singleShot (1500, this, [this] {
+          QString const dir = qEnvironmentVariable ("NBM_DUMP_TABS");
+          auto const wh = qEnvironmentVariable ("NBM_DUMP_SIZE", "1000x760").split ('x');
+          resize (wh.value (0, "1000").toInt (), wh.value (1, "760").toInt ());
+          show ();
+          QCoreApplication::processEvents ();
+          auto * tw = ui_->configuration_tabs;
+          for (int i = 0; i < tw->count (); ++i)
+            {
+              tw->setCurrentIndex (i);
+              for (int k = 0; k < 4; ++k) QCoreApplication::processEvents ();
+              grab ().save (QString {"%1/tab_%2.png"}.arg (dir).arg (i, 2, 10, QChar {'0'}));
+            }
+          QCoreApplication::quit ();
+        });
+    }
+
   ui_->language_combo_box->addItem (tr ("System default"), QString {});
   ui_->language_combo_box->addItem (tr ("English"), QStringLiteral ("en"));
   QList<QPair<QString, QString>> languages;
@@ -3153,7 +3174,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   // validation
   //
   ui_->callsign_line_edit->setValidator (new CallsignValidator {this});
-  ui_->grid_line_edit->setValidator (new MaidenheadLocatorValidator {this});
+  ui_->grid_line_edit->setValidator (new MaidenheadLocatorValidator {this, MaidenheadLocatorValidator::Length::extended_subsquare});
   auto latitude_validator = new QDoubleValidator {-90.0, 90.0, 8, this};
   latitude_validator->setNotation (QDoubleValidator::StandardNotation);
   latitude_validator->setLocale (QLocale::c ());

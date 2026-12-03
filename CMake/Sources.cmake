@@ -224,6 +224,9 @@ set (wsjtx_CXXSRCS
   widgets/NbmCall3.cpp
   widgets/NbmG7.cpp
   widgets/NbmPskHeard.cpp
+  widgets/NbmPskValidate.cpp
+  widgets/NbmKstChat.cpp
+  widgets/NbmKstDialog.cpp
   widgets/NbmWspr.cpp
   widgets/NbmRigServer.cpp
   widgets/NbmCluster.cpp
@@ -235,6 +238,11 @@ set (wsjtx_CXXSRCS
   widgets/NbmResources.cpp
   widgets/NbmMshvEngine.cpp
   widgets/NbmWideWatch.cpp
+  widgets/NbmTropoAlert.cpp
+  widgets/NbmRotator.cpp
+  widgets/NbmLogUpload.cpp
+  widgets/NbmWhoHearsMe.cpp
+  widgets/mainwindow_nbmnew.cpp
   widgets/NbmNtp.cpp
   widgets/NbmGridWindow.cpp
   widgets/NbmSysStats.cpp

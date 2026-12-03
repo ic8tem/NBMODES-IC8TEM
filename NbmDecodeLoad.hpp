@@ -11,14 +11,21 @@
 
 namespace nbm
 {
-  struct Ft8Work { int cycles; int sensitivity; };
+  struct Ft8Work { int cycles; int sensitivity; int candthin {100}; };
+
+  // 1.1.0 (richiesta del 2/12 08:39): candidate list thinning di JTDX come PRIMI gradini del regolatore,
+  // prima di togliere sensibilita' e cicli. Misura sul decoder multithread di NBMODES, 40 WAV FT8 del 1/12:
+  //   100% 1694 righe 87,2 s | 60% 1695 righe 82,2 s (-6%) | 40% 1691 righe 76,2 s (-13%) | 25% 1679 righe 64,6 s (-26%)
+  // cioe' a 25% si perde lo 0,9% delle righe per un quarto del tempo, molto meno che togliendo un ciclo.
+  constexpr int kThinSteps = 3;
+  inline int candthin_at (int level) {static int const t[] = {100, 60, 40, 25}; return t[std::min (std::max (level, 0), kThinSteps)];}
 
   // Sequenza dei livelli FT8 multithread: prima la sensibilità 3 -> 2 (niente sottopassaggio),
   // poi i cicli uno alla volta fino a 1, infine la sensibilità 2 -> 1 (soglia normale).
   inline Ft8Work ft8_work_at (int cycles, int sensitivity, int level)
   {
-    Ft8Work w {std::max (1, cycles), std::max (1, sensitivity)};
-    for (int i = 0; i < level; ++i)
+    Ft8Work w {std::max (1, cycles), std::max (1, sensitivity), candthin_at (level)};
+    for (int i = 0; i < level - kThinSteps; ++i)
       {
         if (w.sensitivity == 3) w.sensitivity = 2;
         else if (w.cycles > 1) --w.cycles;
@@ -35,7 +42,7 @@ namespace nbm
       {
         auto const a = ft8_work_at (cycles, sensitivity, n);
         auto const b = ft8_work_at (cycles, sensitivity, n + 1);
-        if (a.cycles == b.cycles && a.sensitivity == b.sensitivity) return n;
+        if (a.cycles == b.cycles && a.sensitivity == b.sensitivity && a.candthin == b.candthin) return n;
         ++n;
       }
   }

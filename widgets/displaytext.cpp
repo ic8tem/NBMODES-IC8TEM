@@ -29,6 +29,7 @@
 #include "Decoder/decodedtext.h"
 #include "Network/LotWUsers.hpp"
 #include "NbmPskHeard.hpp"
+#include "NbmPskValidate.hpp"
 #include "NbmFalseDecode.hpp"
 #include "logbook/DirectedCq.hpp"
 #include "models/DecodeHighlightingModel.hpp"
@@ -913,6 +914,9 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     auto const& style = nbm::workedStyle ();
     if (style.pskUnderline && !facts.sender.isEmpty () && nbm::pskHeardMe ().contains (facts.sender))
       m_nbmPskUnderline = true;
+    // #9: mittente confermato attivo su PSKReporter (validazione su richiesta) -> segno a fine riga
+    if (!facts.sender.isEmpty () && nbm::pskValidated ().contains (facts.sender))
+      message = message.trimmed () + QStringLiteral ("  ✓PSK");
     // LoTW: niente colore, solo il pallino in fondo a destra (aggiunto a fine riga)
     nbmLotwDot = style.lotwMark && std::find (facts.highlights.begin (), facts.highlights.end (), Highlight::LotW)
         != facts.highlights.end ();

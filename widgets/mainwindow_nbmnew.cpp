@@ -1,0 +1,296 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// NBMODES-IC8TEM 1.1.1 (bozzetto approvato il 2/12 10:56): collega le 5 nuove funzioni con interfaccia.
+//   N7 chi mi sente (PSK Reporter), N8 avviso tropo/Es, R12 rotore (rotctld), L7 invio log a QRZ/Club Log,
+//   U8 profili di stazione. Tutto si accende dai menu; niente rete finche' non lo accende l'utente.
+#include "mainwindow.h"
+#include "ui_mainwindow.h"
+#include "Logger.hpp"
+#include "widgets/NbmWhoHearsMe.hpp"
+#include "widgets/NbmTropoAlert.hpp"
+#include "widgets/NbmRotator.hpp"
+#include "widgets/NbmLogUpload.hpp"
+#include "widgets/NbmKeychain.hpp"
+#include "Configuration.hpp"
+#include "MultiSettings.hpp"
+#include "models/Bands.hpp"
+#include "Radio.hpp"
+#include "qt_helpers.hpp"
+#include <QAction>
+#include <QCursor>
+#include <QCheckBox>
+#include <QDateTime>
+#include <QHeaderView>
+#include <QInputDialog>
+#include <QLabel>
+#include <QLineEdit>
+#include <QMenu>
+#include <QMenuBar>
+#include <QPushButton>
+#include <QSettings>
+#include <QStandardPaths>
+#include <QTableWidget>
+#include <QTimer>
+#include <QVBoxLayout>
+#include <QComboBox>
+
+extern "C" void azdist_ (char * MyGrid, char * HisGrid, double * utch, int * nAz, int * nEl,
+                         int * nDmiles, int * nDkm, int * nHotAz, int * nHotABetter,
+                         fortran_charlen_t, fortran_charlen_t);
+
+// distanza (km) e azimut dalla mia stazione al locatore dato; false se manca un locatore
+bool MainWindow::nbmGridDistAz (QString const& hisGrid, int * km, int * az) const
+{
+  auto const my = m_config.my_grid ().left (6);
+  auto const his = hisGrid.left (6);
+  if (my.size () < 4 || his.size () < 4) return false;
+  double utch = 0.0;
+  int nAz = 0, nEl = 0, nDmiles = 0, nDkm = 0, nHotAz = 0, nHotABetter = 0;
+  azdist_ (const_cast<char *> ((my + "      ").left (6).toLatin1 ().constData ()),
+           const_cast<char *> ((his + "      ").left (6).toLatin1 ().constData ()), &utch,
+           &nAz, &nEl, &nDmiles, &nDkm, &nHotAz, &nHotABetter, (fortran_charlen_t) 6, (fortran_charlen_t) 6);
+  if (km) *km = nDkm;
+  if (az) *az = nAz;
+  return nDkm > 0;
+}
+
+void MainWindow::nbmSetupNewFeatures ()
+{
+  auto menu_of = [this] (QAction * a) -> QMenu * {
+      for (auto * m : menuBar ()->findChildren<QMenu *> ())
+        if (m->actions ().contains (a)) return m;
+      return nullptr;
+    };
+
+  // ---- N7: chi mi sente (PSK Reporter) ----
+  m_nbmWho = new nbm::WhoHearsMe {&m_network_manager, this};
+  m_nbmWho->countryOf = [this] (QString const& call) {
+      return m_logBook.countries ()->lookup (call).identity (AD1CCty::EntityView::DXCC).abbreviated_name;
+    };
+  m_nbmWho->distance = [this] (QString const& grid, int * km, int * az) {return nbmGridDistAz (grid, km, az);};
+  m_nbmWho->bandOf = [this] (qint64 hz) {return m_config.bands ()->find (hz);};
+  {
+    auto * a = new QAction {tr ("Who hears me (PSK Reporter)…"), this};
+    a->setToolTip (tr ("Countries that received me in the last 30 minutes, by band: stations, max distance, mean SNR, direction. Reads PSK Reporter."));
+    connect (a, &QAction::triggered, this, [this] {nbmWhoHearsMeWindow ();});
+    if (auto * m = menu_of (ui->actionAstronomical_data)) {m->addSeparator (); m->addAction (a);}
+    else menuBar ()->addAction (a);
+  }
+
+  // ---- N8: avviso tropo / Es (dalle sole decodifiche) ----
+  m_nbmTropo = new nbm::TropoAlert {};
+
+  // ---- R12: rotore (rotctld di Hamlib) ----
+  m_nbmRotator = new nbm::Rotator {this};
+  {
+    // protocollo: "pst" = PstRotator UDP (predefinito per la stazione IC8TEM), "rotctld" = Hamlib TCP
+    bool const pst = m_settings->value ("NBM/Rotor/Proto", "pst").toString () != "rotctld";
+    m_nbmRotator->setProtocol (pst ? nbm::Rotator::PstRotatorUdp : nbm::Rotator::Rotctld);
+    auto const host = m_settings->value ("NBM/Rotor/Host", "127.0.0.1").toString ();
+    auto const port = quint16 (m_settings->value ("NBM/Rotor/Port", pst ? 12040 : 4533).toUInt ());
+    m_nbmRotator->setServer (host, port);
+  }
+  connect (m_nbmRotator.data (), &nbm::Rotator::position, this, [this] (int az) {m_nbmRotorAz = az;});
+  {
+    auto * a = new QAction {tr ("Rotator (rotctld)…"), this};
+    a->setToolTip (tr ("Click a decode to turn the antenna to its azimuth (Hamlib rotctld). Set the server here."));
+    connect (a, &QAction::triggered, this, [this] {
+        bool ok = false;
+        auto const cur = m_settings->value ("NBM/Rotor/Host", "127.0.0.1").toString ()
+          + ":" + m_settings->value ("NBM/Rotor/Port", 4533).toString ();
+        auto const text = QInputDialog::getText (this, tr ("Rotator (rotctld)"),
+          tr ("rotctld address (host:port), empty to turn the rotator off:"), QLineEdit::Normal, cur, &ok);
+        if (!ok) return;
+        if (text.trimmed ().isEmpty ()) {m_settings->setValue ("NBM/Rotor/On", false); showStatusMessage (tr ("Rotator off")); return;}
+        auto const parts = text.split (':');
+        m_settings->setValue ("NBM/Rotor/Host", parts.value (0).trimmed ());
+        m_settings->setValue ("NBM/Rotor/Port", parts.value (1, "4533").toUInt ());
+        m_settings->setValue ("NBM/Rotor/On", true);
+        m_nbmRotator->setServer (parts.value (0).trimmed (), quint16 (parts.value (1, "4533").toUInt ()));
+        m_nbmRotator->poll ();
+        showStatusMessage (tr ("Rotator: %1").arg (text.trimmed ()));
+      });
+    if (auto * m = menu_of (ui->actionAstronomical_data)) m->addAction (a);
+  }
+
+  // ---- L7: invio del log a QRZ Logbook e Club Log ----
+  {
+    QDir data {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
+    m_nbmLogUpload = new nbm::LogUpload {&m_network_manager, data.absoluteFilePath ("uploads-in-coda.adi"), this};
+    m_nbmLogUpload->setMyCall (m_config.my_callsign ());
+    m_nbmLogUpload->setEnabled (nbm::LogUpload::Service::Qrz, m_settings->value ("NBM/Upload/Qrz", false).toBool ());
+    m_nbmLogUpload->setEnabled (nbm::LogUpload::Service::ClubLog, m_settings->value ("NBM/Upload/ClubLog", false).toBool ());
+    connect (m_nbmLogUpload.data (), &nbm::LogUpload::result, this, [this] (QString s, bool ok, QString d) {
+        showStatusMessage (tr ("Log upload %1: %2").arg (s, ok ? tr ("ok") : tr ("failed — %1").arg (d)));
+      });
+    auto askKey = [this] (QString const& service, QString const& account, QString const& prompt) {
+        bool ok = false;
+        auto const v = QInputDialog::getText (this, tr ("Credentials (system keychain)"), prompt,
+                                              QLineEdit::Password, QString {}, &ok);
+        if (ok && !v.isEmpty ())
+          {
+            if (nbm::keychain::available ()) nbm::keychain::store (service, account, v);
+            else showStatusMessage (tr ("No system keychain: the credential lasts only for this session"));
+          }
+      };
+    auto * sub = new QMenu {tr ("Log upload (QRZ, Club Log)"), this};
+    auto * qrz = new QAction {tr ("Upload each QSO to QRZ Logbook"), this};
+    qrz->setCheckable (true);
+    qrz->setChecked (m_settings->value ("NBM/Upload/Qrz", false).toBool ());
+    connect (qrz, &QAction::toggled, this, [this, askKey] (bool on) {
+        m_settings->setValue ("NBM/Upload/Qrz", on);
+        m_nbmLogUpload->setEnabled (nbm::LogUpload::Service::Qrz, on);
+        if (on && nbm::keychain::load (nbm::LogUpload::service (nbm::LogUpload::Service::Qrz), "api-key").isEmpty ())
+          askKey (nbm::LogUpload::service (nbm::LogUpload::Service::Qrz), "api-key", tr ("QRZ Logbook API key:"));
+      });
+    sub->addAction (qrz);
+    auto * club = new QAction {tr ("Upload each QSO to Club Log"), this};
+    club->setCheckable (true);
+    club->setChecked (m_settings->value ("NBM/Upload/ClubLog", false).toBool ());
+    connect (club, &QAction::toggled, this, [this, askKey] (bool on) {
+        m_settings->setValue ("NBM/Upload/ClubLog", on);
+        m_nbmLogUpload->setEnabled (nbm::LogUpload::Service::ClubLog, on);
+        auto const svc = nbm::LogUpload::service (nbm::LogUpload::Service::ClubLog);
+        if (on && nbm::keychain::load (svc, "email").isEmpty ())
+          {
+            bool ok = false;
+            auto const email = QInputDialog::getText (this, tr ("Club Log"), tr ("Club Log e-mail:"), QLineEdit::Normal, QString {}, &ok);
+            if (ok && !email.isEmpty () && nbm::keychain::available ()) nbm::keychain::store (svc, "email", email);
+            askKey (svc, "password", tr ("Club Log password:"));
+            askKey (svc, "api-key", tr ("Club Log application API key:"));
+          }
+      });
+    sub->addAction (club);
+    if (auto * m = menu_of (ui->actionAstronomical_data)) m->addMenu (sub);
+  }
+
+  // ---- U8: profili di stazione a un clic ----
+  // Ogni profilo e' una Configurazione di WSJT-X (radio, audio, tutto). Lo switch usa
+  // MultiSettings::select_configuration, cioe' lo stesso meccanismo sicuro del menu
+  // "Configurazioni": qui non tocchiamo mai radio o audio, cambiamo solo profilo con un clic.
+  {
+    auto * menu = menuBar ()->addMenu (tr ("&Profiles"));
+    menu->setToolTipsVisible (true);
+    connect (menu, &QMenu::aboutToShow, this, [this, menu] {
+        menu->clear ();
+        // nomi come memorizzati nell'INI (ampersand gia' in forma escaped: vanno bene
+        // sia per il confronto sia come testo del menu, dove '&&' e' un '&' letterale)
+        QString current = m_multi_settings->configuration_name ();
+        QStringList others;
+        {
+          QSettings probe {m_multi_settings->settings ()->fileName (), QSettings::IniFormat};
+          probe.beginGroup ("MultiSettings");
+          if (current.isEmpty ()) current = probe.value ("CurrentName", tr ("Default")).toString ();
+          others = probe.childGroups ();
+          probe.endGroup ();
+        }
+        QStringList all;
+        all << current;
+        for (auto const& n : others) if (n != current && !all.contains (n)) all << n;
+        all.sort (Qt::CaseInsensitive);
+        for (auto const& name : all)
+          {
+            auto * a = menu->addAction (name);
+            a->setCheckable (true);
+            bool const isCur = (name == current);
+            a->setChecked (isCur);
+            a->setEnabled (!isCur);          // il profilo attivo non e' cliccabile
+            if (!isCur)
+              connect (a, &QAction::triggered, this, [this, name] {
+                  // lo stesso switch del menu Configurazioni: chiude e riapre con radio/audio del profilo
+                  m_multi_settings->select_configuration (name);
+                });
+          }
+        if (all.size () < 2)
+          {
+            menu->addSeparator ();
+            auto * hint = menu->addAction (tr ("Create more profiles from Configurations…"));
+            connect (hint, &QAction::triggered, this, [this] {ui->menuConfig->exec (QCursor::pos ());});
+          }
+        else
+          {
+            menu->addSeparator ();
+            auto * manage = menu->addAction (tr ("Manage profiles (Configurations)…"));
+            connect (manage, &QAction::triggered, this, [this] {ui->menuConfig->exec (QCursor::pos ());});
+          }
+      });
+  }
+
+  LOG_INFO ("Funzioni nuove 1.1.1 collegate: N7 chi mi sente, N8 tropo/Es, R12 rotore, L7 invio log, U8 profili");
+}
+
+// chiamata dal percorso delle decodifiche FT8/FT4: alimenta l'avviso tropo/Es con le stazioni sentite
+void MainWindow::nbmTropoObserve (QString const& call, QString const& grid, QString const& band, int snr)
+{
+  if (!m_nbmTropo || grid.size () < 4) return;
+  int km = 0, az = 0;
+  if (!nbmGridDistAz (grid, &km, &az)) return;
+  auto const now = QDateTime::currentMSecsSinceEpoch ();
+  m_nbmTropo->observe (band, call, grid, km, az, snr, now);
+  auto const a = m_nbmTropo->check (band, now);
+  if (!a.band.isEmpty ())
+    {
+      QStringList st;
+      for (auto const& h : a.stations) st << QString {"%1 %2 km %3 dB"}.arg (h.call).arg (h.km).arg (h.snr);
+      auto const msg = tr ("%1 opening to %2° on %3: %4").arg (a.kind.toUpper (), QString::number (a.az), a.band, st.join (", "));
+      LOG_INFO ("APERTURA " << msg.toStdString ());
+      showStatusMessage (msg);
+    }
+}
+
+// finestra N7: tabella di chi mi sente, aggiornata ogni 5 minuti
+void MainWindow::nbmWhoHearsMeWindow ()
+{
+  if (!m_nbmWho) return;
+  if (!m_nbmWhoWin)
+    {
+      m_nbmWhoWin = new QWidget {this, Qt::Window};
+      m_nbmWhoWin->setWindowTitle (tr ("Who hears me (PSK Reporter)"));
+      m_nbmWhoWin->resize (560, 420);
+      auto * v = new QVBoxLayout {m_nbmWhoWin};
+      auto * bandBox = new QComboBox {m_nbmWhoWin};
+      bandBox->setObjectName ("nbmWhoBand");
+      auto * status = new QLabel {m_nbmWhoWin};
+      status->setObjectName ("nbmWhoStatus");
+      auto * table = new QTableWidget {0, 5, m_nbmWhoWin};
+      table->setObjectName ("nbmWhoTable");
+      table->setHorizontalHeaderLabels ({tr ("Country"), tr ("Stations"), tr ("Max distance"), tr ("Mean SNR"), tr ("Azimuth")});
+      table->horizontalHeader ()->setStretchLastSection (true);
+      table->setEditTriggers (QAbstractItemView::NoEditTriggers);
+      v->addWidget (bandBox);
+      v->addWidget (table);
+      v->addWidget (status);
+      auto refresh = [this, table, bandBox, status] {
+          auto const band = bandBox->currentText ();
+          auto const rows = m_nbmWho->rows (band == tr ("all bands") ? QString {} : band);
+          table->setRowCount (rows.size ());
+          for (int i = 0; i < rows.size (); ++i)
+            {
+              auto const& r = rows[i];
+              table->setItem (i, 0, new QTableWidgetItem {r.country});
+              table->setItem (i, 1, new QTableWidgetItem {QString::number (r.stations)});
+              table->setItem (i, 2, new QTableWidgetItem {r.maxKm ? QString {"%1 km"}.arg (r.maxKm) : QString {"-"}});
+              table->setItem (i, 3, new QTableWidgetItem {QString::number (int (r.snrMean))});
+              table->setItem (i, 4, new QTableWidgetItem {r.maxKm ? QString {"%1°"}.arg (r.az) : QString {"-"}});
+            }
+          status->setText (m_nbmWho->updated ().isValid ()
+            ? tr ("Updated %1 UTC").arg (m_nbmWho->updated ().toString ("hh:mm")) : tr ("Waiting for PSK Reporter…"));
+        };
+      connect (m_nbmWho.data (), &nbm::WhoHearsMe::changed, m_nbmWhoWin, [this, bandBox, refresh] {
+          auto const cur = bandBox->currentText ();
+          QSignalBlocker b {bandBox};
+          bandBox->clear ();
+          bandBox->addItem (tr ("all bands"));
+          bandBox->addItems (m_nbmWho->bands ());
+          int const idx = bandBox->findText (cur);
+          if (idx >= 0) bandBox->setCurrentIndex (idx);
+          refresh ();
+        });
+      connect (bandBox, &QComboBox::currentTextChanged, m_nbmWhoWin, [refresh] (QString const&) {refresh ();});
+      auto * timer = new QTimer {m_nbmWhoWin};
+      connect (timer, &QTimer::timeout, m_nbmWhoWin, [this] {m_nbmWho->fetch (m_config.my_callsign ());});
+      timer->start (5 * 60 * 1000);
+    }
+  m_nbmWhoWin->show ();
+  m_nbmWhoWin->raise ();
+  m_nbmWho->fetch (m_config.my_callsign ());
+}

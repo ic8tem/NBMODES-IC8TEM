@@ -585,7 +585,7 @@ void MainWindow::setupJT9()
     if(bVHF && m_mode!="JT65" && !blocked) ui->sbTR->setValue (m_settings->value ("TRPeriod", 15).toInt());  // restore last used TRperiod
     on_sbTR_valueChanged (ui->sbTR->value());
     m_wideGraph->hide();
-    m_fastGraph->showNormal();
+    nbmShowMsDisplaySoon ();   // #11: nei modi MS apro il display MS, non la FastGraph di WSJT-X
     ui->TxFreqSpinBox->setValue(700);
     ui->RxFreqSpinBox->setValue(700);
     setDecodeHeadings("  UTC   dB    T Freq    " + tr ("Message"), "  UTC   dB    T Freq    " + tr ("Message"));
@@ -894,7 +894,7 @@ bool MainWindow::setupMSK144()
   m_bShMsgs=m_settings->value("ShMsgs_MSK144",false).toBool();
   ui->cbShMsgs->setChecked(m_bShMsgs);
   m_wideGraph->hide();
-  m_fastGraph->showNormal();
+  nbmShowMsDisplaySoon ();   // #11: MSK144 apre il display MS, non la FastGraph di WSJT-X
   ui->TxFreqSpinBox->setValue(1500);
   ui->RxFreqSpinBox->setValue(1500);
   ui->RxFreqSpinBox->setMinimum(1400);

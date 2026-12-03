@@ -39,6 +39,20 @@ namespace nbm
     return BandGroup::None;
   }
 
+  // 1.1.0 (richiesta del 2/12 08:39): due gruppi per escludere i nominativi gia' lavorati: HF da 1,8 a 28 MHz
+  // e VHF-up da 50 MHz in su. Gli 8 m (40 MHz) non sono in nessuno dei due e restano banda per banda.
+  inline QStringList const& workedGroupBands (QString const& band)
+  {
+    static QStringList const hf {"160M", "80M", "60M", "40M", "30M", "20M", "17M", "15M", "12M", "10M"};
+    static QStringList const vup {"6M", "5M", "4M", "2M", "1.25M", "70CM", "33CM", "23CM", "13CM", "9CM", "6CM", "3CM",
+                                  "1.25CM", "6MM", "4MM", "2.5MM", "2MM", "1MM"};
+    static QStringList const none;
+    auto const b = band.trimmed ().toUpper ();
+    if (hf.contains (b)) return hf;
+    if (vup.contains (b)) return vup;
+    return none;
+  }
+
   inline QString bandGroupName (BandGroup g)
   {
     switch (g)

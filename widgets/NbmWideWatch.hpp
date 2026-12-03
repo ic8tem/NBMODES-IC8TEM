@@ -44,7 +44,16 @@ namespace nbm
   private:
     void decodeNext ();
     void onDecoded (QString const& utc, int db, int df, QString const& message);
-    struct Job {int index; QString utc; QVector<short> samples;};
+    struct Job {int index; QString utc; QVector<short> samples; float x[4] {1, 0, 0, 0}; double p {0.5};};
+    // N6: rete leggera (un neurone, apprendimento in linea) che guarda lo spettro del canale e da' la precedenza a quelli con segnale
+    void n6Features (Job& job) const;
+    double n6Score (float const * x) const;
+    void n6Learn (Job const& job, int decodes);
+    double w6_[4] {-5.0, 8.0, 0.12, 5.0};
+    Job cur_;
+    int curDecodes_ {0};
+    int n6Dropped_ {0};
+    int n6Explore_ {0};
     QList<double> dials_;
     QString mode_ {"FT8"};
     QVector<QVector<short>> bufs_;

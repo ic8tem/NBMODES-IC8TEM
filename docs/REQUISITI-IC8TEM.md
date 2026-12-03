@@ -54,11 +54,12 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | T1 meno RAM/CPU (GUI -40 MB) | 90% | 90% | rc4k; 1.0.1: onda di trasmissione da 348 a 58 MB (FST4 lunghi tolti), registro dettagliato 12 volte piu' piccolo; misura sul tuo PC |
 | T2 ascolto HF a banda larga | 90% | 90% | rc4b + rc4m; manca la segnalazione |
 | C15 locatori cambiati (dal registro 1/12: UX7QV, 9A4ZM, PD1UM aggiornati in aria) | 90% | 90% | 1.0.3: un neurone (regressione logistica, pesi a mano) al posto della soglia fissa, segnaposto di CALL3 riconosciuti (es. PM86TF su 447 JA), CALL3-imparati.txt tenuto sopra le fonti quando CALL3.TXT si riscrive; 10% = addestramento su dati veri |
-| D9 FT8 in tre tempi: fase tardiva sul periodo completo (idea JTDX_CONTEST), PRIORITA' 1/12 20:20 | 90% | 90% | 1.0.1: Decodifica › Fase tardiva FT8 (accesa); decoder beta8 a una passata in un processo separato dopo la finale, righe L, filtro anti-falsi, regolatore; +3,9% sui 350 periodi; 10% = prova in aria |
+| D9 FT8/FT4 in tre tempi: fase tardiva sul periodo completo (idea JTDX_CONTEST), PRIORITA' 1/12 20:20 | 95% | 90% | 1.0.1 beta8 a una passata (+3,9%); 1.0.3 MSHV (+2,1%); 1.0.4: anche FT4 (7,5 s) con la stessa catena e terza fonte Decodium (D10); 5% = prova in aria |
 | S7 SDRangel (API REST + I/Q UDP) | 80% | 80% | rc5d; da provare con SDRangel vero |
 | S8 IC-7610 diretto (D3XX) e censimento | 70% | 70% | rc4b |
-| X8 collaboratori l-papadopol e IZ0JNY | 50% | — | serve la tua conferma GitHub |
-| B1, B2 bande nuove e coppie RX/TX | 30% | 0% | 40 e 70 MHz in elenco (rc5d); coppie RX/TX da chiarire |
+| X8 collaboratori l-papadopol e IZ0JNY | 50% | — | IN CODA (3/12): i collaboratori non rispondono; ripreso quando confermano su GitHub |
+| B1 bande nuove (dial singolo) | 95% | 0% | 60/40/70 MHz in elenco; 4m FT4 70194 aggiunto 3/12 (da compilare) |
+| B2 coppie RX/TX crossband | 10% | 0% | frequenze note (QO-100, RS-44, 160m Asia); serve meccanismo split/transverter |
 | N5 decodifiche false nei modi MS | 15% | 0% | servono registrazioni vere dei modi MS con false decodifiche; in 1.0.1 se arrivano i WAV |
 | G5 Impostazioni nello stile dei bozzetti | 0% | 0% | il bozzetto non esiste: va disegnato |
 | R6 elenco radio WSJT-X+JTDX+MSHV, driver nativi | 0% | 0% | — |
@@ -66,18 +67,52 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | R9 IC-7610 Main+Sub insieme | 0% | 0% | nel piano |
 | L2 le 37 lingue di YA-NEC | 0% | 0% | da fare |
 | L4 riscrittura completa del manuale in tutte le lingue | 0% | 0% | da fare |
-| N6 canali dell'ascolto a banda larga | 0% | 0% | — |
+| N6 canali dell'ascolto a banda larga | 90% | 0% | 1.0.4: un neurone sullo spettro di ogni canale (occupazione, picco, persistenza), impara da solo dalle decodifiche; decodifica prima i canali con segnale e salta quelli vuoti quando il PC non sta al passo (1 su 5 lo prova lo stesso); sui WAV: segnale 0,99, rumore 0,01, scariche 0,25; 10% = prova con l'SDR |
 | T3 segnalazione DX multimodo HF | 0% | 0% | — |
 | T4 idee VKVSkimmer | 0% | 0% | — |
 | S3, S4, S6 SoapySDR, librerie dirette, OpenHPSDR; rtl_tcp/SpyServer/KiwiSDR | 0% | 0% | dopo il 4/12 |
 | U7 avviso «mi chiama» nel riquadro TX (bozzetto MiChiama, da approvare) | 0% | 0% | |
-| D10 Decodium (Qt6) nella fase tardiva | 0% | 0% | dopo; per ora MSHV |
+| D10 Decodium (Qt6) nella fase tardiva | 90% | 90% | 1.0.7: jt9 di Decodium 94c6f44 compilato a parte con Qt6 dalla CI (cartella decodium, Hamlib 4.6.5 compilato apposta), terza fonte della fase tardiva FT8/FT4, regolatore proprio; Windows 7: non parte (Qt6), la fase tardiva va avanti con beta8 e MSHV; 10% = prova in aria |
+| C16 Gia' lavorati per gruppi di bande (HF 1,8-28 MHz / VHF-up da 50 MHz), richiesta 2/12 08:39 | 95% | 0% | 1.1.0: casella nel riquadro Filtri «Lavorato = tutto il gruppo di bande»: un nominativo lavorato su una banda del gruppo vale come lavorato su tutte (Nascondi/Ignora gia' lavorati, colori nuovo nominativo); da 50 MHz in su non si sovrappone a DXCC e quadrati (2/12 09:56: DXCC o quadrato nuovo sulla banda = resta da lavorare); 8 m resta banda per banda; 5% = prova col tuo log |
+| D11 Candidate list thinning (JTDX) per PC lenti, richiesta 2/12 08:39 | 95% | 0% | 1.1.0: primi tre gradini del regolatore (60/40/25% dei candidati) prima di togliere sensibilita' e cicli; menu Decodifica › Riduzione dei candidati FT8: Automatica, Spenta o fissa; misura 40 WAV: 40% -13% tempo -0,2% righe, 25% -26% tempo -0,9% righe; 5% = prova su un PC lento |
 | R12 rotore: clic su un nominativo = antenna verso il suo azimut (rotctld di Hamlib); avviso quando il DX e' fuori dal lobo (2/12 07:04) | 0% | 0% | |
-| U8 profili di stazione con un clic (HF IC-7300, 144 K3 + transverter, EME/Q65 IC-9700: radio, audio, potenza, filtri, decoder) (2/12 07:04) | 0% | 0% | |
+| N7 chi mi sente (PSK Reporter) | 90% | 0% | 1.1.1: finestra Vista, paese/stazioni/distanza/SNR/azimut ultima mezz'ora, interroga PSK Reporter ogni 5 min; 10% = prova in aria |
+| N8 avviso tropo/Es dalle decodifiche | 90% | 0% | 1.1.1: soglie 2 m >800 km, 6 m >1500 km; avviso con direzione e stazioni, solo decodifiche ricevute, niente rete; 10% = prova in aria |
+| R12 rotore (rotctld) | 90% | 0% | 1.1.1: doppio clic su una decodifica gira l'antenna sul suo azimut; avviso «fuori dal lobo»; server e lobo in Aiuto; 10% = prova col rotore |
+| L7 invio log a QRZ Logbook e Club Log | 90% | 0% | 1.1.1: a fine QSO, credenziali nel portachiavi, coda se un invio fallisce; menu Aiuto; 10% = prova con le credenziali |
+| U8 profili di stazione con un clic | 100% | 0% | 1.1.2 (codice in nbm-base, da pubblicare): menu «Profili» sulla barra con l'elenco delle Configurazioni di WSJT-X; l'attiva e' spuntata, le altre si cambiano con un clic che chiama MultiSettings::select_configuration (lo stesso switch sicuro del menu Configurazioni: radio, audio e tutto il profilo; nessuna impostazione toccata a mano); provato all'avvio senza crash |
 | N7 «chi mi sente» da PSK Reporter: paese, distanza, SNR medio per banda e direzione d'antenna, ultima mezz'ora (2/12 07:04) | 0% | 0% | |
 | L7 caricamento automatico del log su QRZ Logbook e Club Log (oltre a LoTW) a fine QSO, credenziali nel portachiavi (2/12 07:04) | 0% | 0% | |
 | N8 avviso di apertura tropo/Es: grafico delle distanze dell'ultima ora per banda, avviso con direzione (2 m oltre 800-1000 km, 6 m oltre 1500 km); meno di 3 MB, niente rete (2/12 07:05) | 0% | 0% | |
 | **Media delle 67 righe** | **70%** | **69%** | 1.0.3 consegnata il 2/12 alle 01:06 |
+
+## Lista unificata (lettera + #) ordinata per percentuale (3/12)
+Fusione dei commit a lettera e a numero, dal più completo al meno. «Coll.» = chiede collaudo in aria.
+
+| % cod. | Commit | Coll. | Stato |
+|---|---|---|---|
+| **oggi** | W&P+ fix, #1 Sempre MA, HOT A/B, D9-FT4 | sì | compilati, nel prossimo build |
+| **oggi** | Locatore 4/6/8/10, riquadro+fumetto QRG, airscatter ≥50MHz, auto-mercoledì FT8 Activity, esclusione Caccia↔MA, sync FT8 Activity, opzioni FT8 Activity, modi regolamento default | no | compilati, nel prossimo build |
+| 100% | **#1-#7, #11, #15, #16, #19** (FT8 Activity, filtri off, consegne 2 righe, FL+metri, orizzonte, rotore PstRotator, angolo arrivo, no Grafico veloce, installatore, VU2CPL, menu) | #5/#6/#7 sì, altri no | FATTI |
+| 100% | **G1-G22, C1-C14, D1-D8, R1-R11, A2-A6, U1-U7, L1/L3/L5/L6, X1/X3/X7/X9, E1-E5, N1-N2, S1/S2/S5, P1-P2, W2, M3** | no (chiusi) | FATTI |
+| 100% | U8 profili stazione | no | FATTO (da pubblicare) |
+| 98% | W1 Caccia W&P+ | sì | 2% prova in aria |
+| 95% | D9 tre tempi · C16 lavorati per gruppo bande · D11 riduzione candidati | sì | 5% prova (aria/log/PC lento) |
+| 90% | M1/M2/M4 Multi Answer · T1 RAM/CPU · C15 locatori · D10 Decodium · N6 canali banda larga · N7 chi mi sente · N8 tropo/Es · R12 rotore rotctld · L7 log QRZ/ClubLog · U4 spia audio · G4 popup | sì | 10% prova (aria/SDR/rotore/credenziali) |
+| 90% | C13 Notifiche (5 voci) · T2 segnalazione banda larga | no | serve codice/scelta (non prova in aria) |
+| 80% | S7 SDRangel | sì | con SDRangel vero |
+| 70% | S8 IC-7610 D3XX | sì | hardware |
+| 50% | X8 collaboratori | no | serve conferma GitHub |
+| 40% | #14 audit formattazione Impostazioni | no | build+render |
+| 30% | B1/B2 bande nuove | no | servono le frequenze |
+| 15% | N5 falsi modi MS | sì | servono WAV MS veri |
+| 5% | #12 riconoscitore MS a-priori | sì | piano approvato |
+| 90% | **#9 validazione PSKReporter** (su richiesta, throttle 10 min, ✓PSK) | sì | FATTO nel sorgente 3/12, da compilare e provare |
+| 90% | **#8 chat KST** (client telnet + finestra 3 pannelli + indicatori) | sì | FATTO nel sorgente 3/12, da compilare e provare in aria |
+| 90% | **#13 chat EME** (emechat.com in Edge esterno + finestra Luna/Dgrd) — IN TESTA (richiesta IC8TEM 3/12) | sì | FATTO nel sorgente 3/12, in compilazione CI |
+| 0% | #17 import CQRLOG + altri logbook · #18 wizard re-init · G5 Impostazioni bozzetto · R6/R8/R9 · L2/L4 · T3/T4 · S3/S4/S6 · U7 MiChiama · Layout finestra · AGC −60 dB · correz. formattazione barra audio · benchmark WAV fine progetto | varia | DA FARE |
+
+Media complessiva: **70%**.
 
 ## Avanzamento al 30/11 sera (stima della compilazione delle funzioni, rc4m)
 Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno in simulazione o in CI.
@@ -124,6 +159,91 @@ Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno
 14. S3, S4, S6 altre sorgenti SDR
 15. L2 traduzioni nelle 37 lingue di YA-NEC; L4 manuale riscritto in tutte le lingue
 16. X8 collaboratori (serve la tua conferma GitHub); zip «save» a fine progetto
+
+## 3/12/2026 — sessione mattina in aria (IC8TEM, 144 e 15 m)
+
+### IN TESTA AI COMMIT (3/12): audit delle interferenze fra variabili/feature (Q&A con IC8TEM)
+Processo richiesto da IC8TEM: verificare le variabili e le porzioni di codice che fanno interferire fra loro i comportamenti del programma; per OGNI interferenza una domanda a IC8TEM sul comportamento da assumere, poi inserire la programmazione adatta.
+Interferenze individuate nella catena di controllo TX (chi decide cosa trasmettere):
+1. **auto-sequenza normale** (`auto_sequence`) **vs Multi Answer** (`nbmMaComplete`): entrambe reagiscono su `m_QSOProgress`/`m_hisCall`/`dxCallEntry`. Quando una stazione risponde al mio CQ, oggi spesso la gestisce l'auto-seq normale e Multi Answer conta 0.
+2. **FT8 Activity vs slot Multi Answer**: FT8 Activity ON forza `nbmMaSlotsEffective`=1.
+3. **fase tardiva D9 vs auto-sequenza**: una riga "L" (es. RR73 trovato solo tardi) può comandare/chiudere il QSO (`lateForMyQso`, `mainwindow.cpp:3747`).
+4. **Caccia W&P+ vs Multi Answer**: `if (!nbmMaComplete()) nbmHuntComplete()` — priorità nel scegliere il prossimo QSO.
+5. **filtri** (Nascondi già lavorati, Solo LoTW, Filtri) **vs** scelta dei chiamanti in Multi Answer (`skipWorked`) e righe tardive.
+Risposte di IC8TEM (3/12) e logica inserita:
+- #1 auto-seq vs MA → **"Sempre Multi Answer"**: FATTO — quando MA è attivo e c'è un QSO in corso senza target, lo adotta dal `dxCallEntry` così lo gestisce e lo conta (`nbmMaQsoLogged`) anche se la risposta al CQ l'ha avviata l'auto-seq normale. `nbmMaComplete`.
+- #2 FT8 Activity vs slot → **"1 slot"**: già così (`nbmMaSlotsEffective`→1), nessuna modifica.
+- #3 fase tardiva → **"Sì, può chiudere"**: già così (`lateForMyQso`), nessuna modifica.
+- #4 Caccia vs MA → **"Non insieme"**: FATTO — esclusione reciproca in `nbmHuntSet`/`nbmMaSet` (accenderne uno spegne l'altro); inoltre FT8 Activity ON spegne la Caccia.
+- **Interferenza trovata durante l'audit**: esistono DUE toggle "FT8 Activity" — `m_nbmFt8Activity` (comportamento: 1 slot, worked-before, CALL3; `nbmSetFt8Activity`) e `m_nbmActActive`/`m_nbmActAct` (tabellone #19). Sync a una via FATTO (3/12): il toggle principale «Wednesday FT8 Activity» ora guida anche il tabellone #19 e la sua scheda, così si accende una sola FT8 Activity. RESTA: rimuovere il doppione di menu e portare l'auto-mercoledì anche sul toggle comportamentale.
+
+FATTO e compilato (entra nel prossimo build della cadenza 12 h ~05:00 e ~17:00):
+- **W1 Caccia W&P+**: corretto l'autoseq che "si sballava dopo l'aggancio" in sequenziale (BG0FQU/JQ7GAD: ripeteva Tx1/R-rapporto ignorando report e RR73). L'aggancio al target si rileva dal `dxCallEntry` (che l'iniezione sintetica imposta sempre), non da `m_hisCall` che restava indietro: così non si re-inietta la riga vecchia e la progressione non si azzera a Tx1. `widgets/mainwindow_multianswer.cpp`. Era il 2% "prova in aria" di W1 → W1 completo.
+- **HOT A/B nei modi MS** (MSK144/FSK441/JTMS/JT6M/ISCAT): sulla riga di decode, azimut diretto ± δ con la tabella AMS di YA-MS (13° a 1000 km, 11° a 1250, 10° a ≥1500 km); hot spot classici AMS 203/W8WN, come MSHV. `widgets/mainwindow.cpp`.
+- **D9 FT4**: la fase tardiva FT4 passava `-p 7` (periodo 7,0) invece di 7,5 e la correzione automatica del decoder scatta solo se il periodo è il default 60 → finestra sbagliata; ora `-p 7.5` (beta8 e Decodium). `widgets/mainwindow_late.cpp`.
+- **Locatore 4/6/8/10**: il validatore accetta anche 8 e 10 caratteri (es. JN70CN83CL), subquadro esteso in maiuscolo. `validators/MaidenheadLocatorValidator.*`, `Configuration.cpp`.
+- **F1 riquadro + fumetto sul QRG**: bordo attorno alla frequenza (colore muted del tema) per far vedere dove agisce la rotella, e tooltip che spiega rotella e clic. `widgets/mainwindow_nbmlayout.cpp`.
+- **T1 airscatter ≥50 MHz**: soglia abbassata da 144 a 50 MHz (attivo solo da 50 MHz in su, spento in HF). `widgets/mainwindow_nbmlayout.cpp`.
+- **FT8 Activity solo di mercoledì**: se all'avvio è accesa ma oggi non è mercoledì, viene spenta per oggi (senza salvare, così torna attiva il prossimo mercoledì) con un popup di avviso — evita di restare bloccati a 1 slot nel Multi Answer un giorno qualsiasi. `widgets/mainwindow_nbmlayout.cpp`.
+- **Esclusione Caccia W&P+ ↔ Multi Answer** (#4 audit): accenderne uno spegne l'altro; FT8 Activity ON spegne la Caccia. `nbmHuntSet`/`nbmMaSet`, handler FT8 Activity.
+- **Opzioni FT8 Activity** (Strumenti › FT8 Activity options…): casella "Confina negli orari" con inizio/fine (ora locale); a fine orario FT8 Activity si ferma da sola (tabellone + comportamento 1 slot) e mostra un popup col riassunto di sessione (QSO/Mult/Score) indicando che l'estratto di log sono i QSO del mercoledì nel log ADIF e in ALL.TXT. Info sui modi per regolamento (144/432 FT8/FT4; 1296 libero). `nbmActivityOptions`/`nbmActivityCheckWindow`. **Modi per regolamento: default al primo avvio FATTO** (3/12) — `nbmFirstRun` scrive `NBM/Rules/Modes/144`=`FT8,FT4`, `/432`=`FT8,FT4`, `/1296`=libero. DA FARE: applicare davvero i modi per banda (warn/restrizione) leggendo questi default, e l'export ADIF dell'estratto.
+
+T1 memoria (dati reali dal PC: nbmodes.exe 429 MB in uso / 1066 MB impegnata / 24 thread; decoder tardivi ~177 MB + CPU): il buffer audio `d2` da 43 MB è già lazy (non residente per i modi corti), l'airscatter è leggero e già gated; l'impegnata alta è committata non residente. Snellimenti ulteriori (regolatore decoder tardivi più aggressivo, split airscatter/KST in processo esterno) da fare con profilo sul PC, non alla cieca su build live. La strumentazione Aiuto › Risorse / righe RISORSE È il deliverable di misura di T1.
+
+IN CODA (confermati da IC8TEM il 3/12, da fare nei prossimi build):
+- **Dialogo Impostazioni (vuoto + scroll)**: nasce perché il dialogo si ridimensiona a una dimensione salvata (default 1000×760, `Configuration.cpp:2552` per il dump, geometria salvata in `window/geometry`) e non si adatta al contenuto del tab. Fix approvato: adattare al contenuto. Da fare con render verificato (NBM_DUMP_TABS), non alla cieca.
+- **Linguetta Frequenze**: permettere di mostrare/nascondere le bande (non solo i preferiti WSJT-X), come MSHV-IC8TEM.
+- **Pillola EME nelle bande**: attiva solo Q65 e JT65 e toglie l'airscatter.
+- **Airscatter + KST in processo esterno**: valutare lo split (meno risorse impegnate) oltre al gating ≥50 MHz; KST chat (#8) ancora da implementare, nascerà già gated.
+- **Margini vuoti ai lati dell'Attività di Banda**: commit di grafica non impattante (in fondo alla coda).
+- Restano come da scaletta: **C13** (5 voci Notifiche), **T2** (spot al cluster della banda larga), **C15** (rete neurale locatori).
+- **Fonte locatori candidata (C15) — STUDIATA (3/12, vhf.csv caricato)**: `call;locatore` 6-car, sep. `;`. 60.245 righe → 60.071 valide, 46.424 call unici. MA 8.940 call (~19%) hanno quadrati diversi (portatili/QTH diversi in contest). Uso proposto: fonte secondaria VHF SOTTO CALL3 e sotto le decodifiche vere; usare il quadrato della CSV solo se UNIVOCO per quel call, altrimenti non decidere dalla CSV (al massimo segnalare). Imbarcabile come file dati (~1 MB) caricato come ALLCALL7/CALL3.
+- **Power slider CAT**: slider potenza TX nel pannello Stato per le radio che supportano la potenza via CAT. Fattibile ma richiede di aggiungere `RIG_LEVEL_RFPOWER` (set) nel layer Transceiver (base + HamlibTransceiver), oggi non collegato (si legge solo "TX power · SWR"). Tocca il controllo radio: da provare sulle IC-7300/7610/9700 prima di spedire. **IN FONDO AI COMMIT** (bassa priorità, deciso da IC8TEM il 3/12).
+- **Layout finestra principale (bozzetto 3/12, IN CODA)** — immagine salvata: `docs/bozzetti/Layout-main-2026-12-03.png`. Schema: fascia sopra e fascia sotto da lasciare com'è; colonna sinistra = finestre decod (grande) con sotto la zona per messaggi/controlli; colonna destra = pannelli impilati Stato della radio, Multi Answer, FT8 Activity, Filtri; striscia verticale stretta all'estrema destra «1» = bande e modi SEMPRE a pillole. Da rileggere l'immagine quando si implementa.
+- **Multi Answer "non parte la risposta al CQ" — CHIARITO (3/12)**: era **FT8 Activity ON** (che di progetto forza 1 slot), attivata per errore dall'utente ("è stato errore mio a dirti di attivare la ft8 activity"). Comportamento atteso, NON un bug: con FT8 Activity spenta Multi Answer usa tutti gli slot e risponde al CQ. Il fix autoseq W1 migliora comunque la sequenziale a 1 slot. Nessuna correzione necessaria.
+
+### Commit della sessione non ancora tracciati nel doc (recuperati dalla conversazione, 3/12)
+Ritrovati rileggendo la conversazione compattata; aggiunti qui per non perderli:
+- **#3** Rapporto consegne su DUE righe nell'intestazione Attività di Banda (per poter stringere la finestra) — FATTO (`mainwindow_nbmlayout.cpp`, riga stato con DT medio e consegne su due righe).
+- **#4** Nel popup aircraft scatter: FL **più** la conversione in metri — FATTO (`In %1 s · … · FL%5 (~%6 m)`).
+- **#5** Maschera d'orizzonte: non calcolare l'aereo sotto l'orizzonte della stazione — FATTO (NBM/AS/HorizonMask; scarta le finestre con elevazione < orizzonte).
+- **#6** "Punta il rotore" = PstRotator via UDP porta **12040**, formato `<PST><TRACK>0</TRACK><AZIMUTH>az</AZIMUTH><ELEVATION>el</ELEVATION></PST>` — FATTO (`NbmRotator`, protocollo PstRotatorUdp; default porta 12040).
+- **#7** Filtro angolo di arrivo (~3° ottimale, scarta l'aereo troppo alto) + pannello Opzioni aircraft a linguette (Aircraft/Rotore) — FATTO (NBM/AS/MaxArrivalDeg, maxFL).
+- **#11** Rimosso il "Grafico veloce" (FastGraph) di WSJT-X; nei modi MS (MSK144/FSK441/JTMS/JT6M/ISCAT) apre di default il display MS ideato — FATTO (`nbmShowMsDisplaySoon`).
+- **#13** Chat **N0UK** per EME 144 (finestra Luna comune, Dgrd, puntamento) — **FATTO nel sorgente 3/12**, da compilare e provare. Scelta IC8TEM 3/12: le chat EME sono web → si aprono in **browser esterno (Edge)**, niente client telnet né Qt WebEngine (pesante sul PC); a parte una **finestra EME locale**. Richiesta IC8TEM 3/12: usare **emechat.com** (aggregatore delle chat testuali EME: ON4KST, N0UK, HB9Q...) al posto della sola N0UK — messo in testa. Menu Strumenti: «EME window…» e «Open EME chat (emechat.com)». `nbmEmeChat()` apre `https://www.emechat.com` (NBM/EME/ChatUrl, modificabile) con `start msedge` su Windows, ripiego `QDesktopServices::openUrl`. `nbmEmeWindow()`: finestra con tabella (Call/Loc/Az°/El°/DX El°/Dgrd/Luna) sugli spot cluster VHF+ (6m/2m/70cm/23cm, ultimi 30 min), doppio clic→dxCall, pulsanti «Open N0UK chat (Edge)» e «Refresh», aggiornamento ogni 60 s. Dati Luna/Dgrd dal motore astronomico ereditato: chiama `astrosub` (lib/astrosub.f90) con mygrid+hisgrid → az/el Luna mia, elevazione Luna del DX, Dgrd; «Luna» ✓ verde quando entrambi vedono la Luna (finestra comune). Gate ≥50 MHz. File: agganci in mainwindow.{h,_nbmlayout}. **Build+link locali OK.** Da tarare: URL chat (campo in NBM/EME/ChatUrl) e se vuoi anche gli spot da UDP oltre al cluster.
+- **#8** Chat **KST** testuale (ON4KST telnet www.on4kst.info:23000), 3 pannelli, distanza/puntamento + indicatori (pallino viola/rosso/arancio, quadrato verde PSKReporter) — **FATTO nel sorgente 3/12**, da compilare e provare in aria. File nuovi: `widgets/NbmKstChat.{hpp,cpp}` (client telnet sul modello di NbmCluster: login nominativo+password, selezione gruppo di chat ~2,5 s dopo il login, riconnessione, parser tolleranti di messaggi e tabella utenti, ogni riga grezza comunque emessa), `widgets/NbmKstDialog.{hpp,cpp}` (3 pannelli: messaggi a sinistra, tabella stazioni a destra con Call/Loc/km/Az/Aereo/PSK e doppio clic→dxCall, riga input con Invia/Utenti). Agganci in mainwindow.{h,cpp,_nbmlayout}: menu Strumenti «KST chat…» + «KST chat settings…», gate ≥50 MHz (su HF un popup spiega che resta spenta per risparmiare, T1), impostazioni in NBM/KST/* (server, gruppo, comando utenti, nome) con password SOLO nel portachiavi (NBMODES-KST). Indicatori: distanza/azimuth da `nbmGridDistAz`; pallino aereo da aircraft scatter se acceso (`aircraft::windows`: viola=ora, rosso=≤3 min, arancio=vicino al cammino ma senza finestra); quadrato verde = `pskHeardMe()` o `pskValidated()` (#9). Da tarare in aria: comando esatto della tabella utenti ON4KST e numeri dei gruppi di chat (campo modificabile nelle impostazioni). CMake aggiornato. **Build+link locali OK.**
+- **#12** Riconoscitore MS a-priori (apprendimento online) per i call a fondo nei ping tagliati — PIANO APPROVATO (v1 = gate di confidenza appreso sulle decodifiche marginali, candidati = DX del QSO + banda recente + CALL3 locali + attivi su PSKReporter).
+- **#15** Installatore: nomina solo NBMODES (crediti WSJT-X mantenuti) — FATTO (1.2.1).
+- **#16** Giro di verifica crediti ad altri — FATTO (aggiunto VU2CPL in about.cpp).
+- **#17** CQRLOG ha sorgenti pubbliche (GPL-2.0, repo ok2cqr/cqrlog, MySQL, modalità WSJT remota, API REST): import QSO possibile via ADIF/REST — DA VALUTARE.
+- **#18** Reinizializzazione da capo del programma con **popup a step** (wizard) — DA FARE.
+- **#1/#2/#19** Tabellone FT8 Activity (QSO, moltiplicatori = quadrati a 4, punteggio = QSO×mult), disabilita "solo LoTW" e i filtri, si attiva SOLO dal menu a tendina — FATTO.
+- **#9** Validazione PSKReporter delle decodifiche tardive/deboli: solo conferma (non comanda la sequenza); inoltre le stazioni attive sulla banda su PSKReporter come fonte candidata per il riconoscitore MS (#12). FATTO nel sorgente (3/12), da compilare e provare in aria. Scelta IC8TEM 3/12: **validazione SU RICHIESTA** (non query periodica di banda): quando nasce una riga "L" tardiva, il mittente (non-CQ, non il mio call) viene accodato; `NbmPskValidate` interroga retrieve.pskreporter.info solo quando serve, con intervallo minimo 10 min fra richieste (lo stesso limite della C8 che condivide il collegamento), backoff a 40 min sul 429, cache 30 min per call. Esito nel registro ("PSK #9: CALL confermato attivo / nessuna conferma"), segno ✓PSK a fine riga sulle decodifiche successive del call, insieme `nbm::pskValidated()` condiviso (fonte per #12). Abilitato sotto lo stesso permesso di lettura PSKReporter della C8 (st.pskUnderline). File: widgets/NbmPskValidate.{hpp,cpp} (nuovi), agganci in mainwindow.{h,cpp}, mainwindow_nbmlayout.cpp, mainwindow_late.cpp, displaytext.cpp, CMake/Sources.cmake.
+- **AGC −60 dB (ripiego)**: quando non si riesce a cambiare l'AGC via CAT, dare comunque la possibilità di abbassare a −60 dB il rumore. (Richiesta interrotta la sera del 2/12, da riprendere.) DA FARE.
+- **Correzione formattazione barra di livello audio**: problemi di formattazione segnalati insieme all'AGC −60 dB. (Richiesta interrotta.) DA FARE — si lega al #14 audit Impostazioni.
+- **Benchmark WAV di fine progetto** (zip caricato dall'utente, 241 MB di WAV MSK144/FSK441): verificare che le decodifiche riportate siano corrette e quante ne prendono in più altri decoder (falsi/recuperati). Da fare A FINE PROGETTO (regola zip dell'utente). L'utente ha anticipato il 3/12 la richiesta di "addestrarti a verificare le decodifiche".
+
+### Commit a numero (#) — percentuali e collaudo (per valutazione complessiva, 3/12)
+| # | Cosa | Cod. | Rel. | Collaudo in aria | Stato |
+|---|---|---|---|---|---|
+| #1 | Tabellone FT8 Activity (QSO/mult/punteggio) | 100% | 100% | no (già in uso) | FATTO 1.2.1 |
+| #2 | Disabilita "solo LoTW" e tutti i filtri | 100% | 100% | no (logica) | FATTO |
+| #3 | Rapporto consegne su due righe | 100% | 100% | no (visivo) | FATTO |
+| #4 | FL + conversione in metri nel popup aereo | 100% | 100% | no (visivo) | FATTO |
+| #5 | Maschera d'orizzonte | 100% | 100% | sì (con aerei) | FATTO |
+| #6 | "Punta il rotore" → PstRotator UDP 12040 | 100% | 100% | sì (col rotore) | FATTO |
+| #7 | Filtro angolo di arrivo + pannello opzioni | 100% | 100% | sì (in aria) | FATTO |
+| #8 | Chat KST (ON4KST) | 90% | 0% | sì (in aria) | FATTO nel sorgente 3/12 (client telnet + finestra 3 pannelli + indicatori + portachiavi + gate ≥50 MHz); build+link locali OK; da compilare in CI e provare in aria |
+| #9 | Validazione PSKReporter decodifiche tardive/deboli | 90% | 0% | sì (in aria) | FATTO nel sorgente 3/12 (validazione su richiesta, throttle 10 min, segno ✓PSK); da compilare e provare in aria |
+| #11 | Tolto "Grafico veloce", display MS di default | 100% | 100% | no (visivo/logica) | FATTO |
+| #12 | Riconoscitore MS a-priori (apprendimento online) | 5% | 0% | sì (su WAV veri) | PIANO APPROVATO |
+| #13 | Chat EME 144 (emechat.com) | 90% | 0% | sì (in aria) | FATTO nel sorgente 3/12 (emechat.com in Edge esterno + finestra Luna/Dgrd via astrosub); build+link locali OK; in compilazione CI |
+| #14 | Audit formattazione Impostazioni | 40% | 0% | no (build+render) | PARZIALE |
+| #15 | Installatore nomina solo NBMODES | 100% | 100% | no (verifica subito) | FATTO 1.2.1 |
+| #16 | Credito VU2CPL nell'About | 100% | 100% | no (visivo) | FATTO 1.2.1 |
+| #17 | Import QSO da CQRLOG | 0% | 0% | no (prova import) | DA VALUTARE |
+| #18 | Reinizializzazione da capo con popup a step | 0% | 0% | no (logica) | DA FARE |
+| #19 | FT8 Activity si accende solo dal menu | 100% | 100% | no (logica) | FATTO 1.2.1 |
 
 ## Finestra principale e bozzetti
 | # | Requisito | Stato |
@@ -216,8 +336,8 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 ## Bande
 | # | Requisito | Stato |
 |---|-----------|-------|
-| B1 | 5 MHz, 40 MHz, 70 MHz, crossband Corea (frequenze da chiarire); 60 MHz NO (sperimentazione, deciso il 29/11) | NON ANCORA |
-| B2 | Coppie di frequenze RX/TX per banda | NON ANCORA |
+| B1 | Bande a dial singolo (voci semplici in FrequencyList.cpp). **60m (5 MHz)**: 5357 FT8/FT4 default — GIA' PRESENTE (riga 112). **8m (40 MHz)**: 40680 FT8 default, 40662 WSPR, 40680 FT4 — GIA' PRESENTE (commit 1/12, righe 320-323); IC8TEM: «solo quando attivata dal ministero, quindi inseriscila» → inserita come default. **4m (70 MHz)**: 70154 FT8 R1 default GIA' PRESENTE; MSK144 70230 R1 GIA' PRESENTE; **70194 FT4 R1 AGGIUNTO 3/12** (non-default, da EUROPEAN_SUGGESTED_FREQUENCIES). | QUASI FATTO (solo 4m FT4 aggiunto, da compilare) |
+| B2 | Coppie RX/TX crossband (RX e TX su bande diverse → serve meccanismo split/transverter separato, NON una voce di lista). **QO-100** (non-invertente, offset +8089,500 MHz): FT8 TX 2400,040 / RX 10489,540; FT4 TX 2400,044 / RX 10489,544. **RS-44** (invertente): up 145,935-995 / down 435,610-670. **160m Asia/Corea** (split): TX 1840 / RX 1908. Logging QO-100 → vedi V9. | NON ANCORA (serve meccanismo split) |
 
 ## Errori, log, avvio
 | # | Requisito | Stato |
@@ -329,3 +449,48 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 
 - 30/11 07:32: IC-7300, audio TX insieme al PTT CONFERMATO dall'utente sul campo (rc4e e successive).
 - 30/11 08:00 misura T1 di partenza (rc4g, Windows, i5 9a gen., FT8 40 m in ricezione): nbmodes.exe 212,5 MB e 4% CPU, nbmodes-decoder.exe 70,8 MB e 0% CPU fra un periodo e l'altro.
+
+## Rotella sulla frequenza ed EME (richiesta del 2/12 07:43: funzioni di MSHV-IC8TEM da avere anche in NBMODES)
+Funzioni gia' fatte in MSHV-IC8TEM e chieste in pubblico a LZ2HV o su Moon-Net: IC8TEM le assegna anche a NBMODES.
+Versione proposta: la prossima dopo la 1.0.6 (la 1.0.4 e' uscita il 2/12 alle 8:00 senza queste voci; da confermare da IC8TEM). Da riportare nell'elenco in cima al prossimo aggiornamento dello stato.
+Stato del codice verificato il 2/12 sul commit f0789a1 (1.0.3).
+
+| # | Requisito | Stato |
+|---|-----------|-------|
+| F1 | Rotella del mouse sulla frequenza (QRG) come MSHV-IC8TEM 2.76.7-ic8tem.37. Origine: richiesta pubblica di DK5EW a LZ2HV (gruppo MSHV, #5530, 10/10/2025, senza risposta). Comportamento: funziona appena il mouse e' sopra la frequenza, senza clic prima; sopra una cifra la rotella alza o abbassa quella cifra (coerente con i clic di G19), altrove +/-1 kHz a scatto con i Hz che restano; passi di 120 sommati (rotelle ad alta risoluzione e touchpad mandano frazioni); la frequenza nuova si vede subito e va alla radio 150 ms dopo l'ultimo scatto, solo la frequenza (il modo non si tocca); per 2 s la frequenza letta dalla radio non sovrascrive quella mostrata, cosi' gli scatti rapidi si sommano; niente durante la trasmissione; senza radio cambia solo la frequenza del programma; con il Doppler tracking acceso sposta la frequenza di sked, come una frequenza scritta. Ogni cambio nel registro dettagliato | FATTO in nbm-base (1.1.2, da pubblicare): la rotella agisce appena il mouse e' sopra la QRG, senza clic prima; sopra una cifra cambia quella cifra (stesso peso dei clic G19), altrove +/-1 kHz; niente in trasmissione; i 120 per scatto si sommano (rotelle hi-res e touchpad); la frequenza nuova si vede subito e va alla radio una sola volta 150 ms dopo l'ultimo scatto con requestNominalFrequencyChange (il Doppler la tratta come una frequenza scritta); ogni cambio nel registro. Non tocca il percorso di lettura dalla radio. 5% = prova in aria con rotella e touchpad |
+| F2 | Doppler tracking EME con gli stessi risultati di MSHV-IC8TEM. Origine: richieste su Moon-Net di SM7FWZ (ottobre 2025, tracking Doppler con MSHV) e F2CT (26/4/2026, Q65D, CFOM ed eco). Formule di MSHV-IC8TEM (D = Doppler di andata me-Luna-DX, E = Doppler della mia eco): Full Doppler RX = Sked + D, TX = Sked - D; Own Echo RX = Sked + E, TX = Sked; CFOM RX = Sked + E/2, TX = Sked - E/2; On DX Echo RX = Sked + D, TX = Sked + eco del DX (fissata all'inizio) - D; Call DX: Sked = RX attuale - D, poi come On DX Echo. Collaudo automatico senza radio che calcola RX e TX per ogni metodo, per una data e due locatori fissi, e li confronta con quelli di MSHV-IC8TEM | DA VERIFICARE. I metodi ci sono gia' dalla base WSJT-X (finestra Astro: Full Doppler to DX Grid, Own Echo, Constant frequency on Moon, On DX Echo, Call DX, None); manca il confronto dei numeri |
+| F3 | Tx Shift della finestra Astro (CFOM con frequenze di trasmissione e ricezione diverse) fino a +/-999,999 MHz a passi di 1 kHz come MSHV-IC8TEM; minimo richiesto +/-100 MHz (in 10 GHz lo shift del bandplan arriva a circa 82 MHz; in 13 cm i giapponesi stanno oltre 2425 MHz contro 2320). Con lo shift acceso va mostrata la frequenza di trasmissione vera | NON ANCORA. Oggi sbibShift va da -30 a +30 MHz a passi di 1 MHz (QSpinBox intero) e con lo shift acceso la frequenza TX mostra «N/A Tx Shift!» |
+| F4 | Echo e Q65-60D (Q65D) per l'EME, come chiesto da F2CT: eco con CFOM e Q65-60D nel collaudo automatico (eco simulata, WAV Q65-60D) e prova in aria | PRESENTI dalla base WSJT-X (modo Echo con il suo grafico, pulsante 60D); manca il collaudo automatico |
+
+## Base comune da VU2CPL (approvata da IC8TEM il 2/12: gruppi A, B e D)
+Modifiche viste nei port di VU2CPL (Manoj Kumar R): MSHV per macOS (github.com/vu2cpl/mshv-macos-port, GPLv3) e
+JTDX-VU (github.com/vu2cpl/jtdx-vu, JTDX per macOS, Windows e Raspberry). IC8TEM le vuole di base in tutti i suoi
+programmi. Crediti a VU2CPL nel README, nel wiki e nell'About per ogni voce ripresa, dicendo se e' un'idea o codice.
+Il gruppo C (TX tardiva solo nel primo quinto del periodo, spia del modo della radio, cambio banda che spegne gli
+automatismi, «ignora» e «ferma e metti in coda») NON e' stato approvato il 2/12: non riproporlo.
+Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stessi codici V in MSHV-IC8TEM.
+
+**A. Base comune**
+| # | Requisito | Stato |
+|---|-----------|-------|
+| V1 | Impostazioni che non perdono le chiavi che non conoscono: chi riscrive un file di impostazioni conserva le voci che non sa leggere (versione piu' vecchia o piu' nuova, due copie che condividono un file) | DA VERIFICARE: QSettings di WSJT-X le conserva gia'; controllare i file propri NBM che si riscrivono interi |
+| V2 | Controllo degli aggiornamenti come quello di VU2CPL, dentro l'aggiornamento silenzioso U2: se GitHub non risponde tace e riprova dopo un'ora; versioni in ordine anche con rc o collaudo (rc1 < rc2 < finale, 1.0.3 < 1.0.4 < 1.0.10); le compilazioni di sviluppo non controllano da sole; una finestra aperta dal controllo automatico non ruba la tastiera e non ha pulsante predefinito (Invio non installa) | DA CONFRONTARE con widgets/NbmUpdater.cpp (primo controllo a 90 s, poi a intervalli) |
+| V3 | Versione esatta, con il numero di collaudo o la rc, nel titolo della finestra e nell'About, per sapere sempre quale versione gira | FATTO in nbm-base (1.1.2, da pubblicare): il titolo della finestra ora riporta anche la marca della build (ufficiale / di prova / modificata, con «#<numero CI>» sulle build della CI) oltre alla versione e alla base WSJT-X 3.3.0-beta8; l'About gia' dalla 1.1.1 |
+| V4 | Errori di rete (UDP verso i log, PSK Reporter, cluster, TCI, rigctld) nel riquadro Stato con l'ora dell'ultimo invio riuscito e un pulsante Riconnetti, mai un popup a ogni invio; indirizzi e porte controllati quando si finisce di scriverli (editingFinished), non a ogni tasto | NON ANCORA |
+| V5 | Riconnessione automatica ogni 5 s (CAT di rete, TCI, cluster) con TX fermata, messaggio di stato e ritorno all'ultima frequenza; controllo dell'audio ricevuto: 10 s senza audio (trasmissione esclusa) -> lo richiede una volta, poi lo segnala. 2/12 08:32 IC8TEM: il controllo dell'audio della **scheda audio** (non solo TCI) va fatto in NBMODES; in MSHV-IC8TEM .39 c'e' solo quello del TCI (audio_stop + audio_start dopo 10 s, avviso dopo 20 s) e la riconnessione ogni 5 s delle radio di rete | NON ANCORA |
+| V6 | Schermi piccoli: Impostazioni e finestre di dialogo che stanno in 1366x768 e scorrono; la rotella cambia caselle numeriche e tendine solo dopo un clic sul campo (scorrendo la pagina non si cambia niente per sbaglio) | DA VERIFICARE (c'e' il test wheelEventsScrollThePage) |
+| V7 | Righe nuove di serie (frequenze, bande, modi) aggiunte una volta sola agli elenchi gia' personalizzati, senza rimettere quelle che l'utente ha cancellato. 2/12 08:32 IC8TEM: assegnata a NBMODES (in MSHV-IC8TEM non si fa) | NON ANCORA |
+
+**B. Log e DXCC**
+| # | Requisito | Stato |
+|---|-----------|-------|
+| V8 | Club Log: scarico dello stato DXCC (tutti i log dell'utente su Club Log) e avvisi per ATNO, nuova banda, nuova banda+modo, con notifica sul desktop e su Telegram (bot e chat dell'utente; chiave API di Club Log e token Telegram nel portachiavi del sistema) | NON ANCORA |
+| V9 | QO-100 nel log come lo vuole LoTW: FREQ e BAND = salita (2400 MHz, 13cm), FREQ_RX e BAND_RX = discesa (10489 MHz, 3cm), PROP_MODE SAT, SAT_NAME QO-100; nuova banda, avvisi e colori calcolati sulla salita (13cm), non sulla discesa | NON ANCORA (oggi PROP_MODE e SAT_NAME si leggono solo nell'EME Cabrillo) |
+| V10 | Zone «*» di cty.dat (solo WAE: IT9, IG9, IH9, GM/s, 4U1V...) contate come il loro DXCC (Italia ecc.) per «nuovo DXCC», avvisi e colori | PROBABILMENTE GIA' COSI' (AD1CCty separa le viste DXCC e WAE): aggiungere un test con IT9, IG9 e IH9 |
+| V11 | Niente doppio log automatico: lo stesso nominativo, banda e modo entro 10 minuti si registra una volta sola (chi non ha sentito l'RR73 e ripete R+rapporto); il pulsante Log QSO registra sempre | PARZIALE (solo nella Caccia W1) |
+
+**D. TCI e radio**
+| # | Requisito | Stato |
+|---|-----------|-------|
+| V12 | TCI robusto come in JTDX-VU: riconnessione automatica ogni 5 s quando il programma SDR si chiude o riparte (TX fermata, messaggio); audio di trasmissione di nuovo attivo dopo la riconnessione; attesa del programma SDR ancora in avvio; un cambio di frequenza rifiutato dal programma SDR non fa cadere il collegamento; Fake It: l'eco della frequenza TX all'inizio della trasmissione non va presa come nuova frequenza RX (la frequenza scivolava verso l'alto); il cursore TX mostra la potenza del programma SDR e la cambia solo quando lo si muove | NON ANCORA (Transceiver/TCITransceiver.cpp: onDisconnected segna solo «disconnesso») |
+| V13 | FlexRadio VITA-49 senza SmartSDR (pannello Flex, antenne per banda, accordatore, piu' copie sulla stessa radio) | ESCLUSO finche' IC8TEM non lo chiede (in MSHV-IC8TEM c'e' gia' da LZ2HV 2.76.7) |

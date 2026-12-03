@@ -104,6 +104,10 @@ if (NBM_VERBOSE_LOG)
 endif ()
 add_compile_definitions (NBM_VERSION_STR="${NBM_VERSION}")
 
+# NBMODES-IC8TEM: marca di provenienza della build (commit, ramo, data, CI, ufficiale/modificata)
+include (${CMAKE_SOURCE_DIR}/CMake/NbmBuildInfo.cmake)
+include_directories (${CMAKE_BINARY_DIR}/generated)
+
 # NBMODES-IC8TEM: nomi degli eseguibili lanciati dal programma (vedi in fondo OUTPUT_NAME)
 if (APPLE)
   set (NBM_DECODER_OUTPUT_NAME jt9)
@@ -753,7 +757,7 @@ generate_version_info (jt9_VERSION_RESOURCES
   NAME jt9
   BUNDLE ${PROJECT_BUNDLE_NAME}
   ICON ${WSJTX_ICON_FILE}
-  FILE_DESCRIPTION "jt9 - WSJT-X slow mode decoder"
+  FILE_DESCRIPTION "jt9 - NBMODES-IC8TEM slow mode decoder"
   )
 
 add_executable (record_time_signal Audio/tools/record_time_signal.cpp)
@@ -1160,7 +1164,7 @@ generate_version_info (wsjt_codec_VERSION_RESOURCES
   NAME wsjt-codec
   BUNDLE ${PROJECT_BUNDLE_NAME}
   ICON ${WSJTX_ICON_FILE}
-  FILE_DESCRIPTION "wsjt-codec - WSJT-X Qt-free stream codec"
+  FILE_DESCRIPTION "wsjt-codec - NBMODES-IC8TEM Qt-free stream codec"
   )
 add_executable (wsjt-codec ${wsjt_codec_FSRCS} ${wsjt_codec_VERSION_RESOURCES})
 target_compile_definitions (wsjt-codec PRIVATE JT9_PROGRAM_NAME=\"wsjt-codec\")
@@ -1228,7 +1232,7 @@ generate_version_info (wsjtx_VERSION_RESOURCES
   NAME wsjtx
   BUNDLE ${PROJECT_BUNDLE_NAME}
   ICON ${WSJTX_ICON_FILE}
-  FILE_DESCRIPTION "WSJT-X"
+  FILE_DESCRIPTION "NBMODES-IC8TEM"
   )
 
 # Embed a Windows application manifest declaring per-monitor V2 DPI
@@ -2007,4 +2011,11 @@ if (NOT APPLE)
   target_compile_definitions (jt9 PRIVATE JT9_PROGRAM_NAME=\"nbmodes-decoder\")
   set_target_properties (wsprd PROPERTIES OUTPUT_NAME nbmodes-wsprd)
   set_target_properties (message_aggregator PROPERTIES OUTPUT_NAME nbmodes-message-aggregator)
+endif ()
+
+# NBMODES-IC8TEM 1.0.4 (D10): jt9 di Decodium 4.0 Core Shannon (IU8LMC, GPLv3), compilato a parte con Qt6 dalla CI
+# e messo nella cartella decodium/ accanto a bin/ (le DLL Qt6 restano separate dalle Qt5 di NBMODES)
+set (NBM_DECODIUM_DIR "" CACHE PATH "Cartella con nbmodes-decodium e le sue DLL (facoltativa)")
+if (NBM_DECODIUM_DIR AND EXISTS "${NBM_DECODIUM_DIR}")
+  install (DIRECTORY "${NBM_DECODIUM_DIR}/" DESTINATION decodium USE_SOURCE_PERMISSIONS)
 endif ()

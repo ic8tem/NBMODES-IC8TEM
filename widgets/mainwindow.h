@@ -29,6 +29,7 @@
 #include <QPointer>
 #include <QSpinBox>
 class QDialog;
+class QTableWidget;
 class QListWidget;
 class QAction;
 class QMouseEvent;
@@ -132,7 +133,8 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 // extern int volatile icw[NUM_CW_SYMBOLS];	    //Dits for CW ID
 
 //--------------------------------------------------------------- MainWindow
-namespace nbm {class PskHeard; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch;}
+namespace nbm {class PskHeard; class PskValidate; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch; class KstChat; class KstDialog; struct KstUser; struct KstStationRow;}
+namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload;}
 namespace Ui {
 class MainWindow;
 }
@@ -1355,6 +1357,10 @@ private:
   qint64 m_nbmLateSnapMs {0};
   qint64 m_nbmLateStartMs {0};
   QPointer<QProcess> m_nbmLateProc;
+  QString m_nbmLateMode {"FT8"};
+  QPointer<QProcess> m_nbmLateDecProc;   // D10: jt9 di Decodium (IU8LMC, GPLv3), Qt6, in cartella separata
+  qint64 m_nbmLateDecStartMs {0};
+  int m_nbmLateDecSkip {0};
   int m_nbmLateSkip {0};
   int m_nbmLatePeriods {0};
   int m_nbmLateAdded {0};
@@ -1460,18 +1466,58 @@ private:
   void nbmApplyTooltips ();
   void nbmApplyLogFilter ();
   bool nbmDialDigitClick (QMouseEvent *);
+  double nbmFreqDigitWeightAt (int xInLabel) const;  // F1: peso in Hz della cifra sotto la x data (0 = non su una cifra)
+  void nbmWheelApply ();                             // F1: invia alla radio la frequenza impostata con la rotella
+  void nbmActivityLogged (QString const& grid);     // #1: un QSO loggato entra nel tabellone FT8 Activity
+  void nbmActivityRefresh ();                        // #1: aggiorna le etichette del tabellone
+  void nbmActivityReset ();                          // #1: azzera il tabellone
+  void nbmActivityFiltersOff ();                     // #2: spegne LoTW, Filtri e Nascondi gia' lavorati
+  void nbmAircraftOptions ();                         // #5/#7: finestra Opzioni Aircraft a linguette (Aircraft/Rotore)
+  void nbmActivityOptions ();                         // Opzioni FT8 Activity (orari, modi per regolamento, auto-stop)
+  void nbmActivityCheckWindow ();                     // FT8 Activity: stop a fine orario con riassunto
   void nbmApplyDecodeColors (QString const& theme);
   void nbmApplyWorkedStyle ();
   nbm::PskHeard * m_nbmPsk {nullptr};
+  nbm::PskValidate * m_nbmPskVal {nullptr};   // #9 validazione su richiesta
   nbm::RigctlServer * m_nbmRigctl {nullptr};   // R7
   nbm::TciServer * m_nbmTciServer {nullptr};   // R7
   nbm::DecodeFilter m_nbmFilter;   // G4 popup 13
   nbm::ClusterClient * m_nbmCluster {nullptr};   // G4 popup 5, 10, 11
+
+  // 1.1.1 (bozzetto approvato 2/12 10:56): 5 nuove funzioni con interfaccia
+  void nbmSetupNewFeatures ();
+  bool nbmGridDistAz (QString const& hisGrid, int * km, int * az) const;
+  void nbmWhoHearsMeWindow ();
+  void nbmTropoObserve (QString const& call, QString const& grid, QString const& band, int snr);
+  QPointer<nbm::WhoHearsMe> m_nbmWho;
+  QPointer<QWidget> m_nbmWhoWin;
+  nbm::TropoAlert * m_nbmTropo {nullptr};
+  QPointer<nbm::Rotator> m_nbmRotator;
+  QPointer<nbm::LogUpload> m_nbmLogUpload;
+  int m_nbmRotorAz {-1};
   QPointer<QDialog> m_nbmClusterWin;
   QList<QVariantList> m_nbmSpots;   // UTC, kHz, DX, Loc, commento, spotter
   void nbmSetupCluster ();
   void nbmClusterWindow ();
   void nbmClusterSettings ();
+  // #8 chat KST (ON4KST)
+  nbm::KstChat * m_nbmKst {nullptr};
+  QPointer<nbm::KstDialog> m_nbmKstWin;
+  QPointer<QAction> m_nbmKstAct;
+  void nbmSetupKst ();
+  void nbmKstWindow ();
+  void nbmKstSettings ();
+  void nbmKstApplySettings ();
+  QList<nbm::KstStationRow> nbmKstRows (QList<nbm::KstUser> const& users);
+  // #13 EME: chat N0UK in browser esterno (Edge) + finestra Luna/Dgrd locale
+  QPointer<QDialog> m_nbmEmeWin;
+  QPointer<QTableWidget> m_nbmEmeTable;
+  QTimer * m_nbmEmeTimer {nullptr};
+  void nbmSetupEme ();
+  void nbmEmeWindow ();
+  void nbmEmeRefresh ();
+  void nbmEmeChat ();
+  bool nbmMoonData (QString const& hisgrid, double * azMoon, double * elMoon, double * elDx, double * dgrd);
   void nbmClusterRefresh ();
   void nbmClusterSpotDialog (QString const& decodedLine);
   void nbmApplyClusterSettings ();
@@ -1515,7 +1561,7 @@ private:
   void nbmReportProblem ();
   void nbmMaMarkClicked (QString const& key, bool right, QPoint const& globalPos);
   // D9 (1/12 20:20, priorita'): FT8 in tre tempi, fase tardiva sullo stesso audio nel periodo successivo
-  void nbmLateSnapshot ();
+  void nbmLateSnapshot (int samples = 0);
   void nbmLateMaybeStart ();
   void nbmLateFinished ();
   void nbmLateNoteDecode (QString const& message);
@@ -1533,6 +1579,17 @@ private:
   QString m_nbmFastModeLabel;
   Frequency m_nbmFastFreqOverride {0};
   bool m_nbmSecondChannelLine {false};               // frequenza da scrivere in ALL.TXT per il secondo canale
+  int m_nbmWheelAccum {0};                           // F1: accumulo dei 120 per notch (rotelle hi-res, touchpad)
+  Frequency m_nbmWheelTarget {0};                    // F1: frequenza di dial (corretta) in corso di modifica con la rotella
+  QTimer * m_nbmWheelTimer {nullptr};                // F1: invio alla radio 150 ms dopo l'ultimo scatto
+  bool m_nbmActActive {false};                       // #19: tabellone FT8 Activity attivo solo se acceso dal menu
+  QPointer<QWidget> m_nbmActCard;                     // #19: scheda del tabellone (mostrata solo quando attivo)
+  QPointer<QAction> m_nbmActAct;                       // #19: azione di menu del tabellone FT8 Activity
+  int m_nbmActQso {0};                               // #1: QSO del tabellone FT8 Activity
+  QSet<QString> m_nbmActMults;                       // #1: quadrati a 4 lavorati (moltiplicatori)
+  QPointer<QLabel> m_nbmActScore;                    // #1: riga QSO/Mult/Punti
+  QPointer<QLabel> m_nbmActList;                     // #1: elenco dei moltiplicatori
+  QPointer<QCheckBox> m_nbmFilterBox;                // #2: casella «Filtri» (per spegnerla dal tabellone)
   QPointer<nbm::MshvEngine> m_nbmMshv2;
   QPointer<nbm::PingDisplay> m_nbmPing2;             // display MS del secondo canale              // decoder del secondo canale SDR (doppio ascolto)
   QVector<short> m_nbmCh2Buf;

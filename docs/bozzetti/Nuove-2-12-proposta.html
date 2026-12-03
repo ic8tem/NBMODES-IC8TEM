@@ -1,0 +1,104 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>NBMODES – nuove funzioni del 2/12 – proposta</title>
+<style>
+@font-face{font-family:Inter;src:url(../../fonts/Inter-Regular.ttf);font-weight:400}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-Bold.ttf);font-weight:700}
+:root{--back:#F0F0F0;--panel:#fff;--head:#E6E8F0;--border:#D5DCEA;--fore:#000;--fore2:#1B2430;--muted:#6D6D6D;--bar:#1E293B;--barfore:#E2E8F0;--barmuted:#94A3B8;--accent:#1F6FD1;--accentsoft:#EBF5FF;--green:#139650}
+*{box-sizing:border-box}
+body{margin:0;background:var(--back);color:var(--fore);font-family:Inter,'Segoe UI',sans-serif;font-size:13px;width:1240px}
+.bar{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--bar);color:var(--barfore)}
+.bar .t{font-size:22px;font-weight:700}.bar .s{color:var(--barmuted);line-height:1.25;font-size:12px}
+.cap{font-size:12px;color:var(--muted);margin:12px 20px 0;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:12px 20px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.ph{background:var(--head);padding:7px 12px;border-bottom:1px solid var(--border);font-weight:600;color:var(--fore2);display:flex;gap:8px;align-items:center}
+.ph .n{display:inline-block;width:20px;height:20px;border-radius:10px;background:var(--accent);color:#fff;text-align:center;line-height:20px;font-size:11px}
+.in{padding:10px 12px}
+.row{display:flex;gap:6px;align-items:center}
+.clk{background:#2e300c;color:#9fdcff;border:2px solid #6f6f1f;border-radius:5px;font:700 24px "Courier New",monospace;padding:1px 8px}
+.txb{border:1px solid #7a8a7a;border-radius:4px;font-weight:700;font-size:15px;padding:5px 9px;background:#c8d8c0;color:#1d2a1d;white-space:nowrap}
+.txb.red{background:#d93025;color:#fff}
+.txb.call{background:#ff8c00;color:#fff;border-color:#b35f00;box-shadow:0 0 0 3px #ffb86655}
+.txb.call2{background:#fff1c2;color:#7a4300;border-color:#e0a000}
+.txb.two{display:flex;flex-direction:column;line-height:1.05;padding:2px 9px;font-size:14px}.txb.two small{font-size:9.5px;letter-spacing:.5px}
+.per{height:20px;border:1px solid #c6cbd2;border-radius:4px;position:relative;background:#fff;margin:7px 0 0;font-weight:600;font-size:11px;display:flex;align-items:center;justify-content:center}
+.per i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.per span{position:relative}
+.who{margin-top:8px;font-size:12px;line-height:1.5}
+.chip{display:inline-block;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:600}
+.chip.o{background:#ff8c00;color:#fff}.chip.g{background:#e6e8f0;color:#3b4658}.chip.b{background:#0096ff;color:#fff}
+.dec{font-family:"Courier New",monospace;font-size:11.5px;line-height:17px;padding:6px 10px;border-top:1px solid var(--border);height:150px;overflow:hidden;background:#fff}
+.dec div{white-space:pre}
+.me{color:#d00;font-weight:700}.tx{background:#f0e800}.gray{color:#999}.hl{outline:2px solid #ff8c00;outline-offset:-1px}
+.list{margin-top:6px;border:1px solid var(--border);border-radius:6px;font-size:12px}
+.list div{display:flex;gap:8px;padding:3px 8px;border-bottom:1px solid #eef1f6;font-family:"Courier New",monospace}
+.list div:last-child{border-bottom:0}
+.list b{font-family:Inter;color:var(--muted);font-weight:400;margin-left:auto;font-size:11px}
+.note{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:8px}
+.box{margin:0 20px 16px;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px 16px;display:grid;grid-template-columns:1fr 1fr;gap:6px 30px;font-size:12.5px;line-height:1.5}
+.box h4{grid-column:1/3;margin:0 0 2px;font-size:13px}
+.cb{width:15px;height:15px;border-radius:4px;border:1px solid var(--muted);display:inline-block;vertical-align:-3px;margin-right:6px}
+.cb.on{background:var(--accent);border-color:var(--accent)}
+.sel{border:1px solid var(--border);border-radius:5px;padding:1px 8px;background:#fff}
+
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;padding:12px 20px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 20px 16px}
+table.t{border-collapse:collapse;width:100%;font-size:12px}
+table.t td,table.t th{border-bottom:1px solid #eef1f6;padding:3px 6px;text-align:left}
+table.t th{color:var(--muted);font-weight:600;font-size:11px}
+.btn{display:inline-block;border:1px solid var(--border);border-radius:5px;padding:3px 10px;background:#fff;font-weight:600;font-size:12px;margin:2px 4px 2px 0}
+.btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.fld{display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:12px}
+.fld>span:last-child{border:1px solid var(--border);border-radius:4px;padding:0 6px;background:#fff;min-width:120px}
+.bars div{display:flex;align-items:center;gap:6px;font-size:11px;margin:3px 0}
+.bars i{display:inline-block;height:12px;border-radius:3px;background:#1F6FD1}
+.alert{background:#fff4e0;border:1px solid #ffb866;border-radius:6px;padding:6px 9px;font-size:12px;margin-top:8px}
+.menu{border:1px solid var(--border);border-radius:6px;box-shadow:0 4px 12px #0002;background:#fff;width:250px;font-size:12px}
+.menu div{padding:4px 10px}.menu .s{background:var(--accentsoft);font-weight:600}
+</style></head><body>
+<div class="bar"><span class="t">NBMODES-IC8TEM</span><span class="s">Nuove funzioni richieste il 2/12 (U8, N7, N8, R12, L7) – bozzetto da approvare prima del codice<br>stile e colori come i bozzetti approvati (Main, Popup, Locatori)</span></div>
+<p class="cap">Cinque riquadri, uno per funzione. Dove finiscono: U8 nella barra in alto della finestra principale; N7 e N8 come finestre del menu Vista (si possono agganciare accanto al waterfall); R12 nel menu del tasto destro sulle decodifiche e in Impostazioni › Radio; L7 in Impostazioni › Invio log. Nessuna funzione usa la rete senza che tu la accenda.</p>
+<div class="g3">
+ <div class="card"><div class="ph"><span class="n">1</span>U8 profili di stazione con un clic</div><div class="in">
+  <div><span class="btn on">HF · IC-7300</span><span class="btn">144 · K3 + transverter</span><span class="btn">EME · IC-9700</span><span class="btn">+</span></div>
+  <table class="t" style="margin-top:8px"><tr><th>Il profilo cambia</th><th>HF · IC-7300</th></tr>
+  <tr><td>Radio (CAT)</td><td>IC-7300 · COM3 · 19200</td></tr>
+  <tr><td>Audio RX / TX</td><td>USB Audio CODEC</td></tr>
+  <tr><td>Potenza</td><td>60 W</td></tr>
+  <tr><td>Filtri (LoTW, lavorati…)</td><td>come salvati</td></tr>
+  <tr><td>Decoder</td><td>FT8 multithread, 3 cicli</td></tr>
+  <tr><td>Modo e frequenza</td><td>FT8 · 14,074</td></tr></table>
+  <div class="note">Clic = il profilo si applica subito (la radio si riconnette). Tasto destro su un profilo = salva qui le impostazioni attuali / rinomina / elimina. Sono le «configurazioni» di WSJT-X con un pulsante ciascuna.</div></div></div>
+ <div class="card"><div class="ph"><span class="n">2</span>N7 chi mi sente (PSK Reporter, ultima mezz'ora)</div><div class="in">
+  <div class="row"><span class="sel">20 m</span><span class="sel">ultimi 30 min</span><span style="margin-left:auto;color:var(--muted);font-size:11px">42 stazioni · agg. 07:46</span></div>
+  <table class="t" style="margin-top:6px"><tr><th>Paese</th><th>Stazioni</th><th>Distanza max</th><th>SNR medio</th><th>Azimut</th></tr>
+  <tr><td>Germania</td><td>11</td><td>1 280 km</td><td>−9</td><td>350°</td></tr>
+  <tr><td>Giappone</td><td>4</td><td>9 820 km</td><td>−17</td><td>40°</td></tr>
+  <tr><td>USA</td><td>6</td><td>8 140 km</td><td>−19</td><td>310°</td></tr>
+  <tr><td>Russia europea</td><td>9</td><td>2 470 km</td><td>−12</td><td>35°</td></tr>
+  <tr><td>Brasile</td><td>2</td><td>9 300 km</td><td>−21</td><td>235°</td></tr></table>
+  <div class="note">Rosa delle direzioni sotto la tabella (spicchi di 30°, colore = SNR medio). Interroga PSK Reporter al massimo ogni 5 minuti; si accende dal menu Vista.</div></div></div>
+ <div class="card"><div class="ph"><span class="n">3</span>N8 avviso di apertura tropo / Es</div><div class="in">
+  <div class="row"><span class="sel">2 m</span><span style="margin-left:auto;color:var(--muted);font-size:11px">ultima ora · dalle mie decodifiche</span></div>
+  <div class="bars" style="margin-top:6px">
+   <div>0-300 km <i style="width:120px"></i> 14</div><div>300-600 <i style="width:60px"></i> 7</div><div>600-800 <i style="width:30px"></i> 3</div>
+   <div>800-1000 <i style="width:22px;background:#ff8c00"></i> 2</div><div>oltre 1000 <i style="width:16px;background:#d93025"></i> 2</div></div>
+  <div class="alert"><b>Apertura tropo verso 20° (NNE)</b> · 2 m · I1ABC 1 040 km −16 dB, 9A1XYZ 1 110 km −19 dB · da 07:31</div>
+  <div class="note">Soglie: 2 m oltre 800-1000 km (tropo), 6 m oltre 1 500 km (Es). Avviso nel riquadro Stato, suono facoltativo, riga nel registro. Solo decodifiche ricevute: niente rete, meno di 3 MB.</div></div></div>
+</div>
+<div class="g2">
+ <div class="card"><div class="ph"><span class="n">4</span>R12 rotore (rotctld di Hamlib)</div><div class="in" style="display:flex;gap:16px">
+  <div class="menu"><div>Rispondi a SP9HWY</div><div class="s">↻ Ruota l'antenna su SP9HWY (22°, 1 280 km)</div><div>Cerca su QRZ.com</div><div>Aggiungi agli ignorati</div></div>
+  <div style="flex:1"><div class="fld"><span>Rotore</span><span>rotctld · 127.0.0.1:4533</span></div><div class="fld"><span>Ampiezza del lobo</span><span>± 25°</span></div>
+  <div class="fld"><span>Antenna ora</span><span>340° (letto dal rotore)</span></div>
+  <div class="alert">SP9HWY è fuori dal lobo: antenna a 340°, lui a 22°</div>
+  <div class="note">Anche doppio clic sulla freccia dell'azimut nel riquadro DX. L'avviso «fuori dal lobo» compare nel riquadro DX quando lavori qualcuno fuori dal lobo.</div></div></div></div>
+ <div class="card"><div class="ph"><span class="n">5</span>L7 invio del log: QRZ Logbook e Club Log</div><div class="in">
+  <div class="fld"><span><span class="cb on"></span>LoTW (già presente)</span><span>TQSL · firma automatica</span></div>
+  <div class="fld"><span><span class="cb on"></span>QRZ Logbook</span><span>chiave API · nel portachiavi</span></div>
+  <div class="fld"><span><span class="cb"></span>Club Log</span><span>e-mail + password app · portachiavi</span></div>
+  <div class="fld"><span>Quando</span><span>a fine QSO (dopo «Registra QSO»)</span></div>
+  <div class="alert" style="background:#eaf7ef;border-color:#9ed8b4">Ultimo invio 07:44 · SP9HWY 20 m FT8 · LoTW ✓ · QRZ ✓ · Club Log —</div>
+  <div class="note">Le credenziali vanno solo nel portachiavi del sistema, mai nel file .ini. Se un invio fallisce resta in coda e riprova al QSO successivo; tutto nel registro dettagliato.</div></div></div>
+</div>
+</body></html>

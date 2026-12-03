@@ -1,8 +1,11 @@
-WSJT-X is a computer program designed to facilitate basic amateur
-radio communication using very weak signals. The first four letters in
-the program name stand for `(W)eak (S)ignal communication by K1(JT),`
-while the suffix `-X` indicates that WSJT-X started as an extended and
-experimental branch of the program WSJT.
+NBMODES-IC8TEM (narrow-band digital modes), by Costantino Cerrotta,
+IC8TEM, is a computer program designed to facilitate basic amateur
+radio communication using very weak signals. It is based on WSJT-X by
+Joe Taylor, K1JT, and the WSJT Development Group (GPLv3); the WSJT-X
+credits are kept in full in the program's About box. NBMODES-IC8TEM
+adds features for FT8/FT4 activity, meteor scatter and aircraft
+scatter, EME, and SDR reception. The description of the modes below
+refers to WSJT-X, the program it is based on.
 .
 WSJT-X Version 3.0 offers eleven different protocols or modes: FT4,
 FT8, JT4, JT9, JT65, Q65, FST4, MSK144, WSPR, FST4W, and Echo. The

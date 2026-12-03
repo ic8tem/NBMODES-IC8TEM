@@ -25,6 +25,8 @@ class LogBook final
 {
   Q_OBJECT
 
+private:
+  static inline bool callByGroup_ {false};
 public:
   LogBook (Configuration const *);
   ~LogBook ();
@@ -50,6 +52,10 @@ public:
     return worked_before_.calls_worked_on_days (band, days);
   }
   void rescan ();
+  // 1.1.0: «gia' lavorato» per gruppi di bande (HF 1,8-28 MHz, VHF-up da 50 MHz): un nominativo lavorato su una
+  // banda del gruppo conta come lavorato su tutte le bande del gruppo (filtri, «ignora», colori del nominativo)
+  static void setCallWorkedByGroup (bool on) {callByGroup_ = on;}
+  static bool callWorkedByGroup () {return callByGroup_;}
   bool erase_log () {return worked_before_.erase_log ();}
   void match (QString const& call, QString const& mode, QString const& grid,
               AD1CCty::Record const&, bool& callB4, bool& countryB4,

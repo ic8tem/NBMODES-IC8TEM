@@ -1,4 +1,5 @@
 #include "logbook.h"
+#include "BandGroups.hpp"
 
 #include <QDateTime>
 #include "Configuration.hpp"
@@ -82,6 +83,18 @@ void LogBook::match_exact (QString const& call, QString const& mode_to_check, QS
           continentB4 = true;
           CQZoneB4 = true;
           ITUZoneB4 = true;
+        }
+      // 1.1.0: gia' lavorato per gruppi di bande (HF / VHF-up). Richiesta del 2/12 09:56: sulle bande VHF e su
+      // il criterio del gruppo non si sovrappone a DXCC e quadrati: se la stazione e' un DXCC nuovo o un
+      // quadrato nuovo su questa banda resta «non lavorata» (si vede, si chiama e ha i colori del nuovo)
+      if (!callB4 && callByGroup_ && band.size ())
+        {
+          auto const& group = nbm::workedGroupBands (band);
+          bool const vhfUp = group.contains (QStringLiteral ("2M"));
+          bool const newHere = !countryB4 || (!grid.isEmpty () && !gridB4);
+          if (!(vhfUp && newHere))
+            for (auto const& b : group)
+              if (worked_before_.call_worked (call, mode_to_check, b)) {callB4 = true; break;}
         }
     }
 }
