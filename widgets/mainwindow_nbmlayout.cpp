@@ -1013,6 +1013,23 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     applyGain (mk.rxGain->value ());
     volRow->addWidget (mk.rxGain);
     volRow->addWidget (mk.rxGainValue);
+    // AGC -60 dB (ripiego): attenuazione RX in software quando l'AGC della radio non si abbassa via CAT
+    {
+      auto * atten = new QPushButton {tr ("−60 dB"), qso};
+      atten->setCheckable (true);
+      atten->setFixedWidth (56);
+      atten->setToolTip (tr ("RX attenuation −60 dB (software): use it when the radio's AGC cannot be lowered over CAT"));
+      atten->setStyleSheet ("QPushButton:checked {background:#c0392b; color:white; border-color:#c0392b;}");
+      atten->setChecked (m_settings->value ("NBM/RxAttenOn", false).toBool ());
+      auto applyAtten = [this] (bool on) {
+          nbm::setRxAttenDb (on ? -60 : 0);
+          m_settings->setValue ("NBM/RxAttenOn", on);
+          LOG_INFO ("AGC -60 dB (attenuazione RX software): " << (on ? "acceso" : "spento"));
+        };
+      connect (atten, &QPushButton::toggled, this, applyAtten);
+      applyAtten (atten->isChecked ());
+      volRow->addWidget (atten);
+    }
 
     detach (ui->label);
     detach (ui->outAttenuation);
