@@ -370,15 +370,22 @@ namespace
   void makeCardCollapsible (QVBoxLayout * cardLayout, QLabel * title, QSettings * s, QString const& key)
   {
     if (!cardLayout || !title) return;
+    // la voce di primo livello che contiene il titolo (direttamente o in una riga d'intestazione)
+    int headerIndex = -1;
+    for (int i = 0; i < cardLayout->count (); ++i)
+      {
+        auto * it = cardLayout->itemAt (i);
+        if (it->widget () == title || (it->layout () && it->layout ()->indexOf (title) >= 0)) {headerIndex = i; break;}
+      }
+    if (headerIndex < 0) return;
     auto * content = new QWidget {title->parentWidget ()};
     auto * cl = new QVBoxLayout {content};
     cl->setContentsMargins (0, 0, 0, 0);
     cl->setSpacing (cardLayout->spacing ());
-    // sposta tutte le voci dopo il titolo dentro il widget di contenuto
-    int titleIndex = cardLayout->indexOf (title);
-    while (cardLayout->count () > titleIndex + 1)
+    // sposta tutte le voci dopo l'intestazione dentro il widget di contenuto
+    while (cardLayout->count () > headerIndex + 1)
       {
-        auto * item = cardLayout->takeAt (titleIndex + 1);
+        auto * item = cardLayout->takeAt (headerIndex + 1);
         if (item->widget ()) cl->addWidget (item->widget ());
         else if (item->layout ()) cl->addLayout (item->layout ());
         else {cl->addItem (item); continue;}
@@ -1160,7 +1167,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     l->setContentsMargins (12, 12, 12, 12);
     l->setSpacing (8);
     auto * decodeHead = new QHBoxLayout;
-    decodeHead->addWidget (label (tr ("Decode"), "nbmCardTitle", c));
+    auto * decodeTitle = label (tr ("Decode"), "nbmCardTitle", c);
+    decodeHead->addWidget (decodeTitle);
     decodeHead->addStretch (1);
     l->addLayout (decodeHead);
     QCheckBox * nbBox {nullptr};
@@ -1437,6 +1445,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_DECODE_MENU_DEMO"))
         QTimer::singleShot (5000, btn, [btn] {btn->showMenu ();});
     }
+    makeCardCollapsible (l, decodeTitle, m_settings, "decode");
     asideLayout->addWidget (c);    mk.normalAside << c;
   }
   {
@@ -1527,6 +1536,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     mk.pileupNote = label (tr ("Lists: Q65 Pile-up and Multi Answer (Decode menu) · Hound queue when you are Fox"), "nbmSoonNote", c);
     mk.pileupNote->setWordWrap (true);
     l->addWidget (mk.pileupNote);
+    makeCardCollapsible (l, mk.listsTitle, m_settings, "lists");
     asideLayout->addWidget (c);    mk.normalAside << c;
   }
   {
@@ -1593,7 +1603,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     l->setContentsMargins (12, 8, 12, 8);
     l->setSpacing (4);
     auto * head = new QHBoxLayout;
-    head->addWidget (label (tr ("FT8 Activity"), "nbmCardTitle", c), 1);
+    auto * ft8Title = label (tr ("FT8 Activity"), "nbmCardTitle", c);
+    head->addWidget (ft8Title, 1);
     auto * reset = new QToolButton {c};
     reset->setText (tr ("Reset"));
     reset->setObjectName ("nbmPanelErase");
@@ -1615,6 +1626,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     connect (allbtn, &QPushButton::clicked, this, [this] {nbmActivityFiltersOff ();});
     l->addWidget (allbtn);
     nbmActivityRefresh ();
+    makeCardCollapsible (l, ft8Title, m_settings, "ft8activity");
     m_nbmActCard = c;                                   // #19
     m_nbmActActive = m_settings->value ("NBM/Activity/On", false).toBool ();
     c->setVisible (m_nbmActActive);                     // visibile solo quando l'Attivita' FT8 e' accesa
