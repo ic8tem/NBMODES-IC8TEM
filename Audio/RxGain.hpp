@@ -14,6 +14,9 @@
 namespace nbm
 {
   inline std::atomic<float> g_rx_gain {1.0f};
+  // NBMODES (AGC -60 dB ripiego): attenuazione RX in software, indipendente dal volume, per
+  // quando l'AGC della radio non si abbassa via CAT. Si somma al volume. 0 dB = nessuna.
+  inline std::atomic<float> g_rx_atten {1.0f};
 
   inline void setRxGainDb (int db)
   {
@@ -21,7 +24,17 @@ namespace nbm
     g_rx_gain.store (static_cast<float> (std::pow (10.0, db / 20.0)), std::memory_order_relaxed);
   }
 
-  inline float rxGain () {return g_rx_gain.load (std::memory_order_relaxed);}
+  inline void setRxAttenDb (int db)
+  {
+    db = qBound (-80, db, 0);
+    g_rx_atten.store (static_cast<float> (std::pow (10.0, db / 20.0)), std::memory_order_relaxed);
+  }
+
+  // guadagno complessivo applicato ai campioni: volume x attenuazione
+  inline float rxGain ()
+  {
+    return g_rx_gain.load (std::memory_order_relaxed) * g_rx_atten.load (std::memory_order_relaxed);
+  }
 
   inline qint16 applyRxGain (qint16 sample, float gain)
   {

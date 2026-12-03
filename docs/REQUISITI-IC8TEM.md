@@ -86,6 +86,47 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | N8 avviso di apertura tropo/Es: grafico delle distanze dell'ultima ora per banda, avviso con direzione (2 m oltre 800-1000 km, 6 m oltre 1500 km); meno di 3 MB, niente rete (2/12 07:05) | 0% | 0% | |
 | **Media delle 67 righe** | **70%** | **69%** | 1.0.3 consegnata il 2/12 alle 01:06 |
 
+## Tabella commit 3/12 (richiesta IC8TEM: codice, descrizione, % build attuale, % totale, collaudo RX/TX)
+«Build attuale» = 1.2.2 collaudo in compilazione (commit 6b795ed, run 47085607435). Band-aware emechat (ad7c655), DGRD/tr-per-banda e Dgrd-tolta-da-chat (f06c94d) **NON** sono in questo build: entrano nel prossimo (dopo le 19:00). RX = serve collaudo in ricezione; TX = serve collaudo in trasmissione.
+
+| Codice | Descrizione | % build attuale | % totale | Coll. RX | Coll. TX |
+|---|---|---|---|---|---|
+| #13 | Chat EME emechat.com (Edge esterno, per banda) + finestra Luna | 90% (URL fisso) | 100% | no | no |
+| DGRD | tr (temp. rumore) regolabile per banda nel motore nativo; Dgrd tolta dalla finestra chat | 0% | 100% | no | no |
+| #8 | Chat KST ON4KST (3 pannelli, distanza/azimuth, pallino aereo, ✓ PSK) | 100% | 90% | no¹ | no |
+| #9 | Validazione PSKReporter su richiesta delle righe tardive/deboli | 100% | 90% | sì | no |
+| B1 | 4m FT4 70194 (60m 5357 e 8m 40680 già presenti) | 100% | 95% | sì² | sì² |
+| W1 | Caccia W&P+ (fix auto-sequenza che si sballava) | 100% | 98% | sì | sì |
+| HOT A/B | angoli hot spot meteor scatter davanti ai commit | 100% | 95% | sì | no |
+| D9-FT4 | fase tardiva anche FT4 (7,5 s) | 100% | 95% | sì | no |
+| LOC10 | validatore locatore a 10 caratteri | 100% | 100% | no | no |
+| #14 | audit formattazione finestra Impostazioni | 60% | 60% | no | no |
+| #17 | import log CQRLOG + altri logbook (ADIF; eventualmente Chrome) | 0% | 0% | no | no |
+| #18 | wizard di re-inizializzazione a step | 0% | 0% | no | no |
+| G5 | finestra Impostazioni nello stile del bozzetto | 0% | 0% | no | no |
+| R6 | elenco radio (WSJT-X + JTDX + MSHV, driver nativi) | 0% | 0% | no | no |
+| R8 | QMAP/MAP65 | 0% | 0% | sì³ | no |
+| R9 | IC-7610 Main+Sub insieme | 0% | 0% | sì³ | no |
+| L2a | lingue dai sorgenti WSJT-X + JTDX + MSHV (attuale) | 40% | 0% | no | no |
+| L2b | ulteriori lingue (set YA-NEC/YAEC, fino a 37) | 0% | 0% | no | no |
+| L4 | manuale riscritto in tutte le lingue | 0% | 0% | no | no |
+
+**Definizione dei due commit lingue (richiesta IC8TEM 3/12):**
+- **L2a (attuale)** — le lingue già presenti nei codici di compilazione di WSJT-X, JTDX e MSHV. **WSJT-X: 14 lingue già attive e compilate** in NBMODES (CMakeLists LANGUAGES: ca, da, de, en, en_GB, es, hu, it, ja, pl, ru, uk, zh, zh_TW — file in translations/wsjtx_*.ts, selezionabili via UiLanguage/L10nLoader). **Da aggiungere**: le lingue che JTDX e MSHV hanno in più (dai loro repo: JTDX tipicamente aggiunge fr, cs, nl, pt, bg e varianti; MSHV aggiunge il bulgaro bg e altre), recuperando i loro .ts e mettendoli in LANGUAGES. Nota: le stringhe NUOVE di NBMODES (funzioni MSHV/IC8TEM) restano in inglese finché non tradotte a parte. Nessun collaudo RX/TX.
+- **L2b (ulteriori)** — il resto del set YA-NEC/YAEC (fino a 37 totali: fr, pt, pt-br, nl, sv, nb, is, et, lv, lt, cs, ro, el, tr, af, ar, he, ur, hi, bn, id, tl, th, ko, sk — con scrittura da destra a sinistra per arabo/ebraico/urdu). Dopo L2a.
+| T3 | misura RAM/CPU dei tre modi a banda larga insieme | 0% | 0% | no | no |
+| T4 | (ascolto banda larga, da chiarire) | 0% | 0% | no | no |
+| S3/S4/S6 | sorgenti SDR aggiuntive | 0% | 0% | sì³ | no |
+| U7 | «Mi chiama» (già fatto in area U1-U7? da riverificare) | 0% | 0% | no | no |
+| Layout | layout della finestra principale (bozzetto 3/12) | 0% | 0% | no | no |
+| AGC−60 | ripiego AGC −60 dB quando non si cambia via CAT | 0% | 0% | no⁴ | no |
+| barra | correzione formattazione barra di livello audio | 0% | 0% | no | no |
+
+¹ #8: la chat è di rete; gli indicatori aereo/PSK usano dati già presenti, ma la chat funziona senza TX/RX radio.
+² B1: la voce di frequenza in sé non chiede collaudo; «sì» solo per usarla davvero in aria sulla banda.
+³ R8/R9/S3-S6: niente TX, ma la verifica finale vuole la radio/SDR in ricezione.
+⁴ AGC−60: nessun TX; si prova solo che il comando CAT abbassi il guadagno in RX.
+
 ## Lista unificata (lettera + #) ordinata per percentuale (3/12)
 Fusione dei commit a lettera e a numero, dal più completo al meno. «Coll.» = chiede collaudo in aria.
 

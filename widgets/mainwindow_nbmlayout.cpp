@@ -1013,6 +1013,23 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     applyGain (mk.rxGain->value ());
     volRow->addWidget (mk.rxGain);
     volRow->addWidget (mk.rxGainValue);
+    // AGC -60 dB (ripiego): attenuazione RX in software quando l'AGC della radio non si abbassa via CAT
+    {
+      auto * atten = new QPushButton {tr ("−60 dB"), qso};
+      atten->setCheckable (true);
+      atten->setFixedWidth (56);
+      atten->setToolTip (tr ("RX attenuation −60 dB (software): use it when the radio's AGC cannot be lowered over CAT"));
+      atten->setStyleSheet ("QPushButton:checked {background:#c0392b; color:white; border-color:#c0392b;}");
+      atten->setChecked (m_settings->value ("NBM/RxAttenOn", false).toBool ());
+      auto applyAtten = [this] (bool on) {
+          nbm::setRxAttenDb (on ? -60 : 0);
+          m_settings->setValue ("NBM/RxAttenOn", on);
+          LOG_INFO ("AGC -60 dB (attenuazione RX software): " << (on ? "acceso" : "spento"));
+        };
+      connect (atten, &QPushButton::toggled, this, applyAtten);
+      applyAtten (atten->isChecked ());
+      volRow->addWidget (atten);
+    }
 
     detach (ui->label);
     detach (ui->outAttenuation);
@@ -2112,8 +2129,16 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * sub = new QMenu {tr ("Import QSOs"), this};
     connect (sub->addAction (tr ("From the QLog database…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (0);});
     connect (sub->addAction (tr ("From the Log4OM 2 database…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (1);});
-    connect (sub->addAction (tr ("From an ADIF file…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (2);});
+    connect (sub->addAction (tr ("From the KLog database…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (4);});
+    connect (sub->addAction (tr ("From the PyQSO database…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (5);});
+    connect (sub->addAction (tr ("From CQRLOG…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (3);});
+    connect (sub->addAction (tr ("From another SQLite logbook…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (6);});
+    connect (sub->addAction (tr ("From an ADIF file (any logbook)…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (2);});
     ui->menuFile->insertMenu (ui->menuFile->actions ().value (1), sub);
+    // #18: riconfigurazione guidata a step (non azzera niente)
+    auto * wiz = new QAction {tr ("Guided reconfiguration…"), this};
+    connect (wiz, &QAction::triggered, this, [this] {nbmReinitWizard ();});
+    ui->menuFile->insertAction (ui->menuFile->actions ().value (2), wiz);
     if (!m_settings->value ("NBM/FirstRunDone", false).toBool ()
         && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")))
       QTimer::singleShot (2500, this, &MainWindow::nbmFirstRun);
@@ -3061,17 +3086,54 @@ void MainWindow::nbmRunSelfTest (bool interactive)
 void MainWindow::nbmImportQsosDialog (int kind)
 {
   QString path;
-  if (kind == 0)
-    path = QFileDialog::getOpenFileName (this, tr ("QLog database"), nbm::defaultQLogDatabase (),
-                                         tr ("SQLite database (*.db *.sqlite);;All files (*)"));
-  else if (kind == 1)
-    path = QFileDialog::getOpenFileName (this, tr ("Log4OM 2 database"), QDir::homePath (),
-                                         tr ("Log4OM database (*.SQLite *.sqlite *.db);;All files (*)"));
-  else
-    path = QFileDialog::getOpenFileName (this, tr ("ADIF file"), QDir::homePath (),
-                                         tr ("ADIF (*.adi *.adif);;All files (*)"));
-  if (path.isEmpty ()) return;
-  auto const k = kind == 0 ? nbm::ImportKind::QLog : kind == 1 ? nbm::ImportKind::Log4OM : nbm::ImportKind::Adif;
+  nbm::ImportKind k = nbm::ImportKind::Adif;
+  switch (kind)
+    {
+    case 0:
+      k = nbm::ImportKind::QLog;
+      path = QFileDialog::getOpenFileName (this, tr ("QLog database"), nbm::defaultQLogDatabase (),
+                                           tr ("SQLite database (*.db *.sqlite);;All files (*)"));
+      break;
+    case 1:
+      k = nbm::ImportKind::Log4OM;
+      path = QFileDialog::getOpenFileName (this, tr ("Log4OM 2 database"), QDir::homePath (),
+                                           tr ("Log4OM database (*.SQLite *.sqlite *.db);;All files (*)"));
+      break;
+    case 4:
+      k = nbm::ImportKind::KLog;
+      path = QFileDialog::getOpenFileName (this, tr ("KLog database"), nbm::defaultKLogDatabase (),
+                                           tr ("KLog database (*.dat *.db *.sqlite);;All files (*)"));
+      break;
+    case 5:
+      k = nbm::ImportKind::PyQSO;
+      path = QFileDialog::getOpenFileName (this, tr ("PyQSO database"), QDir::homePath (),
+                                           tr ("SQLite database (*.db *.sqlite *.pyqso);;All files (*)"));
+      break;
+    case 6:
+      k = nbm::ImportKind::SqliteOther;
+      path = QFileDialog::getOpenFileName (this, tr ("SQLite logbook"), QDir::homePath (),
+                                           tr ("SQLite database (*.db *.sqlite *.dat);;All files (*)"));
+      break;
+    case 3:
+      {
+        k = nbm::ImportKind::Cqrlog;
+        // CQRLOG: database MySQL/MariaDB embedded. Vuoto = socket di default; oppure "host:porta"
+        // o il percorso di un UNIX socket. Serve il driver QMYSQL e CQRLOG aperto.
+        bool okIn = false;
+        path = QInputDialog::getText (this, tr ("CQRLOG"),
+                 tr ("CQRLOG connection — leave empty for the default socket, or enter host:port "
+                     "(e.g. 127.0.0.1:3306) or a UNIX socket path. CQRLOG must be open."),
+                 QLineEdit::Normal, QString {}, &okIn);
+        if (!okIn) return;
+        break;   // path puo' essere vuoto (socket di default)
+      }
+    default:
+      k = nbm::ImportKind::Adif;
+      path = QFileDialog::getOpenFileName (this, tr ("ADIF file"), QDir::homePath (),
+                                           tr ("ADIF (*.adi *.adif);;All files (*)"));
+      break;
+    }
+  if (path.isEmpty () && k != nbm::ImportKind::Cqrlog) return;
   QGuiApplication::setOverrideCursor (Qt::WaitCursor);
   auto const r = nbm::importQsos (k, path, m_config.adif_log_file_path ());
   QGuiApplication::restoreOverrideCursor ();
@@ -3085,6 +3147,44 @@ void MainWindow::nbmImportQsosDialog (int kind)
   MessageBox::information_message (this, tr ("QSO import"),
                                    tr ("From %1\n\nQSOs read: %2\nimported into the NBMODES log: %3\nskipped (no callsign or date): %4\n\nThe source was opened read-only.")
                                    .arg (r.source).arg (r.read).arg (r.written).arg (r.skipped));
+}
+
+// #18: riconfigurazione guidata a step (non azzera niente: accompagna fra Generale, Radio, Audio, Import)
+void MainWindow::nbmReinitWizard ()
+{
+  struct Step {int tab; QString title; QString text;};
+  const QList<Step> steps = {
+    {0, tr ("Callsign and locator"), tr ("Check your callsign and Maidenhead locator in the General tab.")},
+    {1, tr ("Radio and CAT"), tr ("Check the radio model, the CAT port and the PTT method.")},
+    {2, tr ("Sound cards"), tr ("Check the input and output sound cards and the sample rate.")},
+    {-1, tr ("Import your log"), tr ("Optional: import your QSOs from another logbook so \"worked before\" is right from the start. The source is only read, never changed.")},
+  };
+  int i = 0;
+  while (i >= 0 && i < steps.size ())
+    {
+      auto const& s = steps[i];
+      QMessageBox box {this};
+      box.setIcon (QMessageBox::Information);
+      box.setWindowTitle (tr ("Guided reconfiguration — step %1 of %2").arg (i + 1).arg (steps.size ()));
+      box.setText (QStringLiteral ("<b>%1</b>").arg (s.title));
+      box.setInformativeText (s.text);
+      auto * open = box.addButton (s.tab >= 0 ? tr ("Open settings…") : tr ("Import QSOs…"), QMessageBox::ActionRole);
+      auto * back = i > 0 ? box.addButton (tr ("Back"), QMessageBox::ActionRole) : nullptr;
+      auto * next = box.addButton (i + 1 < steps.size () ? tr ("Next") : tr ("Finish"), QMessageBox::AcceptRole);
+      box.addButton (QMessageBox::Cancel);
+      box.exec ();
+      auto * c = box.clickedButton ();
+      if (c == open)
+        {
+          if (s.tab >= 0) {m_config.select_tab (s.tab); on_actionSettings_triggered ();}
+          else nbmImportQsosDialog (2);   // ADIF universale; le altre sorgenti in File > Importa QSO
+          // resta sullo stesso passo
+        }
+      else if (back && c == back) --i;
+      else if (c == next) ++i;
+      else break;   // Annulla o chiusura
+    }
+  LOG_INFO ("Riconfigurazione guidata: terminata");
 }
 
 void MainWindow::nbmFirstRun ()
@@ -6936,13 +7036,68 @@ void MainWindow::nbmSetupEme ()
   auto * chat = new QAction {tr ("Open EME chat (emechat.com)"), this};
   connect (chat, &QAction::triggered, this, [this] {nbmEmeChat ();});
   ui->menuTools->addAction (chat);
+  auto * temps = new QAction {tr ("EME noise temperatures…"), this};
+  connect (temps, &QAction::triggered, this, [this] {nbmEmeTemps ();});
+  ui->menuTools->addAction (temps);
+}
+
+// Temperatura di rumore di sistema (tr) per banda, per affinare la Dgrd della finestra Dati
+// astronomici nativa (default 80 K = WSJT-X e MSHV; il motore originale resta quello).
+void MainWindow::nbmEmeTemps ()
+{
+  struct B {char const * key; char const * label;};
+  static B const bands[] = {
+    {"50", "6 m (50 MHz)"}, {"70", "4 m (70 MHz)"}, {"144", "2 m (144 MHz)"},
+    {"432", "70 cm (432 MHz)"}, {"1296", "23 cm (1296 MHz)"}, {"2300", "13 cm (2,3 GHz)"},
+    {"5760", "6 cm (5,76 GHz)"}, {"10000", "3 cm (10 GHz)"}};
+  QDialog d {this};
+  d.setWindowTitle (tr ("EME system noise temperature"));
+  auto * form = new QFormLayout {&d};
+  auto * info = new QLabel {tr ("System noise temperature Trx (K) per band. Default 80 K, as in WSJT-X "
+                                "and MSHV; raise it on the higher bands for a more accurate Dgrd in the "
+                                "Astronomical Data window."), &d};
+  info->setWordWrap (true);
+  form->addRow (info);
+  QList<QDoubleSpinBox *> spins;
+  for (auto const& b : bands)
+    {
+      auto * sp = new QDoubleSpinBox {&d};
+      sp->setRange (10.0, 2000.0);
+      sp->setDecimals (0);
+      sp->setSuffix (" K");
+      sp->setValue (m_settings->value (QString {"NBM/EME/Trx/%1"}.arg (b.key), 80.0).toDouble ());
+      sp->setProperty ("nbmKey", b.key);
+      spins << sp;
+      form->addRow (tr (b.label), sp);
+    }
+  auto * bb = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &d};
+  form->addRow (bb);
+  connect (bb, &QDialogButtonBox::accepted, &d, &QDialog::accept);
+  connect (bb, &QDialogButtonBox::rejected, &d, &QDialog::reject);
+  if (d.exec () != QDialog::Accepted) return;
+  for (auto * sp : spins)
+    m_settings->setValue (QString {"NBM/EME/Trx/%1"}.arg (sp->property ("nbmKey").toString ()), sp->value ());
+  LOG_INFO ("EME: temperature di rumore per banda aggiornate");
 }
 
 // apre emechat.com (aggregatore delle chat testuali EME: ON4KST, N0UK, HB9Q...) in Edge
 // esterno, con ripiego sul browser di sistema. URL modificabile in NBM/EME/ChatUrl.
 void MainWindow::nbmEmeChat ()
 {
-  QString const url = m_settings->value ("NBM/EME/ChatUrl", "https://www.emechat.com").toString ();
+  // emechat.com ha una pagina per banda: /chat/144 (ponte alla chat N0UK), /chat/432, /chat/1296,
+  // /chat/2300, /chat/5760, /chat/10000. Apro quella della banda su cui sono.
+  auto const rx = m_operatingFrequency.rx ();
+  QString band = "144";
+  if (rx >= 10000000000LL)      band = "10000";
+  else if (rx >= 5000000000LL)  band = "5760";
+  else if (rx >= 2000000000LL)  band = "2300";
+  else if (rx >= 1000000000LL)  band = "1296";
+  else if (rx >= 400000000LL)   band = "432";
+  else if (rx >= 100000000LL)   band = "144";
+  else if (rx >= 60000000LL)    band = "70";
+  else                          band = "50";
+  QString url = m_settings->value ("NBM/EME/ChatUrl", "https://emechat.com/chat/{band}").toString ();
+  url.replace ("{band}", band);
   bool ok = false;
 #ifdef Q_OS_WIN
   ok = QProcess::startDetached ("cmd", {"/c", "start", "msedge", url});
@@ -6999,9 +7154,10 @@ void MainWindow::nbmEmeWindow ()
   head->addWidget (title);
   head->addStretch (1);
   v->addLayout (head);
-  auto * table = new QTableWidget {0, 7, dlg};
+  auto * table = new QTableWidget {0, 6, dlg};
   m_nbmEmeTable = table;
-  table->setHorizontalHeaderLabels ({tr ("Call"), tr ("Loc"), tr ("Az°"), tr ("El°"), tr ("DX El°"), tr ("Dgrd"), tr ("Moon")});
+  // niente Dgrd qui (richiesta IC8TEM 3/12): la Dgrd resta alla finestra Dati astronomici nativa
+  table->setHorizontalHeaderLabels ({tr ("Call"), tr ("Loc"), tr ("Az°"), tr ("El°"), tr ("DX El°"), tr ("Moon")});
   table->setEditTriggers (QAbstractItemView::NoEditTriggers);
   table->setSelectionBehavior (QAbstractItemView::SelectRows);
   table->setSortingEnabled (true);
@@ -7040,7 +7196,7 @@ void MainWindow::nbmEmeRefresh ()
   auto * table = m_nbmEmeTable.data ();
   auto const now = QDateTime::currentDateTimeUtc ();
   QStringList seen;
-  struct Row {QString call, grid; double az, el, dx, dgrd; bool common;};
+  struct Row {QString call, grid; double az, el, dx; bool common;};
   QList<Row> rows;
   for (auto const& s : m_nbmSpots)   // UTC, kHz, DX, Loc, commento, spotter, banda, modo
     {
@@ -7053,9 +7209,9 @@ void MainWindow::nbmEmeRefresh ()
       if (!(band == "6m" || band == "2m" || band == "70cm" || band == "23cm")) continue;
       if (seen.contains (dx)) continue;
       seen << dx;
-      double az = 0, el = 0, dxEl = 0, dg = 0;
-      if (!nbmMoonData (grid, &az, &el, &dxEl, &dg)) continue;
-      rows << Row {dx, grid, az, el, dxEl, dg, el > 0 && dxEl > 0};
+      double az = 0, el = 0, dxEl = 0;
+      if (!nbmMoonData (grid, &az, &el, &dxEl, nullptr)) continue;
+      rows << Row {dx, grid, az, el, dxEl, el > 0 && dxEl > 0};
     }
   table->setSortingEnabled (false);
   table->setRowCount (rows.size ());
@@ -7069,14 +7225,10 @@ void MainWindow::nbmEmeRefresh ()
       table->setItem (r, 2, mkNum (int (x.az + 0.5)));
       table->setItem (r, 3, mkNum (int (x.el + 0.5)));
       table->setItem (r, 4, mkNum (int (x.dx + 0.5)));
-      auto * dgrd = new QTableWidgetItem;
-      dgrd->setData (Qt::DisplayRole, QString::number (x.dgrd, 'f', 1));
-      dgrd->setTextAlignment (Qt::AlignCenter);
-      table->setItem (r, 5, dgrd);
       auto * moon = new QTableWidgetItem {x.common ? QStringLiteral ("✓") : QString {}};
       moon->setTextAlignment (Qt::AlignCenter);
       if (x.common) {moon->setForeground (QColor {0x27, 0xae, 0x60}); moon->setToolTip (tr ("both stations see the Moon now"));}
-      table->setItem (r, 6, moon);
+      table->setItem (r, 5, moon);
       ++r;
     }
   table->setSortingEnabled (true);

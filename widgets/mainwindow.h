@@ -1517,6 +1517,7 @@ private:
   void nbmEmeWindow ();
   void nbmEmeRefresh ();
   void nbmEmeChat ();
+  void nbmEmeTemps ();
   bool nbmMoonData (QString const& hisgrid, double * azMoon, double * elMoon, double * elDx, double * dgrd);
   void nbmClusterRefresh ();
   void nbmClusterSpotDialog (QString const& decodedLine);
@@ -1634,7 +1635,8 @@ private:
   QAction * m_nbmFt8Activity {nullptr};
   void nbmRunSelfTest (bool interactive);
   void nbmFirstRun ();                        // popup di primo avvio
-  void nbmImportQsosDialog (int kind);         // 0 QLog, 1 Log4OM, 2 ADIF   // test di collaudo automatici (log verboso)
+  void nbmImportQsosDialog (int kind);
+  void nbmReinitWizard ();   // #18 riconfigurazione guidata a step         // 0 QLog, 1 Log4OM, 2 ADIF   // test di collaudo automatici (log verboso)
   qint64 m_nbmLastRxAudioMs {0};              // ultimo blocco audio ricevuto (controllo "nessun audio")
   bool    m_nbmExitConfirmed=false;  // NBMODES-IC8TEM: chiusura gia' confermata (o chiesta via UDP)
   bool    m_txFirst;

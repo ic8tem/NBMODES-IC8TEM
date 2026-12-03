@@ -32,6 +32,27 @@ extern "C" {
                 double * poloffset, double * xnr, bool extraazel, double * techo, double * width1,
                 double * width2, bool bTx, const char * AzElFileName,
                 const char * jpleph, int * ephemeris_result);
+  void nbm_set_trx(double v);   // NBMODES-IC8TEM: temperatura di rumore per banda (0 = default 80 K)
+}
+
+namespace
+{
+  // NBMODES: temperatura di rumore di sistema per banda, da NBM/EME/Trx/<banda> (default 80 K,
+  // = WSJT-X e MSHV). La banda si ricava dalla frequenza della Luna.
+  double nbmTrxForFreq (double freqMoonHz, QSettings * s)
+  {
+    QString band {"144"};
+    auto const f = freqMoonHz;
+    if (f >= 10000e6)      band = "10000";
+    else if (f >= 5000e6)  band = "5760";
+    else if (f >= 2000e6)  band = "2300";
+    else if (f >= 1000e6)  band = "1296";
+    else if (f >= 400e6)   band = "432";
+    else if (f >= 100e6)   band = "144";
+    else if (f >= 60e6)    band = "70";
+    else                   band = "50";
+    return s ? s->value ("NBM/EME/Trx/" + band, 80.0).toDouble () : 80.0;
+  }
 }
 
 namespace
@@ -178,7 +199,8 @@ auto Astro::astroUpdate(QDateTime const& t, QString const& mygrid, QString const
   SettingsGroup g (settings_, "Configuration");
   bool extraazel=settings_->value("AzElExtraLines",false).toBool();
   
-  // changed argument from &dgrd to &m_dgrd added for Bob KA1GT 
+  // changed argument from &dgrd to &m_dgrd added for Bob KA1GT
+  nbm_set_trx (nbmTrxForFreq (static_cast<double> (freq_moon), settings_));
   astrosub(nyear, month, nday, uth, static_cast<double> (freq_moon),
            mygrid.toLatin1 ().data (),
            hisgrid.toLatin1().data(), use_home_coordinates, home_latitude, home_longitude,
@@ -354,6 +376,7 @@ auto Astro::astroUpdate(QDateTime const& t, QString const& mygrid, QString const
         int nmin {target_date_time.time().minute()};
         double sec {target_date_time.time().second() + 0.001*target_date_time.time().msec()};
         double uth {nhr + nmin/60.0 + sec/3600.0};
+        nbm_set_trx (nbmTrxForFreq (static_cast<double> (freq_moon), settings_));
         astrosub(nyear, month, nday, uth, static_cast<double> (freq_moon),
                   mygrid.toLatin1 ().data (),
                   hisgrid.toLatin1().data(), use_home_coordinates, home_latitude, home_longitude,

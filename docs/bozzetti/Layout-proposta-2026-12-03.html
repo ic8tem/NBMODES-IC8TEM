@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>NBMODES-IC8TEM — proposta layout finestra principale (3/12)</title>
+<style>
+  :root{
+    --bg:#1b1f24; --panel:#232a31; --panel2:#2b333c; --line:#3a444f; --txt:#dfe6ee;
+    --muted:#9aa7b4; --accent:#1e6fd9; --green:#27ae60; --red:#c0392b; --amber:#e67e22; --violet:#8e44ad;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#11151a;color:var(--txt);font:13px/1.4 "Segoe UI",system-ui,sans-serif;padding:18px}
+  .cap{max-width:1180px;margin:0 auto 10px;color:var(--muted)}
+  .cap b{color:var(--txt)}
+  .win{max-width:1180px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  /* fascia sopra (invariata) */
+  .topbar{background:var(--panel2);border-bottom:1px solid var(--line);padding:6px 10px;display:flex;gap:14px;align-items:center;color:var(--muted)}
+  .topbar .menu{display:flex;gap:12px}
+  .topbar .ro{margin-left:auto;display:flex;gap:16px;align-items:center}
+  .tag{background:#11151a;border:1px solid var(--line);border-radius:5px;padding:2px 8px;color:var(--txt)}
+  .unchanged{font-size:11px;color:#6d7a86;font-style:italic;margin-left:6px}
+  /* corpo: sinistra | card | pillole */
+  .body{display:grid;grid-template-columns:1fr 250px 58px;gap:8px;padding:8px}
+  .left{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .decод,.decod{background:#10161c;border:1px solid var(--line);border-radius:6px;min-height:300px;display:flex;flex-direction:column}
+  .zonehdr{padding:5px 9px;color:var(--muted);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+  .decbody{flex:1;padding:8px 10px;font-family:"Cascadia Code",Consolas,monospace;font-size:12px;overflow:hidden}
+  .dl{white-space:pre;color:#cfe3ff}
+  .dl .cq{color:#7fd38a}.dl .me{color:#ffd479}.dl .psk{color:var(--green)}.dl .grey{color:#7a8894}
+  .msgs{background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:150px;padding:8px 10px}
+  .msgrow{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}
+  .btn{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:4px 10px;color:var(--txt);font-size:12px}
+  .btn.p{background:var(--accent);border-color:var(--accent)}
+  .inp{flex:1;min-width:120px;background:#10161c;border:1px solid var(--line);border-radius:5px;padding:5px 8px;color:var(--txt)}
+  .vol{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:11px;margin-top:6px}
+  .slider{width:80px;height:5px;background:var(--line);border-radius:3px;position:relative}
+  .slider i{position:absolute;left:50%;top:-4px;width:11px;height:13px;background:var(--txt);border-radius:3px}
+  .pill60{background:var(--red);color:#fff;border-color:var(--red)}
+  /* colonna card comprimibili */
+  .cards{display:flex;flex-direction:column;gap:7px;min-width:0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .card>h4{margin:0;padding:6px 9px;background:var(--panel2);font-size:12px;display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+  .card>h4 .chev{color:var(--muted);transition:transform .15s}
+  .card.collapsed>.cc{display:none}
+  .card.collapsed>h4 .chev{transform:rotate(-90deg)}
+  .cc{padding:7px 9px;font-size:12px;color:var(--muted)}
+  .kv{display:flex;justify-content:space-between;margin:3px 0}
+  .kv b{color:var(--txt);font-weight:600}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  /* striscia pillole verticale */
+  .pills{background:var(--panel);border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:7px 6px}
+  .pills .sep{height:1px;background:var(--line);margin:4px 2px}
+  .pills .lab{font-size:9px;color:#6d7a86;text-align:center;text-transform:uppercase;letter-spacing:.5px}
+  .vp{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:5px 0;text-align:center;font-size:12px;font-weight:600;color:var(--txt)}
+  .vp.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .vp.m{font-size:11px}
+  /* fascia sotto (invariata) */
+  .botbar{background:var(--panel2);border-top:1px solid var(--line);padding:5px 10px;display:flex;gap:16px;color:var(--muted);font-size:11px}
+  .note{max-width:1180px;margin:12px auto 0;color:var(--muted);font-size:12px}
+  .note b{color:var(--txt)}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:11px}
+</style>
+</head>
+<body>
+  <div class="cap"><b>NBMODES-IC8TEM — proposta di layout</b> (dal tuo disegno del 3/12): fasce sopra/sotto invariate · a sinistra finestre decod + zona messaggi/controlli · colonna di card <b>comprimibili</b> · striscia <b>pillole bande/modi</b> verticale a destra.</div>
+
+  <div class="win">
+    <!-- fascia sopra -->
+    <div class="topbar">
+      <div class="menu"><span>File</span><span>Vista</span><span>Modo</span><span>Decodifica ▾</span><span>Strumenti</span><span>Aiuto</span></div>
+      <div class="ro">
+        <span class="tag">144.174.000</span>
+        <span class="tag">IC-9700 · RX</span>
+        <span class="unchanged">fascia sopra — da lasciare com'è</span>
+      </div>
+    </div>
+
+    <div class="body">
+      <!-- SINISTRA -->
+      <div class="left">
+        <div class="decod">
+          <div class="zonehdr"><span>Finestre decodifiche</span><span>Band Activity · Rx Frequency</span></div>
+          <div class="decbody">
+<div class="dl"><span class="grey">1421  -12  0.2 1500 ~</span>  <span class="cq">CQ IK7XYZ JN80</span></div>
+<div class="dl"><span class="grey">1421  -08  0.1  980 ~</span>  <span class="me">IC8TEM SP9ABC KN09</span></div>
+<div class="dl"><span class="grey">1421  -15  0.3 1750 ~</span>  YO2XYZ DL1ABC -14    <span class="psk">✓PSK</span></div>
+<div class="dl"><span class="grey">1420  -18  0.4 2100 ~</span>  OH9ZZZ KP36 <span class="grey">L</span>   <span class="psk">✓PSK</span></div>
+<div class="dl"><span class="grey">1420  -05  0.1 1200 ~</span>  CQ DX EA8XYZ IL18</div>
+<div class="dl" style="opacity:.5">…</div>
+          </div>
+        </div>
+        <div class="msgs">
+          <div class="zonehdr" style="border:0;padding:0 0 4px"><span>Zona per messaggi, controlli e quanto serve</span></div>
+          <div class="msgrow">
+            <span class="btn">CQ</span><span class="btn">Rispondi</span><span class="btn">RR73</span>
+            <span class="btn p">Abilita Tx</span><span class="btn">Caccia W&amp;P+ ⚙</span><span class="btn">Stop</span>
+          </div>
+          <div class="msgrow">
+            <span style="color:var(--muted);font-size:11px">DX</span><input class="inp" value="SP9ABC" style="max-width:110px">
+            <span style="color:var(--muted);font-size:11px">Loc</span><input class="inp" value="KN09" style="max-width:80px">
+            <span style="color:var(--muted);font-size:11px">Tx1…Tx6 · auto-seq</span>
+          </div>
+          <div class="vol">
+            Vol RX <div class="slider"><i></i></div> 0 dB
+            <span class="btn pill60">−60 dB</span>
+            <span style="margin-left:10px">Vol TX</span><div class="slider"><i style="left:70%"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLONNA CARD COMPRIMIBILI -->
+      <div class="cards">
+        <div class="card">
+          <h4><span class="chev">▾</span> Stato della radio</h4>
+          <div class="cc">
+            <div class="kv"><span>Radio</span><b>IC-9700</b></div>
+            <div class="kv"><span>Freq</span><b>144.174.000</b></div>
+            <div class="kv"><span>Modo</span><b>USB · RX</b></div>
+            <div class="kv"><span>Rotore</span><b>12° / 0°</b></div>
+          </div>
+        </div>
+        <div class="card">
+          <h4><span class="chev">▾</span> Multi Answer</h4>
+          <div class="cc">
+            <div class="kv"><span>Stato</span><b style="color:var(--green)">attivo · 3 slot</b></div>
+            <div class="kv"><span>In coda</span><b>SP9ABC · YO2XYZ</b></div>
+          </div>
+        </div>
+        <div class="card collapsed">
+          <h4><span class="chev">▾</span> FT8 Activity</h4>
+          <div class="cc">
+            <div class="kv"><span>QSO</span><b>18</b></div>
+            <div class="kv"><span>Mult</span><b>12</b></div>
+          </div>
+        </div>
+        <div class="card">
+          <h4><span class="chev">▾</span> Filtri</h4>
+          <div class="cc">
+            <div class="kv"><span>Nascondi lavorati</span><b>sì</b></div>
+            <div class="kv"><span>Solo LoTW</span><b>no</b></div>
+            <div class="kv"><span>Continenti</span><b>tutti</b></div>
+          </div>
+        </div>
+        <div style="color:#6d7a86;font-size:10px;text-align:center;font-style:italic">le card si aprono/chiudono dal titolo</div>
+      </div>
+
+      <!-- STRISCIA PILLOLE VERTICALE -->
+      <div class="pills">
+        <div class="lab">Bande</div>
+        <div class="vp on">2m</div>
+        <div class="vp">70cm</div>
+        <div class="vp">23cm</div>
+        <div class="vp">6m</div>
+        <div class="vp">4m</div>
+        <div class="sep"></div>
+        <div class="lab">Modi</div>
+        <div class="vp m on">FT8</div>
+        <div class="vp m">FT4</div>
+        <div class="vp m">Q65</div>
+        <div class="vp m">MSK</div>
+      </div>
+    </div>
+
+    <!-- fascia sotto -->
+    <div class="botbar">
+      <span>Ricezione</span><span>14.2 dB</span><span>UTC 14:21:03</span>
+      <span style="margin-left:auto" class="unchanged">fascia sotto — da lasciare com'è</span>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Cosa applica il bozzetto</b> rispetto al tuo disegno:
+    <div class="legend">
+      <span>• fasce sopra/sotto invariate</span>
+      <span>• finestre decod (grande) + zona messaggi/controlli sotto</span>
+      <span>• card destre <b>comprimibili</b> (clic sul titolo): Stato radio · Multi Answer · FT8 Activity · Filtri</span>
+      <span>• pillole <b>bande + modi</b> in striscia verticale sul bordo destro, sempre visibili</span>
+    </div>
+    <div style="margin-top:6px"><span class="dot" style="background:var(--violet)"></span>viola=aereo ora · <span class="dot" style="background:var(--red)"></span>rosso=≤3min · <span class="dot" style="background:var(--amber)"></span>arancio=piano · <span class="dot" style="background:var(--green)"></span>✓PSK verde (indicatori già nel programma).</div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.card>h4').forEach(h=>h.addEventListener('click',()=>h.parentElement.classList.toggle('collapsed')));
+  </script>
+</body>
+</html>
