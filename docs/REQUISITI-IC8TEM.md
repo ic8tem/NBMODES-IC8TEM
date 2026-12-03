@@ -30,7 +30,6 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 | R12 | rotore rotctld (clic→azimut, «fuori lobo») | 90% | prova col rotore | — |
 | L7 | log a QRZ Logbook + Club Log | 90% | prova con credenziali | — |
 | D10 | Decodium (Qt6) fase tardiva | 90% | prova in aria (non parte su Win7) | — |
-| X8 | collaboratori GitHub (l-papadopol, IZ0JNY) | 50% | tua conferma accesso | — |
 | L2a | lingue da WSJT-X/JTDX/MSHV (14 WSJT-X attive) | 40% | .ts di JTDX/MSHV in LANGUAGES | — |
 | N5 | falsi nei modi MS | 15% | WAV MS reali con false decodifiche | — |
 | B2 | crossband RX/TX (QO-100/RS-44) | 10% | meccanismo split/transverter | — |
