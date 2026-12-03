@@ -6942,7 +6942,20 @@ void MainWindow::nbmSetupEme ()
 // esterno, con ripiego sul browser di sistema. URL modificabile in NBM/EME/ChatUrl.
 void MainWindow::nbmEmeChat ()
 {
-  QString const url = m_settings->value ("NBM/EME/ChatUrl", "https://www.emechat.com").toString ();
+  // emechat.com ha una pagina per banda: /chat/144 (ponte alla chat N0UK), /chat/432, /chat/1296,
+  // /chat/2300, /chat/5760, /chat/10000. Apro quella della banda su cui sono.
+  auto const rx = m_operatingFrequency.rx ();
+  QString band = "144";
+  if (rx >= 10000000000LL)      band = "10000";
+  else if (rx >= 5000000000LL)  band = "5760";
+  else if (rx >= 2000000000LL)  band = "2300";
+  else if (rx >= 1000000000LL)  band = "1296";
+  else if (rx >= 400000000LL)   band = "432";
+  else if (rx >= 100000000LL)   band = "144";
+  else if (rx >= 60000000LL)    band = "70";
+  else                          band = "50";
+  QString url = m_settings->value ("NBM/EME/ChatUrl", "https://emechat.com/chat/{band}").toString ();
+  url.replace ("{band}", band);
   bool ok = false;
 #ifdef Q_OS_WIN
   ok = QProcess::startDetached ("cmd", {"/c", "start", "msedge", url});
