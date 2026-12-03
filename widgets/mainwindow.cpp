@@ -8933,7 +8933,15 @@ void MainWindow::guiUpdate()
 
     bool b=("FT8"==m_mode or "FT4"==m_mode or "Q65"==m_mode or "JT65"==m_mode or "JT9"==m_mode) and nbm::shown (ui->cbAutoSeq)
         && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ();
-    if(is_73 and (m_config.disable_TX_on_73() or b)) {
+    // IC8TEM-Claude (miglioria 3/12): in Multi Answer a slot simultanei (MAP) NON applicare
+    // il "disable TX on 73" ne' il reset a CQ. La MA trasmette RR73 (e l'SMSG "<a> RR73; <b> <me> rpt")
+    // a OGNI periodo ed e' nbmMaMultiStep a gestire la sequenza e il ritorno al CQ a coda vuota.
+    // Senza questo guardiano, dopo ogni RR73 il programma faceva auto_tx_mode(false)+Tx6 e la TX si
+    // spegneva ("si e' fermato e non va avanti" / "di nuovo non e' partito"); inoltre l'SMSG compound,
+    // che inizia con RR73, veniva costruito ma non emesso. Il percorso seriale (slot effettivi <=1) e
+    // l'FT8 normale restano invariati: nbmMaTxMsgs e' pieno solo quando guida la MA simultanea.
+    bool const nbmMaDriving = m_nbmMaOn && nbmMaSlotsEffective () > 1 && !m_nbmMaTxMsgs.isEmpty ();
+    if(is_73 and (m_config.disable_TX_on_73() or b) and !nbmMaDriving) {
       m_nextCall="";  //### Temporary: disable use of "TU;" messages;
       if(m_nextCall!="") {
         useNextCall();
