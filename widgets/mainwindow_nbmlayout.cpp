@@ -5207,8 +5207,8 @@ void MainWindow::nbmSetupAircraft ()
     });
   auto * ftActivityOpt = new QAction {tr ("FT8 Activity options…"), this};
   connect (ftActivityOpt, &QAction::triggered, this, [this] {nbmActivityOptions ();});
-  ui->menuTools->addAction (ftActivityOpt);
-  ui->menuTools->addAction (ftActivityAction);
+  if (m_nbmFt8Menu) {m_nbmFt8Menu->addSeparator (); m_nbmFt8Menu->addAction (ftActivityAction); m_nbmFt8Menu->addAction (ftActivityOpt);}
+  else {ui->menuTools->addAction (ftActivityAction); ui->menuTools->addAction (ftActivityOpt);}
   // FT8 Activity e' l'evento del mercoledi': se all'avvio e' accesa ma oggi non e' mercoledi',
   // la spengo per oggi (senza salvare, cosi' torna attiva il prossimo mercoledi') e avviso con un popup.
   // Evita di restare bloccati a 1 slot nel Multi Answer un giorno qualsiasi (richiesta IC8TEM 3/12).
