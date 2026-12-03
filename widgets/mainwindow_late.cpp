@@ -272,11 +272,15 @@ void MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines,
       }
       ++added;
       ++m_nbmLateAdded;
-      // #9: validazione su richiesta (solo conferma, mai auto-sequenza): accoda il mittente della riga tardiva
+      // #9: validazione su richiesta (solo conferma, mai auto-sequenza): accoda il mittente della riga tardiva.
+      // IC8TEM-Claude (3/12, richiesta IC8TEM): la validazione PSKReporter si fa SOLO per segnali deboli,
+      // con intensita' (SNR) <= -20 dB, dove la conferma serve davvero; i segnali piu' forti sono gia'
+      // affidabili e non vanno interrogati (meno richieste di rete, meno carico su PSKReporter).
       if (m_nbmPskVal)
         {
           auto const f = parseDecodedMessage (msg);
-          if (!f.cq && !f.sender.isEmpty () && f.sender != m_config.my_callsign ())
+          DecodedText const snrDt {l};
+          if (!f.cq && !f.sender.isEmpty () && f.sender != m_config.my_callsign () && snrDt.snr () <= -20)
             m_nbmPskVal->request (f.sender);
         }
       // stessa riga del decoder con la marca "L" (tardiva): Attivita' di banda e ALL.TXT, niente auto-sequenza
