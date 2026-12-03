@@ -11,10 +11,12 @@
 #include "widgets/NbmLogUpload.hpp"
 #include "widgets/NbmKeychain.hpp"
 #include "Configuration.hpp"
+#include "MultiSettings.hpp"
 #include "models/Bands.hpp"
 #include "Radio.hpp"
 #include "qt_helpers.hpp"
 #include <QAction>
+#include <QCursor>
 #include <QCheckBox>
 #include <QDateTime>
 #include <QHeaderView>
@@ -80,8 +82,11 @@ void MainWindow::nbmSetupNewFeatures ()
   // ---- R12: rotore (rotctld di Hamlib) ----
   m_nbmRotator = new nbm::Rotator {this};
   {
+    // protocollo: "pst" = PstRotator UDP (predefinito per la stazione IC8TEM), "rotctld" = Hamlib TCP
+    bool const pst = m_settings->value ("NBM/Rotor/Proto", "pst").toString () != "rotctld";
+    m_nbmRotator->setProtocol (pst ? nbm::Rotator::PstRotatorUdp : nbm::Rotator::Rotctld);
     auto const host = m_settings->value ("NBM/Rotor/Host", "127.0.0.1").toString ();
-    auto const port = quint16 (m_settings->value ("NBM/Rotor/Port", 4533).toUInt ());
+    auto const port = quint16 (m_settings->value ("NBM/Rotor/Port", pst ? 12040 : 4533).toUInt ());
     m_nbmRotator->setServer (host, port);
   }
   connect (m_nbmRotator.data (), &nbm::Rotator::position, this, [this] (int az) {m_nbmRotorAz = az;});
@@ -158,7 +163,59 @@ void MainWindow::nbmSetupNewFeatures ()
     if (auto * m = menu_of (ui->actionAstronomical_data)) m->addMenu (sub);
   }
 
-  LOG_INFO ("Funzioni nuove 1.1.1 collegate: N7 chi mi sente, N8 tropo/Es, R12 rotore, L7 invio log");
+  // ---- U8: profili di stazione a un clic ----
+  // Ogni profilo e' una Configurazione di WSJT-X (radio, audio, tutto). Lo switch usa
+  // MultiSettings::select_configuration, cioe' lo stesso meccanismo sicuro del menu
+  // "Configurazioni": qui non tocchiamo mai radio o audio, cambiamo solo profilo con un clic.
+  {
+    auto * menu = menuBar ()->addMenu (tr ("&Profiles"));
+    menu->setToolTipsVisible (true);
+    connect (menu, &QMenu::aboutToShow, this, [this, menu] {
+        menu->clear ();
+        // nomi come memorizzati nell'INI (ampersand gia' in forma escaped: vanno bene
+        // sia per il confronto sia come testo del menu, dove '&&' e' un '&' letterale)
+        QString current = m_multi_settings->configuration_name ();
+        QStringList others;
+        {
+          QSettings probe {m_multi_settings->settings ()->fileName (), QSettings::IniFormat};
+          probe.beginGroup ("MultiSettings");
+          if (current.isEmpty ()) current = probe.value ("CurrentName", tr ("Default")).toString ();
+          others = probe.childGroups ();
+          probe.endGroup ();
+        }
+        QStringList all;
+        all << current;
+        for (auto const& n : others) if (n != current && !all.contains (n)) all << n;
+        all.sort (Qt::CaseInsensitive);
+        for (auto const& name : all)
+          {
+            auto * a = menu->addAction (name);
+            a->setCheckable (true);
+            bool const isCur = (name == current);
+            a->setChecked (isCur);
+            a->setEnabled (!isCur);          // il profilo attivo non e' cliccabile
+            if (!isCur)
+              connect (a, &QAction::triggered, this, [this, name] {
+                  // lo stesso switch del menu Configurazioni: chiude e riapre con radio/audio del profilo
+                  m_multi_settings->select_configuration (name);
+                });
+          }
+        if (all.size () < 2)
+          {
+            menu->addSeparator ();
+            auto * hint = menu->addAction (tr ("Create more profiles from Configurations…"));
+            connect (hint, &QAction::triggered, this, [this] {ui->menuConfig->exec (QCursor::pos ());});
+          }
+        else
+          {
+            menu->addSeparator ();
+            auto * manage = menu->addAction (tr ("Manage profiles (Configurations)…"));
+            connect (manage, &QAction::triggered, this, [this] {ui->menuConfig->exec (QCursor::pos ());});
+          }
+      });
+  }
+
+  LOG_INFO ("Funzioni nuove 1.1.1 collegate: N7 chi mi sente, N8 tropo/Es, R12 rotore, L7 invio log, U8 profili");
 }
 
 // chiamata dal percorso delle decodifiche FT8/FT4: alimenta l'avviso tropo/Es con le stazioni sentite

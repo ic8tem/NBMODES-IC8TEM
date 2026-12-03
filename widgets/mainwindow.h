@@ -1465,6 +1465,13 @@ private:
   void nbmApplyTooltips ();
   void nbmApplyLogFilter ();
   bool nbmDialDigitClick (QMouseEvent *);
+  double nbmFreqDigitWeightAt (int xInLabel) const;  // F1: peso in Hz della cifra sotto la x data (0 = non su una cifra)
+  void nbmWheelApply ();                             // F1: invia alla radio la frequenza impostata con la rotella
+  void nbmActivityLogged (QString const& grid);     // #1: un QSO loggato entra nel tabellone FT8 Activity
+  void nbmActivityRefresh ();                        // #1: aggiorna le etichette del tabellone
+  void nbmActivityReset ();                          // #1: azzera il tabellone
+  void nbmActivityFiltersOff ();                     // #2: spegne LoTW, Filtri e Nascondi gia' lavorati
+  void nbmAircraftOptions ();                         // #5/#7: finestra Opzioni Aircraft a linguette (Aircraft/Rotore)
   void nbmApplyDecodeColors (QString const& theme);
   void nbmApplyWorkedStyle ();
   nbm::PskHeard * m_nbmPsk {nullptr};
@@ -1550,6 +1557,14 @@ private:
   QString m_nbmFastModeLabel;
   Frequency m_nbmFastFreqOverride {0};
   bool m_nbmSecondChannelLine {false};               // frequenza da scrivere in ALL.TXT per il secondo canale
+  int m_nbmWheelAccum {0};                           // F1: accumulo dei 120 per notch (rotelle hi-res, touchpad)
+  Frequency m_nbmWheelTarget {0};                    // F1: frequenza di dial (corretta) in corso di modifica con la rotella
+  QTimer * m_nbmWheelTimer {nullptr};                // F1: invio alla radio 150 ms dopo l'ultimo scatto
+  int m_nbmActQso {0};                               // #1: QSO del tabellone FT8 Activity
+  QSet<QString> m_nbmActMults;                       // #1: quadrati a 4 lavorati (moltiplicatori)
+  QPointer<QLabel> m_nbmActScore;                    // #1: riga QSO/Mult/Punti
+  QPointer<QLabel> m_nbmActList;                     // #1: elenco dei moltiplicatori
+  QPointer<QCheckBox> m_nbmFilterBox;                // #2: casella «Filtri» (per spegnerla dal tabellone)
   QPointer<nbm::MshvEngine> m_nbmMshv2;
   QPointer<nbm::PingDisplay> m_nbmPing2;             // display MS del secondo canale              // decoder del secondo canale SDR (doppio ascolto)
   QVector<short> m_nbmCh2Buf;

@@ -24,7 +24,7 @@ jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: 1.1.1${{ inputs.suffix }}
+      version: 1.2.0${{ inputs.suffix }}
       hamlib_branch: ${{ inputs.hamlib_branch || '4.7.2' }}
       artifact_retention_days: 30
 
@@ -32,15 +32,15 @@ jobs:
     needs: windows
     runs-on: ubuntu-latest
     env:
-      NBM_VERSION: 1.1.1${{ inputs.suffix }}
+      NBM_VERSION: 1.2.0${{ inputs.suffix }}
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.1.1${{ inputs.suffix }}-windows-x86_64-installer
+          name: wsjtx-1.2.0${{ inputs.suffix }}-windows-x86_64-installer
           path: out
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.1.1${{ inputs.suffix }}-windows-x86_64-update
+          name: wsjtx-1.2.0${{ inputs.suffix }}-windows-x86_64-update
           path: out
       - name: Draft release (owner only)
         env:
@@ -49,6 +49,30 @@ jobs:
           ls -la out
           cat > notes.md <<'NOTE'
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
+
+          1.2.0 (2/12 notte - 3/12). Grosso blocco di funzioni nuove, tutte da provare in aria. Nuovo dalla 1.1.1:
+          - U8 PROFILI DI STAZIONE a un clic (menu «Profili»): elenca le Configurazioni di WSJT-X, l'attiva e'
+            spuntata, le altre si cambiano con un clic (stesso switch sicuro del menu Configurazioni: radio, audio
+            e tutto il profilo; nessuna impostazione toccata a mano).  [codifica 100% / aria da provare]
+          - F1 ROTELLA DEL MOUSE SULLA FREQUENZA (come MSHV-IC8TEM): agisce col mouse sopra la QRG senza clic prima;
+            sopra una cifra cambia quella cifra, altrove +/-1 kHz; niente in TX; i notch si sommano (rotelle hi-res e
+            touchpad non saltano piu'); va alla radio una sola volta 150 ms dopo l'ultimo scatto.  [100% / aria]
+          - #1 TABELLONE FT8 ACTIVITY (mercoledi'): QSO, moltiplicatori (quadrati a 4) e punteggio = QSO x mult,
+            con elenco dei moltiplicatori e tasto Azzera; si aggiorna a ogni QSO loggato in FT8/FT4.  [100% / aria]
+          - #2 FILTRI: tasto «Mostra tutte le stazioni» che spegne in un colpo solo LoTW, Filtri e Nascondi gia' lavorati.
+          - #3 report consegne su due righe (per stringere la finestra) · #4 FL con la quota in METRI nel popup aircraft.
+          - #5/#7 AIRCRAFT SCATTER: finestra «Opzioni» a linguette (angolo di arrivo ottimale 3°, scarta oltre 8°,
+            maschera orizzonte, quota massima, corridoio, durata) + linguetta ROTORE.  [aria da provare]
+          - #6 ROTORE PstRotator via UDP (porta 12040, formato <PST>...): il tasto «Punta il rotore» del popup
+            aircraft e la linguetta Rotore; rotctld di Hamlib resta come alternativa.  [100% / aria]
+          - #11 nei modi MS (MSK144, FSK441, JT6M, JTMS, ISCAT) si apre il DISPLAY MS ideato per NBMODES al posto
+            della vecchia «Grafico veloce» di WSJT-X, che non compare piu'.  [100% / aria]
+          - V3 MARCA DELLA BUILD anche nel titolo della finestra (ufficiale / di prova / modificata, con #CI).
+          - Strumento interno di audit delle Impostazioni (per rivedere la formattazione delle linguette).
+          Firma SHA-256 di ogni file come nella 1.1.1 (verifica con certutil -hashfile <file> SHA256).
+          In coda per il prossimo build: chat KST e chat N0UK EME (bozzetti approvati), validazione PSKReporter
+          delle decodifiche deboli, riconoscitore MS a priori. Audit formattazione Impostazioni: le linguette sono
+          strutturalmente a posto; lo spazio vuoto compare solo se la finestra e' piu' grande del contenuto (da rifinire).
 
           1.1.1 (2/12 primo pomeriggio). In piu' rispetto alla 1.1.0:
           - CORREZIONE: le righe «L» della fase tardiva ora si cliccano sempre (nello slot opposto il doppio clic

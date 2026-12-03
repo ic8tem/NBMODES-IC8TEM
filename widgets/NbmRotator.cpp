@@ -47,12 +47,29 @@ namespace nbm
     sock_->write (cmd);
   }
 
-  void Rotator::turnTo (int azimuth)
+  void Rotator::sendPst (int azimuth, int elevation)
   {
+    if (!udp_) udp_ = new QUdpSocket {this};
     int const a = ((azimuth % 360) + 360) % 360;
-    LOG_INFO ("ROTORE: antenna verso " << a << " gradi");
-    send (QByteArray {"P "} + QByteArray::number (a) + " 0\n");
+    int const e = qBound (0, elevation, 90);
+    // formato di tracking di PstRotator (Setup -> UDP control), ASCII
+    QByteArray const dg = QStringLiteral ("<PST><TRACK>0</TRACK><AZIMUTH>%1</AZIMUTH><ELEVATION>%2</ELEVATION></PST>")
+      .arg (a).arg (e).toLatin1 ();
+    auto const n = udp_->writeDatagram (dg, QHostAddress {host_}, port_);
+    LOG_INFO ("ROTORE: PstRotator UDP " << host_.toStdString () << ":" << port_ << " az " << a << " el " << e
+              << (n < 0 ? " (invio fallito)" : ""));
+    if (n < 0) Q_EMIT failed (udp_->errorString ());
+    else {az_ = a; Q_EMIT position (az_);}
   }
 
-  void Rotator::poll () {send ("p\n");}
+  void Rotator::turnTo (int azimuth, int elevation)
+  {
+    if (proto_ == PstRotatorUdp) {sendPst (azimuth, elevation); return;}
+    int const a = ((azimuth % 360) + 360) % 360;
+    int const e = qBound (0, elevation, 90);
+    LOG_INFO ("ROTORE: antenna verso " << a << " gradi, el " << e);
+    send (QByteArray {"P "} + QByteArray::number (a) + " " + QByteArray::number (e) + "\n");
+  }
+
+  void Rotator::poll () {if (proto_ == Rotctld) send ("p\n");}
 }

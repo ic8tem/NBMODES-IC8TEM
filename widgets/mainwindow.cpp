@@ -96,6 +96,7 @@
 #include "helper_functions.h"
 #include "PerformanceTrace.hpp"
 #include "revision_utils.hpp"
+#include "nbm_build_info.h"   // V3: marca della build nel titolo (ufficiale/di prova/modificata + CI)
 #include "widgets/NbmRotator.hpp"
 #include "widgets/NbmLogUpload.hpp"
 #include "qt_helpers.hpp"
@@ -1288,7 +1289,10 @@ MainWindow::MainWindow(QDir const& temp_directory,
       setDecodedTextFont (jttyDisplayFont ());
     });
 
-  setWindowTitle (branded_program_title ());
+  // V3: nel titolo anche la marca della build, cosi' si sa sempre quale versione gira
+  setWindowTitle (branded_program_title (QString {NBM_BUILD_CI_RUN[0]
+      ? QStringLiteral ("· %1 #%2").arg (QStringLiteral (NBM_BUILD_KIND), QStringLiteral (NBM_BUILD_CI_RUN))
+      : QStringLiteral ("· %1 %2").arg (QStringLiteral (NBM_BUILD_KIND), QStringLiteral (NBM_BUILD_SHORT))}));
 
   connect(m_decoderBackend.get (), &DecoderBackend::processStarted, this, [this] {
       if (!m_startup_decoder_reported)
@@ -5193,7 +5197,8 @@ void MainWindow::on_actionEcho_Graph_triggered()
 
 void MainWindow::on_actionFast_Graph_triggered()
 {
-  m_fastGraph->showNormal();
+  // #11: la vecchia FastGraph di WSJT-X non si apre piu'; apro il display MS ideato per NBMODES
+  nbmShowMsDisplaySoon ();
 }
 
 void MainWindow::on_actionSolve_FreqCal_triggered()
@@ -11030,24 +11035,36 @@ void MainWindow::on_RoundRobin_currentTextChanged(QString)
 
 void MainWindow::wheelEvent(QWheelEvent *event)         // mouse wheel events
 {
-  if(ui->labDialFreq->hasFocus()) {                         // kHz + or -
-    Frequency dial_frequency {m_rigState.ptt () ?
-        (m_rigState.split () ? m_operatingFrequency.correctedTx ()
-                            : m_operatingFrequency.tx ()) :
-        m_operatingFrequency.correctedRx ()};
-    if (event->angleDelta().x() > 2 or event->angleDelta().y() > 2) {
-      dial_frequency = dial_frequency + 1000;
-    } else if (event->angleDelta().x() < -2 or event->angleDelta().y() < -2) {
-      dial_frequency = dial_frequency - 1000;
+  // F1 (come MSHV-IC8TEM, richiesta DK5EW): la rotella sulla frequenza funziona appena il mouse e'
+  // sopra la QRG, senza clic prima. Sopra una cifra cambia quella cifra (coerente con i clic G19),
+  // altrove +/-1 kHz. Niente in trasmissione. I 120 per scatto si sommano (rotelle hi-res e touchpad
+  // mandano frazioni). La frequenza nuova si vede subito; va alla radio 150 ms dopo l'ultimo scatto,
+  // una sola volta e per il solo valore (il Doppler la tratta come una frequenza scritta).
+  if (ui->labDialFreq->underMouse () && !m_rigState.ptt ()) {
+    int const dy = event->angleDelta ().y () ? event->angleDelta ().y () : event->angleDelta ().x ();
+    if (dy == 0) { QMainWindow::wheelEvent (event); return; }
+    m_nbmWheelAccum += dy;
+    int const steps = m_nbmWheelAccum / 120;              // un notch = 120
+    if (steps == 0) { event->accept (); return; }         // sotto un notch: accumula e aspetta
+    m_nbmWheelAccum -= steps * 120;
+    Frequency const base = m_nbmWheelTarget ? m_nbmWheelTarget : m_operatingFrequency.correctedRx ();
+    double weight = 1000.0;                               // altrove: 1 kHz a scatto
+    double const w = nbmFreqDigitWeightAt (ui->labDialFreq->mapFromGlobal (event->globalPosition ().toPoint ()).x ());
+    if (w > 0.0) weight = w;                              // sopra una cifra: quella cifra
+    qint64 nf = qint64 (base) + qint64 (weight) * steps;
+    if (nf < 1) nf = 1;
+    m_nbmWheelTarget = Frequency (nf);
+    ui->labDialFreq->setText (Radio::pretty_frequency_MHz_string (m_nbmWheelTarget));   // subito a video
+    if (!m_nbmWheelTimer) {
+      m_nbmWheelTimer = new QTimer (this);
+      m_nbmWheelTimer->setSingleShot (true);
+      connect (m_nbmWheelTimer, &QTimer::timeout, this, [this] {nbmWheelApply ();});
     }
-    Frequency requested_frequency = dial_frequency;
-    requested_frequency -= m_operatingFrequency.correctedRx () - m_operatingFrequency.rx ();
-    if (requestNominalFrequencyChange (requested_frequency, FrequencyRequestOrigin::User)) {
-      ui->labDialFreq->setText (Radio::pretty_frequency_MHz_string (dial_frequency));
-      setXIT (ui->TxFreqSpinBox->value ());
-    }
-    ui->labDialFreq->clearFocus();
+    m_nbmWheelTimer->start (150);
+    event->accept ();
+    return;
   }
+  QMainWindow::wheelEvent (event);
 }
 
 void MainWindow::mousePressEvent(QMouseEvent *event)    // mouse press events
@@ -11430,6 +11447,9 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
       MessageBox::warning_message (this, tr ("Log file error"),
                                    tr ("Cannot write to \"%1\"").arg (m_logBook.path ()));
     }
+
+  // #1 FT8 Activity: ogni QSO loggato in FT8/FT4 entra nel tabellone (QSO e moltiplicatori)
+  if (mode.startsWith ("FT", Qt::CaseInsensitive)) nbmActivityLogged (grid);
 
   m_messageClient->qso_logged (QSO_date_off, call, grid, dial_freq, mode, rpt_sent, rpt_received
                                , tx_power, comments, name, QSO_date_on, operator_call, my_call, my_grid
@@ -12134,7 +12154,7 @@ void MainWindow::fast_config(bool b)
   setTrPeriodVisible(b);
   if(b and (m_bFast9 or m_mode=="MSK144")) {
     m_wideGraph->hide();
-    m_fastGraph->showNormal();
+    nbmShowMsDisplaySoon ();   // #11: display MS al posto della FastGraph
   } else {
     m_wideGraph->showNormal();
     m_fastGraph->hide();

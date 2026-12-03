@@ -71,6 +71,7 @@
 #include <QFile>
 #include <QRegularExpression>
 #include <QDialogButtonBox>
+#include <QRadioButton>
 #include <QDateTimeEdit>
 #include <QPainter>
 #include <QMessageBox>
@@ -122,9 +123,11 @@
 #include <QDoubleSpinBox>
 #include <QFileDialog>
 #include <QDialogButtonBox>
+#include <QRadioButton>
 #include "NbmResources.hpp"
 #include "lib/nbm_mscleaner.hpp"
 #include "NbmAircraft.hpp"
+#include "widgets/NbmRotator.hpp"   // #6: tasto "Punta il rotore" nel popup aircraft
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
@@ -1150,6 +1153,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       nbmLoadFilter ();
       auto * frow = new QHBoxLayout;
       auto * fbox = new QCheckBox {tr ("Filters"), c};
+      m_nbmFilterBox = fbox;   // #2: per spegnerlo dal tabellone Activity
       fbox->setToolTip (tr ("DXCC, grid and continent filters on Band activity (filtered lines stay in ALL.TXT)"));
       fbox->setChecked (m_nbmFilter.enabled);
       connect (fbox, &QCheckBox::toggled, this, [this] (bool on) {
@@ -1503,6 +1507,37 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       asideLayout->insertWidget (0, mk.statusCard);
       asideLayout->insertWidget (1, mk.listsCard);
     }
+  // ---- #1 FT8 Activity (mercoledi'): tabellone nello spazio in fondo alla colonna ----
+  {
+    auto * c = card (aside);
+    auto * l = new QVBoxLayout {c};
+    l->setContentsMargins (12, 8, 12, 8);
+    l->setSpacing (4);
+    auto * head = new QHBoxLayout;
+    head->addWidget (label (tr ("FT8 Activity"), "nbmCardTitle", c), 1);
+    auto * reset = new QToolButton {c};
+    reset->setText (tr ("Reset"));
+    reset->setObjectName ("nbmPanelErase");
+    reset->setAutoRaise (true);
+    reset->setCursor (Qt::PointingHandCursor);
+    reset->setToolTip (tr ("Clear the Activity scoreboard (QSOs and multipliers)"));
+    connect (reset, &QToolButton::clicked, this, [this] {nbmActivityReset ();});
+    head->addWidget (reset);
+    l->addLayout (head);
+    m_nbmActScore = new QLabel {c};
+    {QFont bf = m_nbmActScore->font (); bf.setBold (true); m_nbmActScore->setFont (bf);}
+    l->addWidget (m_nbmActScore);
+    m_nbmActList = new QLabel {c};
+    m_nbmActList->setWordWrap (true);
+    {QFont sf = font (); sf.setPointSizeF (sf.pointSizeF () * 0.9); m_nbmActList->setFont (sf);}
+    l->addWidget (m_nbmActList);
+    auto * allbtn = new QPushButton {tr ("Show all stations"), c};
+    allbtn->setToolTip (tr ("Turn off the LoTW-only, Filters and Hide-worked filters so every station shows and counts."));
+    connect (allbtn, &QPushButton::clicked, this, [this] {nbmActivityFiltersOff ();});
+    l->addWidget (allbtn);
+    nbmActivityRefresh ();
+    asideLayout->addWidget (c);    mk.normalAside << c;
+  }
   asideLayout->addStretch (1);
   bodyLayout->addWidget (aside, 1);
 
@@ -2131,11 +2166,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 }
 
 // 1/12 (G19): clic su una cifra della frequenza come in JTDX: sinistro = cifra giu', destro = cifra su
-bool MainWindow::nbmDialDigitClick (QMouseEvent * e)
+// F1: peso in Hz della cifra della frequenza sotto la coordinata x (nel sistema dell'etichetta).
+// Ritorna 0 se x non cade su una cifra. Usato sia dal clic (G19) sia dalla rotella (F1).
+double MainWindow::nbmFreqDigitWeightAt (int xInLabel) const
 {
   auto * lab = ui->labDialFreq;
   auto const text = lab->text ();
-  if (text.isEmpty ()) return false;
+  if (text.isEmpty ()) return 0.0;
   QFontMetrics const fm {lab->font ()};
   auto const r = lab->contentsRect ();
   int x = r.left () + lab->margin () + lab->indent ();
@@ -2145,26 +2182,30 @@ bool MainWindow::nbmDialDigitClick (QMouseEvent * e)
   for (int i = 0; i < text.size (); ++i)
     {
       int const w = fm.horizontalAdvance (text.at (i));
-      if (e->pos ().x () >= x && e->pos ().x () < x + w) {hit = i; break;}
+      if (xInLabel >= x && xInLabel < x + w) {hit = i; break;}
       x += w;
     }
-  if (hit < 0 || !text.at (hit).isDigit ()) return false;
+  if (hit < 0 || !text.at (hit).isDigit ()) return 0.0;
   QChar const dp = QLocale {}.decimalPoint ();
   int const dot = text.indexOf (dp);
   // peso della cifra in Hz: a sinistra del punto 10^6, 10^7...; a destra 10^5, 10^4...
-  double weight = 1.0;
   if (dot < 0 || hit < dot)
     {
       int n = 0;
       for (int i = hit + 1; i < (dot < 0 ? text.size () : dot); ++i) if (text.at (i).isDigit ()) ++n;
-      weight = std::pow (10.0, 6 + n);
+      return std::pow (10.0, 6 + n);
     }
-  else
-    {
-      int n = 0;
-      for (int i = dot + 1; i <= hit; ++i) if (text.at (i).isDigit ()) ++n;
-      weight = std::pow (10.0, 6 - n);
-    }
+  int n = 0;
+  for (int i = dot + 1; i <= hit; ++i) if (text.at (i).isDigit ()) ++n;
+  return std::pow (10.0, 6 - n);
+}
+
+bool MainWindow::nbmDialDigitClick (QMouseEvent * e)
+{
+  double const weight = nbmFreqDigitWeightAt (e->pos ().x ());
+  if (weight <= 0.0) return false;
+  auto const text = ui->labDialFreq->text ();
+  QChar const dp = QLocale {}.decimalPoint ();
   QString digits;
   for (auto c : text) if (c.isDigit ()) digits += c; else if (c == dp) digits += '.';
   bool ok = false;
@@ -2177,6 +2218,20 @@ bool MainWindow::nbmDialDigitClick (QMouseEvent * e)
   LOG_INFO ("Frequenza: clic sulla cifra da " << qint64 (weight) << " Hz, " << cur << " -> " << nf);
   requestBandChange (Frequency (nf), FrequencyRequestOrigin::User);
   return true;
+}
+
+// F1: invia alla radio la frequenza impostata con la rotella, 150 ms dopo l'ultimo scatto (un solo QSY).
+void MainWindow::nbmWheelApply ()
+{
+  if (!m_nbmWheelTarget) return;
+  Frequency const dial = m_nbmWheelTarget;           // frequenza di dial mostrata (corretta dal transverter)
+  m_nbmWheelTarget = 0;
+  // riporta all'offset nominale come fa la rotella storica
+  Frequency requested = dial;
+  requested -= m_operatingFrequency.correctedRx () - m_operatingFrequency.rx ();
+  LOG_INFO ("Frequenza: rotella -> " << dial << " Hz di dial (nominale " << requested << ")");
+  if (requestNominalFrequencyChange (requested, FrequencyRequestOrigin::User))
+    setXIT (ui->TxFreqSpinBox->value ());
 }
 
 // 1/12: filtro del log come JTDX (Impostazioni › Generale › Filtro del log)
@@ -4740,6 +4795,9 @@ void MainWindow::nbmSetupAircraft ()
   auto * kst = new QAction {tr ("Aircraft scatter: send the windows to the DX (KST)…"), this};
   connect (kst, &QAction::triggered, this, [this] {nbmAircraftKst ();});
   ui->menuTools->addAction (kst);
+  auto * opt = new QAction {tr ("Aircraft scatter options…"), this};   // #5/#7 maschera a linguette
+  connect (opt, &QAction::triggered, this, [this] {nbmAircraftOptions ();});
+  ui->menuTools->addAction (opt);
   if (act->isChecked () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")) st->timer->start ();
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_AS_DEMO"))
     QTimer::singleShot (4000, this, [this, st] {
@@ -4862,6 +4920,26 @@ void MainWindow::nbmAircraftPoll ()
             .arg (std::isnan (k) ? QStringLiteral ("k 4/3 (GFS assente)") : detail);
         }
       st->windows = nbm::aircraft::windows (me, dx, planes, now, 900, m_settings->value ("NBM/AS/CorridorKm", 25.0).toDouble (), &env);
+      // #5/#7: maschera — scarta le finestre con angolo di arrivo troppo alto (aereo troppo alto),
+      // sotto l'orizzonte, o con l'aereo oltre una quota massima (lo scatter rende al meglio a ~3 gradi)
+      {
+        double const maxAngle = m_settings->value ("NBM/AS/MaxArrivalDeg", 8.0).toDouble ();   // 0 = nessun limite
+        double const horizonDeg = m_settings->value ("NBM/AS/HorizonMask", true).toBool ()
+          ? m_settings->value ("NBM/AS/HorizonMinDeg", 0.0).toDouble () : -90.0;
+        int const maxFL = m_settings->value ("NBM/AS/MaxFL", 0).toInt ();                        // 0 = nessun limite
+        QList<nbm::AsWindow> keep;
+        for (auto const& w : st->windows)
+          {
+            if (maxAngle > 0 && w.elevation > maxAngle) continue;           // #7 angolo di arrivo
+            if (w.elevation < horizonDeg) continue;                         // #5 sotto l'orizzonte
+            if (maxFL > 0 && w.ac.altFt / 100.0 > maxFL) continue;          // quota massima
+            keep << w;
+          }
+        if (keep.size () != st->windows.size ())
+          LOG_INFO ("Aircraft scatter: maschera, scartate " << (st->windows.size () - keep.size ())
+                    << " finestre su " << st->windows.size () << " (angolo>" << maxAngle << " / sotto orizzonte / quota)");
+        st->windows = keep;
+      }
       LOG_INFO ("Aircraft scatter: modello " << envNote.toStdString ());
       LOG_INFO ("Aircraft scatter: " << planes.size () << " aerei, " << st->windows.size () << " finestre verso " << ui->dxGridEntry->text ());
       int const lead = m_settings->value ("NBM/AS/AlertLeadS", 60).toInt ();
@@ -4948,9 +5026,11 @@ void MainWindow::nbmAircraftAlert (QVariant const& v)
   title->setObjectName ("nbmCardTitle");
   v2->addWidget (title);
   QString const size = w.ac.sizeClass () == "large" ? tr ("large") : w.ac.sizeClass () == "small" ? tr ("small") : tr ("medium");
-  auto * big = new QLabel {tr ("In %1 s · %2 (%3, %4) · FL%5").arg (qMax (0, int (now.secsTo (w.start))))
+  // #4: accanto al livello di volo (FL) anche la quota in metri (1 FL = 100 ft; 1 ft = 0,3048 m)
+  auto * big = new QLabel {tr ("In %1 s · %2 (%3, %4) · FL%5 (~%6 m)").arg (qMax (0, int (now.secsTo (w.start))))
                            .arg (w.ac.flight, w.ac.type.isEmpty () ? "?" : w.ac.type, size)
-                           .arg (qRound (w.ac.altFt / 100.0), 3, 10, QChar {'0'}), dlg};
+                           .arg (qRound (w.ac.altFt / 100.0), 3, 10, QChar {'0'})
+                           .arg (qRound (w.ac.altFt * 0.3048)), dlg};
   QFont f = big->font ();
   f.setPointSizeF (f.pointSizeF () * 1.25);
   f.setBold (true);
@@ -4964,8 +5044,13 @@ void MainWindow::nbmAircraftAlert (QVariant const& v)
   v2->addWidget (new QLabel {tr ("Rotator %1° el %2°").arg (qRound (w.azimuth)).arg (qRound (w.elevation)), dlg});
   auto * row = new QHBoxLayout;
   auto * rotor = new QPushButton {tr ("Point the rotator"), dlg};
-  rotor->setEnabled (false);
-  rotor->setToolTip (tr ("coming in the next versions (rotator control)"));
+  rotor->setToolTip (tr ("Turn the antenna to the aircraft (azimuth and elevation)"));
+  connect (rotor, &QPushButton::clicked, this, [this, w] {
+      if (!m_nbmRotator) return;
+      int const az = int (qRound (w.azimuth)), el = qMax (0, int (qRound (w.elevation)));
+      m_nbmRotator->turnTo (az, el);
+      showStatusMessage (tr ("Rotator: az %1° el %2°").arg (az).arg (el));
+    });
   auto * ignore = new QPushButton {tr ("Ignore"), dlg};
   auto * mute = new QPushButton {tr ("Quiet 10 min"), dlg};
   row->addWidget (rotor);
@@ -5684,11 +5769,149 @@ void MainWindow::nbmDecodeStatsDone ()
   QString const count = m_nbmStatShown < m_nbmStatN
     ? tr ("%1 decodes (%2 shown)").arg (m_nbmStatN).arg (m_nbmStatShown)
     : tr ("%1 decodes").arg (m_nbmStatN);
-  m_nbmStatLabel->setText (tr ("%1 · delivered %2 s (avg %3 s) · avg DT %4 s")
+  // #3: rapporto su due righe (conteggio+DT sopra, consegne sotto) per poter stringere la finestra
+  m_nbmStatLabel->setText (tr ("%1 · avg DT %4 s\ndelivered %2 s (avg %3 s)")
                            .arg (count)
                            .arg (delay >= 0 ? "+" + QString::number (delay, 'f', 1) : QString::number (delay, 'f', 1))
                            .arg (QString::number (avg, 'f', 1))
                            .arg (dt >= 0 ? "+" + QString::number (dt, 'f', 2) : QString::number (dt, 'f', 2)));
+}
+
+// ---- #1 FT8 Activity: tabellone QSO x moltiplicatori (1 punto a QSO, punteggio = QSO x mult) ----
+void MainWindow::nbmActivityRefresh ()
+{
+  if (!m_nbmActScore) return;
+  int const m = m_nbmActMults.size ();
+  m_nbmActScore->setText (tr ("QSO %1 · Mult %2 · Score %3").arg (m_nbmActQso).arg (m).arg (m_nbmActQso * m));
+  if (m_nbmActList)
+    {
+      QStringList mm (m_nbmActMults.cbegin (), m_nbmActMults.cend ());
+      mm.sort ();
+      m_nbmActList->setText (mm.isEmpty () ? tr ("Multipliers: —") : tr ("Multipliers: %1").arg (mm.join (' ')));
+    }
+}
+
+void MainWindow::nbmActivityLogged (QString const& grid)
+{
+  ++m_nbmActQso;
+  auto const g = grid.trimmed ().toUpper ();
+  // moltiplicatore = quadrato a 4 (JN70, JM67...); i QSO senza locatore valido contano come QSO ma non come mult
+  if (g.size () >= 4 && g[0] >= 'A' && g[0] <= 'R' && g[1] >= 'A' && g[1] <= 'R' && g[2].isDigit () && g[3].isDigit ())
+    m_nbmActMults.insert (g.left (4));
+  nbmActivityRefresh ();
+}
+
+void MainWindow::nbmActivityReset ()
+{
+  m_nbmActQso = 0;
+  m_nbmActMults.clear ();
+  nbmActivityRefresh ();
+  LOG_INFO ("FT8 Activity: tabellone azzerato");
+}
+
+void MainWindow::nbmActivityFiltersOff ()   // #2
+{
+  if (m_nbmHideNonLotw && m_nbmHideNonLotw->isChecked ()) m_nbmHideNonLotw->setChecked (false);
+  if (ui->actionHideB4->isChecked ()) ui->actionHideB4->trigger ();
+  m_nbmFilter.enabled = false;
+  m_settings->setValue ("NBM/Filter/On", false);
+  if (m_nbmFilterBox) {QSignalBlocker b {m_nbmFilterBox}; m_nbmFilterBox->setChecked (false);}
+  LOG_INFO ("FT8 Activity: filtri disattivati (solo LoTW, Filtri, Nascondi gia' lavorati)");
+  showStatusMessage (tr ("Filters off: every station shows"));
+}
+
+// ---- #5/#7 Opzioni Aircraft scatter: finestra a linguette (Aircraft scatter + Rotore) ----
+void MainWindow::nbmAircraftOptions ()
+{
+  QDialog dlg {this};
+  dlg.setWindowTitle (tr ("Aircraft scatter options"));
+  auto * v = new QVBoxLayout {&dlg};
+  auto * tabs = new QTabWidget {&dlg};
+  v->addWidget (tabs);
+
+  // --- linguetta Aircraft scatter ---
+  auto * t1 = new QWidget;
+  auto * f1 = new QFormLayout {t1};
+  auto spin = [&] (double mn, double mx, double step, QString const& key, double def, QString const& suff) {
+      auto * s = new QDoubleSpinBox {t1};
+      s->setRange (mn, mx); s->setSingleStep (step); s->setDecimals (step < 1 ? 1 : 0);
+      s->setValue (m_settings->value (key, def).toDouble ());
+      if (!suff.isEmpty ()) s->setSuffix (" " + suff);
+      return s;
+    };
+  auto * optimal  = spin (0, 90, 1, "NBM/AS/OptimalDeg", 3, "°");
+  auto * maxAng   = spin (0, 90, 1, "NBM/AS/MaxArrivalDeg", 8, "°");
+  auto * horizon  = new QCheckBox {tr ("discard below the horizon (profile, or ≤ 0° if absent)"), t1};
+  horizon->setChecked (m_settings->value ("NBM/AS/HorizonMask", true).toBool ());
+  auto * maxFL    = new QSpinBox {t1};
+  maxFL->setRange (0, 600); maxFL->setPrefix ("FL "); maxFL->setSpecialValueText (tr ("no limit"));
+  maxFL->setValue (m_settings->value ("NBM/AS/MaxFL", 0).toInt ());
+  auto * corridor = spin (1, 100, 1, "NBM/AS/CorridorKm", 25, "km");
+  auto * lead     = new QSpinBox {t1}; lead->setRange (10, 600); lead->setSuffix (" s");
+  lead->setValue (m_settings->value ("NBM/AS/AlertLeadS", 60).toInt ());
+  f1->addRow (tr ("Optimal arrival angle (best scatter)"), optimal);
+  f1->addRow (tr ("Discard if arrival angle >"), maxAng);
+  f1->addRow (tr ("Horizon mask"), horizon);
+  f1->addRow (tr ("Maximum aircraft altitude"), maxFL);
+  f1->addRow (tr ("Fresnel corridor (from the IC8TEM–DX axis)"), corridor);
+  f1->addRow (tr ("Window lead time"), lead);
+  tabs->addTab (t1, tr ("Aircraft scatter"));
+
+  // --- linguetta Rotore ---
+  auto * t2 = new QWidget;
+  auto * f2 = new QFormLayout {t2};
+  auto * rb1 = new QRadioButton {tr ("rotctld (Hamlib, TCP)"), t2};
+  auto * rb2 = new QRadioButton {tr ("PstRotator (UDP)"), t2};
+  bool const pst = m_settings->value ("NBM/Rotor/Proto", "pst").toString () != "rotctld";
+  rb2->setChecked (pst); rb1->setChecked (!pst);
+  auto * host = new QLineEdit {m_settings->value ("NBM/Rotor/Host", "127.0.0.1").toString (), t2};
+  auto * port = new QSpinBox {t2}; port->setRange (1, 65535);
+  port->setValue (m_settings->value ("NBM/Rotor/Port", pst ? 12040 : 4533).toInt ());
+  auto * test = new QPushButton {tr ("Test (bearing to DX)"), t2};
+  f2->addRow (tr ("Protocol"), rb1);
+  f2->addRow (QString {}, rb2);
+  f2->addRow (tr ("Host"), host);
+  f2->addRow (tr ("Port"), port);
+  f2->addRow (QString {}, test);
+  auto * note = new QLabel {tr ("PstRotator: enable Setup → UDP control. Sent: <PST><TRACK>0</TRACK>"
+                                "<AZIMUTH>az</AZIMUTH><ELEVATION>el</ELEVATION></PST>"), t2};
+  note->setWordWrap (true); note->setStyleSheet ("color:#6d6d6d;font-size:11px;");
+  f2->addRow (note);
+  tabs->addTab (t2, tr ("Rotator"));
+
+  connect (test, &QPushButton::clicked, this, [&] {
+      if (!m_nbmRotator) return;
+      m_nbmRotator->setProtocol (rb2->isChecked () ? nbm::Rotator::PstRotatorUdp : nbm::Rotator::Rotctld);
+      m_nbmRotator->setServer (host->text ().trimmed (), quint16 (port->value ()));
+      auto const me = nbm::GeoPoint::fromLocator (m_config.my_grid ());
+      auto const dx = nbm::GeoPoint::fromLocator (ui->dxGridEntry->text ());
+      int const az = (me.valid && dx.valid) ? int (qRound (nbm::aircraft::bearingDeg (me, dx))) : 0;
+      m_nbmRotator->turnTo (az, 0);
+      showStatusMessage (tr ("Rotator test: az %1°").arg (az));
+    });
+
+  auto * bb = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg};
+  connect (bb, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
+  connect (bb, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+  v->addWidget (bb);
+
+  if (dlg.exec () != QDialog::Accepted) return;
+  m_settings->setValue ("NBM/AS/OptimalDeg", optimal->value ());
+  m_settings->setValue ("NBM/AS/MaxArrivalDeg", maxAng->value ());
+  m_settings->setValue ("NBM/AS/HorizonMask", horizon->isChecked ());
+  m_settings->setValue ("NBM/AS/MaxFL", maxFL->value ());
+  m_settings->setValue ("NBM/AS/CorridorKm", corridor->value ());
+  m_settings->setValue ("NBM/AS/AlertLeadS", lead->value ());
+  m_settings->setValue ("NBM/Rotor/Proto", rb2->isChecked () ? "pst" : "rotctld");
+  m_settings->setValue ("NBM/Rotor/Host", host->text ().trimmed ());
+  m_settings->setValue ("NBM/Rotor/Port", port->value ());
+  if (m_nbmRotator)
+    {
+      m_nbmRotator->setProtocol (rb2->isChecked () ? nbm::Rotator::PstRotatorUdp : nbm::Rotator::Rotctld);
+      m_nbmRotator->setServer (host->text ().trimmed (), quint16 (port->value ()));
+    }
+  LOG_INFO ("Opzioni Aircraft salvate: angolo max " << maxAng->value () << ", orizzonte " << horizon->isChecked ()
+            << ", FL max " << maxFL->value () << ", rotore " << (rb2->isChecked () ? "PstRotator" : "rotctld"));
 }
 
 // larghezza delle pillole delle bande: la piu' grande fra la misura del testo in grassetto e quella dello
