@@ -51,6 +51,8 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
     "MSHV &mdash; LZ2HV, GPLv3; MSHV-IC8TEM &mdash; IC8TEM, GPLv3<br />"
     "MadModem (algoritmo e routine DSP della correzione del drift) &mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3;<br />"
     "grazie a IZ6NNH anche per la condivisione di idee<br />"
+    "Funzioni di base e idee riprese dai port di Manoj Kumar R, VU2CPL "
+    "(mshv-macos-port e jtdx-vu, GPLv3)<br />"
     "Hamlib &mdash; The Hamlib Group, LGPL 2.1 o successiva<br />"
     "ic7610ftdi (I/Q dell'IC-7610) &mdash; Christoph Berg, DF7CB, MIT<br />"
     "SDR: SDRplay, IC-7610, TCI I/Q ed ExtIO a 64 bit comandati da NBMODES-IC8TEM;<br />"
