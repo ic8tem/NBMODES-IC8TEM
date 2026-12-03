@@ -1517,6 +1517,7 @@ private:
   void nbmEmeWindow ();
   void nbmEmeRefresh ();
   void nbmEmeChat ();
+  void nbmEmeTemps ();
   bool nbmMoonData (QString const& hisgrid, double * azMoon, double * elMoon, double * elDx, double * dgrd);
   void nbmClusterRefresh ();
   void nbmClusterSpotDialog (QString const& decodedLine);

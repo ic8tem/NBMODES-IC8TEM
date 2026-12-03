@@ -6936,6 +6936,48 @@ void MainWindow::nbmSetupEme ()
   auto * chat = new QAction {tr ("Open EME chat (emechat.com)"), this};
   connect (chat, &QAction::triggered, this, [this] {nbmEmeChat ();});
   ui->menuTools->addAction (chat);
+  auto * temps = new QAction {tr ("EME noise temperatures…"), this};
+  connect (temps, &QAction::triggered, this, [this] {nbmEmeTemps ();});
+  ui->menuTools->addAction (temps);
+}
+
+// Temperatura di rumore di sistema (tr) per banda, per affinare la Dgrd della finestra Dati
+// astronomici nativa (default 80 K = WSJT-X e MSHV; il motore originale resta quello).
+void MainWindow::nbmEmeTemps ()
+{
+  struct B {char const * key; char const * label;};
+  static B const bands[] = {
+    {"50", "6 m (50 MHz)"}, {"70", "4 m (70 MHz)"}, {"144", "2 m (144 MHz)"},
+    {"432", "70 cm (432 MHz)"}, {"1296", "23 cm (1296 MHz)"}, {"2300", "13 cm (2,3 GHz)"},
+    {"5760", "6 cm (5,76 GHz)"}, {"10000", "3 cm (10 GHz)"}};
+  QDialog d {this};
+  d.setWindowTitle (tr ("EME system noise temperature"));
+  auto * form = new QFormLayout {&d};
+  auto * info = new QLabel {tr ("System noise temperature Trx (K) per band. Default 80 K, as in WSJT-X "
+                                "and MSHV; raise it on the higher bands for a more accurate Dgrd in the "
+                                "Astronomical Data window."), &d};
+  info->setWordWrap (true);
+  form->addRow (info);
+  QList<QDoubleSpinBox *> spins;
+  for (auto const& b : bands)
+    {
+      auto * sp = new QDoubleSpinBox {&d};
+      sp->setRange (10.0, 2000.0);
+      sp->setDecimals (0);
+      sp->setSuffix (" K");
+      sp->setValue (m_settings->value (QString {"NBM/EME/Trx/%1"}.arg (b.key), 80.0).toDouble ());
+      sp->setProperty ("nbmKey", b.key);
+      spins << sp;
+      form->addRow (tr (b.label), sp);
+    }
+  auto * bb = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &d};
+  form->addRow (bb);
+  connect (bb, &QDialogButtonBox::accepted, &d, &QDialog::accept);
+  connect (bb, &QDialogButtonBox::rejected, &d, &QDialog::reject);
+  if (d.exec () != QDialog::Accepted) return;
+  for (auto * sp : spins)
+    m_settings->setValue (QString {"NBM/EME/Trx/%1"}.arg (sp->property ("nbmKey").toString ()), sp->value ());
+  LOG_INFO ("EME: temperature di rumore per banda aggiornate");
 }
 
 // apre emechat.com (aggregatore delle chat testuali EME: ON4KST, N0UK, HB9Q...) in Edge
@@ -7012,9 +7054,10 @@ void MainWindow::nbmEmeWindow ()
   head->addWidget (title);
   head->addStretch (1);
   v->addLayout (head);
-  auto * table = new QTableWidget {0, 7, dlg};
+  auto * table = new QTableWidget {0, 6, dlg};
   m_nbmEmeTable = table;
-  table->setHorizontalHeaderLabels ({tr ("Call"), tr ("Loc"), tr ("Az°"), tr ("El°"), tr ("DX El°"), tr ("Dgrd"), tr ("Moon")});
+  // niente Dgrd qui (richiesta IC8TEM 3/12): la Dgrd resta alla finestra Dati astronomici nativa
+  table->setHorizontalHeaderLabels ({tr ("Call"), tr ("Loc"), tr ("Az°"), tr ("El°"), tr ("DX El°"), tr ("Moon")});
   table->setEditTriggers (QAbstractItemView::NoEditTriggers);
   table->setSelectionBehavior (QAbstractItemView::SelectRows);
   table->setSortingEnabled (true);
@@ -7053,7 +7096,7 @@ void MainWindow::nbmEmeRefresh ()
   auto * table = m_nbmEmeTable.data ();
   auto const now = QDateTime::currentDateTimeUtc ();
   QStringList seen;
-  struct Row {QString call, grid; double az, el, dx, dgrd; bool common;};
+  struct Row {QString call, grid; double az, el, dx; bool common;};
   QList<Row> rows;
   for (auto const& s : m_nbmSpots)   // UTC, kHz, DX, Loc, commento, spotter, banda, modo
     {
@@ -7066,9 +7109,9 @@ void MainWindow::nbmEmeRefresh ()
       if (!(band == "6m" || band == "2m" || band == "70cm" || band == "23cm")) continue;
       if (seen.contains (dx)) continue;
       seen << dx;
-      double az = 0, el = 0, dxEl = 0, dg = 0;
-      if (!nbmMoonData (grid, &az, &el, &dxEl, &dg)) continue;
-      rows << Row {dx, grid, az, el, dxEl, dg, el > 0 && dxEl > 0};
+      double az = 0, el = 0, dxEl = 0;
+      if (!nbmMoonData (grid, &az, &el, &dxEl, nullptr)) continue;
+      rows << Row {dx, grid, az, el, dxEl, el > 0 && dxEl > 0};
     }
   table->setSortingEnabled (false);
   table->setRowCount (rows.size ());
@@ -7082,14 +7125,10 @@ void MainWindow::nbmEmeRefresh ()
       table->setItem (r, 2, mkNum (int (x.az + 0.5)));
       table->setItem (r, 3, mkNum (int (x.el + 0.5)));
       table->setItem (r, 4, mkNum (int (x.dx + 0.5)));
-      auto * dgrd = new QTableWidgetItem;
-      dgrd->setData (Qt::DisplayRole, QString::number (x.dgrd, 'f', 1));
-      dgrd->setTextAlignment (Qt::AlignCenter);
-      table->setItem (r, 5, dgrd);
       auto * moon = new QTableWidgetItem {x.common ? QStringLiteral ("✓") : QString {}};
       moon->setTextAlignment (Qt::AlignCenter);
       if (x.common) {moon->setForeground (QColor {0x27, 0xae, 0x60}); moon->setToolTip (tr ("both stations see the Moon now"));}
-      table->setItem (r, 6, moon);
+      table->setItem (r, 5, moon);
       ++r;
     }
   table->setSortingEnabled (true);

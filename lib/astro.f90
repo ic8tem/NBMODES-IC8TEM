@@ -1,8 +1,28 @@
+! NBMODES-IC8TEM: temperatura di rumore di sistema (tr) regolabile per banda.
+! Default 80 K (= WSJT-X e MSHV), cosi' senza interfaccia il calcolo Dgrd e' identico.
+! Il C imposta il valore della banda con nbm_set_trx() prima di chiamare astro.
+module nbm_astro_cfg
+  real :: nbm_trx = 80.0
+end module nbm_astro_cfg
+
+subroutine nbm_set_trx(v) bind(C, name='nbm_set_trx')
+  use iso_c_binding, only: c_double
+  use nbm_astro_cfg, only: nbm_trx
+  real(c_double), value :: v
+  if (v .gt. 0.d0) then
+     nbm_trx = real(v)
+  else
+     nbm_trx = 80.0
+  end if
+end subroutine nbm_set_trx
+
 subroutine astro(nyear,month,nday,uth,freq8,Mygrid,                    &
           NStation,MoonDX,AzSun,ElSun,AzMoon0,ElMoon0,                 &
           ntsky,doppler00,doppler,dbMoon,RAMoon,DecMoon,HA,Dgrd,sd,    &
           poloffset,xnr,day,lon,lat,LST,techo,ephemeris_result,      &
           use_home_coordinates,home_latitude,home_longitude)
+
+  use nbm_astro_cfg, only: nbm_trx
 
   use jpl_ephemeris_status, only: EPHEMERIS_INVALID_INPUT,           &
        EPHEMERIS_UNAVAILABLE
@@ -119,7 +139,7 @@ subroutine astro(nyear,month,nday,uth,freq8,Mygrid,                    &
      if(HisGrid(1:1).lt.'A' .or. HisGrid(1:1).gt.'R') xnr=0
   endif
 
-  tr=80.0                              !Good preamp
+  tr=nbm_trx                           !temperatura di rumore di sistema (default 80 K, regolabile per banda)
   tskymin=13.0*(408.0d6/freq8)**2.6      !Cold sky temperature
   tsysmin=tskymin+tr
   tsys=tsky+tr
