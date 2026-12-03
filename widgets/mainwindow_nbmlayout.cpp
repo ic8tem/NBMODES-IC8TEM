@@ -333,6 +333,61 @@ namespace
     return l;
   }
 
+  // Layout (bozzetto approvato 3/12): card comprimibili. Il titolo diventa cliccabile con una
+  // freccia; il clic apre/chiude il widget di contenuto. Lo stato si ricorda in NBM/Collapsed/<key>.
+  class NbmCardToggle final : public QObject
+  {
+  public:
+    NbmCardToggle (QLabel * title, QWidget * content, QSettings * s, QString const& key)
+      : QObject {title}, title_ {title}, content_ {content}, s_ {s}, key_ {"NBM/Collapsed/" + key}
+    {
+      base_ = title_->text ();
+      title_->setCursor (Qt::PointingHandCursor);
+      bool const collapsed = s_ && s_->value (key_, false).toBool ();
+      content_->setVisible (!collapsed);
+      paint ();
+      title_->installEventFilter (this);
+    }
+  protected:
+    bool eventFilter (QObject *, QEvent * e) override
+    {
+      if (e->type () == QEvent::MouseButtonRelease)
+        {
+          content_->setVisible (!content_->isVisible ());
+          if (s_) s_->setValue (key_, !content_->isVisible ());
+          paint ();
+          return true;
+        }
+      return false;
+    }
+  private:
+    void paint () {title_->setText ((content_->isVisible () ? QStringLiteral ("▾  ") : QStringLiteral ("▸  ")) + base_);}
+    QLabel * title_; QWidget * content_; QSettings * s_; QString key_, base_;
+  };
+
+  // rende comprimibile una card: raggruppa il contenuto gia' presente nel layout (dopo il titolo)
+  // in un unico widget e installa il toggle sul titolo. Il titolo deve essere la prima voce.
+  void makeCardCollapsible (QVBoxLayout * cardLayout, QLabel * title, QSettings * s, QString const& key)
+  {
+    if (!cardLayout || !title) return;
+    auto * content = new QWidget {title->parentWidget ()};
+    auto * cl = new QVBoxLayout {content};
+    cl->setContentsMargins (0, 0, 0, 0);
+    cl->setSpacing (cardLayout->spacing ());
+    // sposta tutte le voci dopo il titolo dentro il widget di contenuto
+    int titleIndex = cardLayout->indexOf (title);
+    while (cardLayout->count () > titleIndex + 1)
+      {
+        auto * item = cardLayout->takeAt (titleIndex + 1);
+        if (item->widget ()) cl->addWidget (item->widget ());
+        else if (item->layout ()) cl->addLayout (item->layout ());
+        else {cl->addItem (item); continue;}
+        delete item;
+      }
+    cardLayout->addWidget (content);
+    new NbmCardToggle {title, content, s, key};
+  }
+
   // toglie un widget o un sotto-layout dal layout che lo contiene, senza distruggerlo
   void detach (QWidget * w)
   {
@@ -1483,7 +1538,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     mk.statusCard = c;
     l->setContentsMargins (12, 8, 12, 8);
     l->setSpacing (2);
-    l->addWidget (label (tr ("Status"), "nbmCardTitle", c));
+    auto * statusTitle = label (tr ("Status"), "nbmCardTitle", c);
+    l->addWidget (statusTitle);
     mk.statusCat = new QLabel {c};
     mk.statusTx = new QLabel {c};
     mk.statusRig = new QLabel {c};
@@ -1518,6 +1574,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     g->setColumnStretch (0, 1);
     g->setColumnStretch (1, 1);
     l->addLayout (g);
+    makeCardCollapsible (l, statusTitle, m_settings, "status");
 
     asideLayout->addWidget (c);    mk.normalAside << c;
   }
