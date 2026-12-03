@@ -748,7 +748,9 @@ class DecoderMs : public QObject
     Q_OBJECT
 public:
     static bool nbm_lazy_subdecoders;           // NBMODES-IC8TEM (T1): sotto-decoder solo per i modi usati
-    void nbmEnsureSubDecoders (int ident);
+    // IC8TEM-Claude T1 (4/12): extra=true (solo da SetDecode, a decoder fermo) crea anche i sotto-decoder
+    // dei thread 1-5 (se SetThrLevel>1) e SuperFox (se SetMsh>0); setMode crea solo il decoder 0 del modo.
+    void nbmEnsureSubDecoders (int ident, bool extra = false);
     DecoderMs(QString);
     ~DecoderMs();
 
@@ -1013,9 +1015,14 @@ private:
     // new analytic /////////////////////////////
     bool s_msk144rxequal_s;
     bool s_msk144rxequal_d;
-    double complex h_msk144_2[524500];  //new analytic 1024*1024/2 HV need for auto decode 30s=524288
-    double complex s_corrs[524500];     //vazno hv 1.31 HV need for auto decode 30s=524288
-    double complex s_corrd[524500];     //vazno hv 1.31 HV need for auto decode 30s=524288
+    // IC8TEM-Claude T1 (4/12): le tre tabelle MSK144 (3 x 8,39 MB) non sono piu' membri fissi: si allocano
+    // (524500 elementi ciascuna, come prima) solo al primo setMode(0/12) in nbmEnsureMskTables, quindi in
+    // FT8/FT4/FSK441/JTMS/ISCAT/JT6M non occupano ne' RAM vera ne' memoria prenotata. Si liberano nel distruttore.
+    double complex *h_msk144_2;  //new analytic 1024*1024/2 HV need for auto decode 30s=524288
+    double complex *s_corrs;     //vazno hv 1.31 HV need for auto decode 30s=524288
+    double complex *s_corrd;     //vazno hv 1.31 HV need for auto decode 30s=524288
+    void nbmEnsureMskTables();   // IC8TEM-Claude T1 (4/12): alloca e azzera s_corrd come faceva il costruttore
+    bool nbm_msk_s_corrs_ok_;    // IC8TEM-Claude T1 (4/12): s_corrs gia' riempita (dopo DEC_SAMPLE_RATE)
     int nfft0_msk144_2;//new analytic
     double dpclast_msk144_2[3];
     //double spclast_msk144_2[3];
@@ -1194,8 +1201,12 @@ private:
     int iutc_jt65[64];
     int nfsave_jt65[64];
     double dtdiff_jt65;
-    double s1save_jt65_[64][126][512+40];  //double s1save(-255:256,126,MAXAVE)
-    double s3save_jt65_[64][63][64]; //real s3save(64,63,MAXAVE)
+    // IC8TEM-Claude T1 (4/12): s1save (35,6 MB), s3save (2,06 MB) e cw_jt65 (11,5 MB) servono solo a jt65_decode
+    // (s_mode 7/8/9, mai selezionabili dal motore NBMODES): puntatori allocati con calloc al primo setMode(7..9)
+    // in nbmEnsureJt65Arrays. Gli indici [i][j][k] di decoderjt65.cpp restano identici (puntatore a sotto-array).
+    double (*s1save_jt65_)[126][512+40];  //double s1save(-255:256,126,MAXAVE) [64]
+    double (*s3save_jt65_)[63][64]; //real s3save(64,63,MAXAVE) [64]
+    void nbmEnsureJt65Arrays();
     double syncsave_jt65[64];
     double dtsave_jt65[64];
     int nflipsave_jt65[64];
@@ -1218,7 +1229,7 @@ private:
     }
     candidate_jt65;
 
-    double complex cw_jt65[721000];//  60*12000+40
+    double complex *cw_jt65;//  60*12000+40 -> 721000 elementi; IC8TEM-Claude T1 (4/12): allocato in nbmEnsureJt65Arrays
     bool first_subtract65;
     int correct_jt65[63];
     bool s_bVHF_jt65;
@@ -1410,8 +1421,10 @@ protected:
 
     void CalcZapDat();
     int s_zap_count;
-    int s_zap_in[STATIC_DAT_COUNT];
-    double s_zap_dat[STATIC_DAT_COUNT];
+    // IC8TEM-Claude T1 (4/12): SetZapData limita s_zap_count a 30*DEC_SAMPLE_RATE (max 360000) e avesp2 legge
+    // al massimo fino a s_zap_count: bastano 31 s a 12000 Hz invece di 130 s (-14,3 MB prenotati per motore).
+    int s_zap_in[12000*31];
+    double s_zap_dat[12000*31];
 
     pthread_t th0;
     static void *ThrDec0(void *);

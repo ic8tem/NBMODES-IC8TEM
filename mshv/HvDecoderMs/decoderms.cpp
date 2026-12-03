@@ -182,8 +182,17 @@ DecoderMs::DecoderMs(QString p)//QObject *parent
     pomAll.zero_double_beg_end(dpclast_msk144_2,0,3);
     dpclast_msk144_2[0]=1.0;//to reset in begining, for any case HV 1.32
 
-    pomAll.zero_double_comp_beg_end(s_corrd,0,524300);//decoderms.h max 524500 need for auto decode 30s=524288
-    analytic_msk144_2_init_s_corrs_full();
+    // IC8TEM-Claude T1 (4/12): prima qui si azzerava s_corrd (8,39 MB) e si riempiva s_corrs (4,19 MB) per ogni
+    // DecoderMs, anche in FT8/FSK441/JTMS/ISCAT/JT6M che non li usano mai. Ora le tabelle si creano in setMode(0/12)
+    // (nbmEnsureMskTables + analytic_msk144_2_init_s_corrs_full dopo DEC_SAMPLE_RATE). Idem per gli array JT65.
+    h_msk144_2 = s_corrs = s_corrd = nullptr;
+    nbm_msk_s_corrs_ok_ = false;
+    s1save_jt65_ = nullptr;
+    s3save_jt65_ = nullptr;
+    cw_jt65 = nullptr;
+    s_zap_count = 0;   // IC8TEM-Claude T1 (4/12): esplicito, ora che s_zap_in/s_zap_dat sono di 31 s
+    //pomAll.zero_double_comp_beg_end(s_corrd,0,524300);//decoderms.h max 524500 need for auto decode 30s=524288
+    //analytic_msk144_2_init_s_corrs_full();
     //zero_double_beg_end(spclast_msk144_2,0,3);
     //zero_double_comp_beg_end(s_corrs,0,524300);//decoderms.h max 524500 need for auto decode 30s=524288
     //zero_double_beg_end(saclast_msk144_2,0,5);
@@ -245,6 +254,38 @@ DecoderMs::DecoderMs(QString p)//QObject *parent
 DecoderMs::~DecoderMs()
 {
     //qDebug()<<"DELETE";
+    // IC8TEM-Claude T1 (4/12): libera solo le tabelle MSK144/JT65 diventate allocazioni separate (prima erano
+    // dentro l'oggetto e sparivano con lui). I sotto-decoder restano come prima (punto #9, non fatto qui).
+    free(h_msk144_2);
+    free(s_corrs);
+    free(s_corrd);
+    free(s1save_jt65_);
+    free(s3save_jt65_);
+    free(cw_jt65);
+}
+// IC8TEM-Claude T1 (4/12): tabelle MSK144 create solo quando serve (prima: 12,6 MB scritti nel costruttore di
+// ogni DecoderMs, 25,2 MB prenotati). Chiamata da setMode(0/12) PRIMA di cambiare s_mode, cosi' il thread di
+// decodifica non puo' entrare nel ramo MSK senza tabelle. Non si liberano al cambio modo: un thread MSK ancora
+// in corsa potrebbe leggerle (stesso criterio dei sotto-decoder).
+void DecoderMs::nbmEnsureMskTables()
+{
+    if (h_msk144_2 && s_corrs && s_corrd) return;
+    if (!h_msk144_2) h_msk144_2 = (double complex*)malloc(sizeof(double complex)*524500);
+    if (!s_corrs) s_corrs = (double complex*)malloc(sizeof(double complex)*524500);
+    if (!s_corrd)
+    {
+        s_corrd = (double complex*)malloc(sizeof(double complex)*524500);
+        if (s_corrd) pomAll.zero_double_comp_beg_end(s_corrd,0,524300);//come il vecchio costruttore
+    }
+    nfft0_msk144_2 = 0;   // h_msk144_2 nuova: va ricalcolata al primo analytic_msk144_2 (era gia' 0)
+}
+// IC8TEM-Claude T1 (4/12): array della media/sottrazione JT65 (49,2 MB prenotati) solo per s_mode 7/8/9.
+// calloc = memoria a zero come i vecchi membri (pagine nuove del sistema), senza toccarla subito.
+void DecoderMs::nbmEnsureJt65Arrays()
+{
+    if (!s1save_jt65_) s1save_jt65_ = (double (*)[126][512+40])calloc(64,sizeof(*s1save_jt65_));
+    if (!s3save_jt65_) s3save_jt65_ = (double (*)[63][64])calloc(64,sizeof(*s3save_jt65_));
+    if (!cw_jt65) cw_jt65 = (double complex*)calloc(721000,sizeof(double complex));
 }
 void DecoderMs::SetMaxDrift(bool f)
 {
@@ -584,14 +625,23 @@ void DecoderMs::setBand(int ident)//2.76.7 for reset ap7
 // si creano solo per i modi che li usano quando nbm_lazy_subdecoders e' vero (MshvEngine di NBMODES).
 bool DecoderMs::nbm_lazy_subdecoders = false;
 
-void DecoderMs::nbmEnsureSubDecoders (int ident)
+void DecoderMs::nbmEnsureSubDecoders (int ident, bool extra)
 {
     bool const all = ident < 0;
+    // IC8TEM-Claude T1 (4/12): prima con FT8 si creavano DecFt8_0..5 + DecSFox (~110 MB prenotati, ~27 MB veri)
+    // ma con s_thr_used=1 (nessuno chiama SetThrLevel) gira solo DecFt8_0. Ora i decoder 1-5 si creano solo se
+    // servono i thread (s_thr_used>1) e SuperFox solo se SetMsh>0, e soltanto da SetDecode (extra=true) dopo il
+    // controllo thred_busy: nessun thread di questo decoder sta leggendo i puntatori mentre vengono scritti.
+    // Con all (MSHV classico, strumenti di prova) si crea tutto subito come prima.
+    bool const thr = all || (extra && s_thr_used > 1);
     if ((all || ident == 13) && !DecFt4_0)
     {
     DecFt4_0 = new DecoderFt4(0);
     connect(DecFt4_0, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
     connect(DecFt4_0, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
+    }
+    if ((all || ident == 13) && thr && !DecFt4_1)   // IC8TEM-Claude T1 (4/12): thread 1-5 solo se usati
+    {
     DecFt4_1 = new DecoderFt4(1);
     connect(DecFt4_1, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
     connect(DecFt4_1, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
@@ -612,7 +662,10 @@ void DecoderMs::nbmEnsureSubDecoders (int ident)
     {
     DecFt2_0 = new DecoderFt2(0);
     connect(DecFt2_0, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
-    connect(DecFt2_0, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));  
+    connect(DecFt2_0, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
+    }
+    if ((all || ident == 18) && thr && !DecFt2_1)   // IC8TEM-Claude T1 (4/12): thread 1-5 solo se usati
+    {
     DecFt2_1 = new DecoderFt2(1);
     connect(DecFt2_1, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
     connect(DecFt2_1, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
@@ -634,6 +687,9 @@ void DecoderMs::nbmEnsureSubDecoders (int ident)
     DecFt8_0 = new DecoderFt8(0);
     connect(DecFt8_0, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
     connect(DecFt8_0, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
+    }
+    if ((all || ident == 11) && thr && !DecFt8_1)   // IC8TEM-Claude T1 (4/12): thread 1-5 solo se usati
+    {
     DecFt8_1 = new DecoderFt8(1);
     connect(DecFt8_1, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
     connect(DecFt8_1, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
@@ -660,17 +716,23 @@ void DecoderMs::nbmEnsureSubDecoders (int ident)
     connect(DecQ65, SIGNAL(EmitPileupList(QStringList)), this, SIGNAL(EmitQ65PileupList(QStringList)));//IC8TEM v34
     connect(DecQ65, SIGNAL(EmitQ65CopiedDx(QString)), this, SIGNAL(EmitQ65CopiedDx(QString)));//IC8TEM v34
     }
-    if ((all || ident == 11) && !DecSFox)
+    // IC8TEM-Claude T1 (4/12): SuperFox (~14,6 MB) solo se SetMsh ha acceso id_mshf (mai in NBMODES).
+    if ((all || (extra && ident == 11 && id_mshf)) && !DecSFox)
     {
 	DecSFox = new DecoderSFox();
     connect(DecSFox, SIGNAL(EmitDecodetText(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
     connect(DecSFox, SIGNAL(EmitBackColor()), this, SLOT(SetBackColorQ65()));
+    if (!all) DecSFox->SetTxFreq(s_nftx);   // IC8TEM-Claude T1 (4/12): creato tardi, riceve l'ultima frequenza TX
     }
 }
 
 void DecoderMs::setMode(int ident)
 {
     nbmEnsureSubDecoders (ident);   // NBMODES-IC8TEM (T1)
+    // IC8TEM-Claude T1 (4/12): tabelle MSK144 e array JT65 solo per i modi che li leggono, prima di cambiare s_mode
+    if (ident == 0 || ident == 12) nbmEnsureMskTables();
+    if (ident == 7 || ident == 8 || ident == 9) nbmEnsureJt65Arrays();
+    bool const nbm_msk_new = (ident == 0 || ident == 12) && !nbm_msk_s_corrs_ok_;
     static int prev_mod = 2;
     s_mode = ident;
     if (s_mode == 14 || s_mode == 15 || s_mode == 16 || s_mode == 17) allq65 = true;
@@ -678,6 +740,16 @@ void DecoderMs::setMode(int ident)
     
     if (s_mode>0 && s_mode<7) DEC_SAMPLE_RATE = DEC_SAMPLE_RATE_11025;//2.65  
     else DEC_SAMPLE_RATE = DEC_SAMPLE_RATE_12000;
+
+    // IC8TEM-Claude T1 (4/12): s_corrs si riempie qui, dopo DEC_SAMPLE_RATE (12000 in MSK144/MSKMS); il vecchio
+    // costruttore lo faceva prima che DEC_SAMPLE_RATE avesse un valore. s_corrs si legge solo con SetMsk144RxEqual
+    // (mai chiamata in NBMODES), quindi le decodifiche non cambiano. Le tabelle restano fino al distruttore e la
+    // frequenza MSK e' sempre 12000, percio' al ritorno in MSK144 i valori sono gia' quelli giusti.
+    if (nbm_msk_new && s_corrs)
+    {
+        analytic_msk144_2_init_s_corrs_full();
+        nbm_msk_s_corrs_ok_ = true;
+    }
 
     is_new_rpt_msk = false;//reset s_list_rpt_msk QStringList
     f2a.DestroyPlansAll(true);//2.09  true inidiatly
@@ -2025,7 +2097,7 @@ c10: //continue;
 void DecoderMs::SetZapData(int *dat, int count)
 {
     if (thred_busy || count<=128) return; //2.70 0ld=if (thred_busy || count<=0) return; // vazno pazi ot crash -> count_q<=0
-    s_zap_count = fmin(30*DEC_SAMPLE_RATE,count);//2.70 old=s_zap_count = fmin(60*DEC_SAMPLE_RATE,count);//1.36
+    s_zap_count = fmin(fmin(30*DEC_SAMPLE_RATE,count), 12000*31);//IC8TEM-Claude T1 (4/12): mai oltre i buffer da 31 s //2.70 old=s_zap_count = fmin(60*DEC_SAMPLE_RATE,count);//1.36
     for (int i = 0; i<s_zap_count; i++) s_zap_in[i] = dat[i];
 }
 void DecoderMs::CalcZapDat()
@@ -2605,8 +2677,12 @@ void DecoderMs::SetDecode(int *raw,int count_q,QString time,int t_istart,int mou
     if (thred_busy)
     {
 		//qDebug()<<"thred_busy";
-    	return;    	
+    	return;
    	}
+    // IC8TEM-Claude T1 (4/12): qui nessun thread di questo decoder e' attivo (thred_busy falso): si creano, solo se
+    // servono, i decoder dei thread 1-5 (SetThrLevel>1) e SuperFox (SetMsh>0) prima dei pthread_create.
+    // In NBMODES entrambe le condizioni sono false: nessun oggetto creato, solo due confronti.
+    if (s_mode == 11 || s_mode == 13 || s_mode == 18) nbmEnsureSubDecoders (s_mode, true);
     int static_dat_max = 0;
     f_dec_sfox = false;//2.76
     s_time = time;//2.76

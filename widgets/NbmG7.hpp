@@ -16,6 +16,7 @@
 #include <QStringList>
 #include <functional>
 #include <memory>
+#include <utility>   // IC8TEM-Claude T1 (4/12): std::pair per Call3Index::patch
 #include <vector>
 
 class QNetworkAccessManager;
@@ -36,6 +37,10 @@ namespace nbm
     // C15: locatore a 6 caratteri dato a moltissimi nominativi (es. PM86TF a 447 JA): e' un segnaposto
     // di qualche fonte, non la posizione vera della stazione
     bool placeholder (QString const& grid) const {return grid.size () == 6 && placeholders_.contains (grid);}
+    // IC8TEM-Claude T1 (4/12): dopo una scrittura dei locatori G7VRD/C15 l'indice si aggiorna solo nelle voci
+    // cambiate (nominativo, locatore come lo leggerebbe load) e nei segnaposto toccati (locatore -> nuovo conteggio),
+    // invece di rileggere tutto CALL3.TXT ogni 10 minuti: il risultato e' lo stesso indice che darebbe load
+    void patch (std::vector<std::pair<QString, QString>> const& changes, QHash<QString, int> const& gridCounts);
   private:
     std::vector<Entry> entries_;
     QSet<QString> placeholders_;

@@ -8,6 +8,7 @@
 #include <atomic>
 #include <functional>
 #include <limits>
+#include <memory> // IC8TEM-Claude T1 (4/12): std::shared_ptr per il risultato del caricamento (vedi load_handle)
 #include <stdexcept>
 #include <boost/functional/hash.hpp>
 #include <boost/multi_index_container.hpp>
@@ -1038,6 +1039,14 @@ namespace
     bool cancelled {false};
   };
 
+  // IC8TEM-Claude T1 (4/12): il caricamento in background restituisce un puntatore
+  // condiviso invece del load_result per valore. Con Qt5 QFuture<T> tiene una copia
+  // del risultato nel proprio archivio (e RunFunctionTask un'altra) e result () ne
+  // restituisce una terza: con un log grande erano ~30-35 MB in piu' tenuti per tutta
+  // la sessione (fino al caricamento successivo) e un picco di ~3x a fine caricamento.
+  // Ora si copia solo il puntatore e il database passa a worked_ con uno swap.
+  using load_handle = std::shared_ptr<load_result>;
+
   QString history_path_key (QString path)
   {
 #ifdef Q_OS_WIN
@@ -1331,8 +1340,10 @@ public:
         QHash<QString, file_signature> signatures;
         signatures.insert (primary, signature_of (primary, true));
         for (auto const& file : files) signatures.insert (file, signature_of (file));
-        auto result = load_sources (primary, files, folders, prefixes, run, *stop);
-        result.signatures = signatures;
+        // IC8TEM-Claude T1 (4/12): il load_result viene spostato (non copiato) in un
+        // oggetto condiviso; il futuro conserva solo il puntatore (vedi load_handle)
+        auto result = std::make_shared<load_result> (load_sources (primary, files, folders, prefixes, run, *stop));
+        result->signatures = signatures;
         return result;
       });
     loader_watcher_.setFuture (async_loader_);
@@ -1347,8 +1358,9 @@ public:
   QFuture<poll_result> poll_future_;
   bool poll_pending_ {false};
   AD1CCty prefixes_;
-  QFutureWatcher<load_result> loader_watcher_;
-  QFuture<load_result> async_loader_;
+  // IC8TEM-Claude T1 (4/12): futuro con puntatore condiviso, non con il load_result intero
+  QFutureWatcher<load_handle> loader_watcher_;
+  QFuture<load_handle> async_loader_;
   std::atomic_bool stop_requested_ {false};
   worked_before_database_type worked_;
   // NBMODES: stati gia' lavorati (dal locatore, tabella di JTDX), ricostruiti quando il log cambia
@@ -1365,7 +1377,7 @@ WorkedBefore::WorkedBefore (Configuration const * configuration)
   : m_ {configuration}
 {
   Q_ASSERT (configuration);
-  connect (&m_->loader_watcher_, &QFutureWatcher<load_result>::finished,
+  connect (&m_->loader_watcher_, &QFutureWatcher<load_handle>::finished, // IC8TEM-Claude T1 (4/12): tipo del futuro
            this, &WorkedBefore::handle_loader_finished);
   connect (configuration, &Configuration::supplemental_history_sources_changed, this, &WorkedBefore::reload);
   connect (QCoreApplication::instance (), &QCoreApplication::aboutToQuit, this, [this] {m_->request_stop ();});
@@ -1426,19 +1438,28 @@ void WorkedBefore::handle_loader_finished ()
       m_->start_loader ();
       return;
     }
-  load_result result;
+  // IC8TEM-Claude T1 (4/12): si prende solo il puntatore dal futuro (nessuna copia del
+  // database); 'result' e' un riferimento all'oggetto condiviso, il resto e' invariato
+  load_handle loaded;
   try
     {
-      result = m_->loader_watcher_.result ();
+      loaded = m_->loader_watcher_.result ();
     }
   catch (LoaderException const& e)
     {
-      result.errors.append (e.error ());
+      loaded = std::make_shared<load_result> ();
+      loaded->errors.append (e.error ());
     }
+  if (!loaded) loaded = std::make_shared<load_result> ();
+  load_result& result = *loaded;
   if (result.cancelled) return;
   for (auto const& entry : m_->added_during_load_) insert_worked (result.worked, entry);
   m_->watched_ = result.signatures;
   m_->worked_.swap (result.worked);
+  // IC8TEM-Claude T1 (4/12): dopo lo swap result.worked contiene il database precedente;
+  // l'oggetto e' condiviso con l'archivio del futuro, che vive fino al prossimo
+  // caricamento, quindi lo si libera subito qui (prima era liberato a fine funzione)
+  worked_before_database_type {}.swap (result.worked);
   auto n = m_->worked_.size ();
   m_->load_errors_ = result.errors.join ('\n');
   if (result.errors.isEmpty ())

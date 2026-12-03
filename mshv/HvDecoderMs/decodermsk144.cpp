@@ -178,6 +178,8 @@ void DecoderMs::analytic_msk144(double *d,int d_count_begin,int npts,int nfft,do
 */
 void DecoderMs::analytic_msk144_2_init_s_corrs_full()
 {
+    // IC8TEM-Claude T1 (4/12): chiamata ora da setMode(0/12) dopo DEC_SAMPLE_RATE, non piu' dal costruttore
+    if (!s_corrs) return;
     int nfft = 524290;  //524288
     int nh=nfft/2;
     double df=(double)DEC_SAMPLE_RATE/(double)nfft;
@@ -222,6 +224,14 @@ void DecoderMs::analytic_msk144_2(double *d,int d_count_begin,int npts,int nfft,
     double fac=(double)2.0/(double)nfft;
     int nh=nfft/2;
     double df=(double)DEC_SAMPLE_RATE/(double)nfft;
+
+    // IC8TEM-Claude T1 (4/12): le tabelle ora sono allocate in setMode(0/12); se l'allocazione fosse fallita
+    // (PC con poca memoria) si restituisce un segnale nullo invece di scrivere su un puntatore nullo.
+    if (!h_msk144_2 || !s_corrs || !s_corrd)
+    {
+        for (int j = 0; j<nfft; j++) c[j]=0.0+0.0*I;
+        return;
+    }
 
     // if new nfft ?, for now no.  if differenf nfft need to be first and in to this->if (nfft!=nfft0_msk144_2) HV
     // if spc and sac static no need to calculate and any_not() agen HV

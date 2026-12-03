@@ -37,7 +37,14 @@ subroutine multimode_decoder_core(ss,id2,params,nfsample,completion,progress_gen
   real ss(184,NSMAX)
   logical baddata,newdat65,newdat9,bVHF,bad0,ex
   integer*2 id2(NTMAX*12000)
-  real*4 dd(NTMAX*12000)
+  ! IC8TEM-Claude T1 (4/12): dd era real*4 dd(NTMAX*12000), cioè 1800*12000*4 = 86,4 MB
+  ! statici (save) nel decoder, prenotati anche in FT8. È una variabile locale (non è in
+  ! COMMON né in jt9com/commons.h, quindi non tocca la memoria condivisa con la GUI) e
+  ! serve solo al ramo JT9+JT65 qui sotto: vi si scrivono npts65=52*12000 campioni e la
+  ! si passa a jt65_decoder%decode, il cui argomento è dd0(NZMAX) con NZMAX=60*12000
+  ! (jt65_decode.f90:7,181; dd=dd0 copia esattamente 60*12000 valori). 60*12000 è quindi
+  ! la misura giusta: 2,88 MB, risparmio ~83,5 MB di memoria prenotata. Decodifiche uguali.
+  real*4 dd(60*12000)
   character(len=20) :: datetime
   character(len=12) :: mycall, hiscall
   character(len=6) :: mygrid, hisgrid

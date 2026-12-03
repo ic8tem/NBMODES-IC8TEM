@@ -66,6 +66,224 @@ namespace
       }
     return {};
   }
+
+  // IC8TEM-Claude T1 (4/12): ogni 10 minuti applyLearned caricava tutto CALL3.TXT (296k righe) in una QString,
+  // una split() e una QMap (picco di 60-90 MB) e poi flush() rileggeva tutto il file per l'indice (altri 17,6 MB
+  // riservati mentre il vecchio indice era ancora vivo). Ora, se CALL3.TXT e' gia' nella forma che applyLearned
+  // scrive (sempre, dopo la prima scrittura o dopo l'aggiornamento quotidiano), si copia riga per riga inserendo
+  // o cambiando solo le voci imparate: il file scritto e' identico byte per byte a quello della via vecchia,
+  // il picco scende a circa due volte la dimensione del file (2 x 4,8 MB) e l'indice si aggiorna solo nelle voci
+  // cambiate. Se il file non e' in quella forma si usa la via vecchia, invariata.
+  struct FlushResult
+  {
+    int n {-1};                                         // come applyLearned: -1 errore, 0 niente, >0 voci entrate
+    bool patchable {false};                             // vero: basta Call3Index::patch, niente rilettura
+    std::vector<std::pair<QString, QString>> changes;   // nominativo e locatore, come li leggerebbe Call3Index::load
+    QHash<QString, int> gridCounts;                     // locatori a 6 caratteri toccati -> nuovo conteggio
+  };
+
+  bool save_call3 (QString const& path, QByteArray const& out)
+  {
+    QFile::setPermissions (path, QFile::permissions (path) | QFileDevice::WriteOwner);
+    QSaveFile sf {path};
+    return sf.open (QIODevice::WriteOnly) && sf.write (out) == out.size () && sf.commit ();
+  }
+
+  // IC8TEM-Claude T1 (4/12): via veloce. Restituisce -2 se 'data' non e' esattamente quello che la via vecchia
+  // riscriverebbe senza voci imparate (testa, marcatori esatti, righe gia' pulite, blocco FONTI in ordine di QMap
+  // senza doppioni ne' nominativi a mano/cluster, nessun \r, ultima riga chiusa da \n): solo allora l'uscita della
+  // via vecchia e' il file stesso con le voci imparate inserite o cambiate al loro posto, ed e' quello che si scrive qui.
+  int apply_fast (QByteArray const& data, QHash<QString, QString> const& learned, QByteArray& out, FlushResult& fr)
+  {
+    if (data.isEmpty () || !data.endsWith ('\n') || data.contains ('\r')) return -2;
+    QStringList keys = learned.keys ();
+    std::sort (keys.begin (), keys.end ());        // stesso ordine della QMap della via vecchia
+    int ki = 0;
+    int n = 0;
+    bool patchable = true;
+    QSet<QString> pinned;
+    std::vector<std::pair<QString, QString>> changes;
+    QHash<QString, int> delta;                     // variazione del conteggio dei locatori a 6 caratteri
+    out.reserve (data.size () + learned.size () * 24 + 4096);
+    auto put = [&out] (QString const& s) {out += s.toLatin1 (); out += '\n';};
+    // voce del blocco FONTI che entra o cambia: stessa riga della via vecchia, annotata per l'indice
+    auto change = [&] (QString const& key, QString const& oldGrid, QString const& value) {
+        QString const text = key + ',' + value + ",,,";
+        put (text);
+        ++n;
+        QString c, g;
+        if (!split_line (text, c, g) || c != key) {patchable = false; return;}
+        changes.emplace_back (c, g);
+        if (oldGrid.size () == 6) --delta[oldGrid];
+        if (g.size () == 6) ++delta[g];
+      };
+    // nominativi imparati assenti dal blocco FONTI e che vengono prima di 'upTo' (tutti se nullptr): entrano
+    auto insertBefore = [&] (QString const * upTo) {
+        for (; ki < keys.size () && (!upTo || keys[ki] < *upTo); ++ki)
+          {
+            QString const& k = keys[ki];
+            if (pinned.contains (k)) continue;
+            QString const v = learned.value (k);
+            change (k, QString {}, v.startsWith ('!') ? v.mid (1) : v);
+          }
+      };
+    int where = 0;                                 // 0 testa, 1 a mano, 2 cluster, 3 fonti
+    QString prev, call, grid;
+    int pos = 0;
+    while (pos < data.size ())
+      {
+        int const nl = data.indexOf ('\n', pos);   // c'e' sempre: il file finisce con \n
+        QString const raw = QString::fromLatin1 (data.constData () + pos, nl - pos);
+        pos = nl + 1;
+        QString const t = raw.trimmed ();
+        int const m = t == kManual ? 1 : t == kCluster ? 2 : t == kBody ? 3 : 0;
+        if (m)
+          {
+            if (m != where + 1 || raw != t) return -2;
+            where = m;
+            put (raw);
+            continue;
+          }
+        if (t.isEmpty ()) return -2;               // la via vecchia toglie le righe vuote
+        if (where == 0)
+          {
+            // una riga valida in testa entra nell'indice di load: allora si rilegge tutto, come prima
+            if (split_line (raw, call, grid)) patchable = false;
+            put (raw);
+            continue;
+          }
+        if (!split_line (raw, call, grid)) return -2;
+        if (where != 3)
+          {
+            if (raw != t) return -2;
+            pinned << call;
+            put (raw);
+            continue;
+          }
+        if (pinned.contains (call) || (!prev.isEmpty () && !(prev < call)) || raw != call + ',' + grid + ",,,") return -2;
+        prev = call;
+        insertBefore (&call);
+        if (ki < keys.size () && keys[ki] == call)
+          {
+            QString const v = learned.value (keys[ki++]);
+            if (v.startsWith ('!')) change (call, grid, v.mid (1));   // stazione spostata: si sostituisce
+            else if (grid.size () == 4 && v.startsWith (grid)) change (call, grid, v);
+            else put (raw);
+          }
+        else put (raw);
+      }
+    if (where != 3) return -2;
+    insertBefore (nullptr);
+    fr.patchable = patchable;
+    fr.changes = std::move (changes);
+    fr.gridCounts = delta;
+    return n;
+  }
+
+  // IC8TEM-Claude T1 (4/12): somma a 'counts' (che contiene la variazione) quante righe del vecchio file hanno
+  // quel locatore, contate come Call3Index::load (split_line su ogni riga): il risultato e' il conteggio nel file nuovo
+  void count_grids (QByteArray const& data, QHash<QString, int>& counts)
+  {
+    QString call, grid;
+    int pos = 0;
+    while (pos < data.size ())
+      {
+        int nl = data.indexOf ('\n', pos);
+        if (nl < 0) nl = data.size ();
+        int const c = data.indexOf (',', pos);
+        if (c >= 0 && c < nl)
+          {
+            int e = data.indexOf (',', c + 1);
+            if (e < 0 || e > nl) e = nl;
+            auto const f = QString::fromLatin1 (data.constData () + c + 1, e - c - 1).trimmed ().toUpper ();
+            auto const it = counts.find (f);
+            if (it != counts.end () && split_line (QString::fromLatin1 (data.constData () + pos, nl - pos), call, grid)
+                && grid == f)
+              ++it.value ();
+          }
+        pos = nl + 1;
+      }
+  }
+
+  // IC8TEM-Claude T1 (4/12): corpo di G7Locator::applyLearned; con 'r' riempie anche cosa serve a Call3Index::patch
+  int apply_learned (QString const& path, QHash<QString, QString> const& learned, FlushResult * r)
+  {
+    QByteArray data;
+    {
+      QFile in {path};
+      if (!in.open (QIODevice::ReadOnly)) return -1;
+      data = in.readAll ();
+    }
+    {
+      FlushResult fr;
+      QByteArray out;
+      int const n = apply_fast (data, learned, out, fr);
+      if (n == 0) return 0;
+      if (n > 0)
+        {
+          if (!save_call3 (path, out)) return -1;
+          if (r)
+            {
+              out = QByteArray {};
+              if (fr.patchable && !fr.gridCounts.isEmpty ()) count_grids (data, fr.gridCounts);
+              fr.n = n;
+              *r = std::move (fr);
+            }
+          return n;
+        }
+    }
+    // via vecchia (file non nella forma attesa), invariata
+    auto const text = QString::fromLatin1 (data);
+    data = QByteArray {};
+    QStringList head, manual, cluster;
+    QMap<QString, QString> body;          // ordinato come in LIVETROPOVHF
+    QSet<QString> pinned;
+    bool const marked = text.contains (kManual) || text.contains (kBody);
+    enum {Head, Manual, Cluster, Body} where = marked ? Head : Body;
+    QString call, grid;
+    for (auto raw : text.split ('\n'))
+      {
+        if (raw.endsWith ('\r')) raw.chop (1);
+        auto const t = raw.trimmed ();
+        if (t == kManual) {where = Manual; continue;}
+        if (t == kCluster) {where = Cluster; continue;}
+        if (t == kBody) {where = Body; continue;}
+        if (where == Head) {if (!t.isEmpty ()) head << raw; continue;}
+        if (!split_line (raw, call, grid)) continue;
+        if (where == Manual) {manual << t; pinned << call;}
+        else if (where == Cluster) {cluster << t; pinned << call;}
+        else if (!body.contains (call) && !pinned.contains (call)) body.insert (call, grid);
+      }
+    if (!marked)
+      head = QStringList {"// CALL3.TXT di NBMODES-IC8TEM (stesso formato e stesse regole di LIVETROPOVHF)", "//"};
+    int n = 0;
+    for (auto it = learned.cbegin (); it != learned.cend (); ++it)
+      {
+        if (pinned.contains (it.key ())) continue;
+        if (it.value ().startsWith ('!'))   // 1/12: stazione spostata, confermata in aria: si sostituisce
+          {
+            body.insert (it.key (), it.value ().mid (1));
+            ++n;
+            continue;
+          }
+        auto b = body.find (it.key ());
+        if (b == body.end ()) {body.insert (it.key (), it.value ()); ++n;}
+        else if (b.value ().size () == 4 && it.value ().startsWith (b.value ())) {b.value () = it.value (); ++n;}
+      }
+    if (!n) return 0;
+    QByteArray out;
+    out.reserve (body.size () * 16 + 4096);
+    auto line = [&out] (QString const& s) {out += s.toLatin1 (); out += '\n';};
+    for (auto const& h : head) line (h);
+    line (kManual);
+    for (auto const& l : manual) line (l);
+    line (kCluster);
+    for (auto const& l : cluster) line (l);
+    line (kBody);
+    for (auto it = body.cbegin (); it != body.cend (); ++it) line (it.key () + ',' + it.value () + ",,,");
+    if (!save_call3 (path, out)) return -1;
+    return n;
+  }
 }
 
 namespace nbm
@@ -120,6 +338,44 @@ namespace nbm
     if (grid) *grid = QString::fromLatin1 (it->grid, it->len);
     if (pinned) *pinned = it->pinned;
     return it->len;
+  }
+
+  // IC8TEM-Claude T1 (4/12): stesso risultato di load sul file appena scritto, senza rileggerlo. Le voci a mano e
+  // del cluster (pinned) vengono prima nel file e load tiene la prima: non si toccano. Le nuove si fondono dal fondo,
+  // con una sola reserve esatta (niente raddoppio della capacita' e niente buffer temporaneo).
+  void Call3Index::patch (std::vector<std::pair<QString, QString>> const& changes, QHash<QString, int> const& gridCounts)
+  {
+    auto const byKey = [] (Entry const& a, Entry const& b) {return a.key < b.key;};
+    std::vector<Entry> fresh;
+    for (auto const& c : changes)
+      {
+        Entry e {hash (c.first), {}, quint8 (c.second.size ()), 0};
+        std::memcpy (e.grid, c.second.toLatin1 ().constData (), std::min<int> (6, c.second.size ()));
+        auto it = std::lower_bound (entries_.begin (), entries_.end (), e, byKey);
+        if (it != entries_.end () && it->key == e.key) {if (!it->pinned) *it = e;}
+        else fresh.push_back (e);
+      }
+    if (!fresh.empty ())
+      {
+        std::stable_sort (fresh.begin (), fresh.end (), byKey);
+        fresh.erase (std::unique (fresh.begin (), fresh.end (), [] (Entry const& a, Entry const& b) {return a.key == b.key;}),
+                     fresh.end ());
+        std::ptrdiff_t i = std::ptrdiff_t (entries_.size ()) - 1;
+        std::ptrdiff_t j = std::ptrdiff_t (fresh.size ()) - 1;
+        entries_.reserve (entries_.size () + fresh.size ());
+        entries_.resize (entries_.size () + fresh.size ());
+        std::ptrdiff_t k = std::ptrdiff_t (entries_.size ()) - 1;
+        while (j >= 0)
+          {
+            if (i >= 0 && entries_[i].key > fresh[j].key) entries_[k--] = entries_[i--];
+            else entries_[k--] = fresh[j--];
+          }
+      }
+    for (auto it = gridCounts.cbegin (); it != gridCounts.cend (); ++it)
+      {
+        if (it.value () >= 50) placeholders_.insert (it.key ());
+        else placeholders_.remove (it.key ());
+      }
   }
 
   QString G7Locator::pick (QString const& text)
@@ -315,15 +571,26 @@ namespace nbm
     auto const path = path_;
     auto const batch = learned_;
     learned_.clear ();
-    auto * watcher = new QFutureWatcher<int> {this};
-    connect (watcher, &QFutureWatcher<int>::finished, this, [this, watcher, batch] {
-        auto const n = watcher->result ();
+    // IC8TEM-Claude T1 (4/12): il thread restituisce anche le voci cambiate; se il file era gia' nella forma
+    // scritta da applyLearned l'indice si aggiorna solo li' (Call3Index::patch) invece di rileggere tutto CALL3.TXT.
+    // Con 0 voci entrate il file non e' stato toccato e non si rilegge (prima si rileggeva lo stesso).
+    auto * watcher = new QFutureWatcher<FlushResult> {this};
+    connect (watcher, &QFutureWatcher<FlushResult>::finished, this, [this, watcher, batch] {
+        auto const r = watcher->result ();
         watcher->deleteLater ();
         writing_ = false;
-        if (n < 0) {for (auto it = batch.cbegin (); it != batch.cend (); ++it) learned_.insert (it.key (), it.value ());}
-        else reloadIndex ();
+        if (r.n < 0) {for (auto it = batch.cbegin (); it != batch.cend (); ++it) learned_.insert (it.key (), it.value ());}
+        else if (r.n > 0)
+          {
+            // se un caricamento e' in corso si fa come prima (reloadIndex non fa nulla e vale il suo risultato)
+            // IC8TEM-Claude T1 (4/12, revisione): si corregge solo se index_ e' gia' il risultato dell'ultimo
+            // caricamento (caricamento finito ma segnale finished non ancora arrivato: si ricarica come prima)
+            if (r.patchable && index_ && !loader_.isRunning () && loader_.future ().isFinished ()
+                && index_ == loader_.result ()) index_->patch (r.changes, r.gridCounts);
+            else reloadIndex ();
+          }
       });
-    watcher->setFuture (QtConcurrent::run ([path, batch] {return applyLearned (path, batch);}));
+    watcher->setFuture (QtConcurrent::run ([path, batch] {FlushResult r; r.n = apply_learned (path, batch, &r); return r;}));
   }
 
   void G7Locator::flushNow ()
@@ -332,61 +599,10 @@ namespace nbm
     if (applyLearned (path_, learned_) >= 0) learned_.clear ();
   }
 
+  // IC8TEM-Claude T1 (4/12): il corpo e' passato in apply_learned (sopra): via veloce riga per riga quando il file
+  // e' gia' nella forma scritta qui, altrimenti la via vecchia identica. Vale anche per flushNow alla chiusura.
   int G7Locator::applyLearned (QString const& path, QHash<QString, QString> const& learned)
   {
-    QFile in {path};
-    if (!in.open (QIODevice::ReadOnly)) return -1;
-    auto const text = QString::fromLatin1 (in.readAll ());
-    in.close ();
-    QStringList head, manual, cluster;
-    QMap<QString, QString> body;          // ordinato come in LIVETROPOVHF
-    QSet<QString> pinned;
-    bool const marked = text.contains (kManual) || text.contains (kBody);
-    enum {Head, Manual, Cluster, Body} where = marked ? Head : Body;
-    QString call, grid;
-    for (auto raw : text.split ('\n'))
-      {
-        if (raw.endsWith ('\r')) raw.chop (1);
-        auto const t = raw.trimmed ();
-        if (t == kManual) {where = Manual; continue;}
-        if (t == kCluster) {where = Cluster; continue;}
-        if (t == kBody) {where = Body; continue;}
-        if (where == Head) {if (!t.isEmpty ()) head << raw; continue;}
-        if (!split_line (raw, call, grid)) continue;
-        if (where == Manual) {manual << t; pinned << call;}
-        else if (where == Cluster) {cluster << t; pinned << call;}
-        else if (!body.contains (call) && !pinned.contains (call)) body.insert (call, grid);
-      }
-    if (!marked)
-      head = QStringList {"// CALL3.TXT di NBMODES-IC8TEM (stesso formato e stesse regole di LIVETROPOVHF)", "//"};
-    int n = 0;
-    for (auto it = learned.cbegin (); it != learned.cend (); ++it)
-      {
-        if (pinned.contains (it.key ())) continue;
-        if (it.value ().startsWith ('!'))   // 1/12: stazione spostata, confermata in aria: si sostituisce
-          {
-            body.insert (it.key (), it.value ().mid (1));
-            ++n;
-            continue;
-          }
-        auto b = body.find (it.key ());
-        if (b == body.end ()) {body.insert (it.key (), it.value ()); ++n;}
-        else if (b.value ().size () == 4 && it.value ().startsWith (b.value ())) {b.value () = it.value (); ++n;}
-      }
-    if (!n) return 0;
-    QByteArray out;
-    out.reserve (body.size () * 16 + 4096);
-    auto line = [&out] (QString const& s) {out += s.toLatin1 (); out += '\n';};
-    for (auto const& h : head) line (h);
-    line (kManual);
-    for (auto const& l : manual) line (l);
-    line (kCluster);
-    for (auto const& l : cluster) line (l);
-    line (kBody);
-    for (auto it = body.cbegin (); it != body.cend (); ++it) line (it.key () + ',' + it.value () + ",,,");
-    QFile::setPermissions (path, QFile::permissions (path) | QFileDevice::WriteOwner);
-    QSaveFile sf {path};
-    if (!sf.open (QIODevice::WriteOnly) || sf.write (out) != out.size () || !sf.commit ()) return -1;
-    return n;
+    return apply_learned (path, learned, nullptr);
   }
 }

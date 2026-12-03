@@ -60,6 +60,8 @@ program jt9
   type(wav_read_plan) :: read_plan
   type(wav_pass_plan) :: pass_plan
   integer :: ipass, prefix_samples
+  ! IC8TEM-Claude T1 (4/12): quanti campioni di wav_samples azzerare per file (vedi sotto).
+  integer :: wav_zero_samples
   integer*2 id2a(180000)
   integer(c_short), allocatable :: wav_samples(:)
   integer(C_INT) iret
@@ -522,7 +524,22 @@ program jt9
         call init_timer (trim(data_dir)//'/timer.out')
         call timer('jt9     ',0)
      endif
-     wav_samples=0          ! Fixed-window decoders and gates need silence beyond this file.
+     ! IC8TEM-Claude T1 (4/12): prima si azzeravano sempre tutti i 43,2 MB di wav_samples
+     ! (NMAX=1800*12000 campioni da 2 byte), anche per un file FT8 da 0,36 MB: ogni
+     ! avvio della fase tardiva rendeva residenti 43 MB e faceva un memset da 43 MB.
+     ! In FT8 (8) e FT4 (5) i lettori di wav_samples sono: la lettura qui sotto
+     ! (fino a read_plan%sample_count), le copie prefisso in id2a (al massimo
+     ! 50*3456=172800), il motore (id2(1:min(periodo,campioni validi)), copiati e poi
+     ! riempiti di zeri da lui) e il cancello FT4 che legge id2(1:180000)
+     ! (decoder_engine.f90). Quindi basta azzerare 1:max(sample_count,180000).
+     ! Oltre quel punto nessuno legge, quindi il contenuto non conta e quelle pagine
+     ! restano non toccate. Per tutti gli altri modi (lunghi, MSK144, JT9+JT65...)
+     ! si azzera tutto come prima: nessun cambio di decodifica.
+     wav_zero_samples=NMAX
+     if(mode.eq.8 .or. mode.eq.5) then
+        wav_zero_samples=min(NMAX,max(read_plan%sample_count,180000))
+     endif
+     wav_samples(1:wav_zero_samples)=0   ! Fixed-window decoders and gates need silence beyond this file.
      do iblk=1,read_plan%block_count
         k0=(iblk-1)*kstep
         k=min(iblk*kstep,read_plan%sample_count)
