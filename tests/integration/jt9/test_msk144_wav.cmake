@@ -56,7 +56,12 @@ function (check_completions name output expected_passes)
         message (FATAL_ERROR
           "${name} reported ${reported_decodes} decodes after emitting ${decodes}:\n${output}")
       endif ()
-      if (passes EQUAL 0 AND NOT decodes EQUAL 2)
+      # NBMODES-IC8TEM (3/12): MSK144 real-time "tutti i ping". mskrtd ora emette
+      # ogni ping con SNR diverso, non piu' una sola riga per messaggio, quindi
+      # il primo passaggio del campione puo' superare le due decodifiche distinte
+      # (p.es. CQ KD9VV EN71 pingato due volte). Si verifica che ci siano almeno
+      # le due decodifiche del campione; i ping extra sono il comportamento voluto.
+      if (passes EQUAL 0 AND decodes LESS 2)
         message (FATAL_ERROR "${name} did not emit the sample's two decodes:\n${output}")
       endif ()
       math (EXPR passes "${passes} + 1")
