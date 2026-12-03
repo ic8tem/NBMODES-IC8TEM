@@ -401,6 +401,10 @@ namespace
 
   // rende comprimibile una card: raggruppa il contenuto gia' presente nel layout (dopo il titolo)
   // in un unico widget e installa il toggle sul titolo. Il titolo deve essere la prima voce.
+  // ATTENZIONE (IC8TEM-Claude 3/12): il contenuto dopo il titolo devono essere WIDGET, non
+  // sotto-layout "nudi" aggiunti con addLayout(): Qt non ri-genitora un layout gia' agganciato,
+  // quindi un sotto-layout non verrebbe spostato nel pannello e la card si aprirebbe vuota.
+  // Se hai una griglia/riga, avvolgila prima in un QWidget contenitore (vedi card Stato).
   void makeCardCollapsible (QVBoxLayout * cardLayout, QLabel * title, QSettings * s, QString const& key)
   {
     if (!cardLayout || !title) return;
@@ -1633,7 +1637,15 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     g->addWidget (mk.statusAudio, 4, 0, 1, 2);
     g->setColumnStretch (0, 1);
     g->setColumnStretch (1, 1);
-    l->addLayout (g);
+    // IC8TEM-Claude (3/12): il corpo dello Stato va in un widget contenitore, NON in un layout
+    // "nudo". makeCardCollapsible sposta nel pannello comprimibile le voci dopo il titolo, e Qt
+    // non ri-genitora un sotto-layout che ha gia' un parent (addChildLayout lo rifiuta): con
+    // l->addLayout(g) il contenitore restava vuoto -> clic sul titolo = cambia solo il triangolo
+    // e non si apriva nulla (nessun dato Stato visibile). Con il widget contenitore il toggle
+    // mostra/nasconde correttamente CAT, TX, potenza/SWR, PSK/LoTW, Doppler, audio.
+    auto * statusBody = new QWidget {c};
+    statusBody->setLayout (g);
+    l->addWidget (statusBody);
     makeCardCollapsible (l, statusTitle, m_settings, "status");
 
     asideLayout->addWidget (c);    mk.normalAside << c;
