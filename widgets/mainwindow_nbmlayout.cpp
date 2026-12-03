@@ -1863,8 +1863,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     m_nbmFt8Activity = new QAction {tr ("Wednesday FT8 Activity"), this};
     m_nbmFt8Activity->setCheckable (true);
     m_nbmFt8Activity->setToolTip (tr ("Worked before only since the start of the evening, no double slot or SMSG, CALL3.TXT check and all updates"));
-    ui->menuTools->insertAction (ui->menuTools->actions ().value (0), m_nbmFt8Activity);
-    ui->menuTools->insertSeparator (ui->menuTools->actions ().value (1));
+    m_nbmFt8Menu->addAction (m_nbmFt8Activity);   // menù FT8/FT4 (prima in Strumenti)
     connect (m_nbmFt8Activity, &QAction::triggered, this, [this] (bool on) {nbmSetFt8Activity (on, true);});
     if (m_settings->value ("NBM/Ft8Activity", false).toBool ())
       {
@@ -2251,7 +2250,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     m_nbmMaAct->setCheckable (true);
     m_nbmMaAct->setToolTip (tr ("Answers in turn whoever calls me after my CQ, without CQ in between (MSHV protocol)"));
     connect (m_nbmMaAct, &QAction::toggled, this, [this] (bool on) {nbmMaSet (on); nbmRefreshMockup ();});
-    ui->menuDecode->addAction (m_nbmMaAct);
+    m_nbmFt8Menu->addAction (m_nbmMaAct);   // menù FT8/FT4 (prima in Decodifica)
     auto * maOpts = new QAction {tr ("Multi Answer options…"), this};
     connect (maOpts, &QAction::triggered, this, [this] {
         auto * d = new nbm::MultiAnswerDialog {&m_nbmMa, this};
@@ -2259,7 +2258,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         connect (d, &nbm::MultiAnswerDialog::changed, this, [this] {m_nbmMa.save (m_settings); nbmMaRefresh ();});
         d->show ();
       });
-    ui->menuDecode->addAction (maOpts);
+    m_nbmFt8Menu->addAction (maOpts);   // menù FT8/FT4 (prima in Decodifica)
     connect (m_wideGraph.data (), &WideGraph::nbmMarkClicked, this, &MainWindow::nbmMaMarkClicked);
     // D9 (1/12 20:20): FT8 in tre tempi, fase tardiva sullo stesso audio nel periodo successivo
     m_nbmLateAct = new QAction {tr ("FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)"), this};
@@ -2324,7 +2323,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     nbm::wantedList ().entries = m_settings->value ("NBM/Wanted").toStringList ();
     nbm::dxpeditionList ().entries = m_settings->value ("NBM/DXpeditions").toStringList ();
     auto * act = new QAction {tr ("Wanted (W&P) and DXpedition lists…"), this};
-    ui->menuTools->addAction (act);
+    m_nbmFt8Menu->addAction (act);   // menù FT8/FT4 (prima in Strumenti)
     connect (act, &QAction::triggered, this, [this] {
         QDialog dlg {this};
         dlg.setWindowTitle (tr ("Wanted and DXpedition"));
@@ -2952,6 +2951,11 @@ void MainWindow::nbmArrangeMenus ()
     {
       ui->menuDecode->addMenu (ui->menuMode);
     }
+
+  // menù «FT8/FT4»: assistenti operativi del modo (FT8 Activity, Multi Answer, liste Ricercati/W&P),
+  // riuniti qui invece che sparsi tra Decodifica e Strumenti (richiesta IC8TEM 3/12).
+  m_nbmFt8Menu = new QMenu {tr ("FT8/FT4"), this};
+  mb->insertMenu (ui->menuTools->menuAction (), m_nbmFt8Menu);   // tra Decodifica e Strumenti
 }
 
 void MainWindow::nbmArrangeTxGrid ()
