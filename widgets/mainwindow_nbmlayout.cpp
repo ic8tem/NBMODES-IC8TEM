@@ -7466,11 +7466,23 @@ void MainWindow::nbmEmeChat ()
   url.replace ("{band}", band);
   bool ok = false;
 #ifdef Q_OS_WIN
-  ok = QProcess::startDetached ("cmd", {"/c", "start", "msedge", url});
+  // Avvio diretto di Edge. Prima 'cmd /c start msedge' riusciva sempre (parte cmd) e lasciava a
+  // Windows l'errore «Impossibile trovare il file msedge» invece di ripiegare. Ora si prova msedge
+  // sul PATH, poi i percorsi noti di Edge; se manca si ripiega sul browser predefinito (vedi sotto).
+  ok = QProcess::startDetached ("msedge", {url});
+  if (!ok)
+    for (auto const& base : {qEnvironmentVariable ("ProgramFiles(x86)"),
+                             qEnvironmentVariable ("ProgramFiles"),
+                             qEnvironmentVariable ("LOCALAPPDATA")})
+      {
+        if (base.isEmpty ()) continue;
+        QString const exe = base + "\\Microsoft\\Edge\\Application\\msedge.exe";
+        if (QFileInfo::exists (exe) && QProcess::startDetached (exe, {url})) {ok = true; break;}
+      }
 #else
   ok = QProcess::startDetached ("microsoft-edge", {url}) || QProcess::startDetached ("msedge", {url});
 #endif
-  if (!ok) QDesktopServices::openUrl (QUrl {url});
+  if (!ok) QDesktopServices::openUrl (QUrl {url});   // nessun errore: browser di sistema
   LOG_INFO ("EME: chat emechat.com aperta (" << url << (ok ? ", Edge esterno)" : ", browser di sistema)"));
 }
 
