@@ -29,6 +29,7 @@
 #include <QPointer>
 #include <QSpinBox>
 class QDialog;
+class QTableWidget;
 class QListWidget;
 class QAction;
 class QMouseEvent;
@@ -132,7 +133,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 // extern int volatile icw[NUM_CW_SYMBOLS];	    //Dits for CW ID
 
 //--------------------------------------------------------------- MainWindow
-namespace nbm {class PskHeard; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch;}
+namespace nbm {class PskHeard; class PskValidate; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch; class KstChat; class KstDialog; struct KstUser; struct KstStationRow;}
 namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload;}
 namespace Ui {
 class MainWindow;
@@ -1472,9 +1473,12 @@ private:
   void nbmActivityReset ();                          // #1: azzera il tabellone
   void nbmActivityFiltersOff ();                     // #2: spegne LoTW, Filtri e Nascondi gia' lavorati
   void nbmAircraftOptions ();                         // #5/#7: finestra Opzioni Aircraft a linguette (Aircraft/Rotore)
+  void nbmActivityOptions ();                         // Opzioni FT8 Activity (orari, modi per regolamento, auto-stop)
+  void nbmActivityCheckWindow ();                     // FT8 Activity: stop a fine orario con riassunto
   void nbmApplyDecodeColors (QString const& theme);
   void nbmApplyWorkedStyle ();
   nbm::PskHeard * m_nbmPsk {nullptr};
+  nbm::PskValidate * m_nbmPskVal {nullptr};   // #9 validazione su richiesta
   nbm::RigctlServer * m_nbmRigctl {nullptr};   // R7
   nbm::TciServer * m_nbmTciServer {nullptr};   // R7
   nbm::DecodeFilter m_nbmFilter;   // G4 popup 13
@@ -1496,6 +1500,24 @@ private:
   void nbmSetupCluster ();
   void nbmClusterWindow ();
   void nbmClusterSettings ();
+  // #8 chat KST (ON4KST)
+  nbm::KstChat * m_nbmKst {nullptr};
+  QPointer<nbm::KstDialog> m_nbmKstWin;
+  QPointer<QAction> m_nbmKstAct;
+  void nbmSetupKst ();
+  void nbmKstWindow ();
+  void nbmKstSettings ();
+  void nbmKstApplySettings ();
+  QList<nbm::KstStationRow> nbmKstRows (QList<nbm::KstUser> const& users);
+  // #13 EME: chat N0UK in browser esterno (Edge) + finestra Luna/Dgrd locale
+  QPointer<QDialog> m_nbmEmeWin;
+  QPointer<QTableWidget> m_nbmEmeTable;
+  QTimer * m_nbmEmeTimer {nullptr};
+  void nbmSetupEme ();
+  void nbmEmeWindow ();
+  void nbmEmeRefresh ();
+  void nbmEmeChat ();
+  bool nbmMoonData (QString const& hisgrid, double * azMoon, double * elMoon, double * elDx, double * dgrd);
   void nbmClusterRefresh ();
   void nbmClusterSpotDialog (QString const& decodedLine);
   void nbmApplyClusterSettings ();
@@ -1562,6 +1584,7 @@ private:
   QTimer * m_nbmWheelTimer {nullptr};                // F1: invio alla radio 150 ms dopo l'ultimo scatto
   bool m_nbmActActive {false};                       // #19: tabellone FT8 Activity attivo solo se acceso dal menu
   QPointer<QWidget> m_nbmActCard;                     // #19: scheda del tabellone (mostrata solo quando attivo)
+  QPointer<QAction> m_nbmActAct;                       // #19: azione di menu del tabellone FT8 Activity
   int m_nbmActQso {0};                               // #1: QSO del tabellone FT8 Activity
   QSet<QString> m_nbmActMults;                       // #1: quadrati a 4 lavorati (moltiplicatori)
   QPointer<QLabel> m_nbmActScore;                    // #1: riga QSO/Mult/Punti

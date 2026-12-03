@@ -3174,7 +3174,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   // validation
   //
   ui_->callsign_line_edit->setValidator (new CallsignValidator {this});
-  ui_->grid_line_edit->setValidator (new MaidenheadLocatorValidator {this});
+  ui_->grid_line_edit->setValidator (new MaidenheadLocatorValidator {this, MaidenheadLocatorValidator::Length::extended_subsquare});
   auto latitude_validator = new QDoubleValidator {-90.0, 90.0, 8, this};
   latitude_validator->setNotation (QDoubleValidator::StandardNotation);
   latitude_validator->setLocale (QLocale::c ());

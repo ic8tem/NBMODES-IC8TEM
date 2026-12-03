@@ -51,6 +51,7 @@
 #include <QDesktopServices>
 #include <QNetworkAccessManager> // TCI
 #include "NbmPskHeard.hpp"
+#include "NbmPskValidate.hpp"
 #include "logbook/DirectedCq.hpp"
 #include <QNetworkRequest> // TCI
 #include <QNetworkReply> // TCI
@@ -2181,6 +2182,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
       }
       add (tr ("LoTW mark at the end of the line"), "NBM/LotwMark", true);
       m_nbmPsk = new nbm::PskHeard {&m_network_manager, this};
+      m_nbmPskVal = new nbm::PskValidate {&m_network_manager, this};   // #9
       nbmApplyWorkedStyle ();
       nbmApplyLogFilter ();
     }
@@ -3548,6 +3550,25 @@ void MainWindow::nbmFastDecodeLine (QString message)
           if (m_config.showAzimuth()) {
               if (distance.length()) distance += " / ";
               distance += QString::number(nAz) + "°";
+          }
+          // NBMODES-IC8TEM (3/12): angoli HOT A/B per il puntamento d'antenna nei modi MS.
+          // Metodo AMS (J. Richardson, "Some Notes and Equations for Forward Scatter",
+          // riportata da DJ5HG), come in YA-MS e MSHV: l'hot spot classico sta a
+          // (D/2)*tan(delta) ai lati del punto medio, perpendicolare alla tratta; visto da
+          // casa l'antenna va puntata ad azimut_diretto +/- delta, con delta dalla tabella
+          // AMS (13 gradi a 1000 km, 11 a 1250, 10 a >=1500 km). A sinistra Hot A, a destra Hot B.
+          if ((m_mode == "MSK144" || m_mode == "FSK441" || m_mode == "JTMS"
+               || m_mode == "JT6M" || m_mode == "ISCAT") && nDkm > 0) {
+              double const d = nDkm;
+              double delta;
+              if (d <= 1000.0) delta = 13.0;
+              else if (d <= 1250.0) delta = 13.0 + (11.0 - 13.0) * (d - 1000.0) / 250.0;
+              else if (d <= 1500.0) delta = 11.0 + (10.0 - 11.0) * (d - 1250.0) / 250.0;
+              else delta = 10.0;
+              int const hotA = ((qRound (nAz - delta) % 360) + 360) % 360;
+              int const hotB = ((qRound (nAz + delta) % 360) + 360) % 360;
+              if (distance.length()) distance += " / ";
+              distance += QStringLiteral ("HOT A %1° B %2°").arg (hotA).arg (hotB);
           }
       }
 
@@ -8231,6 +8252,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
           completeBestSP (completedRequest);
           if (!nbmMaComplete ()) nbmHuntComplete ();   // Multi Answer e W2 prima della Caccia
           if (decodeContext.mode == "FT8" || decodeContext.mode == "FT4") nbmLateMaybeStart ();   // D9: fase tardiva dopo la finale
+          nbmActivityCheckWindow ();   // FT8 Activity: stop automatico a fine orario (se confinata)
           m_activeJt9Decode = {};
           finishDecodeUi ();
           endDecode (DecodeOwner::Jt9);

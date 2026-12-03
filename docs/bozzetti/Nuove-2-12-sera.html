@@ -1,0 +1,169 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>NBMODES – bozzetti serali 2/12</title>
+<style>
+@font-face{font-family:Inter;src:url(../../fonts/Inter-Regular.ttf);font-weight:400}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-Bold.ttf);font-weight:700}
+:root{--back:#F0F0F0;--panel:#fff;--head:#E6E8F0;--border:#D5DCEA;--fore:#000;--fore2:#1B2430;--muted:#6D6D6D;--bar:#1E293B;--barfore:#E2E8F0;--barmuted:#94A3B8;--accent:#1F6FD1;--accentsoft:#EBF5FF;--green:#139650}
+*{box-sizing:border-box}
+body{margin:0;background:var(--back);color:var(--fore);font-family:Inter,'Segoe UI',sans-serif;font-size:13px;width:1240px}
+.bar{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--bar);color:var(--barfore)}
+.bar .t{font-size:22px;font-weight:700}.bar .s{color:var(--barmuted);line-height:1.25;font-size:12px}
+.cap{font-size:12px;color:var(--muted);margin:14px 20px 0;line-height:1.45}
+h3.sec{margin:22px 20px 2px;font-size:15px;color:var(--fore2)}
+h3.sec .n{display:inline-block;width:22px;height:22px;border-radius:11px;background:var(--accent);color:#fff;text-align:center;line-height:22px;font-size:12px;margin-right:6px;vertical-align:1px}
+.wrap{padding:10px 20px}
+/* finestra flottante */
+.win{background:var(--panel);border:1px solid #b9c2d2;border-radius:8px;box-shadow:0 6px 24px #00000022;overflow:hidden;width:560px}
+.win.wide{width:820px}
+.wt{background:var(--bar);color:var(--barfore);padding:7px 12px;font-weight:600;font-size:13px;display:flex;align-items:center;gap:8px}
+.wt .x{margin-left:auto;color:var(--barmuted)}
+.tabs{display:flex;gap:2px;background:var(--head);padding:6px 8px 0;border-bottom:1px solid var(--border)}
+.tab{padding:6px 14px;border:1px solid var(--border);border-bottom:0;border-radius:6px 6px 0 0;background:#dfe3ee;color:var(--fore2);font-weight:600;font-size:12.5px}
+.tab.on{background:var(--panel);color:var(--accent)}
+.wc{padding:14px 16px}
+.fr{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.fr label{min-width:220px;color:var(--fore2)}
+.fr .hint{color:var(--muted);font-size:11.5px}
+.inp{border:1px solid #b9c2d2;border-radius:5px;padding:4px 8px;background:#fff;font-weight:600;min-width:70px;text-align:center}
+.inp.sm{min-width:54px}
+.cb{width:15px;height:15px;border-radius:4px;border:1px solid var(--muted);display:inline-block;vertical-align:-3px;margin-right:6px}
+.cb.on{background:var(--accent);border-color:var(--accent);position:relative}
+.cb.on:after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(40deg)}
+.radio{width:14px;height:14px;border-radius:7px;border:1px solid var(--muted);display:inline-block;vertical-align:-2px;margin-right:6px}
+.radio.on{border:4px solid var(--accent)}
+.btn{background:var(--accent);color:#fff;border-radius:5px;padding:5px 14px;font-weight:600;display:inline-block}
+.btn.ghost{background:#e6e8f0;color:var(--fore2)}
+.sep{border-top:1px solid var(--border);margin:12px 0}
+.note{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:4px}
+/* KST */
+.kst{display:grid;grid-template-columns:1fr 200px;gap:0}
+.kmsg{height:230px;overflow:hidden;border-right:1px solid var(--border);padding:8px 10px;font-family:"Courier New",monospace;font-size:12px;line-height:18px}
+.kmsg .t{color:var(--muted)}.kmsg .me{color:#d00;font-weight:700}.kmsg .mine{background:#eafbea}
+.kusers{padding:8px 10px;font-size:12px;line-height:19px;font-family:"Courier New",monospace}
+.kusers .h{font-family:Inter;font-weight:600;color:var(--fore2);margin-bottom:4px}
+.kin{grid-column:1/3;border-top:1px solid var(--border);display:flex;gap:8px;padding:8px 10px;align-items:center;background:#fafbfe}
+.kin .field{flex:1;border:1px solid #b9c2d2;border-radius:5px;padding:6px 9px;background:#fff;color:var(--muted)}
+/* scoreboard */
+.card{background:var(--panel);border:1px solid var(--border);border-radius:8px;width:320px}
+.ph{background:var(--head);padding:7px 12px;border-bottom:1px solid var(--border);font-weight:600;color:var(--fore2);display:flex;align-items:center}
+.ph .er{margin-left:auto;color:var(--accent);font-size:12px;font-weight:600}
+.scard-in{padding:10px 12px}
+.score{font-size:17px;font-weight:700;color:var(--fore2)}
+.mult{font-family:"Courier New",monospace;font-size:12.5px;line-height:19px;color:#2b3a4a;margin-top:6px}
+.cols2{display:flex;gap:22px;align-items:flex-start}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px}
+.sq{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px}
+.urow{display:grid;grid-template-columns:34px 70px 62px 60px 40px;gap:4px;align-items:center;padding:2px 0;font-family:"Courier New",monospace;font-size:11.5px;border-bottom:1px solid #f0f2f7}
+.urow .ind{display:flex;gap:2px;justify-content:flex-start}
+.urow .d{color:var(--muted)}
+.uhead{display:grid;grid-template-columns:34px 70px 62px 60px 40px;gap:4px;font-family:Inter;font-weight:600;color:var(--fore2);font-size:11px;margin-bottom:3px}
+.leg{font-size:11px;color:#3b4658;margin:8px 20px 0;line-height:1.9}
+.leg .dot,.leg .sq{margin-right:4px}
+</style></head>
+<body>
+<div class="bar"><div class="t">NBMODES-IC8TEM</div><div class="s">modi digitali a banda stretta<br>bozzetti della sera · 2 dic — da approvare</div></div>
+<div class="cap">Finestre nuove per la 1.2.0. Guardale pure, poi dimmi cosa cambiare: le costruisco stanotte.</div>
+
+<h3 class="sec"><span class="n">A</span>Maschera «Aircraft scatter» — a linguette</h3>
+<div class="wrap"><div class="win">
+  <div class="wt">✈ Opzioni Aircraft scatter<span class="x">—  □  ✕</span></div>
+  <div class="tabs"><div class="tab on">Aircraft scatter</div><div class="tab">Rotore</div></div>
+  <div class="wc">
+    <div class="fr"><label>Angolo di arrivo ottimale</label><span class="inp sm">3</span><span class="hint">° — resa migliore vicino a 3°</span></div>
+    <div class="fr"><label>Scarta se angolo di arrivo &gt;</label><span class="inp sm">8</span><span class="hint">° — toglie gli aerei troppo alti</span></div>
+    <div class="fr"><label><span class="cb on"></span>Maschera orizzonte</label><span class="hint">scarta sotto il profilo d'orizzonte (o ≤ 0° se assente)</span></div>
+    <div class="fr"><label>Quota massima aereo</label><span class="inp sm">—</span><span class="hint">FL / m · vuoto = nessun limite</span></div>
+    <div class="sep"></div>
+    <div class="fr"><label>Corridoio di Fresnel</label><span class="inp sm">25</span><span class="hint">km dall'asse IC8TEM–DX</span></div>
+    <div class="fr"><label>Quota minima aereo</label><span class="inp sm">5000</span><span class="hint">ft</span></div>
+    <div class="fr"><label>Velocità minima</label><span class="inp sm">60</span><span class="hint">kt</span></div>
+    <div class="fr"><label>Preavviso finestra</label><span class="inp sm">60</span><span class="hint">s</span></div>
+    <div class="sep"></div>
+    <div class="fr" style="justify-content:flex-end"><span class="btn ghost">Annulla</span><span class="btn">OK</span></div>
+  </div>
+</div></div>
+
+<h3 class="sec"><span class="n">A</span>…stessa finestra, linguetta «Rotore»</h3>
+<div class="wrap"><div class="win">
+  <div class="wt">✈ Opzioni Aircraft scatter<span class="x">—  □  ✕</span></div>
+  <div class="tabs"><div class="tab">Aircraft scatter</div><div class="tab on">Rotore</div></div>
+  <div class="wc">
+    <div class="fr"><label>Protocollo</label><span><span class="radio"></span>rotctld (Hamlib, TCP)</span></div>
+    <div class="fr"><label></label><span><span class="radio on"></span>PstRotator (UDP)</span></div>
+    <div class="fr"><label>Host</label><span class="inp" style="min-width:150px">127.0.0.1</span></div>
+    <div class="fr"><label>Porta</label><span class="inp sm">12040</span><span class="hint">PstRotator: Setup → UDP control</span></div>
+    <div class="note">Formato inviato: <b>&lt;PST&gt;&lt;TRACK&gt;0&lt;/TRACK&gt;&lt;AZIMUTH&gt;az&lt;/AZIMUTH&gt;&lt;ELEVATION&gt;el&lt;/ELEVATION&gt;&lt;/PST&gt;</b></div>
+    <div class="sep"></div>
+    <div class="fr" style="justify-content:flex-end"><span class="btn ghost">Prova (az corrente)</span><span class="btn">OK</span></div>
+  </div>
+</div></div>
+
+<h3 class="sec"><span class="n">8</span>Chat KST testuale (ON4KST) — con distanza, puntamento e indicatori aircraft/PSKReporter</h3>
+<div class="wrap"><div class="win wide" style="width:1100px">
+  <div class="wt">💬 Chat KST — 144/432 MHz R1 · IC8TEM<span class="x">—  □  ✕</span></div>
+  <div class="kst" style="grid-template-columns:1fr 390px">
+    <div class="kmsg">
+      <div><span class="t">20:31</span> IK8IUQ: qrv 144.360 cq nord<br></div>
+      <div><span class="t">20:32</span> 9A6A: <span class="me">IC8TEM</span> tnx qso 73<br></div>
+      <div class="mine"><span class="t">20:33</span> IC8TEM: /CQ IU8PLP AS 20:40:05(266s) 144.360 MSK144 de IC8TEM<br></div>
+      <div><span class="t">20:34</span> IU8PLP: <span class="me">IC8TEM</span> ok sked rfg<br></div>
+      <div><span class="t">20:35</span> OE4WHG: ic8tem pls 2m es?<br></div>
+    </div>
+    <div class="kusers">
+      <div class="h">Stazioni (6)</div>
+      <div class="uhead"><span></span><span>Call</span><span>WWL</span><span>dist</span><span>az</span></div>
+      <div class="urow"><span class="ind"><span class="dot" style="background:#8b2fd6"></span></span><b>IU8PLP</b><span class="d">JN70HV</span><span class="d">28 km</span><span class="d">50°</span></div>
+      <div class="urow"><span class="ind"><span class="dot" style="background:#d93025"></span><span class="sq" style="background:#139650"></span></span><b>OE4WHG</b><span class="d">JN87DC</span><span class="d">746 km</span><span class="d">9°</span></div>
+      <div class="urow"><span class="ind"><span class="dot" style="background:#ff8c00"></span></span><b>9A6A</b><span class="d">JN65</span><span class="d">505 km</span><span class="d">41°</span></div>
+      <div class="urow"><span class="ind"><span class="sq" style="background:#139650"></span></span><b>IK8IUQ</b><span class="d">JN70</span><span class="d">21 km</span><span class="d">95°</span></div>
+      <div class="urow"><span class="ind"></span><b>IT9JVF</b><span class="d">JM67</span><span class="d">298 km</span><span class="d">165°</span></div>
+      <div class="urow"><span class="ind"></span><b style="color:var(--accent)">IC8TEM</b><span class="d">JN70CN</span><span class="d">—</span><span class="d">—</span></div>
+    </div>
+    <div class="kin"><span class="btn ghost">Sked aircraft ▸</span><div class="field">scrivi… (doppio clic su un call = /cq call)</div><span class="btn">Invia</span></div>
+  </div>
+</div></div>
+<div class="leg"><span class="dot" style="background:#8b2fd6"></span>aereo in corso ora &nbsp;·&nbsp; <span class="dot" style="background:#d93025"></span>aereo entro 3 min &nbsp;·&nbsp; <span class="dot" style="background:#ff8c00"></span>aereo utile in pianta ma non in quota &nbsp;·&nbsp; <span class="sq" style="background:#139650"></span>visto da qualcuno su PSKReporter</div>
+<div class="cap">Tre riquadri come QLog: messaggi (menzioni in rosso, le tue righe su sfondo verde), stazioni con <b>distanza e puntamento</b> e gli indicatori qui sopra (doppio clic sul call = messaggio diretto), riga di invio col bottone che inserisce lo sked aircraft già pronto.</div>
+
+<h3 class="sec"><span class="n">13</span>Chat N0UK — EME 144 MHz (stazioni attive, finestra comune di Luna)</h3>
+<div class="wrap"><div class="win wide" style="width:1100px">
+  <div class="wt">🌙 Chat EME N0UK — 144 MHz · IC8TEM &nbsp;·&nbsp; <span style="color:var(--barmuted)">Luna az 118° el 24° · Dgrd media −2,4 dB</span><span class="x">—  □  ✕</span></div>
+  <div class="kst" style="grid-template-columns:1fr 430px">
+    <div class="kmsg">
+      <div><span class="t">20:28</span> HB9Q: CQ JT65B 144.118 moon up<br></div>
+      <div><span class="t">20:30</span> DL7APV: <span class="me">IC8TEM</span> QRV? sked 144.123 1st<br></div>
+      <div class="mine"><span class="t">20:31</span> IC8TEM: DL7APV OK 144.123 Q65-60C 2nd de IC8TEM JN70<br></div>
+      <div><span class="t">20:33</span> UA3PTW: ic8tem finestra comune da 21:05<br></div>
+      <div><span class="t">20:35</span> HB9Q: <span class="me">IC8TEM</span> OOO see you next window<br></div>
+    </div>
+    <div class="kusers">
+      <div class="h">Stazioni attive (5)</div>
+      <div class="uhead" style="grid-template-columns:34px 68px 54px 52px 118px"><span></span><span>Call</span><span>WWL</span><span>Dgrd</span><span>finestra</span></div>
+      <div class="urow" style="grid-template-columns:34px 68px 54px 52px 118px"><span class="ind"><span class="dot" style="background:#139650"></span></span><b>HB9Q</b><span class="d">JN47</span><span class="d">−2,1</span><span class="d">20:10–23:40</span></div>
+      <div class="urow" style="grid-template-columns:34px 68px 54px 52px 118px"><span class="ind"><span class="dot" style="background:#139650"></span></span><b>DL7APV</b><span class="d">JO62</span><span class="d">−1,8</span><span class="d">20:30–00:10</span></div>
+      <div class="urow" style="grid-template-columns:34px 68px 54px 52px 118px"><span class="ind"><span class="dot" style="background:#f2b705"></span></span><b>UA3PTW</b><span class="d">KO93</span><span class="d">−3,0</span><span class="d">21:05–01:00</span></div>
+      <div class="urow" style="grid-template-columns:34px 68px 54px 52px 118px"><span class="ind"><span class="dot" style="background:#c6ccd6"></span></span><b>PA2V</b><span class="d">JO22</span><span class="d">−2,5</span><span class="d">02:10–05:30</span></div>
+      <div class="urow" style="grid-template-columns:34px 68px 54px 52px 118px"><span class="ind"></span><b style="color:var(--accent)">IC8TEM</b><span class="d">JN70</span><span class="d">—</span><span class="d">Luna el 24°</span></div>
+    </div>
+    <div class="kin"><span class="btn ghost">Sked EME ▸</span><div class="field">scrivi… (doppio clic su un call = /cq call)</div><span class="btn">Invia</span></div>
+  </div>
+</div></div>
+<div class="leg"><span class="dot" style="background:#139650"></span>finestra comune di Luna aperta ora &nbsp;·&nbsp; <span class="dot" style="background:#f2b705"></span>apre entro 30 min &nbsp;·&nbsp; <span class="dot" style="background:#c6ccd6"></span>nessuna finestra comune adesso &nbsp;·&nbsp; Dgrd e finestra calcolate col motore di YAEC (base dati CALL3/N0UK, stazioni non attive incluse nei calcoli)</div>
+<div class="cap">Per l'EME in 144 (JT65 / Q65): stazioni attive dalla chat N0UK, con la <b>finestra comune di Luna</b> con ciascuna, la <b>Dgrd</b> del momento e il puntamento della Luna nella barra del titolo. Lo stato «attiva» non esclude nessuno dai calcoli, come in YAEC.</div>
+
+<h3 class="sec"><span class="n">1</span>Tabellone «FT8 Activity» (già compilato) + <span class="n">2</span> filtri</h3>
+<div class="wrap"><div class="cols2">
+  <div class="card">
+    <div class="ph">FT8 Activity<span class="er">Azzera</span></div>
+    <div class="scard-in">
+      <div class="score">QSO 14 · Mult 7 · Punti 98</div>
+      <div class="mult">JN70 JM67 JN61 JN63 JM78 JN54 JN71</div>
+      <div style="margin-top:10px"><span class="btn ghost">Mostra tutte le stazioni</span></div>
+      <div class="note">Spegne in un colpo: solo LoTW, Filtri, Nascondi già lavorati.</div>
+    </div>
+  </div>
+  <div class="note" style="max-width:420px;margin-top:4px">Sta nello spazio in fondo alla colonna di destra. 1 punto a QSO, punteggio = QSO × moltiplicatori (quadrati a 4). Si aggiorna a ogni QSO loggato in FT8/FT4.</div>
+</div></div>
+
+<div style="height:18px"></div>
+</body></html>

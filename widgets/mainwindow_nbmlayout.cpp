@@ -76,6 +76,7 @@
 #include <QPainter>
 #include <QMessageBox>
 #include <QTime>
+#include <QTimeEdit>
 #include <QIcon>
 #include <QStandardPaths>
 #include <QStatusBar>
@@ -97,6 +98,9 @@
 #include "Radio.hpp"
 #include "Logger.hpp"
 #include "NbmPskHeard.hpp"
+#include "NbmPskValidate.hpp"
+#include "NbmKstChat.hpp"
+#include "NbmKstDialog.hpp"
 #include "NbmStrips.hpp"
 #include "NbmTheme.hpp"
 #include "Audio/RxGain.hpp"
@@ -145,6 +149,7 @@
 #include <QTcpSocket>
 #include <QStyle>
 #include <QDesktopServices>
+#include <QProcess>
 #include <QUrl>
 #include "NbmWspr.hpp"
 #include "models/Bands.hpp"
@@ -516,7 +521,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   ui->labDialFreq->installEventFilter (this);
   ui->labDialFreq->setContextMenuPolicy (Qt::PreventContextMenu);
   ui->labDialFreq->setCursor (Qt::PointingHandCursor);
-  ui->labDialFreq->setToolTip (tr ("Dial frequency: left click on a digit lowers it by one, right click raises it"));
+  ui->labDialFreq->setToolTip (tr ("Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Left click on a digit lowers it by one, right click raises it."));
   info->addWidget (ui->labDialFreq);
   // orario UTC e periodo come JTDX: barra del periodo con pari/dispari e secondi che restano;
   // verde se e' il periodo in cui trasmetto, grigia se ascolto
@@ -1758,6 +1763,12 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // G4 popup 1, 2, 4: aircraft scatter
   nbmSetupAircraft ();
 
+  // #8: chat KST (ON4KST)
+  nbmSetupKst ();
+
+  // #13: EME (chat N0UK esterna + finestra Luna/Dgrd)
+  nbmSetupEme ();
+
   // aggiornamenti silenziosi con riavvio automatico (Aiuto › Aggiornamenti automatici)
   nbmSetupUpdater ();
 
@@ -2376,8 +2387,10 @@ void MainWindow::nbmRefreshMockup ()
     auto const fore = nbm::themeColor (theme, "fore");
     if (!fore.isEmpty ())
       {
-        auto const css = QStringLiteral ("QLabel {background: transparent; color: %1; font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: 24pt; font-weight: 700; padding: 0;}"
-                                         " QLabel[OOB=\"true\"] {color: #E00000;}").arg (fore);
+        // F1 (DK5EW): riquadro attorno al QRG per far vedere dove agisce la rotella del mouse
+        auto const edge = nbm::themeColor (theme, "muted");
+        auto const css = QStringLiteral ("QLabel {background: transparent; color: %1; font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: 24pt; font-weight: 700; padding: 1px 7px; border: 1px solid %2; border-radius: 6px;}"
+                                         " QLabel[OOB=\"true\"] {color: #E00000; border-color: #E00000;}").arg (fore, edge.isEmpty () ? QStringLiteral ("#44506a") : edge);
         if (ui->labDialFreq->styleSheet () != css) ui->labDialFreq->setStyleSheet (css);
         auto const muted = QStringLiteral ("QLabel {background: transparent; color: %1; font-size: 10pt; font-weight: 400;}").arg (nbm::themeColor (theme, "muted"));
         if (ui->labUTC->styleSheet () != muted) ui->labUTC->setStyleSheet (muted);
@@ -2785,6 +2798,8 @@ void MainWindow::nbmApplyWorkedStyle ()
       m_nbmPsk->setMyCall (m_config.my_callsign ());
       m_nbmPsk->setEnabled (st.pskUnderline && !m_config.my_callsign ().isEmpty ());
     }
+  // #9: la validazione su richiesta vive sotto lo stesso permesso di lettura PSKReporter della C8
+  if (m_nbmPskVal) m_nbmPskVal->setEnabled (st.pskUnderline);
   LOG_INFO ("Colori: tutte le righe " << st.everyLine << ", gia' lavorato sfondo " << st.background
             << " barrato " << st.strike << " sottolineato " << st.underline);
 }
@@ -2925,6 +2940,14 @@ void MainWindow::nbmSetFt8Activity (bool on, bool ask)
       LOG_INFO ("FT8 Activity spenta: log completo di nuovo");
       m_logBook.rescan ();
     }
+  // Unificazione (3/12): il toggle principale «Wednesday FT8 Activity» guida anche il tabellone
+  // #19 (punteggio) e la sua scheda, cosi' c'e' una sola FT8 Activity da accendere. Il tabellone
+  // ha anche la sua voce di menu, che resta per chi vuole solo il punteggio.
+  m_nbmActActive = on;
+  m_settings->setValue ("NBM/Activity/On", on);
+  if (m_nbmActAct && m_nbmActAct->isChecked () != on) {QSignalBlocker b {m_nbmActAct}; m_nbmActAct->setChecked (on);}
+  if (m_nbmActCard) m_nbmActCard->setVisible (on);
+  if (on) nbmActivityRefresh ();
 }
 
 void MainWindow::nbmRunSelfTest (bool interactive)
@@ -3106,6 +3129,11 @@ void MainWindow::nbmFirstRun ()
   Q_UNUSED (bSettings);
   dlg.resize (560, dlg.sizeHint ().height ());
   bool const openSettings = dlg.exec () == QDialog::Accepted;
+  // Modi per regolamento, attivi di default al primo avvio (richiesta IC8TEM 3/12): FT8/FT4
+  // in 144 e 432 MHz, modo libero in 1296 MHz. Default scritti solo se non già impostati.
+  if (!m_settings->contains ("NBM/Rules/Modes/144")) m_settings->setValue ("NBM/Rules/Modes/144", QStringLiteral ("FT8,FT4"));
+  if (!m_settings->contains ("NBM/Rules/Modes/432")) m_settings->setValue ("NBM/Rules/Modes/432", QStringLiteral ("FT8,FT4"));
+  if (!m_settings->contains ("NBM/Rules/Modes/1296")) m_settings->setValue ("NBM/Rules/Modes/1296", QString {});   // libero
   m_settings->setValue ("NBM/FirstRunDone", true);
   if (openSettings) QTimer::singleShot (0, ui->actionSettings, &QAction::trigger);
 }
@@ -4803,16 +4831,38 @@ void MainWindow::nbmSetupAircraft ()
   ui->menuTools->addAction (opt);
   // #19: l'Attivita' FT8 (tabellone) si accende/spegne da qui; conta solo da accesa
   auto * ftActivityAction = new QAction {tr ("FT8 Activity (Wednesday)"), this};
+  m_nbmActAct = ftActivityAction;
   ftActivityAction->setCheckable (true);
   ftActivityAction->setChecked (m_settings->value ("NBM/Activity/On", false).toBool ());
   connect (ftActivityAction, &QAction::toggled, this, [this] (bool on) {
       m_nbmActActive = on;
       m_settings->setValue ("NBM/Activity/On", on);
+      if (on && m_nbmHuntOn) nbmHuntSet (false, tr ("FT8 Activity"));   // FT8 Activity spegne le attività interferenti (Caccia W&P+); Multi Answer resta a 1 slot
       if (m_nbmActCard) m_nbmActCard->setVisible (on);
       if (on) nbmActivityRefresh ();
       showStatusMessage (on ? tr ("FT8 Activity on") : tr ("FT8 Activity off"));
     });
+  auto * ftActivityOpt = new QAction {tr ("FT8 Activity options…"), this};
+  connect (ftActivityOpt, &QAction::triggered, this, [this] {nbmActivityOptions ();});
+  ui->menuTools->addAction (ftActivityOpt);
   ui->menuTools->addAction (ftActivityAction);
+  // FT8 Activity e' l'evento del mercoledi': se all'avvio e' accesa ma oggi non e' mercoledi',
+  // la spengo per oggi (senza salvare, cosi' torna attiva il prossimo mercoledi') e avviso con un popup.
+  // Evita di restare bloccati a 1 slot nel Multi Answer un giorno qualsiasi (richiesta IC8TEM 3/12).
+  if (ftActivityAction->isChecked () && QDate::currentDate ().dayOfWeek () != 3
+      && !qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
+    {
+      m_nbmActActive = false;
+      if (m_nbmActCard) m_nbmActCard->setVisible (false);
+      {QSignalBlocker b {ftActivityAction}; ftActivityAction->setChecked (false);}
+      QTimer::singleShot (6000, this, [this] {
+          QMessageBox::information (this, tr ("FT8 Activity is a Wednesday event"),
+            tr ("Today is %1, not Wednesday, so FT8 Activity has been turned off — Multi Answer can use all its slots again. "
+                "It will switch back on automatically next Wednesday.")
+              .arg (QLocale {}.dayName (QDate::currentDate ().dayOfWeek ())));
+        });
+      LOG_INFO ("FT8 Activity: oggi non e' mercoledi', spenta per oggi (torna il prossimo mercoledi')");
+    }
   if (act->isChecked () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")) st->timer->start ();
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_AS_DEMO"))
     QTimer::singleShot (4000, this, [this, st] {
@@ -4845,7 +4895,7 @@ void MainWindow::nbmAircraftPoll ()
   auto const me = nbm::GeoPoint::fromLocator (m_config.my_grid ());
   auto const dx = nbm::GeoPoint::fromLocator (ui->dxGridEntry->text ());
   bool const demo = qEnvironmentVariableIsSet ("NBM_AS_DEMO");
-  if (!demo && (!me.valid || !dx.valid || m_operatingFrequency.rx () < 144000000)) return;
+  if (!demo && (!me.valid || !dx.valid || m_operatingFrequency.rx () < 50000000)) return;   // T1: airscatter solo da 50 MHz in su (spento in HF)
   auto const path = nbm::aircraft::distanceKm (me, dx);
   auto const mid = nbm::aircraft::destination (me, nbm::aircraft::bearingDeg (me, dx), path / 2);
   auto const now = QDateTime::currentDateTimeUtc ();
@@ -5836,6 +5886,65 @@ void MainWindow::nbmActivityFiltersOff ()   // #2
   showStatusMessage (tr ("Filters off: every station shows"));
 }
 
+// ---- Opzioni FT8 Activity (richiesta IC8TEM 3/12): orari di inizio/fine, modi per regolamento, auto-stop ----
+void MainWindow::nbmActivityOptions ()
+{
+  QDialog dlg {this};
+  dlg.setWindowTitle (tr ("FT8 Activity options"));
+  auto * form = new QFormLayout {&dlg};
+  auto * confine = new QCheckBox {tr ("Confine to a start/end time window"), &dlg};
+  confine->setChecked (m_settings->value ("NBM/Activity/Confine", false).toBool ());
+  form->addRow (confine);
+  auto * start = new QTimeEdit {QTime::fromString (m_settings->value ("NBM/Activity/Start", "19:00").toString (), "HH:mm"), &dlg};
+  start->setDisplayFormat ("HH:mm");
+  auto * end = new QTimeEdit {QTime::fromString (m_settings->value ("NBM/Activity/End", "21:00").toString (), "HH:mm"), &dlg};
+  end->setDisplayFormat ("HH:mm");
+  form->addRow (tr ("Start (local)"), start);
+  form->addRow (tr ("End (local)"), end);
+  auto * info = new QLabel {tr ("Band rules: FT8/FT4 on 144 and 432 MHz; free mode on 1296 MHz.\n"
+                                "At the end time FT8 Activity stops by itself and shows the session summary; "
+                                "the log extract is the Wednesday QSOs in your ADIF log and in ALL.TXT."), &dlg};
+  info->setWordWrap (true);
+  form->addRow (info);
+  auto * bb = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg};
+  form->addRow (bb);
+  connect (bb, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
+  connect (bb, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+  if (dlg.exec () != QDialog::Accepted) return;
+  m_settings->setValue ("NBM/Activity/Confine", confine->isChecked ());
+  m_settings->setValue ("NBM/Activity/Start", start->time ().toString ("HH:mm"));
+  m_settings->setValue ("NBM/Activity/End", end->time ().toString ("HH:mm"));
+  nbmActivityCheckWindow ();
+}
+
+// FT8 Activity: se confinata negli orari ed è finito l'orario, ferma tabellone e comportamento (1 slot),
+// e mostra il riassunto di sessione (l'estratto di log sono i QSO del mercoledì nel log ADIF e in ALL.TXT)
+void MainWindow::nbmActivityCheckWindow ()
+{
+  if (!m_settings->value ("NBM/Activity/Confine", false).toBool ()) return;
+  bool const scoreboardOn = m_nbmActActive;
+  bool const behaviourOn = m_nbmFt8Activity && m_nbmFt8Activity->isChecked ();
+  if (!scoreboardOn && !behaviourOn) return;
+  auto const now = QTime::currentTime ();
+  auto const start = QTime::fromString (m_settings->value ("NBM/Activity/Start", "19:00").toString (), "HH:mm");
+  auto const end = QTime::fromString (m_settings->value ("NBM/Activity/End", "21:00").toString (), "HH:mm");
+  if (!start.isValid () || !end.isValid ()) return;
+  bool const inWindow = start <= end ? (now >= start && now <= end) : (now >= start || now <= end);
+  if (inWindow) return;
+  int const mult = m_nbmActMults.size ();
+  QString const summary = tr ("FT8 Activity ended (%1–%2). Session: QSO %3 · Mult %4 · Score %5.\n"
+                              "Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.")
+    .arg (m_settings->value ("NBM/Activity/Start").toString (), m_settings->value ("NBM/Activity/End").toString ())
+    .arg (m_nbmActQso).arg (mult).arg (m_nbmActQso * mult);
+  m_nbmActActive = false;
+  m_settings->setValue ("NBM/Activity/On", false);
+  if (m_nbmActCard) m_nbmActCard->setVisible (false);
+  if (m_nbmActAct && m_nbmActAct->isChecked ()) {QSignalBlocker b {m_nbmActAct}; m_nbmActAct->setChecked (false);}
+  if (m_nbmFt8Activity && m_nbmFt8Activity->isChecked ()) m_nbmFt8Activity->setChecked (false);
+  LOG_INFO ("FT8 Activity: fine orario, attivita' fermata");
+  QMessageBox::information (this, tr ("FT8 Activity ended"), summary);
+}
+
 // ---- #5/#7 Opzioni Aircraft scatter: finestra a linguette (Aircraft scatter + Rotore) ----
 void MainWindow::nbmAircraftOptions ()
 {
@@ -6030,6 +6139,7 @@ void MainWindow::nbmHuntSet (bool on, QString const& why)
 {
   if (on == m_nbmHuntOn) return;
   m_nbmHuntOn = on;
+  if (on && m_nbmMaOn) nbmMaSet (false);   // #4 (IC8TEM 3/12): Caccia W&P+ e Multi Answer non attivi insieme
   if (m_nbmHuntBtn && m_nbmHuntBtn->isChecked () != on)
     {
       QSignalBlocker b {m_nbmHuntBtn};
@@ -6652,4 +6762,324 @@ void MainWindow::nbmModeButtonsDialog ()
   m_settings->setValue ("NBM/HiddenModes", off);
   bars->setHiddenModes (off);
   LOG_INFO ("Pulsanti dei modi: nascosti " << (off.isEmpty () ? QString {"nessuno"} : off.join (", ")).toStdString ());
+}
+
+// ---------------------------------------------------------------- #8 chat KST (ON4KST)
+
+void MainWindow::nbmSetupKst ()
+{
+  m_nbmKst = new nbm::KstChat {this};
+  nbmKstApplySettings ();
+  connect (m_nbmKst, &nbm::KstChat::message, this, [this] (nbm::KstMessage const& m) {
+      if (m_nbmKstWin) m_nbmKstWin->appendMessage (m);
+    });
+  connect (m_nbmKst, &nbm::KstChat::users, this, [this] (QList<nbm::KstUser> const& us) {
+      if (m_nbmKstWin) m_nbmKstWin->setStations (nbmKstRows (us));
+    });
+  connect (m_nbmKst, &nbm::KstChat::stateChanged, this, [this] (QString const& s) {
+      if (m_nbmKstWin) m_nbmKstWin->setState (s);
+    });
+  m_nbmKstAct = new QAction {tr ("KST chat…"), this};
+  connect (m_nbmKstAct, &QAction::triggered, this, [this] {nbmKstWindow ();});
+  ui->menuTools->addAction (m_nbmKstAct);
+  auto * set = new QAction {tr ("KST chat settings…"), this};
+  connect (set, &QAction::triggered, this, [this] {nbmKstSettings ();});
+  ui->menuTools->addAction (set);
+}
+
+void MainWindow::nbmKstApplySettings ()
+{
+  if (!m_nbmKst) return;
+  nbm::KstSettings s;
+  s.server = m_settings->value ("NBM/KST/Server", "www.on4kst.info:23000").toString ();
+  s.callsign = m_config.my_callsign ();
+  s.chatGroup = m_settings->value ("NBM/KST/Group", "3").toString ();
+  s.usersCommand = m_settings->value ("NBM/KST/UsersCommand", "/show users").toString ();
+  s.name = m_settings->value ("NBM/KST/Name").toString ();
+  s.qth = m_config.my_grid ();
+  if (nbm::keychain::available ())
+    s.password = nbm::keychain::load ("NBMODES-KST", s.callsign);
+  m_nbmKst->setSettings (s);
+}
+
+// costruisce le righe della tabella stazioni: distanza/azimuth dal mio QTH e indicatori
+// (pallino aereo da aircraft scatter se acceso, quadrato verde = su PSKReporter)
+QList<nbm::KstStationRow> MainWindow::nbmKstRows (QList<nbm::KstUser> const& users)
+{
+  QList<nbm::KstStationRow> rows;
+  auto const me = nbm::GeoPoint::fromLocator (m_config.my_grid ());
+  auto * as = static_cast<AsState *> (m_nbmAs);
+  bool const asOn = as && m_settings->value ("NBM/AS/On", false).toBool ();
+  auto const planes = asOn ? as->planes : QList<nbm::Aircraft> {};
+  double const corridor = m_settings->value ("NBM/AS/CorridorKm", 25.0).toDouble ();
+  auto const now = QDateTime::currentDateTimeUtc ();
+  for (auto const& u : users)
+    {
+      nbm::KstStationRow r;
+      r.call = u.call;
+      r.grid = u.grid;
+      int km = 0, az = 0;
+      if (nbmGridDistAz (u.grid, &km, &az)) {r.distanceKm = km; r.azimuthDeg = az;}
+      auto const dx = nbm::GeoPoint::fromLocator (u.grid);
+      if (!planes.isEmpty () && me.valid && dx.valid)
+        {
+          auto const wins = nbm::aircraft::windows (me, dx, planes, now, 900, corridor);
+          nbm::KstAir air = nbm::KstAir::None;
+          for (auto const& w : wins)
+            {
+              if (w.start <= now && now < w.start.addSecs (w.durationS)) {air = nbm::KstAir::Now; break;}
+              auto const dt = now.secsTo (w.start);
+              if (dt > 0 && dt <= 180 && air == nbm::KstAir::None) air = nbm::KstAir::Soon;
+            }
+          if (air == nbm::KstAir::None)
+            {
+              double const pathKm = nbm::aircraft::distanceKm (me, dx);
+              for (auto const& a : planes)
+                {
+                  nbm::GeoPoint const p {a.lat, a.lon, true};
+                  double const along = nbm::aircraft::alongTrackKm (me, dx, p);
+                  double const cross = std::fabs (nbm::aircraft::crossTrackKm (me, dx, p));
+                  if (along > 0 && along < pathKm && cross < corridor) {air = nbm::KstAir::PlanNotAlt; break;}
+                }
+            }
+          r.air = air;
+        }
+      r.psk = nbm::pskHeardMe ().contains (u.call) || nbm::pskValidated ().contains (u.call);
+      rows << r;
+    }
+  return rows;
+}
+
+void MainWindow::nbmKstWindow ()
+{
+  // #8 gated >=50 MHz (T1): su HF resta spenta per risparmiare risorse
+  if (m_operatingFrequency.rx () < 50000000)
+    {
+      QMessageBox::information (this, tr ("KST chat"),
+        tr ("The KST chat is meant for 50 MHz and up; on HF it stays off to save resources."));
+      return;
+    }
+  if (m_nbmKstWin) {m_nbmKstWin->show (); m_nbmKstWin->raise (); return;}
+  auto * dlg = new nbm::KstDialog {this};
+  m_nbmKstWin = dlg;
+  dlg->setAttribute (Qt::WA_DeleteOnClose);
+  connect (dlg, &nbm::KstDialog::sendText, this, [this] (QString const& t) {if (m_nbmKst) m_nbmKst->sendChat (t);});
+  connect (dlg, &nbm::KstDialog::sendCommand, this, [this] (QString const& c) {if (m_nbmKst) m_nbmKst->sendCommand (c);});
+  connect (dlg, &nbm::KstDialog::refreshUsers, this, [this] {if (m_nbmKst) m_nbmKst->requestUsers ();});
+  connect (dlg, &nbm::KstDialog::stationPicked, this, [this] (QString const& call) {
+      if (!call.isEmpty ()) ui->dxCallEntry->setText (call);
+    });
+  nbmKstApplySettings ();
+  if (m_nbmKst)
+    {
+      dlg->setState (tr ("connecting…"));
+      m_nbmKst->connectToChat ();
+      QTimer::singleShot (6000, this, [this] {if (m_nbmKst && m_nbmKst->isConnected ()) m_nbmKst->requestUsers ();});
+    }
+  dlg->show ();
+}
+
+void MainWindow::nbmKstSettings ()
+{
+  QDialog d {this};
+  d.setWindowTitle (tr ("KST chat settings"));
+  auto * form = new QFormLayout {&d};
+  auto * server = new QLineEdit {m_settings->value ("NBM/KST/Server", "www.on4kst.info:23000").toString (), &d};
+  auto * group = new QComboBox {&d};
+  group->setEditable (true);
+  group->addItems ({"1  50/70 MHz R1", "2  50 MHz worldwide", "3  144 MHz R1", "4  144 MHz R2",
+                    "5  144 MHz R3", "6  Microwave", "7  50 MHz R1 digi"});
+  group->setCurrentText (m_settings->value ("NBM/KST/Group", "3").toString ());
+  auto * users = new QLineEdit {m_settings->value ("NBM/KST/UsersCommand", "/show users").toString (), &d};
+  auto * name = new QLineEdit {m_settings->value ("NBM/KST/Name").toString (), &d};
+  auto * pass = new QLineEdit {&d};
+  pass->setEchoMode (QLineEdit::Password);
+  pass->setPlaceholderText (nbm::keychain::available () ? tr ("saved in the system keychain") : tr ("for this session only"));
+  form->addRow (tr ("Server"), server);
+  form->addRow (tr ("Chat group"), group);
+  form->addRow (tr ("Users command"), users);
+  form->addRow (tr ("Name"), name);
+  form->addRow (tr ("Password"), pass);
+  auto * bb = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &d};
+  form->addRow (bb);
+  connect (bb, &QDialogButtonBox::accepted, &d, &QDialog::accept);
+  connect (bb, &QDialogButtonBox::rejected, &d, &QDialog::reject);
+  if (d.exec () != QDialog::Accepted) return;
+  m_settings->setValue ("NBM/KST/Server", server->text ().trimmed ());
+  m_settings->setValue ("NBM/KST/Group", group->currentText ().trimmed ().section (' ', 0, 0));
+  m_settings->setValue ("NBM/KST/UsersCommand", users->text ().trimmed ());
+  m_settings->setValue ("NBM/KST/Name", name->text ().trimmed ());
+  if (!pass->text ().isEmpty () && nbm::keychain::available ())
+    nbm::keychain::store ("NBMODES-KST", m_config.my_callsign (), pass->text ());
+  nbmKstApplySettings ();
+}
+
+// ---------------------------------------------------------------- #13 EME (chat N0UK + finestra Luna/Dgrd)
+
+extern "C" {
+  void astrosub(int nyear, int month, int nday, double uth, double freqMoon,
+                const char * mygrid, const char * hisgrid, bool use_home_coordinates,
+                double home_latitude, double home_longitude,
+                double * azsun, double * elsun, double * azmoon,
+                double * elmoon, double * azmoondx, double * elmoondx, int * ntsky,
+                int * ndop, int * ndop00, double * ramoon, double * decmoon, double * dgrd,
+                double * poloffset, double * xnr, bool extraazel, double * techo, double * width1,
+                double * width2, bool bTx, const char * AzElFileName,
+                const char * jpleph, int * ephemeris_result);
+}
+
+void MainWindow::nbmSetupEme ()
+{
+  auto * win = new QAction {tr ("EME window…"), this};
+  connect (win, &QAction::triggered, this, [this] {nbmEmeWindow ();});
+  ui->menuTools->addAction (win);
+  auto * chat = new QAction {tr ("Open EME chat (emechat.com)"), this};
+  connect (chat, &QAction::triggered, this, [this] {nbmEmeChat ();});
+  ui->menuTools->addAction (chat);
+}
+
+// apre emechat.com (aggregatore delle chat testuali EME: ON4KST, N0UK, HB9Q...) in Edge
+// esterno, con ripiego sul browser di sistema. URL modificabile in NBM/EME/ChatUrl.
+void MainWindow::nbmEmeChat ()
+{
+  QString const url = m_settings->value ("NBM/EME/ChatUrl", "https://www.emechat.com").toString ();
+  bool ok = false;
+#ifdef Q_OS_WIN
+  ok = QProcess::startDetached ("cmd", {"/c", "start", "msedge", url});
+#else
+  ok = QProcess::startDetached ("microsoft-edge", {url}) || QProcess::startDetached ("msedge", {url});
+#endif
+  if (!ok) QDesktopServices::openUrl (QUrl {url});
+  LOG_INFO ("EME: chat emechat.com aperta (" << url << (ok ? ", Edge esterno)" : ", browser di sistema)"));
+}
+
+// az/el Luna dal mio QTH, elevazione Luna del DX e Dgrd, via il motore astronomico (astrosub)
+bool MainWindow::nbmMoonData (QString const& hisgrid, double * azMoon, double * elMoon, double * elDx, double * dgrd)
+{
+  auto const myGrid = m_config.my_grid ();
+  if (myGrid.size () < 4 || hisgrid.size () < 4) return false;
+  auto const t = QDateTime::currentDateTimeUtc ();
+  int const nyear = t.date ().year (), month = t.date ().month (), nday = t.date ().day ();
+  double const uth = t.time ().hour () + t.time ().minute () / 60.0 + t.time ().second () / 3600.0;
+  double azsun, elsun, azmoon, elmoon, azmoondx, elmoondx, ramoon, decmoon, dgrd_, poloffset, xnr, techo, width1, width2;
+  int ntsky, ndop, ndop00, ephemeris_result;
+  auto const jpleph = m_config.data_dir ().absoluteFilePath ("JPLEPH");
+  auto myg = (myGrid + "      ").left (6).toLatin1 ();
+  auto hisg = (hisgrid + "      ").left (6).toLatin1 ();
+  astrosub (nyear, month, nday, uth, 144100000.0,
+            myg.data (), hisg.data (), false, 0.0, 0.0,
+            &azsun, &elsun, &azmoon, &elmoon, &azmoondx, &elmoondx, &ntsky,
+            &ndop, &ndop00, &ramoon, &decmoon, &dgrd_, &poloffset, &xnr, false, &techo, &width1, &width2,
+            false, nullptr, jpleph.toLocal8Bit ().constData (), &ephemeris_result);
+  if (azMoon) *azMoon = azmoon;
+  if (elMoon) *elMoon = elmoon;
+  if (elDx) *elDx = elmoondx;
+  if (dgrd) *dgrd = dgrd_;
+  return true;
+}
+
+void MainWindow::nbmEmeWindow ()
+{
+  if (m_operatingFrequency.rx () < 50000000)
+    {
+      QMessageBox::information (this, tr ("EME"),
+        tr ("EME is for 50 MHz and up."));
+      return;
+    }
+  if (m_nbmEmeWin) {m_nbmEmeWin->show (); m_nbmEmeWin->raise (); nbmEmeRefresh (); return;}
+  auto * dlg = new QDialog {this, Qt::Window};
+  m_nbmEmeWin = dlg;
+  dlg->setAttribute (Qt::WA_DeleteOnClose);
+  dlg->setWindowTitle (tr ("EME – common Moon window"));
+  dlg->resize (640, 440);
+  auto * v = new QVBoxLayout {dlg};
+  auto * head = new QHBoxLayout;
+  auto * title = new QLabel {QString {"\U0001f319 "} + tr ("Moon window and degradation on the stations seen on the band"), dlg};
+  title->setObjectName ("nbmCardTitle");
+  head->addWidget (title);
+  head->addStretch (1);
+  v->addLayout (head);
+  auto * table = new QTableWidget {0, 7, dlg};
+  m_nbmEmeTable = table;
+  table->setHorizontalHeaderLabels ({tr ("Call"), tr ("Loc"), tr ("Az°"), tr ("El°"), tr ("DX El°"), tr ("Dgrd"), tr ("Moon")});
+  table->setEditTriggers (QAbstractItemView::NoEditTriggers);
+  table->setSelectionBehavior (QAbstractItemView::SelectRows);
+  table->setSortingEnabled (true);
+  table->verticalHeader ()->setVisible (false);
+  table->horizontalHeader ()->setSectionResizeMode (0, QHeaderView::Stretch);
+  connect (table, &QTableWidget::cellDoubleClicked, this, [this, table] (int r, int) {
+      auto * it = table->item (r, 0);
+      if (it) ui->dxCallEntry->setText (it->text ());
+    });
+  v->addWidget (table, 1);
+  auto * row = new QHBoxLayout;
+  auto * chat = new QPushButton {tr ("Open EME chat (Edge)"), dlg};
+  connect (chat, &QPushButton::clicked, this, [this] {nbmEmeChat ();});
+  auto * refresh = new QPushButton {tr ("Refresh"), dlg};
+  connect (refresh, &QPushButton::clicked, this, [this] {nbmEmeRefresh ();});
+  row->addWidget (chat);
+  row->addStretch (1);
+  row->addWidget (refresh);
+  v->addLayout (row);
+  if (!m_nbmEmeTimer)
+    {
+      m_nbmEmeTimer = new QTimer {this};
+      m_nbmEmeTimer->setInterval (60000);
+      connect (m_nbmEmeTimer, &QTimer::timeout, this, [this] {if (m_nbmEmeWin) nbmEmeRefresh ();});
+    }
+  connect (dlg, &QObject::destroyed, this, [this] {if (m_nbmEmeTimer) m_nbmEmeTimer->stop ();});
+  m_nbmEmeTimer->start ();
+  nbmEmeRefresh ();
+  dlg->show ();
+}
+
+// riempie la tabella EME dagli spot recenti (cluster) su VHF+, con il locatore
+void MainWindow::nbmEmeRefresh ()
+{
+  if (!m_nbmEmeTable) return;
+  auto * table = m_nbmEmeTable.data ();
+  auto const now = QDateTime::currentDateTimeUtc ();
+  QStringList seen;
+  struct Row {QString call, grid; double az, el, dx, dgrd; bool common;};
+  QList<Row> rows;
+  for (auto const& s : m_nbmSpots)   // UTC, kHz, DX, Loc, commento, spotter, banda, modo
+    {
+      auto const utc = s.value (0).toDateTime ();
+      auto const dx = s.value (2).toString ();
+      auto const grid = s.value (3).toString ();
+      auto const band = s.value (6).toString ();
+      if (grid.size () < 4 || dx.isEmpty ()) continue;
+      if (utc.isValid () && utc.secsTo (now) > 1800) continue;        // ultimi 30 min
+      if (!(band == "6m" || band == "2m" || band == "70cm" || band == "23cm")) continue;
+      if (seen.contains (dx)) continue;
+      seen << dx;
+      double az = 0, el = 0, dxEl = 0, dg = 0;
+      if (!nbmMoonData (grid, &az, &el, &dxEl, &dg)) continue;
+      rows << Row {dx, grid, az, el, dxEl, dg, el > 0 && dxEl > 0};
+    }
+  table->setSortingEnabled (false);
+  table->setRowCount (rows.size ());
+  int r = 0;
+  for (auto const& x : rows)
+    {
+      auto mk = [] (QString const& t) {auto * it = new QTableWidgetItem {t}; return it;};
+      auto mkNum = [] (int n) {auto * it = new QTableWidgetItem; it->setData (Qt::DisplayRole, n); it->setTextAlignment (Qt::AlignCenter); return it;};
+      table->setItem (r, 0, mk (x.call));
+      table->setItem (r, 1, mk (x.grid));
+      table->setItem (r, 2, mkNum (int (x.az + 0.5)));
+      table->setItem (r, 3, mkNum (int (x.el + 0.5)));
+      table->setItem (r, 4, mkNum (int (x.dx + 0.5)));
+      auto * dgrd = new QTableWidgetItem;
+      dgrd->setData (Qt::DisplayRole, QString::number (x.dgrd, 'f', 1));
+      dgrd->setTextAlignment (Qt::AlignCenter);
+      table->setItem (r, 5, dgrd);
+      auto * moon = new QTableWidgetItem {x.common ? QStringLiteral ("✓") : QString {}};
+      moon->setTextAlignment (Qt::AlignCenter);
+      if (x.common) {moon->setForeground (QColor {0x27, 0xae, 0x60}); moon->setToolTip (tr ("both stations see the Moon now"));}
+      table->setItem (r, 6, moon);
+      ++r;
+    }
+  table->setSortingEnabled (true);
+  table->resizeColumnsToContents ();
+  table->horizontalHeader ()->setSectionResizeMode (0, QHeaderView::Stretch);
 }

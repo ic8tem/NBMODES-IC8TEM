@@ -11,6 +11,7 @@
 #include "ui_mainwindow.h"
 #include "Logger.hpp"
 #include "widgets/NbmMshvEngine.hpp"
+#include "widgets/NbmPskValidate.hpp"
 #include <QCoreApplication>
 #include <QDateTime>
 #include <QDir>
@@ -189,7 +190,7 @@ void MainWindow::nbmLateMaybeStart ()
           m_nbmLateDecProc->setProperty ("utc", m_nbmLateUtc);
           m_nbmLateDecProc->setWorkingDirectory (dtmp.absolutePath ());
           m_nbmLateDecStartMs = now;
-          m_nbmLateDecProc->start (dexe, {ft4 ? "-5" : "-8", "-p", ft4 ? "7" : "15", "-d", "3", wav});
+          m_nbmLateDecProc->start (dexe, {ft4 ? "-5" : "-8", "-p", ft4 ? "7.5" : "15", "-d", "3", wav});
         }
     }
   m_nbmLateBuf.clear ();
@@ -200,7 +201,7 @@ void MainWindow::nbmLateMaybeStart ()
     "nbmodes-decoder"
 #endif
     );
-  QStringList args {ft4 ? "-5" : "-8", "-p", ft4 ? "7" : "15", "-d", "3", "-c", m_config.my_callsign (), "-G", m_config.my_grid ().left (4)};
+  QStringList args {ft4 ? "-5" : "-8", "-p", ft4 ? "7.5" : "15", "-d", "3", "-c", m_config.my_callsign (), "-G", m_config.my_grid ().left (4)};
   auto const dx = ui->dxCallEntry->text ().trimmed ();
   auto const dxg = ui->dxGridEntry->text ().trimmed ();
   if (dx.size () >= 3) args << "-x" << dx;
@@ -271,7 +272,14 @@ void MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines,
       }
       ++added;
       ++m_nbmLateAdded;
-      // stessa riga del decoder con la marca "L" (tardiva): Attivita' di banda e ALL.TXT, niente auto-sequenza ne' PSK Reporter
+      // #9: validazione su richiesta (solo conferma, mai auto-sequenza): accoda il mittente della riga tardiva
+      if (m_nbmPskVal)
+        {
+          auto const f = parseDecodedMessage (msg);
+          if (!f.cq && !f.sender.isEmpty () && f.sender != m_config.my_callsign ())
+            m_nbmPskVal->request (f.sender);
+        }
+      // stessa riga del decoder con la marca "L" (tardiva): Attivita' di banda e ALL.TXT, niente auto-sequenza
       auto const line = l + " L";
       LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): nuova " << line.toStdString ());
       m_nbmSecondChannelLine = true;

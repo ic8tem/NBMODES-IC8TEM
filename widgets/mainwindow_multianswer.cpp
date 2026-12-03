@@ -45,6 +45,7 @@ void MainWindow::nbmMaSet (bool on)
 {
   if (on == m_nbmMaOn) return;
   m_nbmMaOn = on;
+  if (on && m_nbmHuntOn) nbmHuntSet (false, tr ("Multi Answer on"));   // #4 (IC8TEM 3/12): Caccia W&P+ e Multi Answer non attivi insieme
   m_settings->setValue ("NBM/MultiAnswer/On", on);
   if (m_nbmMaAct && m_nbmMaAct->isChecked () != on) {QSignalBlocker b {m_nbmMaAct}; m_nbmMaAct->setChecked (on);}
   m_nbmMaQueue.clear ();
@@ -187,8 +188,32 @@ bool MainWindow::nbmMaComplete ()
       LOG_INFO ("MULTI ANSWER attendo la fine dell'RR73/73");
       return true;
     }
-  // QSO in corso con il bersaglio: prove senza risposta
-  if (!m_nbmMaTarget.isEmpty () && m_hisCall == m_nbmMaTarget && m_QSOProgress != CALLING && m_QSOProgress != SIGNOFF)
+  // #1 (IC8TEM 3/12 "Sempre Multi Answer"): quando MA e' attivo prende in carico e conta
+  // OGNI QSO. Se c'e' un QSO in corso (progressione oltre la chiamata) e MA non ha ancora
+  // un target, lo adotta dal dxCallEntry: cosi' lo gestisce e lo conta (nbmMaQsoLogged)
+  // anche quando la risposta al CQ l'ha avviata l'auto-sequenza normale.
+  if (m_nbmMaTarget.isEmpty () && m_QSOProgress != CALLING && m_QSOProgress != SIGNOFF)
+    {
+      auto const dc = ui->dxCallEntry->text ().trimmed ();
+      if (!dc.isEmpty ())
+        {
+          m_nbmMaTarget = dc;
+          m_nbmMaTries = 0;
+          LOG_INFO ("MULTI ANSWER adotto il QSO in corso (sempre MA): " << dc.toStdString ());
+        }
+    }
+  // NBMODES-IC8TEM (3/12): fix "in W&P+ l'auto-sequenza si sballa dopo l'aggancio".
+  // L'aggancio al target va rilevato dal dxCallEntry (che l'iniezione sintetica imposta
+  // sempre, via effetto SetDxCall), NON da m_hisCall (che il percorso sintetico puo'
+  // lasciare indietro, perche' viene scritto solo dal lookup/log). Con m_hisCall la
+  // guardia falliva, si rientrava nel ramo "ri-seleziona" e si re-iniettava la riga
+  // vecchia del target: la sequenza si azzerava a Tx1 a ogni periodo. L'auto-sequenza
+  // standard, invece, aggancia gia' il partner su dxCallEntry, quindi avanza da sola:
+  // qui basta NON interferire finche' il QSO del target e' in corso.
+  bool const workingTarget = !m_nbmMaTarget.isEmpty ()
+    && Radio::base_callsign (ui->dxCallEntry->text ()) == Radio::base_callsign (m_nbmMaTarget);
+  // QSO in corso con il bersaglio: prove senza risposta (senza re-iniettare nulla)
+  if (workingTarget && m_QSOProgress != CALLING && m_QSOProgress != SIGNOFF)
     {
       if (m_nbmMaHeardTarget) {m_nbmMaTries = 0; return true;}
       if (m_nbmMaTriedPeriod == m_nbmMaPeriod) return true;   // una prova per periodo (il decoder FT8 finisce a piu' passate)
@@ -198,8 +223,9 @@ bool MainWindow::nbmMaComplete ()
       m_nbmMaTarget.clear ();
       m_nbmMaTries = 0;
     }
-  else if (!m_hisCall.isEmpty () && m_hisCall != m_nbmMaTarget && m_QSOProgress != CALLING && m_QSOProgress != SIGNOFF)
-    return false;   // QSO scelto dall'operatore: non si interviene
+  else if (!workingTarget && m_QSOProgress != CALLING && m_QSOProgress != SIGNOFF
+           && (!m_hisCall.isEmpty () || !ui->dxCallEntry->text ().trimmed ().isEmpty ()))
+    return false;   // QSO in corso ma non del target (scelto dall'operatore): non si interviene
   // il prossimo della coda
   int best = -1;
   for (int i = 0; i < m_nbmMaQueue.size (); ++i)

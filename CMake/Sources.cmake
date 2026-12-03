@@ -224,6 +224,9 @@ set (wsjtx_CXXSRCS
   widgets/NbmCall3.cpp
   widgets/NbmG7.cpp
   widgets/NbmPskHeard.cpp
+  widgets/NbmPskValidate.cpp
+  widgets/NbmKstChat.cpp
+  widgets/NbmKstDialog.cpp
   widgets/NbmWspr.cpp
   widgets/NbmRigServer.cpp
   widgets/NbmCluster.cpp
