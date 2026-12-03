@@ -24,7 +24,7 @@ jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: 1.2.1${{ inputs.suffix }}
+      version: 1.3.0${{ inputs.suffix }}
       hamlib_branch: ${{ inputs.hamlib_branch || '4.7.2' }}
       artifact_retention_days: 30
 
@@ -32,15 +32,15 @@ jobs:
     needs: windows
     runs-on: ubuntu-latest
     env:
-      NBM_VERSION: 1.2.1${{ inputs.suffix }}
+      NBM_VERSION: 1.3.0${{ inputs.suffix }}
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.2.1${{ inputs.suffix }}-windows-x86_64-installer
+          name: wsjtx-1.3.0${{ inputs.suffix }}-windows-x86_64-installer
           path: out
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.2.1${{ inputs.suffix }}-windows-x86_64-update
+          name: wsjtx-1.3.0${{ inputs.suffix }}-windows-x86_64-update
           path: out
       - name: Draft release (owner only)
         env:
@@ -49,6 +49,18 @@ jobs:
           ls -la out
           cat > notes.md <<'NOTE'
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
+
+          1.3.0 (3/12 pomeriggio). Nuovo dalla 1.2.x:
+          - MODI MS, TUTTI I PING: MSK144 (mskrtd) e i modi veloci FSK441/JTMS/JT6M/ISCAT (fast9) ora
+            mostrano in Attivita' di Banda ogni ping del periodo come MSHV, non piu' una sola riga per
+            messaggio; resta soppressa solo la riga identica (stesso UTC, SNR, t0, frequenza, messaggio).
+          - STRISCIA PILLOLE bande/modi (2m/70cm/23cm/6m/4m + FT8/FT4/Q65/MSK/JT65/FST4/JT4/WSPR/Echo)
+            verticale sul bordo destro, sempre visibile, con pallino di stato (bozzetto B).
+          - AGC: il pulsante -60 dB fisso diventa uno slider 0...-80 dB memorizzato per banda.
+          - CARD COMPRIMIBILI su tutte le card della colonna destra (clic sul titolo, stato ricordato).
+          - DGRD: temperatura di rumore Trx con default per banda (2m 80 K, 70cm 60 K, 23cm 40 K).
+          - IMPOSTAZIONI (#14): margini e spaziatura compattati in tutte le schede.
+          - WIZARD (#18): ordine Stazione -> Audio -> Radio -> Bande, con passi Avanzate e import opzionali.
 
           1.2.1 (3/12 mattina). Rifiniture su nomi, crediti e tabellone:
           - #19 TABELLONE FT8 ACTIVITY ora si accende/spegne dal menu Strumenti > «FT8 Activity (Wednesday)»:

@@ -87,7 +87,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | **Media delle 67 righe** | **70%** | **69%** | 1.0.3 consegnata il 2/12 alle 01:06 |
 
 ## Tabella commit 3/12 (richiesta IC8TEM: codice, descrizione, % build attuale, % totale, collaudo RX/TX)
-«Build attuale» = 1.2.2 collaudo in compilazione (commit 6b795ed, run 47085607435). Band-aware emechat (ad7c655), DGRD/tr-per-banda e Dgrd-tolta-da-chat (f06c94d) **NON** sono in questo build: entrano nel prossimo (dopo le 19:00). RX = serve collaudo in ricezione; TX = serve collaudo in trasmissione.
+«Build attuale» = **1.2.3 collaudo** (commit a1c51f3, run 47105856069, in compilazione) — contiene TUTTI i commit del 3/12 + la correzione del fallimento della 1.2.2 (test_displaytext). Non ancora dentro: Layout (card comprimibili/pillole, in corso), R6, L2a, barra. RX = serve collaudo in ricezione; TX = serve collaudo in trasmissione. [aggiornata 3/12 14:30]
 
 | Codice | Descrizione | % build attuale | % totale | Coll. RX | Coll. TX |
 |---|---|---|---|---|---|

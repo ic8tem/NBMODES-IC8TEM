@@ -37,8 +37,9 @@ extern "C" {
 
 namespace
 {
-  // NBMODES: temperatura di rumore di sistema per banda, da NBM/EME/Trx/<banda> (default 80 K,
-  // = WSJT-X e MSHV). La banda si ricava dalla frequenza della Luna.
+  // NBMODES: temperatura di rumore di sistema per banda, da NBM/EME/Trx/<banda>. Valori di default
+  // per banda (2m 80 K = WSJT-X/MSHV, 70cm 60 K, 23cm 40 K; resto 80 K), modificabili dall'utente.
+  // La banda si ricava dalla frequenza della Luna.
   double nbmTrxForFreq (double freqMoonHz, QSettings * s)
   {
     QString band {"144"};
@@ -51,7 +52,10 @@ namespace
     else if (f >= 100e6)   band = "144";
     else if (f >= 60e6)    band = "70";
     else                   band = "50";
-    return s ? s->value ("NBM/EME/Trx/" + band, 80.0).toDouble () : 80.0;
+    double def = 80.0;                    // default per banda (l'utente li regola nelle impostazioni EME)
+    if (band == "432")       def = 60.0;  // 70 cm
+    else if (band == "1296") def = 40.0;  // 23 cm
+    return s ? s->value ("NBM/EME/Trx/" + band, def).toDouble () : def;
   }
 }
 

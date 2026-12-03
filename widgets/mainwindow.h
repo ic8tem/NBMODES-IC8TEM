@@ -49,6 +49,7 @@ class QMouseEvent;
 #include <optional>
 
 class QHBoxLayout;
+class QSlider;
 class WaitFeaturesApplicationTestController;
 namespace DecoderIpc {class Session;}
 namespace nbm {class GridWindow; class JtdxCompanion; class HuntDialog; class Updater; class LiveTropoData;}
@@ -1479,6 +1480,8 @@ private:
   void nbmApplyWorkedStyle ();
   nbm::PskHeard * m_nbmPsk {nullptr};
   nbm::PskValidate * m_nbmPskVal {nullptr};   // #9 validazione su richiesta
+  QSlider * m_nbmRxAtten {nullptr};           // AGC-60: attenuazione RX software per banda
+  QPointer<QLabel> m_nbmRxAttenValue;         // etichetta valore dB dello slider AGC-60
   nbm::RigctlServer * m_nbmRigctl {nullptr};   // R7
   nbm::TciServer * m_nbmTciServer {nullptr};   // R7
   nbm::DecodeFilter m_nbmFilter;   // G4 popup 13

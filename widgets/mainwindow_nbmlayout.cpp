@@ -333,6 +333,102 @@ namespace
     return l;
   }
 
+  // Layout (bozzetto approvato 3/12): card comprimibili. Il titolo diventa cliccabile con una
+  // freccia; il clic apre/chiude il widget di contenuto. Lo stato si ricorda in NBM/Collapsed/<key>.
+  class NbmCardToggle final : public QObject
+  {
+  public:
+    NbmCardToggle (QLabel * title, QWidget * content, QSettings * s, QString const& key)
+      : QObject {title}, title_ {title}, content_ {content}, s_ {s}, key_ {"NBM/Collapsed/" + key}
+    {
+      base_ = title_->text ();
+      title_->setCursor (Qt::PointingHandCursor);
+      bool const collapsed = s_ && s_->value (key_, false).toBool ();
+      content_->setVisible (!collapsed);
+      paint ();
+      title_->installEventFilter (this);
+    }
+  protected:
+    bool eventFilter (QObject *, QEvent * e) override
+    {
+      if (e->type () == QEvent::MouseButtonRelease)
+        {
+          content_->setVisible (!content_->isVisible ());
+          if (s_) s_->setValue (key_, !content_->isVisible ());
+          paint ();
+          return true;
+        }
+      return false;
+    }
+  private:
+    void paint () {title_->setText ((content_->isVisible () ? QStringLiteral ("▾  ") : QStringLiteral ("▸  ")) + base_);}
+    QLabel * title_; QWidget * content_; QSettings * s_; QString key_, base_;
+  };
+
+  // Striscia pillole bande/modi (bozzetto B, 3/12): pallino di stato in alto a destra della pillola.
+  // 0 = spento (nascosto), 1 = agganciato (verde), 2 = in cambio (ambra). Si riposiziona da solo
+  // quando la pillola cambia dimensione.
+  class NbmPillDot final : public QObject
+  {
+  public:
+    explicit NbmPillDot (QWidget * pill) : QObject {pill}, pill_ {pill}
+    {
+      dot_ = new QLabel {pill_};
+      dot_->setFixedSize (8, 8);
+      dot_->setAttribute (Qt::WA_TransparentForMouseEvents);
+      dot_->hide ();
+      pill_->installEventFilter (this);
+      place ();
+    }
+    void setState (int s)
+    {
+      if (s <= 0) {dot_->hide (); return;}
+      dot_->setStyleSheet (QStringLiteral ("background:%1;border-radius:4px;")
+                             .arg (s == 2 ? QStringLiteral ("#e67e22") : QStringLiteral ("#27ae60")));
+      dot_->show ();
+      place ();
+    }
+  protected:
+    bool eventFilter (QObject *, QEvent * e) override
+    {
+      if (e->type () == QEvent::Resize || e->type () == QEvent::Show) place ();
+      return false;
+    }
+  private:
+    void place () {dot_->move (pill_->width () - dot_->width () - 4, 4); dot_->raise ();}
+    QWidget * pill_; QLabel * dot_;
+  };
+
+  // rende comprimibile una card: raggruppa il contenuto gia' presente nel layout (dopo il titolo)
+  // in un unico widget e installa il toggle sul titolo. Il titolo deve essere la prima voce.
+  void makeCardCollapsible (QVBoxLayout * cardLayout, QLabel * title, QSettings * s, QString const& key)
+  {
+    if (!cardLayout || !title) return;
+    // la voce di primo livello che contiene il titolo (direttamente o in una riga d'intestazione)
+    int headerIndex = -1;
+    for (int i = 0; i < cardLayout->count (); ++i)
+      {
+        auto * it = cardLayout->itemAt (i);
+        if (it->widget () == title || (it->layout () && it->layout ()->indexOf (title) >= 0)) {headerIndex = i; break;}
+      }
+    if (headerIndex < 0) return;
+    auto * content = new QWidget {title->parentWidget ()};
+    auto * cl = new QVBoxLayout {content};
+    cl->setContentsMargins (0, 0, 0, 0);
+    cl->setSpacing (cardLayout->spacing ());
+    // sposta tutte le voci dopo l'intestazione dentro il widget di contenuto
+    while (cardLayout->count () > headerIndex + 1)
+      {
+        auto * item = cardLayout->takeAt (headerIndex + 1);
+        if (item->widget ()) cl->addWidget (item->widget ());
+        else if (item->layout ()) cl->addLayout (item->layout ());
+        else {cl->addItem (item); continue;}
+        delete item;
+      }
+    cardLayout->addWidget (content);
+    new NbmCardToggle {title, content, s, key};
+  }
+
   // toglie un widget o un sotto-layout dal layout che lo contiene, senza distruggerlo
   void detach (QWidget * w)
   {
@@ -1013,22 +1109,38 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     applyGain (mk.rxGain->value ());
     volRow->addWidget (mk.rxGain);
     volRow->addWidget (mk.rxGainValue);
-    // AGC -60 dB (ripiego): attenuazione RX in software quando l'AGC della radio non si abbassa via CAT
+    // AGC (ripiego): attenuazione RX in software 0…−80 dB, memorizzata per banda, quando l'AGC della
+    // radio non si abbassa via CAT. Slider orizzontale accanto a Vol RX; ricaricato al cambio banda.
     {
-      auto * atten = new QPushButton {tr ("−60 dB"), qso};
-      atten->setCheckable (true);
-      atten->setFixedWidth (56);
-      atten->setToolTip (tr ("RX attenuation −60 dB (software): use it when the radio's AGC cannot be lowered over CAT"));
-      atten->setStyleSheet ("QPushButton:checked {background:#c0392b; color:white; border-color:#c0392b;}");
-      atten->setChecked (m_settings->value ("NBM/RxAttenOn", false).toBool ());
-      auto applyAtten = [this] (bool on) {
-          nbm::setRxAttenDb (on ? -60 : 0);
-          m_settings->setValue ("NBM/RxAttenOn", on);
-          LOG_INFO ("AGC -60 dB (attenuazione RX software): " << (on ? "acceso" : "spento"));
-        };
-      connect (atten, &QPushButton::toggled, this, applyAtten);
-      applyAtten (atten->isChecked ());
+      volRow->addSpacing (10);
+      volRow->addWidget (label (tr ("AGC"), "nbmMuted", qso));
+      auto * atten = new QSlider {Qt::Horizontal, qso};
+      atten->setRange (-80, 0);
+      atten->setPageStep (10);
+      atten->setFixedWidth (80);
+      atten->setToolTip (tr ("Software RX attenuation 0…−80 dB, stored per band: use it when the radio's AGC cannot be lowered over CAT"));
+      auto * attenValue = label ({}, "nbmMuted", qso);
+      attenValue->setMinimumWidth (44);
+      m_nbmRxAtten = atten;
+      m_nbmRxAttenValue = attenValue;
+      auto const band = m_config.bands ()->find (m_operatingFrequency.rx ());
+      atten->setProperty ("nbmBand", band);
+      {
+        QSignalBlocker b {atten};
+        atten->setValue (m_settings->value ("NBM/RxAttenDb/" + band, 0).toInt ());
+      }
+      nbm::setRxAttenDb (atten->value ());
+      attenValue->setText (tr ("%1 dB").arg (atten->value ()));
+      connect (atten, &QSlider::valueChanged, this, [this, attenValue] (int db) {
+          nbm::setRxAttenDb (db);
+          attenValue->setText (tr ("%1 dB").arg (db));
+          m_settings->setValue ("NBM/RxAttenDb/" + m_nbmRxAtten->property ("nbmBand").toString (), db);
+        });
+      connect (atten, &QSlider::sliderReleased, this, [this] {
+          LOG_INFO ("AGC (attenuazione RX software): " << m_nbmRxAtten->value () << " dB");
+        });
       volRow->addWidget (atten);
+      volRow->addWidget (attenValue);
     }
 
     detach (ui->label);
@@ -1105,7 +1217,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     l->setContentsMargins (12, 12, 12, 12);
     l->setSpacing (8);
     auto * decodeHead = new QHBoxLayout;
-    decodeHead->addWidget (label (tr ("Decode"), "nbmCardTitle", c));
+    auto * decodeTitle = label (tr ("Decode"), "nbmCardTitle", c);
+    decodeHead->addWidget (decodeTitle);
     decodeHead->addStretch (1);
     l->addLayout (decodeHead);
     QCheckBox * nbBox {nullptr};
@@ -1382,6 +1495,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_DECODE_MENU_DEMO"))
         QTimer::singleShot (5000, btn, [btn] {btn->showMenu ();});
     }
+    makeCardCollapsible (l, decodeTitle, m_settings, "decode");
     asideLayout->addWidget (c);    mk.normalAside << c;
   }
   {
@@ -1472,6 +1586,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     mk.pileupNote = label (tr ("Lists: Q65 Pile-up and Multi Answer (Decode menu) · Hound queue when you are Fox"), "nbmSoonNote", c);
     mk.pileupNote->setWordWrap (true);
     l->addWidget (mk.pileupNote);
+    makeCardCollapsible (l, mk.listsTitle, m_settings, "lists");
     asideLayout->addWidget (c);    mk.normalAside << c;
   }
   {
@@ -1483,7 +1598,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     mk.statusCard = c;
     l->setContentsMargins (12, 8, 12, 8);
     l->setSpacing (2);
-    l->addWidget (label (tr ("Status"), "nbmCardTitle", c));
+    auto * statusTitle = label (tr ("Status"), "nbmCardTitle", c);
+    l->addWidget (statusTitle);
     mk.statusCat = new QLabel {c};
     mk.statusTx = new QLabel {c};
     mk.statusRig = new QLabel {c};
@@ -1518,6 +1634,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     g->setColumnStretch (0, 1);
     g->setColumnStretch (1, 1);
     l->addLayout (g);
+    makeCardCollapsible (l, statusTitle, m_settings, "status");
 
     asideLayout->addWidget (c);    mk.normalAside << c;
   }
@@ -1536,7 +1653,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     l->setContentsMargins (12, 8, 12, 8);
     l->setSpacing (4);
     auto * head = new QHBoxLayout;
-    head->addWidget (label (tr ("FT8 Activity"), "nbmCardTitle", c), 1);
+    auto * ft8Title = label (tr ("FT8 Activity"), "nbmCardTitle", c);
+    head->addWidget (ft8Title, 1);
     auto * reset = new QToolButton {c};
     reset->setText (tr ("Reset"));
     reset->setObjectName ("nbmPanelErase");
@@ -1558,6 +1676,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     connect (allbtn, &QPushButton::clicked, this, [this] {nbmActivityFiltersOff ();});
     l->addWidget (allbtn);
     nbmActivityRefresh ();
+    makeCardCollapsible (l, ft8Title, m_settings, "ft8activity");
     m_nbmActCard = c;                                   // #19
     m_nbmActActive = m_settings->value ("NBM/Activity/On", false).toBool ();
     c->setVisible (m_nbmActActive);                     // visibile solo quando l'Attivita' FT8 e' accesa
@@ -1565,6 +1684,89 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   }
   asideLayout->addStretch (1);
   bodyLayout->addWidget (aside, 1);
+
+  // ---------------------------------------------------------------- striscia pillole bande/modi (bozzetto B, 3/12)
+  // Striscia verticale sul bordo destro, sempre visibile. Le pillole non duplicano la logica: ogni
+  // pillola banda pilota il pulsante banda esistente (pb2/pb70/pb23/pb6/pb4) e ogni pillola modo
+  // l'azione di modo (FT8/FT4/Q65/MSK144); lo stato (pallino verde = agganciato) le segue.
+  {
+    auto * strip = new QWidget {body};
+    strip->setObjectName ("nbmPillStrip");
+    strip->setFixedWidth (60);
+    strip->setStyleSheet (QStringLiteral (
+      "QPushButton#nbmPillBand,QPushButton#nbmPillMode{background:#2b333c;border:1px solid #3a444f;"
+      "border-radius:5px;padding:5px 0;font-weight:600;color:#dfe6ee;}"
+      "QPushButton#nbmPillMode{font-size:10px;padding:3px 0;}"
+      "QPushButton#nbmPillBand:checked,QPushButton#nbmPillMode:checked{background:#1e6fd9;"
+      "border-color:#1e6fd9;color:white;}"
+      "QLabel#nbmPillSection{color:#6d7a86;font-size:9px;}"
+      "QFrame#nbmPillSep{color:#3a444f;max-height:1px;}"));
+    auto * sl = new QVBoxLayout {strip};
+    sl->setContentsMargins (0, 0, 0, 0);
+    sl->setSpacing (5);
+
+    auto section = [strip, sl] (QString const& t) {
+        auto * l = new QLabel {t, strip};
+        l->setObjectName ("nbmPillSection");
+        l->setAlignment (Qt::AlignHCenter);
+        sl->addWidget (l);
+      };
+    auto makePill = [strip, sl] (QString const& text, bool mode) {
+        auto * b = new QPushButton {text, strip};
+        b->setObjectName (mode ? "nbmPillMode" : "nbmPillBand");
+        b->setCheckable (true);
+        b->setAutoExclusive (false);
+        b->setFocusPolicy (Qt::NoFocus);
+        b->setCursor (Qt::PointingHandCursor);
+        sl->addWidget (b);
+        return b;
+      };
+    auto wireBand = [this, makePill] (QString const& text, QPushButton * target) {
+        if (!target) return;
+        auto * pill = makePill (text, false);
+        auto * dot = new NbmPillDot {pill};
+        auto sync = [pill, dot] (bool on) {pill->setChecked (on); dot->setState (on ? 1 : 0);};
+        sync (target->isChecked ());
+        connect (target, &QPushButton::toggled, pill, sync);
+        connect (pill, &QPushButton::clicked, target, [target] {if (!target->isChecked ()) target->click ();});
+      };
+    auto wireMode = [this, makePill] (QString const& text, QAction * act) {
+        if (!act) return;
+        auto * pill = makePill (text, true);
+        auto * dot = new NbmPillDot {pill};
+        auto sync = [pill, dot] (bool on) {pill->setChecked (on); dot->setState (on ? 1 : 0);};
+        sync (act->isChecked ());
+        connect (act, &QAction::toggled, pill, sync);
+        connect (pill, &QPushButton::clicked, act, [act] {if (!act->isChecked ()) act->trigger ();});
+      };
+
+    section (tr ("Bands"));
+    wireBand ("2m",   ui->pb2);
+    wireBand ("70cm", ui->pb70);
+    wireBand ("23cm", ui->pb23);
+    wireBand ("6m",   ui->pb6);
+    wireBand ("4m",   ui->pb4);
+    {
+      auto * sep = new QFrame {strip};
+      sep->setObjectName ("nbmPillSep");
+      sep->setFrameShape (QFrame::HLine);
+      sep->setFrameShadow (QFrame::Plain);
+      sl->addSpacing (4);
+      sl->addWidget (sep);
+    }
+    section (tr ("Modes"));
+    wireMode ("FT8",  ui->actionFT8);
+    wireMode ("FT4",  ui->actionFT4);
+    wireMode ("Q65",  ui->actionQ65);
+    wireMode ("MSK",  ui->actionMSK144);
+    wireMode ("JT65", ui->actionJT65);
+    wireMode ("FST4", ui->actionFST4);
+    wireMode ("JT4",  ui->actionJT4);
+    wireMode ("WSPR", ui->actionWSPR);
+    wireMode ("Echo", ui->actionEcho);
+    sl->addStretch (1);
+    bodyLayout->addWidget (strip, 0);
+  }
 
   ui->verticalLayout_6->addWidget (body, 1);
 
@@ -1949,6 +2151,19 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                          ui->pb10, ui->pb8, ui->pb6, ui->pb50, ui->pb4, ui->pb2, ui->pb144, ui->pb220, ui->pb70,
                          ui->pb432, ui->pb902, ui->pb23, ui->pb13, ui->pb9, ui->pb5G, ui->pb10G, ui->pb24G})
           if (b && b->isVisible ()) nbmFitBandPill (b);
+        // AGC-60 per banda: ricarica lo slider quando cambia la banda
+        if (m_nbmRxAtten)
+          {
+            auto const ab = m_config.bands ()->find (m_operatingFrequency.rx ());
+            if (ab != m_nbmRxAtten->property ("nbmBand").toString ())
+              {
+                m_nbmRxAtten->setProperty ("nbmBand", ab);
+                int const db = m_settings->value ("NBM/RxAttenDb/" + ab, 0).toInt ();
+                {QSignalBlocker blk {m_nbmRxAtten}; m_nbmRxAtten->setValue (db);}
+                nbm::setRxAttenDb (db);
+                if (m_nbmRxAttenValue) m_nbmRxAttenValue->setText (tr ("%1 dB").arg (db));
+              }
+          }
         double const rf = double (m_operatingFrequency.rx ());
         if (rf > 0 && rf != m_nbmSdrDial)
           {
@@ -3152,11 +3367,16 @@ void MainWindow::nbmImportQsosDialog (int kind)
 // #18: riconfigurazione guidata a step (non azzera niente: accompagna fra Generale, Radio, Audio, Import)
 void MainWindow::nbmReinitWizard ()
 {
+  // #18 (3/12): ordine lineare richiesto Stazione -> Audio -> Radio -> Bande, poi Avanzate (opzionale)
+  // e importazione del log (opzionale). Gli indici seguono le schede: General 0, Radio 1, Audio 2,
+  // Frequencies (Bande) 5, Advanced (Avanzate) 7.
   struct Step {int tab; QString title; QString text;};
   const QList<Step> steps = {
     {0, tr ("Callsign and locator"), tr ("Check your callsign and Maidenhead locator in the General tab.")},
-    {1, tr ("Radio and CAT"), tr ("Check the radio model, the CAT port and the PTT method.")},
     {2, tr ("Sound cards"), tr ("Check the input and output sound cards and the sample rate.")},
+    {1, tr ("Radio and CAT"), tr ("Check the radio model, the CAT port and the PTT method.")},
+    {5, tr ("Bands and frequencies"), tr ("Check the working frequencies and the bands you use.")},
+    {7, tr ("Advanced (optional)"), tr ("Optional: advanced options — special operating activities, decoding and waterfall.")},
     {-1, tr ("Import your log"), tr ("Optional: import your QSOs from another logbook so \"worked before\" is right from the start. The source is only read, never changed.")},
   };
   int i = 0;

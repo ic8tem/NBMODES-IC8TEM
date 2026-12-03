@@ -207,9 +207,14 @@ subroutine mskrtd(id2,nutc0,tsec,ntol,nrxfreq,ndepth,mycall,hiscall,      &
   if( nsnr .lt. -8 ) nsnr=-8
   if( nsnr .gt. 24 ) nsnr=24
 
-! Dupe check. 
+! Dupe check.
+! NBMODES-IC8TEM (3/12): decodifica real-time sempre, tutti i ping come in MSHV.
+! Si emette ogni decodifica riuscita con SNR diverso dall'ultima (prima solo SNR
+! crescente, che lasciava un'unica riga per messaggio nel periodo); resta soppressa
+! la sola ripetizione identica (stesso messaggio e stesso SNR) tra blocchi adiacenti
+! sovrapposti dello stesso ping. tsec.lt.tsec0 gestisce l'inizio di un nuovo periodo.
   bflag=ndecodesuccess.eq.1 .and.                                              &
-        (msgreceived.ne.msglast .or. nsnr.gt.nsnrlast .or. tsec.lt.tsec0)
+        (msgreceived.ne.msglast .or. nsnr.ne.nsnrlast .or. tsec.lt.tsec0)
   if(bflag) then
      msglast=msgreceived
      nsnrlast=nsnr

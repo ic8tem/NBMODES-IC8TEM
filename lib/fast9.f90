@@ -21,6 +21,7 @@ subroutine fast9(id2,narg,line)
   real t(6)
   character*22 msg                     !Decoded message
   character*80 line(100)
+  character*80 linebuf               !NBMODES: riga candidata per lo scarto dei soli duplicati identici
   data nsubmode0/-1/,ntot/0/
   save s1,nsubmode0,ntot
 
@@ -166,14 +167,16 @@ subroutine fast9(id2,narg,line)
 
         if(msg.ne.'                      ') then
 
-! Display multiple decodes only if they differ:
-           do n=1,nline
-              if(index(line(n),msg).gt.1) go to 100
-           enddo
-!### Might want to use decoded message to get a complete estimate of S/N.
-           nline=nline+1
-           write(line(nline),1000) nutc,nsnr,t0,nint(freq),msg,char(0)
+! NBMODES-IC8TEM (3/12): decodifica real-time sempre, tutti i ping come in MSHV.
+! Prima si teneva un solo ping per messaggio nel periodo; ora si emette ogni ping
+! e si scarta solo la riga identica (stesso UTC, SNR, t0, frequenza e messaggio).
+           write(linebuf,1000) nutc,nsnr,t0,nint(freq),msg,char(0)
 1000       format(i6.6,i4,f5.1,i5,1x,'@ ',1x,a22,a1)
+           do n=1,nline
+              if(line(n).eq.linebuf) go to 100
+           enddo
+           nline=nline+1
+           line(nline)=linebuf
            ntot=ntot+1
 !           write(70,5001) nsaved,isave,nline,maxlines,ntot,nutc,msg
 !5001       format(5i5,i7.6,1x,a22)
