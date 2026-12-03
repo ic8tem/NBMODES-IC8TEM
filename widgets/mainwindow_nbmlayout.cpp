@@ -125,6 +125,7 @@
 #include "widgets/NbmWideWatch.hpp"
 #include <QFormLayout>
 #include <QDoubleSpinBox>
+#include <QScrollArea>
 #include <QFileDialog>
 #include <QDialogButtonBox>
 #include <QRadioButton>
@@ -264,7 +265,7 @@ struct MainWindow::NbmMockup
   MsLevelBar * msBar {nullptr};
   QString lastMode;
   QPointer<QSlider> rxGain;
-  QPointer<QLabel> rxGainValue;
+  QPointer<QSpinBox> rxGainValue;   // opzione 1 (3/12): valore dB editabile, non più etichetta
   bool noAudioWarned {false};
   qint64 monitorSince {0};
   QTimer * timer {nullptr};
@@ -1092,16 +1093,20 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     mk.rxGain = new QSlider {Qt::Horizontal, qso};
     mk.rxGain->setRange (-20, 20);
     mk.rxGain->setPageStep (3);
-    mk.rxGain->setFixedWidth (90);
+    mk.rxGain->setMinimumWidth (90);   // opzione 3 (3/12): larghezza minima usabile, lo slider non scende sotto
     mk.rxGain->setValue (m_settings->value ("NBM/RxGainDb", 0).toInt ());
-    mk.rxGainValue = label ({}, "nbmMuted", qso);
-    mk.rxGainValue->setMinimumWidth (38);
+    // opzione 1 (3/12): valore dB editabile a fianco; si può digitare anche quando lo slider è corto
+    mk.rxGainValue = new QSpinBox {qso};
+    mk.rxGainValue->setRange (-20, 20);
+    mk.rxGainValue->setSuffix (tr (" dB"));
+    mk.rxGainValue->setValue (mk.rxGain->value ());
+    mk.rxGainValue->setToolTip (tr ("Receive volume in dB: type a value or use the slider"));
     auto applyGain = [this] (int db) {
         nbm::setRxGainDb (db);
-        m_nbmMock->rxGainValue->setText (tr ("%1 dB").arg (db > 0 ? QString {"+%1"}.arg (db) : QString::number (db)));
-        m_nbmMock->rxGain->setToolTip (tr ("Receive volume: digital gain before decoding (double-click: 0 dB)"));
         m_settings->setValue ("NBM/RxGainDb", db);
       };
+    connect (mk.rxGain, &QSlider::valueChanged, mk.rxGainValue, &QSpinBox::setValue);
+    connect (mk.rxGainValue, QOverload<int>::of (&QSpinBox::valueChanged), mk.rxGain, &QSlider::setValue);
     connect (mk.rxGain, &QSlider::valueChanged, this, applyGain);
     connect (mk.rxGain, &QSlider::sliderReleased, this, [this] {
         LOG_INFO ("Volume RX: " << m_nbmMock->rxGain->value () << " dB");
@@ -1117,10 +1122,12 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       auto * atten = new QSlider {Qt::Horizontal, qso};
       atten->setRange (-80, 0);
       atten->setPageStep (10);
-      atten->setFixedWidth (80);
+      atten->setMinimumWidth (80);   // opzione 3 (3/12): larghezza minima usabile
       atten->setToolTip (tr ("Software RX attenuation 0…−80 dB, stored per band: use it when the radio's AGC cannot be lowered over CAT"));
-      auto * attenValue = label ({}, "nbmMuted", qso);
-      attenValue->setMinimumWidth (44);
+      auto * attenValue = new QSpinBox {qso};   // opzione 1 (3/12): valore dB editabile
+      attenValue->setRange (-80, 0);
+      attenValue->setSuffix (tr (" dB"));
+      attenValue->setToolTip (tr ("RX attenuation in dB: type a value or use the slider"));
       m_nbmRxAtten = atten;
       m_nbmRxAttenValue = attenValue;
       auto const band = m_config.bands ()->find (m_operatingFrequency.rx ());
@@ -1130,10 +1137,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         atten->setValue (m_settings->value ("NBM/RxAttenDb/" + band, 0).toInt ());
       }
       nbm::setRxAttenDb (atten->value ());
-      attenValue->setText (tr ("%1 dB").arg (atten->value ()));
-      connect (atten, &QSlider::valueChanged, this, [this, attenValue] (int db) {
+      {QSignalBlocker b {attenValue}; attenValue->setValue (atten->value ());}
+      connect (atten, &QSlider::valueChanged, attenValue, &QSpinBox::setValue);
+      connect (attenValue, QOverload<int>::of (&QSpinBox::valueChanged), atten, &QSlider::setValue);
+      connect (atten, &QSlider::valueChanged, this, [this] (int db) {
           nbm::setRxAttenDb (db);
-          attenValue->setText (tr ("%1 dB").arg (db));
           m_settings->setValue ("NBM/RxAttenDb/" + m_nbmRxAtten->property ("nbmBand").toString (), db);
         });
       connect (atten, &QSlider::sliderReleased, this, [this] {
@@ -1148,11 +1156,28 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     ui->label->setText (tr ("Vol TX"));
     ui->label->setObjectName ("nbmMuted");
     ui->outAttenuation->setOrientation (Qt::Horizontal);
-    ui->outAttenuation->setFixedWidth (90);
+    ui->outAttenuation->setMinimumWidth (90);   // opzione 3 (3/12): larghezza minima usabile
     ui->outAttenuation->setMinimumHeight (0);
+    // opzione 1 (3/12): valore dB editabile per Vol TX (outAttenuation è in decimi di dB)
+    auto * txSpin = new QDoubleSpinBox {qso};
+    txSpin->setRange (ui->outAttenuation->minimum () / 10.0, ui->outAttenuation->maximum () / 10.0);
+    txSpin->setDecimals (1);
+    txSpin->setSingleStep (0.5);
+    txSpin->setSuffix (tr (" dB"));
+    txSpin->setValue (ui->outAttenuation->value () / 10.0);
+    txSpin->setToolTip (tr ("TX attenuation in dB: type a value or use the slider"));
+    connect (ui->outAttenuation, &QSlider::valueChanged, this, [txSpin] (int v) {
+        double const d = v / 10.0;
+        if (txSpin && txSpin->value () != d) { QSignalBlocker b {txSpin}; txSpin->setValue (d); }
+      });
+    connect (txSpin, QOverload<double>::of (&QDoubleSpinBox::valueChanged), this, [this] (double db) {
+        int const tenths = int (db * 10.0 + (db >= 0 ? 0.5 : -0.5));
+        if (ui->outAttenuation->value () != tenths) ui->outAttenuation->setValue (tenths);
+      });
     volRow->addSpacing (10);
     volRow->addWidget (ui->label);
     volRow->addWidget (ui->outAttenuation);
+    volRow->addWidget (txSpin);
     volRow->addStretch (1);
     Q_UNUSED (bigRow);
   }
@@ -2175,7 +2200,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                 int const db = m_settings->value ("NBM/RxAttenDb/" + ab, 0).toInt ();
                 {QSignalBlocker blk {m_nbmRxAtten}; m_nbmRxAtten->setValue (db);}
                 nbm::setRxAttenDb (db);
-                if (m_nbmRxAttenValue) m_nbmRxAttenValue->setText (tr ("%1 dB").arg (db));
+                if (m_nbmRxAttenValue) { QSignalBlocker vb {m_nbmRxAttenValue}; m_nbmRxAttenValue->setValue (db); }
               }
           }
         double const rf = double (m_operatingFrequency.rx ());
@@ -3870,9 +3895,9 @@ void MainWindow::nbmRefreshWspr ()
       if (mk.wsprHeardCard) mk.wsprHeardCard->setVisible (wspr && m_settings->value ("NBM/WsprHeard", true).toBool ());
       if (mk.qsoTop) mk.qsoTop->setVisible (!wspr);
       if (mk.aside) mk.aside->setMinimumWidth (wspr ? 340 : 260);
-      if (mk.rxGain) mk.rxGain->setFixedWidth (wspr ? 80 : 110);
+      if (mk.rxGain) mk.rxGain->setMinimumWidth (wspr ? 80 : 110);   // opzione 3: larghezza minima, non fissa
       ui->pbTxNext->setMinimumWidth (ui->pbTxNext->fontMetrics ().horizontalAdvance (ui->pbTxNext->text ()) + 48);
-      ui->outAttenuation->setFixedWidth (wspr ? 80 : 120);
+      ui->outAttenuation->setMinimumWidth (wspr ? 80 : 120);
       if (mk.legendNormal) mk.legendNormal->setVisible (!wspr);
       if (mk.legendWspr) mk.legendWspr->setVisible (wspr);
       ui->DecodeButton->setVisible (!wspr);
