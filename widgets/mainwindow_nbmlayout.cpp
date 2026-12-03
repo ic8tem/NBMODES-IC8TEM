@@ -2135,6 +2135,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     connect (sub->addAction (tr ("From another SQLite logbook…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (6);});
     connect (sub->addAction (tr ("From an ADIF file (any logbook)…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (2);});
     ui->menuFile->insertMenu (ui->menuFile->actions ().value (1), sub);
+    // #18: riconfigurazione guidata a step (non azzera niente)
+    auto * wiz = new QAction {tr ("Guided reconfiguration…"), this};
+    connect (wiz, &QAction::triggered, this, [this] {nbmReinitWizard ();});
+    ui->menuFile->insertAction (ui->menuFile->actions ().value (2), wiz);
     if (!m_settings->value ("NBM/FirstRunDone", false).toBool ()
         && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")))
       QTimer::singleShot (2500, this, &MainWindow::nbmFirstRun);
@@ -3143,6 +3147,44 @@ void MainWindow::nbmImportQsosDialog (int kind)
   MessageBox::information_message (this, tr ("QSO import"),
                                    tr ("From %1\n\nQSOs read: %2\nimported into the NBMODES log: %3\nskipped (no callsign or date): %4\n\nThe source was opened read-only.")
                                    .arg (r.source).arg (r.read).arg (r.written).arg (r.skipped));
+}
+
+// #18: riconfigurazione guidata a step (non azzera niente: accompagna fra Generale, Radio, Audio, Import)
+void MainWindow::nbmReinitWizard ()
+{
+  struct Step {int tab; QString title; QString text;};
+  const QList<Step> steps = {
+    {0, tr ("Callsign and locator"), tr ("Check your callsign and Maidenhead locator in the General tab.")},
+    {1, tr ("Radio and CAT"), tr ("Check the radio model, the CAT port and the PTT method.")},
+    {2, tr ("Sound cards"), tr ("Check the input and output sound cards and the sample rate.")},
+    {-1, tr ("Import your log"), tr ("Optional: import your QSOs from another logbook so \"worked before\" is right from the start. The source is only read, never changed.")},
+  };
+  int i = 0;
+  while (i >= 0 && i < steps.size ())
+    {
+      auto const& s = steps[i];
+      QMessageBox box {this};
+      box.setIcon (QMessageBox::Information);
+      box.setWindowTitle (tr ("Guided reconfiguration — step %1 of %2").arg (i + 1).arg (steps.size ()));
+      box.setText (QStringLiteral ("<b>%1</b>").arg (s.title));
+      box.setInformativeText (s.text);
+      auto * open = box.addButton (s.tab >= 0 ? tr ("Open settings…") : tr ("Import QSOs…"), QMessageBox::ActionRole);
+      auto * back = i > 0 ? box.addButton (tr ("Back"), QMessageBox::ActionRole) : nullptr;
+      auto * next = box.addButton (i + 1 < steps.size () ? tr ("Next") : tr ("Finish"), QMessageBox::AcceptRole);
+      box.addButton (QMessageBox::Cancel);
+      box.exec ();
+      auto * c = box.clickedButton ();
+      if (c == open)
+        {
+          if (s.tab >= 0) {m_config.select_tab (s.tab); on_actionSettings_triggered ();}
+          else nbmImportQsosDialog (2);   // ADIF universale; le altre sorgenti in File > Importa QSO
+          // resta sullo stesso passo
+        }
+      else if (back && c == back) --i;
+      else if (c == next) ++i;
+      else break;   // Annulla o chiusura
+    }
+  LOG_INFO ("Riconfigurazione guidata: terminata");
 }
 
 void MainWindow::nbmFirstRun ()

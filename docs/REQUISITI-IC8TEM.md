@@ -107,8 +107,13 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | R6 | elenco radio (WSJT-X + JTDX + MSHV, driver nativi) | 0% | 0% | no | no |
 | R8 | QMAP/MAP65 | 0% | 0% | sì³ | no |
 | R9 | IC-7610 Main+Sub insieme | 0% | 0% | sì³ | no |
-| L2 | altre lingue (come YA-NEC) | 0% | 0% | no | no |
+| L2a | lingue dai sorgenti WSJT-X + JTDX + MSHV (attuale) | 40% | 0% | no | no |
+| L2b | ulteriori lingue (set YA-NEC/YAEC, fino a 37) | 0% | 0% | no | no |
 | L4 | manuale riscritto in tutte le lingue | 0% | 0% | no | no |
+
+**Definizione dei due commit lingue (richiesta IC8TEM 3/12):**
+- **L2a (attuale)** — le lingue già presenti nei codici di compilazione di WSJT-X, JTDX e MSHV. **WSJT-X: 14 lingue già attive e compilate** in NBMODES (CMakeLists LANGUAGES: ca, da, de, en, en_GB, es, hu, it, ja, pl, ru, uk, zh, zh_TW — file in translations/wsjtx_*.ts, selezionabili via UiLanguage/L10nLoader). **Da aggiungere**: le lingue che JTDX e MSHV hanno in più (dai loro repo: JTDX tipicamente aggiunge fr, cs, nl, pt, bg e varianti; MSHV aggiunge il bulgaro bg e altre), recuperando i loro .ts e mettendoli in LANGUAGES. Nota: le stringhe NUOVE di NBMODES (funzioni MSHV/IC8TEM) restano in inglese finché non tradotte a parte. Nessun collaudo RX/TX.
+- **L2b (ulteriori)** — il resto del set YA-NEC/YAEC (fino a 37 totali: fr, pt, pt-br, nl, sv, nb, is, et, lv, lt, cs, ro, el, tr, af, ar, he, ur, hi, bn, id, tl, th, ko, sk — con scrittura da destra a sinistra per arabo/ebraico/urdu). Dopo L2a.
 | T3 | misura RAM/CPU dei tre modi a banda larga insieme | 0% | 0% | no | no |
 | T4 | (ascolto banda larga, da chiarire) | 0% | 0% | no | no |
 | S3/S4/S6 | sorgenti SDR aggiuntive | 0% | 0% | sì³ | no |
