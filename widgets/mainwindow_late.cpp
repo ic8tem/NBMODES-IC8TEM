@@ -17,6 +17,7 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QOperatingSystemVersion>
 #include <QRegularExpression>
 #include <QSettings>
 #include <QStandardPaths>
@@ -57,6 +58,23 @@ namespace
     y.resize (kLateSamples);
     f.write (reinterpret_cast<char const *> (y.constData ()), 2 * kLateSamples);
     return true;
+  }
+
+  // IC8TEM-Claude (4/12, log IK0NHT): codice di uscita di Decodium in esadecimale con la causa in chiaro
+  QString decodiumExitWhy (int code)
+  {
+    auto const c = quint32 (code);
+    QString why;
+    switch (c)
+      {
+      case 0xC00000FDu: why = "stack overflow"; break;
+      case 0xC0000135u: why = "DLL mancante"; break;
+      case 0xC0000139u: why = "punto di ingresso mancante"; break;
+      case 0xC0000142u: why = "inizializzazione di una DLL fallita"; break;
+      case 0xC0000005u: why = "accesso alla memoria non valido"; break;
+      default: break;
+      }
+    return QString::asprintf ("0x%08X", c) + (why.isEmpty () ? QString {} : ", " + why);
   }
 }
 
@@ -141,7 +159,20 @@ void MainWindow::nbmLateMaybeStart ()
     }
   // 1.0.4 (D10): terza fonte, il jt9 di Decodium 4.0 Core Shannon (IU8LMC, GPLv3) compilato con Qt6 e installato
   // in una cartella a parte (decodium/ accanto a bin/) per non mescolare le DLL Qt6 con le Qt5 di NBMODES
-  if (m_settings->value ("NBM/Late/Decodium", true).toBool ())
+#ifdef Q_OS_WIN
+  // IC8TEM-Claude (4/12, log IK0NHT): Decodium e' compilato con Qt6, che non gira prima di Windows 10;
+  // li' non lo si lancia proprio (su Windows 7 il caricatore fallisce a ogni periodo), detto una volta sola
+  if (!m_nbmLateDecOff && m_settings->value ("NBM/Late/Decodium", true).toBool ()
+      && QOperatingSystemVersion::current () < QOperatingSystemVersion::Windows10)
+    {
+      m_nbmLateDecOff = true;
+      auto const os = QOperatingSystemVersion::current ();
+      LOG_INFO ("FASE TARDIVA: Decodium escluso per questa sessione: serve Windows 10 o successivo (Qt6), qui Windows "
+                << os.majorVersion () << "." << os.minorVersion () << "; si usano solo beta8 e MSHV");
+    }
+#endif
+  // IC8TEM-Claude (4/12, log IK0NHT): niente Decodium se spento per questa sessione (errori di fila o Windows < 10)
+  if (!m_nbmLateDecOff && m_settings->value ("NBM/Late/Decodium", true).toBool ())
     {
       QDir app {QCoreApplication::applicationDirPath ()};
       QString dexe;
@@ -163,25 +194,55 @@ void MainWindow::nbmLateMaybeStart ()
             {
               m_nbmLateDecProc = new QProcess {this};
               m_nbmLateDecProc->setProcessChannelMode (QProcess::SeparateChannels);
+              // IC8TEM-Claude (4/12, log IK0NHT): nel registro di IK0NHT Decodium usciva a ogni periodo con
+              // 0xC00000FD (stack overflow), 271 volte su 271, e non veniva mai fermato. Ora si contano gli errori
+              // di fila (codice diverso da 0, crash, mancato avvio): al primo si scrive l'inizio dello stderr
+              // (prima letto e buttato), dopo 3 di fila Decodium si spegne per il resto della sessione; una
+              // decodifica riuscita azzera il conto. Il valore di NBM/Late/Decodium non cambia.
+              auto const decFail = [this] (QString const& utc, QString const& what, QByteArray const& err) {
+                  ++m_nbmLateDecFails;
+                  if (!m_nbmLateDecErrTold)
+                    {
+                      m_nbmLateDecErrTold = true;
+                      auto const e = QString::fromLocal8Bit (err.left (400)).simplified ();
+                      LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (Decodium): primo errore (" << what.toStdString ()
+                                << "), stderr: " << (e.isEmpty () ? std::string {"(vuoto)"} : e.toStdString ()));
+                    }
+                  if (m_nbmLateDecFails >= 3 && !m_nbmLateDecOff)
+                    {
+                      m_nbmLateDecOff = true;
+                      LOG_INFO ("FASE TARDIVA: Decodium spento per questa sessione dopo " << m_nbmLateDecFails
+                                << " errori di fila (ultimo: " << what.toStdString () << "); si usano solo beta8 e MSHV");
+                    }
+                };
               connect (m_nbmLateDecProc.data (), QOverload<int, QProcess::ExitStatus>::of (&QProcess::finished), this,
-                       [this] (int code, QProcess::ExitStatus st) {
+                       [this, decFail] (int code, QProcess::ExitStatus st) {
                          if (!m_nbmLateDecProc) return;
                          qint64 const ms = QDateTime::currentMSecsSinceEpoch () - m_nbmLateDecStartMs;
                          auto const utc = m_nbmLateDecProc->property ("utc").toString ();
                          auto const out = QString::fromLocal8Bit (m_nbmLateDecProc->readAllStandardOutput ());
-                         m_nbmLateDecProc->readAllStandardError ();
+                         auto const err = m_nbmLateDecProc->readAllStandardError ();
                          if (ms > (m_nbmLateMode == "FT4" ? 6000 : 12000))
                            {
                              m_nbmLateDecSkip = 4;
                              LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (Decodium): " << ms << " ms, troppo lento: pausa di 4 periodi");
                            }
                          if (st != QProcess::NormalExit || code != 0)
-                           LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (Decodium): uscito con codice " << code);
+                           {
+                             auto const why = "codice " + QString::number (code) + " (" + decodiumExitWhy (code) + ")";
+                             LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (Decodium): uscito con " << why.toStdString ());
+                             decFail (utc, why, err);
+                           }
+                         else
+                           m_nbmLateDecFails = 0;
                          if (m_mode == m_nbmLateMode) nbmLateIngest (utc, out.split ('\n'), QStringLiteral ("Decodium"), ms);
                        });
-              connect (m_nbmLateDecProc.data (), &QProcess::errorOccurred, this, [this] (QProcess::ProcessError e) {
-                  if (e == QProcess::FailedToStart)
-                    LOG_INFO ("FASE TARDIVA: Decodium non parte (serve Windows 10 o successivo per Qt6)");
+              // IC8TEM-Claude (4/12, log IK0NHT): conta solo il mancato avvio; un crash arriva anche da finished
+              // (CrashExit) e non va contato due volte
+              connect (m_nbmLateDecProc.data (), &QProcess::errorOccurred, this, [this, decFail] (QProcess::ProcessError e) {
+                  if (e != QProcess::FailedToStart || !m_nbmLateDecProc) return;
+                  LOG_INFO ("FASE TARDIVA: Decodium non parte: " << m_nbmLateDecProc->errorString ().toStdString ());
+                  decFail (m_nbmLateDecProc->property ("utc").toString (), "non parte: " + m_nbmLateDecProc->errorString (), QByteArray {});
                 });
             }
           QDir dtmp {tmp};

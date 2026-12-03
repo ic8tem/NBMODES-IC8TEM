@@ -6692,8 +6692,21 @@ void MainWindow::nbmHuntQsoLogged ()
 void MainWindow::nbmHuntComplete ()
 {
   if (!m_nbmHuntOn) return;
-  if (m_mode != "FT8" && m_mode != "FT4") return;
   auto const now = QDateTime::currentMSecsSinceEpoch ();
+  // IC8TEM-Claude (4/12, log IK0NHT): nel log di 3 sessioni la Caccia non ha mai scritto il motivo per cui non agiva.
+  // Ogni uscita anticipata ora lascia una riga, al massimo una ogni 5 minuti per motivo (e per nominativo).
+  static QHash<QString, qint64> huntLogLast;
+  auto const huntLogDue = [now] (QString const& key) {
+      auto it = huntLogLast.find (key);
+      if (it != huntLogLast.end () && now - it.value () < 5 * 60000) return false;
+      huntLogLast.insert (key, now);
+      return true;
+  };
+  if (m_mode != "FT8" && m_mode != "FT4")
+    {
+      if (huntLogDue (QStringLiteral ("modo"))) LOG_INFO ("CACCIA ferma: funziona solo in FT8/FT4, modo attuale " << m_mode.toStdString ());
+      return;
+    }
   // sicurezza: inattivita' dell'operatore e limite dei QSO
   if (m_nbmHunt.idleStop && now - nbm::lastUserInputMs () > qint64 (m_nbmHunt.idleMinutes) * 60000)
     {
@@ -6715,8 +6728,13 @@ void MainWindow::nbmHuntComplete ()
       return;
     }
   // QSO in corso: lo porta avanti l'auto-sequenza
-  if (m_QSOProgress != CALLING)
+  // IC8TEM-Claude (4/12, log IK0NHT): prima si usciva per tutto cio' che non era CALLING; dopo un doppio clic su un CQ
+  // (o una chiamata della Caccia stessa) lo stato e' REPLYING, quindi la Caccia usciva a ogni periodo e non agiva mai.
+  // REPLYING = stiamo chiamando senza risposta: si tratta come CALLING. Si esce solo da REPORT in poi.
+  if (m_QSOProgress != CALLING && m_QSOProgress != REPLYING)
     {
+      if (huntLogDue (QStringLiteral ("qso|") + m_hisCall))
+        LOG_INFO ("CACCIA in attesa: QSO in corso con " << m_hisCall.toStdString () << ", lo porta avanti l'auto-sequenza");
       nbmHuntUpdate ();
       return;
     }
@@ -6731,15 +6749,43 @@ void MainWindow::nbmHuntComplete ()
     }
   // l'operatore sta chiamando qualcuno di sua scelta: non si interviene
   bool const callingCq = m_ntx == 6;
-  if (!callingCq && !m_hisCall.isEmpty () && m_hisCall != m_nbmHuntTarget)
+  // IC8TEM-Claude (4/12, log IK0NHT): la regola resta, ma ora si vede nel log; e quando la TX e' stata fermata
+  // (watchdog o Halt, cioe' !m_auto) l'operatore non sta piu' chiamando: la Caccia riprende con i suoi bersagli.
+  if (m_auto && !callingCq && !m_hisCall.isEmpty () && m_hisCall != m_nbmHuntTarget)
     {
+      if (huntLogDue (QStringLiteral ("op|") + m_hisCall))
+        LOG_INFO ("CACCIA in attesa: l'operatore sta chiamando " << m_hisCall.toStdString ());
+      nbmHuntUpdate ();
+      return;
+    }
+  // IC8TEM-Claude (4/12, revisione): la Caccia non riaccende MAI la TX fermata da Halt, watchdog o errore
+  // (altrimenti il watchdog non servirebbe piu'): lascia il suo bersaglio e aspetta che l'operatore riattivi la TX
+  if (!m_auto && (m_tx_watchdog || !m_hisCall.isEmpty ()))
+    {
+      if (!m_nbmHuntTarget.isEmpty () && m_hisCall == m_nbmHuntTarget)
+        {
+          LOG_INFO ("CACCIA lascio " << m_nbmHuntTarget.toStdString () << ": TX ferma dopo " << m_nbmHuntTries << " chiamate, non la riaccendo");
+          m_nbmHuntDropped.insert (m_nbmHuntTarget, now);
+          m_nbmHuntTarget.clear ();
+          m_nbmHuntTries = 0;
+        }
+      else if (huntLogDue (QStringLiteral ("ferma")))
+        LOG_INFO ("CACCIA in attesa: TX ferma, la riaccende l'operatore (Abilita TX)");
       nbmHuntUpdate ();
       return;
     }
   // Pounce: si resta sul bersaglio fino a fine QSO (al massimo 8 chiamate senza risposta, 3 senza Pounce)
+  // IC8TEM-Claude (4/12, revisione): una chiamata per periodo, non per passata del decoder (FT8 a 2-3 passate):
+  // le passate anticipate (~12 s) e la finale (~15,5 s) cadono nello stesso «periodo spostato di mezzo».
+  // Il periodo in cui si sceglie un bersaglio non conta come chiamata (vedi la scelta piu' sotto).
+  static qint64 huntTryPeriod = -1;
+  qint64 const periodMs = qint64 ((m_TRperiod > 0 ? m_TRperiod : 15.0) * 1000.0);
+  qint64 const tryPeriod = (now + periodMs / 2) / periodMs;
+  QString gaveUpOn;   // bersaglio appena lasciato per troppe chiamate senza risposta
   if (!m_nbmHuntTarget.isEmpty () && m_hisCall == m_nbmHuntTarget && !callingCq)
     {
-      ++m_nbmHuntTries;
+      bool const newPeriod = tryPeriod != huntTryPeriod;
+      if (newPeriod) {huntTryPeriod = tryPeriod; ++m_nbmHuntTries;}
       int maxTries = m_nbmHunt.pounce ? 8 : 3;
       // 1/12 (registro del mattino: il watchdog fermava la TX prima del cambio di bersaglio): le chiamate a vuoto
       // finiscono un periodo prima del watchdog, cosi' la Caccia passa al prossimo invece di fermarsi
@@ -6751,10 +6797,15 @@ void MainWindow::nbmHuntComplete ()
         }
       if (m_nbmHuntTries < maxTries)
         {
+          // IC8TEM-Claude (4/12, log IK0NHT): una riga per chiamata (quindi al massimo una per periodo)
+          if (newPeriod)
+            LOG_INFO ("CACCIA in attesa: chiamo " << m_nbmHuntTarget.toStdString () << ", chiamata " << m_nbmHuntTries << "/" << maxTries);
           nbmHuntUpdate ();
           return;
         }
-      LOG_INFO ("CACCIA " << m_nbmHuntTarget.toStdString () << " non risponde dopo " << m_nbmHuntTries << " chiamate");
+      LOG_INFO ("CACCIA " << m_nbmHuntTarget.toStdString () << " non risponde dopo " << m_nbmHuntTries << " chiamate (non la richiamo per 10 minuti)");
+      m_nbmHuntDropped.insert (m_nbmHuntTarget, now);
+      gaveUpOn = m_nbmHuntTarget;
       m_nbmHuntTarget.clear ();
       m_nbmHuntTries = 0;
     }
@@ -6786,6 +6837,12 @@ void MainWindow::nbmHuntComplete ()
           if (callsMe ? !m_nbmHunt.answerCallers : !answerCq) continue;
           auto const facts = classifyDecode (d, m_mode, m_currentBandPeriod, m_logBook, &m_config.lotw_users ());
           if (facts.sender.isEmpty () || facts.sender == m_config.my_callsign ()) continue;
+          // IC8TEM-Claude (4/12, revisione): un bersaglio appena lasciato non si richiama per 10 minuti
+          // (prima vinceva di nuovo subito e il limite di chiamate non serviva), salvo che chiami lui me
+          {
+            auto const dr = m_nbmHuntDropped.constFind (facts.sender);
+            if (!callsMe && dr != m_nbmHuntDropped.cend () && now - dr.value () < 10 * 60000) continue;
+          }
           nbm::HuntCandidate c;
           c.call = facts.sender;
           c.snr = d.snr ();
@@ -6814,6 +6871,7 @@ void MainWindow::nbmHuntComplete ()
       best->deCallAndGrid (call, grid);
       m_nbmHuntTarget = call;
       m_nbmHuntTries = 0;
+      huntTryPeriod = tryPeriod;   // IC8TEM-Claude (4/12): il periodo della scelta non e' una chiamata
       m_nbmHuntCq = 0;
       m_nbmHuntLastCq = false;
       m_nbmHuntReason = bestReason;
@@ -6850,6 +6908,15 @@ void MainWindow::nbmHuntComplete ()
         }
     }
   else m_nbmHuntLastCq = false;
+  // IC8TEM-Claude (4/12, revisione): nessun nuovo bersaglio ne' CQ: non si resta a chiamare chi e' stato appena
+  // lasciato (prima la Caccia si bloccava e la TX lo chiamava fino al watchdog)
+  if (!gaveUpOn.isEmpty () && m_hisCall == gaveUpOn)
+    {
+      ui->dxCallEntry->clear ();
+      ui->dxGridEntry->clear ();
+      if (m_auto) auto_tx_mode (false);
+      LOG_INFO ("CACCIA nessun altro bersaglio: TX spenta, riprende al prossimo candidato");
+    }
   nbmHuntUpdate ();
 }
 

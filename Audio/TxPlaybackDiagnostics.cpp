@@ -27,6 +27,8 @@ namespace
       case TxEvidence::TxStopReason::Watchdog: return "watchdog";
       case TxEvidence::TxStopReason::Error: return "error";
       case TxEvidence::TxStopReason::ModeChange: return "mode-change";
+      // IC8TEM-Claude (4/12, log IK0NHT): stop automatico, il DX e' in QSO con un altro sulla mia frequenza TX
+      case TxEvidence::TxStopReason::DxQsoOnTxFrequency: return "dx-busy-on-tx-freq";
       }
     return "unknown";
   }

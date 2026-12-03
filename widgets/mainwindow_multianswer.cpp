@@ -52,6 +52,8 @@ void MainWindow::nbmMaSet (bool on)
   m_nbmMaQueue.clear ();
   m_nbmMaTarget.clear ();
   m_nbmMaTries = 0;
+  m_nbmMaTxTo.clear ();    // IC8TEM-Claude (4/12, log IK0NHT): si riparte da zero anche con prove e lasciati
+  m_nbmMaLeft.clear ();
   m_nbmMaSlots.clear ();
   m_nbmMaTxMsgs.clear ();
   if (on) m_nbmMaQsos = 0;
@@ -180,6 +182,20 @@ void MainWindow::nbmMaTxStarted ()
 {
   if (!m_hisCall.isEmpty () && m_ntx >= 1 && m_ntx <= 3)
     m_nbmMaRecent.insert (m_hisCall, QDateTime::currentMSecsSinceEpoch ());
+  // IC8TEM-Claude (4/12, log IK0NHT): una prova = una TX (Tx1..Tx3) partita davvero verso il bersaglio,
+  // non un periodo di decodifica: con la TX ferma o l'auto spento non si consumano prove.
+  // Il bersaglio si confronta con il dxCallEntry (m_hisCall puo' restare indietro nel percorso sintetico).
+  if (m_nbmMaOn && !m_tune && !m_nbmMaTarget.isEmpty () && m_ntx >= 1 && m_ntx <= 3
+      && Radio::base_callsign (ui->dxCallEntry->text ().trimmed ()) == Radio::base_callsign (m_nbmMaTarget))
+    {
+      // IC8TEM-Claude (4/12, revisione): si ricordano prima e ultima TX non contate, cosi' una TX si conta
+      // solo dopo che il periodo della risposta e' stato decodificato (sui PC lenti la decodifica del
+      // periodo precedente finisce DOPO l'inizio della TX successiva)
+      auto const t = QDateTime::currentMSecsSinceEpoch ();
+      if (m_nbmMaTxTo != m_nbmMaTarget) m_nbmMaTxFirstMs = t;
+      m_nbmMaTxLastMs = t;
+      m_nbmMaTxTo = m_nbmMaTarget;
+    }
 }
 
 void MainWindow::nbmMaQsoLogged ()
@@ -192,6 +208,7 @@ void MainWindow::nbmMaQsoLogged ()
     if (m_nbmMaQueue[i].call == call) m_nbmMaQueue.removeAt (i);
   m_nbmMaTarget.clear ();
   m_nbmMaTries = 0;
+  m_nbmMaTxTo.clear ();   // IC8TEM-Claude (4/12, log IK0NHT): la TX al QSO chiuso non e' una prova
   // l'RR73 (o il 73) resta in aria per tutto il periodo, poi si risponde al prossimo della coda
   m_nbmMaHoldUntil = QDateTime::currentMSecsSinceEpoch () + qint64 ((m_TRperiod > 0 ? m_TRperiod : 15.0) * 1000.0) + 500;
   LOG_INFO ("MULTI ANSWER QSO " << m_nbmMaQsos << " con " << call.toStdString () << ", in coda " << m_nbmMaQueue.size ());
@@ -207,6 +224,14 @@ bool MainWindow::nbmMaComplete ()
     it = now - it.value () > 8 * period ? m_nbmMaRecent.erase (it) : std::next (it);
   for (int i = m_nbmMaQueue.size () - 1; i >= 0; --i)
     if (now - m_nbmMaQueue[i].ms > 16 * period) m_nbmMaQueue.removeAt (i);   // non chiama da 4 minuti (FT8)
+  // IC8TEM-Claude (4/12, log IK0NHT): dopo 10 minuti chi era stato lasciato si puo' di nuovo adottare
+  for (auto it = m_nbmMaLeft.begin (); it != m_nbmMaLeft.end ();)
+    if (now - it.value () > 10 * 60 * 1000)
+      {
+        LOG_INFO ("MULTI ANSWER " << it.key ().toStdString () << ": passati 10 minuti da quando l'ho lasciato, si puo' riadottare");
+        it = m_nbmMaLeft.erase (it);
+      }
+    else ++it;
 
   // W2 (come JTDX): stavo chiamando qualcuno che non risponde, ma risponde una stazione che avevo chiamato
   // poco prima: l'auto-sequenza segue chi ha risposto
@@ -224,7 +249,7 @@ bool MainWindow::nbmMaComplete ()
         {
           LOG_INFO ("W2 auto-sequenza: " << m_hisCall.toStdString () << " non risponde, risponde " << best.toStdString ()
                     << " che avevo chiamato prima: lo seguo");
-          if (m_nbmMaOn) {m_nbmMaTarget = best; m_nbmMaTries = 0;}
+          if (m_nbmMaOn) {m_nbmMaTarget = best; m_nbmMaTries = 0; m_nbmMaTxTo.clear ();}
           QScopedValueRollback<bool> selectionContext {m_bDoubleClicked, true};
           processSyntheticMessage (DecodedText {m_nbmMaToMe.value (best)}, DecodedMessageReaction::SelectionOrigin::AutomaticSelection);
           nbmMaRefresh ();
@@ -243,13 +268,26 @@ bool MainWindow::nbmMaComplete ()
   // OGNI QSO. Se c'e' un QSO in corso (progressione oltre la chiamata) e MA non ha ancora
   // un target, lo adotta dal dxCallEntry: cosi' lo gestisce e lo conta (nbmMaQsoLogged)
   // anche quando la risposta al CQ l'ha avviata l'auto-sequenza normale.
-  if (m_nbmMaTarget.isEmpty () && m_QSOProgress != CALLING && m_QSOProgress != SIGNOFF)
+  // IC8TEM-Claude (4/12, log IK0NHT): si adotta solo se il DX ci ha davvero risposto (REPORT o oltre).
+  // Prima bastava REPLYING (Tx1 dopo un doppio clic su un CQ): MA "adottava" una semplice chiamata
+  // dell'operatore (3A2LF). E chi MA ha appena lasciato non si riadotta per 10 minuti.
+  // IC8TEM-Claude (4/12, revisione): un lasciato che risponde di nuovo si riprende (altrimenti la coda o il
+  // CQ lo scavalcherebbero a meta' QSO e il QSO andrebbe perso)
+  if (m_nbmMaHeardTarget && !m_nbmMaLeft.isEmpty ())
+    {
+      auto const b = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ());
+      if (!b.isEmpty () && Radio::base_callsign (m_hisCall) == b && m_nbmMaLeft.remove (b))
+        LOG_INFO ("MULTI ANSWER " << b.toStdString () << " risponde dopo che l'avevo lasciato: lo riprendo");
+    }
+  bool const dxAnswered = m_QSOProgress == REPORT || m_QSOProgress == ROGER_REPORT || m_QSOProgress == ROGERS;
+  if (m_nbmMaTarget.isEmpty () && dxAnswered)
     {
       auto const dc = ui->dxCallEntry->text ().trimmed ();
-      if (!dc.isEmpty ())
+      if (!dc.isEmpty () && !m_nbmMaLeft.contains (Radio::base_callsign (dc)))
         {
           m_nbmMaTarget = dc;
           m_nbmMaTries = 0;
+          m_nbmMaTxTo.clear ();
           LOG_INFO ("MULTI ANSWER adotto il QSO in corso (sempre MA): " << dc.toStdString ());
         }
     }
@@ -267,15 +305,25 @@ bool MainWindow::nbmMaComplete ()
   if (workingTarget && m_QSOProgress != CALLING && m_QSOProgress != SIGNOFF)
     {
       if (m_nbmMaHeardTarget) {m_nbmMaTries = 0; return true;}
+      // IC8TEM-Claude (4/12, log IK0NHT): si conta una prova solo se dall'ultimo conteggio e' partita
+      // una TX verso il bersaglio (nbmMaTxStarted), al massimo una per periodo decodificato
+      qint64 const decodedStart = (now - period / 2) / period * period;   // inizio del periodo appena decodificato
+      if (m_nbmMaTxTo != m_nbmMaTarget || m_nbmMaTxFirstMs >= decodedStart) return true;   // nessuna TX, o risposta non ancora decodificabile
       if (m_nbmMaTriedPeriod == m_nbmMaPeriod) return true;   // una prova per periodo (il decoder FT8 finisce a piu' passate)
       m_nbmMaTriedPeriod = m_nbmMaPeriod;
+      if (m_nbmMaTxLastMs > m_nbmMaTxFirstMs) m_nbmMaTxFirstMs = m_nbmMaTxLastMs; else m_nbmMaTxTo.clear ();
       if (++m_nbmMaTries < m_nbmMa.tries) {nbmMaRefresh (); return true;}
-      LOG_INFO ("MULTI ANSWER " << m_nbmMaTarget.toStdString () << " non risponde dopo " << m_nbmMaTries << " prove: lo lascio");
+      LOG_INFO ("MULTI ANSWER " << m_nbmMaTarget.toStdString () << " non risponde dopo " << m_nbmMaTries << " prove: lo lascio"
+                << " (non lo riadotto per 10 minuti)");
+      m_nbmMaLeft.insert (Radio::base_callsign (m_nbmMaTarget), now);   // IC8TEM-Claude (4/12, log IK0NHT)
       m_nbmMaTarget.clear ();
       m_nbmMaTries = 0;
     }
+  // IC8TEM-Claude (4/12, log IK0NHT): un QSO lasciato da MA (ancora nel dxCallEntry) non e' "dell'operatore":
+  // la coda deve poter avanzare al prossimo che chiama, come prima faceva il giro adotto/lascio
   else if (!workingTarget && m_QSOProgress != CALLING && m_QSOProgress != SIGNOFF
-           && (!m_hisCall.isEmpty () || !ui->dxCallEntry->text ().trimmed ().isEmpty ()))
+           && (!m_hisCall.isEmpty () || !ui->dxCallEntry->text ().trimmed ().isEmpty ())
+           && !(dxAnswered && m_nbmMaLeft.contains (Radio::base_callsign (ui->dxCallEntry->text ().trimmed ()))))
     return false;   // QSO in corso ma non del target (scelto dall'operatore): non si interviene
   // il prossimo della coda
   int best = -1;
@@ -291,6 +339,7 @@ bool MainWindow::nbmMaComplete ()
       auto const e = m_nbmMaQueue.takeAt (best);
       m_nbmMaTarget = e.call;
       m_nbmMaTries = 0;
+      m_nbmMaTxTo.clear ();
       LOG_INFO ("MULTI ANSWER rispondo a " << e.call.toStdString () << " (" << e.snr << " dB, " << e.km << " km"
                 << (e.tag.isEmpty () ? std::string {} : ", " + e.tag.toStdString ()) << "), in coda " << m_nbmMaQueue.size ());
       {

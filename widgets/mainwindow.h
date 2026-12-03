@@ -1365,6 +1365,11 @@ private:
   QPointer<QProcess> m_nbmLateDecProc;   // D10: jt9 di Decodium (IU8LMC, GPLv3), Qt6, in cartella separata
   qint64 m_nbmLateDecStartMs {0};
   int m_nbmLateDecSkip {0};
+  // IC8TEM-Claude (4/12, log IK0NHT): errori di fila di Decodium, Decodium spento per la sessione,
+  // stderr del primo errore gia' scritto nel registro
+  int m_nbmLateDecFails {0};
+  bool m_nbmLateDecOff {false};
+  bool m_nbmLateDecErrTold {false};
   int m_nbmLateSkip {0};
   int m_nbmLatePeriods {0};
   int m_nbmLateAdded {0};
@@ -1381,6 +1386,10 @@ private:
   QString m_nbmMaTarget;
   int m_nbmMaTries {0};
   QString m_nbmMaTriedPeriod;
+  QString m_nbmMaTxTo;                       // IC8TEM-Claude (4/12, log IK0NHT): bersaglio dell'ultima TX partita, prova non ancora contata
+  qint64 m_nbmMaTxFirstMs {0};               // prima TX verso m_nbmMaTxTo non ancora contata
+  qint64 m_nbmMaTxLastMs {0};                // ultima TX verso m_nbmMaTxTo
+  QHash<QString, qint64> m_nbmMaLeft;        // IC8TEM-Claude (4/12, log IK0NHT): chi MA ha lasciato e quando (non si riadotta per 10 min)
   int m_nbmMaQsos {0};
   bool m_nbmMaHeardTarget {false};
   qint64 m_nbmMaHoldUntil {0};
@@ -1424,6 +1433,7 @@ private:
   QString m_nbmHuntTarget;
   QString m_nbmHuntReason;
   int m_nbmHuntTries {0};
+  QHash<QString, qint64> m_nbmHuntDropped;   // IC8TEM-Claude (4/12): bersagli lasciati dalla Caccia e quando (10 min)
   int m_nbmHuntCq {0};
   int m_nbmHuntQsos {0};
   int m_nbmHuntListen {0};

@@ -65,7 +65,10 @@ namespace TxEvidence
     UserHalt,
     Watchdog,
     Error,
-    ModeChange
+    ModeChange,
+    // IC8TEM-Claude (4/12, log IK0NHT): arresto automatico (regola anti-QRM di WSJT-X),
+    // il DX risponde a un altro sulla mia frequenza TX; non e' un Halt dell'operatore.
+    DxQsoOnTxFrequency
   };
 
   struct TxOutputError

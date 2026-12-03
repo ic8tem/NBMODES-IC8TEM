@@ -1056,6 +1056,11 @@ MainWindow::MainWindow(QDir const& temp_directory,
             QString {"status=%1 unique_entries=%2"}
               .arg (error.isEmpty () ? "ok" : "error").arg (record_count));
         }
+      // IC8TEM-Claude (4/12, log IK0NHT): status=error senza il testo dell'errore; ora resta nel log
+      if (!error.isEmpty ())
+        LOG_WARN ("Registro: caricamento con errori (" << record_count << " voci, file \""
+                  << m_logBook.path ().toStdString () << "\"): "
+                  << error.left (2000).simplified ().toStdString ());
       m_config.set_CTY_DAT_version (cty_version);
       m_config.set_worked_before_status (m_logBook.load_status (), error);
       showStatusMessage (m_logBook.load_status ());
@@ -9558,7 +9563,9 @@ void MainWindow::noteTxStopReason (TxEvidence::TxStopReason reason)
 {
   // NBMODES: chi ferma la TX resta nel log verboso (IC-7300: PTT che cade dopo 2 s senza audio, 29/11)
   if (reason != TxEvidence::TxStopReason::NormalEnd)
-    LOG_WARN ("TX: motivo di arresto " << int (reason) << " (1 operatore, 2 watchdog, 3 errore, 4 cambio modo), "
+    // IC8TEM-Claude (4/12, log IK0NHT): aggiunto il motivo 5 (arresto automatico anti-QRM)
+    LOG_WARN ("TX: motivo di arresto " << int (reason) << " (1 operatore, 2 watchdog, 3 errore, 4 cambio modo, "
+              << "5 DX in QSO con un altro sulla mia frequenza TX), "
               << "g_iptt " << g_iptt << " trasmissione " << m_transmitting << " auto " << m_auto << " tune " << m_tune);
   if (m_pendingTxStopReason == TxEvidence::TxStopReason::NormalEnd &&
       reason != TxEvidence::TxStopReason::NormalEnd)
@@ -10449,7 +10456,12 @@ bool MainWindow::applyQsoReactionEffect(DecodedMessageReaction::QsoReactionEffec
     on_stopTxButton_clicked();
     break;
   case Effect::Kind::ClickStopTx:
-    ui->stopTxButton->click();
+    // IC8TEM-Claude (4/12, log IK0NHT): era ui->stopTxButton->click(), registrato come
+    // motivo 1 "operatore" e chiuso come OperatorStop; ora e' un arresto automatico (motivo 5).
+    LOG_INFO ("TX: arresto automatico, il DX e' in QSO con un altro sulla mia frequenza TX ("
+              << ui->TxFreqSpinBox->value () << " Hz): \""
+              << message.string ().trimmed ().toStdString () << "\"");
+    requestTxStop (TxEvidence::TxStopReason::DxQsoOnTxFrequency);
     break;
   case Effect::Kind::LogStopped:
     LOG_INFO("STOPPED!");
@@ -11539,6 +11551,14 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
                             , QString const& satmode
                             , QString const& freqRx, QByteArray const& ADIF)
 {
+  // IC8TEM-Claude (4/12, log IK0NHT): il log verboso non diceva mai se un QSO era stato registrato.
+  // "automatico" = finestra di log mai mostrata (AutoLog), "no" = l'operatore ha premuto OK.
+  LOG_INFO ("LOG QSO " << call.toStdString () << " " << grid.toStdString ()
+            << " banda " << m_config.bands ()->find (dial_freq).toStdString ()
+            << " frequenza " << QString::number (dial_freq / 1.e6, 'f', 6).toStdString () << " MHz"
+            << " modo " << mode.toStdString ()
+            << " rapporto inviato " << rpt_sent.toStdString () << " ricevuto " << rpt_received.toStdString ()
+            << " automatico " << (m_logDlg->isHidden () ? "si" : "no"));
   nbmHuntQsoLogged ();   // Caccia W&P+: conto dei QSO, fase di ascolto
   nbmMaQsoLogged ();     // Multi Answer: il prossimo della coda dopo l'RR73
   auto const request = m_openLogQso;
@@ -11547,6 +11567,9 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
   m_lastloggedcall=call; //ft8md
   if (!m_logBook.add (call, grid, m_config.bands()->find(dial_freq), mode, ADIF))
     {
+      // IC8TEM-Claude (4/12, log IK0NHT): traccia nel log verboso anche l'errore di scrittura
+      LOG_WARN ("LOG QSO " << call.toStdString () << ": impossibile scrivere nel registro \""
+                << m_logBook.path ().toStdString () << "\"");
       MessageBox::warning_message (this, tr ("Log file error"),
                                    tr ("Cannot write to \"%1\"").arg (m_logBook.path ()));
     }

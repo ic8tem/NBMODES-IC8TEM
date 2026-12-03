@@ -107,7 +107,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          sparse-checkout: tools
+          # IC8TEM-Claude (4/12, log IK0NHT): anche samples/FT8, per la prova di decodifica vera dopo la compilazione
+          sparse-checkout: |
+            tools
+            samples/FT8
       - uses: msys2/setup-msys2@v2
         with:
           msystem: UCRT64
@@ -151,9 +154,12 @@ jobs:
           git clone -q https://github.com/iu8lmc/Decodium-4.0-Core-Shannon decodium-src
           cd decodium-src && git checkout -q 94c6f44 && cd ..
           python tools/decodium-jt9-patch.py decodium-src
+          # IC8TEM-Claude (4/12, log IK0NHT): con lo stack di default di MinGW (~2 MB) il decoder FT8 di Decodium
+          # va in overflow (0xC00000FD) a ogni periodo; riserva di 64 MB come fa Decodium per i suoi decoder
+          # (e' solo spazio di indirizzi riservato, la memoria si impegna solo se serve)
           cmake -G Ninja -S decodium-src -B decodium-build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$PWD/hamlib-prefix" \
             -DDECODIUM_ENABLE_HAMDRM=OFF -DDECODIUM_ENABLE_RTLSDR=OFF -DWSJT_BUILD_UTILS=ON -DBUILD_TESTING=OFF \
-            -DWSJT_GENERATE_DOCS=OFF -DWSJT_SKIP_MANPAGES=ON -Wno-dev
+            -DWSJT_GENERATE_DOCS=OFF -DWSJT_SKIP_MANPAGES=ON -DCMAKE_EXE_LINKER_FLAGS="-Wl,--stack,67108864" -Wno-dev
           cmake --build decodium-build --target jt9 -j 4
       - name: Stage Decodium
         run: |
@@ -167,6 +173,33 @@ jobs:
           printf 'Decodium 4.0 Core Shannon (IU8LMC), GPLv3, commit 94c6f44\nhttps://github.com/iu8lmc/Decodium-4.0-Core-Shannon\nUsato da NBMODES-IC8TEM nella fase tardiva FT8/FT4 (richiede Windows 10 o successivo, Qt6)\n' > decodium-stage/LEGGIMI.txt
           ls -la decodium-stage
           ./decodium-stage/nbmodes-decodium.exe --help | head -5 || true
+          # IC8TEM-Claude (4/12, log IK0NHT): la riserva di stack deve essere 64 MB (0x4000000), altrimenti
+          # il lavoro fallisce e NBMODES esce senza Decodium invece che con un Decodium che va in crash
+          objdump -p decodium-stage/nbmodes-decodium.exe | grep -i SizeOfStackReserve || true
+          res=$(objdump -p decodium-stage/nbmodes-decodium.exe | awk '/SizeOfStackReserve/ && !r {r=$2} END {print r}')
+          if [ -z "$res" ] || [ "$((16#$res))" -ne 67108864 ]; then
+            echo "::error::nbmodes-decodium.exe: SizeOfStackReserve=$res, atteso 0x4000000 (64 MB)"
+            exit 1
+          fi
+          # IC8TEM-Claude (4/12, log IK0NHT): prova di decodifica vera sul campione FT8 del repository
+          # (samples/FT8/210703_133430.wav): un codice di uscita diverso da 0 fa fallire il lavoro
+          mkdir -p decodium-test
+          cp samples/FT8/210703_133430.wav decodium-test/
+          cd decodium-test
+          rc=0
+          timeout 180 ../decodium-stage/nbmodes-decodium.exe -8 -p 15 -d 3 210703_133430.wav > out.txt 2> err.txt || rc=$?
+          head -40 out.txt || true
+          head -c 2000 err.txt || true
+          n=$(grep -c '~' out.txt || true)
+          echo "Decodium: codice di uscita $rc, $n righe decodificate"
+          if [ "$rc" -ne 0 ]; then
+            echo "::error::nbmodes-decodium.exe -8 sul campione FT8 uscito con codice $rc"
+            exit 1
+          fi
+          if [ "${n:-0}" -eq 0 ]; then
+            echo "::warning::nbmodes-decodium.exe: nessuna riga decodificata dal campione FT8"
+          fi
+          cd ..
       - uses: actions/upload-artifact@v7
         with:
           name: decodium-win
