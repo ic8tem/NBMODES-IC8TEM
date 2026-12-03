@@ -184,26 +184,19 @@ namespace
 #ifdef NBM_VERBOSE_LOG
     // NBMODES-IC8TEM (collaudo): log verboso di tutto (tutti i canali, da
     // trace in su) in NBMODES-verbose.log, scritto subito su disco per non
-    // perdere nulla in caso di blocco. 10 MB per file, ultimi 10 file.
+    // perdere nulla in caso di blocco.
+    // IC8TEM 3/12: FILE UNICO, SENZA limite di peso e sempre in append, cosi'
+    // non si ferma mai. Tolti rotation_size / target_file_name / collector /
+    // scan_for_files: erano la causa dello stop (il 2/12 il file si e' fermato
+    // a 5,25 MB con chiusura pulita e i run successivi non riprendevano piu' a
+    // scrivere su NBMODES-verbose.log; eventuali errori di init del sink
+    // venivano inoltre inghiottiti dall'exception handler -> stop silenzioso).
     auto nbm_sink = boost::make_shared<sinks::synchronous_sink<sinks::text_file_backend>>
       (
        keywords::file_name = app_data.absoluteFilePath ("NBMODES-verbose.log").toStdWString ()
-#if BOOST_VERSION / 100 >= 1070
-       , keywords::target_file_name = app_data.absoluteFilePath ("verbose-logs/NBMODES-verbose_%Y%m%d_%H%M%S_%N.log").toStdWString ()
-#endif
-       , keywords::rotation_size = 10 * 1024 * 1024
        , keywords::auto_flush = true
        , keywords::open_mode = std::ios_base::out | std::ios_base::app
        );
-    nbm_sink->locked_backend ()->set_file_collector
-      (
-       sinks::file::make_collector
-       (
-        keywords::max_files = 30
-        , keywords::target = app_data.absoluteFilePath ("verbose-logs").toStdWString ()
-        )
-       );
-    nbm_sink->locked_backend ()->scan_for_files ();
     nbm_sink->set_formatter
       (
        expr::stream
@@ -265,19 +258,15 @@ namespace
     auto verbose_setting = [&settings] (char const * name, QString const& value) {
       settings["Sinks"]["NBMVERBOSE"][name] = log_string (value);
     };
+    // IC8TEM 3/12: file unico NBMODES-verbose.log, SENZA limite di peso e sempre
+    // in append; niente TargetFileName/RotationSize/Target/MaxFiles/ScanForFiles
+    // (erano la causa dello stop della scrittura, vedi nota nel ramo Windows).
     verbose_setting ("Destination", "TextFile");
     verbose_setting ("Asynchronous", "false");
     verbose_setting ("AutoFlush", "true");
     verbose_setting ("FileName", app_data.absoluteFilePath ("NBMODES-verbose.log"));
-#if BOOST_VERSION / 100 >= 1070
-    verbose_setting ("TargetFileName", app_data.absoluteFilePath ("verbose-logs/NBMODES-verbose_%Y%m%d_%H%M%S_%N.log"));
-#endif
-    verbose_setting ("RotationSize", "10485760");
     verbose_setting ("Append", "true");
-    verbose_setting ("Target", app_data.absoluteFilePath ("verbose-logs"));
-    verbose_setting ("MaxFiles", "10");
     verbose_setting ("Filter", R"(%Channel% != "RIGCTRL" | %Severity% >= debug)");
-    verbose_setting ("ScanForFiles", "Matching");
     verbose_setting ("Format", R"([%Channel%][%TimeStamp(format="%Y-%m-%d %H:%M:%S.%f")%][%Severity%] %Message%)");
 #endif
     logging::init_from_settings (settings);
