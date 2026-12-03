@@ -51,6 +51,7 @@ class QMouseEvent;
 class QHBoxLayout;
 class QSlider;
 class QMenu;
+class QToolButton;
 class WaitFeaturesApplicationTestController;
 namespace DecoderIpc {class Session;}
 namespace nbm {class GridWindow; class JtdxCompanion; class HuntDialog; class Updater; class LiveTropoData;}
@@ -1592,6 +1593,7 @@ private:
   void nbmDualAdd (QString const& utc, int dB, double T, int col4, QString const& msg, char src);
   void nbmDualFlush ();
   QMenu * m_nbmFt8Menu {nullptr};   // menù «FT8/FT4»: assistenti operativi (FT8 Activity, Multi Answer, W&P)
+  QToolButton * m_nbmMaOptBtn {nullptr};   // pillola ⚙ sulla card: apre le opzioni Multi Answer
   QString m_nbmFastModeLabel;
   Frequency m_nbmFastFreqOverride {0};
   bool m_nbmSecondChannelLine {false};               // frequenza da scrivere in ALL.TXT per il secondo canale

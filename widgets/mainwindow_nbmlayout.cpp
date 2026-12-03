@@ -1511,6 +1511,20 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     head->addStretch (1);
     mk.q65Ftol = label ({}, "nbmMuted", c);
     head->addWidget (mk.q65Ftol);
+    // pillola ⚙ (visibile con Multi Answer attivo): apre le opzioni Multi Answer dalla card
+    m_nbmMaOptBtn = new QToolButton {c};
+    m_nbmMaOptBtn->setText (QStringLiteral ("⚙"));
+    m_nbmMaOptBtn->setCursor (Qt::PointingHandCursor);
+    m_nbmMaOptBtn->setAutoRaise (true);
+    m_nbmMaOptBtn->setToolTip (tr ("Multi Answer options"));
+    m_nbmMaOptBtn->hide ();
+    connect (m_nbmMaOptBtn, &QToolButton::clicked, this, [this] {
+        auto * d = new nbm::MultiAnswerDialog {&m_nbmMa, this};
+        d->setAttribute (Qt::WA_DeleteOnClose);
+        connect (d, &nbm::MultiAnswerDialog::changed, this, [this] {m_nbmMa.save (m_settings); nbmMaRefresh ();});
+        d->show ();
+      });
+    head->addWidget (m_nbmMaOptBtn);
     l->addLayout (head);
     auto * cols = label (tr ("#  Freq  Call    Loc   El  Age"), "nbmMuted", c);
     cols->setObjectName ("nbmPileupCols");
