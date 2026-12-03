@@ -2542,6 +2542,17 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     ui_->setupUi (this);
   }
 
+  // #14 (3/12): compattazione uniforme delle Impostazioni. Riduce la spaziatura e i margini
+  // eccessivi in tutte le schede per togliere lo spazio vuoto, senza toccare la struttura
+  // (non allarga mai nulla: agisce solo quando i valori superano le soglie compatte).
+  for (auto * lay : ui_->configuration_tabs->findChildren<QLayout *> ())
+    {
+      if (lay->spacing () > 6) lay->setSpacing (6);
+      auto const m = lay->contentsMargins ();
+      lay->setContentsMargins (qMin (m.left (), 9), qMin (m.top (), 6),
+                               qMin (m.right (), 9), qMin (m.bottom (), 6));
+    }
+
   // Strumento di audit (gated): con NBM_DUMP_TABS=<cartella> salva ogni linguetta delle
   // Impostazioni come PNG, per rivedere formattazione e porzioni vuote. Non tocca l'uso normale.
   if (qEnvironmentVariableIsSet ("NBM_DUMP_TABS"))
