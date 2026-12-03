@@ -3369,7 +3369,7 @@ void MainWindow::fastSink(qint64 frames)
     }
 
 
-  if(bmsk144 and (line[0]!=0)) nbmFastDecodeLine (QString::fromLatin1 (line));
+  if(bmsk144 and (line[0]!=0)) nbmFastDecodeLine (QString::fromLatin1 (line), 'W');   // provenienza WSJT-X (doppia passata)
 
   float fracTR=float(k)/(12000.0*m_TRperiod);
   decodeNow=false;
@@ -3426,8 +3426,10 @@ void MainWindow::fastSink(qint64 frames)
 
 // NBMODES (D5): una riga di decodifica dei modi veloci in Band activity, con filtri, evidenziazioni,
 // auto-sequenza, ALL.TXT e PSKReporter. Estratto da fastSink per usarlo anche con i modi MS di MSHV.
-void MainWindow::nbmFastDecodeLine (QString message)
+void MainWindow::nbmFastDecodeLine (QString message, char source)
 {
+  // doppia passata MSK144: la provenienza marca la riga solo quando la funzione e' accesa
+  nbm::decodeSourceMark () = m_nbmMsk144Dual ? source : 0;
   DecodedText decodedtext {message.replace (QChar::LineFeed, "")};
   if (!m_nbmSecondChannelLine) nbmNoteRadioDecode (decodedtext.message ());   // popup 7
   if (!m_diskData) m_decodedGridHistory.observe(decodedtext);
@@ -3622,6 +3624,7 @@ void MainWindow::nbmFastDecodeLine (QString message)
         m_logBook, m_currentBandPeriod, m_config.ppfx (),
         nbm::shown (ui->cbCQonly) && ui->cbCQonly->isChecked(),
         haveFSpread, fSpread, bDisplayPoints, m_points, distance, m_muted);
+      nbm::decodeSourceMark () = 0;   // consumato: la provenienza marca solo la riga appena mostrata
       if(m_position != 0) ui->decodedTextBrowser->horizontalScrollBar()->setValue(m_position);
 
       // display "73" messages for us also in the right pane

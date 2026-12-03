@@ -2194,6 +2194,27 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       QTimer::singleShot (4000, this, [this] {nbmWideWatch ();});
   }
 
+  // Doppia passata MSK144 (sperimentale, spenta di default): WSJT-X e MSHV sullo stesso audio del
+  // periodo; ogni riga in Band activity porta (W) o (M) vicino al pallino LoTW. L'unione dei due
+  // decoder recupera piu' ping. Da provare in aria; non tocca il percorso normale quando e' spenta.
+  {
+    m_nbmMsk144Dual = m_settings->value ("NBM/Msk144Dual", false).toBool ();
+    auto * act = new QAction {tr ("MSK144 double decode (WSJT-X + MSHV) — experimental"), this};
+    act->setCheckable (true);
+    act->setChecked (m_nbmMsk144Dual);
+    connect (act, &QAction::toggled, this, [this] (bool on) {
+        m_nbmMsk144Dual = on;
+        m_settings->setValue ("NBM/Msk144Dual", on);
+        if (m_nbmPing && m_nbmMshv && m_nbmPing->msMode () == "MSK144")
+          {
+            if (on) m_nbmMshv->setMode ("MSK144");
+            else m_nbmMshv->release ();
+          }
+        LOG_INFO ("Doppia passata MSK144 (WSJT-X + MSHV): " << (on ? "accesa" : "spenta"));
+      });
+    ui->menuTools->addAction (act);
+  }
+
   // G4 popup 6: importazione da MSHV-IC8TEM voce per voce (menu File)
   {
     auto * act = new QAction {tr ("Import settings from MSHV-IC8TEM…"), this};
@@ -2782,13 +2803,15 @@ void MainWindow::nbmShowMsDisplaySoon ()
       // D5: modi MS di MSHV in ricezione dal display (FSK441, JTMS, ISCAT, JT6M)
       m_nbmMshv = new nbm::MshvEngine {this};
       connect (m_nbmPing.data (), &nbm::PingDisplay::msModeChanged, this, [this] (QString const& mode) {
-          if (mode == "MSK144") m_nbmMshv->release ();
+          // doppia passata: su MSK144 MSHV NON viene rilasciato, decodifica in parallelo a WSJT-X
+          if (mode == "MSK144" && !m_nbmMsk144Dual) m_nbmMshv->release ();
           else m_nbmMshv->setMode (mode);
           nbmSyncMsPills ();
-          LOG_INFO ("Display MS: modo di ricezione " << mode);
+          LOG_INFO ("Display MS: modo di ricezione " << mode << (m_nbmMsk144Dual && mode == "MSK144" ? " (doppia passata WSJT-X+MSHV)" : ""));
         });
       connect (m_nbmPing.data (), &nbm::PingDisplay::periodCompleted, this, [this] (nbm::PingPeriod const& p) {
-          if (m_nbmPing->msMode () != "MSK144")
+          // su MSK144 si alimenta MSHV solo con la doppia passata accesa (WSJT-X resta il percorso base)
+          if (m_nbmPing->msMode () != "MSK144" || m_nbmMsk144Dual)
             m_nbmMshv->decodePeriod (p.samples.constData (), p.samples.size (), p.utc);
         });
       connect (m_nbmMshv, &nbm::MshvEngine::decoded, this,
@@ -2809,7 +2832,7 @@ void MainWindow::nbmShowMsDisplaySoon ()
               auto const line = QString::asprintf ("%06d%4d%5.1f%5d &  ", hms, qBound (-99, db, 999), t, df)
                 + msg.trimmed ().left (37).leftJustified (37);
               m_nbmFastModeLabel = m_nbmMshv->mode ();
-              nbmFastDecodeLine (line);
+              nbmFastDecodeLine (line, 'M');   // provenienza MSHV (doppia passata MSK144)
               m_nbmFastModeLabel.clear ();
             }
           LOG_INFO ("Display MS, " << m_nbmMshv->mode () << ": " << utc << ' ' << t << " s " << db << " dB " << ms << " ms " << msg);

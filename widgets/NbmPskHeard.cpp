@@ -20,6 +20,12 @@ namespace nbm
     return heard;
   }
 
+  char& decodeSourceMark ()
+  {
+    static char mark = 0;   // 0 = nessuna, 'W' = WSJT-X, 'M' = MSHV (doppia passata MSK144)
+    return mark;
+  }
+
   QSet<QString> parsePskReceivers (QByteArray const& xml)
   {
     QSet<QString> out;

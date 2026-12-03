@@ -17,6 +17,11 @@ namespace nbm
   // insieme condiviso letto da DisplayText (thread della GUI)
   QSet<QString>& pskHeardMe ();
 
+  // doppia passata MSK144: provenienza della riga in Band activity (0 = nessuna, 'W' = WSJT-X,
+  // 'M' = MSHV). Impostata dal MainWindow prima di mostrare la riga, letta da DisplayText che
+  // appende "(W)"/"(M)" vicino al pallino LoTW. Resta 0 se la doppia passata è spenta.
+  char& decodeSourceMark ();
+
   // estrae i receiverCallsign dalla risposta XML di retrieve.pskreporter.info
   QSet<QString> parsePskReceivers (QByteArray const& xml);
 
