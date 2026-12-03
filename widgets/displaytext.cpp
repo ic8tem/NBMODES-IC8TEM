@@ -917,6 +917,11 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     // #9: mittente confermato attivo su PSKReporter (validazione su richiesta) -> segno a fine riga
     if (!facts.sender.isEmpty () && nbm::pskValidated ().contains (facts.sender))
       message = message.trimmed () + QStringLiteral ("  ✓PSK");
+    // doppia passata MSK144: marcatore di provenienza (W)=WSJT-X / (M)=MSHV / (WM)=entrambi, vicino
+    // al pallino LoTW. 0 quando la doppia passata è spenta, quindi normalmente non cambia nulla.
+    if (char const src = nbm::decodeSourceMark ())
+      message = message.trimmed () + (src == 'B' ? QStringLiteral ("  (WM)")
+                                                 : QStringLiteral ("  (%1)").arg (QChar {src}));
     // LoTW: niente colore, solo il pallino in fondo a destra (aggiunto a fine riga)
     nbmLotwDot = style.lotwMark && std::find (facts.highlights.begin (), facts.highlights.end (), Highlight::LotW)
         != facts.highlights.end ();

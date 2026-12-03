@@ -50,6 +50,8 @@ class QMouseEvent;
 
 class QHBoxLayout;
 class QSlider;
+class QMenu;
+class QToolButton;
 class WaitFeaturesApplicationTestController;
 namespace DecoderIpc {class Session;}
 namespace nbm {class GridWindow; class JtdxCompanion; class HuntDialog; class Updater; class LiveTropoData;}
@@ -1482,7 +1484,7 @@ private:
   nbm::PskHeard * m_nbmPsk {nullptr};
   nbm::PskValidate * m_nbmPskVal {nullptr};   // #9 validazione su richiesta
   QSlider * m_nbmRxAtten {nullptr};           // AGC-60: attenuazione RX software per banda
-  QPointer<QLabel> m_nbmRxAttenValue;         // etichetta valore dB dello slider AGC-60
+  QPointer<QSpinBox> m_nbmRxAttenValue;       // valore dB editabile dello slider AGC-60 (opzione 1, 3/12)
   nbm::RigctlServer * m_nbmRigctl {nullptr};   // R7
   nbm::TciServer * m_nbmTciServer {nullptr};   // R7
   nbm::DecodeFilter m_nbmFilter;   // G4 popup 13
@@ -1521,6 +1523,7 @@ private:
   void nbmEmeWindow ();
   void nbmEmeRefresh ();
   void nbmEmeChat ();
+  void nbmRepairEdge ();   // ripara Edge/WebView2 da dentro il programma (Windows), per la chat EME
   void nbmEmeTemps ();
   bool nbmMoonData (QString const& hisgrid, double * azMoon, double * elMoon, double * elDx, double * dgrd);
   void nbmClusterRefresh ();
@@ -1580,7 +1583,27 @@ private:
   QObject * m_nbmAs {nullptr};
   QPointer<nbm::PingDisplay> m_nbmPing;   // G3
   nbm::MshvEngine * m_nbmMshv {nullptr};   // D5: modi MS di MSHV
-  void nbmFastDecodeLine (QString message);
+  void nbmFastDecodeLine (QString message, char source = 0);   // source 'W'/'M' = doppia passata MSK144
+  bool m_nbmMsk144Dual {false};   // doppia passata MSK144 (WSJT-X + MSHV): sperimentale, spenta di default
+  // doppia passata: fusione a tolleranza. Le righe W/M del periodo si bufferizzano e si fondono per
+  // (messaggio, |dT|<=0.6 s) in una riga per ping, marcata (W)/(M)/(WM). 'B' = entrambe.
+  struct NbmDualPing {QString utc; int dB; double T; int col4; QString msg; char src;};
+  QList<NbmDualPing> m_nbmDualBuf;
+  QString m_nbmDualUtc;
+  QTimer * m_nbmDualTimer {nullptr};
+  bool m_nbmDualFlushing {false};
+  void nbmDualAdd (QString const& utc, int dB, double T, int col4, QString const& msg, char src);
+  void nbmDualFlush ();
+  QMenu * m_nbmFt8Menu {nullptr};   // menù «FT8/FT4»: assistenti operativi (FT8 Activity, Multi Answer, W&P)
+  QPointer<QWidget> m_nbmPillStrip; // striscia verticale pillole bande/modi a destra (layout alternativo B)
+  QAction * m_nbmLayoutSideAct {nullptr};   // Vista: scelta layout «bande e modi a destra» (alternativo a «in alto»)
+  void nbmApplyLayout ();           // applica il layout scelto: pillole in alto (A) oppure a destra (B)
+  QMenu * m_nbmAccMenu {nullptr};      // menù «Accessories»: contenitore dei sottomenù accessori (3/12)
+  QMenu * m_nbmEmeMenu {nullptr};      // Accessori ▸ EME (dati astronomici, Echo Graph, finestra/chat/temperature EME)
+  QMenu * m_nbmAircraftMenu {nullptr}; // Accessori ▸ Aircraft scatter
+  QMenu * m_nbmChatMenu {nullptr};     // Accessori ▸ Chat & Cluster (KST, DX cluster)
+  QMenu * m_nbmWinMenu {nullptr};      // Accessori ▸ Finestre (Locatori/DXCC, Active Stations, Message averaging, WSPR, log)
+  QToolButton * m_nbmMaOptBtn {nullptr};   // pillola ⚙ sulla card: apre le opzioni Multi Answer
   QString m_nbmFastModeLabel;
   Frequency m_nbmFastFreqOverride {0};
   bool m_nbmSecondChannelLine {false};               // frequenza da scrivere in ALL.TXT per il secondo canale
@@ -1641,6 +1664,7 @@ private:
   void nbmFirstRun ();                        // popup di primo avvio
   void nbmImportQsosDialog (int kind);
   void nbmReinitWizard ();   // #18 riconfigurazione guidata a step         // 0 QLog, 1 Log4OM, 2 ADIF   // test di collaudo automatici (log verboso)
+  void nbmSyncGridColors (); // colori «quadrato/DXCC nuovo» della finestra Locatori dai colori decodifiche
   qint64 m_nbmLastRxAudioMs {0};              // ultimo blocco audio ricevuto (controllo "nessun audio")
   bool    m_nbmExitConfirmed=false;  // NBMODES-IC8TEM: chiusura gia' confermata (o chiesta via UDP)
   bool    m_txFirst;

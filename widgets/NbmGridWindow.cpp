@@ -24,9 +24,20 @@ namespace
                          {"6M", "6 m"}, {"2M", "2 m"}, {"70CM", "70 cm"}};
   int const kRows = int (sizeof kBands / sizeof kBands[0]);
 
-  QColor const kNewGrid {0xc8, 0xf2, 0xcf};
-  QColor const kNewDxcc {0xe9, 0xc8, 0xf5};
   QColor const kAccent {0x1f, 0x6f, 0xd1};
+
+  // casellina colorata della legenda (il testo ricco di QLabel non disegna i bordi)
+  QPixmap gridSwatchPixmap (QColor const& c, bool border)
+  {
+    QPixmap pm {12, 12};
+    pm.fill (Qt::transparent);
+    QPainter p {&pm};
+    p.setRenderHint (QPainter::Antialiasing);
+    p.setBrush (border ? QColor {Qt::white} : c);
+    p.setPen (border ? QPen {c, 2} : Qt::NoPen);
+    p.drawRoundedRect (QRectF {1, 1, 10, 10}, 3, 3);
+    return pm;
+  }
 
   // bordo blu intorno alla riga della banda in uso (bozzetto)
   class CurrentRowDelegate final : public QStyledItemDelegate
@@ -146,31 +157,22 @@ namespace nbm
 
     auto * leg = new QHBoxLayout;
     leg->setSpacing (12);
-    auto swatch = [this] (QColor const& c, QString const& text, bool border) {
-        // quadratino disegnato (il testo ricco di QLabel non fa i bordi)
-        QPixmap pm {12, 12};
-        pm.fill (Qt::transparent);
-        {
-          QPainter p {&pm};
-          p.setRenderHint (QPainter::Antialiasing);
-          p.setBrush (border ? QColor {Qt::white} : c);
-          p.setPen (border ? QPen {c, 2} : Qt::NoPen);
-          p.drawRoundedRect (QRectF {1, 1, 10, 10}, 3, 3);
-        }
+    auto swatch = [this] (QColor const& c, QString const& text, bool border, QLabel ** outIcon = nullptr) {
         auto * box = new QWidget {this};
         auto * h = new QHBoxLayout {box};
         h->setContentsMargins (0, 0, 0, 0);
         h->setSpacing (5);
         auto * icon = new QLabel {box};
-        icon->setPixmap (pm);
+        icon->setPixmap (gridSwatchPixmap (c, border));
         auto * t = new QLabel {text, box};
         t->setObjectName ("nbmMuted");
         h->addWidget (icon);
         h->addWidget (t);
+        if (outIcon) *outIcon = icon;
         return box;
       };
-    leg->addWidget (swatch (kNewGrid, tr ("new grid on the band"), false));
-    leg->addWidget (swatch (kNewDxcc, tr ("new DXCC on the band"), false));
+    leg->addWidget (swatch (newGridColor_, tr ("new grid on the band"), false, &grid_swatch_));
+    leg->addWidget (swatch (newDxccColor_, tr ("new DXCC on the band"), false, &dxcc_swatch_));
     leg->addStretch (1);
     v->addLayout (leg);
     auto * leg2 = new QHBoxLayout;
@@ -200,6 +202,16 @@ namespace nbm
     auto const b = adifBand.toUpper ();
     if (b == band_) return;
     band_ = b;
+    refresh ();
+  }
+
+  void GridWindow::setHighlightColors (QColor const& newGrid, QColor const& newDxcc)
+  {
+    if (newGrid == newGridColor_ && newDxcc == newDxccColor_) return;
+    newGridColor_ = newGrid;
+    newDxccColor_ = newDxcc;
+    if (grid_swatch_) grid_swatch_->setPixmap (gridSwatchPixmap (newGridColor_, false));
+    if (dxcc_swatch_) dxcc_swatch_->setPixmap (gridSwatchPixmap (newDxccColor_, false));
     refresh ();
   }
 
@@ -251,8 +263,8 @@ namespace nbm
         if (last) bg = QColor {0xe6, 0xe8, 0xf0};
         else
           {
-            if (!grid_.isEmpty () && !sum (gridCounts.value (kBands[i].adif))) bg = kNewGrid;
-            if (!dxcc.isEmpty () && !sum (dxccCounts.value (kBands[i].adif))) bg = kNewDxcc;   // vince sul quadrato
+            if (!grid_.isEmpty () && !sum (gridCounts.value (kBands[i].adif))) bg = newGridColor_;
+            if (!dxcc.isEmpty () && !sum (dxccCounts.value (kBands[i].adif))) bg = newDxccColor_;   // vince sul quadrato
             current = band_ == kBands[i].adif;
           }
         for (int c = 0; c < 5; ++c)

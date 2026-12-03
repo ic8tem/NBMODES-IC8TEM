@@ -125,6 +125,7 @@
 #include "widgets/NbmWideWatch.hpp"
 #include <QFormLayout>
 #include <QDoubleSpinBox>
+#include <QScrollArea>
 #include <QFileDialog>
 #include <QDialogButtonBox>
 #include <QRadioButton>
@@ -264,7 +265,7 @@ struct MainWindow::NbmMockup
   MsLevelBar * msBar {nullptr};
   QString lastMode;
   QPointer<QSlider> rxGain;
-  QPointer<QLabel> rxGainValue;
+  QPointer<QSpinBox> rxGainValue;   // opzione 1 (3/12): valore dB editabile, non più etichetta
   bool noAudioWarned {false};
   qint64 monitorSince {0};
   QTimer * timer {nullptr};
@@ -1096,16 +1097,20 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     mk.rxGain = new QSlider {Qt::Horizontal, qso};
     mk.rxGain->setRange (-20, 20);
     mk.rxGain->setPageStep (3);
-    mk.rxGain->setFixedWidth (90);
+    mk.rxGain->setMinimumWidth (90);   // opzione 3 (3/12): larghezza minima usabile, lo slider non scende sotto
     mk.rxGain->setValue (m_settings->value ("NBM/RxGainDb", 0).toInt ());
-    mk.rxGainValue = label ({}, "nbmMuted", qso);
-    mk.rxGainValue->setMinimumWidth (38);
+    // opzione 1 (3/12): valore dB editabile a fianco; si può digitare anche quando lo slider è corto
+    mk.rxGainValue = new QSpinBox {qso};
+    mk.rxGainValue->setRange (-20, 20);
+    mk.rxGainValue->setSuffix (tr (" dB"));
+    mk.rxGainValue->setValue (mk.rxGain->value ());
+    mk.rxGainValue->setToolTip (tr ("Receive volume in dB: type a value or use the slider"));
     auto applyGain = [this] (int db) {
         nbm::setRxGainDb (db);
-        m_nbmMock->rxGainValue->setText (tr ("%1 dB").arg (db > 0 ? QString {"+%1"}.arg (db) : QString::number (db)));
-        m_nbmMock->rxGain->setToolTip (tr ("Receive volume: digital gain before decoding (double-click: 0 dB)"));
         m_settings->setValue ("NBM/RxGainDb", db);
       };
+    connect (mk.rxGain, &QSlider::valueChanged, mk.rxGainValue, &QSpinBox::setValue);
+    connect (mk.rxGainValue, QOverload<int>::of (&QSpinBox::valueChanged), mk.rxGain, &QSlider::setValue);
     connect (mk.rxGain, &QSlider::valueChanged, this, applyGain);
     connect (mk.rxGain, &QSlider::sliderReleased, this, [this] {
         LOG_INFO ("Volume RX: " << m_nbmMock->rxGain->value () << " dB");
@@ -1121,10 +1126,12 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       auto * atten = new QSlider {Qt::Horizontal, qso};
       atten->setRange (-80, 0);
       atten->setPageStep (10);
-      atten->setFixedWidth (80);
+      atten->setMinimumWidth (80);   // opzione 3 (3/12): larghezza minima usabile
       atten->setToolTip (tr ("Software RX attenuation 0…−80 dB, stored per band: use it when the radio's AGC cannot be lowered over CAT"));
-      auto * attenValue = label ({}, "nbmMuted", qso);
-      attenValue->setMinimumWidth (44);
+      auto * attenValue = new QSpinBox {qso};   // opzione 1 (3/12): valore dB editabile
+      attenValue->setRange (-80, 0);
+      attenValue->setSuffix (tr (" dB"));
+      attenValue->setToolTip (tr ("RX attenuation in dB: type a value or use the slider"));
       m_nbmRxAtten = atten;
       m_nbmRxAttenValue = attenValue;
       auto const band = m_config.bands ()->find (m_operatingFrequency.rx ());
@@ -1134,10 +1141,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         atten->setValue (m_settings->value ("NBM/RxAttenDb/" + band, 0).toInt ());
       }
       nbm::setRxAttenDb (atten->value ());
-      attenValue->setText (tr ("%1 dB").arg (atten->value ()));
-      connect (atten, &QSlider::valueChanged, this, [this, attenValue] (int db) {
+      {QSignalBlocker b {attenValue}; attenValue->setValue (atten->value ());}
+      connect (atten, &QSlider::valueChanged, attenValue, &QSpinBox::setValue);
+      connect (attenValue, QOverload<int>::of (&QSpinBox::valueChanged), atten, &QSlider::setValue);
+      connect (atten, &QSlider::valueChanged, this, [this] (int db) {
           nbm::setRxAttenDb (db);
-          attenValue->setText (tr ("%1 dB").arg (db));
           m_settings->setValue ("NBM/RxAttenDb/" + m_nbmRxAtten->property ("nbmBand").toString (), db);
         });
       connect (atten, &QSlider::sliderReleased, this, [this] {
@@ -1152,11 +1160,28 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     ui->label->setText (tr ("Vol TX"));
     ui->label->setObjectName ("nbmMuted");
     ui->outAttenuation->setOrientation (Qt::Horizontal);
-    ui->outAttenuation->setFixedWidth (90);
+    ui->outAttenuation->setMinimumWidth (90);   // opzione 3 (3/12): larghezza minima usabile
     ui->outAttenuation->setMinimumHeight (0);
+    // opzione 1 (3/12): valore dB editabile per Vol TX (outAttenuation è in decimi di dB)
+    auto * txSpin = new QDoubleSpinBox {qso};
+    txSpin->setRange (ui->outAttenuation->minimum () / 10.0, ui->outAttenuation->maximum () / 10.0);
+    txSpin->setDecimals (1);
+    txSpin->setSingleStep (0.5);
+    txSpin->setSuffix (tr (" dB"));
+    txSpin->setValue (ui->outAttenuation->value () / 10.0);
+    txSpin->setToolTip (tr ("TX attenuation in dB: type a value or use the slider"));
+    connect (ui->outAttenuation, &QSlider::valueChanged, this, [txSpin] (int v) {
+        double const d = v / 10.0;
+        if (txSpin && txSpin->value () != d) { QSignalBlocker b {txSpin}; txSpin->setValue (d); }
+      });
+    connect (txSpin, QOverload<double>::of (&QDoubleSpinBox::valueChanged), this, [this] (double db) {
+        int const tenths = int (db * 10.0 + (db >= 0 ? 0.5 : -0.5));
+        if (ui->outAttenuation->value () != tenths) ui->outAttenuation->setValue (tenths);
+      });
     volRow->addSpacing (10);
     volRow->addWidget (ui->label);
     volRow->addWidget (ui->outAttenuation);
+    volRow->addWidget (txSpin);
     volRow->addStretch (1);
     Q_UNUSED (bigRow);
   }
@@ -1354,7 +1379,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         l->addWidget (gw, 0, Qt::AlignLeft);
         auto * act = new QAction {tr ("Locators and DXCC…"), this};
         connect (act, &QAction::triggered, this, [this] {nbmGridWindow ();});
-        ui->menuView->addAction (act);
+        m_nbmWinMenu->addAction (act);   // Accessori ▸ Finestre
       }
       auto * act = new QAction {tr ("Filters: DXCC, grids, continents…"), this};
       connect (act, &QAction::triggered, this, [this] {nbmFilterDialog ();});
@@ -1515,6 +1540,20 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     head->addStretch (1);
     mk.q65Ftol = label ({}, "nbmMuted", c);
     head->addWidget (mk.q65Ftol);
+    // pillola ⚙ (visibile con Multi Answer attivo): apre le opzioni Multi Answer dalla card
+    m_nbmMaOptBtn = new QToolButton {c};
+    m_nbmMaOptBtn->setText (QStringLiteral ("⚙"));
+    m_nbmMaOptBtn->setCursor (Qt::PointingHandCursor);
+    m_nbmMaOptBtn->setAutoRaise (true);
+    m_nbmMaOptBtn->setToolTip (tr ("Multi Answer options"));
+    m_nbmMaOptBtn->hide ();
+    connect (m_nbmMaOptBtn, &QToolButton::clicked, this, [this] {
+        auto * d = new nbm::MultiAnswerDialog {&m_nbmMa, this};
+        d->setAttribute (Qt::WA_DeleteOnClose);
+        connect (d, &nbm::MultiAnswerDialog::changed, this, [this] {m_nbmMa.save (m_settings); nbmMaRefresh ();});
+        d->show ();
+      });
+    head->addWidget (m_nbmMaOptBtn);
     l->addLayout (head);
     auto * cols = label (tr ("#  Freq  Call    Loc   El  Age"), "nbmMuted", c);
     cols->setObjectName ("nbmPileupCols");
@@ -1702,7 +1741,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // pillola banda pilota il pulsante banda esistente (pb2/pb70/pb23/pb6/pb4) e ogni pillola modo
   // l'azione di modo (FT8/FT4/Q65/MSK144); lo stato (pallino verde = agganciato) le segue.
   {
-    auto * strip = new QWidget {body};
+    m_nbmPillStrip = new QWidget {body};
+    auto * strip = m_nbmPillStrip.data ();
     strip->setObjectName ("nbmPillStrip");
     strip->setFixedWidth (60);
     strip->setStyleSheet (QStringLiteral (
@@ -1753,11 +1793,23 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       };
 
     section (tr ("Bands"));
+    // layout B: TUTTE le bande (HF + VHF), non solo le VHF (richiesta IC8TEM 3/12)
+    wireBand ("160m", ui->pb160);
+    wireBand ("80m",  ui->pb80);
+    wireBand ("60m",  ui->pb60);
+    wireBand ("40m",  ui->pb40);
+    wireBand ("30m",  ui->pb30);
+    wireBand ("20m",  ui->pb20);
+    wireBand ("17m",  ui->pb17);
+    wireBand ("15m",  ui->pb15);
+    wireBand ("12m",  ui->pb12);
+    wireBand ("10m",  ui->pb10);
+    wireBand ("8m",   ui->pb8);
+    wireBand ("6m",   ui->pb6);
+    wireBand ("4m",   ui->pb4);
     wireBand ("2m",   ui->pb2);
     wireBand ("70cm", ui->pb70);
     wireBand ("23cm", ui->pb23);
-    wireBand ("6m",   ui->pb6);
-    wireBand ("4m",   ui->pb4);
     {
       auto * sep = new QFrame {strip};
       sep->setObjectName ("nbmPillSep");
@@ -1778,6 +1830,20 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     wireMode ("Echo", ui->actionEcho);
     sl->addStretch (1);
     bodyLayout->addWidget (strip, 0);
+
+    // scelta del layout (richiesta IC8TEM 3/12): le pillole di bande e modi stanno IN ALTO
+    // (fasce Modo/Banda, default) OPPURE A DESTRA (questa striscia). Alternativi, mai entrambi
+    // (niente doppione/sovrapposizione). Interruttore nel menu Vista.
+    m_nbmLayoutSideAct = new QAction {tr ("Bands and modes on the right"), this};
+    m_nbmLayoutSideAct->setCheckable (true);
+    m_nbmLayoutSideAct->setToolTip (tr ("Choose where the band and mode pills go: along the top, or down the right side (not both)"));
+    connect (m_nbmLayoutSideAct, &QAction::toggled, this, [this] (bool on) {
+        m_settings->setValue ("NBM/Layout/Side", on);
+        nbmApplyLayout ();
+        LOG_INFO ("Layout pillole bande/modi: " << (on ? "a destra" : "in alto"));
+      });
+    ui->menuView->addAction (m_nbmLayoutSideAct);
+    nbmApplyLayout ();   // applica la scelta salvata (default: pillole in alto, striscia nascosta)
   }
 
   ui->verticalLayout_6->addWidget (body, 1);
@@ -1875,8 +1941,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     m_nbmFt8Activity = new QAction {tr ("Wednesday FT8 Activity"), this};
     m_nbmFt8Activity->setCheckable (true);
     m_nbmFt8Activity->setToolTip (tr ("Worked before only since the start of the evening, no double slot or SMSG, CALL3.TXT check and all updates"));
-    ui->menuTools->insertAction (ui->menuTools->actions ().value (0), m_nbmFt8Activity);
-    ui->menuTools->insertSeparator (ui->menuTools->actions ().value (1));
+    m_nbmFt8Menu->addAction (m_nbmFt8Activity);   // menù FT8/FT4 (prima in Strumenti)
     connect (m_nbmFt8Activity, &QAction::triggered, this, [this] (bool on) {nbmSetFt8Activity (on, true);});
     if (m_settings->value ("NBM/Ft8Activity", false).toBool ())
       {
@@ -2152,6 +2217,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           {
             m_nbmGridWin->setStation (ui->dxCallEntry->text (), ui->dxGridEntry->text ());
             m_nbmGridWin->setBand (m_config.bands ()->find (m_operatingFrequency.rx ()));
+            nbmSyncGridColors ();
           }
         if (m_nbmWatchdogSpin && !m_nbmWatchdogSpin->hasFocus () && m_nbmWatchdogSpin->value () != m_config.watchdog ())
           {
@@ -2173,7 +2239,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                 int const db = m_settings->value ("NBM/RxAttenDb/" + ab, 0).toInt ();
                 {QSignalBlocker blk {m_nbmRxAtten}; m_nbmRxAtten->setValue (db);}
                 nbm::setRxAttenDb (db);
-                if (m_nbmRxAttenValue) m_nbmRxAttenValue->setText (tr ("%1 dB").arg (db));
+                if (m_nbmRxAttenValue) { QSignalBlocker vb {m_nbmRxAttenValue}; m_nbmRxAttenValue->setValue (db); }
               }
           }
         double const rf = double (m_operatingFrequency.rx ());
@@ -2203,6 +2269,27 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     ui->menuTools->addAction (act);
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_WIDE_DEMO"))
       QTimer::singleShot (4000, this, [this] {nbmWideWatch ();});
+  }
+
+  // Doppia passata MSK144 (sperimentale, spenta di default): WSJT-X e MSHV sullo stesso audio del
+  // periodo; ogni riga in Band activity porta (W) o (M) vicino al pallino LoTW. L'unione dei due
+  // decoder recupera piu' ping. Da provare in aria; non tocca il percorso normale quando e' spenta.
+  {
+    m_nbmMsk144Dual = m_settings->value ("NBM/Msk144Dual", false).toBool ();
+    auto * act = new QAction {tr ("MSK144 double decode (WSJT-X + MSHV) — experimental"), this};
+    act->setCheckable (true);
+    act->setChecked (m_nbmMsk144Dual);
+    connect (act, &QAction::toggled, this, [this] (bool on) {
+        m_nbmMsk144Dual = on;
+        m_settings->setValue ("NBM/Msk144Dual", on);
+        if (m_nbmPing && m_nbmMshv && m_nbmPing->msMode () == "MSK144")
+          {
+            if (on) m_nbmMshv->setMode ("MSK144");
+            else m_nbmMshv->release ();
+          }
+        LOG_INFO ("Doppia passata MSK144 (WSJT-X + MSHV): " << (on ? "accesa" : "spenta"));
+      });
+    ui->menuTools->addAction (act);
   }
 
   // G4 popup 6: importazione da MSHV-IC8TEM voce per voce (menu File)
@@ -2241,7 +2328,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     m_nbmMaAct->setCheckable (true);
     m_nbmMaAct->setToolTip (tr ("Answers in turn whoever calls me after my CQ, without CQ in between (MSHV protocol)"));
     connect (m_nbmMaAct, &QAction::toggled, this, [this] (bool on) {nbmMaSet (on); nbmRefreshMockup ();});
-    ui->menuDecode->addAction (m_nbmMaAct);
+    m_nbmFt8Menu->addAction (m_nbmMaAct);   // menù FT8/FT4 (prima in Decodifica)
     auto * maOpts = new QAction {tr ("Multi Answer options…"), this};
     connect (maOpts, &QAction::triggered, this, [this] {
         auto * d = new nbm::MultiAnswerDialog {&m_nbmMa, this};
@@ -2249,7 +2336,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         connect (d, &nbm::MultiAnswerDialog::changed, this, [this] {m_nbmMa.save (m_settings); nbmMaRefresh ();});
         d->show ();
       });
-    ui->menuDecode->addAction (maOpts);
+    m_nbmFt8Menu->addAction (maOpts);   // menù FT8/FT4 (prima in Decodifica)
     connect (m_wideGraph.data (), &WideGraph::nbmMarkClicked, this, &MainWindow::nbmMaMarkClicked);
     // D9 (1/12 20:20): FT8 in tre tempi, fase tardiva sullo stesso audio nel periodo successivo
     m_nbmLateAct = new QAction {tr ("FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)"), this};
@@ -2314,7 +2401,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     nbm::wantedList ().entries = m_settings->value ("NBM/Wanted").toStringList ();
     nbm::dxpeditionList ().entries = m_settings->value ("NBM/DXpeditions").toStringList ();
     auto * act = new QAction {tr ("Wanted (W&P) and DXpedition lists…"), this};
-    ui->menuTools->addAction (act);
+    m_nbmFt8Menu->addAction (act);   // menù FT8/FT4 (prima in Strumenti)
     connect (act, &QAction::triggered, this, [this] {
         QDialog dlg {this};
         dlg.setWindowTitle (tr ("Wanted and DXpedition"));
@@ -2793,13 +2880,15 @@ void MainWindow::nbmShowMsDisplaySoon ()
       // D5: modi MS di MSHV in ricezione dal display (FSK441, JTMS, ISCAT, JT6M)
       m_nbmMshv = new nbm::MshvEngine {this};
       connect (m_nbmPing.data (), &nbm::PingDisplay::msModeChanged, this, [this] (QString const& mode) {
-          if (mode == "MSK144") m_nbmMshv->release ();
+          // doppia passata: su MSK144 MSHV NON viene rilasciato, decodifica in parallelo a WSJT-X
+          if (mode == "MSK144" && !m_nbmMsk144Dual) m_nbmMshv->release ();
           else m_nbmMshv->setMode (mode);
           nbmSyncMsPills ();
-          LOG_INFO ("Display MS: modo di ricezione " << mode);
+          LOG_INFO ("Display MS: modo di ricezione " << mode << (m_nbmMsk144Dual && mode == "MSK144" ? " (doppia passata WSJT-X+MSHV)" : ""));
         });
       connect (m_nbmPing.data (), &nbm::PingDisplay::periodCompleted, this, [this] (nbm::PingPeriod const& p) {
-          if (m_nbmPing->msMode () != "MSK144")
+          // su MSK144 si alimenta MSHV solo con la doppia passata accesa (WSJT-X resta il percorso base)
+          if (m_nbmPing->msMode () != "MSK144" || m_nbmMsk144Dual)
             m_nbmMshv->decodePeriod (p.samples.constData (), p.samples.size (), p.utc);
         });
       connect (m_nbmMshv, &nbm::MshvEngine::decoded, this,
@@ -2820,7 +2909,7 @@ void MainWindow::nbmShowMsDisplaySoon ()
               auto const line = QString::asprintf ("%06d%4d%5.1f%5d &  ", hms, qBound (-99, db, 999), t, df)
                 + msg.trimmed ().left (37).leftJustified (37);
               m_nbmFastModeLabel = m_nbmMshv->mode ();
-              nbmFastDecodeLine (line);
+              nbmFastDecodeLine (line, 'M');   // provenienza MSHV (doppia passata MSK144)
               m_nbmFastModeLabel.clear ();
             }
           LOG_INFO ("Display MS, " << m_nbmMshv->mode () << ": " << utc << ' ' << t << " s " << db << " dB " << ms << " ms " << msg);
@@ -2897,6 +2986,21 @@ void MainWindow::nbmShowError (QString const& title, QString const& text)
   m_nbmMock->errorBanner->show ();
 }
 
+void MainWindow::nbmApplyLayout ()
+{
+  // Due layout alternativi (richiesta IC8TEM 3/12): pillole di bande e modi IN ALTO (fasce
+  // Modo/Banda di TopBars, default) oppure A DESTRA (striscia verticale con TUTTE le bande).
+  // Mai entrambi: niente doppione/sovrapposizione.
+  bool const side = m_settings->value ("NBM/Layout/Side", false).toBool ();
+  if (m_nbmMock && m_nbmMock->bars) m_nbmMock->bars->setVisible (!side);   // fasce in alto
+  if (m_nbmPillStrip) m_nbmPillStrip->setVisible (side);                   // striscia a destra
+  if (m_nbmLayoutSideAct && m_nbmLayoutSideAct->isChecked () != side)
+    {
+      QSignalBlocker b {m_nbmLayoutSideAct};
+      m_nbmLayoutSideAct->setChecked (side);
+    }
+}
+
 void MainWindow::nbmArrangeMenus ()
 {
   // Barra dei menu del bozzetto: File, Configurazione, Vista, Decodifica, Strumenti, Aiuto.
@@ -2940,6 +3044,32 @@ void MainWindow::nbmArrangeMenus ()
     {
       ui->menuDecode->addMenu (ui->menuMode);
     }
+
+  // menù «Accessories»: contenitore unico degli accessori (mappa approvata IC8TEM 3/12),
+  // con sottomenù tematici FT8/FT4, EME, Aircraft scatter, Chat & Cluster, Finestre. Le voci
+  // erano sparse fra Vista, Decodifica e Strumenti. Il sottomenù FT8/FT4 raccoglie gli
+  // assistenti operativi del modo (FT8 Activity, Multi Answer, liste Ricercati/W&P).
+  m_nbmFt8Menu = new QMenu {tr ("FT8/FT4"), this};
+  m_nbmAccMenu = new QMenu {tr ("&Accessories"), this};
+  mb->insertMenu (ui->menuTools->menuAction (), m_nbmAccMenu);   // tra Decodifica e Strumenti
+  m_nbmAccMenu->addMenu (m_nbmFt8Menu);
+  m_nbmEmeMenu      = m_nbmAccMenu->addMenu (tr ("EME"));
+  m_nbmAircraftMenu = m_nbmAccMenu->addMenu (tr ("Aircraft scatter"));
+  m_nbmChatMenu     = m_nbmAccMenu->addMenu (tr ("Chat && Cluster"));
+  m_nbmWinMenu      = m_nbmAccMenu->addMenu (tr ("Windows"));
+
+  // Le azioni nbm (aircraft, KST, cluster, EME, finestra Locatori, WSPR) si agganciano
+  // da sole ai sottomenù nelle rispettive nbmSetup*, chiamate dopo questa funzione.
+  // Qui sposto solo le voci che la .ui aveva messo nel menù «Vista».
+  auto moveFromView = [this] (QAction * a, QMenu * to) {
+      if (a && to) { ui->menuView->removeAction (a); to->addAction (a); }
+    };
+  moveFromView (ui->actionAstronomical_data, m_nbmEmeMenu);
+  moveFromView (ui->actionEcho_Graph,        m_nbmEmeMenu);
+  moveFromView (ui->actionActiveStations,    m_nbmWinMenu);
+  moveFromView (ui->actionMessage_averaging, m_nbmWinMenu);
+  moveFromView (ui->contest_log_action,      m_nbmWinMenu);
+  moveFromView (ui->fox_log_action,          m_nbmWinMenu);
 }
 
 void MainWindow::nbmArrangeTxGrid ()
@@ -3419,6 +3549,21 @@ void MainWindow::nbmReinitWizard ()
   LOG_INFO ("Riconfigurazione guidata: terminata");
 }
 
+void MainWindow::nbmSyncGridColors ()
+{
+  // la finestra Locatori riprende i colori «quadrato nuovo» / «DXCC nuovo» dalle regole di
+  // evidenziazione delle decodifiche (GridBand/DXCCBand); se non hanno uno sfondo configurato
+  // resta il default del bozzetto passato come fallback.
+  if (!m_nbmGridWin) return;
+  using H = DecodeHighlightingModel::Highlight;
+  auto const& items = m_config.decode_highlighting ().items ();
+  auto bgFor = [&items] (H type, QColor const& fallback) {
+      return DecodeHighlightingModel::resolve_colors (items, {type}, fallback, QColor {Qt::black}).background_;
+    };
+  m_nbmGridWin->setHighlightColors (bgFor (H::GridBand, QColor {0xc8, 0xf2, 0xcf}),
+                                    bgFor (H::DXCCBand, QColor {0xe9, 0xc8, 0xf5}));
+}
+
 void MainWindow::nbmFirstRun ()
 {
   // primo avvio: il log parte vuoto; si offre l'importazione, si porta alle impostazioni,
@@ -3750,7 +3895,7 @@ void MainWindow::nbmBuildWsprPanels ()
     auto * act = new QAction {tr ("WSPR: who copied you (WSPRnet)"), this};
     act->setCheckable (true);
     act->setChecked (m_settings->value ("NBM/WsprHeard", true).toBool ());
-    ui->menuView->addAction (act);
+    m_nbmWinMenu->addAction (act);   // Accessori ▸ Finestre
     connect (act, &QAction::toggled, this, [this] (bool on) {
         m_settings->setValue ("NBM/WsprHeard", on);
         nbmRefreshWspr ();
@@ -3804,9 +3949,9 @@ void MainWindow::nbmRefreshWspr ()
       if (mk.wsprHeardCard) mk.wsprHeardCard->setVisible (wspr && m_settings->value ("NBM/WsprHeard", true).toBool ());
       if (mk.qsoTop) mk.qsoTop->setVisible (!wspr);
       if (mk.aside) mk.aside->setMinimumWidth (wspr ? 340 : 260);
-      if (mk.rxGain) mk.rxGain->setFixedWidth (wspr ? 80 : 110);
+      if (mk.rxGain) mk.rxGain->setMinimumWidth (wspr ? 80 : 110);   // opzione 3: larghezza minima, non fissa
       ui->pbTxNext->setMinimumWidth (ui->pbTxNext->fontMetrics ().horizontalAdvance (ui->pbTxNext->text ()) + 48);
-      ui->outAttenuation->setFixedWidth (wspr ? 80 : 120);
+      ui->outAttenuation->setMinimumWidth (wspr ? 80 : 120);
       if (mk.legendNormal) mk.legendNormal->setVisible (!wspr);
       if (mk.legendWspr) mk.legendWspr->setVisible (wspr);
       ui->DecodeButton->setVisible (!wspr);
@@ -4479,10 +4624,10 @@ void MainWindow::nbmSetupCluster ()
     });
   auto * win = new QAction {tr ("DX cluster…"), this};
   connect (win, &QAction::triggered, this, [this] {nbmClusterWindow ();});
-  ui->menuTools->addAction (win);
+  m_nbmChatMenu->addAction (win);   // Accessori ▸ Chat & Cluster
   auto * set = new QAction {tr ("DX cluster settings…"), this};
   connect (set, &QAction::triggered, this, [this] {nbmClusterSettings ();});
-  ui->menuTools->addAction (set);
+  m_nbmChatMenu->addAction (set);
   // G4 popup 5: tasto destro sulle decodifiche = spot al DX cluster
   auto hook = [this] (QMenu * menu, QString const& text) {
       if (text.trimmed ().isEmpty ()) return;
@@ -5154,13 +5299,13 @@ void MainWindow::nbmSetupAircraft ()
       if (on) {nbmLiveTropoOffer (); st->timer->start (); nbmAircraftPoll ();}
       else st->timer->stop ();
     });
-  ui->menuTools->addAction (act);
+  m_nbmAircraftMenu->addAction (act);   // Accessori ▸ Aircraft scatter
   auto * kst = new QAction {tr ("Aircraft scatter: send the windows to the DX (KST)…"), this};
   connect (kst, &QAction::triggered, this, [this] {nbmAircraftKst ();});
-  ui->menuTools->addAction (kst);
+  m_nbmAircraftMenu->addAction (kst);
   auto * opt = new QAction {tr ("Aircraft scatter options…"), this};   // #5/#7 maschera a linguette
   connect (opt, &QAction::triggered, this, [this] {nbmAircraftOptions ();});
-  ui->menuTools->addAction (opt);
+  m_nbmAircraftMenu->addAction (opt);
   // #19: l'Attivita' FT8 (tabellone) si accende/spegne da qui; conta solo da accesa
   auto * ftActivityAction = new QAction {tr ("FT8 Activity (Wednesday)"), this};
   m_nbmActAct = ftActivityAction;
@@ -5176,8 +5321,8 @@ void MainWindow::nbmSetupAircraft ()
     });
   auto * ftActivityOpt = new QAction {tr ("FT8 Activity options…"), this};
   connect (ftActivityOpt, &QAction::triggered, this, [this] {nbmActivityOptions ();});
-  ui->menuTools->addAction (ftActivityOpt);
-  ui->menuTools->addAction (ftActivityAction);
+  if (m_nbmFt8Menu) {m_nbmFt8Menu->addSeparator (); m_nbmFt8Menu->addAction (ftActivityAction); m_nbmFt8Menu->addAction (ftActivityOpt);}
+  else {ui->menuTools->addAction (ftActivityAction); ui->menuTools->addAction (ftActivityOpt);}
   // FT8 Activity e' l'evento del mercoledi': se all'avvio e' accesa ma oggi non e' mercoledi',
   // la spengo per oggi (senza salvare, cosi' torna attiva il prossimo mercoledi') e avviso con un popup.
   // Evita di restare bloccati a 1 slot nel Multi Answer un giorno qualsiasi (richiesta IC8TEM 3/12).
@@ -6400,6 +6545,7 @@ void MainWindow::nbmGridWindow ()
     }
   m_nbmGridWin->setStation (ui->dxCallEntry->text (), ui->dxGridEntry->text ());
   m_nbmGridWin->setBand (m_config.bands ()->find (m_operatingFrequency.rx ()));
+  nbmSyncGridColors ();
   m_nbmGridWin->refresh ();
   m_nbmGridWin->show ();
   m_nbmGridWin->raise ();
@@ -7113,10 +7259,10 @@ void MainWindow::nbmSetupKst ()
     });
   m_nbmKstAct = new QAction {tr ("KST chat…"), this};
   connect (m_nbmKstAct, &QAction::triggered, this, [this] {nbmKstWindow ();});
-  ui->menuTools->addAction (m_nbmKstAct);
+  m_nbmChatMenu->addAction (m_nbmKstAct);   // Accessori ▸ Chat & Cluster
   auto * set = new QAction {tr ("KST chat settings…"), this};
   connect (set, &QAction::triggered, this, [this] {nbmKstSettings ();});
-  ui->menuTools->addAction (set);
+  m_nbmChatMenu->addAction (set);
 }
 
 void MainWindow::nbmKstApplySettings ()
@@ -7264,13 +7410,80 @@ void MainWindow::nbmSetupEme ()
 {
   auto * win = new QAction {tr ("EME window…"), this};
   connect (win, &QAction::triggered, this, [this] {nbmEmeWindow ();});
-  ui->menuTools->addAction (win);
+  m_nbmEmeMenu->addAction (win);   // Accessori ▸ EME
   auto * chat = new QAction {tr ("Open EME chat (emechat.com)"), this};
   connect (chat, &QAction::triggered, this, [this] {nbmEmeChat ();});
-  ui->menuTools->addAction (chat);
+  m_nbmEmeMenu->addAction (chat);
   auto * temps = new QAction {tr ("EME noise temperatures…"), this};
   connect (temps, &QAction::triggered, this, [this] {nbmEmeTemps ();});
-  ui->menuTools->addAction (temps);
+  m_nbmEmeMenu->addAction (temps);
+#ifdef Q_OS_WIN
+  // riparazione Edge/WebView2 da dentro il programma (richiesta IC8TEM 3/12): se la chat EME
+  // dà «Impossibile trovare il file msedge», da qui si reinstalla WebView2 e si controlla Edge.
+  auto * repair = new QAction {tr ("Repair Edge / WebView2…"), this};
+  repair->setToolTip (tr ("If the EME chat says it cannot find msedge: reinstall the Microsoft Edge WebView2 runtime "
+                          "and check the Edge browser (asks for administrator rights)."));
+  connect (repair, &QAction::triggered, this, [this] {nbmRepairEdge ();});
+  m_nbmEmeMenu->addAction (repair);
+#endif
+}
+
+void MainWindow::nbmRepairEdge ()
+{
+#ifdef Q_OS_WIN
+  // Script di riparazione integrato nel programma: scritto in un file temporaneo ed eseguito con
+  // privilegi di amministratore (UAC). Reinstalla/ripara Edge WebView2 Runtime (installatore
+  // ufficiale Microsoft, firma verificata) e controlla/installa il browser Edge della chat EME.
+  static char const script[] = R"NBMPS(
+$ErrorActionPreference='Stop'
+Write-Host '=== NBMODES-IC8TEM - riparazione Microsoft Edge / WebView2 ===' -ForegroundColor Cyan
+$guid='{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+$pv=$null
+foreach($k in "HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\$guid","HKLM:\SOFTWARE\Microsoft\EdgeUpdate\Clients\$guid","HKCU:\SOFTWARE\Microsoft\EdgeUpdate\Clients\$guid"){$v=(Get-ItemProperty $k -ErrorAction SilentlyContinue).pv; if($v -and $v -ne '0.0.0.0'){$pv=$v;break}}
+if($pv){Write-Host "WebView2 Runtime registrato: $pv"}else{Write-Host 'WebView2 Runtime non installato.' -ForegroundColor Yellow}
+$exe=Join-Path $env:TEMP 'MicrosoftEdgeWebview2Setup.exe'
+Write-Host 'Scarico e installo/riparo WebView2 (installatore ufficiale Microsoft, ~2 MB)...'
+[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
+Invoke-WebRequest 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $exe -UseBasicParsing
+$firma=Get-AuthenticodeSignature $exe
+if($firma.Status -ne 'Valid' -or $firma.SignerCertificate.Subject -notmatch 'Microsoft'){throw 'Installatore non firmato Microsoft: mi fermo.'}
+Start-Process $exe -ArgumentList '/silent /install' -Wait
+Remove-Item $exe -Force -ErrorAction SilentlyContinue
+Write-Host 'WebView2 a posto.' -ForegroundColor Green
+Write-Host ''
+Write-Host '=== Microsoft Edge (browser, per la chat EME) ===' -ForegroundColor Cyan
+$edge=$null
+foreach($b in "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe","$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe"){if(Test-Path $b){$edge=$b;break}}
+if($edge){Write-Host "Microsoft Edge presente: $edge" -ForegroundColor Green}
+else{Write-Host 'Microsoft Edge non trovato.' -ForegroundColor Yellow; if(Get-Command winget -ErrorAction SilentlyContinue){try{winget install --id Microsoft.Edge -e --accept-source-agreements --accept-package-agreements}catch{Write-Host 'winget non riuscito: scarica Edge da https://www.microsoft.com/it-it/edge'}}else{Write-Host 'Scarica Edge da https://www.microsoft.com/it-it/edge'}}
+Write-Host ''
+Write-Host 'Fatto. Chiudi e riapri NBMODES, poi riprova la chat EME.' -ForegroundColor Cyan
+Read-Host 'Premi Invio per chiudere'
+)NBMPS";
+  QString const path = QDir::temp ().filePath ("NBMODES-RiparaWebView2.ps1");
+  QFile f {path};
+  if (!f.open (QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text))
+    {
+      MessageBox::information_message (this, tr ("Repair Edge / WebView2"),
+                                      tr ("Could not write the repair script to the temporary folder."));
+      return;
+    }
+  f.write (script);
+  f.close ();
+  // esegue lo script con privilegi di amministratore (chiede il consenso UAC)
+  QString const inner = QStringLiteral (
+    "Start-Process powershell -Verb RunAs -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File',\"%1\"")
+    .arg (path);
+  bool const ok = QProcess::startDetached ("powershell", {"-NoProfile", "-Command", inner});
+  MessageBox::information_message (this, tr ("Repair Edge / WebView2"),
+    ok ? tr ("The repair is starting in a separate window and will ask for administrator rights. "
+             "When it finishes, close and reopen NBMODES, then try the EME chat again.")
+       : tr ("Could not start the repair (PowerShell not available)."));
+  LOG_INFO ("Riparazione Edge/WebView2 avviata da menu: " << (ok ? "ok" : "powershell non disponibile"));
+#else
+  MessageBox::information_message (this, tr ("Repair Edge / WebView2"),
+                                  tr ("This repair is for Windows (Microsoft Edge / WebView2)."));
+#endif
 }
 
 // Temperatura di rumore di sistema (tr) per banda, per affinare la Dgrd della finestra Dati
@@ -7332,11 +7545,23 @@ void MainWindow::nbmEmeChat ()
   url.replace ("{band}", band);
   bool ok = false;
 #ifdef Q_OS_WIN
-  ok = QProcess::startDetached ("cmd", {"/c", "start", "msedge", url});
+  // Avvio diretto di Edge. Prima 'cmd /c start msedge' riusciva sempre (parte cmd) e lasciava a
+  // Windows l'errore «Impossibile trovare il file msedge» invece di ripiegare. Ora si prova msedge
+  // sul PATH, poi i percorsi noti di Edge; se manca si ripiega sul browser predefinito (vedi sotto).
+  ok = QProcess::startDetached ("msedge", {url});
+  if (!ok)
+    for (auto const& base : {qEnvironmentVariable ("ProgramFiles(x86)"),
+                             qEnvironmentVariable ("ProgramFiles"),
+                             qEnvironmentVariable ("LOCALAPPDATA")})
+      {
+        if (base.isEmpty ()) continue;
+        QString const exe = base + "\\Microsoft\\Edge\\Application\\msedge.exe";
+        if (QFileInfo::exists (exe) && QProcess::startDetached (exe, {url})) {ok = true; break;}
+      }
 #else
   ok = QProcess::startDetached ("microsoft-edge", {url}) || QProcess::startDetached ("msedge", {url});
 #endif
-  if (!ok) QDesktopServices::openUrl (QUrl {url});
+  if (!ok) QDesktopServices::openUrl (QUrl {url});   // nessun errore: browser di sistema
   LOG_INFO ("EME: chat emechat.com aperta (" << url << (ok ? ", Edge esterno)" : ", browser di sistema)"));
 }
 

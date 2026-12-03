@@ -9,6 +9,7 @@
 #include <QAction>
 #include <QDateTime>
 #include <QLabel>
+#include <QToolButton>
 #include <QListWidget>
 #include <QScopedValueRollback>
 #include <QSettings>
@@ -399,6 +400,7 @@ void MainWindow::nbmMaRefresh ()
       if (now != rows) {m_nbmMaList->clear (); m_nbmMaList->addItems (rows);}
       m_nbmMaList->setVisible (m_nbmMaOn);
     }
+  if (m_nbmMaOptBtn) m_nbmMaOptBtn->setVisible (m_nbmMaOn);   // pillola opzioni visibile con Multi Answer attivo
   if (m_nbmMaStatus)
     {
       m_nbmMaStatus->setVisible (m_nbmMaOn);

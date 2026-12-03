@@ -2,9 +2,71 @@
 
 Lista di controllo obbligatoria: prima di ogni versione di collaudo (RC) ogni voce va segnata
 come FATTO, PARZIALE o NON ANCORA, e l'elenco va riportato a IC8TEM con la versione.
-Stato aggiornato al 29/11/2026 (rc3).
+Stato aggiornato al 29/11/2026 (rc3). **Ultimo aggiornamento: 3/12/2026, dopo la 1.3.0** (build collaudo run 47169155004).
+
+## COMMIT PENDENTI — vista aggiornata post-1.3.0 (3/12)
+Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolte da questa vista (restano negli elenchi storici più sotto, per memoria). Qui solo ciò che è **pendente in codifica** (A) e ciò che è **finito in codifica ma da collaudare in radio** (B). «% cod.» = quanta parte è scritta e compilata (prove in simulazione/CI). Percentuali segnate «~» = da confermare con IC8TEM.
+
+### A. Pendenti in codifica (< 100%)
+| Commit | Descrizione | % cod. | Cosa manca | Build |
+|---|---|---|---|---|
+| Menu Accessori | menù unico «Accessories» con sottomenù FT8/FT4, EME, Aircraft scatter, Chat&Cluster, Finestre (mappa approvata 3/12) | in corso | implementazione + compilazione | dev |
+| Barre volumi RX/TX | lunghezza minima fissa, niente restringimento proporzionale su finestra piccola, valore % leggibile | in corso | implementazione | dev |
+| #14 | audit formattazione Impostazioni (dialogo vuoto/scroll → adatta al contenuto) | ~60% | render verificato (NBM_DUMP_TABS) | parziale |
+| S8 | IC-7610 diretto (D3XX) e censimento | 70% | hardware | — |
+| S7 | SDRangel (REST + I/Q UDP) | 80% | SDRangel vero | — |
+| D9 | FT8/FT4 in tre tempi (fase tardiva) | 95% | prova in aria (già +3,9%/+2,1%) | 1.3.0 |
+| B1 | bande nuove (4m FT4 70194) | ~95% | compilare/usare davvero in aria | da verificare |
+| C16 | «lavorati» per gruppo di bande | 95% | prova col tuo log | — |
+| D11 | riduzione candidati FT8 (PC lenti) | 95% | prova su PC lento | — |
+| C13 | Notifiche: 5 voci (Other std msg, RR73/73, invertiti, Markers, Show DX) | 90% | codice | — |
+| M1/M2/M4 | Multi Answer (slot simultanei, SMSG) | 90% | **bug sequenza slot** (serve NBMODES-verbose.log) + prova aria | 1.3.0 (con bug) |
+| T1 | meno RAM/CPU | 90% | misura sul tuo PC | 1.3.0 |
+| T2 | ascolto HF a banda larga | 90% | segnalazione | — |
+| C15 | rete dei locatori cambiati | 90% | addestramento su dati veri | — |
+| N6 | canali dell'ascolto banda larga | 90% | prova con SDR | — |
+| N7 | «chi mi sente» (PSKReporter) | 90% | prova in aria | — |
+| N8 | avviso tropo/Es dalle decodifiche | 90% | prova in aria | — |
+| R12 | rotore rotctld (clic→azimut, «fuori lobo») | 90% | prova col rotore | — |
+| L7 | log a QRZ Logbook + Club Log | 90% | prova con credenziali | — |
+| D10 | Decodium (Qt6) fase tardiva | 90% | prova in aria (non parte su Win7) | — |
+| L2a | lingue da WSJT-X/JTDX/MSHV (14 WSJT-X attive) | 40% | .ts di JTDX/MSHV in LANGUAGES | — |
+| N5 | falsi nei modi MS | 15% | WAV MS reali con false decodifiche | — |
+| B2 | crossband RX/TX (QO-100/RS-44) | 10% | meccanismo split/transverter | — |
+| #12 | riconoscitore MS a-priori | 5% | WAV veri (piano approvato) | — |
+| G5 | Impostazioni in stile bozzetto | 0% | bozzetto da disegnare | — |
+| U7 | «Mi chiama» nel riquadro TX | 0% | bozzetto da approvare | — |
+| R6 | elenco radio unificato + driver nativi | 0% | — | — |
+| R8 | QMAP/MAP65 (I/Q TCI) | 0% | — | — |
+| R9 | IC-7610 Main+Sub insieme | 0% | — | — |
+| L2b | lingue extra (set YA-NEC/YAEC, fino a 37) | 0% | dopo L2a | — |
+| L4 | manuale in tutte le lingue | 0% | — | — |
+| T3 | misura RAM/CPU dei 3 modi banda larga | 0% | — | — |
+| T4 | idee VKVSkimmer | 0% | — | — |
+| S3/S4/S6 | sorgenti SDR aggiuntive (SoapySDR, rtl_tcp…) | 0% | dopo il 4/12 | — |
+
+### B. Finiti in codifica (100%), da collaudare in radio
+| Commit | Descrizione | Build | RX | TX |
+|---|---|---|---|---|
+| MSK144 «tutti i ping» | mskrtd: ogni ping con SNR diverso, come MSHV | 1.3.0 | sì | — |
+| MSK144 doppia passata | (W)/(M)/(WM) WSJT-X+MSHV, fusione a tolleranza | 1.3.0 | sì | — |
+| Modi MS via MSHV | FSK441/JTMS/JT6M/ISCAT (decoder unico MSHV, tutti i ping nativi) | runtime | sì | — |
+| AGC −60 / attenuazione RX per banda | slider per banda | 1.3.0 | sì | — |
+| EME Trx per banda | temp. rumore regolabile nel Dgrd nativo | 1.3.0 | sì (EME) | — |
+| #8 KST chat | ON4KST, 3 pannelli, distanza/azimut, indicatori | 1.3.0 | sì | — |
+| #9 validazione PSKReporter | su richiesta, throttle 10 min, ✓PSK | 1.3.0 | sì | — |
+| #13 EME chat emechat.com | Edge esterno + finestra Luna/Dgrd (astrosub) | 1.3.0 | sì | — |
+| W1 Caccia W&P+ | fix auto-sequenza (BG0FQU/JQ7GAD) | 1.3.0 | sì | sì |
+| #5/#6/#7 aircraft scatter | maschera orizzonte, rotore PstRotator UDP 12040, angolo d'arrivo | 1.3.0 | sì | — |
+| HOT A/B modi MS | angoli hot-spot MS davanti ai commit | 1.3.0 | sì | — |
+| U8 profili stazione | menù Profili (switch MultiSettings sicuro) | da pubblicare | — | — |
+
+> Nota: l'all-ping sui **modi veloci** (fast9) del 3/12 è stato **annullato** nella build 1.3.0 — non serve: in NBMODES FSK441/JTMS/JT6M/ISCAT passano già dal decoder MSHV, che mostra tutti i ping nativamente. Resta l'all-ping **MSK144** (mskrtd). Chiusi e tolti da questa vista anche (ora 100%): #17 import logbook, #18 wizard re-init, layout (striscia pillole + card comprimibili), colori finestra Locatori, #15/#16 installatore/crediti.
+
+---
 
 ## Elenco delle funzioni: codifica e inserimento nelle release (2/12 07:00)
+> [storico, superato dalla vista «COMMIT PENDENTI» qui sopra — tenuto per memoria]
 Codifica = quanta parte della funzione e' scritta e compilata (con prove in simulazione o nei test automatici).
 Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (bozza su GitHub). Pronte: rc5d, rc5e, rc5f (bozze). Prossime: 1.0.1 (2/12 13:30: C14, N5, T1, M1, M2, M4 + correzioni), 1.0.2 (T2, S7, B1, B2), poi 1.0.3...
 

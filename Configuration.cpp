@@ -2373,8 +2373,12 @@ void Configuration::impl::showEvent (QShowEvent * event)
       return;
     }
 
-  auto const requested_size = use_default_geometry_
-    ? SettingsDialogLayout::preferredWindowSize (*this, *ui_) : size ();
+  // #14 (3/12): la finestra Impostazioni si adatta SEMPRE al contenuto. Prima la
+  // dimensione sul contenuto (preferredWindowSize: larghezza del tab piu' largo,
+  // altezza della seconda piu' alta cosi' solo la piu' alta scorre) si usava solo al
+  // primo avvio; dopo riapriva alla geometria salvata, che lasciava spazi vuoti o
+  // costringeva allo scroll su tab diversi. La posizione salvata resta (restoreGeometry).
+  auto const requested_size = SettingsDialogLayout::preferredWindowSize (*this, *ui_);
   use_default_geometry_ = false;
   auto const bounded_size = SettingsDialogLayout::boundedWindowSize (
     requested_size, screen->availableGeometry ().size (),
