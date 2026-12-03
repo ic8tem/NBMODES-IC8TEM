@@ -1593,6 +1593,11 @@ private:
   void nbmDualAdd (QString const& utc, int dB, double T, int col4, QString const& msg, char src);
   void nbmDualFlush ();
   QMenu * m_nbmFt8Menu {nullptr};   // menù «FT8/FT4»: assistenti operativi (FT8 Activity, Multi Answer, W&P)
+  QMenu * m_nbmAccMenu {nullptr};      // menù «Accessories»: contenitore dei sottomenù accessori (3/12)
+  QMenu * m_nbmEmeMenu {nullptr};      // Accessori ▸ EME (dati astronomici, Echo Graph, finestra/chat/temperature EME)
+  QMenu * m_nbmAircraftMenu {nullptr}; // Accessori ▸ Aircraft scatter
+  QMenu * m_nbmChatMenu {nullptr};     // Accessori ▸ Chat & Cluster (KST, DX cluster)
+  QMenu * m_nbmWinMenu {nullptr};      // Accessori ▸ Finestre (Locatori/DXCC, Active Stations, Message averaging, WSPR, log)
   QToolButton * m_nbmMaOptBtn {nullptr};   // pillola ⚙ sulla card: apre le opzioni Multi Answer
   QString m_nbmFastModeLabel;
   Frequency m_nbmFastFreqOverride {0};

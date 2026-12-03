@@ -1350,7 +1350,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         l->addWidget (gw, 0, Qt::AlignLeft);
         auto * act = new QAction {tr ("Locators and DXCC…"), this};
         connect (act, &QAction::triggered, this, [this] {nbmGridWindow ();});
-        ui->menuView->addAction (act);
+        m_nbmWinMenu->addAction (act);   // Accessori ▸ Finestre
       }
       auto * act = new QAction {tr ("Filters: DXCC, grids, continents…"), this};
       connect (act, &QAction::triggered, this, [this] {nbmFilterDialog ();});
@@ -2966,10 +2966,31 @@ void MainWindow::nbmArrangeMenus ()
       ui->menuDecode->addMenu (ui->menuMode);
     }
 
-  // menù «FT8/FT4»: assistenti operativi del modo (FT8 Activity, Multi Answer, liste Ricercati/W&P),
-  // riuniti qui invece che sparsi tra Decodifica e Strumenti (richiesta IC8TEM 3/12).
+  // menù «Accessories»: contenitore unico degli accessori (mappa approvata IC8TEM 3/12),
+  // con sottomenù tematici FT8/FT4, EME, Aircraft scatter, Chat & Cluster, Finestre. Le voci
+  // erano sparse fra Vista, Decodifica e Strumenti. Il sottomenù FT8/FT4 raccoglie gli
+  // assistenti operativi del modo (FT8 Activity, Multi Answer, liste Ricercati/W&P).
   m_nbmFt8Menu = new QMenu {tr ("FT8/FT4"), this};
-  mb->insertMenu (ui->menuTools->menuAction (), m_nbmFt8Menu);   // tra Decodifica e Strumenti
+  m_nbmAccMenu = new QMenu {tr ("&Accessories"), this};
+  mb->insertMenu (ui->menuTools->menuAction (), m_nbmAccMenu);   // tra Decodifica e Strumenti
+  m_nbmAccMenu->addMenu (m_nbmFt8Menu);
+  m_nbmEmeMenu      = m_nbmAccMenu->addMenu (tr ("EME"));
+  m_nbmAircraftMenu = m_nbmAccMenu->addMenu (tr ("Aircraft scatter"));
+  m_nbmChatMenu     = m_nbmAccMenu->addMenu (tr ("Chat && Cluster"));
+  m_nbmWinMenu      = m_nbmAccMenu->addMenu (tr ("Windows"));
+
+  // Le azioni nbm (aircraft, KST, cluster, EME, finestra Locatori, WSPR) si agganciano
+  // da sole ai sottomenù nelle rispettive nbmSetup*, chiamate dopo questa funzione.
+  // Qui sposto solo le voci che la .ui aveva messo nel menù «Vista».
+  auto moveFromView = [this] (QAction * a, QMenu * to) {
+      if (a && to) { ui->menuView->removeAction (a); to->addAction (a); }
+    };
+  moveFromView (ui->actionAstronomical_data, m_nbmEmeMenu);
+  moveFromView (ui->actionEcho_Graph,        m_nbmEmeMenu);
+  moveFromView (ui->actionActiveStations,    m_nbmWinMenu);
+  moveFromView (ui->actionMessage_averaging, m_nbmWinMenu);
+  moveFromView (ui->contest_log_action,      m_nbmWinMenu);
+  moveFromView (ui->fox_log_action,          m_nbmWinMenu);
 }
 
 void MainWindow::nbmArrangeTxGrid ()
@@ -3795,7 +3816,7 @@ void MainWindow::nbmBuildWsprPanels ()
     auto * act = new QAction {tr ("WSPR: who copied you (WSPRnet)"), this};
     act->setCheckable (true);
     act->setChecked (m_settings->value ("NBM/WsprHeard", true).toBool ());
-    ui->menuView->addAction (act);
+    m_nbmWinMenu->addAction (act);   // Accessori ▸ Finestre
     connect (act, &QAction::toggled, this, [this] (bool on) {
         m_settings->setValue ("NBM/WsprHeard", on);
         nbmRefreshWspr ();
@@ -4524,10 +4545,10 @@ void MainWindow::nbmSetupCluster ()
     });
   auto * win = new QAction {tr ("DX cluster…"), this};
   connect (win, &QAction::triggered, this, [this] {nbmClusterWindow ();});
-  ui->menuTools->addAction (win);
+  m_nbmChatMenu->addAction (win);   // Accessori ▸ Chat & Cluster
   auto * set = new QAction {tr ("DX cluster settings…"), this};
   connect (set, &QAction::triggered, this, [this] {nbmClusterSettings ();});
-  ui->menuTools->addAction (set);
+  m_nbmChatMenu->addAction (set);
   // G4 popup 5: tasto destro sulle decodifiche = spot al DX cluster
   auto hook = [this] (QMenu * menu, QString const& text) {
       if (text.trimmed ().isEmpty ()) return;
@@ -5199,13 +5220,13 @@ void MainWindow::nbmSetupAircraft ()
       if (on) {nbmLiveTropoOffer (); st->timer->start (); nbmAircraftPoll ();}
       else st->timer->stop ();
     });
-  ui->menuTools->addAction (act);
+  m_nbmAircraftMenu->addAction (act);   // Accessori ▸ Aircraft scatter
   auto * kst = new QAction {tr ("Aircraft scatter: send the windows to the DX (KST)…"), this};
   connect (kst, &QAction::triggered, this, [this] {nbmAircraftKst ();});
-  ui->menuTools->addAction (kst);
+  m_nbmAircraftMenu->addAction (kst);
   auto * opt = new QAction {tr ("Aircraft scatter options…"), this};   // #5/#7 maschera a linguette
   connect (opt, &QAction::triggered, this, [this] {nbmAircraftOptions ();});
-  ui->menuTools->addAction (opt);
+  m_nbmAircraftMenu->addAction (opt);
   // #19: l'Attivita' FT8 (tabellone) si accende/spegne da qui; conta solo da accesa
   auto * ftActivityAction = new QAction {tr ("FT8 Activity (Wednesday)"), this};
   m_nbmActAct = ftActivityAction;
@@ -7159,10 +7180,10 @@ void MainWindow::nbmSetupKst ()
     });
   m_nbmKstAct = new QAction {tr ("KST chat…"), this};
   connect (m_nbmKstAct, &QAction::triggered, this, [this] {nbmKstWindow ();});
-  ui->menuTools->addAction (m_nbmKstAct);
+  m_nbmChatMenu->addAction (m_nbmKstAct);   // Accessori ▸ Chat & Cluster
   auto * set = new QAction {tr ("KST chat settings…"), this};
   connect (set, &QAction::triggered, this, [this] {nbmKstSettings ();});
-  ui->menuTools->addAction (set);
+  m_nbmChatMenu->addAction (set);
 }
 
 void MainWindow::nbmKstApplySettings ()
@@ -7310,13 +7331,13 @@ void MainWindow::nbmSetupEme ()
 {
   auto * win = new QAction {tr ("EME window…"), this};
   connect (win, &QAction::triggered, this, [this] {nbmEmeWindow ();});
-  ui->menuTools->addAction (win);
+  m_nbmEmeMenu->addAction (win);   // Accessori ▸ EME
   auto * chat = new QAction {tr ("Open EME chat (emechat.com)"), this};
   connect (chat, &QAction::triggered, this, [this] {nbmEmeChat ();});
-  ui->menuTools->addAction (chat);
+  m_nbmEmeMenu->addAction (chat);
   auto * temps = new QAction {tr ("EME noise temperatures…"), this};
   connect (temps, &QAction::triggered, this, [this] {nbmEmeTemps ();});
-  ui->menuTools->addAction (temps);
+  m_nbmEmeMenu->addAction (temps);
 }
 
 // Temperatura di rumore di sistema (tr) per banda, per affinare la Dgrd della finestra Dati
