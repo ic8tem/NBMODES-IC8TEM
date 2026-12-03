@@ -1640,6 +1640,7 @@ private:
   void nbmFirstRun ();                        // popup di primo avvio
   void nbmImportQsosDialog (int kind);
   void nbmReinitWizard ();   // #18 riconfigurazione guidata a step         // 0 QLog, 1 Log4OM, 2 ADIF   // test di collaudo automatici (log verboso)
+  void nbmSyncGridColors (); // colori «quadrato/DXCC nuovo» della finestra Locatori dai colori decodifiche
   qint64 m_nbmLastRxAudioMs {0};              // ultimo blocco audio ricevuto (controllo "nessun audio")
   bool    m_nbmExitConfirmed=false;  // NBMODES-IC8TEM: chiusura gia' confermata (o chiesta via UDP)
   bool    m_txFirst;

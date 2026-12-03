@@ -2140,6 +2140,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           {
             m_nbmGridWin->setStation (ui->dxCallEntry->text (), ui->dxGridEntry->text ());
             m_nbmGridWin->setBand (m_config.bands ()->find (m_operatingFrequency.rx ()));
+            nbmSyncGridColors ();
           }
         if (m_nbmWatchdogSpin && !m_nbmWatchdogSpin->hasFocus () && m_nbmWatchdogSpin->value () != m_config.watchdog ())
           {
@@ -3405,6 +3406,21 @@ void MainWindow::nbmReinitWizard ()
       else break;   // Annulla o chiusura
     }
   LOG_INFO ("Riconfigurazione guidata: terminata");
+}
+
+void MainWindow::nbmSyncGridColors ()
+{
+  // la finestra Locatori riprende i colori «quadrato nuovo» / «DXCC nuovo» dalle regole di
+  // evidenziazione delle decodifiche (GridBand/DXCCBand); se non hanno uno sfondo configurato
+  // resta il default del bozzetto passato come fallback.
+  if (!m_nbmGridWin) return;
+  using H = DecodeHighlightingModel::Highlight;
+  auto const& items = m_config.decode_highlighting ().items ();
+  auto bgFor = [&items] (H type, QColor const& fallback) {
+      return DecodeHighlightingModel::resolve_colors (items, {type}, fallback, QColor {Qt::black}).background_;
+    };
+  m_nbmGridWin->setHighlightColors (bgFor (H::GridBand, QColor {0xc8, 0xf2, 0xcf}),
+                                    bgFor (H::DXCCBand, QColor {0xe9, 0xc8, 0xf5}));
 }
 
 void MainWindow::nbmFirstRun ()
@@ -6388,6 +6404,7 @@ void MainWindow::nbmGridWindow ()
     }
   m_nbmGridWin->setStation (ui->dxCallEntry->text (), ui->dxGridEntry->text ());
   m_nbmGridWin->setBand (m_config.bands ()->find (m_operatingFrequency.rx ()));
+  nbmSyncGridColors ();
   m_nbmGridWin->refresh ();
   m_nbmGridWin->show ();
   m_nbmGridWin->raise ();

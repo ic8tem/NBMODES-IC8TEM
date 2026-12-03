@@ -7,6 +7,7 @@
 
 #include <QDialog>
 #include <QString>
+#include <QColor>
 
 class LogBook;
 class QLabel;
@@ -23,10 +24,17 @@ namespace nbm
     GridWindow (LogBook const& log, QWidget * parent = nullptr);
     void setStation (QString const& call, QString const& grid);
     void setBand (QString const& adifBand);   // es. "40M"
+    // NBMODES-IC8TEM: i colori "quadrato nuovo" e "DXCC nuovo" seguono quelli delle righe di
+    // decodifica (evidenziazione GridBand/DXCCBand), impostati dal main window.
+    void setHighlightColors (QColor const& newGrid, QColor const& newDxcc);
     void refresh ();
   private:
     void fillCombo ();
     LogBook const& log_;
+    QColor newGridColor_ {0xc8, 0xf2, 0xcf};   // default (bozzetto); sovrascritto dai colori decodifiche
+    QColor newDxccColor_ {0xe9, 0xc8, 0xf5};
+    QLabel * grid_swatch_ {nullptr};           // caselline di legenda, aggiornate col colore
+    QLabel * dxcc_swatch_ {nullptr};
     QString call_;
     QString grid_;
     QString band_;
