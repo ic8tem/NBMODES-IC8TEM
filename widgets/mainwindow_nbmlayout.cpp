@@ -2112,7 +2112,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * sub = new QMenu {tr ("Import QSOs"), this};
     connect (sub->addAction (tr ("From the QLog database…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (0);});
     connect (sub->addAction (tr ("From the Log4OM 2 database…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (1);});
-    connect (sub->addAction (tr ("From an ADIF file…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (2);});
+    connect (sub->addAction (tr ("From the KLog database…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (4);});
+    connect (sub->addAction (tr ("From the PyQSO database…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (5);});
+    connect (sub->addAction (tr ("From CQRLOG…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (3);});
+    connect (sub->addAction (tr ("From another SQLite logbook…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (6);});
+    connect (sub->addAction (tr ("From an ADIF file (any logbook)…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (2);});
     ui->menuFile->insertMenu (ui->menuFile->actions ().value (1), sub);
     if (!m_settings->value ("NBM/FirstRunDone", false).toBool ()
         && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")))
@@ -3061,17 +3065,54 @@ void MainWindow::nbmRunSelfTest (bool interactive)
 void MainWindow::nbmImportQsosDialog (int kind)
 {
   QString path;
-  if (kind == 0)
-    path = QFileDialog::getOpenFileName (this, tr ("QLog database"), nbm::defaultQLogDatabase (),
-                                         tr ("SQLite database (*.db *.sqlite);;All files (*)"));
-  else if (kind == 1)
-    path = QFileDialog::getOpenFileName (this, tr ("Log4OM 2 database"), QDir::homePath (),
-                                         tr ("Log4OM database (*.SQLite *.sqlite *.db);;All files (*)"));
-  else
-    path = QFileDialog::getOpenFileName (this, tr ("ADIF file"), QDir::homePath (),
-                                         tr ("ADIF (*.adi *.adif);;All files (*)"));
-  if (path.isEmpty ()) return;
-  auto const k = kind == 0 ? nbm::ImportKind::QLog : kind == 1 ? nbm::ImportKind::Log4OM : nbm::ImportKind::Adif;
+  nbm::ImportKind k = nbm::ImportKind::Adif;
+  switch (kind)
+    {
+    case 0:
+      k = nbm::ImportKind::QLog;
+      path = QFileDialog::getOpenFileName (this, tr ("QLog database"), nbm::defaultQLogDatabase (),
+                                           tr ("SQLite database (*.db *.sqlite);;All files (*)"));
+      break;
+    case 1:
+      k = nbm::ImportKind::Log4OM;
+      path = QFileDialog::getOpenFileName (this, tr ("Log4OM 2 database"), QDir::homePath (),
+                                           tr ("Log4OM database (*.SQLite *.sqlite *.db);;All files (*)"));
+      break;
+    case 4:
+      k = nbm::ImportKind::KLog;
+      path = QFileDialog::getOpenFileName (this, tr ("KLog database"), nbm::defaultKLogDatabase (),
+                                           tr ("KLog database (*.dat *.db *.sqlite);;All files (*)"));
+      break;
+    case 5:
+      k = nbm::ImportKind::PyQSO;
+      path = QFileDialog::getOpenFileName (this, tr ("PyQSO database"), QDir::homePath (),
+                                           tr ("SQLite database (*.db *.sqlite *.pyqso);;All files (*)"));
+      break;
+    case 6:
+      k = nbm::ImportKind::SqliteOther;
+      path = QFileDialog::getOpenFileName (this, tr ("SQLite logbook"), QDir::homePath (),
+                                           tr ("SQLite database (*.db *.sqlite *.dat);;All files (*)"));
+      break;
+    case 3:
+      {
+        k = nbm::ImportKind::Cqrlog;
+        // CQRLOG: database MySQL/MariaDB embedded. Vuoto = socket di default; oppure "host:porta"
+        // o il percorso di un UNIX socket. Serve il driver QMYSQL e CQRLOG aperto.
+        bool okIn = false;
+        path = QInputDialog::getText (this, tr ("CQRLOG"),
+                 tr ("CQRLOG connection — leave empty for the default socket, or enter host:port "
+                     "(e.g. 127.0.0.1:3306) or a UNIX socket path. CQRLOG must be open."),
+                 QLineEdit::Normal, QString {}, &okIn);
+        if (!okIn) return;
+        break;   // path puo' essere vuoto (socket di default)
+      }
+    default:
+      k = nbm::ImportKind::Adif;
+      path = QFileDialog::getOpenFileName (this, tr ("ADIF file"), QDir::homePath (),
+                                           tr ("ADIF (*.adi *.adif);;All files (*)"));
+      break;
+    }
+  if (path.isEmpty () && k != nbm::ImportKind::Cqrlog) return;
   QGuiApplication::setOverrideCursor (Qt::WaitCursor);
   auto const r = nbm::importQsos (k, path, m_config.adif_log_file_path ());
   QGuiApplication::restoreOverrideCursor ();
