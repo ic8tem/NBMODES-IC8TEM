@@ -3426,8 +3426,68 @@ void MainWindow::fastSink(qint64 frames)
 
 // NBMODES (D5): una riga di decodifica dei modi veloci in Band activity, con filtri, evidenziazioni,
 // auto-sequenza, ALL.TXT e PSKReporter. Estratto da fastSink per usarlo anche con i modi MS di MSHV.
+void MainWindow::nbmDualAdd (QString const& utc, int dB, double T, int col4, QString const& msg, char src)
+{
+  // nuovo periodo: svuota il buffer del precedente
+  if (utc != m_nbmDualUtc) {nbmDualFlush (); m_nbmDualUtc = utc;}
+  m_nbmDualBuf.append ({utc, dB, T, col4, msg.trimmed (), src});
+  if (!m_nbmDualTimer)
+    {
+      m_nbmDualTimer = new QTimer {this};
+      m_nbmDualTimer->setSingleShot (true);
+      connect (m_nbmDualTimer, &QTimer::timeout, this, [this] {nbmDualFlush ();});
+    }
+  m_nbmDualTimer->start (1500);   // flush se non arrivano altre righe del periodo
+}
+
+void MainWindow::nbmDualFlush ()
+{
+  if (m_nbmDualBuf.isEmpty ()) return;
+  auto buf = m_nbmDualBuf;          // copia: nbmFastDecodeLine rientra
+  m_nbmDualBuf.clear ();
+  QString const utc = m_nbmDualUtc;
+  // raggruppa per (messaggio, T entro 0.6 s); tiene il dB migliore e l'unione delle sorgenti
+  std::stable_sort (buf.begin (), buf.end (), [] (NbmDualPing const& a, NbmDualPing const& b) {
+      return a.msg != b.msg ? a.msg < b.msg : a.T < b.T;});
+  m_nbmDualFlushing = true;
+  int i = 0;
+  while (i < buf.size ())
+    {
+      int j = i, best = i; QString src {buf[i].src};
+      while (j + 1 < buf.size () && buf[j + 1].msg == buf[i].msg && std::abs (buf[j + 1].T - buf[i].T) <= 0.6)
+        {
+          ++j;
+          if (!src.contains (buf[j].src)) src.append (buf[j].src);
+          if (buf[j].dB > buf[best].dB) best = j;
+        }
+      char const mark = (src.contains ('W') && src.contains ('M')) ? 'B' : buf[best].src;
+      auto const& r = buf[best];
+      int const hms = utc.left (6).toInt ();
+      auto const line = QString::asprintf ("%06d%4d%5.1f%5d &  ", hms, qBound (-99, r.dB, 999), r.T, r.col4)
+        + r.msg.left (37).leftJustified (37);
+      nbmFastDecodeLine (line, mark);
+      i = j + 1;
+    }
+  m_nbmDualFlushing = false;
+}
+
 void MainWindow::nbmFastDecodeLine (QString message, char source)
 {
+  // doppia passata MSK144: invece di mostrare subito, si bufferizza il periodo e si fondono le righe
+  // W/M a tolleranza (una riga per ping, marcatore (W)/(M)/(WM)). Il flush rientra qui con
+  // m_nbmDualFlushing=true per il display vero.
+  if (m_nbmMsk144Dual && m_mode == "MSK144" && source && !m_nbmDualFlushing)
+    {
+      auto const parts = message.trimmed ().split (QRegularExpression {"\\s+"});
+      int const amp = parts.indexOf ("&");
+      if (parts.size () >= 6 && amp >= 4)
+        {
+          QString const msg = parts.mid (amp + 1).join (' ');
+          nbmDualAdd (parts[0], parts[1].toInt (), parts[2].toDouble (), parts[3].toInt (), msg, source);
+          return;
+        }
+      // riga non nel formato atteso: cade nel display normale qui sotto
+    }
   // doppia passata MSK144: la provenienza marca la riga solo quando la funzione e' accesa
   nbm::decodeSourceMark () = m_nbmMsk144Dual ? source : 0;
   DecodedText decodedtext {message.replace (QChar::LineFeed, "")};

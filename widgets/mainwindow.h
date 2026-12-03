@@ -1581,6 +1581,15 @@ private:
   nbm::MshvEngine * m_nbmMshv {nullptr};   // D5: modi MS di MSHV
   void nbmFastDecodeLine (QString message, char source = 0);   // source 'W'/'M' = doppia passata MSK144
   bool m_nbmMsk144Dual {false};   // doppia passata MSK144 (WSJT-X + MSHV): sperimentale, spenta di default
+  // doppia passata: fusione a tolleranza. Le righe W/M del periodo si bufferizzano e si fondono per
+  // (messaggio, |dT|<=0.6 s) in una riga per ping, marcata (W)/(M)/(WM). 'B' = entrambe.
+  struct NbmDualPing {QString utc; int dB; double T; int col4; QString msg; char src;};
+  QList<NbmDualPing> m_nbmDualBuf;
+  QString m_nbmDualUtc;
+  QTimer * m_nbmDualTimer {nullptr};
+  bool m_nbmDualFlushing {false};
+  void nbmDualAdd (QString const& utc, int dB, double T, int col4, QString const& msg, char src);
+  void nbmDualFlush ();
   QString m_nbmFastModeLabel;
   Frequency m_nbmFastFreqOverride {0};
   bool m_nbmSecondChannelLine {false};               // frequenza da scrivere in ALL.TXT per il secondo canale
