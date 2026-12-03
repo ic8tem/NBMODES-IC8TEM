@@ -126,6 +126,56 @@ void MainWindow::nbmMaCollect (DecodedText const& d)
   nbmMaRefresh ();
 }
 
+// IC8TEM-Claude (3/12, richiesto da IC8TEM: "consentito anche in mshv"): clic manuale per la coda.
+// L'operatore fa doppio clic su un segnale (anche uno che NON lo sta chiamando, tipicamente un CQ)
+// e lo mette in coda Multi Answer; il MAP lo serve in uno slot. Ritorna true se l'ha preso in carico
+// (il doppio clic non deve allora avviare il QSO singolo normale). Dedup/priorita' come nbmMaCollect.
+bool MainWindow::nbmMaEnqueueClicked (DecodedText const& d)
+{
+  if (!m_nbmMaOn || (m_mode != "FT8" && m_mode != "FT4")) return false;
+  auto const my = m_config.my_callsign ();
+  QString call, grid;
+  d.deCallAndGrid (call, grid);
+  call = call.trimmed ();
+  if (call.isEmpty () || call == my || call == Radio::base_callsign (my)) return false;   // non riconosciuto: clic normale
+  // gia' servito in uno slot: niente da fare, ma il clic e' "consumato" (non avvia un QSO singolo)
+  for (auto const& sl : m_nbmMaSlots)
+    if (sl.call == call) {LOG_INFO ("MULTI ANSWER clic: " << call.toStdString () << " gia' in uno slot"); nbmMaRefresh (); return true;}
+  NbmMaEntry e;
+  e.call = call;
+  e.line = d.string ();
+  e.snr = d.snr ();
+  e.hz = d.frequencyOffset ();
+  e.ms = QDateTime::currentMSecsSinceEpoch ();
+  auto const facts = classifyDecode (d, m_mode, m_currentBandPeriod, m_logBook, &m_config.lotw_users ());
+  e.km = nbm::gridDistanceKm (m_config.my_grid (),
+                              facts.grid.isEmpty () ? (grid.contains (Radio::decoded_grid_pattern ()) ? grid : QString {}) : facts.grid);
+  if (facts.worked && !facts.worked->entity) {e.tag = tr ("new DXCC"); e.score = 3000;}
+  else if (facts.workedOnBand && !facts.workedOnBand->entity) {e.tag = tr ("new DXCC on the band"); e.score = 2500;}
+  else if (facts.workedOnBand && !facts.workedOnBand->grid && !facts.grid.isEmpty ()) {e.tag = tr ("new grid"); e.score = 2000;}
+  else if (facts.workedOnBand && facts.workedOnBand->call) e.tag = tr ("worked");
+  switch (m_nbmMa.order)
+    {
+    case 0: e.score += qBound (0, e.km, 20000) / 50; break;
+    case 1: e.score = e.snr; break;
+    default: e.score = 0; break;
+    }
+  // gia' in coda: aggiorno i dati volatili e lo lascio al suo posto (come nbmMaCollect)
+  for (auto& q : m_nbmMaQueue)
+    if (q.call == e.call)
+      {
+        q.line = e.line; q.snr = e.snr; q.hz = e.hz; q.ms = e.ms;
+        LOG_INFO ("MULTI ANSWER clic: " << call.toStdString () << " gia' in coda, aggiornato");
+        nbmMaRefresh ();
+        return true;
+      }
+  m_nbmMaQueue << e;
+  LOG_INFO ("MULTI ANSWER clic: in coda " << call.toStdString () << " " << e.snr << " dB "
+            << e.km << " km " << e.tag.toStdString () << " (" << m_nbmMaQueue.size () << ")");
+  nbmMaRefresh ();
+  return true;
+}
+
 void MainWindow::nbmMaTxStarted ()
 {
   if (!m_hisCall.isEmpty () && m_ntx >= 1 && m_ntx <= 3)
