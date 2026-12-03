@@ -1522,6 +1522,7 @@ private:
   void nbmEmeWindow ();
   void nbmEmeRefresh ();
   void nbmEmeChat ();
+  void nbmRepairEdge ();   // ripara Edge/WebView2 da dentro il programma (Windows), per la chat EME
   void nbmEmeTemps ();
   bool nbmMoonData (QString const& hisgrid, double * azMoon, double * elMoon, double * elDx, double * dgrd);
   void nbmClusterRefresh ();

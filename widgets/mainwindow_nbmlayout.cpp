@@ -7405,6 +7405,73 @@ void MainWindow::nbmSetupEme ()
   auto * temps = new QAction {tr ("EME noise temperatures…"), this};
   connect (temps, &QAction::triggered, this, [this] {nbmEmeTemps ();});
   m_nbmEmeMenu->addAction (temps);
+#ifdef Q_OS_WIN
+  // riparazione Edge/WebView2 da dentro il programma (richiesta IC8TEM 3/12): se la chat EME
+  // dà «Impossibile trovare il file msedge», da qui si reinstalla WebView2 e si controlla Edge.
+  auto * repair = new QAction {tr ("Repair Edge / WebView2…"), this};
+  repair->setToolTip (tr ("If the EME chat says it cannot find msedge: reinstall the Microsoft Edge WebView2 runtime "
+                          "and check the Edge browser (asks for administrator rights)."));
+  connect (repair, &QAction::triggered, this, [this] {nbmRepairEdge ();});
+  m_nbmEmeMenu->addAction (repair);
+#endif
+}
+
+void MainWindow::nbmRepairEdge ()
+{
+#ifdef Q_OS_WIN
+  // Script di riparazione integrato nel programma: scritto in un file temporaneo ed eseguito con
+  // privilegi di amministratore (UAC). Reinstalla/ripara Edge WebView2 Runtime (installatore
+  // ufficiale Microsoft, firma verificata) e controlla/installa il browser Edge della chat EME.
+  static char const script[] = R"NBMPS(
+$ErrorActionPreference='Stop'
+Write-Host '=== NBMODES-IC8TEM - riparazione Microsoft Edge / WebView2 ===' -ForegroundColor Cyan
+$guid='{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+$pv=$null
+foreach($k in "HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\$guid","HKLM:\SOFTWARE\Microsoft\EdgeUpdate\Clients\$guid","HKCU:\SOFTWARE\Microsoft\EdgeUpdate\Clients\$guid"){$v=(Get-ItemProperty $k -ErrorAction SilentlyContinue).pv; if($v -and $v -ne '0.0.0.0'){$pv=$v;break}}
+if($pv){Write-Host "WebView2 Runtime registrato: $pv"}else{Write-Host 'WebView2 Runtime non installato.' -ForegroundColor Yellow}
+$exe=Join-Path $env:TEMP 'MicrosoftEdgeWebview2Setup.exe'
+Write-Host 'Scarico e installo/riparo WebView2 (installatore ufficiale Microsoft, ~2 MB)...'
+[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
+Invoke-WebRequest 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $exe -UseBasicParsing
+$firma=Get-AuthenticodeSignature $exe
+if($firma.Status -ne 'Valid' -or $firma.SignerCertificate.Subject -notmatch 'Microsoft'){throw 'Installatore non firmato Microsoft: mi fermo.'}
+Start-Process $exe -ArgumentList '/silent /install' -Wait
+Remove-Item $exe -Force -ErrorAction SilentlyContinue
+Write-Host 'WebView2 a posto.' -ForegroundColor Green
+Write-Host ''
+Write-Host '=== Microsoft Edge (browser, per la chat EME) ===' -ForegroundColor Cyan
+$edge=$null
+foreach($b in "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe","$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe"){if(Test-Path $b){$edge=$b;break}}
+if($edge){Write-Host "Microsoft Edge presente: $edge" -ForegroundColor Green}
+else{Write-Host 'Microsoft Edge non trovato.' -ForegroundColor Yellow; if(Get-Command winget -ErrorAction SilentlyContinue){try{winget install --id Microsoft.Edge -e --accept-source-agreements --accept-package-agreements}catch{Write-Host 'winget non riuscito: scarica Edge da https://www.microsoft.com/it-it/edge'}}else{Write-Host 'Scarica Edge da https://www.microsoft.com/it-it/edge'}}
+Write-Host ''
+Write-Host 'Fatto. Chiudi e riapri NBMODES, poi riprova la chat EME.' -ForegroundColor Cyan
+Read-Host 'Premi Invio per chiudere'
+)NBMPS";
+  QString const path = QDir::temp ().filePath ("NBMODES-RiparaWebView2.ps1");
+  QFile f {path};
+  if (!f.open (QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text))
+    {
+      MessageBox::information_message (this, tr ("Repair Edge / WebView2"),
+                                      tr ("Could not write the repair script to the temporary folder."));
+      return;
+    }
+  f.write (script);
+  f.close ();
+  // esegue lo script con privilegi di amministratore (chiede il consenso UAC)
+  QString const inner = QStringLiteral (
+    "Start-Process powershell -Verb RunAs -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File',\"%1\"")
+    .arg (path);
+  bool const ok = QProcess::startDetached ("powershell", {"-NoProfile", "-Command", inner});
+  MessageBox::information_message (this, tr ("Repair Edge / WebView2"),
+    ok ? tr ("The repair is starting in a separate window and will ask for administrator rights. "
+             "When it finishes, close and reopen NBMODES, then try the EME chat again.")
+       : tr ("Could not start the repair (PowerShell not available)."));
+  LOG_INFO ("Riparazione Edge/WebView2 avviata da menu: " << (ok ? "ok" : "powershell non disponibile"));
+#else
+  MessageBox::information_message (this, tr ("Repair Edge / WebView2"),
+                                  tr ("This repair is for Windows (Microsoft Edge / WebView2)."));
+#endif
 }
 
 // Temperatura di rumore di sistema (tr) per banda, per affinare la Dgrd della finestra Dati
