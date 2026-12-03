@@ -1593,6 +1593,9 @@ private:
   void nbmDualAdd (QString const& utc, int dB, double T, int col4, QString const& msg, char src);
   void nbmDualFlush ();
   QMenu * m_nbmFt8Menu {nullptr};   // menù «FT8/FT4»: assistenti operativi (FT8 Activity, Multi Answer, W&P)
+  QPointer<QWidget> m_nbmPillStrip; // striscia verticale pillole bande/modi a destra (layout alternativo B)
+  QAction * m_nbmLayoutSideAct {nullptr};   // Vista: scelta layout «bande e modi a destra» (alternativo a «in alto»)
+  void nbmApplyLayout ();           // applica il layout scelto: pillole in alto (A) oppure a destra (B)
   QMenu * m_nbmAccMenu {nullptr};      // menù «Accessories»: contenitore dei sottomenù accessori (3/12)
   QMenu * m_nbmEmeMenu {nullptr};      // Accessori ▸ EME (dati astronomici, Echo Graph, finestra/chat/temperature EME)
   QMenu * m_nbmAircraftMenu {nullptr}; // Accessori ▸ Aircraft scatter

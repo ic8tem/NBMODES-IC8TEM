@@ -1729,7 +1729,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // pillola banda pilota il pulsante banda esistente (pb2/pb70/pb23/pb6/pb4) e ogni pillola modo
   // l'azione di modo (FT8/FT4/Q65/MSK144); lo stato (pallino verde = agganciato) le segue.
   {
-    auto * strip = new QWidget {body};
+    m_nbmPillStrip = new QWidget {body};
+    auto * strip = m_nbmPillStrip.data ();
     strip->setObjectName ("nbmPillStrip");
     strip->setFixedWidth (60);
     strip->setStyleSheet (QStringLiteral (
@@ -1780,11 +1781,23 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       };
 
     section (tr ("Bands"));
+    // layout B: TUTTE le bande (HF + VHF), non solo le VHF (richiesta IC8TEM 3/12)
+    wireBand ("160m", ui->pb160);
+    wireBand ("80m",  ui->pb80);
+    wireBand ("60m",  ui->pb60);
+    wireBand ("40m",  ui->pb40);
+    wireBand ("30m",  ui->pb30);
+    wireBand ("20m",  ui->pb20);
+    wireBand ("17m",  ui->pb17);
+    wireBand ("15m",  ui->pb15);
+    wireBand ("12m",  ui->pb12);
+    wireBand ("10m",  ui->pb10);
+    wireBand ("8m",   ui->pb8);
+    wireBand ("6m",   ui->pb6);
+    wireBand ("4m",   ui->pb4);
     wireBand ("2m",   ui->pb2);
     wireBand ("70cm", ui->pb70);
     wireBand ("23cm", ui->pb23);
-    wireBand ("6m",   ui->pb6);
-    wireBand ("4m",   ui->pb4);
     {
       auto * sep = new QFrame {strip};
       sep->setObjectName ("nbmPillSep");
@@ -1805,6 +1818,20 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     wireMode ("Echo", ui->actionEcho);
     sl->addStretch (1);
     bodyLayout->addWidget (strip, 0);
+
+    // scelta del layout (richiesta IC8TEM 3/12): le pillole di bande e modi stanno IN ALTO
+    // (fasce Modo/Banda, default) OPPURE A DESTRA (questa striscia). Alternativi, mai entrambi
+    // (niente doppione/sovrapposizione). Interruttore nel menu Vista.
+    m_nbmLayoutSideAct = new QAction {tr ("Bands and modes on the right"), this};
+    m_nbmLayoutSideAct->setCheckable (true);
+    m_nbmLayoutSideAct->setToolTip (tr ("Choose where the band and mode pills go: along the top, or down the right side (not both)"));
+    connect (m_nbmLayoutSideAct, &QAction::toggled, this, [this] (bool on) {
+        m_settings->setValue ("NBM/Layout/Side", on);
+        nbmApplyLayout ();
+        LOG_INFO ("Layout pillole bande/modi: " << (on ? "a destra" : "in alto"));
+      });
+    ui->menuView->addAction (m_nbmLayoutSideAct);
+    nbmApplyLayout ();   // applica la scelta salvata (default: pillole in alto, striscia nascosta)
   }
 
   ui->verticalLayout_6->addWidget (body, 1);
@@ -2945,6 +2972,21 @@ void MainWindow::nbmShowError (QString const& title, QString const& text)
                                          t.toHtmlEscaped ().replace ('\n', "<br>"),
                                          tr ("close")));
   m_nbmMock->errorBanner->show ();
+}
+
+void MainWindow::nbmApplyLayout ()
+{
+  // Due layout alternativi (richiesta IC8TEM 3/12): pillole di bande e modi IN ALTO (fasce
+  // Modo/Banda di TopBars, default) oppure A DESTRA (striscia verticale con TUTTE le bande).
+  // Mai entrambi: niente doppione/sovrapposizione.
+  bool const side = m_settings->value ("NBM/Layout/Side", false).toBool ();
+  if (m_nbmMock && m_nbmMock->bars) m_nbmMock->bars->setVisible (!side);   // fasce in alto
+  if (m_nbmPillStrip) m_nbmPillStrip->setVisible (side);                   // striscia a destra
+  if (m_nbmLayoutSideAct && m_nbmLayoutSideAct->isChecked () != side)
+    {
+      QSignalBlocker b {m_nbmLayoutSideAct};
+      m_nbmLayoutSideAct->setChecked (side);
+    }
 }
 
 void MainWindow::nbmArrangeMenus ()
