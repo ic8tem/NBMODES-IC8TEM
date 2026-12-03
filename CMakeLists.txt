@@ -1923,7 +1923,12 @@ endif ()
 #
 set (CPACK_PACKAGE_DESCRIPTION_FILE "${CMAKE_SOURCE_DIR}/package_description.txt")
 set (CPACK_MONOLITHIC_INSTALL 1)
-set (CPACK_PACKAGE_NAME "${CMAKE_PROJECT_NAME}")
+# NBMODES-IC8TEM (IC8TEM 3/12): il nome del pacchetto non deve piu' dire "wsjtx". Era
+# ${CMAKE_PROJECT_NAME} (= "wsjtx" da project(wsjtx)), che compariva nel nome del file
+# dell'installatore e nelle stringhe NSIS/DEB/RPM che ne derivano. Non rinomino project()
+# (toccherebbe nomi binari, target e cartelle dati): cambio solo la dicitura del pacchetto.
+# La versione base resta accreditata a parte come "(WSJT-X x.y.z)" nei metadati.
+set (CPACK_PACKAGE_NAME "NBMODES-IC8TEM")
 set (CPACK_PACKAGE_VERSION_MAJOR ${PROJECT_VERSION_MAJOR})
 set (CPACK_PACKAGE_VERSION_MINOR ${PROJECT_VERSION_MINOR})
 set (CPACK_PACKAGE_VERSION_PATCH "${PROJECT_VERSION_PATCH}${BUILD_TYPE_REVISION}")
