@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>NBMODES-IC8TEM — micro-bozzetto striscia pillole verticale (3/12)</title>
+<style>
+  :root{
+    --bg:#1b1f24; --panel:#232a31; --panel2:#2b333c; --line:#3a444f; --txt:#dfe6ee;
+    --muted:#9aa7b4; --accent:#1e6fd9; --green:#27ae60; --red:#c0392b; --amber:#e67e22;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#11151a;color:var(--txt);font:13px/1.45 "Segoe UI",system-ui,sans-serif;padding:20px}
+  .cap{max-width:900px;margin:0 auto 16px;color:var(--muted)}
+  .cap b{color:var(--txt)}
+  .row{max-width:900px;margin:0 auto;display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}
+  .variant{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+  .vtitle{font-size:12px;color:var(--txt);font-weight:600;margin:0 0 3px}
+  .vsub{font-size:11px;color:var(--muted);margin:0 0 10px;max-width:220px}
+  .demo{display:flex;gap:8px;align-items:flex-start}
+  .edge{width:150px;height:330px;background:#10161c;border:1px solid var(--line);border-radius:6px;position:relative;overflow:hidden}
+  .edge .ghost{position:absolute;inset:0;padding:8px;color:#49535d;font-size:10px;font-family:Consolas,monospace;line-height:1.5}
+  /* striscia pillole */
+  .pills{background:var(--panel);border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:7px 6px}
+  .pills .sep{height:1px;background:var(--line);margin:4px 2px}
+  .pills .lab{font-size:9px;color:#6d7a86;text-align:center;text-transform:uppercase;letter-spacing:.5px}
+  .vp{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:5px 0;text-align:center;font-size:12px;font-weight:600;color:var(--txt);position:relative;cursor:default}
+  .vp.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .vp.m{font-size:11px}
+  .vp .dot{position:absolute;right:4px;top:4px;width:7px;height:7px;border-radius:50%}
+  /* A: compatta (56px) */
+  .wA{width:56px}
+  /* B: con pallino stato (58px) */
+  .wB{width:60px}
+  /* C: larga con hint freq (82px) */
+  .wC{width:86px}
+  .vp .hint{display:block;font-size:8px;color:var(--muted);font-weight:400;margin-top:1px}
+  .vp.on .hint{color:#cfe0ff}
+  .ann{font-size:11px;color:var(--muted);margin-top:12px;max-width:220px}
+  .ann b{color:var(--txt)}
+  .note{max-width:900px;margin:22px auto 0;color:var(--muted);font-size:12px;line-height:1.6}
+  .note b{color:var(--txt)}
+  .leg{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:11px;align-items:center}
+  .leg .d{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+</style>
+</head>
+<body>
+  <div class="cap"><b>Striscia pillole verticale — bordo destro</b>, sempre visibile e a tutta altezza. Scegli la variante (o un mix); poi la implemento nel layout. Bande dall'alto, separatore, modi sotto. Clic = cambia banda/modo (già oggi non servono i menu a tendina).</div>
+
+  <div class="row">
+
+    <!-- VARIANTE A -->
+    <div class="variant">
+      <p class="vtitle">A · Compatta</p>
+      <p class="vsub">Solo testo, come nel layout approvato. Larghezza ~56 px.</p>
+      <div class="demo">
+        <div class="edge"><div class="ghost">…colonna<br>card<br>comprimibili…</div></div>
+        <div class="pills wA">
+          <div class="lab">Bande</div>
+          <div class="vp on">2m</div>
+          <div class="vp">70cm</div>
+          <div class="vp">23cm</div>
+          <div class="vp">6m</div>
+          <div class="vp">4m</div>
+          <div class="sep"></div>
+          <div class="lab">Modi</div>
+          <div class="vp m on">FT8</div>
+          <div class="vp m">FT4</div>
+          <div class="vp m">Q65</div>
+          <div class="vp m">MSK</div>
+        </div>
+      </div>
+      <div class="ann">Minimo ingombro, massimo spazio alle decodifiche. Nessun indicatore di stato.</div>
+    </div>
+
+    <!-- VARIANTE B -->
+    <div class="variant">
+      <p class="vtitle">B · Con pallino di stato</p>
+      <p class="vsub">Pallino in alto a destra: verde = banda/modo attivo e radio pronta, ambra = cambio in corso. ~60 px.</p>
+      <div class="demo">
+        <div class="edge"><div class="ghost">…colonna<br>card<br>comprimibili…</div></div>
+        <div class="pills wB">
+          <div class="lab">Bande</div>
+          <div class="vp on">2m<span class="dot" style="background:var(--green)"></span></div>
+          <div class="vp">70cm</div>
+          <div class="vp">23cm</div>
+          <div class="vp">6m</div>
+          <div class="vp">4m</div>
+          <div class="sep"></div>
+          <div class="lab">Modi</div>
+          <div class="vp m on">FT8<span class="dot" style="background:var(--green)"></span></div>
+          <div class="vp m">FT4</div>
+          <div class="vp m">Q65</div>
+          <div class="vp m">MSK</div>
+        </div>
+      </div>
+      <div class="ann">A colpo d'occhio sai se la radio ha agganciato la banda/modo scelti.</div>
+    </div>
+
+    <!-- VARIANTE C -->
+    <div class="variant">
+      <p class="vtitle">C · Larga con frequenza</p>
+      <p class="vsub">Sotto il nome banda, la frequenza di lavoro; sotto il modo, lo shift tono. ~86 px.</p>
+      <div class="demo">
+        <div class="edge"><div class="ghost">…card…</div></div>
+        <div class="pills wC">
+          <div class="lab">Bande</div>
+          <div class="vp on">2m<span class="hint">144.174</span></div>
+          <div class="vp">70cm<span class="hint">432.174</span></div>
+          <div class="vp">23cm<span class="hint">1296.174</span></div>
+          <div class="vp">6m<span class="hint">50.313</span></div>
+          <div class="vp">4m<span class="hint">70.154</span></div>
+          <div class="sep"></div>
+          <div class="lab">Modi</div>
+          <div class="vp m on">FT8<span class="hint">15 s</span></div>
+          <div class="vp m">FT4<span class="hint">7.5 s</span></div>
+          <div class="vp m">Q65<span class="hint">EME</span></div>
+        </div>
+      </div>
+      <div class="ann">Più informativa, ma ruba un po' di larghezza alla zona decodifiche.</div>
+    </div>
+
+  </div>
+
+  <div class="note">
+    <b>In tutte le varianti:</b> la striscia resta ancorata al bordo destro, a tutta altezza del corpo finestra, sopra/sotto le fasce invariate. Le bande mostrate seguono quelle che abiliti (2m/70cm/23cm/6m/4m + le crossband QO-100/RS-44 quando attive); i modi seguono la banda selezionata.
+    <div class="leg">
+      <span><span class="d" style="background:var(--accent)"></span>blu = selezionato</span>
+      <span><span class="d" style="background:var(--green)"></span>verde = agganciato</span>
+      <span><span class="d" style="background:var(--amber)"></span>ambra = in cambio</span>
+    </div>
+    <div style="margin-top:8px">Dimmi <b>A</b>, <b>B</b> o <b>C</b> (o un mix, es. "B ma stretta come A"). Larghezza e font li regolo in fase di implementazione.</div>
+  </div>
+</body>
+</html>
