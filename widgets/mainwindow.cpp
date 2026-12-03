@@ -9979,6 +9979,16 @@ void MainWindow::handleDecodeSelection(
       d.deCallAndGrid (call, grid);
       if (!call.isEmpty ()) {nbmHuntQueueAdd (call); return;}
     }
+  // IC8TEM-Claude (3/12): Multi Answer come MSHV MAP - il doppio clic semplice su un segnale lo
+  // mette in coda (lo serve il MAP in uno slot) invece di avviare un QSO singolo. Con modificatori
+  // (Shift/Ctrl/Alt) resta il comportamento normale, per non togliere gli usi speciali.
+  if (m_nbmMaOn && modifiers == Qt::NoModifier && (m_mode == "FT8" || m_mode == "FT4"))
+    {
+      QString nl = line;
+      nl.remove (QChar (0x25CF)).remove (QChar (0x25C6)).remove (QChar (0x26A0)).remove (QChar (0x25B6)).remove (QStringLiteral ("📶"));
+      DecodedText const d {nl.trimmed ().left (61).remove ("TU; ")};
+      if (nbmMaEnqueueClicked (d)) return;
+    }
   setBestSPArmed (false);
   m_bMyCallStd=stdCall(m_config.my_callsign()); //ft8md
   m_bHisCallStd=stdCall(m_hisCall); //ft8md
