@@ -7552,7 +7552,7 @@ vajutage sisestusklahvi (ENTER). Loendit saab hallata Seadetes (F2).</translatio
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vali &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt;, et valida vastajad käsitsi.&lt;/p&gt;&lt;p&gt;Vali &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt;, et vastata automaatselt esimesele dekodeeritud vastusele sinu CQ-le.&lt;/p&gt;&lt;p&gt;Vali &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt;, et vastata automaatselt vastusele, mis annab ARRL International Digital Contestis kõige rohkem punkte, või üldiselt kõige kaugemale jaamale, kui tema sõnumis on kehtiv lokaator.&lt;/p&gt;&lt;p&gt;Vali &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt;, et vastata automaatselt tugevaima jaama vastusele sinu CQ-le.&lt;/p&gt;&lt;p&gt;Vali &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt;, et vastata automaatselt nõrgima jaama vastusele sinu CQ-le.&lt;/p&gt;&lt;p&gt;Kui CQ või QRZ on ootel, võib Enable Tx sisse lülitada enne vastuvõtuperioodi või selle ajal. Ootel saadet saavad asendada ainult need sobivad otsevastajad, kes dekodeeriti samas perioodis pärast sisselülitamist; varasemaid vastajaid ei säilitata.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vali &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt;, et valida vastajad käsitsi.&lt;/p&gt;&lt;p&gt;Vali &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt;, et vastata automaatselt esimesele dekodeeritud vastusele sinu CQ-le.&lt;/p&gt;&lt;p&gt;Vali &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt;, et vastata automaatselt vastusele, mis annab ARRL International Digital Contestis kõige rohkem punkte, või üldiselt kõige kaugemale jaamale, kui tema sõnumis on kehtiv lokaator.&lt;/p&gt;&lt;p&gt;Vali &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt;, et vastata automaatselt tugevaima jaama vastusele sinu CQ-le.&lt;/p&gt;&lt;p&gt;Vali &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt;, et vastata automaatselt nõrgima jaama vastusele sinu CQ-le.&lt;/p&gt;&lt;p&gt;Kui CQ või QRZ on ootel, võib Luba Tx sisse lülitada enne vastuvõtuperioodi või selle ajal. Ootel saadet saavad asendada ainult need sobivad otsevastajad, kes dekodeeriti samas perioodis pärast sisselülitamist; varasemaid vastajaid ei säilitata.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4529"/>
@@ -9245,9 +9245,9 @@ checkbox, or choose another station.</source>
         <translation>See jaam saadab samas ajapilus kui sina.
 
 Sa ei tohi alustada sidet, kui mõlemad jaamad saadavad paaris/1.
-või paaritu/2. perioodis, samal ajal kui märkeruut Tx even/1st on keelatud.
+või paaritu/2. perioodis, samal ajal kui märkeruut Tx paaris/1. on keelatud.
 
-Klõpsa MSK144 režiiminupul, et märkeruut Tx even/1st uuesti lubada,
+Klõpsa MSK144 režiiminupul, et märkeruut Tx paaris/1. uuesti lubada,
 või vali mõni teine jaam.</translation>
     </message>
     <message>
@@ -9256,10 +9256,10 @@ või vali mõni teine jaam.</translation>
 
 To do so, check &apos;Special operating activity&apos; and
 &apos;EU VHF Contest&apos; on the Settings | Advanced tab.</source>
-        <translation>Kas lülituda EU VHF Contest režiimile?
+        <translation>Kas lülituda EU VHF võistluse režiimile?
 
-Selleks märgi &apos;Special operating activity&apos; ja
-&apos;EU VHF Contest&apos; vahekaardil Seaded | Täpsemalt.</translation>
+Selleks märgi &apos;Eriline tegevus&apos; ja
+&apos;EU VHF võistlus&apos; vahekaardil Seaded | Täpsemad.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10827"/>
@@ -9495,12 +9495,12 @@ on juba failis CALL3.TXT, kas soovid selle asendada?</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5279"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation>Valitud saatesõnumit ei saa kodeerida. Enable Tx on välja lülitatud. Muuda valitud sõnumit või kontrolli jaama seadeid enne uut katset.</translation>
+        <translation>Valitud saatesõnumit ei saa kodeerida. Luba Tx on välja lülitatud. Muuda valitud sõnumit või kontrolli jaama seadeid enne uut katset.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5284"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation>Tx-sõnumit ei saa kodeerida; Enable Tx on väljas</translation>
+        <translation>Tx-sõnumit ei saa kodeerida; Luba Tx on väljas</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6042"/>
@@ -9613,7 +9613,7 @@ Muuda CQ: None mõneks teiseks valikuks.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12134"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation>Valib jaama automaatselt sinu ootel CQ vastuste hulgast pärast seda, kui Enable Tx on praeguses vastuvõtuperioodis sisse lülitatud, või Wait &amp; Pounce puhul CQ-sõnumite hulgast.</translation>
+        <translation>Valib jaama automaatselt sinu ootel CQ vastuste hulgast pärast seda, kui Luba Tx on praeguses vastuvõtuperioodis sisse lülitatud, või Wait &amp; Pounce puhul CQ-sõnumite hulgast.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12135"/>
@@ -10191,12 +10191,12 @@ UDP server %2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15045"/>
         <source>Reference spectrum measurement stopped; Ref Spec is available</source>
-        <translation>Võrdlusspektri mõõtmine peatatud; Ref Spec on saadaval</translation>
+        <translation>Võrdlusspektri mõõtmine peatatud; Võrdl. spekter on saadaval</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15046"/>
         <source>Reference spectrum saved; Ref Spec is available</source>
-        <translation>Võrdlusspekter salvestatud; Ref Spec on saadaval</translation>
+        <translation>Võrdlusspekter salvestatud; Võrdl. spekter on saadaval</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15047"/>
@@ -10441,7 +10441,7 @@ UDP server %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;WSJT-X teave&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ava seadete aken (Alt: saada Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Näita kiirklahve (Alt: saada Tx3)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tühjenda DX Call, DX Grid, Tx teated 1-4 (Alt: saada Tx4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tühjenda DX Kutsung, DX Ruut, Tx teated 1-4 (Alt: saada Tx4)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+F4   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Välju programmist&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F5       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Näita hiire erikäske (Alt: saada Tx5)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ava kaustas järgmine fail (Alt: vaheta CQ-le vastamise režiimi)&lt;/td&gt;&lt;/tr&gt;
@@ -10462,8 +10462,8 @@ UDP server %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+C    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Vaheta CQ-le vastamise režiimi&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+D    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Dekodeeri uuesti QSO sagedusel&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Täielik dekodeerimine (mõlemad aknad)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Lülita sisse TX even/1st&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Lülita välja TX even/1st&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Lülita sisse Tx paaris/1.&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Lülita välja Tx paaris/1.&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Kustuta&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Muuda vaba teksti teate kasti&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Loo standardteated&lt;/td&gt;&lt;/tr&gt;
@@ -10471,7 +10471,7 @@ UDP server %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Lisa DX kutsung eiramise loendisse&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Otsi kutsungit andmebaasist, loo standardteated&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitor&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Lülita &quot;Enable Tx&quot;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Lülita &quot;Luba Tx&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ava .wav fail&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Vaheta operaatorit&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ava &quot;Log QSO&quot; aken&lt;/td&gt;&lt;/tr&gt;
@@ -10614,10 +10614,10 @@ UDP server %2:%3</translation>
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Dekodeeritud tekst:&lt;/td&gt;
-    &lt;td&gt;&lt;b&gt;Topeltklõps&lt;/b&gt; kopeerib teise kutsungi väljale Dx Call, lokaatori väljale Dx Grid, muudab Rx&lt;br/&gt;
+    &lt;td&gt;&lt;b&gt;Topeltklõps&lt;/b&gt; kopeerib teise kutsungi väljale DX Kutsung, lokaatori väljale DX Ruut, muudab Rx&lt;br/&gt;
         ja Tx sageduse dekodeeritud signaali sageduseks ning loob standardteated.&lt;br/&gt;
         Hoia all &lt;b&gt;Alt&lt;/b&gt;, et &lt;b&gt;topeltklõps&lt;/b&gt; ei lubaks Tx-i.&lt;br/&gt;
-        Kui &lt;b&gt;Hold Tx Freq&lt;/b&gt; on märgitud või teate esimene kutsung on sinu&lt;br/&gt;
+        Kui &lt;b&gt;Hoia Tx sag.&lt;/b&gt; on märgitud või teate esimene kutsung on sinu&lt;br/&gt;
         oma, ei muudeta Tx sagedust, välja arvatud kui &lt;b&gt;Ctrl&lt;/b&gt; on all.
     &lt;/td&gt;
   &lt;/tr&gt;
@@ -10659,13 +10659,13 @@ UDP server %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Tx Even/1st:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Tx paaris/1.:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Paremklõps&lt;/b&gt; lülitab märkeruudu lubatuks/keelatuks.&lt;br/&gt;
         Fox ja Hound režiimid lukustavad nõutava järjestuse.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Enable Tx nupp:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Luba Tx nupp:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klõps&lt;/b&gt; lülitab Auto-Tx režiimi sisse/välja.&lt;br/&gt;
         &lt;b&gt;Paremklõps&lt;/b&gt; lülitab Wait &amp; Pounce sisse/välja pärast seda, kui on valitud&lt;br/&gt;
         mis tahes CQ-le vastamise režiim peale CQ: None.
@@ -10675,32 +10675,32 @@ UDP server %2:%3</translation>
     &lt;td align=&quot;right&quot;&gt;Kustutamise nupp:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klõps&lt;/b&gt; kustutab Rx sageduse akna.&lt;br/&gt;
         &lt;b&gt;Topeltklõps&lt;/b&gt; kustutab Rx sageduse ja sagedusala tegevuse aknad.&lt;br/&gt;
-        Kui &lt;b&gt;Alternate Erase button behavior&lt;/b&gt; on märgitud:&lt;br/&gt;
+        Kui &lt;b&gt;Alternatiivne Kustuta-nupu käitumine&lt;/b&gt; on märgitud:&lt;br/&gt;
         &lt;b&gt;Klõps&lt;/b&gt; kustutab sagedusala tegevuse akna.&lt;br/&gt;
         &lt;b&gt;Paremklõps&lt;/b&gt; kustutab Rx sageduse akna.&lt;br/&gt;
         &lt;b&gt;Topeltklõps&lt;/b&gt; kustutab Rx sageduse ja sagedusala tegevuse aknad.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;DX Call nupp:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;DX Kutsung nupp:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klõps&lt;/b&gt; lülitab Wait &amp; Call sisse/välja.&lt;br/&gt;
-        &lt;b&gt;Paremklõps&lt;/b&gt; tühjendab Dx Call, Dx Grid ja standardteated.
+        &lt;b&gt;Paremklõps&lt;/b&gt; tühjendab väljad DX Kutsung ja DX Ruut ning standardteated.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Lookup nupp:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Otsi nupp:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klõps&lt;/b&gt; otsib kutsungit andmebaasist.&lt;br/&gt;
         &lt;b&gt;Paremklõps&lt;/b&gt; otsib Dx kutsungit saidilt qrz.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Add nupp:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Lisa nupp:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klõps&lt;/b&gt; lisab kutsungi ja lokaatori andmebaasi.&lt;br/&gt;
         &lt;b&gt;Paremklõps&lt;/b&gt; otsib Dx kutsungit saidilt hamqth.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Ignore nupp:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Ignoreeri nupp:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klõps&lt;/b&gt; lisab kutsungi eiramise loendisse.&lt;br/&gt;
        &lt;b&gt;Paremklõps&lt;/b&gt; otsib Dx kutsungit saidilt qrzcq.com.
     &lt;/td&gt;
@@ -10868,7 +10868,7 @@ Tüüp 1 sufiksid:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation>Pärast dekodeerimise lõppu valitakse esmalt uus DXCC maa, seejärel sellel sagedusalal töötamata kutsung. Pane valvele enne QSO alustamist, kui Wait &amp; Call ja Wait &amp; Pounce on väljas. Kumma tahes sisselülitamine tühistab Best S+P; otse sulle suunatud vastused jätkuvad tavapäraselt. Rx ja Tx helisageduse muutmine valvel olekut ei tühista. Valiku seadistus: Seaded &gt; Täpsemad &gt; Best S+P. Esiletõstu värvid, lubatud reeglid ja reeglite järjekord valikut ei mõjuta. Varem töötatute võrdlus järgib vahekaardi Värvid valikuid &apos;Highlight by Mode&apos; ja &apos;Include extra WAE entities&apos;. Valvel olek aegub kahe minuti pärast.</translation>
+        <translation>Pärast dekodeerimise lõppu valitakse esmalt uus DXCC maa, seejärel sellel sagedusalal töötamata kutsung. Pane valvele enne QSO alustamist, kui Wait &amp; Call ja Wait &amp; Pounce on väljas. Kumma tahes sisselülitamine tühistab Best S+P; otse sulle suunatud vastused jätkuvad tavapäraselt. Rx ja Tx helisageduse muutmine valvel olekut ei tühista. Valiku seadistus: Seaded &gt; Täpsemad &gt; Best S+P. Esiletõstu värvid, lubatud reeglid ja reeglite järjekord valikut ei mõjuta. Varem töötatute võrdlus järgib vahekaardi Värvid valikuid &apos;Esiletõstmine režiimi kaupa&apos; ja &apos;Kaasa WAE lisamaad&apos;. Valvel olek aegub kahe minuti pärast.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="914"/>
@@ -11626,7 +11626,7 @@ NBMODES saab selle CAT kaudu välja lülitada (Hamlib: IC-7300, IC-9700, IC-7610
     <message>
         <location filename="../widgets/mainwindow.ui" line="412"/>
         <source>Callsign being worked (the same as DX Call). F10 jumps here; double-click a callsign in a decode pane to fill it.</source>
-        <translation>Praegu töötatav kutsung (sama mis DX Call). F10 viib siia; topeltklõps kutsungil dekodeeringute paneelis täidab selle.</translation>
+        <translation>Praegu töötatav kutsung (sama mis DX Kutsung). F10 viib siia; topeltklõps kutsungil dekodeeringute paneelis täidab selle.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="435"/>
@@ -12553,7 +12553,7 @@ Saada Claude&apos;ile fail:
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2669"/>
         <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Üks kirje rea kohta: kutsung (K1ABC), tärniga prefiks (3Y*), jutumärkides DXCC maa (&quot;Bouvet&quot;) või 4-märgiline lokaator (JN70). Nende dekodeeringud saavad värvi Wanted või DXpedition (Seaded › Värvid).</translation>
+        <translation>Üks kirje rea kohta: kutsung (K1ABC), tärniga prefiks (3Y*), jutumärkides DXCC maa (&quot;Bouvet&quot;) või 4-märgiline lokaator (JN70). Nende dekodeeringud saavad värvi Otsitud või DX-ekspeditsioon (Seaded › Värvid).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2688"/>
@@ -16797,7 +16797,7 @@ Viga(%2): %3</translation>
     <message>
         <location filename="../models/StationList.cpp" line="390"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation>Transverteri nihe saatmisel, kui see erineb vastuvõtu omast (kasutatakse koos Split Operation Rig või Fake It). Võrdne RX nihkega = sama mis RX.</translation>
+        <translation>Transverteri nihe saatmisel, kui see erineb vastuvõtu omast (kasutatakse koos valikuga Splitis töötamine: Rig või Fake It). Võrdne RX nihkega = sama mis RX.</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="438"/>
@@ -20322,7 +20322,7 @@ Lisamise ja kustutamise valikute jaoks tee paremklõps.</translation>
     <message>
         <location filename="../Configuration.ui" line="3312"/>
         <source>Change colors, or restore the selected highlighting rule to its Default 1 colors and enabled state.</source>
-        <translation>Muuda värve või taasta valitud esiletõstureegli Default 1 värvid ja lubatud olek.</translation>
+        <translation>Muuda värve või taasta valitud esiletõstureegli Vaikimisi 1 värvid ja lubatud olek.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3362"/>
@@ -20347,7 +20347,7 @@ Lisamise ja kustutamise valikute jaoks tee paremklõps.</translation>
     <message>
         <location filename="../Configuration.ui" line="3418"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the check boxes to enable or disable rules. Right-click a rule to change or unset its foreground or background color, or restore its Default 1 colors and enabled state. Drag rules to change their priority; higher rules have higher priority.&lt;/p&gt;&lt;p&gt;Each foreground or background color can be set or unset. An unset color is not assigned by that rule, allowing a lower-priority rule to supply it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kasuta märkeruute reeglite lubamiseks või keelamiseks. Paremklõpsa reeglil, et muuta või eemaldada selle esiplaani- või taustavärv või taastada selle Default 1 värvid ja lubatud olek. Lohista reegleid nende prioriteedi muutmiseks; ülemistel reeglitel on kõrgem prioriteet.&lt;/p&gt;&lt;p&gt;Iga esiplaani- või taustavärvi saab määrata või määramata jätta. Määramata värvi see reegel ei omista, nii et selle võib anda madalama prioriteediga reegel.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kasuta märkeruute reeglite lubamiseks või keelamiseks. Paremklõpsa reeglil, et muuta või eemaldada selle esiplaani- või taustavärv või taastada selle Vaikimisi 1 värvid ja lubatud olek. Lohista reegleid nende prioriteedi muutmiseks; ülemistel reeglitel on kõrgem prioriteet.&lt;/p&gt;&lt;p&gt;Iga esiplaani- või taustavärvi saab määrata või määramata jätta. Määramata värvi see reegel ei omista, nii et selle võib anda madalama prioriteediga reegel.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4430"/>
@@ -20845,7 +20845,7 @@ Lisamise ja kustutamise valikute jaoks tee paremklõps.</translation>
     <message>
         <location filename="../Configuration.ui" line="3807"/>
         <source>Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors.</source>
-        <translation>Varem töötatud vastavus järgib vahekaardi Värvid seadeid &apos;Highlight by Mode&apos; ja &apos;Include extra WAE entities&apos;.</translation>
+        <translation>Varem töötatud vastavus järgib vahekaardi Värvid seadeid &apos;Esiletõstmine režiimi kaupa&apos; ja &apos;Kaasa WAE lisamaad&apos;.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3448"/>
@@ -22546,7 +22546,7 @@ autor Costantino IC8TEM</translation>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation>Topeltklõps: häälesta raadiojaam sinna ja pane kutsung välja DX Call · parem klõps: spot DX clusterisse</translation>
+        <translation>Topeltklõps: häälesta raadiojaam sinna ja pane kutsung väljale DX Kutsung · parem klõps: spot DX clusterisse</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="208"/>
