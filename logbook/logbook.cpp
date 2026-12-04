@@ -33,6 +33,29 @@ namespace
     c16_logged.insert (key);
     return true;
   }
+
+  // IC8TEM-Claude (4/12, C16 misura): guardia VHF-up, (nominativo, banda) gia' cercati sulle altre bande del
+  // gruppo senza trovarli lavorati. La chiave "resta nuovo" si registra solo quando la riga si scrive davvero;
+  // questo insieme limita le ricerche e si svuota quando il log cambia (QSO aggiunto o log ricaricato)
+  QSet<QString> c16_checked_none;
+
+  bool c16_checked (QString const& key)
+  {
+    QMutexLocker lock {&c16_mutex};
+    return c16_logged.contains (key) || c16_checked_none.contains (key);
+  }
+
+  void c16_mark_none (QString const& key)
+  {
+    QMutexLocker lock {&c16_mutex};
+    c16_checked_none.insert (key);
+  }
+
+  void c16_log_changed ()
+  {
+    QMutexLocker lock {&c16_mutex};
+    c16_checked_none.clear ();
+  }
 }
 
 void LogBook::setCallWorkedByGroup (bool on)
@@ -51,6 +74,8 @@ LogBook::LogBook (Configuration const * configuration)
 {
   Q_ASSERT (configuration);
   connect (&worked_before_, &WorkedBefore::finished_loading, this, &LogBook::finished_loading);
+  // IC8TEM-Claude (4/12, C16 misura): log ricaricato, le ricerche "nessun'altra banda" si rifanno
+  connect (&worked_before_, &WorkedBefore::finished_loading, this, [] () { c16_log_changed (); });
   connect (&worked_before_, &WorkedBefore::loading_started, this, &LogBook::loading_started);
 }
 
@@ -138,17 +163,26 @@ void LogBook::match_exact (QString const& call, QString const& mode_to_check, QS
                     break;
                   }
             }
-          else if (c16_first ("N|" + call + '|' + band.toUpper ()))
+          else
             {
-              // IC8TEM-Claude (4/12, C16 misura): la guardia VHF-up lo tiene nuovo; le ricerche sulle altre bande
-              // si fanno solo qui, cioe' una volta per (nominativo, banda) nella sessione
-              for (auto const& b : group)
-                if (b != band.toUpper () && worked_before_.call_worked (call, mode_to_check, b))
-                  {
-                    LOG_INFO ("C16 GRUPPO BANDE: " << call << " resta nuovo su " << band.toUpper () << " ("
-                              << (!countryB4 ? "DXCC nuovo" : "quadrato nuovo") << ") anche se lavorato su " << b);
-                    break;
-                  }
+              // IC8TEM-Claude (4/12, C16 misura): la guardia VHF-up lo tiene nuovo. Le ricerche sulle altre bande
+              // si fanno una volta per (nominativo, banda) finche' il log non cambia; la riga si scrive una volta
+              // sola nella sessione e la sua chiave si registra solo quando la riga c'e' davvero
+              QString const key {"N|" + call + '|' + band.toUpper ()};
+              if (!c16_checked (key))
+                {
+                  bool found = false;
+                  for (auto const& b : group)
+                    if (b != band.toUpper () && worked_before_.call_worked (call, mode_to_check, b))
+                      {
+                        found = true;
+                        if (c16_first (key))
+                          LOG_INFO ("C16 GRUPPO BANDE: " << call << " resta nuovo su " << band.toUpper () << " ("
+                                    << (!countryB4 ? "DXCC nuovo" : "quadrato nuovo") << ") anche se lavorato su " << b);
+                        break;
+                      }
+                  if (!found) c16_mark_none (key);
+                }
             }
         }
     }
@@ -160,6 +194,7 @@ bool LogBook::add (QString const& call
                    , QString const& mode
                    , QByteArray const& ADIF_record)
 {
+  c16_log_changed ();   // IC8TEM-Claude (4/12, C16 misura): nuovo QSO, le ricerche "nessun'altra banda" si rifanno
   return worked_before_.add (call, grid, band, mode, ADIF_record);
 }
 

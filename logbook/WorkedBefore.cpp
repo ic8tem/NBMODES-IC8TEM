@@ -1035,6 +1035,7 @@ namespace
     quint64 partial_records {0};
     quint64 rejected_records {0};
     quint64 imported_records {0};   // IC8TEM-Claude (4/12, T1 misura): QSO letti, per la riga "T1 LOG"
+    quint64 bytes_read {0};         // IC8TEM-Claude (4/12, T1 misura): byte dei file letti, cartelle comprese
     int files_failed {0};
     int files_expected {0};
     bool primary_absent {false};
@@ -1191,6 +1192,9 @@ namespace
                   }
                 if (recovered) ++result.files_incomplete;
                 else ++result.files_read;
+                // IC8TEM-Claude (4/12, T1 misura): conta anche i file trovati nelle cartelle aggiuntive, che non
+                // stanno nei segnali; uno stat per file, nel thread del caricatore
+                result.bytes_read += static_cast<quint64> (QFileInfo {path}.size ());
               }
             else
               {
@@ -1478,10 +1482,9 @@ void WorkedBefore::handle_loader_finished ()
   worked_before_database_type {}.swap (result.worked);
   auto n = m_->worked_.size ();
   {
-    // IC8TEM-Claude (4/12, T1 misura): una riga per ogni ricarica completa (dimensioni dai segnali dei file
-    // gia' letti dal caricatore, nessun accesso al disco qui)
-    double total_mb = 0;
-    for (auto const& s : result.signatures) total_mb += s.size / 1048576.0;
+    // IC8TEM-Claude (4/12, T1 misura): una riga per ogni ricarica completa (dimensioni prese dal caricatore,
+    // nessun accesso al disco qui); il totale comprende i file delle cartelle aggiuntive
+    double const total_mb = result.bytes_read / 1048576.0;
     LOG_INFO ("T1 LOG: via completa, caricati " << result.imported_records << " QSO (" << n << " voci) da " << result.files_read << " file (log "
               << QString::number (result.signatures.value (m_->path_).size / 1048576.0, 'f', 1) << " MB, totale "
               << QString::number (total_mb, 'f', 1) << " MB) in " << m_->t1_load_timer_.elapsed () << " ms, motivo: "
