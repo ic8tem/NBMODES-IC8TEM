@@ -11434,7 +11434,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7830"/>
         <source>Update by itself and restart (only when not transmitting and Enable Tx is off)</source>
-        <translation>自動的に更新して再起動 (送信中でなく、Enable Tx がオフの時のみ)</translation>
+        <translation>自動的に更新して再起動 (送信中でなく、「送信許可」がオフの時のみ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7835"/>
@@ -11889,7 +11889,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4201"/>
         <source>Transmit state. Rx: receiving. Tx: sending text. Diddle: PTT on, nothing to send. Tx → Rx: finishing what is queued, then back to receive. F9 turns PTT on and off; Esc stops immediately and clears the message.</source>
-        <translation>送信状態。Rx: 受信中。Tx: テキスト送信中。Diddle: PTT オン、送信するものなし。Tx → Rx: キューにあるものを送り終えてから受信に戻ります。F9 で PTT をオン/オフ、Esc で直ちに停止してメッセージを消去します。</translation>
+        <translation>送信状態。Rx: 受信中。Tx: テキスト送信中。ダイドル: PTT オン、送信するものなし。Tx → Rx: キューにあるものを送り終えてから受信に戻ります。F9 で PTT をオン/オフ、Esc で直ちに停止してメッセージを消去します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4227"/>
@@ -12284,7 +12284,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; を選択すると、呼んできた局を手動で選びます。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; を選択すると、自局の CQ に対して最初にデコードされた応答に自動で応答します。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; を選択すると、ARRL International Digital Contest で最も得点の高い応答、一般には最も遠い局 (メッセージに有効なグリッドがある場合) に自動で応答します。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; を選択すると、自局の CQ への応答のうち最も強い局に自動で応答します。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; を選択すると、自局の CQ への応答のうち最も弱い局に自動で応答します。&lt;/p&gt;&lt;p&gt;CQ または QRZ の送信待ちの間は、受信期間の前または途中で Enable Tx をオンにできます。その期間内でオンにした後にデコードされた、条件を満たす直接の呼び出し局だけが待機中の送信を置き換えられます。それ以前に呼んできた局は保持されません。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: なし&lt;/span&gt; を選択すると、呼んできた局を手動で選びます。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: 最初の局&lt;/span&gt; を選択すると、自局の CQ に対して最初にデコードされた応答に自動で応答します。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: 最大距離&lt;/span&gt; を選択すると、ARRL International Digital Contest で最も得点の高い応答、一般には最も遠い局 (メッセージに有効なグリッドがある場合) に自動で応答します。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: 最大 dB&lt;/span&gt; を選択すると、自局の CQ への応答のうち最も強い局に自動で応答します。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: 最小 dB&lt;/span&gt; を選択すると、自局の CQ への応答のうち最も弱い局に自動で応答します。&lt;/p&gt;&lt;p&gt;CQ または QRZ の送信待ちの間は、受信期間の前または途中で「送信許可」をオンにできます。その期間内でオンにした後にデコードされた、条件を満たす直接の呼び出し局だけが待機中の送信を置き換えられます。それ以前に呼んできた局は保持されません。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1762"/>
@@ -13241,7 +13241,7 @@ WSJT-XのFoxモードは標準FT8サブバンド
         <source>Wait &amp; Pounce requires a CQ response mode.
 Change CQ: None to another option.</source>
         <translation>Wait &amp; Pounce には CQ 応答モードが必要です。
-CQ: None を別の設定に変更してください。</translation>
+「CQ: なし」を別の設定に変更してください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12123"/>
@@ -13291,7 +13291,7 @@ CQ: None を別の設定に変更してください。</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12134"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation>現在の受信期間に Enable Tx をオンにした後、自局の CQ への応答から、または Wait &amp; Pounce では CQ メッセージから、自動的に局を選びます。</translation>
+        <translation>現在の受信期間に「送信許可」をオンにした後、自局の CQ への応答から、または Wait &amp; Pounce では CQ メッセージから、自動的に局を選びます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12135"/>
@@ -13597,7 +13597,7 @@ CQ: None を別の設定に変更してください。</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5234"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation>無線機のモードが変わったか、適用できませんでした。現在のダイヤル周波数でデジタル運用を再開するには Enable Tx または Tune を押してください。</translation>
+        <translation>無線機のモードが変わったか、適用できませんでした。現在のダイヤル周波数でデジタル運用を再開するには「送信許可」または「チューン」を押してください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5236"/>
@@ -13607,7 +13607,7 @@ CQ: None を別の設定に変更してください。</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
         <source>Radio mode not ready; Enable Tx is off</source>
-        <translation>無線機のモードが準備できていません。Enable Tx はオフです</translation>
+        <translation>無線機のモードが準備できていません。「送信許可」はオフです</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
@@ -14251,12 +14251,12 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15045"/>
         <source>Reference spectrum measurement stopped; Ref Spec is available</source>
-        <translation>参照スペクトラムの測定を停止しました。Ref Spec が使えます</translation>
+        <translation>参照スペクトラムの測定を停止しました。「基準スペクトラム」が使えます</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15046"/>
         <source>Reference spectrum saved; Ref Spec is available</source>
-        <translation>参照スペクトラムを保存しました。Ref Spec が使えます</translation>
+        <translation>参照スペクトラムを保存しました。「基準スペクトラム」が使えます</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15047"/>
@@ -14794,12 +14794,12 @@ WSJT-X は、WSPR サブバンドと重なる周波数で
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5279"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation>選択した送信メッセージをエンコードできません。Enable Tx をオフにしました。もう一度試す前に、選択したメッセージを編集するか局の設定を確認してください。</translation>
+        <translation>選択した送信メッセージをエンコードできません。「送信許可」をオフにしました。もう一度試す前に、選択したメッセージを編集するか局の設定を確認してください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5284"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation>送信メッセージをエンコードできません。Enable Tx はオフです</translation>
+        <translation>送信メッセージをエンコードできません。「送信許可」はオフです</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6042"/>
@@ -14851,7 +14851,7 @@ WSJT-X は、WSPR サブバンドと重なる周波数で
 Auto Seq would get stuck in an endless loop.</source>
         <translation>非標準コールサイン同士の QSO はうまくいきません。
 
-Auto Seq が無限ループに陥ります。</translation>
+「自動シーケンス」が無限ループに陥ります。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10399"/>
@@ -15202,8 +15202,8 @@ UDPサーバー %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+C    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;CQ応答モードを切り替え&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+D    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;QSO 周波数で再デコード&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;フルデコード (両ウィンドウ)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;TX even/1st をオン&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;TX even/1st をオフ&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;「偶数/先に送信」をオン&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;「偶数/先に送信」をオフ&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;消去&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;フリーテキストのメッセージ欄を編集&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;標準メッセージを生成&lt;/td&gt;&lt;/tr&gt;
@@ -15211,15 +15211,15 @@ UDPサーバー %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;DXコールを無視リストに追加&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;データベースでコールサインを検索し、標準メッセージを生成&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;モニター&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;&quot;Enable Tx&quot; をオン/オフ&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;&quot;送信許可&quot; をオン/オフ&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;.wav ファイルを開く&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;オペレーターを交代&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;&quot;Log QSO&quot; ウィンドウを開く&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;&quot;QSOをログ&quot; ウィンドウを開く&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+R   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx4 メッセージを RRR に設定 (FT4 を除く)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx4 メッセージを RR73 に設定&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;アクティブ局ウィンドウを更新&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;モニターを停止&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tune をオン/オフ&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;チューン をオン/オフ&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;フォルダ内の次のファイルを開く&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;フォルダ内の残りのファイルをすべてデコード&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;停止したデコーダーの状態をクリア&lt;/td&gt;&lt;/tr&gt;
@@ -15357,7 +15357,7 @@ UDPサーバー %2:%3</translation>
     &lt;td&gt;&lt;b&gt;ダブルクリック&lt;/b&gt;で2番目のコールサインをDXコールに、ロケータをDXグリッドにコピーし、&lt;br/&gt;
         受信・送信周波数をデコードした信号の周波数に変更して、標準メッセージを生成。&lt;br/&gt;
         &lt;b&gt;Alt&lt;/b&gt;を押しながら&lt;b&gt;ダブルクリック&lt;/b&gt;すると送信は有効になりません。&lt;br/&gt;
-        &lt;b&gt;Hold Tx Freq&lt;/b&gt;がオン、またはメッセージの最初のコールサインが&lt;br/&gt;
+        &lt;b&gt;送信周波数固定&lt;/b&gt;がオン、またはメッセージの最初のコールサインが&lt;br/&gt;
         自局の場合、&lt;b&gt;Ctrl&lt;/b&gt;を押しながらでない限り送信周波数は変わりません。
     &lt;/td&gt;
   &lt;/tr&gt;
@@ -15399,15 +15399,15 @@ UDPサーバー %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Tx Even/1st:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;偶数/先に送信:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;右クリック&lt;/b&gt;でチェックボックスの有効/無効を切り替え。&lt;br/&gt;
         Fox/Houndモードでは必要な順番に固定されます。
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Enable Txボタン:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;送信許可ボタン:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;クリック&lt;/b&gt;で自動送信モードをオン/オフ。&lt;br/&gt;
-        CQ: None 以外のCQ応答モードを選んだ後、&lt;br/&gt;
+        CQ: なし 以外のCQ応答モードを選んだ後、&lt;br/&gt;
         &lt;b&gt;右クリック&lt;/b&gt;でWait &amp; Pounceをオン/オフ。
     &lt;/td&gt;
   &lt;/tr&gt;
@@ -15415,32 +15415,32 @@ UDPサーバー %2:%3</translation>
     &lt;td align=&quot;right&quot;&gt;消去ボタン:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;クリック&lt;/b&gt;で受信周波数ウィンドウを消去。&lt;br/&gt;
         &lt;b&gt;ダブルクリック&lt;/b&gt;で受信周波数とバンドアクティビティの両ウィンドウを消去。&lt;br/&gt;
-        &lt;b&gt;Alternate Erase button behavior&lt;/b&gt;がオンの場合:&lt;br/&gt;
+        &lt;b&gt;Eraseボタンの働きを変更&lt;/b&gt;がオンの場合:&lt;br/&gt;
         &lt;b&gt;クリック&lt;/b&gt;でバンドアクティビティウィンドウを消去。&lt;br/&gt;
         &lt;b&gt;右クリック&lt;/b&gt;で受信周波数ウィンドウを消去。&lt;br/&gt;
         &lt;b&gt;ダブルクリック&lt;/b&gt;で受信周波数とバンドアクティビティの両ウィンドウを消去。
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;DX Callボタン:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;DXコールボタン:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;クリック&lt;/b&gt;でWait &amp; Callをオン/オフ。&lt;br/&gt;
         &lt;b&gt;右クリック&lt;/b&gt;でDXコール、DXグリッド、標準メッセージをクリア。
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Lookupボタン:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;検索ボタン:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;クリック&lt;/b&gt;でデータベースからコールサインを検索。&lt;br/&gt;
         &lt;b&gt;右クリック&lt;/b&gt;でqrz.comのDXコールを検索。
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Addボタン:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;追加ボタン:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;クリック&lt;/b&gt;でコールサインとロケータをデータベースに追加。&lt;br/&gt;
         &lt;b&gt;右クリック&lt;/b&gt;でhamqth.comのDXコールを検索。
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Ignoreボタン:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;無視ボタン:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;クリック&lt;/b&gt;でコールサインを無視リストに追加。&lt;br/&gt;
        &lt;b&gt;右クリック&lt;/b&gt;でqrzcq.comのDXコールを検索。
     &lt;/td&gt;
@@ -15731,7 +15731,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation>デコード終了後、まず新しい DXCC エンティティを、次にこのバンドで未交信のコールサインを選びます。QSO を始める前に、Wait &amp; Call と Wait &amp; Pounce をオフにした状態で待機させてください。どちらかをオンにすると Best S+P は取り消されます。自局宛ての応答は通常どおり続きます。Rx と Tx のオーディオ周波数を調整しても待機は維持されます。選択の設定は 設定 &gt; 詳細 &gt; Best S+P で行います。ハイライト色、有効なルール、ルールの順序は選択に影響しません。交信済みの判定は「色」タブの &apos;Highlight by Mode&apos; と &apos;Include extra WAE entities&apos; に従います。待機は2分でタイムアウトします。</translation>
+        <translation>デコード終了後、まず新しい DXCC エンティティを、次にこのバンドで未交信のコールサインを選びます。QSO を始める前に、Wait &amp; Call と Wait &amp; Pounce をオフにした状態で待機させてください。どちらかをオンにすると Best S+P は取り消されます。自局宛ての応答は通常どおり続きます。Rx と Tx のオーディオ周波数を調整しても待機は維持されます。選択の設定は 設定 &gt; 詳細 &gt; Best S+P で行います。ハイライト色、有効なルール、ルールの順序は選択に影響しません。交信済みの判定は「色」タブの 「モードハイライト」と「WAEの特別エンティティを含む」 に従います。待機は2分でタイムアウトします。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="914"/>
@@ -16222,7 +16222,7 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="625"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation>TX停止 (Halt、ウォッチドッグ、またはエラー): Enable TXを押すとCQから再開します</translation>
+        <translation>TX停止 (送信停止、ウォッチドッグ、またはエラー): 送信許可を押すとCQから再開します</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1102"/>
@@ -17758,7 +17758,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../models/StationList.cpp" line="390"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation>送信時のトランスバーターオフセット (受信時と異なる場合。Split Operation RigまたはFake Itで使用)。RXオフセットと同じ = RXと同じ。</translation>
+        <translation>送信時のトランスバーターオフセット (受信時と異なる場合。スプリットの「無線機」または「擬似スプリット」で使用)。RXオフセットと同じ = RXと同じ。</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="413"/>
@@ -19193,7 +19193,7 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="474"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow automatic Doppler tracking and split/Fake It/XIT to correct the transmit frequency while transmitting, including corrections of tens of kHz on microwave bands.&lt;/p&gt;&lt;p&gt;This option does not allow nominal dial or band changes while transmitting or tuning. Leave it unchecked if your rig cannot accept frequency-setting CAT commands while transmitting; WSJT-X will then make one midpoint Doppler correction before transmission starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;送信中に自動ドップラー追尾やスプリット/Fake It/XIT による送信周波数の補正を許可します。マイクロ波帯での数十 kHz の補正も含みます。&lt;/p&gt;&lt;p&gt;このオプションでも、送信中やチューン中に基本のダイヤル周波数やバンドを変更することはできません。無線機が送信中に周波数設定の CAT コマンドを受け付けない場合はチェックを外してください。その場合、WSJT-X は送信開始前に中間時点のドップラー補正を 1 回だけ行います。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;送信中に自動ドップラー追尾やスプリット/擬似スプリット/XIT による送信周波数の補正を許可します。マイクロ波帯での数十 kHz の補正も含みます。&lt;/p&gt;&lt;p&gt;このオプションでも、送信中やチューン中に基本のダイヤル周波数やバンドを変更することはできません。無線機が送信中に周波数設定の CAT コマンドを受け付けない場合はチェックを外してください。その場合、WSJT-X は送信開始前に中間時点のドップラー補正を 1 回だけ行います。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="477"/>
@@ -21103,12 +21103,12 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;終了時に DX Call と DX Grid を保存しません。次回の起動時には空になります。設定を切り替えるとプログラムが再起動するため、その場合も空になります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;終了時に DXコール と DXグリッド を保存しません。次回の起動時には空になります。設定を切り替えるとプログラムが再起動するため、その場合も空になります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation>終了時に DX Call と DX Grid を消去</translation>
+        <translation>終了時に DXコール と DXグリッド を消去</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
@@ -21853,12 +21853,12 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="5539"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;フィルタを『ウェイト＆パウンス』や『CQ: First』などにのみ使用（すべてのメッセージは引き続き表示されます）.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;フィルタを『ウェイト＆パウンス』や『CQ: 最初の局』などにのみ使用（すべてのメッセージは引き続き表示されます）.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5542"/>
         <source>Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed)</source>
-        <translation>フィルタを『ウェイト＆パウンス』や『CQ: First』などにのみ使用（すべてのメッセージは引き続き表示されます）</translation>
+        <translation>フィルタを『ウェイト＆パウンス』や『CQ: 最初の局』などにのみ使用（すべてのメッセージは引き続き表示されます）</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5607"/>
@@ -22680,7 +22680,7 @@ WSJT-X がクラッシュした、または再起動できない場合は「ロ�
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
-        <translation>ロック解除しない場合は LZ2HV の制限が適用されます: HF のサブバンド、Q65、VHF ヨーロッパではスロット1つのみ、かつ標準プロトコルのみです。「Wednesday FT8 Activity」がオンの場合: スロット1つで SMSG なし。スロットを増やすと (FT8) Fox と同様に出力がスロット間で分配されます。</translation>
+        <translation>ロック解除しない場合は LZ2HV の制限が適用されます: HF のサブバンド、Q65、VHF ヨーロッパではスロット1つのみ、かつ標準プロトコルのみです。「水曜日のFT8 Activity」がオンの場合: スロット1つで SMSG なし。スロットを増やすと (FT8) Fox と同様に出力がスロット間で分配されます。</translation>
     </message>
 </context>
 <context>
@@ -23753,7 +23753,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation>ダブルクリック: 無線機をその周波数に合わせ、コールサインを DX Call に入力 · 右クリック: DX cluster へスポット</translation>
+        <translation>ダブルクリック: 無線機をその周波数に合わせ、コールサインを DXコール に入力 · 右クリック: DX cluster へスポット</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
