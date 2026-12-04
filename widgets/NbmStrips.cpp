@@ -10,6 +10,8 @@
 #include <QVBoxLayout>
 #include <QFontMetrics>
 
+#include <algorithm>
+
 namespace
 {
   // larghezza della pillola dal testo (in grassetto, come quando e' scelta) e non dal minimo di 80 px dello stile:
@@ -240,6 +242,7 @@ namespace nbm
     bandHint_ = hint;
     bands_->addWidget (hint);
     hint->setVisible (!side_);
+    applySideWidths ();
   }
 
   void TopBars::setBandSource (QComboBox * bands)
@@ -279,6 +282,7 @@ namespace nbm
         bands_->insertWidget (bands_->count () - 1, b);
         bandPills_ << b;
       }
+    applySideWidths ();
   }
 
   void TopBars::setWsprLook (bool wspr)
@@ -295,7 +299,7 @@ namespace nbm
       .arg (tr ("Bands: View › VHF / UHF Buttons · frequencies: File › Settings › Frequencies").toHtmlEscaped ());
   }
 
-  void TopBars::setSide (bool side, int width)
+  void TopBars::setSide (bool side, int)
   {
     side_ = side;
     for (auto * s : separators_) s->setVisible (!side);
@@ -303,13 +307,34 @@ namespace nbm
     if (bandHint_) bandHint_->setVisible (!side);
     for (auto * l : {modes_, bands_})
       l->setContentsMargins (side ? 8 : 20, 7, side ? 8 : 20, 7);
-    // in colonna «Modo» e «Banda» stanno su una riga da soli, sopra le loro pillole
-    for (auto * lab : stripLabels_)
-      lab->setMinimumWidth (side && width > 16 ? width - 16 : 48);
-    if (side && width > 0)
-      setFixedWidth (width);
+    applySideWidths ();
+  }
+
+  // IC8TEM-Claude (4/12, richiesta IC8TEM: «una unica colonna»): nel layout B le pillole di Modo e
+  // Banda stanno una per riga, tutte larghe come la più larga, e la colonna è stretta quanto basta;
+  // in alto ognuna torna larga quanto il suo testo. Richiamata anche quando le bande si ricostruiscono.
+  void TopBars::applySideWidths ()
+  {
+    QList<QPushButton *> pills;
+    for (auto * l : {modes_, bands_})
+      for (int i = 0; i < l->count (); ++i)
+        if (auto * b = qobject_cast<QPushButton *> (l->itemAt (i)->widget ())) pills << b;
+    int col = 0;
+    for (auto * b : pills)
+      {
+        fitPill (b);
+        col = std::max (col, b->width ());
+      }
+    if (side_ && col > 0)
+      {
+        for (auto * b : pills) b->setFixedWidth (col);
+        // «Modo» e «Banda» su una riga da soli, sopra le loro pillole
+        for (auto * lab : stripLabels_) lab->setMinimumWidth (col);
+        setFixedWidth (col + 16);
+      }
     else
       {
+        for (auto * lab : stripLabels_) lab->setMinimumWidth (48);
         setMinimumWidth (0);
         setMaximumWidth (QWIDGETSIZE_MAX);
       }

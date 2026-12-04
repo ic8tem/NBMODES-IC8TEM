@@ -1796,13 +1796,26 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // «Pulsanti dei modi», niente pulsanti VHF/UHF). Ora a destra si spostano le STESSE fasce Modo e
   // Banda di sopra, messe in colonna: stessi pulsanti, stesse scelte. Alternativi, mai entrambi.
   {
-    m_nbmPillStrip = new QWidget {body};
+    // IC8TEM-Claude (4/12, «una unica colonna»): una pillola per riga; la colonna sta in un'area che
+    // scorre con la rotellina se lo schermo è basso (senza barra, che ruberebbe larghezza)
+    auto * pillScroll = new QScrollArea {body};
+    pillScroll->setObjectName ("nbmPillScroll");
+    pillScroll->setFrameShape (QFrame::NoFrame);
+    pillScroll->setWidgetResizable (true);
+    pillScroll->setHorizontalScrollBarPolicy (Qt::ScrollBarAlwaysOff);
+    pillScroll->setVerticalScrollBarPolicy (Qt::ScrollBarAlwaysOff);
+    pillScroll->setSizeAdjustPolicy (QAbstractScrollArea::AdjustToContents);
+    pillScroll->setSizePolicy (QSizePolicy::Fixed, QSizePolicy::Preferred);
+    pillScroll->setStyleSheet ("QScrollArea#nbmPillScroll {background: transparent; border: none;}");
+    pillScroll->viewport ()->setAutoFillBackground (false);
+    m_nbmPillStrip = new QWidget;
     m_nbmPillStrip->setObjectName ("nbmPillStrip");
     auto * sl = new QVBoxLayout {m_nbmPillStrip};
     sl->setContentsMargins (0, 0, 0, 0);
     sl->setSpacing (0);
     sl->addStretch (1);              // le fasce entrano in cima (indice 0), sotto resta lo spazio
-    bodyLayout->addWidget (m_nbmPillStrip, 0);
+    pillScroll->setWidget (m_nbmPillStrip);
+    bodyLayout->addWidget (pillScroll, 0);
 
     m_nbmLayoutSideAct = new QAction {tr ("Bands and modes on the right"), this};
     m_nbmLayoutSideAct->setCheckable (true);
@@ -3018,10 +3031,18 @@ void MainWindow::nbmApplyLayout ()
           bars->setParent (ui->centralWidget);
           ui->verticalLayout_6->insertWidget (0, bars);
         }
-      bars->setSide (side, 190);
+      bars->setSide (side);        // una pillola per riga, larghezza dalla pillola più larga
       bars->show ();
     }
-  if (m_nbmPillStrip) m_nbmPillStrip->setVisible (side);                   // colonna a destra
+  if (m_nbmPillStrip)
+    {
+      m_nbmPillStrip->setVisible (side);                                      // colonna a destra
+      if (auto * sc = findChild<QScrollArea *> ("nbmPillScroll"))
+        {
+          sc->setVisible (side);
+          if (side && bars) sc->setFixedWidth (bars->minimumWidth ());
+        }
+    }
   if (m_nbmLayoutSideAct && m_nbmLayoutSideAct->isChecked () != side)
     {
       QSignalBlocker b {m_nbmLayoutSideAct};

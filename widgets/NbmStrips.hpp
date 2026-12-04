@@ -46,11 +46,14 @@ namespace nbm
     void setHiddenModes (QStringList const& hidden);
     void addModeHint ();
     // IC8TEM-Claude (4/12): layout alternativo B, le stesse fasce Modo e Banda in colonna sul bordo
-    // destro (larghezza fissa, niente note e separatori); false = fasce in alto
+    // destro (una pillola per riga, larghezza dalla pillola più larga, niente note e separatori);
+    // false = fasce in alto. width non serve più (resta per compatibilità)
     void setSide (bool side, int width = 0);
   private:
     void rebuildBands ();
     QString bandHintText () const;
+    // IC8TEM-Claude (4/12): in colonna una pillola per riga, tutte larghe come la più larga
+    void applySideWidths ();
     QMap<QString, QPushButton *> modePills_;
     QStringList modeOrder_;
     QWidget * headerLeft_;
