@@ -987,12 +987,18 @@ MainWindow::MainWindow(QDir const& temp_directory,
                 late = block && block->source && block->epoch == m_receiveConsumer.epoch ()
                   && block->epoch != block->source->epoch;
               }
-              if (late && block->epoch != lateEpochLogged)
+              // IC8TEM-Claude (4/12, impostazioni e decodifiche): conta solo se la decodifica finale di
+              // quel periodo non e' partita (m_ihsym e' ancora quello dell'ultimo blocco accettato del
+              // periodo scartato). I blocchi di coda dopo m_hsymStop (FT8 oltre ~14,4 s) non servono
+              // alla decodifica: scartarli non perde nulla e non va segnalato. Senza dare la colpa
+              // all'interfaccia: lo stesso scarto avviene dopo un cambio di modo o di periodo.
+              if (late && m_ihsym < m_hsymStop && block->epoch != lateEpochLogged)
                 {
                   lateEpochLogged = block->epoch;
-                  LOG_WARN (QString {"Periodo perso: audio arrivato in ritardo dopo il cambio di periodo "
-                                     "(interfaccia ferma), campioni da %1, la decodifica finale non parte"}
-                            .arg (block->start));
+                  LOG_WARN (QString {"Periodo perso: audio del periodo arrivato dopo il cambio di periodo "
+                                     "(interfaccia in ritardo, oppure cambio di modo/periodo), campioni da %1, "
+                                     "passo %2 di %3: la decodifica finale non e' partita"}
+                            .arg (block->start).arg (m_ihsym).arg (m_hsymStop));
                 }
             }
 #if defined (WSJT_ENABLE_LIVE_AUDIO_TEST)
@@ -4005,9 +4011,14 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
   // blocchi in coda del vecchio vengono scartati (ReceiveAudioConsumer::accept): quel periodo non si
   // decodifica piu'. Nella parte finale del periodo l'apertura aspetta l'inizio del periodo successivo
   // (decodifica finale gia' partita); a finestra aperta le decodifiche si stampano come sempre.
+  // IC8TEM-Claude (4/12, impostazioni e decodifiche): il rinvio vale solo per la richiesta
+  // dell'operatore (menu File > Impostazioni o F2, che passa dalla stessa azione). Chi chiama
+  // direttamente (riconfigurazione guidata, che si aspetta la finestra modale gia' chiusa al
+  // ritorno; prove NBM_SETTINGS_DEMO/GRAB; aperture programmate) apre subito come prima.
   static bool settings_deferred = false;
-  if (settings_deferred) return;   // gia' in attesa: un secondo clic non apre due volte
-  if (m_monitoring && !m_transmitting && !m_diskData && !m_automated_test && m_TRperiod > 0.0)
+  bool const from_operator = sender () == ui->actionSettings;
+  if (from_operator && settings_deferred) return;   // gia' in attesa: un secondo clic non apre due volte
+  if (from_operator && m_monitoring && !m_transmitting && !m_diskData && !m_automated_test && m_TRperiod > 0.0)
     {
       auto const periodMs = qMax<qint64> (1, qRound64 (m_TRperiod * 1000.0));
       auto const intoPeriod = QDateTime::currentMSecsSinceEpoch () % periodMs;
@@ -4021,8 +4032,9 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
                     .arg (waitMs).arg (intoPeriod / 1000.0, 0, 'f', 1).arg (m_TRperiod));
           showStatusMessage (tr ("Settings open in a moment: the decode of this period starts first"));
           QTimer::singleShot (int (waitMs), this, [this] {
+            // se nel frattempo la finestra e' stata aperta da una chiamata diretta, non riaprirla
             settings_deferred = false;
-            on_actionSettings_triggered ();
+            if (!inSettings) on_actionSettings_triggered ();
           });
           return;
         }
@@ -4382,7 +4394,9 @@ void MainWindow::keyPressEvent (QKeyEvent * e)
         on_txb2_clicked();
         return;
       } else {
-        on_actionSettings_triggered();
+        // IC8TEM-Claude (4/12, impostazioni e decodifiche): F2 come il menu, cosi' vale lo stesso
+        // rinvio a fine periodo (l'azione Impostazioni non viene mai disabilitata)
+        ui->actionSettings->trigger ();
         return;
       }
     case Qt::Key_F3:
