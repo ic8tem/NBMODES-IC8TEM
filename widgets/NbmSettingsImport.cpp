@@ -49,7 +49,8 @@
 namespace
 {
   using nbm::SettingsImportSource;
-  using TR = nbm::SettingsImportDialog;
+  // IC8TEM-Claude (4/12, L2a): niente piu' alias «TR::tr»: lupdate non lo risolveva e metteva i testi
+  // in un contesto vuoto; con nbm::SettingsImportDialog::tr scritto per intero entrano in ogni .ts
 
   // chiavi di [Configuration] che si leggono da WSJT-X / JTDX: tutte le altre righe non passano
   QStringList const kWsjtKeys {
@@ -184,7 +185,7 @@ namespace
     if (QFile::exists (dest)) return dest;   // gia' copiato in questa sessione
     if (!QDir {}.mkpath (QFileInfo {dest}.absolutePath ()) || !QFile::copy (src, dest))
       {
-        *err = TR::tr ("Could not copy %1 to %2").arg (QDir::toNativeSeparators (src), QDir::toNativeSeparators (dest));
+        *err = nbm::SettingsImportDialog::tr ("Could not copy %1 to %2").arg (QDir::toNativeSeparators (src), QDir::toNativeSeparators (dest));
         return {};
       }
     return dest;
@@ -203,7 +204,7 @@ namespace
     QFile in {iniCopy};
     if (!in.open (QIODevice::ReadOnly))
       {
-        if (err) *err = TR::tr ("Could not read %1").arg (QDir::toNativeSeparators (iniCopy));
+        if (err) *err = nbm::SettingsImportDialog::tr ("Could not read %1").arg (QDir::toNativeSeparators (iniCopy));
         return r;
       }
     QSet<QByteArray> wanted;
@@ -238,7 +239,7 @@ namespace
     QFile out {iniCopy + ".parse.ini"};
     if (!out.open (QIODevice::WriteOnly | QIODevice::Truncate) || out.write (outText) != outText.size ())
       {
-        if (err) *err = TR::tr ("Could not write %1").arg (QDir::toNativeSeparators (out.fileName ()));
+        if (err) *err = nbm::SettingsImportDialog::tr ("Could not write %1").arg (QDir::toNativeSeparators (out.fileName ()));
         return r;
       }
     r.parsePath = out.fileName ();
@@ -274,20 +275,20 @@ namespace
 
   QString dataBitsText (int v)
   {
-    return v == TransceiverFactory::seven_data_bits ? QString {"7"} : v == TransceiverFactory::eight_data_bits ? QString {"8"} : TR::tr ("default");
+    return v == TransceiverFactory::seven_data_bits ? QString {"7"} : v == TransceiverFactory::eight_data_bits ? QString {"8"} : nbm::SettingsImportDialog::tr ("default");
   }
   QString stopBitsText (int v)
   {
-    return v == TransceiverFactory::one_stop_bit ? QString {"1"} : v == TransceiverFactory::two_stop_bits ? QString {"2"} : TR::tr ("default");
+    return v == TransceiverFactory::one_stop_bit ? QString {"1"} : v == TransceiverFactory::two_stop_bits ? QString {"2"} : nbm::SettingsImportDialog::tr ("default");
   }
   QString handshakeText (int v)
   {
-    return v == TransceiverFactory::handshake_none ? TR::tr ("None") : v == TransceiverFactory::handshake_XonXoff ? QString {"XON/XOFF"}
-      : v == TransceiverFactory::handshake_hardware ? TR::tr ("Hardware") : TR::tr ("default");
+    return v == TransceiverFactory::handshake_none ? nbm::SettingsImportDialog::tr ("None") : v == TransceiverFactory::handshake_XonXoff ? QString {"XON/XOFF"}
+      : v == TransceiverFactory::handshake_hardware ? nbm::SettingsImportDialog::tr ("Hardware") : nbm::SettingsImportDialog::tr ("default");
   }
   QString splitText (int v)
   {
-    return v == TransceiverFactory::split_mode_rig ? TR::tr ("Rig") : v == TransceiverFactory::split_mode_emulate ? TR::tr ("Fake It") : TR::tr ("None");
+    return v == TransceiverFactory::split_mode_rig ? nbm::SettingsImportDialog::tr ("Rig") : v == TransceiverFactory::split_mode_emulate ? nbm::SettingsImportDialog::tr ("Fake It") : nbm::SettingsImportDialog::tr ("None");
   }
   QString pttText (int v)
   {
@@ -295,9 +296,9 @@ namespace
   }
   QString regionText (int v)
   {
-    return v == IARURegions::ALL ? TR::tr ("All") : TR::tr ("Region %1").arg (v);
+    return v == IARURegions::ALL ? nbm::SettingsImportDialog::tr ("All") : nbm::SettingsImportDialog::tr ("Region %1").arg (v);
   }
-  QString onOff (bool b) {return b ? TR::tr ("on") : TR::tr ("off");}
+  QString onOff (bool b) {return b ? nbm::SettingsImportDialog::tr ("on") : nbm::SettingsImportDialog::tr ("off");}
 
   bool serialPresent (QList<QSerialPortInfo> const& ports, QString const& port)
   {
@@ -377,22 +378,22 @@ namespace
 
     {
       Item it;
-      it.label = TR::tr ("Callsign");
+      it.label = nbm::SettingsImportDialog::tr ("Callsign");
       it.newText = text ("MyCall").toUpper ();
       it.oldText = oldv ("MyCall").toString ();
       it.safe = callRe ().match (it.newText).hasMatch ();
-      if (!it.safe) it.note = warn (TR::tr ("not a valid callsign"));
+      if (!it.safe) it.note = warn (nbm::SettingsImportDialog::tr ("not a valid callsign"));
       it.prefillKey = "callsign";
       it.prefillValue = it.newText;
       add (it);
     }
     {
       Item it;
-      it.label = TR::tr ("Locator");
+      it.label = nbm::SettingsImportDialog::tr ("Locator");
       it.newText = text ("MyGrid").toUpper ();
       it.oldText = oldv ("MyGrid").toString ();
       it.safe = gridRe ().match (it.newText).hasMatch ();
-      if (!it.safe) it.note = warn (TR::tr ("not a valid locator"));
+      if (!it.safe) it.note = warn (nbm::SettingsImportDialog::tr ("not a valid locator"));
       it.prefillKey = "grid";
       it.prefillValue = it.newText;
       add (it);
@@ -403,7 +404,7 @@ namespace
         {
           enumFrom<IARURegions::Region> (oldv ("Region"), &o);
           Item it;
-          it.label = TR::tr ("IARU region");
+          it.label = nbm::SettingsImportDialog::tr ("IARU region");
           it.newText = regionText (r);
           it.oldText = regionText (o);
           it.safe = true;
@@ -418,7 +419,7 @@ namespace
         it.newText = text (key);
         it.oldText = oldv (key).toString ();
         it.safe = !it.newText.isEmpty () && audioPresent (mode, it.newText);
-        if (!it.safe) it.note = warn (TR::tr ("no sound card with this name on this computer"));
+        if (!it.safe) it.note = warn (nbm::SettingsImportDialog::tr ("no sound card with this name on this computer"));
         it.prefillKey = pk;
         it.prefillValue = it.newText;
         add (it);
@@ -434,10 +435,10 @@ namespace
         it.prefillValue = it.newText;
         add (it);
       };
-    audio (TR::tr ("Sound card input"), "SoundInName", QAudio::AudioInput, "audio_in");
-    channel (TR::tr ("Input channel"), "AudioInputChannel", "audio_in_channel");
-    audio (TR::tr ("Sound card output"), "SoundOutName", QAudio::AudioOutput, "audio_out");
-    channel (TR::tr ("Output channel"), "AudioOutputChannel", "audio_out_channel");
+    audio (nbm::SettingsImportDialog::tr ("Sound card input"), "SoundInName", QAudio::AudioInput, "audio_in");
+    channel (nbm::SettingsImportDialog::tr ("Input channel"), "AudioInputChannel", "audio_in_channel");
+    audio (nbm::SettingsImportDialog::tr ("Sound card output"), "SoundOutName", QAudio::AudioOutput, "audio_out");
+    channel (nbm::SettingsImportDialog::tr ("Output channel"), "AudioOutputChannel", "audio_out_channel");
 
     // radio: il nome deve esistere nell'elenco di NBMODES (Hamlib di versioni diverse, JTDX ha il suo)
     QString portType;
@@ -446,19 +447,19 @@ namespace
     if (!rigSrc.isEmpty ())
       {
         Item it;
-        it.label = TR::tr ("Radio");
+        it.label = nbm::SettingsImportDialog::tr ("Radio");
         it.newText = rigSrc;
         it.oldText = oldv ("Rig").toString ();
         if (rig.isEmpty ())
           {
             it.importable = false;
-            it.note = warn (TR::tr ("this model is not in the NBMODES radio list: choose it by hand in Settings › Radio"));
+            it.note = warn (nbm::SettingsImportDialog::tr ("this model is not in the NBMODES radio list: choose it by hand in Settings › Radio"));
           }
         else
           {
             it.newText = rig;
             it.safe = true;
-            it.note = TR::tr ("the radio is reconnected when you press OK in Settings: check the PTT");
+            it.note = nbm::SettingsImportDialog::tr ("the radio is reconnected when you press OK in Settings: check the PTT");
             it.prefillKey = "rig";
             it.prefillValue = rig;
           }
@@ -471,17 +472,17 @@ namespace
         auto const key = portType == "network" ? "CATNetworkPort" : portType == "usb" ? "CATUSBPort"
           : portType == "tci" ? "CATTCIPort" : "CATSerialPort";
         Item it;
-        it.label = TR::tr ("CAT port");
+        it.label = nbm::SettingsImportDialog::tr ("CAT port");
         it.newText = text (key);
         it.oldText = oldv (key).toString ();
         it.safe = !rig.isEmpty ();
         if (portType == "serial" && !it.newText.isEmpty () && !serialPresent (ports, it.newText))
           {
             it.safe = false;
-            it.note = warn (TR::tr ("%1 not found on this computer: tick it only if you will connect it").arg (it.newText));
+            it.note = warn (nbm::SettingsImportDialog::tr ("%1 not found on this computer: tick it only if you will connect it").arg (it.newText));
           }
         else if (rig.isEmpty ())
-          it.note = TR::tr ("goes with the radio model: check it by hand");
+          it.note = nbm::SettingsImportDialog::tr ("goes with the radio model: check it by hand");
         it.prefillKey = "cat_port";
         it.prefillValue = it.newText;
         it.catPortType = portType;
@@ -492,7 +493,7 @@ namespace
         if (vals.contains ("CATSerialRate"))
           {
             Item it;
-            it.label = TR::tr ("CAT baud rate");
+            it.label = nbm::SettingsImportDialog::tr ("CAT baud rate");
             it.newText = QString::number (vals.value ("CATSerialRate").toInt ());
             it.oldText = QString::number (oldv ("CATSerialRate", 4800).toInt ());
             it.safe = !rig.isEmpty ();
@@ -520,11 +521,11 @@ namespace
           };
         int v {0};
         bool f = enumFrom<TransceiverFactory::DataBits> (vals.value ("CATDataBits"), &v);
-        enumItem (TR::tr ("Data bits"), "CATDataBits", TransceiverFactory::default_data_bits, v, f, &dataBitsText, "data_bits");
+        enumItem (nbm::SettingsImportDialog::tr ("Data bits"), "CATDataBits", TransceiverFactory::default_data_bits, v, f, &dataBitsText, "data_bits");
         f = enumFrom<TransceiverFactory::StopBits> (vals.value ("CATStopBits"), &v);
-        enumItem (TR::tr ("Stop bits"), "CATStopBits", TransceiverFactory::default_stop_bits, v, f, &stopBitsText, "stop_bits");
+        enumItem (nbm::SettingsImportDialog::tr ("Stop bits"), "CATStopBits", TransceiverFactory::default_stop_bits, v, f, &stopBitsText, "stop_bits");
         f = enumFrom<TransceiverFactory::Handshake> (vals.value ("CATHandshake"), &v);
-        enumItem (TR::tr ("Handshake"), "CATHandshake", TransceiverFactory::handshake_default, v, f, &handshakeText, "handshake");
+        enumItem (nbm::SettingsImportDialog::tr ("Handshake"), "CATHandshake", TransceiverFactory::handshake_default, v, f, &handshakeText, "handshake");
       }
     {
       int p {0}, o {TransceiverFactory::PTT_method_VOX};
@@ -532,12 +533,12 @@ namespace
         {
           enumFrom<TransceiverFactory::PTTMethod> (oldv ("PTTMethod"), &o);
           Item it;
-          it.label = TR::tr ("PTT method");
+          it.label = nbm::SettingsImportDialog::tr ("PTT method");
           it.newText = pttText (p);
           it.oldText = pttText (o);
           it.safe = true;
           if (p == TransceiverFactory::PTT_method_DTR || p == TransceiverFactory::PTT_method_RTS)
-            it.note = TR::tr ("check the PTT port before transmitting");
+            it.note = nbm::SettingsImportDialog::tr ("check the PTT port before transmitting");
           it.prefillKey = "ptt";
           it.prefillValue = it.newText;
           add (it);
@@ -545,12 +546,12 @@ namespace
     }
     {
       Item it;
-      it.label = TR::tr ("PTT port");
+      it.label = nbm::SettingsImportDialog::tr ("PTT port");
       it.newText = text ("PTTport");
       it.oldText = oldv ("PTTport").toString ();
       bool const isSerial = it.newText.startsWith ("COM", Qt::CaseInsensitive) || it.newText.startsWith ("/dev/");
       it.safe = !isSerial || serialPresent (ports, it.newText);
-      if (!it.safe) it.note = warn (TR::tr ("%1 not found on this computer: tick it only if you will connect it").arg (it.newText));
+      if (!it.safe) it.note = warn (nbm::SettingsImportDialog::tr ("%1 not found on this computer: tick it only if you will connect it").arg (it.newText));
       it.prefillKey = "ptt_port";
       it.prefillValue = it.newText;
       add (it);
@@ -561,7 +562,7 @@ namespace
         {
           enumFrom<TransceiverFactory::SplitMode> (oldv ("SplitMode"), &o);
           Item it;
-          it.label = TR::tr ("Split operation");
+          it.label = nbm::SettingsImportDialog::tr ("Split operation");
           it.newText = splitText (s);
           it.oldText = splitText (o);
           it.safe = true;
@@ -575,7 +576,7 @@ namespace
         // solo l'intervallo: i bit alti (potenza/ROS, audio TCI) restano quelli di NBMODES
         int const n = vals.value ("Polling").toInt () & 0x7fff;
         Item it;
-        it.label = TR::tr ("CAT poll interval (s)");
+        it.label = nbm::SettingsImportDialog::tr ("CAT poll interval (s)");
         it.newText = QString::number (n);
         it.oldText = QString::number (oldv ("Polling", 0).toInt () & 0x7fff);
         it.safe = n > 0;
@@ -585,11 +586,11 @@ namespace
       }
     {
       Item it;
-      it.label = TR::tr ("UDP server");
+      it.label = nbm::SettingsImportDialog::tr ("UDP server");
       it.newText = text ("UDPServer");
       it.oldText = oldv ("UDPServer", "127.0.0.1").toString ();
       it.safe = false;
-      it.note = TR::tr ("it may point to JTAlert or GridTracker: tick it only if NBMODES should send there too");
+      it.note = nbm::SettingsImportDialog::tr ("it may point to JTAlert or GridTracker: tick it only if NBMODES should send there too");
       it.prefillKey = "udp_server";
       it.prefillValue = it.newText;
       add (it);
@@ -598,12 +599,12 @@ namespace
       {
         auto const port = vals.value ("UDPServerPort").toUInt ();
         Item it;
-        it.label = TR::tr ("UDP server port");
+        it.label = nbm::SettingsImportDialog::tr ("UDP server port");
         it.newText = QString::number (port);
         it.oldText = QString::number (oldv ("UDPServerPort", 2237).toUInt ());
         it.importable = port > 0 && port < 65536;
         it.safe = it.importable;
-        if (!it.importable) it.note = warn (TR::tr ("not a valid port"));
+        if (!it.importable) it.note = warn (nbm::SettingsImportDialog::tr ("not a valid port"));
         it.prefillKey = "udp_port";
         it.prefillValue = port;
         add (it);
@@ -620,8 +621,8 @@ namespace
         it.prefillValue = b;
         add (it);
       };
-    boolItem (TR::tr ("Spot to PSK Reporter"), "PSKReporter", false, "psk_reporter");
-    boolItem (TR::tr ("Prompt me to log QSO"), "PromptToLog", false, "prompt_to_log");
+    boolItem (nbm::SettingsImportDialog::tr ("Spot to PSK Reporter"), "PSKReporter", false, "psk_reporter");
+    boolItem (nbm::SettingsImportDialog::tr ("Prompt me to log QSO"), "PromptToLog", false, "prompt_to_log");
     // IC8TEM-Claude (4/12, import impostazioni): AutoLog da solo non basta, in NBMODES (come in WSJT-X)
     // registra senza chiedere fuori dai contest solo con ContestingOnly spento: si importano insieme.
     // WSJT-X: AutoLog + ContestingOnly (default true); JTDX: AutoQSOLogging registra sempre, quindi
@@ -634,10 +635,10 @@ namespace
         bool const oldB = oldv ("AutoLog", true).toBool ();
         bool const oldContest = oldv ("ContestingOnly", true).toBool ();
         auto txt = [] (bool on, bool contestOnly) {
-            return !on ? onOff (false) : contestOnly ? TR::tr ("on, contests only") : TR::tr ("on, every QSO");
+            return !on ? onOff (false) : contestOnly ? nbm::SettingsImportDialog::tr ("on, contests only") : nbm::SettingsImportDialog::tr ("on, every QSO");
           };
         Item it;
-        it.label = TR::tr ("Log QSO automatically");
+        it.label = nbm::SettingsImportDialog::tr ("Log QSO automatically");
         it.newText = txt (b, contest);
         it.oldText = txt (oldB, oldContest);
         it.safe = true;
@@ -650,26 +651,26 @@ namespace
     if (scan.frequencyList)
       {
         Item it;
-        it.label = TR::tr ("Frequency list");
-        it.newText = TR::tr ("present");
+        it.label = nbm::SettingsImportDialog::tr ("Frequency list");
+        it.newText = nbm::SettingsImportDialog::tr ("present");
         it.importable = false;
-        it.note = warn (TR::tr ("not imported: NBMODES keeps its own band plan"));
+        it.note = warn (nbm::SettingsImportDialog::tr ("not imported: NBMODES keeps its own band plan"));
         L.items << it;
       }
     if (scan.otherConfigurations > 0)
       {
         Item it;
-        it.label = TR::tr ("Other configurations");
+        it.label = nbm::SettingsImportDialog::tr ("Other configurations");
         it.newText = QString::number (scan.otherConfigurations);
         it.importable = false;
-        it.note = warn (TR::tr ("not read: only the configuration in use is imported"));
+        it.note = warn (nbm::SettingsImportDialog::tr ("not read: only the configuration in use is imported"));
         L.items << it;
       }
     {
       Item it;
-      it.label = TR::tr ("Macros, colours, log uploads, passwords");
+      it.label = nbm::SettingsImportDialog::tr ("Macros, colours, log uploads, passwords");
       it.importable = false;
-      it.note = TR::tr ("never imported");
+      it.note = nbm::SettingsImportDialog::tr ("never imported");
       L.items << it;
     }
     return L;
@@ -684,7 +685,7 @@ namespace
     L.file = nbm::MshvSettings::settingsFolder (src.path);
     if (L.file.isEmpty ())
       {
-        L.error = TR::tr ("No MSHV settings in %1 (settings/ms_settings not found)").arg (QDir::toNativeSeparators (src.path));
+        L.error = nbm::SettingsImportDialog::tr ("No MSHV settings in %1 (settings/ms_settings not found)").arg (QDir::toNativeSeparators (src.path));
         return L;
       }
     QString err;
@@ -709,22 +710,22 @@ namespace
 
     {
       Item it;
-      it.label = TR::tr ("Callsign");
+      it.label = nbm::SettingsImportDialog::tr ("Callsign");
       it.newText = value ("macr_my_call").toUpper ();
       it.oldText = oldv ("MyCall").toString ();
       it.safe = callRe ().match (it.newText).hasMatch ();
-      if (!it.safe) it.note = warn (TR::tr ("not a valid callsign"));
+      if (!it.safe) it.note = warn (nbm::SettingsImportDialog::tr ("not a valid callsign"));
       it.prefillKey = "callsign";
       it.prefillValue = it.newText;
       add (it);
     }
     {
       Item it;
-      it.label = TR::tr ("Locator");
+      it.label = nbm::SettingsImportDialog::tr ("Locator");
       it.newText = value ("macr_my_loc").toUpper ();
       it.oldText = oldv ("MyGrid").toString ();
       it.safe = gridRe ().match (it.newText).hasMatch ();
-      if (!it.safe) it.note = warn (TR::tr ("not a valid locator"));
+      if (!it.safe) it.note = warn (nbm::SettingsImportDialog::tr ("not a valid locator"));
       it.prefillKey = "grid";
       it.prefillValue = it.newText;
       add (it);
@@ -732,10 +733,10 @@ namespace
     if (!value ("macr_reg").isEmpty ())
       {
         Item it;
-        it.label = TR::tr ("IARU region");
+        it.label = nbm::SettingsImportDialog::tr ("IARU region");
         it.newText = value ("macr_reg");
         it.importable = false;
-        it.note = warn (TR::tr ("MSHV numbers the regions its own way: set it by hand"));
+        it.note = warn (nbm::SettingsImportDialog::tr ("MSHV numbers the regions its own way: set it by hand"));
         L.items << it;
       }
     auto audio = [&] (QString const& label, QString const& key, QAudio::Mode mode, QString const& oldKey, QString const& pk) {
@@ -744,20 +745,20 @@ namespace
         it.newText = value (key);
         it.oldText = oldv (oldKey).toString ();
         it.safe = !it.newText.isEmpty () && audioPresent (mode, it.newText);
-        if (!it.safe) it.note = warn (TR::tr ("no sound card with this name on this computer"));
+        if (!it.safe) it.note = warn (nbm::SettingsImportDialog::tr ("no sound card with this name on this computer"));
         it.prefillKey = pk;
         it.prefillValue = it.newText;
         add (it);
       };
-    audio (TR::tr ("Sound card input"), "default_device_alsa", QAudio::AudioInput, "SoundInName", "audio_in");
-    audio (TR::tr ("Sound card output"), "default_out_dev", QAudio::AudioOutput, "SoundOutName", "audio_out");
+    audio (nbm::SettingsImportDialog::tr ("Sound card input"), "default_device_alsa", QAudio::AudioInput, "SoundInName", "audio_in");
+    audio (nbm::SettingsImportDialog::tr ("Sound card output"), "default_out_dev", QAudio::AudioOutput, "SoundOutName", "audio_out");
     if (!value ("default_in_channel").isEmpty ())
       {
         Item it;
-        it.label = TR::tr ("Input channel");
+        it.label = nbm::SettingsImportDialog::tr ("Input channel");
         it.newText = value ("default_in_channel");
         it.importable = false;
-        it.note = warn (TR::tr ("meaning not verified: set it by hand"));
+        it.note = warn (nbm::SettingsImportDialog::tr ("meaning not verified: set it by hand"));
         L.items << it;
       }
     QString portType;
@@ -766,18 +767,18 @@ namespace
     if (!rigSrc.isEmpty ())
       {
         Item it;
-        it.label = TR::tr ("Radio");
+        it.label = nbm::SettingsImportDialog::tr ("Radio");
         it.newText = rigSrc;
         it.oldText = oldv ("Rig").toString ();
         if (rig.isEmpty ())
           {
             it.importable = false;
-            it.note = warn (TR::tr ("MSHV has its own radio list: choose the model by hand in Settings › Radio"));
+            it.note = warn (nbm::SettingsImportDialog::tr ("MSHV has its own radio list: choose the model by hand in Settings › Radio"));
           }
         else
           {
             it.newText = rig;
-            it.note = TR::tr ("MSHV has its own radio list: tick it only if it is really the same model");
+            it.note = nbm::SettingsImportDialog::tr ("MSHV has its own radio list: tick it only if it is really the same model");
             it.prefillKey = "rig";
             it.prefillValue = rig;
           }
@@ -790,7 +791,7 @@ namespace
         bool const present = !port.isEmpty () && serialPresent (ports, port);
         {
           Item it;
-          it.label = TR::tr ("CAT port");
+          it.label = nbm::SettingsImportDialog::tr ("CAT port");
           it.newText = port;
           it.oldText = oldv ("CATSerialPort").toString ();
           // IC8TEM-Claude (4/12, import impostazioni): senza il modello riconosciuto la COM finirebbe
@@ -798,9 +799,9 @@ namespace
           QString nbmType;
           config.nbm_rig_lookup (config.rig_name (), &nbmType);
           it.safe = present && (!rig.isEmpty () || nbmType == "serial");
-          it.note = !present ? warn (TR::tr ("%1 not found on this computer: tick it only if you will connect it").arg (port))
-            : rig.isEmpty () && nbmType != "serial" ? warn (TR::tr ("the NBMODES radio does not use a serial port: choose the radio model by hand first"))
-            : TR::tr ("choose the radio model by hand if it is not the right one");
+          it.note = !present ? warn (nbm::SettingsImportDialog::tr ("%1 not found on this computer: tick it only if you will connect it").arg (port))
+            : rig.isEmpty () && nbmType != "serial" ? warn (nbm::SettingsImportDialog::tr ("the NBMODES radio does not use a serial port: choose the radio model by hand first"))
+            : nbm::SettingsImportDialog::tr ("choose the radio model by hand if it is not the right one");
           it.prefillKey = "cat_port";
           it.prefillValue = port;
           it.catPortType = "serial";
@@ -811,7 +812,7 @@ namespace
         if (num && baud > 0)
           {
             Item it;
-            it.label = TR::tr ("CAT baud rate");
+            it.label = nbm::SettingsImportDialog::tr ("CAT baud rate");
             it.newText = QString::number (baud);
             it.oldText = QString::number (oldv ("CATSerialRate", 4800).toInt ());
             it.safe = present;
@@ -826,11 +827,11 @@ namespace
       int o {TransceiverFactory::PTT_method_VOX};
       enumFrom<TransceiverFactory::PTTMethod> (oldv ("PTTMethod"), &o);
       Item it;
-      it.label = TR::tr ("PTT method");
+      it.label = nbm::SettingsImportDialog::tr ("PTT method");
       it.newText = ms.ptt ();
       it.oldText = pttText (o);
       it.safe = true;
-      if (it.newText == "DTR" || it.newText == "RTS") it.note = TR::tr ("check the PTT port before transmitting");
+      if (it.newText == "DTR" || it.newText == "RTS") it.note = nbm::SettingsImportDialog::tr ("check the PTT port before transmitting");
       it.prefillKey = "ptt";
       it.prefillValue = it.newText;
       add (it);
@@ -839,7 +840,7 @@ namespace
       {
         bool const b = value ("prompt_log_qso") == "1";
         Item it;
-        it.label = TR::tr ("Prompt me to log QSO");
+        it.label = nbm::SettingsImportDialog::tr ("Prompt me to log QSO");
         it.newText = onOff (b);
         it.oldText = onOff (oldv ("PromptToLog", false).toBool ());
         it.safe = true;
@@ -851,22 +852,22 @@ namespace
       {
         bool const b = value ("psk_spot_val") == "1";
         Item it;
-        it.label = TR::tr ("Spot to PSK Reporter");
+        it.label = nbm::SettingsImportDialog::tr ("Spot to PSK Reporter");
         it.newText = onOff (b);
         it.oldText = onOff (oldv ("PSKReporter", false).toBool ());
         it.safe = false;
-        it.note = TR::tr ("meaning not verified: tick it only if you are sure");
+        it.note = nbm::SettingsImportDialog::tr ("meaning not verified: tick it only if you are sure");
         it.prefillKey = "psk_reporter";
         it.prefillValue = b;
         add (it);
       }
     {
       Item it;
-      it.label = TR::tr ("UDP server");
+      it.label = nbm::SettingsImportDialog::tr ("UDP server");
       it.newText = value ("udp_broad_server");
       it.oldText = oldv ("UDPServer", "127.0.0.1").toString ();
       it.safe = false;
-      it.note = TR::tr ("it may point to JTAlert or GridTracker: tick it only if NBMODES should send there too");
+      it.note = nbm::SettingsImportDialog::tr ("it may point to JTAlert or GridTracker: tick it only if NBMODES should send there too");
       it.prefillKey = "udp_server";
       it.prefillValue = it.newText;
       add (it);
@@ -877,12 +878,12 @@ namespace
       if (num)
         {
           Item it;
-          it.label = TR::tr ("UDP server port");
+          it.label = nbm::SettingsImportDialog::tr ("UDP server port");
           it.newText = QString::number (port);
           it.oldText = QString::number (oldv ("UDPServerPort", 2237).toUInt ());
           it.importable = port > 0 && port < 65536;
           it.safe = it.importable;
-          if (!it.importable) it.note = warn (TR::tr ("not a valid port"));
+          if (!it.importable) it.note = warn (nbm::SettingsImportDialog::tr ("not a valid port"));
           it.prefillKey = "udp_port";
           it.prefillValue = port;
           add (it);
@@ -894,15 +895,15 @@ namespace
       if (num)
         {
           Item it;
-          it.label = TR::tr ("Network rig server port");
+          it.label = nbm::SettingsImportDialog::tr ("Network rig server port");
           it.newText = QString::number (port);
           it.oldText = settings->value ("NBM/RigctldPort", 4532).toString ();
           it.importable = port > 0 && port < 65536;
           // IC8TEM-Claude (4/12, import impostazioni): non passa dalle Impostazioni (si salva subito,
           // Annulla non lo scarta): mai spuntata di default, e la nota lo dice
           it.safe = false;
-          it.note = it.importable ? warn (TR::tr ("rigctld server, Tools menu: saved at once (not through Settings), used from the next start"))
-                                  : warn (TR::tr ("not a valid port"));
+          it.note = it.importable ? warn (nbm::SettingsImportDialog::tr ("rigctld server, Tools menu: saved at once (not through Settings), used from the next start"))
+                                  : warn (nbm::SettingsImportDialog::tr ("not a valid port"));
           it.nbmKey = "NBM/RigctldPort";
           it.nbmValue = port;
           add (it);
@@ -910,9 +911,9 @@ namespace
     }
     {
       Item it;
-      it.label = TR::tr ("Macros, colours, other MSHV settings");
+      it.label = nbm::SettingsImportDialog::tr ("Macros, colours, other MSHV settings");
       it.importable = false;
-      it.note = TR::tr ("never imported");
+      it.note = nbm::SettingsImportDialog::tr ("never imported");
       L.items << it;
     }
     return L;
@@ -1025,7 +1026,7 @@ namespace nbm
             c0->setData (Qt::UserRole, i);
             auto * c1 = new QTableWidgetItem {it.oldText};
             auto * c2 = new QTableWidgetItem {it.newText};
-            auto * c3 = new QTableWidgetItem {it.same () ? TR::tr ("same value") : it.note};
+            auto * c3 = new QTableWidgetItem {it.same () ? nbm::SettingsImportDialog::tr ("same value") : it.note};
             for (auto * c : {c1, c2, c3}) c->setFlags (Qt::ItemIsEnabled);
             if (it.same ()) for (auto * c : {c0, c1, c2, c3}) c->setForeground (grey);
             else if (!it.importable || it.note.startsWith (QString {"⚠"})) c3->setForeground (orange);

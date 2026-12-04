@@ -36,7 +36,8 @@ namespace
   char const * const kKeyAccount = "aggiornamenti";
   QByteArray const kMagic {"NBMPKG1\n"};
   // testi tradotti nello stesso contesto della finestra principale (wsjtx_it.ts)
-  QString T (char const * s) {return QCoreApplication::translate ("MainWindow", s);}
+  // IC8TEM-Claude (4/12, L2a): niente piu' funzione T(): lupdate non vedeva i testi passati a T() e
+  // non li metteva negli altri .ts; ora ogni chiamata e' QCoreApplication::translate ("MainWindow", ...)
 
   struct Parsed
   {
@@ -84,7 +85,7 @@ namespace nbm
   {
     timer_->setInterval (30 * 60 * 1000);
     connect (timer_, &QTimer::timeout, this, [this] {checkNow (false);});
-    status_ = T ("Not checked yet");
+    status_ = QCoreApplication::translate ("MainWindow", "Not checked yet");
   }
 
   bool Updater::enabled () const {return settings_->value ("NBM/Update/Enabled", true).toBool ();}
@@ -139,7 +140,7 @@ namespace nbm
   void Updater::start ()
   {
 #ifndef Q_OS_WIN
-    setStatus (T ("Automatic updates are only available on Windows"));
+    setStatus (QCoreApplication::translate ("MainWindow", "Automatic updates are only available on Windows"));
     return;
 #endif
     QTimer::singleShot (90 * 1000, this, [this] {checkNow (false);});
@@ -156,7 +157,7 @@ namespace nbm
     if (ready () && !manual) return;   // gia' pronto: si aspetta il momento giusto per riavviare
     busy_ = true;
     manual_ = manual;
-    setStatus (T ("Checking GitHub…"));
+    setStatus (QCoreApplication::translate ("MainWindow", "Checking GitHub…"));
     QNetworkRequest rq {QUrl {kRepoApi}};
     rq.setRawHeader ("Accept", "application/vnd.github+json");
     rq.setRawHeader ("User-Agent", QString {"NBMODES-IC8TEM/%1"}.arg (current_).toUtf8 ());
@@ -175,8 +176,8 @@ namespace nbm
       {
         busy_ = false;
         LOG_WARN ("AGGIORNAMENTO: GitHub non risponde (" << http << ", " << reply->errorString ().toStdString () << ")");
-        setStatus (http == 401 ? T ("The GitHub token is not valid or has expired")
-                               : T ("GitHub not reachable: %1").arg (reply->errorString ()));
+        setStatus (http == 401 ? QCoreApplication::translate ("MainWindow", "The GitHub token is not valid or has expired")
+                               : QCoreApplication::translate ("MainWindow", "GitHub not reachable: %1").arg (reply->errorString ()));
         return;
       }
     bool const collaudo = channel () == "collaudo";
@@ -211,18 +212,18 @@ namespace nbm
         busy_ = false;
         LOG_INFO ("AGGIORNAMENTO: nessuna versione piu' recente di " << current_.toStdString () << " (canale "
                   << channel ().toStdString () << (haveToken ? ", con token" : ", senza token") << ", bozze viste " << drafts << ")");
-        setStatus (collaudo && !haveToken ? T ("Up to date among public versions; test versions need the GitHub token")
-                                          : T ("Up to date (%1), checked at %2").arg (current_, QDateTime::currentDateTime ().toString ("HH:mm")));
+        setStatus (collaudo && !haveToken ? QCoreApplication::translate ("MainWindow", "Up to date among public versions; test versions need the GitHub token")
+                                          : QCoreApplication::translate ("MainWindow", "Up to date (%1), checked at %2").arg (current_, QDateTime::currentDateTime ().toString ("HH:mm")));
         return;
       }
     if (bestVersion == stagedVersion_)
       {
         busy_ = false;
-        setStatus (T ("Version %1 ready: NBMODES restarts by itself when you are not transmitting").arg (bestVersion));
+        setStatus (QCoreApplication::translate ("MainWindow", "Version %1 ready: NBMODES restarts by itself when you are not transmitting").arg (bestVersion));
         return;
       }
     LOG_INFO ("AGGIORNAMENTO: trovata la " << bestVersion.toStdString () << ", la scarico");
-    setStatus (T ("Downloading %1…").arg (bestVersion));
+    setStatus (QCoreApplication::translate ("MainWindow", "Downloading %1…").arg (bestVersion));
     download (bestUrl, bestVersion, bestDigest);
   }
 
@@ -259,7 +260,7 @@ namespace nbm
     if (reply->error () != QNetworkReply::NoError)
       {
         LOG_WARN ("AGGIORNAMENTO: scaricamento della " << version.toStdString () << " non riuscito: " << reply->errorString ().toStdString ());
-        setStatus (T ("Download of %1 failed: %2").arg (version, reply->errorString ()));
+        setStatus (QCoreApplication::translate ("MainWindow", "Download of %1 failed: %2").arg (version, reply->errorString ()));
         return;
       }
     auto const data = reply->readAll ();
@@ -268,7 +269,7 @@ namespace nbm
       {
         LOG_WARN ("AGGIORNAMENTO: SHA-256 della " << version.toStdString () << " non corrisponde (GitHub "
                   << digest.toStdString () << ", scaricato " << sha.toStdString () << "): scartato");
-        setStatus (T ("Package %1 discarded: checksum does not match").arg (version));
+        setStatus (QCoreApplication::translate ("MainWindow", "Package %1 discarded: checksum does not match").arg (version));
         return;
       }
     QString const dir = QDir {stagingRoot ()}.filePath (version);
@@ -277,7 +278,7 @@ namespace nbm
     if (!unpack (data, dir, &error))
       {
         LOG_WARN ("AGGIORNAMENTO: pacchetto " << version.toStdString () << " non valido: " << error.toStdString ());
-        setStatus (T ("Package %1 not valid: %2").arg (version, error));
+        setStatus (QCoreApplication::translate ("MainWindow", "Package %1 not valid: %2").arg (version, error));
         QDir {dir}.removeRecursively ();
         return;
       }
@@ -285,7 +286,7 @@ namespace nbm
     stagedDir_ = dir;
     LOG_INFO ("AGGIORNAMENTO: " << version.toStdString () << " pronta (" << data.size () / 1024 << " kB, SHA-256 verificato) in "
               << QDir::toNativeSeparators (dir).toStdString ());
-    setStatus (T ("Version %1 ready: NBMODES restarts by itself when you are not transmitting").arg (version));
+    setStatus (QCoreApplication::translate ("MainWindow", "Version %1 ready: NBMODES restarts by itself when you are not transmitting").arg (version));
     Q_EMIT updateReady (version);
   }
 
@@ -373,13 +374,13 @@ namespace nbm
       {
         LOG_WARN ("AGGIORNAMENTO: la cartella " << QDir::toNativeSeparators (inst).toStdString ()
                   << " non e' scrivibile senza amministratore: serve una volta l'installatore della rc4r o successiva");
-        setStatus (T ("The folder %1 is not writable: install once by hand a version from rc4r on, then updates are silent")
+        setStatus (QCoreApplication::translate ("MainWindow", "The folder %1 is not writable: install once by hand a version from rc4r on, then updates are silent")
                    .arg (QDir::toNativeSeparators (inst)));
         return false;
       }
     if (runningInstances () > 1)
       {
-        setStatus (T ("Version %1 ready: waiting until the other NBMODES windows are closed").arg (stagedVersion_));
+        setStatus (QCoreApplication::translate ("MainWindow", "Version %1 ready: waiting until the other NBMODES windows are closed").arg (stagedVersion_));
         return false;
       }
     auto const pid = QString::number (QCoreApplication::applicationPid ());
@@ -408,7 +409,7 @@ namespace nbm
     QSaveFile f {path};
     if (!f.open (QIODevice::WriteOnly) || f.write (script.toLocal8Bit ()) < 0 || !f.commit ())
       {
-        setStatus (T ("Cannot write the update script"));
+        setStatus (QCoreApplication::translate ("MainWindow", "Cannot write the update script"));
         return false;
       }
     QProcess p;
@@ -417,7 +418,7 @@ namespace nbm
     p.setCreateProcessArgumentsModifier ([] (QProcess::CreateProcessArguments * a) {a->flags |= CREATE_NO_WINDOW;});
     if (!p.startDetached ())
       {
-        setStatus (T ("Cannot start the update script"));
+        setStatus (QCoreApplication::translate ("MainWindow", "Cannot start the update script"));
         return false;
       }
     settings_->setValue ("NBM/Update/Pending", stagedVersion_);
@@ -442,7 +443,7 @@ namespace nbm
       {
         LOG_INFO ("AGGIORNAMENTO riuscito: dalla " << from.toStdString () << " alla " << current_.toStdString ()
                   << " · " << applyLog.toStdString ());
-        setStatus (T ("Updated from %1 to %2").arg (from, current_));
+        setStatus (QCoreApplication::translate ("MainWindow", "Updated from %1 to %2").arg (from, current_));
         settings_->remove ("NBM/Update/Pending");
         settings_->remove ("NBM/Update/PendingFrom");
         settings_->remove ("NBM/Update/PendingTries");
@@ -459,11 +460,11 @@ namespace nbm
         settings_->setValue ("NBM/Update/Failed", failed);
         settings_->remove ("NBM/Update/Pending");
         settings_->remove ("NBM/Update/PendingTries");
-        setStatus (T ("Update to %1 failed twice: it will not be retried (see the verbose log)").arg (pending));
+        setStatus (QCoreApplication::translate ("MainWindow", "Update to %1 failed twice: it will not be retried (see the verbose log)").arg (pending));
       }
     else
       {
-        setStatus (T ("Update to %1 did not complete: retrying").arg (pending));
+        setStatus (QCoreApplication::translate ("MainWindow", "Update to %1 did not complete: retrying").arg (pending));
       }
   }
 }

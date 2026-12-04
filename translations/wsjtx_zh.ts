@@ -2,361 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_CN">
 <context>
-    <name></name>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="187"/>
-        <source>Could not copy %1 to %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="206"/>
-        <source>Could not read %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="241"/>
-        <source>Could not write %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="277"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="281"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="286"/>
-        <source>default</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="285"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="290"/>
-        <source>None</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="286"/>
-        <source>Hardware</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="290"/>
-        <source>Rig</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="290"/>
-        <source>Fake It</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="298"/>
-        <source>All</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="298"/>
-        <source>Region %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="300"/>
-        <source>on</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="300"/>
-        <source>off</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="380"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="712"/>
-        <source>Callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="384"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="716"/>
-        <source>not a valid callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="391"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="723"/>
-        <source>Locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="395"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="727"/>
-        <source>not a valid locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="406"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="735"/>
-        <source>IARU region</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="421"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="747"/>
-        <source>no sound card with this name on this computer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="437"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="752"/>
-        <source>Sound card input</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="438"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="757"/>
-        <source>Input channel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="439"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="753"/>
-        <source>Sound card output</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="440"/>
-        <source>Output channel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="449"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="769"/>
-        <source>Radio</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="455"/>
-        <source>this model is not in the NBMODES radio list: choose it by hand in Settings › Radio</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="461"/>
-        <source>the radio is reconnected when you press OK in Settings: check the PTT</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="474"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="793"/>
-        <source>CAT port</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="481"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="553"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="801"/>
-        <source>%1 not found on this computer: tick it only if you will connect it</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="484"/>
-        <source>goes with the radio model: check it by hand</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="495"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="814"/>
-        <source>CAT baud rate</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="523"/>
-        <source>Data bits</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="525"/>
-        <source>Stop bits</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="527"/>
-        <source>Handshake</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="535"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="829"/>
-        <source>PTT method</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="540"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="833"/>
-        <source>check the PTT port before transmitting</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="548"/>
-        <source>PTT port</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="564"/>
-        <source>Split operation</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="578"/>
-        <source>CAT poll interval (s)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="588"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="865"/>
-        <source>UDP server</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="592"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="869"/>
-        <source>it may point to JTAlert or GridTracker: tick it only if NBMODES should send there too</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="601"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="880"/>
-        <source>UDP server port</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="606"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="885"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="905"/>
-        <source>not a valid port</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="623"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="854"/>
-        <source>Spot to PSK Reporter</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="624"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="842"/>
-        <source>Prompt me to log QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="637"/>
-        <source>on, contests only</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="637"/>
-        <source>on, every QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="640"/>
-        <source>Log QSO automatically</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="653"/>
-        <source>Frequency list</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="654"/>
-        <source>present</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="656"/>
-        <source>not imported: NBMODES keeps its own band plan</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="662"/>
-        <source>Other configurations</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="665"/>
-        <source>not read: only the configuration in use is imported</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="670"/>
-        <source>Macros, colours, log uploads, passwords</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="672"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="915"/>
-        <source>never imported</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="687"/>
-        <source>No MSHV settings in %1 (settings/ms_settings not found)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="738"/>
-        <source>MSHV numbers the regions its own way: set it by hand</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="760"/>
-        <source>meaning not verified: set it by hand</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="775"/>
-        <source>MSHV has its own radio list: choose the model by hand in Settings › Radio</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="780"/>
-        <source>MSHV has its own radio list: tick it only if it is really the same model</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="802"/>
-        <source>the NBMODES radio does not use a serial port: choose the radio model by hand first</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="803"/>
-        <source>choose the radio model by hand if it is not the right one</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="858"/>
-        <source>meaning not verified: tick it only if you are sure</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="897"/>
-        <source>Network rig server port</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="904"/>
-        <source>rigctld server, Tools menu: saved at once (not through Settings), used from the next start</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="913"/>
-        <source>Macros, colours, other MSHV settings</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1028"/>
-        <source>same value</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>AbstractLogWindow</name>
     <message>
         <location filename="../widgets/AbstractLogWindow.cpp" line="171"/>
@@ -2096,7 +1741,7 @@ TCI-client1 and TCI-client2 each remember their own address.</source>
     </message>
     <message>
         <source>TCI Server:</source>
-        <translation>TCI 服务器:</translation>
+        <translation type="vanished">TCI 服务器:</translation>
     </message>
     <message>
         <source>Optional hostname and port of TCI service.
@@ -2105,7 +1750,7 @@ Formats:
 	hostname:port
 	IPv4-address:port
 	[IPv6-address]:port</source>
-        <translation>可选主机名和TCI服务端口.
+        <translation type="vanished">可选主机名和TCI服务端口.
 为无线电设备合理默认值保留空白.
 格式:
 	主机名:端口
@@ -2398,7 +2043,7 @@ Reverted Hamlib will be used after restart</source>
     </message>
     <message>
         <source>Error in network address</source>
-        <translation>网络IP错误</translation>
+        <translation type="vanished">网络IP错误</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7361"/>
@@ -3006,23 +2651,23 @@ Error: %2 - %3</source>
     </message>
     <message>
         <source>Contents entries must be a JSON array</source>
-        <translation>输入内容必须是JSON数组</translation>
+        <translation type="vanished">输入内容必须是JSON数组</translation>
     </message>
     <message>
         <source>Contents entries must have a valid type</source>
-        <translation>输入内容必须具有有效的类型</translation>
+        <translation type="vanished">输入内容必须具有有效的类型</translation>
     </message>
     <message>
         <source>Contents entries must have a valid name</source>
-        <translation>输入内容必须具有有效的名称</translation>
+        <translation type="vanished">输入内容必须具有有效的名称</translation>
     </message>
     <message>
         <source>Contents entries must be JSON objects</source>
-        <translation>输入内容必须是JSON对象</translation>
+        <translation type="vanished">输入内容必须是JSON对象</translation>
     </message>
     <message>
         <source>Contents directories must be relative and within &quot;%1&quot;</source>
-        <translation>目录内容必须是相对的并且在 &quot;%1&quot;</translation>
+        <translation type="vanished">目录内容必须是相对的并且在 &quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="320"/>
@@ -4399,11 +4044,11 @@ Error: %2 - %3</source>
     </message>
     <message>
         <source>Loaded Frequencies from %1</source>
-        <translation>载入频率来自 %1</translation>
+        <translation type="vanished">载入频率来自 %1</translation>
     </message>
     <message>
         <source>Entries Valid/Skipped %1</source>
-        <translation>有效/跳过 的条目 %1</translation>
+        <translation type="vanished">有效/跳过 的条目 %1</translation>
     </message>
 </context>
 <context>
@@ -4542,7 +4187,7 @@ Error: %2 - %3</source>
     </message>
     <message>
         <source>Ham Radio Deluxe: sent an unrecognised mode</source>
-        <translation>Ham Radio Deluxe: 发送了一个无法识别的模式</translation>
+        <translation type="vanished">Ham Radio Deluxe: 发送了一个无法识别的模式</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="525"/>
@@ -7208,11 +6853,11 @@ Yellow when too low</source>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If orange or red there has been a rig control failure, click to reset and read the dial frequency.  S implies split mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;如果橙色或红色出现表示无线电设备控制故障, 请单击以重置并读取频率. S 表示异频模式.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;如果橙色或红色出现表示无线电设备控制故障, 请单击以重置并读取频率. S 表示异频模式.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>If orange or red there has been a rig control failure, click to reset and read the dial frequency. S implies split mode.</source>
-        <translation>如果橙色或红色出现表示无线电设备控制故障, 请单击以重置并读取频率. S 表示异频模式.</translation>
+        <translation type="vanished">如果橙色或红色出现表示无线电设备控制故障, 请单击以重置并读取频率. S 表示异频模式.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5252"/>
@@ -8365,7 +8010,7 @@ Double-click to reset to the standard 73 message</source>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Q65 mode.&lt;br&gt; Right-click to switch to Q65 Pileup mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切换到 Q65 模式. &lt;br&gt;右键单击切换到 Q65 Pileup 模式.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切换到 Q65 模式. &lt;br&gt;右键单击切换到 Q65 Pileup 模式.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5036"/>
@@ -8563,7 +8208,7 @@ Double-click to reset to the standard 73 message</source>
     </message>
     <message>
         <source>Erase wsjtx_log.adi</source>
-        <translation>删除通联日志 wsjtx_log.adi</translation>
+        <translation type="vanished">删除通联日志 wsjtx_log.adi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5702"/>
@@ -9250,7 +8895,7 @@ Double-click to reset to the standard 73 message</source>
     </message>
     <message>
         <source>Error Scanning ADIF Log</source>
-        <translation>扫描 ADIF 日志错误</translation>
+        <translation type="vanished">扫描 ADIF 日志错误</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1292"/>
@@ -9697,11 +9342,11 @@ Double-click to reset to the standard 73 message</source>
     </message>
     <message>
         <source>Error Killing jt9.exe Process</source>
-        <translation>错误终止 jt9.exe 进程</translation>
+        <translation type="vanished">错误终止 jt9.exe 进程</translation>
     </message>
     <message>
         <source>KillByName return code: %1</source>
-        <translation>按名称终止返回代码: %1</translation>
+        <translation type="vanished">按名称终止返回代码: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1773"/>
@@ -10387,7 +10032,7 @@ to ensure the signal is clean and not distorted.</source>
     </message>
     <message>
         <source>Scanned ADIF log, %1 worked-before records created. CTY: %2</source>
-        <translation>扫描 ADIF 日志, %1 创建曾经通联记录. CTY: %2</translation>
+        <translation type="vanished">扫描 ADIF 日志, %1 创建曾经通联记录. CTY: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7003"/>
@@ -11004,6 +10649,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
 CALL3.TXT已经存在, 你想替换它吗?</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_qso.cpp" line="237"/>
         <source>Warning:  DX Call field is empty.</source>
         <translation>警告:  DX 呼号字段为空.</translation>
     </message>
@@ -11019,7 +10665,7 @@ CALL3.TXT已经存在, 你想替换它吗?</translation>
     </message>
     <message>
         <source>Cannot open &quot;%1&quot;</source>
-        <translation>无法打开 &quot;%1&quot;</translation>
+        <translation type="vanished">无法打开 &quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11904"/>
@@ -11629,7 +11275,7 @@ CALL3.TXT已经存在, 你想替换它吗?</translation>
     </message>
     <message>
         <source>Are you sure you want to erase file wsjtx_log.adi?</source>
-        <translation>是否确实要擦除 wsjtx_log.adi 文件?</translation>
+        <translation type="vanished">是否确实要擦除 wsjtx_log.adi 文件?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12906"/>
@@ -15223,7 +14869,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
 Transmission was stopped
 
 Check your antenna</source>
-        <translation>驻波比大于 2.5 !!!
+        <translation type="vanished">驻波比大于 2.5 !!!
 
 发射已停止
 
@@ -16265,6 +15911,102 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1154"/>
         <source>Remove from the queue</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="88"/>
+        <source>Not checked yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="143"/>
+        <source>Automatic updates are only available on Windows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="160"/>
+        <source>Checking GitHub…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="179"/>
+        <source>The GitHub token is not valid or has expired</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="180"/>
+        <source>GitHub not reachable: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="215"/>
+        <source>Up to date among public versions; test versions need the GitHub token</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="216"/>
+        <source>Up to date (%1), checked at %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="222"/>
+        <location filename="../widgets/NbmUpdater.cpp" line="289"/>
+        <source>Version %1 ready: NBMODES restarts by itself when you are not transmitting</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="226"/>
+        <source>Downloading %1…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="263"/>
+        <source>Download of %1 failed: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="272"/>
+        <source>Package %1 discarded: checksum does not match</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="281"/>
+        <source>Package %1 not valid: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="377"/>
+        <source>The folder %1 is not writable: install once by hand a version from rc4r on, then updates are silent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="383"/>
+        <source>Version %1 ready: waiting until the other NBMODES windows are closed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="412"/>
+        <source>Cannot write the update script</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="421"/>
+        <source>Cannot start the update script</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="446"/>
+        <source>Updated from %1 to %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="463"/>
+        <source>Update to %1 failed twice: it will not be retried (see the verbose log)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="467"/>
+        <source>Update to %1 did not complete: retrying</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -17453,11 +17195,11 @@ Error(%2): %3</source>
     </message>
     <message>
         <source>Only use HTTP:</source>
-        <translation>仅使用 HTTP:</translation>
+        <translation type="vanished">仅使用 HTTP:</translation>
     </message>
     <message>
         <source>Check this if you get SSL/TLS errors</source>
-        <translation>如果您收到SSL/TLS错误, 请选择此项</translation>
+        <translation type="vanished">如果您收到SSL/TLS错误, 请选择此项</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="127"/>
@@ -18052,7 +17794,7 @@ Error(%2): %3</source>
     </message>
     <message>
         <source>TCI failed set mode</source>
-        <translation>TCI设置模式失败</translation>
+        <translation type="vanished">TCI设置模式失败</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1803"/>
@@ -18522,7 +18264,7 @@ Error(%2): %3</source>
     </message>
     <message>
         <source>Wide Graph</source>
-        <translation>频谱瀑布图</translation>
+        <translation type="vanished">频谱瀑布图</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="582"/>
@@ -18535,19 +18277,19 @@ Error(%2): %3</source>
     <name>WorkedBefore</name>
     <message>
         <source>Invalid ADIF field %0: %1</source>
-        <translation>无效的ADIF字段 %0: %1</translation>
+        <translation type="vanished">无效的ADIF字段 %0: %1</translation>
     </message>
     <message>
         <source>Malformed ADIF field %0: %1</source>
-        <translation>格式不正确的ADIF字段 %0: %1</translation>
+        <translation type="vanished">格式不正确的ADIF字段 %0: %1</translation>
     </message>
     <message>
         <source>Invalid ADIF header</source>
-        <translation>无效的ADIF标头</translation>
+        <translation type="vanished">无效的ADIF标头</translation>
     </message>
     <message>
         <source>Error opening ADIF log file for read: %0</source>
-        <translation>打开ADIF日志文件进行读取时出错: %0</translation>
+        <translation type="vanished">打开ADIF日志文件进行读取时出错: %0</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="663"/>
@@ -19627,7 +19369,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enter the service port number of the UDP server that WSJT-X should send updates to. If this is zero no updates will be sent.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;输入WSJT-X应该向其发送更新的UDP服务器的服务端口号. 如果该值为零则不会发送任何更新.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;输入WSJT-X应该向其发送更新的UDP服务器的服务端口号. 如果该值为零则不会发送任何更新.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2760"/>
@@ -19892,11 +19634,11 @@ both here.</source>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use TCI Audio when available.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用TCI音频 (如果可用).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用TCI音频 (如果可用).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Use TCI Audio (restart required)</source>
-        <translation>使用TCI音频 (需要重新启动)</translation>
+        <translation type="vanished">使用TCI音频 (需要重新启动)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2086"/>
@@ -20274,7 +20016,7 @@ and DX Grid fields when a 73 or free text message is sent.</source>
     </message>
     <message>
         <source>Network Services</source>
-        <translation>网络服务</translation>
+        <translation type="vanished">网络服务</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2643"/>
@@ -20298,23 +20040,23 @@ and DX Grid fields when a 73 or free text message is sent.</source>
     </message>
     <message>
         <source>UDP Server</source>
-        <translation>UDP服务器</translation>
+        <translation type="vanished">UDP服务器</translation>
     </message>
     <message>
         <source>UDP Server:</source>
-        <translation>UDP服务器:</translation>
+        <translation type="vanished">UDP服务器:</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Optional hostname of network service to receive decodes.&lt;/p&gt;&lt;p&gt;Formats:&lt;/p&gt;&lt;ul style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;hostname&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv4 address&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv6 address&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv4 multicast group address&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv6 multicast group address&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Clearing this field will disable the broadcasting of UDP status updates.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;接收解码的网络服务的可选主机名称.&lt;/p&gt;&lt;p&gt;格式:&lt;/p&gt;&lt;ul style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;主机名称&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv4 address&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv6 地址&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv4多点传送组地址&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv6 多点传送组地址&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;清除此字段将禁用UDP状态更新的广播.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;接收解码的网络服务的可选主机名称.&lt;/p&gt;&lt;p&gt;格式:&lt;/p&gt;&lt;ul style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;主机名称&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv4 address&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv6 地址&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv4多点传送组地址&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv6 多点传送组地址&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;清除此字段将禁用UDP状态更新的广播.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>UDP Server port number:</source>
-        <translation>UDP服务器端口:</translation>
+        <translation type="vanished">UDP服务器端口:</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;With this enabled WSJT-X will accept certain requests back from a UDP server that receives decode messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用此功能后，WSJT-X 将接受来自接收解码消息的 UDP 服务器的某些请求.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用此功能后，WSJT-X 将接受来自接收解码消息的 UDP 服务器的某些请求.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2807"/>
@@ -20343,31 +20085,31 @@ and DX Grid fields when a 73 or free text message is sent.</source>
     </message>
     <message>
         <source>Secondary UDP Server (deprecated)</source>
-        <translation>辅助 UDP 服务器 (已弃用)</translation>
+        <translation type="vanished">辅助 UDP 服务器 (已弃用)</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When checked, WSJT-X will broadcast a logged contact in ADIF format to the configured hostname and port. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;选中后，WSJT-X 将以 ADIF 格式将记录的联系广播到配置的主机名和端口. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;选中后，WSJT-X 将以 ADIF 格式将记录的联系广播到配置的主机名和端口. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Enable logged contact ADIF broadcast</source>
-        <translation>启用记录联系 ADIF 广播</translation>
+        <translation type="vanished">启用记录联系 ADIF 广播</translation>
     </message>
     <message>
         <source>Server name or IP address:</source>
-        <translation>服务器名称或 IP 地址:</translation>
+        <translation type="vanished">服务器名称或 IP 地址:</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Optional host name of N1MM Logger+ program to receive ADIF UDP broadcasts. This is usually &apos;localhost&apos; or ip address 127.0.0.1&lt;/p&gt;&lt;p&gt;Formats:&lt;/p&gt;&lt;ul style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;hostname&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv4 address&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv6 address&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv4 multicast group address&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv6 multicast group address&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Clearing this field will disable broadcasting of ADIF information via UDP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;N1MM Logger+ 程序的可选电脑主机, 用于接收 ADIF UDP 广播. 这通常是 &apos;localhost&apos; 或 IP地址 127.0.0.1&lt;/p&gt;&lt;p&gt;格式:&lt;/p&gt;&lt;ul style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;主机名称&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv4 地址&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv6 address&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv4 多播组地址&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv6 多播组地址&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;清除此字段将禁用通过 UDP 广播 ADIF 信息.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;N1MM Logger+ 程序的可选电脑主机, 用于接收 ADIF UDP 广播. 这通常是 &apos;localhost&apos; 或 IP地址 127.0.0.1&lt;/p&gt;&lt;p&gt;格式:&lt;/p&gt;&lt;ul style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;主机名称&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv4 地址&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv6 address&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv4 多播组地址&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;IPv6 多播组地址&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;清除此字段将禁用通过 UDP 广播 ADIF 信息.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Server port number:</source>
-        <translation>服务器端口号：</translation>
+        <translation type="vanished">服务器端口号：</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enter the port number that WSJT-X should use for UDP broadcasts of ADIF log information. For N1MM Logger+, this value should be 2333. If this is zero,  no updates will be broadcast.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;输入 WSJT-X 应用于 ADIF 日志信息的 UDP 广播的端口号. 对于 N1MM Logger+, 此值应为 2333. 如果为零, 将不会广播任何更新.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;输入 WSJT-X 应用于 ADIF 日志信息的 UDP 广播的端口号. 对于 N1MM Logger+, 此值应为 2333. 如果为零, 将不会广播任何更新.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2976"/>
@@ -20492,7 +20234,7 @@ Right click for insert and delete options.</source>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click to scan the wsjtx_log.adi ADIF file again for worked before information&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;单击以再次扫描wsjtx_log.adi ADIF文件，获取以前工作过的信息&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;单击以再次扫描wsjtx_log.adi ADIF文件，获取以前工作过的信息&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3461"/>
@@ -21951,15 +21693,15 @@ Choose Retry after closing the other instance.</source>
     </message>
     <message>
         <source>Unable to create shared memory segment</source>
-        <translation>无法创建共享内存段</translation>
+        <translation type="vanished">无法创建共享内存段</translation>
     </message>
     <message>
         <source>Sub-process error</source>
-        <translation>子进程错误</translation>
+        <translation type="vanished">子进程错误</translation>
     </message>
     <message>
         <source>Failed to close orphaned jt9 process</source>
-        <translation>无法关闭遗留的jt9进程</translation>
+        <translation type="vanished">无法关闭遗留的jt9进程</translation>
     </message>
     <message>
         <location filename="../revision_utils.cpp" line="138"/>
@@ -22975,131 +22717,479 @@ Choose Retry after closing the other instance.</source>
 <context>
     <name>nbm::SettingsImportDialog</name>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="946"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="947"/>
         <source>%1 (%2 configurations)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="964"/>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="966"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="965"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="967"/>
         <source>Import settings from WSJT-X / JTDX / MSHV</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="973"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="974"/>
         <source>Other .ini file…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="974"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="975"/>
         <source>MSHV folder…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="985"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="986"/>
         <source>Parameter</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="985"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="986"/>
         <source>NBMODES now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="985"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="986"/>
         <source>Imported</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="985"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="986"/>
         <source>Note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="993"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="994"/>
         <source>The files of the other program are only read: a copy is kept in %1. Before anything changes, the NBMODES settings are copied there too. Nothing is deleted. Nothing is ticked unless it is safe and different; the values are only saved when you press OK in Settings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1000"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1001"/>
         <source>Import selected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1046"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1047"/>
         <source>No WSJT-X, JTDX or MSHV settings found on this computer: choose a file or a folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1059"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1060"/>
         <source>%1: %2
 Values are read from the file as %3 last saved it: if %3 is open now, close it first to get the latest values.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1073"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1074"/>
         <source>WSJT-X or JTDX settings file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1075"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1076"/>
         <source>Settings (*.ini)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1080"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1081"/>
         <source>This is a settings file of NBMODES itself.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1087"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1088"/>
         <source>MSHV folder (the one with settings/ms_settings)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1091"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="688"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1092"/>
         <source>No MSHV settings in %1 (settings/ms_settings not found)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1121"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="188"/>
+        <source>Could not copy %1 to %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="207"/>
+        <source>Could not read %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="242"/>
+        <source>Could not write %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="278"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="282"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="287"/>
+        <source>default</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="286"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
+        <source>None</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="287"/>
+        <source>Hardware</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
+        <source>Rig</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
+        <source>Fake It</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
+        <source>All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
+        <source>Region %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="301"/>
+        <source>on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="301"/>
+        <source>off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="381"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="713"/>
+        <source>Callsign</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="385"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="717"/>
+        <source>not a valid callsign</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="392"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="724"/>
+        <source>Locator</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="396"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="728"/>
+        <source>not a valid locator</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="407"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="736"/>
+        <source>IARU region</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="422"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="748"/>
+        <source>no sound card with this name on this computer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="438"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="753"/>
+        <source>Sound card input</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="439"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="758"/>
+        <source>Input channel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="440"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="754"/>
+        <source>Sound card output</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="441"/>
+        <source>Output channel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="450"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="770"/>
+        <source>Radio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="456"/>
+        <source>this model is not in the NBMODES radio list: choose it by hand in Settings › Radio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="462"/>
+        <source>the radio is reconnected when you press OK in Settings: check the PTT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="475"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="794"/>
+        <source>CAT port</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="482"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="554"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="802"/>
+        <source>%1 not found on this computer: tick it only if you will connect it</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="485"/>
+        <source>goes with the radio model: check it by hand</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="496"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="815"/>
+        <source>CAT baud rate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="524"/>
+        <source>Data bits</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="526"/>
+        <source>Stop bits</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="528"/>
+        <source>Handshake</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="536"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="830"/>
+        <source>PTT method</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="541"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="834"/>
+        <source>check the PTT port before transmitting</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="549"/>
+        <source>PTT port</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="565"/>
+        <source>Split operation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="579"/>
+        <source>CAT poll interval (s)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="589"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="866"/>
+        <source>UDP server</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="593"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="870"/>
+        <source>it may point to JTAlert or GridTracker: tick it only if NBMODES should send there too</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="602"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="881"/>
+        <source>UDP server port</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="607"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="886"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="906"/>
+        <source>not a valid port</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="624"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="855"/>
+        <source>Spot to PSK Reporter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="625"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="843"/>
+        <source>Prompt me to log QSO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="638"/>
+        <source>on, contests only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="638"/>
+        <source>on, every QSO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="641"/>
+        <source>Log QSO automatically</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="654"/>
+        <source>Frequency list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="655"/>
+        <source>present</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="657"/>
+        <source>not imported: NBMODES keeps its own band plan</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="663"/>
+        <source>Other configurations</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="666"/>
+        <source>not read: only the configuration in use is imported</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="671"/>
+        <source>Macros, colours, log uploads, passwords</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="673"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="916"/>
+        <source>never imported</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="739"/>
+        <source>MSHV numbers the regions its own way: set it by hand</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="761"/>
+        <source>meaning not verified: set it by hand</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="776"/>
+        <source>MSHV has its own radio list: choose the model by hand in Settings › Radio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="781"/>
+        <source>MSHV has its own radio list: tick it only if it is really the same model</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="803"/>
+        <source>the NBMODES radio does not use a serial port: choose the radio model by hand first</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="804"/>
+        <source>choose the radio model by hand if it is not the right one</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="859"/>
+        <source>meaning not verified: tick it only if you are sure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="898"/>
+        <source>Network rig server port</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="905"/>
+        <source>rigctld server, Tools menu: saved at once (not through Settings), used from the next start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="914"/>
+        <source>Macros, colours, other MSHV settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1029"/>
+        <source>same value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1122"/>
         <source>Nothing selected: nothing has been changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1132"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1133"/>
         <source>Could not save a copy of the NBMODES settings to %1: nothing has been imported.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1195"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1196"/>
         <source>The chosen values will be filled in Settings: press &quot;Open settings&quot;, check them and press OK to keep them (Cancel or &quot;Later&quot; discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1196"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1197"/>
         <source>Settings opens now with the chosen values filled in: check them and press OK to keep them (Cancel discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1199"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1200"/>
         <source>Not imported, the NBMODES radio uses another kind of port (choose the radio model first): %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1202"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1203"/>
         <source>Saved at once, used from the next start of NBMODES: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1203"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1204"/>
         <source>Nothing has been changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/NbmSettingsImport.cpp" line="1204"/>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="1205"/>
         <source>Copies: %1</source>
         <translation type="unfinished"></translation>
     </message>
