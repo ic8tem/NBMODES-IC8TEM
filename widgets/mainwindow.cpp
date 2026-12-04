@@ -11796,11 +11796,15 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
       MessageBox::warning_message (this, tr ("Log file error"),
                                    tr ("Cannot write to \"%1\"").arg (m_logBook.path ()));
     }
+  else
+    {
+      // IC8TEM-Claude (4/12, JTDX-2): toglie dai Ricercati nominativo/entità/locatore appena loggati,
+      // solo se il QSO è davvero nel log (se la scrittura fallisce resta anche il promemoria)
+      nbmWantedQsoLogged (call, grid);
+    }
 
   // #1 FT8 Activity: ogni QSO loggato in FT8/FT4 entra nel tabellone (QSO e moltiplicatori)
   if (mode.startsWith ("FT", Qt::CaseInsensitive)) nbmActivityLogged (grid);
-  // IC8TEM-Claude (4/12, JTDX-2): toglie dai Ricercati nominativo/entità/locatore appena loggati
-  nbmWantedQsoLogged (call, grid);
 
   m_messageClient->qso_logged (QSO_date_off, call, grid, dial_freq, mode, rpt_sent, rpt_received
                                , tx_power, comments, name, QSO_date_on, operator_call, my_call, my_grid

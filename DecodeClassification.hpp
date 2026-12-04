@@ -140,9 +140,9 @@ inline DecodeClassification classifyDecode (DecodedText const& decoded, QString 
   // NBMODES (C7): Ricercato, DXpedition, decodifica incerta
   {
     auto const entityName = result.entity ? result.entity->dxcc.name : QString {};
-    // IC8TEM-Claude (4/12, JTDX-2): anche le voci locatore (JN70) dei Ricercati
+    // IC8TEM-Claude (4/12, JTDX-2): anche le voci locatore (JN70), in entrambi gli elenchi come dice l'aiuto
     if (nbm::wantedList ().matches (result.sender, entityName, result.grid)) result.highlights.push_back (Highlight::Wanted);
-    if (nbm::dxpeditionList ().matches (result.sender, entityName)) result.highlights.push_back (Highlight::DXpedition);
+    if (nbm::dxpeditionList ().matches (result.sender, entityName, result.grid))result.highlights.push_back (Highlight::DXpedition);
     if (decoded.isLowConfidence ()) result.highlights.push_back (Highlight::Uncertain);
   }
   if (lotw && lotw->user (result.sender)) result.highlights.push_back (Highlight::LotW);
