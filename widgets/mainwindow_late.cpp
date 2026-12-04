@@ -12,6 +12,7 @@
 #include "Logger.hpp"
 #include "widgets/NbmMshvEngine.hpp"
 #include "widgets/NbmPskValidate.hpp"
+#include "widegraph.h"
 #include <QCoreApplication>
 #include <QDateTime>
 #include <QDir>
@@ -26,6 +27,10 @@
 #include "commons.h"
 
 extern dec_data_t& dec_data;
+extern bool filtered;   // stato per riga del display (mainwindow.cpp)
+extern bool ignored;
+extern bool m_muted;
+extern bool pounce;
 
 namespace
 {
@@ -321,14 +326,27 @@ void MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines,
         }
       m_nbmLateSeen[msg] = QDateTime::currentMSecsSinceEpoch ();
       // gli stessi filtri delle righe normali (LoTW, gia' lavorati, continenti, Filtri, parole chiave)
+      // IC8TEM-Claude (4/12, PE1GIX: «non mi ha mostrato pe1gix dove fosse, e comunque lo ha chiamato»):
+      // una riga per me nascosta dai filtri non si butta (come nel percorso normale va nella finestra
+      // a destra, alla MA e all'auto-sequenza); resta nascosta solo in Attivita' di banda
+      bool hideLeft = false;
       {
         DecodedText const dt {l};
         auto const f = decodeFilterDecision (dt, false, nullptr);
-        if (!f.continueProcessing || f.filtered || (m_nbmFilter.enabled && m_nbmFilter.forDecodes && !nbmFilterAccepts (dt)))
+        bool const keywordReject = !f.continueProcessing;   // lista nera/bianca: si scarta come nel percorso normale
+        bool const nbmReject = m_nbmFilter.enabled && m_nbmFilter.forDecodes && !nbmFilterAccepts (dt);
+        if (keywordReject || f.filtered || nbmReject)
           {
-            ++hidden;
-            LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): nuova ma nascosta dai filtri: " << l.toStdString ());
-            continue;
+            // revisione: solo i filtri di visibilita' (continenti, gia' lavorati, LoTW...) lasciano passare la
+            // riga per me; lista nera/bianca e Filtri la scartano sempre
+            if (keywordReject || nbmReject || !nbmLateRouting (dt).forUs)
+              {
+                ++hidden;
+                LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): nuova ma nascosta dai filtri: " << l.toStdString ());
+                continue;
+              }
+            hideLeft = true;
+            LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): per me, nascosta dai filtri solo in Attivita' di banda: " << l.toStdString ());
           }
       }
       ++added;
@@ -349,7 +367,13 @@ void MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines,
       LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): nuova " << line.toStdString ());
       m_nbmSecondChannelLine = true;
       m_nbmLateLine = true;
+      m_nbmLateHideLeft = hideLeft;
+      // 4/12: «filtered», «ignored» e «m_muted» sono globali e li azzera solo il decoder normale riga per
+      // riga: la riga tardiva ereditava quelli dell'ultima decodifica del periodo (spesso nascosta) e spariva
+      filtered = ignored = false;
+      m_muted = false;
       nbmFastDecodeLine (line);
+      m_nbmLateHideLeft = false;
       m_nbmLateLine = false;
       m_nbmSecondChannelLine = false;
     }
@@ -421,4 +445,27 @@ bool MainWindow::nbmLatePlausible (QString const& message, QString * why)
     }
   if (!calls) {*why = "nessun nominativo"; return false;}
   return true;
+}
+
+// instradamento della riga tardiva verso la finestra a destra: la stessa regola del percorso normale
+// (DecodeOutputPlan::decideRouting: per me, sulla frequenza RX, Fox/Hound)
+DecodeOutputPlan::RoutingDecision MainWindow::nbmLateRouting (DecodedText const& dt) const
+{
+  DecodeOutputPlan::RoutingContext c;
+  c.mode = m_mode;
+  c.specOp = m_specOp;
+  c.myCall = m_config.my_callsign ();
+  c.baseCall = Radio::base_callsign (c.myCall);
+  c.hisCall = m_hisCall;
+  c.rxFrequency = ui->RxFreqSpinBox->value ();
+  c.wideGraphRxFrequency = m_wideGraph->rxFreq ();
+  c.q65Tolerance = ui->sbFtol->value ();
+  c.enableVhfFeatures = m_config.enable_VHF_features ();
+  return DecodeOutputPlan::decideRouting (dt, dt, false, c);
+}
+
+// come nel percorso normale: niente finestra a destra durante il pounce o con Best S+P armato in FT4
+bool MainWindow::nbmLateShowRight (DecodedText const& dt) const
+{
+  return nbmLateRouting (dt).displayRight && !pounce && (!m_bestSP.armed () || m_mode != "FT4");
 }

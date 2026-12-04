@@ -3641,6 +3641,15 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
       == DecodedMessageReaction::ReactionDisposition::IgnoreDecode) return;
 
   updateRespondTarget(decodedtext, text, pounce, m_dateTimeSeqStart, m_diskData);
+  // IC8TEM-Claude (4/12, PE1GIX): per la riga della fase tardiva i filtri di Attivita' di banda li ha gia'
+  // applicati nbmLateIngest (gli stessi delle righe normali); quelli qui sopra sono le regole MSK144.
+  // Se e' per me (o sulla mia frequenza RX) va anche nella finestra a destra, come nel percorso normale
+  bool nbmLateRight = false;
+  if (m_nbmLateLine)
+    {
+      filtered = m_nbmLateHideLeft;
+      nbmLateRight = nbmLateShowRight (decodedtext);
+    }
   // show distance and bearing for MSK144
   if (!filtered or m_config.filters_for_Wait_and_Pounce_only()) {
       QString distance;
@@ -3748,6 +3757,12 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
           applyHighlighting(decodedtext, ui->decodedTextBrowser2, false, play_Wanted, play_DXcall);
       }
   }
+  if (nbmLateRight)
+    {
+      ui->decodedTextBrowser2->displayDecodedText (decodedtext, m_config.my_callsign (), m_mode, m_config.DXCC (),
+        m_logBook, nominalRxBand (), m_config.ppfx (), false, false, 0.0, false, -99, "", m_muted);
+      applyHighlighting (decodedtext, ui->decodedTextBrowser2, false, play_Wanted, play_DXcall);
+    }
 
 
   // highlight orange and blue callsigns for MSK144

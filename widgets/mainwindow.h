@@ -1364,6 +1364,9 @@ private:
   QString m_nbmLateUtc;
   bool m_nbmLatePending {false};
   bool m_nbmLateLine {false};
+  bool m_nbmLateHideLeft {false};   // riga tardiva per me nascosta dai filtri: solo finestra a destra
+  DecodeOutputPlan::RoutingDecision nbmLateRouting (DecodedText const&) const;
+  bool nbmLateShowRight (DecodedText const&) const;
   QPointer<nbm::MshvEngine> m_nbmLateMshv;
   QStringList m_nbmLateMshvLines;
   QString m_nbmLateMshvUtc;
