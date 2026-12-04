@@ -228,6 +228,9 @@ void MainWindow::nbmBandScheduleSetup ()
       for (auto const& b : *m_config.bands ()) if (ft8.contains (b)) bands << b;
       auto * d = new nbm::BandScheduleDialog {&m_nbmBandSched, bands, this};
       d->setAttribute (Qt::WA_DeleteOnClose);
+      // IC8TEM-Claude (4/12, JTDX-2): modale, così l'interruttore del menu non può cambiare
+      // a finestra aperta (con OK la casella letta all'apertura lo riscriverebbe)
+      d->setModal (true);
       connect (d, &nbm::BandScheduleDialog::changed, this, [this] {
           m_nbmBandSched.save (m_settings);
           m_nbmBandSchedDoneHour = -1;   // tabella cambiata: rivaluto l'ora in corso
@@ -244,14 +247,32 @@ void MainWindow::nbmBandScheduleSetup ()
 
 void MainWindow::nbmBandScheduleTick ()
 {
-  if (!m_nbmBandSched.on || m_mode != "FT8") return;
-  auto const nowUtc = QDateTime::currentDateTimeUtc ();
-  auto const nowMs = nowUtc.toMSecsSinceEpoch ();
+  auto const nowMs = QDateTime::currentMSecsSinceEpoch ();
   // memorizzo quando ho visto l'ultima volta TX abilitato/in corso: serve a capire se un
   // QSO lasciato a metà (stato di sequenza non a CQ) è davvero ancora in corso
   if (m_transmitting || m_auto || ui->autoButton->isChecked () || ui->tuneButton->isChecked ())
     m_nbmBandSchedBusyMs = nowMs;
+  // IC8TEM-Claude (4/12, JTDX-2): anche un QSO appena impostato (doppio clic: stato e
+  // nominativo DX cambiati) senza Enable TX conta come attività. Lo seguo anche a programma
+  // spento, così all'accensione lo stato vecchio non sembra un cambio
+  auto const qsoSig = QString::number (static_cast<int> (m_QSOProgress)) + ' ' + ui->dxCallEntry->text ();
+  if (qsoSig != m_nbmBandSchedLastQso)
+    {
+      if (!m_nbmBandSchedLastQso.isNull () && m_QSOProgress != CALLING) m_nbmBandSchedBusyMs = nowMs;
+      m_nbmBandSchedLastQso = qsoSig;
+    }
+  if (!m_nbmBandSched.on || m_mode != "FT8") return;
 
+  // IC8TEM-Claude (4/12, JTDX-2): il minuteTimer gira libero e può scattare fino a ~1 s prima
+  // del minuto; se sono in anticipo aspetto il confine, così leggo l'ora nuova e il cambio
+  // cade sul bordo del periodo e non un minuto dopo
+  auto const msInMinute = nowMs % (60 * 1000);
+  if (msInMinute > 30 * 1000)
+    {
+      QTimer::singleShot (static_cast<int> (60 * 1000 - msInMinute) + 100, this, &MainWindow::nbmBandScheduleTick);
+      return;
+    }
+  auto const nowUtc = QDateTime::fromMSecsSinceEpoch (nowMs, Qt::UTC);
   int const h = nowUtc.time ().hour ();
   if (h == m_nbmBandSchedDoneHour) return;
   auto const target = m_nbmBandSched.bandForHour (h);
@@ -266,7 +287,11 @@ void MainWindow::nbmBandScheduleTick ()
   bool const qsoOpen = m_QSOProgress != CALLING && m_QSOProgress != SIGNOFF
     && nowMs - m_nbmBandSchedBusyMs < 3 * 60 * 1000;
   char const * why = nullptr;
-  if (m_transmitting) why = "in trasmissione";
+  // IC8TEM-Claude (4/12, JTDX-2): a Monitor spento o con la radio lasciata all'operatore
+  // (modo cambiato dal pannello) la manopola non si tocca, come negli altri cambi automatici
+  if (!m_monitoring) why = "Monitor spento";
+  else if (m_config.radio_mode_yielded ()) why = "modo della radio cambiato dall'operatore";
+  else if (m_transmitting) why = "in trasmissione";
   else if (ui->tuneButton->isChecked ()) why = "Tune attivo";
   else if (m_auto || ui->autoButton->isChecked ()) why = "Enable TX attivo";
   else if (qsoOpen) why = "QSO in corso";

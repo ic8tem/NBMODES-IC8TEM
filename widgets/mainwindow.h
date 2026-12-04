@@ -1429,6 +1429,7 @@ private:
   int m_nbmBandSchedDoneHour {-1};     // ora UTC già sistemata (cambio fatto o non dovuto)
   int m_nbmBandSchedWarnHour {-1};     // ora UTC per cui ho già scritto «rinviato» nel log
   qint64 m_nbmBandSchedBusyMs {0};     // ultima volta (ms UTC) che ho visto TX abilitato o in corso
+  QString m_nbmBandSchedLastQso;        // stato QSO + nominativo DX visti al minuto precedente
   QPointer<QListWidget> m_nbmMaList;
   // slot simultanei (come il Fox): uno stato di QSO per slot, un'onda sola con tutti i messaggi
   struct NbmMaSlot
