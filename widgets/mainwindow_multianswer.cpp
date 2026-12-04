@@ -267,9 +267,10 @@ void MainWindow::nbmMaTxStarted ()
 
 bool MainWindow::nbmMaRecentlyLogged (QString const& call) const
 {
-  qint64 const period = qint64 ((m_TRperiod > 0 ? m_TRperiod : 15.0) * 1000.0);
+  // IC8TEM-Claude (4/12, log 13:00-13:01 G4NSO: «rispondi subito» 56 s dopo la registrazione = doppione nella
+  // 1.3.5; con 4 periodi la 1.3.7 lo evitava per 4 s): 10 minuti, come la pulizia dell'elenco
   auto const it = m_nbmMaLogged.constFind (Radio::base_callsign (call));
-  return it != m_nbmMaLogged.cend () && QDateTime::currentMSecsSinceEpoch () - it.value () < 4 * period;
+  return it != m_nbmMaLogged.cend () && QDateTime::currentMSecsSinceEpoch () - it.value () < 600000;
 }
 
 void MainWindow::nbmMaQsoLogged (QString const& loggedCall)
