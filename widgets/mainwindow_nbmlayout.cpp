@@ -36,6 +36,7 @@
 #include <QFontMetrics>
 #include <QScrollBar>
 #include <QStyle>
+#include <QStyleOptionFrame>   // IC8TEM-Claude (4/12, layout 1.3.12 corretto)
 #include <QTextDocument>
 #include "displaytext.h"
 #include <functional>
@@ -492,14 +493,31 @@ namespace
       w_ = w;
       updateGeometry ();
     }
+    // IC8TEM-Claude (4/12, layout 1.3.12 corretto): anche la larghezza preferita e' fissata dalla
+    // scelta (la disposizione meno compatta), non dalla disposizione corrente: se seguisse la
+    // disposizione, cambiare disposizione cambierebbe la larghezza della colonna e la scelta
+    // potrebbe saltare avanti e indietro a ogni ridimensionamento
+    void setWidthHint (int w)
+    {
+      if (w == h_) return;
+      h_ = w;
+      updateGeometry ();
+    }
     QSize minimumSizeHint () const override
     {
       QSize s = QWidget::minimumSizeHint ();
       if (w_ >= 0) s.setWidth (w_);
       return s;
     }
+    QSize sizeHint () const override
+    {
+      QSize s = QWidget::sizeHint ();
+      if (h_ >= 0) s.setWidth (std::max (h_, w_));
+      return s;
+    }
   private:
     int w_ {-1};
+    int h_ {-1};
   };
 
   // larghezza minima vera di un riquadro dopo uno spostamento di widget: i layout annidati tengono in
@@ -3482,7 +3500,7 @@ void MainWindow::nbmFitMainArrangement ()
   if (qso->isHidden ())
     {
       // vista SWL: niente scheda, nessun vincolo di larghezza; si aggiorna solo la colonna destra
-      if (leftCol) leftCol->setMinWidthHint (-1);
+      if (leftCol) {leftCol->setMinWidthHint (-1); leftCol->setWidthHint (-1);}
       nbmSetMainArrangement (mk.qsoRight, mk.txColumn);
       return;
     }
@@ -3578,11 +3596,14 @@ void MainWindow::nbmFitMainArrangement ()
   // scelta manuale che non entra: la disposizione piu' vicina che entra (dalla lista, nell'ordine)
   for (int i = 0; i < all.size () && pick < 0; ++i)
     if (fits (i)) pick = i;
-  // non entra niente: la piu' compatta della scelta (o di tutte); la colonna si stringe come in 1.3.11
+  // non entra niente: la piu' stretta di tutte (anche fuori dalla scelta del menu, che allora conta
+  // come ripiego); la colonna si stringe come in 1.3.11
+  // IC8TEM-Claude (4/12, layout 1.3.12 corretto): prima restava la piu' compatta della famiglia
+  // scelta, e con Attivita' di banda a tutta altezza su uno schermo stretto la scheda si tagliava di piu'
   if (pick < 0)
-    for (int i = all.size () - 1; i >= 0 && pick < 0; --i)
-      if (inFamily (i)) pick = i;
-  if (pick < 0) pick = all.size () - 1;
+    for (int i = all.size () - 1; i >= 0; --i)
+      if (pick < 0 || need (all[i].t, all[i].c) < need (all[pick].t, all[pick].c)) pick = i;
+  if (pick < 0) pick = 0;
   bool const fallback = !inFamily (pick);
   int const tier = all[pick].t;
   int const compact = all[pick].c;
@@ -3594,6 +3615,15 @@ void MainWindow::nbmFitMainArrangement ()
     if (auto * it = mk.leftLayout->itemAt (i))
       if (it->widget () != qso && it->widget () != sp) minNeed = std::max (minNeed, it->minimumSize ().width ());
   if (leftCol) leftCol->setMinWidthHint (minNeed);
+  // IC8TEM-Claude (4/12, layout 1.3.12 corretto): larghezza preferita = la disposizione meno compatta,
+  // uguale qualunque sia la disposizione scelta (niente salti avanti e indietro)
+  int prefNeed = minNeed;
+  for (auto const& cd : all)
+    {
+      int const n = need (cd.t, cd.c);
+      if (n < huge) prefNeed = std::max (prefNeed, n);
+    }
+  if (leftCol) leftCol->setWidthHint (prefNeed);
   bool const right = tier < 2;
   bool const column = tier == 0 || tier == 2;
   bool const changed = tier != mk.tier || compact != mk.compact || fallback != mk.fallback
@@ -3794,7 +3824,21 @@ void MainWindow::nbmPlaceTxRows (bool column)
   // in colonna il messaggio deve leggersi tutto
   // IC8TEM-Claude (4/12, layout 1.3.12 corretto): minimo = un rapporto tipico «JL2TAW IC8TEM R-15»
   // piu' la cornice del campo (prima «CQ DX IK0ABC JN61» + 24 px)
-  int const minTx = column ? QFontMetrics {ui->tx1->font ()}.horizontalAdvance (QStringLiteral ("JL2TAW IC8TEM R-15")) + 12 : 90;
+  // IC8TEM-Claude (4/12, layout 1.3.12 corretto): la cornice vera la calcola lo stile (foglio di stile:
+  // padding 8+8, bordo 1+1, piu' i 2+2 px interni di QLineEdit), mai meno di 24 px
+  int minTx = 90;
+  if (column)
+    {
+      int const textW = QFontMetrics {ui->tx1->font ()}.horizontalAdvance (QStringLiteral ("JL2TAW IC8TEM R-15"));
+      QStyleOptionFrame opt;
+      opt.initFrom (ui->tx1);
+      opt.lineWidth = ui->tx1->hasFrame () ? ui->tx1->style ()->pixelMetric (QStyle::PM_DefaultFrameWidth, &opt, ui->tx1) : 0;
+      opt.midLineWidth = 0;
+      QMargins const tm = ui->tx1->textMargins ();
+      int const styled = ui->tx1->style ()->sizeFromContents (QStyle::CT_LineEdit, &opt,
+                             QSize {textW + 4 + tm.left () + tm.right () + 1, ui->tx1->fontMetrics ().height ()}, ui->tx1).width ();
+      minTx = std::max (styled, textW + 24);
+    }
   for (int i = 0; i < 6; ++i)
     {
       int const row = column ? i : i / 2;
