@@ -34,12 +34,12 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="24"/>
         <source>Band Changes:</source>
-        <translation>バンド変更回:</translation>
+        <translation>バンド変更回数:</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="34"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Total score accumulated since most recent reset of Cabrillo log.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cabrillo logをリセットしてからの通算スコア.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cabrilloログをリセットしてからの通算スコア.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="37"/>
@@ -107,23 +107,23 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="201"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to count only QSOs made on the chosen days (UTC) as worked, for example the days of a contest. # and &lt;span style=&quot; font-style:italic;&quot;&gt;Wanted only&lt;/span&gt; then mean not worked on this band on those days.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;チェックすると、選択した日(UTC)のQSOだけを交信済みとして数えます(例: コンテストの期間中の日)。このとき # と &lt;span style=&quot; font-style:italic;&quot;&gt;Wantedのみ&lt;/span&gt; は、その日にこのバンドで未交信という意味になります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="204"/>
         <source>on days</source>
-        <translation type="unfinished"></translation>
+        <translation>対象日</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="211"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the days (UTC) whose QSOs count as worked: click a day to add or remove it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;交信済みとして数えるQSOの日(UTC)を選択します。日をクリックすると追加/解除します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="214"/>
         <location filename="../widgets/activeStations.cpp" line="273"/>
         <source>choose…</source>
-        <translation type="unfinished"></translation>
+        <translation>選択…</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="231"/>
@@ -152,22 +152,22 @@
     <message>
         <location filename="../widgets/activeStations.cpp" line="273"/>
         <source>1 day</source>
-        <translation type="unfinished"></translation>
+        <translation>1日</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="273"/>
         <source>%1 days</source>
-        <translation type="unfinished"></translation>
+        <translation>%1日</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="274"/>
         <source>Days (UTC) whose QSOs count as worked: %1. Click to change.</source>
-        <translation type="unfinished"></translation>
+        <translation>交信済みとして数えるQSOの日(UTC): %1。クリックで変更。</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="286"/>
         <source>No days chosen: every QSO counts.</source>
-        <translation type="unfinished"></translation>
+        <translation>日が選択されていません: すべてのQSOが対象です。</translation>
     </message>
 </context>
 <context>
@@ -252,27 +252,27 @@
     <message>
         <location filename="../widgets/astro.ui" line="237"/>
         <source>  kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>  kHz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="259"/>
         <source>Set kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>kHzを設定</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="276"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx shift relative to Rx sked frequency&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rxスケジュール周波数に対するTxシフト&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="282"/>
         <source>  MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>  MHz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="285"/>
         <source>Tx Shift  </source>
-        <translation type="unfinished"></translation>
+        <translation>Txシフト  </translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="157"/>
@@ -331,12 +331,12 @@
     <message>
         <location filename="../widgets/astro.ui" line="379"/>
         <source>Dither </source>
-        <translation type="unfinished"></translation>
+        <translation>ディザー </translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="402"/>
         <source>Ctl-Lock Sked Freq</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrlでスケジュール周波数をロック</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="432"/>
@@ -403,7 +403,7 @@
     <message>
         <location filename="../widgets/about.ui" line="9"/>
         <source>About WSJT-X™</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X™について</translation>
     </message>
     <message>
         <location filename="../widgets/about.ui" line="60"/>
@@ -420,12 +420,12 @@
     <message>
         <location filename="../widgets/plotter.cpp" line="534"/>
         <source>Input interrupted</source>
-        <translation type="unfinished"></translation>
+        <translation>入力が中断されました</translation>
     </message>
     <message>
         <location filename="../widgets/plotter.cpp" line="950"/>
         <source>FTOL ±%1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>FTOL ±%1 Hz</translation>
     </message>
 </context>
 <context>
@@ -476,12 +476,12 @@
     <message>
         <location filename="../widgets/CabrilloLogWindow.ui" line="20"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Right-click here for available actions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ここを右クリックし次の操作を選択&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ここを右クリックすると操作を選べます.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/CabrilloLogWindow.ui" line="23"/>
         <source>Right-click here for available actions.</source>
-        <translation>ここを右クリックし次の操作を選択.</translation>
+        <translation>ここを右クリックすると操作を選べます.</translation>
     </message>
     <message>
         <location filename="../widgets/CabrilloLogWindow.ui" line="42"/>
@@ -502,42 +502,42 @@
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="135"/>
         <source>handshake None</source>
-        <translation type="unfinished"></translation>
+        <translation>ハンドシェイク なし</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="136"/>
         <source>handshake XON/XOFF</source>
-        <translation type="unfinished"></translation>
+        <translation>ハンドシェイク XON/XOFF</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="137"/>
         <source>handshake Hardware</source>
-        <translation type="unfinished"></translation>
+        <translation>ハンドシェイク ハードウェア</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="138"/>
         <source>handshake Default</source>
-        <translation type="unfinished"></translation>
+        <translation>ハンドシェイク デフォルト</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="141"/>
         <source>, RTS forced High</source>
-        <translation type="unfinished"></translation>
+        <translation>、RTS 強制High</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="142"/>
         <source>, RTS forced Low</source>
-        <translation type="unfinished"></translation>
+        <translation>、RTS 強制Low</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="143"/>
         <source>, 2 stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>、ストップビット 2</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="144"/>
         <source>, 1 stop bit</source>
-        <translation type="unfinished"></translation>
+        <translation>、ストップビット 1</translation>
     </message>
 </context>
 <context>
@@ -546,56 +546,56 @@
         <location filename="../Network/Cloudlog.cpp" line="493"/>
         <location filename="../Network/Cloudlog.cpp" line="525"/>
         <source>QSO could not be sent to Cloudlog.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSOをCloudlogへ送信できませんでした。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="505"/>
         <location filename="../Network/Cloudlog.cpp" line="534"/>
         <source>QSO upload was rejected by Cloudlog.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSOのアップロードがCloudlogに拒否されました。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="506"/>
         <location filename="../Network/Cloudlog.cpp" line="560"/>
         <source>HTTP status %1. Response was not JSON.</source>
-        <translation type="unfinished"></translation>
+        <translation>HTTPステータス %1。応答がJSONではありません。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="510"/>
         <source>Cloudlog returned an unexpected upload response.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlogから予期しないアップロード応答が返されました。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="522"/>
         <source>Cloudlog reported upload status: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlogが報告したアップロード状態: %1</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="532"/>
         <location filename="../Network/Cloudlog.cpp" line="570"/>
         <source>HTTP status %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>HTTPステータス %1。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="548"/>
         <source>QSO could not be sent to Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSOをWavelogへ送信できませんでした。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="558"/>
         <location filename="../Network/Cloudlog.cpp" line="583"/>
         <source>Wavelog returned an unexpected API v2 upload response.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelogから予期しないAPI v2アップロード応答が返されました。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="569"/>
         <source>QSO upload was rejected by Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSOのアップロードがWavelogに拒否されました。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="584"/>
         <source>HTTP status %1 did not include a valid ADIF import summary.</source>
-        <translation type="unfinished"></translation>
+        <translation>HTTPステータス %1 に有効なADIFインポート結果が含まれていません。</translation>
     </message>
 </context>
 <context>
@@ -603,72 +603,72 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="667"/>
         <source>Enter a Cloudlog or Wavelog URL.</source>
-        <translation type="unfinished"></translation>
+        <translation>CloudlogまたはWavelogのURLを入力してください。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="668"/>
         <source>The connection check needs a base URL before it can contact the API.</source>
-        <translation type="unfinished"></translation>
+        <translation>接続チェックでAPIに接続するには、ベースURLが必要です。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1113"/>
         <source>Cloudlog or Wavelog authentication endpoint was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>CloudlogまたはWavelogの認証エンドポイントが見つかりません。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1114"/>
         <source>Tried /api/check_auth, /index.php/api/check_auth, and /index.php/api/auth.</source>
-        <translation type="unfinished"></translation>
+        <translation>/api/check_auth、/index.php/api/check_auth、/index.php/api/auth を試しました。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1139"/>
         <source>API key is valid but read-only.</source>
-        <translation type="unfinished"></translation>
+        <translation>APIキーは有効ですが読み取り専用です。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1145"/>
         <source>API key is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>APIキーが無効です。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1151"/>
         <source>Authentication response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>認証応答を利用できませんでした。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1191"/>
         <source>Station profile response was not JSON.</source>
-        <translation type="unfinished"></translation>
+        <translation>ステーションプロファイルの応答がJSONではありません。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1208"/>
         <source>Configured station profile was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>設定したステーションプロファイルが見つかりません。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1210"/>
         <source>No station profiles were returned by the server.</source>
-        <translation type="unfinished"></translation>
+        <translation>サーバーからステーションプロファイルが返されませんでした。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1211"/>
         <source>Available station profiles: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>利用可能なステーションプロファイル: %1</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1254"/>
         <source>Wavelog dry-run QSO endpoint was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelogのドライラン用QSOエンドポイントが見つかりません。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1255"/>
         <source>Tried /api/qso/true and /index.php/api/qso/true after Wavelog was identified.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelogと判別した後、/api/qso/true と /index.php/api/qso/true を試しました。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1297"/>
         <source>Dry-run upload response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>ドライランのアップロード応答を利用できませんでした。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="916"/>
@@ -677,147 +677,147 @@
         <location filename="../Network/Cloudlog.cpp" line="1310"/>
         <location filename="../Network/Cloudlog.cpp" line="1335"/>
         <source>Connection check passed.</source>
-        <translation type="unfinished"></translation>
+        <translation>接続チェックに合格しました。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="772"/>
         <source>Live radio status could not be sent to Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機のリアルタイム状態をWavelogへ送信できませんでした。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="774"/>
         <source>HTTP status %1 did not include a valid radio status response.</source>
-        <translation type="unfinished"></translation>
+        <translation>HTTPステータス %1 に有効な無線機状態の応答が含まれていません。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="828"/>
         <source>Wavelog API v2 was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2が見つかりません。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="829"/>
         <source>A wl2_ token requires Wavelog 3.1.0 or later.</source>
-        <translation type="unfinished"></translation>
+        <translation>wl2_ トークンにはWavelog 3.1.0以降が必要です。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="869"/>
         <location filename="../Network/Cloudlog.cpp" line="954"/>
         <location filename="../Network/Cloudlog.cpp" line="1021"/>
         <source>Wavelog API v2 token is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2トークンが無効です。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="870"/>
         <location filename="../Network/Cloudlog.cpp" line="955"/>
         <source>The token was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>トークンが拒否されました。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="877"/>
         <source>Wavelog API v2 token response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2トークンの応答を利用できませんでした。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="903"/>
         <location filename="../Network/Cloudlog.cpp" line="1026"/>
         <source>Wavelog API v2 token is missing required scopes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2トークンに必要なスコープがありません。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="904"/>
         <source>Required scopes: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>必要なスコープ: %1</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="917"/>
         <source>Wavelog API v2 token has the required live radio reporting scope.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2トークンには無線機リアルタイム状態の報告に必要なスコープがあります。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="963"/>
         <source>Wavelog API v2 station response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2のステーション応答を利用できませんでした。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1011"/>
         <source>Wavelog API v2 token, station profile, and dry-run QSO upload were validated.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2トークン、ステーションプロファイル、ドライランQSOアップロードを確認しました。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1017"/>
         <source>The API v2 QSO dry run was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>API v2のQSOドライランが拒否されました。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1031"/>
         <source>Configured station profile was not available to the API token.</source>
-        <translation type="unfinished"></translation>
+        <translation>設定したステーションプロファイルはこのAPIトークンでは利用できません。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1037"/>
         <source>Wavelog API v2 dry-run upload was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2のドライランアップロードが拒否されました。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1042"/>
         <source>Wavelog API v2 dry-run response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2のドライラン応答を利用できませんでした。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1133"/>
         <source>API key is writable for live radio reporting.</source>
-        <translation type="unfinished"></translation>
+        <translation>APIキーは無線機リアルタイム状態の報告用に書き込み可能です。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1140"/>
         <source>Generate a read/write API key before enabling uploads.</source>
-        <translation type="unfinished"></translation>
+        <translation>アップロードを有効にする前に、読み書き可能なAPIキーを生成してください。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1311"/>
         <source>Writable API key, station profile, and dry-run QSO upload were validated.</source>
-        <translation type="unfinished"></translation>
+        <translation>書き込み可能なAPIキー、ステーションプロファイル、ドライランQSOアップロードを確認しました。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1319"/>
         <source>Dry-run QSO upload was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>ドライランQSOアップロードが拒否されました。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1320"/>
         <location filename="../Network/Cloudlog.cpp" line="1327"/>
         <source>The QSO dry-run upload was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSOのドライランアップロードが拒否されました。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1326"/>
         <source>Dry-run QSO upload returned an unexpected response.</source>
-        <translation type="unfinished"></translation>
+        <translation>ドライランQSOアップロードから予期しない応答が返されました。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1336"/>
         <source>Writable API key and station profile were validated. No safe dry-run QSO endpoint was identified, so no test QSO was uploaded.</source>
-        <translation type="unfinished"></translation>
+        <translation>書き込み可能なAPIキーとステーションプロファイルを確認しました。安全なドライラン用QSOエンドポイントが見つからなかったため、テストQSOはアップロードしていません。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1355"/>
         <source>Network error while checking Cloudlog or Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>CloudlogまたはWavelogの確認中にネットワークエラーが発生しました。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1377"/>
         <source> HTTPS was unavailable; connected over HTTP.</source>
-        <translation type="unfinished"></translation>
+        <translation> HTTPSが使えないため、HTTPで接続しました。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1395"/>
         <source>Cloudlog Error!</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlogエラー!</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1399"/>
         <source>Reason: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>理由: %1</translation>
     </message>
 </context>
 <context>
@@ -920,7 +920,7 @@
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="330"/>
         <source>New ITU Zone on Band</source>
-        <translation>バンドで新ITUゾーン</translation>
+        <translation>バンドの新ITUゾーン</translation>
     </message>
 </context>
 <context>
@@ -928,7 +928,7 @@
     <message>
         <location filename="../Configuration.cpp" line="1580"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
-        <translation type="unfinished"></translation>
+        <translation>完全なスキャン結果と診断の詳細は「履歴ソース」を開いてください。</translation>
     </message>
 </context>
 <context>
@@ -950,312 +950,312 @@
         <location filename="../Configuration.cpp" line="2642"/>
         <location filename="../Configuration.cpp" line="5352"/>
         <source>Find CAT settings</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT設定を検索</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2643"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tries the serial ports, speeds, handshake and RTS line until the radio answers, then proposes the settings that work.&lt;/p&gt;&lt;p&gt;The radio must be on and connected. It never transmits.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;無線機が応答するまでシリアルポート、速度、ハンドシェイク、RTSラインを試し、動作する設定を提案します。&lt;/p&gt;&lt;p&gt;無線機の電源を入れて接続しておく必要があります。送信は一切行いません。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2670"/>
         <source>System default</source>
-        <translation type="unfinished"></translation>
+        <translation>システムの既定</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2671"/>
         <source>English</source>
-        <translation type="unfinished"></translation>
+        <translation>英語</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2750"/>
         <source>Wanted territory %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Wantedエンティティ %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2764"/>
         <source>Blacklist keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ブラックリストのキーワード %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2778"/>
         <source>Whitelist keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ホワイトリストのキーワード %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2792"/>
         <source>Always pass keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>常に通すキーワード %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2794"/>
         <source>CAT control port</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT制御ポート</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2795"/>
         <source>CAT baud rate</source>
-        <translation type="unfinished"></translation>
+        <translation>CATボーレート</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2796"/>
         <source>Default CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>CATデータビット: デフォルト</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2797"/>
         <source>Seven CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>CATデータビット: 7</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2798"/>
         <source>Eight CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>CATデータビット: 8</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2799"/>
         <source>Default CAT stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>CATストップビット: デフォルト</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2800"/>
         <source>One CAT stop bit</source>
-        <translation type="unfinished"></translation>
+        <translation>CATストップビット: 1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2801"/>
         <source>Two CAT stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>CATストップビット: 2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2802"/>
         <source>Default CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>CATハンドシェイク: デフォルト</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2803"/>
         <source>No CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>CATハンドシェイク: なし</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2804"/>
         <source>XON/XOFF CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>CATハンドシェイク: XON/XOFF</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2805"/>
         <source>Hardware CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>CATハンドシェイク: ハードウェア</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2806"/>
         <source>Force DTR control line</source>
-        <translation type="unfinished"></translation>
+        <translation>DTR制御ラインを強制</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2807"/>
         <source>Force RTS control line</source>
-        <translation type="unfinished"></translation>
+        <translation>RTS制御ラインを強制</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2808"/>
         <source>VOX PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT方式: VOX</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2809"/>
         <source>DTR PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT方式: DTR</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2810"/>
         <source>CAT PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT方式: CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2811"/>
         <source>RTS PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT方式: RTS</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2812"/>
         <source>PTT control port</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT制御ポート</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2813"/>
         <source>Rear or data transmit audio source</source>
-        <translation type="unfinished"></translation>
+        <translation>送信音声入力: リア/データ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2814"/>
         <source>Front or mic transmit audio source</source>
-        <translation type="unfinished"></translation>
+        <translation>送信音声入力: フロント/マイク</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2815"/>
         <source>No radio mode control</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機のモード制御なし</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2816"/>
         <source>USB radio mode</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機モード: USB</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2817"/>
         <source>Data or packet radio mode</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機モード: データ/パケット</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2818"/>
         <source>No split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>スプリット運用なし</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2819"/>
         <source>Rig split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機のスプリット運用</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2820"/>
         <source>Fake It split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>Fake Itスプリット運用</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2821"/>
         <source>CAT poll interval</source>
-        <translation type="unfinished"></translation>
+        <translation>CATポーリング間隔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2822"/>
         <source>Footswitch T/R</source>
-        <translation type="unfinished"></translation>
+        <translation>フットスイッチ 送受信</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2823"/>
         <source>Use footswitch</source>
-        <translation type="unfinished"></translation>
+        <translation>フットスイッチを使う</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2824"/>
         <source>Footswitch port</source>
-        <translation type="unfinished"></translation>
+        <translation>フットスイッチのポート</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2825"/>
         <source>Footswitch input line</source>
-        <translation type="unfinished"></translation>
+        <translation>フットスイッチの入力ライン</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2826"/>
         <source>Frequency calibration slope</source>
-        <translation type="unfinished"></translation>
+        <translation>周波数校正の傾き</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2827"/>
         <source>Frequency calibration intercept</source>
-        <translation type="unfinished"></translation>
+        <translation>周波数校正の切片</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2828"/>
         <source>Working frequencies table</source>
-        <translation type="unfinished"></translation>
+        <translation>使用周波数の表</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2834"/>
         <source>Browse suggestions...</source>
-        <translation type="unfinished"></translation>
+        <translation>推奨周波数を表示...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2835"/>
         <source>Dismiss</source>
-        <translation type="unfinished"></translation>
+        <translation>閉じる</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2845"/>
         <source>Station information table</source>
-        <translation type="unfinished"></translation>
+        <translation>局情報の表</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2846"/>
         <source>Decode highlighting rules</source>
-        <translation type="unfinished"></translation>
+        <translation>デコードハイライトのルール</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2847"/>
         <source>Highlighting rules and priorities for decoded messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>デコードしたメッセージのハイライトルールと優先順位。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2848"/>
         <source>Decode highlighting actions</source>
-        <translation type="unfinished"></translation>
+        <translation>デコードハイライトの操作</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2851"/>
         <source>Move selected highlighting rule up</source>
-        <translation type="unfinished"></translation>
+        <translation>選択したハイライトルールを上へ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2852"/>
         <source>Move the selected highlighting rule earlier in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>選択したハイライトルールの優先順位を上げます。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2853"/>
         <source>Move selected highlighting rule down</source>
-        <translation type="unfinished"></translation>
+        <translation>選択したハイライトルールを下へ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2854"/>
         <source>Move the selected highlighting rule later in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>選択したハイライトルールの優先順位を下げます。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2855"/>
         <source>Decode highlighting color presets</source>
-        <translation type="unfinished"></translation>
+        <translation>デコードハイライトの配色プリセット</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2856"/>
         <source>Apply colors to all decode highlighting rules without changing which rules are enabled or their priority.</source>
-        <translation type="unfinished"></translation>
+        <translation>どのルールが有効か、優先順位は変えずに、すべてのデコードハイライトルールに配色を適用します。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2857"/>
         <source>Reset decode highlighting</source>
-        <translation type="unfinished"></translation>
+        <translation>デコードハイライトをリセット</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2858"/>
         <source>Restore colors, enabled rules, and priority order to a complete default configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>配色、有効なルール、優先順位をすべてデフォルト設定に戻します。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2859"/>
         <source>Orange highlight callsigns and grids</source>
-        <translation type="unfinished"></translation>
+        <translation>コールサインとグリッドをオレンジでハイライト</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2860"/>
         <source>Blue highlight callsigns and grids</source>
-        <translation type="unfinished"></translation>
+        <translation>コールサインとグリッドを青でハイライト</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2861"/>
         <source>Manage worked-before history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>交信済み履歴のソースを管理</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2862"/>
         <source>Worked-before history loading status</source>
-        <translation type="unfinished"></translation>
+        <translation>交信済み履歴の読み込み状態</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2863"/>
         <source>Last scan result. Open History sources for source paths and error details.</source>
-        <translation type="unfinished"></translation>
+        <translation>前回のスキャン結果。ソースのパスとエラーの詳細は「履歴ソース」を開いてください。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3196"/>
@@ -1312,132 +1312,132 @@
     <message>
         <location filename="../Configuration.cpp" line="3515"/>
         <source>or since</source>
-        <translation type="unfinished"></translation>
+        <translation>または次の日付以降</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3516"/>
         <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTWへの最終アップロードがこの日付より古いコールはLoTWユーザーとみなしません(日数の欄は無視されます)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3530"/>
         <source>Logbook filtering</source>
-        <translation type="unfinished"></translation>
+        <translation>ログのフィルター</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3532"/>
         <source>Use current callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>現在のコールサインを使う</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3533"/>
         <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
-        <translation type="unfinished"></translation>
+        <translation>交信済みは自局コール(ADIFのSTATION_CALLSIGNまたはOPERATOR)で行ったQSOのみを数えます。これらのフィールドがないQSOも数えます</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3536"/>
         <source>YYYYMMDDHHMMSS</source>
-        <translation type="unfinished"></translation>
+        <translation>YYYYMMDDHHMMSS</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3539"/>
         <source>Only the contacts from this UTC date/time count as worked before (empty = all the log)</source>
-        <translation type="unfinished"></translation>
+        <translation>このUTC日時以降のQSOだけを交信済みとして数えます(空欄 = ログ全体)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3543"/>
         <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
-        <translation type="unfinished"></translation>
+        <translation>この日時以降のログでフィルター(YYYYMMDDHHMMSS)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3588"/>
         <source>Notifications</source>
-        <translation type="unfinished"></translation>
+        <translation>通知</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3590"/>
         <source>Alert sounds</source>
-        <translation type="unfinished"></translation>
+        <translation>アラート音</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3591"/>
         <source>Log and LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>ログとLoTW</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3597"/>
         <source>Worked before</source>
-        <translation type="unfinished"></translation>
+        <translation>交信済み</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3602"/>
         <source>Rescan the ADIF log</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIFログを再スキャン</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3603"/>
         <source>LoTW user if uploaded within:</source>
-        <translation type="unfinished"></translation>
+        <translation>次の期間内にアップロードしていればLoTWユーザー:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3644"/>
         <source>Default 1 colors (original)</source>
-        <translation type="unfinished"></translation>
+        <translation>デフォルト1の配色(オリジナル)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3648"/>
         <source>Default 2 colors (alternative)</source>
-        <translation type="unfinished"></translation>
+        <translation>デフォルト2の配色(代替)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3653"/>
         <source>NBMODES colors (light themes)</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES配色(ライトテーマ)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3656"/>
         <source>NBMODES colors (dark themes)</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES配色(ダークテーマ)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3660"/>
         <source>Red/green color-vision friendly</source>
-        <translation type="unfinished"></translation>
+        <translation>赤緑色覚に配慮</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3664"/>
         <source>Blue/yellow color-vision friendly</source>
-        <translation type="unfinished"></translation>
+        <translation>青黄色覚に配慮</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3668"/>
         <source>High contrast</source>
-        <translation type="unfinished"></translation>
+        <translation>ハイコントラスト</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3673"/>
         <source>Dark shack</source>
-        <translation type="unfinished"></translation>
+        <translation>暗いシャック</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3677"/>
         <source>Solarized</source>
-        <translation type="unfinished"></translation>
+        <translation>Solarized</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3681"/>
         <source>Monochrome</source>
-        <translation type="unfinished"></translation>
+        <translation>モノクロ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3688"/>
         <source>Default 1</source>
-        <translation type="unfinished"></translation>
+        <translation>デフォルト1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3693"/>
         <source>Default 2</source>
-        <translation type="unfinished"></translation>
+        <translation>デフォルト2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4827"/>
@@ -1512,27 +1512,27 @@ Format:
     <message>
         <location filename="../Configuration.cpp" line="3690"/>
         <source>Reset all decode highlighting and priorities to Default 1 values</source>
-        <translation type="unfinished"></translation>
+        <translation>すべてのデコードハイライトと優先順位をデフォルト1の値にリセット</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2850"/>
         <source>Change colors or restore Default 1 colors and enabled state for the selected highlighting rule.</source>
-        <translation type="unfinished"></translation>
+        <translation>選択したハイライトルールの配色を変更するか、デフォルト1の配色と有効状態に戻します。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3440"/>
         <source>Add suggested frequencies ...</source>
-        <translation type="unfinished"></translation>
+        <translation>推奨周波数を追加 ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3695"/>
         <source>Reset all decode highlighting and priorities to Default 2 values</source>
-        <translation type="unfinished"></translation>
+        <translation>すべてのデコードハイライトと優先順位をデフォルト2の値にリセット</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4836"/>
         <source>TCI server:</source>
-        <translation type="unfinished"></translation>
+        <translation>TCIサーバー:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4837"/>
@@ -1541,108 +1541,117 @@ Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation type="unfinished"></translation>
+        <translation>この設定で使うTCIサーバーのアドレスとポート。
+空欄 = localhost:40001。
+ExpertSDR3 / SunSDR: ポート40001、Thetis: ポート50001。
+2番目の受信機を使うには #2 を付けます(例: localhost:40001#2)。
+TCI-client1とTCI-client2はそれぞれ自分のアドレスを記憶します。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5089"/>
         <source>Invalid station coordinates</source>
-        <translation type="unfinished"></translation>
+        <translation>局の座標が無効です</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5090"/>
         <source>Latitude must be between -90 and +90 degrees, and longitude between -180 and +180 degrees.</source>
-        <translation type="unfinished"></translation>
+        <translation>緯度は-90～+90度、経度は-180～+180度の範囲でなければなりません。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5112"/>
         <source>Inconsistent station location</source>
-        <translation type="unfinished"></translation>
+        <translation>局の位置が一致しません</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5113"/>
         <source>Latitude and longitude must lie within the My Grid locator.</source>
-        <translation type="unfinished"></translation>
+        <translation>緯度と経度は自局グリッドロケーターの範囲内でなければなりません。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5159"/>
         <source>Invalid footswitch port</source>
-        <translation type="unfinished"></translation>
+        <translation>フットスイッチのポートが無効です</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5160"/>
         <source>Select a serial port for the footswitch that is not used for CAT or PTT.</source>
-        <translation type="unfinished"></translation>
+        <translation>CATやPTTに使っていないシリアルポートをフットスイッチ用に選んでください。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5247"/>
         <source>The automatic search works only for radios controlled by Hamlib through a serial (COM) port.</source>
-        <translation type="unfinished"></translation>
+        <translation>自動検索は、シリアル(COM)ポート経由でHamlibが制御する無線機でのみ動作します。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5291"/>
         <source>No serial port to try: connect the radio and choose its CAT port.</source>
-        <translation type="unfinished"></translation>
+        <translation>試せるシリアルポートがありません: 無線機を接続してCATポートを選んでください。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5297"/>
         <source>
 
 The PTT port %1 is not tried, so the radio cannot transmit.</source>
-        <translation type="unfinished"></translation>
+        <translation>
+
+PTTポート %1 は試さないため、無線機が送信することはありません。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5304"/>
         <source>The radio did not answer on %1. Try the other serial ports?</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 で無線機が応答しませんでした。他のシリアルポートを試しますか?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5305"/>
         <source>Try the serial ports?</source>
-        <translation type="unfinished"></translation>
+        <translation>シリアルポートを試しますか?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5307"/>
         <source>Ports to try: %1.
 
 Opening a serial port can move its RTS and DTR lines for an instant: if one of these ports keys a radio (for example a second USB port of the radio set for PTT), the radio could transmit for a moment. If in doubt, turn the power down or connect a dummy load first.%2</source>
-        <translation type="unfinished"></translation>
+        <translation>試すポート: %1。
+
+シリアルポートを開くと、そのRTS/DTRラインが一瞬動くことがあります。これらのポートのどれかが無線機を送信状態にする場合(例: PTT用に設定した無線機の2番目のUSBポート)、無線機が一瞬送信する可能性があります。心配な場合は、先にパワーを下げるかダミーロードを接続してください。%2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5321"/>
         <source>Search the CAT settings automatically?</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT設定を自動で検索しますか?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5322"/>
         <source>Up to %1 combinations of speed, handshake and RTS will be tried on %2 (at most a few minutes; you can stop at any time). The radio must be on and connected, and no other program may use its port. Radio control stays closed during the search. Nothing is transmitted.%3</source>
-        <translation type="unfinished"></translation>
+        <translation>%2 で、速度・ハンドシェイク・RTSの組み合わせを最大 %1 通り試します(長くても数分。いつでも中止できます)。無線機の電源を入れて接続し、他のプログラムがそのポートを使っていない状態にしてください。検索中は無線機の制御を閉じたままにします。送信は一切行いません。%3</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5351"/>
         <source>Searching the CAT settings...</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT設定を検索中...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5351"/>
         <location filename="../Configuration.cpp" line="5360"/>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation>中止</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5370"/>
         <source>Stopping after the current try...</source>
-        <translation type="unfinished"></translation>
+        <translation>現在の試行の後で中止します...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5393"/>
         <source>Try %1 of %2:
 %3</source>
-        <translation type="unfinished"></translation>
+        <translation>試行 %1 / %2:
+%3</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5423"/>
         <source>The radio answered.</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機が応答しました。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5424"/>
@@ -1652,292 +1661,299 @@ Opening a serial port can move its RTS and DTR lines for an instant: if one of t
 Frequency read from the radio: %2 MHz
 
 Apply them?</source>
-        <translation type="unfinished"></translation>
+        <translation>動作する設定:
+%1
+
+無線機から読んだ周波数: %2 MHz
+
+適用しますか?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5456"/>
         <source>Windows refuses to open %1: another program is using it (or an earlier copy of this program did not release it). Close the other program, or restart the PC, and try again.
 
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Windowsが %1 を開けません: 他のプログラムが使用中です(または、このプログラムの以前のコピーが解放していません)。他のプログラムを閉じるかPCを再起動して、もう一度試してください。
+
+</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5460"/>
         <source>Check on the radio: CAT speed (e.g. CAT RATE), CAT RTS (set it OFF), CAT time-out, that the USB cable is the radio&apos;s own and the radio is on. Then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機側で確認してください: CAT速度(例: CAT RATE)、CAT RTS(OFFにする)、CATタイムアウト、USBケーブルが無線機純正のものか、無線機の電源が入っているか。その後もう一度試してください。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5462"/>
         <source>The radio did not answer with any of %1 settings tried.</source>
-        <translation type="unfinished"></translation>
+        <translation>試した %1 通りの設定のどれにも無線機が応答しませんでした。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6154"/>
         <source>Worked-before history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>交信済み履歴のソース</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6163"/>
         <source>The WSJT-X log receives new QSOs. Additional ADIF sources supply read-only worked-before history; contacts are not copied into the WSJT-X log. Aliases of the primary log refer to the same writable file. Source and log file changes take effect after Settings OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>新しいQSOはWSJT-Xログに記録されます。追加のADIFソースは読み取り専用の交信済み履歴として使われ、QSOはWSJT-Xログにコピーされません。メインログの別名は同じ書き込み可能なファイルを指します。ソースとログファイルの変更は設定画面でOKを押した後に有効になります。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6170"/>
         <source>WSJT-X log (new QSOs are saved here):</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-Xログ(新しいQSOはここに保存):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6175"/>
         <location filename="../Configuration.cpp" line="6433"/>
         <source>Writable WSJT-X ADIF log</source>
-        <translation type="unfinished"></translation>
+        <translation>書き込み可能なWSJT-X ADIFログ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6179"/>
         <source>Open folder</source>
-        <translation type="unfinished"></translation>
+        <translation>フォルダーを開く</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6182"/>
         <source>Open writable log folder</source>
-        <translation type="unfinished"></translation>
+        <translation>書き込み可能なログのフォルダーを開く</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6189"/>
         <source>Change &amp;log...</source>
-        <translation type="unfinished"></translation>
+        <translation>ログを変更(&amp;L)...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6190"/>
         <source>Default log</source>
-        <translation type="unfinished"></translation>
+        <translation>デフォルトのログ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6193"/>
         <source>Choose a different writable ADIF log file</source>
-        <translation type="unfinished"></translation>
+        <translation>別の書き込み可能なADIFログファイルを選択</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6194"/>
         <source>Use the default writable ADIF log file</source>
-        <translation type="unfinished"></translation>
+        <translation>デフォルトの書き込み可能なADIFログファイルを使う</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6205"/>
         <source>Choose the file that receives new QSOs. To share one log between WSJT-X instances, choose the same file in each. Appends use a lock file next to it, so that folder must be writable.</source>
-        <translation type="unfinished"></translation>
+        <translation>新しいQSOを記録するファイルを選びます。複数のWSJT-Xで1つのログを共有するには、それぞれで同じファイルを選んでください。追記時にはその隣にロックファイルを使うので、そのフォルダーは書き込み可能でなければなりません。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6207"/>
         <source>Go back to nbmodes_log.adi in the log directory.</source>
-        <translation type="unfinished"></translation>
+        <translation>ログフォルダーの nbmodes_log.adi に戻します。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6211"/>
         <source>Additional ADIF &amp;history sources (read-only):</source>
-        <translation type="unfinished"></translation>
+        <translation>追加のADIF履歴ソース(読み取り専用)(&amp;H):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6216"/>
         <source>Additional read-only ADIF history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>追加の読み取り専用ADIF履歴ソース</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6217"/>
         <source>Source types, full paths, and folder scope. Removing a source does not delete its files.</source>
-        <translation type="unfinished"></translation>
+        <translation>ソースの種類、フルパス、フォルダーの範囲。ソースを外してもファイルは削除されません。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6227"/>
         <source>Folder</source>
-        <translation type="unfinished"></translation>
+        <translation>フォルダー</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6227"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>ファイル</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6230"/>
         <source>Includes subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>サブフォルダーを含む</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6230"/>
         <source>This folder only</source>
-        <translation type="unfinished"></translation>
+        <translation>このフォルダーのみ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6241"/>
         <source>Same file as primary log</source>
-        <translation type="unfinished"></translation>
+        <translation>メインログと同じファイル</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6276"/>
         <source>Include &amp;subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>サブフォルダーを含める(&amp;S)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6278"/>
         <source>Include subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>サブフォルダーを含める</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6279"/>
         <source>Also include ADIF files in folders beneath the selected folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>選択したフォルダーの下にあるフォルダーのADIFファイルも含めます。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6283"/>
         <source>All .adi and .adif files in added folders are used for worked-before history. New files in added folders are included at startup, when you rescan, or when another change triggers a reload.</source>
-        <translation type="unfinished"></translation>
+        <translation>追加したフォルダー内のすべての .adi と .adif ファイルを交信済み履歴に使います。追加したフォルダーに新しく置いたファイルは、起動時、再スキャン時、または他の変更で再読み込みされたときに取り込まれます。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6287"/>
         <source>Add &amp;files...</source>
-        <translation type="unfinished"></translation>
+        <translation>ファイルを追加(&amp;F)...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6288"/>
         <source>Add f&amp;older...</source>
-        <translation type="unfinished"></translation>
+        <translation>フォルダーを追加(&amp;O)...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6289"/>
         <source>&amp;Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>外す(&amp;R)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6290"/>
         <source>Open fol&amp;der</source>
-        <translation type="unfinished"></translation>
+        <translation>フォルダーを開く(&amp;D)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6295"/>
         <source>Add read-only ADIF history files</source>
-        <translation type="unfinished"></translation>
+        <translation>読み取り専用のADIF履歴ファイルを追加</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6296"/>
         <location filename="../Configuration.cpp" line="6353"/>
         <source>Add read-only ADIF history folder</source>
-        <translation type="unfinished"></translation>
+        <translation>読み取り専用のADIF履歴フォルダーを追加</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6297"/>
         <source>Remove selected history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>選択した履歴ソースを外す</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6298"/>
         <source>Open selected history source folder</source>
-        <translation type="unfinished"></translation>
+        <translation>選択した履歴ソースのフォルダーを開く</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6337"/>
         <source>Add read-only ADIF history</source>
-        <translation type="unfinished"></translation>
+        <translation>読み取り専用のADIF履歴を追加</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6339"/>
         <location filename="../Configuration.cpp" line="6435"/>
         <source>ADIF files (*.adi *.adif);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIFファイル (*.adi *.adif);;すべてのファイル (*)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6347"/>
         <source>Already selected files and the writable WSJT-X log were skipped.</source>
-        <translation type="unfinished"></translation>
+        <translation>選択済みのファイルと書き込み可能なWSJT-Xログはスキップしました。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6380"/>
         <source>This folder is already selected.</source>
-        <translation type="unfinished"></translation>
+        <translation>このフォルダーは選択済みです。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6385"/>
         <source>Removed from this selection. The files have not been deleted.</source>
-        <translation type="unfinished"></translation>
+        <translation>選択から外しました。ファイルは削除されていません。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6399"/>
         <source>Last scan of saved sources:</source>
-        <translation type="unfinished"></translation>
+        <translation>保存済みソースの前回のスキャン:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6406"/>
         <source>Worked-before scan result and source errors</source>
-        <translation type="unfinished"></translation>
+        <translation>交信済みのスキャン結果とソースのエラー</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6409"/>
         <source>Worked-before history has not been scanned.</source>
-        <translation type="unfinished"></translation>
+        <translation>交信済み履歴はまだスキャンされていません。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6415"/>
         <source>Rescan saved sources</source>
-        <translation type="unfinished"></translation>
+        <translation>保存済みソースを再スキャン</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6419"/>
         <source>Scan the currently saved sources. This dialog&apos;s source changes take effect after Settings OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>現在保存されているソースをスキャンします。このダイアログでのソースの変更は設定画面でOKを押した後に有効になります。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6426"/>
         <source>The previous log is no longer read for worked-before status unless you add it as a history source.</source>
-        <translation type="unfinished"></translation>
+        <translation>以前のログを履歴ソースとして追加しない限り、交信済みの判定には使われなくなります。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6951"/>
         <source>Preparing radio mode. Click Cancel PTT test to cancel.</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機のモードを準備中。中止するには「PTTテストを中止」をクリックしてください。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6954"/>
         <source>Cannot prepare the radio mode for the PTT test. Check CAT and wait for transmit activity to stop, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTTテスト用に無線機のモードを準備できません。CATを確認し、送信が終わるのを待ってから、もう一度試してください。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6967"/>
         <source>Cancel PTT test</source>
-        <translation type="unfinished"></translation>
+        <translation>PTTテストを中止</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6967"/>
         <source>Test PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>PTTテスト</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6989"/>
         <source>The radio mode could not be confirmed. Check the radio mode and CAT settings, then try Test PTT again.</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機のモードを確認できませんでした。無線機のモードとCAT設定を確認してから、もう一度「PTTテスト」を試してください。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6998"/>
         <source>PTT test canceled because the radio is no longer ready to transmit.</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機が送信可能な状態でなくなったため、PTTテストを中止しました。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7105"/>
         <source>Precise coordinates entered by user; used for astronomical calculations.</source>
-        <translation type="unfinished"></translation>
+        <translation>ユーザーが入力した正確な座標。天文計算に使われます。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7106"/>
         <source>Centre of the My Grid locator; enter precise coordinates for more accurate astronomical calculations.</source>
-        <translation type="unfinished"></translation>
+        <translation>自局グリッドロケーターの中心。より正確な天文計算には正確な座標を入力してください。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7107"/>
         <source>Home-station latitude in decimal degrees. North is positive; south is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>自局の緯度(10進数の度)。北が正、南が負。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7108"/>
         <source>Home-station longitude in decimal degrees. East is positive; west is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>自局の経度(10進数の度)。東が正、西が負。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7411"/>
@@ -1984,17 +2000,17 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="5186"/>
         <source>Pending DNS lookup, please try again later</source>
-        <translation>DNS参照できず、後で再度行ってください</translation>
+        <translation>DNS参照中です。後でもう一度試してください</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6125"/>
         <source>Color Preset Error</source>
-        <translation type="unfinished"></translation>
+        <translation>配色プリセットのエラー</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6126"/>
         <source>The selected color preset could not be applied. Reset decode highlighting to a default configuration and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>選択した配色プリセットを適用できませんでした。デコードハイライトをデフォルト設定にリセットしてから、もう一度試してください。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6134"/>
@@ -2057,12 +2073,12 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="6935"/>
         <source>Cannot test PTT while TX inhibit is active</source>
-        <translation type="unfinished"></translation>
+        <translation>送信禁止が有効な間はPTTをテストできません</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6936"/>
         <source>Wait for the current inhibit hold to clear before testing changed radio settings or changing PTT state.</source>
-        <translation type="unfinished"></translation>
+        <translation>変更した無線機設定のテストやPTT状態の変更は、現在の送信禁止の保持が解除されるまで待ってください。</translation>
     </message>
     <message>
         <source>Error in network address</source>
@@ -2105,38 +2121,39 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7458"/>
         <source>Invalid frequency: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>無効な周波数: %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7460"/>
         <source>Unknown region: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>不明な地域: %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7469"/>
         <source>%1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (%2)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7471"/>
         <source>Unknown mode: %1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>不明なモード: %1 (%2)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7474"/>
         <source>Invalid dates: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>無効な日付: %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7475"/>
         <source>Some working frequencies were skipped</source>
-        <translation type="unfinished"></translation>
+        <translation>一部の使用周波数をスキップしました</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7476"/>
         <source>Imported %1 of %2 entries. Skipped %3:
 %4</source>
-        <translation type="unfinished"></translation>
+        <translation>%2 件中 %1 件をインポートしました。%3 件をスキップ:
+%4</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7483"/>
@@ -2193,17 +2210,17 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7609"/>
         <source>New suggested frequencies are available. Choose any you want to add without resetting your list.</source>
-        <translation type="unfinished"></translation>
+        <translation>新しい推奨周波数があります。リストをリセットせずに、追加したいものを選んでください。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7610"/>
         <source>Suggested frequencies are available. Choose any you want to add without resetting your list.</source>
-        <translation type="unfinished"></translation>
+        <translation>推奨周波数があります。リストをリセットせずに、追加したいものを選んでください。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7679"/>
         <source>Save Directory</source>
-        <translation>フォルダーを保存</translation>
+        <translation>保存フォルダー</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7693"/>
@@ -2223,22 +2240,22 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="8356"/>
         <source>PTT test canceled because TX inhibit is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>送信禁止が有効なため、PTTテストを中止しました。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8424"/>
         <source>Cannot change radio settings while TX inhibit is active</source>
-        <translation type="unfinished"></translation>
+        <translation>送信禁止が有効な間は無線機の設定を変更できません</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8425"/>
         <source>Wait for the current inhibit hold to clear before applying settings that require restarting the radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機の再起動が必要な設定を適用するには、現在の送信禁止の保持が解除されるまで待ってください。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8601"/>
         <source>Frequency application could not be established. Retry rig control to restore the requested frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>周波数を設定できませんでした。要求した周波数に戻すには、無線機制御を再試行してください。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8900"/>
@@ -2330,7 +2347,7 @@ DXLab@groups.ioに相談してください.</translation>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="414"/>
         <source>DX Lab Suite Commander send command failed &quot;%1&quot;: %2
 </source>
-        <translation>DX Lab Suite Commanderが &quot;%1&quot;: %2コマンドを送れませんでした
+        <translation>DX Lab Suite Commanderがコマンド&quot;%1&quot;を送れませんでした: %2
 </translation>
     </message>
     <message>
@@ -2349,7 +2366,7 @@ DXLab@groups.ioに相談してください.</translation>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="442"/>
         <source>DX Lab Suite Commander retries exhausted sending command &quot;%1&quot;</source>
-        <translation>DX Lab Suite Commander がコマンド&quot;%1&quot;を限度回数まで送りました</translation>
+        <translation>DX Lab Suite Commanderがコマンド&quot;%1&quot;の送信再試行回数を超えました</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="500"/>
@@ -2362,12 +2379,12 @@ DXLab@groups.ioに相談してください.</translation>
     <message>
         <location filename="../widgets/DaysCalendar.cpp" line="78"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>クリア</translation>
     </message>
     <message>
         <location filename="../widgets/DaysCalendar.cpp" line="79"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>閉じる</translation>
     </message>
 </context>
 <context>
@@ -2405,7 +2422,7 @@ DXLab@groups.ioに相談してください.</translation>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="70"/>
         <source>&amp;Reset this item to Default 1</source>
-        <translation type="unfinished"></translation>
+        <translation>この項目をデフォルト1に戻す(&amp;R)</translation>
     </message>
     <message>
         <source>&amp;Reset this item to defaults</source>
@@ -2497,52 +2514,52 @@ DXLab@groups.ioに相談してください.</translation>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="448"/>
         <source>New Prefix</source>
-        <translation type="unfinished"></translation>
+        <translation>新プリフィックス</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="449"/>
         <source>New DXCC in Band Group</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドグループの新DXCC</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="450"/>
         <source>New Grid in Band Group</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドグループの新グリッドロケーター</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="451"/>
         <source>New Call in Band Group</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドグループの新コールサイン</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="452"/>
         <source>Wanted (W&amp;P)</source>
-        <translation type="unfinished"></translation>
+        <translation>ウォンテッド (W&amp;P)</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="453"/>
         <source>DXpedition</source>
-        <translation type="unfinished"></translation>
+        <translation>DXpedition</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="454"/>
         <source>Uncertain decode</source>
-        <translation type="unfinished"></translation>
+        <translation>不確かなデコード</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="455"/>
         <source>New State</source>
-        <translation type="unfinished"></translation>
+        <translation>新しい州</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="456"/>
         <source>New State on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>バンド/モードで新しい州</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="457"/>
         <source>New Prefix on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>バンド/モードで新しいプリフィックス</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="726"/>
@@ -2591,7 +2608,7 @@ DXLab@groups.ioに相談してください.</translation>
     <message>
         <location filename="../WFPalette.cpp" line="232"/>
         <source>Import Palette Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>パレットのインポートに失敗しました</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="240"/>
@@ -2601,12 +2618,12 @@ DXLab@groups.ioに相談してください.</translation>
     <message>
         <location filename="../WFPalette.cpp" line="267"/>
         <source>Export Palette Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>パレットのエクスポートに失敗しました</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="268"/>
         <source>Error writing waterfall palette file &quot;%1&quot;: %2.</source>
-        <translation type="unfinished">ウォーターフォールパレットファイル &quot;%1&quot;: %2 に書き込めません.</translation>
+        <translation>ウォーターフォールのパレットファイル &quot;%1&quot; の書き込みエラー: %2。</translation>
     </message>
 </context>
 <context>
@@ -2661,7 +2678,7 @@ DXLab@groups.ioに相談してください.</translation>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="152"/>
         <source>Invalid contents entries ignored: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>無効な目次エントリを無視しました: %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="157"/>
@@ -2716,17 +2733,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/displaytext.cpp" line="111"/>
         <source>Return to live activity</source>
-        <translation type="unfinished"></translation>
+        <translation>最新の表示に戻る</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>Return to the live activity position</source>
-        <translation type="unfinished"></translation>
+        <translation>最新の受信位置に戻る</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="118"/>
         <source>Live activity is paused while earlier entries are visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>過去の行を表示している間、最新の表示は一時停止しています。</translation>
     </message>
 </context>
 <context>
@@ -2795,7 +2812,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/echograph.ui" line="278"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click to cycle through a sequence of colors and line widths.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;クリックして色と行幅を繰り返す.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;クリックすると色と線の太さを順に切り替えます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="281"/>
@@ -2808,465 +2825,466 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="56"/>
         <source>Cabrillo log for the ARRL EME contest</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL EME コンテスト用 Cabrillo ログ</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="71"/>
         <source>Logs</source>
-        <translation type="unfinished"></translation>
+        <translation>ログ</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="72"/>
         <source>The ADIF logs the entry is made from. Several are merged into one entry, and a QSO found in two of them counts once. Every log is only read.</source>
-        <translation type="unfinished"></translation>
+        <translation>エントリーの元になる ADIF ログです。複数のログは1つのエントリーにまとめられ、2つのログにある QSO は1回だけ数えます。どのログも読み取るだけです。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="78"/>
         <source>Add file…</source>
-        <translation type="unfinished"></translation>
+        <translation>ファイルを追加…</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="79"/>
         <source>Add another ADIF log, e.g. one from another PC of the station. It is only read.</source>
-        <translation type="unfinished"></translation>
+        <translation>別の ADIF ログ(例: 局の別の PC のログ)を追加します。読み取るだけです。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="82"/>
         <source>Add WSJT-X&apos;s log</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X のログを追加</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="83"/>
         <source>Add WSJT-X&apos;s own ADIF log (%1).</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X 自身の ADIF ログ(%1)を追加します。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="86"/>
         <source>Only read.</source>
-        <translation type="unfinished"></translation>
+        <translation>読み取り専用。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="92"/>
         <source>Contest days</source>
-        <translation type="unfinished"></translation>
+        <translation>コンテストの日</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="100"/>
         <source>No days chosen: nothing to export.</source>
-        <translation type="unfinished"></translation>
+        <translation>日が選ばれていません: エクスポートするものはありません。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="115"/>
         <source>Leave out QSOs made on the other band group&apos;s weekend</source>
-        <translation type="unfinished"></translation>
+        <translation>もう一方のバンドグループの週末の QSO を除く</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="116"/>
         <source>50-1296 MHz and 2.3 GHz and up have their own contest weekends. A weekend&apos;s group is taken to be the one with more QSOs on it.</source>
-        <translation type="unfinished"></translation>
+        <translation>50-1296 MHz と 2.3 GHz 以上はそれぞれ別のコンテスト週末があります。各週末のグループは、QSO 数が多い方とみなします。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="122"/>
         <source>Missing grids</source>
-        <translation type="unfinished"></translation>
+        <translation>不足しているロケーター</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="123"/>
         <source>QSOs logged without a grid, or whose grid needs checking. Type the grid and press Enter or Tab. The grids you type are remembered; the ADIF logs are not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>ロケーターなしで記録された QSO、またはロケーターの確認が必要な QSO です。ロケーターを入力して Enter か Tab を押してください。入力したロケーターは記憶されます。ADIF ログは変更されません。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="129"/>
         <source>Entry</source>
-        <translation type="unfinished"></translation>
+        <translation>エントリー</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="132"/>
         <source>Single operator</source>
-        <translation type="unfinished"></translation>
+        <translation>シングルオペ</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="133"/>
         <source>Multioperator</source>
-        <translation type="unfinished"></translation>
+        <translation>マルチオペ</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="137"/>
         <source>Operators</source>
-        <translation type="unfinished"></translation>
+        <translation>オペレーター</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="148"/>
         <source>Location</source>
-        <translation type="unfinished"></translation>
+        <translation>ロケーション</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="148"/>
         <source>ARRL section (US and Canada), else DX</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL セクション(米国とカナダ)、それ以外は DX</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="149"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>名前</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="150"/>
         <source>Address</source>
-        <translation type="unfinished"></translation>
+        <translation>住所</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="151"/>
         <source>City</source>
-        <translation type="unfinished"></translation>
+        <translation>市町村</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="152"/>
         <source>State/Province</source>
-        <translation type="unfinished"></translation>
+        <translation>州/県</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="153"/>
         <source>Postcode</source>
-        <translation type="unfinished"></translation>
+        <translation>郵便番号</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="154"/>
         <source>Country</source>
-        <translation type="unfinished"></translation>
+        <translation>国</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="155"/>
         <source>Email</source>
-        <translation type="unfinished"></translation>
+        <translation>メール</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="155"/>
         <source>For ARRL&apos;s replies</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL からの返信用</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="171"/>
         <source>Upload at contests.arrl.org/arrlemescoresubmission.php</source>
-        <translation type="unfinished"></translation>
+        <translation>contests.arrl.org/arrlemescoresubmission.php でアップロード</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="174"/>
         <source>Save…</source>
-        <translation type="unfinished"></translation>
+        <translation>保存…</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="177"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>閉じる</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="277"/>
         <source>ADIF log for the Cabrillo entry (only read)</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo エントリー用の ADIF ログ(読み取り専用)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="278"/>
         <source>ADIF log (*.adi *.adif);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF ログ (*.adi *.adif);;すべてのファイル (*)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="321"/>
         <source>Cannot read %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 を読み取れません: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="351"/>
         <source>no QSOs logged yet</source>
-        <translation type="unfinished"></translation>
+        <translation>まだ QSO が記録されていません</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="356"/>
         <source>cannot read it</source>
-        <translation type="unfinished"></translation>
+        <translation>読み取れません</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="365"/>
         <source>%1 QSOs, %2 on the days</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 QSO、選択した日に %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="367"/>
         <source>, %1 WITHOUT A USABLE DATE (never counted)</source>
-        <translation type="unfinished"></translation>
+        <translation>、使えない日付の QSO が %1 件(数えません)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="382"/>
         <source>No log chosen - add one.</source>
-        <translation type="unfinished"></translation>
+        <translation>ログが選ばれていません - 追加してください。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="391"/>
         <source>WSJT-X&apos;s log</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X のログ</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="392"/>
         <source>in %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 内</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="400"/>
         <source>Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>削除</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="439"/>
         <source>choose…</source>
-        <translation type="unfinished"></translation>
+        <translation>選択…</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="439"/>
         <source>1 day</source>
-        <translation type="unfinished"></translation>
+        <translation>1日</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="439"/>
         <source>%1 days</source>
-        <translation type="unfinished"></translation>
+        <translation>%1日</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="440"/>
         <source>(choose the contest days)</source>
-        <translation type="unfinished"></translation>
+        <translation>(コンテストの日を選んでください)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="469"/>
         <source>No log chosen - add one above.</source>
-        <translation type="unfinished"></translation>
+        <translation>ログが選ばれていません - 上で追加してください。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="470"/>
         <source>My Call is empty (Settings, General).</source>
-        <translation type="unfinished"></translation>
+        <translation>自局コールサインが空です(設定、一般)。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="471"/>
         <source>My Grid is empty or not a grid (Settings, General).</source>
-        <translation type="unfinished"></translation>
+        <translation>自局グリッドが空か、正しいロケーターではありません(設定、一般)。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="472"/>
         <source>Choose the contest days first.</source>
-        <translation type="unfinished"></translation>
+        <translation>先にコンテストの日を選んでください。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="477"/>
         <source>Not a Saturday or Sunday: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>土曜日でも日曜日でもありません: %1。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="479"/>
         <source>No EME QSOs on these days, bands and modes.</source>
-        <translation type="unfinished"></translation>
+        <translation>この日・バンド・モードには EME の QSO がありません。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="485"/>
         <source>%1 QSO(s) on the other band group&apos;s weekend left out: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>もう一方のバンドグループの週末の QSO %1 件を除外しました: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="486"/>
         <source>%1 QSO(s) on the other band group&apos;s weekend - check: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>もう一方のバンドグループの週末の QSO が %1 件 - 確認してください: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="494"/>
         <source>%1 QSO(s) need a grid: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>ロケーターが必要な QSO が %1 件: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="498"/>
         <source>%1 QSO(s) without a time left out: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>時刻のない QSO %1 件を除外しました: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="517"/>
         <source>Logged as %1, not My Call %2 - check.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 として記録されています(自局コールサイン %2 ではありません) - 確認してください。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="520"/>
         <source>Logged from %1, not My Grid %2 - check.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 から記録されています(自局グリッド %2 ではありません) - 確認してください。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="523"/>
         <source>Some QSOs have no own grid: cannot be saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>自局ロケーターのない QSO があります: 保存できません。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="538"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>バンド</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="539"/>
         <source>Total</source>
-        <translation type="unfinished"></translation>
+        <translation>合計</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="539"/>
         <source>QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="541"/>
         <source>Grids</source>
-        <translation type="unfinished"></translation>
+        <translation>ロケーター</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="543"/>
         <source>Claimed score %1 x %2 = %3</source>
-        <translation type="unfinished"></translation>
+        <translation>申告スコア %1 x %2 = %3</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="559"/>
         <source>both groups equally</source>
-        <translation type="unfinished"></translation>
+        <translation>両グループ同数</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="560"/>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="561"/>
         <source>no QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO なし</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="561"/>
         <source>Weekend %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>週末 %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="563"/>
         <source>Weekends: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>週末: %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="567"/>
         <source>%1 dupes</source>
-        <translation type="unfinished"></translation>
+        <translation>重複 %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="568"/>
         <source>%1 in two logs</source>
-        <translation type="unfinished"></translation>
+        <translation>2つのログに %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="569"/>
         <source>%1 satellite</source>
-        <translation type="unfinished"></translation>
+        <translation>衛星経由 %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="570"/>
         <source>%1 not EME (PROP_MODE)</source>
-        <translation type="unfinished"></translation>
+        <translation>EME 以外 %1 (PROP_MODE)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="571"/>
         <source>%1 in unticked modes</source>
-        <translation type="unfinished"></translation>
+        <translation>チェックを外したモードで %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="572"/>
         <source>Left out: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>除外: %1。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="577"/>
         <source>Dupes (worked before on the band from the same grid): %1</source>
-        <translation type="unfinished"></translation>
+        <translation>重複(同じロケーターから同じバンドで交信済み): %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="586"/>
         <source>Also in the logs as operator: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>オペレーターとしてもログにあり: %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="604"/>
         <source>Modes</source>
-        <translation type="unfinished"></translation>
+        <translation>モード</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="617"/>
         <source>untick any that weren&apos;t EME</source>
-        <translation type="unfinished"></translation>
+        <translation>EME でなかったモードはチェックを外してください</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="635"/>
         <source>Bands</source>
-        <translation type="unfinished"></translation>
+        <translation>バンド</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="665"/>
         <source>logs disagree: %1 or %2</source>
-        <translation type="unfinished"></translation>
+        <translation>ログが一致しません: %1 または %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="670"/>
         <source>%1: already counted - retype if it was another grid</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: 既に数えています - 別のロケーターだった場合は入力し直してください</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="675"/>
         <source>entered</source>
-        <translation type="unfinished"></translation>
+        <translation>入力済み</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="680"/>
         <source>%1 from another QSO - check</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (別の QSO から) - 確認してください</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="683"/>
         <source>needed</source>
-        <translation type="unfinished"></translation>
+        <translation>要入力</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="781"/>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="797"/>
         <source>Cabrillo log</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo ログ</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="782"/>
         <source>&quot;%1&quot; is one of the logs the entry is made from. Saving the Cabrillo file there would destroy that log: choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation>&quot;%1&quot; はエントリーの元になるログの1つです。ここに Cabrillo ファイルを保存するとそのログが失われます: 別の名前を選んでください。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="797"/>
         <source>Cannot write &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>&quot;%1&quot; に書き込めません: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="809"/>
         <source>Save Cabrillo log</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo ログを保存</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="811"/>
         <source>Cabrillo log (*.log *.cbr);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo ログ (*.log *.cbr);;すべてのファイル (*)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="814"/>
         <source>Saved %1 QSOs (claimed score %2) to
 %3</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 QSO (申告スコア %2) を保存しました:
+%3</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="819"/>
         <source>The %1 grid(s) you typed are in the Cabrillo file only: the ADIF logs are not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>入力した %1 個のロケーターは Cabrillo ファイルにのみ記録されます: ADIF ログは変更されません。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="821"/>
         <source>Upload it at contests.arrl.org/arrlemescoresubmission.php.</source>
-        <translation type="unfinished"></translation>
+        <translation>contests.arrl.org/arrlemescoresubmission.php でアップロードしてください。</translation>
     </message>
 </context>
 <context>
@@ -3362,7 +3380,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../MultiSettings.cpp" line="122"/>
         <source>Configuration to Clone From</source>
-        <translation>コンフィグレーションの複製</translation>
+        <translation>複製元のコンフィグレーション</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="127"/>
@@ -3410,7 +3428,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="84"/>
         <source>SINGLE-OP</source>
-        <translation>シングルオペ</translation>
+        <translation>SINGLE-OP</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="94"/>
@@ -3440,7 +3458,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="144"/>
         <source>NON-ASSISTED</source>
-        <translation>アシスト無し</translation>
+        <translation>NON-ASSISTED</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="154"/>
@@ -3486,12 +3504,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="80"/>
         <source>Cabrillo Log (*.cbr)</source>
-        <translation>Cabrilloログ(*.cbf)</translation>
+        <translation>Cabrilloログ (*.cbr)</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="111"/>
         <source>Cannot open &quot;%1&quot; for writing: %2</source>
-        <translation>%2を書き込むための&quot;%1&quot;が開けません</translation>
+        <translation>&quot;%1&quot; を書き込み用に開けません: %2</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="113"/>
@@ -3539,7 +3557,7 @@ Error: %2 - %3</source>
         <location filename="../Network/FileDownload.cpp" line="75"/>
         <source>Network Error - SSL/TLS support not installed, cannot fetch:
 &apos;%1&apos;</source>
-        <translation>ネットワークエラー   SSL/TLSがインストールされていません:
+        <translation>ネットワークエラー - SSL/TLS サポートがインストールされていないため取得できません:
 &apos;%1&apos;</translation>
     </message>
     <message>
@@ -3562,132 +3580,132 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="38"/>
         <source>Synthetic audio input has no detector sink.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオ入力に検出器の出力先がありません。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="44"/>
         <source>Synthetic FT8 audio input requires a downsample factor of 1 or 4.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成 FT8 オーディオ入力にはダウンサンプル係数 1 または 4 が必要です。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="50"/>
         <source>Synthetic JTTY audio input requires a downsample factor of 1 or 4.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成 JTTY オーディオ入力にはダウンサンプル係数 1 または 4 が必要です。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="55"/>
         <source>Synthetic audio input requires the mono input channel.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオ入力にはモノラル入力チャンネルが必要です。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="63"/>
         <source>Receive handoff fixture requires a downsample factor of 1.</source>
-        <translation type="unfinished"></translation>
+        <translation>受信引き継ぎテストデータにはダウンサンプル係数 1 が必要です。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="68"/>
         <source>Unable to initialize the detector for receive handoff input.</source>
-        <translation type="unfinished"></translation>
+        <translation>受信引き継ぎ入力用の検出器を初期化できません。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="92"/>
         <source>Synthetic receive handoff fixture ready</source>
-        <translation type="unfinished"></translation>
+        <translation>合成受信引き継ぎテストデータの準備完了</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="100"/>
         <source>Unable to open synthetic audio fixture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオのテストデータ %1 を開けません: %2</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="111"/>
         <source>Synthetic audio fixture must be mono, signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオのテストデータは、モノラル・符号付き16ビット・リトルエンディアンの PCM でなければなりません。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="118"/>
         <source>Synthetic audio fixture must be %1 Hz for downsample factor %2; found %3 Hz.</source>
-        <translation type="unfinished"></translation>
+        <translation>ダウンサンプル係数 %2 では合成オーディオのテストデータは %1 Hz でなければなりません。%3 Hz でした。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="128"/>
         <source>Synthetic FT8 audio fixture must contain exactly %1 frames; found %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成 FT8 オーディオのテストデータはちょうど %1 フレームでなければなりません。%2 フレームでした。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="135"/>
         <source>Synthetic JTTY audio fixture must contain complete PCM frames.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成 JTTY オーディオのテストデータは完全な PCM フレームでなければなりません。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="142"/>
         <source>Unable to read all PCM data from synthetic audio fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオのテストデータから PCM データをすべて読み取れません。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="147"/>
         <source>Synthetic audio input does not yet support big-endian hosts.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオ入力はビッグエンディアンのホストにはまだ対応していません。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="152"/>
         <source>Unable to initialize the detector for synthetic audio input.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオ入力用の検出器を初期化できません。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="177"/>
         <source>Synthetic audio fixture ready</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオのテストデータ準備完了</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="186"/>
         <source>Synthetic audio input suspended</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオ入力 一時停止中</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="203"/>
         <source>Synthetic audio input receiving</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオ入力 受信中</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="283"/>
         <source>Invalid receive handoff checkpoint %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>受信引き継ぎのチェックポイント %1 が無効です。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="301"/>
         <source>Receive handoff capture moved backwards: %1 to %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>受信引き継ぎの取り込み位置が後退しました: %1 から %2。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="314"/>
         <source>Detector did not accept handoff audio at %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>検出器が %1 で引き継ぎオーディオを受け付けませんでした。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="325"/>
         <source>Receive handoff sink is not a Detector.</source>
-        <translation type="unfinished"></translation>
+        <translation>受信引き継ぎの出力先が検出器ではありません。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="338"/>
         <source>FT8 rollover requires exhausted period A: frames=%1 emitting=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 のロールオーバーには使い切った期間 A が必要です: frames=%1 emitting=%2。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="348"/>
         <source>FT8 rollover accepted %1 of %2 bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 のロールオーバーで %2 バイト中 %1 バイトを受け付けました。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="474"/>
         <source>Detector accepted %1 of %2 synthetic PCM bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>検出器は合成 PCM %2 バイト中 %1 バイトを受け付けました。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="492"/>
         <source>Synthetic audio fixture exhausted</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオのテストデータを使い切りました</translation>
     </message>
 </context>
 <context>
@@ -3695,72 +3713,72 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="56"/>
         <source>Invalid synthetic JTTY capture configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成 JTTY 取り込みの設定が無効です。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="74"/>
         <source>Accelerated JTTY capture requires its expected audio extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>高速 JTTY 取り込みには予定されたオーディオの長さが必要です。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="80"/>
         <source>Synthetic audio output requires a readable source.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオ出力には読み取り可能なソースが必要です。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="85"/>
         <source>Synthetic audio output requires a capture path.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオ出力には取り込み先のパスが必要です。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="90"/>
         <source>Synthetic audio output does not yet support big-endian hosts.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオ出力はビッグエンディアンのホストにはまだ対応していません。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="107"/>
         <source>Synthetic audio output received an unsupported source frame size.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオ出力が未対応のソースフレームサイズを受け取りました。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="123"/>
         <source>Unable to open synthetic audio output capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオ出力の取り込みファイル %1 を開けません: %2</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="241"/>
         <source>Synthetic audio output received a partial captured frame.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオ出力が不完全な取り込みフレームを受け取りました。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="247"/>
         <source>Synthetic FT8 audio output exceeded its 15-second capture period.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成 FT8 オーディオ出力が15秒の取り込み期間を超えました。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="253"/>
         <source>Synthetic audio output wrote %1 of %2 capture bytes: %3</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオ出力は取り込み %2 バイト中 %1 バイトを書き込みました: %3</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="335"/>
         <source>Synthetic audio output source disappeared during capture.</source>
-        <translation type="unfinished"></translation>
+        <translation>取り込み中に合成オーディオ出力のソースが消えました。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="343"/>
         <source>Synthetic FT8 audio output continued beyond its 15-second capture period.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成 FT8 オーディオ出力が15秒の取り込み期間を過ぎても続きました。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="359"/>
         <source>Synthetic audio output received %1 of %2 source bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオ出力はソース %2 バイト中 %1 バイトを受け取りました。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="366"/>
         <source>Synthetic audio output received an invalid source byte count.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオ出力が無効なソースバイト数を受け取りました。</translation>
     </message>
 </context>
 <context>
@@ -3769,17 +3787,17 @@ Error: %2 - %3</source>
         <location filename="../FootswitchInput.cpp" line="33"/>
         <location filename="../FootswitchInput.cpp" line="131"/>
         <source>Footswitch: cannot open %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>フットスイッチ: %1 を開けません: %2</translation>
     </message>
     <message>
         <location filename="../FootswitchInput.cpp" line="154"/>
         <source>Footswitch: port error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>フットスイッチ: ポートエラー: %1</translation>
     </message>
     <message>
         <location filename="../FootswitchInput.cpp" line="169"/>
         <source>Footswitch: %1 cannot read its input lines: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>フットスイッチ: %1 の入力ラインを読み取れません: %2</translation>
     </message>
 </context>
 <context>
@@ -3877,7 +3895,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="74"/>
         <source>Cannot open &quot;%1&quot; for writing: %2</source>
-        <translation>%2を書き出す&quot;%1&quot;が開けません</translation>
+        <translation>&quot;%1&quot; を書き込み用に開けません: %2</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="80"/>
@@ -3900,17 +3918,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="49"/>
         <source>Offset in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>オフセット (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="79"/>
         <source>Frequency offset in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>周波数オフセット (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="84"/>
         <source>Enter a frequency offset in MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>周波数オフセットを MHz で入力してください。</translation>
     </message>
 </context>
 <context>
@@ -3938,12 +3956,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Configuration.cpp" line="514"/>
         <source>&amp;Preferred for Band/Mode:</source>
-        <translation>お気に入りのバンド/モード(&amp;P):</translation>
+        <translation>バンド/モードで優先(&amp;P):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="515"/>
         <source>&amp;Description:</source>
-        <translation>詳細(&amp;D)0:</translation>
+        <translation>説明(&amp;D):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="516"/>
@@ -3953,17 +3971,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Configuration.cpp" line="517"/>
         <source>S&amp;tart:</source>
-        <translation>S&amp;tart:</translation>
+        <translation>開始(&amp;T):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="518"/>
         <source>&amp;End:</source>
-        <translation>&amp;End:</translation>
+        <translation>終了(&amp;E):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="519"/>
         <source>&amp;Source:</source>
-        <translation>&amp;Source:</translation>
+        <translation>ソース(&amp;S):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="547"/>
@@ -3982,12 +4000,12 @@ Error: %2 - %3</source>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="49"/>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="79"/>
         <source>Frequency in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>周波数 (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="84"/>
         <source>Enter a positive frequency in MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>正の周波数を MHz で入力してください。</translation>
     </message>
 </context>
 <context>
@@ -4102,107 +4120,107 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="46"/>
         <source>Timed out after 60 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>60秒でタイムアウトしました。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="69"/>
         <source>Synthetic output opened the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>合成出力が誤った取り込みパスを開きました: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="75"/>
         <source>The FT8 output stream did not start exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 の出力ストリームがちょうど1回だけ開始されませんでした。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="82"/>
         <source>The FT8 Auto control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 の Auto コントロールが見つかりません。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="90"/>
         <source>Disabling Auto stopped the active FT8 transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto をオフにしたら送信中の FT8 送信が止まりました。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="97"/>
         <source>Synthetic output reported non-silent FT8 audio more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成出力が無音でない FT8 オーディオを複数回報告しました。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="108"/>
         <source>The FT8 capture did not stop exactly once at the requested path.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 の取り込みが指定パスでちょうど1回だけ停止しませんでした。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="115"/>
         <source>Synthetic audio output failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオ出力に失敗しました: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="138"/>
         <source>A required FT8 transmit GUI control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>必要な FT8 送信用の GUI コントロールが見つかりません。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="150"/>
         <source>The application did not enter FT8 mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>アプリケーションが FT8 モードになりませんでした。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="188"/>
         <source>Unable to configure the requested FT8 transmission: Auto=%1 enabled=%2 frequency=%3 message=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>指定された FT8 送信を設定できません: Auto=%1 enabled=%2 frequency=%3 message=%4。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="230"/>
         <source>The FT8 transmit controls disappeared before transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>送信前に FT8 送信コントロールが消えました。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="241"/>
         <source>Unable to start the synthetic FT8 transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成 FT8 送信を開始できません。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="274"/>
         <source>The FT8 Auto control disappeared before retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>再試行の前に FT8 の Auto コントロールが消えました。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="295"/>
         <source>The FT8 output lifecycle was not one start, non-silent transmission, and natural stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 出力の流れが「1回の開始、無音でない送信、自然な停止」になりませんでした。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="301"/>
         <source>FT8 audio began at frame %1; expected %2 +/- %3 frames.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 オーディオはフレーム %1 で始まりました。予定は %2 +/- %3 フレームです。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="339"/>
         <source>The FT8 capture file was not created or is empty: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 の取り込みファイルが作成されていないか空です: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="346"/>
         <source>Unable to reopen FT8 capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 の取り込みファイル %1 を開き直せません: %2</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="357"/>
         <source>The FT8 capture is not 48 kHz mono signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 の取り込みが 48 kHz・モノラル・符号付き16ビット・リトルエンディアンの PCM ではありません。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="363"/>
         <source>The FT8 capture must contain exactly %1 frames; file=%2 reported=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 の取り込みはちょうど %1 フレームでなければなりません。ファイル=%2 報告=%3。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="408"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>予期しないモーダルウィンドウ: %1</translation>
     </message>
 </context>
 <context>
@@ -4270,12 +4288,12 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1138"/>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1151"/>
         <source>Ham Radio Deluxe: failed to write command &quot;%1&quot;</source>
-        <translation>HamRadioDeluxe: コマンド&quot;%1&quot;がエラーしました</translation>
+        <translation>Ham Radio Deluxe: コマンド &quot;%1&quot; を書き込めません</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1178"/>
         <source>Ham Radio Deluxe sent an invalid reply to our command &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe がコマンド &quot;%1&quot; に無効な応答を返しました: %2</translation>
     </message>
     <message>
         <source>Ham Radio Deluxe sent an invalid reply to our command &quot;%1&quot;</source>
@@ -4315,12 +4333,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="586"/>
         <source>Hamlib settings file error: top level must be a JSON object</source>
-        <translation>ファイルのトップレベルはJSONオブジェクトでなければいけません</translation>
+        <translation>Hamlib設定ファイルエラー: トップレベルはJSONオブジェクトでなければなりません</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="598"/>
         <source>Hamlib settings file error: config must be a JSON object</source>
-        <translation>Hamlib設定エラー: JSONオブジェクトでなければなりません</translation>
+        <translation>Hamlib設定ファイルエラー: config はJSONオブジェクトでなければなりません</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="501"/>
@@ -4330,7 +4348,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="313"/>
         <source>Hamlib error: %1 while %2</source>
-        <translation>Hamlibエラー: %1 %2</translation>
+        <translation>Hamlibエラー: %2中に%1</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="622"/>
@@ -4451,7 +4469,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1151"/>
         <source>getting split TX VFO mode</source>
-        <translation>スプリットモードを取得</translation>
+        <translation>スプリット送信VFOのモードを取得</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1158"/>
@@ -4535,130 +4553,130 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="20"/>
         <source>Rename...</source>
-        <translation type="unfinished"></translation>
+        <translation>名前の変更...</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="21"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>削除</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="22"/>
         <location filename="../widgets/JttyMacroEditor.cpp" line="177"/>
         <source>Restore defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>既定値に戻す</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="25"/>
         <source>JTTY Macros</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY マクロ</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="27"/>
         <source>New...</source>
-        <translation type="unfinished"></translation>
+        <translation>新規...</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="28"/>
         <source>Make a new set, starting from a copy of the one shown.</source>
-        <translation type="unfinished"></translation>
+        <translation>表示中のセットをコピーして新しいセットを作成します。</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="29"/>
         <source>Put back this built-in set&apos;s original macros.</source>
-        <translation type="unfinished"></translation>
+        <translation>この組み込みセットのマクロを元に戻します。</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="32"/>
         <source>Macro set:</source>
-        <translation type="unfinished"></translation>
+        <translation>マクロセット:</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="39"/>
         <source>Key</source>
-        <translation type="unfinished"></translation>
+        <translation>キー</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="39"/>
         <source>Label</source>
-        <translation type="unfinished"></translation>
+        <translation>ラベル</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="39"/>
         <source>Macro</source>
-        <translation type="unfinished"></translation>
+        <translation>マクロ</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="47"/>
         <source>Run: F1 CQ, F2 exchange, F3 TU</source>
-        <translation type="unfinished"></translation>
+        <translation>Run: F1 CQ、F2 交換、F3 TU</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="49"/>
         <source>S&amp;P: F4 my call, F2 exchange, F3 TU</source>
-        <translation type="unfinished"></translation>
+        <translation>S&amp;P: F4 自局コール、F2 交換、F3 TU</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="51"/>
         <source>Send message (the Tx box)</source>
-        <translation type="unfinished"></translation>
+        <translation>メッセージを送信 (Tx ボックス)</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="52"/>
         <source>With Enter sends message checked, what Enter does while this set is in use: step through a contest QSO, or act like the Send message button.</source>
-        <translation type="unfinished"></translation>
+        <translation>「Enter でメッセージ送信」がオンのとき、このセット使用中に Enter で行う動作: コンテスト QSO を順に進めるか、「メッセージを送信」ボタンと同じ動作をします。</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="54"/>
         <source>Enter sends:</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter で送信:</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="58"/>
         <source>%M my call · %H DX call · %Q call next · %N serial number · %E exchange · %G grid · %R report · %[ PTT on · %] PTT off · %L log QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>%M 自局コール · %H 相手局コール · %Q 次のコール · %N シリアル番号 · %E コンテストナンバー · %G ロケーター · %R レポート · %[ PTT オン · %] PTT オフ · %L QSO を記録</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="143"/>
         <source>New macro set</source>
-        <translation type="unfinished"></translation>
+        <translation>新しいマクロセット</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="143"/>
         <location filename="../widgets/JttyMacroEditor.cpp" line="155"/>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>名前:</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="144"/>
         <source>My set</source>
-        <translation type="unfinished"></translation>
+        <translation>マイセット</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="155"/>
         <location filename="../widgets/JttyMacroEditor.cpp" line="159"/>
         <source>Rename macro set</source>
-        <translation type="unfinished"></translation>
+        <translation>マクロセットの名前を変更</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="160"/>
         <source>That name is empty or already in use.</source>
-        <translation type="unfinished"></translation>
+        <translation>名前が空か、既に使われています。</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="168"/>
         <source>Delete macro set</source>
-        <translation type="unfinished"></translation>
+        <translation>マクロセットを削除</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="169"/>
         <source>Delete the macro set &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>マクロセット &quot;%1&quot; を削除しますか?</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="178"/>
         <source>Replace all macros in &quot;%1&quot; with the original ones?</source>
-        <translation type="unfinished"></translation>
+        <translation>&quot;%1&quot; のマクロをすべて元のマクロに置き換えますか?</translation>
     </message>
 </context>
 <context>
@@ -4666,22 +4684,22 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyRecording.cpp" line="83"/>
         <source>JTTY recording received invalid audio coordinates.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 録音が無効なオーディオ位置を受け取りました。</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="92"/>
         <source>JTTY recording received discontinuous audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 録音が不連続なオーディオを受け取りました。</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="189"/>
         <source>JTTY recording stopped because the disk writer could not keep up.</source>
-        <translation type="unfinished"></translation>
+        <translation>ディスクへの書き込みが間に合わないため JTTY 録音を停止しました。</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="203"/>
         <source>JTTY recording stopped because decoder finalization could not keep up.</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダーの終了処理が間に合わないため JTTY 録音を停止しました。</translation>
     </message>
 </context>
 <context>
@@ -4689,302 +4707,302 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="74"/>
         <source>JTTY request %1 was accepted more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY リクエスト %1 が複数回受け付けられました。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="64"/>
         <source>The programmatic mode-change probe was accepted after abort.</source>
-        <translation type="unfinished"></translation>
+        <translation>中止後にプログラムによるモード変更の確認が受け付けられました。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="128"/>
         <source>JTTY request %1 completed more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY リクエスト %1 が複数回完了しました。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="141"/>
         <source>More than one JTTY transmit session drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>複数の JTTY 送信セッションが送出を終えました。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="153"/>
         <source>Synthetic output opened the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>合成出力が誤った取り込みパスを開きました: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="159"/>
         <source>JTTY output stream restarted more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 出力ストリームが複数回再開されました。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="166"/>
         <source>Synthetic output reported non-silent playback more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成出力が無音でない再生を複数回報告しました。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="190"/>
         <source>Synthetic output stopped the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>合成出力が誤った取り込みパスを停止しました: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="196"/>
         <source>JTTY output stream stopped more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 出力ストリームが複数回停止しました。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="203"/>
         <source>Synthetic audio output failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオ出力に失敗しました: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="270"/>
         <source>The JTTY mode action was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY モードのアクションが見つかりません。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="303"/>
         <source>The FT8 mode action was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 モードのアクションが見つかりません。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="311"/>
         <source>The programmatic mode change did not enter FT8.</source>
-        <translation type="unfinished"></translation>
+        <translation>プログラムによるモード変更で FT8 になりませんでした。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="330"/>
         <source>The JTTY stream remained active after a programmatic mode change.</source>
-        <translation type="unfinished"></translation>
+        <translation>プログラムによるモード変更の後も JTTY ストリームが動作したままです。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="337"/>
         <source>The application did not enter JTTY mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>アプリケーションが JTTY モードになりませんでした。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="367"/>
         <source>The JTTY encoder did not produce a valid test waveform extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY エンコーダーが有効なテスト波形の長さを生成しませんでした。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="387"/>
         <source>The first JTTY text request did not receive an identifier.</source>
-        <translation type="unfinished"></translation>
+        <translation>最初の JTTY テキストリクエストに識別子が付きませんでした。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="409"/>
         <source>Non-silent playback began before the first request was accepted.</source>
-        <translation type="unfinished"></translation>
+        <translation>最初のリクエストが受け付けられる前に無音でない再生が始まりました。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="415"/>
         <source>The output stream restarted or stopped before the gapless append.</source>
-        <translation type="unfinished"></translation>
+        <translation>途切れない追加の前に出力ストリームが再開または停止しました。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="49"/>
         <source>Timed out after 180 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>180秒でタイムアウトしました。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="69"/>
         <source>A request submitted during PTT release started before cancellation.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT 解除中に送られたリクエストが、取り消しの前に開始されました。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="113"/>
         <source>JTTY request %1 was rejected with reason %2 (probe=%3, probe_started=%4, decoder_busy=%5). %6</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY リクエスト %1 が理由 %2 で拒否されました (probe=%3, probe_started=%4, decoder_busy=%5)。%6</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="123"/>
         <source>Cancelled JTTY work emitted a completion notification.</source>
-        <translation type="unfinished"></translation>
+        <translation>取り消された JTTY 処理が完了通知を出しました。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="179"/>
         <source>Synthetic playback delivered a stale or invalid append checkpoint.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成再生が古いか無効な追加チェックポイントを渡しました。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="348"/>
         <source>The long-message fixture exceeds the receive-side decode buffer width.</source>
-        <translation type="unfinished"></translation>
+        <translation>長文メッセージのテストデータが受信側のデコードバッファ幅を超えています。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="356"/>
         <source>A long-message fixture segment has an invalid length or waveform extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>長文メッセージのテストデータの区切りの長さまたは波形の長さが無効です。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="373"/>
         <source>The JTTY transmit display was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 送信表示が見つかりません。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="381"/>
         <source>Unable to configure the synthetic JTTY capture extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成 JTTY 取り込みの長さを設定できません。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="423"/>
         <source>The gapless append missed its playback interval within the first message.</source>
-        <translation type="unfinished"></translation>
+        <translation>途切れない追加が最初のメッセージ内の再生区間に間に合いませんでした。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="432"/>
         <source>A required JTTY input, send button, or transmit display was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>必要な JTTY 入力欄、送信ボタン、または送信表示が見つかりません。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="440"/>
         <source>The validated long JTTY draft was altered by submission.</source>
-        <translation type="unfinished"></translation>
+        <translation>検証済みの長い JTTY 下書きが送信によって変更されました。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="446"/>
         <source>The Send button did not expose pending long-message text.</source>
-        <translation type="unfinished"></translation>
+        <translation>送信ボタンに保留中の長文メッセージのテキストが表示されませんでした。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="452"/>
         <source>Queued long-message text appeared as transmitted before its audio began.</source>
-        <translation type="unfinished"></translation>
+        <translation>キューの長文メッセージのテキストが、オーディオ開始前に送信済みとして表示されました。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="459"/>
         <source>Appending the second JTTY message restarted or stopped playback.</source>
-        <translation type="unfinished"></translation>
+        <translation>2つ目の JTTY メッセージの追加で再生が再開または停止しました。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="491"/>
         <source>JTTY transmit segment %1 appeared out of order or outside its echo window (frame %2, window %3-%4).</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 送信区切り %1 が順序どおりでないか、エコー区間の外に表示されました (フレーム %2、区間 %3-%4)。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="507"/>
         <source>The newer unsent draft was lost before cancellation checks.</source>
-        <translation type="unfinished"></translation>
+        <translation>取り消しの確認前に、未送信の新しい下書きが失われました。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="523"/>
         <source>A new long draft was not retained while PTT release was pending.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT 解除待ちの間に新しい長い下書きが保持されませんでした。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="540"/>
         <source>Unable to invoke Stop Tx for pending JTTY text.</source>
-        <translation type="unfinished"></translation>
+        <translation>保留中の JTTY テキストに対して送信停止を実行できません。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="555"/>
         <source>%1 did not cancel pending text exactly once, leaving the expected Tx box.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 が保留中のテキストをちょうど1回取り消して想定どおりの Tx ボックスを残しませんでした。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="566"/>
         <source>%1 left cancelled text in the QSO Frequency pane as if it had been sent.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 が取り消したテキストを送信済みのように QSO 周波数ペインに残しました。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="580"/>
         <source>Cancelling deferred text restarted the captured audio stream.</source>
-        <translation type="unfinished"></translation>
+        <translation>保留テキストの取り消しで取り込み中のオーディオストリームが再開されました。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="600"/>
         <source>The transmit display did not expose every segment during playback.</source>
-        <translation type="unfinished"></translation>
+        <translation>再生中に送信表示がすべての区切りを表示しませんでした。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="607"/>
         <source>The accepted-request set did not contain exactly both submitted messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>受け付けたリクエストが、送った2つのメッセージのちょうど両方になっていません。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="612"/>
         <source>JTTY text requests were not accepted in submission order.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY テキストリクエストが送った順に受け付けられませんでした。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="617"/>
         <source>The completed-request set did not contain exactly both submitted messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>完了したリクエストが、送った2つのメッセージのちょうど両方になっていません。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="622"/>
         <source>JTTY text requests did not complete in FIFO order.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY テキストリクエストが FIFO 順に完了しませんでした。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="628"/>
         <source>The output stream lifecycle was not one start, one drain, and one stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>出力ストリームの流れが「1回の開始、1回の送出完了、1回の停止」になりませんでした。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="633"/>
         <source>The captured JTTY session contains an unexpected internal audio gap.</source>
-        <translation type="unfinished"></translation>
+        <translation>取り込んだ JTTY セッションに予期しないオーディオの途切れがあります。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="642"/>
         <source>Finishing queued transmission changed the newer unsent draft.</source>
-        <translation type="unfinished"></translation>
+        <translation>キューの送信完了で、未送信の新しい下書きが変更されました。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="647"/>
         <source>The Send button still reports pending text after the session drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>セッションの送出完了後も送信ボタンが保留中のテキストを示しています。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="655"/>
         <source>The transmit display omitted completed segment: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>送信表示に完了した区切りがありません: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="697"/>
         <source>Mode control %1 was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>モードコントロール %1 が見つかりません。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="702"/>
         <source>Mode control %1 was unexpectedly %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>モードコントロール %1 が予期せず %2 になっています。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="703"/>
         <source>enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>有効</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="703"/>
         <source>disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>無効</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="715"/>
         <source>The JTTY capture file was not created or is empty: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY の取り込みファイルが作成されていないか空です: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="723"/>
         <source>Unable to reopen JTTY capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY の取り込みファイル %1 を開き直せません: %2</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="734"/>
         <source>The JTTY capture is not 48 kHz mono signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY の取り込みが 48 kHz・モノラル・符号付き16ビット・リトルエンディアンの PCM ではありません。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="744"/>
         <source>The JTTY capture has an invalid PCM extent: file frames=%1, expected audio frames=%2, reported frames=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY の取り込みの PCM の長さが無効です: ファイルのフレーム=%1、予定オーディオフレーム=%2、報告フレーム=%3。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="792"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>予期しないモーダルウィンドウ: %1</translation>
     </message>
 </context>
 <context>
@@ -4992,434 +5010,434 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="97"/>
         <source>Timed out after 110 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>110秒でタイムアウトしました。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="98"/>
         <source>Timed out waiting for JTTY audio or decoded text.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY オーディオまたはデコードテキストの待機中にタイムアウトしました。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="127"/>
         <source>JTTY post-input checks did not advance for 20 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY の入力後チェックが20秒間進みませんでした。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="135"/>
         <source>Decoder backend restarted after FT8 publication.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 の公開後にデコーダーのバックエンドが再起動しました。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="142"/>
         <source>FT8 scheduling started an overlapping or unexpected cycle.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8スケジューリングが重複した、または予期しないサイクルを開始しました。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="146"/>
         <source>Unexpected decoder cycle %1 after FT8 publication %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8公開 %2 の後に予期しないデコーダーサイクル %1 があります。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="153"/>
         <source>Decoder backend failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダーのバックエンドでエラー: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="189"/>
         <source>FT8 scheduling completion identity/count mismatch.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8スケジューリング完了時のID/件数が一致しません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="215"/>
         <source>Submitted FT8 completion mismatch: cycle=%1 expected=%2 count=%3 rollover=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>送信済みFT8完了の不一致: cycle=%1 expected=%2 count=%3 rollover=%4。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="298"/>
         <source>FT8 scheduling received a rejected, gapped, or wrong-period block.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8スケジューリングが拒否された、欠落のある、または周期の異なるブロックを受け取りました。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="306"/>
         <source>Submitted FT8 rollover rejected epoch=%1 range=[%2,%3).</source>
-        <translation type="unfinished"></translation>
+        <translation>送信済みFT8ロールオーバーが拒否されました epoch=%1 range=[%2,%3)。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="316"/>
         <source>Submitted FT8 rollover mismatch: epoch=%1 expected_epoch=%2 range=[%3,%4) expected_start=%5 generation=%6.</source>
-        <translation type="unfinished"></translation>
+        <translation>送信済みFT8ロールオーバーの不一致: epoch=%1 expected_epoch=%2 range=[%3,%4) expected_start=%5 generation=%6。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="340"/>
         <source>JTTY fixture did not begin at its boundary-crossing capture offset.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTYフィクスチャが境界をまたぐキャプチャ位置から開始しませんでした。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="373"/>
         <source>Synthetic audio source failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオソースでエラー: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="381"/>
         <source>FT8 rollover requires one final publication outside receive DSP.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8ロールオーバーには受信DSP外での最終公開が1回必要です。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="390"/>
         <source>FT8 final invocation has no committed decoder publication.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8の最終呼び出しに確定済みのデコーダー公開がありません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="413"/>
         <source>Unable to queue the FT8 rollover prefix.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8ロールオーバーのプレフィックスをキューに入れられません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="422"/>
         <source>Timed out awaiting FT8 rollover: generation=%1 previous_epoch=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8ロールオーバー待ちがタイムアウトしました: generation=%1 previous_epoch=%2。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="447"/>
         <source>FT8 rollover did not preserve active publication: epoch=%1 accepted=%2 end=%3 rejected=%4 generation=%5 active=%6.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8ロールオーバーで有効な公開が保持されませんでした: epoch=%1 accepted=%2 end=%3 rejected=%4 generation=%5 active=%6。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="472"/>
         <source>FT8 scheduling point %1 has an unexpected order or decoder owner.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8スケジューリング点 %1 の順序またはデコーダー所有者が想定外です。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="492"/>
         <source>FT8 half-symbol %1 violated scheduling: available=%2 captured=%3 published=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8ハーフシンボル %1 でスケジューリング違反: available=%2 captured=%3 published=%4。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="514"/>
         <source>FT8 request has no scheduled trigger at half-symbol %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8リクエストにハーフシンボル %1 のスケジュール済みトリガーがありません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="575"/>
         <source>FT8 half-symbol %1 request failed identity, configuration, scheduling, or audio validation.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8ハーフシンボル %1 のリクエストがID、設定、スケジューリング、またはオーディオの検証に失敗しました。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="597"/>
         <source>FT8 scheduling output arrived without an active invocation.</source>
-        <translation type="unfinished"></translation>
+        <translation>有効な呼び出しがないのにFT8スケジューリング出力が届きました。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="611"/>
         <source>FT8 half-symbol %1 cycle %2 reference %3 missing from %4.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8ハーフシンボル %1 サイクル %2 の参照 %3 が %4 にありません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="626"/>
         <source>FT8 stage 41 delivered no reference message through raw output, GUI processing, and display.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8ステージ41で、生出力・GUI処理・表示のいずれにも参照メッセージが届きませんでした。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="634"/>
         <source>FT8 half-symbol 41 unexpectedly recovered the later-stage reference %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8ハーフシンボル41で、後段の参照 %1 が予期せず復元されました。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="661"/>
         <source>Unable to open expected decode file %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>想定デコードファイル %1 を開けません: %2</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="676"/>
         <source>Expected decode file %1 contains no messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>想定デコードファイル %1 にメッセージがありません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="687"/>
         <source>Unable to open expected JTTY text file %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>想定JTTYテキストファイル %1 を開けません: %2</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="701"/>
         <source>Expected JTTY text file %1 contains no messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>想定JTTYテキストファイル %1 にメッセージがありません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="766"/>
         <source>A required FT8 decoder or monitoring GUI control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>必要なFT8デコーダーまたはモニターのGUIコントロールが見つかりません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="784"/>
         <source>Unable to configure the %1-%2 Hz waterfall decode range.</source>
-        <translation type="unfinished"></translation>
+        <translation>ウォーターフォールのデコード範囲 %1-%2 Hz を設定できません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="791"/>
         <source>Unable to prepare the complete FT8 fixture decode.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8フィクスチャ全体のデコードを準備できません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="805"/>
         <source>Unable to configure the FT8 multithreaded decoder as requested.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8マルチスレッドデコーダーを指定どおりに設定できません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="815"/>
         <source>FT8 scheduling requires the 12 kHz reference fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8スケジューリングには12 kHzの参照フィクスチャが必要です。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="822"/>
         <source>Cannot read the FT8 scheduling reference PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8スケジューリングの参照PCMを読み込めません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="832"/>
         <source>Monitor did not enter the active state.</source>
-        <translation type="unfinished"></translation>
+        <translation>モニターが動作状態になりませんでした。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="837"/>
         <source>Synthetic input unexpectedly selected the disk-data path.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成入力が予期せずディスクデータの経路を選択しました。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="845"/>
         <source>Unable to arm the synthetic audio source.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成オーディオソースを準備できません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="878"/>
         <source>A required JTTY mode, monitoring, or decode display control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>必要なJTTYのモード、モニター、またはデコード表示のコントロールが見つかりません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="890"/>
         <source>The JTTY GUI action did not select JTTY mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTYのGUI操作でJTTYモードが選択されませんでした。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="896"/>
         <source>Monitor did not enter the active state for JTTY.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTYでモニターが動作状態になりませんでした。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="901"/>
         <source>Synthetic JTTY input unexpectedly selected the disk-data path.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成JTTY入力が予期せずディスクデータの経路を選択しました。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="910"/>
         <source>JTTY recording or logging controls were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTYの録音またはログのコントロールが見つかりません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="919"/>
         <source>JTTY recording validation requires a save directory inside the isolated test data directory: save=%1 data=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY録音の検証には、隔離されたテストデータフォルダー内の保存フォルダーが必要です: save=%1 data=%2。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="938"/>
         <source>Timed out waiting for JTTY frequency checks to complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTYの周波数チェック完了待ちがタイムアウトしました。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="954"/>
         <location filename="../LiveAudioTestController.cpp" line="1350"/>
         <source>JTTY display options were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTYの表示オプションが見つかりません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="965"/>
         <source>Unable to arm the synthetic JTTY audio source.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成JTTYオーディオソースを準備できません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1008"/>
         <source>FT8 scheduling did not complete exactly one cycle per eligible invocation.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8スケジューリングが、対象の呼び出しごとにちょうど1サイクルを完了しませんでした。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1015"/>
         <source>The expected early standard and final configured MTD decoder invocations were not both observed.</source>
-        <translation type="unfinished"></translation>
+        <translation>想定していたMTDデコーダーの呼び出し（初期の標準呼び出しと最終の設定済み呼び出し）の両方が確認されませんでした。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1021"/>
         <source>The configured MTD invocation produced no decoder output.</source>
-        <translation type="unfinished"></translation>
+        <translation>設定済みのMTD呼び出しでデコーダー出力がありませんでした。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1047"/>
         <source>live MTD missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>リアルタイムMTDに欠落: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1052"/>
         <source>processed missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>処理結果に欠落: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1057"/>
         <source>display missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>表示に欠落: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1064"/>
         <source>Reference-message validation failed: %1; live MTD output: %2; processed output: %3</source>
-        <translation type="unfinished"></translation>
+        <translation>参照メッセージの検証に失敗: %1; リアルタイムMTD出力: %2; 処理済み出力: %3</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1073"/>
         <source>Decoder messages were processed but none reached the GUI display path.</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダーのメッセージは処理されましたが、GUIの表示経路に届いたものはありません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1159"/>
         <source>The expected JTTY messages did not reach both panes in FIFO order.</source>
-        <translation type="unfinished"></translation>
+        <translation>想定したJTTYメッセージがFIFO順で両方のペインに届きませんでした。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1165"/>
         <source>The expected JTTY message reached both panes without an observed growing prefix.</source>
-        <translation type="unfinished"></translation>
+        <translation>想定したJTTYメッセージが、伸びていく途中経過を確認できないまま両方のペインに届きました。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1173"/>
         <source>A JTTY message appeared more than once across the receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>受信境界をまたいでJTTYメッセージが複数回表示されました。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1178"/>
         <location filename="../LiveAudioTestController.cpp" line="1226"/>
         <source>The displayed JTTY message could not be located: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>表示されたJTTYメッセージが見つかりません: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1183"/>
         <source>JTTY timestamps do not match the six-digit UTC column.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTYのタイムスタンプが6桁のUTC列と一致しません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1194"/>
         <source>A growing JTTY message changed display lines across the receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>伸びていくJTTYメッセージが受信境界をまたいで表示行を変えました。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1202"/>
         <source>The JTTY fixture did not cross the artificial receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTYフィクスチャが人工的な受信境界をまたぎませんでした。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1208"/>
         <source>JTTY still displays a cyclic progress indicator during reception.</source>
-        <translation type="unfinished"></translation>
+        <translation>受信中のJTTYで周期進行インジケーターがまだ表示されています。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1213"/>
         <source>JTTY live reception did not create a readable ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTYのリアルタイム受信で読み取り可能なALL.TXTが作成されませんでした。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1220"/>
         <source>JTTY live reception did not log each expected message exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTYのリアルタイム受信で、想定した各メッセージがちょうど1回ずつ記録されませんでした。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1242"/>
         <source>JTTY ALL.TXT SNR, audio frequency, or message differs from the received decode.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTYのALL.TXTのSNR、オーディオ周波数、またはメッセージが受信デコードと異なります。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1252"/>
         <source>JTTY historical review is not available after live reception.</source>
-        <translation type="unfinished"></translation>
+        <translation>リアルタイム受信後にJTTYの履歴の再確認が使えません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1267"/>
         <source>The status progress control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>ステータスの進行状況コントロールが見つかりません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1280"/>
         <source>Historical JTTY review did not preserve live history in a separate review group.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTYの履歴の再確認で、リアルタイム履歴が別の確認グループに保持されませんでした。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1288"/>
         <source>Historical JTTY review altered live message identity or produced duplicate review text.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTYの履歴の再確認で、リアルタイムメッセージのIDが変わったか、確認用テキストが重複しました。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1294"/>
         <source>Historical JTTY review changed ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTYの履歴の再確認でALL.TXTが変更されました。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1299"/>
         <source>JTTY monitoring cannot be stopped after historical review.</source>
-        <translation type="unfinished"></translation>
+        <translation>履歴の再確認後にJTTYのモニターを停止できません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1317"/>
         <source>Stopped JTTY reception did not retain its stopped status and hidden progress indicator.</source>
-        <translation type="unfinished"></translation>
+        <translation>停止したJTTY受信で、停止状態と非表示の進行インジケーターが維持されませんでした。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1333"/>
         <source>Unable to decode the isolated JTTY recording.</source>
-        <translation type="unfinished"></translation>
+        <translation>隔離されたJTTY録音をデコードできません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1339"/>
         <source>Cannot read JTTY replay log.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTYの再生ログを読み込めません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1345"/>
         <source>Automatic JTTY WAV decoding did not log each message exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTYのWAV自動デコードで、各メッセージがちょうど1回ずつ記録されませんでした。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1359"/>
         <source>Lowercase did not immediately refresh live, reviewed, and WAV JTTY history.</source>
-        <translation type="unfinished"></translation>
+        <translation>小文字表示で、リアルタイム・再確認・WAVのJTTY履歴がすぐに更新されませんでした。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1367"/>
         <source>Refreshing JTTY display options changed message history or ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTYの表示オプションの更新で、メッセージ履歴またはALL.TXTが変更されました。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1373"/>
         <source>Cannot prepare the isolated fixture for the timed-mode UI check.</source>
-        <translation type="unfinished"></translation>
+        <translation>時間区切りモードのUIチェック用に隔離フィクスチャを準備できません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1383"/>
         <source>JTTY review is unavailable for cancellation validation.</source>
-        <translation type="unfinished"></translation>
+        <translation>キャンセル検証のためのJTTY再確認が使えません。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1388"/>
         <source>JTTY review did not start before mode-switch cancellation.</source>
-        <translation type="unfinished"></translation>
+        <translation>モード切替によるキャンセルの前にJTTY再確認が開始しませんでした。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1397"/>
         <source>Switching modes did not cancel JTTY review and clear its Decode state.</source>
-        <translation type="unfinished"></translation>
+        <translation>モードを切り替えてもJTTY再確認がキャンセルされず、デコード状態がクリアされませんでした。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1403"/>
         <source>Switching from JTTY to FT8 did not restore timed-mode progress.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTYからFT8に切り替えても時間区切りモードの進行表示が復元されませんでした。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1505"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>予期しないモーダルウィンドウ: %1</translation>
     </message>
 </context>
 <context>
@@ -5518,7 +5536,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/logqso.ui" line="414"/>
         <source>Exch sent</source>
-        <translation>送信</translation>
+        <translation>送信ナンバー</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="452"/>
@@ -5593,7 +5611,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/logqso.cpp" line="47"/>
         <source>Ionoscatter</source>
-        <translation>イオン散乱</translation>
+        <translation>電離層散乱</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="48"/>
@@ -5618,7 +5636,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/logqso.cpp" line="54"/>
         <source>Tropospheric ducting</source>
-        <translation>トロッポダクト</translation>
+        <translation>対流圏ダクト</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="64"/>
@@ -5724,7 +5742,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/logqso.cpp" line="53"/>
         <source>Trans-equatorial</source>
-        <translation>赤道伝搬</translation>
+        <translation>赤道横断伝搬</translation>
     </message>
     <message>
         <source>Troposheric ducting</source>
@@ -6306,7 +6324,7 @@ Yellow when too low</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1768"/>
         <source>Tx even/1st</source>
-        <translation>Tx even/1st</translation>
+        <translation>偶数/先に送信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1548"/>
@@ -6326,19 +6344,19 @@ Yellow when too low</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1573"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this to call CQ on the &amp;quot;Tx CQ&amp;quot; frequency. Rx will be on the current frequency and the CQ message wiill include the current Rx frequency so callers know which frequency to reply on.&lt;/p&gt;&lt;p&gt;Not available to nonstandard callsign holders.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;チェックすると &amp;quot;Tx CQ&amp;quot; 周波数でCQをコール. 受信は現在の周波数. 相手局がどの周波数で呼べばよいが分かるようにCQメッセージに現在の受信周波数を含める.&lt;/p&gt;&lt;p&gt;非標準コールには非対応.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;チェックすると &amp;quot;Tx CQ&amp;quot; 周波数でCQをコール. 受信は現在の周波数. 相手局がどの周波数で呼べばよいか分かるようにCQメッセージに現在の受信周波数を含める.&lt;/p&gt;&lt;p&gt;非標準コールには非対応.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1576"/>
         <source>Check this to call CQ on the &quot;Tx CQ&quot; frequency. Rx will be on the current frequency and the CQ message wiill include the current Rx frequency so callers know which frequency to reply on.
 Not available to nonstandard callsign holders.</source>
-        <translation>チェックすると &quot;Tx CQ&quot; 周波数でCQをコール. 受信は現在の周波数. 相手局がどの周波数で呼べばよいが分かるようにCQメッセージに現在の受信周波数を含める.
+        <translation>チェックすると &quot;Tx CQ&quot; 周波数でCQをコール. 受信は現在の周波数. 相手局がどの周波数で呼べばよいか分かるようにCQメッセージに現在の受信周波数を含める.
 非標準コールには非対応.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1590"/>
         <source>Rx All Freqs</source>
-        <translation></translation>
+        <translation>全周波数受信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2207"/>
@@ -6471,12 +6489,12 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2184"/>
         <source>F High </source>
-        <translation></translation>
+        <translation>上限周波数 </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2159"/>
         <source>F Low   </source>
-        <translation></translation>
+        <translation>下限周波数   </translation>
     </message>
     <message>
         <source>Double-click on another caller to queue that call for your next QSO.</source>
@@ -6513,53 +6531,54 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="390"/>
         <source>Call:</source>
-        <translation type="unfinished"></translation>
+        <translation>コール:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="412"/>
         <source>Callsign being worked (the same as DX Call). F10 jumps here; double-click a callsign in a decode pane to fill it.</source>
-        <translation type="unfinished"></translation>
+        <translation>交信中のコールサイン（DXコールと同じ）。F10でここに移動。デコード欄のコールサインをダブルクリックすると入力されます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="435"/>
         <source>Sent:</source>
-        <translation type="unfinished"></translation>
+        <translation>送信:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="451"/>
         <source>Exchange sent to this station, saved in the log. Filled in from the serial number or the contest exchange; edit it if needed.</source>
-        <translation type="unfinished"></translation>
+        <translation>この局に送ったナンバー（ログに保存）。シリアル番号またはコンテストナンバーから入力されます。必要なら編集してください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="474"/>
         <source>Rcvd:</source>
-        <translation type="unfinished"></translation>
+        <translation>受信:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="490"/>
         <source>Exchange received from this station, saved in the log. Shift+double-click a word in a decode pane to add it.</source>
-        <translation type="unfinished"></translation>
+        <translation>この局から受け取ったナンバー（ログに保存）。デコード欄の語をShift+ダブルクリックすると追加されます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1670"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Calibration skips reference frequencies outside the range that the rig reports.&lt;br/&gt;Check this if your radio can tune outside that range, for example an SDR that uses another radio&apos;s model.&lt;br/&gt;Checking or clearing it restarts calibration at the first usable reference.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;較正では、リグが報告する範囲外の基準周波数をスキップします。&lt;br/&gt;リグがその範囲外にもチューンできる場合（例: 別のリグのモデルを使うSDR）はチェックしてください。&lt;br/&gt;チェックの切替で、最初に使える基準から較正をやり直します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1673"/>
         <source>Check this to use calibration references outside the range that the rig reports.</source>
-        <translation type="unfinished"></translation>
+        <translation>チェックすると、リグが報告する範囲外の較正基準も使います。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1676"/>
         <source>Ignore range</source>
-        <translation type="unfinished"></translation>
+        <translation>範囲を無視</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2386"/>
         <source>Send this message in next Tx interval
 Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)</source>
-        <translation>&gt;このメッセージを次回送信する. ダブルクリックしてTx1メッセージとしてQSOを開始のオンオフ（タイプ1複合コールサインでは使えません）</translation>
+        <translation>このメッセージを次回送信する
+ダブルクリックしてTx1メッセージとしてQSOを開始のオンオフ（タイプ1複合コールサインでは使えません）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2396"/>
@@ -6593,7 +6612,8 @@ Double click to toggle the use of the Tx1 message to start a QSO with a station 
         <location filename="../widgets/mainwindow.ui" line="2548"/>
         <source>Switch to this Tx message NOW
 Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)</source>
-        <translation>直ちにこの送信メッセージに切替. ダブルクリックすることでTx1メッセージを使うかどうか選択（タイプ1複合コールサインには使えません）</translation>
+        <translation>直ちにこの送信メッセージに切替
+ダブルクリックすることでTx1メッセージを使うかどうか選択（タイプ1複合コールサインには使えません）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2555"/>
@@ -6703,7 +6723,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2458"/>
         <source>Now</source>
-        <translation></translation>
+        <translation>今すぐ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2504"/>
@@ -6878,7 +6898,7 @@ ENTERを押してテキストを登録リストに追加.
         <location filename="../widgets/mainwindow.ui" line="2867"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8630"/>
         <source>Call</source>
-        <translation></translation>
+        <translation>コールサイン</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2877"/>
@@ -6909,7 +6929,7 @@ ENTERを押してテキストを登録リストに追加.
     <message>
         <location filename="../widgets/mainwindow.ui" line="4470"/>
         <source>Tx Pct </source>
-        <translation>Tx Pct </translation>
+        <translation>送信率 </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4499"/>
@@ -6919,12 +6939,12 @@ ENTERを押してテキストを登録リストに追加.
     <message>
         <location filename="../widgets/mainwindow.ui" line="4508"/>
         <source>Choose bands and times of day for band-hopping.</source>
-        <translation>バンドホッピングためのバンドと時間を選択.</translation>
+        <translation>バンドホッピングのためのバンドと時間を選択.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4511"/>
         <source>Schedule ...</source>
-        <translation>スケジュール ....</translation>
+        <translation>スケジュール ...</translation>
     </message>
     <message>
         <source>1/2</source>
@@ -7059,7 +7079,7 @@ ENTERを押してテキストを登録リストに追加.
     <message>
         <location filename="../widgets/mainwindow.ui" line="5144"/>
         <source>Bypass Filters toggled via Settings or the Filters menu.</source>
-        <translation>設定またはフィルタメニューによるバイパスフィルタがトグルされた。</translation>
+        <translation>設定またはフィルタメニューで切り替えるフィルタのバイパス。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5147"/>
@@ -7074,7 +7094,7 @@ ENTERを押してテキストを登録リストに追加.
     <message>
         <location filename="../widgets/mainwindow.ui" line="1012"/>
         <source>Avg </source>
-        <translation>Avg </translation>
+        <translation>平均 </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1125"/>
@@ -7084,7 +7104,7 @@ ENTERを押してテキストを登録リストに追加.
     <message>
         <location filename="../widgets/mainwindow.ui" line="1210"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Wait &amp;amp; Call On/Off. Right-click to clear the DX Call box.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Wait &amp;amp; Call On/Off. 右クリックで DX Call boxクリア.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wait &amp;amp; Call のオン/オフ切替. 右クリックでDXコール欄をクリア.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1312"/>
@@ -7111,7 +7131,7 @@ ENTERを押してテキストを登録リストに追加.
     <message>
         <location filename="../widgets/mainwindow.ui" line="1387"/>
         <source>Pwr</source>
-        <translation></translation>
+        <translation>電力</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ. &lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the the strongest station&apos;s reply to your CQ. &lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the the weakest station&apos;s reply to your CQ. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -7124,7 +7144,7 @@ ENTERを押してテキストを登録リストに追加.
     <message>
         <location filename="../widgets/mainwindow.ui" line="2000"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 15 s and Submode C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;T/R 15 s  Submode Cへ切替.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;T/R 15 s、サブモードCへ切替.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2003"/>
@@ -7134,7 +7154,7 @@ ENTERを押してテキストを登録リストに追加.
     <message>
         <location filename="../widgets/mainwindow.ui" line="2016"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 15 s and Submode A.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;T/R 15 s  Submode Aへ切替.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;T/R 15 s、サブモードAへ切替.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2019"/>
@@ -7144,7 +7164,7 @@ ENTERを押してテキストを登録リストに追加.
     <message>
         <location filename="../widgets/mainwindow.ui" line="2032"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 30 s and Submode B.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;T/R 30 s  Submode Bへ切替.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;T/R 30 s、サブモードBへ切替.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2035"/>
@@ -7154,7 +7174,7 @@ ENTERを押してテキストを登録リストに追加.
     <message>
         <location filename="../widgets/mainwindow.ui" line="2048"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;T/R 60 s  Submode Cへ切替.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;T/R 60 s、サブモードCへ切替.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2051"/>
@@ -7164,7 +7184,7 @@ ENTERを押してテキストを登録リストに追加.
     <message>
         <location filename="../widgets/mainwindow.ui" line="2064"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode D.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;T/R 60 s  Submode Dへ切替.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;T/R 60 s、サブモードDへ切替.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2067"/>
@@ -7174,7 +7194,7 @@ ENTERを押してテキストを登録リストに追加.
     <message>
         <location filename="../widgets/mainwindow.ui" line="2080"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode E.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;T/R 60 s  Submode Eへ切替.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;T/R 60 s、サブモードEへ切替.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2083"/>
@@ -7184,14 +7204,16 @@ ENTERを押してテキストを登録リストに追加.
     <message>
         <location filename="../widgets/mainwindow.ui" line="2362"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode&lt;/p&gt;&lt;p&gt;RR73 messages should only be used when you are reasonably confident that no message repetitions will be required&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;このメッセージを次回送信する&lt;/p&gt;&lt;p&gt;ダブルクリックで、現在のモードが対応していればTx4のRRRとRR73を切替&lt;/p&gt;&lt;p&gt;RR73は、メッセージの再送が不要とかなり確信できる場合にのみ使ってください&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2365"/>
         <source>Send this message in next Tx interval
 Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode
 RR73 messages should only be used when you are reasonably confident that no message repetitions will be required</source>
-        <translation type="unfinished"></translation>
+        <translation>このメッセージを次回送信する
+ダブルクリックで、現在のモードが対応していればTx4のRRRとRR73を切替
+RR73は、メッセージの再送が不要とかなり確信できる場合にのみ使ってください</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2416"/>
@@ -7202,14 +7224,16 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="2527"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode&lt;/p&gt;&lt;p&gt;RR73 messages should only be used when you are reasonably confident that no message repetitions will be required&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;直ちにこの送信メッセージに切替&lt;/p&gt;&lt;p&gt;ダブルクリックで、現在のモードが対応していればTx4のRRRとRR73を切替&lt;/p&gt;&lt;p&gt;RR73は、メッセージの再送が不要とかなり確信できる場合にのみ使ってください&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2530"/>
         <source>Switch to this Tx message NOW
 Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode
 RR73 messages should only be used when you are reasonably confident that no message repetitions will be required</source>
-        <translation type="unfinished"></translation>
+        <translation>直ちにこの送信メッセージに切替
+ダブルクリックで、現在のモードが対応していればTx4のRRRとRR73を切替
+RR73は、メッセージの再送が不要とかなり確信できる場合にのみ使ってください</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2662"/>
@@ -7219,7 +7243,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="2665"/>
         <source>Send msg</source>
-        <translation></translation>
+        <translation>メッセージ送信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2672"/>
@@ -7264,7 +7288,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="2887"/>
         <source>Age</source>
-        <translation></translation>
+        <translation>経過時間</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2892"/>
@@ -7284,7 +7308,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="2915"/>
         <source>In Progress</source>
-        <translation>処理中</translation>
+        <translation>交信中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2937"/>
@@ -7530,7 +7554,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="3436"/>
         <source>FT8 QRG8 in kHz.</source>
-        <translation></translation>
+        <translation>FT8 QRG8 (kHz単位)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3461"/>
@@ -7555,128 +7579,128 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="3537"/>
         <source>FT8 QRG7 in kHz.</source>
-        <translation></translation>
+        <translation>FT8 QRG7 (kHz単位)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3571"/>
         <source>FT8 QRG6 in kHz.</source>
-        <translation></translation>
+        <translation>FT8 QRG6 (kHz単位)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3605"/>
         <source>FT8 QRG5 in kHz.</source>
-        <translation></translation>
+        <translation>FT8 QRG5 (kHz単位)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3639"/>
         <source>FT8 QRG4 in kHz.</source>
-        <translation></translation>
+        <translation>FT8 QRG4 (kHz単位)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3673"/>
         <source>FT8 QRG3 in kHz.</source>
-        <translation></translation>
+        <translation>FT8 QRG3 (kHz単位)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3707"/>
         <source>FT8 QRG2 in kHz.</source>
-        <translation></translation>
+        <translation>FT8 QRG2 (kHz単位)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3741"/>
         <source>FT8 QRG1 in kHz.</source>
-        <translation></translation>
+        <translation>FT8 QRG1 (kHz単位)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3939"/>
         <source>GroupBox</source>
-        <translation type="unfinished"></translation>
+        <translation>GroupBox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4006"/>
         <source>F1</source>
-        <translation type="unfinished"></translation>
+        <translation>F1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4013"/>
         <source>HisCall Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>相手コール+ナンバー</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4016"/>
         <source>F2</source>
-        <translation type="unfinished"></translation>
+        <translation>F2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4023"/>
         <source>TU CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>TU CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4026"/>
         <source>F3</source>
-        <translation type="unfinished"></translation>
+        <translation>F3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4033"/>
         <source>MyCall</source>
-        <translation type="unfinished"></translation>
+        <translation>自局コール</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4036"/>
         <source>F4</source>
-        <translation type="unfinished"></translation>
+        <translation>F4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4043"/>
         <source>HisCall</source>
-        <translation type="unfinished"></translation>
+        <translation>相手コール</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4046"/>
         <source>F5</source>
-        <translation type="unfinished"></translation>
+        <translation>F5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4053"/>
         <source>Now QueuedCall Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>今 QueuedCall Exchange</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4056"/>
         <source>F6</source>
-        <translation type="unfinished"></translation>
+        <translation>F6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4063"/>
         <source>HisCall AGN ?</source>
-        <translation type="unfinished"></translation>
+        <translation>相手コール AGN ?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4073"/>
         <source>Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>コンテストナンバー</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4177"/>
         <source>Serial number of QSO for contest exchange.</source>
-        <translation type="unfinished"></translation>
+        <translation>コンテストナンバーとして送るQSOのシリアル番号。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4217"/>
         <location filename="../widgets/mainwindow_jtty.cpp" line="871"/>
         <source>Send message</source>
-        <translation type="unfinished"></translation>
+        <translation>メッセージを送信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4248"/>
         <source>Call next </source>
-        <translation type="unfinished"></translation>
+        <translation>次の局を呼ぶ </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4274"/>
         <source>Serial Number </source>
-        <translation type="unfinished"></translation>
+        <translation>シリアル番号 </translation>
     </message>
     <message>
         <source>2/2</source>
@@ -7767,57 +7791,57 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="4547"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;6 digit locators cause 2 different messages to be sent, the second contains the full locator but only a hashed callsign, other stations must have decoded the first once before they can decode your call in the second. Check this option to only send 4 digit locators if it will avoid the two message protocol.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;6桁のグリッドロケーターは2回のメッセージで送られます, 2回目のメッセージで6桁全部送られますが、コールサインはハッシュになります, 相手局は1回目であなたのコールサインをコピーしていなければなりません.. このオプションをチェックすると4桁のグリッドロケーターしか送らず、6桁のグリッドロケーターを送るための2回のメッセージ送信は行いません.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;6桁のロケーターを使うと2種類のメッセージが送られます。2番目のメッセージにはロケーター全体が入りますが、コールサインはハッシュになります。相手局は先に1番目のメッセージを一度デコードしていないと、2番目のメッセージであなたのコールサインをデコードできません。このオプションをオンにすると、2メッセージ方式を避けられる場合は4桁のロケーターだけを送ります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4550"/>
         <source>6 digit locators cause 2 different messages to be sent, the second contains the full locator but only a hashed callsign, other stations must have decoded the first once before they can decode your call in the second. Check this option to only send 4 digit locators if it will avoid the two message protocol.</source>
-        <translation>6桁のグリッドロケーターは2回のメッセージで送られます, 2回目のメッセージで6桁全部送られますが、コールサインはハッシュになります, 相手局は1回目であなたのコールサインをコピーしていなければなりません.. このオプションをチェックすると4桁のグリッドロケーターしか送らず、6桁のグリッドロケーターを送るための2回のメッセージ送信は行いません.</translation>
+        <translation>6桁のロケーターを使うと2種類のメッセージが送られます。2番目のメッセージにはロケーター全体が入りますが、コールサインはハッシュになります。相手局は先に1番目のメッセージを一度デコードしていないと、2番目のメッセージであなたのコールサインをデコードできません。このオプションをオンにすると、2メッセージ方式を避けられる場合は4桁のロケーターだけを送ります。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5553"/>
         <source>About NBMODES-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-IC8TEMについて</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5577"/>
         <source>Ctrl+X</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+X</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5585"/>
         <source>Alt+X</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+X</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5697"/>
         <source>Erase ADIF log</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIFログを消去</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5751"/>
         <source>Open ADIF log folder</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIFログのフォルダを開く</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5754"/>
         <source>Open the folder containing the ADIF log in use</source>
-        <translation type="unfinished"></translation>
+        <translation>使用中のADIFログが入っているフォルダを開きます</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5938"/>
         <source>Trademark policy</source>
-        <translation type="unfinished"></translation>
+        <translation>商標ポリシー</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5971"/>
         <source>Export ARRL EME Cabrillo log ...</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL EME Cabrilloログをエクスポート ...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5974"/>
         <source>Cabrillo log for the ARRL EME contest from the ADIF log (or several logs, merged): the QSOs on the chosen days, with both grid squares on every line</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIFログ(または複数のログを統合したもの)から作るARRL EMEコンテスト用Cabrilloログ: 選んだ日のQSOを、各行に双方のグリッドロケーターを入れて出力</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6061"/>
@@ -7857,7 +7881,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="6117"/>
         <source>Reduce false decodes</source>
-        <translation>Falseデコードを軽減</translation>
+        <translation>誤デコードを減らす</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6128"/>
@@ -7882,27 +7906,27 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="6694"/>
         <source>Download EME Ephemeris Chart</source>
-        <translation type="unfinished"></translation>
+        <translation>EMEエフェメリス表をダウンロード</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6702"/>
         <source>Hide AP information</source>
-        <translation type="unfinished"></translation>
+        <translation>AP情報を隠す</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6705"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hide AP information&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;AP情報を隠す&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6713"/>
         <source>Highlight Whitelist entries</source>
-        <translation type="unfinished"></translation>
+        <translation>ホワイトリストの項目をハイライト</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6721"/>
         <source>JTTY</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY</translation>
     </message>
     <message>
         <source>Recommended audio settings</source>
@@ -7925,7 +7949,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="6162"/>
         <source>Erase list of Q65 callers</source>
-        <translation>Q65 callersの削除リスト</translation>
+        <translation>Q65の呼び出し局リストを消去</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6167"/>
@@ -8067,7 +8091,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="6381"/>
         <source>Auto</source>
-        <translation></translation>
+        <translation>自動</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6427"/>
@@ -8090,22 +8114,22 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="6509"/>
         <source>Low</source>
-        <translation></translation>
+        <translation>低</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6520"/>
         <source>Medium</source>
-        <translation></translation>
+        <translation>中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6528"/>
         <source>High</source>
-        <translation></translation>
+        <translation>高</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6563"/>
         <source>Minimum</source>
-        <translation></translation>
+        <translation>最小</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6571"/>
@@ -8130,12 +8154,12 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="6606"/>
         <source>Early</source>
-        <translation></translation>
+        <translation>早期</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6625"/>
         <source>Late</source>
-        <translation></translation>
+        <translation>後期</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6633"/>
@@ -8185,1464 +8209,1470 @@ RR73 messages should only be used when you are reasonably confident that no mess
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="728"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4561"/>
         <source>UTC · dB · DT · Freq · Message</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC · dB · DT · Freq · メッセージ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="730"/>
         <source>for me and QSO in progress</source>
-        <translation type="unfinished"></translation>
+        <translation>自分宛てと交信中のQSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="749"/>
         <source>Decodes in the last period · when the decoder delivered them, counted from the end of the period (average) · average DT of the decoded stations</source>
-        <translation type="unfinished"></translation>
+        <translation>直前のピリオドのデコード数 · デコーダーが結果を出したタイミング(ピリオド終了からの平均) · デコードした局の平均DT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="763"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>クリア</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="767"/>
         <source>Clear the Band activity window (the decodes stay in ALL.TXT)</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドアクティビティ画面をクリア(デコードはALL.TXTに残ります)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="768"/>
         <source>Clear the RX frequency window (the decodes stay in ALL.TXT)</source>
-        <translation type="unfinished"></translation>
+        <translation>RX周波数画面をクリア(デコードはALL.TXTに残ります)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="781"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4563"/>
         <source>Band activity</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドアクティビティ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="846"/>
         <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Left click on a digit lowers it by one, right click raises it.</source>
-        <translation type="unfinished"></translation>
+        <translation>ダイヤル周波数 — ここでマウスホイールを回すと変更できます: 数字の上ではその桁が、それ以外では±1 kHz変わります。数字を左クリックすると1下がり、右クリックすると1上がります。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="860"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="922"/>
         <source>%1 UTC · %2 · %3 s</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 UTC · %2 · %3 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="860"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="923"/>
         <source>2nd odd</source>
-        <translation type="unfinished"></translation>
+        <translation>2番目 奇数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="862"/>
         <source>UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC時刻とT/Rピリオド: 赤 = 送信中、緑 = 自分の送信ピリオド、灰 = 受信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="874"/>
         <source>Seconds of the minute at which I transmit (Tx even/1st sets them)</source>
-        <translation type="unfinished"></translation>
+        <translation>自分が送信する分内の秒(Tx 偶数/1番目で決まります)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="875"/>
         <source>UTC time of this PC</source>
-        <translation type="unfinished"></translation>
+        <translation>このPCのUTC時刻</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="897"/>
         <source>even min</source>
-        <translation type="unfinished"></translation>
+        <translation>偶数分</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="897"/>
         <source>odd min</source>
-        <translation type="unfinished"></translation>
+        <translation>奇数分</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="923"/>
         <source>1st even</source>
-        <translation type="unfinished"></translation>
+        <translation>1番目 偶数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="936"/>
         <source>Radio profile</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機プロファイル</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="939"/>
         <source>Saved configurations (Configuration menu): choosing one activates it</source>
-        <translation type="unfinished"></translation>
+        <translation>保存済みの設定(設定メニュー): 選ぶとその設定が有効になります</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="949"/>
         <source>Instance: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>インスタンス: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="966"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4733"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5763"/>
         <source>Locator</source>
-        <translation type="unfinished"></translation>
+        <translation>ロケーター</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1002"/>
         <source>Enable TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TX有効</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1003"/>
         <source>Halt TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TX停止</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1004"/>
         <source>Monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>モニター</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1037"/>
         <source>Tune duration</source>
-        <translation type="unfinished"></translation>
+        <translation>Tune時間</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune for %1 s</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 秒間Tune</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune until stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>停止するまでTune</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1056"/>
         <source>Tune power: use the Vol TX slider</source>
-        <translation type="unfinished"></translation>
+        <translation>Tune出力: Vol TXスライダーを使用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
         <source>Hunt W&amp;&amp;P+</source>
-        <translation type="unfinished"></translation>
+        <translation>Hunt W&amp;&amp;P+</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1177"/>
         <source>Hunt W&amp;P+ (from WSJT-Z): Pounce, priority queue, Auto Call Next, Auto CQ, Auto Answer. Off = NBMODES behaves as before</source>
-        <translation type="unfinished"></translation>
+        <translation>Hunt W&amp;P+ (WSJT-Z由来): Pounce、優先キュー、Auto Call Next、Auto CQ、Auto Answer。オフ = NBMODESは従来どおり動作</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1197"/>
         <source>button</source>
-        <translation type="unfinished"></translation>
+        <translation>ボタン</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1201"/>
         <source>Hunt W&amp;P+ options</source>
-        <translation type="unfinished"></translation>
+        <translation>Hunt W&amp;P+のオプション</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1239"/>
         <source>Watchdog TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TXウォッチドッグ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1243"/>
         <source> min</source>
-        <translation type="unfinished"></translation>
+        <translation> 分</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1244"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3108"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3112"/>
         <source>off</source>
-        <translation type="unfinished"></translation>
+        <translation>オフ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1246"/>
         <source>TX watchdog: stops transmitting after this many minutes without operator activity (0 = off)</source>
-        <translation type="unfinished"></translation>
+        <translation>TXウォッチドッグ: オペレーターの操作がないままこの分数が過ぎると送信を止めます(0 = オフ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1321"/>
         <source>Vol RX</source>
-        <translation type="unfinished"></translation>
+        <translation>Vol RX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1330"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1358"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1395"/>
         <source> dB</source>
-        <translation type="unfinished"></translation>
+        <translation> dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1332"/>
         <source>Receive volume in dB: type a value or use the slider</source>
-        <translation type="unfinished"></translation>
+        <translation>受信音量(dB): 値を入力するかスライダーを使用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1350"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6672"/>
         <source>AGC</source>
-        <translation type="unfinished"></translation>
+        <translation>AGC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1355"/>
         <source>Software RX attenuation 0…−80 dB, stored per band: use it when the radio&apos;s AGC cannot be lowered over CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>ソフトウェアによるRX減衰 0…−80 dB、バンドごとに保存: 無線機のAGCをCATで下げられない場合に使用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1359"/>
         <source>RX attenuation in dB: type a value or use the slider</source>
-        <translation type="unfinished"></translation>
+        <translation>RX減衰(dB): 値を入力するかスライダーを使用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1397"/>
         <source>TX attenuation in dB: type a value or use the slider</source>
-        <translation type="unfinished"></translation>
+        <translation>TX減衰(dB): 値を入力するかスライダーを使用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1488"/>
         <source>Noise blanker NB2 (with and without)</source>
-        <translation type="unfinished"></translation>
+        <translation>ノイズブランカーNB2(あり/なし両方)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1489"/>
         <source>FT8: after the normal decode, impulses (sparks, power lines, ignition) are blanked in a copy of the audio and decoded again; only new messages are added.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8: 通常のデコードの後、音声のコピーからパルス性ノイズ(スパーク、送電線、イグニッション)を除去して再度デコードし、新しいメッセージだけを追加します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1502"/>
         <source>Drift recovery ±2 Hz/s (from 144 MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>ドリフト補正 ±2 Hz/s(144 MHz以上)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1503"/>
         <source>FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) is not decoded, NBMODES looks for a linear drift up to ±2 Hz/s, corrects it and decodes again. Lines recovered this way end with &quot;d&quot;. Method of MadModem by IZ6NNH.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8、144 MHz以上: DX局(DXコールがない場合はRX周波数付近の信号)がデコードできないとき、NBMODESは±2 Hz/sまでの直線的なドリフトを探して補正し、再度デコードします。この方法で回復した行の末尾には&quot;d&quot;が付きます。IZ6NNHのMadModemの手法です。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1517"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1720"/>
         <source>AP history</source>
-        <translation type="unfinished"></translation>
+        <translation>AP履歴</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1518"/>
         <source>FT8: a priori decoding with the callsigns already heard (JTDX hint decoding).</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8: すでに受信したコールサインを使うアプリオリデコード(JTDXのヒントデコード)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1530"/>
         <source>Depth</source>
-        <translation type="unfinished"></translation>
+        <translation>深さ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1551"/>
         <source>DXCC, grid and continent filters on Band activity (filtered lines stay in ALL.TXT)</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドアクティビティのDXCC・グリッド・大陸フィルター(フィルターされた行はALL.TXTに残ります)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1558"/>
         <source>Filters…</source>
-        <translation type="unfinished"></translation>
+        <translation>フィルター…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1559"/>
         <source>Hide, ignore or highlight stations by continent, worked status and lists</source>
-        <translation type="unfinished"></translation>
+        <translation>大陸、交信状況、リストで局を隠す・無視する・ハイライトする</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1567"/>
         <source>Only LoTW stations</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW局のみ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1576"/>
         <source>Hide worked before</source>
-        <translation type="unfinished"></translation>
+        <translation>交信済みを隠す</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1577"/>
         <source>Hides stations already worked on this band (same option as in the Filters window).</source>
-        <translation type="unfinished"></translation>
+        <translation>このバンドで交信済みの局を隠します(フィルター画面と同じオプション)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1584"/>
         <source>Worked = whole band group (HF / VHF-up)</source>
-        <translation type="unfinished"></translation>
+        <translation>交信済み = バンドグループ全体(HF / VHF以上)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1585"/>
         <source>A station worked on any HF band (1.8-28 MHz) counts as worked on all HF bands; the same for 50 MHz and up. Used by Hide/Ignore worked before and by the new-call colours. From 50 MHz up a station that is a new DXCC or a new locator on this band is never counted as worked. 8 m (40 MHz) stays band by band.</source>
-        <translation type="unfinished"></translation>
+        <translation>いずれかのHFバンド(1.8-28 MHz)で交信した局は、すべてのHFバンドで交信済みとみなされます。50 MHz以上も同様です。「交信済みを隠す/無視」と新規コールの色分けに使われます。50 MHz以上では、このバンドで新しいDXCCまたは新しいロケーターになる局は交信済みとみなしません。8 m(40 MHz)はバンドごとのままです。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1606"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1610"/>
         <source>Locators and DXCC…</source>
-        <translation type="unfinished"></translation>
+        <translation>ロケーターとDXCC…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1607"/>
         <source>Map of the locators and DXCC entities heard and worked</source>
-        <translation type="unfinished"></translation>
+        <translation>受信・交信したロケーターとDXCCエンティティの地図</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1614"/>
         <source>Filters: DXCC, grids, continents…</source>
-        <translation type="unfinished"></translation>
+        <translation>フィルター: DXCC、グリッド、大陸…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1652"/>
         <source>Decode ▾</source>
-        <translation type="unfinished"></translation>
+        <translation>デコード ▾</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1653"/>
         <source>Decoders in use and their CPU load; choose which ones to run</source>
-        <translation type="unfinished"></translation>
+        <translation>使用中のデコーダーとそのCPU負荷。実行するものを選択</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1701"/>
         <source>Depth (only one)</source>
-        <translation type="unfinished"></translation>
+        <translation>深さ(1つのみ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1710"/>
         <source>quick decode</source>
-        <translation type="unfinished"></translation>
+        <translation>高速デコード</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1712"/>
         <source>more passes and AP</source>
-        <translation type="unfinished"></translation>
+        <translation>パス追加とAP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1718"/>
         <source>False decode filter</source>
-        <translation type="unfinished"></translation>
+        <translation>誤デコードフィルター</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1718"/>
         <source>JTDX rules: discarded ones marked in ALL.TXT</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDXのルール: 除外分はALL.TXTに記録</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1720"/>
         <source>callsigns heard recently</source>
-        <translation type="unfinished"></translation>
+        <translation>最近受信したコールサイン</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1721"/>
         <source>coming in the next versions</source>
-        <translation type="unfinished"></translation>
+        <translation>今後のバージョンで対応予定</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1724"/>
         <source>SD decoder (MSHV)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDデコーダー(MSHV)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1724"/>
         <source>FT8, in the QSO with the DX · always on</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8、DX局とのQSO中 · 常時オン</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1725"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1727"/>
         <source>always on</source>
-        <translation type="unfinished"></translation>
+        <translation>常時オン</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1726"/>
         <source>superldpc + OSD (Decodium)</source>
-        <translation type="unfinished"></translation>
+        <translation>superldpc + OSD(Decodium)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1726"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4/FT2、OSD次数 0–3 · 常時オン</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1728"/>
         <source>Double noise blanker</source>
-        <translation type="unfinished"></translation>
+        <translation>ダブルノイズブランカー</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1728"/>
         <source>decode with and without NB, then merge</source>
-        <translation type="unfinished"></translation>
+        <translation>NBあり/なしでデコードして統合</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1729"/>
         <source>Drift recovery (MadModem)</source>
-        <translation type="unfinished"></translation>
+        <translation>ドリフト補正(MadModem)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1729"/>
         <source>from 144 MHz up · max ±2 Hz/s · quadratic dechirp</source>
-        <translation type="unfinished"></translation>
+        <translation>144 MHz以上 · 最大 ±2 Hz/s · 2次デチャープ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1730"/>
         <source>Multiple FTOL Q65</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65 マルチFTOL</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1730"/>
         <source>narrow windows: 4 (1–8)</source>
-        <translation type="unfinished"></translation>
+        <translation>狭い窓: 4(1–8)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1732"/>
         <source>Dual listening SDR + radio</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR + 無線機のデュアル受信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1732"/>
         <source>doubles the load</source>
-        <translation type="unfinished"></translation>
+        <translation>負荷が2倍</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1747"/>
         <source>✓ on · ☐ off · ▮ CPU load: lightest at the top, heaviest at the bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>✓ オン · ☐ オフ · ▮ CPU負荷: 上が最も軽く、下が最も重い</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1768"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3065"/>
         <source>Q65 Pile-up</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65 Pile-up</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1778"/>
         <source>Multi Answer options</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answerのオプション</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1788"/>
         <source>#  Freq  Call    Loc   El  Age</source>
-        <translation type="unfinished"></translation>
+        <translation>#  Freq  Call    Loc   El  経過</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1801"/>
         <source>Fox: stations in QSO (▶) and Hounds in the queue, in order</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox: QSO中の局(▶)と待ち行列のHound(順番どおり)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1819"/>
         <source>Multi Answer: ▶ station in QSO, then the queue of who calls me (order chosen in the options). Double click: answer now · Ctrl+click: remove · right click: close slot, remove from the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer: ▶ QSO中の局、その後に自分を呼んでいる局の待ち行列(順序はオプションで選択)。ダブルクリック: すぐに応答 · Ctrl+クリック: 削除 · 右クリック: スロットを閉じて待ち行列から削除</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1870"/>
         <source>Click: answer with Tx3 (R + locator) · Ctrl+click: remove from the list · # = has copied you</source>
-        <translation type="unfinished"></translation>
+        <translation>クリック: Tx3(R + ロケーター)で応答 · Ctrl+クリック: リストから削除 · # = あなたをコピー済み</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1878"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3086"/>
         <source>Lists: Q65 Pile-up and Multi Answer (Decode menu) · Hound queue when you are Fox</source>
-        <translation type="unfinished"></translation>
+        <translation>リスト: Q65 Pile-upとMulti Answer(デコードメニュー) · Foxのときは Houndの待ち行列</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1893"/>
         <source>Status</source>
-        <translation type="unfinished"></translation>
+        <translation>状態</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1907"/>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-Xスケールでの入力音声レベル(数秒間の平均)。静かなバンドで約20-45 dBが最適。赤: 低すぎ(弱い信号を取りこぼす)または高すぎ(過負荷で全局のデコードが失われる)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1933"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5772"/>
         <source>Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1934"/>
         <source>TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1935"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4377"/>
         <source>Power</source>
-        <translation type="unfinished"></translation>
+        <translation>出力</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1936"/>
         <source>Activity</source>
-        <translation type="unfinished"></translation>
+        <translation>アクティビティ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1937"/>
         <source>Last TX</source>
-        <translation type="unfinished"></translation>
+        <translation>最終TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1938"/>
         <source>Doppler</source>
-        <translation type="unfinished"></translation>
+        <translation>ドップラー</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1939"/>
         <source>Network</source>
-        <translation type="unfinished"></translation>
+        <translation>ネットワーク</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1940"/>
         <source>Audio</source>
-        <translation type="unfinished"></translation>
+        <translation>音声</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1975"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6004"/>
         <source>FT8 Activity</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1982"/>
         <source>Clear the Activity scoreboard (QSOs and multipliers)</source>
-        <translation type="unfinished"></translation>
+        <translation>Activityの集計表(QSOとマルチプライヤー)をクリア</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1993"/>
         <source>Show all stations</source>
-        <translation type="unfinished"></translation>
+        <translation>すべての局を表示</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1994"/>
         <source>Turn off the LoTW-only, Filters and Hide-worked filters so every station shows and counts.</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW局のみ、フィルター、交信済みを隠す の各フィルターをオフにして、すべての局を表示・集計します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2033"/>
         <source>Bands and modes on the right</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドとモードを右側に</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2035"/>
         <source>Choose where the band and mode pills go: along the top, or down the right side (not both)</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドとモードのボタンの配置を選択: 上部に横並び、または右端に縦並び(両方は不可)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2055"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4470"/>
         <source>Legend:</source>
-        <translation type="unfinished"></translation>
+        <translation>凡例:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2056"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4480"/>
         <source>● LoTW user</source>
-        <translation type="unfinished"></translation>
+        <translation>● LoTWユーザー</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2059"/>
         <source>calls you</source>
-        <translation type="unfinished"></translation>
+        <translation>あなたを呼んでいる</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2060"/>
         <source>your QSO partner</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO相手</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2064"/>
         <source>End-of-line marker: red = the message is addressed to you, blue = it comes from the station of the QSO in progress. Turn it off in Settings › Notifications › Markers.</source>
-        <translation type="unfinished"></translation>
+        <translation>行末のマーク: 赤 = あなた宛てのメッセージ、青 = 交信中の局からのメッセージ。設定 › 通知 › マーク でオフにできます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2068"/>
         <source>d recovered with drift</source>
-        <translation type="unfinished"></translation>
+        <translation>d ドリフト補正で回復</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2069"/>
         <source>S only from the SDR (dual listening)</source>
-        <translation type="unfinished"></translation>
+        <translation>S SDRのみで受信(デュアル受信)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2070"/>
         <source>AP2 = a priori</source>
-        <translation type="unfinished"></translation>
+        <translation>AP2 = アプリオリ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2071"/>
         <source># = has copied you (Pile-up)</source>
-        <translation type="unfinished"></translation>
+        <translation># = あなたをコピー済み(Pile-up)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2072"/>
         <source>L = late (3rd FT8 decode)</source>
-        <translation type="unfinished"></translation>
+        <translation>L = 遅延(FT8の3回目のデコード)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2077"/>
         <source>⚑ Report a problem</source>
-        <translation type="unfinished"></translation>
+        <translation>⚑ 問題を報告</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2078"/>
         <source>Creates a zip with the detailed log of the last 15 minutes, the recent ALL.TXT and a screenshot of every open window, to send to Claude. Nothing is sent automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation>直近15分間の詳細ログ、最近のALL.TXT、開いている全ウィンドウのスクリーンショットをまとめたzipを作成し、Claudeに送れるようにします。自動では何も送信されません。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2089"/>
         <source>UTC time of this PC and its offset from the NTP server (right click: choose the server)</source>
-        <translation type="unfinished"></translation>
+        <translation>このPCのUTC時刻とNTPサーバーとのずれ(右クリック: サーバーを選択)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2095"/>
         <source>NTP server</source>
-        <translation type="unfinished"></translation>
+        <translation>NTPサーバー</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2095"/>
         <source>NTP server to compare the PC clock with:</source>
-        <translation type="unfinished"></translation>
+        <translation>PCの時計と比較するNTPサーバー:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2118"/>
         <source>PC clock offset from %1: %2 s (positive = PC ahead). FT8 needs it within ±0.5 s.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 に対するPC時計のずれ: %2 s(正 = PCが進んでいる)。FT8では±0.5 s以内が必要です。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2120"/>
         <source>NTP server %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>NTPサーバー %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2120"/>
         <source>waiting</source>
-        <translation type="unfinished"></translation>
+        <translation>待機中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2148"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3833"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3880"/>
         <source>Wednesday FT8 Activity</source>
-        <translation type="unfinished"></translation>
+        <translation>水曜日のFT8 Activity</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2150"/>
         <source>Worked before only since the start of the evening, no double slot or SMSG, CALL3.TXT check and all updates</source>
-        <translation type="unfinished"></translation>
+        <translation>交信済みは夕方の開始以降のみ、ダブルスロットとSMSGなし、CALL3.TXTの確認とすべての更新</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2162"/>
         <source>Stop TX above SWR</source>
-        <translation type="unfinished"></translation>
+        <translation>SWRが上限を超えたらTX停止</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2177"/>
         <source>(off on bands with a transverter; needs Settings › Radio › check SWR)</source>
-        <translation type="unfinished"></translation>
+        <translation>(トランスバーター使用バンドではオフ。設定 › 無線機 › SWRチェック が必要)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2179"/>
         <source>Lower Vol TX when the radio&apos;s ALC works</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機のALCが動作したらVol TXを下げる</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2194"/>
         <source>Spectrum controls</source>
-        <translation type="unfinished"></translation>
+        <translation>スペクトラムの操作</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2214"/>
         <source>rigctld server for other programs (127.0.0.1:%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>他のプログラム用rigctldサーバー(127.0.0.1:%1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2217"/>
         <source>Loggers and other programs use Hamlib model 2 (NET rigctl) on this address: they read and set NBMODES&apos; frequency without opening the radio&apos;s CAT port. PTT stays with NBMODES.</source>
-        <translation type="unfinished"></translation>
+        <translation>ロギングソフトなどの他のプログラムは、このアドレスでHamlibのモデル2(NET rigctl)を使います: 無線機のCATポートを開かずにNBMODESの周波数を読み書きできます。PTTはNBMODESが担当します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2225"/>
         <source>rigctld server</source>
-        <translation type="unfinished"></translation>
+        <translation>rigctldサーバー</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2225"/>
         <source>Port %1 is already in use (is another rigctld running?)</source>
-        <translation type="unfinished"></translation>
+        <translation>ポート %1 はすでに使用中です(別のrigctldが動いていませんか?)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2245"/>
         <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>他のプログラム用TCIサーバー(ws://127.0.0.1:%1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2248"/>
         <source>Programs that only speak TCI connect here: they read and set NBMODES&apos; frequency. Transmission stays with NBMODES.</source>
-        <translation type="unfinished"></translation>
+        <translation>TCIしか使えないプログラムはここに接続します: NBMODESの周波数を読み書きできます。送信はNBMODESが担当します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2256"/>
         <source>TCI server</source>
-        <translation type="unfinished"></translation>
+        <translation>TCIサーバー</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2256"/>
         <source>Port %1 is already in use</source>
-        <translation type="unfinished"></translation>
+        <translation>ポート %1 はすでに使用中です</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2321"/>
         <source>Complete automatic test…</source>
-        <translation type="unfinished"></translation>
+        <translation>全自動テスト…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2322"/>
         <source>Runs alone, without the radio and never transmitting: decoders (also against JTDX), LIVETROPOVHF data, updates, windows with screenshots; report and zip in C:\nbtests.</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機なしで、送信は一切せずに自動で実行します: デコーダー(JTDXとの比較も)、LIVETROPOVHFのデータ、更新、スクリーンショット付きのウィンドウ。レポートとzipはC:\nbtestsに保存。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2325"/>
         <source>Complete automatic test</source>
-        <translation type="unfinished"></translation>
+        <translation>全自動テスト</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2326"/>
         <source>The test runs alone for some minutes and never transmits. Enable Tx is switched off. Start?</source>
-        <translation type="unfinished"></translation>
+        <translation>テストは数分間自動で実行され、送信は一切しません。TX有効はオフになります。開始しますか?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2331"/>
         <source>Report a problem…</source>
-        <translation type="unfinished"></translation>
+        <translation>問題を報告…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2343"/>
         <source>Resources (RAM and CPU)…</source>
-        <translation type="unfinished"></translation>
+        <translation>リソース(RAMとCPU)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2383"/>
         <source>Warning: NBMODES is using %1% of the RAM and %2% of the CPU of this PC (alarm at %3%, see Help › Resources)</source>
-        <translation type="unfinished"></translation>
+        <translation>警告: NBMODESがこのPCのRAMの%1%、CPUの%2%を使用しています(警告しきい値 %3%、ヘルプ › リソース を参照)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2428"/>
         <source>Keep saved WAV files</source>
-        <translation type="unfinished"></translation>
+        <translation>保存したWAVファイルの保持</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
         <source>%1 days</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 日</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
         <source>Forever</source>
-        <translation type="unfinished"></translation>
+        <translation>無期限</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2460"/>
         <source>SDR receive source…</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR受信ソース…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2521"/>
         <source>HF wide listening (SDR)…</source>
-        <translation type="unfinished"></translation>
+        <translation>HF広帯域受信(SDR)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2533"/>
         <source>MSK144 double decode (WSJT-X + MSHV) — experimental</source>
-        <translation type="unfinished"></translation>
+        <translation>MSK144 ダブルデコード(WSJT-X + MSHV) — 実験的</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2554"/>
         <source>Import settings from WSJT-X / JTDX / MSHV…</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X / JTDX / MSHVから設定をインポート…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2570"/>
         <source>Q65 Pile-up (EME DXpedition)</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65 Pile-up(EME DXペディション)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2586"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3065"/>
         <source>Multi Answer</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2588"/>
         <source>Answers in turn whoever calls me after my CQ, without CQ in between (MSHV protocol)</source>
-        <translation type="unfinished"></translation>
+        <translation>自分のCQの後に呼んできた局に、間にCQを挟まず順番に応答します(MSHVのプロトコル)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2591"/>
         <source>Multi Answer options…</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answerのオプション…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2601"/>
         <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4 遅延フェーズ(3回目のデコード: beta8、MSHV、Decodium)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2603"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
-        <translation type="unfinished"></translation>
+        <translation>最終デコードの後、同じ音声を次のピリオド中に別のデコーダーで再度デコードします。新しい行はL(遅延)の印付きで、誤デコード対策フィルターを通った後にだけ表示され、自動シーケンスを開始することはありません。PCに余裕がないときは自動的にスキップされます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2662"/>
         <source>Wanted (W&amp;P) and DXpedition lists…</source>
-        <translation type="unfinished"></translation>
+        <translation>Wanted(W&amp;P)とDXペディションのリスト…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2666"/>
         <source>Wanted and DXpedition</source>
-        <translation type="unfinished"></translation>
+        <translation>WantedとDXペディション</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2669"/>
         <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation type="unfinished"></translation>
+        <translation>1行に1項目: コールサイン(K1ABC)、アスタリスク付きのプレフィックス(3Y*)、引用符で囲んだDXCCエンティティ(&quot;Bouvet&quot;)、または4文字のロケーター(JN70)。該当するデコードはWantedまたはDXペディションの色になります(設定 › 色)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2676"/>
         <source>Wanted (W&amp;P)</source>
-        <translation type="unfinished"></translation>
+        <translation>Wanted(W&amp;P)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2681"/>
         <source>DXpedition</source>
-        <translation type="unfinished"></translation>
+        <translation>DXペディション</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2688"/>
         <source>Remove an entry from the Wanted list when its QSO is logged (callsign, country, locator; prefixes with * stay)</source>
-        <translation type="unfinished"></translation>
+        <translation>QSOがログに記録されたらWantedリストからその項目を削除(コールサイン、エンティティ、ロケーター。*付きのプレフィックスは残ります)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2717"/>
         <source>Import QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation>QSOをインポート</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2718"/>
         <source>From the QLog database…</source>
-        <translation type="unfinished"></translation>
+        <translation>QLogのデータベースから…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2719"/>
         <source>From the Log4OM 2 database…</source>
-        <translation type="unfinished"></translation>
+        <translation>Log4OM 2のデータベースから…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2720"/>
         <source>From the KLog database…</source>
-        <translation type="unfinished"></translation>
+        <translation>KLogのデータベースから…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2721"/>
         <source>From the PyQSO database…</source>
-        <translation type="unfinished"></translation>
+        <translation>PyQSOのデータベースから…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2722"/>
         <source>From CQRLOG…</source>
-        <translation type="unfinished"></translation>
+        <translation>CQRLOGから…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2723"/>
         <source>From another SQLite logbook…</source>
-        <translation type="unfinished"></translation>
+        <translation>他のSQLiteログブックから…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2724"/>
         <source>From an ADIF file (any logbook)…</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIFファイルから(任意のログブック)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2727"/>
         <source>Guided reconfiguration…</source>
-        <translation type="unfinished"></translation>
+        <translation>ガイド付き再設定…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2737"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3990"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3992"/>
         <source>Acceptance tests</source>
-        <translation type="unfinished"></translation>
+        <translation>受け入れテスト</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2748"/>
         <source>JTDX in parallel (comparison)</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDXを並行実行(比較)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2750"/>
         <source>Opens JTDX with a copy of its settings without CAT and PTT, compares its decodes with NBMODES in the verbose log and restores everything on close</source>
-        <translation type="unfinished"></translation>
+        <translation>CATとPTTを外した設定のコピーでJTDXを起動し、そのデコードをNBMODESと詳細ログ上で比較して、終了時にすべて元に戻します</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2906"/>
         <source>Go to the %1 band on the frequency of the current mode (frequencies: File › Settings › Frequencies)</source>
-        <translation type="unfinished"></translation>
+        <translation>現在のモードの周波数で %1 バンドへ移動(周波数: ファイル › 設定 › 周波数)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2907"/>
         <source>Message 1: his call, my call and my locator</source>
-        <translation type="unfinished"></translation>
+        <translation>メッセージ1: 相手のコール、自分のコール、自分のロケーター</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2908"/>
         <source>Message 2: report</source>
-        <translation type="unfinished"></translation>
+        <translation>メッセージ2: レポート</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2909"/>
         <source>Message 3: R plus report</source>
-        <translation type="unfinished"></translation>
+        <translation>メッセージ3: R + レポート</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2910"/>
         <source>Message 4: RRR or RR73</source>
-        <translation type="unfinished"></translation>
+        <translation>メッセージ4: RRRまたはRR73</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2911"/>
         <source>Message 6: CQ (click the text to edit it)</source>
-        <translation type="unfinished"></translation>
+        <translation>メッセージ6: CQ(テキストをクリックして編集)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2912"/>
         <source>Noise blanker: percentage of the impulses to remove (0 = off)</source>
-        <translation type="unfinished"></translation>
+        <translation>ノイズブランカー: 除去するパルスの割合(0 = オフ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2913"/>
         <source>Serial number sent in contests</source>
-        <translation type="unfinished"></translation>
+        <translation>コンテストで送るシリアル番号</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2914"/>
         <source>Lowest audio frequency searched by the decoder</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダーが探索する最低音声周波数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2915"/>
         <source>Highest audio frequency searched by the decoder</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダーが探索する最高音声周波数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2916"/>
         <source>Also answer stations already worked</source>
-        <translation type="unfinished"></translation>
+        <translation>交信済みの局にも応答</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2917"/>
         <source>Do not show the decodes containing my call in Band activity</source>
-        <translation type="unfinished"></translation>
+        <translation>自分のコールサインを含むデコードをバンドアクティビティに表示しない</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2918"/>
         <source>Show or hide the menu bar</source>
-        <translation type="unfinished"></translation>
+        <translation>メニューバーの表示/非表示</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2919"/>
         <source>Transmission sequence among the stations (round robin)</source>
-        <translation type="unfinished"></translation>
+        <translation>局どうしの送信順(ラウンドロビン)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2920"/>
         <source>WSPR transmit audio frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPRの送信音声周波数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2922"/>
         <source>Superfox: choose this slot</source>
-        <translation type="unfinished"></translation>
+        <translation>Superfox: このスロットを選択</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2975"/>
         <source>Meteor scatter modes: AGC off</source>
-        <translation type="unfinished"></translation>
+        <translation>流星散乱モード: AGCオフ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2976"/>
         <source>In MS modes the radio&apos;s AGC must be off: it compresses pings and raises the noise.
 
 NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept the AGC command), or turn it off on the radio (Icom: AGC → OFF, by holding AGC). Then adjust Vol RX until the noise sits at 0 dB on the bar.</source>
-        <translation type="unfinished"></translation>
+        <translation>MSモードでは無線機のAGCをオフにする必要があります: AGCはピンを圧縮し、ノイズを持ち上げてしまいます。
+
+NBMODESがCATでオフにするか(Hamlib: IC-7300、IC-9700、IC-7610などAGCコマンドを受け付ける無線機)、無線機側でオフにしてください(Icom: AGCボタン長押しで AGC → OFF)。その後、ノイズがバーの0 dBになるまでVol RXを調整します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2981"/>
         <source>Turn AGC off via CAT (also next times)</source>
-        <translation type="unfinished"></translation>
+        <translation>CATでAGCをオフにする(次回以降も)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2982"/>
         <source>Don&apos;t show again</source>
-        <translation type="unfinished"></translation>
+        <translation>今後表示しない</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3002"/>
         <source>RX frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>RX周波数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3003"/>
         <source>RX frequency · %1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>RX周波数 · %1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3042"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3093"/>
         <source>no radio</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機なし</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3054"/>
         <source>RX %1 · TX %2 MHz · at the radio %3</source>
-        <translation type="unfinished"></translation>
+        <translation>RX %1 · TX %2 MHz · 無線機 %3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3062"/>
         <source>multiple FTOL ±%1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>マルチFTOL ±%1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3062"/>
         <source>FTOL ±%1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>FTOL ±%1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3065"/>
         <source>Fox · Hounds</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox · Hound</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3065"/>
         <source>Queues and lists</source>
-        <translation type="unfinished"></translation>
+        <translation>待ち行列とリスト</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3085"/>
         <source>Fox: no Hound in the queue yet</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox: 待ち行列にHoundはまだいません</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3085"/>
         <source>Q65 Pile-up: callers appear here</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65 Pile-up: 呼び出し局がここに表示されます</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3095"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5301"/>
         <source>connected</source>
-        <translation type="unfinished"></translation>
+        <translation>接続済み</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3095"/>
         <source>not connected</source>
-        <translation type="unfinished"></translation>
+        <translation>未接続</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3100"/>
         <source>delay %1 ms</source>
-        <translation type="unfinished"></translation>
+        <translation>遅延 %1 ms</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3107"/>
         <source>PSK %1 · LoTW %2</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK %1 · LoTW %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3108"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3112"/>
         <source>on</source>
-        <translation type="unfinished"></translation>
+        <translation>オン</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3109"/>
         <source>%L1 users</source>
-        <translation type="unfinished"></translation>
+        <translation>%L1 ユーザー</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3109"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3113"/>
         <source>not loaded</source>
-        <translation type="unfinished"></translation>
+        <translation>未読み込み</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3111"/>
         <source>PSK Reporter %1 · LoTW %2</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK Reporter %1 · LoTW %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3113"/>
         <source>updated (%1 users)</source>
-        <translation type="unfinished"></translation>
+        <translation>更新済み(%1 ユーザー)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3121"/>
         <source>Astro window open</source>
-        <translation type="unfinished"></translation>
+        <translation>Astroウィンドウを開いています</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3136"/>
         <source>the SDR</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3137"/>
         <source>the radio&apos;s TCI audio</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機のTCI音声</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3138"/>
         <source>sound card «%1»</source>
-        <translation type="unfinished"></translation>
+        <translation>サウンドカード «%1»</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3139"/>
         <source>none chosen</source>
-        <translation type="unfinished"></translation>
+        <translation>未選択</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3144"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3152"/>
         <source>No receive audio</source>
-        <translation type="unfinished"></translation>
+        <translation>受信音声なし</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3145"/>
         <source>No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>%2 から %1 秒間音声が届いていません。設定 › 音声 で入力を確認し、無線機または仮想ケーブルが音声を送っているか確認してください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3289"/>
         <source>close</source>
-        <translation type="unfinished"></translation>
+        <translation>閉じる</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3563"/>
         <source>&amp;File</source>
-        <translation type="unfinished"></translation>
+        <translation>ファイル(&amp;F)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3564"/>
         <source>&amp;Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>設定(&amp;C)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3568"/>
         <source>&amp;View</source>
-        <translation type="unfinished"></translation>
+        <translation>表示(&amp;V)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3570"/>
         <source>&amp;Tools</source>
-        <translation type="unfinished"></translation>
+        <translation>ツール(&amp;T)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3571"/>
         <source>&amp;Help</source>
-        <translation type="unfinished"></translation>
+        <translation>ヘルプ(&amp;H)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3605"/>
         <source>FT8/FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3606"/>
         <source>&amp;Accessories</source>
-        <translation type="unfinished"></translation>
+        <translation>アクセサリ(&amp;A)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3609"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8610"/>
         <source>EME</source>
-        <translation type="unfinished"></translation>
+        <translation>EME</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3610"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6310"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7251"/>
         <source>Aircraft scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>航空機散乱</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3611"/>
         <source>Chat &amp;&amp; Cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>チャット &amp;&amp; クラスター</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3612"/>
         <source>Windows</source>
-        <translation type="unfinished"></translation>
+        <translation>ウィンドウ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3635"/>
         <source>Messages</source>
-        <translation type="unfinished"></translation>
+        <translation>メッセージ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3660"/>
         <source>Click: transmit this message now · Right-click: next message to transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>クリック: このメッセージをすぐに送信 · 右クリック: 次に送信するメッセージに設定</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3677"/>
         <source>Generate standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>標準メッセージを生成</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3773"/>
         <source>too low: raise the receiver or sound card level</source>
-        <translation type="unfinished"></translation>
+        <translation>低すぎ: 受信機またはサウンドカードのレベルを上げてください</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3774"/>
         <source>low: a little more level would help</source>
-        <translation type="unfinished"></translation>
+        <translation>低め: もう少しレベルを上げると良くなります</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3775"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6087"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3776"/>
         <source>high: lower it a little</source>
-        <translation type="unfinished"></translation>
+        <translation>高め: 少し下げてください</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3777"/>
         <source>too high: overload, lower the level</source>
-        <translation type="unfinished"></translation>
+        <translation>高すぎ: 過負荷です。レベルを下げてください</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3804"/>
         <source>CALL3.TXT not found</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXTが見つかりません</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3821"/>
         <source>CALL3.TXT: %1 callsigns, %2 invalid callsigns, %3 invalid locators, %4 without locator, %5 duplicates</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT: コールサイン %1 件、無効なコールサイン %2 件、無効なロケーター %3 件、ロケーターなし %4 件、重複 %5 件</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3835"/>
         <source>Start of the evening (UTC): earlier QSOs do not count as worked before.
 The log is not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>夕方の開始時刻(UTC): これより前のQSOは交信済みとみなしません。
+ログは変更されません。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3864"/>
         <source>Worked before since %1 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 UTC以降の交信済み</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3868"/>
         <source>LoTW user list: update started</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTWユーザーリスト: 更新を開始しました</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3868"/>
         <source>LoTW user list: already up to date</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTWユーザーリスト: すでに最新です</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3870"/>
         <source>CALL3.TXT: update started (separate summary when it finishes)</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT: 更新を開始しました(完了時に別途概要を表示)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3874"/>
         <source>G7VRD lookup of missing locators: on</source>
-        <translation type="unfinished"></translation>
+        <translation>G7VRDによる不足ロケーターの検索: オン</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3876"/>
         <source>Corrections from the cluster: come with the DX cluster window (rc4)</source>
-        <translation type="unfinished"></translation>
+        <translation>クラスターからの訂正: DXクラスターウィンドウで提供予定(rc4)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3878"/>
         <source>Double slot and SMSG: off (they come with Multi Answer, rc5)</source>
-        <translation type="unfinished"></translation>
+        <translation>ダブルスロットとSMSG: オフ(Multi Answerで提供予定、rc5)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3926"/>
         <source>writable folder %1</source>
-        <translation type="unfinished"></translation>
+        <translation>書き込み可能なフォルダ %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3927"/>
         <source>folder not writable %1</source>
-        <translation type="unfinished"></translation>
+        <translation>書き込みできないフォルダ %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3932"/>
         <source>CALL3.TXT missing (download it with Tools › updates)</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXTがありません(ツール › 更新 でダウンロード)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3943"/>
         <source>decoder present: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダーあり: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3944"/>
         <source>decoder not found or not executable: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダーが見つからないか実行できません: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3954"/>
         <source>%1: TCI audio</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: TCI音声</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3957"/>
         <source>%1: no sound card chosen</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: サウンドカード未選択</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3964"/>
         <source>%1: «%2» is not connected</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: «%2» が接続されていません</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3965"/>
         <source>%1: «%2» does not accept 48 kHz 16 bit</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: «%2» は48 kHz 16ビットに対応していません</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3966"/>
         <source>%1: «%2» 48 kHz 16 bit</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: «%2» 48 kHz 16ビット</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3980"/>
         <source>no radio chosen (CAT)</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機が選択されていません(CAT)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3981"/>
         <source>radio: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3987"/>
         <source>Acceptance tests: %1 OK, %2 warnings</source>
-        <translation type="unfinished"></translation>
+        <translation>受け入れテスト: OK %1 件、警告 %2 件</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3994"/>
         <source>
 
 Details are in the verbose log (COLLAUDO lines).</source>
-        <translation type="unfinished"></translation>
+        <translation>
+
+詳細は詳細ログ(COLLAUDOの行)にあります。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4001"/>
         <source>network: %1 reachable</source>
-        <translation type="unfinished"></translation>
+        <translation>ネットワーク: %1 に到達可能</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4002"/>
         <source>network: %1 not resolved (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>ネットワーク: %1 を名前解決できません(%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4016"/>
         <source>QLog database</source>
-        <translation type="unfinished"></translation>
+        <translation>QLogのデータベース</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4017"/>
         <source>SQLite database (*.db *.sqlite);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>SQLiteデータベース (*.db *.sqlite);;すべてのファイル (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4021"/>
         <source>Log4OM 2 database</source>
-        <translation type="unfinished"></translation>
+        <translation>Log4OM 2のデータベース</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4022"/>
         <source>Log4OM database (*.SQLite *.sqlite *.db);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Log4OMデータベース (*.SQLite *.sqlite *.db);;すべてのファイル (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4026"/>
         <source>KLog database</source>
-        <translation type="unfinished"></translation>
+        <translation>KLogのデータベース</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4027"/>
         <source>KLog database (*.dat *.db *.sqlite);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>KLogデータベース (*.dat *.db *.sqlite);;すべてのファイル (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4031"/>
         <source>PyQSO database</source>
-        <translation type="unfinished"></translation>
+        <translation>PyQSOのデータベース</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4032"/>
         <source>SQLite database (*.db *.sqlite *.pyqso);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>SQLiteデータベース (*.db *.sqlite *.pyqso);;すべてのファイル (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4036"/>
         <source>SQLite logbook</source>
-        <translation type="unfinished"></translation>
+        <translation>SQLiteログブック</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4037"/>
         <source>SQLite database (*.db *.sqlite *.dat);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>SQLiteデータベース (*.db *.sqlite *.dat);;すべてのファイル (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4045"/>
         <source>CQRLOG</source>
-        <translation type="unfinished"></translation>
+        <translation>CQRLOG</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4046"/>
         <source>CQRLOG connection — leave empty for the default socket, or enter host:port (e.g. 127.0.0.1:3306) or a UNIX socket path. CQRLOG must be open.</source>
-        <translation type="unfinished"></translation>
+        <translation>CQRLOGへの接続 — 既定のソケットなら空欄のまま、またはhost:port(例: 127.0.0.1:3306)かUNIXソケットのパスを入力。CQRLOGを起動しておく必要があります。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4054"/>
         <source>ADIF file</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIFファイル</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4055"/>
         <source>ADIF (*.adi *.adif);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF (*.adi *.adif);;すべてのファイル (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4064"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4065"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4069"/>
         <source>QSO import</source>
-        <translation type="unfinished"></translation>
+        <translation>QSOのインポート</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4065"/>
         <source>Import failed:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>インポートに失敗しました:
+%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4070"/>
@@ -9653,218 +9683,224 @@ imported into the NBMODES log: %3
 skipped (no callsign or date): %4
 
 The source was opened read-only.</source>
-        <translation type="unfinished"></translation>
+        <translation>インポート元 %1
+
+読み込んだQSO: %2
+NBMODESのログに取り込み: %3
+スキップ(コールサインまたは日付なし): %4
+
+インポート元は読み取り専用で開きました。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4082"/>
         <source>Callsign and locator</source>
-        <translation type="unfinished"></translation>
+        <translation>コールサインとロケーター</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4082"/>
         <source>Check your callsign and Maidenhead locator in the General tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>一般タブで自分のコールサインとグリッドロケーターを確認してください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4083"/>
         <source>Sound cards</source>
-        <translation type="unfinished"></translation>
+        <translation>サウンドカード</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4083"/>
         <source>Check the input and output sound cards and the sample rate.</source>
-        <translation type="unfinished"></translation>
+        <translation>入力・出力のサウンドカードとサンプルレートを確認してください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4084"/>
         <source>Radio and CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機とCAT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4084"/>
         <source>Check the radio model, the CAT port and the PTT method.</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機の機種、CATポート、PTT方式を確認してください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4085"/>
         <source>Bands and frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドと周波数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4085"/>
         <source>Check the working frequencies and the bands you use.</source>
-        <translation type="unfinished"></translation>
+        <translation>運用周波数と使用するバンドを確認してください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4086"/>
         <source>Advanced (optional)</source>
-        <translation type="unfinished"></translation>
+        <translation>詳細(任意)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4086"/>
         <source>Optional: advanced options — special operating activities, decoding and waterfall.</source>
-        <translation type="unfinished"></translation>
+        <translation>任意: 詳細オプション — 特別な運用、デコード、ウォーターフォール。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4087"/>
         <source>Import your log</source>
-        <translation type="unfinished"></translation>
+        <translation>ログをインポート</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4087"/>
         <source>Optional: import your QSOs from another logbook so &quot;worked before&quot; is right from the start. The source is only read, never changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>任意: 他のログブックからQSOをインポートすると、最初から「交信済み」が正しく表示されます。インポート元は読み取るだけで、変更されません。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4095"/>
         <source>Guided reconfiguration — step %1 of %2</source>
-        <translation type="unfinished"></translation>
+        <translation>ガイド付き再設定 — ステップ %1 / %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4098"/>
         <source>Open settings…</source>
-        <translation type="unfinished"></translation>
+        <translation>設定を開く…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4098"/>
         <source>Import QSOs…</source>
-        <translation type="unfinished"></translation>
+        <translation>QSOをインポート…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4099"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>戻る</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4100"/>
         <source>Finish</source>
-        <translation type="unfinished"></translation>
+        <translation>完了</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4138"/>
         <source>Welcome to NBMODES-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-IC8TEMへようこそ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4140"/>
         <source>The NBMODES log starts empty. You can import QSOs from your station log (the database is only read, never changed), so &quot;worked before&quot; and the decode colours are right from the start.</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODESのログは空の状態で始まります。局のログからQSOをインポートできます(データベースは読み取るだけで変更されません)。そうすれば「交信済み」とデコードの色分けが最初から正しくなります。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4144"/>
         <source>Import from QLog</source>
-        <translation type="unfinished"></translation>
+        <translation>QLogからインポート</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4145"/>
         <source>Import from Log4OM</source>
-        <translation type="unfinished"></translation>
+        <translation>Log4OMからインポート</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4146"/>
         <source>Import from ADIF file</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIFファイルからインポート</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4160"/>
         <source>Settings of other programs found on this computer: %1. You can import callsign, locator, audio, radio (CAT) and UDP from them: their files are only copied and read, nothing is deleted.</source>
-        <translation type="unfinished"></translation>
+        <translation>このコンピューターで他のプログラムの設定が見つかりました: %1。コールサイン、ロケーター、音声、無線機(CAT)、UDPの設定をインポートできます: 元のファイルはコピーして読むだけで、何も削除しません。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4164"/>
         <source>Import settings from WSJT-X / JTDX / MSHV</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X / JTDX / MSHVから設定をインポート</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4180"/>
         <source>⚠ No input sound card has been chosen: without audio nothing is decoded. Choose it in Settings › Audio (or use the radio&apos;s TCI audio).</source>
-        <translation type="unfinished"></translation>
+        <translation>⚠ 入力サウンドカードが選択されていません: 音声がないと何もデコードできません。設定 › 音声 で選択してください(または無線機のTCI音声を使用)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4185"/>
         <source>Then complete the general settings: callsign, locator, radio (CAT) and audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>続いて一般設定を完了してください: コールサイン、ロケーター、無線機(CAT)、音声。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4189"/>
         <source>Open settings</source>
-        <translation type="unfinished"></translation>
+        <translation>設定を開く</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4190"/>
         <source>Later</source>
-        <translation type="unfinished"></translation>
+        <translation>後で</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4256"/>
         <source>Who copied you (WSPRnet) · last 2 hours</source>
-        <translation type="unfinished"></translation>
+        <translation>あなたを受信した局(WSPRnet) · 過去2時間</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4259"/>
         <source>UTC · Receiver · Locator · SNR · km · Az · Drift</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC · 受信局 · ロケーター · SNR · km · Az · Drift</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4268"/>
         <source>read from WSPRnet (via wspr.live) after each of your transmissions (read only, can be turned off in View)</source>
-        <translation type="unfinished"></translation>
+        <translation>送信のたびにWSPRnetから取得(wspr.live経由、読み取りのみ、表示メニューでオフにできます)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4276"/>
         <source>  (nothing yet: the list arrives after your first transmission)</source>
-        <translation type="unfinished"></translation>
+        <translation>  (まだありません: 最初の送信の後にリストが届きます)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4286"/>
         <source>WSPR cycle · 2 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPRサイクル · 2分</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4317"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4346"/>
         <source>Transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>送信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4369"/>
         <source>TX frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>TX周波数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4390"/>
         <source>Upload spots to WSPRnet</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPRnetにスポットをアップロード</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4391"/>
         <source>Prefer type 1 messages</source>
-        <translation>タイプ1メッセージを使う</translation>
+        <translation>タイプ1メッセージを優先</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4392"/>
         <source>Hide my own decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>自分のデコードを隠す</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4412"/>
         <source>UTC times</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC時刻</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4419"/>
         <source>Band hopping active</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドホッピング動作中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4441"/>
         <source>Transmit next cycle</source>
-        <translation type="unfinished"></translation>
+        <translation>次のサイクルで送信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4451"/>
         <source>level</source>
-        <translation type="unfinished"></translation>
+        <translation>レベル</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4476"/>
@@ -9872,7 +9908,7 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="155"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="223"/>
         <source>new grid</source>
-        <translation type="unfinished"></translation>
+        <translation>新グリッド</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4477"/>
@@ -9881,576 +9917,576 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="153"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="221"/>
         <source>new DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>新DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4478"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4800"/>
         <source>distance record</source>
-        <translation type="unfinished"></translation>
+        <translation>距離記録</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4479"/>
         <source>already received (struck)</source>
-        <translation type="unfinished"></translation>
+        <translation>受信済み(取り消し線)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4490"/>
         <source>WSPR: who copied you (WSPRnet)</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR: あなたを受信した局(WSPRnet)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4560"/>
         <source>UTC · dB · DT · Freq MHz · Drift · Call · Locator · dBm · km · Az</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC · dB · DT · Freq MHz · Drift · コール · ロケーター · dBm · km · Az</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4571"/>
         <source>WSPR spots · %1</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPRスポット · %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4584"/>
         <source>transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>送信中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4584"/>
         <source>receiving</source>
-        <translation type="unfinished"></translation>
+        <translation>受信中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4585"/>
         <source>decode at 1:54</source>
-        <translation type="unfinished"></translation>
+        <translation>1:54にデコード</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4609"/>
         <source>next TX planned %1</source>
-        <translation type="unfinished"></translation>
+        <translation>次回TX予定 %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4612"/>
         <source>no transmission (0 %)</source>
-        <translation type="unfinished"></translation>
+        <translation>送信なし(0 %)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4613"/>
         <source> · never two TX in a row</source>
-        <translation type="unfinished"></translation>
+        <translation> · 2回連続で送信しない</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4630"/>
         <source>type 2</source>
-        <translation type="unfinished"></translation>
+        <translation>タイプ2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4630"/>
         <source>types 1 and 3</source>
-        <translation type="unfinished"></translation>
+        <translation>タイプ1と3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4630"/>
         <source>type 1</source>
-        <translation type="unfinished"></translation>
+        <translation>タイプ1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4642"/>
         <source>in %1: at the radio %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 では: 無線機 %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4651"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4697"/>
         <source>night</source>
-        <translation type="unfinished"></translation>
+        <translation>夜</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4651"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4697"/>
         <source>dawn</source>
-        <translation type="unfinished"></translation>
+        <translation>夜明け</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4651"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4697"/>
         <source>day</source>
-        <translation type="unfinished"></translation>
+        <translation>昼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4651"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4697"/>
         <source>dusk</source>
-        <translation type="unfinished"></translation>
+        <translation>夕暮れ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4683"/>
         <source>%1 in the period: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>ピリオド内の%1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4699"/>
         <source>now: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>現在: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4725"/>
         <source>  nobody yet in the last 2 hours</source>
-        <translation type="unfinished"></translation>
+        <translation>  過去2時間はまだ誰もいません</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4733"/>
         <source>Receiver</source>
-        <translation type="unfinished"></translation>
+        <translation>受信局</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4740"/>
         <source>   farthest today</source>
-        <translation type="unfinished"></translation>
+        <translation>   今日の最遠</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4756"/>
         <source>%1 (your TX, %2 dBm)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1(あなたのTX、%2 dBm)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4895"/>
         <source>Real frequency %1</source>
-        <translation type="unfinished"></translation>
+        <translation>実際の周波数 %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4896"/>
         <source> (radio %1 + transverter)</source>
-        <translation type="unfinished"></translation>
+        <translation> (無線機 %1 + トランスバーター)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4899"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4901"/>
         <source>Transmission outside the band limits</source>
-        <translation type="unfinished"></translation>
+        <translation>バンド範囲外の送信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4905"/>
         <source>Limits set for %1: %2 – %3 (can be corrected with «Correct limits»)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 に設定された範囲: %2 – %3(«範囲を修正»で修正できます)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4907"/>
         <source>It is only a warning: you decide.</source>
-        <translation type="unfinished"></translation>
+        <translation>警告にすぎません。判断はお任せします。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4913"/>
         <source>Transmit anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>このまま送信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4914"/>
         <source>Correct limits</source>
-        <translation type="unfinished"></translation>
+        <translation>制限を修正</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4934"/>
         <source>TX limits for %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 の TX 制限</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4938"/>
         <source>Lower limit (MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>下限 (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4940"/>
         <source>Upper limit (MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>上限 (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5005"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5010"/>
         <source>Filters: DXCC, grids, continents</source>
-        <translation type="unfinished"></translation>
+        <translation>フィルター: DXCC、グリッド、大陸</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5014"/>
         <source>Continents</source>
-        <translation type="unfinished"></translation>
+        <translation>大陸</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5042"/>
         <source>show only</source>
-        <translation type="unfinished"></translation>
+        <translation>これのみ表示</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5044"/>
         <source>hide</source>
-        <translation type="unfinished"></translation>
+        <translation>非表示</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5049"/>
         <source>DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5049"/>
         <source>e.g. Italy, OH, SP</source>
-        <translation type="unfinished"></translation>
+        <translation>例: Italy, OH, SP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5050"/>
         <source>Grids</source>
-        <translation type="unfinished"></translation>
+        <translation>グリッド</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5050"/>
         <source>e.g. JN*, KN05, JO6*</source>
-        <translation type="unfinished"></translation>
+        <translation>例: JN*, KN05, JO6*</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5056"/>
         <source>Applies to</source>
-        <translation type="unfinished"></translation>
+        <translation>適用先</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5067"/>
         <source>decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>デコード</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5068"/>
         <source>cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>クラスター</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5069"/>
         <source>Wait and Pounce</source>
-        <translation type="unfinished"></translation>
+        <translation>Wait and Pounce</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5070"/>
         <source>sound alerts</source>
-        <translation type="unfinished"></translation>
+        <translation>警告音</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5071"/>
         <source>only new (band)</source>
-        <translation type="unfinished"></translation>
+        <translation>新規のみ (バンド)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5097"/>
         <source>Worked and ignored stations</source>
-        <translation type="unfinished"></translation>
+        <translation>交信済みと無視リストの局</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5103"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5140"/>
         <source>Hide</source>
-        <translation type="unfinished"></translation>
+        <translation>非表示</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5103"/>
         <source>not on LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW 未使用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5105"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5141"/>
         <source>Highlight</source>
-        <translation type="unfinished"></translation>
+        <translation>強調表示</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5106"/>
         <source>whitelist</source>
-        <translation type="unfinished"></translation>
+        <translation>ホワイトリスト</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5107"/>
         <source>worked before</source>
-        <translation type="unfinished"></translation>
+        <translation>過去に交信済み</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5107"/>
         <source>worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>今日交信済み</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5107"/>
         <source>ignore list</source>
-        <translation type="unfinished"></translation>
+        <translation>無視リスト</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5118"/>
         <source>Hide messages</source>
-        <translation type="unfinished"></translation>
+        <translation>メッセージを非表示</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5119"/>
         <source>free text</source>
-        <translation type="unfinished"></translation>
+        <translation>フリーテキスト</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5120"/>
         <source>contest</source>
-        <translation type="unfinished"></translation>
+        <translation>コンテスト</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5121"/>
         <source>telemetry</source>
-        <translation type="unfinished"></translation>
+        <translation>テレメトリー</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5127"/>
         <source>Territories</source>
-        <translation type="unfinished"></translation>
+        <translation>地域</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5147"/>
         <source>the territories are set in Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>地域は設定で指定します</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5154"/>
         <source>Grids with 4 or 6 characters, with * as wildcard. Filtered lines stay in ALL.TXT. «Filters» box on the main window to switch them on and off.</source>
-        <translation type="unfinished"></translation>
+        <translation>4 文字または 6 文字のグリッド、* はワイルドカード。フィルターされた行も ALL.TXT には残ります。メイン画面の「フィルター」ボックスでオン/オフを切り替えます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5162"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8150"/>
         <source>Apply</source>
-        <translation type="unfinished"></translation>
+        <translation>適用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5231"/>
         <source>DX cluster…</source>
-        <translation type="unfinished"></translation>
+        <translation>DX cluster…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5234"/>
         <source>DX cluster settings…</source>
-        <translation type="unfinished"></translation>
+        <translation>DX cluster 設定…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5240"/>
         <source>Spot to DX cluster…</source>
-        <translation type="unfinished"></translation>
+        <translation>DX cluster にスポット…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5246"/>
         <source>Spot to DXSummit…</source>
-        <translation type="unfinished"></translation>
+        <translation>DXSummit にスポット…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5289"/>
         <source>DX cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5293"/>
         <source>DX cluster (separate window)</source>
-        <translation type="unfinished"></translation>
+        <translation>DX cluster (別ウィンドウ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5301"/>
         <source>disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>未接続</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5310"/>
         <source>Bands</source>
-        <translation type="unfinished"></translation>
+        <translation>バンド</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5330"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8087"/>
         <source>Modes</source>
-        <translation type="unfinished"></translation>
+        <translation>モード</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5333"/>
         <source>only new grids/DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>新規グリッド/DXCC のみ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5341"/>
         <source>Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>コメント</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5367"/>
         <source>Click = QSY and DX call · double click = QSY and call · row colours as the decodes (JTDX)</source>
-        <translation type="unfinished"></translation>
+        <translation>クリック = QSY して DX コールに設定 · ダブルクリック = QSY して呼び出し · 行の色はデコードと同じ (JTDX)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5371"/>
         <source>Manual spot…</source>
-        <translation type="unfinished"></translation>
+        <translation>手動スポット…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5372"/>
         <source>Cluster command…</source>
-        <translation type="unfinished"></translation>
+        <translation>クラスターコマンド…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5373"/>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>設定</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5374"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5384"/>
         <source>Disconnect</source>
-        <translation type="unfinished"></translation>
+        <translation>切断</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5374"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5384"/>
         <source>Connect</source>
-        <translation type="unfinished"></translation>
+        <translation>接続</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5375"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8052"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>閉じる</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5403"/>
         <source>Cluster command</source>
-        <translation type="unfinished"></translation>
+        <translation>クラスターコマンド</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5403"/>
         <source>Command (e.g. sh/dx 20):</source>
-        <translation type="unfinished"></translation>
+        <translation>コマンド (例: sh/dx 20):</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5466"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5468"/>
         <source>DX cluster: settings</source>
-        <translation type="unfinished"></translation>
+        <translation>DX cluster: 設定</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5479"/>
         <source>host:port, e.g. dxspider.example:7300</source>
-        <translation type="unfinished"></translation>
+        <translation>host:port、例: dxspider.example:7300</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5480"/>
         <source>Add server…</source>
-        <translation type="unfinished"></translation>
+        <translation>サーバーを追加…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5483"/>
         <source>Add server</source>
-        <translation type="unfinished"></translation>
+        <translation>サーバーを追加</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5483"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5520"/>
         <source>host:port</source>
-        <translation type="unfinished"></translation>
+        <translation>host:port</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5486"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8366"/>
         <source>Server</source>
-        <translation type="unfinished"></translation>
+        <translation>サーバー</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5492"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5754"/>
         <source>Callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>コールサイン</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5497"/>
         <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation type="unfinished"></translation>
+        <translation>システムのキーチェーンにのみ保存され、設定ファイルには保存されません。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5498"/>
         <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation type="unfinished"></translation>
+        <translation>システムのキーチェーンが見つかりません: パスワードはこのセッションのみ有効で、設定ファイルには書き込まれません。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5502"/>
         <source>in the system keychain</source>
-        <translation type="unfinished"></translation>
+        <translation>システムのキーチェーン内</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5502"/>
         <source>this session only (not saved)</source>
-        <translation type="unfinished"></translation>
+        <translation>このセッションのみ (保存しない)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5505"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8370"/>
         <source>Password</source>
-        <translation type="unfinished"></translation>
+        <translation>パスワード</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5510"/>
         <source>Startup commands</source>
-        <translation type="unfinished"></translation>
+        <translation>起動時のコマンド</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5513"/>
         <source>automatic reconnection</source>
-        <translation type="unfinished"></translation>
+        <translation>自動再接続</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5517"/>
         <source>backup server if the first does not answer</source>
-        <translation type="unfinished"></translation>
+        <translation>最初のサーバーが応答しない場合の予備サーバー</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5525"/>
         <source>Enable DXSummit spotting</source>
-        <translation type="unfinished"></translation>
+        <translation>DXSummit へのスポットを有効にする</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5527"/>
         <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation type="unfinished"></translation>
+        <translation>デコードの右クリックメニューに「DXSummit にスポット…」を追加します。スポットは確認した後にのみ dxsummit.fi に送信されます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5534"/>
         <source>Test connection</source>
-        <translation type="unfinished"></translation>
+        <translation>接続テスト</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5546"/>
         <source>testing…</source>
-        <translation type="unfinished"></translation>
+        <translation>テスト中…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5550"/>
         <source>✓ %1 answers</source>
-        <translation type="unfinished"></translation>
+        <translation>✓ %1 が応答しました</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5550"/>
         <source>✗ %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5612"/>
         <source>Spot to DXSummit</source>
-        <translation type="unfinished"></translation>
+        <translation>DXSummit にスポット</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5612"/>
         <source>Spot to DX cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>DX cluster にスポット</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5630"/>
         <source>add the signal (%1 dB)</source>
-        <translation type="unfinished"></translation>
+        <translation>信号強度を追加 (%1 dB)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5639"/>
         <source>dxsummit.fi · as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>dxsummit.fi · %1 として</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5639"/>
@@ -10459,1303 +10495,1307 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5823"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5843"/>
         <source>not set</source>
-        <translation type="unfinished"></translation>
+        <translation>未設定</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5640"/>
         <source>Cluster: %1 · as %2</source>
-        <translation type="unfinished"></translation>
+        <translation>クラスター: %1 · %2 として</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5655"/>
         <source>Send spot</source>
-        <translation type="unfinished"></translation>
+        <translation>スポットを送信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5662"/>
         <source>Spot text preview: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>スポット文のプレビュー: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5670"/>
         <source>Set your callsign in Settings › General</source>
-        <translation type="unfinished"></translation>
+        <translation>設定 › 一般 でコールサインを設定してください</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5676"/>
         <source>Choose the cluster in Tools › DX cluster…</source>
-        <translation type="unfinished"></translation>
+        <translation>ツール › DX cluster… でクラスターを選択してください</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5677"/>
         <source>Not connected now: it connects and sends the spot after the login</source>
-        <translation type="unfinished"></translation>
+        <translation>現在未接続: 接続してログイン後にスポットを送信します</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5694"/>
         <source>DXSummit: spot sent</source>
-        <translation type="unfinished"></translation>
+        <translation>DXSummit: スポットを送信しました</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5694"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5703"/>
         <source>DXSummit: spot not sent (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>DXSummit: スポットを送信できませんでした (%1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5725"/>
         <source>MSHV-IC8TEM folder (the one with settings/ms_settings)</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV-IC8TEM のフォルダー (settings/ms_settings があるフォルダー)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5733"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5938"/>
         <source>Import from MSHV-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV-IC8TEM からのインポート</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5733"/>
         <source>No MSHV-IC8TEM settings in %1 (settings/ms_settings not found)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 に MSHV-IC8TEM の設定がありません (settings/ms_settings が見つかりません)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5757"/>
         <source>valid callsign: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>有効なコールサイン: インポート可能</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5757"/>
         <source>callsign not valid or empty</source>
-        <translation type="unfinished"></translation>
+        <translation>コールサインが無効または空です</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5766"/>
         <source>valid locator: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>有効なロケーター: インポート可能</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5766"/>
         <source>locator not valid or empty</source>
-        <translation type="unfinished"></translation>
+        <translation>ロケーターが無効または空です</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5775"/>
         <source>check the model in Settings › Radio before OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK の前に 設定 › 無線機 で機種を確認してください</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5775"/>
         <source>no radio in MSHV-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV-IC8TEM に無線機の設定がありません</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5785"/>
         <source>CAT port</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT ポート</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5790"/>
         <source>%1 present: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 あり: インポート可能</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5791"/>
         <source>%1 not found on this computer: import only if you connect it later</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 がこのコンピューターに見つかりません: 後で接続する場合のみインポートしてください</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5797"/>
         <source>PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5800"/>
         <source>PTT method: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT 方式: インポート可能</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5811"/>
         <source>sound card present: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>サウンドカードあり: インポート可能</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5811"/>
         <source>sound card not found with this name</source>
-        <translation type="unfinished"></translation>
+        <translation>この名前のサウンドカードが見つかりません</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5815"/>
         <source>Sound card input</source>
-        <translation type="unfinished"></translation>
+        <translation>サウンドカード入力</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5816"/>
         <source>Sound card output</source>
-        <translation type="unfinished"></translation>
+        <translation>サウンドカード出力</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5820"/>
         <source>FT8 decode depth</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 デコードの深さ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5823"/>
         <source>importable</source>
-        <translation type="unfinished"></translation>
+        <translation>インポート可能</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5831"/>
         <source>Transverter offsets</source>
-        <translation type="unfinished"></translation>
+        <translation>トランスバーターのオフセット</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5831"/>
         <source>none</source>
-        <translation type="unfinished"></translation>
+        <translation>なし</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5831"/>
         <source>Settings › Frequencies › Station information</source>
-        <translation type="unfinished"></translation>
+        <translation>設定 › 周波数 › 局情報</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5833"/>
         <source>nothing to import</source>
-        <translation type="unfinished"></translation>
+        <translation>インポートするものはありません</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5833"/>
         <source>to be entered by hand (with the TX offset column)</source>
-        <translation type="unfinished"></translation>
+        <translation>手動で入力してください (TX オフセット列を含む)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5838"/>
         <source>Network rig server port</source>
-        <translation type="unfinished"></translation>
+        <translation>ネットワーク無線機サーバーのポート</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5843"/>
         <source>importable (rigctld server, Tools)</source>
-        <translation type="unfinished"></translation>
+        <translation>インポート可能 (rigctld サーバー、ツール)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5851"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5854"/>
         <source>Import from MSHV-IC8TEM item by item</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV-IC8TEM から項目ごとにインポート</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5877"/>
         <source>Import</source>
-        <translation type="unfinished"></translation>
+        <translation>インポート</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5878"/>
         <source>Skip</source>
-        <translation type="unfinished"></translation>
+        <translation>スキップ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5879"/>
         <source>Import all the safe ones</source>
-        <translation type="unfinished"></translation>
+        <translation>安全な項目をすべてインポート</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5890"/>
         <source>Item %1 of %2</source>
-        <translation type="unfinished"></translation>
+        <translation>項目 %1 / %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5939"/>
         <source>Settings will now open with the imported values already filled in (%1). Check them and press OK to keep them, Cancel to discard them. MSHV-IC8TEM&apos;s files have not been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>インポートした値 (%1) が入力済みの状態で設定画面が開きます。確認して、残す場合は OK、破棄する場合はキャンセルを押してください。MSHV-IC8TEM のファイルは変更されていません。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5977"/>
         <source>Aircraft scatter (ADS-B windows to the DX)</source>
-        <translation type="unfinished"></translation>
+        <translation>航空機スキャッター (DX 方向の ADS-B ウィンドウ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5981"/>
         <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>144 MHz 以上で DX のロケーターが必要です: 航空機の位置を airplanes.live (予備は OpenSky) から取得し、航空機が共通散乱空間を通過する時に通知します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5990"/>
         <source>Aircraft scatter: send the windows to the DX (KST)…</source>
-        <translation type="unfinished"></translation>
+        <translation>航空機スキャッター: ウィンドウを DX に送信 (KST)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5993"/>
         <source>Aircraft scatter options…</source>
-        <translation type="unfinished"></translation>
+        <translation>航空機スキャッターのオプション…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5997"/>
         <source>FT8 Activity (Wednesday)</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity (水曜日)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6007"/>
         <source>FT8 Activity on</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity オン</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6007"/>
         <source>FT8 Activity off</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity オフ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6009"/>
         <source>FT8 Activity options…</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity のオプション…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6023"/>
         <source>FT8 Activity is a Wednesday event</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity は水曜日のイベントです</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6024"/>
         <source>Today is %1, not Wednesday, so FT8 Activity has been turned off — Multi Answer can use all its slots again. It will switch back on automatically next Wednesday.</source>
-        <translation type="unfinished"></translation>
+        <translation>今日は %1 で水曜日ではないため、FT8 Activity をオフにしました。Multi Answer は再びすべてのスロットを使用できます。次の水曜日に自動的にオンに戻ります。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6075"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6077"/>
         <source>Aircraft source not available</source>
-        <translation type="unfinished"></translation>
+        <translation>航空機データのソースが利用できません</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6080"/>
         <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation type="unfinished"></translation>
+        <translation>airplanes.live が 2 分間応答していません。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6081"/>
         <source>I continue with OpenSky anonymously (reduced limits). With OAuth2 credentials (client ID and secret) the limits go up.</source>
-        <translation type="unfinished"></translation>
+        <translation>OpenSky を匿名で使用して続行します (制限あり)。OAuth2 の認証情報 (client ID と secret) を使うと制限が緩和されます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6088"/>
         <source>Enter OpenSky credentials</source>
-        <translation type="unfinished"></translation>
+        <translation>OpenSky の認証情報を入力</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6096"/>
         <source>OpenSky credentials</source>
-        <translation type="unfinished"></translation>
+        <translation>OpenSky の認証情報</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6101"/>
         <source>Client ID</source>
-        <translation type="unfinished"></translation>
+        <translation>Client ID</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6103"/>
         <source>Client secret</source>
-        <translation type="unfinished"></translation>
+        <translation>Client secret</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6105"/>
         <source>Saved only in the system keychain.</source>
-        <translation type="unfinished"></translation>
+        <translation>システムのキーチェーンにのみ保存されます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6106"/>
         <source>No system keychain: used for this session only.</source>
-        <translation type="unfinished"></translation>
+        <translation>システムのキーチェーンがありません: このセッションのみ使用します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6252"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6254"/>
         <source>Aircraft scatter: window coming</source>
-        <translation type="unfinished"></translation>
+        <translation>航空機スキャッター: ウィンドウ接近中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6257"/>
         <source>large</source>
-        <translation type="unfinished"></translation>
+        <translation>大</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6257"/>
         <source>small</source>
-        <translation type="unfinished"></translation>
+        <translation>小</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6257"/>
         <source>medium</source>
-        <translation type="unfinished"></translation>
+        <translation>中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6259"/>
         <source>In %1 s · %2 (%3, %4) · FL%5 (~%6 m)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 秒後 · %2 (%3, %4) · FL%5 (約 %6 m)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6268"/>
         <source>Crosses the common volume %1 – %2 (%3)</source>
-        <translation type="unfinished"></translation>
+        <translation>共通散乱空間を通過 %1 – %2 (%3)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6270"/>
         <source>Start %1 duration ~%2 s</source>
-        <translation type="unfinished"></translation>
+        <translation>開始 %1 継続 約 %2 秒</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6271"/>
         <source>Doppler %1 Hz (144) · %2 Hz (432)</source>
-        <translation type="unfinished"></translation>
+        <translation>ドップラー %1 Hz (144) · %2 Hz (432)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6273"/>
         <source>Rotator %1° el %2°</source>
-        <translation type="unfinished"></translation>
+        <translation>ローテーター %1° 仰角 %2°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6275"/>
         <source>Point the rotator</source>
-        <translation type="unfinished"></translation>
+        <translation>ローテーターを向ける</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6276"/>
         <source>Turn the antenna to the aircraft (azimuth and elevation)</source>
-        <translation type="unfinished"></translation>
+        <translation>アンテナを航空機に向けます (方位角と仰角)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6281"/>
         <source>Rotator: az %1° el %2°</source>
-        <translation type="unfinished"></translation>
+        <translation>ローテーター: 方位 %1° 仰角 %2°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6284"/>
         <source>Quiet 10 min</source>
-        <translation type="unfinished"></translation>
+        <translation>10 分間通知しない</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6311"/>
         <source>No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, Tools › Aircraft scatter switched on).</source>
-        <translation type="unfinished"></translation>
+        <translation>今後 15 分間、DX 方向の航空機スキャッターのウィンドウはありません (DX のコールサインとロケーター、および ツール › 航空機スキャッター のオンが必要です)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6316"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6319"/>
         <source>Aircraft scatter: send windows to the DX</source>
-        <translation type="unfinished"></translation>
+        <translation>航空機スキャッター: ウィンドウを DX に送信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6322"/>
         <source>Message for ON4KST, chat 144 MHz:</source>
-        <translation type="unfinished"></translation>
+        <translation>ON4KST 用メッセージ、144 MHz チャット:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6326"/>
         <source>include the frequency and the period</source>
-        <translation type="unfinished"></translation>
+        <translation>周波数と周期を含める</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6337"/>
         <source>«Send» copies the message: paste it in the KST chat (Ctrl+V).</source>
-        <translation type="unfinished"></translation>
+        <translation>「送信」でメッセージがコピーされます: KST チャットに貼り付けてください (Ctrl+V)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6342"/>
         <source>Send</source>
-        <translation type="unfinished"></translation>
+        <translation>送信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6343"/>
         <source>Edit</source>
-        <translation type="unfinished"></translation>
+        <translation>編集</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6481"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6484"/>
         <source>Resources (RAM and CPU)</source>
-        <translation type="unfinished"></translation>
+        <translation>リソース (RAM と CPU)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6490"/>
         <source>Process</source>
-        <translation type="unfinished"></translation>
+        <translation>プロセス</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6490"/>
         <source>RAM in use</source>
-        <translation type="unfinished"></translation>
+        <translation>使用中の RAM</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6490"/>
         <source>RAM % of PC</source>
-        <translation type="unfinished"></translation>
+        <translation>PC の RAM 使用率 %</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6490"/>
         <source>Committed</source>
-        <translation type="unfinished"></translation>
+        <translation>コミット済み</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6491"/>
         <source>CPU now (1 core)</source>
-        <translation type="unfinished"></translation>
+        <translation>現在の CPU (1 コア)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6491"/>
         <source>CPU % of PC</source>
-        <translation type="unfinished"></translation>
+        <translation>PC の CPU 使用率 %</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6491"/>
         <source>CPU total</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU 合計</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6491"/>
         <source>Threads</source>
-        <translation type="unfinished"></translation>
+        <translation>スレッド</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6497"/>
         <source>RAM % of PC = share of the %1 MB of RAM of this PC; CPU % of PC = share of all %2 cores together (CPU now = percentage of one core in the last 2 s). From %3% the value turns red: here it is the value of the last 2 s, so a short decoder burst is enough. The RISORSE ALLARME line in the verbose log (and the warning in the status bar) uses instead the average of the last 60 s, so it appears only when the load lasts. Every 5 minutes the same values go into the verbose log as RISORSE lines, for before/after comparisons.</source>
-        <translation type="unfinished"></translation>
+        <translation>PC の RAM 使用率 % = この PC の RAM %1 MB に対する割合、PC の CPU 使用率 % = 全 %2 コアを合わせた割合 (現在の CPU = 直近 2 秒間の 1 コアに対する割合)。%3% を超えると値が赤くなります: ここでは直近 2 秒の値なので、デコーダーの短いピークでも赤くなります。一方、verbose ログの RISORSE ALLARME 行 (およびステータスバーの警告) は直近 60 秒の平均を使うため、負荷が続いた場合にのみ表示されます。5 分ごとに同じ値が RISORSE 行として verbose ログに記録され、変更前後の比較に使えます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6543"/>
         <source>Total</source>
-        <translation type="unfinished"></translation>
+        <translation>合計</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6617"/>
         <source>SDR receive source</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR 受信ソース</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6619"/>
         <source>Receive from the SDR instead of the sound card (TX stays on the radio)</source>
-        <translation type="unfinished"></translation>
+        <translation>サウンドカードの代わりに SDR から受信 (送信は無線機のまま)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6623"/>
         <source>I/Q WAV file (I left, Q right)</source>
-        <translation type="unfinished"></translation>
+        <translation>I/Q WAV ファイル (I が左、Q が右)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6624"/>
         <source>ExtIO DLL, 64-bit only (most ExtIO for HDSDR are 32-bit)</source>
-        <translation type="unfinished"></translation>
+        <translation>ExtIO DLL、64 ビットのみ (HDSDR 用 ExtIO の大半は 32 ビット)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6625"/>
         <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver from the Icom package)</source>
-        <translation type="unfinished"></translation>
+        <translation>IC-7610 直接、[USB 2] I/Q ポート (Icom パッケージの FTDI D3XX ドライバー)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6626"/>
         <source>I/Q from a stereo sound card (FUNcube, Softrock, FiFi-SDR; sound card name in File or DLL)</source>
-        <translation type="unfinished"></translation>
+        <translation>ステレオサウンドカードからの I/Q (FUNcube、Softrock、FiFi-SDR。サウンドカード名は「ファイルまたは DLL」に入力)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6627"/>
         <source>SDRplay RSP (SDRplay API 3.x)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRplay RSP (SDRplay API 3.x)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6628"/>
         <source>TCI I/Q (ExpertSDR, SunSDR; address in File or DLL, e.g. localhost:40001)</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI I/Q (ExpertSDR、SunSDR。アドレスは「ファイルまたは DLL」に入力、例: localhost:40001)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6629"/>
         <source>SDRangel (all other SDRs; its program or start script in File or DLL, API 127.0.0.1:8091, I/Q on UDP 9998)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel (その他すべての SDR。プログラムまたは起動スクリプトを「ファイルまたは DLL」に指定、API 127.0.0.1:8091、I/Q は UDP 9998)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6632"/>
         <source>Source</source>
-        <translation type="unfinished"></translation>
+        <translation>ソース</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6634"/>
         <source>Browse…</source>
-        <translation type="unfinished"></translation>
+        <translation>参照…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6638"/>
         <source>File or DLL</source>
-        <translation type="unfinished"></translation>
+        <translation>ファイルまたは DLL</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6640"/>
         <source>SDR source</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR ソース</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6641"/>
         <source>WAV (*.wav)</source>
-        <translation type="unfinished"></translation>
+        <translation>WAV (*.wav)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6641"/>
         <source>DLL (*.dll)</source>
-        <translation type="unfinished"></translation>
+        <translation>DLL (*.dll)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6649"/>
         <source>Center frequency (IF)</source>
-        <translation type="unfinished"></translation>
+        <translation>中心周波数 (IF)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6653"/>
         <source>Sample rate (S/s)</source>
-        <translation type="unfinished"></translation>
+        <translation>サンプルレート (S/s)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6659"/>
         <source>Transverter offset (RF − IF)</source>
-        <translation type="unfinished"></translation>
+        <translation>トランスバーターのオフセット (RF − IF)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6664"/>
         <source>Audio gain</source>
-        <translation type="unfinished"></translation>
+        <translation>オーディオゲイン</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
         <source>LNA state</source>
-        <translation type="unfinished"></translation>
+        <translation>LNA 状態</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6677"/>
         <source>gain reduction</source>
-        <translation type="unfinished"></translation>
+        <translation>ゲイン減衰</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6681"/>
         <source>SDRplay RSP</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRplay RSP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6682"/>
         <source>Second channel (dual listening; also with the radio as main receiver)</source>
-        <translation type="unfinished"></translation>
+        <translation>第 2 チャンネル (デュアル受信。無線機をメイン受信機にした場合も可)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6697"/>
         <source>Dual listening</source>
-        <translation type="unfinished"></translation>
+        <translation>デュアル受信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6698"/>
         <source>SDRs listed here are controlled directly by NBMODES-IC8TEM; all other SDRs through SDRangel (separate program, not included). The SDRplay API, the FTDI D3XX driver (Icom USB I/Q package) and ExtIO DLLs are not included: install them from &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; and from the makers&apos; sites. Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>この一覧の SDR は NBMODES-IC8TEM が直接制御します。その他の SDR は SDRangel (別プログラム、同梱されていません) 経由で制御します。SDRplay API、FTDI D3XX ドライバー (Icom の USB I/Q パッケージ)、ExtIO DLL は同梱されていません: &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; および各メーカーのサイトからインストールしてください。28 MHz トランスバーターで 144 MHz を受信する例: 中心 28.350 MHz、オフセット 116 MHz。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6835"/>
         <source>MS display, second channel: %1 MHz %2</source>
-        <translation type="unfinished"></translation>
+        <translation>MS 表示、第 2 チャンネル: %1 MHz %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6877"/>
         <source>Dual listening available</source>
-        <translation type="unfinished"></translation>
+        <translation>デュアル受信が利用できます</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6879"/>
         <source>🎧 Dual listening available</source>
-        <translation type="unfinished"></translation>
+        <translation>🎧 デュアル受信が利用できます</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6882"/>
         <source>I/Q file</source>
-        <translation type="unfinished"></translation>
+        <translation>I/Q ファイル</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6884"/>
         <source>the radio</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6885"/>
         <source>The profile uses &lt;b&gt;%1&lt;/b&gt; and there is also the radio &lt;b&gt;%2&lt;/b&gt;.</source>
-        <translation type="unfinished"></translation>
+        <translation>プロファイルは &lt;b&gt;%1&lt;/b&gt; を使用しており、無線機 &lt;b&gt;%2&lt;/b&gt; もあります。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6886"/>
         <source>Do you want to decode both sources together? The decodes are merged and show S, R or S+R.</source>
-        <translation type="unfinished"></translation>
+        <translation>両方のソースを同時にデコードしますか? デコード結果は統合され、S、R、S+R と表示されます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6889"/>
         <source>CPU load about double (Raspberry Pi: not advised in Q65 Deep).</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU 負荷は約 2 倍になります (Raspberry Pi: Q65 Deep では推奨しません)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6893"/>
         <source>Enable dual listening</source>
-        <translation type="unfinished"></translation>
+        <translation>デュアル受信を有効にする</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6894"/>
         <source>One source only</source>
-        <translation type="unfinished"></translation>
+        <translation>1 つのソースのみ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7001"/>
         <source>HF wide listening</source>
-        <translation type="unfinished"></translation>
+        <translation>HF 広帯域受信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7001"/>
         <source>Choose the SDR first: File › SDR receive source.</source>
-        <translation type="unfinished"></translation>
+        <translation>先に SDR を選択してください: ファイル › SDR 受信ソース。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7086"/>
         <source>%1 decodes (%2 shown)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 件のデコード (%2 件表示)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7087"/>
         <source>%1 decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 件のデコード</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7089"/>
         <source>%1 · avg DT %4 s
 delivered %2 s (avg %3 s)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 · 平均 DT %4 秒
+配信 %2 秒 (平均 %3 秒)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7101"/>
         <source>QSO %1 · Mult %2 · Score %3</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1 · マルチ %2 · 得点 %3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7106"/>
         <source>Multipliers: —</source>
-        <translation type="unfinished"></translation>
+        <translation>マルチプライヤー: —</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7106"/>
         <source>Multipliers: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>マルチプライヤー: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7122"/>
         <source>Removed from the Wanted list: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Wanted リストから削除: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7154"/>
         <source>Filters off: every station shows</source>
-        <translation type="unfinished"></translation>
+        <translation>フィルターオフ: すべての局を表示</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7161"/>
         <source>FT8 Activity options</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity のオプション</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7163"/>
         <source>Confine to a start/end time window</source>
-        <translation type="unfinished"></translation>
+        <translation>開始/終了時刻の範囲に限定</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7170"/>
         <source>Start (local)</source>
-        <translation type="unfinished"></translation>
+        <translation>開始 (ローカル)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7171"/>
         <source>End (local)</source>
-        <translation type="unfinished"></translation>
+        <translation>終了 (ローカル)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7172"/>
         <source>Band rules: FT8/FT4 on 144 and 432 MHz; free mode on 1296 MHz.
 At the end time FT8 Activity stops by itself and shows the session summary; the log extract is the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>バンド規定: 144 MHz と 432 MHz は FT8/FT4、1296 MHz はモード自由。
+終了時刻になると FT8 Activity は自動的に停止してセッションの集計を表示します。ログの抽出は ADIF ログと ALL.TXT 内の水曜日の QSO です。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7203"/>
         <source>FT8 Activity ended (%1–%2). Session: QSO %3 · Mult %4 · Score %5.
 Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity 終了 (%1–%2)。セッション: QSO %3 · マルチ %4 · 得点 %5。
+ログの抽出: ADIF ログと ALL.TXT 内の水曜日の QSO。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7213"/>
         <source>FT8 Activity ended</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity 終了</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7220"/>
         <source>Aircraft scatter options</source>
-        <translation type="unfinished"></translation>
+        <translation>航空機スキャッターのオプション</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7237"/>
         <source>discard below the horizon (profile, or ≤ 0° if absent)</source>
-        <translation type="unfinished"></translation>
+        <translation>地平線より下は除外 (プロファイル、未設定なら ≤ 0°)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7240"/>
         <source>no limit</source>
-        <translation type="unfinished"></translation>
+        <translation>制限なし</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7245"/>
         <source>Optimal arrival angle (best scatter)</source>
-        <translation type="unfinished"></translation>
+        <translation>最適な到来角 (最良の散乱)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7246"/>
         <source>Discard if arrival angle &gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>到来角がこれを超えたら除外 &gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7247"/>
         <source>Horizon mask</source>
-        <translation type="unfinished"></translation>
+        <translation>地平線マスク</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7248"/>
         <source>Maximum aircraft altitude</source>
-        <translation type="unfinished"></translation>
+        <translation>航空機の最大高度</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7249"/>
         <source>Fresnel corridor (from the IC8TEM–DX axis)</source>
-        <translation type="unfinished"></translation>
+        <translation>フレネル回廊 (IC8TEM–DX 軸から)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7250"/>
         <source>Window lead time</source>
-        <translation type="unfinished"></translation>
+        <translation>ウィンドウの事前通知時間</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7256"/>
         <source>rotctld (Hamlib, TCP)</source>
-        <translation type="unfinished"></translation>
+        <translation>rotctld (Hamlib, TCP)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7257"/>
         <source>PstRotator (UDP)</source>
-        <translation type="unfinished"></translation>
+        <translation>PstRotator (UDP)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7263"/>
         <source>Test (bearing to DX)</source>
-        <translation type="unfinished"></translation>
+        <translation>テスト (DX 方向)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7264"/>
         <source>Protocol</source>
-        <translation type="unfinished"></translation>
+        <translation>プロトコル</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7266"/>
         <source>Host</source>
-        <translation type="unfinished"></translation>
+        <translation>ホスト</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7267"/>
         <source>Port</source>
-        <translation type="unfinished"></translation>
+        <translation>ポート</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7269"/>
         <source>PstRotator: enable Setup → UDP control. Sent: &lt;PST&gt;&lt;TRACK&gt;0&lt;/TRACK&gt;&lt;AZIMUTH&gt;az&lt;/AZIMUTH&gt;&lt;ELEVATION&gt;el&lt;/ELEVATION&gt;&lt;/PST&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>PstRotator: Setup → UDP control を有効にしてください。送信内容: &lt;PST&gt;&lt;TRACK&gt;0&lt;/TRACK&gt;&lt;AZIMUTH&gt;az&lt;/AZIMUTH&gt;&lt;ELEVATION&gt;el&lt;/ELEVATION&gt;&lt;/PST&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7273"/>
         <source>Rotator</source>
-        <translation type="unfinished"></translation>
+        <translation>ローテーター</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7283"/>
         <source>Rotator test: az %1°</source>
-        <translation type="unfinished"></translation>
+        <translation>ローテーターのテスト: 方位 %1°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7365"/>
         <source>Where is jtdx.exe?</source>
-        <translation type="unfinished"></translation>
+        <translation>jtdx.exe はどこにありますか?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7365"/>
         <source>JTDX (jtdx.exe jtdx)</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX (jtdx.exe jtdx)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7371"/>
         <source>JTDX in parallel</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX を並行実行</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7371"/>
         <source>JTDX could not be started: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX を起動できませんでした: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7498"/>
         <source>no operator activity for %1 min</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 分間オペレーターの操作がありません</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7504"/>
         <source>%1 QSOs reached</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 QSO に達しました</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7727"/>
         <source>Hunt active</source>
-        <translation type="unfinished"></translation>
+        <translation>ハント実行中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7731"/>
         <source>target &lt;b style=&apos;color:#1F6FD1&apos;&gt;%1&lt;/b&gt; (queue %2 of %3)</source>
-        <translation type="unfinished"></translation>
+        <translation>ターゲット &lt;b style=&apos;color:#1F6FD1&apos;&gt;%1&lt;/b&gt; (キュー %2 / %3)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7732"/>
         <source>target &lt;b style=&apos;color:#1F6FD1&apos;&gt;%1&lt;/b&gt; (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>ターゲット &lt;b style=&apos;color:#1F6FD1&apos;&gt;%1&lt;/b&gt; (%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7736"/>
         <source>new grid/band</source>
-        <translation type="unfinished"></translation>
+        <translation>新規グリッド/バンド</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7737"/>
         <source>farthest</source>
-        <translation type="unfinished"></translation>
+        <translation>最遠</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7738"/>
         <source>who calls me</source>
-        <translation type="unfinished"></translation>
+        <translation>自局を呼んでいる局</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7739"/>
         <source>next criterion: %1 on %2</source>
-        <translation type="unfinished"></translation>
+        <translation>次の基準: %2 で %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7739"/>
         <source>priority queue only</source>
-        <translation type="unfinished"></translation>
+        <translation>優先キューのみ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7740"/>
         <source>QSOs in this session %1 / %2</source>
-        <translation type="unfinished"></translation>
+        <translation>このセッションの QSO %1 / %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7741"/>
         <source>Auto CQ %1/%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto CQ %1/%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7742"/>
         <source>listening: %1 cycles</source>
-        <translation type="unfinished"></translation>
+        <translation>受信: %1 サイクル</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7743"/>
         <source>stops by itself if you press nothing for %1 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 分間何も押さないと自動的に停止します</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7759"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7760"/>
         <source>—</source>
-        <translation type="unfinished"></translation>
+        <translation>—</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7763"/>
         <source>%1 · SWR %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 · SWR %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7774"/>
         <source>period %1/%2 s</source>
-        <translation type="unfinished"></translation>
+        <translation>周期 %1/%2 秒</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7800"/>
         <source>Automatic updates…</source>
-        <translation type="unfinished"></translation>
+        <translation>自動アップデート…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7828"/>
         <source>Automatic updates</source>
-        <translation type="unfinished"></translation>
+        <translation>自動アップデート</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7830"/>
         <source>Update by itself and restart (only when not transmitting and Enable Tx is off)</source>
-        <translation type="unfinished"></translation>
+        <translation>自動的に更新して再起動 (送信中でなく、Enable Tx がオフの時のみ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7835"/>
         <source>Test versions (drafts, need the token)</source>
-        <translation type="unfinished"></translation>
+        <translation>テスト版 (ドラフト、トークンが必要)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7836"/>
         <source>Public versions only</source>
-        <translation type="unfinished"></translation>
+        <translation>公開版のみ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7838"/>
         <source>Versions:</source>
-        <translation type="unfinished"></translation>
+        <translation>バージョン:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7842"/>
         <source>saved in the system keychain (write a new one to replace it)</source>
-        <translation type="unfinished"></translation>
+        <translation>システムのキーチェーンに保存済み (置き換えるには新しいトークンを入力)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7843"/>
         <source>github_pat_…</source>
-        <translation type="unfinished"></translation>
+        <translation>github_pat_…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7844"/>
         <source>GitHub token:</source>
-        <translation type="unfinished"></translation>
+        <translation>GitHub トークン:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7846"/>
         <source>Test versions are draft releases, visible only to the author and the collaborators. To see them NBMODES needs a personal GitHub token: github.com › Settings › Developer settings › Fine-grained tokens, repository NBMODES-IC8TEM only, permission Contents: Read and write (GitHub shows drafts only to those who can write). The token stays only in the system keychain.</source>
-        <translation type="unfinished"></translation>
+        <translation>テスト版はドラフトリリースで、作者と共同作業者にのみ表示されます。表示するには NBMODES に個人用 GitHub トークンが必要です: github.com › Settings › Developer settings › Fine-grained tokens で、リポジトリは NBMODES-IC8TEM のみ、権限は Contents: Read and write にしてください (GitHub は書き込み権限のあるユーザーにのみドラフトを表示します)。トークンはシステムのキーチェーンにのみ保存されます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7855"/>
         <source>Installed version: %1
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>インストール済みバージョン: %1
+%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7861"/>
         <source>Check now</source>
-        <translation type="unfinished"></translation>
+        <translation>今すぐ確認</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7868"/>
         <source>GitHub token</source>
-        <translation type="unfinished"></translation>
+        <translation>GitHub トークン</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7868"/>
         <source>The system keychain is not available: the token was not saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>システムのキーチェーンが利用できません: トークンは保存されませんでした。</translation>
     </message>
     <message numerus="yes">
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7939"/>
         <source>COP30: %n Copernicus tile(s) (%1)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>COP30: Copernicus タイル %n 枚 (%1)</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7943"/>
         <source>today</source>
-        <translation type="unfinished"></translation>
+        <translation>今日</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7943"/>
         <source>yesterday</source>
-        <translation type="unfinished"></translation>
+        <translation>昨日</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7945"/>
         <source>GFS: %1Z run of %2</source>
-        <translation type="unfinished"></translation>
+        <translation>GFS: %2 の %1Z 実行分</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7953"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7956"/>
         <source>LIVETROPOVHF data found</source>
-        <translation type="unfinished"></translation>
+        <translation>LIVETROPOVHF のデータが見つかりました</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7958"/>
         <source>permission</source>
-        <translation type="unfinished"></translation>
+        <translation>許可</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7968"/>
         <source>In %1 there are:</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 には次のものがあります:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7974"/>
         <source>May I read them for aircraft scatter? &lt;b&gt;Read only&lt;/b&gt;, nothing is changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>航空機スキャッターのために読み込んでもよいですか? &lt;b&gt;読み取りのみ&lt;/b&gt;で、何も変更しません。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7979"/>
         <source>Yes, read</source>
-        <translation type="unfinished"></translation>
+        <translation>はい、読み込む</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7980"/>
         <source>Choose folder</source>
-        <translation type="unfinished"></translation>
+        <translation>フォルダーを選択</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7981"/>
         <source>No, I download</source>
-        <translation type="unfinished"></translation>
+        <translation>いいえ、自分でダウンロード</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7982"/>
         <source>Do not use LIVETROPOVHF data: aircraft scatter keeps the smooth 4/3 earth (NBMODES&apos; own download of terrain and GFS is coming in the next versions).</source>
-        <translation type="unfinished"></translation>
+        <translation>LIVETROPOVHF のデータを使用しない: 航空機スキャッターは 4/3 等価地球 (平滑) のままです (NBMODES 自身による地形と GFS のダウンロードは今後のバージョンで対応予定)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7993"/>
         <source>LIVETROPOVHF Dati folder</source>
-        <translation type="unfinished"></translation>
+        <translation>LIVETROPOVHF の Dati フォルダー</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7998"/>
         <source>No COP30 tiles or GFS cache in this folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>このフォルダーには COP30 タイルも GFS キャッシュもありません。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8029"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8032"/>
         <source>SDRangel: start failed</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel: 起動に失敗しました</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8034"/>
         <source>SDR source</source>
         <comment>popup 9 tag</comment>
-        <translation type="unfinished"></translation>
+        <translation>SDR ソース</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8045"/>
         <source>Log: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ログ: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8050"/>
         <source>Run the script again</source>
-        <translation type="unfinished"></translation>
+        <translation>スクリプトを再実行</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8051"/>
         <source>Open log</source>
-        <translation type="unfinished"></translation>
+        <translation>ログを開く</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8074"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8077"/>
         <source>Mode and band buttons</source>
-        <translation type="unfinished"></translation>
+        <translation>モードとバンドのボタン</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8080"/>
         <source>Lit buttons appear in the Mode and Band strips; switched off ones disappear (the mode stays in the Mode menu, the band in the frequency list). Band buttons come in two sets, HF or VHF/UHF, switched in View › VHF / UHF Buttons; the frequency of each band and mode is in File › Settings › Frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>点灯したボタンはモードとバンドの列に表示され、消灯したボタンは非表示になります (モードはモードメニューに、バンドは周波数リストに残ります)。バンドボタンは HF と VHF/UHF の 2 組があり、表示 › VHF / UHF ボタン で切り替えます。各バンドとモードの周波数は ファイル › 設定 › 周波数 にあります。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8130"/>
         <source>Bands HF</source>
-        <translation type="unfinished"></translation>
+        <translation>HF バンド</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8130"/>
         <source>Bands VHF / UHF</source>
-        <translation type="unfinished"></translation>
+        <translation>VHF / UHF バンド</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8148"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>すべて</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8198"/>
         <source>KST chat…</source>
-        <translation type="unfinished"></translation>
+        <translation>KST チャット…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8201"/>
         <source>KST chat settings…</source>
-        <translation type="unfinished"></translation>
+        <translation>KST チャット設定…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8311"/>
         <source>KST chat</source>
-        <translation type="unfinished"></translation>
+        <translation>KST チャット</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8312"/>
         <source>The KST chat is meant for 50 MHz and up, plus 160 and 80 m (Low Band room); on the other HF bands it stays off to save resources.</source>
-        <translation type="unfinished"></translation>
+        <translation>KST チャットは 50 MHz 以上と 160 m・80 m (Low Band ルーム) 用です。その他の HF バンドではリソース節約のためオフのままです。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8324"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8344"/>
         <source>connecting…</source>
-        <translation type="unfinished"></translation>
+        <translation>接続中…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8354"/>
         <source>KST chat settings</source>
-        <translation type="unfinished"></translation>
+        <translation>KST チャット設定</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8360"/>
         <source>Room used from 50 MHz up. On 160 and 80 m the chat goes to the Low Band room by itself.</source>
-        <translation type="unfinished"></translation>
+        <translation>50 MHz 以上で使うルーム。160 m と 80 m では自動的に Low Band ルームに切り替わります。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8365"/>
         <source>saved in the system keychain</source>
-        <translation type="unfinished"></translation>
+        <translation>システムのキーチェーンに保存済み</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8365"/>
         <source>for this session only</source>
-        <translation type="unfinished"></translation>
+        <translation>このセッションのみ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8367"/>
         <source>Chat group</source>
-        <translation type="unfinished"></translation>
+        <translation>チャットルーム</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8368"/>
         <source>Users command</source>
-        <translation type="unfinished"></translation>
+        <translation>ユーザー一覧コマンド</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8369"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>名前</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8402"/>
         <source>EME window…</source>
-        <translation type="unfinished"></translation>
+        <translation>EME ウィンドウ…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8405"/>
         <source>Open EME chat (emechat.com)</source>
-        <translation type="unfinished"></translation>
+        <translation>EME チャットを開く (emechat.com)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8408"/>
         <source>EME noise temperatures…</source>
-        <translation type="unfinished"></translation>
+        <translation>EME 雑音温度…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8414"/>
         <source>Repair Edge / WebView2…</source>
-        <translation type="unfinished"></translation>
+        <translation>Edge / WebView2 を修復…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8415"/>
         <source>If the EME chat says it cannot find msedge: reinstall the Microsoft Edge WebView2 runtime and check the Edge browser (asks for administrator rights).</source>
-        <translation type="unfinished"></translation>
+        <translation>EME チャットで msedge が見つからないと表示される場合: Microsoft Edge WebView2 ランタイムを再インストールし、Edge ブラウザーを確認します (管理者権限が必要です)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8480"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8491"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8497"/>
         <source>Repair Edge / WebView2</source>
-        <translation type="unfinished"></translation>
+        <translation>Edge / WebView2 の修復</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8481"/>
         <source>Could not write the repair script to the temporary folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>修復スクリプトを一時フォルダーに書き込めませんでした。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8492"/>
         <source>The repair is starting in a separate window and will ask for administrator rights. When it finishes, close and reopen NBMODES, then try the EME chat again.</source>
-        <translation type="unfinished"></translation>
+        <translation>修復は別ウィンドウで開始され、管理者権限を求められます。終了したら NBMODES を閉じて再度開き、EME チャットをもう一度試してください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8494"/>
         <source>Could not start the repair (PowerShell not available).</source>
-        <translation type="unfinished"></translation>
+        <translation>修復を開始できませんでした (PowerShell が利用できません)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8498"/>
         <source>This repair is for Windows (Microsoft Edge / WebView2).</source>
-        <translation type="unfinished"></translation>
+        <translation>この修復は Windows 用です (Microsoft Edge / WebView2)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8512"/>
         <source>EME system noise temperature</source>
-        <translation type="unfinished"></translation>
+        <translation>EME システム雑音温度</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8514"/>
         <source>System noise temperature Trx (K) per band. Default 80 K, as in WSJT-X and MSHV; raise it on the higher bands for a more accurate Dgrd in the Astronomical Data window.</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドごとのシステム雑音温度 Trx (K)。既定値は WSJT-X や MSHV と同じ 80 K です。天文データウィンドウの Dgrd をより正確にするには、高いバンドでは値を上げてください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8611"/>
         <source>EME is for 50 MHz and up.</source>
-        <translation type="unfinished"></translation>
+        <translation>EME は 50 MHz 以上用です。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8618"/>
         <source>EME – common Moon window</source>
-        <translation type="unfinished"></translation>
+        <translation>EME – 共通の月ウィンドウ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8622"/>
         <source>Moon window and degradation on the stations seen on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>バンド上で受信した局との月ウィンドウと劣化</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8630"/>
         <source>Loc</source>
-        <translation type="unfinished"></translation>
+        <translation>Loc</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8630"/>
         <source>Az°</source>
-        <translation type="unfinished"></translation>
+        <translation>Az°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8630"/>
         <source>El°</source>
-        <translation type="unfinished"></translation>
+        <translation>El°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8630"/>
         <source>DX El°</source>
-        <translation type="unfinished"></translation>
+        <translation>DX El°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8630"/>
         <source>Moon</source>
-        <translation type="unfinished"></translation>
+        <translation>月</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8642"/>
         <source>Open EME chat (Edge)</source>
-        <translation type="unfinished"></translation>
+        <translation>EME チャットを開く (Edge)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8644"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>更新</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8700"/>
         <source>both stations see the Moon now</source>
-        <translation type="unfinished"></translation>
+        <translation>両局から現在月が見えています</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4563"/>
@@ -11774,7 +11814,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4613"/>
         <source>Set Tx power in dBm (dB above 1 mW) as part of your WSPR message.</source>
-        <translation>dBm単位の送信出力をWSPRメッセージに入れる.</translation>
+        <translation>WSPR メッセージに含める送信出力を dBm (1 mW 基準の dB) で設定します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1420"/>
@@ -11784,102 +11824,102 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3954"/>
         <source>Shift+F2</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3961"/>
         <source>Shift+F3</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3968"/>
         <source>Shift+F4</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3975"/>
         <source>Shift+F5</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3982"/>
         <source>Shift+F6</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3989"/>
         <source>Shift+F7</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3996"/>
         <source>Shift+F8</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4090"/>
         <source>Macro set </source>
-        <translation type="unfinished"></translation>
+        <translation>マクロセット </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4100"/>
         <source>Choose the macro set for F1-F8 and Shift+F1-F8.</source>
-        <translation type="unfinished"></translation>
+        <translation>F1-F8 と Shift+F1-F8 のマクロセットを選択します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4113"/>
         <source>Edit the macros, their button labels, and the macro sets.</source>
-        <translation type="unfinished"></translation>
+        <translation>マクロ、ボタンのラベル、マクロセットを編集します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4116"/>
         <source>Edit macros...</source>
-        <translation type="unfinished"></translation>
+        <translation>マクロを編集...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4136"/>
         <source>Enter sends, as chosen for the macro set in Edit macros. Run: CQ, then call + exchange, then TU and log. S&amp;P: my call, then exchange, then TU and log. Chat: like Send message, sending the Tx box with PTT off or ending the over with PTT on.</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter キーで送信します。内容はマクロの編集でマクロセットごとに選択した方式に従います。Run: CQ、次にコールサイン + ナンバー交換、次に TU とログ記録。S&amp;P: 自局コールサイン、次にナンバー交換、次に TU とログ記録。Chat: メッセージ送信と同様で、PTT オフ時は Tx ボックスを送信し、PTT オン時は送信を終了します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4139"/>
         <source>Enter sends message</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter でメッセージを送信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4201"/>
         <source>Transmit state. Rx: receiving. Tx: sending text. Diddle: PTT on, nothing to send. Tx → Rx: finishing what is queued, then back to receive. F9 turns PTT on and off; Esc stops immediately and clears the message.</source>
-        <translation type="unfinished"></translation>
+        <translation>送信状態。Rx: 受信中。Tx: テキスト送信中。Diddle: PTT オン、送信するものなし。Tx → Rx: キューにあるものを送り終えてから受信に戻ります。F9 で PTT をオン/オフ、Esc で直ちに停止してメッセージを消去します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4227"/>
         <source>JTTY frames sent / total frames required for the current message.</source>
-        <translation type="unfinished"></translation>
+        <translation>送信済み JTTY フレーム数 / 現在のメッセージに必要な総フレーム数。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4267"/>
         <source>Ctrl+K sends now (one-shot). Alt+J starts a live session that keeps sending as you type, until Alt+K signs off. Ctrl+Shift+K clears the box. Ctrl+H inserts a chat opener.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+K ですぐに送信 (1 回のみ)。Alt+J で入力しながら送信し続けるライブセッションを開始し、Alt+K で終了します。Ctrl+Shift+K でボックスを消去します。Ctrl+H でチャットの書き出しを挿入します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4290"/>
         <source>Callsign to be worked next, sent by %Q. Ctrl+double-click a callsign in a decode pane to fill it. A macro with both %Q and %L (Run F6, TU NOW) logs the current QSO and makes this the new call.</source>
-        <translation type="unfinished"></translation>
+        <translation>次に交信するコールサイン。%Q で送信されます。デコード画面のコールサインを Ctrl+ダブルクリックすると入力されます。%Q と %L の両方を含むマクロ (Run F6, TU NOW) は現在の QSO をログに記録し、このコールサインを新しい相手局にします。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5011"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Q65 mode.&lt;br&gt; Ctrl+right-click to switch to Q65 Pileup mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Q65 モードに切り替えます。&lt;br&gt; Ctrl+右クリックで Q65 Pileup モードに切り替えます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5220"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Orange or red indicates that rig control needs recovery. Click to retry rig control and restore the requested frequency. S implies split mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;オレンジまたは赤は無線機制御の復旧が必要なことを示します。クリックすると無線機制御を再試行し、要求した周波数に戻します。S はスプリットモードを示します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5223"/>
         <source>Orange or red indicates that rig control needs recovery. Click to retry rig control and restore the requested frequency. S implies split mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>オレンジまたは赤は無線機制御の復旧が必要なことを示します。クリックすると無線機制御を再試行し、要求した周波数に戻します。S はスプリットモードを示します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5279"/>
@@ -11955,7 +11995,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5569"/>
         <source>Ctrl+O</source>
-        <translation></translation>
+        <translation>Ctrl+O</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5574"/>
@@ -12000,7 +12040,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5654"/>
         <source>JT9</source>
-        <translation></translation>
+        <translation>JT9</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5665"/>
@@ -12062,7 +12102,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4066"/>
         <source>F7</source>
-        <translation></translation>
+        <translation>F7</translation>
     </message>
     <message>
         <source>Tx disabled after sending 73</source>
@@ -12084,7 +12124,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
         <location filename="../widgets/mainwindow.ui" line="5039"/>
         <location filename="../widgets/mainwindow.ui" line="5715"/>
         <source>JT65</source>
-        <translation></translation>
+        <translation>JT65</translation>
     </message>
     <message>
         <source>Tx messages to Rx Frequency window</source>
@@ -12112,7 +12152,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5741"/>
         <source>Local User Guide</source>
-        <translation>各国版ユーザーガイド</translation>
+        <translation>ローカルユーザーガイド</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5746"/>
@@ -12122,7 +12162,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5762"/>
         <source>JT4</source>
-        <translation></translation>
+        <translation>JT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5767"/>
@@ -12152,7 +12192,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4076"/>
         <source>F8</source>
-        <translation></translation>
+        <translation>F8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5055"/>
@@ -12163,114 +12203,114 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4740"/>
         <source>Spacing  </source>
-        <translation>スペース  </translation>
+        <translation>間隔  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="20"/>
         <source>NBMODES-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-IC8TEM</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="46"/>
         <source>Band Activity decode pane title</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドアクティビティのデコード画面のタイトル</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="49"/>
         <source>Title for the Band Activity decoded messages pane.</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドアクティビティのデコードメッセージ画面のタイトル。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="138"/>
         <source>Band Activity decoded messages headings</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドアクティビティのデコードメッセージの見出し</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="141"/>
         <location filename="../widgets/mainwindow.ui" line="296"/>
         <source>Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>列: UTC dB DT Freq メッセージ。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="160"/>
         <source>Band Activity decoded messages</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドアクティビティのデコードメッセージ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="163"/>
         <source>Decoded messages in the Band Activity pane. Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドアクティビティ画面のデコードメッセージ。列: UTC dB DT Freq メッセージ。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="201"/>
         <source>Rx Frequency decode pane title</source>
-        <translation type="unfinished"></translation>
+        <translation>受信周波数のデコード画面のタイトル</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="204"/>
         <source>Title for the Rx Frequency decoded messages pane.</source>
-        <translation type="unfinished"></translation>
+        <translation>受信周波数のデコードメッセージ画面のタイトル。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="293"/>
         <source>Rx Frequency decoded messages headings</source>
-        <translation type="unfinished"></translation>
+        <translation>受信周波数のデコードメッセージの見出し</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="318"/>
         <source>Rx Frequency decoded messages</source>
-        <translation type="unfinished"></translation>
+        <translation>受信周波数のデコードメッセージ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="321"/>
         <source>Decoded messages in the Rx Frequency pane. Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>受信周波数画面のデコードメッセージ。列: UTC dB DT Freq メッセージ。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="343"/>
         <source>Check to display received messages in lower case.</source>
-        <translation type="unfinished"></translation>
+        <translation>チェックすると受信メッセージを小文字で表示します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="346"/>
         <source>  Lower case</source>
-        <translation type="unfinished"></translation>
+        <translation>  小文字</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1365"/>
         <source>Adjust transmit drive level</source>
-        <translation type="unfinished"></translation>
+        <translation>送信ドライブレベルを調整</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; を選択すると、呼んできた局を手動で選びます。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; を選択すると、自局の CQ に対して最初にデコードされた応答に自動で応答します。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; を選択すると、ARRL International Digital Contest で最も得点の高い応答、一般には最も遠い局 (メッセージに有効なグリッドがある場合) に自動で応答します。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; を選択すると、自局の CQ への応答のうち最も強い局に自動で応答します。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; を選択すると、自局の CQ への応答のうち最も弱い局に自動で応答します。&lt;/p&gt;&lt;p&gt;CQ または QRZ の送信待ちの間は、受信期間の前または途中で Enable Tx をオンにできます。その期間内でオンにした後にデコードされた、条件を満たす直接の呼び出し局だけが待機中の送信を置き換えられます。それ以前に呼んできた局は保持されません。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1762"/>
         <location filename="../widgets/mainwindow.ui" line="1765"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to Tx in even-numbered minutes or sequences, starting at 0; uncheck for odd sequences. Right-click to toggle the checkbox enabled/disabled. Fox and Hound modes lock the required sequence.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;チェックすると偶数分または偶数シーケンス (0 から開始) で送信し、チェックを外すと奇数シーケンスで送信します。右クリックでチェックボックスの有効/無効を切り替えます。Fox と Hound モードでは必要なシーケンスに固定されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4214"/>
         <source>Send and clear the message. Press Enter in the field.</source>
-        <translation type="unfinished"></translation>
+        <translation>メッセージを送信して消去します。フィールド内で Enter を押してください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4759"/>
         <source>Fixed Tone</source>
-        <translation>一定トーン</translation>
+        <translation>固定トーン</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4778"/>
         <source>K1JT</source>
-        <translation></translation>
+        <translation>K1JT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4803"/>
         <source>CW</source>
-        <translation></translation>
+        <translation>CW</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4911"/>
@@ -12280,7 +12320,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4914"/>
         <source>H</source>
-        <translation></translation>
+        <translation>H</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4939"/>
@@ -12300,7 +12340,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4989"/>
         <source>MSK</source>
-        <translation></translation>
+        <translation>MSK</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Q65 mode.&lt;br&gt; Right-click to switch to Q65 Pileup mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -12376,7 +12416,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5815"/>
         <source>ISCAT</source>
-        <translation></translation>
+        <translation>ISCAT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5820"/>
@@ -12396,12 +12436,12 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5836"/>
         <source>MSK144</source>
-        <translation></translation>
+        <translation>MSK144</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5844"/>
         <source>QRA64</source>
-        <translation></translation>
+        <translation>QRA64</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5849"/>
@@ -12586,17 +12626,17 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
         <location filename="../widgets/mainwindow.cpp" line="6988"/>
         <location filename="../widgets/mainwindow.cpp" line="7002"/>
         <source>Decoder Error</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダーエラー</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6989"/>
         <source>The decoder subprocess exited unexpectedly.</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダーのサブプロセスが予期せず終了しました。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6994"/>
         <source>jt9 exited unexpectedly with code %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>jt9 が予期せずコード %1 で終了しました。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1428"/>
@@ -12656,7 +12696,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2605"/>
         <source>%1.wav: invalid sample count %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1.wav: サンプル数 %2 が不正です</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2683"/>
@@ -12677,7 +12717,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
         <location filename="../widgets/mainwindow.cpp" line="16546"/>
         <location filename="../widgets/mainwindow.cpp" line="16754"/>
         <source>Cannot open &quot;%1&quot; for append: %2</source>
-        <translation>&quot;%2&quot;を追加する&quot;%1&quot;が開けません</translation>
+        <translation>&quot;%1&quot; を追記用に開けません: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="3346"/>
@@ -12700,7 +12740,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
         <location filename="../widgets/mainwindow.cpp" line="4188"/>
         <location filename="../widgets/mainwindow.cpp" line="4817"/>
         <source>Single-Period Decodes</source>
-        <translation>シングルパスデコード</translation>
+        <translation>単一期間のデコード</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4188"/>
@@ -12727,13 +12767,13 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
         <location filename="../widgets/mainwindow.cpp" line="4792"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="464"/>
         <source>Cannot open &quot;%1&quot; for writing: %2</source>
-        <translation>%2を書き込むための&quot;%1&quot;が開けません</translation>
+        <translation>&quot;%1&quot; を書き込み用に開けません: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4820"/>
         <source>Decodes containing My Call</source>
         <translatorcomment>Not sure what exactly this means</translatorcomment>
-        <translation>My Callをデコード</translation>
+        <translation>自局コールを含むデコード</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="88"/>
@@ -13189,615 +13229,616 @@ WSJT-XのFoxモードは標準FT8サブバンド
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11001"/>
         <source>%1 shorthand-message mode</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 短縮メッセージモード</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11002"/>
         <source>RR73 is not available in %1. Tx4 uses RRR in this mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 では RR73 は使えません。このモードでは Tx4 は RRR を使います。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11567"/>
         <source>Wait &amp; Pounce requires a CQ response mode.
 Change CQ: None to another option.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wait &amp; Pounce には CQ 応答モードが必要です。
+CQ: None を別の設定に変更してください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12123"/>
         <source>DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>DXコール</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12124"/>
         <source>Callsign of station to be worked.</source>
-        <translation type="unfinished"></translation>
+        <translation>交信相手局のコールサイン。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12125"/>
         <source>DX grid</source>
-        <translation type="unfinished"></translation>
+        <translation>DXグリッド</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12126"/>
         <source>Locator of station to be worked.</source>
-        <translation type="unfinished"></translation>
+        <translation>交信相手局のロケータ。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12127"/>
         <source>Wait and Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Wait and Call</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12129"/>
         <source>Lookup DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>DXコールを検索</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12130"/>
         <source>Add DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>DXコールを追加</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12131"/>
         <source>Ignore DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>DXコールを無視</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12133"/>
         <source>CQ response mode</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ応答モード</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12134"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation type="unfinished"></translation>
+        <translation>現在の受信期間に Enable Tx をオンにした後、自局の CQ への応答から、または Wait &amp; Pounce では CQ メッセージから、自動的に局を選びます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12135"/>
         <source>Transmit audio frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>送信オーディオ周波数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12136"/>
         <source>Receive audio frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>受信オーディオ周波数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12138"/>
         <source>Signal report</source>
-        <translation type="unfinished"></translation>
+        <translation>シグナルレポート</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12142"/>
         <source>Operating band</source>
-        <translation type="unfinished"></translation>
+        <translation>運用バンド</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12143"/>
         <source>Operating band text</source>
-        <translation type="unfinished"></translation>
+        <translation>運用バンドのテキスト</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12144"/>
         <source>Transmit power attenuation</source>
-        <translation type="unfinished"></translation>
+        <translation>送信出力の減衰</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6598"/>
         <source>Unable to flush the final FT8 audio block.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 の最後のオーディオブロックを書き出せません。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="738"/>
         <source>Ctrl+K sends now (one-shot). Alt+J starts a live session that keeps sending as you type, until Alt+K signs off. Ctrl+Shift+K clears the box. Ctrl+H inserts a chat opener. Ctrl+Up and Ctrl+Down recall earlier overs. Ctrl+= and Ctrl+- change the JTTY font size; Ctrl+0 restores it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+K ですぐ送信 (1回のみ)。Alt+J で入力に合わせて送信し続けるライブセッションを開始し、Alt+K で終了します。Ctrl+Shift+K で入力欄をクリア。Ctrl+H で呼びかけの定型文を挿入。Ctrl+Up と Ctrl+Down で以前の送信内容を呼び出し。Ctrl+= と Ctrl+- で JTTY のフォントサイズを変更し、Ctrl+0 で元に戻します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="742"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Q65 mode.&lt;br&gt; Cmd+right-click to switch to Q65 Pileup mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Q65 モードに切り替えます。&lt;br&gt; Cmd+右クリックで Q65 パイルアップモードに切り替えます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1586"/>
         <source>Find CAT settings...</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT 設定を検索...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1673"/>
         <source>it is also the CAT or PTT port</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT または PTT のポートでもあります</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1681"/>
         <source>Footswitch is closed: release it to arm it</source>
-        <translation type="unfinished"></translation>
+        <translation>フットスイッチが押されたままです: 離すと待機状態になります</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1684"/>
         <location filename="../widgets/mainwindow.cpp" line="13180"/>
         <source>Footswitch released: ready</source>
-        <translation type="unfinished"></translation>
+        <translation>フットスイッチを離しました: 準備完了</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1693"/>
         <source>Footswitch transmission stopped after 3 minutes: release and press again to transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>フットスイッチによる送信を3分で停止しました: 送信するには一度離してから再度押してください</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1698"/>
         <source>Footswitch active again on %1</source>
-        <translation type="unfinished"></translation>
+        <translation>フットスイッチが %1 で再び有効になりました</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1708"/>
         <source>Footswitch released: its port is needed for CAT or PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>フットスイッチを解除しました: そのポートは CAT または PTT に必要です</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2011"/>
         <source>Adapt to this computer...</source>
-        <translation type="unfinished"></translation>
+        <translation>このコンピューターに合わせる...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2029"/>
         <source>Hide stations that do not use LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW を使わない局を隠す</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2031"/>
         <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>設定した日数以内に LoTW へアップロードしていないコールサインを隠します (設定 › 色)。自局を呼んでいる局は常に表示されます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2046"/>
         <source>Hide free-text messages</source>
-        <translation type="unfinished"></translation>
+        <translation>フリーテキストのメッセージを隠す</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2047"/>
         <source>FT8/FT4: hides free-text messages (not CQ). Messages with your callsign always stay visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4: フリーテキストのメッセージを隠します (CQ は除く)。自局のコールサインを含むメッセージは常に表示されます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2049"/>
         <source>Hide contest messages</source>
-        <translation type="unfinished"></translation>
+        <translation>コンテストのメッセージを隠す</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2050"/>
         <source>FT8/FT4: hides CQ FD/RU/TEST and contest exchanges (RST 5x9, Field Day class). Messages with your callsign always stay visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4: CQ FD/RU/TEST とコンテストのナンバー交換 (RST 5x9、フィールドデーのクラス) を隠します。自局のコールサインを含むメッセージは常に表示されます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2052"/>
         <source>Hide telemetry messages</source>
-        <translation type="unfinished"></translation>
+        <translation>テレメトリーのメッセージを隠す</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2053"/>
         <source>FT8: hides telemetry messages (a single hexadecimal word).</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8: テレメトリーのメッセージ (16進数の1語) を隠します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2063"/>
         <source>Edit ignore list...</source>
-        <translation type="unfinished"></translation>
+        <translation>無視リストを編集...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2065"/>
         <source>Update CALL3.TXT now</source>
-        <translation type="unfinished"></translation>
+        <translation>今すぐ CALL3.TXT を更新</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2067"/>
         <source>Update CALL3.TXT and LoTW every day</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT と LoTW を毎日更新</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2078"/>
         <source>Adapt the decoder to the PC&apos;s power</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダーを PC の性能に合わせる</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2080"/>
         <source>Measures how long each decode takes: if the PC cannot finish in time it lowers sensitivity, cycles or depth by itself, and raises them again when there is headroom. Your settings are not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>各デコードにかかる時間を測定します。PC が時間内に終えられない場合は感度・サイクル・深さを自動で下げ、余裕ができれば再び上げます。設定値は変更されません。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2085"/>
         <source>Decoder adaptation to the PC on</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダーの PC 適応: オン</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2085"/>
         <source>Decoder adaptation to the PC off: your settings apply</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダーの PC 適応: オフ (設定どおりに動作)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2092"/>
         <source>FT8 candidate thinning (slow PCs)</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 候補の間引き (低速 PC 向け)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2093"/>
         <source>Fewer FT8 candidates per pass, chosen by sync strength and distance from DT 0. On 40 test periods: 40% = 13% less time for 0.2% fewer decodes; 25% = 26% less time for 0.9% fewer.</source>
-        <translation type="unfinished"></translation>
+        <translation>1パスあたりの FT8 候補を減らします。同期の強さと DT 0 からの距離で選びます。40期間のテストで: 40% = 時間13%減でデコード0.2%減、25% = 時間26%減でデコード0.9%減。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2097"/>
         <source>Automatic (only when the PC is at its limit)</source>
-        <translation type="unfinished"></translation>
+        <translation>自動 (PC が限界のときのみ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2098"/>
         <source>Off: all candidates</source>
-        <translation type="unfinished"></translation>
+        <translation>オフ: すべての候補</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2122"/>
         <source>Fill in missing locators from G7VRD</source>
-        <translation type="unfinished"></translation>
+        <translation>不足しているロケータを G7VRD から補完</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2124"/>
         <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT にないか、4文字のロケータしかないデコード済みコールサインについて、公開の G7VRD API に6文字のロケータを問い合わせ (最大毎分40件、1コールサインにつき1日1回)、CALL3.TXT に書き込みます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2133"/>
         <source>Waterfall and spectrum drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>ウォーターフォールとスペクトラムの描画</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2135"/>
         <source>Automatic (GPU if suitable)</source>
-        <translation type="unfinished"></translation>
+        <translation>自動 (適していれば GPU)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2135"/>
         <source>Always with the GPU</source>
-        <translation type="unfinished"></translation>
+        <translation>常に GPU で描画</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2135"/>
         <source>Always with the CPU</source>
-        <translation type="unfinished"></translation>
+        <translation>常に CPU で描画</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2167"/>
         <source>%1 with the MSHV decoder and generator (LZ2HV), in the MS display</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (MSHV のデコーダーとジェネレーター使用、LZ2HV、MS 表示)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2182"/>
         <source>Mode and band buttons…</source>
-        <translation type="unfinished"></translation>
+        <translation>モードとバンドのボタン…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2203"/>
         <source>Theme</source>
-        <translation type="unfinished"></translation>
+        <translation>テーマ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2228"/>
         <source>Worked before</source>
-        <translation type="unfinished"></translation>
+        <translation>交信済み</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2256"/>
         <source>Colour every line (CQ, reports, RRR, 73)</source>
-        <translation type="unfinished"></translation>
+        <translation>すべての行に色付け (CQ、レポート、RRR、73)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2258"/>
         <source>Green background</source>
-        <translation type="unfinished"></translation>
+        <translation>緑の背景</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2259"/>
         <source>Strikethrough</source>
-        <translation type="unfinished"></translation>
+        <translation>取り消し線</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2260"/>
         <source>Underline</source>
-        <translation type="unfinished"></translation>
+        <translation>下線</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2264"/>
         <source>Yellow underline: has copied me (PSKReporter)</source>
-        <translation type="unfinished"></translation>
+        <translation>黄色の下線: 自局を受信済み (PSKReporter)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2270"/>
         <source>   as a thin yellow line</source>
-        <translation type="unfinished"></translation>
+        <translation>   細い黄色の線</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2270"/>
         <source>   as a thick yellow line (3x)</source>
-        <translation type="unfinished"></translation>
+        <translation>   太い黄色の線 (3倍)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2270"/>
         <source>   as a yellow diamond</source>
-        <translation type="unfinished"></translation>
+        <translation>   黄色のひし形</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2283"/>
         <source>LoTW mark at the end of the line</source>
-        <translation type="unfinished"></translation>
+        <translation>行末に LoTW マーク</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4033"/>
         <source>Settings open in a moment: the decode of this period starts first</source>
-        <translation type="unfinished"></translation>
+        <translation>まもなく設定を開きます: 先にこの期間のデコードを開始します</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5117"/>
         <source>WSPR band-hopping period</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR バンドホッピングの周期</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5118"/>
         <source>SWR status</source>
-        <translation type="unfinished"></translation>
+        <translation>SWR の状態</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5201"/>
         <source>Tune</source>
-        <translation type="unfinished"></translation>
+        <translation>チューン</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5222"/>
         <source>Tuning</source>
-        <translation type="unfinished"></translation>
+        <translation>チューン中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5234"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機のモードが変わったか、適用できませんでした。現在のダイヤル周波数でデジタル運用を再開するには Enable Tx または Tune を押してください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5236"/>
         <source>Waiting for the radio to apply the configured digital mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機が設定したデジタルモードを適用するのを待っています。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
         <source>Radio mode not ready; Enable Tx is off</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機のモードが準備できていません。Enable Tx はオフです</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
         <source>Preparing radio mode</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機のモードを準備中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6170"/>
         <location filename="../WavDecodeTestController.cpp" line="300"/>
         <source>FST4W manual decoding is available only for WAV files.</source>
-        <translation type="unfinished"></translation>
+        <translation>FST4W の手動デコードは WAV ファイルでのみ使えます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6180"/>
         <location filename="../WavDecodeTestController.cpp" line="301"/>
         <location filename="../WavDecodeTestController.cpp" line="377"/>
         <source>No completed %1 reception is available to decode again.</source>
-        <translation type="unfinished"></translation>
+        <translation>再デコードできる完了済みの %1 受信がありません。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6632"/>
         <source>Output fault checks require an idle synthetic output.</source>
-        <translation type="unfinished"></translation>
+        <translation>出力障害のチェックには、アイドル状態の合成出力が必要です。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6676"/>
         <source>A stale output fault opened a dialog.</source>
-        <translation type="unfinished"></translation>
+        <translation>古い出力障害がダイアログを開きました。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6681"/>
         <source>Output fault cleanup did not precede its dialog.</source>
-        <translation type="unfinished"></translation>
+        <translation>出力障害の後処理がダイアログより先に行われませんでした。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6683"/>
         <source>A timed output underrun stopped transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>時間内の出力アンダーランにより送信が停止しました。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6689"/>
         <source>Timed out while delivering an output fault.</source>
-        <translation type="unfinished"></translation>
+        <translation>出力障害の通知中にタイムアウトしました。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6708"/>
         <source>Output fault notification did not follow its expected route.</source>
-        <translation type="unfinished"></translation>
+        <translation>出力障害の通知が想定された経路をたどりませんでした。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6736"/>
         <source>A terminal output fault did not request exactly one source stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>致命的な出力障害がソース停止をちょうど1回要求しませんでした。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6748"/>
         <source>A duplicate output fault repeated or prevented PTT release.</source>
-        <translation type="unfinished"></translation>
+        <translation>重複した出力障害により PTT の解除が繰り返されたか、妨げられました。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6764"/>
         <source>A stale output fault affected the current transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>古い出力障害が現在の送信に影響しました。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6770"/>
         <source>A timed underrun requested source cancellation.</source>
-        <translation type="unfinished"></translation>
+        <translation>時間内のアンダーランがソースの取り消しを要求しました。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6792"/>
         <source>Unable to stage a pending beacon source commit.</source>
-        <translation type="unfinished"></translation>
+        <translation>保留中のビーコンソースのコミットを準備できません。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6800"/>
         <source>A stopped source commit marked a beacon transmission as started.</source>
-        <translation type="unfinished"></translation>
+        <translation>停止したソースのコミットがビーコン送信を開始済みとしました。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6813"/>
         <source>Timed out draining synthetic output stop requests.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成出力の停止要求の処理中にタイムアウトしました。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6820"/>
         <source>Timed out releasing synthetic PTT.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成 PTT の解除中にタイムアウトしました。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6956"/>
         <source>The decoder exited before completing its startup handshake (code %1).</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダーが起動ハンドシェイクを完了する前に終了しました (コード %1)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
         <source>The decoder did not complete its startup handshake within five seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダーが5秒以内に起動ハンドシェイクを完了しませんでした。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>
         <source>The decoder reported an incompatible or unexpected startup handshake (version %1).</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダーの起動ハンドシェイクに互換性がないか、想定外です (バージョン %1)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6967"/>
         <source>The decoder rejected the shared-memory contract: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダーが共有メモリの取り決めを拒否しました: %1。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6971"/>
         <source>The decoder reported a malformed or out-of-order startup handshake.</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダーの起動ハンドシェイクが不正か、順序が誤っています。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8780"/>
         <source>Tx not started: %1 s into the period would cut the start of the message; it starts in the next Tx period</source>
-        <translation type="unfinished"></translation>
+        <translation>送信を開始しません: 期間開始から %1 秒ではメッセージの先頭が欠けるため、次の送信期間に開始します</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9578"/>
         <location filename="../widgets/mainwindow.cpp" line="9585"/>
         <source> Receiving, Filters On </source>
-        <translation type="unfinished"></translation>
+        <translation> 受信中、フィルターオン </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9581"/>
         <source> Receiving, Filters bypassed </source>
-        <translation type="unfinished"></translation>
+        <translation> 受信中、フィルターバイパス </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9606"/>
         <source>TX inhibited</source>
-        <translation type="unfinished"></translation>
+        <translation>送信禁止中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9923"/>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1022"/>
         <source>JTTY transmission cancelled; some text may already have transmitted.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY の送信を取り消しました。一部のテキストはすでに送信されている可能性があります。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10343"/>
         <source>Hound: select a Fox at :00 or :30.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound: :00 または :30 に Fox を選んでください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10421"/>
         <source>%1 is outside the antenna lobe (antenna %2°, DX %3°)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 はアンテナのビーム外です (アンテナ %2°、DX %3°)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10873"/>
         <source>CQ %1</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10873"/>
         <source>%1 is calling CQ %2: the call is not for your continent</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 は CQ %2 を出しています: あなたの大陸宛てではありません</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11876"/>
         <source>Cannot write to &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>&quot;%1&quot; に書き込めません</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12137"/>
         <source>Frequency tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation>周波数許容範囲</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12139"/>
         <source>Transmit and receive period</source>
-        <translation type="unfinished"></translation>
+        <translation>送受信の周期</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12140"/>
         <source>Submode</source>
-        <translation type="unfinished"></translation>
+        <translation>サブモード</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12141"/>
         <source>Maximum drift</source>
-        <translation type="unfinished"></translation>
+        <translation>最大ドリフト</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12145"/>
         <source>Adjust transmit drive attenuation.</source>
-        <translation type="unfinished"></translation>
+        <translation>送信ドライブの減衰を調整します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12147"/>
         <source>Show or hide the menu bar.</source>
-        <translation type="unfinished"></translation>
+        <translation>メニューバーを表示/非表示にします。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12148"/>
         <source>Rig control status</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機制御の状態</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12150"/>
         <source>Hound mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound モード</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12151"/>
         <source>Toggle FT8 hound mode. Right-click to toggle SuperFox mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Hound モードを切り替えます。右クリックで SuperFox モードを切り替えます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12153"/>
         <source>Message panel selector</source>
-        <translation type="unfinished"></translation>
+        <translation>メッセージパネルの選択</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12154"/>
         <source>Switches between standard messages, Fox queue, and band hopping pages. Press 1, 2, or 3 while focused to select a page.</source>
-        <translation type="unfinished"></translation>
+        <translation>標準メッセージ、Fox キュー、バンドホッピングのページを切り替えます。フォーカス中に 1、2、3 を押すとページを選べます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12164"/>
         <source>Standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>標準メッセージ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12165"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3635"/>
         <source>Fox queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox キュー</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12166"/>
@@ -13805,262 +13846,262 @@ Change CQ: None to another option.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3635"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4410"/>
         <source>Band hopping</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドホッピング</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12167"/>
         <source>Standard messages page</source>
-        <translation type="unfinished"></translation>
+        <translation>標準メッセージのページ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12168"/>
         <source>Fox queue page</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox キューのページ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12169"/>
         <source>Band hopping page</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドホッピングのページ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12170"/>
         <source>Hound queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound キュー</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12171"/>
         <source>Queued Hound callers available for Fox transmissions.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox の送信に使える、キュー内の Hound 呼び出し局。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12172"/>
         <source>Fox transmissions in progress</source>
-        <translation type="unfinished"></translation>
+        <translation>進行中の Fox 送信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12173"/>
         <source>Hound callers currently in progress for Fox transmissions.</source>
-        <translation type="unfinished"></translation>
+        <translation>現在 Fox 送信で交信中の Hound 呼び出し局。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12174"/>
         <source>Hound queue sort order</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound キューの並び順</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12175"/>
         <source>Hound queue list size</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound キューのリストサイズ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12176"/>
         <source>Fox transmission slots</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox の送信スロット数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12177"/>
         <source>Fox CQ message</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox の CQ メッセージ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12178"/>
         <source>Reset Fox queues</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox キューをリセット</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12179"/>
         <source>Fox free text</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox のフリーテキスト</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12180"/>
         <source>Send Fox free text</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox のフリーテキストを送信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12182"/>
         <source>Enable FT8 QRG 1</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 1 を有効化</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12183"/>
         <source>Enable FT8 QRG 2</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 2 を有効化</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12184"/>
         <source>Enable FT8 QRG 3</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 3 を有効化</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12185"/>
         <source>Enable FT8 QRG 4</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 4 を有効化</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12186"/>
         <source>Enable FT8 QRG 5</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 5 を有効化</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12187"/>
         <source>Enable FT8 QRG 6</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 6 を有効化</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12188"/>
         <source>Enable FT8 QRG 7</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 7 を有効化</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12189"/>
         <source>Enable FT8 QRG 8</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 8 を有効化</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12190"/>
         <source>FT8 QRG 1 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 1 の周波数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12191"/>
         <source>FT8 QRG 2 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 2 の周波数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12192"/>
         <source>FT8 QRG 3 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 3 の周波数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12193"/>
         <source>FT8 QRG 4 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 4 の周波数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12194"/>
         <source>FT8 QRG 5 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 5 の周波数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12195"/>
         <source>FT8 QRG 6 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 6 の周波数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12196"/>
         <source>FT8 QRG 7 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 7 の周波数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12197"/>
         <source>FT8 QRG 8 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 8 の周波数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12199"/>
         <source>Tx1 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx1 メッセージ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12200"/>
         <source>Tx2 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx2 メッセージ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12201"/>
         <source>Tx3 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx3 メッセージ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12202"/>
         <source>Tx4 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx4 メッセージ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12203"/>
         <source>Tx5 message macro</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx5 メッセージのマクロ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12204"/>
         <source>Tx6 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx6 メッセージ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12205"/>
         <source>Tx5 message macro text</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx5 メッセージのマクロテキスト</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12207"/>
         <source>Select Tx1 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>次の送信に Tx1 を選択</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12208"/>
         <source>Select Tx2 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>次の送信に Tx2 を選択</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12209"/>
         <source>Select Tx3 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>次の送信に Tx3 を選択</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12210"/>
         <source>Select Tx4 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>次の送信に Tx4 を選択</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12211"/>
         <source>Select Tx5 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>次の送信に Tx5 を選択</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12212"/>
         <source>Select Tx6 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>次の送信に Tx6 を選択</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12213"/>
         <source>Transmit Tx1 now</source>
-        <translation type="unfinished"></translation>
+        <translation>今すぐ Tx1 を送信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12214"/>
         <source>Transmit Tx2 now</source>
-        <translation type="unfinished"></translation>
+        <translation>今すぐ Tx2 を送信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12215"/>
         <source>Transmit Tx3 now</source>
-        <translation type="unfinished"></translation>
+        <translation>今すぐ Tx3 を送信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12216"/>
         <source>Transmit Tx4 now</source>
-        <translation type="unfinished"></translation>
+        <translation>今すぐ Tx4 を送信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12217"/>
         <source>Transmit Tx5 now</source>
-        <translation type="unfinished"></translation>
+        <translation>今すぐ Tx5 を送信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12218"/>
         <source>Transmit Tx6 now</source>
-        <translation type="unfinished"></translation>
+        <translation>今すぐ Tx6 を送信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18732"/>
         <source>Ignore list</source>
-        <translation type="unfinished"></translation>
+        <translation>無視リスト</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18734"/>
         <source>One callsign per line. You can add, remove or paste a list: commas and spaces also work as separators. Matching is exact (ignoring K1ABC does not hide WK1ABC). No length limit. Portable callsigns are allowed: IC8TEM also hides IC8TEM/P and F/IC8TEM, IC8TEM/P hides only IC8TEM/P.</source>
-        <translation type="unfinished"></translation>
+        <translation>1行に1コールサイン。リストの追加・削除・貼り付けができます。カンマやスペースも区切りとして使えます。一致は完全一致です (K1ABC を無視しても WK1ABC は隠れません)。長さの制限はありません。移動運用のコールサインも使えます: IC8TEM は IC8TEM/P と F/IC8TEM も隠し、IC8TEM/P は IC8TEM/P のみを隠します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18741"/>
@@ -14071,102 +14112,102 @@ Change CQ: None to another option.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6344"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8149"/>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>キャンセル</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18765"/>
         <source>Ignore list: %1 callsigns</source>
-        <translation type="unfinished"></translation>
+        <translation>無視リスト: %1 局</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18778"/>
         <source>CALL3.TXT updated: </source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT を更新しました: </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18778"/>
         <source>CALL3.TXT not updated: </source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT を更新できませんでした: </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18781"/>
         <source>CALL3.TXT updated</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT を更新しました</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18782"/>
         <source>CALL3.TXT not updated</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT を更新できませんでした</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18793"/>
         <source>Updating CALL3.TXT...</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT を更新中...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18833"/>
         <source>cycles %1, sensitivity %2</source>
-        <translation type="unfinished"></translation>
+        <translation>サイクル %1、感度 %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18834"/>
         <source>, candidates %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>、候補 %1%</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18839"/>
         <source>depth %1</source>
-        <translation type="unfinished"></translation>
+        <translation>深さ %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18843"/>
         <source>Decoder back to your settings (last decode %1 s)</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダーを設定値に戻しました (直近のデコード %1 秒)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18844"/>
         <source>PC at its limit (decode %1 s of %2 s available): decoder reduced to %3</source>
-        <translation type="unfinished"></translation>
+        <translation>PC が限界です (デコード %1 秒 / 使用可能 %2 秒): デコーダーを %3 に下げました</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18846"/>
         <source>Headroom available (decode %1 s): decoder raised to %2</source>
-        <translation type="unfinished"></translation>
+        <translation>余裕があります (デコード %1 秒): デコーダーを %2 に上げました</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18877"/>
         <source>enough memory again: everything as before</source>
-        <translation type="unfinished"></translation>
+        <translation>メモリが再び十分になりました: すべて元どおりです</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18878"/>
         <source>waterfall drawn by the CPU</source>
-        <translation type="unfinished"></translation>
+        <translation>ウォーターフォールを CPU で描画</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18879"/>
         <source>waterfall by the CPU and single-thread FT8 decoder</source>
-        <translation type="unfinished"></translation>
+        <translation>ウォーターフォールを CPU で描画、FT8 デコーダーはシングルスレッド</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18880"/>
         <source>waterfall by the CPU, single-thread FT8 decoder, G7VRD paused</source>
-        <translation type="unfinished"></translation>
+        <translation>ウォーターフォールを CPU で描画、FT8 デコーダーはシングルスレッド、G7VRD は一時停止</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18881"/>
         <source>Free RAM %1 MB: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>空き RAM %1 MB: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="825"/>
         <source>All Decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>全デコード</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="825"/>
         <source>QSO Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO 周波数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7759"/>
@@ -14188,44 +14229,44 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13906"/>
         <source>Tune drive </source>
-        <translation type="unfinished"></translation>
+        <translation>チューンのドライブ </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13908"/>
         <source>Transmit drive </source>
-        <translation type="unfinished"></translation>
+        <translation>送信ドライブ </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14914"/>
         <location filename="../widgets/mainwindow.cpp" line="14936"/>
         <source>Stop transmitting or tuning before changing the dial frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>ダイヤル周波数を変更する前に送信またはチューンを停止してください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15026"/>
         <location filename="../widgets/mainwindow.cpp" line="15069"/>
         <source>Measuring reference spectrum: %1 s remaining</source>
-        <translation type="unfinished"></translation>
+        <translation>参照スペクトラムを測定中: 残り %1 秒</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15045"/>
         <source>Reference spectrum measurement stopped; Ref Spec is available</source>
-        <translation type="unfinished"></translation>
+        <translation>参照スペクトラムの測定を停止しました。Ref Spec が使えます</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15046"/>
         <source>Reference spectrum saved; Ref Spec is available</source>
-        <translation type="unfinished"></translation>
+        <translation>参照スペクトラムを保存しました。Ref Spec が使えます</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15047"/>
         <source>Reference spectrum measurement stopped; no reference spectrum is available</source>
-        <translation type="unfinished"></translation>
+        <translation>参照スペクトラムの測定を停止しました。使える参照スペクトラムはありません</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15091"/>
         <source>Cannot remove &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>&quot;%1&quot; を削除できません: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15238"/>
@@ -14268,7 +14309,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15792"/>
         <source>SuperFox cannot queue %1: unsupported callsign.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox は %1 をキューに入れられません: 対応していないコールサインです。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16988"/>
@@ -14278,37 +14319,37 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16998"/>
         <source>SuperFox Tx stopped: invalid message tokens.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox の送信を停止しました: メッセージのトークンが不正です。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17001"/>
         <source>SuperFox Tx stopped: invalid verification code.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox の送信を停止しました: 認証コードが不正です。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17004"/>
         <source>SuperFox Tx stopped: invalid CQ call or grid.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox の送信を停止しました: CQ のコールまたはグリッドが不正です。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17007"/>
         <source>SuperFox Tx stopped: invalid callsign.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox の送信を停止しました: コールサインが不正です。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17010"/>
         <source>SuperFox Tx stopped: report is outside the SuperFox range.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox の送信を停止しました: レポートが SuperFox の範囲外です。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17014"/>
         <source>SuperFox Tx stopped: free text contains unsupported characters.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox の送信を停止しました: フリーテキストに使えない文字が含まれています。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17018"/>
         <source>SuperFox Tx stopped: message could not be packed.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox の送信を停止しました: メッセージをパックできませんでした。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17890"/>
@@ -14621,7 +14662,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8715"/>
         <source>Please choose another Tx frequency. WSJT-X will not knowingly transmit another mode in the WSPR sub-band on 30m.</source>
-        <translation>他の送信周波数を使ってください. WSJT-Xは30mバンドのWSPRサブバンド中の他のモードを受信せずに送信してしまいます.</translation>
+        <translation>別の送信周波数を選んでください。WSJT-X は 30m の WSPR サブバンド内で意図的に他のモードを送信することはありません。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8719"/>
@@ -14649,153 +14690,153 @@ WSJT-X は、WSPR サブバンドと重なる周波数で
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7003"/>
         <source>The decoder subprocess could not be stopped.</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダーのサブプロセスを停止できませんでした。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1734"/>
         <source>CQ: None</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: なし</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1735"/>
         <source>CQ: First</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: 最初の局</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1736"/>
         <source>CQ: Max Dist</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: 最大距離</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1737"/>
         <source>CQ: Max dB</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: 最大 dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1738"/>
         <source>CQ: Min dB</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: 最小 dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2517"/>
         <location filename="../widgets/mainwindow.cpp" line="2519"/>
         <source> Hz</source>
-        <translation type="unfinished"> Hz</translation>
+        <translation> Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2523"/>
         <source> s</source>
-        <translation type="unfinished"></translation>
+        <translation> 秒</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5109"/>
         <source>Application status</source>
-        <translation type="unfinished"></translation>
+        <translation>アプリケーションの状態</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5110"/>
         <source>Current WSJT-X status messages and operating indicators.</source>
-        <translation type="unfinished"></translation>
+        <translation>現在の WSJT-X のステータスメッセージと運用インジケーター。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="117"/>
         <location filename="../LiveAudioTestController.cpp" line="1275"/>
         <source>JTTY review</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 再確認</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5112"/>
         <location filename="../LiveAudioTestController.cpp" line="1313"/>
         <source>Transmit status</source>
-        <translation type="unfinished"></translation>
+        <translation>送信状態</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9601"/>
         <location filename="../LiveAudioTestController.cpp" line="1314"/>
         <source>Stopped</source>
-        <translation type="unfinished">停止中</translation>
+        <translation>停止中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5115"/>
         <source>Decode count</source>
-        <translation type="unfinished"></translation>
+        <translation>デコード数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5116"/>
         <source>Last transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>最後に送信したメッセージ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5119"/>
         <source>Decode progress</source>
-        <translation type="unfinished"></translation>
+        <translation>デコードの進捗</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5120"/>
         <source>Progress for the current decode operation.</source>
-        <translation type="unfinished"></translation>
+        <translation>現在のデコード処理の進捗。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5121"/>
         <source>Transmit watchdog</source>
-        <translation type="unfinished"></translation>
+        <translation>送信ウォッチドッグ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5139"/>
         <source>TX is inhibited by an external interlock controller.</source>
-        <translation type="unfinished"></translation>
+        <translation>外部インターロック制御により送信が禁止されています。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5140"/>
         <source>TX is inhibited by %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 により送信が禁止されています。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5279"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation type="unfinished"></translation>
+        <translation>選択した送信メッセージをエンコードできません。Enable Tx をオフにしました。もう一度試す前に、選択したメッセージを編集するか局の設定を確認してください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5284"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation type="unfinished"></translation>
+        <translation>送信メッセージをエンコードできません。Enable Tx はオフです</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6042"/>
         <source>EME Chart</source>
-        <translation type="unfinished"></translation>
+        <translation>EME チャート</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6043"/>
         <source>Select Year</source>
-        <translation type="unfinished"></translation>
+        <translation>年を選択</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6588"/>
         <source>FT8 input completion was rejected: automated=%1 awaiting=%2 frames=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 入力の完了が拒否されました: automated=%1 awaiting=%2 frames=%3。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6609"/>
         <source>FT8 input completed with %1 of %2 samples in the decode buffer.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 入力が完了しました (デコードバッファ内のサンプル %1 / %2)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7125"/>
         <source>FT8 decoding is running behind; early passes are temporarily reduced.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 のデコードが遅れています。初期パスを一時的に減らしています。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7142"/>
         <source>FT8 decoding caught up; configured early passes restored.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 のデコードが追いつきました。設定どおりの初期パスに戻しました。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8604"/>
         <location filename="../widgets/mainwindow.cpp" line="15399"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="141"/>
         <source>PSK Reporter spot queue full; oldest spot dropped</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK Reporter のスポットキューが満杯です。最も古いスポットを破棄しました</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9996"/>
@@ -14808,7 +14849,9 @@ WSJT-X は、WSPR サブバンドと重なる周波数で
         <source>A QSO between two stations with nonstandard callsigns won&apos;t work.
 
 Auto Seq would get stuck in an endless loop.</source>
-        <translation type="unfinished"></translation>
+        <translation>非標準コールサイン同士の QSO はうまくいきません。
+
+Auto Seq が無限ループに陥ります。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10399"/>
@@ -14833,9 +14876,10 @@ MSK144 モードボタンをクリックすると Tx even/1stチェックボッ�
 
 To do so, check &apos;Special operating activity&apos; and
 &apos;EU VHF Contest&apos; on the Settings | Advanced tab.</source>
-        <translation>EU VHFコンテストモードに切り替えますか?
+        <translation>EU VHF コンテストモードに切り替えますか?
 
-設定｜詳細タブで設定変更してください.</translation>
+切り替えるには、設定 | 詳細 タブで「特別な運用」と
+「EU VHF コンテスト」をオンにしてください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10827"/>
@@ -14851,7 +14895,7 @@ To do so, check &apos;Special operating activity&apos; and
         <location filename="../widgets/mainwindow.cpp" line="6153"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="291"/>
         <source>Decoder is starting; decode request skipped.</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダーの起動中です。デコード要求をスキップしました。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="426"/>
@@ -14869,7 +14913,7 @@ To do so, check &apos;Special operating activity&apos; and
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="446"/>
         <source>Cannot open &quot;%1&quot; for read/write: %2</source>
-        <translation>%2を読み書きするための&quot;%1&quot;が開けません</translation>
+        <translation>&quot;%1&quot; を読み書き用に開けません: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="488"/>
@@ -14886,7 +14930,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="833"/>
         <source>SuperFox free text may only contain spaces, digits, uppercase letters, and + - . / ?.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox のフリーテキストに使えるのは、スペース、数字、英大文字、および + - . / ? のみです。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11875"/>
@@ -14905,7 +14949,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11905"/>
         <source>Write returned &quot;%1&quot;</source>
-        <translation>応答&quot;%1&quot;を書き込み</translation>
+        <translation>書き込み結果: &quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="364"/>
@@ -14955,7 +14999,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12827"/>
         <source>Are you sure you want to erase the list of Q65 callers?</source>
-        <translation>本当にQ65 callersのリストを消去してもいいですか?</translation>
+        <translation>Q65 の呼び出し局リストを消去してよいですか?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12836"/>
@@ -15050,32 +15094,32 @@ UDPサーバー %2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="150"/>
         <source>Band hopping has no selected frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドホッピングで選択された周波数がありません。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="209"/>
         <source>FT8 band schedule</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 バンドスケジュール</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="212"/>
         <source>At the start of each UTC hour moves to the FT8 band chosen for that hour, never while transmitting or in a QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>毎正時 (UTC) にその時間用に選んだ FT8 バンドへ移動します。送信中や QSO 中は移動しません</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="223"/>
         <source>FT8 band schedule…</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 バンドスケジュール…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="310"/>
         <source>Band schedule: change to %1 postponed (TX or QSO in progress)</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドスケジュール: %1 への変更を延期しました (送信中または QSO 中)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="343"/>
         <source>Band schedule: switched to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドスケジュール: %1 に切り替えました</translation>
     </message>
     <message>
         <location filename="../HelpText.cpp" line="9"/>
@@ -15130,7 +15174,57 @@ UDPサーバー %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Clear hung decoder status&lt;/td&gt;&lt;/tr&gt;
 
 &lt;/table&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;table cellspacing=1&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;送信停止、QSO中止、次の呼び出し待ち行列をクリア&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;オンラインユーザーガイド (Alt: Tx6 を送信)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;著作権表示&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;WSJT-X について&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;設定ウィンドウを開く (Alt: Tx2 を送信)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;キーボードショートカットを表示 (Alt: Tx3 を送信)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;DXコール、DXグリッド、送信メッセージ 1-4 をクリア (Alt: Tx4 を送信)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+F4   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;プログラムを終了&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F5       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;特別なマウス操作を表示 (Alt: Tx5 を送信)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;フォルダ内の次のファイルを開く (Alt: CQ応答モードを切り替え)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F6 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;フォルダ内の残りのファイルをすべてデコード&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F7       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;メッセージ平均化ウィンドウを表示&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F11      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;受信周波数を 1 Hz 下げる&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;同じ受信・送信周波数を 1 Hz 下げる&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;送信周波数を 60 Hz (FT8) または 90 Hz (FT4) 下げる&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;ダイヤル周波数を 1000 Hz 下げる&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F12      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;受信周波数を 1 Hz 上げる&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;同じ受信・送信周波数を 1 Hz 上げる&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;送信周波数を 60 Hz (FT8) または 90 Hz (FT4) 上げる&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;ダイヤル周波数を 1000 Hz 上げる&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;タブ1でこの番号を今すぐ送信に設定&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctl+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;タブ1でこの番号を次の送信に設定&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+A    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;QMAP のアクティブ局をクリア&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+B    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;&quot;Best S+P&quot; をオン/オフ&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+C    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;CQ応答モードを切り替え&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+D    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;QSO 周波数で再デコード&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;フルデコード (両ウィンドウ)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;TX even/1st をオン&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;TX even/1st をオフ&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;消去&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;フリーテキストのメッセージ欄を編集&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;標準メッセージを生成&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;送信中止&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;DXコールを無視リストに追加&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;データベースでコールサインを検索し、標準メッセージを生成&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;モニター&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;&quot;Enable Tx&quot; をオン/オフ&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;.wav ファイルを開く&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;オペレーターを交代&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;&quot;Log QSO&quot; ウィンドウを開く&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+R   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx4 メッセージを RRR に設定 (FT4 を除く)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx4 メッセージを RR73 に設定&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;アクティブ局ウィンドウを更新&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;モニターを停止&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tune をオン/オフ&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;フォルダ内の次のファイルを開く&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;フォルダ内の残りのファイルをすべてデコード&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;停止したデコーダーの状態をクリア&lt;/td&gt;&lt;/tr&gt;
+
+&lt;/table&gt;</translation>
     </message>
     <message>
         <location filename="../HelpText.cpp" line="69"/>
@@ -15246,7 +15340,118 @@ UDPサーバー %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
 &lt;/table&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;table cellpadding=5&gt;
+  &lt;tr&gt;
+    &lt;th align=&quot;right&quot;&gt;対象&lt;/th&gt;
+    &lt;th align=&quot;left&quot;&gt;操作&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;ウォーターフォール:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;クリック&lt;/b&gt;で受信周波数を設定。&lt;br/&gt;
+        &lt;b&gt;右クリック&lt;/b&gt;で送信周波数を設定。&lt;br/&gt;
+        &lt;b&gt;右ダブルクリック&lt;/b&gt;で受信・送信周波数を設定。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;デコードテキスト:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;ダブルクリック&lt;/b&gt;で2番目のコールサインをDXコールに、ロケータをDXグリッドにコピーし、&lt;br/&gt;
+        受信・送信周波数をデコードした信号の周波数に変更して、標準メッセージを生成。&lt;br/&gt;
+        &lt;b&gt;Alt&lt;/b&gt;を押しながら&lt;b&gt;ダブルクリック&lt;/b&gt;すると送信は有効になりません。&lt;br/&gt;
+        &lt;b&gt;Hold Tx Freq&lt;/b&gt;がオン、またはメッセージの最初のコールサインが&lt;br/&gt;
+        自局の場合、&lt;b&gt;Ctrl&lt;/b&gt;を押しながらでない限り送信周波数は変わりません。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;ダイヤル周波数:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;マウスホイールを回す&lt;/b&gt;とkHz値を変更、または:&lt;br/&gt;
+        &lt;b&gt;右クリック&lt;/b&gt;で周波数を1 kHz上げる。&lt;br/&gt;
+        &lt;b&gt;左クリック&lt;/b&gt;で周波数を1 kHz下げる。&lt;br/&gt;
+        マウスポインターはダイヤル周波数表示の上に置いてください。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Hボタン:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;クリック&lt;/b&gt;でFT8 Houndモードをオン/オフ。&lt;br/&gt;
+        &lt;b&gt;右クリック&lt;/b&gt;でSuperFoxモードをオン/オフ。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;FT8ボタン:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;クリック&lt;/b&gt;でFT8 Houndモードに切り替え。&lt;br/&gt;
+        &lt;b&gt;右クリック&lt;/b&gt;で最後に使った特別な運用をオン/オフ。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Q65ボタン:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;クリック&lt;/b&gt;でQ65モードに切り替え。&lt;br/&gt;
+        &lt;b&gt;%1+右クリック&lt;/b&gt;でQ65パイルアップモードに切り替え。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;JT65ボタン:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;クリック&lt;/b&gt;でJT65モードに切り替え。&lt;br/&gt;
+        &lt;b&gt;右クリック&lt;/b&gt;でJT9モードに切り替え。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Tx5ボタン:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;右クリック&lt;/b&gt;でTx5のフリーテキストを保持。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Tx Even/1st:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;右クリック&lt;/b&gt;でチェックボックスの有効/無効を切り替え。&lt;br/&gt;
+        Fox/Houndモードでは必要な順番に固定されます。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Enable Txボタン:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;クリック&lt;/b&gt;で自動送信モードをオン/オフ。&lt;br/&gt;
+        CQ: None 以外のCQ応答モードを選んだ後、&lt;br/&gt;
+        &lt;b&gt;右クリック&lt;/b&gt;でWait &amp; Pounceをオン/オフ。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;消去ボタン:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;クリック&lt;/b&gt;で受信周波数ウィンドウを消去。&lt;br/&gt;
+        &lt;b&gt;ダブルクリック&lt;/b&gt;で受信周波数とバンドアクティビティの両ウィンドウを消去。&lt;br/&gt;
+        &lt;b&gt;Alternate Erase button behavior&lt;/b&gt;がオンの場合:&lt;br/&gt;
+        &lt;b&gt;クリック&lt;/b&gt;でバンドアクティビティウィンドウを消去。&lt;br/&gt;
+        &lt;b&gt;右クリック&lt;/b&gt;で受信周波数ウィンドウを消去。&lt;br/&gt;
+        &lt;b&gt;ダブルクリック&lt;/b&gt;で受信周波数とバンドアクティビティの両ウィンドウを消去。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;DX Callボタン:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;クリック&lt;/b&gt;でWait &amp; Callをオン/オフ。&lt;br/&gt;
+        &lt;b&gt;右クリック&lt;/b&gt;でDXコール、DXグリッド、標準メッセージをクリア。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Lookupボタン:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;クリック&lt;/b&gt;でデータベースからコールサインを検索。&lt;br/&gt;
+        &lt;b&gt;右クリック&lt;/b&gt;でqrz.comのDXコールを検索。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Addボタン:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;クリック&lt;/b&gt;でコールサインとロケータをデータベースに追加。&lt;br/&gt;
+        &lt;b&gt;右クリック&lt;/b&gt;でhamqth.comのDXコールを検索。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Ignoreボタン:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;クリック&lt;/b&gt;でコールサインを無視リストに追加。&lt;br/&gt;
+       &lt;b&gt;右クリック&lt;/b&gt;でqrzcq.comのDXコールを検索。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+  &lt;td align=&quot;right&quot;&gt;バンドボタン:&lt;/td&gt;
+  &lt;td&gt;&lt;b&gt;クリック&lt;/b&gt;でバンド/モードの既定周波数を切り替え。&lt;br/&gt;
+      &lt;b&gt;右クリック&lt;/b&gt;でFT8 DXペディション周波数を切り替え。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</translation>
     </message>
     <message>
         <location filename="../HelpText.cpp" line="185"/>
@@ -15277,146 +15482,174 @@ UDPサーバー %2:%3</translation>
  ZL    ZL7   ZL8   ZL9   ZP    ZS    ZS8   KC4   E5   
 
 Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
-        <translation type="unfinished"></translation>
+        <translation>タイプ1 プリフィックス:
+
+ 1A    1S    3A    3B6   3B8   3B9   3C    3C0   3D2   3D2C  3D2R  3DA   3V    3W    3X   
+ 3Y    3YB   3YP   4J    4L    4S    4U1I  4U1U  4W    4X    5A    5B    5H    5N    5R   
+ 5T    5U    5V    5W    5X    5Z    6W    6Y    7O    7P    7Q    7X    8P    8Q    8R   
+ 9A    9G    9H    9J    9K    9L    9M2   9M6   9N    9Q    9U    9V    9X    9Y    A2   
+ A3    A4    A5    A6    A7    A9    AP    BS7   BV    BV9   BY    C2    C3    C5    C6   
+ C9    CE    CE0X  CE0Y  CE0Z  CE9   CM    CN    CP    CT    CT3   CU    CX    CY0   CY9  
+ D2    D4    D6    DL    DU    E3    E4    EA    EA6   EA8   EA9   EI    EK    EL    EP   
+ ER    ES    ET    EU    EX    EY    EZ    F     FG    FH    FJ    FK    FKC   FM    FO   
+ FOA   FOC   FOM   FP    FR    FRG   FRJ   FRT   FT5W  FT5X  FT5Z  FW    FY    M     MD   
+ MI    MJ    MM    MU    MW    H4    H40   HA    HB    HB0   HC    HC8   HH    HI    HK   
+ HK0A  HK0M  HL    HM    HP    HR    HS    HV    HZ    I     IS    IS0   J2    J3    J5   
+ J6    J7    J8    JA    JDM   JDO   JT    JW    JX    JY    K     KG4   KH0   KH1   KH2  
+ KH3   KH4   KH5   KH5K  KH6   KH7   KH8   KH9   KL    KP1   KP2   KP4   KP5   LA    LU   
+ LX    LY    LZ    OA    OD    OE    OH    OH0   OJ0   OK    OM    ON    OX    OY    OZ   
+ P2    P4    PA    PJ2   PJ7   PY    PY0F  PT0S  PY0T  PZ    R1F   R1M   S0    S2    S5   
+ S7    S9    SM    SP    ST    SU    SV    SVA   SV5   SV9   T2    T30   T31   T32   T33  
+ T5    T7    T8    T9    TA    TF    TG    TI    TI9   TJ    TK    TL    TN    TR    TT   
+ TU    TY    TZ    UA    UA2   UA9   UK    UN    UR    V2    V3    V4    V5    V6    V7   
+ V8    VE    VK    VK0H  VK0M  VK9C  VK9L  VK9M  VK9N  VK9W  VK9X  VP2E  VP2M  VP2V  VP5  
+ VP6   VP6D  VP8   VP8G  VP8H  VP8O  VP8S  VP9   VQ9   VR    VU    VU4   VU7   XE    XF4  
+ XT    XU    XW    XX9   XZ    YA    YB    YI    YJ    YK    YL    YN    YO    YS    YU   
+ YV    YV0   Z2    Z3    ZA    ZB    ZC4   ZD7   ZD8   ZD9   ZF    ZK1N  ZK1S  ZK2   ZK3  
+ ZL    ZL7   ZL8   ZL9   ZP    ZS    ZS8   KC4   E5   
+
+タイプ1 サフィックス:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="194"/>
         <source>JTTY recording stopped: %1. Change the save setting to retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY の録音を停止しました: %1。再試行するには保存設定を変更してください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="518"/>
         <source>Finishing JTTY reception…</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY の受信を終了中…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="541"/>
         <source>JTTY input did not acknowledge stopping; available audio was drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 入力が停止を確認しませんでした。残っていたオーディオは処理済みです。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="587"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="641"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="714"/>
         <source>JTTY receive audio was lost; decoding restarted.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY の受信オーディオが途切れました。デコードを再開しました。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="757"/>
         <source>Wait for the recording to finish decoding before reviewing it.</source>
-        <translation type="unfinished"></translation>
+        <translation>再確認する前に、録音のデコードが終わるまでお待ちください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="777"/>
         <source>Audio for this waterfall row is no longer available.</source>
-        <translation type="unfinished"></translation>
+        <translation>このウォーターフォール行のオーディオはもう残っていません。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="791"/>
         <source>Review uses retained audio; earlier message context may be missing.</source>
-        <translation type="unfinished"></translation>
+        <translation>再確認は保持されたオーディオを使います。それ以前のメッセージの文脈が欠けている場合があります。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1642"/>
         <source>Best S+P is not armed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P は待機していません。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="896"/>
         <source>Enable a selection category in Settings &gt; Advanced &gt; Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>設定 &gt; 詳細 &gt; Best S+P で選択カテゴリーを有効にしてください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="902"/>
         <location filename="../BestSPApplicationTestController.cpp" line="866"/>
         <source>Best S+P is available in FT4 while receiving.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P は FT4 の受信中に使えます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="932"/>
         <location filename="../BestSPApplicationTestController.cpp" line="911"/>
         <source>Best S+P armed. Waiting for decode completion.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P 待機中。デコードの完了を待っています。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="933"/>
         <location filename="../BestSPApplicationTestController.cpp" line="913"/>
         <source>Best S+P canceled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P を取り消しました。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9615"/>
         <location filename="../widgets/mainwindow.cpp" line="18253"/>
         <location filename="../BestSPApplicationTestController.cpp" line="914"/>
         <source>Best S+P timed out.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P がタイムアウトしました。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12657"/>
         <source>Rx %1 Hz would put the dial at %2 MHz, outside the radio&apos;s range; Rx was not changed (check Ignore range to allow it).</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx %1 Hz ではダイヤルが %2 MHz となり無線機の範囲外です。Rx は変更しませんでした (許可するには「範囲を無視」をオンにしてください)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12892"/>
         <source>Are you sure you want to erase file %1?
 
 If other WSJT-X instances share this log, they lose these contacts too.</source>
-        <translation type="unfinished"></translation>
+        <translation>ファイル %1 を消去してよいですか?
+
+他の WSJT-X インスタンスがこのログを共有している場合、そちらでもこれらの交信が失われます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12897"/>
         <source>Erase Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>消去に失敗しました</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12898"/>
         <source>The log file could not be erased. It may be in use by another program or another WSJT-X instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>ログファイルを消去できませんでした。他のプログラムまたは他の WSJT-X インスタンスが使用中の可能性があります。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13123"/>
         <source>Footswitch: no port selected</source>
-        <translation type="unfinished"></translation>
+        <translation>フットスイッチ: ポートが選択されていません</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13129"/>
         <source>Footswitch not started: %1 is also the CAT or PTT port</source>
-        <translation type="unfinished"></translation>
+        <translation>フットスイッチを開始しません: %1 は CAT または PTT のポートでもあります</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13134"/>
         <source>Footswitch active on %1</source>
-        <translation type="unfinished"></translation>
+        <translation>フットスイッチ有効: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13155"/>
         <source>Footswitch ignored while WSJT-X is transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X の送信中はフットスイッチを無視します</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13164"/>
         <source>Foot TX</source>
-        <translation type="unfinished"></translation>
+        <translation>フット送信</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13350"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4554"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4573"/>
         <source>Pwr TX</source>
-        <translation type="unfinished"></translation>
+        <translation>Pwr TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13350"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1385"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4554"/>
         <source>Vol TX</source>
-        <translation type="unfinished"></translation>
+        <translation>Vol TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13364"/>
         <location filename="../widgets/mainwindow.cpp" line="13406"/>
         <source>SWR: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>SWR: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13403"/>
@@ -15425,17 +15658,21 @@ If other WSJT-X instances share this log, they lose these contacts too.</source>
 Transmission was stopped
 
 Check your antenna</source>
-        <translation type="unfinished"></translation>
+        <translation>SWR &gt; %1 !!!
+
+送信を停止しました
+
+アンテナを確認してください</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13510"/>
         <source>The audio backend stopped: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>オーディオバックエンドが停止しました: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15120"/>
         <source>No FreqCal reference is within the radio&apos;s range (check Ignore range to use them).</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機の範囲内に FreqCal の基準がありません (使うには「範囲を無視」をオンにしてください)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17316"/>
@@ -15443,7 +15680,7 @@ Check your antenna</source>
         <location filename="../widgets/mainwindow.cpp" line="17330"/>
         <location filename="../widgets/mainwindow.cpp" line="17337"/>
         <source>Hide stations from %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 の局を隠す</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17317"/>
@@ -15451,478 +15688,481 @@ Check your antenna</source>
         <location filename="../widgets/mainwindow.cpp" line="17331"/>
         <location filename="../widgets/mainwindow.cpp" line="17338"/>
         <source>Highlight stations from %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 の局をハイライト</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17346"/>
         <source>Hide stations worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>今日交信した局を隠す</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17347"/>
         <source>Ignore stations worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>今日交信した局を無視</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17348"/>
         <source>Highlight callsigns worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>今日交信したコールサインをハイライト</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18291"/>
         <location filename="../BestSPApplicationTestController.cpp" line="916"/>
         <source>new DXCC entity</source>
-        <translation type="unfinished"></translation>
+        <translation>新しい DXCC エンティティ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18291"/>
         <source>callsign not worked on this band</source>
-        <translation type="unfinished"></translation>
+        <translation>このバンドで未交信のコールサイン</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18292"/>
         <location filename="../BestSPApplicationTestController.cpp" line="915"/>
         <source>Best S+P selected %1: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P が %1 を選択しました: %2。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="907"/>
         <location filename="../BestSPApplicationTestController.cpp" line="864"/>
         <source>Best S+P is available before starting a QSO.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P は QSO を始める前に使えます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation type="unfinished"></translation>
+        <translation>デコード終了後、まず新しい DXCC エンティティを、次にこのバンドで未交信のコールサインを選びます。QSO を始める前に、Wait &amp; Call と Wait &amp; Pounce をオフにした状態で待機させてください。どちらかをオンにすると Best S+P は取り消されます。自局宛ての応答は通常どおり続きます。Rx と Tx のオーディオ周波数を調整しても待機は維持されます。選択の設定は 設定 &gt; 詳細 &gt; Best S+P で行います。ハイライト色、有効なルール、ルールの順序は選択に影響しません。交信済みの判定は「色」タブの &apos;Highlight by Mode&apos; と &apos;Include extra WAE entities&apos; に従います。待機は2分でタイムアウトします。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="914"/>
         <location filename="../BestSPApplicationTestController.cpp" line="553"/>
         <source>Turn off Wait &amp; Call before arming Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P を待機させる前に Wait &amp; Call をオフにしてください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="918"/>
         <location filename="../BestSPApplicationTestController.cpp" line="555"/>
         <source>Turn off Wait &amp; Pounce before arming Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P を待機させる前に Wait &amp; Pounce をオフにしてください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="879"/>
         <location filename="../BestSPApplicationTestController.cpp" line="557"/>
         <source>Best S+P canceled: Wait &amp; Call is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P を取り消しました: Wait &amp; Call がオンです。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="882"/>
         <location filename="../BestSPApplicationTestController.cpp" line="559"/>
         <location filename="../BestSPApplicationTestController.cpp" line="701"/>
         <source>Best S+P canceled: Wait &amp; Pounce is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P を取り消しました: Wait &amp; Pounce がオンです。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="72"/>
         <source>Who hears me (PSK Reporter)…</source>
-        <translation type="unfinished"></translation>
+        <translation>自局を聞いている局 (PSK Reporter)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="73"/>
         <source>Countries that received me in the last 30 minutes, by band: stations, max distance, mean SNR, direction. Reads PSK Reporter.</source>
-        <translation type="unfinished"></translation>
+        <translation>過去30分間に自局を受信した国をバンド別に表示: 局数、最大距離、平均 SNR、方位。PSK Reporter から読み込みます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="94"/>
         <source>Rotator (rotctld)…</source>
-        <translation type="unfinished"></translation>
+        <translation>ローテーター (rotctld)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="95"/>
         <source>Click a decode to turn the antenna to its azimuth (Hamlib rotctld). Set the server here.</source>
-        <translation type="unfinished"></translation>
+        <translation>デコードをクリックするとアンテナをその方位に回します (Hamlib rotctld)。ここでサーバーを設定します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="100"/>
         <source>Rotator (rotctld)</source>
-        <translation type="unfinished"></translation>
+        <translation>ローテーター (rotctld)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="101"/>
         <source>rotctld address (host:port), empty to turn the rotator off:</source>
-        <translation type="unfinished"></translation>
+        <translation>rotctld のアドレス (host:port)。空にするとローテーターをオフ:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="103"/>
         <source>Rotator off</source>
-        <translation type="unfinished"></translation>
+        <translation>ローテーターオフ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="110"/>
         <source>Rotator: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ローテーター: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="123"/>
         <source>Log upload %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>ログのアップロード %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="123"/>
         <source>ok</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="123"/>
         <source>failed — %1</source>
-        <translation type="unfinished"></translation>
+        <translation>失敗 — %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="127"/>
         <source>Credentials (system keychain)</source>
-        <translation type="unfinished"></translation>
+        <translation>認証情報 (システムのキーチェーン)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="132"/>
         <source>No system keychain: the credential lasts only for this session</source>
-        <translation type="unfinished"></translation>
+        <translation>システムのキーチェーンがありません: 認証情報はこのセッションの間だけ有効です</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="135"/>
         <source>Log upload (QRZ, Club Log)</source>
-        <translation type="unfinished"></translation>
+        <translation>ログのアップロード (QRZ、Club Log)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="136"/>
         <source>Upload each QSO to QRZ Logbook</source>
-        <translation type="unfinished"></translation>
+        <translation>各 QSO を QRZ Logbook にアップロード</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="143"/>
         <source>QRZ Logbook API key:</source>
-        <translation type="unfinished"></translation>
+        <translation>QRZ Logbook の API キー:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="146"/>
         <source>Upload each QSO to Club Log</source>
-        <translation type="unfinished"></translation>
+        <translation>各 QSO を Club Log にアップロード</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="156"/>
         <source>Club Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="156"/>
         <source>Club Log e-mail:</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log のメールアドレス:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="158"/>
         <source>Club Log password:</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log のパスワード:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="159"/>
         <source>Club Log application API key:</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log のアプリケーション API キー:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="171"/>
         <source>&amp;Profiles</source>
-        <translation type="unfinished"></translation>
+        <translation>プロファイル(&amp;P)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="182"/>
         <source>Default</source>
-        <translation type="unfinished"></translation>
+        <translation>既定</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="206"/>
         <source>Create more profiles from Configurations…</source>
-        <translation type="unfinished"></translation>
+        <translation>コンフィグレーションからプロファイルを追加…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="212"/>
         <source>Manage profiles (Configurations)…</source>
-        <translation type="unfinished"></translation>
+        <translation>プロファイルの管理 (コンフィグレーション)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="234"/>
         <source>%1 opening to %2° on %3: %4</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 %3 で %2° 方向にオープン: %4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="247"/>
         <source>Who hears me (PSK Reporter)</source>
-        <translation type="unfinished"></translation>
+        <translation>自局を聞いている局 (PSK Reporter)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="256"/>
         <source>Country</source>
-        <translation type="unfinished"></translation>
+        <translation>国</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="256"/>
         <source>Stations</source>
-        <translation type="unfinished"></translation>
+        <translation>局数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="256"/>
         <source>Max distance</source>
-        <translation type="unfinished"></translation>
+        <translation>最大距離</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="256"/>
         <source>Mean SNR</source>
-        <translation type="unfinished"></translation>
+        <translation>平均 SNR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="256"/>
         <source>Azimuth</source>
-        <translation type="unfinished"></translation>
+        <translation>方位</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="264"/>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="282"/>
         <source>all bands</source>
-        <translation type="unfinished"></translation>
+        <translation>全バンド</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="276"/>
         <source>Updated %1 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>更新 %1 UTC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="276"/>
         <source>Waiting for PSK Reporter…</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK Reporter を待っています…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="299"/>
         <source>The radio did not accept the transmit (split) frequency %1 via CAT.</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機が CAT 経由で送信 (スプリット) 周波数 %1 を受け付けませんでした。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="301"/>
         <source>The radio reports via CAT that it cannot tune %1: the frequency was not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機が CAT 経由で %1 に同調できないと報告しました: 周波数は変更していません。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="303"/>
         <source>The radio did not accept %1 via CAT (perhaps it does not have this band, or it does not answer on it).</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機が CAT 経由で %1 を受け付けませんでした (このバンドがないか、このバンドで応答しない可能性があります)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="305"/>
         <source>You can change band or frequency right away: rig control restarts by itself with the new frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>すぐにバンドや周波数を変更できます: 無線機制御は新しい周波数で自動的に再開します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="307"/>
         <source>Or go back to %1 MHz, the last frequency the radio accepted.</source>
-        <translation type="unfinished"></translation>
+        <translation>または、無線機が最後に受け付けた周波数 %1 MHz に戻ります。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="322"/>
         <source>Band not accepted by the radio</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機がバンドを受け付けません</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="327"/>
         <source>Back to %1 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 MHz に戻る</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="329"/>
         <source>Retry %1 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 MHz を再試行</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="330"/>
         <source>Radio settings</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機の設定</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="179"/>
         <source>PTT dropped: JTTY was sending diddle with nothing to transmit. Press F9 to go back on the air.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTTをオフにしました: JTTYが送信する文字がないままダイドルを送っていました。F9で再び送信に戻ります。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="438"/>
         <source>Frames: %1/%2</source>
-        <translation type="unfinished"></translation>
+        <translation>フレーム: %1/%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="512"/>
         <source>JTTY text not sent: a line does not fit in one message once encoded; shorten it and send again</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTYテキストは送信されていません: エンコード後の1行が1メッセージに収まりません。短くして再送信してください</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="526"/>
         <source>Unsupported characters were replaced. Hover over Send to review the text.</source>
-        <translation type="unfinished"></translation>
+        <translation>使用できない文字を置き換えました。「送信」にマウスを重ねるとテキストを確認できます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="579"/>
         <source>A JTTY segment exceeds the audio queue capacity.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTYセグメントがオーディオキューの容量を超えています。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="853"/>
         <source>JTTY font size %1 pt</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTYフォントサイズ %1 pt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="872"/>
         <source>F9 turns PTT on and off: on, the message is sent as you type and diddle fills any gap; off finishes what is queued, then drops PTT. Esc stops immediately and clears the box.</source>
-        <translation type="unfinished"></translation>
+        <translation>F9でPTTをオン/オフします: オンでは入力しながら送信され、空きはダイドルで埋められます。オフではキューに残った分を送り終えてからPTTを切ります。Escで即座に停止し、入力欄をクリアします。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="874"/>
         <source>Send (%1 left)</source>
-        <translation type="unfinished"></translation>
+        <translation>送信 (残り %1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="874"/>
         <source>Send (finishing)</source>
-        <translation type="unfinished"></translation>
+        <translation>送信 (終了処理中)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="875"/>
         <source>Pending text:</source>
-        <translation type="unfinished"></translation>
+        <translation>未送信テキスト:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="905"/>
         <source>Diddle</source>
-        <translation type="unfinished"></translation>
+        <translation>ダイドル</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="905"/>
         <source>Tx</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="909"/>
         <source>Tx → Rx</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx → Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="912"/>
         <source>Rx</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="956"/>
         <source>QSO already logged. Enter a new DX Call.</source>
-        <translation type="unfinished"></translation>
+        <translation>このQSOはログ済みです。新しいDXコールを入力してください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="957"/>
         <source>Enter a DX Call first.</source>
-        <translation type="unfinished"></translation>
+        <translation>先にDXコールを入力してください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1078"/>
         <source>JTTY transmission complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY送信が完了しました。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1145"/>
         <source>The audio backend rejected a JTTY segment.</source>
-        <translation type="unfinished"></translation>
+        <translation>オーディオバックエンドがJTTYセグメントを拒否しました。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1193"/>
         <source>The JTTY audio backend timed out.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTYオーディオバックエンドが時間内に応答しませんでした。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1392"/>
         <source>Enter a DX Call before sending this macro.</source>
-        <translation type="unfinished"></translation>
+        <translation>このマクロを送信する前にDXコールを入力してください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1397"/>
         <source>Enter a Call next before sending this macro.</source>
-        <translation type="unfinished"></translation>
+        <translation>このマクロを送信する前に次のコールを入力してください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1487"/>
         <source>%1: empty</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: 空</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="371"/>
         <source>SDRangel running (API %1%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel実行中 (API %1%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="372"/>
         <source>UDP: no packets for 5 s</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP: 5秒間パケットなし</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="430"/>
         <source>Automatic test finished: %1 OK, %2 warnings, %3 errors.
 Send Claude the file:
 %4</source>
-        <translation type="unfinished"></translation>
+        <translation>自動テスト終了: OK %1、警告 %2、エラー %3。
+Claudeに次のファイルを送ってください:
+%4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="440"/>
         <source>Automatic test</source>
-        <translation type="unfinished"></translation>
+        <translation>自動テスト</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="450"/>
         <location filename="../widgets/mainwindow_autotest.cpp" line="557"/>
         <source>Report a problem</source>
-        <translation type="unfinished"></translation>
+        <translation>問題を報告</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="451"/>
         <source>What happened? (optional; the zip will contain the detailed log of the last 15 minutes, the recent ALL.TXT and a screenshot of every open window)</source>
-        <translation type="unfinished"></translation>
+        <translation>何が起きましたか? (任意。zipには直近15分間の詳細ログ、最近のALL.TXT、開いているすべてのウィンドウのスクリーンショットが含まれます)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="558"/>
         <source>Ready. Send this file (nothing has been sent automatically):
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>準備完了。このファイルを送ってください (自動では何も送信されていません):
+%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="559"/>
         <source>Open folder</source>
-        <translation type="unfinished"></translation>
+        <translation>フォルダーを開く</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="50"/>
         <source>Multi Answer on</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer オン</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="154"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="222"/>
         <source>new DXCC on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドで新DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="156"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="224"/>
         <source>worked</source>
-        <translation type="unfinished"></translation>
+        <translation>交信済み</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="516"/>
         <source>wait</source>
-        <translation type="unfinished"></translation>
+        <translation>待機</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="516"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="574"/>
         <source>report</source>
-        <translation type="unfinished"></translation>
+        <translation>レポート</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="524"/>
@@ -15930,175 +16170,180 @@ Send Claude the file:
 Step: %4 · try %5 of %6
 Last message sent: %7
 Click: select · right click: close, repeat, back to queue</source>
-        <translation type="unfinished"></translation>
+        <translation>スロット %1: %2%3
+ステップ: %4 · 試行 %5/%6
+最後に送信したメッセージ: %7
+クリック: 選択 · 右クリック: 終了、繰り返し、キューに戻す</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="554"/>
         <source>queue %1 · %2</source>
-        <translation type="unfinished"></translation>
+        <translation>キュー %1 · %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="556"/>
         <source>In queue, position %1: %2
 %3 dB · %4 Hz%5%6
 Click: select · right click: answer now, remove</source>
-        <translation type="unfinished"></translation>
+        <translation>キュー内 %1 番目: %2
+%3 dB · %4 Hz%5%6
+クリック: 選択 · 右クリック: 今すぐ応答、削除</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="573"/>
         <source>▶ slot %1 %2 %3 · try %4/%5</source>
-        <translation type="unfinished"></translation>
+        <translation>▶ スロット %1 %2 %3 · 試行 %4/%5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="574"/>
         <source>closing</source>
-        <translation type="unfinished"></translation>
+        <translation>終了処理中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="581"/>
         <source>▶ %1  slot 1 · try %2/%3</source>
-        <translation type="unfinished"></translation>
+        <translation>▶ %1  スロット 1 · 試行 %2/%3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="612"/>
         <source>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer active&lt;/b&gt; · %1 slots of %2 in use · in queue &lt;b&gt;%3&lt;/b&gt; · QSOs in this session %4 · power per slot %5 dB</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer 有効&lt;/b&gt; · 使用中スロット %1/%2 · キュー &lt;b&gt;%3&lt;/b&gt; · このセッションのQSO %4 · スロットあたりの出力 %5 dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="615"/>
         <source>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer active&lt;/b&gt; · in queue &lt;b&gt;%1&lt;/b&gt; · QSOs in this session %2 · 1 slot (LZ2HV limits, FT8 Activity or 1 chosen)</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer 有効&lt;/b&gt; · キュー &lt;b&gt;%1&lt;/b&gt; · このセッションのQSO %2 · 1スロット (LZ2HVの制限、FT8 Activity、または1を選択)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="620"/>
         <source>Queue empty: CQ follows after the RR73 (Halt to stop)</source>
-        <translation type="unfinished"></translation>
+        <translation>キューが空です: RR73の後にCQを出します (停止はHalt)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="625"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>TX停止 (Halt、ウォッチドッグ、またはエラー): Enable TXを押すとCQから再開します</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1102"/>
         <source>Close the slot of %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 のスロットを終了</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1103"/>
         <source>Repeat (tries start again)</source>
-        <translation type="unfinished"></translation>
+        <translation>繰り返す (試行回数をリセット)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1104"/>
         <source>Back to the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>キューに戻す</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1153"/>
         <source>Answer %1 now</source>
-        <translation type="unfinished"></translation>
+        <translation>今すぐ %1 に応答</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1154"/>
         <source>Remove from the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>キューから削除</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="88"/>
         <source>Not checked yet</source>
-        <translation type="unfinished"></translation>
+        <translation>未確認</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="143"/>
         <source>Automatic updates are only available on Windows</source>
-        <translation type="unfinished"></translation>
+        <translation>自動更新はWindowsでのみ利用できます</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="160"/>
         <source>Checking GitHub…</source>
-        <translation type="unfinished"></translation>
+        <translation>GitHubを確認中…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="179"/>
         <source>The GitHub token is not valid or has expired</source>
-        <translation type="unfinished"></translation>
+        <translation>GitHubトークンが無効か期限切れです</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="180"/>
         <source>GitHub not reachable: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>GitHubに接続できません: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="215"/>
         <source>Up to date among public versions; test versions need the GitHub token</source>
-        <translation type="unfinished"></translation>
+        <translation>公開版の中では最新です。テスト版にはGitHubトークンが必要です</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="216"/>
         <source>Up to date (%1), checked at %2</source>
-        <translation type="unfinished"></translation>
+        <translation>最新です (%1)、%2 に確認</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="222"/>
         <location filename="../widgets/NbmUpdater.cpp" line="289"/>
         <source>Version %1 ready: NBMODES restarts by itself when you are not transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>バージョン %1 の準備完了: 送信していないときにNBMODESが自動で再起動します</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="226"/>
         <source>Downloading %1…</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 をダウンロード中…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="263"/>
         <source>Download of %1 failed: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 のダウンロードに失敗しました: %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="272"/>
         <source>Package %1 discarded: checksum does not match</source>
-        <translation type="unfinished"></translation>
+        <translation>パッケージ %1 を破棄しました: チェックサムが一致しません</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="281"/>
         <source>Package %1 not valid: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>パッケージ %1 は無効です: %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="377"/>
         <source>The folder %1 is not writable: install once by hand a version from rc4r on, then updates are silent</source>
-        <translation type="unfinished"></translation>
+        <translation>フォルダー %1 に書き込めません: rc4r以降のバージョンを一度手動でインストールしてください。以後の更新は自動で行われます</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="383"/>
         <source>Version %1 ready: waiting until the other NBMODES windows are closed</source>
-        <translation type="unfinished"></translation>
+        <translation>バージョン %1 の準備完了: 他のNBMODESウィンドウが閉じられるのを待っています</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="412"/>
         <source>Cannot write the update script</source>
-        <translation type="unfinished"></translation>
+        <translation>更新スクリプトを書き込めません</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="421"/>
         <source>Cannot start the update script</source>
-        <translation type="unfinished"></translation>
+        <translation>更新スクリプトを起動できません</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="446"/>
         <source>Updated from %1 to %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 から %2 に更新しました</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="463"/>
         <source>Update to %1 failed twice: it will not be retried (see the verbose log)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 への更新が2回失敗しました: 再試行はしません (詳細ログを参照)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="467"/>
         <source>Update to %1 did not complete: retrying</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 への更新が完了しませんでした: 再試行します</translation>
     </message>
 </context>
 <context>
@@ -16112,7 +16357,7 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/messageaveraging.ui" line="29"/>
         <source>   UTC  Sync    DT  Freq   </source>
-        <translation></translation>
+        <translation>   UTC  Sync    DT  Freq   </translation>
     </message>
 </context>
 <context>
@@ -16152,7 +16397,7 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../MultiSettings.cpp" line="525"/>
         <source>R&amp;eset</source>
-        <translation>リセット(&amp;R)</translation>
+        <translation>リセット(&amp;E)</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="531"/>
@@ -16218,17 +16463,17 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="95"/>
         <source>No QSO table found in the database</source>
-        <translation type="unfinished"></translation>
+        <translation>データベースにQSOテーブルが見つかりません</translation>
     </message>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="183"/>
         <source>The Qt MySQL driver (QMYSQL) is not available, so CQRLOG&apos;s embedded database cannot be read here. In CQRLOG use File → Export → ADIF and import the .adi file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Qt MySQLドライバー (QMYSQL) が利用できないため、ここではCQRLOGの組み込みデータベースを読み込めません。CQRLOGで File → Export → ADIF を実行し、.adiファイルをインポートしてください。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="219"/>
         <source>(CQRLOG must be open, or export to ADIF and import the .adi instead.)</source>
-        <translation type="unfinished"></translation>
+        <translation>(CQRLOGを起動しておくか、ADIFにエクスポートして.adiファイルをインポートしてください。)</translation>
     </message>
 </context>
 <context>
@@ -16263,7 +16508,7 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../Transceiver/OmniRigTransceiver.cpp" line="359"/>
         <source>OmniRig COM/OLE error: %1 at %2: %3 (%4)</source>
-        <translation>OmniRig COM/OLEエラー: %1 at %2 %3 (%4)</translation>
+        <translation>OmniRig COM/OLEエラー: %1 (%2): %3 (%4)</translation>
     </message>
 </context>
 <context>
@@ -16287,12 +16532,12 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../Network/LotWUsers.cpp" line="84"/>
         <source>Failed to open LotW users CSV file: &apos;%1&apos;</source>
-        <translation>LotW CSVファイル &apos;%1&apos;が開けません</translation>
+        <translation>LoTWユーザーCSVファイルを開けません: &apos;%1&apos;</translation>
     </message>
     <message>
         <location filename="../Network/LotWUsers.cpp" line="101"/>
         <source>Failed to read LotW users CSV file: &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTWユーザーCSVファイルを読み込めません: &apos;%1&apos;</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="56"/>
@@ -16326,327 +16571,327 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="74"/>
         <source>SDRangel: UDP port %1 busy (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel: UDPポート %1 は使用中です (%2)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="154"/>
         <source>SDRangel running (API %1%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel起動済み (API %1%2)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="177"/>
         <source>SDRangel not answering on API %1 (start it, or set the program/script in File or DLL)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangelがAPI %1 で応答しません (起動するか、File or DLLでプログラム/スクリプトを指定してください)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="178"/>
         <source>SDRangel not answering on API %1 after starting the script</source>
-        <translation type="unfinished"></translation>
+        <translation>スクリプト起動後もSDRangelがAPI %1 で応答しません</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="193"/>
         <source>no receiving device in SDRangel device set 0 (choose it in SDRangel and save the configuration)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangelのdevice set 0に受信デバイスがありません (SDRangelで選択して設定を保存してください)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="200"/>
         <source>%1: centre frequency not accepted</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: 中心周波数が受け付けられません</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="207"/>
         <source>device %1 not started</source>
-        <translation type="unfinished"></translation>
+        <translation>デバイス %1 は起動していません</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="211"/>
         <source>device %1 started</source>
-        <translation type="unfinished"></translation>
+        <translation>デバイス %1 を起動しました</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="247"/>
         <source>UDP Sink channel not configured</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP Sinkチャンネルが設定されていません</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="251"/>
         <source>UDP Sink channel, I/Q 48 kHz on %1 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP Sinkチャンネル、I/Q 48 kHz、%1 MHz</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="261"/>
         <source>UDP Sink channel not created (plugin missing in SDRangel?)</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP Sinkチャンネルを作成できません (SDRangelにプラグインがない?)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="292"/>
         <source>I/Q over UDP arriving (port %1)</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP経由でI/Qを受信中 (ポート %1)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="305"/>
         <source>UDP: no packets for 5 s</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP: 5秒間パケットなし</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="35"/>
         <source>none</source>
-        <translation type="unfinished"></translation>
+        <translation>なし</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="164"/>
         <source>Monitor %1: %2×%3 pixels, system scale %4%</source>
-        <translation type="unfinished"></translation>
+        <translation>モニター %1: %2×%3 ピクセル、システムの拡大率 %4%</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="188"/>
         <source>%1 adapts to this computer</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 をこのコンピューターに合わせます</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="199"/>
         <source>%1 has adjusted itself to this computer</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 をこのコンピューターに合わせて調整しました</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="205"/>
         <source>Processor: %1, %2 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>プロセッサー: %1、%2 スレッド</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="206"/>
         <source>System: %1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>システム: %1 (%2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="207"/>
         <source>Memory: %1 GB</source>
-        <translation type="unfinished"></translation>
+        <translation>メモリ: %1 GB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="210"/>
         <source>not detected</source>
-        <translation type="unfinished"></translation>
+        <translation>検出されません</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="211"/>
         <source>, %1 MB dedicated</source>
-        <translation type="unfinished"></translation>
+        <translation>、専用 %1 MB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="212"/>
         <source>, %1 MB shared</source>
-        <translation type="unfinished"></translation>
+        <translation>、共有 %1 MB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="214"/>
         <source>, current load %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>、現在の負荷 %1%</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="215"/>
         <source>Graphics card: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>グラフィックカード: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="219"/>
         <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8デコーダー: superldpc、高速なAVX2版</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
         <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8デコーダー: superldpc、AVX2非対応プロセッサー向けSSE2版 (デコード結果は同じ、やや低速)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="222"/>
         <source>Multithread FT8 decoder: %1 of %2 threads, to avoid using too much memory</source>
-        <translation type="unfinished"></translation>
+        <translation>マルチスレッドFT8デコーダー: メモリを使いすぎないよう %2 スレッド中 %1 スレッドを使用</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
         <source>Multithread FT8 decoder: all %1 available threads</source>
-        <translation type="unfinished"></translation>
+        <translation>マルチスレッドFT8デコーダー: 利用可能な %1 スレッドすべてを使用</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="224"/>
         <source>Memory: audio buffers allocated only when needed; chat, aircraft and satellites loaded only when you open their window</source>
-        <translation type="unfinished"></translation>
+        <translation>メモリ: オーディオバッファーは必要なときだけ確保。チャット、航空機、衛星はそのウィンドウを開いたときだけ読み込み</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="225"/>
         <source>Interface: operating system scale for each monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>インターフェース: モニターごとにOSの拡大率を使用</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="229"/>
         <source>Waterfall and spectrum: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ウォーターフォールとスペクトラム: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="230"/>
         <source>If free RAM drops below 500 MB: first the waterfall goes back to the CPU, then fewer FT8 threads, then G7VRD pauses</source>
-        <translation type="unfinished"></translation>
+        <translation>空きRAMが500 MBを下回ると: まずウォーターフォールをCPU描画に戻し、次にFT8スレッドを減らし、最後にG7VRDを一時停止します</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="233"/>
         <source>On %1 some recent network functions may not be available</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 では最近のネットワーク機能の一部が使えない場合があります</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="245"/>
         <source>What I found</source>
-        <translation type="unfinished"></translation>
+        <translation>検出した内容</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="246"/>
         <source>How I adjusted</source>
-        <translation type="unfinished"></translation>
+        <translation>行った調整</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="247"/>
         <source>You can change these choices in Configuration: your choices always take precedence. This notice reappears only if the computer or the monitors change.</source>
-        <translation type="unfinished"></translation>
+        <translation>これらの選択は「設定」で変更できます。ユーザーの選択が常に優先されます。この通知はコンピューターまたはモニターが変わった場合にのみ再表示されます。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="251"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="262"/>
         <source>Closing the program</source>
-        <translation type="unfinished"></translation>
+        <translation>プログラムの終了</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="273"/>
         <source>Do you want to close %1?</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 を終了しますか?</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="276"/>
         <source>Thank you for using me: I hope I was useful.</source>
-        <translation type="unfinished"></translation>
+        <translation>ご利用ありがとうございました。お役に立てていれば幸いです。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="286"/>
         <source>Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>はい</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="287"/>
         <source>No</source>
-        <translation type="unfinished"></translation>
+        <translation>いいえ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="224"/>
         <source>drawn by the CPU (your choice)</source>
-        <translation type="unfinished"></translation>
+        <translation>CPUで描画 (ユーザーの選択)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="225"/>
         <source>drawn by the CPU: OpenGL not available</source>
-        <translation type="unfinished"></translation>
+        <translation>CPUで描画: OpenGLが利用できません</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="226"/>
         <source>drawn by the GPU (your choice)</source>
-        <translation type="unfinished"></translation>
+        <translation>GPUで描画 (ユーザーの選択)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="227"/>
         <source>drawn by the CPU: only a software graphics driver is present</source>
-        <translation type="unfinished"></translation>
+        <translation>CPUで描画: ソフトウェアグラフィックドライバーしかありません</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
-        <translation type="unfinished"></translation>
+        <translation>CPUで描画: RAMが3 GB未満</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="231"/>
         <source>drawn by the CPU: the GPU is already %1% busy</source>
-        <translation type="unfinished"></translation>
+        <translation>CPUで描画: GPUがすでに %1% 使用中</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="232"/>
         <source>drawn by the GPU (OpenGL)</source>
-        <translation type="unfinished"></translation>
+        <translation>GPUで描画 (OpenGL)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="32"/>
         <source>aircraft in the common volume now</source>
-        <translation type="unfinished"></translation>
+        <translation>現在コモンボリューム内に航空機あり</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="33"/>
         <source>aircraft within 3 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>3分以内に航空機あり</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="34"/>
         <source>aircraft aligned with the path but not high enough</source>
-        <translation type="unfinished"></translation>
+        <translation>パス上に航空機がありますが高度が足りません</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="181"/>
         <source>met.</source>
-        <translation type="unfinished"></translation>
+        <translation>流星</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="181"/>
         <source>air.</source>
-        <translation type="unfinished"></translation>
+        <translation>航空機</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="194"/>
         <source>waiting for audio (MSK144, monitor on)</source>
-        <translation type="unfinished"></translation>
+        <translation>オーディオ待ち (MSK144、モニターオン)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="105"/>
         <source>priority queue %1</source>
-        <translation type="unfinished"></translation>
+        <translation>優先キュー %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="115"/>
         <source>calls me, %1 km</source>
-        <translation type="unfinished"></translation>
+        <translation>自局を呼び出し中、%1 km</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="115"/>
         <source>calls me</source>
-        <translation type="unfinished"></translation>
+        <translation>自局を呼び出し中</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="126"/>
         <source>new DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>新DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="130"/>
         <source>new grid on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドで新グリッド</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="130"/>
         <source>new on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドで新規</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="134"/>
         <source>farthest, %1 km</source>
-        <translation type="unfinished"></translation>
+        <translation>最遠、%1 km</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="257"/>
         <source>Receive level in MS modes: adjust Vol RX (or the radio&apos;s volume) until the noise sits at 0 dB, with the radio&apos;s AGC off</source>
-        <translation type="unfinished"></translation>
+        <translation>MSモードの受信レベル: 無線機のAGCをオフにして、ノイズが0 dBになるようVol RX (または無線機の音量) を調整してください</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1681"/>
         <source>CPU load</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU負荷</translation>
     </message>
 </context>
 <context>
@@ -16665,15 +16910,15 @@ Click: select · right click: answer now, remove</source>
         <location filename="../widgets/QSYMessage.ui" line="72"/>
         <source>Reply 
 Yes</source>
-        <translation>返答 
-Yes</translation>
+        <translation>返信 
+はい</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="92"/>
         <source>Reply 
 No</source>
-        <translation>返答 
-No</translation>
+        <translation>返信 
+いいえ</translation>
     </message>
 </context>
 <context>
@@ -16835,8 +17080,8 @@ No</translation>
         <location filename="../widgets/QSYMessageCreator.ui" line="1728"/>
         <source>Send
 Message</source>
-        <translation>送信
-メッセージ</translation>
+        <translation>メッセージ
+送信</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="691"/>
@@ -17043,12 +17288,12 @@ Message</source>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2114"/>
         <source>Please QSL via LoTW</source>
-        <translation>QSLはLotW経由でお願いします</translation>
+        <translation>QSLはLoTW経由でお願いします</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2198"/>
         <source>Send Message</source>
-        <translation>メッセージを送ってください</translation>
+        <translation>メッセージを送信</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.cpp" line="35"/>
@@ -17079,107 +17324,107 @@ Message</source>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="38"/>
         <source>Timed out waiting for the full receive handoff. </source>
-        <translation type="unfinished"></translation>
+        <translation>受信ハンドオフ全体の完了待ちでタイムアウトしました。 </translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="78"/>
         <source>Required FT8 or monitoring control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>必要なFT8またはモニター用のコントロールが見つかりません。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="96"/>
         <source>Unable to configure ordinary FT8 final start.</source>
-        <translation type="unfinished"></translation>
+        <translation>通常のFT8最終開始を設定できません。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="108"/>
         <source>GUI consumed audio during the withheld second.</source>
-        <translation type="unfinished"></translation>
+        <translation>保留中の1秒間にGUIがオーディオを消費しました。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="110"/>
         <source>Backlog did not commit losslessly with a partial tail.</source>
-        <translation type="unfinished"></translation>
+        <translation>部分的な末尾を含むバックログがロスなくコミットされませんでした。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="114"/>
         <source>Partial tail was not delivered exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>部分的な末尾がちょうど1回だけ配信されませんでした。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="117"/>
         <source>Repeated flush duplicated the partial tail.</source>
-        <translation type="unfinished"></translation>
+        <translation>フラッシュの繰り返しで部分的な末尾が重複しました。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="127"/>
         <source>A was rejected or a final was submitted by 14.05 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aが拒否されたか、14.05秒までに最終パスが送信されました。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="134"/>
         <source>Obsolete A entered DSP or submitted a final pass.</source>
-        <translation type="unfinished"></translation>
+        <translation>古いAがDSPに入ったか、最終パスを送信しました。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="140"/>
         <source>B did not begin with its first complete block at zero.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bが位置ゼロの最初の完全なブロックから始まりませんでした。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="144"/>
         <source>B stopped advancing after rollover.</source>
-        <translation type="unfinished"></translation>
+        <translation>ロールオーバー後にBが進まなくなりました。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="152"/>
         <source>Delayed A/B handoff did not reject A and commit B.</source>
-        <translation type="unfinished"></translation>
+        <translation>遅延したA/Bハンドオフで、Aが拒否されずBがコミットされませんでした。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="156"/>
         <source>All three receive handoff stages passed.</source>
-        <translation type="unfinished"></translation>
+        <translation>受信ハンドオフの3段階すべてに合格しました。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="172"/>
         <source>scenario=%1 capture=%2 epoch=%3 obsolete=%4 committed=%5 accepted=%6 rejected=%7 rejected-end=%8 final-submissions=%9 generation=%10</source>
-        <translation type="unfinished"></translation>
+        <translation>scenario=%1 capture=%2 epoch=%3 obsolete=%4 committed=%5 accepted=%6 rejected=%7 rejected-end=%8 final-submissions=%9 generation=%10</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="196"/>
         <source>Unable to command the audio fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>オーディオのテスト用フィクスチャーを操作できません。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="209"/>
         <source>Capture checkpoint failed: acknowledged=%1 error=%2</source>
-        <translation type="unfinished"></translation>
+        <translation>キャプチャーのチェックポイントに失敗しました: acknowledged=%1 error=%2</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="223"/>
         <source>%1 range=[%2,%3) epoch=%4</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 range=[%2,%3) epoch=%4</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="230"/>
         <source>Current-period audio was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>現在の周期のオーディオが拒否されました。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="232"/>
         <source>Rejected A ranges lost their epoch or continuity.</source>
-        <translation type="unfinished"></translation>
+        <translation>拒否されたAの範囲でエポックまたは連続性が失われました。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="240"/>
         <source>Accepted ranges changed epoch, duplicated, or skipped samples.</source>
-        <translation type="unfinished"></translation>
+        <translation>受け付けた範囲でエポックが変わったか、サンプルが重複または欠落しました。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="246"/>
         <source>Committed sample %1 was %2, expected %3.</source>
-        <translation type="unfinished"></translation>
+        <translation>コミットされたサンプル %1 は %2 でした (期待値 %3)。</translation>
     </message>
 </context>
 <context>
@@ -17224,17 +17469,18 @@ Error(%3): %4</source>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="136"/>
         <source>SSL/TLS support not installed, cannot fetch:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>SSL/TLSサポートがインストールされていないため取得できません:
+&quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="200"/>
         <source>Too many redirects: %1</source>
-        <translation>リダイレクト %1が多すぎます</translation>
+        <translation>リダイレクトが多すぎます: %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="212"/>
         <source>Redirect not followed: %1</source>
-        <translation>リダイレクトができません %1</translation>
+        <translation>リダイレクトをたどりませんでした: %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="241"/>
@@ -17264,9 +17510,9 @@ Error(%2): %3</source>
         <source>Cannot write to file:
 &quot;%1&quot;
 Error(%2): %3</source>
-        <translation>ファイルへ書き込みできなせん:
+        <translation>ファイルに書き込めません:
 &quot;%1&quot;
-エラー(%2): (%3)</translation>
+エラー(%2): %3</translation>
     </message>
 </context>
 <context>
@@ -17295,7 +17541,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../SampleDownloader.cpp" line="109"/>
         <source>Base URL for samples:</source>
-        <translation>サンプルのURL:</translation>
+        <translation>サンプルのベースURL:</translation>
     </message>
     <message>
         <source>Only use HTTP:</source>
@@ -17423,7 +17669,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Audio/soundout.cpp" line="377"/>
         <source>No audio output stream is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>有効なオーディオ出力ストリームがありません。</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="424"/>
@@ -17461,12 +17707,12 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/SplashScreen.cpp" line="35"/>
         <source>NBMODES-IC8TEM — Welcome</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-IC8TEM — ようこそ</translation>
     </message>
     <message>
         <location filename="../widgets/SplashScreen.cpp" line="38"/>
         <source>NBMODES-IC8TEM startup information. Esc to close.</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-IC8TEM 起動時の情報。Escで閉じます。</translation>
     </message>
 </context>
 <context>
@@ -17484,7 +17730,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.cpp" line="616"/>
         <source>&amp;Offset (MHz):</source>
-        <translation>オフセットMHｚ(&amp;O):</translation>
+        <translation>オフセット (MHz)(&amp;O):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="617"/>
@@ -17507,12 +17753,12 @@ Error(%2): %3</source>
     <message>
         <location filename="../models/StationList.cpp" line="385"/>
         <source>= RX</source>
-        <translation type="unfinished"></translation>
+        <translation>= RX</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="390"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation type="unfinished"></translation>
+        <translation>送信時のトランスバーターオフセット (受信時と異なる場合。Split Operation RigまたはFake Itで使用)。RXオフセットと同じ = RXと同じ。</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="413"/>
@@ -17537,7 +17783,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../models/StationList.cpp" line="438"/>
         <source>TX offset</source>
-        <translation type="unfinished"></translation>
+        <translation>TXオフセット</translation>
     </message>
 </context>
 <context>
@@ -17545,142 +17791,142 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="34"/>
         <source>Show frequencies already in my list</source>
-        <translation type="unfinished"></translation>
+        <translation>リストに登録済みの周波数も表示</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="35"/>
         <source>New suggestions only</source>
-        <translation type="unfinished"></translation>
+        <translation>新しい候補のみ</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="36"/>
         <source>Show selected only</source>
-        <translation type="unfinished"></translation>
+        <translation>選択したもののみ表示</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="40"/>
         <source>Add suggested frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>推奨周波数を追加</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="44"/>
         <source>Select the frequencies to add to your working list.</source>
-        <translation type="unfinished"></translation>
+        <translation>作業リストに追加する周波数を選択してください。</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="47"/>
         <source>All bands</source>
-        <translation type="unfinished"></translation>
+        <translation>全バンド</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="48"/>
         <source>All modes</source>
-        <translation type="unfinished"></translation>
+        <translation>全モード</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="49"/>
         <source>Filter suggested frequencies by band</source>
-        <translation type="unfinished"></translation>
+        <translation>推奨周波数をバンドで絞り込み</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="50"/>
         <source>Filter suggested frequencies by mode</source>
-        <translation type="unfinished"></translation>
+        <translation>推奨周波数をモードで絞り込み</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="71"/>
         <source>Band:</source>
-        <translation type="unfinished"></translation>
+        <translation>バンド:</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="74"/>
         <source>Mode:</source>
-        <translation type="unfinished"></translation>
+        <translation>モード:</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="83"/>
         <source>Suggested frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>推奨周波数</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="84"/>
         <source>Check individual frequencies to add them to your working list.</source>
-        <translation type="unfinished"></translation>
+        <translation>作業リストに追加する周波数を個別にチェックしてください。</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="94"/>
         <source>Add selected</source>
-        <translation type="unfinished"></translation>
+        <translation>選択したものを追加</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>追加</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>バンド</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>モード</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Region</source>
-        <translation type="unfinished"></translation>
+        <translation>地域</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
         <source>Dial frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>ダイヤル周波数</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
         <source>Description</source>
-        <translation type="unfinished"></translation>
+        <translation>説明</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
         <source>Status</source>
-        <translation type="unfinished"></translation>
+        <translation>状態</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="203"/>
         <source>Add %1 MHz, %2, %3</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 MHz、%2、%3 を追加</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="214"/>
         <source>Add selected (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>選択したものを追加 (%1)</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="231"/>
         <source> MHz</source>
-        <translation type="unfinished"></translation>
+        <translation> MHz</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="233"/>
         <source>Already in your working list</source>
-        <translation type="unfinished"></translation>
+        <translation>作業リストに登録済み</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="234"/>
         <source>New</source>
-        <translation type="unfinished"></translation>
+        <translation>新規</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="249"/>
         <source>No suggested frequencies match these filters.</source>
-        <translation type="unfinished"></translation>
+        <translation>この条件に一致する推奨周波数はありません。</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="250"/>
         <source>Your working list already contains every shipped frequency suggestion.</source>
-        <translation type="unfinished"></translation>
+        <translation>作業リストには付属の推奨周波数がすべて登録済みです。</translation>
     </message>
 </context>
 <context>
@@ -17748,7 +17994,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="191"/>
         <source>ProxyAuthenticationRequired</source>
-        <translation>ProxyAuthenticationが必要</translation>
+        <translation>プロキシ認証が必要</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="192"/>
@@ -17789,7 +18035,7 @@ Error(%2): %3</source>
         <location filename="../Transceiver/TCITransceiver.cpp" line="199"/>
         <source>SslInternal</source>
         <translatorcomment>Not sure what this means</translatorcomment>
-        <translation>SslInternal</translation>
+        <translation>SSL内部エラー</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="200"/>
@@ -17809,7 +18055,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="340"/>
         <source>UnknownSocketError</source>
-        <translation type="unfinished"></translation>
+        <translation>不明なソケットエラー</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="341"/>
@@ -17819,7 +18065,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="516"/>
         <source>TCI connection closed during startup</source>
-        <translation type="unfinished"></translation>
+        <translation>起動中にTCI接続が切断されました</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="520"/>
@@ -17852,28 +18098,28 @@ Error(%2): %3</source>
         <location filename="../Transceiver/TCITransceiver.cpp" line="762"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1743"/>
         <source>TCI sent an invalid VFO frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>TCIが無効なVFO周波数を送ってきました</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1444"/>
         <source>TCI: not connected to the TCI server (ExpertSDR/Thetis): check the address and that TCI is enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI: TCIサーバー (ExpertSDR/Thetis) に接続されていません。アドレスとTCIが有効になっているかを確認してください</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1445"/>
         <source>TCI: the SDR program is not started (press Start/Power in ExpertSDR/Thetis)</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI: SDRプログラムが起動していません (ExpertSDR/ThetisでStart/Powerを押してください)</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1446"/>
         <source>TCI: the SDR program is not ready yet</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI: SDRプログラムの準備がまだできていません</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1475"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1477"/>
         <source>TCI failed to set ptt</source>
-        <translation>TCIがPTTをセット失敗</translation>
+        <translation>TCI: PTTを設定できません</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1485"/>
@@ -17884,22 +18130,22 @@ Error(%2): %3</source>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1517"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1525"/>
         <source>TCI failed set rxfreq</source>
-        <translation>TCIが周波数を設定できず</translation>
+        <translation>TCI: 受信周波数を設定できません</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1571"/>
         <source>TCI failed to enable split</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI: スプリットを有効にできません</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1588"/>
         <source>TCI failed set txfreq</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI: 送信周波数を設定できません</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1608"/>
         <source>TCI failed to disable split</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI: スプリットを無効にできません</translation>
     </message>
     <message>
         <source>TCI failed set mode</source>
@@ -17913,12 +18159,12 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1855"/>
         <source>TCI source commitment; playout evidence is protocol-send dead reckoning, not DAC confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>TCIソースへの確定。再生の根拠はプロトコル送信からの推測 (dead reckoning) であり、DACでの確認ではありません</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1925"/>
         <source>TCI WebSocket send progress; no radio DAC or RF playback confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI WebSocket送信の進行状況。無線機のDACやRF再生の確認ではありません</translation>
     </message>
 </context>
 <context>
@@ -17934,162 +18180,162 @@ Error(%2): %3</source>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="37"/>
         <source>Timed out waiting for %1 WAV decoding.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 WAVデコードの待機中にタイムアウトしました。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="47"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>予期しないモーダルウィンドウ: %1</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="51"/>
         <source>Decoder backend failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダーバックエンドの障害: %1</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="62"/>
         <source>%1 decoding did not resume after the decoder restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダー再起動後に %1 のデコードが再開しませんでした。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="69"/>
         <source>Manual decoding did not start after the decoder restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダー再起動後に手動デコードが開始しませんでした。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="73"/>
         <source>Decoder backend restarted during the test.</source>
-        <translation type="unfinished"></translation>
+        <translation>テスト中にデコーダーバックエンドが再起動しました。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="83"/>
         <source>%1 decode cycle was aborted.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 のデコードサイクルが中断されました。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="90"/>
         <source>Unexpected %1 decode cycle %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>予期しない %1 デコードサイクル %2。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="101"/>
         <source>A short silent %1 WAV displayed a stale decode: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>無音の短い %1 WAVで古いデコード結果が表示されました: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="119"/>
         <source>Incorrect %1 UTC in displayed line: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>表示行の %1 UTCが正しくありません: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="126"/>
         <source>The %1 message was absent from the decode display.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 メッセージがデコード表示にありませんでした。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="141"/>
         <source>A WAV file and an expected message are required.</source>
-        <translation type="unfinished"></translation>
+        <translation>WAVファイルと期待するメッセージが必要です。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="165"/>
         <source>A required %1 GUI control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>必要な %1 のGUIコントロールが見つかりません。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="188"/>
         <source>The noise blanker control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>ノイズブランカーのコントロールが見つかりません。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="195"/>
         <source>The FST4 search controls were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>FST4の検索コントロールが見つかりません。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="202"/>
         <source>The FST4W frequency control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>FST4Wの周波数コントロールが見つかりません。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="214"/>
         <source>Unable to configure ordinary %1A decoding.</source>
-        <translation type="unfinished"></translation>
+        <translation>通常の %1A デコードを設定できません。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="226"/>
         <source>Unable to create the short WAV fixture directory.</source>
-        <translation type="unfinished"></translation>
+        <translation>短いWAV用のフィクスチャーディレクトリを作成できません。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="236"/>
         <source>Unable to load the short %1 WAV: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>短い %1 WAVを読み込めません: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="249"/>
         <source>The WAV load controls were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>WAV読み込み用のコントロールが見つかりません。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="259"/>
         <source>The short %1 WAV did not become ready for manual decoding.</source>
-        <translation type="unfinished"></translation>
+        <translation>短い %1 WAVが手動デコード可能な状態になりませんでした。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="276"/>
         <source>Manual decoding did not start for the short %1 WAV.</source>
-        <translation type="unfinished"></translation>
+        <translation>短い %1 WAVの手動デコードが開始しませんでした。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="285"/>
         <source>%1 monitoring was not ready to resume after WAV loading.</source>
-        <translation type="unfinished"></translation>
+        <translation>WAV読み込み後、%1 のモニターを再開できる状態になりませんでした。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="292"/>
         <source>%1 monitoring did not restore live decode controls.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 のモニターでライブデコードのコントロールが復元されませんでした。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="305"/>
         <source>%1 accepted a stale manual repeat after resuming live monitoring.</source>
-        <translation type="unfinished"></translation>
+        <translation>ライブモニター再開後に %1 が古い手動リピートを受け付けました。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="318"/>
         <source>Cycle %1 did not display the expected message: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>サイクル %1 で期待したメッセージが表示されませんでした: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="332"/>
         <source>%1 decoding did not return to an idle disk-data state.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 のデコードがディスクデータのアイドル状態に戻りませんでした。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="340"/>
         <source>Unable to start the %1 WAV load.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 WAVの読み込みを開始できません。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="379"/>
         <source>%1 accepted a repeat with an incompatible reception period.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 が互換性のない受信周期のリピートを受け付けました。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="402"/>
         <source>Manual decoding did not start before the decoder restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダー再起動前に手動デコードが開始しませんでした。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="407"/>
         <source>The decoder restart was refused.</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダーの再起動が拒否されました。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="412"/>
         <source>The decoder restart did not abort the active %1 cycle.</source>
-        <translation type="unfinished"></translation>
+        <translation>デコーダーの再起動で実行中の %1 サイクルが中断されませんでした。</translation>
     </message>
 </context>
 <context>
@@ -18165,12 +18411,12 @@ Error(%2): %3</source>
         <location filename="../widgets/widegraph.ui" line="414"/>
         <source>Ref Spec</source>
         <translatorcomment>日本語難しい</translatorcomment>
-        <translation></translation>
+        <translation>基準スペクトラム</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="666"/>
         <source>Smoothing of Linear Average spectrum</source>
-        <translation>スペクトラム平滑化</translation>
+        <translation>線形平均スペクトラムの平滑化</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="675"/>
@@ -18185,7 +18431,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/widegraph.ui" line="74"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;コントロール&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="213"/>
@@ -18207,7 +18453,7 @@ Error(%2): %3</source>
         <location filename="../widgets/widegraph.ui" line="275"/>
         <location filename="../widgets/widegraph.ui" line="279"/>
         <source>Off</source>
-        <translation>Off</translation>
+        <translation>オフ</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="284"/>
@@ -18232,17 +18478,17 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/widegraph.ui" line="372"/>
         <source>Bars</source>
-        <translation>Bars</translation>
+        <translation>バー</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="385"/>
         <source>Freq</source>
-        <translation>Freq</translation>
+        <translation>周波数</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="411"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Apply a saved reference spectrum to flatten the received passband. Available after a reference spectrum has been measured.  (Not yet fully implemented.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;保存したリファレンススペクトラムを適用して受信パスバンドを平坦化します。リファレンススペクトラムを測定した後に使用できます。（未完成の機能です）&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="423"/>
@@ -18252,12 +18498,12 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/widegraph.ui" line="430"/>
         <source>Current</source>
-        <translation>標準</translation>
+        <translation>現在</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="435"/>
         <source>Cumulative</source>
-        <translation>累加</translation>
+        <translation>累積</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="440"/>
@@ -18337,48 +18583,48 @@ Error(%2): %3</source>
         <location filename="../widgets/widegraph.cpp" line="185"/>
         <location filename="../widgets/widegraph.cpp" line="187"/>
         <source>User Defined</source>
-        <translation>ユーサー定義</translation>
+        <translation>ユーザー定義</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="57"/>
         <source>Click: RX frequency&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;Right-click: TX DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+click: RX and TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Double-click: decode there (Deep)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: DF tolerance at maximum, centred at mid band</source>
-        <translation type="unfinished"></translation>
+        <translation>クリック: RX周波数&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;右クリック: TX DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+クリック: RXとTX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;ダブルクリック: その位置でデコード (Deep)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: DF許容範囲を最大にしてバンド中央に設定</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="72"/>
         <location filename="../widgets/widegraph.cpp" line="93"/>
         <source>Spectrum</source>
-        <translation type="unfinished"></translation>
+        <translation>スペクトラム</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="74"/>
         <source>separate window · moves to a second monitor · position saved</source>
-        <translation type="unfinished"></translation>
+        <translation>別ウィンドウ · 2台目のモニターへ移動可能 · 位置を保存</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="79"/>
         <source>Palette</source>
-        <translation type="unfinished"></translation>
+        <translation>パレット</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="81"/>
         <source>Speed</source>
-        <translation type="unfinished"></translation>
+        <translation>速度</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="86"/>
         <source>Main window</source>
-        <translation type="unfinished"></translation>
+        <translation>メインウィンドウ</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="208"/>
         <source>Gain</source>
-        <translation type="unfinished"></translation>
+        <translation>ゲイン</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="208"/>
         <source>Zero</source>
-        <translation type="unfinished"></translation>
+        <translation>ゼロ</translation>
     </message>
     <message>
         <source>Wide Graph</source>
@@ -18412,183 +18658,183 @@ Error(%2): %3</source>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="663"/>
         <source>Repeated CALL (possible missing &lt;EOR&gt;); later fields ignored</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL が重複しています（&lt;EOR&gt; 欠落の可能性）。以降のフィールドは無視されます</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="671"/>
         <source>Unterminated ADIF descriptor</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF 記述子が閉じられていません</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="686"/>
         <source>Unreadable ADIF field length; scanning resumes at the next descriptor</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF フィールド長を読み取れません。次の記述子から読み取りを再開します</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="692"/>
         <source>Malformed datatype suffix; declared payload length retained</source>
-        <translation type="unfinished"></translation>
+        <translation>データ型サフィックスが不正です。宣言された長さを維持します</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="698"/>
         <source>Conflicting duplicate field; first readable value retained</source>
-        <translation type="unfinished"></translation>
+        <translation>重複フィールドの値が矛盾しています。最初に読み取れた値を維持します</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="870"/>
         <source>Incomplete ADIF header or record</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF ヘッダーまたはレコードが不完全です</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="871"/>
         <source>Unfinished tail not imported; end of file reached</source>
-        <translation type="unfinished"></translation>
+        <translation>ファイル末尾の未完了部分はインポートされませんでした。ファイルの終わりに達しました</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="877"/>
         <source>Header read with warnings</source>
-        <translation type="unfinished"></translation>
+        <translation>ヘッダーを読み込みました（警告あり）</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="898"/>
         <source>Contact before the log reset time (FT8 Activity)</source>
-        <translation type="unfinished"></translation>
+        <translation>ログのリセット時刻より前の交信（FT8 Activity）</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="909"/>
         <source>Contact made with another callsign (log filter)</source>
-        <translation type="unfinished"></translation>
+        <translation>別のコールサインでの交信（ログフィルター）</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="927"/>
         <source>Contact imported with unavailable fields</source>
-        <translation type="unfinished"></translation>
+        <translation>一部フィールドが使用できない状態でインポートされた交信</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="928"/>
         <source>Contact imported</source>
-        <translation type="unfinished"></translation>
+        <translation>インポートされた交信</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="933"/>
         <source>Contact skipped: CALL is unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>交信をスキップ: CALL が使用できません</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="935"/>
         <source>Missing or empty CALL</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL がないか空です</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="954"/>
         <source>Error reading ADIF file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF ファイルの読み込みエラー: %1</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="960"/>
         <source>Error opening ADIF file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF ファイルを開けません: %1</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="973"/>
         <source>%1 records imported; %2 partially imported; %3 records skipped; %4 unfinished tails. %5</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 件のレコードをインポート、%2 件を部分的にインポート、%3 件のレコードをスキップ、未完了の末尾 %4 件。%5</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="975"/>
         <source>Scan stopped early.</source>
-        <translation type="unfinished"></translation>
+        <translation>スキャンは途中で停止しました。</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="976"/>
         <source>Scan reached end of file.</source>
-        <translation type="unfinished"></translation>
+        <translation>スキャンはファイルの終わりに達しました。</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="978"/>
         <source>Line %1: %2%3. %4 %5 %6</source>
-        <translation type="unfinished"></translation>
+        <translation>行 %1: %2%3. %4 %5 %6</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="983"/>
         <source>%1 additional diagnostics omitted.</source>
-        <translation type="unfinished"></translation>
+        <translation>ほかに %1 件の診断を省略しました。</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1073"/>
         <source>Folder does not exist</source>
-        <translation type="unfinished"></translation>
+        <translation>フォルダーが存在しません</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1074"/>
         <source>Not a folder</source>
-        <translation type="unfinished"></translation>
+        <translation>フォルダーではありません</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1079"/>
         <source>Folder cannot be read or searched</source>
-        <translation type="unfinished"></translation>
+        <translation>フォルダーを読み取りまたは検索できません</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1118"/>
         <source>Folder — %1 — %2 — %3 matching files</source>
-        <translation type="unfinished"></translation>
+        <translation>フォルダー — %1 — %2 — 該当ファイル %3 件</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1121"/>
         <source>Includes subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>サブフォルダーを含む</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1122"/>
         <source>This folder only</source>
-        <translation type="unfinished"></translation>
+        <translation>このフォルダーのみ</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1125"/>
         <source>; discovery incomplete (%1 directory failures)</source>
-        <translation type="unfinished"></translation>
+        <translation>; 検索が不完全です（%1 件のディレクトリでエラー）</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1497"/>
         <source>History loaded: %1 unique worked-before entries; %2 files loaded.</source>
-        <translation type="unfinished"></translation>
+        <translation>履歴を読み込みました: 交信済みエントリ %1 件（重複なし）、ファイル %2 件を読み込みました。</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1501"/>
         <source>History loaded with warnings: %1 warnings; %2 contacts skipped; %3 partially imported; %4 unique worked-before entries.</source>
-        <translation type="unfinished"></translation>
+        <translation>履歴を読み込みました（警告あり）: 警告 %1 件、スキップした交信 %2 件、部分的にインポート %3 件、交信済みエントリ %4 件（重複なし）。</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1506"/>
         <source>Incomplete history: %1 unique worked-before entries; %2 of %3 files loaded completely; %4 incomplete; %5 failed.</source>
-        <translation type="unfinished"></translation>
+        <translation>履歴が不完全です: 交信済みエントリ %1 件（重複なし）、%3 件中 %2 件のファイルを完全に読み込み、不完全 %4 件、失敗 %5 件。</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1511"/>
         <source>History load failed: %1 unique worked-before entries; no files loaded; %2 failed.</source>
-        <translation type="unfinished"></translation>
+        <translation>履歴の読み込みに失敗しました: 交信済みエントリ %1 件（重複なし）、読み込んだファイルなし、失敗 %2 件。</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1516"/>
         <source> The primary log was absent when scanned.</source>
-        <translation type="unfinished"></translation>
+        <translation> スキャン時にメインログが存在しませんでした。</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1519"/>
         <source> Directory discovery failures: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation> ディレクトリ検索のエラー: %1。</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1523"/>
         <source>Folder matches may overlap; the overall loaded count represents unique files.</source>
-        <translation type="unfinished"></translation>
+        <translation>フォルダーの該当範囲は重複することがあります。全体の読み込み件数は重複しないファイル数です。</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1536"/>
         <location filename="../logbook/WorkedBefore.cpp" line="1561"/>
         <source>Loading history… Previous results remain in use until loading completes.</source>
-        <translation type="unfinished"></translation>
+        <translation>履歴を読み込み中… 読み込みが完了するまで以前の結果を使用します。</translation>
     </message>
 </context>
 <context>
@@ -18666,17 +18912,17 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="160"/>
         <source>Full call in Tx1</source>
-        <translation></translation>
+        <translation>Tx1 にフルコール</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="165"/>
         <source>Full call in Tx3</source>
-        <translation></translation>
+        <translation>Tx3 にフルコール</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="170"/>
         <source>Full call in Tx5 only</source>
-        <translation></translation>
+        <translation>Tx5 のみにフルコール</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="190"/>
@@ -18705,7 +18951,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="308"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to have decodes for a new period start at the top of the Band Activity window and not scroll off the top when the window is full.&lt;/p&gt;&lt;p&gt;This is to aid selecting decodes to double-click while decoding is still in progress. Use the Band Activity vertical scroll bar to reveal decodes past the bottom of the window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;チェックすると新しいメッセージがバンド状況ウィンドウの一番上から表示され、ウィンドウがいっぱいになってもスクロールアウトされません. デコード中にダブルクリックしやすくなります. 縦のスクロールバーを使ってスクロールダウンすることで以前のメッセージを見てください.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;チェックすると新しい期間のデコードがバンド状況ウィンドウの一番上から表示され、ウィンドウがいっぱいになっても上へスクロールアウトしません.&lt;/p&gt;&lt;p&gt;デコード中でもダブルクリックで選択しやすくなります. ウィンドウ下に隠れたデコードは縦スクロールバーで表示してください.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="311"/>
@@ -18773,12 +19019,12 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="555"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of minutes before unattended transmissions are aborted&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ユーサーが離れてから自動送信を解除するまでの分数&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;無人の自動送信を中止するまでの分数&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="561"/>
         <source>Disabled</source>
-        <translation>解除</translation>
+        <translation>無効</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="564"/>
@@ -18872,7 +19118,7 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="244"/>
         <source>Show &amp;DXCC, grid, and worked-before status    </source>
-        <translation>&amp;DXCC, グリッド, workedの状況を表示    </translation>
+        <translation>DXCC、グリッド、交信済み状況を表示(&amp;D)    </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="274"/>
@@ -18922,7 +19168,7 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="447"/>
         <source>Calling CQ forces Call 1st</source>
-        <translation>コール 1stをセットしてCQを出す</translation>
+        <translation>CQ を出すと Call 1st を強制</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="454"/>
@@ -18947,12 +19193,12 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="474"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow automatic Doppler tracking and split/Fake It/XIT to correct the transmit frequency while transmitting, including corrections of tens of kHz on microwave bands.&lt;/p&gt;&lt;p&gt;This option does not allow nominal dial or band changes while transmitting or tuning. Leave it unchecked if your rig cannot accept frequency-setting CAT commands while transmitting; WSJT-X will then make one midpoint Doppler correction before transmission starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;送信中に自動ドップラー追尾やスプリット/Fake It/XIT による送信周波数の補正を許可します。マイクロ波帯での数十 kHz の補正も含みます。&lt;/p&gt;&lt;p&gt;このオプションでも、送信中やチューン中に基本のダイヤル周波数やバンドを変更することはできません。無線機が送信中に周波数設定の CAT コマンドを受け付けない場合はチェックを外してください。その場合、WSJT-X は送信開始前に中間時点のドップラー補正を 1 回だけ行います。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="477"/>
         <source>Allow Tx-frequency corrections while transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>送信中の送信周波数補正を許可</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="500"/>
@@ -18972,7 +19218,7 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="513"/>
         <source>Tune watchdog timeout</source>
-        <translation type="unfinished"></translation>
+        <translation>チューンウォッチドッグのタイムアウト</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="516"/>
@@ -18987,7 +19233,7 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="558"/>
         <source>Tx watchdog timeout</source>
-        <translation type="unfinished"></translation>
+        <translation>送信ウォッチドッグのタイムアウト</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="597"/>
@@ -18997,7 +19243,7 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="613"/>
         <source>CW ID interval</source>
-        <translation type="unfinished"></translation>
+        <translation>CW ID 間隔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="622"/>
@@ -19082,7 +19328,7 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="740"/>
         <source>DXCC alignment spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC 整列の間隔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="756"/>
@@ -19107,7 +19353,7 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="776"/>
         <source>Distance and azimuth alignment spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>距離・方位整列の間隔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="789"/>
@@ -19202,12 +19448,12 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="1142"/>
         <source>Se&amp;ven</source>
-        <translation></translation>
+        <translation>7(&amp;V)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1155"/>
         <source>E&amp;ight</source>
-        <translation></translation>
+        <translation>8(&amp;I)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1171"/>
@@ -19233,12 +19479,12 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="1196"/>
         <source>On&amp;e</source>
-        <translation></translation>
+        <translation>1(&amp;E)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1206"/>
         <source>T&amp;wo</source>
-        <translation></translation>
+        <translation>2(&amp;W)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1222"/>
@@ -19295,13 +19541,13 @@ a few, particularly some Kenwood rigs, require it).</source>
         <location filename="../Configuration.ui" line="1314"/>
         <location filename="../Configuration.ui" line="1357"/>
         <source>High</source>
-        <translation></translation>
+        <translation>高</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1319"/>
         <location filename="../Configuration.ui" line="1362"/>
         <source>Low</source>
-        <translation></translation>
+        <translation>低</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1327"/>
@@ -19369,7 +19615,7 @@ other hardware interface for PTT.</source>
     <message>
         <location filename="../Configuration.ui" line="1638"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select the RS-232 serial port utilised for PTT control, this option is available when DTR or RTS is selected above as a transmit method.&lt;/p&gt;&lt;p&gt;This port can be the same one as the one used for CAT control.&lt;/p&gt;&lt;p&gt;For some interface types the special value CAT may be chosen, this is used for non-serial CAT interfaces that can control serial port control lines remotely (OmniRig for example).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PTT制御に使うシリアルポートを選択. このオプションはDTRまたはRTSでPTTを制御する場合に有効となります.&lt;/p&gt;&lt;p&gt;CAT制御のシリアルポートと同じポートでも構いません.&lt;/p&gt;&lt;p&gt;いくつかの特殊なインターフェイスでは特別なCATを選択します。そればリモートコントロールに使われたりします（例：OmniRig）.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PTT制御に使うRS-232シリアルポートを選択. このオプションはDTRまたはRTSでPTTを制御する場合に有効となります.&lt;/p&gt;&lt;p&gt;CAT制御のシリアルポートと同じポートでも構いません.&lt;/p&gt;&lt;p&gt;一部のインターフェイスでは特別な値 CAT を選択できます. これはシリアルポートの制御線をリモートで操作できる非シリアルのCATインターフェイス（例：OmniRig）で使います.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="905"/>
@@ -19547,13 +19793,12 @@ transmitting periods.</source>
     <message>
         <location filename="../Configuration.ui" line="2770"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When sending updates to a multicast group address it is necessary to specify which network interface(s) to send them to. If the loop-back interface is multicast capable then at least that one will be selected.&lt;/p&gt;&lt;p&gt;For most users the loop-back interface is all that is needed, that will allow multiple other applications on the same machine to interoperate with WSJT-X. If applications running on other hosts are to receive status updates then a suitable network interface should be used.&lt;/p&gt;&lt;p&gt;On some Linux systems it may be necessary to enable multicast on the loop-back network interface.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;マルチキャストグループアドレスにデータを送る場合はどのネットワークインターフェイスを使うかを指定する必要があります.&lt;/p&gt;&lt;p&gt;ほとんどのユーザーにはループバックインターフェイスだけ指定すれば問題ありません.そうすれば、同一PC上で走る他のアプリはWSJT-Xとデータをやり取りできます.もしほかのPCで走るアプリがデータを受信しなければならない場合は正しいネットワークインターフェイスを指定しなければなりません.&lt;/p&gt;&lt;p&gt;
-いくつかのLinuxシステムではループバックネットワークインターフェイスでマルチキャスト機能をオンにしなければならないかもしれません.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;マルチキャストグループアドレスにデータを送る場合はどのネットワークインターフェイスを使うかを指定する必要があります. ループバックインターフェイスがマルチキャスト対応であれば、少なくともそれが選択されます.&lt;/p&gt;&lt;p&gt;ほとんどのユーザーにはループバックインターフェイスだけ指定すれば問題ありません. そうすれば、同一PC上で走る他のアプリはWSJT-Xとデータをやり取りできます. もしほかのPCで走るアプリがデータを受信しなければならない場合は正しいネットワークインターフェイスを指定しなければなりません.&lt;/p&gt;&lt;p&gt;いくつかのLinuxシステムではループバックネットワークインターフェイスでマルチキャスト機能をオンにしなければならないかもしれません.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2787"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sets the number or router hops that multicast datagrams are allowed to make. Almost everyone should set this to 1 to keep outgoing multicast traffic withn the local subnet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;マルチキャストパケットを配信するホップ数を設定.、マルチキャストパケットがローカルサブネット内だけに配信されるように、ほとんどのケースでここは1を設定すればよいでしょう.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;マルチキャストパケットが通過できるルーターのホップ数を設定. マルチキャストパケットがローカルサブネット内だけに配信されるように、ほとんどのケースでここは1を設定すればよいでしょう.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2777"/>
@@ -19662,7 +19907,7 @@ both here.</source>
     <message>
         <location filename="../Configuration.ui" line="1830"/>
         <source>Rig Data</source>
-        <translation></translation>
+        <translation>リグデータ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1836"/>
@@ -19692,12 +19937,12 @@ both here.</source>
     <message>
         <location filename="../Configuration.ui" line="1967"/>
         <source>Output audio channel</source>
-        <translation type="unfinished"></translation>
+        <translation>出力オーディオチャンネル</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1997"/>
         <source>Input audio channel</source>
-        <translation type="unfinished"></translation>
+        <translation>入力オーディオチャンネル</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2054"/>
@@ -19725,7 +19970,7 @@ both here.</source>
     <message>
         <location filename="../Configuration.ui" line="2089"/>
         <source>TCI receive audio level</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI 受信オーディオレベル</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2098"/>
@@ -19853,7 +20098,7 @@ both here.</source>
     <message>
         <location filename="../Configuration.ui" line="2328"/>
         <source>New &amp;macro:</source>
-        <translation type="unfinished"></translation>
+        <translation>新しいマクロ(&amp;M):</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2338"/>
@@ -19863,22 +20108,22 @@ both here.</source>
     <message>
         <location filename="../Configuration.ui" line="2341"/>
         <source>Add Tx macro</source>
-        <translation type="unfinished"></translation>
+        <translation>送信マクロを追加</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2344"/>
         <source>Adds the entered message to the saved Tx macro list.</source>
-        <translation type="unfinished"></translation>
+        <translation>入力したメッセージを保存済み送信マクロのリストに追加します。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2351"/>
         <source>New Tx macro message</source>
-        <translation type="unfinished"></translation>
+        <translation>新しい送信マクロのメッセージ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2354"/>
         <source>Enter a saved free-text message for the Tx5 dropdown. Free-text messages are limited to 13 characters including spaces.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx5 のドロップダウンに表示するフリーテキストメッセージを入力します。フリーテキストメッセージはスペースを含めて13文字までです。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2361"/>
@@ -19987,7 +20232,7 @@ and DX Grid fields when a 73 or free text message is sent.</source>
     <message>
         <location filename="../Configuration.ui" line="2572"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to have QSOs logged automatically, when complete.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ここをチェックするとQSOが終了次第自動的にログに追加.されます.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ここをチェックするとQSOが終了次第自動的にログに追加されます.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Log automatically (contesting only)</source>
@@ -20074,7 +20319,7 @@ for assessing propagation and system performance.</source>
     <message>
         <location filename="../Configuration.ui" line="2827"/>
         <source>Accepted UDP request restores window</source>
-        <translation>ウィンドウを元に戻すUDPリクエストを受け付ける</translation>
+        <translation>UDPリクエスト受付時にウィンドウを復元</translation>
     </message>
     <message>
         <source>Secondary UDP Server (deprecated)</source>
@@ -20153,19 +20398,19 @@ for assessing propagation and system performance.</source>
         <location filename="../Configuration.ui" line="3106"/>
         <location filename="../Configuration.ui" line="3112"/>
         <source>Insert, delete, load, save, merge, or reset working frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>運用周波数の挿入、削除、読み込み、保存、結合、リセットを行います。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3109"/>
         <source>Working frequencies actions</source>
-        <translation type="unfinished"></translation>
+        <translation>運用周波数の操作</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3124"/>
         <location filename="../Configuration.ui" line="3222"/>
         <location filename="../Configuration.ui" line="3315"/>
         <source>Actions...</source>
-        <translation type="unfinished"></translation>
+        <translation>操作...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3155"/>
@@ -20181,12 +20426,12 @@ for assessing propagation and system performance.</source>
         <location filename="../Configuration.ui" line="3204"/>
         <location filename="../Configuration.ui" line="3210"/>
         <source>Insert or delete station information rows.</source>
-        <translation type="unfinished"></translation>
+        <translation>局情報の行を挿入または削除します。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3207"/>
         <source>Station information actions</source>
-        <translation type="unfinished"></translation>
+        <translation>局情報の操作</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3250"/>
@@ -20253,7 +20498,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3501"/>
         <source>Only grid Fields sought</source>
-        <translation>グリッドのみ検索</translation>
+        <translation>未交信グリッドフィールドのみ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3587"/>
@@ -20287,7 +20532,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3624"/>
         <source>Fetch Now</source>
-        <translation>データ取り込み</translation>
+        <translation>今すぐ取得</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3685"/>
@@ -20302,32 +20547,32 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3312"/>
         <source>Change colors, or restore the selected highlighting rule to its Default 1 colors and enabled state.</source>
-        <translation type="unfinished"></translation>
+        <translation>色を変更するか、選択したハイライトルールを Default 1 の色と有効状態に戻します。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3362"/>
         <source>Apply a predefined color scheme without changing enabled rules or priority.</source>
-        <translation type="unfinished"></translation>
+        <translation>有効なルールや優先順位を変えずに、あらかじめ用意された配色を適用します。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3365"/>
         <source>Color presets...</source>
-        <translation type="unfinished"></translation>
+        <translation>配色プリセット...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3375"/>
         <source>Restore colors, enabled rules, and priority order to a complete default configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>色、有効なルール、優先順位をすべて初期設定に戻します。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3378"/>
         <source>Reset highlighting...</source>
-        <translation type="unfinished"></translation>
+        <translation>ハイライトをリセット...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3418"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the check boxes to enable or disable rules. Right-click a rule to change or unset its foreground or background color, or restore its Default 1 colors and enabled state. Drag rules to change their priority; higher rules have higher priority.&lt;/p&gt;&lt;p&gt;Each foreground or background color can be set or unset. An unset color is not assigned by that rule, allowing a lower-priority rule to supply it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;チェックボックスでルールを有効/無効にします。ルールを右クリックすると、文字色や背景色の変更・未設定化、または Default 1 の色と有効状態への復元ができます。ルールをドラッグして優先順位を変更します。上にあるルールほど優先順位が高くなります。&lt;/p&gt;&lt;p&gt;文字色と背景色はそれぞれ設定または未設定にできます。未設定の色はそのルールでは割り当てられず、優先順位の低いルールの色が使われます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3641"/>
@@ -20357,7 +20602,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4191"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum number of erasure patterns for stochastic soft-decision Reed Solomon decoder is 10^(n/2).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;確率的判定の最大ランダム消去パターン数 Reed Solomon デコーダーは 10^(n/2).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;確率的軟判定 Reed Solomon デコーダーの消去パターン数の最大値は 10^(n/2) です.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4207"/>
@@ -20659,12 +20904,12 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4858"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL International Digital Contest&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL International Digital Contest&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4861"/>
         <source>ARRL Digi Contest</source>
-        <translation></translation>
+        <translation>ARRL Digi Contest</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4660"/>
@@ -20691,7 +20936,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4800"/>
         <source>FT RU Exch:</source>
-        <translation></translation>
+        <translation>FT RU ナンバー:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4379"/>
@@ -20746,7 +20991,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4465"/>
         <source>Key:</source>
-        <translation></translation>
+        <translation>キー:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4484"/>
@@ -20803,422 +21048,424 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="125"/>
         <source>Latitude:</source>
-        <translation type="unfinished"></translation>
+        <translation>緯度:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="126"/>
         <source>Home-station latitude in decimal degrees. North is positive; south is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>自局の緯度（10進数の度）。北緯は正、南緯は負の値です。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="127"/>
         <source>Longitude:</source>
-        <translation type="unfinished"></translation>
+        <translation>経度:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="128"/>
         <source>Home-station longitude in decimal degrees. East is positive; west is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>自局の経度 (10進数の度)。東経が正、西経が負です。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="196"/>
         <source>Language (requires restart):</source>
-        <translation type="unfinished"></translation>
+        <translation>言語 (再起動が必要):</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="212"/>
         <source>Select the interface language. The --language command-line option overrides this setting.</source>
-        <translation type="unfinished"></translation>
+        <translation>インターフェイスの言語を選択します。コマンドラインオプション --language はこの設定より優先されます。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="215"/>
         <source>Interface language</source>
-        <translation type="unfinished"></translation>
+        <translation>インターフェイスの言語</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
         <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>変更は NBMODES の再起動後に有効になります。このインスタンスのすべてのステーション設定で共通です。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
         <source>Changes take effect after restarting WSJT-X.</source>
-        <translation type="unfinished"></translation>
+        <translation>変更は NBMODES の再起動後に有効になります。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="406"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you double-click a decode, copy the clicked call to the clipboard, also when the double-click only puts it in the Multi Answer or Hunt queue. Automatic selections (Multi Answer, Hunt, auto-sequence) never copy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;デコードをダブルクリックすると、クリックしたコールサインをクリップボードにコピーします。ダブルクリックで Multi Answer やハントのキューに入れるだけの場合もコピーします。自動選択 (Multi Answer、ハント、自動シーケンス) ではコピーしません。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="409"/>
         <source>Double-click copies DX call to clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation>ダブルクリックで DX コールをクリップボードにコピー</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;終了時に DX Call と DX Grid を保存しません。次回の起動時には空になります。設定を切り替えるとプログラムが再起動するため、その場合も空になります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation type="unfinished"></translation>
+        <translation>終了時に DX Call と DX Grid を消去</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;シリアルポートのステータス線に接続したノーマルオープンのフットスイッチで送受信を切り替えます。Tune をクリックしたときと同様ですが、トーンは送出しません。踏むと送信、離すと受信です。フットスイッチによる送信は3分で停止します。&lt;/p&gt;&lt;p&gt;ドップラー追尾付きの手動 CW EME 用です。モードを「なし」にし、無線機を CW にしてブレークインをオフにしてください。&lt;/p&gt;&lt;p&gt;WSJT-X はこのポートの DTR をオンにするので、フットスイッチで DTR を入力ピンにつなぎ、入力ピンは約10kΩでグランドにプルダウンします。CAT や PTT に使っていないポートを使用してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
         <source>Footswitch T/R</source>
-        <translation type="unfinished"></translation>
+        <translation>フットスイッチ T/R</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1492"/>
         <source>Use footswitch</source>
-        <translation type="unfinished"></translation>
+        <translation>フットスイッチを使用</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1515"/>
         <source>Serial port the footswitch is connected to.</source>
-        <translation type="unfinished"></translation>
+        <translation>フットスイッチを接続したシリアルポート。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1528"/>
         <source>Input:</source>
-        <translation type="unfinished"></translation>
+        <translation>入力:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1538"/>
         <source>Serial port status line the footswitch drives.</source>
-        <translation type="unfinished"></translation>
+        <translation>フットスイッチが駆動するシリアルポートのステータス線。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1691"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Download the latest libhamlib-4.dll file from Hamlib SourceForge snapshots. &lt;/p&gt;&lt;p&gt;Note: This function is only available on Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hamlib の SourceForge スナップショットから最新の libhamlib-4.dll ファイルをダウンロードします。 &lt;/p&gt;&lt;p&gt;注: この機能は Windows でのみ使用できます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2066"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Receive audio via TCI. Unchecked: receive audio comes from the selected sound card.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;受信オーディオを TCI 経由で受け取ります。オフの場合、受信オーディオは選択したサウンドカードから入力されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2069"/>
         <source>TCI audio RX</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI オーディオ RX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2076"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit audio via TCI. Unchecked: transmit audio goes to the selected sound card (virtual audio cable) and the SDR transmits from its own audio source.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;送信オーディオを TCI 経由で送ります。オフの場合、送信オーディオは選択したサウンドカード (仮想オーディオケーブル) に出力され、SDR は自身のオーディオソースから送信します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2079"/>
         <source>TCI audio TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI オーディオ TX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2364"/>
         <source>Delete Tx macro</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx マクロを削除</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2367"/>
         <source>Deletes the selected Tx macro, or the focused macro if no row is selected.</source>
-        <translation type="unfinished"></translation>
+        <translation>選択した Tx マクロを削除します。行が選択されていない場合はフォーカスのあるマクロを削除します。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2374"/>
         <source>Move &amp;Up</source>
-        <translation type="unfinished"></translation>
+        <translation>上へ移動(&amp;U)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2377"/>
         <source>Move Tx macro up</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx マクロを上へ移動</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2380"/>
         <source>Moves the selected Tx macro one position earlier in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>選択した Tx マクロをリスト内で1つ前に移動します。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2387"/>
         <source>Move D&amp;own</source>
-        <translation type="unfinished"></translation>
+        <translation>下へ移動(&amp;O)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2390"/>
         <source>Move Tx macro down</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx マクロを下へ移動</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2393"/>
         <source>Moves the selected Tx macro one position later in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>選択した Tx マクロをリスト内で1つ後ろに移動します。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2403"/>
         <source>Drag and drop items to rearrange order
 Right click for item specific actions
 Click, SHIFT+Click and, CTRL+Click to select items</source>
-        <translation type="unfinished"></translation>
+        <translation>ドラッグ＆ドロップで順序を並べ替え
+右クリックで項目ごとの操作
+クリック、SHIFT+クリック、CTRL+クリックで項目を選択</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2408"/>
         <source>Saved Tx macro messages</source>
-        <translation type="unfinished"></translation>
+        <translation>保存済みの Tx マクロメッセージ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2411"/>
         <source>Saved free-text messages for the main window Tx5 dropdown. Use Move Up and Move Down or drag and drop to reorder messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>メインウィンドウの Tx5 ドロップダウン用に保存したフリーテキストメッセージ。並べ替えは「上へ移動」「下へ移動」またはドラッグ＆ドロップで行います。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2547"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add the distance between your grid and the DX grid (km or miles, as set in Display) to the comments field of the logged QSO. Nothing is added if a grid is missing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;自局のグリッドと DX のグリッド間の距離 (表示設定に従い km またはマイル) を、ログに記録する QSO のコメント欄に追加します。グリッドがない場合は何も追加しません。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2550"/>
         <source>Distance to comments</source>
-        <translation type="unfinished"></translation>
+        <translation>距離をコメントに追加</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2637"/>
         <source>PSK Reporter spotting</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK Reporter へのスポット</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2666"/>
         <source>Application connections (WSJT-X UDP)</source>
-        <translation type="unfinished"></translation>
+        <translation>アプリケーション接続 (WSJT-X UDP)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2672"/>
         <source>Exchange decodes, status, and logged contacts with companion applications.</source>
-        <translation type="unfinished"></translation>
+        <translation>デコード、ステータス、ログした交信を連携アプリケーションとやり取りします。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2687"/>
         <location filename="../Configuration.ui" line="2886"/>
         <source>Application address:</source>
-        <translation type="unfinished"></translation>
+        <translation>アプリケーションのアドレス:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2697"/>
         <source>Hostname or IPv4/IPv6 address of an application that receives WSJT-X UDP messages. Multicast group addresses are supported. Use the address from your companion application&apos;s setup instructions. Leave blank to disable this connection. PSK Reporter is configured separately above.</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X UDP メッセージを受信するアプリケーションのホスト名または IPv4/IPv6 アドレス。マルチキャストグループアドレスも使用できます。連携アプリケーションの設定手順に記載されたアドレスを使用してください。空欄にするとこの接続は無効になります。PSK Reporter は上で別に設定します。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2715"/>
         <location filename="../Configuration.ui" line="2934"/>
         <source>This address is for PSK Reporter. Enable PSK Reporter spotting above. Enter your receiving application&apos;s address here, or leave this field blank.</source>
-        <translation type="unfinished"></translation>
+        <translation>このアドレスは PSK Reporter のものです。PSK Reporter へのスポットは上で有効にしてください。ここには受信側アプリケーションのアドレスを入力するか、空欄のままにしてください。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2750"/>
         <source>Port on which the companion application receives WSJT-X UDP messages. A port of zero disables this connection.</source>
-        <translation type="unfinished"></translation>
+        <translation>連携アプリケーションが WSJT-X UDP メッセージを受信するポート。0 にするとこの接続は無効になります。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2804"/>
         <source>Allow companion applications receiving WSJT-X UDP messages to send supported requests back to WSJT-X.</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X UDP メッセージを受信する連携アプリケーションが、対応するリクエストを WSJT-X に送り返すことを許可します。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2835"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Decodes marked with ? (low confidence) are shown here but not sent to the other programs over UDP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;? (信頼度が低い) の付いたデコードはここに表示されますが、UDP で他のプログラムには送信されません。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2838"/>
         <source>Do not send low-confidence (?) decodes over UDP</source>
-        <translation type="unfinished"></translation>
+        <translation>信頼度の低い (?) デコードを UDP で送信しない</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2845"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send over UDP only CQ (and QRZ) calls and messages that contain my callsign; the other decodes stay in this program.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;UDP では CQ (と QRZ) のコール、および自局のコールサインを含むメッセージだけを送信します。その他のデコードはこのプログラム内にとどまります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2848"/>
         <source>Send over UDP only CQ and messages to me</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP では CQ と自局宛てメッセージのみ送信</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2860"/>
         <source>ADIF output (UDP)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF 出力 (UDP)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2866"/>
         <source>Send logged contacts to an application configured to receive plain ADIF records.</source>
-        <translation type="unfinished"></translation>
+        <translation>ログした交信を、プレーンな ADIF レコードを受信するよう設定したアプリケーションに送信します。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2876"/>
         <source>Send a plain ADIF record to the configured application whenever a contact is logged. This feed does not send decodes or status updates.</source>
-        <translation type="unfinished"></translation>
+        <translation>交信をログに記録するたびに、設定したアプリケーションへプレーンな ADIF レコードを送信します。このフィードではデコードやステータス更新は送信しません。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2879"/>
         <source>Enable ADIF output</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF 出力を有効にする</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2896"/>
         <source>IPv4 or IPv6 address of a logging application that receives plain ADIF records over UDP. For an application on this computer, use 127.0.0.1. Leave blank to disable forwarding. PSK Reporter is configured separately above.</source>
-        <translation type="unfinished"></translation>
+        <translation>プレーンな ADIF レコードを UDP で受信するロギングアプリケーションの IPv4 または IPv6 アドレス。このコンピュータ上のアプリケーションには 127.0.0.1 を使用します。空欄にすると転送は無効になります。PSK Reporter は上で別に設定します。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2913"/>
         <source>Port on which the logging application receives plain ADIF records over UDP. A port of zero disables forwarding.</source>
-        <translation type="unfinished"></translation>
+        <translation>ロギングアプリケーションがプレーンな ADIF レコードを UDP で受信するポート。0 にすると転送は無効になります。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3325"/>
         <source>Move the selected highlighting rule earlier in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>選択した強調表示ルールの優先順位を上げます。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3328"/>
         <source>Move Up</source>
-        <translation type="unfinished"></translation>
+        <translation>上へ移動</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3335"/>
         <source>Move the selected highlighting rule later in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>選択した強調表示ルールの優先順位を下げます。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3338"/>
         <source>Move Down</source>
-        <translation type="unfinished"></translation>
+        <translation>下へ移動</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3445"/>
         <source>Select additional ADIF files and folders to read for worked-before history. Source changes take effect when Settings is accepted with OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>交信済み履歴として読み込む追加の ADIF ファイルとフォルダを選択します。ソースの変更は設定を OK で確定したときに有効になります。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3448"/>
         <source>History sources...</source>
-        <translation type="unfinished"></translation>
+        <translation>履歴ソース…</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3458"/>
         <source>Reload the writable ADIF log and saved supplemental history sources. Pending source changes take effect after Settings OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>書き込み可能な ADIF ログと保存済みの追加履歴ソースを再読み込みします。保留中のソース変更は設定で OK を押した後に有効になります。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3486"/>
         <source>Worked-before history has not been scanned.</source>
-        <translation type="unfinished"></translation>
+        <translation>交信済み履歴はまだスキャンされていません。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3548"/>
         <location filename="../Configuration.ui" line="3568"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Highlight callsigns, grids, prefixes, or directional CQ calls with orange background color. Separate callsigns, grids, and directional calls with commas; spaces after commas are allowed. Include a trailing comma after each callsign or grid, and end each prefix with a semicolon. A leading comma is not required, and a single directional call needs no comma. Wildcards (*) are allowed after single-character prefixes to match compound-prefix entities too (e.g. ;K*;); without the wildcard, a single-character prefix only matches calls whose 2nd character is a digit. To exclude a 2- or 3-character prefix even when a wildcard would otherwise match it, place an exclamation mark before and after it (e.g. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;コールサイン、グリッド、プリフィックス、または方向指定の CQ をオレンジ色の背景で強調表示します。コールサイン、グリッド、方向指定コールはカンマで区切ります。カンマの後にスペースを入れてもかまいません。各コールサインやグリッドの後ろにはカンマを付け、各プリフィックスはセミコロンで終えてください。先頭のカンマは不要で、方向指定コールが1つだけならカンマは要りません。1文字のプリフィックスの後にはワイルドカード (*) を付けることができ、複合プリフィックスのエンティティにも一致させられます (例: ;K*;)。ワイルドカードがない場合、1文字のプリフィックスは2文字目が数字のコールにのみ一致します。ワイルドカードで一致してしまう2文字または3文字のプリフィックスを除外するには、その前後に感嘆符を付けます (例: ;K*;!KH6!KL!KP!)。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3558"/>
         <location filename="../Configuration.ui" line="3575"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Highlight callsigns, grids, prefixes, or directional CQ calls with blue background color. Separate callsigns, grids, and directional calls with commas; spaces after commas are allowed. Include a trailing comma after each callsign or grid, and end each prefix with a semicolon. A leading comma is not required, and a single directional call needs no comma. Wildcards (*) are allowed after single-character prefixes to match compound-prefix entities too (e.g. ;K*;); without the wildcard, a single-character prefix only matches calls whose 2nd character is a digit. To exclude a 2- or 3-character prefix even when a wildcard would otherwise match it, place an exclamation mark before and after it (e.g. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;コールサイン、グリッド、プリフィックス、または方向指定の CQ を青色の背景で強調表示します。コールサイン、グリッド、方向指定コールはカンマで区切ります。カンマの後にスペースを入れてもかまいません。各コールサインやグリッドの後ろにはカンマを付け、各プリフィックスはセミコロンで終えてください。先頭のカンマは不要で、方向指定コールが1つだけならカンマは要りません。1文字のプリフィックスの後にはワイルドカード (*) を付けることができ、複合プリフィックスのエンティティにも一致させられます (例: ;K*;)。ワイルドカードがない場合、1文字のプリフィックスは2文字目が数字のコールにのみ一致します。ワイルドカードで一致してしまう2文字または3文字のプリフィックスを除外するには、その前後に感嘆符を付けます (例: ;K*;!KH6!KL!KP!)。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3611"/>
         <source>LotW users CSV URL</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW ユーザー CSV の URL</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3832"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upload logged QSOs to Cloudlog or Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ログした QSO を Cloudlog または Wavelog にアップロードします。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3835"/>
         <source>Cloudlog or Wavelog</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog または Wavelog</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upload logged QSOs to Cloudlog or Wavelog. Disable this if WaveLogGate already uploads these contacts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ログした QSO を Cloudlog または Wavelog にアップロードします。WaveLogGate がすでにこれらの交信をアップロードしている場合はオフにしてください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3844"/>
         <location filename="../Configuration.ui" line="3847"/>
         <source>Upload QSOs to Cloudlog or Wavelog</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO を Cloudlog または Wavelog にアップロード</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3856"/>
         <location filename="../Configuration.ui" line="3936"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;API URL for Cloudlog or Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cloudlog または Wavelog の API URL。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3869"/>
         <location filename="../Configuration.ui" line="3926"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your API key.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;あなたの API キー。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3882"/>
         <location filename="../Configuration.ui" line="3913"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your Cloudlog or Wavelog station profile.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cloudlog または Wavelog のステーションプロファイル。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3885"/>
         <source>Station profile: </source>
-        <translation type="unfinished"></translation>
+        <translation>ステーションプロファイル: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3943"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check the Cloudlog or Wavelog connection, API key, station profile, and upload path where safe.&lt;/p&gt;&lt;p&gt;The button will turn green if the connection can upload QSOs, orange if the key is valid but read-only, and red if the configuration is unusable.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cloudlog または Wavelog の接続、API キー、ステーションプロファイル、および安全な場合はアップロード経路を確認します。&lt;/p&gt;&lt;p&gt;QSO をアップロードできる接続ならボタンは緑、キーは有効だが読み取り専用ならオレンジ、設定が使用できない場合は赤になります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3946"/>
         <source>Check Connection</source>
-        <translation type="unfinished"></translation>
+        <translation>接続を確認</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3953"/>
         <source>Send live frequency and mode changes to Cloudlog or Wavelog. Wavelog API v2 tokens also need the radio:write scope. Enable only one live-status publisher per radio. Disable this if WaveLogGate already reports this radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>周波数とモードの変更をリアルタイムで Cloudlog または Wavelog に送信します。Wavelog API v2 のトークンには radio:write スコープも必要です。ライブステータスの送信元は無線機1台につき1つだけにしてください。WaveLogGate がすでにこの無線機を報告している場合はオフにしてください。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3956"/>
         <source>Report live radio status to Cloudlog or Wavelog</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機のライブステータスを Cloudlog または Wavelog に報告</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3959"/>
         <source>Report live radio status</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機のライブステータスを報告</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3966"/>
         <source>Radio name: </source>
-        <translation type="unfinished"></translation>
+        <translation>無線機名: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3976"/>
         <source>Name identifying this WSJT-X radio in Cloudlog or Wavelog. Use a different name for each running instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog または Wavelog でこの WSJT-X の無線機を識別する名前。起動しているインスタンスごとに別の名前を使用してください。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3982"/>
         <source>WSJT-X</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4039"/>
@@ -21238,7 +21485,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="4068"/>
         <source>  s</source>
-        <translation></translation>
+        <translation>  s</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4093"/>
@@ -21254,7 +21501,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="4105"/>
         <source>2x tone spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>2倍のトーン間隔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4108"/>
@@ -21269,7 +21516,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="4121"/>
         <source>4x tone spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>4倍のトーン間隔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4124"/>
@@ -21296,142 +21543,142 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
         <location filename="../Configuration.ui" line="4252"/>
         <location filename="../Configuration.ui" line="4261"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upload logged QSOs to eqsl.cc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ログした QSO を eqsl.cc にアップロードします。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4255"/>
         <source>eQSL.cc</source>
-        <translation type="unfinished"></translation>
+        <translation>eQSL.cc</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4264"/>
         <location filename="../Configuration.ui" line="4267"/>
         <source>Upload QSOs to eQSL.cc</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO を eQSL.cc にアップロード</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4276"/>
         <location filename="../Configuration.ui" line="4332"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your username.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;あなたのユーザー名。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4279"/>
         <source>Username:</source>
-        <translation type="unfinished"></translation>
+        <translation>ユーザー名:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4289"/>
         <location filename="../Configuration.ui" line="4322"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your logon password.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;あなたのログオンパスワード。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4292"/>
         <source>Password:</source>
-        <translation type="unfinished"></translation>
+        <translation>パスワード:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4302"/>
         <location filename="../Configuration.ui" line="4315"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your QTH nickname, if you have more than one QTH.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;QTH が複数ある場合の QTH ニックネーム。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4305"/>
         <source>QTH:</source>
-        <translation type="unfinished"></translation>
+        <translation>QTH:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4350"/>
         <location filename="../Configuration.ui" line="4353"/>
         <source>Enable special operating activity</source>
-        <translation type="unfinished"></translation>
+        <translation>特別運用アクティビティを有効にする</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4433"/>
         <source>Enable OTP verification</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP 認証を有効にする</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4462"/>
         <location filename="../Configuration.ui" line="4475"/>
         <source>OTP key</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP キー</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4510"/>
         <location filename="../Configuration.ui" line="4523"/>
         <source>OTP interval</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP 間隔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4588"/>
         <location filename="../Configuration.ui" line="4617"/>
         <source>OTP URL</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP URL</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4797"/>
         <location filename="../Configuration.ui" line="4810"/>
         <source>FT Roundup exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>FT Roundup のコンテストナンバー</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4918"/>
         <location filename="../Configuration.ui" line="4931"/>
         <source>Contest name</source>
-        <translation type="unfinished"></translation>
+        <translation>コンテスト名</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4977"/>
         <source>Alerts</source>
-        <translation></translation>
+        <translation>アラート</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5006"/>
         <source>NOTES</source>
-        <translation type="unfinished"></translation>
+        <translation>注意事項</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5059"/>
         <source>&quot;Wanted callsigns, grids, prefixes and directional calls&quot; uses the entries from &quot;Highlight orange&quot; and &quot;Highlight blue&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>「希望するコールサイン、グリッド、プリフィックス、方向指定コール」は「オレンジで強調表示」と「青で強調表示」の項目を使用します。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5147"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wanted callsigns, grids, prefixes and directional calls. This alert category uses the entries from &amp;quot;Highlight orange&amp;quot; and &amp;quot;Highlight blue&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;希望するコールサイン、グリッド、プリフィックス、方向指定コール。このアラート種別は「オレンジで強調表示」と「青で強調表示」の項目を使用します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5150"/>
         <source>Wanted callsigns, grids, prefixes and directional calls</source>
-        <translation type="unfinished"></translation>
+        <translation>希望するコールサイン、グリッド、プリフィックス、方向指定コール</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5257"/>
         <source>IMPORTANT </source>
-        <translation type="unfinished"></translation>
+        <translation>重要 </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5266"/>
         <source>Voices:</source>
-        <translation type="unfinished"></translation>
+        <translation>音声:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5283"/>
         <source>default</source>
-        <translation type="unfinished"></translation>
+        <translation>デフォルト</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5304"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Test the alert sounds.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;アラート音をテストします。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5307"/>
         <source>Test</source>
-        <translation type="unfinished"></translation>
+        <translation>テスト</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5336"/>
@@ -21518,7 +21765,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="5113"/>
         <source>My Call</source>
-        <translation></translation>
+        <translation>マイコール</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5234"/>
@@ -21656,27 +21903,27 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="3777"/>
         <source>Best S+P</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3783"/>
         <source>New DXCC entity</source>
-        <translation type="unfinished"></translation>
+        <translation>新しい DXCC エンティティ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3790"/>
         <source>Callsign not worked on this band</source>
-        <translation type="unfinished"></translation>
+        <translation>このバンドで未交信のコールサイン</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3797"/>
         <source>New DXCC entities have priority. Highlight colors, enabled rules, and rule order do not affect selection.</source>
-        <translation type="unfinished"></translation>
+        <translation>新しい DXCC エンティティが優先されます。強調表示の色、有効なルール、ルールの順序は選択に影響しません。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3807"/>
         <source>Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors.</source>
-        <translation type="unfinished"></translation>
+        <translation>交信済みの照合は [色] タブの「モード別に強調表示」と「追加の WAE エンティティを含める」に従います。</translation>
     </message>
 </context>
 <context>
@@ -21741,32 +21988,32 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../main.cpp" line="148"/>
         <source>Lock file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ロックファイル: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="154"/>
         <source>Owner process: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>所有プロセス: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="157"/>
         <source>Owner application: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>所有アプリケーション: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="161"/>
         <source>Owner host: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>所有ホスト: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="166"/>
         <source>Owner information is not available.</source>
-        <translation type="unfinished"></translation>
+        <translation>所有者の情報がありません。</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="244"/>
         <source>Remove error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>削除エラー: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="252"/>
@@ -21777,22 +22024,28 @@ Use a unique rig name to run more than one instance.
 
 If WSJT-X crashed or will not restart, choose Remove Lock File. 
 Choose Retry after closing the other instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X は一時インスタンスファイルをロックできませんでした。 
+
+別の WSJT-X ウィンドウがまだ動作している場合は「いいえ」を選んでください。 
+複数のインスタンスを起動するには、それぞれ固有のリグ名を使用してください。 
+
+WSJT-X がクラッシュした、または再起動できない場合は「ロックファイルを削除」を選んでください。 
+他のインスタンスを閉じた後で「再試行」を選んでください。</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="259"/>
         <source>Remove Lock File</source>
-        <translation type="unfinished"></translation>
+        <translation>ロックファイルを削除</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="877"/>
         <source>Unable to remove stale lock file</source>
-        <translation type="unfinished"></translation>
+        <translation>古いロックファイルを削除できません</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="878"/>
         <source>Close any running WSJT-X instance or remove the lock file manually after confirming WSJT-X is not running.</source>
-        <translation type="unfinished"></translation>
+        <translation>動作中の WSJT-X インスタンスを閉じるか、WSJT-X が動作していないことを確認してからロックファイルを手動で削除してください。</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="918"/>
@@ -21847,7 +22100,9 @@ Choose Retry after closing the other instance.</source>
         <source>If you make fair use of any part of WSJT-X, MAP65, QMAP, or our associated utility programs under terms of the GNU General Public License, you must display the following copyright notice prominently in your derivative work:
 
 &quot;The algorithms, source code, look-and-feel of WSJT-X, MAP65, QMAP, and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, ISCAT, JT4, JT6M, JT9, JT65, JTMS, JTTY, MSK144, QRA64, Q65, and WSPR are Copyright (C) 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; Uwe Risse, DG2YCB; Brian Moran, N9ADG; Roger Rehr, W3SZ; John Nelson, G4KLA; Charlie Suckling, DL3WDG; Terrell Deppe, KJ5HST; David Christle, KD0BTO; and other members of the WSJT™ Development Team.&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X、MAP65、QMAP、または関連ユーティリティプログラムの一部を GNU General Public License の条件の下でフェアユースする場合は、派生物に次の著作権表示を目立つように表示しなければなりません:
+
+&quot;The algorithms, source code, look-and-feel of WSJT-X, MAP65, QMAP, and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, ISCAT, JT4, JT6M, JT9, JT65, JTMS, JTTY, MSK144, QRA64, Q65, and WSPR are Copyright (C) 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; Uwe Risse, DG2YCB; Brian Moran, N9ADG; Roger Rehr, W3SZ; John Nelson, G4KLA; Charlie Suckling, DL3WDG; Terrell Deppe, KJ5HST; David Christle, KD0BTO; and other members of the WSJT™ Development Team.&quot;</translation>
     </message>
 </context>
 <context>
@@ -21855,27 +22110,27 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="109"/>
         <source>FT8 band schedule</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 バンドスケジュール</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="112"/>
         <source>Use band schedule (FT8)</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドスケジュールを使用 (FT8)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="115"/>
         <source>At the start of each UTC hour the program moves to the chosen FT8 band, only when it is not transmitting and not in a QSO (otherwise it retries every minute).</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC の毎正時に、送信中でも QSO 中でもない場合に限り、選択した FT8 バンドに移動します (そうでない場合は1分ごとに再試行します)。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="128"/>
         <source>No change</source>
-        <translation type="unfinished"></translation>
+        <translation>変更なし</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="144"/>
         <source>%1-%2 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>%1-%2 UTC</translation>
     </message>
 </context>
 <context>
@@ -21883,43 +22138,43 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="72"/>
         <source>error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>エラー: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="105"/>
         <source>no server</source>
-        <translation type="unfinished"></translation>
+        <translation>サーバーなし</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="109"/>
         <source>connecting to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 に接続中</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="119"/>
         <location filename="../widgets/NbmCluster.cpp" line="140"/>
         <source>disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>切断</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="128"/>
         <source>connected</source>
-        <translation type="unfinished"></translation>
+        <translation>接続済み</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="151"/>
         <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation type="unfinished"></translation>
+        <translation>サーバーにより切断されました: 別のプログラムがこのクラスターで %1 を使用している可能性があります (SSID を使用してください。例: %1-2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="199"/>
         <source>connected as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 として接続済み</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="232"/>
         <source>the server blocks logins for %1 s: retrying later</source>
-        <translation type="unfinished"></translation>
+        <translation>サーバーが %1 秒間ログインをブロックしています: 後で再試行します</translation>
     </message>
 </context>
 <context>
@@ -21927,104 +22182,104 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="91"/>
         <source>Locators and DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>ロケーターと DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="108"/>
         <source>Callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>コールサイン</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="110"/>
         <source>Locator</source>
-        <translation type="unfinished"></translation>
+        <translation>ロケーター</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="112"/>
         <location filename="../widgets/NbmGridWindow.cpp" line="223"/>
         <source>DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="114"/>
         <source>Cont.</source>
-        <translation type="unfinished"></translation>
+        <translation>大陸</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="116"/>
         <source>CQ zone</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ ゾーン</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="118"/>
         <source>ITU zone</source>
-        <translation type="unfinished"></translation>
+        <translation>ITU ゾーン</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="127"/>
         <source>confirmed only (LoTW)</source>
-        <translation type="unfinished"></translation>
+        <translation>コンファーム済みのみ (LoTW)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
         <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation type="unfinished"></translation>
+        <translation>ログに LoTW のコンファームがありません。LoTW から自分のレポート (lotwreport.adi、QSL 詳細付き) をダウンロードし、設定 › 色 › 履歴ソース… で追加してください: QSO を二重に数えることなくコンファーム情報が読み込まれます。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>バンド</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
         <source>Others</source>
-        <translation type="unfinished"></translation>
+        <translation>その他</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
         <location filename="../widgets/NbmGridWindow.cpp" line="259"/>
         <source>Tot.</source>
-        <translation type="unfinished"></translation>
+        <translation>計</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="174"/>
         <source>new grid on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドで新しいグリッド</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="175"/>
         <source>new DXCC on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドで新しい DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="179"/>
         <source>band in use</source>
-        <translation type="unfinished"></translation>
+        <translation>使用中のバンド</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="222"/>
         <source>Grids</source>
-        <translation type="unfinished"></translation>
+        <translation>グリッド</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="224"/>
         <source>Callsigns</source>
-        <translation type="unfinished"></translation>
+        <translation>コールサイン</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="225"/>
         <source>CQ zones</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ ゾーン</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="226"/>
         <source>ITU zones</source>
-        <translation type="unfinished"></translation>
+        <translation>ITU ゾーン</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="227"/>
         <source>Continents</source>
-        <translation type="unfinished"></translation>
+        <translation>大陸</translation>
     </message>
 </context>
 <context>
@@ -22033,172 +22288,172 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmHunt.cpp" line="179"/>
         <location filename="../widgets/NbmHunt.cpp" line="183"/>
         <source>Hunt W&amp;P+</source>
-        <translation type="unfinished"></translation>
+        <translation>ハント W&amp;P+</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="186"/>
         <source>opens with ⚙ next to the button</source>
-        <translation type="unfinished"></translation>
+        <translation>ボタン横の ⚙ で開きます</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="211"/>
         <source>Target</source>
-        <translation type="unfinished"></translation>
+        <translation>ターゲット</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="212"/>
         <source>Lock on a callsign until the QSO ends (Pounce)</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO 終了までコールサインをロック (Pounce)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="215"/>
         <source>Priority queue</source>
-        <translation type="unfinished"></translation>
+        <translation>優先キュー</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="217"/>
         <source>Ctrl + double click = add</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl + ダブルクリック = 追加</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="227"/>
         <source>Who to call next (Auto Call Next)</source>
-        <translation type="unfinished"></translation>
+        <translation>次に呼ぶ局 (Auto Call Next)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="228"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>新 DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="229"/>
         <source>New grid / new band</source>
-        <translation type="unfinished"></translation>
+        <translation>新グリッド / 新バンド</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="230"/>
         <source>Farthest first (distance from my locator)</source>
-        <translation type="unfinished"></translation>
+        <translation>遠い局を優先 (自局ロケーターからの距離)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="231"/>
         <source>Answer who calls me (replies to my CQ come first)</source>
-        <translation type="unfinished"></translation>
+        <translation>自局を呼ぶ局に応答 (自分の CQ への応答を優先)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="232"/>
         <source>LoTW users only</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW ユーザーのみ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="233"/>
         <source>Stations hearing me first (PSKReporter) 📶</source>
-        <translation type="unfinished"></translation>
+        <translation>自局を受信している局を優先 (PSKReporter) 📶</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="236"/>
         <source>Minimum SNR</source>
-        <translation type="unfinished"></translation>
+        <translation>最小 SNR</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="237"/>
         <source> dB</source>
-        <translation type="unfinished"></translation>
+        <translation> dB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="238"/>
         <source>Continents</source>
-        <translation type="unfinished"></translation>
+        <translation>大陸</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="240"/>
         <source>all</source>
-        <translation type="unfinished"></translation>
+        <translation>すべて</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="242"/>
         <source>outside my continent</source>
-        <translation type="unfinished"></translation>
+        <translation>自分の大陸以外</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="252"/>
         <source>Automatic (Auto CQ / Auto Answer)</source>
-        <translation type="unfinished"></translation>
+        <translation>自動 (Auto CQ / Auto Answer)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="255"/>
         <source>Auto CQ: calls CQ by itself</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto CQ: 自動で CQ を出す</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="256"/>
         <source> times</source>
-        <translation type="unfinished"></translation>
+        <translation> 回</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="260"/>
         <source>Auto Answer: answers the filtered stations by itself</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto Answer: フィルタを通過した局に自動で応答</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="261"/>
         <source>Alternate CQ and answers</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ と応答を交互に</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="263"/>
         <source>Limits and safety</source>
-        <translation type="unfinished"></translation>
+        <translation>制限と安全</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="266"/>
         <source>QSOs per session</source>
-        <translation type="unfinished"></translation>
+        <translation>セッションあたりの QSO 数</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="273"/>
         <source>Listen without TX every</source>
-        <translation type="unfinished"></translation>
+        <translation>送信せずに受信する間隔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="274"/>
         <source> QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation> QSO ごと</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="275"/>
         <source>for</source>
-        <translation type="unfinished"></translation>
+        <translation>長さ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="276"/>
         <source> cycles</source>
-        <translation type="unfinished"></translation>
+        <translation> サイクル</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="280"/>
         <source>Quick RR73 (double click on Tx2)</source>
-        <translation type="unfinished"></translation>
+        <translation>クイック RR73 (Tx2 をダブルクリック)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="283"/>
         <source>Stop if the operator touches nothing for</source>
-        <translation type="unfinished"></translation>
+        <translation>オペレーターが操作しない場合に停止するまでの時間</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="284"/>
         <source> min</source>
-        <translation type="unfinished"></translation>
+        <translation> 分</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="288"/>
         <source>The TX watchdog and the inactivity stop stay always at hand; they can be switched off.</source>
-        <translation type="unfinished"></translation>
+        <translation>TX ウォッチドッグと無操作停止はいつでもすぐ使えます。オフにすることもできます。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="307"/>
         <source>Click to remove %1 from the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>クリックで %1 をキューから削除</translation>
     </message>
 </context>
 <context>
@@ -22206,17 +22461,17 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmJtdx.cpp" line="73"/>
         <source>cannot create %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 を作成できません</translation>
     </message>
     <message>
         <location filename="../widgets/NbmJtdx.cpp" line="125"/>
         <source>cannot write %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 に書き込めません</translation>
     </message>
     <message>
         <location filename="../widgets/NbmJtdx.cpp" line="139"/>
         <source>JTDX not found</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX が見つかりません</translation>
     </message>
 </context>
 <context>
@@ -22224,38 +22479,38 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="68"/>
         <source>error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>エラー: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="98"/>
         <source>no server</source>
-        <translation type="unfinished"></translation>
+        <translation>サーバーなし</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="100"/>
         <source>connecting to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 に接続中</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="110"/>
         <location filename="../widgets/NbmKstChat.cpp" line="128"/>
         <source>disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>切断</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="117"/>
         <source>connected</source>
-        <translation type="unfinished"></translation>
+        <translation>接続済み</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="181"/>
         <source>logging in as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 としてログイン中</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="192"/>
         <source>in chat as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 としてチャット中</translation>
     </message>
 </context>
 <context>
@@ -22263,67 +22518,67 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="45"/>
         <source>KST chat</source>
-        <translation type="unfinished"></translation>
+        <translation>KST チャット</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="52"/>
         <source>Chat messages appear here</source>
-        <translation type="unfinished"></translation>
+        <translation>チャットメッセージはここに表示されます</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>コール</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>Loc</source>
-        <translation type="unfinished"></translation>
+        <translation>ロケーター</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>km</source>
-        <translation type="unfinished"></translation>
+        <translation>km</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>Az°</source>
-        <translation type="unfinished"></translation>
+        <translation>方位°</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>Air</source>
-        <translation type="unfinished"></translation>
+        <translation>航空機</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>PSK</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="75"/>
         <source>Message, or a command starting with /</source>
-        <translation type="unfinished"></translation>
+        <translation>メッセージ、または / で始まるコマンド</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="76"/>
         <source>Send</source>
-        <translation type="unfinished"></translation>
+        <translation>送信</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="77"/>
         <source>Users</source>
-        <translation type="unfinished"></translation>
+        <translation>ユーザー</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="87"/>
         <source>not connected</source>
-        <translation type="unfinished"></translation>
+        <translation>未接続</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="131"/>
         <source>on PSKReporter</source>
-        <translation type="unfinished"></translation>
+        <translation>PSKReporter 上</translation>
     </message>
 </context>
 <context>
@@ -22331,12 +22586,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmLogUpload.cpp" line="66"/>
         <source>API key missing</source>
-        <translation type="unfinished"></translation>
+        <translation>API キーがありません</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogUpload.cpp" line="79"/>
         <source>credentials missing</source>
-        <translation type="unfinished"></translation>
+        <translation>認証情報がありません</translation>
     </message>
 </context>
 <context>
@@ -22345,87 +22600,87 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="54"/>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="58"/>
         <source>Multi Answer</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="61"/>
         <source>Multi Answer Auto Seq protocol of MSHV (LZ2HV) with the slot unlock of MSHV-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV (LZ2HV) の Multi Answer Auto Seq プロトコルと MSHV-IC8TEM のスロットロック解除</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="89"/>
         <source>TX slots at most</source>
-        <translation type="unfinished"></translation>
+        <translation>最大 TX スロット数</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="89"/>
         <source>(1-5)</source>
-        <translation type="unfinished"></translation>
+        <translation>(1-5)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="90"/>
         <source>Compound message SMSG (RR73 + report, like the Fox)</source>
-        <translation type="unfinished"></translation>
+        <translation>複合メッセージ SMSG (RR73 + レポート、Fox と同様)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="92"/>
         <source>standard</source>
-        <translation type="unfinished"></translation>
+        <translation>標準</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="93"/>
         <source>non-standard</source>
-        <translation type="unfinished"></translation>
+        <translation>非標準</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="96"/>
         <source>Protocol</source>
-        <translation type="unfinished"></translation>
+        <translation>プロトコル</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="98"/>
         <source>new ones, then the farthest</source>
-        <translation type="unfinished"></translation>
+        <translation>新しい局、次に最も遠い局</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="99"/>
         <source>the strongest</source>
-        <translation type="unfinished"></translation>
+        <translation>最も強い局</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="100"/>
         <source>order of arrival</source>
-        <translation type="unfinished"></translation>
+        <translation>到着順</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="103"/>
         <source>Queue order</source>
-        <translation type="unfinished"></translation>
+        <translation>キューの順序</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="108"/>
         <source>Tries per slot before leaving it</source>
-        <translation type="unfinished"></translation>
+        <translation>スロットを離れるまでの試行回数</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="109"/>
         <source>Skip who is already worked on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>このバンドで交信済みの局をスキップ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="110"/>
         <source>Unlock the TX slots (MSHV-IC8TEM)</source>
-        <translation type="unfinished"></translation>
+        <translation>TX スロットのロック解除 (MSHV-IC8TEM)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="111"/>
         <source>Auto-sequence follows who answers after I changed call (like JTDX)</source>
-        <translation type="unfinished"></translation>
+        <translation>コール変更後に応答した局に自動シーケンスが追従 (JTDX と同様)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
-        <translation type="unfinished"></translation>
+        <translation>ロック解除しない場合は LZ2HV の制限が適用されます: HF のサブバンド、Q65、VHF ヨーロッパではスロット1つのみ、かつ標準プロトコルのみです。「Wednesday FT8 Activity」がオンの場合: スロット1つで SMSG なし。スロットを増やすと (FT8) Fox と同様に出力がスロット間で分配されます。</translation>
     </message>
 </context>
 <context>
@@ -22433,268 +22688,268 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="45"/>
         <source>Check and highlight new CQZ</source>
-        <translation type="unfinished"></translation>
+        <translation>新 CQ ゾーンを確認して強調表示</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="46"/>
         <source>Check and highlight new ITUZ</source>
-        <translation type="unfinished"></translation>
+        <translation>新 ITU ゾーンを確認して強調表示</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="47"/>
         <source>Check and highlight new DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>新 DXCC を確認して強調表示</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="48"/>
         <source>Check and highlight new state</source>
-        <translation type="unfinished"></translation>
+        <translation>新しい州を確認して強調表示</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="49"/>
         <source>Check and highlight new grids</source>
-        <translation type="unfinished"></translation>
+        <translation>新グリッドを確認して強調表示</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="50"/>
         <source>Check and highlight new prefixes</source>
-        <translation type="unfinished"></translation>
+        <translation>新プリフィックスを確認して強調表示</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="51"/>
         <source>Check and highlight new calls</source>
-        <translation type="unfinished"></translation>
+        <translation>新コールを確認して強調表示</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="60"/>
         <source>New CQZ</source>
-        <translation type="unfinished"></translation>
+        <translation>新 CQ ゾーン</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="61"/>
         <source>New CQZ on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>バンド/モードの新 CQ ゾーン</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="62"/>
         <source>New ITUZ</source>
-        <translation type="unfinished"></translation>
+        <translation>新 ITU ゾーン</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="63"/>
         <source>New ITUZ on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>バンド/モードの新 ITU ゾーン</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="64"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>新 DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="65"/>
         <source>New DXCC on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>バンド/モードの新 DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="66"/>
         <source>New State</source>
-        <translation type="unfinished"></translation>
+        <translation>新しい州</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="67"/>
         <source>New State on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>バンド/モードの新しい州</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="68"/>
         <source>New Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>新グリッド</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="69"/>
         <source>New Grid on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>バンド/モードの新グリッド</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="70"/>
         <source>New Prefix</source>
-        <translation type="unfinished"></translation>
+        <translation>新プリフィックス</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="71"/>
         <source>New Prefix on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>バンド/モードの新プリフィックス</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="72"/>
         <source>New Call</source>
-        <translation type="unfinished"></translation>
+        <translation>新コール</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="73"/>
         <source>New Call on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>バンド/モードの新コール</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="97"/>
         <source>&apos;New one&apos; and &apos;worked B4&apos; status notifications</source>
-        <translation type="unfinished"></translation>
+        <translation>「ニューワン」と「交信済み」のステータス通知</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="103"/>
         <source>per band</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドごと</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="104"/>
         <source>per mode</source>
-        <translation type="unfinished"></translation>
+        <translation>モードごと</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="104"/>
         <source>Beep as well</source>
-        <translation type="unfinished"></translation>
+        <translation>ビープ音も鳴らす</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="121"/>
         <source>Highlight worked ones</source>
-        <translation type="unfinished"></translation>
+        <translation>交信済みを強調表示</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="122"/>
         <source>strike it</source>
-        <translation type="unfinished"></translation>
+        <translation>取り消し線</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="123"/>
         <source>underline it</source>
-        <translation type="unfinished"></translation>
+        <translation>下線</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="124"/>
         <source>don&apos;t show it</source>
-        <translation type="unfinished"></translation>
+        <translation>表示しない</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="133"/>
         <source>Beep on my call</source>
-        <translation type="unfinished"></translation>
+        <translation>自局コールでビープ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="134"/>
         <source>Beep on 1st decoded message</source>
-        <translation type="unfinished"></translation>
+        <translation>最初のデコードでビープ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="139"/>
         <source>Highlight other standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>その他の標準メッセージを強調表示</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="140"/>
         <source>Check new DXCC/grid/call also on reports, RRR and 73, not only on CQ and calls to me</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ や自局宛てのコールだけでなく、レポート、RRR、73 でも新 DXCC/グリッド/コールを確認</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="141"/>
         <source>Inverse text/background color</source>
-        <translation type="unfinished"></translation>
+        <translation>文字色/背景色を反転</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="142"/>
         <source>Swap text and background colour of received messages</source>
-        <translation type="unfinished"></translation>
+        <translation>受信メッセージの文字色と背景色を入れ替え</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="148"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="166"/>
         <source>Markers</source>
-        <translation type="unfinished"></translation>
+        <translation>マーカー</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="149"/>
         <source>red / my call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>赤 / メッセージ中に自局コール</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="150"/>
         <source>blue / my call at QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>青 / QSO 相手からの自局コール</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="151"/>
         <source>Red marker at the end of the line when the message is addressed to you</source>
-        <translation type="unfinished"></translation>
+        <translation>メッセージが自局宛ての場合、行末に赤いマーカー</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="152"/>
         <source>Blue marker instead of red when the message comes from the station of the QSO in progress</source>
-        <translation type="unfinished"></translation>
+        <translation>メッセージが進行中の QSO の相手局からの場合、赤の代わりに青いマーカー</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="153"/>
         <source>Hide hint char</source>
-        <translation type="unfinished"></translation>
+        <translation>ヒント文字を隠す</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="154"/>
         <source>Other standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>その他の標準メッセージ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="155"/>
         <source>Use a marker at the end of the line instead of the background colour for other standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>その他の標準メッセージには背景色の代わりに行末のマーカーを使用</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="156"/>
         <source>Do not show the a priori tag (a1...a9) at the end of the line; &apos;?&apos; stays</source>
-        <translation type="unfinished"></translation>
+        <translation>行末のアプリオリタグ (a1...a9) を表示しない。「?」は残ります</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="180"/>
         <source>Configuration tips: click a button to choose its colour</source>
-        <translation type="unfinished"></translation>
+        <translation>設定のヒント: ボタンをクリックして色を選択</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="200"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="204"/>
         <source>Transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>送信したメッセージ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="209"/>
         <source>RR73/73</source>
-        <translation type="unfinished"></translation>
+        <translation>RR73/73</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="213"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="221"/>
         <source>CQ/73 in message</source>
-        <translation type="unfinished"></translation>
+        <translation>メッセージ中の CQ/73</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="214"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="220"/>
         <source>My Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>メッセージ中の自局コール</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="215"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="223"/>
         <source>Other standard message</source>
-        <translation type="unfinished"></translation>
+        <translation>その他の標準メッセージ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="221"/>
         <source>CQ in message</source>
-        <translation type="unfinished"></translation>
+        <translation>メッセージ中の CQ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="252"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="260"/>
         <source>Worked one</source>
-        <translation type="unfinished"></translation>
+        <translation>交信済み</translation>
     </message>
 </context>
 <context>
@@ -22702,12 +22957,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmNtp.cpp" line="38"/>
         <source>no reply</source>
-        <translation type="unfinished"></translation>
+        <translation>応答なし</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNtp.cpp" line="54"/>
         <source>server not found</source>
-        <translation type="unfinished"></translation>
+        <translation>サーバーが見つかりません</translation>
     </message>
 </context>
 <context>
@@ -22716,118 +22971,118 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmPingDisplay.cpp" line="221"/>
         <location filename="../widgets/NbmPingDisplay.cpp" line="226"/>
         <source>Meteor scatter display</source>
-        <translation type="unfinished"></translation>
+        <translation>メテオスキャッター表示</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="237"/>
         <source>Reception and transmission with the MSHV decoder and generator (LZ2HV); the radio stays on the MSK144 frequency settings</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV (LZ2HV) のデコーダーとジェネレーターで受信・送信します。無線機は MSK144 の周波数設定のままです</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="247"/>
         <source>same view for all MS modes, as in MSHV</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV と同様に、すべての MS モードで同じ表示</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="251"/>
         <source>ZAP carriers</source>
-        <translation type="unfinished"></translation>
+        <translation>キャリアを ZAP</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="252"/>
         <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
-        <translation type="unfinished"></translation>
+        <translation>オーディオ帯域内の固定キャリア (バーディー、スプリアス) を平均スペクトルから検出し、デコーダーの前に狭いノッチで除去します (MSK144)。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="254"/>
         <source>NB2 (spares the pings)</source>
-        <translation type="unfinished"></translation>
+        <translation>NB2 (ピングは残す)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="255"/>
         <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
-        <translation type="unfinished"></translation>
+        <translation>ノイズを大きく上回る短いインパルス (約8 ms まで) だけをブランキングします。ピングのような長い立ち上がりはそのまま残します (MSK144)。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="262"/>
         <source>Auto (neural network)</source>
-        <translation type="unfinished"></translation>
+        <translation>自動 (ニューラルネットワーク)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="263"/>
         <source>N1: at the end of each period a small neural network finds meteor and aircraft pings (not sparks or carriers) and decodes those areas by itself, as with a left click.</source>
-        <translation type="unfinished"></translation>
+        <translation>N1: 各ピリオドの終わりに小さなニューラルネットワークが流星や航空機のピング (スパークやキャリアは除く) を検出し、左クリックしたときと同様にその部分を自動でデコードします。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="267"/>
         <source>Previous period</source>
-        <translation type="unfinished"></translation>
+        <translation>前のピリオド</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="276"/>
         <source>Main window</source>
-        <translation type="unfinished"></translation>
+        <translation>メインウィンドウ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="293"/>
         <source>waterfall · power curve · red lines = decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>ウォーターフォール · パワーカーブ · 赤線 = デコード</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="297"/>
         <source>left click: narrow window</source>
-        <translation type="unfinished"></translation>
+        <translation>左クリック: 狭いウィンドウ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="297"/>
         <source>right click: double window</source>
-        <translation type="unfinished"></translation>
+        <translation>右クリック: 2倍のウィンドウ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="301"/>
         <source>Ping decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>ピングのデコード</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="304"/>
         <source>Dec · UTC · t (s) · dB · ms · DF · Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Dec · UTC · t (s) · dB · ms · DF · メッセージ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="511"/>
         <location filename="../widgets/NbmPingDisplay.cpp" line="514"/>
         <source>Selected ping</source>
-        <translation type="unfinished"></translation>
+        <translation>選択したピング</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="512"/>
         <source>zoom of the area clicked below (%1–%2 s)</source>
-        <translation type="unfinished"></translation>
+        <translation>下でクリックした部分の拡大 (%1–%2 s)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="514"/>
         <source>click on a ping below</source>
-        <translation type="unfinished"></translation>
+        <translation>下のピングをクリック</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="515"/>
         <source>Whole period</source>
-        <translation type="unfinished"></translation>
+        <translation>ピリオド全体</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="516"/>
         <source>previous</source>
-        <translation type="unfinished"></translation>
+        <translation>前</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="521"/>
         <source>click</source>
-        <translation type="unfinished"></translation>
+        <translation>クリック</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="522"/>
         <source>the Dec number matches the red line on the spectrum; the ms column is the ping length</source>
-        <translation type="unfinished"></translation>
+        <translation>Dec 番号はスペクトル上の赤線に対応します。ms 列はピングの長さです</translation>
     </message>
 </context>
 <context>
@@ -22835,22 +23090,22 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="289"/>
         <source>SDR input needs the 48 kHz audio path (downsample factor 4).</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR 入力には 48 kHz のオーディオ経路 (ダウンサンプル係数 4) が必要です。</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="303"/>
         <source>SDR source &quot;%1&quot; is not available on this computer.</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR ソース &quot;%1&quot; はこのコンピュータでは使用できません。</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="309"/>
         <source>Failed to initialize audio sink device</source>
-        <translation type="unfinished"></translation>
+        <translation>オーディオシンクデバイスを初期化できませんでした</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="352"/>
         <source>SDR source &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR ソース &quot;%1&quot;: %2</translation>
     </message>
 </context>
 <context>
@@ -22858,479 +23113,482 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="947"/>
         <source>%1 (%2 configurations)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (%2 個の設定)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="965"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="967"/>
         <source>Import settings from WSJT-X / JTDX / MSHV</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X / JTDX / MSHV から設定をインポート</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="974"/>
         <source>Other .ini file…</source>
-        <translation type="unfinished"></translation>
+        <translation>その他の .ini ファイル…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="975"/>
         <source>MSHV folder…</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV フォルダ…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="986"/>
         <source>Parameter</source>
-        <translation type="unfinished"></translation>
+        <translation>パラメーター</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="986"/>
         <source>NBMODES now</source>
-        <translation type="unfinished"></translation>
+        <translation>現在の NBMODES</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="986"/>
         <source>Imported</source>
-        <translation type="unfinished"></translation>
+        <translation>インポート値</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="986"/>
         <source>Note</source>
-        <translation type="unfinished"></translation>
+        <translation>注記</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="994"/>
         <source>The files of the other program are only read: a copy is kept in %1. Before anything changes, the NBMODES settings are copied there too. Nothing is deleted. Nothing is ticked unless it is safe and different; the values are only saved when you press OK in Settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>他のプログラムのファイルは読み取るだけです: コピーが %1 に保存されます。何かを変更する前に、NBMODES の設定もそこにコピーされます。何も削除されません。安全で値が異なる項目だけにチェックが付きます。値は設定で OK を押したときにのみ保存されます。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1001"/>
         <source>Import selected</source>
-        <translation type="unfinished"></translation>
+        <translation>選択項目をインポート</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1047"/>
         <source>No WSJT-X, JTDX or MSHV settings found on this computer: choose a file or a folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>このコンピュータに WSJT-X、JTDX、MSHV の設定が見つかりません: ファイルまたはフォルダを選択してください。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1060"/>
         <source>%1: %2
 Values are read from the file as %3 last saved it: if %3 is open now, close it first to get the latest values.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: %2
+値は %3 が最後に保存したファイルから読み込みます: %3 が現在開いている場合は、最新の値を得るために先に閉じてください。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1074"/>
         <source>WSJT-X or JTDX settings file</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X または JTDX の設定ファイル</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1076"/>
         <source>Settings (*.ini)</source>
-        <translation type="unfinished"></translation>
+        <translation>設定 (*.ini)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1081"/>
         <source>This is a settings file of NBMODES itself.</source>
-        <translation type="unfinished"></translation>
+        <translation>これは NBMODES 自身の設定ファイルです。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1088"/>
         <source>MSHV folder (the one with settings/ms_settings)</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV フォルダ (settings/ms_settings があるフォルダ)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="688"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1092"/>
         <source>No MSHV settings in %1 (settings/ms_settings not found)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 に MSHV の設定がありません (settings/ms_settings が見つかりません)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="188"/>
         <source>Could not copy %1 to %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 を %2 にコピーできませんでした</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="207"/>
         <source>Could not read %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 を読み込めませんでした</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="242"/>
         <source>Could not write %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 に書き込めませんでした</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="278"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="282"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="287"/>
         <source>default</source>
-        <translation type="unfinished"></translation>
+        <translation>デフォルト</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="286"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>なし</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="287"/>
         <source>Hardware</source>
-        <translation type="unfinished"></translation>
+        <translation>ハードウェア</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Rig</source>
-        <translation type="unfinished"></translation>
+        <translation>リグ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Fake It</source>
-        <translation type="unfinished"></translation>
+        <translation>疑似 (Fake It)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>すべて</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
         <source>Region %1</source>
-        <translation type="unfinished"></translation>
+        <translation>リージョン %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="301"/>
         <source>on</source>
-        <translation type="unfinished"></translation>
+        <translation>オン</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="301"/>
         <source>off</source>
-        <translation type="unfinished"></translation>
+        <translation>オフ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="381"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="713"/>
         <source>Callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>コールサイン</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="385"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="717"/>
         <source>not a valid callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>無効なコールサイン</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="392"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="724"/>
         <source>Locator</source>
-        <translation type="unfinished"></translation>
+        <translation>ロケーター</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="396"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="728"/>
         <source>not a valid locator</source>
-        <translation type="unfinished"></translation>
+        <translation>無効なロケーター</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="407"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="736"/>
         <source>IARU region</source>
-        <translation type="unfinished"></translation>
+        <translation>IARU リージョン</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="422"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="748"/>
         <source>no sound card with this name on this computer</source>
-        <translation type="unfinished"></translation>
+        <translation>この名前のサウンドカードはこのコンピュータにありません</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="438"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="753"/>
         <source>Sound card input</source>
-        <translation type="unfinished"></translation>
+        <translation>サウンドカード入力</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="439"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="758"/>
         <source>Input channel</source>
-        <translation type="unfinished"></translation>
+        <translation>入力チャンネル</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="440"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="754"/>
         <source>Sound card output</source>
-        <translation type="unfinished"></translation>
+        <translation>サウンドカード出力</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="441"/>
         <source>Output channel</source>
-        <translation type="unfinished"></translation>
+        <translation>出力チャンネル</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="450"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="770"/>
         <source>Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="456"/>
         <source>this model is not in the NBMODES radio list: choose it by hand in Settings › Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>この機種は NBMODES の無線機リストにありません: 設定 › 無線機 で手動で選択してください</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="462"/>
         <source>the radio is reconnected when you press OK in Settings: check the PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>設定で OK を押すと無線機が再接続されます: PTT を確認してください</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="475"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="794"/>
         <source>CAT port</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT ポート</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="482"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="554"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="802"/>
         <source>%1 not found on this computer: tick it only if you will connect it</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 がこのコンピュータに見つかりません: 接続する予定がある場合のみチェックしてください</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="485"/>
         <source>goes with the radio model: check it by hand</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機の機種に依存します: 手動で確認してください</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="496"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="815"/>
         <source>CAT baud rate</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT ボーレート</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="524"/>
         <source>Data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>データビット</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="526"/>
         <source>Stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>ストップビット</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="528"/>
         <source>Handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>ハンドシェイク</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="536"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="830"/>
         <source>PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT 方式</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="541"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="834"/>
         <source>check the PTT port before transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>送信前に PTT ポートを確認してください</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="549"/>
         <source>PTT port</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT ポート</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="565"/>
         <source>Split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>スプリット運用</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="579"/>
         <source>CAT poll interval (s)</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT ポーリング間隔 (秒)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="589"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="866"/>
         <source>UDP server</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP サーバー</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="593"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="870"/>
         <source>it may point to JTAlert or GridTracker: tick it only if NBMODES should send there too</source>
-        <translation type="unfinished"></translation>
+        <translation>JTAlert や GridTracker を指している可能性があります: NBMODES からもそこへ送信する場合のみチェックしてください</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="602"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="881"/>
         <source>UDP server port</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP サーバーポート</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="607"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="886"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="906"/>
         <source>not a valid port</source>
-        <translation type="unfinished"></translation>
+        <translation>無効なポート</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="624"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="855"/>
         <source>Spot to PSK Reporter</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK Reporter へスポット</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="625"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="843"/>
         <source>Prompt me to log QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO のログ記録を確認する</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="638"/>
         <source>on, contests only</source>
-        <translation type="unfinished"></translation>
+        <translation>オン、コンテストのみ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="638"/>
         <source>on, every QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>オン、すべての QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="641"/>
         <source>Log QSO automatically</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO を自動でログ記録</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="654"/>
         <source>Frequency list</source>
-        <translation type="unfinished"></translation>
+        <translation>周波数リスト</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="655"/>
         <source>present</source>
-        <translation type="unfinished"></translation>
+        <translation>あり</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="657"/>
         <source>not imported: NBMODES keeps its own band plan</source>
-        <translation type="unfinished"></translation>
+        <translation>インポートしません: NBMODES は独自のバンドプランを維持します</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="663"/>
         <source>Other configurations</source>
-        <translation type="unfinished"></translation>
+        <translation>その他の設定</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="666"/>
         <source>not read: only the configuration in use is imported</source>
-        <translation type="unfinished"></translation>
+        <translation>読み込みません: 使用中の設定のみインポートします</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="671"/>
         <source>Macros, colours, log uploads, passwords</source>
-        <translation type="unfinished"></translation>
+        <translation>マクロ、色、ログのアップロード、パスワード</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="673"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="916"/>
         <source>never imported</source>
-        <translation type="unfinished"></translation>
+        <translation>インポートしません</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="739"/>
         <source>MSHV numbers the regions its own way: set it by hand</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV は独自の方法でリージョンに番号を付けています: 手動で設定してください</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="761"/>
         <source>meaning not verified: set it by hand</source>
-        <translation type="unfinished"></translation>
+        <translation>意味が未確認です: 手動で設定してください</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="776"/>
         <source>MSHV has its own radio list: choose the model by hand in Settings › Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV は独自の無線機リストを持っています: 設定 › 無線機 で機種を手動で選択してください</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="781"/>
         <source>MSHV has its own radio list: tick it only if it is really the same model</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV は独自の無線機リストを持っています: 本当に同じ機種の場合のみチェックしてください</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="803"/>
         <source>the NBMODES radio does not use a serial port: choose the radio model by hand first</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES の無線機はシリアルポートを使いません: 先に無線機の機種を手動で選択してください</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="804"/>
         <source>choose the radio model by hand if it is not the right one</source>
-        <translation type="unfinished"></translation>
+        <translation>正しくない場合は無線機の機種を手動で選択してください</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="859"/>
         <source>meaning not verified: tick it only if you are sure</source>
-        <translation type="unfinished"></translation>
+        <translation>意味は未確認です: 確かな場合のみチェックしてください</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="898"/>
         <source>Network rig server port</source>
-        <translation type="unfinished"></translation>
+        <translation>ネットワーク無線機サーバーのポート</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="905"/>
         <source>rigctld server, Tools menu: saved at once (not through Settings), used from the next start</source>
-        <translation type="unfinished"></translation>
+        <translation>rigctld サーバー、ツールメニュー: すぐに保存され (設定を経由しません)、次回起動時から有効</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="914"/>
         <source>Macros, colours, other MSHV settings</source>
-        <translation type="unfinished"></translation>
+        <translation>マクロ、色、その他の MSHV 設定</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1029"/>
         <source>same value</source>
-        <translation type="unfinished"></translation>
+        <translation>同じ値</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1122"/>
         <source>Nothing selected: nothing has been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>何も選択されていません: 何も変更されていません。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1133"/>
         <source>Could not save a copy of the NBMODES settings to %1: nothing has been imported.</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES の設定のコピーを %1 に保存できませんでした: 何もインポートされていません。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1196"/>
         <source>The chosen values will be filled in Settings: press &quot;Open settings&quot;, check them and press OK to keep them (Cancel or &quot;Later&quot; discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
-        <translation type="unfinished"></translation>
+        <translation>選択した値が設定画面に入力されます: 「設定を開く」を押し、値を確認して OK を押すと保持されます (キャンセルまたは「後で」で破棄されます)。
+OK を押すと無線機が再接続されます: 送信前に PTT を確認してください。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1197"/>
         <source>Settings opens now with the chosen values filled in: check them and press OK to keep them (Cancel discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
-        <translation type="unfinished"></translation>
+        <translation>選択した値が入力された状態で設定画面が開きます: 値を確認して OK を押すと保持されます (キャンセルで破棄されます)。
+OK を押すと無線機が再接続されます: 送信前に PTT を確認してください。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1200"/>
         <source>Not imported, the NBMODES radio uses another kind of port (choose the radio model first): %1</source>
-        <translation type="unfinished"></translation>
+        <translation>インポートされませんでした。NBMODES の無線機は別の種類のポートを使用しています (先に無線機の機種を選択してください): %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1203"/>
         <source>Saved at once, used from the next start of NBMODES: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>すぐに保存され、NBMODES の次回起動時から有効: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1204"/>
         <source>Nothing has been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>何も変更されていません。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1205"/>
         <source>Copies: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>コピー: %1</translation>
     </message>
 </context>
 <context>
@@ -23339,81 +23597,85 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <location filename="../widgets/NbmStrips.cpp" line="82"/>
         <source>narrow-band digital modes
 by Costantino IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>狭帯域デジタルモード
+by Costantino IC8TEM</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="94"/>
         <source>Open spectrum</source>
-        <translation type="unfinished"></translation>
+        <translation>スペクトラムを開く</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="95"/>
         <location filename="../widgets/NbmStrips.cpp" line="296"/>
         <source>Open MS display</source>
-        <translation type="unfinished"></translation>
+        <translation>MS 表示を開く</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="96"/>
         <source>Open the wide spectrum and waterfall window</source>
-        <translation type="unfinished"></translation>
+        <translation>広帯域スペクトラムとウォーターフォールのウィンドウを開く</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="97"/>
         <source>Open the meteor scatter display (pings and their decodes)</source>
-        <translation type="unfinished"></translation>
+        <translation>流星散乱 (メテオスキャッタ) 表示を開く (ピンとそのデコード)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="121"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>モード</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="123"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>バンド</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="181"/>
         <source>%1: coming in the next versions</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: 今後のバージョンで対応予定</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="202"/>
         <source>Choose which mode buttons appear here (like the Mode Switcher Buttons of MSHV).
 Click, or View › Mode buttons.</source>
-        <translation type="unfinished"></translation>
+        <translation>ここに表示するモードボタンを選択します (MSHV の Mode Switcher Buttons と同様)。
+ここをクリックするか、表示 › モードボタン。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="204"/>
         <source>Modes: View › Mode buttons</source>
-        <translation type="unfinished"></translation>
+        <translation>モード: 表示 › モードボタン</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="242"/>
         <source>Two sets of band buttons: HF (160 m - 70 cm, with 8 m and 4 m) or VHF/UHF (8 m - 1,25 cm),
 switched in View › VHF / UHF Buttons. The frequency used on each band comes from
 File › Settings › Frequencies (click here to open it).</source>
-        <translation type="unfinished"></translation>
+        <translation>バンドボタンは2種類: HF (160 m - 70 cm、8 m と 4 m を含む) または VHF/UHF (8 m - 1,25 cm)、
+表示 › VHF / UHF ボタンで切り替えます。各バンドで使用する周波数は
+ファイル › 設定 › 周波数 で設定します (ここをクリックすると開きます)。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="296"/>
         <source>Spot map</source>
-        <translation type="unfinished"></translation>
+        <translation>スポットマップ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="297"/>
         <source>underlined orange = in the band hopping rotation</source>
-        <translation type="unfinished"></translation>
+        <translation>オレンジの下線 = バンドホッピングの巡回対象</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="304"/>
         <source>Bands: View › VHF / UHF Buttons · frequencies: File › Settings › Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>バンド: 表示 › VHF / UHF ボタン · 周波数: ファイル › 設定 › 周波数</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="334"/>
         <source>Choose modes and bands</source>
-        <translation type="unfinished"></translation>
+        <translation>モードとバンドを選択</translation>
     </message>
 </context>
 <context>
@@ -23421,162 +23683,162 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="38"/>
         <source>HF wide listening (FT8/FT4 from the SDR)</source>
-        <translation type="unfinished"></translation>
+        <translation>HF 広帯域受信 (SDR からの FT8/FT4)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="46"/>
         <source>Frequencies (MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>周波数 (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="48"/>
         <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band</source>
-        <translation type="unfinished"></translation>
+        <translation>ダイヤル周波数 (MHz) をカンマ区切りで入力。すべて SDR の帯域内である必要があります</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="53"/>
         <source>Apply</source>
-        <translation type="unfinished"></translation>
+        <translation>適用</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="59"/>
         <source>Whole segment</source>
-        <translation type="unfinished"></translation>
+        <translation>セグメント全体</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="68"/>
         <source>Fill</source>
-        <translation type="unfinished"></translation>
+        <translation>埋める</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="69"/>
         <source>Puts in the list one channel every 2.8 kHz over the whole segment; then press Apply. Channels the decoder cannot follow in time are skipped, the status line says how many</source>
-        <translation type="unfinished"></translation>
+        <translation>セグメント全体にわたり 2.8 kHz ごとに1チャンネルをリストに入れます。その後「適用」を押してください。デコーダーが時間内に処理できないチャンネルはスキップされ、その数はステータス行に表示されます</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="81"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="81"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>MHz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="81"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>dB</source>
-        <translation type="unfinished"></translation>
+        <translation>dB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="81"/>
         <source>Audio Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>オーディオ Hz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="81"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>メッセージ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="81"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="237"/>
         <source>DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>ダブルクリック: 無線機をその周波数に合わせ、コールサインを DX Call に入力 · 右クリック: DX cluster へスポット</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>コールサイン</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>バンド</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>モード</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>Count</source>
-        <translation type="unfinished"></translation>
+        <translation>回数</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>New</source>
-        <translation type="unfinished"></translation>
+        <translation>新規</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="87"/>
         <source>One row per call and band, the latest on top · double click: tune the radio there · right click: spot it (always with the confirmation window)</source>
-        <translation type="unfinished"></translation>
+        <translation>コールサインとバンドごとに1行、最新が一番上 · ダブルクリック: 無線機をその周波数に合わせる · 右クリック: スポット (常に確認ウィンドウあり)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="112"/>
         <source>All decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>全デコード</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="113"/>
         <source>DX heard</source>
-        <translation type="unfinished"></translation>
+        <translation>受信した DX</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="118"/>
         <source>Report these decodes to PSK Reporter</source>
-        <translation type="unfinished"></translation>
+        <translation>これらのデコードを PSK Reporter に報告</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="119"/>
         <source>Sends the decodes with a locator or a CQ to PSK Reporter, on their real frequency. It also needs &quot;Enable PSK Reporter Spotting&quot; in Settings › Reporting. Leave it off if the SDR frequency is not exact: the spots would be public and wrong.</source>
-        <translation type="unfinished"></translation>
+        <translation>ロケーターまたは CQ を含むデコードを、実際の周波数で PSK Reporter に送信します。設定 › レポートの「PSK Reporter スポットを有効にする」も必要です。SDR の周波数が正確でない場合はオフにしてください: スポットは公開され、誤った情報になります。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="208"/>
         <source>Spot %1 to the DX cluster…</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 を DX cluster へスポット…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="210"/>
         <source>Spot %1 to DXSummit…</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 を DXSummit へスポット…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="211"/>
         <source>Tune the radio there</source>
-        <translation type="unfinished"></translation>
+        <translation>無線機をその周波数に合わせる</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="237"/>
         <source>band</source>
-        <translation type="unfinished"></translation>
+        <translation>バンド</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="270"/>
         <source>%1 channels, %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 チャンネル、%2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="298"/>
         <source>%1 channels, %2 - %3 periods skipped: too many channels for this PC</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 チャンネル、%2 - %3 周期をスキップ: この PC にはチャンネルが多すぎます</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="455"/>
         <source>%1 channels, %2 · %3 decodes · last %4 on %5 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 チャンネル、%2 · %3 デコード · 最新 %4 (%5 MHz)</translation>
     </message>
 </context>
 <context>
@@ -23589,7 +23851,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ダブルクリックで色変更.&lt;/p&gt;&lt;p&gt;右クリックで色の追加または削除.&lt;/p&gt;&lt;p&gt;上の方の色は弱い信号を表します&lt;/p&gt;&lt;p&gt;そして下の方の色は強い信号を表します&lt;/p&gt;&lt;p&gt;信号. 256色まで使用可能.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;色をダブルクリックすると編集できます。&lt;/p&gt;&lt;p&gt;右クリックで色を挿入または削除します。&lt;/p&gt;&lt;p&gt;上の方の色は弱い信号を、&lt;/p&gt;&lt;p&gt;下の方の色は強い信号を&lt;/p&gt;&lt;p&gt;表します。最大 256 色まで使用できます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 </TS>
