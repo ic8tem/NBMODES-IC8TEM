@@ -148,6 +148,8 @@ namespace nbm
       h->addWidget (new QLabel {tr ("Markers"), box});
       markRed_ = new QCheckBox {tr ("red / my call in message"), box};
       markBlue_ = new QCheckBox {tr ("blue / my call at QSO"), box};
+      markRed_->setToolTip (tr ("Red marker at the end of the line when the message is addressed to you"));
+      markBlue_->setToolTip (tr ("Blue marker instead of red when the message comes from the station of the QSO in progress"));
       hideHint_ = new QCheckBox {tr ("Hide hint char"), box};
       markOther_ = new QCheckBox {tr ("Other standard messages"), box};
       markOther_->setToolTip (tr ("Use a marker at the end of the line instead of the background colour for other standard messages"));

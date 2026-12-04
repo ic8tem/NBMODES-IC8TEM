@@ -11044,6 +11044,18 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <translation>● utente LoTW</translation>
     </message>
     <message>
+        <source>End-of-line marker: red = the message is addressed to you, blue = it comes from the station of the QSO in progress. Turn it off in Settings › Notifications › Markers.</source>
+        <translation>Segno a fine riga: rosso = il messaggio è rivolto a te, blu = viene dalla stazione del QSO in corso. Si spegne in Impostazioni › Notifiche › Segni.</translation>
+    </message>
+    <message>
+        <source>your QSO partner</source>
+        <translation>il tuo DX</translation>
+    </message>
+    <message>
+        <source>calls you</source>
+        <translation>ti chiama</translation>
+    </message>
+    <message>
         <source>d recovered with drift</source>
         <translation>d recuperato col drift</translation>
     </message>
@@ -20451,12 +20463,20 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <translation>Segni</translation>
     </message>
     <message>
+        <source>Blue marker instead of red when the message comes from the station of the QSO in progress</source>
+        <translation>Segno blu invece del rosso quando il messaggio viene dalla stazione del QSO in corso</translation>
+    </message>
+    <message>
+        <source>Red marker at the end of the line when the message is addressed to you</source>
+        <translation>Segno rosso a fine riga quando il messaggio è rivolto a te</translation>
+    </message>
+    <message>
         <source>red / my call in message</source>
-        <translation>rosso / mio nominativo nel messaggio</translation>
+        <translation>rosso = ti chiama</translation>
     </message>
     <message>
         <source>blue / my call at QSO</source>
-        <translation>blu / mio nominativo nel QSO in corso</translation>
+        <translation>blu = il tuo DX</translation>
     </message>
     <message>
         <source>Hide hint char</source>

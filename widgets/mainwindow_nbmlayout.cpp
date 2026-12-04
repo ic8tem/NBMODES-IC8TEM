@@ -1828,6 +1828,17 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     l->setSpacing (18);
     l->addWidget (new QLabel {tr ("Legend:"), legend});
     l->addWidget (new QLabel {tr ("● LoTW user"), legend});
+    // IC8TEM-Claude (4/12, «non si capisce cosa voglia dire questo colore rosso»): i segni a fine riga
+    // (scheda Notifiche › Segni) spiegati anche qui
+    for (auto const& mark : {qMakePair (QStringLiteral ("#e02020"), tr ("calls you")),
+                             qMakePair (QStringLiteral ("#2060e0"), tr ("your QSO partner"))})
+      {
+        auto * w = new QLabel {QString {"<span style='color:%1'>▮</span> %2"}.arg (mark.first, mark.second.toHtmlEscaped ()), legend};
+        w->setTextFormat (Qt::RichText);
+        w->setToolTip (tr ("End-of-line marker: red = the message is addressed to you, blue = it comes from the station "
+                           "of the QSO in progress. Turn it off in Settings › Notifications › Markers."));
+        l->addWidget (w);
+      }
     l->addWidget (new QLabel {tr ("d recovered with drift"), legend});
     l->addWidget (new QLabel {tr ("S only from the SDR (dual listening)"), legend});
     l->addWidget (new QLabel {tr ("AP2 = a priori"), legend});
