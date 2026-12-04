@@ -34,6 +34,10 @@
 #include <QScopedValueRollback>
 #include <QResizeEvent>      // IC8TEM-Claude (4/12, layout banda a tutta altezza)
 #include <QFontMetrics>
+#include <QScrollBar>
+#include <QStyle>
+#include <QTextDocument>
+#include "displaytext.h"
 #include <functional>
 #include <algorithm>
 #include <limits>
@@ -481,10 +485,17 @@ namespace
 
   // larghezza minima del pannello Attivita' di banda quando sta da solo a tutta altezza: una riga
   // tipica di decodifica intera piu' barra di scorrimento e margini
-  int nbmBandPaneMinWidth (QWidget * browser)
+  // IC8TEM-Claude (4/12, layout banda a tutta altezza): misura col carattere delle decodifiche
+  // (contentFont: setContentFont non cambia il font del widget) e non scende mai sotto il minimo
+  // vero del pannello (testata con titolo, statistiche e Cancella)
+  int nbmBandPaneMinWidth (DisplayText * browser, QWidget * pane)
   {
-    QFontMetrics const fm {browser->font ()};
-    return fm.horizontalAdvance (QStringLiteral ("000000 -20  0.2 1500 ~  CQ IK0ABC JN61  ")) + 40;
+    QFontMetrics const fm {browser->contentFont ()};
+    int const sb = browser->verticalScrollBar () ? browser->verticalScrollBar ()->sizeHint ().width ()
+                                                 : browser->style ()->pixelMetric (QStyle::PM_ScrollBarExtent);
+    int const line = fm.horizontalAdvance (QStringLiteral ("000000 -20  0.2 1500 ~  CQ IK0ABC JN61  "))
+        + sb + 2 * browser->frameWidth () + 2 * int (browser->document ()->documentMargin ()) + 8;
+    return std::max (line, pane ? pane->minimumSizeHint ().width () : 0);
   }
 
   // altezza massima della pagina dei messaggi: tre righe (griglia 2x3) o sei (colonna)
@@ -3363,8 +3374,13 @@ void MainWindow::nbmFitMainArrangement ()
     }
   int const W = left->width ();
   bool const colOk = !mk.wspr && ui->controls_stack_widget->currentIndex () == 0 && ui->tabWidget->currentIndex () == 0;
-  QString const key = QStringLiteral ("%1|%2|%3|%4|%5|%6").arg (m_mode).arg (ui->controls_stack_widget->currentIndex ())
-                          .arg (ui->tabWidget->currentIndex ()).arg (font ().toString ()).arg (int (mk.wspr)).arg (int (colOk));
+  // IC8TEM-Claude (4/12, layout banda a tutta altezza): nella chiave anche periodo T/R e larghezza
+  // del riquadro "TX ss" (cambia col periodo e compare al primo scatto dell'orologio)
+  int txBoxW = 0;
+  if (auto * txBox = qso->findChild<QLabel *> (QStringLiteral ("nbmTxBox"))) txBoxW = txBox->sizeHint ().width ();
+  QString const key = QStringLiteral ("%1|%2|%3|%4|%5|%6|%7|%8").arg (m_mode).arg (ui->controls_stack_widget->currentIndex ())
+                          .arg (ui->tabWidget->currentIndex ()).arg (font ().toString ()).arg (int (mk.wspr)).arg (int (colOk))
+                          .arg (m_TRperiod).arg (txBoxW);
   if (key != mk.fitKey)
     {
       // misura una volta per modo/pagina/carattere: Tx in griglia e (se ammessa) in colonna
@@ -3383,7 +3399,7 @@ void MainWindow::nbmFitMainArrangement ()
       left->setUpdatesEnabled (true);
     }
   int const handle = sp->handleWidth ();
-  int const bandMin = nbmBandPaneMinWidth (ui->decodedTextBrowser);
+  int const bandMin = nbmBandPaneMinWidth (ui->decodedTextBrowser, sp->widget (0));
   int const rhMin = ui->rh_decodes_widget->isHidden () ? 0 : ui->rh_decodes_widget->minimumSizeHint ().width ();
   auto need = [&] (int t) {
       int const q = (t == 0 || t == 2) ? mk.needCol : mk.needGrid;
@@ -3408,6 +3424,10 @@ void MainWindow::nbmFitMainArrangement ()
   bool const column = tier == 0 || tier == 2;
   bool const changed = tier != mk.tier;
   nbmSetMainArrangement (right, column);
+  // IC8TEM-Claude (4/12, layout banda a tutta altezza): il minimo del pannello segue il carattere
+  // delle decodifiche anche se cambia dopo il passaggio a tutta altezza
+  if (auto * band = sp->widget (0))
+    if (right && band->minimumWidth () != bandMin) band->setMinimumWidth (bandMin);
   if (!mk.splitRestored)
     {
       // misure del divisore salvate con la chiave nuova (V2); la vecchia Common/SplitterState
@@ -3462,7 +3482,7 @@ void MainWindow::nbmSetMainArrangement (bool right, bool column)
       qso->setVisible (!hidden);   // il cambio di genitore la nasconde
       mk.qsoRight = right;
       if (auto * band = sp->widget (0))
-        band->setMinimumWidth (right ? nbmBandPaneMinWidth (ui->decodedTextBrowser) : 0);
+        band->setMinimumWidth (right ? nbmBandPaneMinWidth (ui->decodedTextBrowser, band) : 0);
       auto const after = right ? mk.sizesRight : mk.sizesLeft;
       if (after.size () == 2 && after[0] > 0 && after[1] > 0)
         sp->setSizes (after);
