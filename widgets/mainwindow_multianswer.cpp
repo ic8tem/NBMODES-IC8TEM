@@ -526,6 +526,13 @@ bool MainWindow::nbmMaMultiStep ()
 {
   if (m_nbmMaPeriod == m_nbmMaMultiPeriod) return true;     // una volta per periodo (piu' passate del decoder)
   m_nbmMaMultiPeriod = m_nbmMaPeriod;
+  // IC8TEM-Claude (4/12, revisione): TX ferma da Halt, watchdog o errore: il MAP resta fermo del tutto
+  // (prima avanzava gli slot, prendeva chiamanti dalla coda e registrava QSO il cui RR73 non era mai andato in aria)
+  if (!m_auto && (m_tx_watchdog || m_nbmHuntTxBlocked))
+    {
+      nbmMaRefresh ();
+      return true;
+    }
   int const nmax = nbmMaSlotsEffective ();
   auto const my = m_config.my_callsign ();
   static QRegularExpression const rptRe {R"(^R?[+-]\d\d$)"};

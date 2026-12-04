@@ -657,6 +657,9 @@ void MainWindow::requestTxStop (TxEvidence::TxStopReason reason)
   cancelRigTune ();
   setBestSPArmed (false);
   noteTxStopReason (reason);
+  // IC8TEM-Claude (4/12, revisione): stop vero (Halt, errore, DX occupato): Caccia e MA non riaccendono la TX.
+  // Non in noteTxStopReason: li' passano anche gli errori audio solo segnalati, con la TX che continua.
+  m_nbmHuntTxBlocked = true;
   bool const pending_start = m_tx_when_ready || ptt1Timer.isActive ();
   m_tx_when_ready = false;
   ptt1Timer.stop ();

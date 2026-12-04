@@ -9577,9 +9577,6 @@ void MainWindow::recordRawTxPlayout (TxEvidence::TxRawPlayoutSnapshot const& sna
 
 void MainWindow::noteTxStopReason (TxEvidence::TxStopReason reason)
 {
-  // IC8TEM-Claude (4/12, revisione): Halt, watchdog, errore, cambio modo, DX occupato: la Caccia non riaccende
-  // la TX finche' l'operatore non la riabilita (o riaccende la Caccia)
-  if (reason != TxEvidence::TxStopReason::NormalEnd) m_nbmHuntTxBlocked = true;
   // NBMODES: chi ferma la TX resta nel log verboso (IC-7300: PTT che cade dopo 2 s senza audio, 29/11)
   if (reason != TxEvidence::TxStopReason::NormalEnd)
     // IC8TEM-Claude (4/12, log IK0NHT): aggiunto il motivo 5 (arresto automatico anti-QRM)
@@ -10496,6 +10493,10 @@ bool MainWindow::applyQsoReactionEffect(DecodedMessageReaction::QsoReactionEffec
       // IC8TEM-Claude (4/12, revisione): con la Caccia, il bersaglio in QSO con un altro non e' uno stop
       // dell'operatore: si lascia il bersaglio e la Caccia prosegue con il prossimo (non si blocca)
       bool const huntTarget = m_nbmHuntOn && !m_nbmHuntTarget.isEmpty () && m_hisCall == m_nbmHuntTarget;
+      // lo stesso per il bersaglio di Multi Answer (a slot singolo): lo lascia e torna al CQ / alla coda
+      auto const dxBase = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ());
+      bool const maTarget = m_nbmMaOn && !m_nbmMaTarget.isEmpty () && !dxBase.isEmpty ()
+        && dxBase == Radio::base_callsign (m_nbmMaTarget);
       QScopedValueRollback<bool> keep {m_nbmHuntTxBlocked};
       requestTxStop (TxEvidence::TxStopReason::DxQsoOnTxFrequency);
       if (huntTarget)
@@ -10505,7 +10506,19 @@ bool MainWindow::applyQsoReactionEffect(DecodedMessageReaction::QsoReactionEffec
           m_nbmHuntTarget.clear ();
           m_nbmHuntTries = 0;
         }
-      else keep.commit ();   // senza Caccia (o QSO dell'operatore) lo stop resta un blocco
+      else if (maTarget)
+        {
+          LOG_INFO ("MULTI ANSWER " << m_nbmMaTarget.toStdString () << " e' in QSO con un altro: lo lascio, torno al CQ / alla coda");
+          m_nbmMaLeft.insert (dxBase, QDateTime::currentMSecsSinceEpoch ());
+          m_nbmMaTarget.clear ();
+          m_nbmMaTries = 0;
+          m_nbmMaTxTo.clear ();
+          ui->dxCallEntry->clear ();
+          ui->dxGridEntry->clear ();
+          genStdMsgs (m_rpt);
+          selectTx6Message ();
+        }
+      else keep.commit ();   // senza Caccia/MA (o QSO dell'operatore) lo stop resta un blocco
     }
     break;
   case Effect::Kind::LogStopped:
@@ -13241,6 +13254,8 @@ void MainWindow::handle_transceiver_failure (QString const& reason)
 {
   if (m_operatingFrequency.recoveryRequired ()) m_first_error = false;
   noteTxStopReason (TxEvidence::TxStopReason::Error);
+  // IC8TEM-Claude (4/12, revisione): guasto del rig/audio con TX in corso o abilitata: Caccia e MA non riaccendono
+  if (m_auto || m_transmitting) m_nbmHuntTxBlocked = true;
   if (m_jttyTxLifecycle.active () || !m_jttyTransmitQueue.empty ()) {
     stopTx ();
     m_jttyQueueNotice = tr ("The audio backend stopped: %1").arg (reason);
@@ -14914,6 +14929,7 @@ void MainWindow::tx_watchdog (bool triggered)
       LOG_WARN ("WATCHDOG: TX fermata dopo " << m_idleMinutes << " min con lo stesso messaggio \""
                 << m_msgSent0.trimmed ().toStdString () << "\" (limite " << m_config.watchdog () << " min)");
       noteTxStopReason (TxEvidence::TxStopReason::Watchdog);
+      m_nbmHuntTxBlocked = true;   // IC8TEM-Claude (4/12, revisione): Caccia e MA non riaccendono dopo il watchdog
       m_bTxTime=false;
       if (m_tune) stop_tuning ();
       if (m_auto) auto_tx_mode (false);
