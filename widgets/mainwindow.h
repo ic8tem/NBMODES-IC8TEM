@@ -1364,7 +1364,9 @@ private:
   QString m_nbmLateUtc;
   bool m_nbmLatePending {false};
   bool m_nbmLateLine {false};
-  bool m_nbmLateHideLeft {false};   // riga tardiva per me nascosta dai filtri: solo finestra a destra
+  bool m_nbmLateHideLeft {false};
+  qint64 m_nbmLateTxPeriod {-1};    // periodo in cui si e' gia' avvisato della TX non avviata (troppo tardi)
+  bool nbmTxTooLate (double fTR) const;   // riga tardiva per me nascosta dai filtri: solo finestra a destra
   DecodeOutputPlan::RoutingDecision nbmLateRouting (DecodedText const&) const;
   bool nbmLateShowRight (DecodedText const&) const;
   QPointer<nbm::MshvEngine> m_nbmLateMshv;

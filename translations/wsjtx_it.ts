@@ -11052,6 +11052,10 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <translation>il tuo DX</translation>
     </message>
     <message>
+        <source>Tx not started: %1 s into the period would cut the start of the message; it starts in the next Tx period</source>
+        <translation>TX non avviata: a %1 s dall&apos;inizio del periodo si taglierebbe l&apos;inizio del messaggio; parte al prossimo periodo di TX</translation>
+    </message>
+    <message>
         <source>calls you</source>
         <translation>ti chiama</translation>
     </message>

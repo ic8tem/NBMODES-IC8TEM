@@ -8527,6 +8527,17 @@ void MainWindow::rx_frequency_activity_cleared ()
 }
 
 //------------------------------------------------------------- //guiUpdate()
+// IC8TEM-Claude (4/12, IC8TEM: «si va bene»): in FT8/FT4 una TX che partirebbe oltre 1/6 del periodo
+// (2,5 s in FT8, 1,25 s in FT4) perde l'inizio del messaggio. Dati ALL.TXT di dicembre: risposte nel
+// 25-47% dei casi partendo entro 1 s, 21% a 3 s, 11-17% a 4-5 s. Si aspetta il prossimo periodo di TX.
+// Solo per l'avvio: il cambio di messaggio a TX in corso (m_restart) resta com'era, perche' la MA a piu'
+// slot e il cambio di frequenza in split (XIT) contano sul ricalcolo immediato dell'onda (revisione).
+bool MainWindow::nbmTxTooLate (double fTR) const
+{
+  return (m_mode == "FT8" || m_mode == "FT4") && !m_tune && SpecOp::FOX != m_specOp
+    && fTR > 1.0 / 6.0;
+}
+
 void MainWindow::guiUpdate()
 {
   if (jttyDrainInProgress()) return;
@@ -8657,7 +8668,21 @@ void MainWindow::guiUpdate()
         on_stopTxButton_clicked();
       }
 
-    if(g_iptt==0 && m_config.radio_mode_ready ()
+    bool const nbmLateStart = g_iptt == 0 && m_bTxTime && nbmTxTooLate (fTR);
+    if (nbmLateStart && m_config.radio_mode_ready () && can_start_transmit (m_mode, m_bTxTime, fTR, msgLength, m_tune))
+      {
+        qint64 const period = ms / qint64 (1000.0 * m_TRperiod);
+        if (period != m_nbmLateTxPeriod)
+          {
+            m_nbmLateTxPeriod = period;
+            LOG_INFO ("TX non avviata: " << QString::number (fTR * m_TRperiod, 'f', 1).toStdString ()
+                      << " s dall'inizio del periodo (limite " << QString::number (m_TRperiod / 6.0, 'f', 2).toStdString ()
+                      << " s): parte al prossimo periodo di TX");
+            statusBar ()->showMessage (tr ("Tx not started: %1 s into the period would cut the start of the message; it starts in the next Tx period")
+                                       .arg (fTR * m_TRperiod, 0, 'f', 1), 8000);
+          }
+      }
+    if(g_iptt==0 && !nbmLateStart && m_config.radio_mode_ready ()
        && can_start_transmit (m_mode, m_bTxTime, fTR, msgLength, m_tune)) {
       setBestSPArmed (false);
       //### Allow late starts
