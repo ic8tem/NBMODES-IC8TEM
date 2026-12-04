@@ -1340,6 +1340,9 @@ private:
     int score {0};
     qint64 ms {0};
     int first {-1};    // 4/12: 1 = la stazione trasmette nel 1o periodo (pari), 0 = nel 2o, -1 = non noto
+    // 4/12 (revisione): uno slot rimesso in coda dalla tacca conserva rapporti, locatore e R+rapporto
+    QString sent, rcvd, grid;
+    bool rFirst {false};
   };
   void nbmMaSetup ();
   void nbmMaSet (bool on);
@@ -1408,8 +1411,12 @@ private:
     int tries {0};
     bool logged {false};
     QString rr73At;    // 4/12: periodo in cui e' stato messo l'RR73 (le passate successive lo rimettono nell'onda)
+    bool rFirst {false};   // 4/12: mi ha chiamato col rapporto (senza locatore): rispondo R+rapporto
   };
   QList<NbmMaSlot> m_nbmMaSlots;
+  bool m_nbmMaCqAfterQso {false};   // 4/12 collaudo passo 4: QSO seriale chiuso dalla MA, a coda vuota si torna in CQ con la TX
+  quint64 m_nbmMaCqDial {0};         // frequenza della radio a quel QSO: cambiata la banda, niente CQ automatico
+
   QHash<QString, QString> m_nbmMaSlotRx;               // nel periodo: nominativo dello slot -> terza parola
   QList<QPair<QString, int>> m_nbmMaTxMsgs;            // messaggi del prossimo periodo e frequenza audio
   QList<QPair<QString, int>> m_nbmMaWaveMsgs;          // 4/12: messaggi dell'onda MA in aria (si rigenera solo se cambiano)

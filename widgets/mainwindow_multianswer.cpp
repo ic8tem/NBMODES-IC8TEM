@@ -59,6 +59,7 @@ void MainWindow::nbmMaSet (bool on)
   if (on) m_nbmHuntTxBlocked = false;   // IC8TEM-Claude (4/12, revisione): accendere MA autorizza la sua TX
   m_nbmMaSlots.clear ();
   m_nbmMaTxMsgs.clear ();
+  m_nbmMaCqAfterQso = false;
   if (on) m_nbmMaQsos = 0;
   LOG_INFO ("MULTI ANSWER " << (on ? "acceso" : "spento") << ": slot " << m_nbmMa.maxSlots << ", SMSG " << m_nbmMa.smsg
             << ", sblocco " << m_nbmMa.unlock << ", prove " << m_nbmMa.tries);
@@ -131,6 +132,7 @@ void MainWindow::nbmMaCollect (DecodedText const& d)
     if (q.call == e.call)
       {
         q.line = e.line; q.snr = e.snr; q.hz = e.hz; q.ms = e.ms; q.first = e.first;   // ripete la chiamata: resta al suo posto
+        q.sent.clear (); q.rcvd.clear (); q.grid.clear (); q.rFirst = false;   // vale il messaggio nuovo (revisione 4/12)
         nbmMaRefresh ();
         return;
       }
@@ -181,6 +183,7 @@ bool MainWindow::nbmMaEnqueueClicked (DecodedText const& d)
     if (q.call == e.call)
       {
         q.line = e.line; q.snr = e.snr; q.hz = e.hz; q.ms = e.ms; q.first = e.first;
+        q.sent.clear (); q.rcvd.clear (); q.grid.clear (); q.rFirst = false;
         LOG_INFO ("MULTI ANSWER clic: " << call.toStdString () << " gia' in coda, aggiornato");
         nbmMaRefresh ();
         return true;
@@ -223,6 +226,8 @@ void MainWindow::nbmMaQsoLogged ()
   m_nbmMaTarget.clear ();
   m_nbmMaTries = 0;
   m_nbmMaTxTo.clear ();   // IC8TEM-Claude (4/12, log IK0NHT): la TX al QSO chiuso non e' una prova
+  m_nbmMaCqAfterQso = true;
+  m_nbmMaCqDial = m_operatingFrequency.rx ();
   // l'RR73 (o il 73) resta in aria per tutto il periodo, poi si risponde al prossimo della coda
   m_nbmMaHoldUntil = QDateTime::currentMSecsSinceEpoch () + qint64 ((m_TRperiod > 0 ? m_TRperiod : 15.0) * 1000.0) + 500;
   LOG_INFO ("MULTI ANSWER QSO " << m_nbmMaQsos << " con " << call.toStdString () << ", in coda " << m_nbmMaQueue.size ());
@@ -373,6 +378,7 @@ bool MainWindow::nbmMaComplete ()
       m_nbmMaTarget = e.call;
       m_nbmMaTries = 0;
       m_nbmMaTxTo.clear ();
+      m_nbmMaCqAfterQso = false;
       LOG_INFO ("MULTI ANSWER rispondo a " << e.call.toStdString () << " (" << e.snr << " dB, " << e.km << " km"
                 << (e.tag.isEmpty () ? std::string {} : ", " + e.tag.toStdString ()) << "), in coda " << m_nbmMaQueue.size ());
       {
@@ -389,14 +395,32 @@ bool MainWindow::nbmMaComplete ()
   // (in qualunque stato, anche REPLYING, ma solo nel passaggio in cui MA lo lascia: un QSO avviato dopo
   // dall'operatore con la stessa stazione non viene toccato)
   bool const leftInDx = gaveUpNow;
-  if (m_nbmMaTarget.isEmpty () && m_ntx != 6
-      && (m_QSOProgress == CALLING || m_QSOProgress == SIGNOFF || m_QSOProgress == ROGERS || leftInDx))
+  // IC8TEM-Claude (4/12, collaudo passo 4 «coda vuota: torna in CQ (seriale)» NON VA, 07:52z): dopo l'RR73 la
+  // sequenza standard spegne la TX e seleziona gia' Tx6 (m_ntx == 6), quindi qui non si entrava e la TX restava
+  // spenta fino a un clic dell'operatore. Dopo un QSO chiuso dalla MA si torna in CQ con la TX accesa
+  // (Halt, watchdog o errore sono gia' esclusi sopra: li' la riaccende solo l'operatore)
+  // (revisione: cambiata banda o frequenza dopo il QSO, la TX non si riaccende da sola sulla nuova)
+  if (m_nbmMaCqAfterQso)
+    {
+      auto const dial = m_operatingFrequency.rx ();
+      auto const moved = dial > m_nbmMaCqDial ? dial - m_nbmMaCqDial : m_nbmMaCqDial - dial;
+      if (moved > 10000)
+        {
+          m_nbmMaCqAfterQso = false;
+          LOG_INFO ("MULTI ANSWER frequenza cambiata dopo l'ultimo QSO: niente CQ automatico");
+        }
+    }
+  bool const afterQso = m_nbmMaCqAfterQso && m_nbmMaTarget.isEmpty ();
+  if (m_nbmMaTarget.isEmpty () && (m_ntx != 6 || afterQso)
+      && (m_QSOProgress == CALLING || m_QSOProgress == SIGNOFF || m_QSOProgress == ROGERS || leftInDx || afterQso))
     {
       ui->dxCallEntry->clear ();
       ui->dxGridEntry->clear ();
       genStdMsgs (m_rpt);
       selectTx6Message ();
-      LOG_INFO ("MULTI ANSWER coda vuota: torno al CQ");
+      m_nbmMaCqAfterQso = false;
+      if (afterQso && !m_auto) auto_tx_mode (true);
+      LOG_INFO ("MULTI ANSWER coda vuota: torno al CQ" << (afterQso ? " (TX accesa)" : ""));
     }
   nbmMaRefresh ();
   return false;
@@ -518,6 +542,10 @@ void MainWindow::nbmMaRefresh ()
               .arg (QString::number (20.0 * std::log10 (1.0 / qMax (1, int (m_nbmMaSlots.size ()))), 'f', 1))
           : tr ("<b style='color:#1F6FD1'>Multi Answer active</b> · in queue <b>%1</b> · QSOs in this session %2 · 1 slot (LZ2HV limits, FT8 Activity or 1 chosen)")
               .arg (m_nbmMaQueue.size ()).arg (m_nbmMaQsos));
+      // IC8TEM-Claude (4/12, revisione): durante l'RR73 il pulsante TX e' gia' spento, ma a coda vuota si torna in CQ:
+      // si dice, e come fermarlo
+      if (m_nbmMaCqAfterQso && eff <= 1 && m_nbmMaQueue.isEmpty () && m_nbmMaTarget.isEmpty () && !m_nbmHuntTxBlocked)
+        m_nbmMaStatus->setText (m_nbmMaStatus->text () + QStringLiteral ("<br>") + tr ("Queue empty: CQ follows after the RR73 (Halt to stop)").toHtmlEscaped ());
       // IC8TEM-Claude (4/12, collaudo): dopo Halt, watchdog o errore la MA aspetta; prima non si vedeva
       // e si continuava a mettere in coda stazioni che non partivano mai
       if (!m_auto && (m_tx_watchdog || m_nbmHuntTxBlocked))
@@ -590,7 +618,11 @@ bool MainWindow::nbmMaMultiStep ()
       auto& sl = m_nbmMaSlots[i];
       auto const it = m_nbmMaSlotRx.constFind (sl.call);
       QString const w = it == m_nbmMaSlotRx.cend () ? QString {} : it.value ();
-      bool const roger = w.startsWith ('R') && (rptRe.match (w).hasMatch () || w == QLatin1String ("RRR"));
+      // IC8TEM-Claude (4/12, 20 m 075715 RN6MA): a chi mi ha mandato per primo il rapporto ho risposto R+rapporto;
+      // il suo RR73 (o 73) chiude il QSO come un R-xx: si registra e si manda l'RR73
+      bool const roger = (w.startsWith ('R') && (rptRe.match (w).hasMatch () || w == QLatin1String ("RRR")))
+        || (sl.rFirst && sl.state == 0 && (w == QLatin1String ("RR73") || w == QLatin1String ("73")));
+      bool const rogerHasReport = w.startsWith ('R') && rptRe.match (w).hasMatch ();
       if (!firstRun)
         {
           // passata successiva: l'RR73 gia' deciso in questo periodo resta; si guarda chi aspetta il rapporto
@@ -608,7 +640,7 @@ bool MainWindow::nbmMaMultiStep ()
           if (sl.state != 0) continue;
           if (roger)
             {
-              sl.rcvd = w == QLatin1String ("RRR") ? sl.rcvd : w.mid (1);
+              if (rogerHasReport) sl.rcvd = w.mid (1);
               sl.state = 1;
               sl.tries = 0;
               LOG_INFO ("MULTI ANSWER " << sl.call.toStdString () << " " << w.toStdString () << " in una passata successiva: RR73");
@@ -635,7 +667,7 @@ bool MainWindow::nbmMaMultiStep ()
         }
       if (sl.state == 0 && roger)
         {
-          sl.rcvd = w == QLatin1String ("RRR") ? sl.rcvd : w.mid (1);
+          if (rogerHasReport) sl.rcvd = w.mid (1);
           sl.state = 1;
           sl.tries = 0;
           continue;
@@ -692,11 +724,30 @@ bool MainWindow::nbmMaMultiStep ()
         QString dc, dg;
         d.deCallAndGrid (dc, dg);
         if (dg.contains (Radio::decoded_grid_pattern ())) sl.grid = dg;
+        // IC8TEM-Claude (4/12, 20 m 075715 «IC8TEM RN6MA -18»): chi risponde al CQ direttamente col rapporto
+        // ha saltato il locatore: il passo giusto e' R+rapporto (come l'auto-sequenza normale, che era gia'
+        // partita con «R-06» ed era stata sovrascritta con «-06»)
+        auto const dw = d.message ().trimmed ().split (' ', Qt::SkipEmptyParts);
+        if (dw.size () >= 3 && !dw[2].startsWith ('R') && rptRe.match (dw[2]).hasMatch ()
+            && (stripBrackets (dw[0]) == my || stripBrackets (dw[0]) == Radio::base_callsign (my)))
+          {
+            sl.rcvd = dw[2];
+            sl.rFirst = true;
+          }
       }
       int const r = qBound (-30, e.snr, 49);
       sl.sent = QStringLiteral ("%1%2").arg (r < 0 ? '-' : '+').arg (qAbs (r), 2, 10, QChar ('0'));
+      if (!e.sent.isEmpty ())   // rimesso in coda dalla tacca: si riparte da dove era
+        {
+          sl.sent = e.sent;
+          if (sl.grid.isEmpty ()) sl.grid = e.grid;
+          if (!e.rcvd.isEmpty ()) sl.rcvd = e.rcvd;
+          sl.rFirst = sl.rFirst || e.rFirst;
+        }
       m_nbmMaSlots << sl;
-      LOG_INFO ("MULTI ANSWER slot " << m_nbmMaSlots.size () << "/" << nmax << ": " << sl.call.toStdString () << " " << sl.sent.toStdString ());
+      LOG_INFO ("MULTI ANSWER slot " << m_nbmMaSlots.size () << "/" << nmax << ": " << sl.call.toStdString () << " "
+                << (sl.rFirst ? "R" : "") << sl.sent.toStdString ()
+                << (sl.rFirst ? " (mi ha chiamato col rapporto " + sl.rcvd.toStdString () + ")" : std::string {}));
     }
   // 3) messaggi del prossimo periodo (SMSG: un RR73 e un rapporto nuovo nello stesso messaggio)
   if (firstRun) m_nbmMaPrevDriving = !m_nbmMaTxMsgs.isEmpty ();
@@ -718,9 +769,12 @@ bool MainWindow::nbmMaMultiStep ()
   for (int k : rr73Idx)
     {
       auto& sl = m_nbmMaSlots[k];
-      if (m_nbmMa.smsg && !reportIdx.isEmpty ())
+      // il messaggio composto porta solo un rapporto senza R: chi aspetta R+rapporto resta da solo
+      auto const pair = std::find_if (reportIdx.begin (), reportIdx.end (), [this] (int j) {return !m_nbmMaSlots[j].rFirst;});
+      if (m_nbmMa.smsg && pair != reportIdx.end ())
         {
-          auto& nx = m_nbmMaSlots[reportIdx.takeFirst ()];
+          auto& nx = m_nbmMaSlots[*pair];
+          reportIdx.erase (pair);
           // IC8TEM-Claude (4/12, collaudo 15 m 071130: «JF4GRK RR73; IQ4JO <IC8TEM> -15» = *** bad message ***):
           // nel messaggio DXpedition (tipo 0.1) il rapporto e' di 5 bit, solo PARI da -30 a +32. Un rapporto
           // dispari non si codifica e andava in aria un'onda vuota: si arrotonda al pari sotto (e si registra quello)
@@ -745,7 +799,7 @@ bool MainWindow::nbmMaMultiStep ()
   for (int k : reportIdx)
     {
       auto const& sl = m_nbmMaSlots[k];
-      msgs << QStringLiteral ("%1 %2 %3").arg (sl.call, my, sl.sent);
+      msgs << QStringLiteral ("%1 %2 %3%4").arg (sl.call, my, sl.rFirst ? QStringLiteral ("R") : QString {}, sl.sent);
     }
   for (int i = 0; i < msgs.size () && i < nmax; ++i) m_nbmMaTxMsgs << qMakePair (msgs[i], base + 60 * i);
   if (!firstRun && m_nbmMaTxMsgs == before)   // passata successiva senza novita': niente da rifare
@@ -792,7 +846,15 @@ bool MainWindow::nbmMaMultiStep ()
     }
   // il decoder finisce a TX gia' partita: l'onda si rigenera subito, ma solo se i messaggi sono cambiati
   // (4/12, collaudo IC8TEM: «ripete il passaggio daccapo dopo il primo secondo» con lo stesso messaggio)
-  if (m_transmitting && m_nbmMaTxMsgs != m_nbmMaWaveMsgs) m_restart = true;
+  // IC8TEM-Claude (4/12, 20 m 075730): se in aria c'e' gia' lo stesso messaggio partito dall'auto-sequenza
+  // normale (un solo slot, stessa frequenza), non si ricomincia la trasmissione a meta'
+  // (revisione: i nominativi composti tornano da genft8 tra < >, si confrontano senza)
+  auto const bare = [] (QString s) {return s.remove ('<').remove ('>').simplified ();};
+  bool const sameAsNormal = m_nbmMaWaveMsgs.isEmpty () && m_nbmMaTxMsgs.size () == 1
+    && bare (m_nbmMaTxMsgs[0].first) == bare (m_currentMessage);
+  if (m_transmitting && m_nbmMaTxMsgs != m_nbmMaWaveMsgs && !sameAsNormal) m_restart = true;
+  else if (m_transmitting && sameAsNormal)
+    LOG_INFO ("MULTI ANSWER «" << m_currentMessage.simplified ().toStdString () << "» gia' in aria: la TX continua");
   nbmMaRefresh ();
   return true;
 }
@@ -905,6 +967,10 @@ void MainWindow::nbmMaMarkClicked (QString const& key, bool right, QPoint const&
       if (idx >= 0)
         {
           auto const sl = m_nbmMaSlots[idx];
+          e.sent = sl.sent;
+          e.rcvd = sl.rcvd;
+          e.grid = sl.grid;
+          e.rFirst = sl.rFirst && sl.state == 0;
           if (got == repeat) {m_nbmMaSlots[idx].tries = 0; LOG_INFO ("MULTI ANSWER slot " << call.toStdString () << ": ripeti (tacca)");}
           else
             {
