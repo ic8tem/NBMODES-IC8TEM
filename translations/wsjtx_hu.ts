@@ -6299,7 +6299,7 @@ Hiba(%2): %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Válassza a &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; lehetőséget a hívók kézi kiválasztásához.&lt;/p&gt;&lt;p&gt;Válassza a &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; lehetőséget, hogy automatikusan az első dekódolt válaszra feleljen a CQ-jára.&lt;/p&gt;&lt;p&gt;Válassza a &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; lehetőséget, hogy automatikusan arra a válaszra feleljen, amely a legtöbb pontot adja az ARRL International Digital Contest versenyen, vagy általában a legtávolabbi állomásra, ha üzenete érvényes lokátort tartalmaz.&lt;/p&gt;&lt;p&gt;Válassza a &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; lehetőséget, hogy automatikusan a legerősebb állomás válaszára feleljen a CQ-jára.&lt;/p&gt;&lt;p&gt;Válassza a &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; lehetőséget, hogy automatikusan a leggyengébb állomás válaszára feleljen a CQ-jára.&lt;/p&gt;&lt;p&gt;Ha CQ vagy QRZ adás vár, a Tx engedélyezése egy vételi periódus előtt vagy alatt is élesíthető. Csak az élesítés után abban a periódusban dekódolt, jogosult közvetlen hívók válthatják fel a várakozó adást; a korábbi hívókat nem őrzi meg.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Válassza a &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: nincs&lt;/span&gt; lehetőséget a hívók kézi kiválasztásához.&lt;/p&gt;&lt;p&gt;Válassza a &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: az első&lt;/span&gt; lehetőséget, hogy automatikusan az első dekódolt válaszra feleljen a CQ-jára.&lt;/p&gt;&lt;p&gt;Válassza a &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: max. távolság&lt;/span&gt; lehetőséget, hogy automatikusan arra a válaszra feleljen, amely a legtöbb pontot adja az ARRL International Digital Contest versenyen, vagy általában a legtávolabbi állomásra, ha üzenete érvényes lokátort tartalmaz.&lt;/p&gt;&lt;p&gt;Válassza a &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: max. dB&lt;/span&gt; lehetőséget, hogy automatikusan a legerősebb állomás válaszára feleljen a CQ-jára.&lt;/p&gt;&lt;p&gt;Válassza a &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: min. dB&lt;/span&gt; lehetőséget, hogy automatikusan a leggyengébb állomás válaszára feleljen a CQ-jára.&lt;/p&gt;&lt;p&gt;Ha CQ vagy QRZ adás vár, a Tx engedélyezése egy vételi periódus előtt vagy alatt is élesíthető. Csak az élesítés után abban a periódusban dekódolt, jogosult közvetlen hívók válthatják fel a várakozó adást; a korábbi hívókat nem őrzi meg.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2000"/>
@@ -9094,7 +9094,7 @@ To do so, check &apos;Special operating activity&apos; and
 &apos;EU VHF Contest&apos; on the Settings | Advanced tab.</source>
         <translation>Át akar váltani EU VHF Contest módra?
 
-Ehhez jelölje be a „Speciális tevékenységek” négyzetet és
+Ehhez jelölje be a „Különleges üzemmódú tevékenység” négyzetet és
 az „EU VHF Contest” lehetőséget a Beállítások | Haladó fülön.</translation>
     </message>
     <message>
@@ -9366,12 +9366,12 @@ már szerepel a CALL3.TXT-ben, szeretné lecserélni?</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5279"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation>A kiválasztott adási üzenet nem kódolható. Az Enable Tx ki lett kapcsolva. Javítsa a kiválasztott üzenetet, vagy ellenőrizze az állomás beállításait, mielőtt újra próbálkozik.</translation>
+        <translation>A kiválasztott adási üzenet nem kódolható. A „Tx enged” gomb ki lett kapcsolva. Javítsa a kiválasztott üzenetet, vagy ellenőrizze az állomás beállításait, mielőtt újra próbálkozik.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5284"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation>A Tx üzenet nem kódolható; az Enable Tx ki van kapcsolva</translation>
+        <translation>A Tx üzenet nem kódolható; a „Tx enged” ki van kapcsolva</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6042"/>
@@ -9437,7 +9437,7 @@ a WSPR alsávokkal átfedésben.</translation>
 Auto Seq would get stuck in an endless loop.</source>
         <translation>Két nem szabványos hívójelű állomás közötti QSO nem fog működni.
 
-Az Auto Seq végtelen ciklusba kerülne.</translation>
+Az „Auto-Vál.” végtelen ciklusba kerülne.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10399"/>
@@ -9521,7 +9521,7 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12134"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation>Automatikusan kiválaszt egy állomást a függőben lévő CQ-jára érkezett válaszok közül, miután az Enable Tx élesítve lett az aktuális vételi periódusban, vagy Wait &amp; Pounce módban a CQ üzenetek közül.</translation>
+        <translation>Automatikusan kiválaszt egy állomást a függőben lévő CQ-jára érkezett válaszok közül, miután a „Tx enged” élesítve lett az aktuális vételi periódusban, vagy Wait &amp; Pounce módban a CQ üzenetek közül.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12135"/>
@@ -9827,7 +9827,7 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5234"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation>A rádió üzemmódja megváltozott vagy nem alkalmazható. Az Enable Tx vagy a Tune bekapcsolásával folytathatja a digitális üzemet az aktuális rádiófrekvencián.</translation>
+        <translation>A rádió üzemmódja megváltozott vagy nem alkalmazható. A „Tx enged” vagy a „Hangolás” bekapcsolásával folytathatja a digitális üzemet az aktuális rádiófrekvencián.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5236"/>
@@ -9837,7 +9837,7 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
         <source>Radio mode not ready; Enable Tx is off</source>
-        <translation>A rádió üzemmódja nem kész; az Enable Tx ki van kapcsolva</translation>
+        <translation>A rádió üzemmódja nem kész; a „Tx enged” ki van kapcsolva</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
@@ -14893,7 +14893,7 @@ Ellenőrizze az antennát</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation>A dekódolás végén először egy új DXCC entitást választ, majd egy ezen a sávon még nem forgalmazott hívójelet. QSO indítása előtt élesítse, kikapcsolt Wait &amp; Call és Wait &amp; Pounce mellett. Bármelyik bekapcsolása megszakítja a Best S+P-t; a közvetlen válaszok normálisan folytatódnak. Az Rx és Tx hangfrekvencia állítása megtartja az élesítést. A kiválasztás a Beállítások &gt; Haladó &gt; Best S+P alatt állítható be. A kiemelési színek, az engedélyezett szabályok és a szabályok sorrendje nem befolyásolja a kiválasztást. A korábban forgalmazottak egyeztetése a Színek lap &apos;Kiemelten jelölés üzemmódonként&apos; és &apos;Extra WAE entitások figyelembevétele&apos; beállítását követi. Az élesítés két perc után lejár.</translation>
+        <translation>A dekódolás végén először egy új DXCC entitást választ, majd egy ezen a sávon még nem forgalmazott hívójelet. QSO indítása előtt élesítse, kikapcsolt Wait &amp; Call és Wait &amp; Pounce mellett. Bármelyik bekapcsolása megszakítja a Best S+P-t; a közvetlen válaszok normálisan folytatódnak. Az Rx és Tx hangfrekvencia állítása megtartja az élesítést. A kiválasztás a Beállítások &gt; Haladó &gt; Best S+P alatt állítható be. A kiemelési színek, az engedélyezett szabályok és a szabályok sorrendje nem befolyásolja a kiválasztást. A korábban forgalmazottak egyeztetése a Színek lap &apos;Kiemelten jelölés üzemmódonként&apos; és &apos;Extra WAE entitások feltüntetése&apos; beállítását követi. Az élesítés két perc után lejár.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="914"/>
@@ -15384,7 +15384,7 @@ Kattintás: kijelölés · jobb klikk: válasz most, eltávolítás</translation
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="625"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation>TX leállt (Halt, watchdog vagy hiba): az Enable TX gombbal indítható újra CQ-tól</translation>
+        <translation>TX leállt („TX leállítása”, watchdog vagy hiba): a „TX engedélyezése” gombbal indítható újra CQ-tól</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1102"/>
@@ -15735,7 +15735,7 @@ Kattintás: kijelölés · jobb klikk: válasz most, eltávolítás</translation
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="177"/>
         <source>SDRangel not answering on API %1 (start it, or set the program/script in File or DLL)</source>
-        <translation>Az SDRangel nem válaszol a(z) %1 API-n (indítsa el, vagy adja meg a programot/szkriptet a File or DLL mezőben)</translation>
+        <translation>Az SDRangel nem válaszol a(z) %1 API-n (indítsa el, vagy adja meg a programot/szkriptet a „Fájl vagy DLL” mezőben)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="178"/>
@@ -16909,7 +16909,7 @@ Hiba(%2): %3</translation>
     <message>
         <location filename="../models/StationList.cpp" line="390"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation>A transzverter offsete adáskor, ha eltér a vételitől (Split Operation Rig vagy Fake It esetén). Az RX offsettel egyenlő = ugyanaz, mint RX-en.</translation>
+        <translation>A transzverter offsete adáskor, ha eltér a vételitől („Osztott (Split) működés”: „Rádió” vagy „Szimulál” esetén). Az RX offsettel egyenlő = ugyanaz, mint RX-en.</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="413"/>
@@ -18328,7 +18328,7 @@ időszakban kerül elküldésre, amikor a dekódolás megtörtént.</translation
     <message>
         <location filename="../Configuration.ui" line="474"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow automatic Doppler tracking and split/Fake It/XIT to correct the transmit frequency while transmitting, including corrections of tens of kHz on microwave bands.&lt;/p&gt;&lt;p&gt;This option does not allow nominal dial or band changes while transmitting or tuning. Leave it unchecked if your rig cannot accept frequency-setting CAT commands while transmitting; WSJT-X will then make one midpoint Doppler correction before transmission starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Engedélyezi, hogy az automatikus Doppler-követés és a split/Fake It/XIT adás közben korrigálja az adási frekvenciát, beleértve a mikrohullámú sávokon a több tíz kHz-es korrekciókat is.&lt;/p&gt;&lt;p&gt;Ez az opció nem engedi a névleges frekvencia vagy a sáv váltását adás vagy hangolás közben. Hagyja bejelöletlenül, ha a rádió adás közben nem fogad frekvenciabeállító CAT parancsokat; ekkor a WSJT-X az adás kezdete előtt egyetlen, a periódus közepére számított Doppler-korrekciót végez.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Engedélyezi, hogy az automatikus Doppler-követés és a split/Szimulál/XIT adás közben korrigálja az adási frekvenciát, beleértve a mikrohullámú sávokon a több tíz kHz-es korrekciókat is.&lt;/p&gt;&lt;p&gt;Ez az opció nem engedi a névleges frekvencia vagy a sáv váltását adás vagy hangolás közben. Hagyja bejelöletlenül, ha a rádió adás közben nem fogad frekvenciabeállító CAT parancsokat; ekkor a WSJT-X az adás kezdete előtt egyetlen, a periódus közepére számított Doppler-korrekciót végez.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="477"/>
@@ -20914,12 +20914,12 @@ Kattintás, SHIFT+kattintás és CTRL+kattintás az elemek kijelöléséhez</tra
     <message>
         <location filename="../Configuration.ui" line="5539"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A szűrők csak a Wait and Pounce, CQ: First stb. funkciókra vonatkoznak (minden üzenet továbbra is megjelenik).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A szűrők csak a Wait and Pounce, CQ: az első stb. funkciókra vonatkoznak (minden üzenet továbbra is megjelenik).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5542"/>
         <source>Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed)</source>
-        <translation>A szűrők csak a Wait and Pounce, CQ: First stb. funkciókra vonatkoznak (minden üzenet továbbra is megjelenik)</translation>
+        <translation>A szűrők csak a Wait and Pounce, CQ: az első stb. funkciókra vonatkoznak (minden üzenet továbbra is megjelenik)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5607"/>
@@ -21689,7 +21689,7 @@ A másik példány bezárása után válassza az Újra lehetőséget.</translati
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
-        <translation>Feloldás nélkül az LZ2HV korlátai érvényesek: csak 1 slot a HF alsávokban, Q65-ben és az európai VHF-en, és csak szabványos protokoll. «Wednesday FT8 Activity» bekapcsolva: 1 slot és nincs SMSG. Több slot esetén (FT8) a teljesítmény megoszlik közöttük, mint a Fox-nál.</translation>
+        <translation>Feloldás nélkül az LZ2HV korlátai érvényesek: csak 1 slot a HF alsávokban, Q65-ben és az európai VHF-en, és csak szabványos protokoll. «Szerdai FT8 Activity» bekapcsolva: 1 slot és nincs SMSG. Több slot esetén (FT8) a teljesítmény megoszlik közöttük, mint a Fox-nál.</translation>
     </message>
 </context>
 <context>
@@ -22762,7 +22762,7 @@ Fájl › Beállítások › Frekvenciák lapról jön (kattintson ide a megnyit
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation>Dupla kattintás: a rádió odahangolása és a hívójel a DX Call mezőbe · jobb kattintás: spot a DX clusterre</translation>
+        <translation>Dupla kattintás: a rádió odahangolása és a hívójel a DX Hívójel mezőbe · jobb kattintás: spot a DX clusterre</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
