@@ -1,0 +1,1111 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (4/12, import impostazioni): importazione delle impostazioni da WSJT-X, JTDX e MSHV.
+// Vedi NbmSettingsImport.hpp per le regole (sola lettura, copie di sicurezza, niente in silenzio).
+#include "NbmSettingsImport.hpp"
+
+#include <QAudioDeviceInfo>
+#include <QBrush>
+#include <QColor>
+#include <QComboBox>
+#include <QDateTime>
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QDir>
+#include <QFile>
+#include <QFileDialog>
+#include <QFileInfo>
+#include <QGuiApplication>
+#include <QHBoxLayout>
+#include <QHeaderView>
+#include <QLabel>
+#include <QMessageBox>
+#include <QMetaEnum>
+#include <QPushButton>
+#include <QRegularExpression>
+#include <QScreen>
+#include <QSerialPortInfo>
+#include <QSet>
+#include <QSettings>
+#include <QStandardPaths>
+#include <QStorageInfo>
+#include <QTableWidget>
+#include <QVBoxLayout>
+
+#include "Configuration.hpp"
+#include "Logger.hpp"
+#include "Transceiver/TransceiverFactory.hpp"
+#include "models/IARURegions.hpp"
+#include "Audio/AudioDevice.hpp"
+#include "NbmMshvImport.hpp"
+
+#ifdef Q_OS_WIN
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
+
+namespace
+{
+  using nbm::SettingsImportSource;
+  using TR = nbm::SettingsImportDialog;
+
+  // chiavi di [Configuration] che si leggono da WSJT-X / JTDX: tutte le altre righe non passano
+  QStringList const kWsjtKeys {
+    "MyCall", "MyGrid", "Region", "SoundInName", "AudioInputChannel", "SoundOutName", "AudioOutputChannel",
+    "Rig", "CATSerialPort", "CATNetworkPort", "CATUSBPort", "CATTCIPort", "CATSerialRate", "CATDataBits",
+    "CATStopBits", "CATHandshake", "PTTMethod", "PTTport", "SplitMode", "Polling", "UDPServer", "UDPServerPort",
+    "PSKReporter", "PromptToLog", "AutoLog", "AutoQSOLogging"};
+
+  // ---------------------------------------------------------------- dove cercare (da YA-GT)
+  QStringList defaultConfigBases ()
+  {
+    QStringList out;
+    auto const g = QStandardPaths::writableLocation (QStandardPaths::GenericConfigLocation);   // %LOCALAPPDATA%
+    if (!g.isEmpty ()) out << g;
+    out << QDir::homePath () + "/.config";
+    return out;
+  }
+
+  // solo dischi fissi e pronti: niente unita' di rete o rimovibili (sui PC vecchi bloccano)
+  bool fixedReadyDrive (QString const& root)
+  {
+#ifdef Q_OS_WIN
+    auto const native = QDir::toNativeSeparators (root);
+    if (GetDriveTypeW (reinterpret_cast<wchar_t const *> (native.utf16 ())) != DRIVE_FIXED) return false;
+#endif
+    QStorageInfo const si {root};
+    return si.isValid () && si.isReady ();
+  }
+
+  QStringList defaultInstallRoots ()
+  {
+    QStringList out;
+    for (auto const v : {"ProgramFiles", "ProgramFiles(x86)", "ProgramW6432"})
+      {
+        auto const p = qEnvironmentVariable (v);
+        if (!p.isEmpty ()) out << QDir::fromNativeSeparators (p);
+      }
+#ifdef Q_OS_WIN
+    for (auto const& d : QDir::drives ())
+      if (fixedReadyDrive (d.absoluteFilePath ())) out << d.absoluteFilePath ();
+#else
+    out << "/opt" << "/usr/share";
+#endif
+    auto const home = QDir::homePath ();
+    out << home << home + "/Desktop" << home + "/Downloads";
+    return out;
+  }
+
+  void addUnique (QList<SettingsImportSource> & out, QSet<QString> & seen, SettingsImportSource const& s)
+  {
+    auto const k = QDir::cleanPath (QFileInfo {s.path}.absoluteFilePath ()).toLower ();
+    if (seen.contains (k)) return;
+    seen.insert (k);
+    out << s;
+  }
+
+  // "WSJT-X - ForEW1" (cartella o nome del file) -> "WSJT-X (ForEW1)"
+  QString wsjtLabel (QString const& app, QFileInfo const& fi)
+  {
+    for (auto const& n : {fi.completeBaseName (), fi.dir ().dirName ()})
+      {
+        auto const i = n.indexOf (" - ");
+        if (i > 0 && n.startsWith (app, Qt::CaseInsensitive)) return QString {"%1 (%2)"}.arg (app, n.mid (i + 3).trimmed ());
+      }
+    return app;
+  }
+
+  void wsjtLike (QString const& app, QStringList const& bases, QList<SettingsImportSource> & out, QSet<QString> & seen)
+  {
+    QStringList const pattern {app + "*.ini"};
+    auto add = [&] (QDir const& d) {
+        if (!d.exists ()) return;
+        for (auto const& fi : d.entryInfoList (pattern, QDir::Files | QDir::Readable, QDir::Name))
+          {
+            if (fi.fileName ().contains ("NBMODES", Qt::CaseInsensitive)) continue;
+            addUnique (out, seen, {app, wsjtLabel (app, fi), fi.absoluteFilePath (), false});
+          }
+      };
+    for (auto const& b : bases)
+      {
+        QDir const base {b};
+        if (!base.exists ()) continue;
+        add (QDir {base.filePath (app)});
+        // copie avviate con --rig-name (anche da N1MM); cartelle senza .ini vengono saltate da sole
+        for (auto const& d : base.entryInfoList ({app + " - *"}, QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name))
+          add (QDir {d.absoluteFilePath ()});
+        add (base);
+      }
+  }
+
+  void mshvDirs (QStringList const& roots, QList<SettingsImportSource> & out, QSet<QString> & seen)
+  {
+    auto check = [&] (QFileInfo const& d) {
+        if (nbm::MshvSettings::settingsFolder (d.absoluteFilePath ()).isEmpty ()) return;
+        addUnique (out, seen, {"MSHV", QString {"MSHV (%1)"}.arg (d.fileName ()), d.absoluteFilePath (), true});
+      };
+    for (auto const& r : roots)
+      {
+        QDir const root {r};
+        if (r.isEmpty () || !root.exists ()) continue;
+        for (auto const& d : root.entryInfoList ({"MSHV*"}, QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name))
+          {
+            check (d);
+            for (auto const& sub : QDir {d.absoluteFilePath ()}.entryInfoList (QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name))
+              if (sub.fileName ().compare ("settings", Qt::CaseInsensitive) != 0) check (sub);
+          }
+      }
+  }
+
+  // ---------------------------------------------------------------- lettura
+  QString safeName (QString s)
+  {
+    s.replace (QRegularExpression {"[^A-Za-z0-9_.-]+"}, "_");
+    return s;
+  }
+
+  // copia del file sorgente: QFile::copy lo apre solo in lettura
+  QString copyInto (QString const& src, QString const& dest, QString * err)
+  {
+    if (QFile::exists (dest)) return dest;   // gia' copiato in questa sessione
+    if (!QDir {}.mkpath (QFileInfo {dest}.absolutePath ()) || !QFile::copy (src, dest))
+      {
+        *err = TR::tr ("Could not copy %1 to %2").arg (QDir::toNativeSeparators (src), QDir::toNativeSeparators (dest));
+        return {};
+      }
+    return dest;
+  }
+
+  struct IniScan
+  {
+    QString parsePath;
+    bool frequencyList {false};
+    int otherConfigurations {0};
+  };
+
+  IniScan filterIni (QString const& iniCopy, QStringList const& keys, QString * err)
+  {
+    IniScan r;
+    QFile in {iniCopy};
+    if (!in.open (QIODevice::ReadOnly))
+      {
+        if (err) *err = TR::tr ("Could not read %1").arg (QDir::toNativeSeparators (iniCopy));
+        return r;
+      }
+    QSet<QByteArray> wanted;
+    for (auto const& k : keys) wanted.insert (k.toLatin1 ());
+    QSet<QByteArray> others;
+    QByteArray outText {"[Configuration]\n"};
+    QByteArray section;
+    while (!in.atEnd ())
+      {
+        auto const t = in.readLine ().trimmed ();
+        if (t.startsWith ('['))
+          {
+            section = t;
+            continue;
+          }
+        auto const eq = t.indexOf ('=');
+        if (eq <= 0) continue;
+        auto const key = t.left (eq).trimmed ();
+        if (section == "[Configuration]")
+          {
+            if (wanted.contains (key)) outText += t + '\n';
+            if (key == "FrequenciesForRegionModes_v2" || key == "FrequenciesForModes") r.frequencyList = true;
+          }
+        else if (section == "[MultiSettings]")
+          {
+            // "<nome>\Configuration\Chiave": altre configurazioni di WSJT-X, non lette
+            auto const i = key.indexOf ("\\Configuration\\");
+            if (i > 0) others.insert (key.left (i));
+          }
+      }
+    r.otherConfigurations = others.size ();
+    QFile out {iniCopy + ".parse.ini"};
+    if (!out.open (QIODevice::WriteOnly | QIODevice::Truncate) || out.write (outText) != outText.size ())
+      {
+        if (err) *err = TR::tr ("Could not write %1").arg (QDir::toNativeSeparators (out.fileName ()));
+        return r;
+      }
+    r.parsePath = out.fileName ();
+    return r;
+  }
+
+  template<typename E>
+  bool enumFrom (QVariant const& v, int * out)
+  {
+    if (!v.isValid () || v.isNull ()) return false;
+    if (v.userType () == qMetaTypeId<E> ())
+      {
+        *out = static_cast<int> (v.value<E> ());
+        return true;
+      }
+    auto const me = QMetaEnum::fromType<E> ();
+    auto const s = v.toString ().trimmed ();
+    bool ok {false};
+    int const r = me.keyToValue (s.toLatin1 ().constData (), &ok);
+    if (ok)
+      {
+        *out = r;
+        return true;
+      }
+    int const n = s.toInt (&ok);
+    if (ok && me.valueToKey (n))
+      {
+        *out = n;
+        return true;
+      }
+    return false;
+  }
+
+  QString dataBitsText (int v)
+  {
+    return v == TransceiverFactory::seven_data_bits ? QString {"7"} : v == TransceiverFactory::eight_data_bits ? QString {"8"} : TR::tr ("default");
+  }
+  QString stopBitsText (int v)
+  {
+    return v == TransceiverFactory::one_stop_bit ? QString {"1"} : v == TransceiverFactory::two_stop_bits ? QString {"2"} : TR::tr ("default");
+  }
+  QString handshakeText (int v)
+  {
+    return v == TransceiverFactory::handshake_none ? TR::tr ("None") : v == TransceiverFactory::handshake_XonXoff ? QString {"XON/XOFF"}
+      : v == TransceiverFactory::handshake_hardware ? TR::tr ("Hardware") : TR::tr ("default");
+  }
+  QString splitText (int v)
+  {
+    return v == TransceiverFactory::split_mode_rig ? TR::tr ("Rig") : v == TransceiverFactory::split_mode_emulate ? TR::tr ("Fake It") : TR::tr ("None");
+  }
+  QString pttText (int v)
+  {
+    return QString {QMetaEnum::fromType<TransceiverFactory::PTTMethod> ().valueToKey (v)}.remove ("PTT_method_");
+  }
+  QString regionText (int v)
+  {
+    return v == IARURegions::ALL ? TR::tr ("All") : TR::tr ("Region %1").arg (v);
+  }
+  QString onOff (bool b) {return b ? TR::tr ("on") : TR::tr ("off");}
+
+  bool serialPresent (QList<QSerialPortInfo> const& ports, QString const& port)
+  {
+    for (auto const& p : ports)
+      if (p.portName ().compare (port, Qt::CaseInsensitive) == 0 || p.systemLocation () == port) return true;
+    return false;
+  }
+
+  bool audioPresent (QAudio::Mode mode, QString const& name)
+  {
+    for (auto const& d : QAudioDeviceInfo::availableDevices (mode)) if (d.deviceName () == name) return true;
+    return false;
+  }
+
+  struct Item
+  {
+    QString label, oldText, newText, note;
+    QString prefillKey;
+    QVariant prefillValue;
+    QString nbmKey;          // chiavi NBM/... di NBMODES, scritte direttamente
+    QVariant nbmValue;
+    bool importable {true};
+    bool safe {false};
+    bool same () const {return importable && oldText == newText;}
+  };
+
+  struct Loaded
+  {
+    QString program, label, file, copy, error;
+    QList<Item> items;
+  };
+
+  QString warn (QString const& t) {return QString {"⚠ "} + t;}
+
+  QRegularExpression const& callRe ()
+  {
+    static QRegularExpression const re {"^[A-Z0-9]{1,3}[0-9][A-Z0-9]{0,4}(/[A-Z0-9]{1,4})?$", QRegularExpression::CaseInsensitiveOption};
+    return re;
+  }
+  QRegularExpression const& gridRe ()
+  {
+    static QRegularExpression const re {"^[A-R]{2}[0-9]{2}([A-X]{2})?$", QRegularExpression::CaseInsensitiveOption};
+    return re;
+  }
+
+  // ---------------------------------------------------------------- WSJT-X / JTDX
+  Loaded loadWsjt (SettingsImportSource const& src, QString const& backupDir, Configuration & config, QSettings * settings)
+  {
+    Loaded L;
+    L.program = src.program;
+    L.label = src.label;
+    L.file = src.path;
+    QString err;
+    L.copy = copyInto (src.path, QDir {backupDir}.absoluteFilePath (safeName (src.label) + "-" + QFileInfo {src.path}.fileName ()), &err);
+    if (L.copy.isEmpty ())
+      {
+        L.error = err;
+        return L;
+      }
+    auto const scan = filterIni (L.copy, kWsjtKeys, &err);
+    if (scan.parsePath.isEmpty ())
+      {
+        L.error = err;
+        return L;
+      }
+    QVariantMap vals;
+    {
+      QSettings s {scan.parsePath, QSettings::IniFormat};
+      s.beginGroup ("Configuration");
+      for (auto const& k : kWsjtKeys) if (s.contains (k)) vals[k] = s.value (k);
+    }
+    auto text = [&] (QString const& k) {return vals.value (k).toString ().trimmed ();};
+    auto oldv = [&] (QString const& k, QVariant const& def = {}) {return settings->value ("Configuration/" + k, def);};
+    auto add = [&] (Item const& it) {if (!it.importable || !it.newText.isEmpty ()) L.items << it;};
+
+    {
+      Item it;
+      it.label = TR::tr ("Callsign");
+      it.newText = text ("MyCall").toUpper ();
+      it.oldText = oldv ("MyCall").toString ();
+      it.safe = callRe ().match (it.newText).hasMatch ();
+      if (!it.safe) it.note = warn (TR::tr ("not a valid callsign"));
+      it.prefillKey = "callsign";
+      it.prefillValue = it.newText;
+      add (it);
+    }
+    {
+      Item it;
+      it.label = TR::tr ("Locator");
+      it.newText = text ("MyGrid").toUpper ();
+      it.oldText = oldv ("MyGrid").toString ();
+      it.safe = gridRe ().match (it.newText).hasMatch ();
+      if (!it.safe) it.note = warn (TR::tr ("not a valid locator"));
+      it.prefillKey = "grid";
+      it.prefillValue = it.newText;
+      add (it);
+    }
+    {
+      int r {0}, o {IARURegions::ALL};
+      if (enumFrom<IARURegions::Region> (vals.value ("Region"), &r))
+        {
+          enumFrom<IARURegions::Region> (oldv ("Region"), &o);
+          Item it;
+          it.label = TR::tr ("IARU region");
+          it.newText = regionText (r);
+          it.oldText = regionText (o);
+          it.safe = true;
+          it.prefillKey = "region";
+          it.prefillValue = r;
+          add (it);
+        }
+    }
+    auto audio = [&] (QString const& label, QString const& key, QAudio::Mode mode, QString const& pk) {
+        Item it;
+        it.label = label;
+        it.newText = text (key);
+        it.oldText = oldv (key).toString ();
+        it.safe = !it.newText.isEmpty () && audioPresent (mode, it.newText);
+        if (!it.safe) it.note = warn (TR::tr ("no sound card with this name on this computer"));
+        it.prefillKey = pk;
+        it.prefillValue = it.newText;
+        add (it);
+      };
+    auto channel = [&] (QString const& label, QString const& key, QString const& pk) {
+        if (!vals.contains (key)) return;
+        Item it;
+        it.label = label;
+        it.newText = AudioDevice::toString (AudioDevice::fromString (text (key)));
+        it.oldText = AudioDevice::toString (AudioDevice::fromString (oldv (key, "Mono").toString ()));
+        it.safe = true;
+        it.prefillKey = pk;
+        it.prefillValue = it.newText;
+        add (it);
+      };
+    audio (TR::tr ("Sound card input"), "SoundInName", QAudio::AudioInput, "audio_in");
+    channel (TR::tr ("Input channel"), "AudioInputChannel", "audio_in_channel");
+    audio (TR::tr ("Sound card output"), "SoundOutName", QAudio::AudioOutput, "audio_out");
+    channel (TR::tr ("Output channel"), "AudioOutputChannel", "audio_out_channel");
+
+    // radio: il nome deve esistere nell'elenco di NBMODES (Hamlib di versioni diverse, JTDX ha il suo)
+    QString portType;
+    auto const rigSrc = text ("Rig");
+    auto const rig = rigSrc.isEmpty () ? QString {} : config.nbm_rig_lookup (rigSrc, &portType);
+    if (!rigSrc.isEmpty ())
+      {
+        Item it;
+        it.label = TR::tr ("Radio");
+        it.newText = rigSrc;
+        it.oldText = oldv ("Rig").toString ();
+        if (rig.isEmpty ())
+          {
+            it.importable = false;
+            it.note = warn (TR::tr ("this model is not in the NBMODES radio list: choose it by hand in Settings › Radio"));
+          }
+        else
+          {
+            it.newText = rig;
+            it.safe = true;
+            it.note = TR::tr ("the radio is reconnected when you press OK in Settings: check the PTT");
+            it.prefillKey = "rig";
+            it.prefillValue = rig;
+          }
+        add (it);
+      }
+    if (portType.isEmpty ()) portType = "serial";
+    auto const ports = QSerialPortInfo::availablePorts ();
+    if (portType != "none")
+      {
+        auto const key = portType == "network" ? "CATNetworkPort" : portType == "usb" ? "CATUSBPort"
+          : portType == "tci" ? "CATTCIPort" : "CATSerialPort";
+        Item it;
+        it.label = TR::tr ("CAT port");
+        it.newText = text (key);
+        it.oldText = oldv (key).toString ();
+        it.safe = !rig.isEmpty ();
+        if (portType == "serial" && !it.newText.isEmpty () && !serialPresent (ports, it.newText))
+          {
+            it.safe = false;
+            it.note = warn (TR::tr ("%1 not found on this computer: tick it only if you will connect it").arg (it.newText));
+          }
+        else if (rig.isEmpty ())
+          it.note = TR::tr ("goes with the radio model: check it by hand");
+        it.prefillKey = "cat_port";
+        it.prefillValue = it.newText;
+        add (it);
+      }
+    if (portType == "serial")
+      {
+        if (vals.contains ("CATSerialRate"))
+          {
+            Item it;
+            it.label = TR::tr ("CAT baud rate");
+            it.newText = QString::number (vals.value ("CATSerialRate").toInt ());
+            it.oldText = QString::number (oldv ("CATSerialRate", 4800).toInt ());
+            it.safe = !rig.isEmpty ();
+            it.prefillKey = "cat_baud";
+            it.prefillValue = it.newText;
+            add (it);
+          }
+        auto enumItem = [&] (QString const& label, QString const& key, int def, int value, bool found, QString (*txt) (int), QString const& pk) {
+            if (!found) return;
+            int o {def};
+            switch (pk == "data_bits" ? 0 : pk == "stop_bits" ? 1 : 2)
+              {
+              case 0: enumFrom<TransceiverFactory::DataBits> (oldv (key), &o); break;
+              case 1: enumFrom<TransceiverFactory::StopBits> (oldv (key), &o); break;
+              default: enumFrom<TransceiverFactory::Handshake> (oldv (key), &o); break;
+              }
+            Item it;
+            it.label = label;
+            it.newText = txt (value);
+            it.oldText = txt (o);
+            it.safe = !rig.isEmpty ();
+            it.prefillKey = pk;
+            it.prefillValue = value;
+            add (it);
+          };
+        int v {0};
+        bool f = enumFrom<TransceiverFactory::DataBits> (vals.value ("CATDataBits"), &v);
+        enumItem (TR::tr ("Data bits"), "CATDataBits", TransceiverFactory::default_data_bits, v, f, &dataBitsText, "data_bits");
+        f = enumFrom<TransceiverFactory::StopBits> (vals.value ("CATStopBits"), &v);
+        enumItem (TR::tr ("Stop bits"), "CATStopBits", TransceiverFactory::default_stop_bits, v, f, &stopBitsText, "stop_bits");
+        f = enumFrom<TransceiverFactory::Handshake> (vals.value ("CATHandshake"), &v);
+        enumItem (TR::tr ("Handshake"), "CATHandshake", TransceiverFactory::handshake_default, v, f, &handshakeText, "handshake");
+      }
+    {
+      int p {0}, o {TransceiverFactory::PTT_method_VOX};
+      if (enumFrom<TransceiverFactory::PTTMethod> (vals.value ("PTTMethod"), &p))
+        {
+          enumFrom<TransceiverFactory::PTTMethod> (oldv ("PTTMethod"), &o);
+          Item it;
+          it.label = TR::tr ("PTT method");
+          it.newText = pttText (p);
+          it.oldText = pttText (o);
+          it.safe = true;
+          if (p == TransceiverFactory::PTT_method_DTR || p == TransceiverFactory::PTT_method_RTS)
+            it.note = TR::tr ("check the PTT port before transmitting");
+          it.prefillKey = "ptt";
+          it.prefillValue = it.newText;
+          add (it);
+        }
+    }
+    {
+      Item it;
+      it.label = TR::tr ("PTT port");
+      it.newText = text ("PTTport");
+      it.oldText = oldv ("PTTport").toString ();
+      bool const isSerial = it.newText.startsWith ("COM", Qt::CaseInsensitive) || it.newText.startsWith ("/dev/");
+      it.safe = !isSerial || serialPresent (ports, it.newText);
+      if (!it.safe) it.note = warn (TR::tr ("%1 not found on this computer: tick it only if you will connect it").arg (it.newText));
+      it.prefillKey = "ptt_port";
+      it.prefillValue = it.newText;
+      add (it);
+    }
+    {
+      int s {0}, o {TransceiverFactory::split_mode_none};
+      if (enumFrom<TransceiverFactory::SplitMode> (vals.value ("SplitMode"), &s))
+        {
+          enumFrom<TransceiverFactory::SplitMode> (oldv ("SplitMode"), &o);
+          Item it;
+          it.label = TR::tr ("Split operation");
+          it.newText = splitText (s);
+          it.oldText = splitText (o);
+          it.safe = true;
+          it.prefillKey = "split_mode";
+          it.prefillValue = s;
+          add (it);
+        }
+    }
+    if (vals.contains ("Polling"))
+      {
+        // solo l'intervallo: i bit alti (potenza/ROS, audio TCI) restano quelli di NBMODES
+        int const n = vals.value ("Polling").toInt () & 0x7fff;
+        Item it;
+        it.label = TR::tr ("CAT poll interval (s)");
+        it.newText = QString::number (n);
+        it.oldText = QString::number (oldv ("Polling", 0).toInt () & 0x7fff);
+        it.safe = n > 0;
+        it.prefillKey = "poll_interval";
+        it.prefillValue = n;
+        add (it);
+      }
+    {
+      Item it;
+      it.label = TR::tr ("UDP server");
+      it.newText = text ("UDPServer");
+      it.oldText = oldv ("UDPServer", "127.0.0.1").toString ();
+      it.safe = false;
+      it.note = TR::tr ("it may point to JTAlert or GridTracker: tick it only if NBMODES should send there too");
+      it.prefillKey = "udp_server";
+      it.prefillValue = it.newText;
+      add (it);
+    }
+    if (vals.contains ("UDPServerPort"))
+      {
+        auto const port = vals.value ("UDPServerPort").toUInt ();
+        Item it;
+        it.label = TR::tr ("UDP server port");
+        it.newText = QString::number (port);
+        it.oldText = QString::number (oldv ("UDPServerPort", 2237).toUInt ());
+        it.importable = port > 0 && port < 65536;
+        it.safe = it.importable;
+        if (!it.importable) it.note = warn (TR::tr ("not a valid port"));
+        it.prefillKey = "udp_port";
+        it.prefillValue = port;
+        add (it);
+      }
+    auto boolItem = [&] (QString const& label, QString const& key, bool def, QString const& pk, QString const& oldKey = {}) {
+        if (!vals.contains (key)) return;
+        Item it;
+        it.label = label;
+        bool const b = vals.value (key).toBool ();
+        it.newText = onOff (b);
+        it.oldText = onOff (oldv (oldKey.isEmpty () ? key : oldKey, def).toBool ());
+        it.safe = true;
+        it.prefillKey = pk;
+        it.prefillValue = b;
+        add (it);
+      };
+    boolItem (TR::tr ("Spot to PSK Reporter"), "PSKReporter", false, "psk_reporter");
+    boolItem (TR::tr ("Prompt me to log QSO"), "PromptToLog", false, "prompt_to_log");
+    if (vals.contains ("AutoLog")) boolItem (TR::tr ("Log QSO automatically"), "AutoLog", true, "autolog");
+    else boolItem (TR::tr ("Log QSO automatically"), "AutoQSOLogging", true, "autolog", "AutoLog");   // JTDX
+
+    if (scan.frequencyList)
+      {
+        Item it;
+        it.label = TR::tr ("Frequency list");
+        it.newText = TR::tr ("present");
+        it.importable = false;
+        it.note = warn (TR::tr ("not imported: NBMODES keeps its own band plan"));
+        L.items << it;
+      }
+    if (scan.otherConfigurations > 0)
+      {
+        Item it;
+        it.label = TR::tr ("Other configurations");
+        it.newText = QString::number (scan.otherConfigurations);
+        it.importable = false;
+        it.note = warn (TR::tr ("not read: only the configuration in use is imported"));
+        L.items << it;
+      }
+    {
+      Item it;
+      it.label = TR::tr ("Macros, colours, log uploads, passwords");
+      it.importable = false;
+      it.note = TR::tr ("never imported");
+      L.items << it;
+    }
+    return L;
+  }
+
+  // ---------------------------------------------------------------- MSHV
+  Loaded loadMshv (SettingsImportSource const& src, QString const& backupDir, Configuration & config, QSettings * settings)
+  {
+    Loaded L;
+    L.program = src.program;
+    L.label = src.label;
+    L.file = nbm::MshvSettings::settingsFolder (src.path);
+    if (L.file.isEmpty ())
+      {
+        L.error = TR::tr ("No MSHV settings in %1 (settings/ms_settings not found)").arg (QDir::toNativeSeparators (src.path));
+        return L;
+      }
+    QString err;
+    L.copy = QDir {backupDir}.absoluteFilePath ("MSHV-" + safeName (QFileInfo {src.path}.fileName ()));
+    QMap<QString, QString> values;
+    for (auto const name : {"ms_settings", "ms_macros", "ms_stinfonet", "ms_start"})
+      {
+        auto const from = QDir {L.file}.absoluteFilePath (name);
+        if (!QFile::exists (from)) continue;
+        auto const c = copyInto (from, QDir {L.copy}.absoluteFilePath (name), &err);
+        if (c.isEmpty ())
+          {
+            L.error = err;
+            return L;
+          }
+        if (QString {name} != "ms_start") nbm::MshvSettings::readFile (c, values);
+      }
+    auto value = [&] (QString const& k) {return values.value (k).trimmed ();};
+    auto oldv = [&] (QString const& k, QVariant const& def = {}) {return settings->value ("Configuration/" + k, def);};
+    auto add = [&] (Item const& it) {if (!it.importable || !it.newText.isEmpty ()) L.items << it;};
+    auto const ports = QSerialPortInfo::availablePorts ();
+
+    {
+      Item it;
+      it.label = TR::tr ("Callsign");
+      it.newText = value ("macr_my_call").toUpper ();
+      it.oldText = oldv ("MyCall").toString ();
+      it.safe = callRe ().match (it.newText).hasMatch ();
+      if (!it.safe) it.note = warn (TR::tr ("not a valid callsign"));
+      it.prefillKey = "callsign";
+      it.prefillValue = it.newText;
+      add (it);
+    }
+    {
+      Item it;
+      it.label = TR::tr ("Locator");
+      it.newText = value ("macr_my_loc").toUpper ();
+      it.oldText = oldv ("MyGrid").toString ();
+      it.safe = gridRe ().match (it.newText).hasMatch ();
+      if (!it.safe) it.note = warn (TR::tr ("not a valid locator"));
+      it.prefillKey = "grid";
+      it.prefillValue = it.newText;
+      add (it);
+    }
+    if (!value ("macr_reg").isEmpty ())
+      {
+        Item it;
+        it.label = TR::tr ("IARU region");
+        it.newText = value ("macr_reg");
+        it.importable = false;
+        it.note = warn (TR::tr ("MSHV numbers the regions its own way: set it by hand"));
+        L.items << it;
+      }
+    auto audio = [&] (QString const& label, QString const& key, QAudio::Mode mode, QString const& oldKey, QString const& pk) {
+        Item it;
+        it.label = label;
+        it.newText = value (key);
+        it.oldText = oldv (oldKey).toString ();
+        it.safe = !it.newText.isEmpty () && audioPresent (mode, it.newText);
+        if (!it.safe) it.note = warn (TR::tr ("no sound card with this name on this computer"));
+        it.prefillKey = pk;
+        it.prefillValue = it.newText;
+        add (it);
+      };
+    audio (TR::tr ("Sound card input"), "default_device_alsa", QAudio::AudioInput, "SoundInName", "audio_in");
+    audio (TR::tr ("Sound card output"), "default_out_dev", QAudio::AudioOutput, "SoundOutName", "audio_out");
+    if (!value ("default_in_channel").isEmpty ())
+      {
+        Item it;
+        it.label = TR::tr ("Input channel");
+        it.newText = value ("default_in_channel");
+        it.importable = false;
+        it.note = warn (TR::tr ("meaning not verified: set it by hand"));
+        L.items << it;
+      }
+    QString portType;
+    auto const rigSrc = value ("default_rig_name");
+    auto const rig = rigSrc.isEmpty () || rigSrc.contains ("None", Qt::CaseInsensitive) ? QString {} : config.nbm_rig_lookup (rigSrc, &portType);
+    if (!rigSrc.isEmpty ())
+      {
+        Item it;
+        it.label = TR::tr ("Radio");
+        it.newText = rigSrc;
+        it.oldText = oldv ("Rig").toString ();
+        if (rig.isEmpty ())
+          {
+            it.importable = false;
+            it.note = warn (TR::tr ("MSHV has its own radio list: choose the model by hand in Settings › Radio"));
+          }
+        else
+          {
+            it.newText = rig;
+            it.note = TR::tr ("MSHV has its own radio list: tick it only if it is really the same model");
+            it.prefillKey = "rig";
+            it.prefillValue = rig;
+          }
+        add (it);
+      }
+    if (portType.isEmpty ()) portType = "serial";
+    if (portType == "serial")
+      {
+        auto const port = value ("com_port_name");
+        bool const present = !port.isEmpty () && serialPresent (ports, port);
+        {
+          Item it;
+          it.label = TR::tr ("CAT port");
+          it.newText = port;
+          it.oldText = oldv ("CATSerialPort").toString ();
+          it.safe = present;
+          it.note = present ? TR::tr ("choose the radio model by hand if it is not the right one")
+                            : warn (TR::tr ("%1 not found on this computer: tick it only if you will connect it").arg (port));
+          it.prefillKey = "cat_port";
+          it.prefillValue = port;
+          add (it);
+        }
+        bool num {false};
+        auto const baud = value ("com_port_baud").toInt (&num);
+        if (num && baud > 0)
+          {
+            Item it;
+            it.label = TR::tr ("CAT baud rate");
+            it.newText = QString::number (baud);
+            it.oldText = QString::number (oldv ("CATSerialRate", 4800).toInt ());
+            it.safe = present;
+            it.prefillKey = "cat_baud";
+            it.prefillValue = it.newText;
+            add (it);
+          }
+      }
+    {
+      nbm::MshvSettings ms;
+      ms.values = values;
+      int o {TransceiverFactory::PTT_method_VOX};
+      enumFrom<TransceiverFactory::PTTMethod> (oldv ("PTTMethod"), &o);
+      Item it;
+      it.label = TR::tr ("PTT method");
+      it.newText = ms.ptt ();
+      it.oldText = pttText (o);
+      it.safe = true;
+      if (it.newText == "DTR" || it.newText == "RTS") it.note = TR::tr ("check the PTT port before transmitting");
+      it.prefillKey = "ptt";
+      it.prefillValue = it.newText;
+      add (it);
+    }
+    if (!value ("prompt_log_qso").isEmpty ())
+      {
+        bool const b = value ("prompt_log_qso") == "1";
+        Item it;
+        it.label = TR::tr ("Prompt me to log QSO");
+        it.newText = onOff (b);
+        it.oldText = onOff (oldv ("PromptToLog", false).toBool ());
+        it.safe = true;
+        it.prefillKey = "prompt_to_log";
+        it.prefillValue = b;
+        add (it);
+      }
+    if (!value ("psk_spot_val").isEmpty ())
+      {
+        bool const b = value ("psk_spot_val") == "1";
+        Item it;
+        it.label = TR::tr ("Spot to PSK Reporter");
+        it.newText = onOff (b);
+        it.oldText = onOff (oldv ("PSKReporter", false).toBool ());
+        it.safe = false;
+        it.note = TR::tr ("meaning not verified: tick it only if you are sure");
+        it.prefillKey = "psk_reporter";
+        it.prefillValue = b;
+        add (it);
+      }
+    {
+      Item it;
+      it.label = TR::tr ("UDP server");
+      it.newText = value ("udp_broad_server");
+      it.oldText = oldv ("UDPServer", "127.0.0.1").toString ();
+      it.safe = false;
+      it.note = TR::tr ("it may point to JTAlert or GridTracker: tick it only if NBMODES should send there too");
+      it.prefillKey = "udp_server";
+      it.prefillValue = it.newText;
+      add (it);
+    }
+    {
+      bool num {false};
+      auto const port = value ("udp_broad_port").toUInt (&num);
+      if (num)
+        {
+          Item it;
+          it.label = TR::tr ("UDP server port");
+          it.newText = QString::number (port);
+          it.oldText = QString::number (oldv ("UDPServerPort", 2237).toUInt ());
+          it.importable = port > 0 && port < 65536;
+          it.safe = it.importable;
+          if (!it.importable) it.note = warn (TR::tr ("not a valid port"));
+          it.prefillKey = "udp_port";
+          it.prefillValue = port;
+          add (it);
+        }
+    }
+    {
+      bool num {false};
+      auto const port = value ("net_rig_srv_port").toUInt (&num);
+      if (num)
+        {
+          Item it;
+          it.label = TR::tr ("Network rig server port");
+          it.newText = QString::number (port);
+          it.oldText = settings->value ("NBM/RigctldPort", 4532).toString ();
+          it.importable = port > 0 && port < 65536;
+          it.safe = it.importable;
+          it.note = TR::tr ("rigctld server, Tools menu");
+          it.nbmKey = "NBM/RigctldPort";
+          it.nbmValue = port;
+          add (it);
+        }
+    }
+    {
+      Item it;
+      it.label = TR::tr ("Macros, colours, other MSHV settings");
+      it.importable = false;
+      it.note = TR::tr ("never imported");
+      L.items << it;
+    }
+    return L;
+  }
+}
+
+namespace nbm
+{
+  QList<SettingsImportSource> SettingsImportDialog::findSources (QStringList const& configBases, QStringList const& installRoots)
+  {
+    QList<SettingsImportSource> out;
+    QSet<QString> seen;
+    auto const bases = configBases.isEmpty () ? defaultConfigBases () : configBases;
+    wsjtLike ("WSJT-X", bases, out, seen);   // anche WSJT-X Improved
+    wsjtLike ("JTDX", bases, out, seen);
+    mshvDirs (installRoots.isEmpty () ? defaultInstallRoots () : installRoots, out, seen);
+    return out;
+  }
+
+  QString SettingsImportDialog::foundText (QList<SettingsImportSource> const& sources)
+  {
+    QStringList programs;
+    QMap<QString, int> count;
+    for (auto const& s : sources)
+      {
+        if (!count.contains (s.program)) programs << s.program;
+        ++count[s.program];
+      }
+    QStringList out;
+    for (auto const& p : programs)
+      out << (count[p] > 1 ? tr ("%1 (%2 configurations)").arg (p).arg (count[p]) : p);
+    return out.join (", ");
+  }
+
+  QString SettingsImportDialog::writeParseCopy (QString const& iniCopy, QStringList const& keys, QString * err)
+  {
+    return filterIni (iniCopy, keys, err).parsePath;
+  }
+
+  bool SettingsImportDialog::run (QWidget * parent, Configuration & config, QSettings * settings, bool firstRun)
+  {
+    if (!settings) return false;
+    auto sources = findSources ();
+    auto const backupDir = config.writeable_data_dir ()
+      .absoluteFilePath ("import-impostazioni-" + QDateTime::currentDateTime ().toString ("yyyyMMdd-HHmmss"));
+    LOG_INFO ("Importazione impostazioni: trovati " << sources.size () << " file/cartelle di altri programmi");
+
+    QDialog dlg {parent};
+    dlg.setWindowTitle (tr ("Import settings from WSJT-X / JTDX / MSHV"));
+    auto * v = new QVBoxLayout {&dlg};
+    auto * title = new QLabel {QString {"⇪ "} + tr ("Import settings from WSJT-X / JTDX / MSHV"), &dlg};
+    title->setObjectName ("nbmCardTitle");
+    v->addWidget (title);
+    auto * srcRow = new QHBoxLayout;
+    auto * combo = new QComboBox {&dlg};
+    combo->setSizeAdjustPolicy (QComboBox::AdjustToMinimumContentsLengthWithIcon);
+    combo->setMinimumContentsLength (30);
+    auto * bFile = new QPushButton {tr ("Other .ini file…"), &dlg};
+    auto * bFolder = new QPushButton {tr ("MSHV folder…"), &dlg};
+    srcRow->addWidget (combo, 1);
+    srcRow->addWidget (bFile);
+    srcRow->addWidget (bFolder);
+    v->addLayout (srcRow);
+    auto * info = new QLabel {&dlg};
+    info->setObjectName ("nbmMuted");
+    info->setWordWrap (true);
+    info->setTextInteractionFlags (Qt::TextSelectableByMouse);
+    v->addWidget (info);
+    auto * table = new QTableWidget {0, 4, &dlg};
+    table->setHorizontalHeaderLabels ({tr ("Parameter"), tr ("NBMODES now"), tr ("Imported"), tr ("Note")});
+    table->verticalHeader ()->hide ();
+    table->setSelectionMode (QAbstractItemView::NoSelection);
+    table->setEditTriggers (QAbstractItemView::NoEditTriggers);
+    table->setWordWrap (true);
+    table->horizontalHeader ()->setSectionResizeMode (QHeaderView::Interactive);
+    table->horizontalHeader ()->setStretchLastSection (true);
+    v->addWidget (table, 1);
+    auto * bottom = new QLabel {tr ("The files of the other program are only read: a copy is kept in %1. Before anything changes, the NBMODES settings are copied there too. Nothing is deleted. Nothing is ticked unless it is safe and different; the values are only saved when you press OK in Settings.")
+                                .arg (QDir::toNativeSeparators (backupDir)), &dlg};
+    bottom->setObjectName ("nbmMuted");
+    bottom->setWordWrap (true);
+    bottom->setTextInteractionFlags (Qt::TextSelectableByMouse);
+    v->addWidget (bottom);
+    auto * buttons = new QDialogButtonBox {&dlg};
+    auto * bImport = buttons->addButton (tr ("Import selected"), QDialogButtonBox::AcceptRole);
+    buttons->addButton (QDialogButtonBox::Cancel);
+    QObject::connect (buttons, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
+    QObject::connect (buttons, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+    v->addWidget (buttons);
+
+    Loaded current;
+    auto fill = [&] {
+        table->setRowCount (0);
+        bool any {false};
+        QColor const orange {"#d9822b"};
+        auto const grey = dlg.palette ().color (QPalette::Disabled, QPalette::Text);
+        for (int i = 0; i < current.items.size (); ++i)
+          {
+            auto const& it = current.items[i];
+            table->insertRow (i);
+            auto * c0 = new QTableWidgetItem {it.label};
+            Qt::ItemFlags f = Qt::ItemIsEnabled;
+            if (it.importable && !it.same ())
+              {
+                f |= Qt::ItemIsUserCheckable;
+                c0->setCheckState (it.safe ? Qt::Checked : Qt::Unchecked);
+                any = true;
+              }
+            c0->setFlags (f);
+            c0->setData (Qt::UserRole, i);
+            auto * c1 = new QTableWidgetItem {it.oldText};
+            auto * c2 = new QTableWidgetItem {it.newText};
+            auto * c3 = new QTableWidgetItem {it.same () ? TR::tr ("same value") : it.note};
+            for (auto * c : {c1, c2, c3}) c->setFlags (Qt::ItemIsEnabled);
+            if (it.same ()) for (auto * c : {c0, c1, c2, c3}) c->setForeground (grey);
+            else if (!it.importable || it.note.startsWith (QString {"⚠"})) c3->setForeground (orange);
+            table->setItem (i, 0, c0);
+            table->setItem (i, 1, c1);
+            table->setItem (i, 2, c2);
+            table->setItem (i, 3, c3);
+          }
+        table->resizeColumnsToContents ();
+        for (int c = 0; c < 3; ++c) table->setColumnWidth (c, qMin (table->columnWidth (c), 200));
+        table->resizeRowsToContents ();
+        bImport->setEnabled (any);
+      };
+    auto load = [&] (int index) {
+        current = Loaded {};
+        if (index < 0 || index >= sources.size ())
+          {
+            info->setText (sources.isEmpty () ? tr ("No WSJT-X, JTDX or MSHV settings found on this computer: choose a file or a folder.") : QString {});
+            fill ();
+            return;
+          }
+        auto const& src = sources[index];
+        current = src.mshv ? loadMshv (src, backupDir, config, settings) : loadWsjt (src, backupDir, config, settings);
+        if (!current.error.isEmpty ())
+          {
+            info->setText (warn (current.error));
+            LOG_INFO ("Importazione impostazioni: " << current.error);
+          }
+        else
+          {
+            info->setText (tr ("%1: %2\nValues are read from the file as %3 last saved it: if %3 is open now, close it first to get the latest values.")
+                           .arg (current.label, QDir::toNativeSeparators (current.file), current.program));
+            LOG_INFO ("Importazione impostazioni: letto " << current.file << " (sola lettura, copia in " << current.copy << ")");
+          }
+        fill ();
+      };
+    auto addSource = [&] (SettingsImportSource const& s) {
+        sources << s;
+        combo->addItem (QString {"%1 — %2"}.arg (s.label, QDir::toNativeSeparators (s.path)));
+        combo->setCurrentIndex (combo->count () - 1);
+      };
+    for (auto const& s : sources) combo->addItem (QString {"%1 — %2"}.arg (s.label, QDir::toNativeSeparators (s.path)));
+    QObject::connect (combo, QOverload<int>::of (&QComboBox::currentIndexChanged), &dlg, [&] (int i) {load (i);});
+    QObject::connect (bFile, &QPushButton::clicked, &dlg, [&] {
+        auto const f = QFileDialog::getOpenFileName (&dlg, tr ("WSJT-X or JTDX settings file"),
+                                                     QStandardPaths::writableLocation (QStandardPaths::GenericConfigLocation),
+                                                     tr ("Settings (*.ini)"));
+        if (f.isEmpty ()) return;
+        QFileInfo const fi {f};
+        if (fi.fileName ().contains ("NBMODES", Qt::CaseInsensitive))
+          {
+            QMessageBox::warning (&dlg, dlg.windowTitle (), tr ("This is a settings file of NBMODES itself."));
+            return;
+          }
+        auto const app = fi.fileName ().contains ("JTDX", Qt::CaseInsensitive) ? QString {"JTDX"} : QString {"WSJT-X"};
+        addSource ({app, wsjtLabel (app, fi), fi.absoluteFilePath (), false});
+      });
+    QObject::connect (bFolder, &QPushButton::clicked, &dlg, [&] {
+        auto const d = QFileDialog::getExistingDirectory (&dlg, tr ("MSHV folder (the one with settings/ms_settings)"), QDir::homePath ());
+        if (d.isEmpty ()) return;
+        if (nbm::MshvSettings::settingsFolder (d).isEmpty ())
+          {
+            QMessageBox::warning (&dlg, dlg.windowTitle (), tr ("No MSHV settings in %1 (settings/ms_settings not found)").arg (QDir::toNativeSeparators (d)));
+            return;
+          }
+        addSource ({"MSHV", QString {"MSHV (%1)"}.arg (QFileInfo {d}.fileName ()), QFileInfo {d}.absoluteFilePath (), true});
+      });
+    load (combo->currentIndex ());
+
+    // schermi piccoli: mai piu' grande dello spazio disponibile
+    auto * screen = parent ? parent->screen () : QGuiApplication::primaryScreen ();
+    auto const avail = screen ? screen->availableGeometry () : QRect {0, 0, 800, 600};
+    dlg.resize (qMin (760, avail.width () * 9 / 10), qMin (540, avail.height () * 9 / 10));
+
+    if (dlg.exec () != QDialog::Accepted)
+      {
+        LOG_INFO ("Importazione impostazioni: annullata, nulla cambiato");
+        return false;
+      }
+    QList<int> chosen;
+    QStringList notChosen;
+    for (int r = 0; r < table->rowCount (); ++r)
+      {
+        auto const * c0 = table->item (r, 0);
+        if (!c0) continue;
+        int const i = c0->data (Qt::UserRole).toInt ();
+        if (!(c0->flags () & Qt::ItemIsUserCheckable)) continue;
+        if (c0->checkState () == Qt::Checked) chosen << i;
+        else notChosen << current.items[i].label;
+      }
+    if (chosen.isEmpty ())
+      {
+        QMessageBox::information (parent, dlg.windowTitle (), tr ("Nothing selected: nothing has been changed."));
+        LOG_INFO ("Importazione impostazioni: nessuna voce scelta, nulla cambiato");
+        return false;
+      }
+
+    // copia di sicurezza dell'ini di NBMODES prima di qualunque cambiamento
+    settings->sync ();
+    auto const own = settings->fileName ();
+    auto const ownCopy = QDir {backupDir}.absoluteFilePath (QFileInfo {own}.fileName () + ".bak");
+    if (!QDir {}.mkpath (backupDir) || (!QFile::exists (ownCopy) && !QFile::copy (own, ownCopy)))
+      {
+        QMessageBox::warning (parent, dlg.windowTitle (), tr ("Could not save a copy of the NBMODES settings to %1: nothing has been imported.")
+                              .arg (QDir::toNativeSeparators (backupDir)));
+        LOG_INFO ("Importazione impostazioni: copia di " << own << " non riuscita, nulla importato");
+        return false;
+      }
+
+    QVariantMap prefill;
+    QStringList done;
+    for (int i : chosen)
+      {
+        auto const& it = current.items[i];
+        if (!it.prefillKey.isEmpty ()) prefill[it.prefillKey] = it.prefillValue;
+        if (!it.nbmKey.isEmpty ()) settings->setValue (it.nbmKey, it.nbmValue);
+        done << QString {"%1 %2 -> %3"}.arg (it.label, it.oldText.isEmpty () ? QString {"-"} : it.oldText, it.newText);
+      }
+    LOG_INFO ("Importazione impostazioni da " << current.program << " (" << current.file << "): copie in " << backupDir
+              << "; scelte: " << done.join ("; ") << "; non scelte: " << (notChosen.isEmpty () ? QString {"-"} : notChosen.join (", ")));
+    if (!prefill.isEmpty ()) config.nbm_set_prefill (prefill);
+
+    auto msg = prefill.isEmpty () ? tr ("Done.")
+      : firstRun ? tr ("The chosen values will be filled in Settings: press \"Open settings\", check them and press OK to keep them (Cancel discards them).\nThe radio is reconnected when you press OK: check the PTT before transmitting.")
+      : tr ("Settings opens now with the chosen values filled in: check them and press OK to keep them (Cancel discards them).\nThe radio is reconnected when you press OK: check the PTT before transmitting.");
+    msg += "\n\n" + tr ("Copies: %1").arg (QDir::toNativeSeparators (backupDir));
+    QMessageBox::information (parent, dlg.windowTitle (), msg);
+    return !prefill.isEmpty ();
+  }
+}

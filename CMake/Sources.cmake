@@ -269,6 +269,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_late.cpp
   widgets/mainwindow_multianswer.cpp
   widgets/NbmImport.cpp
+  widgets/NbmSettingsImport.cpp
   widgets/mainwindow_show_messages.cpp
   widgets/mainwindow_arrl_digi.cpp
   widgets/mainwindow_bandhopping.cpp

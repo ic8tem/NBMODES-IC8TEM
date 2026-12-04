@@ -5465,7 +5465,68 @@ void Configuration::impl::nbm_apply_prefill ()
       next_audio_output_device_ = find_audio_device (QAudio::AudioOutput, ui_->sound_output_combo_box, v["audio_out"].toString ());
       update_audio_channels (ui_->sound_output_combo_box, ui_->sound_output_combo_box->currentIndex (), ui_->sound_output_channel_combo_box, true);
     }
-  LOG_INFO ("Impostazioni: valori importati da MSHV-IC8TEM gia' compilati, da confermare con OK");
+  // IC8TEM-Claude (4/12, import impostazioni): voci in piu' per l'importazione da WSJT-X / JTDX / MSHV.
+  // Tutto finisce solo nei controlli del dialogo: si salva con OK, Annulla scarta.
+  if (v.contains ("audio_in_channel"))
+    {
+      next_audio_input_channel_ = AudioDevice::fromString (v["audio_in_channel"].toString ());
+      ui_->sound_input_channel_combo_box->setCurrentIndex (next_audio_input_channel_);
+    }
+  if (v.contains ("audio_out_channel"))
+    {
+      next_audio_output_channel_ = AudioDevice::fromString (v["audio_out_channel"].toString ());
+      ui_->sound_output_channel_combo_box->setCurrentIndex (next_audio_output_channel_);
+    }
+  if (v.contains ("region"))
+    {
+      auto const i = ui_->region_combo_box->findData (QVariant::fromValue (static_cast<IARURegions::Region> (v["region"].toInt ())), Qt::EditRole);
+      if (i >= 0) ui_->region_combo_box->setCurrentIndex (i);
+    }
+  auto check_button = [] (QButtonGroup * group, QVariant const& id) {
+      if (auto * b = group->button (id.toInt ())) b->setChecked (true);
+    };
+  if (v.contains ("data_bits")) check_button (ui_->CAT_data_bits_button_group, v["data_bits"]);
+  if (v.contains ("stop_bits")) check_button (ui_->CAT_stop_bits_button_group, v["stop_bits"]);
+  if (v.contains ("handshake")) check_button (ui_->CAT_handshake_button_group, v["handshake"]);
+  if (v.contains ("split_mode")) check_button (ui_->split_mode_button_group, v["split_mode"]);
+  if (v.contains ("ptt_port")) ui_->PTT_port_combo_box->setCurrentText (v["ptt_port"].toString ());
+  if (v.contains ("poll_interval")) ui_->CAT_poll_interval_spin_box->setValue (v["poll_interval"].toInt () & 0x7fff);
+  if (v.contains ("udp_server"))
+    {
+      ui_->udp_server_line_edit->setText (v["udp_server"].toString ());
+      on_udp_server_line_edit_editingFinished ();
+    }
+  if (v.contains ("udp_port")) ui_->udp_server_port_spin_box->setValue (v["udp_port"].toInt ());
+  if (v.contains ("psk_reporter")) ui_->psk_reporter_check_box->setChecked (v["psk_reporter"].toBool ());
+  if (v.contains ("prompt_to_log")) ui_->prompt_to_log_check_box->setChecked (v["prompt_to_log"].toBool ());
+  if (v.contains ("autolog")) ui_->cbAutoLog->setChecked (v["autolog"].toBool ());
+  if (v.contains ("rig") && ui_->rig_combo_box->findText (v["rig"].toString (), Qt::MatchFixedString) < 0)
+    LOG_INFO ("Impostazioni: radio importata \"" << v["rig"].toString () << "\" non presente nell'elenco, lasciata com'era");
+  LOG_INFO ("Impostazioni: valori importati gia' compilati (" << v.keys ().join (", ") << "), da confermare con OK");
+}
+
+// IC8TEM-Claude (4/12, import impostazioni): nome esatto del modello di radio in questo elenco
+// (Hamlib + TCI + OmniRig...) e tipo di porta CAT, per scegliere la chiave della porta giusta
+QString Configuration::nbm_rig_lookup (QString const& name, QString * port_type) const
+{
+  auto const& rigs = m_->transceiver_factory_.supported_transceivers ();
+  QString found;
+  if (rigs.contains (name)) found = name;
+  else
+    for (auto i = rigs.constBegin (); i != rigs.constEnd (); ++i)
+      if (i.key ().compare (name, Qt::CaseInsensitive) == 0) {found = i.key (); break;}
+  if (port_type && !found.isEmpty ())
+    {
+      switch (m_->transceiver_factory_.CAT_port_type (found))
+        {
+        case TransceiverFactory::Capabilities::network: *port_type = "network"; break;
+        case TransceiverFactory::Capabilities::usb: *port_type = "usb"; break;
+        case TransceiverFactory::Capabilities::tci: *port_type = "tci"; break;
+        case TransceiverFactory::Capabilities::serial: *port_type = "serial"; break;
+        default: *port_type = "none"; break;
+        }
+    }
+  return found;
 }
 
 TransceiverFactory::ParameterPack Configuration::impl::gather_rig_data ()

@@ -52,6 +52,7 @@
 #include <QTabWidget>
 #include <QDateTime>
 #include "NbmImport.hpp"
+#include "NbmSettingsImport.hpp"   // IC8TEM-Claude (4/12, import impostazioni)
 #include <QFileDialog>
 #include <memory>
 #include <QFileInfo>
@@ -2406,9 +2407,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   }
 
   // G4 popup 6: importazione da MSHV-IC8TEM voce per voce (menu File)
+  // IC8TEM-Claude (4/12, import impostazioni): la voce del menu ora apre l'importazione unica da
+  // WSJT-X / JTDX / MSHV (copie di sicurezza, anteprima, prefill delle Impostazioni);
+  // nbmImportMshv resta per la prova NBM_MSHV_DEMO
   {
-    auto * act = new QAction {tr ("Import settings from MSHV-IC8TEM…"), this};
-    connect (act, &QAction::triggered, this, [this] {nbmImportMshv ();});
+    auto * act = new QAction {tr ("Import settings from WSJT-X / JTDX / MSHV…"), this};
+    connect (act, &QAction::triggered, this, [this] {
+        if (nbm::SettingsImportDialog::run (this, m_config, m_settings)) ui->actionSettings->trigger ();
+      });
     ui->menuFile->insertAction (ui->menuFile->actions ().value (0), act);
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_MSHV_DEMO"))
       QTimer::singleShot (5000, this, [this] {nbmImportMshv ();});
@@ -3774,6 +3780,29 @@ void MainWindow::nbmFirstRun ()
   connect (bL4, &QPushButton::clicked, this, [this] {nbmImportQsosDialog (1);});
   connect (bAdif, &QPushButton::clicked, this, [this] {nbmImportQsosDialog (2);});
 
+  // IC8TEM-Claude (4/12, import impostazioni): se sul PC ci sono WSJT-X, JTDX o MSHV si offre anche
+  // l'importazione dei parametri (solo copia e lettura, niente cancellato). I valori scelti finiscono
+  // gia' compilati nelle Impostazioni, che si aprono con "Open settings" e si salvano solo con OK.
+  auto const settingsSources = nbm::SettingsImportDialog::findSources ();
+  QPushButton * bSettings {nullptr};
+  if (!settingsSources.isEmpty ())
+    {
+      auto * found = new QLabel {tr ("Settings of other programs found on this computer: %1. You can import callsign, locator, audio, radio (CAT) and UDP from them: their files are only copied and read, nothing is deleted.")
+                                 .arg (nbm::SettingsImportDialog::foundText (settingsSources)), &dlg};
+      found->setWordWrap (true);
+      l->addWidget (found);
+      auto * bImportSettings = new QPushButton {tr ("Import settings from WSJT-X / JTDX / MSHV"), &dlg};
+      l->addWidget (bImportSettings, 0, Qt::AlignLeft);
+      connect (bImportSettings, &QPushButton::clicked, &dlg, [this, &dlg, &bSettings] {
+          if (nbm::SettingsImportDialog::run (&dlg, m_config, m_settings, true) && bSettings)
+            {
+              bSettings->setDefault (true);
+              bSettings->setFocus ();
+            }
+        });
+      LOG_INFO ("Primo avvio: impostazioni di altri programmi trovate: " << nbm::SettingsImportDialog::foundText (settingsSources));
+    }
+
   bool const noAudio = m_config.audio_input_device ().isNull () && !(m_config.is_tci () && m_config.tci_audio ())
     && !m_settings->value ("NBM/Sdr/Enabled", false).toBool ();   // con l'SDR l'audio arriva da li'
   if (noAudio)
@@ -3787,12 +3816,11 @@ void MainWindow::nbmFirstRun ()
   settingsText->setWordWrap (true);
   l->addWidget (settingsText);
   auto * buttons = new QDialogButtonBox {&dlg};
-  auto * bSettings = buttons->addButton (tr ("Open settings"), QDialogButtonBox::AcceptRole);
+  bSettings = buttons->addButton (tr ("Open settings"), QDialogButtonBox::AcceptRole);
   buttons->addButton (tr ("Later"), QDialogButtonBox::RejectRole);
   connect (buttons, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
   connect (buttons, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
   l->addWidget (buttons);
-  Q_UNUSED (bSettings);
   dlg.resize (560, dlg.sizeHint ().height ());
   bool const openSettings = dlg.exec () == QDialog::Accepted;
   // Modi per regolamento, attivi di default al primo avvio (richiesta IC8TEM 3/12): FT8/FT4

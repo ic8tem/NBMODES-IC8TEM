@@ -13218,6 +13218,18 @@ Controlla l&apos;antenna</translation>
         <translation>Importa impostazioni da MSHV-IC8TEM…</translation>
     </message>
     <message>
+        <source>Import settings from WSJT-X / JTDX / MSHV…</source>
+        <translation>Importa impostazioni da WSJT-X / JTDX / MSHV…</translation>
+    </message>
+    <message>
+        <source>Import settings from WSJT-X / JTDX / MSHV</source>
+        <translation>Importa impostazioni da WSJT-X / JTDX / MSHV</translation>
+    </message>
+    <message>
+        <source>Settings of other programs found on this computer: %1. You can import callsign, locator, audio, radio (CAT) and UDP from them: their files are only copied and read, nothing is deleted.</source>
+        <translation>Impostazioni di altri programmi trovate su questo computer: %1. Puoi importarne nominativo, locatore, audio, radio (CAT) e UDP: i loro file vengono solo copiati e letti, non si cancella nulla.</translation>
+    </message>
+    <message>
         <source>Item %1 of %2</source>
         <translation>Voce %1 di %2</translation>
     </message>
@@ -21018,6 +21030,351 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <source>, 1 stop bit</source>
         <translation>, 1 bit di stop</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::SettingsImportDialog</name>
+    <message>
+        <source>%1 (%2 configurations)</source>
+        <translation>%1 (%2 configurazioni)</translation>
+    </message>
+    <message>
+        <source>%1 not found on this computer: tick it only if you will connect it</source>
+        <translation>%1 non trovata su questo computer: spuntala solo se la collegherai</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tutte</translation>
+    </message>
+    <message>
+        <source>CAT baud rate</source>
+        <translation>Velocità CAT (baud)</translation>
+    </message>
+    <message>
+        <source>CAT poll interval (s)</source>
+        <translation>Intervallo di lettura CAT (s)</translation>
+    </message>
+    <message>
+        <source>CAT port</source>
+        <translation>Porta CAT</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Nominativo</translation>
+    </message>
+    <message>
+        <source>Copies: %1</source>
+        <translation>Copie: %1</translation>
+    </message>
+    <message>
+        <source>Could not copy %1 to %2</source>
+        <translation>Impossibile copiare %1 in %2</translation>
+    </message>
+    <message>
+        <source>Could not read %1</source>
+        <translation>Impossibile leggere %1</translation>
+    </message>
+    <message>
+        <source>Could not save a copy of the NBMODES settings to %1: nothing has been imported.</source>
+        <translation>Impossibile salvare una copia delle impostazioni di NBMODES in %1: non è stato importato nulla.</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>Impossibile scrivere %1</translation>
+    </message>
+    <message>
+        <source>Data bits</source>
+        <translation>Bit di dati</translation>
+    </message>
+    <message>
+        <source>Done.</source>
+        <translation>Fatto.</translation>
+    </message>
+    <message>
+        <source>Fake It</source>
+        <translation>Simulato</translation>
+    </message>
+    <message>
+        <source>Frequency list</source>
+        <translation>Elenco frequenze</translation>
+    </message>
+    <message>
+        <source>Handshake</source>
+        <translation>Handshake</translation>
+    </message>
+    <message>
+        <source>Hardware</source>
+        <translation>Hardware</translation>
+    </message>
+    <message>
+        <source>IARU region</source>
+        <translation>Regione IARU</translation>
+    </message>
+    <message>
+        <source>Import selected</source>
+        <translation>Importa le voci scelte</translation>
+    </message>
+    <message>
+        <source>Import settings from WSJT-X / JTDX / MSHV</source>
+        <translation>Importa impostazioni da WSJT-X / JTDX / MSHV</translation>
+    </message>
+    <message>
+        <source>Imported</source>
+        <translation>Importato</translation>
+    </message>
+    <message>
+        <source>Input channel</source>
+        <translation>Canale d&apos;ingresso</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Locatore</translation>
+    </message>
+    <message>
+        <source>Log QSO automatically</source>
+        <translation>Registra i QSO automaticamente</translation>
+    </message>
+    <message>
+        <source>MSHV folder (the one with settings/ms_settings)</source>
+        <translation>Cartella di MSHV (quella con settings/ms_settings)</translation>
+    </message>
+    <message>
+        <source>MSHV folder…</source>
+        <translation>Cartella MSHV…</translation>
+    </message>
+    <message>
+        <source>MSHV has its own radio list: choose the model by hand in Settings › Radio</source>
+        <translation>MSHV ha un suo elenco di radio: scegli il modello a mano in Impostazioni › Radio</translation>
+    </message>
+    <message>
+        <source>MSHV has its own radio list: tick it only if it is really the same model</source>
+        <translation>MSHV ha un suo elenco di radio: spuntala solo se è davvero lo stesso modello</translation>
+    </message>
+    <message>
+        <source>MSHV numbers the regions its own way: set it by hand</source>
+        <translation>MSHV numera le regioni a modo suo: impostala a mano</translation>
+    </message>
+    <message>
+        <source>Macros, colours, log uploads, passwords</source>
+        <translation>Macro, colori, invio al log, password</translation>
+    </message>
+    <message>
+        <source>Macros, colours, other MSHV settings</source>
+        <translation>Macro, colori, altre impostazioni di MSHV</translation>
+    </message>
+    <message>
+        <source>NBMODES now</source>
+        <translation>NBMODES ora</translation>
+    </message>
+    <message>
+        <source>Network rig server port</source>
+        <translation>Porta del server radio di rete</translation>
+    </message>
+    <message>
+        <source>No MSHV settings in %1 (settings/ms_settings not found)</source>
+        <translation>Nessuna impostazione di MSHV in %1 (settings/ms_settings non trovato)</translation>
+    </message>
+    <message>
+        <source>No WSJT-X, JTDX or MSHV settings found on this computer: choose a file or a folder.</source>
+        <translation>Nessuna impostazione di WSJT-X, JTDX o MSHV trovata su questo computer: scegli un file o una cartella.</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Nessuno</translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation>Nota</translation>
+    </message>
+    <message>
+        <source>Nothing selected: nothing has been changed.</source>
+        <translation>Nessuna voce scelta: non è cambiato nulla.</translation>
+    </message>
+    <message>
+        <source>Other .ini file…</source>
+        <translation>Altro file .ini…</translation>
+    </message>
+    <message>
+        <source>Other configurations</source>
+        <translation>Altre configurazioni</translation>
+    </message>
+    <message>
+        <source>Output channel</source>
+        <translation>Canale d&apos;uscita</translation>
+    </message>
+    <message>
+        <source>PTT method</source>
+        <translation>Metodo PTT</translation>
+    </message>
+    <message>
+        <source>PTT port</source>
+        <translation>Porta PTT</translation>
+    </message>
+    <message>
+        <source>Parameter</source>
+        <translation>Parametro</translation>
+    </message>
+    <message>
+        <source>Prompt me to log QSO</source>
+        <translation>Chiedi di registrare il QSO</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Radio</translation>
+    </message>
+    <message>
+        <source>Region %1</source>
+        <translation>Regione %1</translation>
+    </message>
+    <message>
+        <source>Rig</source>
+        <translation>Radio</translation>
+    </message>
+    <message>
+        <source>Settings (*.ini)</source>
+        <translation>Impostazioni (*.ini)</translation>
+    </message>
+    <message>
+        <source>Sound card input</source>
+        <translation>Scheda audio in ingresso</translation>
+    </message>
+    <message>
+        <source>Sound card output</source>
+        <translation>Scheda audio in uscita</translation>
+    </message>
+    <message>
+        <source>Split operation</source>
+        <translation>Funzionamento split</translation>
+    </message>
+    <message>
+        <source>Spot to PSK Reporter</source>
+        <translation>Spot a PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Stop bits</source>
+        <translation>Bit di stop</translation>
+    </message>
+    <message>
+        <source>The files of the other program are only read: a copy is kept in %1. Before anything changes, the NBMODES settings are copied there too. Nothing is deleted. Nothing is ticked unless it is safe and different; the values are only saved when you press OK in Settings.</source>
+        <translation>I file dell&apos;altro programma vengono solo letti: una copia resta in %1. Prima di qualunque cambiamento vi si copiano anche le impostazioni di NBMODES. Non si cancella nulla. È spuntato solo ciò che è sicuro e diverso; i valori si salvano solo quando premi OK nelle Impostazioni.</translation>
+    </message>
+    <message>
+        <source>This is a settings file of NBMODES itself.</source>
+        <translation>Questo è un file di impostazioni di NBMODES stesso.</translation>
+    </message>
+    <message>
+        <source>UDP server port</source>
+        <translation>Porta del server UDP</translation>
+    </message>
+    <message>
+        <source>UDP server</source>
+        <translation>Server UDP</translation>
+    </message>
+    <message>
+        <source>WSJT-X or JTDX settings file</source>
+        <translation>File di impostazioni di WSJT-X o JTDX</translation>
+    </message>
+    <message>
+        <source>check the PTT port before transmitting</source>
+        <translation>controlla la porta PTT prima di trasmettere</translation>
+    </message>
+    <message>
+        <source>choose the radio model by hand if it is not the right one</source>
+        <translation>scegli a mano il modello di radio se non è quello giusto</translation>
+    </message>
+    <message>
+        <source>default</source>
+        <translation>predefinito</translation>
+    </message>
+    <message>
+        <source>goes with the radio model: check it by hand</source>
+        <translation>va con il modello di radio: controllala a mano</translation>
+    </message>
+    <message>
+        <source>it may point to JTAlert or GridTracker: tick it only if NBMODES should send there too</source>
+        <translation>può puntare a JTAlert o GridTracker: spuntalo solo se anche NBMODES deve mandare lì</translation>
+    </message>
+    <message>
+        <source>meaning not verified: set it by hand</source>
+        <translation>significato non verificato: impostalo a mano</translation>
+    </message>
+    <message>
+        <source>meaning not verified: tick it only if you are sure</source>
+        <translation>significato non verificato: spuntalo solo se sei sicuro</translation>
+    </message>
+    <message>
+        <source>never imported</source>
+        <translation>mai importati</translation>
+    </message>
+    <message>
+        <source>no sound card with this name on this computer</source>
+        <translation>nessuna scheda audio con questo nome su questo computer</translation>
+    </message>
+    <message>
+        <source>not a valid callsign</source>
+        <translation>nominativo non valido</translation>
+    </message>
+    <message>
+        <source>not a valid locator</source>
+        <translation>locatore non valido</translation>
+    </message>
+    <message>
+        <source>not a valid port</source>
+        <translation>porta non valida</translation>
+    </message>
+    <message>
+        <source>not imported: NBMODES keeps its own band plan</source>
+        <translation>non importato: NBMODES tiene il suo piano di banda</translation>
+    </message>
+    <message>
+        <source>not read: only the configuration in use is imported</source>
+        <translation>non lette: si importa solo la configurazione in uso</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>spento</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>acceso</translation>
+    </message>
+    <message>
+        <source>present</source>
+        <translation>presente</translation>
+    </message>
+    <message>
+        <source>rigctld server, Tools menu</source>
+        <translation>server rigctld, menu Strumenti</translation>
+    </message>
+    <message>
+        <source>same value</source>
+        <translation>stesso valore</translation>
+    </message>
+    <message>
+        <source>the radio is reconnected when you press OK in Settings: check the PTT</source>
+        <translation>la radio si ricollega quando premi OK nelle Impostazioni: controlla il PTT</translation>
+    </message>
+    <message>
+        <source>this model is not in the NBMODES radio list: choose it by hand in Settings › Radio</source>
+        <translation>questo modello non è nell&apos;elenco radio di NBMODES: sceglilo a mano in Impostazioni › Radio</translation>
+    </message>
+    <message>
+        <source>%1: %2
+Values are read from the file as %3 last saved it: if %3 is open now, close it first to get the latest values.</source>
+        <translation>%1: %2
+I valori si leggono dal file come %3 lo ha salvato l&apos;ultima volta: se %3 è aperto ora, chiudilo prima per avere i valori più recenti.</translation>
+    </message>
+    <message>
+        <source>The chosen values will be filled in Settings: press &quot;Open settings&quot;, check them and press OK to keep them (Cancel discards them).
+The radio is reconnected when you press OK: check the PTT before transmitting.</source>
+        <translation>I valori scelti saranno già compilati nelle Impostazioni: premi &quot;Apri le impostazioni&quot;, controllali e premi OK per tenerli (Annulla li scarta).
+La radio si ricollega quando premi OK: controlla il PTT prima di trasmettere.</translation>
+    </message>
+    <message>
+        <source>Settings opens now with the chosen values filled in: check them and press OK to keep them (Cancel discards them).
+The radio is reconnected when you press OK: check the PTT before transmitting.</source>
+        <translation>Ora si aprono le Impostazioni con i valori scelti già compilati: controllali e premi OK per tenerli (Annulla li scarta).
+La radio si ricollega quando premi OK: controlla il PTT prima di trasmettere.</translation>
     </message>
 </context>
 </TS>
