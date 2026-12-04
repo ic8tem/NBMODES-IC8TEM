@@ -1354,6 +1354,7 @@ private:
   bool nbmMaEnqueueClicked (DecodedText const&);   // clic manuale su un segnale -> in coda MA (come MSHV MAP)
   bool nbmMaComplete ();               // true se ha gia' deciso la prossima trasmissione
   void nbmMaQsoLogged (QString const& call);
+  void nbmMaDropFromTx (QString const& call);   // tacca/coda: via subito i messaggi per quel nominativo
   void nbmMaTxStarted ();
   void nbmMaRefresh ();
   bool m_nbmMaOn {false};

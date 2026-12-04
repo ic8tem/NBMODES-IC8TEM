@@ -162,10 +162,21 @@ bool MainWindow::nbmMaEnqueueClicked (DecodedText const& d)
   m_nbmMaIgnored.remove (Radio::base_callsign (call));   // 4/12: il clic dell'operatore lo riammette
   // IC8TEM-Claude (4/12, 12:31 RA1AIO: «non mi ha permesso di cliccare per avviare»): con la TX ferma il doppio
   // clic dell'operatore su chi chiama vale come Abilita TX, cosi' la MA lo serve davvero (prima restava in coda)
+  // IC8TEM-Claude (4/12, IC8TEM: «se dopo minuti io clicco su un call, azzera il timer watchdog e riprendi a
+  // trasmettere multi answer»): il clic dell'operatore e' presenza alla radio, come cambiare messaggio.
+  // Senza azzerarlo il watchdog scattato (o quasi scaduto) fermava di nuovo la TX al minuto dopo.
+  if (!m_tune && (m_tx_watchdog || m_idleMinutes > 0))
+    {
+      LOG_INFO ("MULTI ANSWER clic su " << call.toStdString () << ": watchdog azzerato (era " << m_idleMinutes
+                << " min" << (m_tx_watchdog ? ", scattato" : "") << ")");
+      tx_watchdog (false);
+    }
   if (!m_auto && !m_tune)
     {
       LOG_INFO ("MULTI ANSWER clic su " << call.toStdString () << " con la TX ferma: riabilito la TX");
+      m_nbmHuntTxBlocked = false;   // come Abilita TX: l'operatore autorizza la ripresa
       setAutoTxEnabled (true, TxControlOrigin::Local, TxEnableIntent::DecodedSelection);
+      if (!m_auto) LOG_WARN ("MULTI ANSWER: la TX non si e' riabilitata (limiti di banda, Tune o modo radio)");
     }
   // gia' servito in uno slot: niente da fare, ma il clic e' "consumato" (non avvia un QSO singolo)
   for (auto const& sl : m_nbmMaSlots)
@@ -1008,6 +1019,44 @@ bool MainWindow::nbmMaMultiWave (char * msgsent, int * itone)
 }
 
 // bozzetto Multi Answer 4: clic sulle tacche del waterfall
+// IC8TEM-Claude (4/12, 12:44 W3FAY, IC8TEM: «con coda eliminata non cambia in cq»): chiuso lo slot dalla tacca,
+// i messaggi gia' decisi per il periodo restavano e l'onda «W3FAY IC8TEM -01» ripartiva. Ora i messaggi per
+// quel nominativo si tolgono subito; se non resta niente si torna al CQ, anche a TX gia' partita.
+void MainWindow::nbmMaDropFromTx (QString const& call)
+{
+  auto const base = Radio::base_callsign (call);
+  if (base.isEmpty ()) return;
+  auto const mentions = [&base] (QString const& msg) {
+      for (auto w : msg.split (' ', Qt::SkipEmptyParts))
+        {
+          w.remove ('<').remove ('>').remove (';');
+          if (Radio::base_callsign (w) == base) return true;
+        }
+      return false;
+    };
+  int const before = m_nbmMaTxMsgs.size ();
+  for (int i = m_nbmMaTxMsgs.size () - 1; i >= 0; --i)
+    if (mentions (m_nbmMaTxMsgs[i].first)) m_nbmMaTxMsgs.removeAt (i);
+  bool const dropped = m_nbmMaTxMsgs.size () != before;
+  bool const isDx = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ()) == base;
+  bool onAir = mentions (m_currentMessage);   // onda normale o onda MA gia' in aria con lui
+  for (auto const& m : m_nbmMaWaveMsgs)
+    if (mentions (m.first)) onAir = true;
+  if (!dropped && !isDx && !onAir) return;
+  if (m_nbmMaTxMsgs.isEmpty () && (isDx || (m_nbmMaSlots.isEmpty () && m_nbmMaTarget.isEmpty ())))
+    {
+      ui->dxCallEntry->clear ();
+      ui->dxGridEntry->clear ();
+      genStdMsgs (m_rpt);
+      selectTx6Message ();
+      LOG_INFO ("MULTI ANSWER " << call.toStdString () << " tolto e nessun altro QSO: torno in CQ"
+                << (m_transmitting ? " (la TX in corso riparte col CQ)" : ""));
+    }
+  else
+    LOG_INFO ("MULTI ANSWER " << call.toStdString () << " tolto dai messaggi del periodo, restano " << m_nbmMaTxMsgs.size ());
+  if (m_transmitting && (onAir || dropped)) m_restart = true;
+}
+
 void MainWindow::nbmMaMarkClicked (QString const& key, bool right, QPoint const& globalPos)
 {
   auto const kind = key.section (':', 0, 0);
@@ -1050,6 +1099,7 @@ void MainWindow::nbmMaMarkClicked (QString const& key, bool right, QPoint const&
               if (got == back) m_nbmMaQueue.prepend (e);
               else m_nbmMaIgnored.insert (Radio::base_callsign (call));   // 4/12: chiuso a mano, se richiama non rientra
               LOG_INFO ("MULTI ANSWER slot " << call.toStdString () << (got == back ? ": in coda" : ": chiuso") << " (tacca)");
+              nbmMaDropFromTx (call);
             }
         }
       else if (singleNow)
@@ -1063,6 +1113,7 @@ void MainWindow::nbmMaMarkClicked (QString const& key, bool right, QPoint const&
               else m_nbmMaIgnored.insert (Radio::base_callsign (call));   // 4/12: chiuso a mano, se richiama non rientra
             }
           LOG_INFO ("MULTI ANSWER " << call.toStdString () << ": " << (got == repeat ? "ripeti" : got == back ? "in coda" : "chiuso") << " (tacca)");
+          if (got != repeat) nbmMaDropFromTx (call);
         }
       (void) close;
     }
@@ -1121,6 +1172,7 @@ void MainWindow::nbmMaMarkClicked (QString const& key, bool right, QPoint const&
           LOG_INFO ("MULTI ANSWER tolto dalla coda " << call.toStdString () << ": non torna in coda finche' la MA resta accesa");
           m_nbmMaQueue.removeAt (row);
           m_nbmMaIgnored.insert (Radio::base_callsign (call));   // 4/12: se richiama non rientra
+          nbmMaDropFromTx (call);   // se la TX era gia' per lui (auto-sequenza), si torna al CQ
         }
     }
   nbmMaRefresh ();
