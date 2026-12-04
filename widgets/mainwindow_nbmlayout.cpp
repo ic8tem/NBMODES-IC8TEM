@@ -1791,104 +1791,19 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   asideLayout->addStretch (1);
   bodyLayout->addWidget (aside, 1);
 
-  // ---------------------------------------------------------------- striscia pillole bande/modi (bozzetto B, 3/12)
-  // Striscia verticale sul bordo destro, sempre visibile. Le pillole non duplicano la logica: ogni
-  // pillola banda pilota il pulsante banda esistente (pb2/pb70/pb23/pb6/pb4) e ogni pillola modo
-  // l'azione di modo (FT8/FT4/Q65/MSK144); lo stato (pallino verde = agganciato) le segue.
+  // ---------------------------------------------------------------- layout B: bande e modi a destra
+  // IC8TEM-Claude (4/12, correzione): la striscia del 3/12 era un doppione ridotto (meno modi, niente
+  // «Pulsanti dei modi», niente pulsanti VHF/UHF). Ora a destra si spostano le STESSE fasce Modo e
+  // Banda di sopra, messe in colonna: stessi pulsanti, stesse scelte. Alternativi, mai entrambi.
   {
     m_nbmPillStrip = new QWidget {body};
-    auto * strip = m_nbmPillStrip.data ();
-    strip->setObjectName ("nbmPillStrip");
-    strip->setFixedWidth (60);
-    strip->setStyleSheet (QStringLiteral (
-      "QPushButton#nbmPillBand,QPushButton#nbmPillMode{background:#2b333c;border:1px solid #3a444f;"
-      "border-radius:5px;padding:5px 0;font-weight:600;color:#dfe6ee;}"
-      "QPushButton#nbmPillMode{font-size:10px;padding:3px 0;}"
-      "QPushButton#nbmPillBand:checked,QPushButton#nbmPillMode:checked{background:#1e6fd9;"
-      "border-color:#1e6fd9;color:white;}"
-      "QLabel#nbmPillSection{color:#6d7a86;font-size:9px;}"
-      "QFrame#nbmPillSep{color:#3a444f;max-height:1px;}"));
-    auto * sl = new QVBoxLayout {strip};
+    m_nbmPillStrip->setObjectName ("nbmPillStrip");
+    auto * sl = new QVBoxLayout {m_nbmPillStrip};
     sl->setContentsMargins (0, 0, 0, 0);
-    sl->setSpacing (5);
+    sl->setSpacing (0);
+    sl->addStretch (1);              // le fasce entrano in cima (indice 0), sotto resta lo spazio
+    bodyLayout->addWidget (m_nbmPillStrip, 0);
 
-    auto section = [strip, sl] (QString const& t) {
-        auto * l = new QLabel {t, strip};
-        l->setObjectName ("nbmPillSection");
-        l->setAlignment (Qt::AlignHCenter);
-        sl->addWidget (l);
-      };
-    auto makePill = [strip, sl] (QString const& text, bool mode) {
-        auto * b = new QPushButton {text, strip};
-        b->setObjectName (mode ? "nbmPillMode" : "nbmPillBand");
-        b->setCheckable (true);
-        b->setAutoExclusive (false);
-        b->setFocusPolicy (Qt::NoFocus);
-        b->setCursor (Qt::PointingHandCursor);
-        sl->addWidget (b);
-        return b;
-      };
-    auto wireBand = [this, makePill] (QString const& text, QPushButton * target) {
-        if (!target) return;
-        auto * pill = makePill (text, false);
-        auto * dot = new NbmPillDot {pill};
-        auto sync = [pill, dot] (bool on) {pill->setChecked (on); dot->setState (on ? 1 : 0);};
-        sync (target->isChecked ());
-        connect (target, &QPushButton::toggled, pill, sync);
-        connect (pill, &QPushButton::clicked, target, [target] {if (!target->isChecked ()) target->click ();});
-      };
-    auto wireMode = [this, makePill] (QString const& text, QAction * act) {
-        if (!act) return;
-        auto * pill = makePill (text, true);
-        auto * dot = new NbmPillDot {pill};
-        auto sync = [pill, dot] (bool on) {pill->setChecked (on); dot->setState (on ? 1 : 0);};
-        sync (act->isChecked ());
-        connect (act, &QAction::toggled, pill, sync);
-        connect (pill, &QPushButton::clicked, act, [act] {if (!act->isChecked ()) act->trigger ();});
-      };
-
-    section (tr ("Bands"));
-    // layout B: TUTTE le bande (HF + VHF), non solo le VHF (richiesta IC8TEM 3/12)
-    wireBand ("160m", ui->pb160);
-    wireBand ("80m",  ui->pb80);
-    wireBand ("60m",  ui->pb60);
-    wireBand ("40m",  ui->pb40);
-    wireBand ("30m",  ui->pb30);
-    wireBand ("20m",  ui->pb20);
-    wireBand ("17m",  ui->pb17);
-    wireBand ("15m",  ui->pb15);
-    wireBand ("12m",  ui->pb12);
-    wireBand ("10m",  ui->pb10);
-    wireBand ("8m",   ui->pb8);
-    wireBand ("6m",   ui->pb6);
-    wireBand ("4m",   ui->pb4);
-    wireBand ("2m",   ui->pb2);
-    wireBand ("70cm", ui->pb70);
-    wireBand ("23cm", ui->pb23);
-    {
-      auto * sep = new QFrame {strip};
-      sep->setObjectName ("nbmPillSep");
-      sep->setFrameShape (QFrame::HLine);
-      sep->setFrameShadow (QFrame::Plain);
-      sl->addSpacing (4);
-      sl->addWidget (sep);
-    }
-    section (tr ("Modes"));
-    wireMode ("FT8",  ui->actionFT8);
-    wireMode ("FT4",  ui->actionFT4);
-    wireMode ("Q65",  ui->actionQ65);
-    wireMode ("MSK",  ui->actionMSK144);
-    wireMode ("JT65", ui->actionJT65);
-    wireMode ("FST4", ui->actionFST4);
-    wireMode ("JT4",  ui->actionJT4);
-    wireMode ("WSPR", ui->actionWSPR);
-    wireMode ("Echo", ui->actionEcho);
-    sl->addStretch (1);
-    bodyLayout->addWidget (strip, 0);
-
-    // scelta del layout (richiesta IC8TEM 3/12): le pillole di bande e modi stanno IN ALTO
-    // (fasce Modo/Banda, default) OPPURE A DESTRA (questa striscia). Alternativi, mai entrambi
-    // (niente doppione/sovrapposizione). Interruttore nel menu Vista.
     m_nbmLayoutSideAct = new QAction {tr ("Bands and modes on the right"), this};
     m_nbmLayoutSideAct->setCheckable (true);
     m_nbmLayoutSideAct->setToolTip (tr ("Choose where the band and mode pills go: along the top, or down the right side (not both)"));
@@ -1898,7 +1813,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         LOG_INFO ("Layout pillole bande/modi: " << (on ? "a destra" : "in alto"));
       });
     ui->menuView->addAction (m_nbmLayoutSideAct);
-    nbmApplyLayout ();   // applica la scelta salvata (default: pillole in alto, striscia nascosta)
+    nbmApplyLayout ();   // applica la scelta salvata (default: pillole in alto)
   }
 
   ui->verticalLayout_6->addWidget (body, 1);
@@ -3074,8 +2989,28 @@ void MainWindow::nbmApplyLayout ()
   // Modo/Banda di TopBars, default) oppure A DESTRA (striscia verticale con TUTTE le bande).
   // Mai entrambi: niente doppione/sovrapposizione.
   bool const side = m_settings->value ("NBM/Layout/Side", false).toBool ();
-  if (m_nbmMock && m_nbmMock->bars) m_nbmMock->bars->setVisible (!side);   // fasce in alto
-  if (m_nbmPillStrip) m_nbmPillStrip->setVisible (side);                   // striscia a destra
+  auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
+  if (bars && m_nbmPillStrip)
+    {
+      // le fasce vere passano dall'alto (verticalLayout_6, posizione 0) alla colonna di destra e
+      // viceversa; due pillole per riga in colonna
+      auto * strip = qobject_cast<QVBoxLayout *> (m_nbmPillStrip->layout ());
+      if (side && bars->parentWidget () != m_nbmPillStrip.data () && strip)
+        {
+          ui->verticalLayout_6->removeWidget (bars);
+          bars->setParent (m_nbmPillStrip);
+          strip->insertWidget (0, bars);
+        }
+      else if (!side && bars->parentWidget () == m_nbmPillStrip.data ())
+        {
+          if (strip) strip->removeWidget (bars);
+          bars->setParent (ui->centralWidget);
+          ui->verticalLayout_6->insertWidget (0, bars);
+        }
+      bars->setSide (side, 190);
+      bars->show ();
+    }
+  if (m_nbmPillStrip) m_nbmPillStrip->setVisible (side);                   // colonna a destra
   if (m_nbmLayoutSideAct && m_nbmLayoutSideAct->isChecked () != side)
     {
       QSignalBlocker b {m_nbmLayoutSideAct};

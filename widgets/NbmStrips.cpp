@@ -111,6 +111,7 @@ namespace nbm
       lab->setObjectName ("nbmStripLabel");
       lab->setMinimumWidth (48);
       l->addWidget (lab);
+      stripLabels_ << lab;
       v->addWidget (w);
       return l;
     };
@@ -125,7 +126,7 @@ namespace nbm
   {
     auto * parent = modes_->parentWidget ();
     int insertAt = modes_->count () - 1;        // prima dello stretch finale
-    if (modeGroups_++ > 0) modes_->insertWidget (insertAt++, separator (parent));
+    if (modeGroups_++ > 0) {separators_ << separator (parent); modes_->insertWidget (insertAt++, separators_.last ());}
     for (auto * a : actions)
       {
         if (!a) continue;
@@ -149,7 +150,7 @@ namespace nbm
   {
     auto * parent = modes_->parentWidget ();
     int insertAt = modes_->count () - 1;
-    if (modeGroups_++ > 0) modes_->insertWidget (insertAt++, separator (parent));
+    if (modeGroups_++ > 0) {separators_ << separator (parent); modes_->insertWidget (insertAt++, separators_.last ());}
     for (auto const& it : items)
       {
         auto * a = it.second;
@@ -200,6 +201,8 @@ namespace nbm
     hint->setText (QString {"<a href='modes' style='color:#5f6b7a'>⚙ %1</a>"}.arg (tr ("Modes: View › Mode buttons").toHtmlEscaped ()));
     connect (hint, &QLabel::linkActivated, this, [this] (QString const&) {Q_EMIT openModeSettings ();});
     modes_->insertWidget (modes_->count () - 1, hint);
+    modeHint_ = hint;
+    hint->setVisible (!side_);
   }
 
   void TopBars::adoptBandButtons (QList<QList<QPushButton *>> const& groups)
@@ -210,7 +213,7 @@ namespace nbm
     bool first = true;
     for (auto const& g : groups)
       {
-        if (!first) bands_->insertWidget (insertAt++, separator (parent));
+        if (!first) {separators_ << separator (parent); bands_->insertWidget (insertAt++, separators_.last ());}
         first = false;
         for (auto * b : g)
           {
@@ -236,6 +239,7 @@ namespace nbm
     connect (hint, &QLabel::linkActivated, this, [this] (QString const&) {Q_EMIT openBandSettings ();});
     bandHint_ = hint;
     bands_->addWidget (hint);
+    hint->setVisible (!side_);
   }
 
   void TopBars::setBandSource (QComboBox * bands)
@@ -289,6 +293,27 @@ namespace nbm
   {
     return QString {"<a href='bands' style='color:#5f6b7a'>⚙ %1</a>"}
       .arg (tr ("Bands: View › VHF / UHF Buttons · frequencies: File › Settings › Frequencies").toHtmlEscaped ());
+  }
+
+  void TopBars::setSide (bool side, int width)
+  {
+    side_ = side;
+    for (auto * s : separators_) s->setVisible (!side);
+    if (modeHint_) modeHint_->setVisible (!side);
+    if (bandHint_) bandHint_->setVisible (!side);
+    for (auto * l : {modes_, bands_})
+      l->setContentsMargins (side ? 8 : 20, 7, side ? 8 : 20, 7);
+    // in colonna «Modo» e «Banda» stanno su una riga da soli, sopra le loro pillole
+    for (auto * lab : stripLabels_)
+      lab->setMinimumWidth (side && width > 16 ? width - 16 : 48);
+    if (side && width > 0)
+      setFixedWidth (width);
+    else
+      {
+        setMinimumWidth (0);
+        setMaximumWidth (QWIDGETSIZE_MAX);
+      }
+    updateGeometry ();
   }
 
   void TopBars::setCompact (bool compact)

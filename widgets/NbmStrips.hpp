@@ -45,6 +45,9 @@ namespace nbm
     QStringList modeNames () const {return modeOrder_;}
     void setHiddenModes (QStringList const& hidden);
     void addModeHint ();
+    // IC8TEM-Claude (4/12): layout alternativo B, le stesse fasce Modo e Banda in colonna sul bordo
+    // destro (larghezza fissa, niente note e separatori); false = fasce in alto
+    void setSide (bool side, int width = 0);
   private:
     void rebuildBands ();
     QString bandHintText () const;
@@ -56,6 +59,10 @@ namespace nbm
     FlowLayout * modes_;
     QPushButton * msButton_ {nullptr};
     QLabel * bandHint_ {nullptr};
+    QLabel * modeHint_ {nullptr};
+    QList<QWidget *> separators_;
+    QList<QLabel *> stripLabels_;
+    bool side_ {false};
     bool wspr_ {false};
     FlowLayout * bands_;
     QPointer<QComboBox> bandSource_;

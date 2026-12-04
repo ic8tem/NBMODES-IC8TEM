@@ -10812,6 +10812,14 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <translation>FT8: nasconde i messaggi di telemetria (una sola parola esadecimale).</translation>
     </message>
     <message>
+        <source>Bands and modes on the right</source>
+        <translation>Bande e modi a destra</translation>
+    </message>
+    <message>
+        <source>Choose where the band and mode pills go: along the top, or down the right side (not both)</source>
+        <translation>Dove stanno le pillole di bande e modi: in alto oppure in colonna sul bordo destro (non tutte e due)</translation>
+    </message>
+    <message>
         <source>Hide stations that do not use LoTW</source>
         <translation>Nascondi chi non usa LoTW</translation>
     </message>
