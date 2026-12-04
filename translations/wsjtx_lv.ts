@@ -5356,7 +5356,7 @@ Kļūda: %2 - %3</translation>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1397"/>
         <source>Switching modes did not cancel JTTY review and clear its Decode state.</source>
-        <translation>Režīma maiņa neatcēla JTTY pārskatu un nenotīrīja tā Decode stāvokli.</translation>
+        <translation>Režīma maiņa neatcēla JTTY pārskatu un nenotīrīja tā Dekodēt stāvokli.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1403"/>
@@ -7477,7 +7477,7 @@ definētajam sarakstam. Sarakstu var pārvaldīt iestatījumos (F2).</translatio
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Izvēlieties &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt;, lai izsaucējus izvēlētos manuāli.&lt;/p&gt;&lt;p&gt;Izvēlieties &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt;, lai automātiski atbildētu pirmajam dekodētajam atbildētājam uz jūsu CQ.&lt;/p&gt;&lt;p&gt;Izvēlieties &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt;, lai automātiski atbildētu tai atbildei, kas dod visvairāk punktu ARRL International Digital Contest, vai kopumā vistālākajai stacijai, ja tās ziņojumā ir derīgs lokators.&lt;/p&gt;&lt;p&gt;Izvēlieties &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt;, lai automātiski atbildētu stiprākajai stacijai, kas atbildējusi uz jūsu CQ.&lt;/p&gt;&lt;p&gt;Izvēlieties &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt;, lai automātiski atbildētu vājākajai stacijai, kas atbildējusi uz jūsu CQ.&lt;/p&gt;&lt;p&gt;Kad gaida CQ vai QRZ, Enable Tx var aktivizēt pirms uztveršanas perioda vai tā laikā. Gaidošo raidījumu var aizstāt tikai piemēroti tiešie izsaucēji, kas dekodēti pēc aktivizēšanas šajā periodā; agrākie izsaucēji netiek saglabāti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Izvēlieties &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt;, lai izsaucējus izvēlētos manuāli.&lt;/p&gt;&lt;p&gt;Izvēlieties &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt;, lai automātiski atbildētu pirmajam dekodētajam atbildētājam uz jūsu CQ.&lt;/p&gt;&lt;p&gt;Izvēlieties &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt;, lai automātiski atbildētu tai atbildei, kas dod visvairāk punktu ARRL International Digital Contest, vai kopumā vistālākajai stacijai, ja tās ziņojumā ir derīgs lokators.&lt;/p&gt;&lt;p&gt;Izvēlieties &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt;, lai automātiski atbildētu stiprākajai stacijai, kas atbildējusi uz jūsu CQ.&lt;/p&gt;&lt;p&gt;Izvēlieties &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt;, lai automātiski atbildētu vājākajai stacijai, kas atbildējusi uz jūsu CQ.&lt;/p&gt;&lt;p&gt;Kad gaida CQ vai QRZ, Ieslēgt Tx var aktivizēt pirms uztveršanas perioda vai tā laikā. Gaidošo raidījumu var aizstāt tikai piemēroti tiešie izsaucēji, kas dekodēti pēc aktivizēšanas šajā periodā; agrākie izsaucēji netiek saglabāti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4529"/>
@@ -9372,12 +9372,12 @@ jau ir CALL3.TXT, vai vēlaties to aizstāt?</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5279"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation>Izvēlēto raidāmo ziņojumu nevar kodēt. Enable Tx ir izslēgts. Pirms mēģināt vēlreiz, labojiet izvēlēto ziņojumu vai pārbaudiet stacijas iestatījumus.</translation>
+        <translation>Izvēlēto raidāmo ziņojumu nevar kodēt. Ieslēgt Tx ir izslēgts. Pirms mēģināt vēlreiz, labojiet izvēlēto ziņojumu vai pārbaudiet stacijas iestatījumus.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5284"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation>Tx ziņojumu nevar kodēt; Enable Tx ir izslēgts</translation>
+        <translation>Tx ziņojumu nevar kodēt; Ieslēgt Tx ir izslēgts</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6042"/>
@@ -9490,7 +9490,7 @@ Nomainiet CQ: None uz citu opciju.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12134"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation>Automātiski izvēlas staciju no atbildēm uz jūsu gaidošo CQ pēc tam, kad Enable Tx aktivizēts pašreizējā uztveršanas periodā, vai no CQ ziņojumiem režīmā Wait &amp; Pounce.</translation>
+        <translation>Automātiski izvēlas staciju no atbildēm uz jūsu gaidošo CQ pēc tam, kad Ieslēgt Tx aktivizēts pašreizējā uztveršanas periodā, vai no CQ ziņojumiem režīmā Wait &amp; Pounce.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12135"/>
@@ -10065,7 +10065,7 @@ UDP serveris %2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15045"/>
         <source>Reference spectrum measurement stopped; Ref Spec is available</source>
-        <translation>Atsauces spektra mērīšana apturēta; Ref Spec ir pieejams</translation>
+        <translation>Atsauces spektra mērīšana apturēta; Atsauces spektrs ir pieejams</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15046"/>
@@ -10315,7 +10315,7 @@ UDP serveris %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Par WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Atvērt iestatījumu logu (Alt: raidīt Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Rādīt īsinājumtaustiņus (Alt: raidīt Tx3)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Notīrīt DX Call, DX Grid, Tx ziņojumus 1-4 (Alt: raidīt Tx4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Notīrīt DX izsaukuma signālu, DX lokatoru, Tx ziņojumus 1-4 (Alt: raidīt Tx4)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+F4   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Iziet no programmas&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F5       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Rādīt īpašās peles komandas (Alt: raidīt Tx5)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Atvērt nākamo failu mapē (Alt: pārslēgt CQ atbildes režīmu)&lt;/td&gt;&lt;/tr&gt;
@@ -10336,24 +10336,24 @@ UDP serveris %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+C    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Pārslēgt CQ atbildes režīmu&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+D    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Dekodēt vēlreiz QSO frekvencē&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Pilna dekodēšana (abi logi)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ieslēgt TX even/1st&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Izslēgt TX even/1st&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Dzēst&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ieslēgt Tx pāra/1.&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Izslēgt Tx pāra/1.&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Notīrīt&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Rediģēt brīvā teksta ziņojuma lauku&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ģenerēt standarta ziņojumus&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Apturēt Tx&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Pievienot Dx Call ignorēto sarakstam&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Pievienot DX izsaukuma signālu ignorēto sarakstam&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Meklēt izsaukuma signālu datubāzē, ģenerēt standarta ziņojumus&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sākt uztveršanu&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Pārslēgt &quot;Iespējot Tx&quot;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Pārslēgt &quot;Ieslēgt Tx&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Atvērt .wav failu&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Mainīt operatoru&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Atvērt logu &quot;Log QSO&quot;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Atvērt logu &quot;Žurnālā QSO&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+R   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Iestatīt Tx4 ziņojumu uz RRR (ne FT4)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Iestatīt Tx4 ziņojumu uz RR73&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Atsvaidzināt aktīvo staciju logu&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Apturēt uztveršanu&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Pārslēgt Tune stāvokli&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Pārslēgt Skaņot stāvokli&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Atvērt nākamo failu mapē&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Dekodēt visus atlikušos failus mapē&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Notīrīt iestrēguša dekodera stāvokli&lt;/td&gt;&lt;/tr&gt;
@@ -10488,10 +10488,10 @@ UDP serveris %2:%3</translation>
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Dekodētais teksts:&lt;/td&gt;
-    &lt;td&gt;&lt;b&gt;Dubultklikšķis&lt;/b&gt; kopē otro izsaukuma signālu uz Dx Call, lokatoru uz Dx Grid, maina Rx&lt;br/&gt;
+    &lt;td&gt;&lt;b&gt;Dubultklikšķis&lt;/b&gt; kopē otro izsaukuma signālu uz lauku DX izsaukuma signāls, lokatoru uz lauku DX lokators, maina Rx&lt;br/&gt;
         un Tx frekvenci uz dekodētā signāla frekvenci un ģenerē standarta ziņojumus.&lt;br/&gt;
         Turiet &lt;b&gt;Alt&lt;/b&gt;, lai &lt;b&gt;dubultklikšķis&lt;/b&gt; neiespējotu Tx.&lt;br/&gt;
-        Ja &lt;b&gt;Hold Tx Freq&lt;/b&gt; ir atzīmēts vai pirmais izsaukuma signāls ziņojumā ir jūsu&lt;br/&gt;
+        Ja &lt;b&gt;Fiksēt Tx frekv.&lt;/b&gt; ir atzīmēts vai pirmais izsaukuma signāls ziņojumā ir jūsu&lt;br/&gt;
         paša, Tx frekvence netiek mainīta, ja vien netiek turēts &lt;b&gt;Ctrl&lt;/b&gt;.
     &lt;/td&gt;
   &lt;/tr&gt;
@@ -10533,50 +10533,50 @@ UDP serveris %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Tx Even/1st:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Tx pāra/1.:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Labais klikšķis&lt;/b&gt; iespējo/atspējo izvēles rūtiņu.&lt;br/&gt;
         Fox un Hound režīmi fiksē vajadzīgo secību.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Poga Enable Tx:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Poga Ieslēgt Tx:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klikšķis&lt;/b&gt; ieslēdz/izslēdz Auto-Tx režīmu.&lt;br/&gt;
         &lt;b&gt;Labais klikšķis&lt;/b&gt; ieslēdz/izslēdz Wait &amp; Pounce, ja ir izvēlēts&lt;br/&gt;
         jebkurš CQ atbildes režīms, izņemot CQ: None.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Poga Erase:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Poga Notīrīt:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klikšķis&lt;/b&gt; notīra Rx frekvences logu.&lt;br/&gt;
         &lt;b&gt;Dubultklikšķis&lt;/b&gt; notīra Rx frekvences un joslas aktivitātes logus.&lt;br/&gt;
-        Ja &lt;b&gt;Alternate Erase button behavior&lt;/b&gt; ir atzīmēts:&lt;br/&gt;
+        Ja &lt;b&gt;Alternatīva pogas Dzēst darbība&lt;/b&gt; ir atzīmēts:&lt;br/&gt;
         &lt;b&gt;Klikšķis&lt;/b&gt; notīra joslas aktivitātes logu.&lt;br/&gt;
         &lt;b&gt;Labais klikšķis&lt;/b&gt; notīra Rx frekvences logu.&lt;br/&gt;
         &lt;b&gt;Dubultklikšķis&lt;/b&gt; notīra Rx frekvences un joslas aktivitātes logus.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Poga DX Call:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Poga DX izsaukuma signāls:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klikšķis&lt;/b&gt; ieslēdz/izslēdz Wait &amp; Call.&lt;br/&gt;
-        &lt;b&gt;Labais klikšķis&lt;/b&gt; notīra Dx Call, Dx Grid un standarta ziņojumus.
+        &lt;b&gt;Labais klikšķis&lt;/b&gt; notīra DX izsaukuma signālu, DX lokatoru un standarta ziņojumus.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Poga Lookup:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Poga Meklēt:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klikšķis&lt;/b&gt; meklē izsaukuma signālu datubāzē.&lt;br/&gt;
-        &lt;b&gt;Labais klikšķis&lt;/b&gt; meklē Dx Call vietnē qrz.com.
+        &lt;b&gt;Labais klikšķis&lt;/b&gt; meklē DX izsaukuma signālu vietnē qrz.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Poga Add:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Poga Pievienot:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klikšķis&lt;/b&gt; pievieno izsaukuma signālu un lokatoru datubāzei.&lt;br/&gt;
-        &lt;b&gt;Labais klikšķis&lt;/b&gt; meklē Dx Call vietnē hamqth.com.
+        &lt;b&gt;Labais klikšķis&lt;/b&gt; meklē DX izsaukuma signālu vietnē hamqth.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Poga Ignore:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Poga Ignorēt:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klikšķis&lt;/b&gt; pievieno izsaukuma signālu ignorēto sarakstam.&lt;br/&gt;
-       &lt;b&gt;Labais klikšķis&lt;/b&gt; meklē Dx Call vietnē qrzcq.com.
+       &lt;b&gt;Labais klikšķis&lt;/b&gt; meklē DX izsaukuma signālu vietnē qrzcq.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
@@ -11500,7 +11500,7 @@ NBMODES var to izslēgt caur CAT (Hamlib: IC-7300, IC-9700, IC-7610 un citi radi
     <message>
         <location filename="../widgets/mainwindow.ui" line="412"/>
         <source>Callsign being worked (the same as DX Call). F10 jumps here; double-click a callsign in a decode pane to fill it.</source>
-        <translation>Izsaukuma signāls, ar kuru notiek QSO (tas pats, kas DX Call). F10 pārlec šeit; dubultklikšķis uz izsaukuma signāla dekodēšanas rūtī to aizpilda.</translation>
+        <translation>Izsaukuma signāls, ar kuru notiek QSO (tas pats, kas DX izsaukuma signāls). F10 pārlec šeit; dubultklikšķis uz izsaukuma signāla dekodēšanas rūtī to aizpilda.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="435"/>
@@ -11903,12 +11903,12 @@ Ja šo žurnālu koplieto citas WSJT-X instances, arī tās zaudēs šos sakarus
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="956"/>
         <source>QSO already logged. Enter a new DX Call.</source>
-        <translation>QSO jau ierakstīts žurnālā. Ievadiet jaunu DX Call.</translation>
+        <translation>QSO jau ierakstīts žurnālā. Ievadiet jaunu DX izsaukuma signālu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="957"/>
         <source>Enter a DX Call first.</source>
-        <translation>Vispirms ievadiet DX Call.</translation>
+        <translation>Vispirms ievadiet DX izsaukuma signālu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1078"/>
@@ -11928,12 +11928,12 @@ Ja šo žurnālu koplieto citas WSJT-X instances, arī tās zaudēs šos sakarus
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1392"/>
         <source>Enter a DX Call before sending this macro.</source>
-        <translation>Pirms šī makro sūtīšanas ievadiet DX Call.</translation>
+        <translation>Pirms šī makro sūtīšanas ievadiet DX izsaukuma signālu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1397"/>
         <source>Enter a Call next before sending this macro.</source>
-        <translation>Pirms šī makro sūtīšanas ievadiet nākamo izsaukumu (Call next).</translation>
+        <translation>Pirms šī makro sūtīšanas aizpildiet lauku Izsaukt nākamo.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1487"/>
@@ -13122,7 +13122,7 @@ Pārbaudiet antenu</translation>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="625"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation>TX apturēts (Halt, watchdog vai kļūda): nospiediet Enable TX, lai sāktu no jauna ar CQ</translation>
+        <translation>TX apturēts (Halt, watchdog vai kļūda): nospiediet Iespējot TX, lai sāktu no jauna ar CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3660"/>
@@ -16627,7 +16627,7 @@ Kļūda(%2): %3</translation>
     <message>
         <location filename="../models/StationList.cpp" line="390"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation>Transvertera nobīde raidīšanā, ja tā atšķiras no uztveršanas (izmanto ar Split Operation Rig vai Fake It). Vienāda ar RX nobīdi = tāda pati kā RX.</translation>
+        <translation>Transvertera nobīde raidīšanā, ja tā atšķiras no uztveršanas (izmanto ar Split darbība: Iekārta vai Imitēt). Vienāda ar RX nobīdi = tāda pati kā RX.</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="438"/>
@@ -17885,7 +17885,7 @@ Kļūda(%2): %3</translation>
     <message>
         <location filename="../Configuration.ui" line="384"/>
         <source>Monitor returns to last used frequency</source>
-        <translation>Monitor atgriežas uz pēdējo izmantoto frekvenci</translation>
+        <translation>Monitorings atgriežas uz pēdējo izmantoto frekvenci</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="398"/>
@@ -18724,7 +18724,7 @@ abi.</translation>
     <message>
         <location filename="../Configuration.ui" line="474"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow automatic Doppler tracking and split/Fake It/XIT to correct the transmit frequency while transmitting, including corrections of tens of kHz on microwave bands.&lt;/p&gt;&lt;p&gt;This option does not allow nominal dial or band changes while transmitting or tuning. Leave it unchecked if your rig cannot accept frequency-setting CAT commands while transmitting; WSJT-X will then make one midpoint Doppler correction before transmission starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Atļaut automātisku Doplera sekošanu un split/Fake It/XIT raidīšanas frekvences korekcijai raidīšanas laikā, ieskaitot desmitiem kHz lielas korekcijas mikroviļņu diapazonos.&lt;/p&gt;&lt;p&gt;Šī opcija neļauj mainīt nominālo frekvenci vai diapazonu raidīšanas vai skaņošanas laikā. Atstājiet to neatzīmētu, ja jūsu iekārta raidīšanas laikā nepieņem frekvences iestatīšanas CAT komandas; tad WSJT-X pirms raidīšanas sākuma veiks vienu Doplera korekciju perioda viduspunktam.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Atļaut automātisku Doplera sekošanu un split/Imitēt/XIT raidīšanas frekvences korekcijai raidīšanas laikā, ieskaitot desmitiem kHz lielas korekcijas mikroviļņu diapazonos.&lt;/p&gt;&lt;p&gt;Šī opcija neļauj mainīt nominālo frekvenci vai diapazonu raidīšanas vai skaņošanas laikā. Atstājiet to neatzīmētu, ja jūsu iekārta raidīšanas laikā nepieņem frekvences iestatīšanas CAT komandas; tad WSJT-X pirms raidīšanas sākuma veiks vienu Doplera korekciju perioda viduspunktam.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="477"/>
@@ -20012,7 +20012,7 @@ Ar labo klikšķi – ievietošanas un dzēšanas opcijas.</translation>
     <message>
         <location filename="../Configuration.ui" line="3312"/>
         <source>Change colors, or restore the selected highlighting rule to its Default 1 colors and enabled state.</source>
-        <translation>Mainīt krāsas vai atjaunot atlasītajam izcelšanas noteikumam tā Default 1 krāsas un ieslēgšanas stāvokli.</translation>
+        <translation>Mainīt krāsas vai atjaunot atlasītajam izcelšanas noteikumam tā &quot;Noklusējuma 1&quot; krāsas un ieslēgšanas stāvokli.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3362"/>
@@ -20037,7 +20037,7 @@ Ar labo klikšķi – ievietošanas un dzēšanas opcijas.</translation>
     <message>
         <location filename="../Configuration.ui" line="3418"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the check boxes to enable or disable rules. Right-click a rule to change or unset its foreground or background color, or restore its Default 1 colors and enabled state. Drag rules to change their priority; higher rules have higher priority.&lt;/p&gt;&lt;p&gt;Each foreground or background color can be set or unset. An unset color is not assigned by that rule, allowing a lower-priority rule to supply it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ar izvēles rūtiņām ieslēdziet vai izslēdziet noteikumus. Ar labo klikšķi uz noteikuma mainiet vai noņemiet tā teksta vai fona krāsu, vai atjaunojiet tā Default 1 krāsas un ieslēgšanas stāvokli. Velciet noteikumus, lai mainītu to prioritāti; augstākiem noteikumiem ir augstāka prioritāte.&lt;/p&gt;&lt;p&gt;Katru teksta vai fona krāsu var iestatīt vai noņemt. Noņemtu krāsu šis noteikums nepiešķir, ļaujot to noteikt zemākas prioritātes noteikumam.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ar izvēles rūtiņām ieslēdziet vai izslēdziet noteikumus. Ar labo klikšķi uz noteikuma mainiet vai noņemiet tā teksta vai fona krāsu, vai atjaunojiet tā &quot;Noklusējuma 1&quot; krāsas un ieslēgšanas stāvokli. Velciet noteikumus, lai mainītu to prioritāti; augstākiem noteikumiem ir augstāka prioritāte.&lt;/p&gt;&lt;p&gt;Katru teksta vai fona krāsu var iestatīt vai noņemt. Noņemtu krāsu šis noteikums nepiešķir, ļaujot to noteikt zemākas prioritātes noteikumam.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4430"/>
@@ -22233,7 +22233,7 @@ no Costantino IC8TEM</translation>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation>Dubultklikšķis: noskaņot rāciju tur un ievietot izsaukuma signālu laukā DX Call · labais klikšķis: spots uz DX cluster</translation>
+        <translation>Dubultklikšķis: noskaņot rāciju tur un ievietot izsaukuma signālu laukā DX izsaukuma signāls · labais klikšķis: spots uz DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="208"/>
