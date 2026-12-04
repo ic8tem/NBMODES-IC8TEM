@@ -222,22 +222,28 @@ QSize SettingsDialogLayout::preferredWindowSize (QDialog& dialog,
   };
   QVector<PageGeometry> page_geometries;
 
-  for (auto * page : {
-       ui.general_tab,
-       ui.radio_tab,
-       ui.audio_tab,
-       ui.reporting_tab,
-       ui.colors_tab,
-       ui.advanced_tab,
-       ui.alerts_tab,
-       ui.filters_tab,
-       })
+  // IC8TEM-Claude (4/12, #14): tutte le schede scorrevoli, anche quelle aggiunte da codice
+  // (Notifiche: la scheda e' essa stessa una QScrollArea). Prima contavano solo le 8 del .ui
+  // e la scheda Notifiche, la piu' larga, restava con la barra orizzontale anche con schermo libero.
+  // Tx Macros e Frequencies (senza area scorrevole) restano escluse come prima.
+  for (int index = 0; index < ui.configuration_tabs->count (); ++index)
     {
+      auto * page = ui.configuration_tabs->widget (index);
+      auto * scroll_area = findPageScrollArea (page);
+      if (!scroll_area)
+        {
+          scroll_area = qobject_cast<QScrollArea *> (page);
+        }
+      if (!scroll_area || !scroll_area->widget ())
+        {
+          continue;
+        }
       ui.configuration_tabs->setCurrentWidget (page);
       dialog.layout ()->activate ();
-      auto * scroll_area = findPageScrollArea (page);
       auto const chrome_size = dialog.size () - scroll_area->viewport ()->size ();
-      auto const page_size = scroll_area->widget ()->minimumSizeHint () + chrome_size;
+      // IC8TEM-Claude (4/12, #14): conta anche la minimumSize esplicita (pagine senza layout proprio)
+      auto const page_size = scroll_area->widget ()->minimumSizeHint ()
+        .expandedTo (scroll_area->widget ()->minimumSize ()) + chrome_size;
       required_size.setWidth (qMax (required_size.width (),
                                     page_size.width ()
                                     + scroll_area->verticalScrollBar ()->sizeHint ().width ()));
@@ -249,7 +255,7 @@ QSize SettingsDialogLayout::preferredWindowSize (QDialog& dialog,
   for (auto const& page : page_geometries)
     {
       auto * content = page.scrollArea->widget ();
-      auto const minimum_size = content->minimumSizeHint ();
+      auto const minimum_size = content->minimumSizeHint ().expandedTo (content->minimumSize ());
       auto const content_width = qMax (minimum_size.width (), required_size.width ()
         - page.chromeSize.width () - page.scrollArea->verticalScrollBar ()->sizeHint ().width ());
       auto const page_height = qMax (minimum_size.height (), content->hasHeightForWidth ()
@@ -279,4 +285,30 @@ QSize SettingsDialogLayout::boundedWindowSize (QSize requested, QSize available,
   available.setWidth (qMax (1, available.width ()));
   available.setHeight (qMax (1, available.height ()));
   return requested.boundedTo (available);
+}
+
+// IC8TEM-Claude (4/12, #14): tiene TUTTA la finestra (cornice compresa) dentro l'area utile
+// dello schermo. Prima si limitava solo la dimensione: con una posizione salvata vicino al bordo
+// basso/destro (o su un secondo monitor piu' grande) la finestra finiva sotto la barra delle
+// applicazioni e OK/Annulla non si vedevano. Prima sposta a sinistra/in alto per far rientrare
+// i bordi destro/basso, poi a destra/in basso: se la finestra e' piu' grande dello schermo
+// vince l'angolo in alto a sinistra (barra del titolo e schede sempre raggiungibili).
+QPoint SettingsDialogLayout::boundedWindowPosition (QRect frame, QRect available)
+{
+  auto position = frame.topLeft ();
+  if (!available.isValid ())
+    {
+      return position;
+    }
+  if (position.x () + frame.width () > available.x () + available.width ())
+    {
+      position.setX (available.x () + available.width () - frame.width ());
+    }
+  if (position.y () + frame.height () > available.y () + available.height ())
+    {
+      position.setY (available.y () + available.height () - frame.height ());
+    }
+  position.setX (qMax (position.x (), available.x ()));
+  position.setY (qMax (position.y (), available.y ()));
+  return position;
 }

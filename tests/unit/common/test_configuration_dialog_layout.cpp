@@ -149,6 +149,8 @@ private Q_SLOTS:
   void languageControlHasLabelAndRemainsReachable_data ();
   void languageControlHasLabelAndRemainsReachable ();
   void windowSizeIsBoundedByAvailableGeometry ();
+  void windowPositionIsBoundedByAvailableGeometry ();
+  void preferredSizeCoversRuntimeScrollTabs ();
   void compactControlsKeepNaturalGeometry_data ();
   void compactControlsKeepNaturalGeometry ();
   void constrainedDialogKeepsNavigationAndActionsReachable_data ();
@@ -634,6 +636,62 @@ void TestConfigurationDialogLayout::colorsPageOwnsVerticalScrolling ()
   sendWheelEvent (ui.highlighting_list_view->viewport (), {0, -120});
   QVERIFY (page_scroll_bar->value () > page_scroll_bar->minimum ());
   QCOMPARE (ui.highlighting_list_view->verticalScrollBar ()->value (), 0);
+}
+
+
+// IC8TEM-Claude (4/12, #14): la posizione ricordata non deve portare la finestra fuori dallo
+// schermo utile (1366x768 con barra delle applicazioni e 1920x1080 al 150% = circa 960x520)
+void TestConfigurationDialogLayout::windowPositionIsBoundedByAvailableGeometry ()
+{
+  QRect const laptop {0, 0, 1366, 728};
+  QRect const scaled {0, 0, 960, 520};
+
+  // dentro: non si muove
+  QCOMPARE (SettingsDialogLayout::boundedWindowPosition ({100, 50, 800, 600}, laptop), QPoint (100, 50));
+  // oltre il bordo destro/basso: rientra
+  QCOMPARE (SettingsDialogLayout::boundedWindowPosition ({900, 400, 800, 600}, laptop), QPoint (566, 128));
+  // posizione negativa: rientra in alto a sinistra
+  QCOMPARE (SettingsDialogLayout::boundedWindowPosition ({-50, -30, 800, 500}, scaled), QPoint (0, 0));
+  // salvata su un secondo monitor che non c'e' piu'
+  QCOMPARE (SettingsDialogLayout::boundedWindowPosition ({2100, 300, 900, 500}, scaled), QPoint (60, 20));
+  // piu' grande dello schermo: vince l'angolo in alto a sinistra
+  QCOMPARE (SettingsDialogLayout::boundedWindowPosition ({300, 300, 1100, 700}, scaled), QPoint (0, 0));
+  // schermo utile non all'origine (barra delle applicazioni in alto o a sinistra)
+  QCOMPARE (SettingsDialogLayout::boundedWindowPosition ({0, 0, 400, 300}, QRect {40, 30, 960, 520}),
+            QPoint (40, 30));
+}
+
+// IC8TEM-Claude (4/12, #14): una scheda aggiunta da codice che e' essa stessa una QScrollArea
+// (come Notifiche) conta per la larghezza preferita; Tx Macros e Frequencies restano escluse
+void TestConfigurationDialogLayout::preferredSizeCoversRuntimeScrollTabs ()
+{
+  QWidget host;
+  DialogFixture fixture;
+  auto& dialog = fixture.dialog;
+  auto& ui = fixture.ui;
+  dialog.setParent (&host, Qt::Widget);
+  host.show ();
+  showDialog (dialog, {827, 705});
+  auto * const selected_page = ui.configuration_tabs->currentWidget ();
+  auto const without_runtime_tab = SettingsDialogLayout::preferredWindowSize (dialog, ui);
+
+  auto * scroll = new QScrollArea;
+  scroll->setWidgetResizable (true);
+  scroll->setFrameShape (QFrame::NoFrame);
+  scroll->setSizeAdjustPolicy (QAbstractScrollArea::AdjustIgnored);
+  auto * wide = new QWidget;
+  wide->setMinimumSize (without_runtime_tab.width () + 300, 50);
+  scroll->setWidget (wide);
+  ui.configuration_tabs->insertTab (ui.configuration_tabs->indexOf (ui.colors_tab), scroll,
+                                    QStringLiteral ("Runtime"));
+  settleLayouts ();
+
+  auto const with_runtime_tab = SettingsDialogLayout::preferredWindowSize (dialog, ui);
+  QVERIFY2 (with_runtime_tab.width () >= wide->minimumWidth (),
+            qPrintable (sizeText (with_runtime_tab)));
+  QCOMPARE (ui.configuration_tabs->currentWidget (), selected_page);
+  QCOMPARE (SettingsDialogLayout::pageScrollArea (ui.tx_macros_tab), nullptr);
+  QCOMPARE (SettingsDialogLayout::pageScrollArea (ui.frequencies_tab), nullptr);
 }
 
 QTEST_MAIN (TestConfigurationDialogLayout)

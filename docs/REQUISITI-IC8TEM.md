@@ -12,7 +12,7 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 |---|---|---|---|---|
 | Menu Accessori | menù unico «Accessories» con sottomenù FT8/FT4, EME, Aircraft scatter, Chat&Cluster, Finestre (mappa approvata 3/12) | 100% | prova a vista (46f048a, cloud dc1f9af) | 1.3.0-local (46f048a) e successive |
 | Barre volumi RX/TX | lunghezza minima fissa, niente restringimento proporzionale su finestra piccola, valore in dB editabile | 90% | eventuale scorrimento + prova a vista (46f048a, cloud 5eba89e) | 1.3.0-local (46f048a) e successive |
-| #14 | audit formattazione Impostazioni (dialogo vuoto/scroll → adatta al contenuto) | 60% | render verificato (NBM_DUMP_TABS) + resto dell'audit (adatta al contenuto già in 46f048a, cloud 1bc16de) | 1.3.0-local (46f048a) e successive |
+| #14 | audit formattazione Impostazioni (dialogo vuoto/scroll → adatta al contenuto) | 90% | render verificato (NBM_DUMP_TABS a 1366x728 e 960x520) + prova a vista; audit 4/12 fatto: posizione tenuta nello schermo utile, scheda Notifiche conta nella dimensione (segni su 2 righe), etichette lunghe a capo; dimensione ricalcolata dal contenuto, posizione ricordata (46f048a, cloud 1bc16de, 4/12) | 1.3.0-local (46f048a) e successive |
 | S8 | IC-7610 diretto (D3XX) e censimento | 70% | hardware | — |
 | S7 | SDRangel (REST + I/Q UDP) | 80% | SDRangel vero | — |
 | D9 | FT8/FT4 in tre tempi (fase tardiva) | 95% | prova in aria (già +3,9%/+2,1%) | 1.3.0 |
@@ -211,7 +211,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | HOT A/B | angoli hot spot meteor scatter davanti ai commit | 100% | 95% | sì | no |
 | D9-FT4 | fase tardiva anche FT4 (7,5 s) | 100% | 95% | sì | no |
 | LOC10 | validatore locatore a 10 caratteri | 100% | 100% | no | no |
-| #14 | audit formattazione finestra Impostazioni | 60% | 60% | no | no |
+| #14 | audit formattazione finestra Impostazioni | 90% | 90% | no | no |
 | #17 | import log CQRLOG + altri logbook (ADIF; eventualmente Chrome) — FATTO (a1c51f3, 1.2.3) | 100% | 100% | no | no |
 | #18 | wizard di re-inizializzazione a step — FATTO (a1c51f3 + 8e5513640, 1.3.0) | 100% | 100% | no | no |
 | G5 | finestra Impostazioni nello stile del bozzetto | 0% | 0% | no | no |
@@ -258,7 +258,7 @@ Fusione dei commit a lettera e a numero, dal più completo al meno. «Coll.» = 
 | 90% | T2 segnalazione banda larga | no | serve codice/scelta (non prova in aria) |
 | 80% | S7 SDRangel · T1 RAM/CPU (secondo giro 3ff27d4, 1.3.1) | sì | con SDRangel vero / misura sul PC vecchio |
 | 70% | S8 IC-7610 D3XX | sì | hardware |
-| 60% | #14 audit formattazione Impostazioni (primo passo 46f048a) | no | render verificato + resto dell'audit |
+| 90% | #14 audit formattazione Impostazioni (46f048a + audit 4/12) | no | render verificato (NBM_DUMP_TABS) + prova a vista |
 | 50% | X8 collaboratori | no | serve conferma GitHub |
 | 15% | N5 falsi modi MS | sì | servono WAV MS veri |
 | 10% | B2 coppie RX/TX crossband | sì | serve meccanismo split/transverter |
@@ -396,7 +396,7 @@ Ritrovati rileggendo la conversazione compattata; aggiunti qui per non perderli:
 | #11 | Tolto "Grafico veloce", display MS di default | 100% | 100% | no (visivo/logica) | FATTO |
 | #12 | Riconoscitore MS a-priori (apprendimento online) | 5% | 0% | sì (su WAV veri) | PIANO APPROVATO |
 | #13 | Chat EME 144 (emechat.com) | 100% | 100% | sì (in aria) | FATTO (1.2.3 a1c51f3 URL per banda, nella 1.3.0 cdbf37b e successive): emechat.com in Edge esterno + finestra Luna/Dgrd via astrosub; resta la prova in aria |
-| #14 | Audit formattazione Impostazioni | 60% | 60% | no (build+render) | PARZIALE (primo passo 46f048a, 1.3.0-local e successive) |
+| #14 | Audit formattazione Impostazioni | 90% | 90% | no (build+render) | PARZIALE (46f048a; audit 4/12: posizione nello schermo, Notifiche nella dimensione, etichette a capo; manca render NBM_DUMP_TABS) |
 | #15 | Installatore nomina solo NBMODES | 100% | 100% | no (verifica subito) | FATTO (1.2.1 + 99ca1edf4, in build da 1.3.0-local 46f048a) |
 | #16 | Credito VU2CPL nell'About | 100% | 100% | no (visivo) | FATTO 1.2.1 |
 | #17 | Import QSO da CQRLOG | 100% | 100% | no (prova import) | FATTO (a1c51f3) |

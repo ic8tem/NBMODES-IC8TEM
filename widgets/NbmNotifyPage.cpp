@@ -154,9 +154,20 @@ namespace nbm
       markOther_ = new QCheckBox {tr ("Other standard messages"), box};
       markOther_->setToolTip (tr ("Use a marker at the end of the line instead of the background colour for other standard messages"));
       hideHint_->setToolTip (tr ("Do not show the a priori tag (a1...a9) at the end of the line; '?' stays"));
-      for (auto * w : {markRed_, markBlue_, hideHint_, markOther_}) h->addWidget (w);
+      // IC8TEM-Claude (4/12, #14): i quattro segni su una sola riga (~900 px in italiano) erano la
+      // parte piu' larga della finestra Impostazioni: ora due righe, rosso/blu e poi suggerimento/altri,
+      // stessi widget, stesso ordine di tabulazione e stessi collegamenti
+      h->addWidget (markRed_);
+      h->addWidget (markBlue_);
       h->addStretch (1);
       g->addLayout (h, r, 0, 1, 5);
+      ++r;
+      auto * h2 = new QHBoxLayout;
+      h2->addSpacing (box->fontMetrics ().horizontalAdvance (tr ("Markers")) + qMax (6, h->spacing ()));
+      h2->addWidget (hideHint_);
+      h2->addWidget (markOther_);
+      h2->addStretch (1);
+      g->addLayout (h2, r, 0, 1, 5);
     }
     connect (markRed_, &QCheckBox::toggled, markBlue_, &QWidget::setEnabled);
     connect (potential_, &QCheckBox::toggled, this, [this] (bool on) {markOther_->setEnabled (on); refreshPreview ();});
@@ -167,6 +178,7 @@ namespace nbm
 
     // tabella dei colori: pulsante (sceglie il colore) e due anteprime come in JTDX
     auto * tips = new QLabel {tr ("Configuration tips: click a button to choose its colour"), this};
+    tips->setWordWrap (true);   // IC8TEM-Claude (4/12, #14): va a capo sugli schermi stretti
     outer->addWidget (tips);
     auto * tableBox = new QWidget {this};
     table_ = new QGridLayout {tableBox};

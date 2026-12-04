@@ -148,6 +148,7 @@
 #include <cmath>
 
 #include <QApplication>
+#include <QStyle>
 #include <QCursor>
 #include <QMetaType>
 #include <QList>
@@ -2407,13 +2408,42 @@ void Configuration::impl::showEvent (QShowEvent * event)
   // costringeva allo scroll su tab diversi. La posizione salvata resta (restoreGeometry).
   auto const requested_size = SettingsDialogLayout::preferredWindowSize (*this, *ui_);
   use_default_geometry_ = false;
+  // IC8TEM-Claude (4/12, #14): al primo showEvent su alcuni Windows 7 la cornice non esiste
+  // ancora e frameMargins() e' zero: si stima con l'altezza della barra del titolo dello stile,
+  // altrimenti la finestra risultava alta una barra del titolo in piu' dello schermo utile.
+  auto frame_margins = window ? window->frameMargins () : QMargins {};
+  if (frame_margins.isNull ())
+    {
+      int const side = 8;
+      frame_margins = QMargins {side, style ()->pixelMetric (QStyle::PM_TitleBarHeight, nullptr, this) + side,
+                                side, side};
+    }
+  auto const available = screen->availableGeometry ();
   auto const bounded_size = SettingsDialogLayout::boundedWindowSize (
-    requested_size, screen->availableGeometry ().size (),
-    window ? window->frameMargins () : QMargins {});
+    requested_size, available.size (), frame_margins);
   if (bounded_size != size ())
     {
       resize (bounded_size);
     }
+  // IC8TEM-Claude (4/12, #14): anche la POSIZIONE (ricordata da restoreGeometry) deve tenere la
+  // finestra intera nello schermo utile, contro lo schermo su cui Qt l'ha messa (non il primario).
+  // move() di una finestra vuole l'angolo della cornice: si converte dall'angolo del contenuto
+  // con lo scarto reale geometry()-pos(), che vale anche quando la cornice non e' ancora nota.
+  QPoint const client_top_left = geometry ().topLeft ();
+  QRect const frame {client_top_left - QPoint {frame_margins.left (), frame_margins.top ()},
+                     QSize {bounded_size.width () + frame_margins.left () + frame_margins.right (),
+                            bounded_size.height () + frame_margins.top () + frame_margins.bottom ()}};
+  auto const frame_top_left = SettingsDialogLayout::boundedWindowPosition (frame, available);
+  if (frame_top_left != frame.topLeft ())
+    {
+      auto const target_client = frame_top_left + QPoint {frame_margins.left (), frame_margins.top ()};
+      move (target_client - (geometry ().topLeft () - pos ()));
+    }
+  LOG_INFO (QString {"Impostazioni: schermo utile %1x%2 in %3,%4, finestra %5x%6 (richiesta %7x%8) in %9,%10"}
+            .arg (available.width ()).arg (available.height ()).arg (available.x ()).arg (available.y ())
+            .arg (bounded_size.width ()).arg (bounded_size.height ())
+            .arg (requested_size.width ()).arg (requested_size.height ())
+            .arg (geometry ().x ()).arg (geometry ().y ()));
 }
 
 QList<QWidget *> Configuration::impl::current_settings_focus_path () const
@@ -3484,7 +3514,13 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       log_filter_from_->setValidator (new QRegularExpressionValidator {QRegularExpression {QStringLiteral ("^\\d{0,14}$")}, log_filter_from_});
       log_filter_from_->setToolTip (tr ("Only the contacts from this UTC date/time count as worked before (empty = all the log)"));
       g->addWidget (log_current_call_, 0, 0, 1, 2);
-      g->addWidget (new QLabel {tr ("Filter logbook starting from date/time (YYYYMMDDHHMMSS)")}, 1, 0);
+      // IC8TEM-Claude (4/12, #14): etichetta lunga (in italiano ancor di piu'): va a capo invece
+      // di allargare tutta la scheda «Log e LoTW» sugli schermi piccoli
+      auto * from_label = new QLabel {tr ("Filter logbook starting from date/time (YYYYMMDDHHMMSS)")};
+      from_label->setWordWrap (true);
+      from_label->setBuddy (log_filter_from_);
+      g->addWidget (from_label, 1, 0);
+      g->setColumnStretch (0, 1);
       g->addWidget (log_filter_from_, 1, 1);
       if (auto * pl = qobject_cast<QBoxLayout *> (ui_->station_group_box->parentWidget ()->layout ()))
         pl->insertWidget (pl->indexOf (ui_->station_group_box) + 1, box);
@@ -3517,6 +3553,12 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     auto * scroll = new QScrollArea;
     scroll->setWidgetResizable (true);
     scroll->setFrameShape (QFrame::NoFrame);
+    // IC8TEM-Claude (4/12, #14): come le aree scorrevoli delle altre schede (SettingsDialogLayout):
+    // la scheda non impone la propria dimensione alla finestra; ora conta in preferredWindowSize
+    scroll->setObjectName ("notify_tab_scroll_area");
+    scroll->setSizeAdjustPolicy (QAbstractScrollArea::AdjustIgnored);
+    scroll->setHorizontalScrollBarPolicy (Qt::ScrollBarAsNeeded);
+    scroll->setVerticalScrollBarPolicy (Qt::ScrollBarAsNeeded);
     scroll->setWidget (notify_page_);
     int const at = ui_->configuration_tabs->indexOf (ui_->colors_tab);
     ui_->configuration_tabs->insertTab (at, scroll, tr ("Notifications"));
