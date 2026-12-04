@@ -97,7 +97,7 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="170"/>
         <source>Max N  </source>
-        <translation>Max N  </translation>
+        <translation>最大行数  </translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="183"/>
@@ -291,7 +291,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="331"/>
         <source>Echo Mode</source>
-        <translation>Echoモード</translation>
+        <translation>エコーモード</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="354"/>
@@ -2195,7 +2195,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7546"/>
         <source>Are you sure you want to save only the working frequencies that are currently selected? Click No to save all.</source>
-        <translation>選択した使用周波数だけを保存してもいいですか。全部を保存したいときはNoをクリックしてください。</translation>
+        <translation>選択した使用周波数だけを保存してもいいですか。全部を保存したいときは「いいえ」をクリックしてください。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7579"/>
@@ -3321,7 +3321,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="311"/>
         <source>Delay (ms)</source>
-        <translation>遅延（ms)</translation>
+        <translation>遅延(ms)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="320"/>
@@ -3870,7 +3870,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="99"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Last 10: Average rate (QSOs/hour) for the last 10 QSOs.&lt;br/&gt;Last 100:  Average rate (QSOs/hour) for the last 100 QSOs. &lt;br/&gt;Last 60m: Average rate (QSOs/hour) for the last 60 minutes.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Last 10: 直近10交信の平均レート(QSOs/hour)&lt;br/&gt;Last 100:  直近100交信の平均レート(QSOs/hour). &lt;br/&gt;Last 60m: 直近60分の平均レート(QSOs/hour).&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;直近10: 直近10交信の平均レート(QSO/時)&lt;br/&gt;直近100:  直近100交信の平均レート(QSO/時). &lt;br/&gt;直近60分: 直近60分の平均レート(QSO/時).&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="55"/>
@@ -4079,7 +4079,7 @@ Error: %2 - %3</source>
         <location filename="../models/FrequencyList.cpp" line="1039"/>
         <location filename="../models/FrequencyList.cpp" line="1259"/>
         <source>Pref</source>
-        <translation>Pref</translation>
+        <translation>優先</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1257"/>
@@ -5551,7 +5551,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/logqso.ui" line="538"/>
         <source>Sat Mode</source>
-        <translation>Satモード</translation>
+        <translation>衛星モード</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="555"/>
@@ -5626,7 +5626,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/logqso.cpp" line="50"/>
         <source>Non-satellite repeater or transponder</source>
-        <translation>非衛星リピーター</translation>
+        <translation>非衛星リピーターまたはトランスポンダー</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="51"/>
@@ -7664,7 +7664,7 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
     <message>
         <location filename="../widgets/mainwindow.ui" line="4053"/>
         <source>Now QueuedCall Exchange</source>
-        <translation>今 QueuedCall Exchange</translation>
+        <translation>今 待機中のコール コンテストナンバー</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4056"/>
@@ -8209,7 +8209,7 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="728"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4561"/>
         <source>UTC · dB · DT · Freq · Message</source>
-        <translation>UTC · dB · DT · Freq · メッセージ</translation>
+        <translation>UTC · dB · DT · 周波数 · メッセージ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="730"/>
@@ -9201,7 +9201,7 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
         <source>In MS modes the radio&apos;s AGC must be off: it compresses pings and raises the noise.
 
 NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept the AGC command), or turn it off on the radio (Icom: AGC → OFF, by holding AGC). Then adjust Vol RX until the noise sits at 0 dB on the bar.</source>
-        <translation>MSモードでは無線機のAGCをオフにする必要があります: AGCはピンを圧縮し、ノイズを持ち上げてしまいます。
+        <translation>MSモードでは無線機のAGCをオフにする必要があります: AGCはピングを圧縮し、ノイズを持ち上げてしまいます。
 
 NBMODESがCATでオフにするか(Hamlib: IC-7300、IC-9700、IC-7610などAGCコマンドを受け付ける無線機)、無線機側でオフにしてください(Icom: AGCボタン長押しで AGC → OFF)。その後、ノイズがバーの0 dBになるまでVol RXを調整します。</translation>
     </message>
@@ -9839,7 +9839,7 @@ NBMODESのログに取り込み: %3
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4259"/>
         <source>UTC · Receiver · Locator · SNR · km · Az · Drift</source>
-        <translation>UTC · 受信局 · ロケーター · SNR · km · Az · Drift</translation>
+        <translation>UTC · 受信局 · ロケーター · SNR · km · Az · ドリフト</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4268"/>
@@ -9938,7 +9938,7 @@ NBMODESのログに取り込み: %3
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4560"/>
         <source>UTC · dB · DT · Freq MHz · Drift · Call · Locator · dBm · km · Az</source>
-        <translation>UTC · dB · DT · Freq MHz · Drift · コール · ロケーター · dBm · km · Az</translation>
+        <translation>UTC · dB · DT · 周波数 MHz · ドリフト · コール · ロケーター · dBm · km · Az</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4571"/>
@@ -12315,7 +12315,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4911"/>
         <source>Toggle FT8 hound mode On/Off.&lt;br&gt;Right-click to activate or deactivate SuperFox mode.</source>
-        <translation>FT8 hound modeをオンオフ.&lt;br&gt;右クリックでSuperFoxモードをオンオフ.</translation>
+        <translation>FT8 Hound モードをオン/オフ。&lt;br&gt;右クリックで SuperFox モードをオン/オフ。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4914"/>
@@ -14354,7 +14354,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17890"/>
         <source>Are you sure you want to erase the Tx Log?</source>
-        <translation>本当にTx Logを消去してよいですか?</translation>
+        <translation>本当に送信ログを消去してよいですか?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17916"/>
@@ -17268,7 +17268,7 @@ Message</source>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2086"/>
         <source>Check your email</source>
-        <translation>emailをチェックしてください</translation>
+        <translation>メールをチェックしてください</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2093"/>
@@ -18004,27 +18004,27 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="193"/>
         <source>ProxyConnectionRefused</source>
-        <translation>Proxy接続拒否</translation>
+        <translation>プロキシ接続拒否</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="194"/>
         <source>ProxyConnectionClosed</source>
-        <translation>Proxy接続切断</translation>
+        <translation>プロキシ接続切断</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="195"/>
         <source>ProxyConnectionTimeout</source>
-        <translation>Proxy接続タイムアウト</translation>
+        <translation>プロキシ接続タイムアウト</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="196"/>
         <source>ProxyNotFound</source>
-        <translation>Proxy見つからず</translation>
+        <translation>プロキシ見つからず</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="197"/>
         <source>ProxyProtocol</source>
-        <translation>Proxyプロトコル</translation>
+        <translation>プロキシプロトコル</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="198"/>
@@ -18907,7 +18907,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="153"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type 2 compound callsigns are those with prefixes or suffixes not included in the allowed shortlist (See Help-&amp;gt;Add-on prefixes and suffixes).&lt;/p&gt;&lt;p&gt;This option determines which generated messages should contain your full type 2 compound call sign rather than your base callsign. It only applies if you have a type 2 compound callsign.&lt;/p&gt;&lt;p&gt;This option controls the way the messages that are used to answer CQ calls are generated. Generated messages 6 (CQ) and 5 (73) will always contain your full callsign. The JT65 and JT9 protocols allow for some standard messages with your full call at the expense of another piece of information such as the DX call or your locator.&lt;/p&gt;&lt;p&gt;Choosing message 1 omits the DX callsign which may be an issue when replying to CQ calls. Choosing message 3 also omits the DX callsign and many versions of this and other software will not extract the report. Choosing neither means that your full callsign only goes in your message 5 (73) so your QSO partner may log the wrong callsign.&lt;/p&gt;&lt;p&gt;None of these options are perfect, message 3 is usually best but be aware your QSO partner may not log the report you send them.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;タイプ2コールサインは、プリフィックスまたはサフィックスが短縮リストに載っていない場合使われます.&lt;/p&gt;&lt;p&gt;このオプションはあなたがタイプ2複合コールサインを使うとき、どのメッセージでそれを送信するかを決めます. &lt;/p&gt;&lt;p&gt;CQに応答するとき基本コールサインを使うかタイプ2複合コールサインを使うか選択できます. 6 (CQ) と 5 (73) はいつもフルコールサインを含みます. JT65 と JT9 プロトコルはDXコールやロケーターを送らない代わりにフルのタイプ2複合コールサインを送ることができます.&lt;/p&gt;&lt;p&gt;メッセージ1を選ぶと、DXコールが含まれませんのでCQに応答するとき問題になるかもしれません. メッセージ3を選ぶとDXコールを省きますが、WSJT-Xのバージョンによって、あるいは、別のアプリがレポートを受け取れません. どちらも選ばないとフルのコールサインはメッセージ5（73）だけに含まれ、相手が間違ったコールサインをログしかねません.&lt;/p&gt;&lt;p&gt;どのオプションも完璧ではありません, メッセージ3が一番よいと思いますが、相手がレポートを受け取れない可能性があります.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;タイプ2複合コールサインとは、許可された短縮リストに含まれないプリフィックスまたはサフィックスを持つコールサインです（ヘルプ-&amp;gt;Add-on prefixes and suffixes を参照）.&lt;/p&gt;&lt;p&gt;このオプションはあなたがタイプ2複合コールサインを使うとき、どのメッセージでそれを送信するかを決めます. &lt;/p&gt;&lt;p&gt;CQに応答するとき基本コールサインを使うかタイプ2複合コールサインを使うか選択できます. 6 (CQ) と 5 (73) はいつもフルコールサインを含みます. JT65 と JT9 プロトコルはDXコールやロケーターを送らない代わりにフルのタイプ2複合コールサインを送ることができます.&lt;/p&gt;&lt;p&gt;メッセージ1を選ぶと、DXコールが含まれませんのでCQに応答するとき問題になるかもしれません. メッセージ3を選ぶとDXコールを省きますが、WSJT-Xのバージョンによって、あるいは、別のアプリがレポートを受け取れません. どちらも選ばないとフルのコールサインはメッセージ5（73）だけに含まれ、相手が間違ったコールサインをログしかねません.&lt;/p&gt;&lt;p&gt;どのオプションも完璧ではありません, メッセージ3が一番よいと思いますが、相手がレポートを受け取れない可能性があります.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="160"/>
@@ -18942,7 +18942,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="241"/>
         <source>Show if decoded stations are new DXCC entities or worked before.</source>
-        <translation>相手局が新しいDXCCかどうか表示.</translation>
+        <translation>デコードした局が新しいDXCCエンティティか、交信済みかを表示.</translation>
     </message>
     <message>
         <source>Show &amp;DXCC, grid, and worked-before status</source>
@@ -19489,7 +19489,7 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="1222"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flow control protocol used between this computer and your radio&apos;s CAT interface (usually &amp;quot;None&amp;quot; but some require &amp;quot;Hardware&amp;quot;).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;無線機のCATインターフェイスに使われるフロー制御（通常 &amp;quot;None&amp;quot; たまに &amp;quot;Hardware&amp;quot;).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;無線機のCATインターフェイスに使われるフロー制御（通常は &amp;quot;なし&amp;quot;、一部の無線機では &amp;quot;ハードウェア&amp;quot;）.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1225"/>
@@ -20245,7 +20245,7 @@ and DX Grid fields when a 73 or free text message is sent.</source>
     <message>
         <location filename="../Configuration.ui" line="2643"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The program can send your station details and all decoded signals with grid squares as spots to the http://pskreporter.info web site.&lt;/p&gt;&lt;p&gt;This is used for reverse beacon analysis which is very useful for assessing propagation and system performance.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;貴局の詳細、及びグリッドスクエアを含む全てのデコードした信号を http://pskreporter.info web siteへスポットできます.&lt;/p&gt;&lt;p&gt;これは、リバースビーコンの解析に使用され、電波伝搬の評価に大変役立ちます.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;貴局の詳細、及びグリッドスクエアを含む全てのデコードした信号を http://pskreporter.info ウェブサイトへスポットできます.&lt;/p&gt;&lt;p&gt;これは、リバースビーコンの解析に使用され、電波伝搬の評価に大変役立ちます.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>The program can send your station details and all
@@ -20542,7 +20542,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3635"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Adjust this spin box to set the age threshold of LotW user&apos;s last upload date that is accepted as a current LotW user.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;このスピンボックスを使ってLotWユーザが過去何日以内にLotWへログをアップデートしたらLotWを現在も使っていると判断するか指定します.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;このスピンボックスを使ってLotWユーザが過去何日以内にLotWへログをアップロードしたらLotWを現在も使っていると判断するか指定します.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3312"/>
@@ -20587,12 +20587,12 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4172"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;User-selectable parameters for JT65 VHF/UHF/Microwave decoding.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;JT65 VHF/UHF/Microwaveデコードのユーザパラメータ設定.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;JT65 VHF/UHF/マイクロ波デコードのユーザパラメータ設定.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4175"/>
         <source>JT65 VHF/UHF/Microwave decoding parameters</source>
-        <translation>JT65 VHF/UHF/Microwave デコードパラメータ</translation>
+        <translation>JT65 VHF/UHF/マイクロ波 デコードパラメータ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4181"/>
@@ -20637,7 +20637,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4644"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;North American VHF/UHF/Microwave contests and others in which a 4-character grid locator is the required exchange.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;北アメリカ VHF/UHF/Microwave コンテストなど、コンテストナンバーとして4桁のグリッドロケーター使う場合.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;北アメリカ VHF/UHF/マイクロ波 コンテストなど、コンテストナンバーとして4桁のグリッドロケーターを使う場合.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4647"/>
@@ -20658,7 +20658,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4748"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;European VHF+ contests requiring a signal report, serial number, and 6-character locator.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;European VHF+ コンテスト, コンテストナンバーとしてシグナルレポート、シリアルナンバー、6桁のロケータを交換する場合.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ヨーロッパの VHF+ コンテスト, コンテストナンバーとしてシグナルレポート、シリアルナンバー、6桁のロケータを交換する場合.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4751"/>
@@ -20691,7 +20691,7 @@ Right click for insert and delete options.</source>
         <location filename="../Configuration.ui" line="4672"/>
         <location filename="../Configuration.ui" line="4725"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL Field Day exchange: number of transmitters, Class, and ARRL/RAC section or &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL フィールドデーのコンテストナンバー、送信機, クラス, ARRL/RAC セクション または &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL フィールドデーのコンテストナンバー: 送信機の数, クラス, ARRL/RAC セクション または &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>A R R L Field Day</source>
@@ -20812,12 +20812,12 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3711"/>
         <source>CTY File Download</source>
-        <translation>CTY File ダウンロード</translation>
+        <translation>CTY ファイルのダウンロード</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3717"/>
         <source>CTY File Version: </source>
-        <translation>CTY File バージョン: </translation>
+        <translation>CTY ファイルのバージョン: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3724"/>
@@ -20827,17 +20827,17 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3734"/>
         <source>CALL3 File Download</source>
-        <translation>CALL3 File ダウンロード</translation>
+        <translation>CALL3 ファイルのダウンロード</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3740"/>
         <source>CALL3 File Version:</source>
-        <translation>CALL3 File バージョン:</translation>
+        <translation>CALL3 ファイルのバージョン:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3747"/>
         <source>Dowload latest CALL3.TXT file.</source>
-        <translation>最新CALL3.TXT fileダウンロード.</translation>
+        <translation>最新のCALL3.TXTファイルをダウンロード.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3750"/>
@@ -20914,7 +20914,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4660"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle the NCCC Sprint FT4 short message protocol On/Off.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt; NCCC Sprint FT4 ショートメッセージプロトコル On/Off.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NCCC Sprint FT4 ショートメッセージプロトコルのオン/オフを切り替え.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4663"/>
@@ -21683,7 +21683,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="5336"/>
         <source>Alert categories above the line require to have the box &quot;Show DXCC, grid, and worked-before status&quot; on the General tab checked.</source>
-        <translation>ラインの上にアラートカテゴリを表示するには、[一般] タブで「DXCC、グリッド、および交信済みステータスを表示」チェックボックスがオンになっている必要があります.</translation>
+        <translation>ラインより上のアラートカテゴリを使用するには、[一般] タブの「DXCC、グリッド、および交信済みステータスを表示」チェックボックスをオンにする必要があります。</translation>
     </message>
     <message>
         <source>THIS FEATURE IS FOR EXPERIENCED USERS ONLY</source>
