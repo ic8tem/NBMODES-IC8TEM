@@ -21,7 +21,9 @@ namespace nbm
     // IC8TEM-Claude (4/12, JTDX-2): indirizzo preso dalle stringhe del programma JTDX 2.2.160.
     // NON VERIFICATO con una cattura reale: metodo, nomi dei campi e unita' della frequenza
     // sono una ricostruzione (vedi NbmDxSummit.cpp).
-    static constexpr char const * kDxSummitSendSpotUrl = "http://www.dxsummit.fi/SendSpot.aspx";
+    // IC8TEM-Claude (4/12, JTDX-2): https diretto, perche' il sito gira su https e un rinvio
+    // http->https farebbe perdere i dati del POST (vedi NbmDxSummit.cpp).
+    static constexpr char const * kDxSummitSendSpotUrl = "https://www.dxsummit.fi/SendSpot.aspx";
     static constexpr int kMaxInfoLength = 30;
 
     explicit DxSummit (QNetworkAccessManager * nam, QObject * parent = nullptr);

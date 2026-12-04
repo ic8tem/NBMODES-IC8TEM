@@ -85,21 +85,30 @@ namespace nbm
     QNetworkRequest req {QUrl {kDxSummitSendSpotUrl}};
     req.setHeader (QNetworkRequest::ContentTypeHeader, "application/x-www-form-urlencoded");
     req.setRawHeader ("User-Agent", "NBMODES-IC8TEM");
-    req.setAttribute (QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
+    // IC8TEM-Claude (4/12, JTDX-2): niente rinvii automatici. Su 301/302/303 Qt ripete un POST
+    // come GET senza i campi: la pagina risponde 200 e sembrerebbe "spot inviato" senza esserlo.
+    // Con ManualRedirectPolicy un rinvio arriva qui come 3xx e conta come NON riuscito.
+    req.setAttribute (QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
     req.setTransferTimeout (kTimeoutMs);
     busy_ = true;
     recent_.insert (key, now);
     LOG_INFO ("DXSummit: invio spot " << me.toStdString () << " -> " << dx.toStdString () << ' '
               << freq.toStdString () << ' ' << text.toStdString ());
     auto * reply = nam_->post (req, q.query (QUrl::FullyEncoded).toUtf8 ());
-    connect (reply, &QNetworkReply::finished, this, [this, reply] {
+    connect (reply, &QNetworkReply::finished, this, [this, reply, key, now] {
         reply->deleteLater ();
         busy_ = false;
         int const http = reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt ();
         bool const ok = reply->error () == QNetworkReply::NoError && http >= 200 && http < 300;
-        auto const detail = ok ? QStringLiteral ("HTTP %1").arg (http)
-                               : (reply->error () != QNetworkReply::NoError ? reply->errorString ()
-                                                                            : QStringLiteral ("HTTP %1").arg (http));
+        auto detail = ok ? QStringLiteral ("HTTP %1").arg (http)
+                         : (reply->error () != QNetworkReply::NoError ? reply->errorString ()
+                                                                      : QStringLiteral ("HTTP %1").arg (http));
+        if (!ok && http >= 300 && http < 400)
+          detail += QStringLiteral (", redirected to %1, nothing posted")
+            .arg (reply->attribute (QNetworkRequest::RedirectionTargetAttribute).toUrl ().toString ());
+        // IC8TEM-Claude (4/12, JTDX-2): se lo spot non e' arrivato, il blocco dei 2 minuti non
+        // vale: si toglie la voce (solo se e' ancora la nostra) e l'operatore puo' riprovare subito.
+        if (!ok && recent_.value (key, -1) == now) recent_.remove (key);
         // nel registro solo esito e inizio della risposta del sito
         LOG_INFO ("DXSummit: risposta " << (ok ? "ok" : "non riuscito") << " (HTTP " << http << ") "
                   << detail.toStdString () << ' '
