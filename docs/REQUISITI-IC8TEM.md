@@ -17,7 +17,7 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 | S7 | SDRangel (REST + I/Q UDP) | 80% | SDRangel vero | — |
 | D9 | FT8/FT4 in tre tempi (fase tardiva) | 95% | prova in aria (già +3,9%/+2,1%) | 1.3.0 |
 | B1 | bande nuove (4m FT4 70194) | 95% | usare davvero in aria | 1.3.0 (dalla 1.2.2, 6b795ed4b) |
-| C16 | «lavorati» per gruppo di bande | 95% | prova col tuo log | — |
+| C16 | «lavorati» per gruppo di bande | 100% | provato col log vero (5/12): 55.623 QSO, 26.927 nominativi, 1.831.036 casi su 17 bande con opzione spenta/accesa, tutti corretti; resta solo l'uso in aria | — |
 | D11 | riduzione candidati FT8 (PC lenti) | 95% | prova su PC lento | — |
 | C13 | Notifiche: 4 voci (Other std msg, RR73/73, invertiti, Markers); Show DX tolta, non identificata (4/12) | 98% | prova a vista | — |
 | M1/M2/M4 | Multi Answer (slot simultanei, SMSG) | 90% | prova in aria delle correzioni MA/MAP (a2a8799, 715145a, a3799420d, e5e9df9c2); 51652b43c e 70857978c (4/12) | 1.3.4-local (6897c0f48) / 1.3.3-collaudo (9a747f68b) |
@@ -191,7 +191,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | S3, S4, S6 SoapySDR, librerie dirette, OpenHPSDR; rtl_tcp/SpyServer/KiwiSDR | 0% | 0% | dopo il 4/12 |
 | U7 avviso «mi chiama» nel riquadro TX (bozzetto MiChiama, da approvare) | 0% | 0% | |
 | D10 Decodium (Qt6) nella fase tardiva | 90% | 90% | 1.0.7: jt9 di Decodium 94c6f44 compilato a parte con Qt6 dalla CI (cartella decodium, Hamlib 4.6.5 compilato apposta), terza fonte della fase tardiva FT8/FT4, regolatore proprio; Windows 7: non parte (Qt6), la fase tardiva va avanti con beta8 e MSHV; 10% = prova in aria |
-| C16 Gia' lavorati per gruppi di bande (HF 1,8-28 MHz / VHF-up da 50 MHz), richiesta 2/12 08:39 | 95% | 95% | 1.1.0: casella nel riquadro Filtri «Lavorato = tutto il gruppo di bande»: un nominativo lavorato su una banda del gruppo vale come lavorato su tutte (Nascondi/Ignora gia' lavorati, colori nuovo nominativo); da 50 MHz in su non si sovrappone a DXCC e quadrati (2/12 09:56: DXCC o quadrato nuovo sulla banda = resta da lavorare); 8 m resta banda per banda; 5% = prova col tuo log |
+| C16 Gia' lavorati per gruppi di bande (HF 1,8-28 MHz / VHF-up da 50 MHz), richiesta 2/12 08:39 | 100% | 100% | 1.1.0: casella nel riquadro Filtri «Lavorato = tutto il gruppo di bande»: un nominativo lavorato su una banda del gruppo vale come lavorato su tutte (Nascondi/Ignora gia' lavorati, colori nuovo nominativo); da 50 MHz in su non si sovrappone a DXCC e quadrati (2/12 09:56: DXCC o quadrato nuovo sulla banda = resta da lavorare); 8 m resta banda per banda; 5/12 provato col log vero (test_nbm_worked_group_reallog, log da NBM_C16_REAL_ADIF, mai nel repository): 55.623 QSO / 26.927 nominativi, 1.831.036 casi (tutto l'HF, 8 m, 6/4/2 m, 70/23 cm, 630 m; con e senza locatore; opzione spenta e accesa) tutti uguali all'oracolo; 447.330 diventano «lavorato» per gruppo, 256 restano nuovi per la guardia VHF-up; minuscole, banda vuota, /P /M /QRP EA8/ (221.272 casi) e righe verbose (307) tutti corretti. Nel verboso vero l'opzione risulta sempre spenta (7 avvii): nessuna decisione in aria da controllare |
 | D11 Candidate list thinning (JTDX) per PC lenti, richiesta 2/12 08:39 | 95% | 95% | 1.1.0: primi tre gradini del regolatore (60/40/25% dei candidati) prima di togliere sensibilita' e cicli; menu Decodifica › Riduzione dei candidati FT8: Automatica, Spenta o fissa; misura 40 WAV: 40% -13% tempo -0,2% righe, 25% -26% tempo -0,9% righe; 5% = prova su un PC lento |
 | R12 rotore: clic su un nominativo = antenna verso il suo azimut (rotctld di Hamlib); avviso quando il DX e' fuori dal lobo (2/12 07:04) | 90% | 90% | richiesta originale; doppione della riga «R12 rotore (rotctld)» 1.1.1 |
 | N7 chi mi sente (PSK Reporter) | 90% | 90% | 1.1.1: finestra Vista, paese/stazioni/distanza/SNR/azimut ultima mezz'ora, interroga PSK Reporter ogni 5 min; 10% = prova in aria |
@@ -256,11 +256,11 @@ Fusione dei commit a lettera e a numero, dal più completo al meno. «Coll.» = 
 | 100% | W&P+ fix, #1 Sempre MA, HOT A/B, D9-FT4 | sì | in build dalla 1.2.2 (6b795ed4b; in tutte le 1.3.x fino a 950c5c404), resta la prova in aria |
 | **oggi** | Locatore 4/6/8/10, riquadro+fumetto QRG, airscatter ≥50MHz, auto-mercoledì FT8 Activity, esclusione Caccia↔MA, sync FT8 Activity, opzioni FT8 Activity, modi regolamento default | no | FATTI, in build dalla 1.2.2 (6b795ed4b) e in tutte le 1.3.x |
 | 100% | **#1-#7, #11, #15, #16, #19** (FT8 Activity, filtri off, consegne 2 righe, FL+metri, orizzonte, rotore PstRotator, angolo arrivo, no Grafico veloce, installatore, VU2CPL, menu) | #5/#6/#7 sì, altri no | FATTI |
-| 100% | **G1-G22, C1-C12, C14, D1-D8, R1-R11, A2-A6, U1-U6, L1/L3/L5/L6, X1/X3/X7/X9, E1-E5, N1-N2, S1/S2/S5, P1-P2, W2, M3** | no (chiusi) | FATTI |
+| 100% | **G1-G22, C1-C12, C14, C16, D1-D8, R1-R11, A2-A6, U1-U6, L1/L3/L5/L6, X1/X3/X7/X9, E1-E5, N1-N2, S1/S2/S5, P1-P2, W2, M3** | no (chiusi) | FATTI |
 | 100% | U8 profili stazione | no | FATTO (1.2.0) |
 | 98% | W1 Caccia W&P+ | sì | codice completo (6b795ed4b, 1.2.2); 2% prova in aria |
 | 98% | C13 Notifiche (4 voci; Show DX tolta) | no | codice in ea5d42fa8, non ancora in nessun installatore (dopo 950c5c404): restano compilazione, 7 test nuovi e prova a vista |
-| 95% | D9 tre tempi · C16 lavorati per gruppo bande · D11 riduzione candidati · B1 4m FT4 (in build dalla 1.2.2) | sì | 5% prova (aria/log/PC lento) |
+| 95% | D9 tre tempi · D11 riduzione candidati · B1 4m FT4 (in build dalla 1.2.2) | sì | 5% prova (aria/log/PC lento) |
 | 90% | M1/M2/M4 Multi Answer · C15 locatori · D10 Decodium · N6 canali banda larga · N7 chi mi sente · N8 tropo/Es · R12 rotore rotctld · L7 log QRZ/ClubLog · U4 spia audio · G4 popup | sì | 10% prova (aria/SDR/rotore/credenziali) |
 | 90% | T2 segnalazione banda larga | no | serve codice/scelta (non prova in aria) |
 | 80% | S7 SDRangel · T1 RAM/CPU (secondo giro 3ff27d4, 1.3.1) | sì | con SDRangel vero / misura sul PC vecchio |
