@@ -945,6 +945,10 @@ private:
   void chkFT4();
   bool elide_tx1_not_allowed () const;
   void toggle_tx1_enabled_preference ();
+  // IC8TEM-Claude (5/12, Tx1 dal clic destro): «Chiama con il locatore (Tx1)» / «Chiama col rapporto (Tx2)»
+  void nbmInstallCallMenu ();
+  void nbmCallWithFirstTx (QString const& line, bool leftPane, int tx);
+  void nbmUpdateTx1Tip ();
   bool rr73_tx4_allowed () const;
   bool send_rr73_for_tx4 () const;
   void set_rr73_tx4 (bool enabled);
@@ -1750,6 +1754,7 @@ private:
   bool    m_nbmExitConfirmed=false;  // NBMODES-IC8TEM: chiusura gia' confermata (o chiesta via UDP)
   bool    m_txFirst;
   bool    m_tx1_enabled_preference {true};
+  int     m_nbmFirstTxForce {0};   // IC8TEM-Claude (5/12, Tx1 dal clic destro): 0 = nessuna, 1 = Tx1, 2 = Tx2, solo per una scelta manuale
   bool    m_auto;
   bool    m_restart;
   bool    m_generated_message_error;

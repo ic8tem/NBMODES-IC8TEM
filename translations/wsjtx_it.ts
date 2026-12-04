@@ -6028,6 +6028,61 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Double-click: start QSOs with Tx1 (his call, my call and my locator) or directly with the report (Tx2). Tx1 cannot be skipped with compound or nonstandard callsigns.</source>
+        <translation>Doppio clic: inizia i QSO col Tx1 (suo nominativo, mio nominativo e mio locatore) o direttamente col rapporto (Tx2). Con nominativi composti o non standard il Tx1 non si può saltare.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Right-click a decode to choose Tx1 or the report for that QSO only.</source>
+        <translation>Clic destro su una decodifica per scegliere il Tx1 o il rapporto solo per quel QSO.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Now: QSOs start with Tx1 (locator).</source>
+        <translation>Adesso: i QSO iniziano col Tx1 (locatore).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Now: QSOs start with the report (Tx2).</source>
+        <translation>Adesso: i QSO iniziano col rapporto (Tx2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Call with locator (Tx1)</source>
+        <translation>Chiama con il locatore (Tx1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Call with report (Tx2)</source>
+        <translation>Chiama col rapporto (Tx2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Not available in Fox/Hound mode: the double-click decides the messages.</source>
+        <translation>Non disponibile in modalità Fox/Hound: i messaggi li decide il doppio clic.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Multi Answer is on: the double-click queues the station.</source>
+        <translation>Multi Answer è acceso: il doppio clic mette la stazione in coda.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Not available in this contest mode: QSOs start with the report.</source>
+        <translation>Non disponibile in questa modalità contest: i QSO iniziano col rapporto.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Tx1 is required with your callsign (compound or nonstandard): it cannot be skipped.</source>
+        <translation>Con il tuo nominativo (composto o non standard) il Tx1 è obbligatorio: non si può saltare.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Not available in EU VHF contest mode: QSOs start with Tx1.</source>
+        <translation>Non disponibile in modalità contest EU VHF: i QSO iniziano col Tx1.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="4033"/>
         <source>Settings open in a moment: the decode of this period starts first</source>
         <translation>Impostazioni tra un istante: prima parte la decodifica di questo periodo</translation>

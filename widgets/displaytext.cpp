@@ -95,6 +95,19 @@ DisplayText::DisplayText(QWidget *parent)
   setContextMenuPolicy (Qt::CustomContextMenu);
   connect (this, &DisplayText::customContextMenuRequested, [this] (QPoint const& position) {
       auto * menu = createStandardContextMenu (position);
+      // IC8TEM-Claude (5/12, Tx1 dal clic destro): prima le voci «Chiama con...», poi quelle del cluster
+      if (nbm_call_menu_hook_)
+        {
+          auto const line = cursorForPosition (position).block ().text ();
+          auto const before = menu->actions ().size ();
+          auto * sep = menu->addSeparator ();
+          nbm_call_menu_hook_ (menu, line);
+          if (menu->actions ().size () == before + 1)   // nessuna voce aggiunta: via il separatore
+            {
+              menu->removeAction (sep);
+              delete sep;
+            }
+        }
       if (nbm_context_hook_)
         {
           auto const line = cursorForPosition (position).block ().text ();

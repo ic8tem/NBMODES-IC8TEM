@@ -1300,6 +1300,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
            });
   connect (ui->decodedTextBrowser, &DisplayText::selectCallsign, this, &MainWindow::doubleClickOnCall2);
   connect (ui->decodedTextBrowser2, &DisplayText::selectCallsign, this, &MainWindow::doubleClickOnCall);
+  nbmInstallCallMenu ();   // IC8TEM-Claude (5/12, Tx1 dal clic destro)
   connect (ui->dxCallEntry, &QLineEdit::textEdited, this, [this] {
     cancelAutomaticCQSelection ();
     setBestSPArmed (false);
@@ -1749,6 +1750,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   ui_initialize.finish ();
   PerformanceTrace::Phase settings_restore {m_startup_trace_run, "mainwindow.settings_restore"};
   readSettings();            //Restore user's setup parameters
+  nbmUpdateTx1Tip ();        // IC8TEM-Claude (5/12, Tx1 dal clic destro): suggerimento del Tx1 con la preferenza letta
   settings_restore.finish ();
   PerformanceTrace::Phase runtime_initialize {m_startup_trace_run, "mainwindow.runtime_initialize"};
   connect (ui->respondComboBox, QOverload<int>::of (&QComboBox::currentIndexChanged), this,
@@ -10147,6 +10149,97 @@ void MainWindow::toggle_tx1_enabled_preference ()
 {
   ui->tx1->setEnabled (elide_tx1_not_allowed () || !ui->tx1->isEnabled ());
   m_tx1_enabled_preference = ui->tx1->isEnabled ();
+  nbmUpdateTx1Tip ();   // IC8TEM-Claude (5/12, Tx1 dal clic destro)
+}
+
+// IC8TEM-Claude (5/12, Tx1 dal clic destro): il suggerimento del tasto e della scelta Tx1 spiega il doppio
+// clic (QSO col Tx1 o direttamente col rapporto) e dice com'e' impostato adesso. ui->tx1 resta com'e'
+// (lo riempie nbmApplyTooltips), qui si toccano solo txb1 e txrb1.
+void MainWindow::nbmUpdateTx1Tip ()
+{
+  QString const how = tr ("Double-click: start QSOs with Tx1 (his call, my call and my locator) or directly "
+                          "with the report (Tx2). Tx1 cannot be skipped with compound or nonstandard callsigns.");
+  QString const once = tr ("Right-click a decode to choose Tx1 or the report for that QSO only.");
+  QString const now = m_tx1_enabled_preference ? tr ("Now: QSOs start with Tx1 (locator).")
+                                               : tr ("Now: QSOs start with the report (Tx2).");
+  auto const apply = [&] (QWidget * w, QString const& first) {
+      w->setToolTip (QStringLiteral ("<html><head/><body><p>%1</p><p>%2</p><p>%3</p><p><b>%4</b></p></body></html>")
+                     .arg (first.toHtmlEscaped (), how.toHtmlEscaped (), once.toHtmlEscaped (), now.toHtmlEscaped ()));
+      w->setAccessibleDescription (first + '\n' + how + '\n' + once + '\n' + now);
+    };
+  apply (ui->txb1, tr ("Switch to this Tx message NOW"));
+  apply (ui->txrb1, tr ("Send this message in next Tx interval"));
+}
+
+// IC8TEM-Claude (5/12, Tx1 dal clic destro): nel menu del tasto destro sulle decodifiche (Attivita' di banda e
+// Frequenza RX) due voci per chiamare la stazione col Tx1 (DX MIOCALL LOCATORE) o direttamente col rapporto,
+// solo per questo QSO: la preferenza salvata (doppio clic sul Tx1) non cambia. Compaiono solo sulle righe a cui
+// il doppio clic risponderebbe aprendo un QSO; non sulle righe indirizzate a me (vanno comunque a Tx3/Tx4).
+void MainWindow::nbmInstallCallMenu ()
+{
+  auto const make_hook = [this] (bool leftPane) {
+      return [this, leftPane] (QMenu * menu, QString const& text) {
+          if (m_mode == "JTTY" || m_mode == "FST4W" || m_mode.startsWith ("WSPR") || m_mode == "Echo") return;
+          QString nl = text;
+          nl.remove (QChar (0x25CF)).remove (QChar (0x25C6)).remove (QChar (0x26A0)).remove (QChar (0x25B6)).remove (QStringLiteral ("📶"));
+          nl = nl.trimmed ();
+          if (nl.isEmpty ()) return;
+          DecodedText const d {nl.left (61).remove ("TU; ")};
+          if (d.isTX ()) return;
+          QString call, grid;
+          d.deCallAndGrid (call, grid);
+          if (call.isEmpty ()) return;
+          auto const my_base = Radio::base_callsign (m_config.my_callsign ());
+          if (Radio::base_callsign (call) == my_base) return;            // la mia riga
+          if (Radio::base_callsign (d.call ()) == my_base) return;       // chiama me: Tx3/Tx4 comunque
+          auto * a1 = menu->addAction (tr ("Call with locator (Tx1)"));
+          auto * a2 = menu->addAction (tr ("Call with report (Tx2)"));
+          QString why1, why2;
+          bool const ftLike = m_mode == "FT8" || m_mode == "MSK144" || m_mode == "FT4" || m_mode == "Q65";
+          if (SpecOp::FOX == m_specOp || SpecOp::HOUND == m_specOp)
+            why1 = why2 = tr ("Not available in Fox/Hound mode: the double-click decides the messages.");
+          else if (m_nbmMaOn && (m_mode == "FT8" || m_mode == "FT4"))
+            why1 = why2 = tr ("Multi Answer is on: the double-click queues the station.");
+          else
+            {
+              if (ftLike && (SpecOp::NA_VHF == m_specOp || SpecOp::FIELD_DAY == m_specOp || SpecOp::RTTY == m_specOp
+                             || SpecOp::WW_DIGI == m_specOp || SpecOp::ARRL_DIGI == m_specOp || SpecOp::Q65_PILEUP == m_specOp))
+                why1 = tr ("Not available in this contest mode: QSOs start with the report.");
+              if (elide_tx1_not_allowed ())
+                why2 = tr ("Tx1 is required with your callsign (compound or nonstandard): it cannot be skipped.");
+              else if (ftLike && SpecOp::EU_VHF == m_specOp)
+                why2 = tr ("Not available in EU VHF contest mode: QSOs start with Tx1.");
+            }
+          auto const setup = [this, leftPane, nl] (QAction * a, QString const& why, int tx) {
+              if (!why.isEmpty ())
+                {
+                  a->setEnabled (false);
+                  a->setToolTip (why);
+                  a->setStatusTip (why);
+                  return;
+                }
+              connect (a, &QAction::triggered, this, [this, leftPane, nl, tx] {nbmCallWithFirstTx (nl, leftPane, tx);});
+            };
+          setup (a1, why1, 1);
+          setup (a2, why2, 2);
+          menu->setToolTipsVisible (true);
+        };
+    };
+  ui->decodedTextBrowser->setNbmCallMenuHook (make_hook (true));
+  ui->decodedTextBrowser2->setNbmCallMenuHook (make_hook (false));
+}
+
+// IC8TEM-Claude (5/12, Tx1 dal clic destro): come un doppio clic semplice su quella riga (stessa strada, stesse
+// regole di Abilita Tx / Auto Seq), ma il primo messaggio e' imposto per questo QSO. La forzatura vale solo
+// dentro questa chiamata e si azzera anche su ogni uscita anticipata (coda MA, Fox, Hound, MSK144...).
+void MainWindow::nbmCallWithFirstTx (QString const& line, bool leftPane, int tx)
+{
+  if (tx != 1 && tx != 2) return;
+  QScopedValueRollback<int> force {m_nbmFirstTxForce, tx};
+  if (leftPane)
+    doubleClickOnCall2 (line, QString {}, Qt::NoModifier, QString {});
+  else
+    doubleClickOnCall (line, QString {}, Qt::NoModifier, QString {});
 }
 
 void MainWindow::on_txrb1_doubleClicked ()
@@ -10408,7 +10501,27 @@ void MainWindow::handleDecodeSelection(
     QScopedValueRollback<bool> selectionContext {m_bDoubleClicked};
     m_bDoubleClicked = true;
     m_hisCall0 = m_hisCall;
+    // IC8TEM-Claude (5/12, Tx1 dal clic destro): «Chiama con il locatore (Tx1)» con la preferenza spenta:
+    // il campo Tx1 va abilitato mentre si applica la reazione, altrimenti on_txrb1_toggled rimbalza a Tx2.
+    // Subito dopo torna com'era (preferenza salvata invariata); il Tx1 scelto viene trasmesso lo stesso.
+    bool const nbmForced = m_nbmFirstTxForce
+      && (selection_origin == DecodedMessageReaction::SelectionOrigin::ManualLeftPane
+          || selection_origin == DecodedMessageReaction::SelectionOrigin::ManualRightPane);
+    bool nbmRestoreTx1 = false;
+    if (nbmForced)
+      {
+        LOG_INFO ("CHIAMATA DAL MENU: " << hiscall.toStdString () << " con "
+                  << (m_nbmFirstTxForce == 1 ? "Tx1 (locatore)" : "Tx2 (rapporto)")
+                  << " solo per questo QSO, preferenza Tx1 invariata ("
+                  << (m_tx1_enabled_preference ? "attiva" : "spenta") << ")");
+        if (m_nbmFirstTxForce == 1 && !ui->tx1->isEnabled ())
+          {
+            ui->tx1->setEnabled (true);
+            nbmRestoreTx1 = true;
+          }
+      }
     processMessage (message, modifiers, selection_origin);
+    if (nbmRestoreTx1) ui->tx1->setEnabled (elide_tx1_not_allowed () || m_tx1_enabled_preference);
     nbmCallToClipboard (hiscall, true);   // IC8TEM-Claude (4/12, da JTDX): il DX appena scelto va negli appunti
     // R12 (1.1.1): se il rotore e' acceso, gira l'antenna verso il DX appena scelto
     if (m_nbmRotator && m_settings->value ("NBM/Rotor/On", false).toBool () && !m_hisGrid.isEmpty ())
@@ -10499,7 +10612,12 @@ DecodedMessageReaction::QsoReactionSnapshot MainWindow::qsoReactionSnapshot(
   snapshot.enableVhfFeatures = m_config.enable_VHF_features();
   snapshot.holdTxFrequency = ui->cbHoldTxFreq->isChecked();
   snapshot.rxFrequencyEnabled = ui->RxFreqSpinBox->isEnabled();
-  snapshot.tx1Enabled = ui->tx1->isEnabled();
+  // IC8TEM-Claude (5/12, Tx1 dal clic destro): scelta dal menu del tasto destro = primo messaggio imposto,
+  // solo per la scelta manuale in corso (le scelte automatiche, sintetiche e UDP restano come prima)
+  snapshot.tx1Enabled = (m_nbmFirstTxForce
+                         && (selection_origin == DecodedMessageReaction::SelectionOrigin::ManualLeftPane
+                             || selection_origin == DecodedMessageReaction::SelectionOrigin::ManualRightPane))
+    ? m_nbmFirstTxForce == 1 : ui->tx1->isEnabled();
   snapshot.autoEnabled = m_auto;
   snapshot.autoButtonChecked = ui->autoButton->isChecked();
   snapshot.autoReply = m_bAutoReply;

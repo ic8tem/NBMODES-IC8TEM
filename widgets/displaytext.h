@@ -57,6 +57,8 @@ class DisplayText
 public:
   // NBMODES (G4 popup 5): voci in piu' nel menu del tasto destro (testo della riga cliccata)
   void setNbmContextHook (std::function<void (QMenu *, QString const&)> hook) {nbm_context_hook_ = std::move (hook);}
+  // IC8TEM-Claude (5/12, Tx1 dal clic destro): secondo aggancio, per le voci «Chiama con...» (il primo e' del cluster)
+  void setNbmCallMenuHook (std::function<void (QMenu *, QString const&)> hook) {nbm_call_menu_hook_ = std::move (hook);}
 
   explicit DisplayText(QWidget *parent = nullptr);
   void set_configuration (Configuration const * configuration, bool high_volume = false);
@@ -148,6 +150,7 @@ private:
   QToolButton * return_to_live_button_;
   int live_scroll_position_;
   std::function<void (QMenu *, QString const&)> nbm_context_hook_;
+  std::function<void (QMenu *, QString const&)> nbm_call_menu_hook_;   // IC8TEM-Claude (5/12, Tx1 dal clic destro)
 };
 
 #endif // DISPLAYTEXT_H
