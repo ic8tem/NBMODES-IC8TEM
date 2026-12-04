@@ -7606,6 +7606,8 @@ void MainWindow::nbmRepairEdge ()
   // ufficiale Microsoft, firma verificata) e controlla/installa il browser Edge della chat EME.
   static char const script[] = R"NBMPS(
 $ErrorActionPreference='Stop'
+try{Start-Transcript -Path (Join-Path $env:TEMP 'NBMODES-RiparaEdge.log') -Append | Out-Null}catch{}
+trap{Write-Host "Errore: $_" -ForegroundColor Red; Read-Host 'Premi Invio per chiudere'; break}
 Write-Host '=== NBMODES-IC8TEM - riparazione Microsoft Edge / WebView2 ===' -ForegroundColor Cyan
 $guid='{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
 $pv=$null
@@ -7625,9 +7627,29 @@ Write-Host '=== Microsoft Edge (browser, per la chat EME) ===' -ForegroundColor 
 $edge=$null
 foreach($b in "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe","$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe"){if(Test-Path $b){$edge=$b;break}}
 if($edge){Write-Host "Microsoft Edge presente: $edge" -ForegroundColor Green}
-else{Write-Host 'Microsoft Edge non trovato.' -ForegroundColor Yellow; if(Get-Command winget -ErrorAction SilentlyContinue){try{winget install --id Microsoft.Edge -e --accept-source-agreements --accept-package-agreements}catch{Write-Host 'winget non riuscito: scarica Edge da https://www.microsoft.com/it-it/edge'}}else{Write-Host 'Scarica Edge da https://www.microsoft.com/it-it/edge'}}
+else{
+ Write-Host 'Microsoft Edge non trovato: lo installo.' -ForegroundColor Yellow
+ # IC8TEM-Claude (4/12, collaudo: «Ripara Edge sta funzionando, ma non e' partito edge»): da amministratore winget
+ # spesso non parte (e' installato solo per l'utente). Ora: winget se c'e', altrimenti l'installatore ufficiale
+ # Microsoft di Edge (firma verificata), installazione silenziosa.
+ $done=$false
+ if(Get-Command winget -ErrorAction SilentlyContinue){try{winget install --id Microsoft.Edge -e --silent --accept-source-agreements --accept-package-agreements; $done=($LASTEXITCODE -eq 0)}catch{$done=$false}}
+ if(-not $done){
+  $es=Join-Path $env:TEMP 'MicrosoftEdgeSetup.exe'
+  Write-Host 'Scarico l''installatore ufficiale di Microsoft Edge...'
+  Invoke-WebRequest 'https://go.microsoft.com/fwlink/?linkid=2109047&Channel=Stable&language=it' -OutFile $es -UseBasicParsing
+  $f2=Get-AuthenticodeSignature $es
+  if($f2.Status -ne 'Valid' -or $f2.SignerCertificate.Subject -notmatch 'Microsoft'){throw 'Installatore di Edge non firmato Microsoft: mi fermo.'}
+  Start-Process $es -ArgumentList '/silent /install' -Wait
+  Remove-Item $es -Force -ErrorAction SilentlyContinue
+ }
+ $edge=$null
+ foreach($b in "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe","$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe"){if(Test-Path $b){$edge=$b;break}}
+ if($edge){Write-Host "Microsoft Edge installato: $edge" -ForegroundColor Green}else{Write-Host 'Edge non risulta installato: scaricalo da https://www.microsoft.com/it-it/edge' -ForegroundColor Red}
+}
 Write-Host ''
 Write-Host 'Fatto. Chiudi e riapri NBMODES, poi riprova la chat EME.' -ForegroundColor Cyan
+try{Stop-Transcript | Out-Null}catch{}
 Read-Host 'Premi Invio per chiudere'
 )NBMPS";
   QString const path = QDir::temp ().filePath ("NBMODES-RiparaWebView2.ps1");
