@@ -2,7 +2,7 @@
 
 Lista di controllo obbligatoria: prima di ogni versione di collaudo (RC) ogni voce va segnata
 come FATTO, PARZIALE o NON ANCORA, e l'elenco va riportato a IC8TEM con la versione.
-Stato aggiornato al 29/11/2026 (rc3). **Ultimo aggiornamento: 4/12/2026, dopo la 1.3.8-local (356e3c55c)** (1.3.0: build collaudo run 47169155004).
+Stato aggiornato al 29/11/2026 (rc3). **Ultimo aggiornamento: 4/12/2026, dopo la 1.3.9-local (71a1a6ac2)** (1.3.0: build collaudo run 47169155004).
 
 ## COMMIT PENDENTI — vista aggiornata post-1.3.0 (3/12)
 Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolte da questa vista (restano negli elenchi storici più sotto, per memoria). Qui solo ciò che è **pendente in codifica** (A) e ciò che è **finito in codifica ma da collaudare in radio** (B). «% cod.» = quanta parte è scritta e compilata (prove in simulazione/CI). Percentuali segnate «~» = da confermare con IC8TEM.
@@ -64,7 +64,7 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 > Nota: l'all-ping sui **modi veloci** (fast9) del 3/12 è stato **annullato** nella build 1.3.0 — non serve: in NBMODES FSK441/JTMS/JT6M/ISCAT passano già dal decoder MSHV, che mostra tutti i ping nativamente. Resta l'all-ping **MSK144** (mskrtd). Chiusi e tolti da questa vista anche (ora 100%): #17 import logbook, #18 wizard re-init, layout (striscia pillole + card comprimibili), colori finestra Locatori, #15/#16 installatore/crediti.
 
 ### C. Commit del 4/12 dopo la 1.3.0 (installatori locali)
-Installatori locali: 1.3.0-local 46f048a, 1.3.1 a2a8799, 1.3.2-local e0965bb, 1.3.2-collaudo f4ad1f6, 1.3.3-collaudo 9a747f68b, 1.3.3-local 950c5c404, 1.3.4-local 6897c0f48, 1.3.5-local 20dcb7e9e, 1.3.7-local da0828854 (la 1.3.6 non e' uscita: confluita nella 1.3.7), 1.3.8-local 356e3c55c. Dettaglio nel tracker Excel.
+Installatori locali: 1.3.0-local 46f048a, 1.3.1 a2a8799, 1.3.2-local e0965bb, 1.3.2-collaudo f4ad1f6, 1.3.3-collaudo 9a747f68b, 1.3.3-local 950c5c404, 1.3.4-local 6897c0f48, 1.3.5-local 20dcb7e9e, 1.3.7-local da0828854 (la 1.3.6 non e' uscita: confluita nella 1.3.7), 1.3.8-local 356e3c55c, 1.3.9-local 71a1a6ac2. Dettaglio nel tracker Excel.
 
 | Commit | Descrizione | Hash | Build | Cosa manca |
 |---|---|---|---|---|
@@ -104,6 +104,13 @@ Installatori locali: 1.3.0-local 46f048a, 1.3.1 a2a8799, 1.3.2-local e0965bb, 1.
 | Testo bianco | righe delle decodifiche mai bianche su fondo bianco (primo avvio) | 27975174b | 1.3.8-local (356e3c55c) | prova a vista |
 | Banda VHF | banda rifiutata dal CAT: avviso subito e frequenza cambiabile | db23edea3 | 1.3.8-local (356e3c55c) | prova con radio HF senza VHF |
 | Cerca CAT | ricerca automatica delle impostazioni CAT (porta, velocità, handshake, RTS), anche dal popup di errore radio; non trasmette mai (caso IQ6TC FTDX-10) | 356e3c55c | 1.3.8-local (356e3c55c) | prova con radio vera (IQ6TC) |
+| Decodium crash | nessuna finestra «Errore di applicazione» quando il jt9 di Decodium va in crash all'uscita | 55dca6b4a | 1.3.9-local (71a1a6ac2) | prova a vista |
+| Colonna unica | layout B: pillole Modo e Banda una per riga | 2ac40943b | 1.3.9-local (71a1a6ac2) | prova a vista |
+| Verboso T1/C16 | righe T1 (MSHV, LOG, CALL3, picchi RAM) e C16 GRUPPO BANDE nel verboso | e85993a72 + 56e987274 | 1.3.9-local (71a1a6ac2) | leggere il verboso |
+| Risorse % | RAM e CPU in % del PC (finestra e RISORSE), allarme al 30% sulla media di 60 s, decoder contati con Job Object | 4db55fdd4 + 0e71eab36 + 71a1a6ac2 | 1.3.9-local (71a1a6ac2) | prova a vista + verboso |
+| JTDX-2 ricercati | locatori nell'elenco Ricercati, voci tolte al log del QSO | 10db8a8c9 + 879bce24c | 1.3.9-local (71a1a6ac2) | prova in aria o simulata |
+| JTDX-2 bande | bande programmate FT8 per ora UTC, mai in TX/QSO | dc666f077 + 60aa594c5 | 1.3.9-local (71a1a6ac2) | prova con radio o CAT finto |
+| JTDX-2 DXSummit | spot su DXSummit dal menu delle decodifiche, spento di serie; modulo web NON verificato | 6c29a068c + 9391ffd42 | 1.3.9-local (71a1a6ac2) | verificare il modulo di dxsummit.fi |
 
 ---
 
@@ -191,7 +198,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | **Media delle 67 righe** | **70%** | **69%** | 1.0.3 consegnata il 2/12 alle 01:06 |
 
 ## Tabella commit 3/12 (richiesta IC8TEM: codice, descrizione, % build attuale, % totale, collaudo RX/TX)
-«Build attuale» = **1.3.8-local** (356e3c55c; 1.3.3-collaudo da 9a747f68b): contiene tutti i commit di codice del ramo; 4e387d2b4 è uno strumento applicato a mano. Al 3/12 era la **1.2.3 collaudo** (commit a1c51f3, run 47105856069) — conteneva TUTTI i commit del 3/12 + la correzione del fallimento della 1.2.2 (test_displaytext). Non ancora dentro: Layout (card comprimibili/pillole, in corso), R6, L2a, barra. RX = serve collaudo in ricezione; TX = serve collaudo in trasmissione. [aggiornata 3/12 14:30; 4/12: #17, #18, DGRD, Layout, AGC −60 e barra segnati come fatti, vedi colonne]
+«Build attuale» = **1.3.9-local** (71a1a6ac2; 1.3.3-collaudo da 9a747f68b): contiene tutti i commit di codice del ramo; 4e387d2b4 è uno strumento applicato a mano. Al 3/12 era la **1.2.3 collaudo** (commit a1c51f3, run 47105856069) — conteneva TUTTI i commit del 3/12 + la correzione del fallimento della 1.2.2 (test_displaytext). Non ancora dentro: Layout (card comprimibili/pillole, in corso), R6, L2a, barra. RX = serve collaudo in ricezione; TX = serve collaudo in trasmissione. [aggiornata 3/12 14:30; 4/12: #17, #18, DGRD, Layout, AGC −60 e barra segnati come fatti, vedi colonne]
 
 | Codice | Descrizione | % build attuale | % totale | Coll. RX | Coll. TX |
 |---|---|---|---|---|---|
