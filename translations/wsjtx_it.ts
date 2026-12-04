@@ -11052,6 +11052,42 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <translation>il tuo DX</translation>
     </message>
     <message>
+        <source>The radio reports via CAT that it cannot tune %1: the frequency was not changed.</source>
+        <translation>La radio, via CAT, dice di non poter andare su %1: la frequenza non è stata cambiata.</translation>
+    </message>
+    <message>
+        <source>The radio did not accept %1 via CAT (perhaps it does not have this band, or it does not answer on it).</source>
+        <translation>La radio non ha accettato via CAT %1 (forse non ha questa banda, o non risponde su questa banda).</translation>
+    </message>
+    <message>
+        <source>You can change band or frequency right away: rig control restarts by itself with the new frequency.</source>
+        <translation>Puoi cambiare subito banda o frequenza: il controllo della radio riparte da solo con la nuova frequenza.</translation>
+    </message>
+    <message>
+        <source>Or go back to %1 MHz, the last frequency the radio accepted.</source>
+        <translation>Oppure torna a %1 MHz, l&apos;ultima frequenza accettata dalla radio.</translation>
+    </message>
+    <message>
+        <source>The radio did not accept the transmit (split) frequency %1 via CAT.</source>
+        <translation>La radio non ha accettato via CAT la frequenza di trasmissione (split) %1.</translation>
+    </message>
+    <message>
+        <source>Band not accepted by the radio</source>
+        <translation>Banda non accettata dalla radio</translation>
+    </message>
+    <message>
+        <source>Back to %1 MHz</source>
+        <translation>Torna a %1 MHz</translation>
+    </message>
+    <message>
+        <source>Retry %1 MHz</source>
+        <translation>Riprova %1 MHz</translation>
+    </message>
+    <message>
+        <source>Radio settings</source>
+        <translation>Impostazioni radio</translation>
+    </message>
+    <message>
         <source>Tx not started: %1 s into the period would cut the start of the message; it starts in the next Tx period</source>
         <translation>TX non avviata: a %1 s dall&apos;inizio del periodo si taglierebbe l&apos;inizio del messaggio; parte al prossimo periodo di TX</translation>
     </message>

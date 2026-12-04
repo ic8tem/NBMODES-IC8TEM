@@ -1457,6 +1457,16 @@ MainWindow::MainWindow(QDir const& temp_directory,
              m_operatingFrequency.setConnectionGeneration (m_config.frequency_generation ());
              m_operatingFrequency.handleResult (result);
              synchronizeOperatingBandState ();
+             if (result.outcome == RigFrequency::Outcome::Failed
+                 || result.outcome == RigFrequency::Outcome::Rejected)
+               {
+                 m_nbmFailedTxPath = result.request.path == RigFrequency::Path::Tx;
+                 m_nbmFailedDial = m_nbmFailedTxPath ? m_operatingFrequency.tx () : m_operatingFrequency.rx ();
+               }
+             if (result.outcome == RigFrequency::Outcome::Established
+                 && result.request.path == RigFrequency::Path::Rx
+                 && !m_operatingFrequency.recoveryRequired () && m_operatingFrequency.rx ())
+               m_nbmLastGoodDial = m_operatingFrequency.rx ();
              if (result.outcome == RigFrequency::Outcome::Established)
                {
                  if (result.request.path == RigFrequency::Path::Tx)
@@ -1470,6 +1480,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
              m_operatingFrequency.setConnectionGeneration (m_config.frequency_generation ());
              auto const transition = m_operatingFrequency.observe (report, operatingFrequencyContext ());
              synchronizeOperatingBandState ();
+             if (transition.before.rx != transition.after.rx && transition.after.rx
+                 && !transition.after.pendingRx && !transition.after.recoveryRequired)
+               m_nbmLastGoodDial = transition.after.rx;
              if (transition.before.rx != transition.after.rx)
                setXIT (ui->TxFreqSpinBox->value ());
              // Until the rig's first online update (which carries its ranges) the
@@ -1482,6 +1495,8 @@ MainWindow::MainWindow(QDir const& temp_directory,
            [this] (QString const& reason) {
              m_operatingFrequency.requireRecovery ();
              m_first_error = false;
+             m_nbmFreqFailurePending = true;     // avviso non bloccante: si puo' cambiare banda subito
+             m_nbmRecoverDispatch = false;
              handle_transceiver_failure (reason);
            });
   connect (&m_config, &Configuration::transceiverReceiveAudio, this,
@@ -13434,6 +13449,20 @@ void MainWindow::handle_transceiver_failure (QString const& reason)
 
 void MainWindow::rigFailure (QString const& reason)
 {
+  if (m_nbmFreqFailurePending)
+    {
+      // IC8TEM-Claude (4/12): la radio non ha accettato la frequenza (banda che non ha, o CAT che
+      // non risponde su quella banda). Niente finestra bloccante: avviso, e la banda resta libera
+      // di essere cambiata; la nuova frequenza fa ripartire il controllo della radio da sola.
+      m_nbmFreqFailurePending = false;
+      m_first_error = true;
+      if (m_splash && m_splash->isVisible ()) m_splash->hide ();
+      nbmShowError (tr ("Rig Control Error"), reason);
+      nbmRigBandWarning (m_nbmFailedDial ? m_nbmFailedDial : m_operatingFrequency.rx (), false, m_nbmFailedTxPath);
+      m_nbmFailedDial = 0;
+      m_nbmFailedTxPath = false;
+      return;
+    }
   if (m_first_error)
     {
       // one automatic retry
@@ -14826,6 +14855,20 @@ bool MainWindow::tryRequestNominalFrequencyChange (Frequency frequency,
                                                    FrequencyRequestOrigin origin, bool monitoring)
 {
   if (!nominalFrequencyChangeAllowed (origin)) return false;
+  if (origin == FrequencyRequestOrigin::User && !m_config.rig_ranges_pending ()
+      && m_config.rig_cannot_tune (frequency))
+    {
+      // IC8TEM-Claude (4/12): la radio, via CAT, dichiara di non avere questa frequenza
+      LOG_INFO ("CAT: " << frequency << " Hz fuori dalle gamme dichiarate dalla radio, non inviata");
+      nbmRigBandWarning (frequency, true);
+      return false;
+    }
+  if (origin == FrequencyRequestOrigin::User && m_operatingFrequency.recoveryRequired ())
+    {
+      if (!nbmRecoverWithFrequency (frequency)) return false;
+      genCQMsg ();
+      return true;
+    }
   if (origin == FrequencyRequestOrigin::User && m_config.radio_mode_yielded ()
       && !m_config.prepare_radio_mode ()) return false;
   auto const dispatch = (monitoring || m_transmitting) && m_config.transceiver_online ();
@@ -14846,16 +14889,18 @@ bool MainWindow::reapplyCurrentRigFrequencyCorrection ()
   auto const activity = rigFrequencyActivity ();
   if (!RigFrequencyChangePolicy::evaluate (
         kind, activity, m_config.tx_frequency_corrections_allowed ()).allowed) return false;
-  if ((m_monitoring || m_transmitting) && m_config.transceiver_online ()) {
+  if ((m_monitoring || m_transmitting || m_nbmRecoverDispatch) && m_config.transceiver_online ()) {
     m_operatingFrequency.setConnectionGeneration (m_config.frequency_generation ());
     auto const path = m_transmitting && m_config.split_mode ()
       && !(m_config.superFox () && m_specOp == SpecOp::FOX)
       ? RigFrequency::Path::Tx : RigFrequency::Path::Rx;
-    return m_operatingFrequency.applyCorrection (
+    auto const sent = m_operatingFrequency.applyCorrection (
       path, activity, m_config.tx_frequency_corrections_allowed (),
       [this] (RigFrequency::Request const& request) {
         return m_config.request_frequency (request, kind);
       });
+    if (sent) m_nbmRecoverDispatch = false;
+    return sent;
   }
   return true;
 }

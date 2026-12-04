@@ -1366,7 +1366,16 @@ private:
   bool m_nbmLateLine {false};
   bool m_nbmLateHideLeft {false};
   qint64 m_nbmLateTxPeriod {-1};    // periodo in cui si e' gia' avvisato della TX non avviata (troppo tardi)
-  bool nbmTxTooLate (double fTR) const;   // riga tardiva per me nascosta dai filtri: solo finestra a destra
+  bool nbmTxTooLate (double fTR) const;
+  // IC8TEM-Claude (4/12): banda/frequenza non accettata via CAT: avviso non bloccante e cambio subito
+  Frequency m_nbmLastGoodDial {0};          // ultima frequenza accettata o letta dalla radio
+  bool m_nbmFreqFailurePending {false};     // il prossimo rigFailure viene da una frequenza rifiutata
+  bool m_nbmRecoverDispatch {false};        // dopo un rifiuto: invia la frequenza scelta anche a Monitor spento
+  bool m_nbmFailedTxPath {false};           // la frequenza rifiutata era quella di trasmissione (split)
+  Frequency m_nbmFailedDial {0};
+  QPointer<QMessageBox> m_nbmRigBandBox;
+  void nbmRigBandWarning (Frequency failed, bool rejectedBeforeSend, bool txPath = false);
+  bool nbmRecoverWithFrequency (Frequency frequency);   // riga tardiva per me nascosta dai filtri: solo finestra a destra
   DecodeOutputPlan::RoutingDecision nbmLateRouting (DecodedText const&) const;
   bool nbmLateShowRight (DecodedText const&) const;
   QPointer<nbm::MshvEngine> m_nbmLateMshv;

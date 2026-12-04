@@ -5,6 +5,9 @@
 #include "models/StationList.hpp"
 #include "activeStations.h"
 #include <QSignalBlocker>
+#include <QMessageBox>
+#include <QPushButton>
+#include "Logger.hpp"
 #include <limits>
 
 extern bool programStart;
@@ -265,6 +268,87 @@ auto MainWindow::freqCalStartTarget () -> std::optional<Frequency>
   else if (skipped)
     statusBar ()->showMessage (tr ("No FreqCal reference is within the radio's range (check Ignore range to use them)."), 10000);
   return target;
+}
+
+// IC8TEM-Claude (4/12): dopo un rifiuto della frequenza la radio resta "da recuperare" e ogni
+// cambio veniva respinto finche' non si premeva Riprova, che rimandava la STESSA frequenza
+// rifiutata. Ora la frequenza scelta dall'operatore diventa quella da applicare e il controllo
+// della radio riparte subito con quella.
+bool MainWindow::nbmRecoverWithFrequency (Frequency frequency)
+{
+  if (!frequency || m_transmitting) return false;
+  m_operatingFrequency.requestNominal (frequency, [] (RigFrequency::Request const&) { return true; }, false);
+  LOG_INFO ("CAT: frequenza rifiutata in precedenza, si riparte con " << frequency << " Hz scelta dall'operatore");
+  if (m_nbmRigBandBox) m_nbmRigBandBox->close ();
+  m_nbmRecoverDispatch = true;     // anche a Monitor spento, come un normale cambio di banda
+  m_frequencyRetryRequested = true;
+  rigOpen ();
+  m_pendingModeRetune.cancel ();
+  synchronizeOperatingBandState (FrequencyChangeIntent::NominalRequest);
+  return true;
+}
+
+void MainWindow::nbmRigBandWarning (Frequency failed, bool rejectedBeforeSend, bool txPath)
+{
+  auto const mhz = [] (Frequency f) { return QString::number (f / 1.e6, 'f', 3); };
+  QString const band = failed ? m_config.bands ()->find (failed) : QString {};
+  QString const where = band.isEmpty () ? mhz (failed) + " MHz"
+                                        : QStringLiteral ("%1 MHz (%2)").arg (mhz (failed), band);
+  QString text;
+  if (txPath)
+    text = tr ("The radio did not accept the transmit (split) frequency %1 via CAT.").arg (mhz (failed) + " MHz");
+  else if (rejectedBeforeSend)
+    text = tr ("The radio reports via CAT that it cannot tune %1: the frequency was not changed.").arg (where);
+  else
+    text = tr ("The radio did not accept %1 via CAT (perhaps it does not have this band, or it does not answer on it).").arg (where);
+  Frequency const back = m_nbmLastGoodDial && m_nbmLastGoodDial != failed ? m_nbmLastGoodDial : 0;
+  QString info = tr ("You can change band or frequency right away: rig control restarts by itself with the new frequency.");
+  if (!rejectedBeforeSend && back)
+    info += ' ' + tr ("Or go back to %1 MHz, the last frequency the radio accepted.").arg (mhz (back));
+  LOG_WARN ("CAT: avviso banda/frequenza non accettata: " << text.toStdString ());
+
+  // ogni avviso e' una finestra nuova: ricostruire i pulsanti di una QMessageBox gia' visibile
+  // lascerebbe il tasto Esc puntato al vecchio pulsante Chiudi distrutto
+  if (m_nbmRigBandBox)
+    {
+      m_nbmRigBandBox->hide ();
+      m_nbmRigBandBox->deleteLater ();
+    }
+  m_nbmRigBandBox = new QMessageBox (this);
+  m_nbmRigBandBox->setIcon (QMessageBox::Warning);
+  m_nbmRigBandBox->setWindowModality (Qt::NonModal);
+  m_nbmRigBandBox->setAttribute (Qt::WA_DeleteOnClose);
+  auto * box = m_nbmRigBandBox.data ();
+  box->setWindowTitle (tr ("Band not accepted by the radio"));
+  box->setText (text);
+  box->setInformativeText (info);
+  QPushButton * backButton = nullptr;
+  if (!rejectedBeforeSend && back)
+    backButton = box->addButton (tr ("Back to %1 MHz").arg (mhz (back)), QMessageBox::AcceptRole);
+  QPushButton * retryButton = rejectedBeforeSend ? nullptr
+    : box->addButton (tr ("Retry %1 MHz").arg (mhz (failed)), QMessageBox::ActionRole);
+  auto * settingsButton = box->addButton (tr ("Radio settings"), QMessageBox::ActionRole);
+  box->setEscapeButton (box->addButton (QMessageBox::Close));
+  connect (box, &QMessageBox::buttonClicked, this,
+           [this, backButton, retryButton, settingsButton, back] (QAbstractButton * clicked) {
+             if (clicked && clicked == backButton && back)
+               {
+                 if (m_operatingFrequency.recoveryRequired ()) nbmRecoverWithFrequency (back);
+                 else requestNominalFrequencyChange (back, FrequencyRequestOrigin::User);
+               }
+             else if (clicked && clicked == retryButton)
+               {
+                 m_frequencyRetryRequested = m_operatingFrequency.recoveryRequired ();
+                 QTimer::singleShot (0, this, SLOT (rigOpen ()));
+               }
+             else if (clicked && clicked == settingsButton)
+               {
+                 m_config.select_tab (1);
+                 QTimer::singleShot (0, this, SLOT (on_actionSettings_triggered ()));
+               }
+           });
+  box->show ();
+  box->raise ();
 }
 
 void MainWindow::on_freqcal_range_check_box_toggled (bool checked)
