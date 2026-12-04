@@ -1753,7 +1753,7 @@ Formats:
 	hostname:port
 	IPv4-address:port
 	[IPv6-address]:port</source>
-        <translation>Hostname opcional i port d&apos;accés del servei de xarxa.
+        <translation>Nom d&apos;amfitrió (hostname) opcional i port del servei de xarxa.
 Deixa-ho en blanc per a un valor predeterminat raonable en aquesta màquina.
 Formats:
 	hostname:port
@@ -2720,7 +2720,7 @@ Error: %2 - %3</translation>
     <message>
         <location filename="../widgets/echograph.ui" line="104"/>
         <source>Bins/Pixel  </source>
-        <translation>Bins/Pixel  </translation>
+        <translation>Bins/píxel  </translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="117"/>
@@ -3299,7 +3299,7 @@ Error: %2 - %3</translation>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="333"/>
         <source>Group Delay</source>
-        <translation>Retard del grup</translation>
+        <translation>Retard de grup</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="344"/>
@@ -3385,7 +3385,7 @@ Error: %2 - %3</translation>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="84"/>
         <source>SINGLE-OP</source>
-        <translation>Mono-operador</translation>
+        <translation>SINGLE-OP</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="94"/>
@@ -3395,7 +3395,7 @@ Error: %2 - %3</translation>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="104"/>
         <source>ONE</source>
-        <translation>UN</translation>
+        <translation>ONE</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="114"/>
@@ -3405,7 +3405,7 @@ Error: %2 - %3</translation>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="124"/>
         <source>LOW</source>
-        <translation>BAIXA</translation>
+        <translation>LOW</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="134"/>
@@ -3415,7 +3415,7 @@ Error: %2 - %3</translation>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="144"/>
         <source>NON-ASSISTED</source>
-        <translation>No Assistida</translation>
+        <translation>NON-ASSISTED</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="154"/>
@@ -3425,7 +3425,7 @@ Error: %2 - %3</translation>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="164"/>
         <source>ALL</source>
-        <translation>TOTS</translation>
+        <translation>ALL</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="174"/>
@@ -3867,7 +3867,7 @@ Error: %2 - %3</translation>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="85"/>
         <source>Are you sure you want to erase file FoxQSO.txt and start a new Fox log?</source>
-        <translation>Estàs segur que vols esborrar l&apos;arxiu FoxQSO.txt i començar un log nou de FOX ?</translation>
+        <translation>Estàs segur que vols esborrar el fitxer FoxQSO.txt i començar un log nou de Fox?</translation>
     </message>
 </context>
 <context>
@@ -4185,7 +4185,7 @@ Error: %2 - %3</translation>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="165"/>
         <source>Failed to open file &quot;%1&quot;: %2.</source>
-        <translation>Error a l&apos;obrir l&apos;arxiu &quot;%1&quot;: %2.</translation>
+        <translation>No s&apos;ha pogut obrir el fitxer &quot;%1&quot;: %2.</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="180"/>
@@ -4237,7 +4237,7 @@ Error: %2 - %3</translation>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1138"/>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1151"/>
         <source>Ham Radio Deluxe: failed to write command &quot;%1&quot;</source>
-        <translation>Ham Radio Deluxe: error a l&apos;escriure la instrucció &quot;%1&quot;</translation>
+        <translation>Ham Radio Deluxe: error en escriure l&apos;ordre &quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1178"/>
@@ -4307,12 +4307,12 @@ Error: %2 - %3</translation>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="692"/>
         <source>getting current frequency</source>
-        <translation>obtenir la freqüència actual</translation>
+        <translation>obtenint la freqüència actual</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="696"/>
         <source>getting current mode</source>
-        <translation>obtenir el mode actual</translation>
+        <translation>obtenint el mode actual</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="725"/>
@@ -4335,7 +4335,7 @@ Error: %2 - %3</translation>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="334"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="750"/>
         <source>setting current VFO</source>
-        <translation>ajustar el VFO actual</translation>
+        <translation>ajustant el VFO actual</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="759"/>
@@ -4352,7 +4352,7 @@ Error: %2 - %3</translation>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="780"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1197"/>
         <source>getting current VFO</source>
-        <translation>obtenir VFO actual</translation>
+        <translation>obtenint el VFO actual</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="831"/>
@@ -4360,7 +4360,7 @@ Error: %2 - %3</translation>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="853"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1232"/>
         <source>getting current VFO frequency</source>
-        <translation>obtenir la freqüència actual del VFO</translation>
+        <translation>obtenint la freqüència actual del VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="837"/>
@@ -4370,7 +4370,7 @@ Error: %2 - %3</translation>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="953"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1025"/>
         <source>setting frequency</source>
-        <translation>ajust de freqüència</translation>
+        <translation>ajustant la freqüència</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="943"/>
@@ -4378,7 +4378,7 @@ Error: %2 - %3</translation>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1127"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1140"/>
         <source>getting current VFO mode</source>
-        <translation>obtenir el mode VFO actual</translation>
+        <translation>obtenint el mode del VFO actual</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="949"/>
@@ -4387,7 +4387,7 @@ Error: %2 - %3</translation>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1133"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1146"/>
         <source>setting current VFO mode</source>
-        <translation>ajust del mode VFO actual</translation>
+        <translation>ajustant el mode del VFO actual</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1012"/>
@@ -4404,17 +4404,17 @@ Error: %2 - %3</translation>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1066"/>
         <source>setting split TX frequency and mode</source>
-        <translation>ajust de freqüència i mode de transmissió dividida (Split)</translation>
+        <translation>ajustant la freqüència i el mode de TX en split</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1071"/>
         <source>setting split TX frequency</source>
-        <translation>ajust de freqüència dividida (Split) en TX</translation>
+        <translation>ajustant la freqüència de TX en split</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1151"/>
         <source>getting split TX VFO mode</source>
-        <translation>obtenir el mode dividit (Split) en TX del VFO</translation>
+        <translation>obtenint el mode del VFO de TX en split</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1158"/>
@@ -4424,7 +4424,7 @@ Error: %2 - %3</translation>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1287"/>
         <source>getting PTT state</source>
-        <translation>obtenir l&apos;estat del PTT</translation>
+        <translation>obtenint l&apos;estat del PTT</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1349"/>
@@ -4440,13 +4440,13 @@ Error: %2 - %3</translation>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="362"/>
         <source>setting a configuration item</source>
-        <translation>establir un element de configuració</translation>
+        <translation>establint un element de configuració</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="373"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="375"/>
         <source>getting a configuration item</source>
-        <translation>obtenir un element de configuració</translation>
+        <translation>obtenint un element de configuració</translation>
     </message>
 </context>
 <context>
@@ -4454,7 +4454,7 @@ Error: %2 - %3</translation>
     <message>
         <location filename="../models/IARURegions.cpp" line="15"/>
         <source>All</source>
-        <translation>Tot</translation>
+        <translation>Totes</translation>
     </message>
     <message>
         <location filename="../models/IARURegions.cpp" line="16"/>
@@ -5391,7 +5391,7 @@ Error: %2 - %3</translation>
         <location filename="../widgets/logqso.ui" line="88"/>
         <location filename="../widgets/logqso.ui" line="126"/>
         <source>dd/MM/yyyy HH:mm:ss</source>
-        <translation>dd/MM/aaaa HH:mm:ss</translation>
+        <translation>dd/MM/yyyy HH:mm:ss</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="107"/>
@@ -5974,7 +5974,7 @@ Error(%2): %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1456"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;30dB recommended when only noise present&lt;br/&gt;Green when good&lt;br/&gt;Red when clipping may occur&lt;br/&gt;Yellow when too low&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;30dB recomanat quan només hi ha soroll,&lt;br/&gt;en Verd és un bon nivell,&lt;br/&gt;en Vermell és poden produir retalls, i&lt;br/&gt;en Groc quan és massa baix.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;30dB recomanat quan només hi ha soroll,&lt;br/&gt;en Verd és un bon nivell,&lt;br/&gt;en Vermell es poden produir retalls, i&lt;br/&gt;en Groc quan és massa baix.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1459"/>
@@ -5989,7 +5989,7 @@ Red when clipping may occur
 Yellow when too low</source>
         <translation>30dB recomanat quan només hi ha soroll,
 en Verd és un bon nivell,
-en Vermell és poden produir retalls i
+en Vermell es poden produir retalls i
 en Groc quan és massa baix</translation>
     </message>
     <message>
@@ -6328,12 +6328,12 @@ No està disponible per als titulars d&apos;indicatius no estàndard.</translati
         <location filename="../widgets/mainwindow.ui" line="1639"/>
         <location filename="../widgets/mainwindow.ui" line="1645"/>
         <source>Best S+P</source>
-        <translation>El millor S+P</translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1655"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this to start recording calibration data.&lt;br/&gt;While measuring calibration correction is disabled.&lt;br/&gt;When not checked you can view the calibration results.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Marca per començar a enregistrar dades de calibració.&lt;br/&gt;Mentre es mesura la correcció de calibratge, es desactiva.&lt;br/&gt;Si no està marcat, pots veure els resultats de la calibració.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Marca per començar a enregistrar dades de calibració.&lt;br/&gt;Mentre es mesura, la correcció de calibratge està desactivada.&lt;br/&gt;Si no està marcat, pots veure els resultats de la calibració.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1658"/>
@@ -6341,7 +6341,7 @@ No està disponible per als titulars d&apos;indicatius no estàndard.</translati
 While measuring calibration correction is disabled.
 When not checked you can view the calibration results.</source>
         <translation>Marca per començar a enregistrar dades de calibració.
-Mentre es mesura la correcció de calibratge, es desactiva.
+Mentre es mesura, la correcció de calibratge està desactivada.
 Si no està marcat, pots veure els resultats de la calibració.</translation>
     </message>
     <message>
@@ -6368,12 +6368,12 @@ Si no està marcat, pots veure els resultats de la calibració.</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1944"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx/Rx or Frequency calibration sequence length&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;TX/RX o Longitud de la seqüència de calibratge de la freqüència&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Durada de la seqüència TX/RX o de calibratge de freqüència&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1947"/>
         <source>Tx/Rx or Frequency calibration sequence length</source>
-        <translation>TX/RX o Longitud de la seqüència de calibratge de la freqüència</translation>
+        <translation>Durada de la seqüència TX/RX o de calibratge de freqüència</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1953"/>
@@ -6439,14 +6439,14 @@ Si no està marcat, pots veure els resultats de la calibració.</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2383"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Envia aquest missatge al següent interval de TX.&lt;/p&gt;&lt;p&gt;Fes doble clic per canviar l’ús del missatge TX1 per iniciar un QSO amb una estació (no està permès per a titulars de indicatius compostos de tipus 1).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Envia aquest missatge al següent interval de TX.&lt;/p&gt;&lt;p&gt;Fes doble clic per canviar l’ús del missatge TX1 per iniciar un QSO amb una estació (no està permès per a titulars d&apos;indicatius compostos de tipus 1).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2386"/>
         <source>Send this message in next Tx interval
 Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)</source>
         <translation>Envia aquest missatge al següent interval de TX.
-Fes doble clic per canviar l’ús del missatge TX1 per iniciar un QSO amb una estació (no està permès per a titulars de indicatius compostos de tipus 1)</translation>
+Fes doble clic per canviar l’ús del missatge TX1 per iniciar un QSO amb una estació (no està permès per a titulars d&apos;indicatius compostos de tipus 1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2396"/>
@@ -6474,14 +6474,14 @@ Fes doble clic per canviar l’ús del missatge TX1 per iniciar un QSO amb una e
     <message>
         <location filename="../widgets/mainwindow.ui" line="2545"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Canvia a aquest missatge de TX ARA.&lt;/p&gt;&lt;p&gt;Fes doble clic per canviar l’ús del missatge TX1 per iniciar un QSO amb una estació (no està permès per a titulars de indicatius compostos de tipus 1).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Canvia a aquest missatge de TX ARA.&lt;/p&gt;&lt;p&gt;Fes doble clic per canviar l’ús del missatge TX1 per iniciar un QSO amb una estació (no està permès per a titulars d&apos;indicatius compostos de tipus 1).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2548"/>
         <source>Switch to this Tx message NOW
 Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)</source>
         <translation>Canvia a aquest missatge de TX ARA.
-Fes doble clic per canviar l’ús del missatge TX1 per iniciar un QSO amb una estació (no està permès per a titulars de indicatius compostos de tipus 1)</translation>
+Fes doble clic per canviar l’ús del missatge TX1 per iniciar un QSO amb una estació (no està permès per a titulars d&apos;indicatius compostos de tipus 1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2555"/>
@@ -6622,7 +6622,7 @@ Press ENTER to add the current text to the predefined
 list. The list can be maintained in Settings (F2).</source>
         <translation>Introdueix un missatge de text lliure (màxim 13 caràcters)
 o selecciona una macro predefinida de la llista desplegable.
-Prem ENTER per afegir el text actual a la llista predefinida
+Prem ENTER per afegir el text actual a la llista predefinida.
 La llista es pot mantenir a la configuració (F2).</translation>
     </message>
     <message>
@@ -6759,7 +6759,7 @@ La llista es pot mantenir a la configuració (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2824"/>
         <source>N List     </source>
-        <translation>N List     </translation>
+        <translation>N Llista     </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2943"/>
@@ -7023,7 +7023,7 @@ La llista es pot mantenir a la configuració (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4613"/>
         <source>Set Tx power in dBm (dB above 1 mW) as part of your WSPR message.</source>
-        <translation>Configura la potència de TX en dBm (dB per sobre d&apos;1 mW) com a part del vostre missatge WSPR.</translation>
+        <translation>Configura la potència de TX en dBm (dB per sobre d&apos;1 mW) com a part del teu missatge WSPR.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1420"/>
@@ -8943,7 +8943,7 @@ Els missatges RR73 només s&apos;han d&apos;utilitzar quan estiguis raonablement
         <location filename="../widgets/mainwindow.cpp" line="3099"/>
         <location filename="../widgets/mainwindow.cpp" line="16545"/>
         <source>File Open Error</source>
-        <translation>Error al obrir l&apos;arxiu</translation>
+        <translation>Error en obrir l&apos;arxiu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="3100"/>
@@ -9067,7 +9067,7 @@ Els missatges RR73 només s&apos;han d&apos;utilitzar quan estiguis raonablement
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5516"/>
         <source>The &quot;fmt.all&quot; file will be renamed as &quot;fmt.bak&quot;</source>
-        <translation>L&apos;arxiu &quot;fmt.all&quot; serà renombrat com a &quot;fmt.bak&quot;</translation>
+        <translation>L&apos;arxiu &quot;fmt.all&quot; es reanomenarà com a &quot;fmt.bak&quot;</translation>
     </message>
     <message>
         <source>If you make fair use of any part of WSJT-X under terms of the GNU General Public License, you must display the following copyright notice prominently in your derivative work:
@@ -13215,7 +13215,7 @@ L&apos;origen s&apos;ha obert només en lectura.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6081"/>
         <source>I continue with OpenSky anonymously (reduced limits). With OAuth2 credentials (client ID and secret) the limits go up.</source>
-        <translation>Continuo amb OpenSky de manera anònima (límits reduïts). Amb credencials OAuth2 (client ID i secret) els límits augmenten.</translation>
+        <translation>Continuo amb OpenSky de manera anònima (límits reduïts). Amb credencials OAuth2 (ID de client i secret) els límits augmenten.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6088"/>
@@ -13230,12 +13230,12 @@ L&apos;origen s&apos;ha obert només en lectura.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6101"/>
         <source>Client ID</source>
-        <translation>Client ID</translation>
+        <translation>ID de client</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6103"/>
         <source>Client secret</source>
-        <translation>Client secret</translation>
+        <translation>Secret de client</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6105"/>
@@ -15701,7 +15701,7 @@ Clic: selecciona · clic dret: respon ara, treu</translation>
     <message>
         <location filename="../widgets/messageaveraging.ui" line="29"/>
         <source>   UTC  Sync    DT  Freq   </source>
-        <translation>   UTC  Sync    DH  Freq   </translation>
+        <translation>   UTC  Sync    DT  Freq   </translation>
     </message>
 </context>
 <context>
@@ -17350,7 +17350,7 @@ Error (%2): %3</translation>
         <location filename="../Transceiver/TCITransceiver.cpp" line="190"/>
         <source>UnfinishedSocketOperation</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Operació de socket sense acabar</translation>
+        <translation>Operació de sòcol sense acabar</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="191"/>
@@ -17409,7 +17409,7 @@ Error (%2): %3</translation>
         <location filename="../Transceiver/TCITransceiver.cpp" line="200"/>
         <source>SslInvalidUserData</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Dades d&apos;usuari SSL no vàlids</translation>
+        <translation>Dades d&apos;usuari SSL no vàlides</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="201"/>
@@ -17421,7 +17421,7 @@ Error (%2): %3</translation>
         <location filename="../Transceiver/TCITransceiver.cpp" line="202"/>
         <source>UnknownSocket</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Socket desconegut</translation>
+        <translation>Sòcol desconegut</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="340"/>
@@ -18344,7 +18344,7 @@ Error (%2): %3</translation>
     <message>
         <location filename="../Configuration.ui" line="267"/>
         <source>Font...</source>
-        <translation>Font...</translation>
+        <translation>Tipus de lletra...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="298"/>
@@ -18744,12 +18744,12 @@ període tranquil quan es fa la descodificació.</translation>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;En sortir, no conserva DX Call ni DX Grid: queden buits a l&apos;inici següent. Canviar de configuració reinicia el programa, de manera que també es buiden aleshores.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;En sortir, no conserva l&apos;indicatiu DX ni el locator DX: queden buits a l&apos;inici següent. Canviar de configuració reinicia el programa, de manera que també es buiden aleshores.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation>Buida DX Call i DX Grid en sortir</translation>
+        <translation>Buida l&apos;indicatiu DX i el locator DX en sortir</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="730"/>
@@ -18963,7 +18963,7 @@ període tranquil quan es fa la descodificació.</translation>
         <location filename="../Configuration.ui" line="1225"/>
         <location filename="../Configuration.ui" line="1228"/>
         <source>Handshake</source>
-        <translation>Handshake</translation>
+        <translation>Control de flux</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1247"/>
@@ -19465,7 +19465,7 @@ aquest paràmetre et permet seleccionar quina entrada d&apos;àudio s&apos;utili
     <message>
         <location filename="../Configuration.ui" line="1392"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Attempt to connect to the radio with these settings.&lt;/p&gt;&lt;p&gt;The button will turn green if the connection is successful or red if there is a problem.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intenta connectar-te a l&apos;equip amb aquests paràmetres.&lt;/p&gt;&lt;p&gt;El botó es posarà de color verd si la connexió és correcta o vermella si hi ha algun problema.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intenta connectar-te a l&apos;equip amb aquests paràmetres.&lt;/p&gt;&lt;p&gt;El botó es posarà de color verd si la connexió és correcta o vermell si hi ha algun problema.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1395"/>
@@ -19584,8 +19584,8 @@ Unless you have multiple radios connected on different
 channels; then you will usually want to select mono or
 both here.</source>
         <translation>Selecciona el canal d&apos;àudio que s&apos;utilitza per a la transmissió.
-A menys de que tinguis diversos equips connectats a diferents
-canals, llavors normalment voldràs seleccionar mono o
+Tret que tinguis diversos equips connectats a diferents
+canals; en aquest cas normalment voldràs seleccionar mono o
 els dos canals.</translation>
     </message>
     <message>
@@ -19747,7 +19747,7 @@ Check this option to save the sent and received reports in the
 comments field.</source>
         <translation>Alguns programes de log no acceptaran el tipus d’informes
 desats per aquest programa.
-Comprova aquesta opció per desar els informes enviats i rebuts
+Marca aquesta opció per desar els informes enviats i rebuts
 al camp de comentaris.</translation>
     </message>
     <message>
@@ -19778,7 +19778,7 @@ Indicatiu DX i Locator DX quan s’envia un missatge de text 73 o lliure.</trans
     <message>
         <location filename="../Configuration.ui" line="2519"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The callsign of the operator, if different from the station callsign.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;L&apos;Indicatiu de l&apos;operador, si és diferent del indicatiu de l&apos;estació.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;L&apos;indicatiu de l&apos;operador, si és diferent de l&apos;indicatiu de l&apos;estació.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2572"/>
@@ -19806,7 +19806,7 @@ Indicatiu DX i Locator DX quan s’envia un missatge de text 73 o lliure.</trans
     <message>
         <location filename="../Configuration.ui" line="2653"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this option if a reliable connection is needed&lt;/p&gt;&lt;p&gt;Most users do not need this, the default uses UDP which is more efficient. Only check this if you have evidence that UDP traffic from you to PSK Reporter is being lost.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Marca aquesta opció si cal una connexió fiable&lt;/p&gt;&lt;p&gt;La majoria dels usuaris no ho necessiten, el valor per defecte utilitza UDP, que és més eficient. Comprova-ho només si tens proves que es perd el trànsit UDP que envies a PSK Reporter.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Marca aquesta opció si cal una connexió fiable&lt;/p&gt;&lt;p&gt;La majoria dels usuaris no ho necessiten, el valor per defecte utilitza UDP, que és més eficient. Marca-la només si tens proves que es perd el trànsit UDP que envies a PSK Reporter.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2656"/>
@@ -20227,7 +20227,7 @@ Fes clic amb el botó dret per a les opcions d&apos;inserció i eliminació.</tr
         <location filename="../Configuration.ui" line="4672"/>
         <location filename="../Configuration.ui" line="4725"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL Field Day exchange: number of transmitters, Class, and ARRL/RAC section or &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL Field Day exchange: nombre de transmissors, classe i secció ARRL / RAC o &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intercanvi de l&apos;ARRL Field Day: nombre de transmissors, classe i secció ARRL / RAC o &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>A R R L Field Day</source>
@@ -21243,7 +21243,7 @@ Fes clic amb el botó dret per a les opcions d&apos;inserció i eliminació.</tr
     <message>
         <location filename="../Configuration.ui" line="3777"/>
         <source>Best S+P</source>
-        <translation>Millor S+P</translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3783"/>
@@ -21836,7 +21836,7 @@ Trieu Torna-ho a provar després de tancar l&apos;altra instància.</translation
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>Air</source>
-        <translation>Air</translation>
+        <translation>Avions</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
@@ -23041,7 +23041,7 @@ Fitxer › Configuració › Freqüències (fes clic aquí per obrir-la).</trans
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation>Doble clic: sintonitza la ràdio allà i posa l&apos;indicatiu a DX Call · clic dret: spot al DX cluster</translation>
+        <translation>Doble clic: sintonitza la ràdio allà i posa l&apos;indicatiu a Indicatiu DX · clic dret: spot al DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
@@ -23091,7 +23091,7 @@ Fitxer › Configuració › Freqüències (fes clic aquí per obrir-la).</trans
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="119"/>
         <source>Sends the decodes with a locator or a CQ to PSK Reporter, on their real frequency. It also needs &quot;Enable PSK Reporter Spotting&quot; in Settings › Reporting. Leave it off if the SDR frequency is not exact: the spots would be public and wrong.</source>
-        <translation>Envia a PSK Reporter les descodificacions amb un locator o un CQ, a la seva freqüència real. També cal &quot;Habilita PSK Reporter Spotting&quot; a Configuració › Informes. Deixa-ho desactivat si la freqüència de l&apos;SDR no és exacta: els spots serien públics i erronis.</translation>
+        <translation>Envia a PSK Reporter les descodificacions amb un locator o un CQ, a la seva freqüència real. També cal &quot;Activa PSK Reporter&quot; a Configuració › Informes. Deixa-ho desactivat si la freqüència de l&apos;SDR no és exacta: els spots serien públics i erronis.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="208"/>
