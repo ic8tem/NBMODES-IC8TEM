@@ -14575,7 +14575,7 @@ Serwer UDP %2:%3</translation>
         <location filename="../widgets/mainwindow.cpp" line="5112"/>
         <location filename="../LiveAudioTestController.cpp" line="1313"/>
         <source>Transmit status</source>
-        <translation>Nadaj status</translation>
+        <translation>Stan nadawania</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9601"/>
@@ -18704,7 +18704,7 @@ w cichym okresie, w którym odbywa się dekodowanie.</translation>
     <message>
         <location filename="../Configuration.ui" line="500"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Disable the Tune watchdog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wyłącz watchdog strojenia.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wyłącz limit czasu strojenia.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="503"/>
@@ -19422,7 +19422,7 @@ zwykle wybierz tutaj mono lub oba.</translation>
     <message>
         <location filename="../Configuration.ui" line="1675"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Revert the last Hamlib update. &lt;/p&gt;&lt;p&gt;Note: This function is only available on Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Przywróć ostatnią aktualizację Hamlib.&lt;/p&gt;&lt;p&gt;Uwaga: ta funkcja jest dostępna tylko w Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cofnij ostatnią aktualizację Hamlib. &lt;/p&gt;&lt;p&gt;Uwaga: ta funkcja jest dostępna tylko w Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1678"/>
