@@ -441,7 +441,7 @@
     <message>
         <location filename="../models/CabrilloLog.cpp" line="93"/>
         <source>Freq(MHz)</source>
-        <translation>Freq.(MHz)</translation>
+        <translation>Frec.(MHz)</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="94"/>
@@ -1491,7 +1491,7 @@ Formats:
         <translation>Nombre de host y puerto opcionales del servicio de red.
 Dejar en blanco para un valor predeterminado razonable en este equipo.
 Formatos:
-	hostname:puerto
+	nombre-de-host:puerto
 	dirección-IPv4:puerto
 	[dirección-IPv6]:puerto</translation>
     </message>
@@ -2322,7 +2322,7 @@ o contacte con el soporte de DXLab en DXLab@groups.io.</translation>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="300"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling TX frequency: </source>
-        <translation>DX Lab Suite Commander no respondió correctamente sondeando a la frecuencia TX: </translation>
+        <translation>DX Lab Suite Commander no respondió correctamente sondeando la frecuencia de TX: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="319"/>
@@ -2681,7 +2681,7 @@ o contacte con el soporte de DXLab en DXLab@groups.io.</translation>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="141"/>
         <source>Contents file top level must be a JSON array</source>
-        <translation>El nivel superior del archivo debe ser una matriz JSON</translation>
+        <translation>El nivel superior del archivo de contenidos debe ser una matriz JSON</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="152"/>
@@ -2770,7 +2770,7 @@ Error: %2 - %3</translation>
     <message>
         <location filename="../widgets/echograph.ui" line="104"/>
         <source>Bins/Pixel  </source>
-        <translation>Bins/Pixel  </translation>
+        <translation>Bins/píxel  </translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="117"/>
@@ -3319,7 +3319,7 @@ Error: %2 - %3</translation>
         <location filename="../EqualizationToolsDialog.cpp" line="307"/>
         <location filename="../EqualizationToolsDialog.cpp" line="348"/>
         <source>Freq (Hz)</source>
-        <translation>Freq (Hz)</translation>
+        <translation>Frec. (Hz)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="309"/>
@@ -3917,7 +3917,7 @@ Error: %2 - %3</translation>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="85"/>
         <source>Are you sure you want to erase file FoxQSO.txt and start a new Fox log?</source>
-        <translation>¿Está seguro que desea borrar el archivo FoxQSO.txt e iniciar un nuevo log de &quot;Fox&quot;?</translation>
+        <translation>¿Está seguro de que desea borrar el archivo FoxQSO.txt e iniciar un nuevo log de &quot;Fox&quot;?</translation>
     </message>
 </context>
 <context>
@@ -3963,7 +3963,7 @@ Error: %2 - %3</translation>
     <message>
         <location filename="../Configuration.cpp" line="514"/>
         <source>&amp;Preferred for Band/Mode:</source>
-        <translation>&amp;Preferido para  Banda/Modo:</translation>
+        <translation>&amp;Preferido para banda/modo:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="515"/>
@@ -6223,7 +6223,7 @@ Error(%2): %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1387"/>
         <source>Pwr</source>
-        <translation>Pwr</translation>
+        <translation>Pot.</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ. &lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the the strongest station&apos;s reply to your CQ. &lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the the weakest station&apos;s reply to your CQ. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -7360,7 +7360,7 @@ Los mensajes RR73 solo deben usarse cuando esté razonablemente seguro de que no
     <message>
         <location filename="../widgets/mainwindow.ui" line="6582"/>
         <source>Use subpass</source>
-        <translation>Usar subpass</translation>
+        <translation>Usar subpasada</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6590"/>
@@ -7440,7 +7440,7 @@ Los mensajes RR73 solo deben usarse cuando esté razonablemente seguro de que no
     <message>
         <location filename="../widgets/mainwindow.ui" line="1456"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;30dB recommended when only noise present&lt;br/&gt;Green when good&lt;br/&gt;Red when clipping may occur&lt;br/&gt;Yellow when too low&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;30 dB recomendado cuando solo hay ruido presente.&lt;br&gt;Verde: Nivel de audio aceptable.&lt;br&gt;Rojo: Pueden ocurrir fallos de audio.&lt;br&gt;Amarillo: Nivel de audio muy bajo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;30 dB recomendado cuando solo hay ruido presente&lt;br/&gt;Verde: nivel correcto&lt;br/&gt;Rojo: puede haber saturación&lt;br/&gt;Amarillo: nivel demasiado bajo&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1459"/>
@@ -7530,7 +7530,7 @@ Amarillo: nivel demasiado bajo</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5192"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select operating band or enter frequency in MHz or enter kHz increment followed by k.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selecciona la banda, o escriba la frecuencia en MHz o escriba el incremento en kHz seguido de k.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Seleccione la banda, o escriba la frecuencia en MHz o escriba el incremento en kHz seguido de k.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5195"/>
@@ -7761,12 +7761,12 @@ No está disponible para los titulares de indicativo no estándar.</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2207"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Submode determines tone spacing; A is narrowest.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;El submodo determina el espaciado de tono; &quot;A&quot; es más estrecho.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;El submodo determina el espaciado de tono; &quot;A&quot; es el más estrecho.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2210"/>
         <source>Submode determines tone spacing; A is narrowest.</source>
-        <translation>El submodo determina el espaciado de tono; &quot;A&quot; es más estrecho.</translation>
+        <translation>El submodo determina el espaciado de tono; &quot;A&quot; es el más estrecho.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2216"/>
@@ -7914,7 +7914,7 @@ Cuando no está marcado, pueden verse los resultados de la calibración.</transl
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; para elegir manualmente a quién responder.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; para responder automáticamente a la primera respuesta decodificada a tu CQ.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; para responder automáticamente a la respuesta que da más puntos en el ARRL International Digital Contest o, en general, a la estación más lejana, si su mensaje contiene un locator válido.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; para responder automáticamente a la respuesta más fuerte a tu CQ.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; para responder automáticamente a la respuesta más débil a tu CQ.&lt;/p&gt;&lt;p&gt;Cuando hay un CQ o QRZ pendiente, se puede activar Enable Tx antes o durante un periodo de recepción. Solo las estaciones que llaman directamente y son válidas, decodificadas en ese periodo después de activarlo, pueden sustituir la transmisión pendiente; las llamadas anteriores no se conservan.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; para elegir manualmente a quién responder.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; para responder automáticamente a la primera respuesta decodificada a tu CQ.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; para responder automáticamente a la respuesta que da más puntos en el ARRL International Digital Contest o, en general, a la estación más lejana, si su mensaje contiene un locator válido.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; para responder automáticamente a la respuesta más fuerte a tu CQ.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; para responder automáticamente a la respuesta más débil a tu CQ.&lt;/p&gt;&lt;p&gt;Cuando hay un CQ o QRZ pendiente, se puede pulsar Activar TX antes o durante un periodo de recepción. Solo las estaciones que llaman directamente y son válidas, decodificadas en ese periodo después de activarlo, pueden sustituir la transmisión pendiente; las llamadas anteriores no se conservan.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1762"/>
@@ -11720,7 +11720,7 @@ Extracto del log: los QSO del miércoles de tu log ADIF y de ALL.TXT.</translati
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7830"/>
         <source>Update by itself and restart (only when not transmitting and Enable Tx is off)</source>
-        <translation>Actualizar solo y reiniciar (solo cuando no se transmite y Activar TX está desactivado)</translation>
+        <translation>Actualizar automáticamente y reiniciar (solo cuando no se transmite y Activar TX está desactivado)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7835"/>
@@ -13372,7 +13372,7 @@ superponiendo las subbandas de FT8 estándar.</translation>
         <source>Wait &amp; Pounce requires a CQ response mode.
 Change CQ: None to another option.</source>
         <translation>Wait &amp; Pounce requiere un modo de respuesta a CQ.
-Cambie «CQ: None» por otra opción.</translation>
+Cambie «CQ: ninguno» por otra opción.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12123"/>
@@ -15357,7 +15357,7 @@ Servidor UDP %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Poner el mensaje Tx4 en RR73&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Actualizar la ventana de estaciones activas&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Detener la monitorización&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Activar/desactivar Tune&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Activar/desactivar Sintonizar&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abrir siguiente archivo del directorio&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Decodificar todos los archivos restantes del directorio&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Restablecer el estado de decodificador bloqueado&lt;/td&gt;&lt;/tr&gt;
@@ -15546,7 +15546,7 @@ Servidor UDP %2:%3</translation>
     &lt;td align=&quot;right&quot;&gt;Botón Enable Tx:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Clic&lt;/b&gt; para activar/desactivar el modo Auto-Tx.&lt;br/&gt;
         &lt;b&gt;Clic derecho&lt;/b&gt; para activar/desactivar Wait &amp; Pounce tras seleccionar&lt;br/&gt;
-        cualquier modo de respuesta a CQ distinto de CQ: None.
+        cualquier modo de respuesta a CQ distinto de CQ: ninguno.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
@@ -18705,7 +18705,7 @@ Error(%2): %3</translation>
     <message>
         <location filename="../widgets/widegraph.ui" line="162"/>
         <source>N Avg </source>
-        <translation>N Avg </translation>
+        <translation>N Prom </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="569"/>
@@ -19190,7 +19190,7 @@ Error(%2): %3</translation>
     <message>
         <location filename="../Configuration.ui" line="368"/>
         <source>Don&apos;t start decoding until the monitor button is clicked.</source>
-        <translation>No se inicia la decodificación hasta se haga clic en el botón &quot;Monitor&quot;.</translation>
+        <translation>No se inicia la decodificación hasta que se haga clic en el botón &quot;Monitor&quot;.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="371"/>
@@ -19397,12 +19397,12 @@ período de silencio cuando se ha realizado la decodificación.</translation>
     <message>
         <location filename="../Configuration.ui" line="500"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Disable the Tune watchdog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Desactivar el temporizador de seguridad de Tune.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Desactivar el temporizador de seguridad de Tono TX.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="503"/>
         <source>Tune watchdog   </source>
-        <translation>Temporizador de seguridad de Tune   </translation>
+        <translation>Temporizador de seguridad de Tono TX   </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="510"/>
@@ -19412,7 +19412,7 @@ período de silencio cuando se ha realizado la decodificación.</translation>
     <message>
         <location filename="../Configuration.ui" line="513"/>
         <source>Tune watchdog timeout</source>
-        <translation>Tiempo límite del temporizador de seguridad de Tune</translation>
+        <translation>Tiempo límite del temporizador de seguridad de Tono TX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="516"/>
@@ -19512,12 +19512,12 @@ período de silencio cuando se ha realizado la decodificación.</translation>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Al salir, no conserva DX Call ni DX Grid: estarán vacíos en el siguiente inicio. Cambiar de configuración reinicia el programa, así que también se vacían entonces.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Al salir, no conserva el indicativo DX ni el locator DX: estarán vacíos en el siguiente inicio. Cambiar de configuración reinicia el programa, así que también se vacían entonces.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation>Vaciar DX Call y DX Grid al salir</translation>
+        <translation>Vaciar indicativo DX y locator DX al salir</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="730"/>
@@ -19821,7 +19821,7 @@ unos pocos, particularmente algunos equipos de Kenwood, lo requieren.</translati
     <message>
         <location filename="../Configuration.ui" line="1573"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the RS-232 DTR control line to toggle your radio&apos;s PTT, requires hardware to interface the line.&lt;/p&gt;&lt;p&gt;Some commercial interface units also use this method.&lt;/p&gt;&lt;p&gt;The DTR control line of the CAT serial port may be used for this or a DTR control line on a different serial port may be used.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use la línea de control RS-232 DTR para activar el PTT del equipo, se requiere de &quot;hardware&quot; para el envio de señales.&lt;/p&gt;&lt;p&gt;Algunas unidades de interfaz comerciales también usan este método.&lt;/p&gt;&lt;p&gt;La línea de control DTR del puerto serie CAT se puede usar para esto o se puede usar una línea de control DTR en un puerto serie diferente.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use la línea de control RS-232 DTR para activar el PTT del equipo, se requiere de &quot;hardware&quot; para el envío de señales.&lt;/p&gt;&lt;p&gt;Algunas unidades de interfaz comerciales también usan este método.&lt;/p&gt;&lt;p&gt;La línea de control DTR del puerto serie CAT se puede usar para esto o se puede usar una línea de control DTR en un puerto serie diferente.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1576"/>
@@ -19883,8 +19883,8 @@ una interface para PTT.</translation>
 (not recommended but use if the wrong mode
 or bandwidth is selected).</source>
         <translation>No permite que el programa configure el modo en el equipo
-(no se recomienda, pero usese si un modo incorrecto
-o ancho de banda es seleccionado).</translation>
+(no se recomienda, pero úsese si se selecciona un modo
+o ancho de banda incorrecto).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="873"/>
@@ -19900,7 +19900,7 @@ o ancho de banda es seleccionado).</translation>
     <message>
         <location filename="../Configuration.ui" line="948"/>
         <source>Data/P&amp;kt</source>
-        <translation>Data/P&amp;kt</translation>
+        <translation>Datos/P&amp;kt</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1885"/>
@@ -19939,7 +19939,7 @@ este ajuste permite seleccionar qué entrada de audio se usará
     <message>
         <location filename="../Configuration.ui" line="1784"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Interval to poll rig for status. Longer intervals will mean that changes to the rig will take longer to be detected.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intervalo para sondeo del estado del equipo. Intervalos más largos significará que los cambios en el equipo tardarán más en detectarse.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intervalo para sondeo del estado del equipo. Intervalos más largos significarán que los cambios en el equipo tardarán más en detectarse.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1787"/>
@@ -19997,7 +19997,7 @@ interfaz de radio se comporte como se espera.</translation>
     <message>
         <location filename="../Configuration.ui" line="1926"/>
         <source>Audio interface settings</source>
-        <translation>Ajustes del interfaz de audio</translation>
+        <translation>Ajustes de la interfaz de audio</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1932"/>
@@ -20068,8 +20068,8 @@ Unless you have multiple radios connected on different
 channels; then you will usually want to select mono or
 both here.</source>
         <translation>Selecciona el canal de audio utilizado para la transmisión.
-A menos que tenga varios equipos conectados en diferentes
-canales, entonces, generalmente debe seleccionar &quot;Mono&quot; o
+A menos que tengas varios equipos conectados en diferentes
+canales, generalmente deberás seleccionar &quot;Mono&quot; o
 &quot;Ambos&quot;.</translation>
     </message>
     <message>
@@ -20631,7 +20631,7 @@ Clic, SHIFT+clic y CTRL+clic para seleccionar elementos</translation>
     <message>
         <location filename="../Configuration.ui" line="2814"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Indicate acceptance of an incoming UDP request. The effect of this option varies depending on the operating system and window manager, its intent is to notify the acceptance of an incoming UDP request even if this application is minimized or hidden.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Indica la aceptación de una solicitud UDP entrante. El efecto de esta opción varía según el sistema operativo y el &quot;Window Manager&quot;, su intención es notificar la aceptación de una solicitud UDP entrante, incluso si esta aplicación está minimizada u oculta.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Indica la aceptación de una solicitud UDP entrante. El efecto de esta opción varía según el sistema operativo y el gestor de ventanas, su intención es notificar la aceptación de una solicitud UDP entrante, incluso si esta aplicación está minimizada u oculta.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2817"/>
@@ -20877,7 +20877,7 @@ Clic derecho para opciones de insertar y borrar.</translation>
     <message>
         <location filename="../Configuration.ui" line="3635"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Adjust this spin box to set the age threshold of LotW user&apos;s last upload date that is accepted as a current LotW user.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ajusta este cuadro de selección para establecer la última fecha de subida de logs del usuario de LoTW.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ajusta este cuadro de selección para establecer la antigüedad máxima de la última subida de un usuario de LoTW para considerarlo usuario activo de LoTW.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3312"/>
@@ -22834,7 +22834,7 @@ Elija Reintentar después de cerrar la otra instancia.</translation>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="98"/>
         <source>new ones, then the farthest</source>
-        <translation>novedades y luego el más lejano</translation>
+        <translation>los nuevos y luego el más lejano</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="99"/>
@@ -22869,7 +22869,7 @@ Elija Reintentar después de cerrar la otra instancia.</translation>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="111"/>
         <source>Auto-sequence follows who answers after I changed call (like JTDX)</source>
-        <translation>La secuencia automática sigue a quien responde después de cambiar de indicativo (como JTDX)</translation>
+        <translation>La secuencia automática sigue a quien responde después de que cambie la estación a la que llamo (como JTDX)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
