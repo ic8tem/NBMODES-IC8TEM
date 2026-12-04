@@ -10495,7 +10495,8 @@ bool MainWindow::applyQsoReactionEffect(DecodedMessageReaction::QsoReactionEffec
       bool const huntTarget = m_nbmHuntOn && !m_nbmHuntTarget.isEmpty () && m_hisCall == m_nbmHuntTarget;
       // lo stesso per il bersaglio di Multi Answer (a slot singolo): lo lascia e torna al CQ / alla coda
       auto const dxBase = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ());
-      bool const maTarget = m_nbmMaOn && !m_nbmMaTarget.isEmpty () && !dxBase.isEmpty ()
+      bool const mapRun = m_nbmMaOn && nbmMaSlotsEffective () > 1;   // MAP: e' uno degli slot, il MAP prosegue
+      bool const maTarget = m_nbmMaOn && !mapRun && !m_nbmMaTarget.isEmpty () && !dxBase.isEmpty ()
         && dxBase == Radio::base_callsign (m_nbmMaTarget);
       QScopedValueRollback<bool> keep {m_nbmHuntTxBlocked};
       requestTxStop (TxEvidence::TxStopReason::DxQsoOnTxFrequency);
@@ -10517,7 +10518,10 @@ bool MainWindow::applyQsoReactionEffect(DecodedMessageReaction::QsoReactionEffec
           ui->dxGridEntry->clear ();
           genStdMsgs (m_rpt);
           selectTx6Message ();
+          auto_tx_mode (true);   // il CQ riparte davvero (prima la corsa si fermava in silenzio a coda vuota)
         }
+      else if (mapRun)
+        LOG_INFO ("MULTI ANSWER (MAP): un DX e' in QSO con un altro sulla mia frequenza TX, il MAP prosegue al periodo dopo");
       else keep.commit ();   // senza Caccia/MA (o QSO dell'operatore) lo stop resta un blocco
     }
     break;
@@ -12959,6 +12963,7 @@ void MainWindow::stopFootswitchTx ()
 void MainWindow::stopTuneATU()
 {
   noteTxStopReason (TxEvidence::TxStopReason::Watchdog);
+  m_nbmHuntTxBlocked = true;    // IC8TEM-Claude (4/12, revisione): dopo un Tune Caccia e MA non riaccendono da sole
   tuneATU_Timer.stop ();        // stop tune watchdog when stopping Tune manually
   on_tuneButton_clicked(false);
   m_bTxTime=false;

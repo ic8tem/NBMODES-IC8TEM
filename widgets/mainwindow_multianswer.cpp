@@ -530,6 +530,12 @@ bool MainWindow::nbmMaMultiStep ()
   // (prima avanzava gli slot, prendeva chiamanti dalla coda e registrava QSO il cui RR73 non era mai andato in aria)
   if (!m_auto && (m_tx_watchdog || m_nbmHuntTxBlocked))
     {
+      // niente messaggi vecchi alla ripresa: gli slot in corso si lasciano, alla riabilitazione si riparte dal CQ
+      if (!m_nbmMaSlots.isEmpty () || !m_nbmMaTxMsgs.isEmpty ())
+        LOG_INFO ("MULTI ANSWER (MAP) TX ferma (Halt, watchdog o errore): lascio " << m_nbmMaSlots.size ()
+                  << " slot, alla riabilitazione si riparte dal CQ");
+      m_nbmMaSlots.clear ();
+      m_nbmMaTxMsgs.clear ();
       nbmMaRefresh ();
       return true;
     }
