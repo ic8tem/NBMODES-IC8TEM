@@ -2,7 +2,7 @@
 
 Lista di controllo obbligatoria: prima di ogni versione di collaudo (RC) ogni voce va segnata
 come FATTO, PARZIALE o NON ANCORA, e l'elenco va riportato a IC8TEM con la versione.
-Stato aggiornato al 29/11/2026 (rc3). **Ultimo aggiornamento: 4/12/2026, dopo la 1.3.9-local (71a1a6ac2)** (1.3.0: build collaudo run 47169155004).
+Stato aggiornato al 29/11/2026 (rc3). **Ultimo aggiornamento: 4/12/2026, dopo la 1.3.11-local (0bcf36cc2)** (1.3.0: build collaudo run 47169155004).
 
 ## COMMIT PENDENTI — vista aggiornata post-1.3.0 (3/12)
 Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolte da questa vista (restano negli elenchi storici più sotto, per memoria). Qui solo ciò che è **pendente in codifica** (A) e ciò che è **finito in codifica ma da collaudare in radio** (B). «% cod.» = quanta parte è scritta e compilata (prove in simulazione/CI). Percentuali segnate «~» = da confermare con IC8TEM.
@@ -22,7 +22,7 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 | C13 | Notifiche: 4 voci (Other std msg, RR73/73, invertiti, Markers); Show DX tolta, non identificata (4/12) | 98% | prova a vista | — |
 | M1/M2/M4 | Multi Answer (slot simultanei, SMSG) | 90% | prova in aria delle correzioni MA/MAP (a2a8799, 715145a, a3799420d, e5e9df9c2); 51652b43c e 70857978c (4/12) | 1.3.4-local (6897c0f48) / 1.3.3-collaudo (9a747f68b) |
 | T1 | meno RAM/CPU | 80% | misura sul PC vecchio | 1.3.1 (3ff27d4) |
-| T2 | ascolto HF a banda larga | 90% | segnalazione | — |
+| T2 | ascolto HF a banda larga | 100% (da provare) | — | — |
 | C15 | rete dei locatori cambiati | 90% | addestramento su dati veri | — |
 | N6 | canali dell'ascolto banda larga | 90% | prova con SDR | — |
 | N7 | «chi mi sente» (PSKReporter) | 90% | prova in aria | 1.3.0 (cdbf37b) |
@@ -64,7 +64,7 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 > Nota: l'all-ping sui **modi veloci** (fast9) del 3/12 è stato **annullato** nella build 1.3.0 — non serve: in NBMODES FSK441/JTMS/JT6M/ISCAT passano già dal decoder MSHV, che mostra tutti i ping nativamente. Resta l'all-ping **MSK144** (mskrtd). Chiusi e tolti da questa vista anche (ora 100%): #17 import logbook, #18 wizard re-init, layout (striscia pillole + card comprimibili), colori finestra Locatori, #15/#16 installatore/crediti.
 
 ### C. Commit del 4/12 dopo la 1.3.0 (installatori locali)
-Installatori locali: 1.3.0-local 46f048a, 1.3.1 a2a8799, 1.3.2-local e0965bb, 1.3.2-collaudo f4ad1f6, 1.3.3-collaudo 9a747f68b, 1.3.3-local 950c5c404, 1.3.4-local 6897c0f48, 1.3.5-local 20dcb7e9e, 1.3.7-local da0828854 (la 1.3.6 non e' uscita: confluita nella 1.3.7), 1.3.8-local 356e3c55c, 1.3.9-local 71a1a6ac2. Dettaglio nel tracker Excel.
+Installatori locali: 1.3.0-local 46f048a, 1.3.1 a2a8799, 1.3.2-local e0965bb, 1.3.2-collaudo f4ad1f6, 1.3.3-collaudo 9a747f68b, 1.3.3-local 950c5c404, 1.3.4-local 6897c0f48, 1.3.5-local 20dcb7e9e, 1.3.7-local da0828854 (la 1.3.6 non e' uscita: confluita nella 1.3.7), 1.3.8-local 356e3c55c, 1.3.9-local 71a1a6ac2, 1.3.10-local 2936b3347, 1.3.11-local 0bcf36cc2. Dettaglio nel tracker Excel.
 
 | Commit | Descrizione | Hash | Build | Cosa manca |
 |---|---|---|---|---|
@@ -111,6 +111,12 @@ Installatori locali: 1.3.0-local 46f048a, 1.3.1 a2a8799, 1.3.2-local e0965bb, 1.
 | JTDX-2 ricercati | locatori nell'elenco Ricercati, voci tolte al log del QSO | 10db8a8c9 + 879bce24c | 1.3.9-local (71a1a6ac2) | prova in aria o simulata |
 | JTDX-2 bande | bande programmate FT8 per ora UTC, mai in TX/QSO | dc666f077 + 60aa594c5 | 1.3.9-local (71a1a6ac2) | prova con radio o CAT finto |
 | JTDX-2 DXSummit | spot su DXSummit dal menu delle decodifiche, spento di serie; modulo web NON verificato | 6c29a068c + 9391ffd42 | 1.3.9-local (71a1a6ac2) | verificare il modulo di dxsummit.fi |
+| Modi e bande | scelta di quali pillole di Modo e Banda mostrare (Vista > Pulsanti dei modi e delle bande), colonna con pillole larghe uguali | 2936b3347 | 1.3.10-local (2936b3347) | prova a vista |
+| #14 Impostazioni | finestra Impostazioni sempre dentro lo schermo, pagine scorrevoli | b0d41ddd6 | 1.3.11-local (0bcf36cc2) | prova a vista a 1366x768 / 150% |
+| T2 segnalazione | ascolto a banda larga: scheda DX sentiti, spot al cluster/DXSummit con conferma, PSK Reporter facoltativo (spento) | b026758d9 + 298f8b1e7 | 1.3.11-local (0bcf36cc2) | prova con SDR |
+| Import impostazioni | primo avvio e menu File: importa da WSJT-X / JTDX / MSHV (solo lettura e copia, anteprima, valgono con OK) | 6c0c3a32d + 7183113d8 | 1.3.11-local (0bcf36cc2) | prova con i propri ini |
+| Impostazioni e decodifiche | aprire le Impostazioni non fa piu' perdere il periodo (porte lette una volta, misura cache, apertura rinviata a fine periodo), righe nel verboso | 943779402 + 0bcf36cc2 | 1.3.11-local (0bcf36cc2) | aprire le Impostazioni a fine periodo + verboso |
+| Prove simulate | banco QtTest senza radio: C16, risorse, ricercati, bande programmate (104 controlli, tutti passati) | e1f5057e2 | non serve installatore | NBMODES-build/build-tests.sh |
 
 ---
 
@@ -163,7 +169,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | C13 scheda Notifiche come JTDX. 4/12: aggiunte «Other standard message» (colore + evidenzia), RR73/73 (stessa spunta di Colori), testo/sfondo invertiti, Markers (rosso/blu/nascondi carattere AP/altri standard); Show DX tolta, non identificata | 98% | 90% | rc5d; 1.0.1: scheda «Alerts» rinominata «Avvisi sonori» (c'erano due «Notifiche»); «non mostrarli» e «Nascondi gia' lavorati» sono la stessa opzione (verificato) |
 | M1, M2, M4 Multi Answer di MSHV | 90% | 90% | rc5f coda e uno slot; 1.0.1 slot simultanei FT8 come il Fox, SMSG, sblocco; 10% = prova in aria |
 | T1 meno RAM/CPU (GUI -40 MB) | 80% | 80% | rc4k; 1.0.1: onda di trasmissione da 348 a 58 MB (FST4 lunghi tolti), registro dettagliato 12 volte piu' piccolo; secondo giro 3ff27d4 compilato nella 1.3.1; misura sul PC vecchio |
-| T2 ascolto HF a banda larga | 90% | 90% | rc4b + rc4m; manca la segnalazione |
+| T2 ascolto HF a banda larga | 90% | 100% | rc4b + rc4m + b026758d9/298f8b1e7: scheda DX sentiti, spot con conferma, PSK Reporter facoltativo |
 | C15 locatori cambiati (dal registro 1/12: UX7QV, 9A4ZM, PD1UM aggiornati in aria) | 90% | 90% | 1.0.3: un neurone (regressione logistica, pesi a mano) al posto della soglia fissa, segnaposto di CALL3 riconosciuti (es. PM86TF su 447 JA), CALL3-imparati.txt tenuto sopra le fonti quando CALL3.TXT si riscrive; 10% = addestramento su dati veri |
 | D9 FT8/FT4 in tre tempi: fase tardiva sul periodo completo (idea JTDX_CONTEST), PRIORITA' 1/12 20:20 | 95% | 90% | 1.0.1 beta8 a una passata (+3,9%); 1.0.3 MSHV (+2,1%); 1.0.4: anche FT4 (7,5 s) con la stessa catena e terza fonte Decodium (D10); 5% = prova in aria |
 | S7 SDRangel (API REST + I/Q UDP) | 80% | 80% | rc5d; da provare con SDRangel vero |
@@ -198,7 +204,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | **Media delle 67 righe** | **70%** | **69%** | 1.0.3 consegnata il 2/12 alle 01:06 |
 
 ## Tabella commit 3/12 (richiesta IC8TEM: codice, descrizione, % build attuale, % totale, collaudo RX/TX)
-«Build attuale» = **1.3.9-local** (71a1a6ac2; 1.3.3-collaudo da 9a747f68b): contiene tutti i commit di codice del ramo; 4e387d2b4 è uno strumento applicato a mano. Al 3/12 era la **1.2.3 collaudo** (commit a1c51f3, run 47105856069) — conteneva TUTTI i commit del 3/12 + la correzione del fallimento della 1.2.2 (test_displaytext). Non ancora dentro: Layout (card comprimibili/pillole, in corso), R6, L2a, barra. RX = serve collaudo in ricezione; TX = serve collaudo in trasmissione. [aggiornata 3/12 14:30; 4/12: #17, #18, DGRD, Layout, AGC −60 e barra segnati come fatti, vedi colonne]
+«Build attuale» = **1.3.11-local** (0bcf36cc2; 1.3.3-collaudo da 9a747f68b): contiene tutti i commit di codice del ramo; 4e387d2b4 è uno strumento applicato a mano. Al 3/12 era la **1.2.3 collaudo** (commit a1c51f3, run 47105856069) — conteneva TUTTI i commit del 3/12 + la correzione del fallimento della 1.2.2 (test_displaytext). Non ancora dentro: Layout (card comprimibili/pillole, in corso), R6, L2a, barra. RX = serve collaudo in ricezione; TX = serve collaudo in trasmissione. [aggiornata 3/12 14:30; 4/12: #17, #18, DGRD, Layout, AGC −60 e barra segnati come fatti, vedi colonne]
 
 | Codice | Descrizione | % build attuale | % totale | Coll. RX | Coll. TX |
 |---|---|---|---|---|---|
