@@ -9361,14 +9361,14 @@ void MainWindow::guiUpdate()
           if (ui->cbBypass->isChecked()) {
             if (ui->cbCQonly->isChecked()) {
               tx_status_label.setStyleSheet ("QLabel{color: #000000; background-color: #00ffff}");
-              t = " Receiving, Filters On ";
+              t = tr (" Receiving, Filters On ");
             } else {
               tx_status_label.setStyleSheet ("QLabel{color: #000000; background-color: #00ff00}");
-              t = " Receiving, Filters bypassed ";
+              t = tr (" Receiving, Filters bypassed ");
             }
           } else {
             tx_status_label.setStyleSheet ("QLabel{color: #000000; background-color: #00ffff}");
-            t = " Receiving, Filters On ";
+            t = tr (" Receiving, Filters On ");
           }
         } else {
           tx_status_label.setMinimumSize (QSize  {100, 18});

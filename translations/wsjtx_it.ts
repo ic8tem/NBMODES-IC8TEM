@@ -12442,6 +12442,14 @@ Controlla l&apos;antenna</translation>
         <translation>non caricato</translation>
     </message>
     <message>
+        <source> Receiving, Filters On </source>
+        <translation> Ricevendo, filtri accesi </translation>
+    </message>
+    <message>
+        <source> Receiving, Filters bypassed </source>
+        <translation> Ricevendo, filtri scavalcati </translation>
+    </message>
+    <message>
         <source>Activity</source>
         <translation>Attività</translation>
     </message>
