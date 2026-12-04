@@ -97,6 +97,33 @@ void MainWindow::nbmMaCollect (DecodedText const& d)
   for (auto const& sl : m_nbmMaSlots)
     if (sl.call == sender) inSlot = true;
   if (!d.isLowConfidence () || (inSlot && !m_nbmMaSlotRx.contains (sender))) m_nbmMaSlotRx.insert (sender, w.value (2));
+  // IC8TEM-Claude (4/12, log 12:48:49 «IC8TEM WB3BBG R-04» trovato solo dalla fase tardiva, 4,9 s dopo l'inizio
+  // della mia TX: lo slot ripeteva -08 un periodo in piu'). Una riga tardiva sicura per uno slot lo fa avanzare
+  // subito: al periodo dopo parte l'RR73. La TX gia' in aria non si tocca (ripartire a 5 s e' indecodificabile).
+  if (inSlot && m_nbmLateLine && !d.isLowConfidence () && m_nbmMaOn)
+    {
+      static QRegularExpression const lateRpt {R"(^R?[+-][0-9][0-9]$)"};
+      auto const w2 = w.value (2);
+      for (auto& sl : m_nbmMaSlots)
+        {
+          if (sl.call != sender) continue;
+          bool const roger = (w2.startsWith ('R') && (lateRpt.match (w2).hasMatch () || w2 == QLatin1String ("RRR")))
+            || (sl.rFirst && sl.state == 0 && (w2 == QLatin1String ("RR73") || w2 == QLatin1String ("73")));
+          if (roger && (sl.state == 0 || (sl.state == 2 && sl.rr73At != m_nbmMaPeriod)))
+            {
+              if (w2.startsWith ('R') && lateRpt.match (w2).hasMatch ()) sl.rcvd = w2.mid (1);
+              bool const repeat = sl.state == 2;   // non ha copiato il mio RR73: si ripete senza registrare
+              sl.state = 1;
+              sl.tries = 0;
+              sl.logged = sl.logged || repeat || nbmMaRecentlyLogged (sl.call);
+              LOG_INFO ("MULTI ANSWER fase tardiva: " << sender.toStdString () << " " << w2.toStdString ()
+                        << (repeat ? ", ripeto l'RR73" : ", al prossimo periodo RR73"));
+              nbmMaRefresh ();
+            }
+          else if (sl.state == 0 && lateRpt.match (w2).hasMatch () && !w2.startsWith ('R'))
+            sl.rcvd = w2;
+        }
+    }
   if (inSlot) return;
   if (sender == m_hisCall || sender == m_nbmMaTarget) {m_nbmMaHeardTarget = true; return;}
   if (m_nbmMaIgnored.contains (Radio::base_callsign (sender))) return;   // tolto dall'operatore (tasto destro)

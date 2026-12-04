@@ -3874,6 +3874,11 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
         && Radio::base_callsign (w.value (0)) == Radio::base_callsign (m_config.my_callsign ())
         && Radio::base_callsign (w.value (1).remove ('<').remove ('>')) == dx;
       if (lateForMyQso) LOG_INFO ("FASE TARDIVA: riga per il QSO in corso, guida la sequenza: " << decodedtext.message ().toStdString ());
+      // IC8TEM-Claude (4/12, IC8TEM: «ok», passare alla MA quello che trova la fase tardiva): solo se la riga e'
+      // del periodo che la MA ha appena elaborato (se e' gia' arrivato il periodo dopo, cambierebbe il periodo sbagliato)
+      if (m_nbmMaOn && (m_mode == "FT8" || m_mode == "FT4")
+          && decodedtext.string ().left (6).trimmed () == m_nbmMaPeriod)
+        nbmMaCollect (decodedtext);
     }
   if (!m_nbmSecondChannelLine || lateForMyQso)
     auto_sequence (decodedtext, ui->sbFtol->value (), std::numeric_limits<unsigned>::max ());
