@@ -690,11 +690,21 @@ set (LANGUAGES
 foreach (lang_ ${LANGUAGES})
   file (TO_NATIVE_PATH ${CMAKE_SOURCE_DIR}/translations/wsjtx_${lang_}.ts ts_)
   list (APPEND TS_FILES ${ts_})
-  set (qt_translations_ "${QT_TRANSLATIONS_DIR}/qtbase_${lang_}.qm")
+  # IC8TEM-Claude (4/12, L2a): Qt non ha qtbase_zh.qm ma qtbase_zh_CN.qm (cinese semplificato):
+  # si legge quello e si produce comunque qt_zh.qm, il nome che L10nLoader cerca per «zh».
+  # zh_TW resta qtbase_zh_TW (mai il semplificato); pt, sv, et non hanno qtbase e restano in inglese.
+  # I qtbase_*.qm arrivano dal pacchetto MSYS2 mingw-w64-ucrt-x86_64-qt5-translations: se manca,
+  # questo ciclo non aggiunge nulla (dialoghi e pulsanti standard di Qt in inglese).
+  set (qt_lang_ ${lang_})
+  if ("${lang_}" STREQUAL "zh")
+    set (qt_lang_ zh_CN)
+  endif ()
+  set (qt_translations_ "${QT_TRANSLATIONS_DIR}/qtbase_${qt_lang_}.qm")
   if (EXISTS "${qt_translations_}")
     add_custom_command (
       OUTPUT "${CMAKE_BINARY_DIR}/qt_${lang_}.qm"
       COMMAND ${LCONVERT_EXECUTABLE} -o "${CMAKE_BINARY_DIR}/qt_${lang_}.qm" ${qt_translations_}
+      DEPENDS "${qt_translations_}"
       COMMENT "Building required Qt translations for language ${lang_}"
       )
     list (APPEND QM_FILES "${CMAKE_BINARY_DIR}/qt_${lang_}.qm")
