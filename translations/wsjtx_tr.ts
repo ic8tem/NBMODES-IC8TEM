@@ -182,7 +182,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="58"/>
         <source>Full Doppler to DX Grid</source>
-        <translation>DX Grid&apos;ine Tam Doppler</translation>
+        <translation>DX Lokatör&apos;e Tam Doppler</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="68"/>
@@ -10188,12 +10188,12 @@ UDP sunucusu %2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15045"/>
         <source>Reference spectrum measurement stopped; Ref Spec is available</source>
-        <translation>Referans spektrum ölçümü durduruldu; Ref Spec kullanılabilir</translation>
+        <translation>Referans spektrum ölçümü durduruldu; Ref Spek kullanılabilir</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15046"/>
         <source>Reference spectrum saved; Ref Spec is available</source>
-        <translation>Referans spektrum kaydedildi; Ref Spec kullanılabilir</translation>
+        <translation>Referans spektrum kaydedildi; Ref Spek kullanılabilir</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15047"/>
@@ -20653,7 +20653,7 @@ Ekleme ve silme seçenekleri için sağ tıklayın.</translation>
         <location filename="../Configuration.ui" line="5137"/>
         <location filename="../Configuration.ui" line="5140"/>
         <source>DX Call or DX Grid in message</source>
-        <translation>Mesajda DX Çağrı İşareti veya DX Grid</translation>
+        <translation>Mesajda DX Çağrı İşareti veya DX Lokatör</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5257"/>
