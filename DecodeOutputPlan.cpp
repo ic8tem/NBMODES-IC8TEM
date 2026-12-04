@@ -3,6 +3,7 @@
 
 #include "MessageFilter.hpp"
 #include "qt_helpers.hpp"
+#include "Radio.hpp"
 
 #include <QRegularExpression>
 #include <QtMath>
@@ -399,7 +400,12 @@ namespace DecodeOutputPlan
     }
     if (!context.bypass && context.hideNonLotw && context.isLotwUser
         && !deCall.isEmpty () && !deCall.startsWith ('<')
-        && !(context.myCall.size () && message.message ().startsWith (context.myCall + ' '))
+        // IC8TEM-Claude (4/12, «multi answer deve rispondere anche a chi non e' lotw»): chi chiama me resta sempre,
+        // anche come <IC8TEM> o col nominativo base di uno composto (prima solo se il messaggio iniziava con «IC8TEM »)
+        && !(context.myCall.size ()
+             && (' ' + message.message ().remove ('<').remove ('>') + ' ').contains (' ' + context.myCall + ' '))
+        && !(context.myCall.contains ('/')
+             && (' ' + message.message ().remove ('<').remove ('>') + ' ').contains (' ' + Radio::base_callsign (context.myCall) + ' '))
         && !context.isLotwUser (deCall)) {
       decision.filtered = true;
       if (decision.reason.isEmpty()) decision.reason = "non-LoTW filter";

@@ -16,6 +16,7 @@
 #include "MessageBox.hpp"
 #include "JttyMacroEditor.hpp"
 #include "WaitFeaturePolicy.hpp"
+#include "Logger.hpp"
 #include "commons.h"
 #include "echograph.h"
 #include "widegraph.h"
@@ -157,6 +158,15 @@ bool MainWindow::setAutoTxEnabled (bool checked, TxControlOrigin origin, TxEnabl
   bool const ok = installAutoTxEnabled (checked);
   // IC8TEM-Claude (4/12, revisione): solo l'operatore (pulsante Abilita TX, tasti F) sblocca la Caccia dopo uno stop
   if (checked && ok && origin == TxControlOrigin::Local) m_nbmHuntTxBlocked = false;
+  // IC8TEM-Claude (4/12, log 12:47 ZL1RPC/WB3BBG: «ha messo in coda ma ho dovuto cliccare abilita tx ed ha fatto
+  // cq»): con la MA a piu' slot e gente in coda, Abilita TX (o il doppio clic) prepara subito i messaggi per la
+  // coda prima che parta la TX; prima partiva il CQ e la coda si serviva solo al periodo dopo
+  if (checked && ok && origin == TxControlOrigin::Local && m_nbmMaOn && nbmMaSlotsEffective () > 1
+      && !m_nbmMaQueue.isEmpty () && m_nbmMaMultiPeriod == m_nbmMaPeriod && !m_nbmMaPeriod.isEmpty ())
+    {
+      LOG_INFO ("MULTI ANSWER Abilita TX con " << m_nbmMaQueue.size () << " in coda: servo subito la coda invece del CQ");
+      nbmMaMultiStep ();
+    }
   // 4/12: la riga «TX ferma» della card Multi Answer segue subito Abilita TX; a ciclo d'eventi successivo,
   // cosi' vede il blocco gia' ripristinato dalle QScopedValueRollback della fine normale del QSO
   if (m_nbmMaOn) QTimer::singleShot (0, this, [this] {if (m_nbmMaOn) nbmMaRefresh ();});
