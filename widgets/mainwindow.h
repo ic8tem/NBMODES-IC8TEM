@@ -1534,6 +1534,9 @@ private:
   void nbmKstWindow ();
   void nbmKstSettings ();
   void nbmKstApplySettings ();
+  QString nbmKstVhfRoom ();            // 4/12: stanza ON4KST scelta dall'operatore (50 MHz e su), numerazione vera
+  QString nbmKstRoomForBand ();        // 4/12: stanza per la banda attuale (160/80 m -> Low Band), vuota = chat spenta
+  QString m_nbmKstRoom;                // stanza della connessione in corso
   QList<nbm::KstStationRow> nbmKstRows (QList<nbm::KstUser> const& users);
   // #13 EME: chat N0UK in browser esterno (Edge) + finestra Luna/Dgrd locale
   QPointer<QDialog> m_nbmEmeWin;

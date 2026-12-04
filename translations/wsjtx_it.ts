@@ -13130,6 +13130,42 @@ Controlla l&apos;antenna</translation>
         <translation>Messaggio per ON4KST, chat 144 MHz:</translation>
     </message>
     <message>
+        <source>KST chat</source>
+        <translation>Chat KST</translation>
+    </message>
+    <message>
+        <source>The KST chat is meant for 50 MHz and up, plus 160 and 80 m (Low Band room); on the other HF bands it stays off to save resources.</source>
+        <translation>La chat KST è per i 50 MHz e oltre, più 160 e 80 m (stanza Low Band); sulle altre bande HF resta spenta per risparmiare risorse.</translation>
+    </message>
+    <message>
+        <source>Room used from 50 MHz up. On 160 and 80 m the chat goes to the Low Band room by itself.</source>
+        <translation>Stanza usata dai 50 MHz in su. Su 160 e 80 m la chat va da sola nella stanza Low Band.</translation>
+    </message>
+    <message>
+        <source>KST chat settings</source>
+        <translation>Impostazioni chat KST</translation>
+    </message>
+    <message>
+        <source>Chat group</source>
+        <translation>Stanza della chat</translation>
+    </message>
+    <message>
+        <source>Users command</source>
+        <translation>Comando elenco utenti</translation>
+    </message>
+    <message>
+        <source>connecting…</source>
+        <translation>connessione…</translation>
+    </message>
+    <message>
+        <source>saved in the system keychain</source>
+        <translation>salvata nel portachiavi di sistema</translation>
+    </message>
+    <message>
+        <source>for this session only</source>
+        <translation>solo per questa sessione</translation>
+    </message>
+    <message>
         <source>No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, Tools › Aircraft scatter switched on).</source>
         <translation>Nessuna finestra di aircraft scatter verso il DX nei prossimi 15 minuti (servono nominativo e locatore del DX, Strumenti › Aircraft scatter acceso).</translation>
     </message>

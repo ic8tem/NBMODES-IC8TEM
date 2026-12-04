@@ -7441,7 +7441,7 @@ void MainWindow::nbmKstApplySettings ()
   nbm::KstSettings s;
   s.server = m_settings->value ("NBM/KST/Server", "www.on4kst.info:23000").toString ();
   s.callsign = m_config.my_callsign ();
-  s.chatGroup = m_settings->value ("NBM/KST/Group", "3").toString ();
+  s.chatGroup = m_nbmKstRoom.isEmpty () ? nbmKstVhfRoom () : m_nbmKstRoom;
   s.usersCommand = m_settings->value ("NBM/KST/UsersCommand", "/show users").toString ();
   s.name = m_settings->value ("NBM/KST/Name").toString ();
   s.qth = m_config.my_grid ();
@@ -7498,16 +7498,69 @@ QList<nbm::KstStationRow> MainWindow::nbmKstRows (QList<nbm::KstUser> const& use
   return rows;
 }
 
+// IC8TEM-Claude (4/12): stanze della chat ON4KST come le numera il menu telnet («Your choice»), verificate su
+// on4kst.info (login.php), QLog (KSTChat.cpp) e colrdx. Attenzione: il sito web usa 4 = Low Band e 5 = EME,
+// il telnet (che usiamo) il contrario. La vecchia lista del programma era sbagliata (3 era «144 MHz R1», ma per il
+// server e' Microwave).
+namespace
+{
+  struct KstRoom {char const * num; char const * label;};
+  KstRoom const kKstRooms[] = {
+    {"1", "50/70 MHz"}, {"2", "144/432 MHz (IARU R1)"}, {"3", "Microwave"}, {"4", "EME/JT65"},
+    {"5", "Low Band (160-80 m)"}, {"6", "50 MHz IARU R3"}, {"7", "50 MHz IARU R2"}, {"8", "144/432 MHz IARU R2"},
+    {"9", "144/432 MHz IARU R3"}, {"10", "kHz (2200-630 m)"}, {"11", "WARC (30, 17, 12 m)"}, {"12", "28 MHz"},
+    {"13", "40 MHz (8 m)"}};
+}
+
+QString MainWindow::nbmKstVhfRoom ()
+{
+  if (m_settings->contains ("NBM/KST/Room")) return m_settings->value ("NBM/KST/Room").toString ();
+  // migrazione dalla vecchia lista (NBM/KST/Group) alla numerazione vera del server
+  static QHash<QString, QString> const old2new {{"1", "1"}, {"2", "1"}, {"3", "2"}, {"4", "8"}, {"5", "9"}, {"6", "3"}, {"7", "1"}};
+  auto const old = m_settings->value ("NBM/KST/Group", "3").toString ().trimmed ();
+  auto const room = old2new.value (old, "2");
+  m_settings->setValue ("NBM/KST/Room", room);
+  LOG_INFO ("KST: stanza migrata dalla vecchia lista: " << old.toStdString () << " -> " << room.toStdString ());
+  return room;
+}
+
+QString MainWindow::nbmKstRoomForBand ()
+{
+  auto const rx = m_operatingFrequency.rx ();
+  // IC8TEM 4/12: «c'e' anche la chat on4kst 80 e 160»: su 160 e 80 m la stanza Low Band (5), sul resto
+  // dell'HF la chat resta spenta (risparmio risorse, #8/T1); da 50 MHz in su la stanza scelta nelle impostazioni
+  if ((rx >= 1800000 && rx <= 2000000) || (rx >= 3500000 && rx <= 4000000)) return QStringLiteral ("5");
+  if (rx >= 50000000) return nbmKstVhfRoom ();
+  return {};
+}
+
 void MainWindow::nbmKstWindow ()
 {
-  // #8 gated >=50 MHz (T1): su HF resta spenta per risparmiare risorse
-  if (m_operatingFrequency.rx () < 50000000)
+  // #8 gated >=50 MHz (T1): su HF resta spenta per risparmiare risorse (4/12: tranne 160 e 80 m, stanza Low Band)
+  auto const room = nbmKstRoomForBand ();
+  if (room.isEmpty ())
     {
       QMessageBox::information (this, tr ("KST chat"),
-        tr ("The KST chat is meant for 50 MHz and up; on HF it stays off to save resources."));
+        tr ("The KST chat is meant for 50 MHz and up, plus 160 and 80 m (Low Band room); on the other HF bands it stays off to save resources."));
       return;
     }
-  if (m_nbmKstWin) {m_nbmKstWin->show (); m_nbmKstWin->raise (); return;}
+  if (m_nbmKstWin)
+    {
+      // cambiata banda con la chat aperta: ci si ricollega alla stanza giusta
+      if (m_nbmKst && room != m_nbmKstRoom)
+        {
+          LOG_INFO ("KST: cambio stanza " << m_nbmKstRoom.toStdString () << " -> " << room.toStdString ());
+          m_nbmKstRoom = room;
+          m_nbmKst->disconnectFromChat ();
+          nbmKstApplySettings ();
+          m_nbmKstWin->setState (tr ("connecting…"));
+          m_nbmKst->connectToChat ();
+        }
+      m_nbmKstWin->show ();
+      m_nbmKstWin->raise ();
+      return;
+    }
+  m_nbmKstRoom = room;
   auto * dlg = new nbm::KstDialog {this};
   m_nbmKstWin = dlg;
   dlg->setAttribute (Qt::WA_DeleteOnClose);
@@ -7534,10 +7587,9 @@ void MainWindow::nbmKstSettings ()
   auto * form = new QFormLayout {&d};
   auto * server = new QLineEdit {m_settings->value ("NBM/KST/Server", "www.on4kst.info:23000").toString (), &d};
   auto * group = new QComboBox {&d};
-  group->setEditable (true);
-  group->addItems ({"1  50/70 MHz R1", "2  50 MHz worldwide", "3  144 MHz R1", "4  144 MHz R2",
-                    "5  144 MHz R3", "6  Microwave", "7  50 MHz R1 digi"});
-  group->setCurrentText (m_settings->value ("NBM/KST/Group", "3").toString ());
+  for (auto const& r : kKstRooms) group->addItem (QStringLiteral ("%1  %2").arg (QLatin1String {r.num}, QLatin1String {r.label}), QLatin1String {r.num});
+  group->setCurrentIndex (qMax (0, group->findData (nbmKstVhfRoom ())));
+  group->setToolTip (tr ("Room used from 50 MHz up. On 160 and 80 m the chat goes to the Low Band room by itself."));
   auto * users = new QLineEdit {m_settings->value ("NBM/KST/UsersCommand", "/show users").toString (), &d};
   auto * name = new QLineEdit {m_settings->value ("NBM/KST/Name").toString (), &d};
   auto * pass = new QLineEdit {&d};
@@ -7554,7 +7606,8 @@ void MainWindow::nbmKstSettings ()
   connect (bb, &QDialogButtonBox::rejected, &d, &QDialog::reject);
   if (d.exec () != QDialog::Accepted) return;
   m_settings->setValue ("NBM/KST/Server", server->text ().trimmed ());
-  m_settings->setValue ("NBM/KST/Group", group->currentText ().trimmed ().section (' ', 0, 0));
+  m_settings->setValue ("NBM/KST/Room", group->currentData ().toString ());
+  m_nbmKstRoom = nbmKstRoomForBand ();   // la prossima connessione usa la stanza aggiornata
   m_settings->setValue ("NBM/KST/UsersCommand", users->text ().trimmed ());
   m_settings->setValue ("NBM/KST/Name", name->text ().trimmed ());
   if (!pass->text ().isEmpty () && nbm::keychain::available ())
