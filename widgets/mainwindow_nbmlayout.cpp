@@ -119,6 +119,7 @@
 #include "astro.h"
 #include "NbmRigServer.hpp"
 #include "NbmCluster.hpp"
+#include "NbmDxSummit.hpp"   // IC8TEM-Claude (4/12, JTDX-2): spot su dxsummit.fi
 #include "NbmPingDisplay.hpp"
 #include "NbmMshvEngine.hpp"
 #include "nbm_ms_txgen.hpp"
@@ -4709,9 +4710,19 @@ void MainWindow::nbmSetupCluster ()
       if (text.trimmed ().isEmpty ()) return;
       auto * a = menu->addAction (tr ("Spot to DX cluster…"));
       connect (a, &QAction::triggered, this, [this, text] {nbmClusterSpotDialog (text);});
+      // IC8TEM-Claude (4/12, JTDX-2): seconda voce per DXSummit, solo se l'operatore l'ha abilitata
+      // (l'aggancio del menu e' uno solo: va aggiunta qui, non con un secondo setNbmContextHook)
+      if (m_settings->value ("NBM/DxSummit/Enabled", false).toBool ())
+        {
+          auto * d = menu->addAction (tr ("Spot to DXSummit…"));
+          connect (d, &QAction::triggered, this, [this, text] {nbmClusterSpotDialog (text, true);});
+        }
     };
   ui->decodedTextBrowser->setNbmContextHook (hook);
   ui->decodedTextBrowser2->setNbmContextHook (hook);
+  // IC8TEM-Claude (4/12, JTDX-2): prova della finestra DXSummit (non invia nulla in NBM_TEST_GUI)
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_DXSUMMIT_DEMO"))
+    QTimer::singleShot (4000, this, [this] {nbmClusterSpotDialog ("133100 -12  0.2 1500 ~  CQ SP9ABC KN09", true);});
   if (m_settings->value ("NBM/Cluster/Connected", false).toBool ()
       && !m_settings->value ("NBM/Cluster/Server").toString ().isEmpty ()
       && !qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
@@ -4981,6 +4992,12 @@ void MainWindow::nbmClusterSettings ()
   brow->addWidget (useBackup);
   brow->addWidget (backup, 1);
   v->addLayout (brow);
+  // IC8TEM-Claude (4/12, JTDX-2): abilita la voce "Spot to DXSummit…" sulle decodifiche (spenta di base, come in JTDX)
+  auto * dxSummit = new QCheckBox {tr ("Enable DXSummit spotting"), &dlg};
+  dxSummit->setChecked (m_settings->value ("NBM/DxSummit/Enabled", false).toBool ());
+  dxSummit->setToolTip (tr ("Adds \"Spot to DXSummit…\" to the right-click menu of the decodes. "
+                            "A spot is sent to dxsummit.fi only after you confirm it."));
+  v->addWidget (dxSummit);
   auto * result = new QLabel {&dlg};
   result->setObjectName ("nbmMuted");
   v->addWidget (result);
@@ -5019,6 +5036,7 @@ void MainWindow::nbmClusterSettings ()
   m_settings->setValue ("NBM/Cluster/AutoReconnect", reconnect->isChecked ());
   m_settings->setValue ("NBM/Cluster/UseBackup", useBackup->isChecked ());
   m_settings->setValue ("NBM/Cluster/Backup", backup->text ().trimmed ());
+  m_settings->setValue ("NBM/DxSummit/Enabled", dxSummit->isChecked ());   // IC8TEM-Claude (4/12, JTDX-2)
   auto cs = m_nbmCluster->settings ();
   cs.password = pass->text ();
   m_nbmCluster->setSettings (cs);
@@ -5036,9 +5054,10 @@ void MainWindow::nbmClusterSettings ()
   LOG_INFO ("DX cluster: impostazioni salvate, server " << server->currentText ());
 }
 
-void MainWindow::nbmClusterSpotDialog (QString const& decodedLine)
+void MainWindow::nbmClusterSpotDialog (QString const& decodedLine, bool dxSummit)
 {
   QString call, grid, snr;
+  int audioHz {0};
   if (!decodedLine.trimmed ().isEmpty ())
     {
       DecodedText dt {decodedLine};
@@ -5047,12 +5066,16 @@ void MainWindow::nbmClusterSpotDialog (QString const& decodedLine)
       static QRegularExpression const gridRe {"^[A-R]{2}[0-9]{2}([A-X]{2})?$"};
       if (grid == "RR73" || !gridRe.match (grid).hasMatch ()) grid.clear ();
       snr = QString {"%1"}.arg (dt.snr (), 0);
+      audioHz = dt.frequencyOffset ();
     }
-  double const kHz = m_operatingFrequency.rx () / 1000.0;
+  // IC8TEM-Claude (4/12, JTDX-2): per DXSummit la frequenza e' quella vera del segnale
+  // (dial + offset audio), come in JTDX; per il cluster resta la sola dial come prima
+  double const kHz = m_operatingFrequency.rx () / 1000.0 + (dxSummit && audioHz > 0 ? audioHz / 1000.0 : 0.0);
+  QString const destination = dxSummit ? tr ("Spot to DXSummit") : tr ("Spot to DX cluster");
   QDialog dlg {this};
-  dlg.setWindowTitle (tr ("Spot to DX cluster"));
+  dlg.setWindowTitle (destination);
   auto * v = new QVBoxLayout {&dlg};
-  auto * title = new QLabel {QString {"📡 "} + tr ("Spot to DX cluster"), &dlg};
+  auto * title = new QLabel {QString {"📡 "} + destination, &dlg};
   title->setObjectName ("nbmCardTitle");
   v->addWidget (title);
   auto * row = new QHBoxLayout;
@@ -5074,25 +5097,75 @@ void MainWindow::nbmClusterSpotDialog (QString const& decodedLine)
     });
   v->addWidget (withSnr);
   auto const srv = m_settings->value ("NBM/Cluster/Server").toString ();
-  auto * info = new QLabel {tr ("Cluster: %1 · as %2").arg (srv.isEmpty () ? tr ("not set") : srv, m_nbmCluster->settings ().callsign), &dlg};
+  auto const myCall = m_config.my_callsign ().trimmed ().toUpper ();
+  auto * info = new QLabel {dxSummit ? tr ("dxsummit.fi · as %1").arg (myCall.isEmpty () ? tr ("not set") : myCall)
+                                     : tr ("Cluster: %1 · as %2").arg (srv.isEmpty () ? tr ("not set") : srv, m_nbmCluster->settings ().callsign), &dlg};
   info->setObjectName ("nbmMuted");
   v->addWidget (info);
+  QLabel * preview {nullptr};
+  if (dxSummit)
+    {
+      // IC8TEM-Claude (4/12, JTDX-2): DXSummit accetta un commento corto in ASCII; anteprima del testo esatto
+      comment->setMaxLength (nbm::DxSummit::kMaxInfoLength);
+      comment->setText (comment->text ().left (nbm::DxSummit::kMaxInfoLength));
+      preview = new QLabel {&dlg};
+      preview->setTextInteractionFlags (Qt::TextSelectableByMouse);
+      v->addWidget (preview);
+    }
   auto * buttons = new QHBoxLayout;
   buttons->addStretch (1);
   auto * send = new QPushButton {tr ("Send spot"), &dlg};
   auto * cancel = new QPushButton {tr ("Cancel"), &dlg};
   send->setDefault (true);
-  // sempre attivo: se il cluster non e' collegato, si collega e manda lo spot dopo il login
-  send->setEnabled (!srv.isEmpty () || qEnvironmentVariableIsSet ("NBM_CLUSTER_DEMO"));
-  if (srv.isEmpty ()) send->setToolTip (tr ("Choose the cluster in Tools › DX cluster…"));
-  else if (!m_nbmCluster->isConnected ()) send->setToolTip (tr ("Not connected now: it connects and sends the spot after the login"));
+  if (dxSummit)
+    {
+      // si invia solo con il proprio nominativo e il call DX compilati
+      auto const refresh = [=] {
+          preview->setText (tr ("Spot text preview: %1").arg (QString {"%1 %2 %3"}.arg (c->text ().trimmed ().toUpper (),
+                                                                                       f->text ().trimmed (), comment->text ().trimmed ())));
+          send->setEnabled (!myCall.isEmpty () && !c->text ().trimmed ().isEmpty ());
+        };
+      connect (c, &QLineEdit::textChanged, &dlg, refresh);
+      connect (f, &QLineEdit::textChanged, &dlg, refresh);
+      connect (comment, &QLineEdit::textChanged, &dlg, refresh);
+      refresh ();
+      if (myCall.isEmpty ()) send->setToolTip (tr ("Set your callsign in Settings › General"));
+    }
+  else
+    {
+      // sempre attivo: se il cluster non e' collegato, si collega e manda lo spot dopo il login
+      send->setEnabled (!srv.isEmpty () || qEnvironmentVariableIsSet ("NBM_CLUSTER_DEMO"));
+      if (srv.isEmpty ()) send->setToolTip (tr ("Choose the cluster in Tools › DX cluster…"));
+      else if (!m_nbmCluster->isConnected ()) send->setToolTip (tr ("Not connected now: it connects and sends the spot after the login"));
+    }
   buttons->addWidget (send);
   buttons->addWidget (cancel);
   v->addLayout (buttons);
   connect (send, &QPushButton::clicked, &dlg, &QDialog::accept);
   connect (cancel, &QPushButton::clicked, &dlg, &QDialog::reject);
-  if (qEnvironmentVariableIsSet ("NBM_CLUSTER_DEMO")) QTimer::singleShot (30000, &dlg, &QDialog::reject);
+  if (qEnvironmentVariableIsSet ("NBM_CLUSTER_DEMO") || qEnvironmentVariableIsSet ("NBM_DXSUMMIT_DEMO"))
+    QTimer::singleShot (30000, &dlg, &QDialog::reject);
   if (dlg.exec () != QDialog::Accepted || c->text ().trimmed ().isEmpty ()) return;
+  if (dxSummit)
+    {
+      // IC8TEM-Claude (4/12, JTDX-2): solo dopo la conferma dell'operatore; creato al primo uso
+      if (!m_nbmDxSummit)
+        {
+          m_nbmDxSummit = new nbm::DxSummit {&m_network_manager, this};
+          connect (m_nbmDxSummit, &nbm::DxSummit::result, this, [this] (bool ok, QString const& detail) {
+              statusBar ()->showMessage (ok ? tr ("DXSummit: spot sent") : tr ("DXSummit: spot not sent (%1)").arg (detail), 8000);
+            });
+        }
+      LOG_INFO ("DXSummit: spot " << c->text () << ' ' << f->text () << ' ' << comment->text ());
+      auto const why = m_nbmDxSummit->sendDxSummitSpot (myCall, c->text (), f->text ().replace (',', '.').toDouble (),
+                                                        comment->text ());
+      if (!why.isEmpty ())
+        {
+          LOG_INFO ("DXSummit: spot non inviato: " << why);
+          statusBar ()->showMessage (tr ("DXSummit: spot not sent (%1)").arg (why), 8000);
+        }
+      return;
+    }
   LOG_INFO ("DX cluster: spot " << f->text () << ' ' << c->text () << ' ' << comment->text ());
   m_nbmCluster->sendSpot (f->text ().replace (',', '.').toDouble (), c->text ().trimmed ().toUpper (), comment->text ().trimmed ());
 }

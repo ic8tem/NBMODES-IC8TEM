@@ -13070,6 +13070,42 @@ Controlla l&apos;antenna</translation>
         <translation>Spot al DX cluster…</translation>
     </message>
     <message>
+        <source>Spot to DXSummit</source>
+        <translation>Spot su DXSummit</translation>
+    </message>
+    <message>
+        <source>Spot to DXSummit…</source>
+        <translation>Spot su DXSummit…</translation>
+    </message>
+    <message>
+        <source>Enable DXSummit spotting</source>
+        <translation>Abilita gli spot su DXSummit</translation>
+    </message>
+    <message>
+        <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
+        <translation>Aggiunge &quot;Spot su DXSummit…&quot; al menu del tasto destro sulle decodifiche. Lo spot va a dxsummit.fi solo dopo la tua conferma.</translation>
+    </message>
+    <message>
+        <source>DXSummit: spot sent</source>
+        <translation>DXSummit: spot inviato</translation>
+    </message>
+    <message>
+        <source>DXSummit: spot not sent (%1)</source>
+        <translation>DXSummit: spot non inviato (%1)</translation>
+    </message>
+    <message>
+        <source>Spot text preview: %1</source>
+        <translation>Anteprima dello spot: %1</translation>
+    </message>
+    <message>
+        <source>dxsummit.fi · as %1</source>
+        <translation>dxsummit.fi · come %1</translation>
+    </message>
+    <message>
+        <source>Set your callsign in Settings › General</source>
+        <translation>Imposta il tuo nominativo in Impostazioni › Generale</translation>
+    </message>
+    <message>
         <source>Startup commands</source>
         <translation>Comandi all&apos;avvio</translation>
     </message>

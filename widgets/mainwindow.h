@@ -138,7 +138,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 
 //--------------------------------------------------------------- MainWindow
 namespace nbm {class PskHeard; class PskValidate; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch; class KstChat; class KstDialog; struct KstUser; struct KstStationRow;}
-namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload;}
+namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class DxSummit;}
 namespace Ui {
 class MainWindow;
 }
@@ -1552,6 +1552,7 @@ private:
   nbm::TciServer * m_nbmTciServer {nullptr};   // R7
   nbm::DecodeFilter m_nbmFilter;   // G4 popup 13
   nbm::ClusterClient * m_nbmCluster {nullptr};   // G4 popup 5, 10, 11
+  nbm::DxSummit * m_nbmDxSummit {nullptr};       // IC8TEM-Claude (4/12, JTDX-2): spot su DXSummit, creato al primo uso
 
   // 1.1.1 (bozzetto approvato 2/12 10:56): 5 nuove funzioni con interfaccia
   void nbmSetupNewFeatures ();
@@ -1593,7 +1594,7 @@ private:
   void nbmEmeTemps ();
   bool nbmMoonData (QString const& hisgrid, double * azMoon, double * elMoon, double * elDx, double * dgrd);
   void nbmClusterRefresh ();
-  void nbmClusterSpotDialog (QString const& decodedLine);
+  void nbmClusterSpotDialog (QString const& decodedLine, bool dxSummit = false);   // IC8TEM-Claude (4/12, JTDX-2): dxSummit = spot su dxsummit.fi
   void nbmApplyClusterSettings ();
   void nbmImportMshv ();   // G4 popup 6
   void nbmResourcesWindow ();   // T1: Aiuto › Risorse

@@ -231,6 +231,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmWspr.cpp
   widgets/NbmRigServer.cpp
   widgets/NbmCluster.cpp
+  widgets/NbmDxSummit.cpp
   widgets/NbmKeychain.cpp
   widgets/NbmUpdater.cpp
   widgets/NbmLiveTropo.cpp
