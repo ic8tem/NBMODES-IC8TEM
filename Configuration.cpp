@@ -5433,6 +5433,7 @@ void Configuration::impl::cat_auto_detect ()
 }
 
 void Configuration::nbm_set_prefill (QVariantMap const& values) {m_->nbm_prefill_ = values;}
+QVariantMap Configuration::nbm_prefill () const {return m_->nbm_prefill_;}
 
 void Configuration::impl::nbm_apply_prefill ()
 {
@@ -5500,6 +5501,8 @@ void Configuration::impl::nbm_apply_prefill ()
   if (v.contains ("psk_reporter")) ui_->psk_reporter_check_box->setChecked (v["psk_reporter"].toBool ());
   if (v.contains ("prompt_to_log")) ui_->prompt_to_log_check_box->setChecked (v["prompt_to_log"].toBool ());
   if (v.contains ("autolog")) ui_->cbAutoLog->setChecked (v["autolog"].toBool ());
+  // IC8TEM-Claude (4/12, import impostazioni): va con autolog, ne decide il significato (logqso.cpp)
+  if (v.contains ("contesting_only")) ui_->cbContestingOnly->setChecked (v["contesting_only"].toBool ());
   if (v.contains ("rig") && ui_->rig_combo_box->findText (v["rig"].toString (), Qt::MatchFixedString) < 0)
     LOG_INFO ("Impostazioni: radio importata \"" << v["rig"].toString () << "\" non presente nell'elenco, lasciata com'era");
   LOG_INFO ("Impostazioni: valori importati gia' compilati (" << v.keys ().join (", ") << "), da confermare con OK");

@@ -7,6 +7,7 @@
 #include <QBrush>
 #include <QColor>
 #include <QComboBox>
+#include <QCryptographicHash>
 #include <QDateTime>
 #include <QDialog>
 #include <QDialogButtonBox>
@@ -55,7 +56,7 @@ namespace
     "MyCall", "MyGrid", "Region", "SoundInName", "AudioInputChannel", "SoundOutName", "AudioOutputChannel",
     "Rig", "CATSerialPort", "CATNetworkPort", "CATUSBPort", "CATTCIPort", "CATSerialRate", "CATDataBits",
     "CATStopBits", "CATHandshake", "PTTMethod", "PTTport", "SplitMode", "Polling", "UDPServer", "UDPServerPort",
-    "PSKReporter", "PromptToLog", "AutoLog", "AutoQSOLogging"};
+    "PSKReporter", "PromptToLog", "AutoLog", "AutoQSOLogging", "ContestingOnly"};
 
   // ---------------------------------------------------------------- dove cercare (da YA-GT)
   QStringList defaultConfigBases ()
@@ -163,6 +164,18 @@ namespace
   {
     s.replace (QRegularExpression {"[^A-Za-z0-9_.-]+"}, "_");
     return s;
+  }
+
+  // IC8TEM-Claude (4/12, import impostazioni): impronta breve del percorso completo della sorgente,
+  // nel nome della copia: due file con la stessa etichetta e lo stesso nome (es. un altro WSJT-X.ini
+  // scelto a mano, due cartelle MSHV_2.76 in posti diversi) non finiscono mai sulla stessa copia
+  QString pathTag (QString const& path)
+  {
+    auto p = QDir::cleanPath (QFileInfo {path}.absoluteFilePath ());
+#ifdef Q_OS_WIN
+    p = p.toLower ();
+#endif
+    return QString::fromLatin1 (QCryptographicHash::hash (p.toUtf8 (), QCryptographicHash::Sha1).toHex ().left (8));
   }
 
   // copia del file sorgente: QFile::copy lo apre solo in lettura
@@ -304,6 +317,8 @@ namespace
     QString label, oldText, newText, note;
     QString prefillKey;
     QVariant prefillValue;
+    QVariantMap extraPrefill;   // altre chiavi che vanno insieme a prefillKey (es. contesting_only con autolog)
+    QString catPortType;        // solo per "CAT port": tipo di porta del rig della sorgente
     QString nbmKey;          // chiavi NBM/... di NBMODES, scritte direttamente
     QVariant nbmValue;
     bool importable {true};
@@ -338,7 +353,7 @@ namespace
     L.label = src.label;
     L.file = src.path;
     QString err;
-    L.copy = copyInto (src.path, QDir {backupDir}.absoluteFilePath (safeName (src.label) + "-" + QFileInfo {src.path}.fileName ()), &err);
+    L.copy = copyInto (src.path, QDir {backupDir}.absoluteFilePath (safeName (src.label) + "-" + pathTag (src.path) + "-" + QFileInfo {src.path}.fileName ()), &err);
     if (L.copy.isEmpty ())
       {
         L.error = err;
@@ -469,6 +484,7 @@ namespace
           it.note = TR::tr ("goes with the radio model: check it by hand");
         it.prefillKey = "cat_port";
         it.prefillValue = it.newText;
+        it.catPortType = portType;
         add (it);
       }
     if (portType == "serial")
@@ -606,8 +622,30 @@ namespace
       };
     boolItem (TR::tr ("Spot to PSK Reporter"), "PSKReporter", false, "psk_reporter");
     boolItem (TR::tr ("Prompt me to log QSO"), "PromptToLog", false, "prompt_to_log");
-    if (vals.contains ("AutoLog")) boolItem (TR::tr ("Log QSO automatically"), "AutoLog", true, "autolog");
-    else boolItem (TR::tr ("Log QSO automatically"), "AutoQSOLogging", true, "autolog", "AutoLog");   // JTDX
+    // IC8TEM-Claude (4/12, import impostazioni): AutoLog da solo non basta, in NBMODES (come in WSJT-X)
+    // registra senza chiedere fuori dai contest solo con ContestingOnly spento: si importano insieme.
+    // WSJT-X: AutoLog + ContestingOnly (default true); JTDX: AutoQSOLogging registra sempre, quindi
+    // ContestingOnly = false quando e' acceso.
+    if (vals.contains ("AutoLog") || vals.contains ("AutoQSOLogging"))
+      {
+        bool const jtdx = !vals.contains ("AutoLog");
+        bool const b = vals.value (jtdx ? "AutoQSOLogging" : "AutoLog").toBool ();
+        bool const contest = jtdx ? !b : vals.value ("ContestingOnly", true).toBool ();
+        bool const oldB = oldv ("AutoLog", true).toBool ();
+        bool const oldContest = oldv ("ContestingOnly", true).toBool ();
+        auto txt = [] (bool on, bool contestOnly) {
+            return !on ? onOff (false) : contestOnly ? TR::tr ("on, contests only") : TR::tr ("on, every QSO");
+          };
+        Item it;
+        it.label = TR::tr ("Log QSO automatically");
+        it.newText = txt (b, contest);
+        it.oldText = txt (oldB, oldContest);
+        it.safe = true;
+        it.prefillKey = "autolog";
+        it.prefillValue = b;
+        it.extraPrefill["contesting_only"] = contest;
+        add (it);
+      }
 
     if (scan.frequencyList)
       {
@@ -650,7 +688,7 @@ namespace
         return L;
       }
     QString err;
-    L.copy = QDir {backupDir}.absoluteFilePath ("MSHV-" + safeName (QFileInfo {src.path}.fileName ()));
+    L.copy = QDir {backupDir}.absoluteFilePath ("MSHV-" + safeName (QFileInfo {src.path}.fileName ()) + "-" + pathTag (L.file));
     QMap<QString, QString> values;
     for (auto const name : {"ms_settings", "ms_macros", "ms_stinfonet", "ms_start"})
       {
@@ -755,11 +793,17 @@ namespace
           it.label = TR::tr ("CAT port");
           it.newText = port;
           it.oldText = oldv ("CATSerialPort").toString ();
-          it.safe = present;
-          it.note = present ? TR::tr ("choose the radio model by hand if it is not the right one")
-                            : warn (TR::tr ("%1 not found on this computer: tick it only if you will connect it").arg (port));
+          // IC8TEM-Claude (4/12, import impostazioni): senza il modello riconosciuto la COM finirebbe
+          // nella porta della radio attuale di NBMODES: spuntata di default solo se anche quella e' seriale
+          QString nbmType;
+          config.nbm_rig_lookup (config.rig_name (), &nbmType);
+          it.safe = present && (!rig.isEmpty () || nbmType == "serial");
+          it.note = !present ? warn (TR::tr ("%1 not found on this computer: tick it only if you will connect it").arg (port))
+            : rig.isEmpty () && nbmType != "serial" ? warn (TR::tr ("the NBMODES radio does not use a serial port: choose the radio model by hand first"))
+            : TR::tr ("choose the radio model by hand if it is not the right one");
           it.prefillKey = "cat_port";
           it.prefillValue = port;
+          it.catPortType = "serial";
           add (it);
         }
         bool num {false};
@@ -854,8 +898,11 @@ namespace
           it.newText = QString::number (port);
           it.oldText = settings->value ("NBM/RigctldPort", 4532).toString ();
           it.importable = port > 0 && port < 65536;
-          it.safe = it.importable;
-          it.note = TR::tr ("rigctld server, Tools menu");
+          // IC8TEM-Claude (4/12, import impostazioni): non passa dalle Impostazioni (si salva subito,
+          // Annulla non lo scarta): mai spuntata di default, e la nota lo dice
+          it.safe = false;
+          it.note = it.importable ? warn (TR::tr ("rigctld server, Tools menu: saved at once (not through Settings), used from the next start"))
+                                  : warn (TR::tr ("not a valid port"));
           it.nbmKey = "NBM/RigctldPort";
           it.nbmValue = port;
           add (it);
@@ -1088,22 +1135,72 @@ namespace nbm
         return false;
       }
 
+    // IC8TEM-Claude (4/12, import impostazioni): i valori ancora in attesa da un'importazione
+    // precedente (primo avvio, pulsante premuto due volte) restano: quelli nuovi si aggiungono sopra
+    auto const pending = config.nbm_prefill ();
     QVariantMap prefill;
-    QStringList done;
+    QStringList proposed, savedNow, skipped;
+    QString catPortType, catLine;
     for (int i : chosen)
       {
         auto const& it = current.items[i];
-        if (!it.prefillKey.isEmpty ()) prefill[it.prefillKey] = it.prefillValue;
-        if (!it.nbmKey.isEmpty ()) settings->setValue (it.nbmKey, it.nbmValue);
-        done << QString {"%1 %2 -> %3"}.arg (it.label, it.oldText.isEmpty () ? QString {"-"} : it.oldText, it.newText);
+        auto const line = QString {"%1 %2 -> %3"}.arg (it.label, it.oldText.isEmpty () ? QString {"-"} : it.oldText, it.newText);
+        if (!it.prefillKey.isEmpty ())
+          {
+            prefill[it.prefillKey] = it.prefillValue;
+            for (auto e = it.extraPrefill.constBegin (); e != it.extraPrefill.constEnd (); ++e) prefill[e.key ()] = e.value ();
+            if (it.prefillKey == "cat_port") {catPortType = it.catPortType; catLine = line;}
+            proposed << line;
+          }
+        if (!it.nbmKey.isEmpty ())
+          {
+            settings->setValue (it.nbmKey, it.nbmValue);
+            savedNow << line;
+          }
+      }
+    // la porta CAT va nel campo del tipo di porta della radio che sara' in uso: se la radio non
+    // arriva con questa importazione (o con una in attesa) e quella di NBMODES usa un altro tipo
+    // di porta, la COM finirebbe per es. nell'indirizzo TCI: non si importa
+    if (prefill.contains ("cat_port"))
+      {
+        auto const rig = prefill.contains ("rig") ? prefill["rig"].toString ()
+          : pending.contains ("rig") ? pending["rig"].toString () : config.rig_name ();
+        QString nbmType;
+        config.nbm_rig_lookup (rig, &nbmType);
+        if (!catPortType.isEmpty () && nbmType != catPortType)
+          {
+            proposed.removeOne (catLine);
+            skipped << catLine;
+            prefill.remove ("cat_port");
+            LOG_INFO ("Importazione impostazioni: porta CAT non importata, la radio " << rig << " usa un altro tipo di porta ("
+                      << nbmType << " invece di " << catPortType << ")");
+          }
       }
     LOG_INFO ("Importazione impostazioni da " << current.program << " (" << current.file << "): copie in " << backupDir
-              << "; scelte: " << done.join ("; ") << "; non scelte: " << (notChosen.isEmpty () ? QString {"-"} : notChosen.join (", ")));
-    if (!prefill.isEmpty ()) config.nbm_set_prefill (prefill);
+              << "; proposte alle Impostazioni (valgono solo con OK): " << (proposed.isEmpty () ? QString {"-"} : proposed.join ("; "))
+              << "; salvate subito: " << (savedNow.isEmpty () ? QString {"-"} : savedNow.join ("; "))
+              << "; non importate: " << (skipped.isEmpty () ? QString {"-"} : skipped.join ("; "))
+              << "; non scelte: " << (notChosen.isEmpty () ? QString {"-"} : notChosen.join (", ")));
+    if (!prefill.isEmpty ())
+      {
+        auto merged = pending;
+        for (auto p = prefill.constBegin (); p != prefill.constEnd (); ++p) merged[p.key ()] = p.value ();
+        config.nbm_set_prefill (merged);
+        if (!pending.isEmpty ())
+          LOG_INFO ("Importazione impostazioni: aggiunte ai valori gia' in attesa, in tutto: " << merged.keys ().join (", "));
+      }
 
-    auto msg = prefill.isEmpty () ? tr ("Done.")
-      : firstRun ? tr ("The chosen values will be filled in Settings: press \"Open settings\", check them and press OK to keep them (Cancel discards them).\nThe radio is reconnected when you press OK: check the PTT before transmitting.")
-      : tr ("Settings opens now with the chosen values filled in: check them and press OK to keep them (Cancel discards them).\nThe radio is reconnected when you press OK: check the PTT before transmitting.");
+    QString msg;
+    if (!prefill.isEmpty ())
+      msg = firstRun ? tr ("The chosen values will be filled in Settings: press \"Open settings\", check them and press OK to keep them (Cancel or \"Later\" discards them).\nThe radio is reconnected when you press OK: check the PTT before transmitting.")
+        : tr ("Settings opens now with the chosen values filled in: check them and press OK to keep them (Cancel discards them).\nThe radio is reconnected when you press OK: check the PTT before transmitting.");
+    if (!skipped.isEmpty ())
+      msg += (msg.isEmpty () ? QString {} : QString {"\n\n"})
+        + tr ("Not imported, the NBMODES radio uses another kind of port (choose the radio model first): %1").arg (skipped.join ("; "));
+    if (!savedNow.isEmpty ())
+      msg += (msg.isEmpty () ? QString {} : QString {"\n\n"})
+        + tr ("Saved at once, used from the next start of NBMODES: %1").arg (savedNow.join ("; "));
+    if (msg.isEmpty ()) msg = tr ("Nothing has been changed.");
     msg += "\n\n" + tr ("Copies: %1").arg (QDir::toNativeSeparators (backupDir));
     QMessageBox::information (parent, dlg.windowTitle (), msg);
     return !prefill.isEmpty ();

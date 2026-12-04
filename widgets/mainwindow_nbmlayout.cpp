@@ -3823,6 +3823,14 @@ void MainWindow::nbmFirstRun ()
   l->addWidget (buttons);
   dlg.resize (560, dlg.sizeHint ().height ());
   bool const openSettings = dlg.exec () == QDialog::Accepted;
+  // IC8TEM-Claude (4/12, import impostazioni): con "Later" (o chiudendo) i valori importati non
+  // restano in attesa: comparirebbero senza avviso alla prossima apertura delle Impostazioni
+  if (!openSettings && !m_config.nbm_prefill ().isEmpty ())
+    {
+      LOG_INFO ("Primo avvio: Impostazioni non aperte, valori importati non applicati e scartati ("
+                << m_config.nbm_prefill ().keys ().join (", ") << "); l'importazione resta nel menu File");
+      m_config.nbm_set_prefill ({});
+    }
   // Modi per regolamento, attivi di default al primo avvio (richiesta IC8TEM 3/12): FT8/FT4
   // in 144 e 432 MHz, modo libero in 1296 MHz. Default scritti solo se non già impostati.
   if (!m_settings->contains ("NBM/Rules/Modes/144")) m_settings->setValue ("NBM/Rules/Modes/144", QStringLiteral ("FT8,FT4"));

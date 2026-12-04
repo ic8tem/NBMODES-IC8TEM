@@ -21087,8 +21087,8 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <translation>Bit di dati</translation>
     </message>
     <message>
-        <source>Done.</source>
-        <translation>Fatto.</translation>
+        <source>Nothing has been changed.</source>
+        <translation>Non è stato cambiato nulla.</translation>
     </message>
     <message>
         <source>Fake It</source>
@@ -21343,8 +21343,28 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <translation>presente</translation>
     </message>
     <message>
-        <source>rigctld server, Tools menu</source>
-        <translation>server rigctld, menu Strumenti</translation>
+        <source>rigctld server, Tools menu: saved at once (not through Settings), used from the next start</source>
+        <translation>server rigctld, menu Strumenti: si salva subito (non passa dalle Impostazioni), vale dal prossimo avvio</translation>
+    </message>
+    <message>
+        <source>the NBMODES radio does not use a serial port: choose the radio model by hand first</source>
+        <translation>la radio di NBMODES non usa una porta seriale: prima scegli a mano il modello di radio</translation>
+    </message>
+    <message>
+        <source>on, contests only</source>
+        <translation>sì, solo nei contest</translation>
+    </message>
+    <message>
+        <source>on, every QSO</source>
+        <translation>sì, ogni QSO</translation>
+    </message>
+    <message>
+        <source>Not imported, the NBMODES radio uses another kind of port (choose the radio model first): %1</source>
+        <translation>Non importata, la radio di NBMODES usa un altro tipo di porta (scegli prima il modello di radio): %1</translation>
+    </message>
+    <message>
+        <source>Saved at once, used from the next start of NBMODES: %1</source>
+        <translation>Salvato subito, vale dal prossimo avvio di NBMODES: %1</translation>
     </message>
     <message>
         <source>same value</source>
@@ -21365,9 +21385,9 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
 I valori si leggono dal file come %3 lo ha salvato l&apos;ultima volta: se %3 è aperto ora, chiudilo prima per avere i valori più recenti.</translation>
     </message>
     <message>
-        <source>The chosen values will be filled in Settings: press &quot;Open settings&quot;, check them and press OK to keep them (Cancel discards them).
+        <source>The chosen values will be filled in Settings: press &quot;Open settings&quot;, check them and press OK to keep them (Cancel or &quot;Later&quot; discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
-        <translation>I valori scelti saranno già compilati nelle Impostazioni: premi &quot;Apri le impostazioni&quot;, controllali e premi OK per tenerli (Annulla li scarta).
+        <translation>I valori scelti saranno già compilati nelle Impostazioni: premi &quot;Apri le impostazioni&quot;, controllali e premi OK per tenerli (Annulla o &quot;Più tardi&quot; li scarta).
 La radio si ricollega quando premi OK: controlla il PTT prima di trasmettere.</translation>
     </message>
     <message>

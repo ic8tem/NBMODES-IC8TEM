@@ -404,10 +404,13 @@ public:
   // prossima apertura delle Impostazioni (l'operatore li controlla e conferma con OK).
   // Chiavi: callsign, grid, rig, cat_port, cat_baud, ptt (DTR/RTS/CAT/VOX), audio_in, audio_out
   void nbm_set_prefill (QVariantMap const&);
+  // IC8TEM-Claude (4/12, import impostazioni): valori in attesa (vuoto = nessuno), per unire due
+  // importazioni di fila e per scartarli se l'operatore non apre le Impostazioni
+  QVariantMap nbm_prefill () const;
   // IC8TEM-Claude (4/12, import impostazioni): altre chiavi del prefill: region (int IARURegions::Region),
   // audio_in_channel / audio_out_channel ("Mono", "Left", "Right", "Both"), data_bits, stop_bits,
   // handshake, split_mode (id dei pulsanti = valore dell'enum), ptt_port, poll_interval, udp_server,
-  // udp_port, psk_reporter, prompt_to_log, autolog.
+  // udp_port, psk_reporter, prompt_to_log, autolog, contesting_only.
   // Nome esatto del modello di radio nell'elenco di NBMODES (vuoto se non c'e') e tipo di porta CAT
   // ("serial", "network", "usb", "tci", "none").
   QString nbm_rig_lookup (QString const& name, QString * port_type = nullptr) const;
