@@ -4608,6 +4608,13 @@ void MainWindow::stopWRTimeout()
 {
   auto const attempt = m_waitReplyAttempt;
   cancelWaitRetry(true);
+  // IC8TEM-Claude (4/12, log 12:31 RC5F/RA1AIO): con Multi Answer acceso le prove le conta la MA; il timeout
+  // delle funzioni Wait spegneva la TX dopo l'RR73 e la MA si fermava come dopo un Halt
+  if (m_nbmMaOn)
+    {
+      LOG_INFO ("MULTI ANSWER: timeout Wait (risposta) ignorato, la TX resta accesa");
+      return;
+    }
   if (!attempt || attempt->call != Radio::base_callsign(m_hisCall) || attempt->mode != m_mode
       || attempt->band != nominalRxBand () || attempt->period != m_TRperiod) return;
   if (m_auto) m_nbmHuntTxBlocked = true;   // IC8TEM-Claude (4/12): timeout delle funzioni Wait, la Caccia non riaccende
@@ -4619,6 +4626,11 @@ void MainWindow::stopWCTimeout()
   auto const attempt = m_waitCallAttempt;
   auto const owner = m_waitCallTimeoutOwner;
   cancelWaitRetry(false);
+  if (m_nbmMaOn)   // IC8TEM-Claude (4/12): come sopra, la MA ha le sue prove
+    {
+      LOG_INFO ("MULTI ANSWER: timeout Wait (chiamata) ignorato, la TX resta accesa");
+      return;
+    }
   if (!attempt || attempt->call != Radio::base_callsign(m_hisCall) || attempt->mode != m_mode
       || attempt->band != nominalRxBand () || attempt->period != m_TRperiod) return;
   if (owner == WaitCallTimeoutOwner::None) return;
@@ -11706,7 +11718,7 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
             << " rapporto inviato " << rpt_sent.toStdString () << " ricevuto " << rpt_received.toStdString ()
             << " automatico " << (m_logDlg->isHidden () ? "si" : "no"));
   nbmHuntQsoLogged ();   // Caccia W&P+: conto dei QSO, fase di ascolto
-  nbmMaQsoLogged ();     // Multi Answer: il prossimo della coda dopo l'RR73
+  nbmMaQsoLogged (call); // Multi Answer: il prossimo della coda dopo l'RR73
   auto const request = m_openLogQso;
   if (request) request->context->logState = QsoCompletion::LogState::Accepted;
   QString date = QSO_date_on.toString("yyyyMMdd");

@@ -1353,7 +1353,7 @@ private:
   void nbmMaCollect (DecodedText const&);
   bool nbmMaEnqueueClicked (DecodedText const&);   // clic manuale su un segnale -> in coda MA (come MSHV MAP)
   bool nbmMaComplete ();               // true se ha gia' deciso la prossima trasmissione
-  void nbmMaQsoLogged ();
+  void nbmMaQsoLogged (QString const& call);
   void nbmMaTxStarted ();
   void nbmMaRefresh ();
   bool m_nbmMaOn {false};
@@ -1422,6 +1422,10 @@ private:
   quint64 m_nbmMaCqDial {0};         // frequenza della radio a quel QSO: cambiata la banda, niente CQ automatico
 
   QHash<QString, QString> m_nbmMaSlotRx;               // nel periodo: nominativo dello slot -> terza parola
+  // IC8TEM-Claude (4/12, log 12:25 G3TKT): ultimo QSO registrato (da qualunque percorso) e quando:
+  // uno slot nuovo che parte dall'RR73 non lo registra di nuovo
+  QHash<QString, qint64> m_nbmMaLogged;               // nominativo base -> ora della registrazione (doppioni)
+  bool nbmMaRecentlyLogged (QString const& call) const;
   QList<QPair<QString, int>> m_nbmMaTxMsgs;            // messaggi del prossimo periodo e frequenza audio
   QList<QPair<QString, int>> m_nbmMaWaveMsgs;          // 4/12: messaggi dell'onda MA in aria (si rigenera solo se cambiano)
   QList<QPair<QString, int>> m_nbmMaWaveOnAir;         // 4/12: i messaggi dell'onda MA codificati davvero (eco TX)

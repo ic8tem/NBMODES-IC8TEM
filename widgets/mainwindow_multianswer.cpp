@@ -88,12 +88,16 @@ void MainWindow::nbmMaCollect (DecodedText const& d)
   if (to != my && to != Radio::base_callsign (my)) return;
   auto const sender = stripBrackets (w[1]);
   if (sender.isEmpty () || sender == my) return;
+  // IC8TEM-Claude (4/12, log 12:25 G3TKT): la risposta del periodo si tiene per chiunque mi chiami, non solo
+  // per chi e' gia' in uno slot: chi entra in uno slot proprio in questo periodo (es. il DX di un QSO avviato
+  // a mano prima di accendere la MA, che mi ha appena mandato R+10) deve ripartire dal punto giusto
+  // revisione 4/12: una decodifica incerta vale solo per chi e' gia' in uno slot (come prima): non deve far
+  // partire ne' scartare dalla coda una stazione con un «RR73» o un «R+xx» forse sbagliato
+  bool inSlot = false;
   for (auto const& sl : m_nbmMaSlots)
-    if (sl.call == sender)
-      {
-        if (!d.isLowConfidence () || !m_nbmMaSlotRx.contains (sender)) m_nbmMaSlotRx.insert (sender, w.value (2));
-        return;
-      }
+    if (sl.call == sender) inSlot = true;
+  if (!d.isLowConfidence () || (inSlot && !m_nbmMaSlotRx.contains (sender))) m_nbmMaSlotRx.insert (sender, w.value (2));
+  if (inSlot) return;
   if (sender == m_hisCall || sender == m_nbmMaTarget) {m_nbmMaHeardTarget = true; return;}
   if (m_nbmMaIgnored.contains (Radio::base_callsign (sender))) return;   // tolto dall'operatore (tasto destro)
   if (w.size () >= 3 && isSignoff (w[2])) return;   // chi chiude un QSO non va seguito ne' messo in coda
@@ -156,6 +160,13 @@ bool MainWindow::nbmMaEnqueueClicked (DecodedText const& d)
   call = call.trimmed ();
   if (call.isEmpty () || call == my || call == Radio::base_callsign (my)) return false;   // non riconosciuto: clic normale
   m_nbmMaIgnored.remove (Radio::base_callsign (call));   // 4/12: il clic dell'operatore lo riammette
+  // IC8TEM-Claude (4/12, 12:31 RA1AIO: «non mi ha permesso di cliccare per avviare»): con la TX ferma il doppio
+  // clic dell'operatore su chi chiama vale come Abilita TX, cosi' la MA lo serve davvero (prima restava in coda)
+  if (!m_auto && !m_tune)
+    {
+      LOG_INFO ("MULTI ANSWER clic su " << call.toStdString () << " con la TX ferma: riabilito la TX");
+      setAutoTxEnabled (true, TxControlOrigin::Local, TxEnableIntent::DecodedSelection);
+    }
   // gia' servito in uno slot: niente da fare, ma il clic e' "consumato" (non avvia un QSO singolo)
   for (auto const& sl : m_nbmMaSlots)
     if (sl.call == call) {LOG_INFO ("MULTI ANSWER clic: " << call.toStdString () << " gia' in uno slot"); nbmMaRefresh (); return true;}
@@ -216,10 +227,31 @@ void MainWindow::nbmMaTxStarted ()
     }
 }
 
-void MainWindow::nbmMaQsoLogged ()
+bool MainWindow::nbmMaRecentlyLogged (QString const& call) const
 {
+  qint64 const period = qint64 ((m_TRperiod > 0 ? m_TRperiod : 15.0) * 1000.0);
+  auto const it = m_nbmMaLogged.constFind (Radio::base_callsign (call));
+  return it != m_nbmMaLogged.cend () && QDateTime::currentMSecsSinceEpoch () - it.value () < 4 * period;
+}
+
+void MainWindow::nbmMaQsoLogged (QString const& loggedCall)
+{
+  // revisione 4/12: si ricorda il nominativo davvero registrato (m_hisCall puo' essere gia' lo slot dopo),
+  // uno per stazione, per non registrare due volte lo stesso QSO
+  auto const now = QDateTime::currentMSecsSinceEpoch ();
+  for (auto it = m_nbmMaLogged.begin (); it != m_nbmMaLogged.end ();)
+    it = now - it.value () > 600000 ? m_nbmMaLogged.erase (it) : std::next (it);
+  if (!loggedCall.isEmpty ()) m_nbmMaLogged.insert (Radio::base_callsign (loggedCall), now);
   if (!m_nbmMaOn) return;
-  if (nbmMaSlotsEffective () > 1) {++m_nbmMaQsos; nbmMaRefresh (); return;}   // slot simultanei: li gestisce nbmMaMultiStep
+  if (nbmMaSlotsEffective () > 1)   // slot simultanei: li gestisce nbmMaMultiStep
+    {
+      ++m_nbmMaQsos;
+      // revisione 4/12: chi e' stato registrato (anche dall'auto-sequenza normale) esce dalla coda
+      for (int i = m_nbmMaQueue.size () - 1; i >= 0; --i)
+        if (Radio::base_callsign (m_nbmMaQueue[i].call) == Radio::base_callsign (loggedCall)) m_nbmMaQueue.removeAt (i);
+      nbmMaRefresh ();
+      return;
+    }
   ++m_nbmMaQsos;
   auto const call = m_hisCall.isEmpty () ? m_nbmMaTarget : m_hisCall;
   for (int i = m_nbmMaQueue.size () - 1; i >= 0; --i)
@@ -644,6 +676,7 @@ bool MainWindow::nbmMaMultiStep ()
               if (rogerHasReport) sl.rcvd = w.mid (1);
               sl.state = 1;
               sl.tries = 0;
+              sl.logged = sl.logged || nbmMaRecentlyLogged (sl.call);   // revisione 4/12: niente doppioni
               LOG_INFO ("MULTI ANSWER " << sl.call.toStdString () << " " << w.toStdString () << " in una passata successiva: RR73");
               continue;
             }
@@ -671,6 +704,7 @@ bool MainWindow::nbmMaMultiStep ()
           if (rogerHasReport) sl.rcvd = w.mid (1);
           sl.state = 1;
           sl.tries = 0;
+          sl.logged = sl.logged || nbmMaRecentlyLogged (sl.call);   // revisione 4/12: niente doppioni
           continue;
         }
       if (sl.state == 0 && rptRe.match (w).hasMatch ()) sl.rcvd = w;   // ha mandato il rapporto: il prossimo resta il mio
@@ -745,6 +779,43 @@ bool MainWindow::nbmMaMultiStep ()
           if (!e.rcvd.isEmpty ()) sl.rcvd = e.rcvd;
           sl.rFirst = sl.rFirst || e.rFirst;
         }
+      {
+        // IC8TEM-Claude (4/12, log 12:25 G3TKT: QSO avviato a mano, MA accesa a QSO in corso, G3TKT messo in
+        // coda; arrivato il suo R+10 la MA lo riprendeva da capo con «+01» invece dell'RR73, e lo registrava
+        // due volte). Lo slot nuovo parte da quello che la stazione mi ha mandato in questo periodo.
+        auto const rx = m_nbmMaSlotRx.value (sl.call);
+        static QRegularExpression const sentRe {R"(^[+-]\d\d$)"};
+        bool const isDx = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ()) == Radio::base_callsign (sl.call);
+        // revisione 4/12: m_rptSent e' il rapporto del QSO in corso solo se il rapporto e' gia' partito
+        if (isDx && e.sent.isEmpty () && m_QSOProgress >= REPORT && sentRe.match (m_rptSent).hasMatch ())
+          sl.sent = m_rptSent;   // il rapporto gia' mandato nel QSO in corso
+        bool const closed = rx == QLatin1String ("RR73") || rx == QLatin1String ("73");
+        if (closed && nbmMaRecentlyLogged (sl.call))
+          {
+            LOG_INFO ("MULTI ANSWER " << sl.call.toStdString () << " ha gia' chiuso (" << rx.toStdString () << ") ed e' registrato: non entra in uno slot");
+            continue;
+          }
+        if (closed)   // revisione 4/12: ha chiuso ma il QSO non e' registrato: un RR73 e lo si registra
+          {
+            sl.state = 1;
+            sl.rFirst = false;
+            LOG_INFO ("MULTI ANSWER " << sl.call.toStdString () << " ha chiuso (" << rx.toStdString () << ") senza registrazione: RR73 e registro");
+          }
+        else if (rx == QLatin1String ("RRR") || (rx.startsWith ('R') && rptRe.match (rx).hasMatch ()))
+          {
+            if (rx != QLatin1String ("RRR")) sl.rcvd = rx.mid (1);
+            sl.state = 1;
+            sl.rFirst = false;
+            sl.logged = nbmMaRecentlyLogged (sl.call);
+            LOG_INFO ("MULTI ANSWER " << sl.call.toStdString () << " mi ha gia' mandato " << rx.toStdString ()
+                      << ": lo slot parte dall'RR73" << (sl.logged ? " (QSO gia' registrato)" : ""));
+          }
+        else if (!sl.rFirst && rptRe.match (rx).hasMatch ())
+          {
+            sl.rcvd = rx;
+            sl.rFirst = true;
+          }
+      }
       m_nbmMaSlots << sl;
       LOG_INFO ("MULTI ANSWER slot " << m_nbmMaSlots.size () << "/" << nmax << ": " << sl.call.toStdString () << " "
                 << (sl.rFirst ? "R" : "") << sl.sent.toStdString ()

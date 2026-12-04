@@ -18,7 +18,8 @@ namespace nbm
     smsg = s->value ("Smsg", smsg).toBool ();
     standardProtocol = s->value ("Standard", standardProtocol).toBool ();
     order = qBound (0, s->value ("Order", order).toInt (), 2);
-    tries = qBound (1, s->value ("Tries", tries).toInt (), 20);
+    // IC8TEM-Claude (4/12, IC8TEM: «devi ascoltare almeno 4 periodi prima di fare halt al multi answer»)
+    tries = qBound (4, s->value ("Tries", tries).toInt (), 20);
     skipWorked = s->value ("SkipWorked", skipWorked).toBool ();
     unlock = s->value ("Unlock", unlock).toBool ();
     followAnswer = s->value ("FollowAnswer", followAnswer).toBool ();
@@ -94,7 +95,7 @@ namespace nbm
     connect (order, QOverload<int>::of (&QComboBox::currentIndexChanged), this, [this] (int i) {s_->order = i; Q_EMIT changed ();});
     row (tr ("Queue order"), order);
     auto * tries = new QSpinBox {this};
-    tries->setRange (1, 20);
+    tries->setRange (4, 20);   // 4/12: almeno 4 periodi di ascolto
     tries->setValue (s_->tries);
     connect (tries, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int x) {s_->tries = x; Q_EMIT changed ();});
     row (tr ("Tries per slot before leaving it"), tries);
