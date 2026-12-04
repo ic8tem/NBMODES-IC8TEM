@@ -2,6 +2,7 @@
 #include "widgets/NbmWideWatch.hpp"
 #include "widgets/NbmMshvEngine.hpp"
 
+#include <QCheckBox>
 #include <QComboBox>
 #include <QDateTime>
 #include <QHBoxLayout>
@@ -11,6 +12,7 @@
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QTableWidget>
+#include <QTabWidget>
 #include <QMenu>
 #include <QVBoxLayout>
 #include <QSettings>
@@ -78,35 +80,50 @@ namespace nbm
     table_ = new QTableWidget {0, 6, this};
     table_->setHorizontalHeaderLabels ({tr ("UTC"), tr ("MHz"), tr ("dB"), tr ("Audio Hz"), tr ("Message"), tr ("DXCC")});
     table_->horizontalHeader ()->setSectionResizeMode (4, QHeaderView::Stretch);
-    table_->verticalHeader ()->hide ();
-    table_->verticalHeader ()->setDefaultSectionSize (fontMetrics ().height () + 6);
-    table_->setShowGrid (false);
-    table_->setEditTriggers (QAbstractItemView::NoEditTriggers);
-    table_->setSelectionBehavior (QAbstractItemView::SelectRows);
     table_->setToolTip (tr ("Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster"));
-    table_->setContextMenuPolicy (Qt::CustomContextMenu);
-    connect (table_, &QWidget::customContextMenuRequested, this, [this] (QPoint const& p) {
-        int const r = table_->rowAt (p.y ());
-        if (r < 0) return;
-        double const mhz = table_->item (r, 1)->text ().toDouble ();
-        int const audio = table_->item (r, 3)->text ().toInt ();
-        int const db = table_->item (r, 2)->text ().toInt ();
-        auto const msg = table_->item (r, 4)->text ();
-        auto const words = msg.split (' ', SkipEmptyParts);
-        QString call;
-        if (words.size () >= 2) call = words[0] == "CQ" ? words.value (words.size () >= 3 && words[1].size () <= 3 ? 2 : 1) : words[1];
-        if (call.isEmpty () || call.startsWith ('<')) return;
-        QMenu m;
-        auto * spot = m.addAction (tr ("Spot %1 to the DX cluster…").arg (call));
-        auto * tune = m.addAction (tr ("Tune the radio there"));
-        auto * got = m.exec (table_->viewport ()->mapToGlobal (p));
-        if (got == spot) Q_EMIT spotRequested (mhz * 1e6 + audio, call, msg, db);
-        else if (got == tune) Q_EMIT tuneRequested (mhz * 1e6, audio, call);
-      });
-    v->addWidget (table_, 1);
+    // IC8TEM-Claude (4/12, T2): elenco dei DX sentiti, un rigo per nominativo e banda, il piu' recente in cima
+    heard_ = new QTableWidget {0, 9, this};
+    heard_->setHorizontalHeaderLabels ({tr ("Call"), tr ("Band"), tr ("Mode"), tr ("MHz"), tr ("dB"), tr ("UTC"), tr ("Count"), tr ("DXCC"), tr ("New")});
+    heard_->setToolTip (tr ("One row per call and band, the latest on top · double click: tune the radio there · right click: spot it (always with the confirmation window)"));
+    {
+      // larghezze fisse dal font (niente ResizeToContents: costa a ogni decodifica sui PC lenti); la colonna DXCC si allarga
+      auto const fm = fontMetrics ();
+      auto const w = [&fm] (QString const& t) {return fm.horizontalAdvance (t) + 16;};
+      int const widths[] = {w ("WW9WWW/P"), w ("160m"), w ("FT8"), w ("28.0000"), w ("-24"), w ("000000"), w ("Count"), 0, w ("band")};
+      for (int c = 0; c < 9; ++c) if (widths[c] > 0) heard_->setColumnWidth (c, widths[c]);
+      heard_->horizontalHeader ()->setSectionResizeMode (7, QHeaderView::Stretch);
+    }
+    for (auto * t : {table_, heard_})
+      {
+        t->verticalHeader ()->hide ();
+        t->verticalHeader ()->setDefaultSectionSize (fontMetrics ().height () + 6);
+        t->setShowGrid (false);
+        t->setEditTriggers (QAbstractItemView::NoEditTriggers);
+        t->setSelectionBehavior (QAbstractItemView::SelectRows);
+        t->setContextMenuPolicy (Qt::CustomContextMenu);
+        connect (t, &QWidget::customContextMenuRequested, this, [this, t] (QPoint const& p) {contextMenu (t, p);});
+        connect (t, &QTableWidget::cellDoubleClicked, this, [this, t] (int r, int) {
+            RowInfo ri;
+            rowInfo (t, r, ri);   // anche senza nominativo (messaggio libero) porta la radio li'
+            if (ri.dialHz > 0) Q_EMIT tuneRequested (ri.dialHz, ri.audio, ri.call);
+          });
+      }
+    auto * tabs = new QTabWidget {this};
+    tabs->addTab (table_, tr ("All decodes"));
+    tabs->addTab (heard_, tr ("DX heard"));
+    v->addWidget (tabs, 1);
     status_ = new QLabel {this};
     status_->setObjectName ("nbmMuted");
-    v->addWidget (status_);
+    // IC8TEM-Claude (4/12, T2): segnalazione a PSK Reporter, spenta di serie; serve anche l'opzione di WSJT-X
+    psk_ = new QCheckBox {tr ("Report these decodes to PSK Reporter"), this};
+    psk_->setToolTip (tr ("Sends the decodes with a locator or a CQ to PSK Reporter, on their real frequency. "
+                          "It also needs \"Enable PSK Reporter Spotting\" in Settings › Reporting. "
+                          "Leave it off if the SDR frequency is not exact: the spots would be public and wrong."));
+    connect (psk_, &QCheckBox::toggled, this, [this] (bool on) {Q_EMIT pskReportingChanged (on);});
+    auto * bottom = new QHBoxLayout;
+    bottom->addWidget (status_, 1);
+    bottom->addWidget (psk_);
+    v->addLayout (bottom);
     connect (apply, &QPushButton::clicked, this, [this] {
         QList<double> d;
         for (auto const& t : edit_->text ().split (QRegularExpression {"[,; ]+"}, SkipEmptyParts))
@@ -119,17 +136,125 @@ namespace nbm
         setDialsHz (d);
         Q_EMIT dialsChanged (dials_, mode_);
       });
-    connect (table_, &QTableWidget::cellDoubleClicked, this, [this] (int r, int) {
-        double const mhz = table_->item (r, 1)->text ().toDouble ();
-        int const audio = table_->item (r, 3)->text ().toInt ();
-        auto const words = table_->item (r, 4)->text ().split (' ', SkipEmptyParts);
-        QString call;
-        if (words.size () >= 2) call = words[0] == "CQ" ? words.value (words.size () >= 3 && words[1].size () <= 3 ? 2 : 1) : words[1];
-        Q_EMIT tuneRequested (mhz * 1e6, audio, call);
-      });
   }
 
   WideWatch::~WideWatch () = default;
+
+  void WideWatch::setPskReporting (bool on)
+  {
+    QSignalBlocker block {psk_};
+    psk_->setChecked (on);
+  }
+
+  bool WideWatch::pskReporting () const {return psk_->isChecked ();}
+
+  void WideWatch::callGridOf (QString const& message, QString& call, QString& grid)
+  {
+    // IC8TEM-Claude (4/12, T2): "CQ CALL GRID", "CQ DX CALL GRID", "A CALL GRID", "A CALL -12" ...; i nominativi
+    // abbreviati <...> non si segnalano; il locatore solo se e' un locatore vero (non RR73)
+    call.clear ();
+    grid.clear ();
+    auto const w = message.simplified ().split (' ');
+    if (w.size () < 2) return;
+    static QRegularExpression const callRe {"^[A-Z0-9/]*[0-9][A-Z0-9/]*$"};
+    static QRegularExpression const letterRe {"[A-Z]"};
+    auto const isCall = [] (QString const& c) {
+        return c.size () >= 3 && !c.startsWith ('<') && callRe.match (c).hasMatch () && letterRe.match (c).hasMatch ();
+      };
+    // "CQ DX CALL", "CQ POTA CALL GRID": se la seconda parola non e' un nominativo si prende la terza
+    int const ci = w[0] == "CQ" && w.size () >= 3 && !isCall (w[1]) ? 2 : 1;
+    auto const c = w.value (ci);
+    if (!isCall (c)) return;
+    call = c;
+    static QRegularExpression const gridRe {"^[A-R]{2}[0-9]{2}$"};
+    auto const g = w.value (ci + 1);
+    if (w.size () == ci + 2 && g != "RR73" && gridRe.match (g).hasMatch ()) grid = g;
+  }
+
+  bool WideWatch::rowInfo (QTableWidget * t, int r, RowInfo& out) const
+  {
+    if (!t || r < 0 || r >= t->rowCount ()) return false;
+    auto const at = [t, r] (int c) {return t->item (r, c);};
+    if (t == heard_)
+      {
+        if (!at (0) || !at (2) || !at (3) || !at (4)) return false;
+        out.call = at (0)->text ();
+        out.grid = at (0)->data (Qt::UserRole + 1).toString ();
+        out.mode = at (2)->text ();
+        out.dialHz = at (3)->data (Qt::UserRole).toDouble ();
+        out.audio = at (3)->data (Qt::UserRole + 1).toInt ();
+        out.db = at (4)->text ().toInt ();
+      }
+    else
+      {
+        if (!at (0) || !at (1) || !at (2) || !at (3) || !at (4)) return false;
+        out.dialHz = at (1)->data (Qt::UserRole).toDouble ();
+        if (out.dialHz <= 0) out.dialHz = at (1)->text ().toDouble () * 1e6;
+        out.audio = at (3)->text ().toInt ();
+        out.db = at (2)->text ().toInt ();
+        out.mode = at (0)->data (Qt::UserRole).toString ();
+        if (out.mode.isEmpty ()) out.mode = mode_;
+        callGridOf (at (4)->text (), out.call, out.grid);
+      }
+    return !out.call.isEmpty ();
+  }
+
+  void WideWatch::contextMenu (QTableWidget * t, QPoint const& p)
+  {
+    RowInfo ri;
+    if (!rowInfo (t, t->rowAt (p.y ()), ri)) return;
+    double const rf = ri.dialHz + ri.audio;
+    QMenu m;
+    auto * spot = m.addAction (tr ("Spot %1 to the DX cluster…").arg (ri.call));
+    QAction * dxs {nullptr};
+    if (dxSummitEnabled && dxSummitEnabled ()) dxs = m.addAction (tr ("Spot %1 to DXSummit…").arg (ri.call));
+    auto * tune = m.addAction (tr ("Tune the radio there"));
+    auto * got = m.exec (t->viewport ()->mapToGlobal (p));
+    if (!got) return;
+    if (got == spot || got == dxs) Q_EMIT spotRequested (rf, ri.call, ri.grid, ri.mode, ri.db, got == dxs);
+    else if (got == tune) Q_EMIT tuneRequested (ri.dialHz, ri.audio, ri.call);
+  }
+
+  void WideWatch::updateHeard (QString const& call, QString const& grid, QString const& band, QString const& country,
+                               bool newDxcc, bool newBand, QString const& utc, double dialHz, int audio, int db)
+  {
+    auto const key = call + '|' + band;
+    int count = 1, best = db;
+    QString keepGrid = grid;
+    for (int r = 0; r < heard_->rowCount (); ++r)
+      {
+        auto * it = heard_->item (r, 0);
+        if (!it || it->data (Qt::UserRole).toString () != key) continue;
+        count = heard_->item (r, 6)->text ().toInt () + 1;
+        best = std::max (db, heard_->item (r, 4)->text ().toInt ());
+        if (keepGrid.isEmpty ()) keepGrid = it->data (Qt::UserRole + 1).toString ();
+        heard_->removeRow (r);
+        break;
+      }
+    double const rf = dialHz + audio;
+    heard_->insertRow (0);
+    QStringList const cols {call, band, mode_, QString::number (rf / 1e6, 'f', 4), QString::number (best), utc.left (6),
+                            QString::number (count), country, newDxcc ? tr ("DXCC") : newBand ? tr ("band") : QString {}};
+    for (int c = 0; c < cols.size (); ++c)
+      {
+        auto * it = new QTableWidgetItem {cols[c]};
+        if (newDxcc) it->setBackground (QColor {0xc0, 0x00, 0xc0, 60});
+        else if (newBand) it->setBackground (QColor {0xc0, 0x00, 0xc0, 25});
+        if (c == 0)
+          {
+            it->setData (Qt::UserRole, key);
+            it->setData (Qt::UserRole + 1, keepGrid);
+            if (!keepGrid.isEmpty ()) it->setToolTip (keepGrid);
+          }
+        if (c == 3)
+          {
+            it->setData (Qt::UserRole, dialHz);
+            it->setData (Qt::UserRole + 1, audio);
+          }
+        heard_->setItem (0, c, it);
+      }
+    while (heard_->rowCount () > 300) heard_->removeRow (heard_->rowCount () - 1);
+  }
 
   void WideWatch::setDialsHz (QList<double> const& d)
   {
@@ -300,25 +425,30 @@ namespace nbm
   {
     if (current_ < 0 || current_ >= dials_.size ()) return;
     double const rf = dials_[current_];
-    bool isNew = false;
     QString const words = message.simplified ();
     auto const w = words.split (' ');
-    QString call = w.value (0) == "CQ" ? (w.size () >= 3 && w[1].size () <= 3 && w.size () >= 4 ? w[2] : w.value (1)) : w.value (1);
-    QString const country = countryOf ? countryOf (call, &isNew) : QString {};
+    QString call, grid, band;
+    callGridOf (words, call, grid);
+    bool newDxcc = false, newBand = false;
+    // IC8TEM-Claude (4/12, T2): DXCC e novita' per la banda e il modo di questa finestra (prima: sempre FT8, senza banda)
+    QString const country = countryOf && !call.isEmpty () ? countryOf (call, rf + df, mode_, &band, &newDxcc, &newBand) : QString {};
     table_->insertRow (0);
     QStringList const cols {utc.left (6), QString::number (rf / 1e6, 'f', 3), QString::number (db), QString::number (df), words, country};
     for (int c = 0; c < cols.size (); ++c)
       {
         auto * it = new QTableWidgetItem {cols[c]};
-        if (isNew) it->setBackground (QColor {0xc0, 0x00, 0xc0, 60});            // DXCC nuovo, come i colori delle decodifiche
+        if (newDxcc) it->setBackground (QColor {0xc0, 0x00, 0xc0, 60});            // DXCC nuovo, come i colori delle decodifiche
         if (w.value (0) == "CQ") {QFont f = it->font (); f.setBold (true); it->setFont (f);}
+        if (c == 0) it->setData (Qt::UserRole, mode_);
+        if (c == 1) it->setData (Qt::UserRole, rf);   // la dial esatta (i canali del segmento hanno 4 decimali)
         table_->setItem (0, c, it);
       }
     while (table_->rowCount () > 500) table_->removeRow (table_->rowCount () - 1);
+    if (!call.isEmpty ()) updateHeard (call, grid, band, country, newDxcc, newBand, utc, rf, df, db);
     ++decodes_;
     ++curDecodes_;
     status_->setText (tr ("%1 channels, %2 · %3 decodes · last %4 on %5 MHz").arg (dials_.size ()).arg (mode_).arg (decodes_)
                       .arg (call).arg (rf / 1e6, 0, 'f', 3));
-    Q_EMIT spotted (utc, rf, db, words);
+    Q_EMIT spotted (utc, rf + df, db, words, mode_);
   }
 }

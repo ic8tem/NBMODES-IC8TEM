@@ -1596,6 +1596,9 @@ private:
   bool nbmMoonData (QString const& hisgrid, double * azMoon, double * elMoon, double * elDx, double * dgrd);
   void nbmClusterRefresh ();
   void nbmClusterSpotDialog (QString const& decodedLine, bool dxSummit = false);   // IC8TEM-Claude (4/12, JTDX-2): dxSummit = spot su dxsummit.fi
+  // IC8TEM-Claude (4/12, T2): la finestra di conferma dello spot, con i dati gia' pronti (anche dall'ascolto a banda larga)
+  void nbmSpotDialog (QString const& call, QString const& grid, QString const& snr, QString const& mode, double kHz, bool dxSummit);
+  int m_nbmWidePsk {0};   // IC8TEM-Claude (4/12, T2): spot a PSK Reporter dalla banda larga dall'ultima riga di log
   void nbmApplyClusterSettings ();
   void nbmImportMshv ();   // G4 popup 6
   void nbmResourcesWindow ();   // T1: Aiuto › Risorse

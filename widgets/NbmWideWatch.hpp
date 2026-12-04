@@ -17,6 +17,8 @@ class QTableWidget;
 class QLineEdit;
 class QLabel;
 class QComboBox;
+class QCheckBox;
+class QPoint;
 
 namespace nbm
 {
@@ -35,15 +37,32 @@ namespace nbm
     // audio a 12 kHz del canale index (stesso ordine di dialsHz)
     void addSamples (int index, QVector<short> const& samples12k, qint64 utcMs);
     // DXCC e "nuovo" per un nominativo (dal logbook della finestra principale)
-    std::function<QString (QString const& call, bool * isNew)> countryOf;
+    // IC8TEM-Claude (4/12, T2): con la banda (dalla frequenza del segnale) e il modo della finestra:
+    // newDxcc = DXCC mai lavorato, newBand = DXCC lavorato ma non su questa banda
+    std::function<QString (QString const& call, double rfHz, QString const& mode, QString * band, bool * newDxcc, bool * newBand)> countryOf;
+    // IC8TEM-Claude (4/12, T2): la voce "Spot a DXSummit" c'e' solo se l'operatore l'ha abilitata (NBM/DxSummit/Enabled)
+    std::function<bool ()> dxSummitEnabled;
+    // IC8TEM-Claude (4/12, T2): casella "Segnala a PSK Reporter" (spenta di serie, la salva la finestra principale)
+    void setPskReporting (bool on);
+    bool pskReporting () const;
+    // IC8TEM-Claude (4/12, T2): nome, locatore (solo se e' un locatore vero) dal testo del messaggio
+    static void callGridOf (QString const& message, QString& call, QString& grid);
     Q_SIGNAL void dialsChanged (QList<double> dialsHz, QString mode);
     Q_SIGNAL void tuneRequested (double rfHz, int audioHz, QString call);
-    Q_SIGNAL void spotRequested (double rfHz, QString call, QString message, int db);   // T2: spot al cluster, a mano
-    Q_SIGNAL void spotted (QString utc, double rfHz, int db, QString message);
+    // T2: spot a mano, sempre con la finestra di conferma; rfHz = dial + audio (la frequenza vera del segnale)
+    Q_SIGNAL void spotRequested (double rfHz, QString call, QString grid, QString mode, int db, bool dxSummit);
+    Q_SIGNAL void spotted (QString utc, double rfHz, int db, QString message, QString mode);   // rfHz = dial + audio
+    Q_SIGNAL void pskReportingChanged (bool on);
 
   private:
     void decodeNext ();
     void onDecoded (QString const& utc, int db, int df, QString const& message);
+    // IC8TEM-Claude (4/12, T2): elenco dei DX sentiti (un rigo per nominativo e banda) e menu dello spot
+    struct RowInfo {double dialHz {0}; int audio {0}; int db {0}; QString call, grid, mode;};
+    bool rowInfo (QTableWidget * t, int r, RowInfo& out) const;
+    void contextMenu (QTableWidget * t, QPoint const& p);
+    void updateHeard (QString const& call, QString const& grid, QString const& band, QString const& country,
+                      bool newDxcc, bool newBand, QString const& utc, double dialHz, int audio, int db);
     struct Job {int index; QString utc; QVector<short> samples; float x[4] {1, 0, 0, 0}; double p {0.5};};
     // N6: rete leggera (un neurone, apprendimento in linea) che guarda lo spettro del canale e da' la precedenza a quelli con segnale
     void n6Features (Job& job) const;
@@ -63,6 +82,8 @@ namespace nbm
     int current_ {-1};
     QPointer<MshvEngine> engine_;
     QTableWidget * table_;
+    QTableWidget * heard_;
+    QCheckBox * psk_;
     QLineEdit * edit_;
     QComboBox * modeBox_;
     QLabel * status_;

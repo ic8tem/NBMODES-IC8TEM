@@ -20350,6 +20350,54 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <source>%1 channels, %2 · %3 decodes · last %4 on %5 MHz</source>
         <translation>%1 canali, %2 · %3 decodifiche · ultima %4 su %5 MHz</translation>
     </message>
+    <message>
+        <source>Call</source>
+        <translation>Nominativo</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Banda</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Modo</translation>
+    </message>
+    <message>
+        <source>Count</source>
+        <translation>Volte</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Nuovo</translation>
+    </message>
+    <message>
+        <source>band</source>
+        <translation>banda</translation>
+    </message>
+    <message>
+        <source>One row per call and band, the latest on top · double click: tune the radio there · right click: spot it (always with the confirmation window)</source>
+        <translation>Un rigo per nominativo e banda, il più recente in cima · doppio clic: porta la radio lì · tasto destro: spot (sempre con la finestra di conferma)</translation>
+    </message>
+    <message>
+        <source>All decodes</source>
+        <translation>Tutte le decodifiche</translation>
+    </message>
+    <message>
+        <source>DX heard</source>
+        <translation>DX sentiti</translation>
+    </message>
+    <message>
+        <source>Report these decodes to PSK Reporter</source>
+        <translation>Segnala queste decodifiche a PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Sends the decodes with a locator or a CQ to PSK Reporter, on their real frequency. It also needs &quot;Enable PSK Reporter Spotting&quot; in Settings › Reporting. Leave it off if the SDR frequency is not exact: the spots would be public and wrong.</source>
+        <translation>Manda a PSK Reporter le decodifiche con un locatore o un CQ, sulla loro frequenza vera. Serve anche &quot;Abilita rilevamento PSK Reporter&quot; in Impostazioni › Segnalazione. Lasciala spenta se la frequenza dell'SDR non è esatta: gli spot sarebbero pubblici e sbagliati.</translation>
+    </message>
+    <message>
+        <source>Spot %1 to DXSummit…</source>
+        <translation>Spot di %1 a DXSummit…</translation>
+    </message>
 </context>
 <context>
     <name>nbm::NtpCheck</name>

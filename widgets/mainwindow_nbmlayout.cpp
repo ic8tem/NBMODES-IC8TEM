@@ -97,6 +97,7 @@
 #include "Network/LotWUsers.hpp"
 #include "models/StationList.hpp"
 #include "Radio.hpp"
+#include "Network/DecodedTime.hpp"
 #include "Logger.hpp"
 #include "NbmPskHeard.hpp"
 #include "NbmPskValidate.hpp"
@@ -5190,6 +5191,15 @@ void MainWindow::nbmClusterSpotDialog (QString const& decodedLine, bool dxSummit
   // IC8TEM-Claude (4/12, JTDX-2): per DXSummit la frequenza e' quella vera del segnale
   // (dial + offset audio), come in JTDX; per il cluster resta la sola dial come prima
   double const kHz = m_operatingFrequency.rx () / 1000.0 + (dxSummit && audioHz > 0 ? audioHz / 1000.0 : 0.0);
+  nbmSpotDialog (call, grid, snr, m_mode, kHz, dxSummit);
+}
+
+// IC8TEM-Claude (4/12, T2): la stessa finestra di conferma per ogni spot (decodifiche della finestra
+// principale e ascolto a banda larga): nulla parte senza "Send spot"
+void MainWindow::nbmSpotDialog (QString const& call, QString const& grid, QString const& snr, QString const& mode,
+                                double kHz, bool dxSummit)
+{
+  if (!m_nbmCluster) return;   // creato all'avvio (nbmSetupCluster); la finestra ne legge le impostazioni
   QString const destination = dxSummit ? tr ("Spot to DXSummit") : tr ("Spot to DX cluster");
   QDialog dlg {this};
   dlg.setWindowTitle (destination);
@@ -5202,7 +5212,7 @@ void MainWindow::nbmClusterSpotDialog (QString const& decodedLine, bool dxSummit
   f->setMaximumWidth (110);
   auto * c = new QLineEdit {call, &dlg};
   c->setMaximumWidth (110);
-  QString const base = (grid.isEmpty () ? QString {} : grid + ' ') + m_mode;
+  QString const base = (grid.isEmpty () ? QString {} : grid + ' ') + mode;
   auto * comment = new QLineEdit {base + (snr.isEmpty () ? QString {} : QString {" %1 dB"}.arg (snr)), &dlg};
   row->addWidget (f);
   row->addWidget (c);
@@ -6495,16 +6505,33 @@ void MainWindow::nbmWideWatch ()
       for (auto const& v : m_settings->value ("NBM/Wide/DialsMHz").toList ()) d << v.toDouble () * 1e6;
       if (d.isEmpty ()) for (double mhz : nbm::WideWatch::defaultDialsMHz ()) d << mhz * 1e6;
       m_nbmWide->setDialsHz (d);
-      m_nbmWide->countryOf = [this] (QString const& call, bool * isNew) {
+      // IC8TEM-Claude (4/12, T2): DXCC mai lavorato, oppure lavorato ma non su questa banda, nel modo della finestra
+      m_nbmWide->countryOf = [this] (QString const& call, double rfHz, QString const& mode, QString * band, bool * newDxcc, bool * newBand) {
+          if (band) *band = m_config.bands ()->find (Frequency (qRound64 (rfHz)));
           if (call.isEmpty () || call.startsWith ('<')) return QString {};
           auto const looked = m_logBook.countries ()->lookup (call);
           auto const view = m_config.include_WAE_entities () ? AD1CCty::EntityView::WAE : AD1CCty::EntityView::DXCC;
           auto const name = looked.identity (view).name;
           bool callB4 = false, countryB4 = false, gridB4 = false, contB4 = false, cqB4 = false, ituB4 = false;
-          m_logBook.match (call, "FT8", QString {}, looked, callB4, countryB4, gridB4, contB4, cqB4, ituB4);
-          if (isNew) *isNew = !name.isEmpty () && !countryB4;
+          m_logBook.match (call, mode, QString {}, looked, callB4, countryB4, gridB4, contB4, cqB4, ituB4);
+          bool const anyBand = countryB4;
+          bool onBand = anyBand;
+          if (anyBand && band && !band->isEmpty ())
+            {
+              m_logBook.match (call, mode, QString {}, looked, callB4, countryB4, gridB4, contB4, cqB4, ituB4, *band);
+              onBand = countryB4;
+            }
+          if (newDxcc) *newDxcc = !name.isEmpty () && !anyBand;
+          if (newBand) *newBand = !name.isEmpty () && anyBand && !onBand;
           return name;
         };
+      m_nbmWide->dxSummitEnabled = [this] {return m_settings->value ("NBM/DxSummit/Enabled", false).toBool ();};
+      m_nbmWide->setPskReporting (m_settings->value ("NBM/Wide/PskReporter", false).toBool ());
+      connect (m_nbmWide.data (), &nbm::WideWatch::pskReportingChanged, this, [this] (bool on) {
+          m_settings->setValue ("NBM/Wide/PskReporter", on);
+          LOG_INFO ("Ascolto a banda larga: segnalazione a PSK Reporter " << (on ? "attivata" : "spenta")
+                    << (on && !m_config.spot_to_psk_reporter () ? " (ma PSK Reporter e' spento nelle Impostazioni)" : ""));
+        });
       connect (m_nbmWide.data (), &nbm::WideWatch::dialsChanged, this, [this] (QList<double> d, QString mode) {
           QVariantList mhz;
           for (double hz : d) mhz << hz / 1e6;
@@ -6513,21 +6540,43 @@ void MainWindow::nbmWideWatch ()
           LOG_INFO ("Ascolto a banda larga: " << d.size () << " frequenze in " << mode);
           nbmApplySdrConfig (true);
         });
-      // T2 (manca la segnalazione): spot al cluster solo a mano, sempre con conferma e commento modificabile
-      connect (m_nbmWide.data (), &nbm::WideWatch::spotRequested, this, [this] (double rf, QString call, QString msg, int db) {
-          if (!m_nbmCluster || !m_nbmCluster->isConnected ())
+      // T2: spot al cluster o a DXSummit solo a mano, sempre con la stessa finestra di conferma delle decodifiche
+      // IC8TEM-Claude (4/12, T2): frequenza vera del segnale (dial + audio) e il modo della finestra (prima sempre FT8);
+      // se il cluster non e' collegato la finestra lo dice e lo spot parte dopo il login
+      connect (m_nbmWide.data (), &nbm::WideWatch::spotRequested, this,
+               [this] (double rf, QString call, QString grid, QString mode, int db, bool dxSummit) {
+          LOG_INFO ("Ascolto a banda larga: richiesta spot " << (dxSummit ? "DXSummit " : "cluster ") << call.toStdString ()
+                    << " " << qint64 (rf) << " Hz " << mode.toStdString ());
+          nbmSpotDialog (call, grid, QString::number (db), mode, rf / 1000.0, dxSummit);
+        });
+      // IC8TEM-Claude (4/12, T2): segnalazione a PSK Reporter delle decodifiche a banda larga, solo con la casella della
+      // finestra E l'opzione di PSK Reporter accese; stesse regole di pskPost (locatore o CQ, niente auto-spot)
+      connect (m_nbmWide.data (), &nbm::WideWatch::spotted, this,
+               [this] (QString utc, double rf, int db, QString message, QString mode) {
+          if (!m_nbmWide || !m_nbmWide->pskReporting () || !m_config.spot_to_psk_reporter ()
+              || qEnvironmentVariableIsSet ("NBM_TEST_GUI")) return;
+          // decodifiche incerte (a priori, '?') come isLowConfidence: non si segnalano
+          static QRegularExpression const unsure {"\\?|\\sa[0-9]+$"};
+          if (unsure.match (message).hasMatch ()) return;
+          QString call, grid;
+          nbm::WideWatch::callGridOf (message, call, grid);
+          if (call.isEmpty () || Radio::base_callsign (call) == Radio::base_callsign (m_config.my_callsign ())) return;
+          if (grid.isEmpty () && !message.startsWith ("CQ ")) return;
+          if (rf < 1.8e6 || rf > 30e6 || m_config.bands ()->find (Frequency (qRound64 (rf))).isEmpty ()) return;
+          double const period = mode == "FT4" ? 7.5 : mode == "FT2" ? 3.75 : 15.0;
+          auto const when = DecodedTime::spotTime (utc.left (6), QDateTime::currentDateTimeUtc (), period);
+          if (!when.isValid ()) return;
+          m_psk_Reporter.addRemoteStation (call, grid, Frequency (qRound64 (rf)), mode, db, when);
+          ++m_nbmWidePsk;
+          // nel log verboso solo il conteggio, una riga al minuto (con il segmento intero gli spot sono tanti)
+          static qint64 lastLog {0};
+          qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+          if (now - lastLog >= 60000)
             {
-              nbmShowError (tr ("DX cluster"), tr ("The DX cluster is not connected: connect it from Tools › DX cluster, then try again."));
-              return;
+              LOG_INFO ("Banda larga -> PSK Reporter: " << m_nbmWidePsk << " spot");
+              m_nbmWidePsk = 0;
+              lastLog = now;
             }
-          bool ok {false};
-          auto const mode = msg.contains (QRegularExpression {"^CQ\\b"}) ? QStringLiteral ("FT8 CQ") : QStringLiteral ("FT8");
-          auto const comment = QInputDialog::getText (this, tr ("Spot to the DX cluster"),
-              tr ("Spot %1 on %2 kHz. Comment (sent as written):").arg (call).arg (rf / 1000.0, 0, 'f', 1),
-              QLineEdit::Normal, QStringLiteral ("%1 %2 dB").arg (mode).arg (db), &ok).trimmed ();
-          if (!ok) return;
-          m_nbmCluster->sendSpot (rf / 1000.0, call, comment);
-          LOG_INFO ("Ascolto a banda larga: spot al cluster " << call.toStdString () << " " << qint64 (rf) << " Hz \"" << comment.toStdString () << "\"");
         });
       connect (m_nbmWide.data (), &nbm::WideWatch::tuneRequested, this, [this] (double rf, int audio, QString call) {
           LOG_INFO ("Ascolto a banda larga: QSY " << qint64 (rf) << " Hz, " << call);
