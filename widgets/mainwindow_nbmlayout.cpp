@@ -1603,11 +1603,29 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     }
     m_nbmMaList->setFrameShape (QFrame::NoFrame);
     m_nbmMaList->setMaximumHeight (170);
-    m_nbmMaList->setToolTip (tr ("Multi Answer: ▶ station in QSO, then the queue of who calls me (order chosen in the options). Double click: answer now · Ctrl+click: remove"));
+    m_nbmMaList->setToolTip (tr ("Multi Answer: ▶ station in QSO, then the queue of who calls me (order chosen in the options). Double click: answer now · Ctrl+click: remove · right click: close slot, remove from the queue"));
     m_nbmMaList->hide ();
-    connect (m_nbmMaList, &QListWidget::itemDoubleClicked, this, [this] (QListWidgetItem * it) {
-        int const row = m_nbmMaList->row (it) - (m_nbmMaTarget.isEmpty () ? 0 : 1);
-        if (row < 0 || row >= m_nbmMaQueue.size ()) return;
+    // IC8TEM-Claude (4/12, IC8TEM: «col tasto destro cancellare le stazioni che non voglio piu' servire»):
+    // stesso menu delle tacche del waterfall (slot: chiudi/ripeti/in coda; coda: rispondi ora/togli)
+    m_nbmMaList->setContextMenuPolicy (Qt::CustomContextMenu);
+    connect (m_nbmMaList, &QWidget::customContextMenuRequested, this, [this] (QPoint const& pos) {
+        auto * it = m_nbmMaList->itemAt (pos);
+        if (!it) return;
+        m_nbmMaList->setCurrentItem (it);
+        auto const key = it->data (Qt::UserRole).toString ();
+        if (!key.isEmpty ()) nbmMaMarkClicked (key, true, m_nbmMaList->viewport ()->mapToGlobal (pos));
+      });
+    // riga della coda dalla chiave (le righe degli slot MAP sono piu' d'una)
+    auto queueRow = [this] (QListWidgetItem * it) {
+        auto const key = it->data (Qt::UserRole).toString ();
+        if (!key.startsWith (QLatin1String ("queue:"))) return -1;
+        auto const call = key.mid (6);
+        for (int i = 0; i < m_nbmMaQueue.size (); ++i) if (m_nbmMaQueue[i].call == call) return i;
+        return -1;
+      };
+    connect (m_nbmMaList, &QListWidget::itemDoubleClicked, this, [this, queueRow] (QListWidgetItem * it) {
+        int const row = queueRow (it);
+        if (row < 0) return;
         auto const e = m_nbmMaQueue.takeAt (row);
         m_nbmMaTarget = e.call;
         m_nbmMaTries = 0;
@@ -1615,11 +1633,12 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         processSyntheticMessage (DecodedText {e.line}, DecodedMessageReaction::SelectionOrigin::AutomaticSelection);
         nbmMaRefresh ();
       });
-    connect (m_nbmMaList, &QListWidget::itemClicked, this, [this] (QListWidgetItem * it) {
+    connect (m_nbmMaList, &QListWidget::itemClicked, this, [this, queueRow] (QListWidgetItem * it) {
         if (!(QGuiApplication::keyboardModifiers () & Qt::ControlModifier)) return;
-        int const row = m_nbmMaList->row (it) - (m_nbmMaTarget.isEmpty () ? 0 : 1);
-        if (row < 0 || row >= m_nbmMaQueue.size ()) return;
+        int const row = queueRow (it);
+        if (row < 0) return;
         LOG_INFO ("MULTI ANSWER tolto dalla coda " << m_nbmMaQueue[row].call.toStdString ());
+        m_nbmMaIgnored.insert (Radio::base_callsign (m_nbmMaQueue[row].call));   // 4/12: se richiama non rientra
         m_nbmMaQueue.removeAt (row);
         nbmMaRefresh ();
       });

@@ -1339,6 +1339,7 @@ private:
     QString tag;       // novita' (nuovo DXCC, quadrato...) o vuoto
     int score {0};
     qint64 ms {0};
+    int first {-1};    // 4/12: 1 = la stazione trasmette nel 1o periodo (pari), 0 = nel 2o, -1 = non noto
   };
   void nbmMaSetup ();
   void nbmMaSet (bool on);
@@ -1406,12 +1407,15 @@ private:
     int state {0};     // 0 mando il rapporto, 1 mando RR73, 2 RR73 mandato: aspetto un periodo
     int tries {0};
     bool logged {false};
+    QString rr73At;    // 4/12: periodo in cui e' stato messo l'RR73 (le passate successive lo rimettono nell'onda)
   };
   QList<NbmMaSlot> m_nbmMaSlots;
   QHash<QString, QString> m_nbmMaSlotRx;               // nel periodo: nominativo dello slot -> terza parola
   QList<QPair<QString, int>> m_nbmMaTxMsgs;            // messaggi del prossimo periodo e frequenza audio
   QList<QPair<QString, int>> m_nbmMaWaveMsgs;          // 4/12: messaggi dell'onda MA in aria (si rigenera solo se cambiano)
   QString m_nbmMaMultiPeriod;
+  bool m_nbmMaPrevDriving {false};                     // 4/12: la MA trasmetteva nel periodo prima (passate successive)
+  QSet<QString> m_nbmMaIgnored;                        // 4/12: tolti dall'operatore, non tornano in coda (fino a MA spenta)
   int nbmMaSlotsEffective () const;
   bool nbmMaMultiStep ();
   bool nbmMaMultiWave (char * msgsent, int * itone);

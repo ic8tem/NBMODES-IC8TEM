@@ -13734,8 +13734,8 @@ Controlla l&apos;antenna</translation>
         <translation>&lt;b style='color:#1F6FD1'&gt;Multi Answer attivo&lt;/b&gt; · in coda &lt;b&gt;%1&lt;/b&gt; · QSO in questa sessione %2 · slot %3 (uno alla volta)</translation>
     </message>
     <message>
-        <source>Multi Answer: ▶ station in QSO, then the queue of who calls me (order chosen in the options). Double click: answer now · Ctrl+click: remove</source>
-        <translation>Multi Answer: ▶ stazione in QSO, poi la coda di chi mi chiama (ordine scelto nelle opzioni). Doppio clic: rispondi subito · Ctrl+clic: togli</translation>
+        <source>Multi Answer: ▶ station in QSO, then the queue of who calls me (order chosen in the options). Double click: answer now · Ctrl+click: remove · right click: close slot, remove from the queue</source>
+        <translation>Multi Answer: ▶ stazione in QSO, poi la coda di chi mi chiama (ordine scelto nelle opzioni). Doppio clic: rispondi subito · Ctrl+clic: togli · tasto destro: chiudi lo slot, togli dalla coda</translation>
     </message>
     <message>
         <source>Multi Answer</source>

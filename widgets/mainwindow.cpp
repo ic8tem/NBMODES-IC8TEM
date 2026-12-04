@@ -1172,6 +1172,10 @@ MainWindow::MainWindow(QDir const& temp_directory,
   ui->actionDefault_event_logging->setActionGroup(EventLoggingGroup);
   ui->actionDiagnostic_mode->setActionGroup(EventLoggingGroup);
   ui->actionDisable_event_logging->setActionGroup(EventLoggingGroup);
+  // IC8TEM-Claude (4/12): niente modalita' diagnostica (Desktop/logs) ne' log spento: NBMODES scrive sempre e solo
+  // NBMODES-verbose.log nella cartella dei dati (WSJTXLogging non legge piu' wsjtx_log_config.ini)
+  for (auto * a : {ui->actionDefault_event_logging, ui->actionDiagnostic_mode, ui->actionDisable_event_logging})
+    a->setVisible (false);
 
   QActionGroup* DepthGroup = new QActionGroup(this);
   ui->actionQuickDecode->setActionGroup(DepthGroup);
@@ -3896,11 +3900,13 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
   auto my_grid = m_config.my_grid ();
   SpecOp nContest0=m_specOp;
   auto psk_on = m_config.spot_to_psk_reporter ();
+  auto const superFox0 = m_config.superFox ();
   if (QDialog::Accepted == m_config.exec ()) {
     nbmApplyWorkedStyle ();   // scheda Notifiche: gia' lavorato (sfondo, barrato, nascondi)
     nbmApplyWorkedStyle ();   // NBMODES: nominativo per PSKReporter (sottolineato giallo)
     nbmApplyLogFilter ();     // filtro del log come JTDX (nominativo attuale, da data/ora)
-    cancelPendingFt8Decode ("settings changed");
+    // IC8TEM-Claude (4/12, IC8TEM: «se vado nel menu impostazioni a vedere solo... perdo un passaggio»):
+    // la decodifica in sospeso si annulla solo se cambia davvero qualcosa che la riguarda (vedi sotto)
     updateJttySentExchange ();  // the contest exchange may have changed
     applyFootswitchSettings ();
     checkMSK144ContestType();
@@ -3930,9 +3936,17 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
     m_tci_tx_audio = next_tci_tx_audio;
     LOG_INFO ("Audio routing: RX " << (next_tci_audio ? "TCI" : "sound card") << ", TX " << (next_tci_tx_audio ? "TCI" : "sound card"));
     bool const receive_source_changed = next_tci_audio != m_tci_audio;
+    // IC8TEM-Claude (4/12): con la scheda audio l'OK fermava e riavviava SEMPRE il monitor ('|| !next_tci_audio'):
+    // il riavvio azzera il buffer del periodo (Detector::reset), il periodo in corso non arrivava alla decodifica
+    // finale e andava perso, e ogni OK mandava di nuovo comandi alla radio. Ora solo se il percorso RX cambia davvero.
+    bool const rx_audio_restart = receive_source_changed || m_config.restart_tci ()
+      || (!next_tci_audio && m_config.restart_audio_input ());
+    if (rx_audio_restart
+        || m_config.special_op_id () != nContest0
+        || m_config.superFox () != superFox0)
+      cancelPendingFt8Decode ("settings changed");
     bool was_monitoring = m_monitoring;
-    if (m_monitoring && (receive_source_changed || m_config.restart_tci ()
-                         || !next_tci_audio))
+    if (m_monitoring && rx_audio_restart)
       on_monitorButton_clicked (false);
     if (receive_source_changed && !m_tci_audio) Q_EMIT stopAudioInputStream ();
     if (receive_source_changed && next_tci_audio)
@@ -3966,8 +3980,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
         Q_EMIT transmitFrequency (tx_audio_hz);
       }
     }
-    if (was_monitoring && (receive_source_changed || m_config.restart_tci ()
-                           || !m_tci_audio)
+    if (was_monitoring && rx_audio_restart
         && !m_monitoring && !m_transmitting && g_iptt!=1) {
       if(m_mode=="MSK144") {
         if (m_tci_tx_audio) {
@@ -8908,7 +8921,7 @@ void MainWindow::guiUpdate()
       m_currentMessageType = -1;
     }
     bool const superFoxFoxTx = m_mode=="FT8" && m_config.superFox() && m_specOp==SpecOp::FOX;
-    if(m_restart && nbmMaEchoTx ()) {}   // MA a piu' slot: una riga per slot (4/12)
+    if(m_restart && SpecOp::FOX!=m_specOp && nbmMaEchoTx ()) {}   // MA a piu' slot: una riga per slot (4/12)
     else if(m_restart) {
       if(!superFoxFoxTx && m_mode!="JTTY") write_all("Tx",m_currentMessage);
       if (m_config.TX_messages () and m_mode!="Echo" and !superFoxFoxTx) {

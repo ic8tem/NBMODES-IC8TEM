@@ -122,6 +122,8 @@ namespace
 #endif
 
 #ifdef Q_OS_WIN
+  void add_nbm_verbose_sink (QDir const& app_data);
+
   void default_log_config (QDir const& app_data)
   {
     auto core = logging::core::get ();
@@ -180,8 +182,19 @@ namespace
        );
 
     core->add_sink (sys_sink);
+    add_nbm_verbose_sink (app_data);
 
-#ifdef NBM_VERBOSE_LOG
+    // Indicate start of logging
+    LOG_INFO ("Log Start - NBMODES-IC8TEM " NBM_VERSION_STR " (WSJT-X 3.3.0-beta8 base)");
+  }
+
+  // log verboso NBMODES (collaudo e build normali), nella cartella dei dati
+  void add_nbm_verbose_sink (QDir const& app_data)
+  {
+#ifndef NBM_VERBOSE_LOG
+    (void) app_data;
+#else
+    auto core = logging::core::get ();
     // NBMODES-IC8TEM (collaudo): log verboso di tutto (tutti i canali, da
     // trace in su) in NBMODES-verbose.log, scritto subito su disco per non
     // perdere nulla in caso di blocco.
@@ -213,9 +226,6 @@ namespace
       nbm_sink->set_filter (!(channel == "RIGCTRL" && severity < trivial::info));
     core->add_sink (nbm_sink);
 #endif
-
-    // Indicate start of logging
-    LOG_INFO ("Log Start - NBMODES-IC8TEM " NBM_VERSION_STR " (WSJT-X 3.3.0-beta8 base)");
   }
 #else
   void default_log_config (QDir const& app_data)
@@ -275,8 +285,12 @@ namespace
 #endif
 }
 
+// IC8TEM-Claude (4/12, IC8TEM: «non deve creare la cartella logs sul desktop, ma sempre e solo il verbose dove
+// c'e' il log»): NBMODES non legge piu' wsjtx_log_config.ini (la "modalita' diagnostica" di WSJT-X lo creava con i
+// file in Desktop/logs e toglieva NBMODES-verbose.log): sempre la configurazione predefinita, nella cartella dei dati.
+// Il costruttore con il percorso resta per le prove automatiche.
 WSJTXLogging::WSJTXLogging ()
-  : WSJTXLogging {QStandardPaths::locate (QStandardPaths::ConfigLocation, "wsjtx_log_config.ini"),
+  : WSJTXLogging {QString {},
                  QDir {QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation)}}
 {
 }
