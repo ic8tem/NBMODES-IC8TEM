@@ -28,6 +28,7 @@
 #include <algorithm>
 #include <fftw3.h>
 #include <QApplication>
+#include <QClipboard>   // IC8TEM-Claude (4/12, da JTDX): nominativo DX negli appunti
 #include <QStringListModel>
 #include <QSettings>
 #include <QKeyEvent>
@@ -10082,6 +10083,21 @@ void MainWindow::handleDecodeSelection(
   QString const& line, Qt::KeyboardModifiers modifiers,
   DecodedMessageReaction::SelectionOrigin selection_origin, QString const& clicked_token)
 {
+  // IC8TEM-Claude (4/12, da JTDX): «Double-click copies DX call to clipboard» (CallsignToClipboard).
+  // Solo per il doppio clic dell'operatore sui pannelli: le scelte automatiche (Multi Answer, Caccia,
+  // auto-sequenza) non arrivano qui come scelta manuale e non copiano mai. Si copia il nominativo
+  // cliccato; con requireDx solo se e' davvero diventato il DX (revisione: un doppio clic rifiutato,
+  // es. testo libero o la mia riga TX, copiava il DX vecchio). Anche il doppio clic che mette in coda
+  // (Multi Answer, Ctrl+doppio clic della Caccia) copia il nominativo cliccato.
+  auto const nbmCallToClipboard = [this, selection_origin] (QString const& clicked, bool requireDx) {
+      if (!m_config.call_to_clipboard ()) return;
+      if (selection_origin != DecodedMessageReaction::SelectionOrigin::ManualLeftPane
+          && selection_origin != DecodedMessageReaction::SelectionOrigin::ManualRightPane) return;
+      auto const call = clicked.trimmed ();
+      if (call.isEmpty ()) return;
+      if (requireDx && Radio::base_callsign (ui->dxCallEntry->text ().trimmed ()) != Radio::base_callsign (call)) return;
+      QGuiApplication::clipboard ()->setText (call);
+    };
   // Shift+double-click adds to the received exchange and Ctrl+double-click
   // sets the next call; the QSO in progress is unchanged.
   if (m_mode == "JTTY" && (modifiers & Qt::ShiftModifier)) {
@@ -10100,7 +10116,7 @@ void MainWindow::handleDecodeSelection(
       DecodedText const d {nl.trimmed ().left (61)};
       QString call, grid;
       d.deCallAndGrid (call, grid);
-      if (!call.isEmpty ()) {nbmHuntQueueAdd (call); return;}
+      if (!call.isEmpty ()) {nbmHuntQueueAdd (call); nbmCallToClipboard (call, false); return;}
     }
   // IC8TEM-Claude (3/12): Multi Answer come MSHV MAP - il doppio clic semplice su un segnale lo
   // mette in coda (lo serve il MAP in uno slot) invece di avviare un QSO singolo. Con modificatori
@@ -10115,8 +10131,8 @@ void MainWindow::handleDecodeSelection(
         QString ec, eg;
         d.deCallAndGrid (ec, eg);
         if (!ec.isEmpty ()) m_nbmMaLeft.remove (Radio::base_callsign (ec));
+        if (nbmMaEnqueueClicked (d)) {nbmCallToClipboard (ec, false); return;}
       }
-      if (nbmMaEnqueueClicked (d)) return;
     }
   setBestSPArmed (false);
   m_bMyCallStd=stdCall(m_config.my_callsign()); //ft8md
@@ -10133,6 +10149,7 @@ void MainWindow::handleDecodeSelection(
     // Capture the SNR of the decode actually selected, not whichever decoded last.
     m_jttyHisCallSnr = jttySnrForSelectedWord(
       m_deCall, selection_origin == DecodedMessageReaction::SelectionOrigin::ManualLeftPane);
+    nbmCallToClipboard (ui->dxCallEntry->text (), false);   // IC8TEM-Claude (4/12, da JTDX)
     return;
   }
   // NBMODES-IC8TEM: segni grafici aggiunti alla riga (pallino LoTW, rombo) non fanno parte del messaggio
@@ -10209,6 +10226,7 @@ void MainWindow::handleDecodeSelection(
     m_bDoubleClicked = true;
     m_hisCall0 = m_hisCall;
     processMessage (message, modifiers, selection_origin);
+    nbmCallToClipboard (hiscall, true);   // IC8TEM-Claude (4/12, da JTDX): il DX appena scelto va negli appunti
     // R12 (1.1.1): se il rotore e' acceso, gira l'antenna verso il DX appena scelto
     if (m_nbmRotator && m_settings->value ("NBM/Rotor/On", false).toBool () && !m_hisGrid.isEmpty ())
       {

@@ -17384,6 +17384,30 @@ campo commenti.</translation>
         <translation>Riporta d&amp;B nei commenti</translation>
     </message>
     <message>
+        <source>Distance to comments</source>
+        <translation>Distanza nei commenti</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add the distance between your grid and the DX grid (km or miles, as set in Display) to the comments field of the logged QSO. Nothing is added if a grid is missing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aggiunge al campo commenti del QSO registrato la distanza fra il tuo locatore e quello del DX (km o miglia, come impostato in Display). Non aggiunge nulla se manca un locatore.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Double-click copies DX call to clipboard</source>
+        <translation>Il doppio clic copia il nominativo DX negli appunti</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you double-click a decode, copy the clicked call to the clipboard, also when the double-click only puts it in the Multi Answer or Hunt queue. Automatic selections (Multi Answer, Hunt, auto-sequence) never copy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Con il doppio clic su una decodifica, copia negli appunti il nominativo cliccato, anche quando il doppio clic lo mette solo in coda a Multi Answer o alla Caccia. Le scelte automatiche (Multi Answer, Caccia, sequenza automatica) non copiano mai.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Clear DX Call and DX Grid on exit</source>
+        <translation>Svuota DX Call e DX Grid all&apos;uscita</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;All&apos;uscita non conserva DX Call e DX Grid: al prossimo avvio sono vuoti. Il cambio di configurazione riavvia il programma, quindi li svuota anche allora.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <source>Check this option to force the clearing of the DX Call
 and DX Grid fields when a 73 or free text message is sent.</source>
         <translation type="vanished">Seleziona questa opzione per forzare la cancellazione della chiamata DX

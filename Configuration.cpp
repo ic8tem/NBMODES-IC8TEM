@@ -1215,6 +1215,8 @@ private:
   bool monitor_last_used_;
   bool log_as_RTTY_;
   bool report_in_comments_;
+  // IC8TEM-Claude (4/12, da JTDX): distanza nel commento del log (distanceToComments)
+  bool distance_in_comments_;
   bool specOp_in_comments_;
   bool prompt_to_log_;
   bool autoLog_;
@@ -1230,6 +1232,8 @@ private:
   bool ppfx_;
   bool miles_;
   bool quick_call_;
+  // IC8TEM-Claude (4/12, da JTDX): doppio clic copia il nominativo DX negli appunti (CallsignToClipboard)
+  bool call_to_clipboard_;
   bool disable_TX_on_73_;
   bool force_call_1st_;
   bool alternate_bindings_;
@@ -1292,6 +1296,8 @@ private:
   bool clear_DXcall_;
   bool highlight_DXgrid_;
   bool clear_DXgrid_;
+  // IC8TEM-Claude (4/12, da JTDX): DX Call e DX Grid vuoti all'uscita (ClearCallGridExit)
+  bool clear_dx_on_exit_;
   bool erase_BandActivity_;
   bool set_RXtoTX_;
   bool alert_CQ_;
@@ -1398,6 +1404,8 @@ bool Configuration::monitor_off_at_startup () const {return m_->monitor_off_at_s
 bool Configuration::monitor_last_used () const {return m_->rig_is_dummy_ || m_->monitor_last_used_;}
 bool Configuration::log_as_RTTY () const {return m_->log_as_RTTY_;}
 bool Configuration::report_in_comments () const {return m_->report_in_comments_;}
+// IC8TEM-Claude (4/12, da JTDX): distanza nel commento del log
+bool Configuration::distance_in_comments () const {return m_->distance_in_comments_;}
 bool Configuration::specOp_in_comments () const {return m_->specOp_in_comments_;}
 bool Configuration::cloudlog_enabled () const {return m_->bCloudLog_;}
 QString Configuration::cloudlog_api_url () const {return m_->cloudLogApiUrl_;}
@@ -1419,6 +1427,8 @@ bool Configuration::GridMapAll() const { return m_->gridMapAll_;}
 bool Configuration::ppfx() const {return m_->ppfx_;}
 bool Configuration::miles () const {return m_->miles_;}
 bool Configuration::quick_call () const {return m_->quick_call_;}
+// IC8TEM-Claude (4/12, da JTDX): doppio clic copia il nominativo DX negli appunti
+bool Configuration::call_to_clipboard () const {return m_->call_to_clipboard_;}
 bool Configuration::disable_TX_on_73 () const {return m_->disable_TX_on_73_;}
 bool Configuration::force_call_1st() const {return m_->force_call_1st_;}
 bool Configuration::alternate_bindings() const {return m_->alternate_bindings_;}
@@ -1554,6 +1564,8 @@ bool Configuration::highlight_DXcall () const {return m_->highlight_DXcall_;}
 bool Configuration::clear_DXcall () const {return m_->clear_DXcall_;}
 bool Configuration::highlight_DXgrid () const {return m_->highlight_DXgrid_;}
 bool Configuration::clear_DXgrid () const {return m_->clear_DXgrid_;}
+// IC8TEM-Claude (4/12, da JTDX): DX Call e DX Grid vuoti all'uscita
+bool Configuration::clear_dx_on_exit () const {return m_->clear_dx_on_exit_;}
 bool Configuration::erase_BandActivity () const {return m_->erase_BandActivity_;}
 bool Configuration::set_RXtoTX () const {return m_->set_RXtoTX_;}
 bool Configuration::alert_CQ () const {return m_->alert_CQ_;}
@@ -2799,6 +2811,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     ui_->tx_frequency_corrections_check_box,
     ui_->auto_astro_check_box,
     ui_->quick_call_check_box,
+    ui_->call_to_clipboard_check_box,   // IC8TEM-Claude (4/12, da JTDX)
     ui_->decode_at_52s_check_box,
     ui_->kHz_without_k_check_box,
     ui_->disable_TX_on_73_check_box,
@@ -2819,6 +2832,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     ui_->enable_Wait_features_check_box,
     ui_->cbClearDXcall,
     ui_->cbClearDXgrid,
+    ui_->cbClearDxOnExit,   // IC8TEM-Claude (4/12, da JTDX)
     ui_->disable_button_coloring_check_box,
     ui_->cb_showDistance,
     ui_->cb_showAzimuth,
@@ -2906,6 +2920,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     ui_->cbLog4digitGrids,
     ui_->log_as_RTTY_check_box,
     ui_->report_in_comments_check_box,
+    ui_->distance_in_comments_check_box,   // IC8TEM-Claude (4/12, da JTDX)
     ui_->specOp_in_comments_check_box,
     ui_->psk_reporter_check_box,
     ui_->psk_reporter_tcpip_check_box,
@@ -3695,6 +3710,7 @@ void Configuration::impl::initialize_models ()
   ui_->monitor_last_used_check_box->setChecked (monitor_last_used_);
   ui_->log_as_RTTY_check_box->setChecked (log_as_RTTY_);
   ui_->report_in_comments_check_box->setChecked (report_in_comments_);
+  ui_->distance_in_comments_check_box->setChecked (distance_in_comments_);   // IC8TEM-Claude (4/12, da JTDX)
   ui_->specOp_in_comments_check_box->setChecked (specOp_in_comments_);
   ui_->prompt_to_log_check_box->setChecked (prompt_to_log_);
   ui_->cbAutoLog->setChecked(autoLog_);
@@ -3713,6 +3729,7 @@ void Configuration::impl::initialize_models ()
   ui_->Map_All_Messages->setChecked(gridMapAll_);
   ui_->miles_check_box->setChecked (miles_);
   ui_->quick_call_check_box->setChecked (quick_call_);
+  ui_->call_to_clipboard_check_box->setChecked (call_to_clipboard_);   // IC8TEM-Claude (4/12, da JTDX)
   ui_->disable_TX_on_73_check_box->setChecked (disable_TX_on_73_);
   ui_->force_call_1st_check_box->setChecked (force_call_1st_);
   ui_->alternate_bindings_check_box->setChecked (alternate_bindings_);
@@ -3876,6 +3893,7 @@ void Configuration::impl::initialize_models ()
   ui_->cbClearDXcall->setChecked(clear_DXcall_);
   ui_->cbHighlightDXgrid->setChecked(highlight_DXgrid_);
   ui_->cbClearDXgrid->setChecked(clear_DXgrid_);
+  ui_->cbClearDxOnExit->setChecked (clear_dx_on_exit_);   // IC8TEM-Claude (4/12, da JTDX)
   ui_->cbEraseBandActivity->setChecked(erase_BandActivity_);
   ui_->cbRxToTxAfterQSO->setChecked(set_RXtoTX_);
   ui_->cbCQ->setChecked(alert_CQ_);
@@ -4220,6 +4238,8 @@ void Configuration::impl::read_settings ()
 
   log_as_RTTY_ = settings_->value ("toRTTY", false).toBool ();
   report_in_comments_ = settings_->value("dBtoComments", false).toBool ();
+  // IC8TEM-Claude (4/12, da JTDX): chiave come le altre NBM/
+  distance_in_comments_ = settings_->value ("NBM/DistanceToComments", false).toBool ();
   specOp_in_comments_ = settings_->value("specOptoComments", false).toBool ();
   rig_params_.rig_name = settings_->value ("Rig", TransceiverFactory::basic_transceiver_name_).toString ();
   rig_is_dummy_ = TransceiverFactory::basic_transceiver_name_ == rig_params_.rig_name;
@@ -4262,6 +4282,7 @@ void Configuration::impl::read_settings ()
   ppfx_ = settings_->value ("PrincipalPrefix", false).toBool ();
   miles_ = settings_->value ("Miles", false).toBool ();
   quick_call_ = settings_->value ("QuickCall", true).toBool ();
+  call_to_clipboard_ = settings_->value ("NBM/CallToClipboard", false).toBool ();   // IC8TEM-Claude (4/12, da JTDX)
   disable_TX_on_73_ = settings_->value ("73TxDisable", true).toBool ();
   force_call_1st_ = settings_->value ("ForceCallFirst", false).toBool ();
   alternate_bindings_ = settings_->value ("AlternateBindings", false).toBool ();
@@ -4338,6 +4359,7 @@ void Configuration::impl::read_settings ()
   clear_DXcall_ = settings_->value("clear_DXcall",false).toBool ();
   highlight_DXgrid_ = settings_->value("highlight_DXgrid",true).toBool ();
   clear_DXgrid_ = settings_->value("clear_DXgrid",false).toBool ();
+  clear_dx_on_exit_ = settings_->value ("NBM/ClearDxOnExit", false).toBool ();   // IC8TEM-Claude (4/12, da JTDX)
   erase_BandActivity_ = settings_->value("erase_BandActivity",false).toBool ();
   set_RXtoTX_ = settings_->value("set_RXtoTX",false).toBool ();
   alert_CQ_ = settings_->value("alert_CQ",false).toBool ();
@@ -4549,6 +4571,7 @@ void Configuration::impl::write_settings ()
   settings_->setValue ("LotWDaysSinceLastUpload", LotW_days_since_upload_);
   settings_->setValue ("toRTTY", log_as_RTTY_);
   settings_->setValue ("dBtoComments", report_in_comments_);
+  settings_->setValue ("NBM/DistanceToComments", distance_in_comments_);   // IC8TEM-Claude (4/12, da JTDX)
   settings_->setValue ("specOptoComments", specOp_in_comments_);
   settings_->setValue ("Rig", rig_params_.rig_name);
   settings_->setValue ("CATNetworkPort", rig_params_.network_port);
@@ -4574,6 +4597,7 @@ void Configuration::impl::write_settings ()
   settings_->setValue ("PrincipalPrefix", ppfx_);
   settings_->setValue ("Miles", miles_);
   settings_->setValue ("QuickCall", quick_call_);
+  settings_->setValue ("NBM/CallToClipboard", call_to_clipboard_);   // IC8TEM-Claude (4/12, da JTDX)
   settings_->setValue ("73TxDisable", disable_TX_on_73_);
   settings_->setValue ("ForceCallFirst", force_call_1st_);
   settings_->setValue ("AlternateBindings", alternate_bindings_);
@@ -4652,6 +4676,7 @@ void Configuration::impl::write_settings ()
   settings_->setValue ("OTPEnabled", OTPEnabled_);
   settings_->setValue ("ShowOTP", ShowOTP_);
   settings_->setValue ("clear_DXgrid", clear_DXgrid_);
+  settings_->setValue ("NBM/ClearDxOnExit", clear_dx_on_exit_);   // IC8TEM-Claude (4/12, da JTDX)
   settings_->setValue ("erase_BandActivity", erase_BandActivity_);
   settings_->setValue ("set_RXtoTX", set_RXtoTX_);
   settings_->setValue ("alert_CQ", alert_CQ_);
@@ -5369,6 +5394,7 @@ void Configuration::impl::accept ()
   type_2_msg_gen_ = static_cast<Type2MsgGen> (ui_->type_2_msg_gen_combo_box->currentIndex ());
   log_as_RTTY_ = ui_->log_as_RTTY_check_box->isChecked ();
   report_in_comments_ = ui_->report_in_comments_check_box->isChecked ();
+  distance_in_comments_ = ui_->distance_in_comments_check_box->isChecked ();   // IC8TEM-Claude (4/12, da JTDX)
   specOp_in_comments_ = ui_->specOp_in_comments_check_box->isChecked ();
   prompt_to_log_ = ui_->prompt_to_log_check_box->isChecked ();
   autoLog_ = ui_->cbAutoLog->isChecked();
@@ -5384,6 +5410,7 @@ void Configuration::impl::accept ()
   ppfx_ = ui_->ppfx_check_box->isChecked ();
   miles_ = ui_->miles_check_box->isChecked ();
   quick_call_ = ui_->quick_call_check_box->isChecked ();
+  call_to_clipboard_ = ui_->call_to_clipboard_check_box->isChecked ();   // IC8TEM-Claude (4/12, da JTDX)
   disable_TX_on_73_ = ui_->disable_TX_on_73_check_box->isChecked ();
   force_call_1st_ = ui_->force_call_1st_check_box->isChecked ();
   alternate_bindings_ = ui_->alternate_bindings_check_box->isChecked ();
@@ -5553,6 +5580,7 @@ void Configuration::impl::accept ()
   clear_DXcall_ = ui_->cbClearDXcall->isChecked();
   highlight_DXgrid_ = ui_->cbHighlightDXgrid->isChecked();
   clear_DXgrid_ = ui_->cbClearDXgrid->isChecked();
+  clear_dx_on_exit_ = ui_->cbClearDxOnExit->isChecked ();   // IC8TEM-Claude (4/12, da JTDX)
   erase_BandActivity_ = ui_->cbEraseBandActivity->isChecked();
   set_RXtoTX_ = ui_->cbRxToTxAfterQSO->isChecked();
   ZZ00_ = ui_->cbZZ00->isChecked();

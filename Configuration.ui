@@ -399,6 +399,17 @@
             </property>
            </widget>
           </item>
+          <!-- IC8TEM-Claude (4/12, da JTDX): doppio clic copia il nominativo DX negli appunti (CallsignToClipboard) -->
+          <item row="3" column="0">
+           <widget class="QCheckBox" name="call_to_clipboard_check_box">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you double-click a decode, copy the clicked call to the clipboard, also when the double-click only puts it in the Multi Answer or Hunt queue. Automatic selections (Multi Answer, Hunt, auto-sequence) never copy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
+            <property name="text">
+             <string>Double-click copies DX call to clipboard</string>
+            </property>
+           </widget>
+          </item>
           <item row="4" column="0">
            <widget class="QCheckBox" name="quick_call_check_box">
             <property name="toolTip">
@@ -699,6 +710,17 @@ quiet period when decoding is done.</string>
            <widget class="QCheckBox" name="alternate_erase_button_check_box">
             <property name="text">
              <string>Alternate Erase button behavior</string>
+            </property>
+           </widget>
+          </item>
+          <!-- IC8TEM-Claude (4/12, da JTDX): DX Call e DX Grid vuoti all'uscita (ClearCallGridExit) -->
+          <item row="5" column="0" colspan="2">
+           <widget class="QCheckBox" name="cbClearDxOnExit">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
+            <property name="text">
+             <string>Clear DX Call and DX Grid on exit</string>
             </property>
            </widget>
           </item>
@@ -2515,6 +2537,17 @@ QListView::item:hover {
             </property>
             <property name="buddy">
              <cstring>opCallEntry</cstring>
+            </property>
+           </widget>
+          </item>
+          <!-- IC8TEM-Claude (4/12, da JTDX): distanza nel commento del log (distanceToComments) -->
+          <item row="5" column="1">
+           <widget class="QCheckBox" name="distance_in_comments_check_box">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add the distance between your grid and the DX grid (km or miles, as set in Display) to the comments field of the logged QSO. Nothing is added if a grid is missing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
+            <property name="text">
+             <string>Distance to comments</string>
             </property>
            </widget>
           </item>
@@ -5731,6 +5764,7 @@ Right click for insert and delete options.</string>
   <tabstop>prompt_to_log_check_box</tabstop>
   <tabstop>log_as_RTTY_check_box</tabstop>
   <tabstop>report_in_comments_check_box</tabstop>
+  <tabstop>distance_in_comments_check_box</tabstop>
   <tabstop>opCallEntry</tabstop>
   <tabstop>psk_reporter_check_box</tabstop>
   <tabstop>udp_server_line_edit</tabstop>

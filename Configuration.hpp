@@ -203,6 +203,7 @@ public:
   bool monitor_last_used () const;
   bool log_as_RTTY () const;
   bool report_in_comments () const;
+  bool distance_in_comments () const;   // IC8TEM-Claude (4/12, da JTDX): distanza nel commento del log
   bool specOp_in_comments () const;
   bool cloudlog_enabled () const;
   QString cloudlog_api_url () const override;
@@ -224,6 +225,7 @@ public:
   bool ppfx() const;
   bool miles () const;
   bool quick_call () const;
+  bool call_to_clipboard () const;   // IC8TEM-Claude (4/12, da JTDX): doppio clic copia il nominativo DX negli appunti
   bool disable_TX_on_73 () const;
   bool force_call_1st() const;
   bool alternate_bindings() const;
@@ -330,6 +332,7 @@ public:
   bool clear_DXcall () const;
   bool highlight_DXgrid () const;
   bool clear_DXgrid () const;
+  bool clear_dx_on_exit () const;   // IC8TEM-Claude (4/12, da JTDX): DX Call e DX Grid vuoti all'uscita
   bool erase_BandActivity () const;
   bool set_RXtoTX () const;
   bool Individual_Contest_Name() const;

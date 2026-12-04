@@ -7,6 +7,7 @@
 #include <QDir>
 #include <QTimer>
 #include <QPushButton>
+#include <QRegularExpression>   // IC8TEM-Claude (4/12, da JTDX): distanza nel commento
 
 #include "HelpTextWindow.hpp"
 #include "logbook/logbook.h"
@@ -17,6 +18,7 @@
 #include "validators/MaidenheadLocatorValidator.hpp"
 #include "qt_helpers.hpp"
 #include "PerformanceTrace.hpp"
+#include "NbmHunt.hpp"   // IC8TEM-Claude (4/12, da JTDX): nbm::gridDistanceKm per la distanza nel commento
 
 #include "ui_logqso.h"
 #include "moc_logqso.cpp"
@@ -393,6 +395,24 @@ void LogQSO::accept()
     if(xrcvd!="" and hisGrid!=xrcvd) hisGrid=xrcvd;
   }
 
+  // IC8TEM-Claude (4/12, da JTDX): «Distance to comments» (distanceToComments) - in coda al commento
+  // registrato la distanza fra il mio locatore e quello finale del DX (anche scritto o corretto qui,
+  // o dallo scambio NA VHF/WW DIGI), in km o miglia come nel resto del programma. Va solo nel QSO
+  // registrato: il commento della finestra, quello salvato e i commenti fissi (Add) restano come sono.
+  // Niente se manca uno dei due locatori.
+  auto comments = m_comments;
+  if (m_config->distance_in_comments ())
+    {
+      auto const myGrid = m_data.myGrid.isEmpty () ? m_config->my_grid () : m_data.myGrid;
+      int const km = nbm::gridDistanceKm (myGrid, hisGrid);
+      if (km >= 0)
+        {
+          int const d = m_config->miles () ? int (km / 1.609344 + 0.5) : km;
+          comments = (comments.trimmed ().isEmpty () ? QString {} : comments.trimmed () + "  ")
+            + QString::number (d) + (m_config->miles () ? " mi" : " km");
+        }
+    }
+
   if ((special_op == SpOp::RTTY and xsent!="" and xrcvd!="")) {
     auto xsent_words = xsent.split(" "
 #if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
@@ -455,7 +475,7 @@ void LogQSO::accept()
       dateTimeOff.time().toString("hh:mm:ss,") + hisCall + "," +
       hisGrid + "," + strDialFreq + "," + mode +
       "," + rptSent + "," + rptRcvd + "," + m_txPower +
-      "," + m_comments + "," + name + "," + prop_mode +
+      "," + comments + "," + name + "," + prop_mode +
       "," + satellite + "," + sat_mode + "," + m_freqRx;
     QTextStream out(&f);
     out << logEntry <<
@@ -477,7 +497,7 @@ void LogQSO::accept()
                     , rptSent
                     , rptRcvd
                     , m_txPower
-                    , m_comments
+                    , comments
                     , name
                     , dateTimeOn
                     , operator_call
@@ -497,7 +517,7 @@ void LogQSO::accept()
                                         , dateTimeOn
                                         , dateTimeOff
                                         , band
-                                        , m_comments
+                                        , comments
                                         , name
                                         , strDialFreq
                                         , m_data.myCall

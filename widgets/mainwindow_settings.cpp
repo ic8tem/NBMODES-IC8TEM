@@ -72,8 +72,12 @@ void MainWindow::writeSettings()
   m_settings->setValue ("state", saveState ());
   m_settings->setValue("MRUdir", m_path);
   m_settings->setValue("TxFirst",m_txFirst);
-  m_settings->setValue("DXcall",ui->dxCallEntry->text());
-  m_settings->setValue("DXgrid",ui->dxGridEntry->text());
+  // IC8TEM-Claude (4/12, da JTDX): «Clear DX Call and DX Grid on exit» (ClearCallGridExit) - writeSettings
+  // si chiama solo alla chiusura (closeEvent): con l'opzione accesa si salvano vuoti e al riavvio non tornano.
+  // Le caselle non si toccano: la finestra si sta chiudendo e i loro segnali non servono piu'.
+  bool const nbmClearDx = m_config.clear_dx_on_exit ();
+  m_settings->setValue("DXcall",nbmClearDx ? QString {} : ui->dxCallEntry->text());
+  m_settings->setValue("DXgrid",nbmClearDx ? QString {} : ui->dxGridEntry->text());
   m_settings->setValue("AstroDisplayed", m_astroWidget && m_astroWidget->isVisible());
   m_settings->setValue("MsgAvgDisplayed", m_msgAvgWidget && m_msgAvgWidget->isVisible ());
   m_settings->setValue("FoxLogDisplayed", m_foxLogWindow && m_foxLogWindow->isVisible ());
