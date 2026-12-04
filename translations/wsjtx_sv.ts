@@ -2485,12 +2485,12 @@ eller kontakta DXLab-supporten på DXLab@groups.io.</translation>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="726"/>
         <source>f/g unset</source>
-        <translation>f/g ej satt</translation>
+        <translation>förgrundsfärg ej satt</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="728"/>
         <source>b/g unset</source>
-        <translation>b/g ej satt</translation>
+        <translation>bakgrundsfärg ej satt</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="801"/>
@@ -4286,7 +4286,7 @@ Fel: %2 - %3</translation>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="437"/>
         <source>Hamlib initialisation error</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Hamlib initialiseringsfel</translation>
+        <translation>Hamlib-initialiseringsfel</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="580"/>
@@ -4446,7 +4446,7 @@ Fel: %2 - %3</translation>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1071"/>
         <source>setting split TX frequency</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>inställning av split TX-frekvens</translation>
+        <translation>inställning av split-TX-frekvens</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1151"/>
@@ -4593,12 +4593,12 @@ Fel: %2 - %3</translation>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="51"/>
         <source>Send message (the Tx box)</source>
-        <translation>Skicka meddelande (Tx-rutan)</translation>
+        <translation>Sänd meddelande (Tx-rutan)</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="52"/>
         <source>With Enter sends message checked, what Enter does while this set is in use: step through a contest QSO, or act like the Send message button.</source>
-        <translation>När Enter skickar meddelande är markerat, vad Enter gör medan denna uppsättning används: stega genom ett contest-QSO, eller fungera som knappen Skicka meddelande.</translation>
+        <translation>När Enter skickar meddelandet är markerat, vad Enter gör medan denna uppsättning används: stega genom ett contest-QSO, eller fungera som knappen Sänd meddelande.</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="54"/>
@@ -5519,7 +5519,7 @@ Fel: %2 - %3</translation>
     <message>
         <location filename="../widgets/logqso.ui" line="414"/>
         <source>Exch sent</source>
-        <translation>Exch skickad</translation>
+        <translation>Utväxling skickad</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="452"/>
@@ -5736,7 +5736,7 @@ Fel: %2 - %3</translation>
     <message>
         <location filename="../widgets/logqso.cpp" line="442"/>
         <source>Check exchange sent and received</source>
-        <translation>Kontrollera skickad och mottagen exchange</translation>
+        <translation>Kontrollera skickad och mottagen utväxling</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="450"/>
@@ -6273,7 +6273,7 @@ Loggutdrag: onsdagens QSO:n i din ADIF-logg och i ALL.TXT.</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3002"/>
         <source>Rx Frequency</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Rx Frekvens</translation>
+        <translation>Rx-frekvens</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5137"/>
@@ -6798,7 +6798,7 @@ Gult när det är för lågt</translation>
         <location filename="../widgets/mainwindow.ui" line="1213"/>
         <source>DX Call</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>DX Anrop</translation>
+        <translation>DX-anrop</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1242"/>
@@ -6877,7 +6877,7 @@ Gult när det är för lågt</translation>
         <location filename="../widgets/mainwindow.ui" line="3880"/>
         <source>Audio Rx frequency</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Ljud Rx-frekvens</translation>
+        <translation>Rx-ljudfrekvens</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1781"/>
@@ -7097,7 +7097,7 @@ Inte tillgängligt för innehavare av icke-standard anropssignaler.</translation
         <location filename="../widgets/mainwindow.ui" line="1639"/>
         <location filename="../widgets/mainwindow.ui" line="1645"/>
         <source>Best S+P</source>
-        <translation>Bästa S+P</translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1655"/>
@@ -7168,7 +7168,7 @@ När rutan inte är markerad kan du se kalibreringsresultaten.</translation>
         <location filename="../widgets/mainwindow.ui" line="3790"/>
         <source>Audio Tx frequency</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Ljud Tx-frekvens</translation>
+        <translation>Tx-ljudfrekvens</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1784"/>
@@ -7358,8 +7358,8 @@ list. The list can be maintained in Settings (F2).</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
         <translation>Ange ett fritextmeddelande (högst 13 tecken)
 eller välj ett fördefinierat makro från rullgardinslistan.
-Tryck på ENTER för att lägga till aktuell text i det fördefinierade
-lista. Listan kan underhållas i Inställningar (F2).</translation>
+Tryck på ENTER för att lägga till aktuell text i den fördefinierade
+listan. Listan kan underhållas i Inställningar (F2).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2339"/>
@@ -7539,7 +7539,7 @@ lista. Listan kan underhållas i Inställningar (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Välj &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; för att välja anropande stationer manuellt.&lt;/p&gt;&lt;p&gt;Välj &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; för att automatiskt svara på det första avkodade svaret på ditt CQ.&lt;/p&gt;&lt;p&gt;Välj &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; för att automatiskt svara på det svar som ger flest poäng i ARRL International Digital Contest, eller i allmänhet på den mest avlägsna stationen, om dess meddelande innehåller en giltig lokator.&lt;/p&gt;&lt;p&gt;Välj &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; för att automatiskt svara på den starkaste stationens svar på ditt CQ.&lt;/p&gt;&lt;p&gt;Välj &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; för att automatiskt svara på den svagaste stationens svar på ditt CQ.&lt;/p&gt;&lt;p&gt;När ett CQ eller QRZ väntar kan Enable Tx aktiveras före eller under en mottagningsperiod. Endast behöriga direkta anropare som avkodas efter aktiveringen i den perioden kan ersätta den väntande sändningen; tidigare anropare sparas inte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Välj &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Ingen&lt;/span&gt; för att välja anropande stationer manuellt.&lt;/p&gt;&lt;p&gt;Välj &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Första&lt;/span&gt; för att automatiskt svara på det första avkodade svaret på ditt CQ.&lt;/p&gt;&lt;p&gt;Välj &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max avst.&lt;/span&gt; för att automatiskt svara på det svar som ger flest poäng i ARRL International Digital Contest, eller i allmänhet på den mest avlägsna stationen, om dess meddelande innehåller en giltig lokator.&lt;/p&gt;&lt;p&gt;Välj &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; för att automatiskt svara på den starkaste stationens svar på ditt CQ.&lt;/p&gt;&lt;p&gt;Välj &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; för att automatiskt svara på den svagaste stationens svar på ditt CQ.&lt;/p&gt;&lt;p&gt;När ett CQ eller QRZ väntar kan Aktivera Tx aktiveras före eller under en mottagningsperiod. Endast behöriga direkta anropare som avkodas efter aktiveringen i den perioden kan ersätta den väntande sändningen; tidigare anropare sparas inte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4529"/>
@@ -8153,7 +8153,7 @@ RR73-meddelanden bör endast användas när du är någorlunda säker på att in
     <message>
         <location filename="../widgets/mainwindow.ui" line="5052"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Echo mode&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Byt till Echo-mod&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Byt till ekomod&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5279"/>
@@ -8206,7 +8206,7 @@ RR73-meddelanden bör endast användas när du är någorlunda säker på att in
         <location filename="../widgets/mainwindow.ui" line="5406"/>
         <source>QSO RX freq sensitivity</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>QSO RX frekvenskänslighet</translation>
+        <translation>QSO-Rx-frekvenskänslighet</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5414"/>
@@ -9243,8 +9243,8 @@ To do so, check &apos;Special operating activity&apos; and
 &apos;EU VHF Contest&apos; on the Settings | Advanced tab.</source>
         <translation>Bör du byta till EU VHF Contest-mod?
 
-För att göra det, markera &apos;Special operating activity&apos; och
-&apos;EU VHF Contest&apos; på fliken Inställningar | Avancerat.</translation>
+För att göra det, markera &apos;Särskild trafikaktivitet&apos; och
+&apos;EU VHF Contest&apos; på fliken Inställningar | Avancerad.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10827"/>
@@ -9482,12 +9482,12 @@ finns redan i CALL3.TXT, vill du ersätta det?</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5279"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation>Det valda sändningsmeddelandet kan inte kodas. Enable Tx har stängts av. Redigera det valda meddelandet eller kontrollera stationsinställningarna innan du försöker igen.</translation>
+        <translation>Det valda sändningsmeddelandet kan inte kodas. Aktivera Tx har stängts av. Redigera det valda meddelandet eller kontrollera stationsinställningarna innan du försöker igen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5284"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation>Tx-meddelandet kan inte kodas; Enable Tx är av</translation>
+        <translation>Tx-meddelandet kan inte kodas; Aktivera Tx är av</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6042"/>
@@ -9550,7 +9550,7 @@ Auto Seq skulle fastna i en oändlig slinga.</translation>
         <source>Wait &amp; Pounce requires a CQ response mode.
 Change CQ: None to another option.</source>
         <translation>Wait &amp; Pounce kräver ett CQ-svarsläge.
-Ändra CQ: None till ett annat alternativ.</translation>
+Ändra CQ: Ingen till ett annat alternativ.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12123"/>
@@ -9600,7 +9600,7 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12134"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation>Väljer automatiskt en station bland svaren på ditt väntande CQ efter att Enable Tx aktiverats i den aktuella mottagningsperioden, eller bland CQ-meddelanden för Wait &amp; Pounce.</translation>
+        <translation>Väljer automatiskt en station bland svaren på ditt väntande CQ efter att Aktivera Tx aktiverats i den aktuella mottagningsperioden, eller bland CQ-meddelanden för Wait &amp; Pounce.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12135"/>
@@ -10428,7 +10428,7 @@ UDP-server %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Om WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Öppna inställningsfönstret (Alt: sänd Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Visa kortkommandon (Alt: sänd Tx3)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Töm DX Call, DX Grid, Tx-meddelanden 1-4 (Alt: sänd Tx4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Töm DX-anrop, DX-lokator, Tx-meddelanden 1-4 (Alt: sänd Tx4)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+F4   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Avsluta programmet&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F5       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Visa särskilda muskommandon (Alt: sänd Tx5)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Öppna nästa fil i katalogen (Alt: växla CQ-svarsläge)&lt;/td&gt;&lt;/tr&gt;
@@ -10455,7 +10455,7 @@ UDP-server %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Redigera fritextrutan&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Generera standardmeddelanden&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stoppa Tx&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Lägg till DX Call i ignoreringslistan&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Lägg till DX-anrop i ignoreringslistan&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Slå upp anropssignalen i databasen, generera standardmeddelanden&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitor&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Växla &quot;Aktivera Tx&quot;&lt;/td&gt;&lt;/tr&gt;
@@ -10601,10 +10601,10 @@ UDP-server %2:%3</translation>
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Avkodad text:&lt;/td&gt;
-    &lt;td&gt;&lt;b&gt;Dubbelklicka&lt;/b&gt; för att kopiera andra anropssignalen till Dx Call, lokatorn till Dx Grid, ändra Rx-&lt;br/&gt;
+    &lt;td&gt;&lt;b&gt;Dubbelklicka&lt;/b&gt; för att kopiera andra anropssignalen till DX-anrop, lokatorn till DX-lokator, ändra Rx-&lt;br/&gt;
         och Tx-frekvensen till den avkodade signalens frekvens och generera standardmeddelanden.&lt;br/&gt;
         Håll ned &lt;b&gt;Alt&lt;/b&gt; för att Tx inte ska aktiveras vid &lt;b&gt;dubbelklick&lt;/b&gt;.&lt;br/&gt;
-        Om &lt;b&gt;Håll Tx-frekv&lt;/b&gt; är markerad eller första anropssignalen i meddelandet är din&lt;br/&gt;
+        Om &lt;b&gt;Lås Tx-frekv&lt;/b&gt; är markerad eller första anropssignalen i meddelandet är din&lt;br/&gt;
         egen, ändras inte Tx-frekvensen om inte &lt;b&gt;Ctrl&lt;/b&gt; hålls ned.
     &lt;/td&gt;
   &lt;/tr&gt;
@@ -10655,7 +10655,7 @@ UDP-server %2:%3</translation>
     &lt;td align=&quot;right&quot;&gt;Knappen Aktivera Tx:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klicka&lt;/b&gt; för att slå på/av Auto-Tx-läge.&lt;br/&gt;
         &lt;b&gt;Högerklicka&lt;/b&gt; för att slå på/av Wait &amp; Pounce efter att ha valt&lt;br/&gt;
-        något annat CQ-svarsläge än CQ: None.
+        något annat CQ-svarsläge än CQ: Ingen.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
@@ -10669,27 +10669,27 @@ UDP-server %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;DX Call-knappen:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Knappen DX-anrop:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klicka&lt;/b&gt; för att slå på/av Wait &amp; Call.&lt;br/&gt;
-        &lt;b&gt;Högerklicka&lt;/b&gt; för att tömma Dx Call, Dx Grid och standardmeddelandena.
+        &lt;b&gt;Högerklicka&lt;/b&gt; för att tömma DX-anrop, DX-lokator och standardmeddelandena.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Uppslagsknappen:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klicka&lt;/b&gt; för att söka anropssignalen i databasen.&lt;br/&gt;
-        &lt;b&gt;Högerklicka&lt;/b&gt; för att söka Dx Call på qrz.com.
+        &lt;b&gt;Högerklicka&lt;/b&gt; för att söka DX-anropet på qrz.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Lägg till-knappen:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klicka&lt;/b&gt; för att lägga till anropssignal och lokator i databasen.&lt;br/&gt;
-        &lt;b&gt;Högerklicka&lt;/b&gt; för att söka Dx Call på hamqth.com.
+        &lt;b&gt;Högerklicka&lt;/b&gt; för att söka DX-anropet på hamqth.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Ignorera-knappen:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klicka&lt;/b&gt; för att lägga till anropssignalen i ignoreringslistan.&lt;br/&gt;
-       &lt;b&gt;Högerklicka&lt;/b&gt; för att söka Dx Call på qrzcq.com.
+       &lt;b&gt;Högerklicka&lt;/b&gt; för att söka DX-anropet på qrzcq.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
@@ -10855,7 +10855,7 @@ Typ 1-suffix:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation>När avkodningen är klar väljs först en ny DXCC-entitet, sedan en anropssignal som inte körts på detta band. Aktivera innan ett QSO startas, med Wait &amp; Call och Wait &amp; Pounce avslagna. Att slå på någon av dem avbryter Best S+P; riktade svar fortsätter som vanligt. Justeringar av Rx- och Tx-ljudfrekvens behåller aktiveringen. Urvalet ställs in i Inställningar &gt; Avancerat &gt; Best S+P. Markeringsfärger, aktiva regler och regelordning påverkar inte urvalet. Jämförelsen med tidigare körda följer &apos;Markera per läge&apos; och &apos;Inkludera extra WAE-entiteter&apos; under Färger. Aktiveringen upphör efter två minuter.</translation>
+        <translation>När avkodningen är klar väljs först en ny DXCC-entitet, sedan en anropssignal som inte körts på detta band. Aktivera innan ett QSO startas, med Wait &amp; Call och Wait &amp; Pounce avslagna. Att slå på någon av dem avbryter Best S+P; riktade svar fortsätter som vanligt. Justeringar av Rx- och Tx-ljudfrekvens behåller aktiveringen. Urvalet ställs in i Inställningar &gt; Avancerat &gt; Best S+P. Markeringsfärger, aktiva regler och regelordning påverkar inte urvalet. Jämförelsen med tidigare körda följer &apos;Markera per mod&apos; och &apos;Inkludera extra WAE-entiteter&apos; under Färger. Aktiveringen upphör efter två minuter.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="914"/>
@@ -11180,7 +11180,7 @@ Typ 1-suffix:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3833"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3880"/>
         <source>Wednesday FT8 Activity</source>
-        <translation>FT8 Activity på onsdagar</translation>
+        <translation>Wednesday FT8 Activity</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2150"/>
@@ -11549,7 +11549,7 @@ Källan öppnades skrivskyddad.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1788"/>
         <source>#  Freq  Call    Loc   El  Age</source>
-        <translation>#  Frekv Call    Lok   El  Ålder</translation>
+        <translation>#  Frekv Anrop   Lok   El  Ålder</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2258"/>
@@ -11613,7 +11613,7 @@ NBMODES kan slå av den via CAT (Hamlib: IC-7300, IC-9700, IC-7610 och andra rad
     <message>
         <location filename="../widgets/mainwindow.ui" line="412"/>
         <source>Callsign being worked (the same as DX Call). F10 jumps here; double-click a callsign in a decode pane to fill it.</source>
-        <translation>Anropssignal som körs (samma som DX Call). F10 hoppar hit; dubbelklicka på en anropssignal i en avkodningsruta för att fylla i den.</translation>
+        <translation>Anropssignal som körs (samma som DX-anrop). F10 hoppar hit; dubbelklicka på en anropssignal i en avkodningsruta för att fylla i den.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="435"/>
@@ -12016,12 +12016,12 @@ Om andra WSJT-X-instanser delar denna logg förlorar de också dessa kontakter.<
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="956"/>
         <source>QSO already logged. Enter a new DX Call.</source>
-        <translation>QSO:t är redan loggat. Ange en ny DX Call.</translation>
+        <translation>QSO:t är redan loggat. Ange ett nytt DX-anrop.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="957"/>
         <source>Enter a DX Call first.</source>
-        <translation>Ange en DX Call först.</translation>
+        <translation>Ange ett DX-anrop först.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1078"/>
@@ -12041,7 +12041,7 @@ Om andra WSJT-X-instanser delar denna logg förlorar de också dessa kontakter.<
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1392"/>
         <source>Enter a DX Call before sending this macro.</source>
-        <translation>Ange en DX Call innan du skickar detta makro.</translation>
+        <translation>Ange ett DX-anrop innan du skickar detta makro.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1397"/>
@@ -12236,7 +12236,7 @@ Om andra WSJT-X-instanser delar denna logg förlorar de också dessa kontakter.<
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6629"/>
         <source>SDRangel (all other SDRs; its program or start script in File or DLL, API 127.0.0.1:8091, I/Q on UDP 9998)</source>
-        <translation>SDRangel (alla andra SDR; dess program eller startskript i File eller DLL, API 127.0.0.1:8091, I/Q på UDP 9998)</translation>
+        <translation>SDRangel (alla andra SDR; dess program eller startskript i Fil eller DLL, API 127.0.0.1:8091, I/Q på UDP 9998)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1724"/>
@@ -12520,7 +12520,7 @@ Skicka filen till Claude:
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2064"/>
         <source>End-of-line marker: red = the message is addressed to you, blue = it comes from the station of the QSO in progress. Turn it off in Settings › Notifications › Markers.</source>
-        <translation>Markering i slutet av raden: röd = meddelandet är riktat till dig, blå = det kommer från stationen i det pågående QSO:t. Stäng av i Inställningar › Aviseringar › Markeringar.</translation>
+        <translation>Markering i slutet av raden: röd = meddelandet är riktat till dig, blå = det kommer från stationen i det pågående QSO:t. Stäng av i Inställningar › Aviseringar › Markörer.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2383"/>
@@ -13081,7 +13081,7 @@ Skicka filen till Claude:
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12657"/>
         <source>Rx %1 Hz would put the dial at %2 MHz, outside the radio&apos;s range; Rx was not changed (check Ignore range to allow it).</source>
-        <translation>Rx %1 Hz skulle placera rattfrekvensen på %2 MHz, utanför radions område; Rx ändrades inte (markera Ignorera område för att tillåta det).</translation>
+        <translation>Rx %1 Hz skulle placera rattfrekvensen på %2 MHz, utanför radions område; Rx ändrades inte (markera Ignorera intervall för att tillåta det).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13364"/>
@@ -13097,7 +13097,7 @@ Skicka filen till Claude:
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15120"/>
         <source>No FreqCal reference is within the radio&apos;s range (check Ignore range to use them).</source>
-        <translation>Ingen FreqCal-referens ligger inom radions område (markera Ignorera område för att använda dem).</translation>
+        <translation>Ingen FreqCal-referens ligger inom radions område (markera Ignorera intervall för att använda dem).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3054"/>
@@ -13233,7 +13233,7 @@ Kontrollera antennen</translation>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="625"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation>TX stoppad (Halt, watchdog eller fel): tryck Aktivera TX för att börja om från CQ</translation>
+        <translation>TX stoppad (Stoppa TX, watchdog eller fel): tryck Aktivera TX för att börja om från CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3660"/>
@@ -14019,7 +14019,7 @@ Kontrollera antennen</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8080"/>
         <source>Lit buttons appear in the Mode and Band strips; switched off ones disappear (the mode stays in the Mode menu, the band in the frequency list). Band buttons come in two sets, HF or VHF/UHF, switched in View › VHF / UHF Buttons; the frequency of each band and mode is in File › Settings › Frequencies.</source>
-        <translation>Tända knappar visas i raderna Trafiksätt och Band; avstängda försvinner (trafiksättet finns kvar i menyn Trafiksätt, bandet i frekvenslistan). Bandknapparna finns i två uppsättningar, HF eller VHF/UHF, som växlas i Visa › VHF / UHF-knappar; frekvensen för varje band och trafiksätt finns i Arkiv › Inställningar › Frekvenser.</translation>
+        <translation>Tända knappar visas i raderna Trafiksätt och Band; avstängda försvinner (trafiksättet finns kvar i menyn Trafiksätt, bandet i frekvenslistan). Bandknapparna finns i två uppsättningar, HF eller VHF/UHF, som växlas i Visa › VHF/UHF-knappar; frekvensen för varje band och trafiksätt finns i Arkiv › Inställningar › Frekvenser.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8130"/>
@@ -14916,7 +14916,7 @@ Kontrollera antennen</translation>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="620"/>
         <source>Queue empty: CQ follows after the RR73 (Halt to stop)</source>
-        <translation>Kön är tom: CQ följer efter RR73 (Halt för att stoppa)</translation>
+        <translation>Kön är tom: CQ följer efter RR73 (avbryt med Stoppa TX)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="156"/>
@@ -16749,7 +16749,7 @@ Fel(%2): %3</translation>
     <message>
         <location filename="../models/StationList.cpp" line="390"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation>Transverteroffset vid sändning, när det skiljer sig från mottagning (används med Split Operation Rig eller Fake It). Lika med RX-offset = samma som RX.</translation>
+        <translation>Transverteroffset vid sändning, när det skiljer sig från mottagning (används med Split-drift Rigg eller Fake It). Lika med RX-offset = samma som RX.</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="438"/>
@@ -17358,7 +17358,7 @@ Fel(%2): %3</translation>
         <location filename="../widgets/widegraph.ui" line="324"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enter definition for a new color palette.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; Ange definition för en ny färgpalett. &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ange definition för en ny färgpalett.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="327"/>
@@ -17392,7 +17392,7 @@ Fel(%2): %3</translation>
         <location filename="../widgets/widegraph.ui" line="401"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flatten spectral baseline over the full displayed interval.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; Platta till den spektrala baslinjen över det visade intervallet.&lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Platta till den spektrala baslinjen över hela det visade intervallet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="404"/>
@@ -17996,7 +17996,7 @@ Fel(%2): %3</translation>
         <location filename="../Configuration.ui" line="298"/>
         <source>Set the font characteristics for the Band Activity and Rx Frequency areas.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Ställ in teckensnittegenskaperna för områdena Bandaktivitet och Rx frekvens.</translation>
+        <translation>Ställ in teckensnittsegenskaperna för områdena Bandaktivitet och Rx-frekvens.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="301"/>
@@ -18071,17 +18071,17 @@ Fel(%2): %3</translation>
         <location filename="../Configuration.ui" line="371"/>
         <source>Mon&amp;itor off at startup</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Mon&amp;itor avstängd vid start</translation>
+        <translation>Övervakn&amp;ing avstängd vid start</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="381"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this if you wish to automatically return to the last monitored frequency when monitor is enabled, leave it unchecked if you wish to have the current rig frequency maintained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Markera detta om du vill återgå automatiskt till den senast övervakade frekvensen när Monitor aktiveras; lämna det omarkerat om du vill behålla riggens aktuella frekvens.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Markera detta om du vill återgå automatiskt till den senast övervakade frekvensen när Övervaka aktiveras; lämna det omarkerat om du vill behålla riggens aktuella frekvens.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="384"/>
         <source>Monitor returns to last used frequency</source>
-        <translation>Monitor återgår till senast använda frekvens</translation>
+        <translation>Övervakningen återgår till senast använda frekvens</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="398"/>
@@ -18141,7 +18141,7 @@ under den tysta perioden när avkodningen görs.</translation>
     <message>
         <location filename="../Configuration.ui" line="500"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Disable the Tune watchdog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Inaktivera Tune-vakten.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Inaktivera avstämningsvakten.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="712"/>
@@ -18221,12 +18221,12 @@ under den tysta perioden när avkodningen görs.</translation>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vid avslut behålls inte DX Call och DX Grid: de är tomma vid nästa start. Byte av konfiguration startar om programmet, så då töms de också.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vid avslut behålls inte DX-anrop och DX-lokator: de är tomma vid nästa start. Byte av konfiguration startar om programmet, så då töms de också.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation>Töm DX Call och DX Grid vid avslut</translation>
+        <translation>Töm DX-anrop och DX-lokator vid avslut</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="756"/>
@@ -18351,7 +18351,7 @@ under den tysta perioden när avkodningen görs.</translation>
         <location filename="../Configuration.ui" line="1171"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of stop bits used when communicating with your radio&apos;s CAT interface&lt;/p&gt;&lt;p&gt;(consult you radio&apos;s manual for details).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; Antal stoppbitar som används vid kommunikation med radioens CAT-gränssnitt &lt;/p&gt; &lt;p&gt; (se din radiohandbok för detaljer). &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; Antal stoppbitar som används vid kommunikation med radions CAT-gränssnitt &lt;/p&gt; &lt;p&gt; (se din radiohandbok för detaljer). &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1174"/>
@@ -18463,7 +18463,7 @@ några få, särskilt vissa Kenwood-riggar, kräver det).</translation>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Använd en normalt öppen fotomkopplare kopplad till en statusledning på en serieport för att växla mellan mottagning och sändning, som att klicka på Tune men utan att sända någon ton. Tryck för att sända, släpp för att ta emot. Sändningar med fotomkopplaren stoppas efter 3 minuter.&lt;/p&gt;&lt;p&gt;Avsett för manuell CW EME med dopplerföljning: ställ Mode på None, sätt riggen i CW och stäng av dess break-in.&lt;/p&gt;&lt;p&gt;WSJT-X aktiverar DTR på denna port, så fotomkopplaren kan koppla DTR till ingångsstiftet, med ett pull-down-motstånd på cirka 10k till jord. Använd en port som inte också används för CAT eller PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Använd en normalt öppen fotomkopplare kopplad till en statusledning på en serieport för att växla mellan mottagning och sändning, som att klicka på Justera men utan att sända någon ton. Tryck för att sända, släpp för att ta emot. Sändningar med fotomkopplaren stoppas efter 3 minuter.&lt;/p&gt;&lt;p&gt;Avsett för manuell CW EME med dopplerföljning: ställ Mod på Ingen, sätt riggen i CW och stäng av dess break-in.&lt;/p&gt;&lt;p&gt;WSJT-X aktiverar DTR på denna port, så fotomkopplaren kan koppla DTR till ingångsstiftet, med ett pull-down-motstånd på cirka 10k till jord. Använd en port som inte också används för CAT eller PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
@@ -18563,7 +18563,7 @@ annat hårdvarugränssnitt för PTT.</translation>
         <location filename="../Configuration.ui" line="914"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;USB is usually the correct modulation mode,&lt;/p&gt;&lt;p&gt;unless the radio has a special data or packet mode setting&lt;/p&gt;&lt;p&gt;for AFSK operation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; USB är vanligtvis rätt moduleringsläge, &lt;/p&gt; &lt;p&gt; såvida inte radion har en speciell data- eller paketlägeinställning &lt;/p&gt; &lt;p&gt; för AFSK-drift. &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; USB är vanligtvis rätt moduleringsläge, &lt;/p&gt; &lt;p&gt; såvida inte radion har en speciell data- eller paketlägesinställning &lt;/p&gt; &lt;p&gt; för AFSK-drift. &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="917"/>
@@ -18605,7 +18605,7 @@ this setting allows you to select which audio input will be used
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
         <translation>Vissa radioapparater kan välja ljudingång med ett CAT-kommando,
 den här inställningen låter dig välja vilken ljudingång som ska användas
-(om det finns är alternativet Rear/Data i allmänhet bäst).</translation>
+(om det finns är alternativet Bak/Data i allmänhet bäst).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1890"/>
@@ -18844,7 +18844,7 @@ Klicka, SHIFT+klicka och CTRL+klicka för att välja objekt</translation>
         <location filename="../Configuration.ui" line="2030"/>
         <source>Select the audio CODEC to use for receiving.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Välj ljud CODEC som ska användas för mottagning.</translation>
+        <translation>Välj ljud-CODEC som ska användas för mottagning.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1941"/>
@@ -18965,17 +18965,17 @@ båda här.</translation>
     <message>
         <location filename="../Configuration.ui" line="503"/>
         <source>Tune watchdog   </source>
-        <translation>Tune-vakt   </translation>
+        <translation>Avstämningsvakt   </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="510"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of seconds before Tune is aborted&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Antal sekunder innan Tune avbryts&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Antal sekunder innan avstämningen avbryts&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="513"/>
         <source>Tune watchdog timeout</source>
-        <translation>Tidsgräns för Tune-vakt</translation>
+        <translation>Tidsgräns för avstämningsvakt</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="516"/>
@@ -19333,7 +19333,7 @@ båda här.</translation>
         <location filename="../Configuration.ui" line="2474"/>
         <source>Reporting and logging settings</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Rapportering och loggningsinställningar</translation>
+        <translation>Rapporterings- och loggningsinställningar</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2480"/>
@@ -19393,7 +19393,7 @@ kommentarsfältet.</translation>
         <location filename="../Configuration.ui" line="2563"/>
         <source>d&amp;B reports to comments</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>d&amp;B rapporter till kommentarer</translation>
+        <translation>d&amp;B-rapporter till kommentarer</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2607"/>
@@ -20272,7 +20272,7 @@ Högerklicka för att infoga och ta bort.</translation>
     <message>
         <location filename="../Configuration.ui" line="3312"/>
         <source>Change colors, or restore the selected highlighting rule to its Default 1 colors and enabled state.</source>
-        <translation>Ändra färger, eller återställ den valda markeringsregeln till dess Default 1-färger och aktiverade tillstånd.</translation>
+        <translation>Ändra färger, eller återställ den valda markeringsregeln till dess Standard 1-färger och aktiverade tillstånd.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3362"/>
@@ -20297,7 +20297,7 @@ Högerklicka för att infoga och ta bort.</translation>
     <message>
         <location filename="../Configuration.ui" line="3418"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the check boxes to enable or disable rules. Right-click a rule to change or unset its foreground or background color, or restore its Default 1 colors and enabled state. Drag rules to change their priority; higher rules have higher priority.&lt;/p&gt;&lt;p&gt;Each foreground or background color can be set or unset. An unset color is not assigned by that rule, allowing a lower-priority rule to supply it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Använd kryssrutorna för att aktivera eller inaktivera regler. Högerklicka på en regel för att ändra eller ta bort dess förgrunds- eller bakgrundsfärg, eller återställa dess Default 1-färger och aktiverade tillstånd. Dra regler för att ändra deras prioritet; regler högre upp har högre prioritet.&lt;/p&gt;&lt;p&gt;Varje förgrunds- eller bakgrundsfärg kan sättas eller tas bort. En borttagen färg tilldelas inte av den regeln, så att en regel med lägre prioritet kan ange den.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Använd kryssrutorna för att aktivera eller inaktivera regler. Högerklicka på en regel för att ändra eller ta bort dess förgrunds- eller bakgrundsfärg, eller återställa dess Standard 1-färger och aktiverade tillstånd. Dra regler för att ändra deras prioritet; regler högre upp har högre prioritet.&lt;/p&gt;&lt;p&gt;Varje förgrunds- eller bakgrundsfärg kan sättas eller tas bort. En borttagen färg tilldelas inte av den regeln, så att en regel med lägre prioritet kan ange den.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4430"/>
@@ -20725,12 +20725,12 @@ Högerklicka för att infoga och ta bort.</translation>
     <message>
         <location filename="../Configuration.ui" line="5539"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Använd filter endast för Wait and Pounce, CQ: First osv. (alla meddelanden visas ändå).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Använd filter endast för Wait and Pounce, CQ: Första osv. (alla meddelanden visas ändå).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5542"/>
         <source>Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed)</source>
-        <translation>Använd filter endast för Wait and Pounce, CQ: First osv. (alla meddelanden visas ändå)</translation>
+        <translation>Använd filter endast för Wait and Pounce, CQ: Första osv. (alla meddelanden visas ändå)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5607"/>
@@ -20775,7 +20775,7 @@ Högerklicka för att infoga och ta bort.</translation>
     <message>
         <location filename="../Configuration.ui" line="3777"/>
         <source>Best S+P</source>
-        <translation>Bästa S+P</translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3783"/>
@@ -20795,7 +20795,7 @@ Högerklicka för att infoga och ta bort.</translation>
     <message>
         <location filename="../Configuration.ui" line="3807"/>
         <source>Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors.</source>
-        <translation>Matchningen mot tidigare körda följer &apos;Markera per trafiksätt&apos; och &apos;Inkludera extra WAE-entiteter&apos; på fliken Färger.</translation>
+        <translation>Matchningen mot tidigare körda följer &apos;Markera per mod&apos; och &apos;Inkludera extra WAE-entiteter&apos; på fliken Färger.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3448"/>
@@ -21825,7 +21825,7 @@ Välj Försök igen efter att ha stängt den andra instansen.</translation>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="251"/>
         <source>ZAP carriers</source>
-        <translation>ZAP bärvågor</translation>
+        <translation>ZAP-bärvågor</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="521"/>
@@ -22143,7 +22143,7 @@ Värdena läses från filen så som %3 senast sparade den: om %3 är öppet nu, 
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="456"/>
         <source>this model is not in the NBMODES radio list: choose it by hand in Settings › Radio</source>
-        <translation>denna modell finns inte i NBMODES radiolista: välj den manuellt i Inställningar › Radio</translation>
+        <translation>denna modell finns inte i NBMODES-radiolistan: välj den manuellt i Inställningar › Radio</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="462"/>
@@ -22496,7 +22496,7 @@ av Costantino IC8TEM</translation>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation>Dubbelklick: ställ radion där och lägg anropssignalen i DX Call · högerklick: spotta till DX cluster</translation>
+        <translation>Dubbelklick: ställ radion där och lägg anropssignalen i DX Anrop · högerklick: spotta till DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="208"/>
@@ -22571,7 +22571,7 @@ av Costantino IC8TEM</translation>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="119"/>
         <source>Sends the decodes with a locator or a CQ to PSK Reporter, on their real frequency. It also needs &quot;Enable PSK Reporter Spotting&quot; in Settings › Reporting. Leave it off if the SDR frequency is not exact: the spots would be public and wrong.</source>
-        <translation>Skickar avkodningarna med en lokator eller ett CQ till PSK Reporter, på deras verkliga frekvens. Kräver också &quot;Aktivera PSK Reporter Spotting&quot; i Inställningar › Rapportering. Lämna den av om SDR-frekvensen inte är exakt: spottarna skulle bli offentliga och felaktiga.</translation>
+        <translation>Skickar avkodningarna med en lokator eller ett CQ till PSK Reporter, på deras verkliga frekvens. Kräver också &quot;Aktivera PSK Reporter-spotting&quot; i Inställningar › Rapportering. Lämna den av om SDR-frekvensen inte är exakt: spottarna skulle bli offentliga och felaktiga.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="210"/>
