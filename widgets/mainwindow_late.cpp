@@ -25,6 +25,12 @@
 #include <QTextStream>
 #include <QThread>
 #include "commons.h"
+#ifdef Q_OS_WIN
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
 
 extern dec_data_t& dec_data;
 extern bool filtered;   // stato per riga del display (mainwindow.cpp)
@@ -77,6 +83,8 @@ namespace
       case 0xC0000139u: why = "punto di ingresso mancante"; break;
       case 0xC0000142u: why = "inizializzazione di una DLL fallita"; break;
       case 0xC0000005u: why = "accesso alla memoria non valido"; break;
+      case 0xC0000374u: why = "heap corrotto"; break;
+      case 0xC0000409u: why = "buffer sovrascritto (fail-fast)"; break;
       default: break;
       }
     return QString::asprintf ("0x%08X", c) + (why.isEmpty () ? QString {} : ", " + why);
@@ -256,7 +264,20 @@ void MainWindow::nbmLateMaybeStart ()
           m_nbmLateDecProc->setProperty ("utc", m_nbmLateUtc);
           m_nbmLateDecProc->setWorkingDirectory (dtmp.absolutePath ());
           m_nbmLateDecStartMs = now;
+#ifdef Q_OS_WIN
+          // IC8TEM-Claude (4/12, IC8TEM: finestra «Errore di applicazione» di nbmodes-decodium.exe): il jt9 di
+          // Decodium a volte va in crash mentre si chiude (heap corrotto 0xC0000374 o 0xC0000005, 51 volte in
+          // 2 ore con la radio spenta e 0 righe a periodo), dopo aver già scritto le sue righe. Windows mostrava
+          // a ogni crash una finestra da chiudere a mano. Il figlio eredita la modalità d'errore del processo
+          // al momento della creazione: per questo solo avvio niente finestra; il crash arriva comunque a
+          // finished (codice nel registro, conto degli errori di fila) e le righe già scritte si usano.
+          UINT const oldErrMode = SetErrorMode (0);
+          SetErrorMode (oldErrMode | SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
+#endif
           m_nbmLateDecProc->start (dexe, {ft4 ? "-5" : "-8", "-p", ft4 ? "7.5" : "15", "-d", "3", wav});
+#ifdef Q_OS_WIN
+          SetErrorMode (oldErrMode);
+#endif
         }
     }
   m_nbmLateBuf.clear ();
