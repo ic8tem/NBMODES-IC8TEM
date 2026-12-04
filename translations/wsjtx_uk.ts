@@ -466,22 +466,22 @@
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="135"/>
         <source>handshake None</source>
-        <translation>без handshake</translation>
+        <translation>без керування потоком</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="136"/>
         <source>handshake XON/XOFF</source>
-        <translation>handshake XON/XOFF</translation>
+        <translation>керування потоком XON/XOFF</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="137"/>
         <source>handshake Hardware</source>
-        <translation>апаратний handshake</translation>
+        <translation>апаратне керування потоком</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="138"/>
         <source>handshake Default</source>
-        <translation>типовий handshake</translation>
+        <translation>типове керування потоком</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="141"/>
@@ -944,7 +944,7 @@
     <message>
         <location filename="../Configuration.cpp" line="2643"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tries the serial ports, speeds, handshake and RTS line until the radio answers, then proposes the settings that work.&lt;/p&gt;&lt;p&gt;The radio must be on and connected. It never transmits.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Перебирає послідовні порти, швидкості, handshake і лінію RTS, доки трансивер не відповість, а тоді пропонує робочі налаштування.&lt;/p&gt;&lt;p&gt;Трансивер має бути ввімкнений і підключений. Передачі при цьому ніколи не буде.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Перебирає послідовні порти, швидкості, керування потоком і лінію RTS, доки трансивер не відповість, а тоді пропонує робочі налаштування.&lt;/p&gt;&lt;p&gt;Трансивер має бути ввімкнений і підключений. Передачі при цьому ніколи не буде.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2670"/>
@@ -1014,22 +1014,22 @@
     <message>
         <location filename="../Configuration.cpp" line="2802"/>
         <source>Default CAT handshake</source>
-        <translation>Типовий handshake CAT</translation>
+        <translation>Типове керування потоком CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2803"/>
         <source>No CAT handshake</source>
-        <translation>Без handshake CAT</translation>
+        <translation>Без керування потоком CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2804"/>
         <source>XON/XOFF CAT handshake</source>
-        <translation>Handshake CAT XON/XOFF</translation>
+        <translation>Керування потоком CAT XON/XOFF</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2805"/>
         <source>Hardware CAT handshake</source>
-        <translation>Апаратний handshake CAT</translation>
+        <translation>Апаратне керування потоком CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2806"/>
@@ -1613,7 +1613,7 @@ Opening a serial port can move its RTS and DTR lines for an instant: if one of t
     <message>
         <location filename="../Configuration.cpp" line="5322"/>
         <source>Up to %1 combinations of speed, handshake and RTS will be tried on %2 (at most a few minutes; you can stop at any time). The radio must be on and connected, and no other program may use its port. Radio control stays closed during the search. Nothing is transmitted.%3</source>
-        <translation>На %2 буде перевірено до %1 комбінацій швидкості, handshake і RTS (щонайбільше кілька хвилин; зупинити можна будь-коли). Трансивер має бути ввімкнений і підключений, і жодна інша програма не повинна використовувати його порт. Під час пошуку керування трансивером закрите. Нічого не передається.%3</translation>
+        <translation>На %2 буде перевірено до %1 комбінацій швидкості, керування потоком і RTS (щонайбільше кілька хвилин; зупинити можна будь-коли). Трансивер має бути ввімкнений і підключений, і жодна інша програма не повинна використовувати його порт. Під час пошуку керування трансивером закрите. Нічого не передається.%3</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5351"/>
@@ -2913,7 +2913,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="155"/>
         <source>Email</source>
-        <translation>Email</translation>
+        <translation>Ел. пошта</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="155"/>
@@ -4853,7 +4853,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="540"/>
         <source>Unable to invoke Stop Tx for pending JTTY text.</source>
-        <translation>Не вдалося виконати Stop Tx для тексту JTTY, що очікує.</translation>
+        <translation>Не вдалося зупинити передачу для тексту JTTY, що очікує.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="555"/>
@@ -5909,7 +5909,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Оберіть &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt;, щоб вибирати кореспондентів вручну.&lt;/p&gt;&lt;p&gt;Оберіть &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt;, щоб автоматично відповідати першому декодованому кореспонденту на ваш CQ.&lt;/p&gt;&lt;p&gt;Оберіть &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt;, щоб автоматично відповідати тому, хто дає найбільше очок в ARRL International Digital Contest, або загалом найвіддаленішій станції, якщо її повідомлення містить правильний локатор.&lt;/p&gt;&lt;p&gt;Оберіть &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt;, щоб автоматично відповідати найсильнішій станції, що відповіла на ваш CQ.&lt;/p&gt;&lt;p&gt;Оберіть &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt;, щоб автоматично відповідати найслабшій станції, що відповіла на ваш CQ.&lt;/p&gt;&lt;p&gt;Коли очікує передача CQ або QRZ, Enable Tx можна увімкнути до або під час періоду прийому. Лише придатні прямі кореспонденти, декодовані в цьому періоді після увімкнення, можуть замінити очікувану передачу; попередні кореспонденти не запам&apos;ятовуються.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Оберіть &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: немає&lt;/span&gt;, щоб вибирати кореспондентів вручну.&lt;/p&gt;&lt;p&gt;Оберіть &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: перший&lt;/span&gt;, щоб автоматично відповідати першому декодованому кореспонденту на ваш CQ.&lt;/p&gt;&lt;p&gt;Оберіть &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: найбільша відстань&lt;/span&gt;, щоб автоматично відповідати тому, хто дає найбільше очок в ARRL International Digital Contest, або загалом найвіддаленішій станції, якщо її повідомлення містить правильний локатор.&lt;/p&gt;&lt;p&gt;Оберіть &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: найбільше dB&lt;/span&gt;, щоб автоматично відповідати найсильнішій станції, що відповіла на ваш CQ.&lt;/p&gt;&lt;p&gt;Оберіть &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: найменше dB&lt;/span&gt;, щоб автоматично відповідати найслабшій станції, що відповіла на ваш CQ.&lt;/p&gt;&lt;p&gt;Коли очікує передача CQ або QRZ, кнопку «Дозволити передачу» можна увімкнути до або під час періоду прийому. Лише придатні прямі кореспонденти, декодовані в цьому періоді після увімкнення, можуть замінити очікувану передачу; попередні кореспонденти не запам&apos;ятовуються.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1762"/>
@@ -6257,7 +6257,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="1210"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Wait &amp;amp; Call On/Off. Right-click to clear the DX Call box.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Увімкнути або вимкнути очікування й виклик. Правий клік очищає поле позивного DX.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Увімкнути або вимкнути Wait &amp;amp; Call. Правий клік очищає поле позивного DX.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1213"/>
@@ -9266,7 +9266,7 @@ WSJT-X не працюватиме в режимі експедиції
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5234"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation>Режим трансивера змінився або не застосувався. Увімкніть Enable Tx або Tune, щоб відновити цифрову роботу на поточній частоті шкали.</translation>
+        <translation>Режим трансивера змінився або не застосувався. Увімкніть «Дозволити передачу» або Tune, щоб відновити цифрову роботу на поточній частоті шкали.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5236"/>
@@ -9276,7 +9276,7 @@ WSJT-X не працюватиме в режимі експедиції
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
         <source>Radio mode not ready; Enable Tx is off</source>
-        <translation>Режим трансивера не готовий; Enable Tx вимкнено</translation>
+        <translation>Режим трансивера не готовий; «Дозволити передачу» вимкнено</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
@@ -9286,12 +9286,12 @@ WSJT-X не працюватиме в режимі експедиції
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5279"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation>Вибране повідомлення для передачі неможливо закодувати. Enable Tx вимкнено. Відредагуйте вибране повідомлення або перевірте налаштування станції й спробуйте знову.</translation>
+        <translation>Вибране повідомлення для передачі неможливо закодувати. «Дозволити передачу» вимкнено. Відредагуйте вибране повідомлення або перевірте налаштування станції й спробуйте знову.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5284"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation>Повідомлення Tx неможливо закодувати; Enable Tx вимкнено</translation>
+        <translation>Повідомлення Tx неможливо закодувати; «Дозволити передачу» вимкнено</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6153"/>
@@ -9484,7 +9484,7 @@ WSJT-X не працюватиме в режимі експедиції
 Auto Seq would get stuck in an endless loop.</source>
         <translation>QSO між двома станціями з нестандартними позивними не вдасться.
 
-Auto Seq застрягне в нескінченному циклі.</translation>
+«Автопосл.» застрягне в нескінченному циклі.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10399"/>
@@ -9498,9 +9498,9 @@ checkbox, or choose another station.</source>
         <translation>Ця станція передає в тому самому часовому проміжку, що й ви.
 
 Не можна починати QSO, якщо обидві станції передають у парні/1-ші
-або обидві в непарні/2-гі періоди, коли прапорець Tx even/1st вимкнено.
+або обидві в непарні/2-гі періоди, коли прапорець «Передача в парні/1-ші» вимкнено.
 
-Натисніть кнопку режиму MSK144, щоб знову ввімкнути прапорець Tx even/1st,
+Натисніть кнопку режиму MSK144, щоб знову ввімкнути прапорець «Передача в парні/1-ші»,
 або оберіть іншу станцію.</translation>
     </message>
     <message>
@@ -9658,7 +9658,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12134"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation>Автоматично вибирає станцію з відповідей на ваш CQ після ввімкнення Enable Tx у поточному періоді прийому або з повідомлень CQ для Wait &amp; Pounce.</translation>
+        <translation>Автоматично вибирає станцію з відповідей на ваш CQ після ввімкнення «Дозволити передачу» в поточному періоді прийому або з повідомлень CQ для Wait &amp; Pounce.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12135"/>
@@ -10277,7 +10277,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="874"/>
         <source>Seconds of the minute at which I transmit (Tx even/1st sets them)</source>
-        <translation>Секунди хвилини, на яких я передаю (їх задає Tx парний/1-й)</translation>
+        <translation>Секунди хвилини, на яких я передаю (їх задає «Передача в парні/1-ші»)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="875"/>
@@ -10354,7 +10354,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1056"/>
         <source>Tune power: use the Vol TX slider</source>
-        <translation>Потужність Tune: повзунок Vol TX</translation>
+        <translation>Потужність Tune: повзунок «Гучн. TX»</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
@@ -10401,7 +10401,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1321"/>
         <source>Vol RX</source>
-        <translation>Vol RX</translation>
+        <translation>Гучн. RX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1330"/>
@@ -10439,7 +10439,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1488"/>
         <source>Noise blanker NB2 (with and without)</source>
-        <translation>Noise blanker NB2 (з ним і без нього)</translation>
+        <translation>Подавлювач імпульсних завад NB2 (з ним і без нього)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1489"/>
@@ -10460,12 +10460,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1517"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1720"/>
         <source>AP history</source>
-        <translation>AP історія</translation>
+        <translation>Історія AP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1518"/>
         <source>FT8: a priori decoding with the callsigns already heard (JTDX hint decoding).</source>
-        <translation>FT8: апріорне декодування з уже почутими позивними (hint-декодування JTDX).</translation>
+        <translation>FT8: апріорне декодування з уже почутими позивними (декодування з підказками, як у JTDX).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1530"/>
@@ -10602,7 +10602,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1728"/>
         <source>Double noise blanker</source>
-        <translation>Подвійний noise blanker</translation>
+        <translation>Подвійний подавлювач імпульсних завад</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1728"/>
@@ -10617,7 +10617,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1729"/>
         <source>from 144 MHz up · max ±2 Hz/s · quadratic dechirp</source>
-        <translation>від 144 MHz і вище · макс. ±2 Hz/с · квадратичний dechirp</translation>
+        <translation>від 144 MHz і вище · макс. ±2 Hz/с · квадратична компенсація чирпу</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1730"/>
@@ -10881,7 +10881,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2179"/>
         <source>Lower Vol TX when the radio&apos;s ALC works</source>
-        <translation>Знижувати Vol TX, коли спрацьовує ALC радіо</translation>
+        <translation>Знижувати «Гучн. TX», коли спрацьовує ALC радіо</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2194"/>
@@ -10946,7 +10946,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2326"/>
         <source>The test runs alone for some minutes and never transmits. Enable Tx is switched off. Start?</source>
-        <translation>Тест працює сам кілька хвилин і ніколи не передає. «Увімкнути Tx» буде вимкнено. Почати?</translation>
+        <translation>Тест працює сам кілька хвилин і ніколи не передає. «Увімкнути TX» буде вимкнено. Почати?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2331"/>
@@ -11154,7 +11154,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2912"/>
         <source>Noise blanker: percentage of the impulses to remove (0 = off)</source>
-        <translation>Noise blanker: відсоток імпульсів, які треба прибрати (0 = вимкнено)</translation>
+        <translation>Подавлювач імпульсних завад: відсоток імпульсів, які треба прибрати (0 = вимкнено)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2913"/>
@@ -11204,7 +11204,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2975"/>
         <source>Meteor scatter modes: AGC off</source>
-        <translation>Види meteor scatter: AGC вимкнено</translation>
+        <translation>Види метеорного розсіяння: AGC вимкнено</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2976"/>
@@ -11213,7 +11213,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
 NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept the AGC command), or turn it off on the radio (Icom: AGC → OFF, by holding AGC). Then adjust Vol RX until the noise sits at 0 dB on the bar.</source>
         <translation>У видах MS AGC радіо має бути вимкнено: він стискає пінги й піднімає шум.
 
-NBMODES може вимкнути його через CAT (Hamlib: IC-7300, IC-9700, IC-7610 та інші радіо, що приймають команду AGC), або вимкніть його на радіо (Icom: AGC → OFF, утримуючи AGC). Потім регулюйте Vol RX, доки шум не стане на 0 dB на шкалі.</translation>
+NBMODES може вимкнути його через CAT (Hamlib: IC-7300, IC-9700, IC-7610 та інші радіо, що приймають команду AGC), або вимкніть його на радіо (Icom: AGC → OFF, утримуючи AGC). Потім регулюйте «Гучн. RX», доки шум не стане на 0 dB на шкалі.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2981"/>
@@ -11327,7 +11327,7 @@ NBMODES може вимкнути його через CAT (Hamlib: IC-7300, IC-9
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3121"/>
         <source>Astro window open</source>
-        <translation>вікно Astro відкрито</translation>
+        <translation>вікно «Астрономічні дані» відкрито</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3136"/>
@@ -12728,7 +12728,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5990"/>
         <source>Aircraft scatter: send the windows to the DX (KST)…</source>
-        <translation>Aircraft scatter: надіслати вікна DX (KST)…</translation>
+        <translation>Aircraft scatter: надіслати вікна до DX (KST)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5993"/>
@@ -12886,7 +12886,7 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6316"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6319"/>
         <source>Aircraft scatter: send windows to the DX</source>
-        <translation>Aircraft scatter: надіслати вікна DX</translation>
+        <translation>Aircraft scatter: надіслати вікна до DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6322"/>
@@ -13449,7 +13449,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7830"/>
         <source>Update by itself and restart (only when not transmitting and Enable Tx is off)</source>
-        <translation>Оновлюватися й перезапускатися самостійно (лише коли немає передачі й «Enable Tx» вимкнено)</translation>
+        <translation>Оновлюватися й перезапускатися самостійно (лише коли немає передачі й «Дозволити передачу» вимкнено)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7835"/>
@@ -13853,7 +13853,7 @@ UDP server %2:%3</source>
         <location filename="../widgets/mainwindow.cpp" line="14914"/>
         <location filename="../widgets/mainwindow.cpp" line="14936"/>
         <source>Stop transmitting or tuning before changing the dial frequency.</source>
-        <translation>Зупиніть передачу або налаштування (Tune) перед зміною частоти.</translation>
+        <translation>Зупиніть передачу або налаштування тоном перед зміною частоти.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15026"/>
@@ -13864,12 +13864,12 @@ UDP server %2:%3</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15045"/>
         <source>Reference spectrum measurement stopped; Ref Spec is available</source>
-        <translation>Вимірювання опорного спектра зупинено; Ref Spec доступний</translation>
+        <translation>Вимірювання опорного спектра зупинено; «Опорний спектр» доступний</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15046"/>
         <source>Reference spectrum saved; Ref Spec is available</source>
-        <translation>Опорний спектр збережено; Ref Spec доступний</translation>
+        <translation>Опорний спектр збережено; «Опорний спектр» доступний</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15047"/>
@@ -14060,7 +14060,7 @@ UDP server %2:%3</source>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Про WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Відкрити вікно налаштувань (Alt: передати Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Показати комбінації клавіш (Alt: передати Tx3)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Очистити DX Call, DX Grid, повідомлення Tx 1-4 (Alt: передати Tx4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Очистити позивний DX, локатор DX, повідомлення Tx 1-4 (Alt: передати Tx4)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+F4   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Вийти з програми&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F5       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Показати спеціальні команди миші (Alt: передати Tx5)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Відкрити наступний файл у теці (Alt: перемкнути режим відповіді на CQ)&lt;/td&gt;&lt;/tr&gt;
@@ -14081,24 +14081,24 @@ UDP server %2:%3</source>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+C    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Перемкнути режим відповіді на CQ&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+D    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Повторно декодувати на частоті QSO&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Повне декодування (обидва вікна)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Увімкнути TX even/1st&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Вимкнути TX even/1st&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Увімкнути &quot;Передача в парні/1-ші&quot;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Вимкнути &quot;Передача в парні/1-ші&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Стерти&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Редагувати поле довільного тексту&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Створити стандартні повідомлення&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Зупинити TX&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Додати DX-позивний до списку ігнорованих&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Знайти позивний у базі даних, створити стандартні повідомлення&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Прослуховування (Monitor)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Перемкнути &quot;Enable Tx&quot;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Прослуховування&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Перемкнути &quot;Дозволити передачу&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Відкрити файл .wav&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Змінити оператора&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Відкрити вікно &quot;Log QSO&quot;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Відкрити вікно &quot;Записати QSO&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+R   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Встановити повідомлення Tx4 на RRR (не в FT4)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Встановити повідомлення Tx4 на RR73&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Оновити вікно активних станцій&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Зупинити прослуховування&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Перемкнути стан Tune&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Перемкнути &quot;Налаштування тоном&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Відкрити наступний файл у теці&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Декодувати всі інші файли в теці&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Скинути стан зависання декодера&lt;/td&gt;&lt;/tr&gt;
@@ -14233,10 +14233,10 @@ UDP server %2:%3</source>
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Декодований текст:&lt;/td&gt;
-    &lt;td&gt;&lt;b&gt;Подвійний клік&lt;/b&gt; — скопіювати другий позивний у Dx Call, локатор у Dx Grid, змінити частоти Rx&lt;br/&gt;
+    &lt;td&gt;&lt;b&gt;Подвійний клік&lt;/b&gt; — скопіювати другий позивний у «Позивний DX», локатор у «Локатор DX», змінити частоти Rx&lt;br/&gt;
         і Tx на частоту декодованого сигналу та створити стандартні повідомлення.&lt;br/&gt;
         Утримуйте &lt;b&gt;Alt&lt;/b&gt;, щоб &lt;b&gt;подвійний клік&lt;/b&gt; не вмикав Tx.&lt;br/&gt;
-        Якщо позначено &lt;b&gt;Hold Tx Freq&lt;/b&gt; або перший позивний у повідомленні —&lt;br/&gt;
+        Якщо позначено &lt;b&gt;Утримувати частоту передачі&lt;/b&gt; або перший позивний у повідомленні —&lt;br/&gt;
         ваш власний, частота Tx не змінюється, якщо не утримувати &lt;b&gt;Ctrl&lt;/b&gt;.
     &lt;/td&gt;
   &lt;/tr&gt;
@@ -14278,50 +14278,50 @@ UDP server %2:%3</source>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Tx Even/1st:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Передача в парні/1-ші:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Правий клік&lt;/b&gt; — зробити прапорець активним/неактивним.&lt;br/&gt;
         Режими Fox і Hound фіксують потрібну послідовність.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Кнопка Enable Tx:&lt;/td&gt;
-    &lt;td&gt;&lt;b&gt;Клік&lt;/b&gt; — увімкнути/вимкнути режим Auto-Tx.&lt;br/&gt;
+    &lt;td align=&quot;right&quot;&gt;Кнопка «Дозволити передачу»:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Клік&lt;/b&gt; — увімкнути/вимкнути автоматичну передачу.&lt;br/&gt;
         &lt;b&gt;Правий клік&lt;/b&gt; — увімкнути/вимкнути Wait &amp; Pounce після вибору&lt;br/&gt;
-        будь-якого режиму відповіді на CQ, крім CQ: None.
+        будь-якого режиму відповіді на CQ, крім «CQ: немає».
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Кнопка Erase:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Кнопка «Очистити»:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Клік&lt;/b&gt; — стерти вікно частоти Rx.&lt;br/&gt;
         &lt;b&gt;Подвійний клік&lt;/b&gt; — стерти вікна частоти Rx і активності діапазону.&lt;br/&gt;
-        Якщо позначено &lt;b&gt;Alternate Erase button behavior&lt;/b&gt;:&lt;br/&gt;
+        Якщо позначено &lt;b&gt;Інша поведінка кнопки «Очистити»&lt;/b&gt;:&lt;br/&gt;
         &lt;b&gt;Клік&lt;/b&gt; — стерти вікно активності діапазону.&lt;br/&gt;
         &lt;b&gt;Правий клік&lt;/b&gt; — стерти вікно частоти Rx.&lt;br/&gt;
         &lt;b&gt;Подвійний клік&lt;/b&gt; — стерти вікна частоти Rx і активності діапазону.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Кнопка DX Call:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Кнопка «Позивний DX»:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Клік&lt;/b&gt; — увімкнути/вимкнути Wait &amp; Call.&lt;br/&gt;
-        &lt;b&gt;Правий клік&lt;/b&gt; — очистити Dx Call, Dx Grid і стандартні повідомлення.
+        &lt;b&gt;Правий клік&lt;/b&gt; — очистити позивний DX, локатор DX і стандартні повідомлення.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Кнопка Lookup:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Кнопка «Пошук»:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Клік&lt;/b&gt; — шукати позивний у базі даних.&lt;br/&gt;
-        &lt;b&gt;Правий клік&lt;/b&gt; — шукати Dx Call на qrz.com.
+        &lt;b&gt;Правий клік&lt;/b&gt; — шукати позивний DX на qrz.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Кнопка Add:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Кнопка «Додати»:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Клік&lt;/b&gt; — додати позивний і локатор до бази даних.&lt;br/&gt;
-        &lt;b&gt;Правий клік&lt;/b&gt; — шукати Dx Call на hamqth.com.
+        &lt;b&gt;Правий клік&lt;/b&gt; — шукати позивний DX на hamqth.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Кнопка Ignore:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Кнопка «Ігнорувати»:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Клік&lt;/b&gt; — додати позивний до списку ігнорованих.&lt;br/&gt;
-       &lt;b&gt;Правий клік&lt;/b&gt; — шукати Dx Call на qrzcq.com.
+       &lt;b&gt;Правий клік&lt;/b&gt; — шукати позивний DX на qrzcq.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
@@ -14645,7 +14645,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation>Після завершення декодування вибирає спершу нову країну DXCC, потім позивний, не проведений на цьому діапазоні. Активуйте до початку QSO, коли Wait &amp; Call і Wait &amp; Pounce вимкнені. Увімкнення будь-якого з них скасовує Best S+P; адресні відповіді тривають як зазвичай. Зміна аудіочастот Rx і Tx не скасовує активацію. Вибір налаштовується в Налаштування &gt; Додатково &gt; Best S+P. Кольори виділення, увімкнені правила та їхній порядок на вибір не впливають. Порівняння з уже проведеними враховує &apos;Highlight by Mode&apos; і &apos;Include extra WAE entities&apos; на вкладці кольорів. Активація скасовується через дві хвилини.</translation>
+        <translation>Після завершення декодування вибирає спершу нову країну DXCC, потім позивний, не проведений на цьому діапазоні. Активуйте до початку QSO, коли Wait &amp; Call і Wait &amp; Pounce вимкнені. Увімкнення будь-якого з них скасовує Best S+P; адресні відповіді тривають як зазвичай. Зміна аудіочастот Rx і Tx не скасовує активацію. Вибір налаштовується в Налаштування &gt; Додатково &gt; Best S+P. Кольори виділення, увімкнені правила та їхній порядок на вибір не впливають. Порівняння з уже проведеними враховує «Виділяти за режимом» і «Враховувати додаткові суб&apos;єкти WAE» на вкладці «Кольори». Активація скасовується через дві хвилини.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="914"/>
@@ -15131,12 +15131,12 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="620"/>
         <source>Queue empty: CQ follows after the RR73 (Halt to stop)</source>
-        <translation>Черга порожня: після RR73 буде CQ (Halt — зупинити)</translation>
+        <translation>Черга порожня: після RR73 буде CQ (щоб зупинити — «Припинити передачу»)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="625"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation>TX зупинено (Halt, watchdog або помилка): натисніть «Дозволити TX», щоб почати знову з CQ</translation>
+        <translation>TX зупинено («Припинити передачу», watchdog або помилка): натисніть «Дозволити передачу», щоб почати знову з CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1102"/>
@@ -15452,7 +15452,7 @@ Click: select · right click: answer now, remove</source>
         <location filename="../WFPalette.cpp" line="79"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; too many colors.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Помилка зчитування палітри водоспаду &quot;%1:%2&quot; забагато кольорів.</translation>
+        <translation>Помилка зчитування файлу палітри водоспаду &quot;%1:%2&quot;: забагато кольорів.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="85"/>
@@ -16314,12 +16314,12 @@ Message</source>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="232"/>
         <source>Rejected A ranges lost their epoch or continuity.</source>
-        <translation>Відхилені діапазони A втратили epoch або неперервність.</translation>
+        <translation>Відхилені діапазони A втратили епоху або неперервність.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="240"/>
         <source>Accepted ranges changed epoch, duplicated, or skipped samples.</source>
-        <translation>Прийняті діапазони змінили epoch, продублювали або пропустили відліки.</translation>
+        <translation>Прийняті діапазони змінили епоху, продублювали або пропустили відліки.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="246"/>
@@ -16570,7 +16570,7 @@ Error(%2): %3</source>
         <location filename="../Audio/soundout.cpp" line="168"/>
         <source>Requested output audio format is not supported on device.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Запитуваний формат виводу звука не підтримується на пристрої.</translation>
+        <translation>Запитаний формат вихідного звуку не підтримується цим пристроєм.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="208"/>
@@ -16677,7 +16677,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../models/StationList.cpp" line="390"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation>Зсув трансвертера під час передачі, якщо він відрізняється від прийому (використовується з Split Operation Rig або Fake It). Дорівнює зсуву RX = як у RX.</translation>
+        <translation>Зсув трансвертера під час передачі, якщо він відрізняється від прийому (використовується з режимом «Рознесення частот»: «Трансивер» або «Імітувати»). Дорівнює зсуву RX = як у RX.</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="413"/>
@@ -17520,7 +17520,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/widegraph.cpp" line="57"/>
         <source>Click: RX frequency&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;Right-click: TX DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+click: RX and TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Double-click: decode there (Deep)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: DF tolerance at maximum, centred at mid band</source>
-        <translation>Клік: частота прийому&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;Правий клік: DF передачі&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+клік: прийом і передача&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Подвійний клік: декодувати тут (Deep)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: допуск DF максимальний, по центру смуги</translation>
+        <translation>Клік: частота прийому&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;Правий клік: DF передачі&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+клік: прийом і передача&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Подвійний клік: декодувати тут (Глибокий)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: допуск DF максимальний, по центру смуги</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="72"/>
@@ -17859,7 +17859,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="153"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type 2 compound callsigns are those with prefixes or suffixes not included in the allowed shortlist (See Help-&amp;gt;Add-on prefixes and suffixes).&lt;/p&gt;&lt;p&gt;This option determines which generated messages should contain your full type 2 compound call sign rather than your base callsign. It only applies if you have a type 2 compound callsign.&lt;/p&gt;&lt;p&gt;This option controls the way the messages that are used to answer CQ calls are generated. Generated messages 6 (CQ) and 5 (73) will always contain your full callsign. The JT65 and JT9 protocols allow for some standard messages with your full call at the expense of another piece of information such as the DX call or your locator.&lt;/p&gt;&lt;p&gt;Choosing message 1 omits the DX callsign which may be an issue when replying to CQ calls. Choosing message 3 also omits the DX callsign and many versions of this and other software will not extract the report. Choosing neither means that your full callsign only goes in your message 5 (73) so your QSO partner may log the wrong callsign.&lt;/p&gt;&lt;p&gt;None of these options are perfect, message 3 is usually best but be aware your QSO partner may not log the report you send them.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Складені позивні 2-го типу — це позивні з префіксами або суфіксами поза дозволеним переліком (див. Довідка → Add-on prefixes and suffixes).&lt;/p&gt;&lt;p&gt;Цей параметр визначає, у яких зі створених повідомлень має стояти ваш повний складений позивний, а не базовий. Він діє лише тоді, коли ваш позивний складений і належить до 2-го типу.&lt;/p&gt;&lt;p&gt;Повідомлення 6 (CQ) і 5 (73) завжди містять повний позивний. Протоколи JT65 і JT9 дозволяють умістити повний позивний лише коштом іншої частини повідомлення — позивного кореспондента або локатора.&lt;/p&gt;&lt;p&gt;Вибір повідомлення 1 прибирає позивний кореспондента, що заважає відповідати на CQ. Вибір повідомлення 3 теж прибирає його, і чимало програм не зможуть видобути рапорт. Якщо не обрати жодного, повний позивний піде лише в повідомленні 5 (73), і кореспондент може записати вас хибно.&lt;/p&gt;&lt;p&gt;Ідеального варіанта немає; зазвичай найкращий — повідомлення 3, але майте на увазі, що кореспондент може не записати надісланий вами рапорт.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Складені позивні 2-го типу — це позивні з префіксами або суфіксами поза дозволеним переліком (див. Довідка → Перелік префіксів і суфіксів 1-го типу).&lt;/p&gt;&lt;p&gt;Цей параметр визначає, у яких зі створених повідомлень має стояти ваш повний складений позивний, а не базовий. Він діє лише тоді, коли ваш позивний складений і належить до 2-го типу.&lt;/p&gt;&lt;p&gt;Повідомлення 6 (CQ) і 5 (73) завжди містять повний позивний. Протоколи JT65 і JT9 дозволяють умістити повний позивний лише коштом іншої частини повідомлення — позивного кореспондента або локатора.&lt;/p&gt;&lt;p&gt;Вибір повідомлення 1 прибирає позивний кореспондента, що заважає відповідати на CQ. Вибір повідомлення 3 теж прибирає його, і чимало програм не зможуть видобути рапорт. Якщо не обрати жодного, повний позивний піде лише в повідомленні 5 (73), і кореспондент може записати вас хибно.&lt;/p&gt;&lt;p&gt;Ідеального варіанта немає; зазвичай найкращий — повідомлення 3, але майте на увазі, що кореспондент може не записати надісланий вами рапорт.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="160"/>
@@ -18044,7 +18044,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="406"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you double-click a decode, copy the clicked call to the clipboard, also when the double-click only puts it in the Multi Answer or Hunt queue. Automatic selections (Multi Answer, Hunt, auto-sequence) never copy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Під час подвійного кліку на декоді копіювати клікнутий позивний у буфер обміну, навіть коли подвійний клік лише ставить його в чергу Multi Answer або Hunt. Автоматичний вибір (Multi Answer, Hunt, автопослідовність) ніколи не копіює.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Під час подвійного кліку на декоді копіювати клікнутий позивний у буфер обміну, навіть коли подвійний клік лише ставить його в чергу Multi Answer або полювання. Автоматичний вибір (Multi Answer, полювання, автопослідовність) ніколи не копіює.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="409"/>
@@ -18272,12 +18272,12 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Під час виходу не зберігати DX Call і DX Grid: при наступному запуску вони порожні. Зміна конфігурації перезапускає програму, тож і тоді вони очищаються.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Під час виходу не зберігати позивний DX і локатор DX: при наступному запуску вони порожні. Зміна конфігурації перезапускає програму, тож і тоді вони очищаються.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation>Очищати DX Call і DX Grid при виході</translation>
+        <translation>Очищати позивний DX і локатор DX при виході</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="730"/>
@@ -18514,7 +18514,7 @@ or bandwidth is selected).</source>
     <message>
         <location filename="../Configuration.ui" line="1222"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flow control protocol used between this computer and your radio&apos;s CAT interface (usually &amp;quot;None&amp;quot; but some require &amp;quot;Hardware&amp;quot;).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Протокол керування потоком між комп&apos;ютером і інтерфейсом CAT трансивера (зазвичай «None», але деяким потрібен «Hardware»).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Протокол керування потоком між комп&apos;ютером і інтерфейсом CAT трансивера (зазвичай «Немає», але деяким потрібне «Апаратне»).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1225"/>
@@ -20010,7 +20010,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="474"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow automatic Doppler tracking and split/Fake It/XIT to correct the transmit frequency while transmitting, including corrections of tens of kHz on microwave bands.&lt;/p&gt;&lt;p&gt;This option does not allow nominal dial or band changes while transmitting or tuning. Leave it unchecked if your rig cannot accept frequency-setting CAT commands while transmitting; WSJT-X will then make one midpoint Doppler correction before transmission starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Дозволити автоматичне відстеження Доплера та split/Fake It/XIT для корекції частоти передавання під час передавання, зокрема корекції на десятки kHz на НВЧ-діапазонах.&lt;/p&gt;&lt;p&gt;Цей параметр не дозволяє змінювати номінальну частоту чи діапазон під час передавання або налаштування. Залиште його вимкненим, якщо трансивер не приймає CAT-команди встановлення частоти під час передавання; тоді WSJT-X зробить одну доплерівську корекцію за серединою інтервалу перед початком передавання.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Дозволити автоматичне відстеження Доплера та split/«Імітувати»/XIT для корекції частоти передавання під час передавання, зокрема корекції на десятки kHz на НВЧ-діапазонах.&lt;/p&gt;&lt;p&gt;Цей параметр не дозволяє змінювати номінальну частоту чи діапазон під час передавання або налаштування. Залиште його вимкненим, якщо трансивер не приймає CAT-команди встановлення частоти під час передавання; тоді WSJT-X зробить одну доплерівську корекцію за серединою інтервалу перед початком передавання.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="477"/>
@@ -20020,7 +20020,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Використовуйте нормально розімкнену педаль, під&apos;єднану до лінії стану послідовного порту, для перемикання між прийманням і передаванням — як кнопка Tune, але без тону. Натиснули — передавання, відпустили — приймання. Передавання з педалі зупиняється через 3 хвилини.&lt;/p&gt;&lt;p&gt;Призначено для ручного CW EME з відстеженням Доплера: встановіть режим «Немає», переведіть трансивер у CW і вимкніть break-in.&lt;/p&gt;&lt;p&gt;WSJT-X встановлює DTR на цьому порту, тож педаль може з&apos;єднувати DTR із вхідним контактом, з резистором близько 10k до землі. Використовуйте порт, який не зайнятий CAT або PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Використовуйте нормально розімкнену педаль, під&apos;єднану до лінії стану послідовного порту, для перемикання між прийманням і передаванням — як кнопка «Налаштування тоном», але без тону. Натиснули — передавання, відпустили — приймання. Передавання з педалі зупиняється через 3 хвилини.&lt;/p&gt;&lt;p&gt;Призначено для ручного CW EME з відстеженням Доплера: встановіть режим «Немає», переведіть трансивер у CW і вимкніть break-in.&lt;/p&gt;&lt;p&gt;WSJT-X встановлює DTR на цьому порту, тож педаль може з&apos;єднувати DTR із вхідним контактом, з резистором близько 10k до землі. Використовуйте порт, який не зайнятий CAT або PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
@@ -20236,7 +20236,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="3312"/>
         <source>Change colors, or restore the selected highlighting rule to its Default 1 colors and enabled state.</source>
-        <translation>Змінити кольори або відновити для вибраного правила виділення кольори Default 1 і стан увімкнення.</translation>
+        <translation>Змінити кольори або відновити для вибраного правила виділення кольори «Типове 1» і стан увімкнення.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3362"/>
@@ -20261,7 +20261,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="3418"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the check boxes to enable or disable rules. Right-click a rule to change or unset its foreground or background color, or restore its Default 1 colors and enabled state. Drag rules to change their priority; higher rules have higher priority.&lt;/p&gt;&lt;p&gt;Each foreground or background color can be set or unset. An unset color is not assigned by that rule, allowing a lower-priority rule to supply it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Галочками вмикайте або вимикайте правила. Клацніть правило правою кнопкою, щоб змінити чи скасувати колір тексту або тла, або відновити його кольори Default 1 і стан увімкнення. Перетягуйте правила, щоб змінити їхній пріоритет; вищі правила мають вищий пріоритет.&lt;/p&gt;&lt;p&gt;Кожен колір тексту чи тла можна задати або скасувати. Скасований колір це правило не призначає, тож його може задати правило з нижчим пріоритетом.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Галочками вмикайте або вимикайте правила. Клацніть правило правою кнопкою, щоб змінити чи скасувати колір тексту або тла, або відновити його кольори «Типове 1» і стан увімкнення. Перетягуйте правила, щоб змінити їхній пріоритет; вищі правила мають вищий пріоритет.&lt;/p&gt;&lt;p&gt;Кожен колір тексту чи тла можна задати або скасувати. Скасований колір це правило не призначає, тож його може задати правило з нижчим пріоритетом.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3445"/>
@@ -20637,12 +20637,12 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="5539"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Застосовувати фільтри лише до Wait and Pounce, CQ: First тощо (усі повідомлення при цьому показуються).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Застосовувати фільтри лише до Wait and Pounce, «CQ: перший» тощо (усі повідомлення при цьому показуються).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5542"/>
         <source>Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed)</source>
-        <translation>Застосовувати фільтри лише до Wait and Pounce, CQ: First тощо (усі повідомлення показуються)</translation>
+        <translation>Застосовувати фільтри лише до Wait and Pounce, «CQ: перший» тощо (усі повідомлення показуються)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5607"/>
@@ -20707,7 +20707,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="3807"/>
         <source>Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors.</source>
-        <translation>Перевірка попередніх зв&apos;язків враховує параметри «Виділяти за режимом» і «Враховувати додаткові країни WAE» на вкладці «Кольори».</translation>
+        <translation>Перевірка попередніх зв&apos;язків враховує параметри «Виділяти за режимом» і «Враховувати додаткові суб&apos;єкти WAE» на вкладці «Кольори».</translation>
     </message>
 </context>
 <context>
@@ -21170,7 +21170,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="283"/>
         <source>Stop if the operator touches nothing for</source>
-        <translation>Зупинитися, якщо оператор нічого не торкається</translation>
+        <translation>Зупинитися, якщо оператор нічого не торкається протягом</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="284"/>
@@ -21703,7 +21703,7 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmPingDisplay.cpp" line="221"/>
         <location filename="../widgets/NbmPingDisplay.cpp" line="226"/>
         <source>Meteor scatter display</source>
-        <translation>Дисплей meteor scatter</translation>
+        <translation>Дисплей метеорного розсіяння</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="237"/>
@@ -21972,7 +21972,7 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Fake It</source>
-        <translation>Fake It</translation>
+        <translation>Імітувати</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
@@ -22386,7 +22386,7 @@ Click, or View › Mode buttons.</source>
 switched in View › VHF / UHF Buttons. The frequency used on each band comes from
 File › Settings › Frequencies (click here to open it).</source>
         <translation>Два набори кнопок діапазонів: КХ (160 м - 70 см, з 8 м і 4 м) або УКХ (8 м - 1,25 см),
-перемикаються у Вигляд › Кнопки УКХ і ДВЧ. Частота на кожному діапазоні береться з
+перемикаються у Вигляд › Кнопки VHF / UHF. Частота на кожному діапазоні береться з
 Файл › Налаштування › Частоти (клацніть тут, щоб відкрити).</translation>
     </message>
     <message>
@@ -22402,7 +22402,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="304"/>
         <source>Bands: View › VHF / UHF Buttons · frequencies: File › Settings › Frequencies</source>
-        <translation>Діапазони: Вигляд › Кнопки УКХ і ДВЧ · частоти: Файл › Налаштування › Частоти</translation>
+        <translation>Діапазони: Вигляд › Кнопки VHF / UHF · частоти: Файл › Налаштування › Частоти</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="334"/>
@@ -22485,7 +22485,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation>Подвійний клік: налаштувати трансивер туди й вставити позивний у DX Call · правий клік: спот у DX cluster</translation>
+        <translation>Подвійний клік: налаштувати трансивер туди й вставити позивний у «Позивний DX» · правий клік: спот у DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
