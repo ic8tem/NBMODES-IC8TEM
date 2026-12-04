@@ -170,6 +170,16 @@ private slots:
     QVERIFY (l.matches ("3Y0J"));
     QVERIFY (l.matches ("LA1XX", "Bouvet"));
     QVERIFY (!l.matches ("LA1XX", "Norway"));
+    // IC8TEM-Claude (4/12, JTDX-2): voci locatore e rimozione dopo il log
+    l.entries = nbm::CallList::parse ("K1ABC, 3Y*, \"Bouvet\", jn70, IK0NHT");
+    QVERIFY (l.matches ("I8XXX", "Italy", "JN70xx"));
+    QVERIFY (!l.matches ("I8XXX", "Italy", "JN71"));
+    QVERIFY (!l.matches ("JN70"));
+    QStringList removed;
+    QCOMPARE (l.removeLogged ("F/K1ABC", "K1ABC", "Bouvet", "JN70AB", &removed), 3);
+    QCOMPARE (removed, (QStringList {"K1ABC", "\"Bouvet\"", "jn70"}));
+    QCOMPARE (l.entries, (QStringList {"3Y*", "IK0NHT"}));
+    QCOMPARE (l.removeLogged ("3Y0J", "3Y0J", "Norway", {}), 0);
   }
 
   void rigctlProtocol ()

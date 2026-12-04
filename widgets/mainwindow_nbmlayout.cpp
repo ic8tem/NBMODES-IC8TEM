@@ -2406,9 +2406,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         QDialog dlg {this};
         dlg.setWindowTitle (tr ("Wanted and DXpedition"));
         auto * v = new QVBoxLayout {&dlg};
-        auto * help = new QLabel {tr ("One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*) "
-                                      "or a DXCC entity in quotes (\"Bouvet\"). Their decodes get the Wanted or DXpedition colour "
-                                      "(Settings › Colors)."), &dlg};
+        // IC8TEM-Claude (4/12, JTDX-2): ora anche i locatori di 4 caratteri
+        auto * help = new QLabel {tr ("One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), "
+                                      "a DXCC entity in quotes (\"Bouvet\") or a 4-character locator (JN70). Their decodes "
+                                      "get the Wanted or DXpedition colour (Settings › Colors)."), &dlg};
         help->setWordWrap (true);
         v->addWidget (help);
         auto * h = new QHBoxLayout;
@@ -2423,12 +2424,18 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         h->addLayout (wl);
         h->addLayout (dl);
         v->addLayout (h, 1);
+        // IC8TEM-Claude (4/12, JTDX-2): come «Clear callsign/grid at logging» di JTDX, ma una sola casella
+        auto * clearAtLog = new QCheckBox {tr ("Remove an entry from the Wanted list when its QSO is logged "
+                                               "(callsign, country, locator; prefixes with * stay)"), &dlg};
+        clearAtLog->setChecked (m_settings->value ("NBM/WantedClearAtLog", true).toBool ());
+        v->addWidget (clearAtLog);
         auto * bb = new QDialogButtonBox {QDialogButtonBox::Save | QDialogButtonBox::Cancel, &dlg};
         connect (bb, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
         connect (bb, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
         v->addWidget (bb);
         dlg.resize (520, 380);
         if (dlg.exec () != QDialog::Accepted) return;
+        m_settings->setValue ("NBM/WantedClearAtLog", clearAtLog->isChecked ());
         nbm::wantedList ().entries = nbm::CallList::parse (wanted->toPlainText ());
         nbm::dxpeditionList ().entries = nbm::CallList::parse (dxp->toPlainText ());
         m_settings->setValue ("NBM/Wanted", nbm::wantedList ().entries);
@@ -6400,6 +6407,21 @@ void MainWindow::nbmActivityRefresh ()
       mm.sort ();
       m_nbmActList->setText (mm.isEmpty () ? tr ("Multipliers: —") : tr ("Multipliers: %1").arg (mm.join (' ')));
     }
+}
+
+// IC8TEM-Claude (4/12, JTDX-2): QSO loggato -> via dai Ricercati il suo nominativo, la sua entità
+// DXCC (stesso nome di classifyDecode) e il suo locatore. I prefissi con * e le DXpedition restano.
+void MainWindow::nbmWantedQsoLogged (QString const& call, QString const& grid)
+{
+  if (nbm::wantedList ().entries.isEmpty () || call.trimmed ().isEmpty ()) return;
+  if (!m_settings->value ("NBM/WantedClearAtLog", true).toBool ()) return;
+  auto const entity = m_logBook.countries ()->lookup (call).dxcc.name;
+  QStringList removed;
+  if (!nbm::wantedList ().removeLogged (call, Radio::base_callsign (call), entity, grid, &removed)) return;
+  m_settings->setValue ("NBM/Wanted", nbm::wantedList ().entries);
+  LOG_INFO ("Ricercati: tolto " << removed.join (", ").toStdString () << " dopo il QSO con "
+            << call.toStdString () << " (" << nbm::wantedList ().entries.size () << " voci rimaste)");
+  statusBar ()->showMessage (tr ("Removed from the Wanted list: %1").arg (removed.join (", ")), 3000);
 }
 
 void MainWindow::nbmActivityLogged (QString const& grid)

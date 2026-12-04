@@ -1525,6 +1525,7 @@ private:
   double nbmFreqDigitWeightAt (int xInLabel) const;  // F1: peso in Hz della cifra sotto la x data (0 = non su una cifra)
   void nbmWheelApply ();                             // F1: invia alla radio la frequenza impostata con la rotella
   void nbmActivityLogged (QString const& grid);     // #1: un QSO loggato entra nel tabellone FT8 Activity
+  void nbmWantedQsoLogged (QString const& call, QString const& grid);  // IC8TEM-Claude (4/12, JTDX-2): via dai Ricercati dopo il log
   void nbmActivityRefresh ();                        // #1: aggiorna le etichette del tabellone
   void nbmActivityReset ();                          // #1: azzera il tabellone
   void nbmActivityFiltersOff ();                     // #2: spegne LoTW, Filtri e Nascondi gia' lavorati

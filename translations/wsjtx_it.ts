@@ -12602,8 +12602,16 @@ Controlla l&apos;antenna</translation>
         <translation>Ricercati e DXpedition</translation>
     </message>
     <message>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*) or a DXCC entity in quotes (&quot;Bouvet&quot;). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Una voce per riga: un nominativo (K1ABC), un prefisso con l&apos;asterisco (3Y*) o un&apos;entità DXCC tra virgolette (&quot;Bouvet&quot;). Le loro decodifiche prendono il colore Ricercato o DXpedition (Impostazioni › Colori).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
+        <translation>Una voce per riga: un nominativo (K1ABC), un prefisso con l&apos;asterisco (3Y*), un&apos;entità DXCC tra virgolette (&quot;Bouvet&quot;) o un locatore di 4 caratteri (JN70). Le loro decodifiche prendono il colore Ricercato o DXpedition (Impostazioni › Colori).</translation>
+    </message>
+    <message>
+        <source>Remove an entry from the Wanted list when its QSO is logged (callsign, country, locator; prefixes with * stay)</source>
+        <translation>Togli una voce dai Ricercati quando il suo QSO viene registrato nel log (nominativo, paese, locatore; i prefissi con * restano)</translation>
+    </message>
+    <message>
+        <source>Removed from the Wanted list: %1</source>
+        <translation>Tolto dai Ricercati: %1</translation>
     </message>
     <message>
         <source>Wanted (W&amp;P)</source>
