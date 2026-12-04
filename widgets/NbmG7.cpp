@@ -313,6 +313,161 @@ namespace
 
 namespace nbm
 {
+  // IC8TEM-Claude (5/12, C15): pesi a mano del 1/12 (punto di partenza e richiamo) e limiti di ogni peso.
+  // Provati sui registri veri del 2-5/12 (282 casi, 217 cambi; 87 cambi confermati dalle decodifiche dopo,
+  // nessuno smentito con certezza): i pesi a mano reggono; l'addestramento in linea simulato sugli stessi casi
+  // resta vicino ai pesi a mano e non aggiunge cambi sbagliati. In observe() i pesi imparati possono solo
+  // rendere la decisione piu' severa (deve dire si' anche il neurone a mano). I limiti sono asimmetrici:
+  // le incerte non possono mai pesare meno di -2.5, la soglia (primo peso) non scende sotto -3.3.
+  double const LocatorNeuron::prior[LocatorNeuron::kN] {-3.5, 1.1, 0.8, -2.5, 1.5, 0.4};
+  namespace
+  {
+    double const kLo[LocatorNeuron::kN] {-5.0, 0.8, 0.5, -5.0, 0.5, 0.0};
+    // IC8TEM-Claude (5/12, C15, revisione): col peso piu' corrivo 2 periodi in 2 minuti restano sotto 0.85
+    // (-3.3 + 2*1.25 + 2*0.95 + 0.6 = 1.7 < logit 0.85 = 1.73) e in observe() servono comunque 3 periodi
+    // (2 se in CALL3 c'e' un segnaposto) come coi pesi a mano
+    double const kHi[LocatorNeuron::kN] {-3.3, 1.25, 0.95, -2.5, 2.0, 0.6};
+    char const * const kNeuronHead = "// NBMODES-IC8TEM C15: neurone dei locatori cambiati addestrato sugli esiti veri (non modificare a mano)";
+  }
+
+  LocatorNeuron::LocatorNeuron ()
+  {
+    std::copy (prior, prior + kN, w_);
+  }
+
+  void LocatorNeuron::features (int periods, int minutes, int low, bool placeholder, bool snrGood, float x[kN])
+  {
+    x[0] = 1.f;
+    x[1] = float (std::min (6, periods));
+    x[2] = float (std::min (4, minutes));
+    x[3] = float (std::min (3, low));
+    x[4] = placeholder ? 1.f : 0.f;
+    x[5] = snrGood ? 1.f : 0.f;
+  }
+
+  double LocatorNeuron::prob (double const w[kN], float const x[kN])
+  {
+    double z = 0.;
+    for (int i = 0; i < kN; ++i) z += w[i] * x[i];
+    return 1.0 / (1.0 + std::exp (-z));
+  }
+
+  // un esito vero: y = 1 il locatore nuovo era giusto, y = 0 andava tenuto quello di CALL3
+  void LocatorNeuron::learn (float const x[kN], int y)
+  {
+    double const lr = 0.02, lambda = 0.01;
+    double const g = (y - prob (w_, x)) * (y ? 1.0 : 4.0);
+    for (int i = 0; i < kN; ++i)
+      {
+        double const v = w_[i] + lr * (g * x[i] - lambda * (w_[i] - prior[i]));
+        w_[i] = std::isfinite (v) ? std::min (kHi[i], std::max (kLo[i], v)) : prior[i];
+      }
+    if (y) ++nPos_; else ++nNeg_;
+    dirty = true;
+  }
+
+  QString LocatorNeuron::weightsText () const
+  {
+    QStringList l;
+    for (int i = 0; i < kN; ++i) l << QString::number (w_[i], 'f', 3);
+    return l.join (' ');
+  }
+
+  QString LocatorNeuron::countsText () const
+  {
+    return QString {"%1 esiti (cambi giusti %2, sbagliati %3, mancati %4, prove scartate giustamente %5)"}
+      .arg (nPos_ + nNeg_).arg (nOk_).arg (nWrong_).arg (nMissed_).arg (nRejectedOk_);
+  }
+
+  void LocatorNeuron::expire (qint64 now)
+  {
+    for (auto it = watch.begin (); it != watch.end ();)
+      {
+        if (now - it->t > 30 * 24 * 3600 || it->t > now + 24 * 3600) {it = watch.erase (it); dirty = true;}
+        else ++it;
+      }
+    if (watch.size () > kMaxAttesa)
+      {
+        // IC8TEM-Claude (5/12, C15, revisione): si tengono i kMaxAttesa piu' recenti in un passaggio solo
+        std::vector<qint64> ts;
+        ts.reserve (watch.size ());
+        for (auto const& w : watch) ts.push_back (w.t);
+        auto const nth = ts.end () - kMaxAttesa;
+        std::nth_element (ts.begin (), nth, ts.end ());
+        qint64 const keepFrom = *nth;
+        for (auto it = watch.begin (); it != watch.end ();)
+          {
+            if (it->t < keepFrom) it = watch.erase (it);
+            else ++it;
+          }
+        dirty = true;
+      }
+  }
+
+  // formato: righe «pesi,...», «esiti,...», «attesa,NOMINATIVO,vecchio4,nuovo4,periodo,t,cambiato,x1..x5»
+  // (cambiato: 0 prove scartate, 1 cambio fatto, 2 cambio gia' confermato e ancora sorvegliato);
+  // una riga rovinata si salta, i pesi fuori dai limiti tornano dentro
+  void LocatorNeuron::load (QString const& file)
+  {
+    QFile f {file};
+    if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) return;
+    if (f.size () > 1024 * 1024) return;
+    static QRegularExpression const grid4 {"^[A-R]{2}[0-9]{2}$"};
+    for (auto const& raw : QString::fromLatin1 (f.readAll ()).split ('\n'))
+      {
+        auto const p = raw.trimmed ().split (',');
+        bool ok = true;
+        if (p.size () == kN + 1 && p[0] == QLatin1String ("pesi"))
+          {
+            double w[kN];
+            for (int i = 0; i < kN && ok; ++i) {w[i] = p[i + 1].toDouble (&ok); ok = ok && std::isfinite (w[i]);}
+            if (ok) for (int i = 0; i < kN; ++i) w_[i] = std::min (kHi[i], std::max (kLo[i], w[i]));
+          }
+        else if (p.size () == 7 && p[0] == QLatin1String ("esiti"))
+          {
+            int n[6];
+            for (int i = 0; i < 6 && ok; ++i) {n[i] = p[i + 1].toInt (&ok); ok = ok && n[i] >= 0;}
+            if (ok) {nPos_ = n[0]; nNeg_ = n[1]; nOk_ = n[2]; nWrong_ = n[3]; nMissed_ = n[4]; nRejectedOk_ = n[5];}
+          }
+        else if (p.size () == 7 + kN - 1 && p[0] == QLatin1String ("attesa"))
+          {
+            Watch w;
+            w.old4 = p[2]; w.new4 = p[3]; w.period = p[4];
+            w.t = p[5].toLongLong (&ok);
+            w.changed = p[6] == QLatin1String ("1") || p[6] == QLatin1String ("2");
+            w.confirmed = p[6] == QLatin1String ("2");
+            w.x[0] = 1.f;
+            for (int i = 1; i < kN && ok; ++i) {w.x[i] = p[6 + i].toFloat (&ok); ok = ok && std::isfinite (w.x[i]) && w.x[i] >= 0.f && w.x[i] <= 6.f;}
+            if (ok && p[1].size () >= 3 && grid4.match (w.old4).hasMatch () && grid4.match (w.new4).hasMatch ())
+              watch.insert (p[1], w);
+          }
+      }
+    expire (QDateTime::currentSecsSinceEpoch ());
+    dirty = false;
+  }
+
+  bool LocatorNeuron::save (QString const& file)
+  {
+    expire (QDateTime::currentSecsSinceEpoch ());
+    QStringList lines {kNeuronHead};
+    QStringList w {"pesi"};
+    for (int i = 0; i < kN; ++i) w << QString::number (w_[i], 'g', 9);
+    lines << w.join (',');
+    lines << QString {"esiti,%1,%2,%3,%4,%5,%6"}.arg (nPos_).arg (nNeg_).arg (nOk_).arg (nWrong_).arg (nMissed_).arg (nRejectedOk_);
+    for (auto it = watch.cbegin (); it != watch.cend (); ++it)
+      {
+        QStringList l {"attesa", it.key (), it->old4, it->new4, it->period, QString::number (it->t), it->confirmed ? "2" : it->changed ? "1" : "0"};
+        for (int i = 1; i < kN; ++i) l << QString::number (it->x[i]);
+        lines << l.join (',');
+      }
+    QSaveFile sf {file};
+    if (!sf.open (QIODevice::WriteOnly | QIODevice::Text)) return false;
+    sf.write ((lines.join ('\n') + '\n').toLatin1 ());
+    if (!sf.commit ()) return false;
+    dirty = false;
+    return true;
+  }
+
   quint64 Call3Index::hash (QString const& call)
   {
     // FNV-1a a 64 bit sul nominativo in maiuscolo
@@ -424,6 +579,89 @@ namespace nbm
     connect (flushTimer_, &QTimer::timeout, this, &G7Locator::flush);
     flushTimer_->start (10 * 60 * 1000);
     reloadIndex ();
+    // IC8TEM-Claude (5/12, C15): il neurone riprende pesi, conteggi e casi in attesa dalla sessione prima
+    neuron_.load (neuronFile ());
+    LOG_INFO ("LOCATORI rete: pesi " << neuron_.weightsText ().toStdString () << ", " << neuron_.countsText ().toStdString ()
+              << ", " << neuron_.watch.size () << " casi in attesa; in uso i pesi "
+              << (neuron_.inUse () ? "imparati" : "a mano (servono almeno 40 esiti)"));
+  }
+
+  G7Locator::~G7Locator ()
+  {
+    if (neuron_.dirty) neuron_.save (neuronFile ());
+  }
+
+  QString G7Locator::neuronFile () const
+  {
+    return QFileInfo {path_}.absolutePath () + "/C15-rete-locatori.txt";
+  }
+
+  // IC8TEM-Claude (5/12, C15): una decodifica sicura di un nominativo con un caso in attesa ne da' l'esito.
+  // Torna il locatore che c'era in CALL3 (in un altro periodo): il cambio era sbagliato, o le prove scartate
+  // erano giuste. Torna il locatore nuovo in un altro giorno UTC (e almeno 20 ore dopo l'ultima prova): il
+  // cambio era giusto, o e' un cambio mancato. Un terzo locatore dopo un cambio: stazione che si sposta, il
+  // cambio conta come sbagliato. Gli errori contano subito, le conferme solo il giorno dopo (revisione: un
+  // portatile che resta qualche ora non deve contare come cambio giusto). Un cambio confermato resta
+  // sorvegliato fino a 30 giorni dal cambio: se poi torna il locatore di prima, la conferma diventa un errore.
+  void G7Locator::outcome (QString const& call, QString const& grid4, QString const& period)
+  {
+    auto it = neuron_.watch.find (call);
+    if (it == neuron_.watch.end ()) return;
+    auto const now = QDateTime::currentSecsSinceEpoch ();
+    if (period == it->period && now - it->t < 3600) return;   // stessa decodifica o seconda passata dello stesso periodo
+    bool const otherDay = QDateTime::fromSecsSinceEpoch (it->t, Qt::UTC).date ()
+                          != QDateTime::fromSecsSinceEpoch (now, Qt::UTC).date ();
+    int y = -1;
+    bool learnIt = true;
+    char const * what = "";
+    if (it->confirmed)
+      {
+        if (grid4 == it->new4) return;   // ancora li': niente di nuovo
+        // la conferma era sbagliata: si toglie il giusto contato e si impara l'errore
+        if (neuron_.nOk_ > 0) --neuron_.nOk_;
+        ++neuron_.nWrong_;
+        y = 0;
+        what = "cambio sbagliato dopo la conferma (la stazione e' tornata indietro o si sposta)";
+      }
+    else if (grid4 == it->old4)
+      {
+        y = 0;
+        if (it->changed) {++neuron_.nWrong_; what = "cambio sbagliato (e' tornato il locatore di prima)";}
+        else {++neuron_.nRejectedOk_; what = "prove scartate giustamente (e' tornato il locatore di CALL3)";}
+      }
+    else if (grid4 != it->new4)
+      {
+        // terzo locatore: dopo un cambio e' una stazione che si sposta (il cambio conta come sbagliato);
+        // senza cambio nessun esito, le prove ripartono dal locatore nuovo
+        if (!it->changed) {neuron_.watch.erase (it); neuron_.dirty = true; return;}
+        y = 0; ++neuron_.nWrong_; what = "cambio sbagliato (stazione sentita con un terzo locatore)";
+      }
+    else if (otherDay && now - it->t >= 20 * 3600)
+      {
+        y = 1;
+        if (it->changed) {++neuron_.nOk_; what = "cambio giusto (locatore nuovo sentito di nuovo un altro giorno)";}
+        else
+          {
+            ++neuron_.nMissed_;
+            // revisione: un cambio mancato insegna solo se le prove erano gia' almeno 2 periodi in 2 minuti,
+            // altrimenti spingerebbe la rete a cambiare con una decodifica sola
+            learnIt = it->x[1] >= 2.f && it->x[2] >= 2.f;
+            what = learnIt ? "cambio mancato (locatore nuovo sentito di nuovo un altro giorno)"
+                           : "cambio mancato con prove troppo deboli (contato, non insegna)";
+          }
+      }
+    if (y < 0) return;
+    auto const& w = *it;
+    double const pBefore = LocatorNeuron::prob (LocatorNeuron::prior, w.x);
+    if (learnIt) neuron_.learn (w.x, y);
+    else neuron_.dirty = true;
+    LOG_INFO ("LOCATORI rete: esito " << call.toStdString () << " " << w.old4.toStdString () << " -> " << w.new4.toStdString ()
+              << " sentito " << grid4.toStdString () << ": " << what << "; probabilita' a mano " << int (100 * pBefore + 0.5)
+              << "%, coi pesi imparati ora " << int (100 * neuron_.probLearned (w.x) + 0.5) << "%");
+    LOG_INFO ("LOCATORI rete: pesi " << neuron_.weightsText ().toStdString () << ", " << neuron_.countsText ().toStdString ()
+              << "; in uso i pesi " << (neuron_.inUse () ? "imparati" : "a mano"));
+    if (y == 1 && it->changed) it->confirmed = true;   // resta sorvegliato fino a 30 giorni dal cambio
+    else neuron_.watch.erase (it);
   }
 
   void G7Locator::reloadIndex ()
@@ -471,6 +709,8 @@ namespace nbm
     auto const grid = rawGrid.trimmed ().toUpper ();
     if (call.size () < 3 || call.contains ('<') || (grid.size () != 4 && grid.size () != 6) || grid == QLatin1String ("RR73")) return;
     if (!valid_grid (grid.left (4)) || (grid.size () == 6 && !valid_grid (grid))) return;
+    // IC8TEM-Claude (5/12, C15): prima di tutto l'esito dei casi in attesa (solo da decodifiche sicure)
+    if (!lowConfidence && !call.contains (',')) outcome (call, grid.left (4), period);
     QString have;
     bool pinned = false;
     {
@@ -503,12 +743,38 @@ namespace nbm
     // con decodifiche incerte o SNR al limite ne servono di piu'. Ogni stima va nel registro.
     double const snrMean = double (m.snrSum) / qMax (1, int (m.periods.size ()));
     bool const placeholder = index_->placeholder (have);
-    double const z = -3.5 + 1.1 * std::min<int> (6, m.periods.size ()) + 0.8 * std::min<int> (4, m.minutes.size ())
-                     - 2.5 * m.low + 1.5 * (placeholder ? 1 : 0) + 0.4 * (snrMean > -20.0 ? 1 : 0);
-    double const p = 1.0 / (1.0 + std::exp (-z));
+    // IC8TEM-Claude (5/12, C15): stesso neurone, ora coi pesi che si addestrano sugli esiti veri (LocatorNeuron);
+    // finche' gli esiti sono meno di 40 decide coi pesi a mano e nel registro mette accanto cosa direbbero gli imparati
+    float x[LocatorNeuron::kN];
+    LocatorNeuron::features (m.periods.size (), m.minutes.size (), m.low, placeholder, snrMean > -20.0, x);
+    double const p = neuron_.probInUse (x);
     LOG_INFO ("LOCATORI " << call.toStdString () << ": probabilita' di cambio " << int (100 * p + 0.5) << "%"
-              << (placeholder ? " (in CALL3 un segnaposto)" : ""));
-    if (p >= 0.85 && m.periods.size () >= 2)
+              << (placeholder ? " (in CALL3 un segnaposto)" : "")
+              << (neuron_.inUse () ? std::string {" (pesi imparati)"}
+                  : " (pesi a mano; gli imparati direbbero " + std::to_string (int (100 * neuron_.probLearned (x) + 0.5)) + "%)"));
+    // IC8TEM-Claude (5/12, C15, revisione): pavimento uguale ai pesi a mano (3 periodi in 2 minuti diversi,
+    // 2 periodi se in CALL3 c'e' un segnaposto) e il neurone coi pesi a mano deve dire si' anche lui: i pesi
+    // imparati possono solo rendere la decisione piu' severa (un locatore sovrascritto a torto e' peggio di uno
+    // mancato), mai cambiare un locatore che coi pesi a mano non si cambierebbe
+    bool const floorOk = (m.periods.size () >= 3 || (placeholder && m.periods.size () >= 2)) && m.minutes.size () >= 2;
+    bool const take = p >= 0.85 && floorOk && LocatorNeuron::prob (LocatorNeuron::prior, x) >= 0.85;
+    // IC8TEM-Claude (5/12, C15): il caso resta in attesa di esito (si aggiorna a ogni prova nuova). Un cambio
+    // fatto e non ancora giudicato non si sostituisce con prove nuove (revisione: si perderebbe l'esito)
+    auto const old = neuron_.watch.constFind (call);
+    bool const keepOld = old != neuron_.watch.cend () && old->changed && !take;
+    if (!call.contains (',') && !keepOld)
+      {
+        LocatorNeuron::Watch w;
+        w.old4 = have.left (4); w.new4 = grid.left (4); w.period = period;
+        std::copy (x, x + LocatorNeuron::kN, w.x);
+        w.t = QDateTime::currentSecsSinceEpoch ();
+        w.changed = take;
+        // revisione: il file si riscrive solo se il caso e' nuovo o le prove sono cambiate davvero
+        if (old == neuron_.watch.cend () || old->changed != take || old->x[1] != x[1] || old->x[2] != x[2]
+            || old->t / 3600 != w.t / 3600) neuron_.dirty = true;
+        neuron_.watch.insert (call, w);
+      }
+    if (take)
       {
         // 1.0.5: copia prima di togliere la voce da moved_ (m e' un riferimento dentro moved_: la 1.0.3 lo
         // usava dopo remove() e il programma si chiudeva da solo al primo locatore cambiato, registro del 2/12 07:12)
@@ -598,6 +864,7 @@ namespace nbm
 
   void G7Locator::flush ()
   {
+    if (neuron_.dirty) neuron_.save (neuronFile ());   // IC8TEM-Claude (5/12, C15): ogni 10 minuti
     if (learned_.isEmpty () || writing_ || (canWrite && !canWrite ())) return;
     writing_ = true;
     auto const path = path_;
@@ -655,6 +922,7 @@ namespace nbm
 
   void G7Locator::flushNow ()
   {
+    if (neuron_.dirty) neuron_.save (neuronFile ());   // IC8TEM-Claude (5/12, C15): alla chiusura
     if (learned_.isEmpty ()) return;
     if (applyLearned (path_, learned_) >= 0) learned_.clear ();
   }

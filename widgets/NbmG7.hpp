@@ -46,11 +46,50 @@ namespace nbm
     QSet<QString> placeholders_;
   };
 
+  // IC8TEM-Claude (5/12, C15): il neurone dei locatori cambiati che si addestra da solo sugli esiti veri.
+  // Ogni caso (cambio fatto o prove scartate) resta «in attesa»; l'esito arriva da una decodifica successiva
+  // dello stesso nominativo: torna il locatore di CALL3 = cambio sbagliato (o prove scartate giustamente),
+  // torna il locatore nuovo un altro giorno UTC (almeno 20 ore dopo) = cambio giusto (o cambio mancato); un cambio confermato resta
+  // sorvegliato fino a 30 giorni e se torna il locatore di prima diventa sbagliato. Ogni esito sposta un poco
+  // i pesi (discesa del gradiente con richiamo verso i pesi a mano, un errore pesa 4 volte un cambio giusto),
+  // sempre dentro limiti stretti: mai meno di 3 periodi in 2 minuti diversi (2 se in CALL3 c'e' un segnaposto)
+  // e deve dire si' anche il neurone coi pesi a mano: quello che impara puo' solo rendere la rete piu' severa.
+  // I pesi imparati si usano solo dopo kMinEsiti esiti; prima decide il neurone coi pesi a mano.
+  // Tutto in un file di poche righe accanto a CALL3.TXT (C15-rete-locatori.txt), letto e scritto nel thread
+  // della finestra (qualche kB): nessun costo per i PC vecchi.
+  class LocatorNeuron
+  {
+  public:
+    static int const kN = 6;            // 1, periodi, minuti, incerte, segnaposto, SNR buono
+    static int const kMinEsiti = 40;
+    static int const kMaxAttesa = 3000; // casi in attesa di esito al massimo (poi si scartano i piu' vecchi)
+    struct Watch {QString old4; QString new4; QString period; float x[kN]; qint64 t; bool changed; bool confirmed {false};};
+    LocatorNeuron ();
+    static void features (int periods, int minutes, int low, bool placeholder, bool snrGood, float x[kN]);
+    static double prob (double const w[kN], float const x[kN]);
+    static double const prior[kN];
+    double probInUse (float const x[kN]) const {return prob (inUse () ? w_ : prior, x);}
+    double probLearned (float const x[kN]) const {return prob (w_, x);}
+    bool inUse () const {return nPos_ + nNeg_ >= kMinEsiti;}
+    void learn (float const x[kN], int y);
+    QString weightsText () const;
+    QString countsText () const;
+    void load (QString const& file);
+    bool save (QString const& file);
+    void expire (qint64 now);
+    QHash<QString, Watch> watch;        // per nominativo
+    bool dirty {false};
+    int nPos_ {0}, nNeg_ {0}, nOk_ {0}, nWrong_ {0}, nMissed_ {0}, nRejectedOk_ {0};
+  private:
+    double w_[kN];
+  };
+
   class G7Locator : public QObject
   {
     Q_OBJECT
   public:
     G7Locator (QNetworkAccessManager *, QString const& call3_path, QObject * parent = nullptr);
+    ~G7Locator ();   // IC8TEM-Claude (5/12, C15): salva il neurone dei locatori alla chiusura
     void setEnabled (bool on) {enabled_ = on;}
     bool enabled () const {return enabled_;}
     void reloadIndex ();          // dopo un aggiornamento di CALL3.TXT
@@ -73,6 +112,10 @@ namespace nbm
     void rememberLearned (QString const& call, QString const& grid);
   private:
     void tick ();
+    // IC8TEM-Claude (5/12, C15): esito di un caso in attesa dalla decodifica appena arrivata
+    void outcome (QString const& call, QString const& grid4, QString const& period);
+    QString neuronFile () const;
+    LocatorNeuron neuron_;
     QNetworkAccessManager * nam_;
     QString path_;
     bool enabled_ {true};
