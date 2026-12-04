@@ -14002,6 +14002,26 @@ Controlla l&apos;antenna</translation>
         <translation>Opzioni Multi Answer…</translation>
     </message>
     <message>
+        <source>FT8 band schedule</source>
+        <translation>Bande programmate FT8</translation>
+    </message>
+    <message>
+        <source>At the start of each UTC hour moves to the FT8 band chosen for that hour, never while transmitting or in a QSO</source>
+        <translation>All&apos;inizio di ogni ora UTC passa sulla banda FT8 scelta per quell&apos;ora, mai durante la trasmissione o un QSO</translation>
+    </message>
+    <message>
+        <source>FT8 band schedule…</source>
+        <translation>Tabella bande programmate FT8…</translation>
+    </message>
+    <message>
+        <source>Band schedule: change to %1 postponed (TX or QSO in progress)</source>
+        <translation>Bande programmate: passaggio a %1 rinviato (TX o QSO in corso)</translation>
+    </message>
+    <message>
+        <source>Band schedule: switched to %1</source>
+        <translation>Bande programmate: passato su %1</translation>
+    </message>
+    <message>
         <source>Lists: Q65 Pile-up and Multi Answer (Decode menu) · Hound queue when you are Fox</source>
         <translation>Liste: Q65 Pile-up e Multi Answer (menu Decodifica) · coda degli Hound quando sei Fox</translation>
     </message>
@@ -20808,6 +20828,29 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
         <translation>Senza sblocco valgono i limiti di LZ2HV: 1 solo slot nelle sottobande HF, in Q65 e in VHF Europa, e solo protocollo standard. Con «FT8 Activity del mercoledì» acceso: 1 slot e niente SMSG. Con più slot (FT8) la potenza si divide fra gli slot, come nel Fox.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::BandScheduleDialog</name>
+    <message>
+        <source>FT8 band schedule</source>
+        <translation>Bande programmate FT8</translation>
+    </message>
+    <message>
+        <source>Use band schedule (FT8)</source>
+        <translation>Usa le bande programmate (FT8)</translation>
+    </message>
+    <message>
+        <source>At the start of each UTC hour the program moves to the chosen FT8 band, only when it is not transmitting and not in a QSO (otherwise it retries every minute).</source>
+        <translation>All&apos;inizio di ogni ora UTC il programma passa sulla banda FT8 scelta, solo se non sta trasmettendo e non è in QSO (altrimenti riprova ogni minuto).</translation>
+    </message>
+    <message>
+        <source>No change</source>
+        <translation>Nessun cambio</translation>
+    </message>
+    <message>
+        <source>%1-%2 UTC</source>
+        <translation>%1-%2 UTC</translation>
     </message>
 </context>
 <context>

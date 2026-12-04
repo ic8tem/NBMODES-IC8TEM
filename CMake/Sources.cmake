@@ -252,6 +252,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmResizeBorder.cpp
   widgets/NbmHunt.cpp
   widgets/NbmMultiAnswer.cpp
+  widgets/NbmBandSchedule.cpp
   widgets/NbmCollaudo.cpp
   widgets/mainwindow_band.cpp
   widgets/mainwindow_modes.cpp

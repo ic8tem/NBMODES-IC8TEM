@@ -1908,6 +1908,8 @@ MainWindow::MainWindow(QDir const& temp_directory,
   mode_initialize.finish ();
 
   connect (&minuteTimer, &QTimer::timeout, this, &MainWindow::bandHoppingTimer);
+  // IC8TEM-Claude (4/12, JTDX-2): bande programmate per FT8, controllo a ogni minuto UTC
+  connect (&minuteTimer, &QTimer::timeout, this, &MainWindow::nbmBandScheduleTick);
   connect (&minuteTimer, &QTimer::timeout, this, &MainWindow::on_the_minute);
   connect (&minuteTimer, &QTimer::timeout, this, &MainWindow::invalidate_frequencies_filter);
 
@@ -2170,6 +2172,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
         // schermi piccoli (1366x768 e simili): fascia compatta
         if (auto * scr = screen ()) bars->setCompact (scr->availableGeometry ().height () < 800);
       }
+    nbmBandScheduleSetup ();   // IC8TEM-Claude (4/12, JTDX-2): voci «Bande programmate FT8» (menù FT8/FT4)
     {
       auto * sub = ui->menuView->addMenu (tr ("Theme"));
       auto * grp = new QActionGroup {sub};

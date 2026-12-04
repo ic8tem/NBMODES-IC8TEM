@@ -6,6 +6,7 @@
 #include "models/Modes.hpp"
 #include "widgets/BandHopping.hpp"
 #include "widegraph.h"
+#include "Logger.hpp"
 
 #include <cmath>
 #include <cstddef>
@@ -13,6 +14,10 @@
 
 #include <QDateTime>
 #include <QTimer>
+#include <QAction>
+#include <QMenu>
+#include <QSignalBlocker>
+#include <QStringList>
 
 extern bool m_displayBand;
 
@@ -191,4 +196,132 @@ void MainWindow::bandHopping(bool user_requested)
   requestModeChange ({Modes::name (mode), ModeEntry::RetunePolicy::Explicit, requested_frequency, true,
                      origin == FrequencyRequestOrigin::User});
   startIndex = hop_index + 1;
+}
+
+// IC8TEM-Claude (4/12, JTDX-2): bande programmate per FT8, come il «Band scheduler» di JTDX
+// ma più semplice: 24 ore UTC -> banda (o nessun cambio). Le voci stanno nel menù
+// Accessori > FT8/FT4; la tabella è in QSettings sotto NBM/BandSchedule.
+void MainWindow::nbmBandScheduleSetup ()
+{
+  m_nbmBandSched.load (m_settings);
+  QMenu * menu = m_nbmFt8Menu ? m_nbmFt8Menu : ui->menuTools;
+  menu->addSeparator ();
+  m_nbmBandSchedAct = new QAction {tr ("FT8 band schedule"), this};
+  m_nbmBandSchedAct->setCheckable (true);
+  m_nbmBandSchedAct->setChecked (m_nbmBandSched.on);
+  m_nbmBandSchedAct->setToolTip (tr ("At the start of each UTC hour moves to the FT8 band chosen for that hour, "
+                                     "never while transmitting or in a QSO"));
+  connect (m_nbmBandSchedAct, &QAction::toggled, this, [this] (bool on) {
+      m_nbmBandSched.on = on;
+      m_nbmBandSched.save (m_settings);
+      // come JTDX («Activating band scheduler»): all'accensione l'ora in corso si applica al prossimo minuto
+      m_nbmBandSchedDoneHour = -1;
+      m_nbmBandSchedWarnHour = -1;
+      LOG_INFO ("PROGRAMMA BANDE: " << (on ? "attivato" : "disattivato"));
+    });
+  menu->addAction (m_nbmBandSchedAct);
+  auto * opts = new QAction {tr ("FT8 band schedule…"), this};
+  connect (opts, &QAction::triggered, this, [this] {
+      // bande FT8 della mia regione, nell'ordine della tabella delle bande (dalla più bassa)
+      auto const ft8 = m_config.frequencies ()->all_bands (m_config.region (), Modes::FT8);
+      QStringList bands;
+      for (auto const& b : *m_config.bands ()) if (ft8.contains (b)) bands << b;
+      auto * d = new nbm::BandScheduleDialog {&m_nbmBandSched, bands, this};
+      d->setAttribute (Qt::WA_DeleteOnClose);
+      connect (d, &nbm::BandScheduleDialog::changed, this, [this] {
+          m_nbmBandSched.save (m_settings);
+          m_nbmBandSchedDoneHour = -1;   // tabella cambiata: rivaluto l'ora in corso
+          m_nbmBandSchedWarnHour = -1;
+          if (m_nbmBandSchedAct && m_nbmBandSchedAct->isChecked () != m_nbmBandSched.on)
+            m_nbmBandSchedAct->setChecked (m_nbmBandSched.on);   // il toggled scrive anche il log
+          else
+            LOG_INFO ("PROGRAMMA BANDE: tabella aggiornata");
+        });
+      d->show ();
+    });
+  menu->addAction (opts);
+}
+
+void MainWindow::nbmBandScheduleTick ()
+{
+  if (!m_nbmBandSched.on || m_mode != "FT8") return;
+  auto const nowUtc = QDateTime::currentDateTimeUtc ();
+  auto const nowMs = nowUtc.toMSecsSinceEpoch ();
+  // memorizzo quando ho visto l'ultima volta TX abilitato/in corso: serve a capire se un
+  // QSO lasciato a metà (stato di sequenza non a CQ) è davvero ancora in corso
+  if (m_transmitting || m_auto || ui->autoButton->isChecked () || ui->tuneButton->isChecked ())
+    m_nbmBandSchedBusyMs = nowMs;
+
+  int const h = nowUtc.time ().hour ();
+  if (h == m_nbmBandSchedDoneHour) return;
+  auto const target = m_nbmBandSched.bandForHour (h);
+  auto const hh = QString {"%1"}.arg (h, 2, 10, QChar {'0'});
+  if (target.isEmpty () || m_config.bands ()->find (m_operatingFrequency.rx ()) == target)
+    {
+      m_nbmBandSchedDoneHour = h;   // nessun cambio previsto, o sono già sulla banda giusta
+      return;
+    }
+
+  // blocchi: mai in TX, in sintonia, con TX abilitato, durante un QSO o con Multi Answer / Hunt attivi
+  bool const qsoOpen = m_QSOProgress != CALLING && m_QSOProgress != SIGNOFF
+    && nowMs - m_nbmBandSchedBusyMs < 3 * 60 * 1000;
+  char const * why = nullptr;
+  if (m_transmitting) why = "in trasmissione";
+  else if (ui->tuneButton->isChecked ()) why = "Tune attivo";
+  else if (m_auto || ui->autoButton->isChecked ()) why = "Enable TX attivo";
+  else if (qsoOpen) why = "QSO in corso";
+  else if (m_nbmMaOn && !m_nbmMaTarget.isEmpty ()) why = "Multi Answer in QSO";
+  else if (!m_nbmHuntTarget.isEmpty ()) why = "Hunt attivo";
+  else if (ui->pbBandHopping->isChecked ()) why = "Band Hopping acceso";
+  else if (m_operatingFrequency.recoveryRequired ()) why = "frequenza della radio da ripristinare";
+  else if (!nominalFrequencyChangeAllowed (FrequencyRequestOrigin::Automatic)) why = "cambio frequenza non permesso ora";
+  if (why)
+    {
+      // riprovo al prossimo minuto (resta nella stessa ora); nel log una riga sola per ora
+      if (m_nbmBandSchedWarnHour != h)
+        {
+          m_nbmBandSchedWarnHour = h;
+          LOG_INFO ("PROGRAMMA BANDE: ore " << hh.toStdString () << " UTC -> " << target.toStdString ()
+                    << " rinviato (" << why << ")");
+          showStatusMessage (tr ("Band schedule: change to %1 postponed (TX or QSO in progress)").arg (target));
+        }
+      return;
+    }
+
+  auto const row = m_config.frequencies ()->best_working_frequency (target);
+  Frequency f {0};
+  if (row < 0 || !workingFrequencyAt (row, f))
+    {
+      LOG_INFO ("PROGRAMMA BANDE: ore " << hh.toStdString () << " UTC, nessuna frequenza FT8 per " << target.toStdString ());
+      m_nbmBandSchedDoneHour = h;
+      return;
+    }
+  auto const dial = listSelectionDial (f);
+  // con origine Automatic requestBandChange non controlla le gamme dichiarate dalla radio:
+  // lo faccio qui, così una banda che la radio non ha (es. VHF) non viene mai inviata via CAT
+  if (!m_config.rig_ranges_pending () && m_config.rig_cannot_tune (dial))
+    {
+      LOG_INFO ("PROGRAMMA BANDE: ore " << hh.toStdString () << " UTC, la radio non accetta " << dial
+                << " Hz (" << target.toStdString () << "), nessun cambio");
+      m_nbmBandSchedDoneHour = h;
+      return;
+    }
+  bool ok;
+  {
+    QSignalBlocker const blocker {ui->bandComboBox};   // niente secondo requestBandChange dal combo
+    ui->bandComboBox->setCurrentIndex (row);
+    ok = requestBandChange (dial, FrequencyRequestOrigin::Automatic);
+  }
+  if (ok)
+    {
+      LOG_INFO ("PROGRAMMA BANDE: ore " << hh.toStdString () << " UTC, cambio banda a " << target.toStdString ()
+                << " (" << dial << " Hz)");
+      showStatusMessage (tr ("Band schedule: switched to %1").arg (target));
+    }
+  else
+    {
+      LOG_INFO ("PROGRAMMA BANDE: ore " << hh.toStdString () << " UTC, cambio a " << target.toStdString ()
+                << " rifiutato, nessun nuovo tentativo in quest'ora");
+    }
+  m_nbmBandSchedDoneHour = h;
 }

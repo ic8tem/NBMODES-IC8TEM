@@ -107,6 +107,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "JttyTransmitQueue.hpp"
 #include "QsoProgress.hpp"
 #include "widgets/NbmMultiAnswer.hpp"
+#include "widgets/NbmBandSchedule.hpp"
 #include "DecodeOperatingContext.hpp"
 #include "DecodeOutputPlan.hpp"
 #include "BestSPController.hpp"
@@ -508,6 +509,9 @@ private slots:
   void stopWCTimeout();
   void bandHoppingTimer();
   void bandHopping(bool user_requested = false);
+  // IC8TEM-Claude (4/12, JTDX-2): bande programmate per FT8 (ora UTC -> banda)
+  void nbmBandScheduleTick ();
+  void nbmBandScheduleSetup ();
   void on_houndButton_clicked(bool checked);
   void on_cbHoldTxFreq_clicked (bool);
   void on_ft8Button_clicked();
@@ -1419,6 +1423,12 @@ private:
   bool m_nbmMaHeardTarget {false};
   qint64 m_nbmMaHoldUntil {0};
   QAction * m_nbmMaAct {nullptr};
+  // IC8TEM-Claude (4/12, JTDX-2): bande programmate per FT8
+  nbm::BandSchedule m_nbmBandSched;
+  QAction * m_nbmBandSchedAct {nullptr};
+  int m_nbmBandSchedDoneHour {-1};     // ora UTC già sistemata (cambio fatto o non dovuto)
+  int m_nbmBandSchedWarnHour {-1};     // ora UTC per cui ho già scritto «rinviato» nel log
+  qint64 m_nbmBandSchedBusyMs {0};     // ultima volta (ms UTC) che ho visto TX abilitato o in corso
   QPointer<QListWidget> m_nbmMaList;
   // slot simultanei (come il Fox): uno stato di QSO per slot, un'onda sola con tutti i messaggi
   struct NbmMaSlot
