@@ -18,6 +18,10 @@ namespace nbm
     double commitMB {0};     // memoria impegnata (Windows) o virtuale (altri)
     double cpuSeconds {0};   // tempo CPU totale (utente + sistema)
     int threads {0};
+    // IC8TEM-Claude (4/12, T1 misura): picchi dall'avvio del processo, per misurare T1
+    // (Windows: PeakWorkingSetSize / PeakPagefileUsage; Linux: VmHWM / VmPeak; altrove 0)
+    double peakRamMB {0};
+    double peakCommitMB {0};
   };
 
   // il programma (per primo) e i suoi processi figli

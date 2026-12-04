@@ -31,6 +31,9 @@ namespace nbm
         {
           u.ramMB = m.WorkingSetSize / 1048576.0;
           u.commitMB = m.PrivateUsage / 1048576.0;
+          // IC8TEM-Claude (4/12, T1 misura): picchi dall'avvio del processo
+          u.peakRamMB = m.PeakWorkingSetSize / 1048576.0;
+          u.peakCommitMB = m.PeakPagefileUsage / 1048576.0;
         }
       FILETIME c, e, k, us;
       if (GetProcessTimes (h, &c, &e, &k, &us))
@@ -85,6 +88,17 @@ namespace nbm
       u.commitMB = f[20].toDouble () / 1048576.0;
       u.ramMB = f[21].toDouble () * sysconf (_SC_PAGESIZE) / 1048576.0;
       u.pid = pid;
+      // IC8TEM-Claude (4/12, T1 misura): picchi da /proc/<pid>/status (VmHWM, VmPeak), in kB
+      QFile status {QString {"/proc/%1/status"}.arg (pid)};
+      if (status.open (QIODevice::ReadOnly))
+        {
+          for (auto const& l : QString::fromLatin1 (status.readAll ()).split ('\n'))
+            {
+              auto const kB = l.section (':', 1).simplified ().section (' ', 0, 0).toDouble () / 1024.0;
+              if (l.startsWith ("VmHWM:")) u.peakRamMB = kB;
+              else if (l.startsWith ("VmPeak:")) u.peakCommitMB = kB;
+            }
+        }
       return true;
     }
   }

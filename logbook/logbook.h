@@ -54,7 +54,8 @@ public:
   void rescan ();
   // 1.1.0: «gia' lavorato» per gruppi di bande (HF 1,8-28 MHz, VHF-up da 50 MHz): un nominativo lavorato su una
   // banda del gruppo conta come lavorato su tutte le bande del gruppo (filtri, «ignora», colori del nominativo)
-  static void setCallWorkedByGroup (bool on) {callByGroup_ = on;}
+  // IC8TEM-Claude (4/12, C16 misura): definita in logbook.cpp, scrive "C16 GRUPPO BANDE: opzione ..." nel verboso
+  static void setCallWorkedByGroup (bool on);
   static bool callWorkedByGroup () {return callByGroup_;}
   bool erase_log () {return worked_before_.erase_log ();}
   void match (QString const& call, QString const& mode, QString const& grid,

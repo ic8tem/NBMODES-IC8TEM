@@ -751,6 +751,10 @@ public:
     // IC8TEM-Claude T1 (4/12): extra=true (solo da SetDecode, a decoder fermo) crea anche i sotto-decoder
     // dei thread 1-5 (se SetThrLevel>1) e SuperFox (se SetMsh>0); setMode crea solo il decoder 0 del modo.
     void nbmEnsureSubDecoders (int ident, bool extra = false);
+    // IC8TEM-Claude (4/12, T1 misura): righe "T1 MSHV: ..." nel log verboso quando si creano o liberano
+    // sotto-decoder e tabelle. MSHV non dipende dal Logger di WSJT-X: la funzione la imposta MshvEngine
+    // (nullptr = nessun log, come in MSHV classico e negli strumenti di prova).
+    static void (*nbm_log)(QString const&);
     DecoderMs(QString);
     ~DecoderMs();
 

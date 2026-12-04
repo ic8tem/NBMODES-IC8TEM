@@ -256,6 +256,17 @@ DecoderMs::~DecoderMs()
     //qDebug()<<"DELETE";
     // IC8TEM-Claude T1 (4/12): libera solo le tabelle MSK144/JT65 diventate allocazioni separate (prima erano
     // dentro l'oggetto e sparivano con lui). I sotto-decoder restano come prima (punto #9, non fatto qui).
+    // IC8TEM-Claude (4/12, T1 misura): una riga nel verboso con cio' che si libera davvero
+    if (nbm_log)
+    {
+        QStringList freed;
+        if (h_msk144_2 || s_corrs || s_corrd)
+            freed << QString("tabelle MSK144 (%1 MB)").arg(3.0*sizeof(double complex)*524500/1048576.0,0,'f',1);
+        if (s1save_jt65_ || s3save_jt65_ || cw_jt65)
+            freed << QString("array JT65 (%1 MB)").arg((64.0*sizeof(*s1save_jt65_)+64.0*sizeof(*s3save_jt65_)
+                                                        +721000.0*sizeof(double complex))/1048576.0,0,'f',1);
+        if (!freed.isEmpty()) nbm_log("T1 MSHV: liberati " + freed.join(", "));
+    }
     free(h_msk144_2);
     free(s_corrs);
     free(s_corrd);
@@ -278,14 +289,25 @@ void DecoderMs::nbmEnsureMskTables()
         if (s_corrd) pomAll.zero_double_comp_beg_end(s_corrd,0,524300);//come il vecchio costruttore
     }
     nfft0_msk144_2 = 0;   // h_msk144_2 nuova: va ricalcolata al primo analytic_msk144_2 (era gia' 0)
+    // IC8TEM-Claude (4/12, T1 misura): solo alla creazione (il ritorno sopra evita le ripetizioni)
+    if (nbm_log)
+        nbm_log(QString("T1 MSHV: create tabelle MSK144 (%1 MB prenotati, %2)")
+                .arg(3.0*sizeof(double complex)*524500/1048576.0,0,'f',1)
+                .arg(h_msk144_2 && s_corrs && s_corrd ? "ok" : "ALLOCAZIONE FALLITA"));
 }
 // IC8TEM-Claude T1 (4/12): array della media/sottrazione JT65 (49,2 MB prenotati) solo per s_mode 7/8/9.
 // calloc = memoria a zero come i vecchi membri (pagine nuove del sistema), senza toccarla subito.
 void DecoderMs::nbmEnsureJt65Arrays()
 {
+    if (s1save_jt65_ && s3save_jt65_ && cw_jt65) return;   // IC8TEM-Claude (4/12, T1 misura): gia' creati, niente log
     if (!s1save_jt65_) s1save_jt65_ = (double (*)[126][512+40])calloc(64,sizeof(*s1save_jt65_));
     if (!s3save_jt65_) s3save_jt65_ = (double (*)[63][64])calloc(64,sizeof(*s3save_jt65_));
     if (!cw_jt65) cw_jt65 = (double complex*)calloc(721000,sizeof(double complex));
+    // IC8TEM-Claude (4/12, T1 misura): solo alla creazione
+    if (nbm_log)
+        nbm_log(QString("T1 MSHV: creati array JT65 (%1 MB prenotati, %2)")
+                .arg((64.0*sizeof(*s1save_jt65_)+64.0*sizeof(*s3save_jt65_)+721000.0*sizeof(double complex))/1048576.0,0,'f',1)
+                .arg(s1save_jt65_ && s3save_jt65_ && cw_jt65 ? "ok" : "ALLOCAZIONE FALLITA"));
 }
 void DecoderMs::SetMaxDrift(bool f)
 {
@@ -624,6 +646,7 @@ void DecoderMs::setBand(int ident)//2.76.7 for reset ap7
 // NBMODES-IC8TEM (T1): i sotto-decoder FT8 (6 x ~19 MB toccati nel costruttore), FT4, FT2, Q65 e SuperFox
 // si creano solo per i modi che li usano quando nbm_lazy_subdecoders e' vero (MshvEngine di NBMODES).
 bool DecoderMs::nbm_lazy_subdecoders = false;
+void (*DecoderMs::nbm_log)(QString const&) = nullptr;   // IC8TEM-Claude (4/12, T1 misura): impostata da MshvEngine
 
 void DecoderMs::nbmEnsureSubDecoders (int ident, bool extra)
 {
@@ -634,15 +657,18 @@ void DecoderMs::nbmEnsureSubDecoders (int ident, bool extra)
     // controllo thred_busy: nessun thread di questo decoder sta leggendo i puntatori mentre vengono scritti.
     // Con all (MSHV classico, strumenti di prova) si crea tutto subito come prima.
     bool const thr = all || (extra && s_thr_used > 1);
+    QStringList nbm_made;   // IC8TEM-Claude (4/12, T1 misura): cosa si crea qui, per il log verboso
     if ((all || ident == 13) && !DecFt4_0)
     {
     DecFt4_0 = new DecoderFt4(0);
+    nbm_made << QString("FT4 thread 0 (%1 MB)").arg(sizeof(DecoderFt4)/1048576.0,0,'f',1);   // IC8TEM-Claude (4/12, T1 misura)
     connect(DecFt4_0, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
     connect(DecFt4_0, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
     }
     if ((all || ident == 13) && thr && !DecFt4_1)   // IC8TEM-Claude T1 (4/12): thread 1-5 solo se usati
     {
     DecFt4_1 = new DecoderFt4(1);
+    nbm_made << QString("FT4 thread 1-5 (%1 MB)").arg(5*sizeof(DecoderFt4)/1048576.0,0,'f',1);   // IC8TEM-Claude (4/12, T1 misura)
     connect(DecFt4_1, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
     connect(DecFt4_1, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
     DecFt4_2 = new DecoderFt4(2);
@@ -661,12 +687,14 @@ void DecoderMs::nbmEnsureSubDecoders (int ident, bool extra)
     if ((all || ident == 18) && !DecFt2_0)
     {
     DecFt2_0 = new DecoderFt2(0);
+    nbm_made << QString("FT2 thread 0 (%1 MB)").arg(sizeof(DecoderFt2)/1048576.0,0,'f',1);   // IC8TEM-Claude (4/12, T1 misura)
     connect(DecFt2_0, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
     connect(DecFt2_0, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
     }
     if ((all || ident == 18) && thr && !DecFt2_1)   // IC8TEM-Claude T1 (4/12): thread 1-5 solo se usati
     {
     DecFt2_1 = new DecoderFt2(1);
+    nbm_made << QString("FT2 thread 1-5 (%1 MB)").arg(5*sizeof(DecoderFt2)/1048576.0,0,'f',1);   // IC8TEM-Claude (4/12, T1 misura)
     connect(DecFt2_1, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
     connect(DecFt2_1, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
     DecFt2_2 = new DecoderFt2(2);
@@ -685,12 +713,14 @@ void DecoderMs::nbmEnsureSubDecoders (int ident, bool extra)
     if ((all || ident == 11) && !DecFt8_0)
     {
     DecFt8_0 = new DecoderFt8(0);
+    nbm_made << QString("FT8 thread 0 (%1 MB)").arg(sizeof(DecoderFt8)/1048576.0,0,'f',1);   // IC8TEM-Claude (4/12, T1 misura)
     connect(DecFt8_0, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
     connect(DecFt8_0, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
     }
     if ((all || ident == 11) && thr && !DecFt8_1)   // IC8TEM-Claude T1 (4/12): thread 1-5 solo se usati
     {
     DecFt8_1 = new DecoderFt8(1);
+    nbm_made << QString("FT8 thread 1-5 (%1 MB)").arg(5*sizeof(DecoderFt8)/1048576.0,0,'f',1);   // IC8TEM-Claude (4/12, T1 misura)
     connect(DecFt8_1, SIGNAL(EmitDecodetTextFt(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
     connect(DecFt8_1, SIGNAL(EmitBackColor()), this, SLOT(ThrSetBackColor()));
     DecFt8_2 = new DecoderFt8(2);
@@ -710,6 +740,7 @@ void DecoderMs::nbmEnsureSubDecoders (int ident, bool extra)
     {
         QString const p = nbm_q65_path_;
     DecQ65 = new DecoderQ65(p);
+    nbm_made << QString("Q65 (%1 MB)").arg(sizeof(DecoderQ65)/1048576.0,0,'f',1);   // IC8TEM-Claude (4/12, T1 misura)
     connect(DecQ65, SIGNAL(EmitDecodetText(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
     connect(DecQ65, SIGNAL(EmitBackColor()), this, SLOT(SetBackColorQ65()));
     connect(DecQ65, SIGNAL(EmitAvgSavesQ65(int,int)), this, SIGNAL(EmitAvgSavesQ65(int,int)));
@@ -720,10 +751,14 @@ void DecoderMs::nbmEnsureSubDecoders (int ident, bool extra)
     if ((all || (extra && ident == 11 && id_mshf)) && !DecSFox)
     {
 	DecSFox = new DecoderSFox();
+    nbm_made << QString("SuperFox (%1 MB)").arg(sizeof(DecoderSFox)/1048576.0,0,'f',1);   // IC8TEM-Claude (4/12, T1 misura)
     connect(DecSFox, SIGNAL(EmitDecodetText(QStringList)), this, SLOT(SetDecodetTextFtQ65(QStringList)));
     connect(DecSFox, SIGNAL(EmitBackColor()), this, SLOT(SetBackColorQ65()));
     if (!all) DecSFox->SetTxFreq(s_nftx);   // IC8TEM-Claude T1 (4/12): creato tardi, riceve l'ultima frequenza TX
     }
+    // IC8TEM-Claude (4/12, T1 misura): una riga solo quando si crea davvero qualcosa (dimensione fissa degli oggetti)
+    if (nbm_log && !nbm_made.isEmpty())
+        nbm_log(QString("T1 MSHV: creati sotto-decoder per modo %1%2: %3").arg(ident).arg(extra ? " (thread extra)" : "").arg(nbm_made.join(", ")));
 }
 
 void DecoderMs::setMode(int ident)

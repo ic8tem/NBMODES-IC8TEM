@@ -10,7 +10,40 @@
 #include "models/FoxLog.hpp"
 #include "logbook/AdifQso.hpp"
 
+#include <QMutex>
+#include <QMutexLocker>
+#include <QSet>
+#include "Logger.hpp"
+#include "qt_helpers.hpp"   // IC8TEM-Claude (4/12, C16 misura): QString nel log
+
 #include "moc_logbook.cpp"
+
+namespace
+{
+  // IC8TEM-Claude (4/12, C16 misura): righe "C16 GRUPPO BANDE" nel log verboso, una sola volta per
+  // (nominativo, banda) in tutta la sessione. match() puo' girare anche fuori dal thread della GUI: mutex.
+  QMutex c16_mutex;
+  QSet<QString> c16_logged;
+
+  // vero la prima volta che si vede 'key' (e la si ricorda), falso dopo
+  bool c16_first (QString const& key)
+  {
+    QMutexLocker lock {&c16_mutex};
+    if (c16_logged.contains (key)) return false;
+    c16_logged.insert (key);
+    return true;
+  }
+}
+
+void LogBook::setCallWorkedByGroup (bool on)
+{
+  // IC8TEM-Claude (4/12, C16 misura): solo quando lo stato cambia (o la prima volta, dalle impostazioni all'avvio)
+  static bool first = true;
+  if (first || on != callByGroup_)
+    LOG_INFO ("C16 GRUPPO BANDE: opzione " << (on ? "accesa" : "spenta") << (first ? " (all'avvio)" : ""));
+  first = false;
+  callByGroup_ = on;
+}
 
 LogBook::LogBook (Configuration const * configuration)
   : config_ {configuration}
@@ -93,8 +126,30 @@ void LogBook::match_exact (QString const& call, QString const& mode_to_check, QS
           bool const vhfUp = group.contains (QStringLiteral ("2M"));
           bool const newHere = !countryB4 || (!grid.isEmpty () && !gridB4);
           if (!(vhfUp && newHere))
-            for (auto const& b : group)
-              if (worked_before_.call_worked (call, mode_to_check, b)) {callB4 = true; break;}
+            {
+              for (auto const& b : group)
+                if (worked_before_.call_worked (call, mode_to_check, b))
+                  {
+                    callB4 = true;
+                    // IC8TEM-Claude (4/12, C16 misura): una volta per (nominativo, banda) nella sessione
+                    if (c16_first ("W|" + call + '|' + band.toUpper ()))
+                      LOG_INFO ("C16 GRUPPO BANDE: " << call << " lavorato su " << b << " conta come lavorato su "
+                                << band.toUpper () << " (gruppo " << (vhfUp ? "VHF-up" : "HF") << ")");
+                    break;
+                  }
+            }
+          else if (c16_first ("N|" + call + '|' + band.toUpper ()))
+            {
+              // IC8TEM-Claude (4/12, C16 misura): la guardia VHF-up lo tiene nuovo; le ricerche sulle altre bande
+              // si fanno solo qui, cioe' una volta per (nominativo, banda) nella sessione
+              for (auto const& b : group)
+                if (b != band.toUpper () && worked_before_.call_worked (call, mode_to_check, b))
+                  {
+                    LOG_INFO ("C16 GRUPPO BANDE: " << call << " resta nuovo su " << band.toUpper () << " ("
+                              << (!countryB4 ? "DXCC nuovo" : "quadrato nuovo") << ") anche se lavorato su " << b);
+                    break;
+                  }
+            }
         }
     }
 }

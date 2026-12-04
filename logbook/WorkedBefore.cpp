@@ -34,6 +34,7 @@
 #include <QTextStream>
 #include <QRegularExpression>
 #include <QDateTime>
+#include <QElapsedTimer> // IC8TEM-Claude (4/12, T1 misura): durata dei caricamenti nel log verboso
 #include <QPointer>
 #include <QSet>
 #include <QVector>
@@ -1033,6 +1034,7 @@ namespace
     quint64 warnings {0};
     quint64 partial_records {0};
     quint64 rejected_records {0};
+    quint64 imported_records {0};   // IC8TEM-Claude (4/12, T1 misura): QSO letti, per la riga "T1 LOG"
     int files_failed {0};
     int files_expected {0};
     bool primary_absent {false};
@@ -1174,6 +1176,7 @@ namespace
             result.warnings += source.diagnostic_count;
             result.partial_records += source.partial_records;
             result.rejected_records += source.rejected_records;
+            result.imported_records += source.imported_records;   // IC8TEM-Claude (4/12, T1 misura)
             if (source.status != source_status::Failed)
               {
                 if (result.worked.empty ()) result.worked.swap (source.worked);
@@ -1332,6 +1335,7 @@ public:
       prefixes_.reload (configuration_);
     }
     PerformanceTrace::milestone (loader_run_, "logbook.load_started");
+    t1_load_timer_.start ();   // IC8TEM-Claude (4/12, T1 misura)
     async_loader_ = QtConcurrent::run ([primary = path_, files = configuration_->supplemental_history_files (),
                                        folders = configuration_->supplemental_history_folders (), prefixes = &prefixes_,
                                        run = loader_run_, stop = &stop_requested_] {
@@ -1371,6 +1375,9 @@ public:
   QString load_errors_;
   WorkedBeforeLoadState load_state_;
   PerformanceTrace::RunId loader_run_ {0};
+  // IC8TEM-Claude (4/12, T1 misura): durata e motivo dell'ultima ricarica completa, per la riga "T1 LOG"
+  QElapsedTimer t1_load_timer_;
+  QString t1_reload_reason_;
 };
 
 WorkedBefore::WorkedBefore (Configuration const * configuration)
@@ -1393,6 +1400,8 @@ WorkedBefore::WorkedBefore (Configuration const * configuration)
       auto const result = m_->poll_watcher_.result ();
       if (poll_result::action::Reload == result.what)
         {
+          // IC8TEM-Claude (4/12, T1 misura)
+          m_->t1_reload_reason_ = "file cambiato non solo in coda, o aggiunta oltre 256 kB";
           reload ();
         }
       else if (poll_result::action::Append == result.what)
@@ -1403,15 +1412,21 @@ WorkedBefore::WorkedBefore (Configuration const * configuration)
           if (result.primary != m_->path_ || known == m_->watched_.end () || !(*known == result.known)) return;
           try
             {
+              QElapsedTimer t1_timer;   // IC8TEM-Claude (4/12, T1 misura)
+              t1_timer.start ();
               auto parsed = loader (m_->path_, &m_->prefixes_, m_->loader_run_, m_->stop_requested_, &result.appended, true);
               if (parsed.unfinished_tails) return;
               if (parsed.status != source_status::Complete)
                 {
+                  m_->t1_reload_reason_ = "aggiunta in coda non leggibile";   // IC8TEM-Claude (4/12, T1 misura)
                   reload ();
                   return;
                 }
               for (auto const& entry : parsed.worked) insert_worked (m_->worked_, entry);
               *known = result.current;
+              // IC8TEM-Claude (4/12, T1 misura): via veloce, senza rileggere tutto il log
+              LOG_INFO ("T1 LOG: via incrementale, " << parsed.imported_records << " QSO da " << result.appended.size ()
+                        << " byte aggiunti in coda al log in " << t1_timer.elapsed () << " ms, totale " << m_->worked_.size () << " voci");
             }
           catch (LoadCancelled const&)
             {
@@ -1419,6 +1434,7 @@ WorkedBefore::WorkedBefore (Configuration const * configuration)
         }
     });
   set_source_poll_interval (2000);
+  m_->t1_reload_reason_ = "avvio";   // IC8TEM-Claude (4/12, T1 misura)
   reload ();
 }
 
@@ -1461,6 +1477,17 @@ void WorkedBefore::handle_loader_finished ()
   // caricamento, quindi lo si libera subito qui (prima era liberato a fine funzione)
   worked_before_database_type {}.swap (result.worked);
   auto n = m_->worked_.size ();
+  {
+    // IC8TEM-Claude (4/12, T1 misura): una riga per ogni ricarica completa (dimensioni dai segnali dei file
+    // gia' letti dal caricatore, nessun accesso al disco qui)
+    double total_mb = 0;
+    for (auto const& s : result.signatures) total_mb += s.size / 1048576.0;
+    LOG_INFO ("T1 LOG: via completa, caricati " << result.imported_records << " QSO (" << n << " voci) da " << result.files_read << " file (log "
+              << QString::number (result.signatures.value (m_->path_).size / 1048576.0, 'f', 1) << " MB, totale "
+              << QString::number (total_mb, 'f', 1) << " MB) in " << m_->t1_load_timer_.elapsed () << " ms, motivo: "
+              << (m_->t1_reload_reason_.isEmpty () ? QString {"impostazioni o richiesta del programma"} : m_->t1_reload_reason_));
+    m_->t1_reload_reason_.clear ();
+  }
   m_->load_errors_ = result.errors.join ('\n');
   if (result.errors.isEmpty ())
     {
@@ -1617,6 +1644,7 @@ bool WorkedBefore::erase_log ()
   if (!erased) LOG_ERROR ("Could not erase ADIF log file: " << m_->path_);
   lock.unlock ();
   if (erased) m_->added_during_load_.clear ();
+  m_->t1_reload_reason_ = "log cancellato";   // IC8TEM-Claude (4/12, T1 misura)
   reload ();
   return erased;
 }

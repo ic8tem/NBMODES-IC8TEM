@@ -5,7 +5,9 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QDateTime>
+#include <QElapsedTimer>   // IC8TEM-Claude (4/12, T1 misura)
 #include <cmath>
+#include <string>          // IC8TEM-Claude (4/12, T1 misura)
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -80,6 +82,13 @@ namespace
     bool patchable {false};                             // vero: basta Call3Index::patch, niente rilettura
     std::vector<std::pair<QString, QString>> changes;   // nominativo e locatore, come li leggerebbe Call3Index::load
     QHash<QString, int> gridCounts;                     // locatori a 6 caratteri toccati -> nuovo conteggio
+    // IC8TEM-Claude (4/12, T1 misura): per la riga "T1 CALL3" del log verboso
+    bool t1Fast {false};                                // via veloce (riga per riga) o via completa (vecchia)
+    int t1Lines {0};                                    // righe di CALL3.TXT lette
+    qint64 t1Bytes {0};                                 // dimensione del file letto
+    qint64 t1Ms {0};                                    // durata di lettura, modifica e scrittura
+    QString t1Why;                                      // perche' la via completa (motivo del -2)
+    QString t1IndexWhy;                                 // perche' l'indice si rilegge da capo
   };
 
   bool save_call3 (QString const& path, QByteArray const& out)
@@ -95,7 +104,9 @@ namespace
   // via vecchia e' il file stesso con le voci imparate inserite o cambiate al loro posto, ed e' quello che si scrive qui.
   int apply_fast (QByteArray const& data, QHash<QString, QString> const& learned, QByteArray& out, FlushResult& fr)
   {
-    if (data.isEmpty () || !data.endsWith ('\n') || data.contains ('\r')) return -2;
+    // IC8TEM-Claude (4/12, T1 misura): -2 con il motivo, per la riga "T1 CALL3" del log verboso
+    auto slow = [&fr] (char const * why) {fr.t1Why = QString::fromLatin1 (why); return -2;};
+    if (data.isEmpty () || !data.endsWith ('\n') || data.contains ('\r')) return slow ("CR, file vuoto o ultima riga senza a capo");
     QStringList keys = learned.keys ();
     std::sort (keys.begin (), keys.end ());        // stesso ordine della QMap della via vecchia
     int ki = 0;
@@ -112,7 +123,7 @@ namespace
         put (text);
         ++n;
         QString c, g;
-        if (!split_line (text, c, g) || c != key) {patchable = false; return;}
+        if (!split_line (text, c, g) || c != key) {patchable = false; fr.t1IndexWhy = "voce imparata non rileggibile"; return;}
         changes.emplace_back (c, g);
         if (oldGrid.size () == 6) --delta[oldGrid];
         if (g.size () == 6) ++delta[g];
@@ -139,28 +150,28 @@ namespace
         int const m = t == kManual ? 1 : t == kCluster ? 2 : t == kBody ? 3 : 0;
         if (m)
           {
-            if (m != where + 1 || raw != t) return -2;
+            if (m != where + 1 || raw != t) return slow ("marcatori fuori ordine o con spazi");
             where = m;
             put (raw);
             continue;
           }
-        if (t.isEmpty ()) return -2;               // la via vecchia toglie le righe vuote
+        if (t.isEmpty ()) return slow ("riga vuota");   // la via vecchia toglie le righe vuote
         if (where == 0)
           {
             // una riga valida in testa entra nell'indice di load: allora si rilegge tutto, come prima
-            if (split_line (raw, call, grid)) patchable = false;
+            if (split_line (raw, call, grid)) {patchable = false; fr.t1IndexWhy = "riga valida prima dei marcatori";}   // IC8TEM-Claude (4/12, T1 misura): motivo
             put (raw);
             continue;
           }
-        if (!split_line (raw, call, grid)) return -2;
+        if (!split_line (raw, call, grid)) return slow ("riga non valida dopo i marcatori");
         if (where != 3)
           {
-            if (raw != t) return -2;
+            if (raw != t) return slow ("riga a mano o cluster con spazi");
             pinned << call;
             put (raw);
             continue;
           }
-        if (pinned.contains (call) || (!prev.isEmpty () && !(prev < call)) || raw != call + ',' + grid + ",,,") return -2;
+        if (pinned.contains (call) || (!prev.isEmpty () && !(prev < call)) || raw != call + ',' + grid + ",,,") return slow ("blocco FONTI non ordinato, doppione o riga non pulita");
         prev = call;
         insertBefore (&call);
         if (ki < keys.size () && keys[ki] == call)
@@ -172,7 +183,7 @@ namespace
           }
         else put (raw);
       }
-    if (where != 3) return -2;
+    if (where != 3) return slow ("manca il blocco FONTI");
     insertBefore (nullptr);
     fr.patchable = patchable;
     fr.changes = std::move (changes);
@@ -218,6 +229,20 @@ namespace
       FlushResult fr;
       QByteArray out;
       int const n = apply_fast (data, learned, out, fr);
+      if (r)
+        {
+          // IC8TEM-Claude (4/12, T1 misura): dati per la riga "T1 CALL3" (una passata sul file, ogni 10 minuti)
+          fr.t1Fast = n >= 0;
+          fr.t1Lines = data.count ('\n');
+          fr.t1Bytes = data.size ();
+          if (n <= 0)
+            {
+              r->t1Fast = fr.t1Fast;
+              r->t1Lines = fr.t1Lines;
+              r->t1Bytes = fr.t1Bytes;
+              r->t1Why = fr.t1Why;
+            }
+        }
       if (n == 0) return 0;
       if (n > 0)
         {
@@ -405,7 +430,14 @@ namespace nbm
   {
     if (loader_.isRunning ()) return;
     auto const path = path_;
-    loader_.setFuture (QtConcurrent::run ([path] {return Call3Index::load (path);}));
+    loader_.setFuture (QtConcurrent::run ([path] {
+        // IC8TEM-Claude (4/12, T1 misura): durata della rilettura completa, per confrontarla con la via veloce
+        QElapsedTimer t;
+        t.start ();
+        auto idx = Call3Index::load (path);
+        LOG_INFO ("T1 CALL3: indice riletto da capo in " << t.elapsed () << " ms, " << idx->size () << " voci");
+        return idx;
+      }));
   }
 
   void G7Locator::request (QString const& raw)
@@ -585,12 +617,40 @@ namespace nbm
             // se un caricamento e' in corso si fa come prima (reloadIndex non fa nulla e vale il suo risultato)
             // IC8TEM-Claude T1 (4/12, revisione): si corregge solo se index_ e' gia' il risultato dell'ultimo
             // caricamento (caricamento finito ma segnale finished non ancora arrivato: si ricarica come prima)
+            QString t1Index;   // IC8TEM-Claude (4/12, T1 misura): come si e' aggiornato l'indice
             if (r.patchable && index_ && !loader_.isRunning () && loader_.future ().isFinished ()
-                && index_ == loader_.result ()) index_->patch (r.changes, r.gridCounts);
-            else reloadIndex ();
+                && index_ == loader_.result ())
+              {
+                QElapsedTimer t;
+                t.start ();
+                index_->patch (r.changes, r.gridCounts);
+                t1Index = QString {"indice corretto sul posto in %1 ms"}.arg (t.elapsed ());
+              }
+            else
+              {
+                reloadIndex ();
+                t1Index = "indice riletto da capo (" + (!r.patchable ? (r.t1IndexWhy.isEmpty () ? QString {"via completa"} : r.t1IndexWhy)
+                                                       : QString {"caricamento dell'indice in corso"}) + ")";
+              }
+            LOG_INFO ("T1 CALL3: aggiornamento " << (r.t1Fast ? "via veloce" : "via completa") << " in " << r.t1Ms << " ms, "
+                      << r.t1Lines << " righe (" << QString::number (r.t1Bytes / 1048576.0, 'f', 1).toStdString () << " MB), "
+                      << r.n << " cambiate" << (r.t1Fast ? std::string {} : ", motivo: " + r.t1Why.toStdString ())
+                      << "; " << t1Index.toStdString ());
           }
+        else if (r.n == 0)   // IC8TEM-Claude (4/12, T1 misura): file non toccato
+          LOG_INFO ("T1 CALL3: aggiornamento " << (r.t1Fast ? "via veloce" : "via completa") << " in " << r.t1Ms << " ms, "
+                    << r.t1Lines << " righe, 0 cambiate, file e indice non toccati");
+        else   // IC8TEM-Claude (4/12, T1 misura)
+          LOG_INFO ("T1 CALL3: aggiornamento non riuscito in " << r.t1Ms << " ms (CALL3.TXT non leggibile o non scrivibile), si riprova");
       });
-    watcher->setFuture (QtConcurrent::run ([path, batch] {FlushResult r; r.n = apply_learned (path, batch, &r); return r;}));
+    watcher->setFuture (QtConcurrent::run ([path, batch] {
+        FlushResult r;
+        QElapsedTimer t;   // IC8TEM-Claude (4/12, T1 misura)
+        t.start ();
+        r.n = apply_learned (path, batch, &r);
+        r.t1Ms = t.elapsed ();
+        return r;
+      }));
   }
 
   void G7Locator::flushNow ()

@@ -5836,8 +5836,10 @@ void MainWindow::nbmLogResources ()
       if (last.contains (u.pid) && now > last[u.pid].second)
         cpu = QString::number (100.0 * (u.cpuSeconds - last[u.pid].first) / ((now - last[u.pid].second) / 1000.0), 'f', 1);
       last[u.pid] = {u.cpuSeconds, now};
-      parts << QString {"%1 RAM %2 MB impegnata %3 MB CPU %4% thread %5"}.arg (u.name).arg (u.ramMB, 0, 'f', 0)
-               .arg (u.commitMB, 0, 'f', 0).arg (cpu).arg (u.threads);
+      // IC8TEM-Claude (4/12, T1 misura): anche i picchi dall'avvio, per misurare T1
+      parts << QString {"%1 RAM %2 MB impegnata %3 MB picco RAM %4 MB picco impegnata %5 MB CPU %6% thread %7"}
+               .arg (u.name).arg (u.ramMB, 0, 'f', 0).arg (u.commitMB, 0, 'f', 0)
+               .arg (u.peakRamMB, 0, 'f', 0).arg (u.peakCommitMB, 0, 'f', 0).arg (cpu).arg (u.threads);
       ram += u.ramMB;
       commit += u.commitMB;
     }
