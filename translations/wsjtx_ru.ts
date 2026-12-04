@@ -482,32 +482,32 @@
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="135"/>
         <source>handshake None</source>
-        <translation>handshake: нет</translation>
+        <translation>управление потоком: нет</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="136"/>
         <source>handshake XON/XOFF</source>
-        <translation>handshake: XON/XOFF</translation>
+        <translation>управление потоком: XON/XOFF</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="137"/>
         <source>handshake Hardware</source>
-        <translation>handshake: аппаратный</translation>
+        <translation>управление потоком: аппаратное</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="138"/>
         <source>handshake Default</source>
-        <translation>handshake: по умолчанию</translation>
+        <translation>управление потоком: по умолчанию</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="141"/>
         <source>, RTS forced High</source>
-        <translation>, RTS принудительно High</translation>
+        <translation>, RTS принудительно: высокий уровень</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="142"/>
         <source>, RTS forced Low</source>
-        <translation>, RTS принудительно Low</translation>
+        <translation>, RTS принудительно: низкий уровень</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="143"/>
@@ -935,7 +935,7 @@
     <message>
         <location filename="../Configuration.cpp" line="2643"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tries the serial ports, speeds, handshake and RTS line until the radio answers, then proposes the settings that work.&lt;/p&gt;&lt;p&gt;The radio must be on and connected. It never transmits.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Перебирает последовательные порты, скорости, handshake и линию RTS, пока трансивер не ответит, затем предлагает рабочие настройки.&lt;/p&gt;&lt;p&gt;Трансивер должен быть включён и подключён. Передача не включается.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Перебирает последовательные порты, скорости, режимы управления потоком и линию RTS, пока трансивер не ответит, затем предлагает рабочие настройки.&lt;/p&gt;&lt;p&gt;Трансивер должен быть включён и подключён. Передача не включается.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2670"/>
@@ -1010,22 +1010,22 @@
     <message>
         <location filename="../Configuration.cpp" line="2802"/>
         <source>Default CAT handshake</source>
-        <translation>Handshake CAT по умолчанию</translation>
+        <translation>Управление потоком CAT по умолчанию</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2803"/>
         <source>No CAT handshake</source>
-        <translation>Без handshake CAT</translation>
+        <translation>Без управления потоком CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2804"/>
         <source>XON/XOFF CAT handshake</source>
-        <translation>Handshake CAT XON/XOFF</translation>
+        <translation>Управление потоком CAT XON/XOFF</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2805"/>
         <source>Hardware CAT handshake</source>
-        <translation>Аппаратный handshake CAT</translation>
+        <translation>Аппаратное управление потоком CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2806"/>
@@ -1606,7 +1606,7 @@ TCI-client1 и TCI-client2 запоминают каждый свой адрес
     <message>
         <location filename="../Configuration.cpp" line="7106"/>
         <source>Centre of the My Grid locator; enter precise coordinates for more accurate astronomical calculations.</source>
-        <translation>Центр локатора «Мой локатор»; введите точные координаты для более точных астрономических расчётов.</translation>
+        <translation>Центр локатора из поля «Мой QTH локатор»; введите точные координаты для более точных астрономических расчётов.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7107"/>
@@ -1797,7 +1797,7 @@ Format:
     <message>
         <location filename="../Configuration.cpp" line="5113"/>
         <source>Latitude and longitude must lie within the My Grid locator.</source>
-        <translation>Широта и долгота должны находиться внутри квадрата «Мой локатор».</translation>
+        <translation>Широта и долгота должны находиться внутри квадрата из поля «Мой QTH локатор».</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5122"/>
@@ -1897,7 +1897,7 @@ Opening a serial port can move its RTS and DTR lines for an instant: if one of t
     <message>
         <location filename="../Configuration.cpp" line="5322"/>
         <source>Up to %1 combinations of speed, handshake and RTS will be tried on %2 (at most a few minutes; you can stop at any time). The radio must be on and connected, and no other program may use its port. Radio control stays closed during the search. Nothing is transmitted.%3</source>
-        <translation>На %2 будет проверено до %1 сочетаний скорости, handshake и RTS (не более нескольких минут; остановить можно в любой момент). Трансивер должен быть включён и подключён, и никакая другая программа не должна занимать его порт. Во время поиска управление трансивером закрыто. Передача не включается.%3</translation>
+        <translation>На %2 будет проверено до %1 сочетаний скорости, управления потоком и RTS (не более нескольких минут; остановить можно в любой момент). Трансивер должен быть включён и подключён, и никакая другая программа не должна занимать его порт. Во время поиска управление трансивером закрыто. Передача не включается.%3</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5351"/>
@@ -2358,7 +2358,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="24"/>
         <source>Choose %1 Foreground Color</source>
-        <translation>Выберите %1 цвет переднего плана</translation>
+        <translation>Выберите цвет текста для «%1»</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="32"/>
@@ -2373,7 +2373,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="52"/>
         <source>Choose %1 Background Color</source>
-        <translation>Выберите %1 фоновый цвет</translation>
+        <translation>Выберите цвет фона для «%1»</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="60"/>
@@ -3831,7 +3831,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="99"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Last 10: Average rate (QSOs/hour) for the last 10 QSOs.&lt;br/&gt;Last 100:  Average rate (QSOs/hour) for the last 100 QSOs. &lt;br/&gt;Last 60m: Average rate (QSOs/hour) for the last 60 minutes.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Последние 10: средний темп (QSO/час) за последние 10 QSO.&lt;br/&gt;Последние 100: средний темп (QSO/час) за последние 100 QSO. &lt;br/&gt;Последние 60m: средний темп (QSO/час) за последние 60 минут.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Последние 10: средний темп (QSO/час) за последние 10 QSO.&lt;br/&gt;Последние 100: средний темп (QSO/час) за последние 100 QSO. &lt;br/&gt;Последние 60 мин: средний темп (QSO/час) за последние 60 минут.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="55"/>
@@ -4088,12 +4088,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="82"/>
         <source>The FT8 Auto control was not found.</source>
-        <translation>Элемент управления FT8 Auto не найден.</translation>
+        <translation>Элемент управления FT8 «Авто» не найден.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="90"/>
         <source>Disabling Auto stopped the active FT8 transmission.</source>
-        <translation>Отключение Auto остановило текущую передачу FT8.</translation>
+        <translation>Отключение «Авто» остановило текущую передачу FT8.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="97"/>
@@ -4138,7 +4138,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="274"/>
         <source>The FT8 Auto control disappeared before retry.</source>
-        <translation>Элемент управления FT8 Auto исчез перед повторной попыткой.</translation>
+        <translation>Элемент управления FT8 «Авто» исчез перед повторной попыткой.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="295"/>
@@ -5361,7 +5361,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1397"/>
         <source>Switching modes did not cancel JTTY review and clear its Decode state.</source>
-        <translation>Смена режима не отменила просмотр JTTY и не сбросила состояние Decode.</translation>
+        <translation>Смена режима не отменила просмотр JTTY и не сбросила состояние «Декодировать».</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1403"/>
@@ -5940,17 +5940,17 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="46"/>
         <source>Band Activity decode pane title</source>
-        <translation>Заголовок панели декодирования «Активность на диапазоне»</translation>
+        <translation>Заголовок панели декодирования «Декодирование в полосе обзора»</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="49"/>
         <source>Title for the Band Activity decoded messages pane.</source>
-        <translation>Заголовок панели декодированных сообщений «Активность на диапазоне».</translation>
+        <translation>Заголовок панели декодированных сообщений «Декодирование в полосе обзора».</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="138"/>
         <source>Band Activity decoded messages headings</source>
-        <translation>Заголовки столбцов декодированных сообщений «Активность на диапазоне»</translation>
+        <translation>Заголовки столбцов декодированных сообщений «Декодирование в полосе обзора»</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="141"/>
@@ -5961,37 +5961,37 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="160"/>
         <source>Band Activity decoded messages</source>
-        <translation>Декодированные сообщения «Активность на диапазоне»</translation>
+        <translation>Декодированные сообщения «Декодирование в полосе обзора»</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="163"/>
         <source>Decoded messages in the Band Activity pane. Columns: UTC dB DT Freq Message.</source>
-        <translation>Декодированные сообщения в панели «Активность на диапазоне». Столбцы: UTC dB DT Freq Сообщение.</translation>
+        <translation>Декодированные сообщения в панели «Декодирование в полосе обзора». Столбцы: UTC dB DT Freq Сообщение.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="201"/>
         <source>Rx Frequency decode pane title</source>
-        <translation>Заголовок панели декодирования «Частота RX»</translation>
+        <translation>Заголовок панели декодирования «Декодирование на частоте RX»</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="204"/>
         <source>Title for the Rx Frequency decoded messages pane.</source>
-        <translation>Заголовок панели декодированных сообщений «Частота RX».</translation>
+        <translation>Заголовок панели декодированных сообщений «Декодирование на частоте RX».</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="293"/>
         <source>Rx Frequency decoded messages headings</source>
-        <translation>Заголовки столбцов декодированных сообщений «Частота RX»</translation>
+        <translation>Заголовки столбцов декодированных сообщений «Декодирование на частоте RX»</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="318"/>
         <source>Rx Frequency decoded messages</source>
-        <translation>Декодированные сообщения «Частота RX»</translation>
+        <translation>Декодированные сообщения «Декодирование на частоте RX»</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="321"/>
         <source>Decoded messages in the Rx Frequency pane. Columns: UTC dB DT Freq Message.</source>
-        <translation>Декодированные сообщения в панели «Частота RX». Столбцы: UTC dB DT Freq Сообщение.</translation>
+        <translation>Декодированные сообщения в панели «Декодирование на частоте RX». Столбцы: UTC dB DT Freq Сообщение.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="343"/>
@@ -6006,7 +6006,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Выберите &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt;, чтобы выбирать отвечающих вручную.&lt;/p&gt;&lt;p&gt;Выберите &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt;, чтобы автоматически отвечать первому декодированному ответу на ваш CQ.&lt;/p&gt;&lt;p&gt;Выберите &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt;, чтобы автоматически отвечать на ответ, дающий больше всего очков в ARRL International Digital Contest, или вообще самой дальней станции, если в её сообщении есть корректный локатор.&lt;/p&gt;&lt;p&gt;Выберите &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt;, чтобы автоматически отвечать самой сильной станции, ответившей на ваш CQ.&lt;/p&gt;&lt;p&gt;Выберите &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt;, чтобы автоматически отвечать самой слабой станции, ответившей на ваш CQ.&lt;/p&gt;&lt;p&gt;Когда ожидается передача CQ или QRZ, Enable Tx можно включить до или во время периода приёма. Заменить ожидающую передачу могут только подходящие прямые вызовы, декодированные в этом периоде после включения; более ранние вызовы не сохраняются.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Выберите &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: нет&lt;/span&gt;, чтобы выбирать отвечающих вручную.&lt;/p&gt;&lt;p&gt;Выберите &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: первый&lt;/span&gt;, чтобы автоматически отвечать первому декодированному ответу на ваш CQ.&lt;/p&gt;&lt;p&gt;Выберите &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: макс. расстояние&lt;/span&gt;, чтобы автоматически отвечать на ответ, дающий больше всего очков в ARRL International Digital Contest, или вообще самой дальней станции, если в её сообщении есть корректный локатор.&lt;/p&gt;&lt;p&gt;Выберите &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: макс. dB&lt;/span&gt;, чтобы автоматически отвечать самой сильной станции, ответившей на ваш CQ.&lt;/p&gt;&lt;p&gt;Выберите &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: мин. dB&lt;/span&gt;, чтобы автоматически отвечать самой слабой станции, ответившей на ваш CQ.&lt;/p&gt;&lt;p&gt;Когда ожидается передача CQ или QRZ, кнопку «Разреш. TX» можно включить до или во время периода приёма. Заменить ожидающую передачу могут только подходящие прямые вызовы, декодированные в этом периоде после включения; более ранние вызовы не сохраняются.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4455"/>
@@ -6021,7 +6021,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4572"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit during the next sequence.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Передать во время следующего интервала .&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Передать во время следующего интервала.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5014"/>
@@ -6207,7 +6207,7 @@ Yellow when too low</source>
         <location filename="../widgets/mainwindow.ui" line="3861"/>
         <location filename="../widgets/mainwindow.ui" line="3864"/>
         <source>Set Tx frequency to Rx Frequency</source>
-        <translation>установить частоту передачи равной частоте приема</translation>
+        <translation>Установить частоту передачи равной частоте приема</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1826"/>
@@ -6235,7 +6235,7 @@ Yellow when too low</source>
         <location filename="../widgets/mainwindow.ui" line="3923"/>
         <location filename="../widgets/mainwindow.ui" line="3926"/>
         <source>Set Rx frequency to Tx Frequency</source>
-        <translation>установить частоту приема равной частоте передачи</translation>
+        <translation>Установить частоту приема равной частоте передачи</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1885"/>
@@ -6376,7 +6376,7 @@ Not available to nonstandard callsign holders.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2210"/>
         <source>Submode determines tone spacing; A is narrowest.</source>
-        <translation>Подрежим определяет расстояние между тонами; А самый узкий.</translation>
+        <translation>Подрежим определяет разнос тонов; A — самый узкий.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2216"/>
@@ -6454,7 +6454,7 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1947"/>
         <source>Tx/Rx or Frequency calibration sequence length</source>
-        <translation>Tx/Rx или длина последовательности калибровки частоты</translation>
+        <translation>Длина последовательности калибровки Tx/Rx или частоты</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1953"/>
@@ -7011,7 +7011,7 @@ list. The list can be maintained in Settings (F2).</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="412"/>
         <source>Callsign being worked (the same as DX Call). F10 jumps here; double-click a callsign in a decode pane to fill it.</source>
-        <translation>Позывной текущего корреспондента (тот же, что DX Call). F10 переводит сюда; двойной щелчок по позывному в панели декодирования заполняет поле.</translation>
+        <translation>Позывной текущего корреспондента (тот же, что «Позывной DX»). F10 переводит сюда; двойной щелчок по позывному в панели декодирования заполняет поле.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="435"/>
@@ -7046,7 +7046,7 @@ list. The list can be maintained in Settings (F2).</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1210"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Wait &amp;amp; Call On/Off. Right-click to clear the DX Call box.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Включить/выключить Wait &amp;amp; Call. Правый щелчок очищает поле DX Call.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Включить/выключить Wait &amp;amp; Call. Правый щелчок очищает поле «Позывной DX».&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1312"/>
@@ -8548,7 +8548,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="5857"/>
         <source>Enable AP for DX Call</source>
-        <translation>Включить AP для DX Call</translation>
+        <translation>Включить AP для позывного DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5865"/>
@@ -8636,7 +8636,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="5984"/>
         <source>Contest log</source>
-        <translation>Контест лог</translation>
+        <translation>Контест-лог</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5989"/>
@@ -8662,7 +8662,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="6050"/>
         <source>Quick-Start Guide to WSJT-X 2.5.0 and MAP65 3.0</source>
-        <translation>Краткое руководство по  WSJT-X 2.5.0 и MAP65 3.0</translation>
+        <translation>Краткое руководство по WSJT-X 2.5.0 и MAP65 3.0</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="578"/>
@@ -9257,12 +9257,12 @@ WSJT-X не работает в режиме Fox
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5279"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation>Выбранное сообщение для передачи невозможно закодировать. «Enable Tx» выключено. Измените выбранное сообщение или проверьте настройки станции и повторите попытку.</translation>
+        <translation>Выбранное сообщение для передачи невозможно закодировать. «Разреш. TX» выключено. Измените выбранное сообщение или проверьте настройки станции и повторите попытку.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5284"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation>Сообщение Tx невозможно закодировать; Enable Tx выключено</translation>
+        <translation>Сообщение Tx невозможно закодировать; «Разреш. TX» выключено</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6042"/>
@@ -9314,7 +9314,7 @@ WSJT-X не работает в режиме Fox
 Auto Seq would get stuck in an endless loop.</source>
         <translation>QSO между двумя станциями с нестандартными позывными не получится.
 
-Auto Seq застрянет в бесконечном цикле.</translation>
+«Автопослед.» застрянет в бесконечном цикле.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10399"/>
@@ -9328,10 +9328,10 @@ checkbox, or choose another station.</source>
         <translation>Эта станция передаёт в том же интервале, что и вы.
 
 Нельзя начинать QSO, если обе станции передают в чётный/1-й
-или обе в нечётный/2-й интервал, когда флажок Tx even/1st отключён.
+или обе в нечётный/2-й интервал, когда флажок «Tx четный/1-й» отключён.
 
 Нажмите кнопку режима MSK144, чтобы снова включить флажок
-Tx even/1st, или выберите другую станцию.</translation>
+«Tx четный/1-й», или выберите другую станцию.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10822"/>
@@ -9341,7 +9341,7 @@ To do so, check &apos;Special operating activity&apos; and
 &apos;EU VHF Contest&apos; on the Settings | Advanced tab.</source>
         <translation>Переключиться в режим EU VHF Contest?
 
-Для этого отметьте «Особый режим работы» и
+Для этого отметьте «Особая операторская активность» и
 «EU VHF Contest» на вкладке Настройки | Дополнительно.</translation>
     </message>
     <message>
@@ -9369,7 +9369,7 @@ To do so, check &apos;Special operating activity&apos; and
         <source>Wait &amp; Pounce requires a CQ response mode.
 Change CQ: None to another option.</source>
         <translation>Для Wait &amp; Pounce нужен режим ответа на CQ.
-Измените CQ: None на другой вариант.</translation>
+Измените «CQ: нет» на другой вариант.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6153"/>
@@ -9405,7 +9405,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_qso.cpp" line="237"/>
         <source>Warning:  DX Call field is empty.</source>
-        <translation>Предупреждение: Поле DX Call пусто.</translation>
+        <translation>Предупреждение:  поле «Позывной DX» пусто.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="833"/>
@@ -9479,7 +9479,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12134"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation>Автоматически выбирает станцию из ответов на ваш CQ после включения Enable Tx в текущем периоде приёма, либо из сообщений CQ для Wait &amp; Pounce.</translation>
+        <translation>Автоматически выбирает станцию из ответов на ваш CQ после включения «Разреш. TX» в текущем периоде приёма, либо из сообщений CQ для Wait &amp; Pounce.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12135"/>
@@ -9785,7 +9785,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5234"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation>Режим трансивера изменился или не был применён. Включите Enable Tx или Tune, чтобы продолжить цифровую работу на текущей частоте.</translation>
+        <translation>Режим трансивера изменился или не был применён. Нажмите «Разреш. TX» или «Настройка», чтобы продолжить цифровую работу на текущей частоте.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5236"/>
@@ -9795,7 +9795,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
         <source>Radio mode not ready; Enable Tx is off</source>
-        <translation>Режим трансивера не готов; Enable Tx выключено</translation>
+        <translation>Режим трансивера не готов; «Разреш. TX» выключено</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
@@ -10611,22 +10611,22 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1037"/>
         <source>Tune duration</source>
-        <translation>Длительность Tune</translation>
+        <translation>Длительность настройки</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune for %1 s</source>
-        <translation>Tune на %1 с</translation>
+        <translation>Настройка на %1 с</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune until stopped</source>
-        <translation>Tune до остановки</translation>
+        <translation>Настройка до остановки</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1056"/>
         <source>Tune power: use the Vol TX slider</source>
-        <translation>Мощность Tune: ползунок Vol TX</translation>
+        <translation>Мощность настройки: ползунок Vol TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
@@ -10782,7 +10782,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1585"/>
         <source>A station worked on any HF band (1.8-28 MHz) counts as worked on all HF bands; the same for 50 MHz and up. Used by Hide/Ignore worked before and by the new-call colours. From 50 MHz up a station that is a new DXCC or a new locator on this band is never counted as worked. 8 m (40 MHz) stays band by band.</source>
-        <translation>Станция, проведённая на любом диапазоне HF (1,8-28 MHz), считается проведённой на всех диапазонах HF; то же от 50 MHz и выше. Используется в Скрывать/Игнорировать проведённые и в цветах новых позывных. От 50 MHz и выше станция, которая является новой DXCC или новым локатором на этом диапазоне, никогда не считается проведённой. 8 м (40 MHz) остаётся по-диапазонно.</translation>
+        <translation>Станция, проведённая на любом диапазоне HF (1,8-28 MHz), считается проведённой на всех диапазонах HF; то же от 50 MHz и выше. Используется в Скрывать/Игнорировать проведённые и в цветах новых позывных. От 50 MHz и выше станция, которая является новой DXCC или новым локатором на этом диапазоне, никогда не считается проведённой. 8 м (40 MHz) по-прежнему учитывается отдельно для каждого диапазона.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1606"/>
@@ -11476,7 +11476,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2975"/>
         <source>Meteor scatter modes: AGC off</source>
-        <translation>Режимы meteor scatter: АРУ выкл.</translation>
+        <translation>Режимы метеорного рассеяния: АРУ выкл.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2976"/>
@@ -11599,7 +11599,7 @@ NBMODES может выключить её через CAT (Hamlib: IC-7300, IC-9
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3121"/>
         <source>Astro window open</source>
-        <translation>окно Astro открыто</translation>
+        <translation>окно астрономических данных открыто</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3136"/>
@@ -11683,7 +11683,7 @@ NBMODES может выключить её через CAT (Hamlib: IC-7300, IC-9
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6310"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7251"/>
         <source>Aircraft scatter</source>
-        <translation>Aircraft scatter</translation>
+        <translation>Отражение от самолётов</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3611"/>
@@ -12539,17 +12539,17 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5231"/>
         <source>DX cluster…</source>
-        <translation>DX cluster…</translation>
+        <translation>DX-кластер…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5234"/>
         <source>DX cluster settings…</source>
-        <translation>Настройки DX cluster…</translation>
+        <translation>Настройки DX-кластера…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5240"/>
         <source>Spot to DX cluster…</source>
-        <translation>Спот в DX cluster…</translation>
+        <translation>Спот в DX-кластер…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5246"/>
@@ -12559,12 +12559,12 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5289"/>
         <source>DX cluster</source>
-        <translation>DX cluster</translation>
+        <translation>DX-кластер</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5293"/>
         <source>DX cluster (separate window)</source>
-        <translation>DX cluster (отдельное окно)</translation>
+        <translation>DX-кластер (отдельное окно)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5301"/>
@@ -12644,7 +12644,7 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5466"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5468"/>
         <source>DX cluster: settings</source>
-        <translation>DX cluster: настройки</translation>
+        <translation>DX-кластер: настройки</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5479"/>
@@ -12758,7 +12758,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5612"/>
         <source>Spot to DX cluster</source>
-        <translation>Спот в DX cluster</translation>
+        <translation>Спот в DX-кластер</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5630"/>
@@ -12802,7 +12802,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5676"/>
         <source>Choose the cluster in Tools › DX cluster…</source>
-        <translation>Выберите кластер в Инструменты › DX cluster…</translation>
+        <translation>Выберите кластер в Инструменты › DX-кластер…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5677"/>
@@ -12934,7 +12934,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5831"/>
         <source>Settings › Frequencies › Station information</source>
-        <translation>Настройки › Частоты › Сведения о станции</translation>
+        <translation>Настройки › Частоты › Информация о станции</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5833"/>
@@ -13122,12 +13122,12 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6271"/>
         <source>Doppler %1 Hz (144) · %2 Hz (432)</source>
-        <translation>Doppler %1 Hz (144) · %2 Hz (432)</translation>
+        <translation>Доплер %1 Hz (144) · %2 Hz (432)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6273"/>
         <source>Rotator %1° el %2°</source>
-        <translation>Поворотка %1° el %2°</translation>
+        <translation>Поворотка %1° эл. %2°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6275"/>
@@ -13142,7 +13142,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6281"/>
         <source>Rotator: az %1° el %2°</source>
-        <translation>Поворотка: az %1° el %2°</translation>
+        <translation>Поворотка: аз. %1° эл. %2°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6284"/>
@@ -13329,7 +13329,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6659"/>
         <source>Transverter offset (RF − IF)</source>
-        <translation>Смещение трансвертера (RF − ПЧ)</translation>
+        <translation>Смещение трансвертера (ВЧ − ПЧ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6664"/>
@@ -13595,7 +13595,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7283"/>
         <source>Rotator test: az %1°</source>
-        <translation>Проверка поворотки: az %1°</translation>
+        <translation>Проверка поворотки: аз. %1°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7365"/>
@@ -13721,7 +13721,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7830"/>
         <source>Update by itself and restart (only when not transmitting and Enable Tx is off)</source>
-        <translation>Обновляться и перезапускаться самостоятельно (только когда нет передачи и Enable Tx выключен)</translation>
+        <translation>Обновляться и перезапускаться самостоятельно (только когда нет передачи и «Разреш. TX» выключен)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7835"/>
@@ -13891,7 +13891,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8080"/>
         <source>Lit buttons appear in the Mode and Band strips; switched off ones disappear (the mode stays in the Mode menu, the band in the frequency list). Band buttons come in two sets, HF or VHF/UHF, switched in View › VHF / UHF Buttons; the frequency of each band and mode is in File › Settings › Frequencies.</source>
-        <translation>Включённые кнопки появляются на панелях Mode и Band; выключенные исчезают (вид связи остаётся в меню Mode, диапазон — в списке частот). Кнопки диапазонов бывают двух наборов, HF или VHF/UHF, переключаемых в Вид › Кнопки VHF / UHF; частота каждого диапазона и вида связи задаётся в Файл › Настройки › Частоты.</translation>
+        <translation>Включённые кнопки появляются на панелях «Режим» и «Диапазон»; выключенные исчезают (вид связи остаётся в меню «Режим», диапазон — в списке частот). Кнопки диапазонов бывают двух наборов, HF или VHF/UHF, переключаемых в Вид › Кнопки VHF / UHF; частота каждого диапазона и вида связи задаётся в Файл › Настройки › Частоты.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8130"/>
@@ -14132,12 +14132,12 @@ UDP-сервер %2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15045"/>
         <source>Reference spectrum measurement stopped; Ref Spec is available</source>
-        <translation>Измерение опорного спектра остановлено; Ref Spec доступен</translation>
+        <translation>Измерение опорного спектра остановлено; «Опорн. спектр» доступен</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15046"/>
         <source>Reference spectrum saved; Ref Spec is available</source>
-        <translation>Опорный спектр сохранён; Ref Spec доступен</translation>
+        <translation>Опорный спектр сохранён; «Опорн. спектр» доступен</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15047"/>
@@ -14362,7 +14362,7 @@ UDP-сервер %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;О программе WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Открыть окно настроек (Alt: передать Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Показать сочетания клавиш (Alt: передать Tx3)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Очистить DX Call, DX Grid, сообщения Tx 1-4 (Alt: передать Tx4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Очистить «Позывной DX», «QTH Локатор», сообщения Tx 1-4 (Alt: передать Tx4)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+F4   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Выйти из программы&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F5       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Показать специальные команды мыши (Alt: передать Tx5)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Открыть следующий файл в папке (Alt: переключить режим ответа на CQ)&lt;/td&gt;&lt;/tr&gt;
@@ -14383,24 +14383,24 @@ UDP-сервер %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+C    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Переключить режим ответа на CQ&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+D    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Повторно декодировать на частоте QSO&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Полное декодирование (оба окна)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Включить TX even/1st&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Выключить TX even/1st&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Включить «Tx четный/1-й»&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Выключить «Tx четный/1-й»&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Стереть&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Редактировать поле свободного текста&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Сформировать стандартные сообщения&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Остановить TX&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Добавить DX Call в список игнорируемых&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Добавить позывной DX в список игнорируемых&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Найти позывной в базе, сформировать стандартные сообщения&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitor&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Переключить «Enable Tx»&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Монитор&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Переключить «Разреш. TX»&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Открыть файл .wav&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Сменить оператора&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Открыть окно «Log QSO»&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Открыть окно «QSO в лог»&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+R   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Задать сообщение Tx4 = RRR (не в FT4)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Задать сообщение Tx4 = RR73&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Обновить окно активных станций&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Остановить прослушивание&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Переключить состояние Tune&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Переключить состояние «Настройка»&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Открыть следующий файл в папке&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Декодировать все оставшиеся файлы в папке&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Сбросить зависшее состояние декодера&lt;/td&gt;&lt;/tr&gt;
@@ -14535,10 +14535,10 @@ UDP-сервер %2:%3</translation>
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Декодированный текст:&lt;/td&gt;
-    &lt;td&gt;&lt;b&gt;Двойной клик&lt;/b&gt; — скопировать второй позывной в Dx Call, локатор в Dx Grid, сменить частоты Rx&lt;br/&gt;
+    &lt;td&gt;&lt;b&gt;Двойной клик&lt;/b&gt; — скопировать второй позывной в «Позывной DX», локатор в «QTH Локатор», сменить частоты Rx&lt;br/&gt;
         и Tx на частоту декодированного сигнала и сформировать стандартные сообщения.&lt;br/&gt;
         Удерживайте &lt;b&gt;Alt&lt;/b&gt;, чтобы &lt;b&gt;двойной клик&lt;/b&gt; не включал Tx.&lt;br/&gt;
-        Если отмечено &lt;b&gt;Hold Tx Freq&lt;/b&gt; или первый позывной в сообщении —&lt;br/&gt;
+        Если отмечено &lt;b&gt;Удерживать частоту передачи&lt;/b&gt; или первый позывной в сообщении —&lt;br/&gt;
         ваш собственный, частота Tx не меняется, если не удерживать &lt;b&gt;Ctrl&lt;/b&gt;.
     &lt;/td&gt;
   &lt;/tr&gt;
@@ -14559,7 +14559,7 @@ UDP-сервер %2:%3</translation>
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Кнопка FT8:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Клик&lt;/b&gt; — перейти в режим FT8 Hound.&lt;br/&gt;
-        &lt;b&gt;Правый клик&lt;/b&gt; — включить/выключить последнюю использованную Special Operating Activity.
+        &lt;b&gt;Правый клик&lt;/b&gt; — включить/выключить последнюю использованную особую операторскую активность.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
@@ -14580,50 +14580,50 @@ UDP-сервер %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Tx Even/1st:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Tx четный/1-й:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Правый клик&lt;/b&gt; — сделать флажок доступным/недоступным.&lt;br/&gt;
         Режимы Fox и Hound фиксируют нужную последовательность.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Кнопка Enable Tx:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Кнопка «Разреш. TX»:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Клик&lt;/b&gt; — включить/выключить режим Auto-Tx.&lt;br/&gt;
         &lt;b&gt;Правый клик&lt;/b&gt; — включить/выключить Wait &amp; Pounce после выбора&lt;br/&gt;
-        любого режима ответа на CQ, кроме CQ: None.
+        любого режима ответа на CQ, кроме «CQ: нет».
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Кнопка Erase:&lt;/td&gt;
-    &lt;td&gt;&lt;b&gt;Клик&lt;/b&gt; — очистить окно Rx Frequency.&lt;br/&gt;
-        &lt;b&gt;Двойной клик&lt;/b&gt; — очистить окна Rx Frequency и Band Activity.&lt;br/&gt;
-        Если отмечено &lt;b&gt;Alternate Erase button behavior&lt;/b&gt;:&lt;br/&gt;
-        &lt;b&gt;Клик&lt;/b&gt; — очистить окно Band Activity.&lt;br/&gt;
-        &lt;b&gt;Правый клик&lt;/b&gt; — очистить окно Rx Frequency.&lt;br/&gt;
-        &lt;b&gt;Двойной клик&lt;/b&gt; — очистить окна Rx Frequency и Band Activity.
+    &lt;td align=&quot;right&quot;&gt;Кнопка «Очистить»:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Клик&lt;/b&gt; — очистить окно «Декодирование на частоте RX».&lt;br/&gt;
+        &lt;b&gt;Двойной клик&lt;/b&gt; — очистить окна «Декодирование на частоте RX» и «Декодирование в полосе обзора».&lt;br/&gt;
+        Если отмечено &lt;b&gt;Альтернативное поведение кнопки «Стереть»&lt;/b&gt;:&lt;br/&gt;
+        &lt;b&gt;Клик&lt;/b&gt; — очистить окно «Декодирование в полосе обзора».&lt;br/&gt;
+        &lt;b&gt;Правый клик&lt;/b&gt; — очистить окно «Декодирование на частоте RX».&lt;br/&gt;
+        &lt;b&gt;Двойной клик&lt;/b&gt; — очистить окна «Декодирование на частоте RX» и «Декодирование в полосе обзора».
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Кнопка DX Call:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Кнопка «Позывной DX»:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Клик&lt;/b&gt; — включить/выключить Wait &amp; Call.&lt;br/&gt;
-        &lt;b&gt;Правый клик&lt;/b&gt; — очистить Dx Call, Dx Grid и стандартные сообщения.
+        &lt;b&gt;Правый клик&lt;/b&gt; — очистить «Позывной DX», «QTH Локатор» и стандартные сообщения.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Кнопка Lookup:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Кнопка «Поиск»:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Клик&lt;/b&gt; — найти позывной в базе.&lt;br/&gt;
-        &lt;b&gt;Правый клик&lt;/b&gt; — найти Dx Call на qrz.com.
+        &lt;b&gt;Правый клик&lt;/b&gt; — найти позывной DX на qrz.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Кнопка Add:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Кнопка «Добавить»:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Клик&lt;/b&gt; — добавить позывной и локатор в базу.&lt;br/&gt;
-        &lt;b&gt;Правый клик&lt;/b&gt; — найти Dx Call на hamqth.com.
+        &lt;b&gt;Правый клик&lt;/b&gt; — найти позывной DX на hamqth.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Кнопка Ignore:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Кнопка «Игнор.»:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Клик&lt;/b&gt; — добавить позывной в список игнорируемых.&lt;br/&gt;
-       &lt;b&gt;Правый клик&lt;/b&gt; — найти Dx Call на qrzcq.com.
+       &lt;b&gt;Правый клик&lt;/b&gt; — найти позывной DX на qrzcq.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
@@ -14766,7 +14766,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12657"/>
         <source>Rx %1 Hz would put the dial at %2 MHz, outside the radio&apos;s range; Rx was not changed (check Ignore range to allow it).</source>
-        <translation>Rx %1 Hz установил бы частоту трансивера на %2 MHz, вне диапазона трансивера; Rx не изменена (отметьте «Игнорировать диапазон», чтобы разрешить).</translation>
+        <translation>Rx %1 Hz установил бы частоту трансивера на %2 MHz, вне диапазона трансивера; Rx не изменена (отметьте «Игнор. диапазон», чтобы разрешить).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12892"/>
@@ -14817,7 +14817,7 @@ If other WSJT-X instances share this log, they lose these contacts too.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4554"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4573"/>
         <source>Pwr TX</source>
-        <translation>Pwr TX</translation>
+        <translation>Мощн. TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13350"/>
@@ -14853,7 +14853,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15120"/>
         <source>No FreqCal reference is within the radio&apos;s range (check Ignore range to use them).</source>
-        <translation>Ни одна опорная частота FreqCal не входит в диапазон трансивера (отметьте «Игнорировать диапазон», чтобы использовать их).</translation>
+        <translation>Ни одна опорная частота FreqCal не входит в диапазон трансивера (отметьте «Игнор. диапазон», чтобы использовать их).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17316"/>
@@ -14912,7 +14912,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation>После завершения декодирования выбирает сначала новую территорию DXCC, затем позывной, не сработанный на этом диапазоне. Взводите до начала QSO, при выключенных Wait &amp; Call и Wait &amp; Pounce. Включение любого из них отменяет Best S+P; адресованные ответы продолжаются как обычно. Изменение звуковых частот Rx и Tx сохраняет взвод. Выбор настраивается в Настройки &gt; Дополнительно &gt; Best S+P. Цвета выделения, включённые правила и их порядок не влияют на выбор. Проверка «уже сработан» следует параметрам &apos;Highlight by Mode&apos; и &apos;Include extra WAE entities&apos; на вкладке Colors. Взвод истекает через две минуты.</translation>
+        <translation>После завершения декодирования выбирает сначала новую территорию DXCC, затем позывной, не сработанный на этом диапазоне. Взводите до начала QSO, при выключенных Wait &amp; Call и Wait &amp; Pounce. Включение любого из них отменяет Best S+P; адресованные ответы продолжаются как обычно. Изменение звуковых частот Rx и Tx сохраняет взвод. Выбор настраивается в Настройки &gt; Дополнительно &gt; Best S+P. Цвета выделения, включённые правила и их порядок не влияют на выбор. Проверка «уже сработан» следует параметрам «Выделение по режимам» и «Включить дополнительные объекты WAE» на вкладке «Цвета». Взвод истекает через две минуты.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="914"/>
@@ -14987,7 +14987,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="123"/>
         <source>ok</source>
-        <translation>ok</translation>
+        <translation>успешно</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="123"/>
@@ -15263,7 +15263,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1397"/>
         <source>Enter a Call next before sending this macro.</source>
-        <translation>Введите следующий позывной (Call next) перед отправкой этого макроса.</translation>
+        <translation>Введите позывной в поле «Вызвать следующего» перед отправкой этого макроса.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1487"/>
@@ -15398,12 +15398,12 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="620"/>
         <source>Queue empty: CQ follows after the RR73 (Halt to stop)</source>
-        <translation>Очередь пуста: после RR73 последует CQ (Halt — остановить)</translation>
+        <translation>Очередь пуста: после RR73 последует CQ («Стоп TX» — остановить)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="625"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation>Передача остановлена (Halt, сторожевой таймер или ошибка): нажмите «Разреш. TX», чтобы начать снова с CQ</translation>
+        <translation>Передача остановлена («Стоп TX», сторожевой таймер или ошибка): нажмите «Разреш. TX», чтобы начать снова с CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1102"/>
@@ -16922,7 +16922,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../models/StationList.cpp" line="390"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation>Смещение трансвертора при передаче, если оно отличается от смещения при приёме (используется с Split Operation Rig или Fake It). Равно смещению RX = как при RX.</translation>
+        <translation>Смещение трансвертора при передаче, если оно отличается от смещения при приёме (используется с режимом «Разнос частот VFO»: «Трансивер» или «Fake It»). Равно смещению RX = как при RX.</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="413"/>
@@ -17777,7 +17777,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/widegraph.cpp" line="57"/>
         <source>Click: RX frequency&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;Right-click: TX DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+click: RX and TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Double-click: decode there (Deep)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: DF tolerance at maximum, centred at mid band</source>
-        <translation>Клик: частота RX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;Правый клик: TX DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+клик: RX и TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Двойной клик: декодировать здесь (Deep)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: допуск DF максимальный, центр в середине полосы</translation>
+        <translation>Клик: частота RX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;Правый клик: TX DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+клик: RX и TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Двойной клик: декодировать здесь (Глубокий)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: допуск DF максимальный, центр в середине полосы</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="72"/>
@@ -18093,7 +18093,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="153"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type 2 compound callsigns are those with prefixes or suffixes not included in the allowed shortlist (See Help-&amp;gt;Add-on prefixes and suffixes).&lt;/p&gt;&lt;p&gt;This option determines which generated messages should contain your full type 2 compound call sign rather than your base callsign. It only applies if you have a type 2 compound callsign.&lt;/p&gt;&lt;p&gt;This option controls the way the messages that are used to answer CQ calls are generated. Generated messages 6 (CQ) and 5 (73) will always contain your full callsign. The JT65 and JT9 protocols allow for some standard messages with your full call at the expense of another piece of information such as the DX call or your locator.&lt;/p&gt;&lt;p&gt;Choosing message 1 omits the DX callsign which may be an issue when replying to CQ calls. Choosing message 3 also omits the DX callsign and many versions of this and other software will not extract the report. Choosing neither means that your full callsign only goes in your message 5 (73) so your QSO partner may log the wrong callsign.&lt;/p&gt;&lt;p&gt;None of these options are perfect, message 3 is usually best but be aware your QSO partner may not log the report you send them.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Составные(дробные) позывные второго типа - это те, у которых есть префиксы или суффиксы, не включенные в разрешенный список (см. Помощь-&gt;Список дополнительных префиксов и суффиксов)&lt;/p&gt;&lt;p&gt;Эта опция определяет, какие созданные сообщения должны содержать Ваш полный составной позывной второго типа вместо Вашего основного(домашнего) позывного. Эта настройка применяется только если Вы используете составной позывной второго типа.&lt;/p&gt;&lt;p&gt;Этот опция определяет способ создания сообщений, которые используются для ответа на вызовы CQ. Сгенерированные сообщения Tx6 (CQ) и Tx5 ​​(73) всегда будут содержать Ваш полный составной позывной. Протоколы JT65 и JT9 позволяют использовать некоторые стандартные сообщения с Вашим полным составным позывным в ущерб другой информации, такой как позывной корреспондента или Ваш QTH квадрат.&lt;/p&gt;&lt;p&gt;При выбор сообщения Tx1 исключается позывной корреспондента, что может быть проблемой при ответе на сообщения CQ. Выбор сообщения Tx3 также исключает позывной корреспондента, и разные версии этого и другого программного обеспечения не будут извлекать из принятого сообщения рапорт. Выбрав Tx5, Ваш полный позывной будет передан только в сообщении 73, поэтому Ваш корреспондент может внести QSO в свой лог с Вашим неполным(домашним) позывным.&lt;/p&gt;&lt;p&gt;Среди этих вариантов нет идеального, лучше использовать сообщение Tx3, но помните что в этом случае Ваш корреспондент может забыть внести в лог принятый от Вас рапорт.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Составные(дробные) позывные второго типа - это те, у которых есть префиксы или суффиксы, не включенные в разрешенный список (см. Помощь-&amp;gt;Список префиксов и суффиксов типа 1)&lt;/p&gt;&lt;p&gt;Эта опция определяет, какие созданные сообщения должны содержать Ваш полный составной позывной второго типа вместо Вашего основного(домашнего) позывного. Эта настройка применяется только если Вы используете составной позывной второго типа.&lt;/p&gt;&lt;p&gt;Эта опция определяет способ создания сообщений, которые используются для ответа на вызовы CQ. Сгенерированные сообщения Tx6 (CQ) и Tx5 (73) всегда будут содержать Ваш полный составной позывной. Протоколы JT65 и JT9 позволяют использовать некоторые стандартные сообщения с Вашим полным составным позывным в ущерб другой информации, такой как позывной корреспондента или Ваш QTH квадрат.&lt;/p&gt;&lt;p&gt;При выборе сообщения Tx1 исключается позывной корреспондента, что может быть проблемой при ответе на сообщения CQ. Выбор сообщения Tx3 также исключает позывной корреспондента, и разные версии этого и другого программного обеспечения не будут извлекать из принятого сообщения рапорт. Выбрав Tx5, Ваш полный позывной будет передан только в сообщении 73, поэтому Ваш корреспондент может внести QSO в свой лог с Вашим неполным(домашним) позывным.&lt;/p&gt;&lt;p&gt;Среди этих вариантов нет идеального, лучше использовать сообщение Tx3, но помните что в этом случае Ваш корреспондент может забыть внести в лог принятый от Вас рапорт.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="160"/>
@@ -18239,7 +18239,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="371"/>
         <source>Mon&amp;itor off at startup</source>
-        <translation>Отключ&amp;ить прием сигналов  при запуске</translation>
+        <translation>Отключ&amp;ить монитор при запуске</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="381"/>
@@ -18386,22 +18386,22 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="500"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Disable the Tune watchdog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Отключить сторожевой таймер Tune.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Отключить сторожевой таймер настройки.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="503"/>
         <source>Tune watchdog   </source>
-        <translation>Сторожевой таймер Tune   </translation>
+        <translation>Сторожевой таймер настройки   </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="510"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of seconds before Tune is aborted&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Число секунд до прерывания Tune&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Число секунд до прерывания настройки&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="513"/>
         <source>Tune watchdog timeout</source>
-        <translation>Тайм-аут сторожевого таймера Tune</translation>
+        <translation>Тайм-аут сторожевого таймера настройки</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="516"/>
@@ -19344,7 +19344,7 @@ Click, SHIFT+Click and, CRTL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="2509"/>
         <source>The program will pop up a partially completed Log QSO dialog when you send a 73 or free text message.</source>
-        <translation>Программа выведет частично заполненное диалоговое окно Log QSO, когда вы отправляете 73 или произвольное текстовое сообщение.</translation>
+        <translation>Программа выведет частично заполненное окно записи QSO в лог, когда вы отправляете 73 или произвольное текстовое сообщение.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2512"/>
@@ -19395,7 +19395,7 @@ and DX Grid fields when a 73 or free text message is sent.</source>
     <message>
         <location filename="../Configuration.ui" line="2607"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Some logging programs will not accept WSJT-X mode names.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Некоторые программы логов не принимают виды режимов WSJT-X.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Некоторые программы логов не принимают названия режимов WSJT-X.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2610"/>
@@ -19433,7 +19433,7 @@ and DX Grid fields when a 73 or free text message is sent.</source>
     <message>
         <location filename="../Configuration.ui" line="2653"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this option if a reliable connection is needed&lt;/p&gt;&lt;p&gt;Most users do not need this, the default uses UDP which is more efficient. Only check this if you have evidence that UDP traffic from you to PSK Reporter is being lost.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Отметьте этот параметр, если требуется надежное соединение&lt;/p&gt;&lt;p&gt;Большинству пользователей это не нужно, по умолчанию используется более эффективный протокол UDP. Проверяйте это только в том случае, если у вас есть доказательства того, что трафик UDP от вас к PSK Reporter теряется.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Отметьте этот параметр, если требуется надежное соединение&lt;/p&gt;&lt;p&gt;Большинству пользователей это не нужно, по умолчанию используется более эффективный протокол UDP. Отмечайте его только в том случае, если у вас есть доказательства того, что трафик UDP от вас к PSK Reporter теряется.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2656"/>
@@ -19739,7 +19739,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4172"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;User-selectable parameters for JT65 VHF/UHF/Microwave decoding.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Выбираемые пользователем параметры для декодирования JT65 VHF/UHF/Microwave.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Выбираемые пользователем параметры для декодирования JT65 VHF/UHF/СВЧ.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4175"/>
@@ -19789,7 +19789,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4644"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;North American VHF/UHF/Microwave contests and others in which a 4-character grid locator is the required exchange.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Североамериканские соревнования VHF/UHF/Microwave и другие, в которых требуется обмен 4-символьным локатором.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Североамериканские соревнования VHF/UHF/СВЧ и другие, в которых требуется обмен 4-символьным локатором.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4647"/>
@@ -20204,17 +20204,17 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;При выходе не сохранять DX Call и DX Grid: при следующем запуске они будут пустыми. Смена конфигурации перезапускает программу, поэтому они очищаются и в этом случае.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;При выходе не сохранять «Позывной DX» и «QTH Локатор»: при следующем запуске они будут пустыми. Смена конфигурации перезапускает программу, поэтому они очищаются и в этом случае.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation>Очищать DX Call и DX Grid при выходе</translation>
+        <translation>Очищать «Позывной DX» и «QTH Локатор» при выходе</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Используйте нормально разомкнутую педаль, подключённую к линии состояния последовательного порта, для переключения приём/передача — как кнопка Tune, но без излучения тона. Нажата — передача, отпущена — приём. Передача от педали прекращается через 3 минуты.&lt;/p&gt;&lt;p&gt;Предназначено для ручной CW EME с отслеживанием доплера: установите режим «Нет», переведите трансивер в CW и выключите на нём break-in.&lt;/p&gt;&lt;p&gt;WSJT-X устанавливает DTR на этом порту, поэтому педаль может соединять DTR с входным выводом, с подтяжкой к земле около 10 кОм. Используйте порт, который не занят CAT или PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Используйте нормально разомкнутую педаль, подключённую к линии состояния последовательного порта, для переключения приём/передача — как кнопка «Настройка», но без излучения тона. Нажата — передача, отпущена — приём. Передача от педали прекращается через 3 минуты.&lt;/p&gt;&lt;p&gt;Предназначено для ручной CW EME с отслеживанием доплера: установите режим «Нет», переведите трансивер в CW и выключите на нём break-in.&lt;/p&gt;&lt;p&gt;WSJT-X устанавливает DTR на этом порту, поэтому педаль может соединять DTR с входным выводом, с подтяжкой к земле около 10 кОм. Используйте порт, который не занят CAT или PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
@@ -20784,7 +20784,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="5336"/>
         <source>Alert categories above the line require to have the box &quot;Show DXCC, grid, and worked-before status&quot; on the General tab checked.</source>
-        <translation>Для категорий оповещений выше линии должен быть отмечен флажок «Показывать DXCC, локатор и статус ранее проведённых QSO» на вкладке «Общие».</translation>
+        <translation>Для категорий оповещений выше линии должен быть отмечен флажок «Показывать DXCC, локатор и статус „сработан ранее“» на вкладке «Общие».</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4983"/>
@@ -20817,7 +20817,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
         <location filename="../Configuration.ui" line="5137"/>
         <location filename="../Configuration.ui" line="5140"/>
         <source>DX Call or DX Grid in message</source>
-        <translation>DX Call или DX Grid в сообщении</translation>
+        <translation>«Позывной DX» или «QTH Локатор» в сообщении</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5187"/>
@@ -20947,12 +20947,12 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="5539"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Применять фильтры только для Wait and Pounce, CQ: First и т. п. (все сообщения по-прежнему отображаются).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Применять фильтры только для Wait and Pounce, «CQ: первый» и т. п. (все сообщения по-прежнему отображаются).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5542"/>
         <source>Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed)</source>
-        <translation>Применять фильтры только для Wait and Pounce, CQ: First и т. п. (все сообщения по-прежнему отображаются)</translation>
+        <translation>Применять фильтры только для Wait and Pounce, «CQ: первый» и т. п. (все сообщения по-прежнему отображаются)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5607"/>
@@ -21017,7 +21017,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="3807"/>
         <source>Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors.</source>
-        <translation>Сравнение с ранее проведёнными следует настройкам «Подсветка по режиму» и «Учитывать дополнительные территории WAE» на вкладке «Цвета».</translation>
+        <translation>Сравнение с ранее проведёнными следует настройкам «Выделение по режимам» и «Включить дополнительные объекты WAE» на вкладке «Цвета».</translation>
     </message>
 </context>
 <context>
@@ -22795,7 +22795,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation>Двойной щелчок: перестроить трансивер туда и вписать позывной в DX Call · правый щелчок: спот в DX cluster</translation>
+        <translation>Двойной щелчок: перестроить трансивер туда и вписать позывной в поле «Позывной DX» · правый щелчок: спот в DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
@@ -22845,7 +22845,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="119"/>
         <source>Sends the decodes with a locator or a CQ to PSK Reporter, on their real frequency. It also needs &quot;Enable PSK Reporter Spotting&quot; in Settings › Reporting. Leave it off if the SDR frequency is not exact: the spots would be public and wrong.</source>
-        <translation>Отправляет в PSK Reporter декодирования с локатором или CQ, на их реальной частоте. Также нужно включить «Enable PSK Reporter Spotting» в Настройки › Отчёты. Не включайте, если частота SDR неточная: споты будут публичными и неверными.</translation>
+        <translation>Отправляет в PSK Reporter декодирования с локатором или CQ, на их реальной частоте. Также нужно включить «Отправлять споты в PSK Reporter» в Настройки › Отчёты. Не включайте, если частота SDR неточная: споты будут публичными и неверными.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="208"/>
