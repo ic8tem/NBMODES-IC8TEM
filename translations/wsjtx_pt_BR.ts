@@ -1081,7 +1081,7 @@
     <message>
         <location filename="../Configuration.cpp" line="2820"/>
         <source>Fake It split operation</source>
-        <translation>Operação split &quot;Fake It&quot;</translation>
+        <translation>Operação split &quot;Simular&quot;</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2821"/>
@@ -1330,7 +1330,7 @@ Formats:
         <translation>Nome de host e porta opcionais do serviço de rede.
 Deixe em branco para um padrão adequado nesta máquina.
 Formatos:
-	hostname:porta
+	nome-do-host:porta
 	endereço-IPv4:porta
 	[endereço-IPv6]:porta</translation>
     </message>
@@ -1734,7 +1734,7 @@ TCI-client1 e TCI-client2 lembram cada um o próprio endereço.</translation>
     <message>
         <location filename="../Configuration.cpp" line="5113"/>
         <source>Latitude and longitude must lie within the My Grid locator.</source>
-        <translation>A latitude e a longitude devem estar dentro do locator Minha grade.</translation>
+        <translation>A latitude e a longitude devem estar dentro do locator Meu Grid.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5159"/>
@@ -2112,7 +2112,7 @@ Aplicá-las?</translation>
     <message>
         <location filename="../Configuration.cpp" line="7106"/>
         <source>Centre of the My Grid locator; enter precise coordinates for more accurate astronomical calculations.</source>
-        <translation>Centro do locator Minha grade; insira as coordenadas precisas para cálculos astronômicos mais exatos.</translation>
+        <translation>Centro do locator Meu Grid; insira as coordenadas precisas para cálculos astronômicos mais exatos.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7107"/>
@@ -4355,7 +4355,7 @@ Erro: %2 - %3</translation>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="745"/>
         <source>exchanging VFOs</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>mudando VFOs</translation>
+        <translation>trocando os VFOs</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="733"/>
@@ -5391,7 +5391,7 @@ Erro: %2 - %3</translation>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1359"/>
         <source>Lowercase did not immediately refresh live, reviewed, and WAV JTTY history.</source>
-        <translation>Minúsculas não atualizou imediatamente o histórico JTTY ao vivo, revisado e de WAV.</translation>
+        <translation>A opção Minúsculas não atualizou imediatamente o histórico JTTY ao vivo, revisado e de WAV.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1367"/>
@@ -6419,7 +6419,7 @@ Extrato do log: os QSOs de quarta-feira no seu log ADIF e no ALL.TXT.</translati
     <message>
         <location filename="../widgets/mainwindow.ui" line="1210"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Wait &amp;amp; Call On/Off. Right-click to clear the DX Call box.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Liga/desliga Aguardar &amp;amp; Chamar. Clique com o botão direito para limpar o campo Indicativo DX.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Liga/desliga o Wait &amp;amp; Call. Clique com o botão direito para limpar o campo Indicativo DX.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1587"/>
@@ -8319,7 +8319,7 @@ Use mensagens RR73 somente quando tiver razoável certeza de que não serão nec
     <message>
         <location filename="../widgets/mainwindow.ui" line="6713"/>
         <source>Highlight Whitelist entries</source>
-        <translation>Destacar entradas da whitelist</translation>
+        <translation>Destacar entradas da lista branca</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6721"/>
@@ -8647,7 +8647,7 @@ Use mensagens RR73 somente quando tiver razoável certeza de que não serão nec
     <message>
         <location filename="../widgets/mainwindow.ui" line="6633"/>
         <source>Wideband DX Call search</source>
-        <translation>Busca de DX Call em banda larga</translation>
+        <translation>Busca de Indicativo DX em banda larga</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6641"/>
@@ -8809,7 +8809,7 @@ Use mensagens RR73 somente quando tiver razoável certeza de que não serão nec
     <message>
         <location filename="../widgets/mainwindow.ui" line="5857"/>
         <source>Enable AP for DX Call</source>
-        <translation>Ativar AP para DX Call</translation>
+        <translation>Ativar AP para Indicativo DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5865"/>
@@ -9571,7 +9571,7 @@ Mude CQ: None para outra opção.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12123"/>
         <source>DX call</source>
-        <translation>DX call</translation>
+        <translation>Indicativo DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12124"/>
@@ -9591,22 +9591,22 @@ Mude CQ: None para outra opção.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12127"/>
         <source>Wait and Call</source>
-        <translation>Esperar e chamar</translation>
+        <translation>Wait and Call</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12129"/>
         <source>Lookup DX call</source>
-        <translation>Procurar DX call</translation>
+        <translation>Procurar Indicativo DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12130"/>
         <source>Add DX call</source>
-        <translation>Adicionar DX call</translation>
+        <translation>Adicionar Indicativo DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12131"/>
         <source>Ignore DX call</source>
-        <translation>Ignorar DX call</translation>
+        <translation>Ignorar Indicativo DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12133"/>
@@ -10194,12 +10194,12 @@ Servidor UDP %2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15045"/>
         <source>Reference spectrum measurement stopped; Ref Spec is available</source>
-        <translation>Medição do espectro de referência interrompida; Ref Spec está disponível</translation>
+        <translation>Medição do espectro de referência interrompida; Espec Ref está disponível</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15046"/>
         <source>Reference spectrum saved; Ref Spec is available</source>
-        <translation>Espectro de referência salvo; Ref Spec está disponível</translation>
+        <translation>Espectro de referência salvo; Espec Ref está disponível</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15047"/>
@@ -10444,7 +10444,7 @@ Servidor UDP %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sobre o WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abre a janela de configurações (Alt: transmite Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Mostra os atalhos de teclado (Alt: transmite Tx3)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Limpa DX Call, DX Grid, mensagens Tx 1-4 (Alt: transmite Tx4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Limpa Indicativo DX, Grid DX, mensagens Tx 1-4 (Alt: transmite Tx4)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+F4   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sai do programa&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F5       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Mostra os comandos especiais do mouse (Alt: transmite Tx5)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abre o próximo arquivo da pasta (Alt: alterna o modo de resposta ao CQ)&lt;/td&gt;&lt;/tr&gt;
@@ -10471,7 +10471,7 @@ Servidor UDP %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Edita a caixa de mensagem de texto livre&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Gera as mensagens padrão&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Para o Tx&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Adiciona o DX Call à lista de ignorados&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Adiciona o Indicativo DX à lista de ignorados&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Procura o indicativo no banco de dados, gera as mensagens padrão&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitorar&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Liga/desliga &quot;Ativar Tx&quot;&lt;/td&gt;&lt;/tr&gt;
@@ -10617,10 +10617,10 @@ Servidor UDP %2:%3</translation>
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Texto decodificado:&lt;/td&gt;
-    &lt;td&gt;&lt;b&gt;Duplo clique&lt;/b&gt; para copiar o segundo indicativo para DX Call, o locator para DX Grid, mudar as frequências&lt;br/&gt;
+    &lt;td&gt;&lt;b&gt;Duplo clique&lt;/b&gt; para copiar o segundo indicativo para Indicativo DX, o locator para Grid DX, mudar as frequências&lt;br/&gt;
         de Rx e Tx para a do sinal decodificado e gerar as mensagens padrão.&lt;br/&gt;
         Mantenha &lt;b&gt;Alt&lt;/b&gt; pressionado para não ativar o Tx com o &lt;b&gt;duplo clique&lt;/b&gt;.&lt;br/&gt;
-        Se &lt;b&gt;Hold Tx Freq&lt;/b&gt; estiver marcado ou o primeiro indicativo da mensagem for o&lt;br/&gt;
+        Se &lt;b&gt;Fixar freq. Tx&lt;/b&gt; estiver marcado ou o primeiro indicativo da mensagem for o&lt;br/&gt;
         seu, a frequência de Tx não muda, a menos que &lt;b&gt;Ctrl&lt;/b&gt; esteja pressionado.
     &lt;/td&gt;
   &lt;/tr&gt;
@@ -10662,7 +10662,7 @@ Servidor UDP %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Tx Even/1st:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Tx par/1º:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Clique direito&lt;/b&gt; para habilitar/desabilitar a caixa de seleção.&lt;br/&gt;
         Os modos Fox e Hound travam a sequência necessária.
     &lt;/td&gt;
@@ -10685,27 +10685,27 @@ Servidor UDP %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Botão DX Call:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Botão Indicativo DX:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Clique&lt;/b&gt; para ligar/desligar o Wait &amp; Call.&lt;br/&gt;
-        &lt;b&gt;Clique direito&lt;/b&gt; para limpar DX Call, DX Grid e as mensagens padrão.
+        &lt;b&gt;Clique direito&lt;/b&gt; para limpar Indicativo DX, Grid DX e as mensagens padrão.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Botão Lookup:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Botão Pesquisar:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Clique&lt;/b&gt; para procurar o indicativo no banco de dados.&lt;br/&gt;
-        &lt;b&gt;Clique direito&lt;/b&gt; para procurar o DX Call no qrz.com.
+        &lt;b&gt;Clique direito&lt;/b&gt; para procurar o Indicativo DX no qrz.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Botão Add:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Botão Adicionar:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Clique&lt;/b&gt; para adicionar indicativo e locator ao banco de dados.&lt;br/&gt;
-        &lt;b&gt;Clique direito&lt;/b&gt; para procurar o DX Call no hamqth.com.
+        &lt;b&gt;Clique direito&lt;/b&gt; para procurar o Indicativo DX no hamqth.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Botão Ignorar:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Clique&lt;/b&gt; para adicionar o indicativo à lista de ignorados.&lt;br/&gt;
-       &lt;b&gt;Clique direito&lt;/b&gt; para procurar o DX Call no qrzcq.com.
+       &lt;b&gt;Clique direito&lt;/b&gt; para procurar o Indicativo DX no qrzcq.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
@@ -11629,7 +11629,7 @@ O NBMODES pode desligá-lo via CAT (Hamlib: IC-7300, IC-9700, IC-7610 e outros r
     <message>
         <location filename="../widgets/mainwindow.ui" line="412"/>
         <source>Callsign being worked (the same as DX Call). F10 jumps here; double-click a callsign in a decode pane to fill it.</source>
-        <translation>Indicativo em contato (o mesmo do DX Call). F10 vem para cá; clique duas vezes em um indicativo num painel de decodificação para preenchê-lo.</translation>
+        <translation>Indicativo em contato (o mesmo do Indicativo DX). F10 vem para cá; clique duas vezes em um indicativo num painel de decodificação para preenchê-lo.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="435"/>
@@ -12032,12 +12032,12 @@ Se outras instâncias do WSJT-X compartilham este log, elas também perdem esses
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="956"/>
         <source>QSO already logged. Enter a new DX Call.</source>
-        <translation>QSO já registrado no log. Digite um novo DX Call.</translation>
+        <translation>QSO já registrado no log. Digite um novo Indicativo DX.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="957"/>
         <source>Enter a DX Call first.</source>
-        <translation>Digite primeiro um DX Call.</translation>
+        <translation>Digite primeiro um Indicativo DX.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1078"/>
@@ -12057,7 +12057,7 @@ Se outras instâncias do WSJT-X compartilham este log, elas também perdem esses
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1392"/>
         <source>Enter a DX Call before sending this macro.</source>
-        <translation>Digite um DX Call antes de enviar esta macro.</translation>
+        <translation>Digite um Indicativo DX antes de enviar esta macro.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1397"/>
@@ -12811,7 +12811,7 @@ Envie ao Claude o arquivo:
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4560"/>
         <source>UTC · dB · DT · Freq MHz · Drift · Call · Locator · dBm · km · Az</source>
-        <translation>UTC · dB · DT · Freq MHz · Drift · Indicativo · Locator · dBm · km · Az</translation>
+        <translation>UTC · dB · DT · Freq MHz · Deriva · Indicativo · Locator · dBm · km · Az</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4571"/>
@@ -13082,7 +13082,7 @@ Envie ao Claude o arquivo:
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5234"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation>O modo do rádio mudou ou não pôde ser aplicado. Ative Tx ou Tune para retomar a operação digital na frequência atual do dial.</translation>
+        <translation>O modo do rádio mudou ou não pôde ser aplicado. Ative o Tx ou clique em Sintonizar para retomar a operação digital na frequência atual do dial.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5236"/>
@@ -13097,7 +13097,7 @@ Envie ao Claude o arquivo:
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12657"/>
         <source>Rx %1 Hz would put the dial at %2 MHz, outside the radio&apos;s range; Rx was not changed (check Ignore range to allow it).</source>
-        <translation>Rx %1 Hz colocaria o dial em %2 MHz, fora da faixa do rádio; o Rx não foi alterado (marque Ignorar faixa para permitir).</translation>
+        <translation>Rx %1 Hz colocaria o dial em %2 MHz, fora da faixa do rádio; o Rx não foi alterado (marque Ignorar a faixa para permitir).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13364"/>
@@ -13113,7 +13113,7 @@ Envie ao Claude o arquivo:
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15120"/>
         <source>No FreqCal reference is within the radio&apos;s range (check Ignore range to use them).</source>
-        <translation>Nenhuma referência FreqCal está dentro da faixa do rádio (marque Ignorar faixa para usá-las).</translation>
+        <translation>Nenhuma referência FreqCal está dentro da faixa do rádio (marque Ignorar a faixa para usá-las).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3054"/>
@@ -13249,7 +13249,7 @@ Verifique sua antena</translation>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="625"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation>TX parada (Halt, watchdog ou erro): pressione Ativar TX para recomeçar pelo CQ</translation>
+        <translation>TX parada (Parar TX, watchdog ou erro): pressione Ativar TX para recomeçar pelo CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3660"/>
@@ -13279,7 +13279,7 @@ Verifique sua antena</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1503"/>
         <source>FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) is not decoded, NBMODES looks for a linear drift up to ±2 Hz/s, corrects it and decodes again. Lines recovered this way end with &quot;d&quot;. Method of MadModem by IZ6NNH.</source>
-        <translation>FT8, de 144 MHz para cima: quando o DX (ou, sem indicativo DX, um sinal perto da frequência RX) não é decodificado, o NBMODES procura um drift linear de até ±2 Hz/s, corrige-o e decodifica de novo. As linhas recuperadas assim terminam com &quot;d&quot;. Método do MadModem de IZ6NNH.</translation>
+        <translation>FT8, de 144 MHz para cima: quando o DX (ou, sem indicativo DX, um sinal perto da frequência RX) não é decodificado, o NBMODES procura uma deriva linear de até ±2 Hz/s, corrige-a e decodifica de novo. As linhas recuperadas assim terminam com &quot;d&quot;. Método do MadModem de IZ6NNH.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1870"/>
@@ -13370,7 +13370,7 @@ Verifique sua antena</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1729"/>
         <source>Drift recovery (MadModem)</source>
-        <translation>Recuperação de drift (MadModem)</translation>
+        <translation>Recuperação de deriva (MadModem)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1732"/>
@@ -13574,7 +13574,7 @@ Verifique sua antena</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5367"/>
         <source>Click = QSY and DX call · double click = QSY and call · row colours as the decodes (JTDX)</source>
-        <translation>Clique = QSY e DX call · clique duplo = QSY e chamar · cores das linhas como nas decodificações (JTDX)</translation>
+        <translation>Clique = QSY e Indicativo DX · clique duplo = QSY e chamar · cores das linhas como nas decodificações (JTDX)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5375"/>
@@ -14595,22 +14595,22 @@ Verifique sua antena</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1037"/>
         <source>Tune duration</source>
-        <translation>Duração do Tune</translation>
+        <translation>Duração da sintonia</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune for %1 s</source>
-        <translation>Tune por %1 s</translation>
+        <translation>Sintonizar por %1 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune until stopped</source>
-        <translation>Tune até ser parado</translation>
+        <translation>Sintonizar até ser interrompido</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1056"/>
         <source>Tune power: use the Vol TX slider</source>
-        <translation>Potência do Tune: use o controle Vol TX</translation>
+        <translation>Potência da sintonia: use o controle Vol TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="949"/>
@@ -14932,7 +14932,7 @@ Verifique sua antena</translation>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="620"/>
         <source>Queue empty: CQ follows after the RR73 (Halt to stop)</source>
-        <translation>Fila vazia: o CQ vem depois do RR73 (Halt para parar)</translation>
+        <translation>Fila vazia: o CQ vem depois do RR73 (Parar TX para interromper)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="156"/>
@@ -16793,12 +16793,12 @@ Erro (%2): %3</translation>
     <message>
         <location filename="../models/StationList.cpp" line="390"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation>Offset do transverter na transmissão, quando diferente do da recepção (usado com Split Operation Rig ou Fake It). Igual ao offset de RX = mesmo que RX.</translation>
+        <translation>Desvio do transverter na transmissão, quando diferente do da recepção (usado com Operação Split &quot;Rádio&quot; ou &quot;Simular&quot;). Igual ao desvio de RX = mesmo que RX.</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="438"/>
         <source>TX offset</source>
-        <translation>Offset TX</translation>
+        <translation>Desvio TX</translation>
     </message>
 </context>
 <context>
@@ -18191,7 +18191,7 @@ período de silêncio, quando é feita a decodificação.</translation>
     <message>
         <location filename="../Configuration.ui" line="500"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Disable the Tune watchdog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Desativar o watchdog do Tune.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Desativar o watchdog da sintonia.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="712"/>
@@ -18251,7 +18251,7 @@ período de silêncio, quando é feita a decodificação.</translation>
     <message>
         <location filename="../Configuration.ui" line="406"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you double-click a decode, copy the clicked call to the clipboard, also when the double-click only puts it in the Multi Answer or Hunt queue. Automatic selections (Multi Answer, Hunt, auto-sequence) never copy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ao dar duplo clique numa decodificação, copia o indicativo clicado para a área de transferência, também quando o duplo clique só o coloca na fila do Multi Answer ou do Hunt. As seleções automáticas (Multi Answer, Hunt, sequência automática) nunca copiam.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ao dar duplo clique numa decodificação, copia o indicativo clicado para a área de transferência, também quando o duplo clique só o coloca na fila do Multi Answer ou da Caça. As seleções automáticas (Multi Answer, Caça, sequência automática) nunca copiam.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="409"/>
@@ -18271,12 +18271,12 @@ período de silêncio, quando é feita a decodificação.</translation>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ao sair, não guarda o DX Call e o DX Grid: eles ficam vazios na próxima inicialização. Trocar de configuração reinicia o programa, então eles também são esvaziados nesse caso.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ao sair, não guarda o Indicativo DX e o Grid DX: eles ficam vazios na próxima inicialização. Trocar de configuração reinicia o programa, então eles também são esvaziados nesse caso.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation>Limpar DX Call e DX Grid ao sair</translation>
+        <translation>Limpar Indicativo DX e Grid DX ao sair</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="756"/>
@@ -18353,7 +18353,7 @@ período de silêncio, quando é feita a decodificação.</translation>
         <location filename="../Configuration.ui" line="1038"/>
         <source>Serial Port Parameters</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Parâmetros da porta Serial</translation>
+        <translation>Parâmetros da porta serial</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1049"/>
@@ -18381,7 +18381,7 @@ período de silêncio, quando é feita a decodificação.</translation>
         <location filename="../Configuration.ui" line="1123"/>
         <source>Data Bits</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Bit de dados</translation>
+        <translation>Bits de dados</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1129"/>
@@ -18513,7 +18513,7 @@ alguns, em particular certos rádios Kenwood, o exigem).</translation>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use um pedal normalmente aberto ligado a uma linha de estado da porta serial para alternar entre recepção e transmissão, como se clicasse em Tune, mas sem enviar tom. Pressione para transmitir, solte para receber. As transmissões pelo pedal param após 3 minutos.&lt;/p&gt;&lt;p&gt;Pensado para CW EME manual com acompanhamento Doppler: defina o Modo como Nenhum, coloque o rádio em CW e desligue o break-in.&lt;/p&gt;&lt;p&gt;O WSJT-X ativa o DTR nesta porta, então o pedal pode ligar o DTR ao pino de entrada, com um resistor pull-down de cerca de 10k para o terra. Use uma porta que não seja usada também para CAT ou PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use um pedal normalmente aberto ligado a uma linha de estado da porta serial para alternar entre recepção e transmissão, como se clicasse em Sintonizar, mas sem enviar tom. Pressione para transmitir, solte para receber. As transmissões pelo pedal param após 3 minutos.&lt;/p&gt;&lt;p&gt;Pensado para CW EME manual com acompanhamento Doppler: defina o Modo como Nenhum, coloque o rádio em CW e desligue o break-in.&lt;/p&gt;&lt;p&gt;O WSJT-X ativa o DTR nesta porta, então o pedal pode ligar o DTR ao pino de entrada, com um resistor pull-down de cerca de 10k para o terra. Use uma porta que não seja usada também para CAT ou PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
@@ -18596,7 +18596,7 @@ outra interface de hardware para PTT.</translation>
         <location filename="../Configuration.ui" line="1638"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select the RS-232 serial port utilised for PTT control, this option is available when DTR or RTS is selected above as a transmit method.&lt;/p&gt;&lt;p&gt;This port can be the same one as the one used for CAT control.&lt;/p&gt;&lt;p&gt;For some interface types the special value CAT may be chosen, this is used for non-serial CAT interfaces that can control serial port control lines remotely (OmniRig for example).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; Selecione a porta serial RS-232 utilizada para o controle PTT, esta opção estará disponível quando DTR ou RTS for selecionado acima como método de transmissão. &lt;/p&gt; &lt;p&gt; Esta porta pode ser a mesmo usado para o controle CAT. &lt;/p&gt; &lt;p&gt; Para alguns tipos de interface, o valor especial CAT pode ser escolhido, usado para interfaces CAT não serial que podem controlar remotamente as linhas de controle de porta serial (OmniRig, por exemplo). &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; Selecione a porta serial RS-232 utilizada para o controle PTT, esta opção estará disponível quando DTR ou RTS for selecionado acima como método de transmissão. &lt;/p&gt; &lt;p&gt; Esta porta pode ser a mesma usada para o controle CAT. &lt;/p&gt; &lt;p&gt; Para alguns tipos de interface, o valor especial CAT pode ser escolhido, usado para interfaces CAT não serial que podem controlar remotamente as linhas de controle de porta serial (OmniRig, por exemplo). &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="905"/>
@@ -18656,7 +18656,7 @@ this setting allows you to select which audio input will be used
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
         <translation>Alguns rádios podem selecionar a entrada de áudio usando um comando CAT,
 essa configuração permite selecionar qual entrada de áudio será usada
-(se estiver disponível, geralmente a opção  Dados/Traseira é a melhor).</translation>
+(se estiver disponível, geralmente a opção Dados/Traseira é a melhor).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1890"/>
@@ -19006,7 +19006,7 @@ ambos aqui.</translation>
     <message>
         <location filename="../Configuration.ui" line="474"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow automatic Doppler tracking and split/Fake It/XIT to correct the transmit frequency while transmitting, including corrections of tens of kHz on microwave bands.&lt;/p&gt;&lt;p&gt;This option does not allow nominal dial or band changes while transmitting or tuning. Leave it unchecked if your rig cannot accept frequency-setting CAT commands while transmitting; WSJT-X will then make one midpoint Doppler correction before transmission starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Permite que o acompanhamento Doppler automático e o split/Fake It/XIT corrijam a frequência de transmissão durante a transmissão, incluindo correções de dezenas de kHz nas bandas de micro-ondas.&lt;/p&gt;&lt;p&gt;Esta opção não permite mudanças da frequência nominal do dial ou de banda durante a transmissão ou a sintonia. Deixe-a desmarcada se o seu rádio não aceitar comandos CAT de ajuste de frequência durante a transmissão; nesse caso o WSJT-X fará uma única correção Doppler, para o ponto médio, antes de iniciar a transmissão.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Permite que o acompanhamento Doppler automático e o split/Simular/XIT corrijam a frequência de transmissão durante a transmissão, incluindo correções de dezenas de kHz nas bandas de micro-ondas.&lt;/p&gt;&lt;p&gt;Esta opção não permite mudanças da frequência nominal do dial ou de banda durante a transmissão ou a sintonia. Deixe-a desmarcada se o seu rádio não aceitar comandos CAT de ajuste de frequência durante a transmissão; nesse caso o WSJT-X fará uma única correção Doppler, para o ponto médio, antes de iniciar a transmissão.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="477"/>
@@ -19016,17 +19016,17 @@ ambos aqui.</translation>
     <message>
         <location filename="../Configuration.ui" line="503"/>
         <source>Tune watchdog   </source>
-        <translation>Watchdog do Tune   </translation>
+        <translation>Watchdog da sintonia   </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="510"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of seconds before Tune is aborted&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Número de segundos até o Tune ser interrompido&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Número de segundos até a sintonia ser interrompida&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="513"/>
         <source>Tune watchdog timeout</source>
-        <translation>Tempo limite do watchdog do Tune</translation>
+        <translation>Tempo limite do watchdog da sintonia</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="516"/>
@@ -19631,7 +19631,7 @@ campo de comentários.</translation>
 Right click for insert and delete options.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
         <translation>Os itens podem ser editados.
-Clique com o botão direito do mouse para inserir e excluir opções.</translation>
+Clique com o botão direito do mouse para ver as opções de inserir e excluir.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3298"/>
@@ -19666,12 +19666,12 @@ Clique com o botão direito do mouse para inserir e excluir opções.</translati
     <message>
         <location filename="../Configuration.ui" line="3498"/>
         <source>Check to for grid highlighting to only apply to unworked grid fields</source>
-        <translation>Marque para que o destaque de grid se aplique só aos fields de grid não trabalhados</translation>
+        <translation>Marque para que o destaque de grid se aplique só aos campos de grid não trabalhados</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3501"/>
         <source>Only grid Fields sought</source>
-        <translation>Só fields de grid procurados</translation>
+        <translation>Só campos de grid procurados</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3587"/>
@@ -20611,7 +20611,7 @@ Clique com o botão direito do mouse para inserir e excluir opções.</translati
     <message>
         <location filename="../Configuration.ui" line="5336"/>
         <source>Alert categories above the line require to have the box &quot;Show DXCC, grid, and worked-before status&quot; on the General tab checked.</source>
-        <translation>As categorias de alerta acima da linha exigem que a caixa &quot;Mostrar status de DXCC, grid e já trabalhado&quot; esteja marcada na aba Geral.</translation>
+        <translation>As categorias de alerta acima da linha exigem que a caixa &quot;Mostrar DXCC, grid e estado de já trabalhado&quot; esteja marcada na aba Geral.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4983"/>
@@ -22564,7 +22564,7 @@ por Costantino IC8TEM</translation>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation>Duplo clique: sintoniza o rádio ali e põe o indicativo em DX Call · botão direito: spot no DX cluster</translation>
+        <translation>Duplo clique: sintoniza o rádio ali e põe o indicativo no campo Indicativo DX · botão direito: spot no DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="208"/>
@@ -22639,7 +22639,7 @@ por Costantino IC8TEM</translation>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="119"/>
         <source>Sends the decodes with a locator or a CQ to PSK Reporter, on their real frequency. It also needs &quot;Enable PSK Reporter Spotting&quot; in Settings › Reporting. Leave it off if the SDR frequency is not exact: the spots would be public and wrong.</source>
-        <translation>Envia ao PSK Reporter as decodificações com um locator ou um CQ, na frequência real delas. Também é preciso &quot;Habilitar o PSK Reporter Spotting&quot; em Configurações › Relatórios. Deixe desligado se a frequência do SDR não for exata: os spots seriam públicos e errados.</translation>
+        <translation>Envia ao PSK Reporter as decodificações com um locator ou um CQ, na frequência real delas. Também é preciso &quot;Ativar spots no PSK Reporter&quot; em Configurações › Reportagem. Deixe desligado se a frequência do SDR não for exata: os spots seriam públicos e errados.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="210"/>
