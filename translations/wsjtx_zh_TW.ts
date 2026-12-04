@@ -896,7 +896,7 @@
     <message>
         <location filename="../Configuration.cpp" line="1580"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
-        <translation>開啟「歷史紀錄來源」可查看完整的掃描報告與診斷詳細資料。</translation>
+        <translation>開啟「歷史來源」可查看完整的掃描報告與診斷詳細資料。</translation>
     </message>
 </context>
 <context>
@@ -1088,7 +1088,7 @@
     <message>
         <location filename="../Configuration.cpp" line="2820"/>
         <source>Fake It split operation</source>
-        <translation>Fake It 異頻操作</translation>
+        <translation>軟體虛擬異頻操作</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2821"/>
@@ -1228,7 +1228,7 @@
     <message>
         <location filename="../Configuration.cpp" line="2863"/>
         <source>Last scan result. Open History sources for source paths and error details.</source>
-        <translation>上次掃描結果。開啟「歷史紀錄來源」可查看來源路徑與錯誤詳細資料。</translation>
+        <translation>上次掃描結果。開啟「歷史來源」可查看來源路徑與錯誤詳細資料。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3196"/>
@@ -1371,7 +1371,7 @@ TCI-client1 與 TCI-client2 各自記住自己的位址。</translation>
     <message>
         <location filename="../Configuration.cpp" line="6163"/>
         <source>The WSJT-X log receives new QSOs. Additional ADIF sources supply read-only worked-before history; contacts are not copied into the WSJT-X log. Aliases of the primary log refer to the same writable file. Source and log file changes take effect after Settings OK.</source>
-        <translation>WSJT-X 日誌接收新的通聯。額外的 ADIF 來源提供唯讀的已通聯歷史紀錄；通聯不會複製到 WSJT-X 日誌中。主日誌的別名指向同一個可寫入檔案。來源與日誌檔案的變更在設定中按 OK 後生效。</translation>
+        <translation>WSJT-X 日誌接收新的通聯。額外的 ADIF 來源提供唯讀的已通聯歷史紀錄；通聯不會複製到 WSJT-X 日誌中。主日誌的別名指向同一個可寫入檔案。來源與日誌檔案的變更在設定中按「確定」後生效。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6170"/>
@@ -1574,7 +1574,7 @@ TCI-client1 與 TCI-client2 各自記住自己的位址。</translation>
     <message>
         <location filename="../Configuration.cpp" line="6419"/>
         <source>Scan the currently saved sources. This dialog&apos;s source changes take effect after Settings OK.</source>
-        <translation>掃描目前已儲存的來源。此對話框中的來源變更在設定中按 OK 後生效。</translation>
+        <translation>掃描目前已儲存的來源。此對話框中的來源變更在設定中按「確定」後生效。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6426"/>
@@ -3643,7 +3643,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="325"/>
         <source>Receive handoff sink is not a Detector.</source>
-        <translation>接收交接接收端不是 Detector。</translation>
+        <translation>接收交接接收端不是偵測器。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="338"/>
@@ -3828,7 +3828,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="99"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Last 10: Average rate (QSOs/hour) for the last 10 QSOs.&lt;br/&gt;Last 100:  Average rate (QSOs/hour) for the last 100 QSOs. &lt;br/&gt;Last 60m: Average rate (QSOs/hour) for the last 60 minutes.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;最後10個: 最後10個QSO的平均速率 (QSOs/小時).&lt;br/&gt;最後100個:  最後100個QSO的平均速率 (QSOs/小時). &lt;br/&gt;最後60分鐘: 最後60分鐘的平均速率 (QSOs/小時).&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;最後10個: 最後10個QSO的平均速率 (QSO/小時).&lt;br/&gt;最後100個:  最後100個QSO的平均速率 (QSO/小時). &lt;br/&gt;最後60分鐘: 最後60分鐘的平均速率 (QSO/小時).&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="55"/>
@@ -4074,12 +4074,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="82"/>
         <source>The FT8 Auto control was not found.</source>
-        <translation>找不到 FT8 Auto 控制項。</translation>
+        <translation>找不到 FT8「自動發送」控制項。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="90"/>
         <source>Disabling Auto stopped the active FT8 transmission.</source>
-        <translation>停用 Auto 時停止了進行中的 FT8 發射。</translation>
+        <translation>停用「自動發送」時停止了進行中的 FT8 發射。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="97"/>
@@ -4124,7 +4124,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="274"/>
         <source>The FT8 Auto control disappeared before retry.</source>
-        <translation>FT8 Auto 控制項在重試前消失了。</translation>
+        <translation>FT8「自動發送」控制項在重試前消失了。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="295"/>
@@ -4253,7 +4253,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1249"/>
         <source>Ham Radio Deluxe didn&apos;t respond to command &quot;%1&quot; as expected</source>
-        <translation>Ham Radio Deluxe 沒有回應預期的命令 &quot;%1&quot;</translation>
+        <translation>Ham Radio Deluxe 對命令 &quot;%1&quot; 的回應不如預期</translation>
     </message>
 </context>
 <context>
@@ -4308,7 +4308,7 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="725"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="745"/>
         <source>exchanging VFOs</source>
-        <translation>在 VFOs 之間切換</translation>
+        <translation>交換 VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="733"/>
@@ -4387,7 +4387,7 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1012"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1097"/>
         <source>setting/unsetting split mode</source>
-        <translation>設定/取消 設定異頻模式</translation>
+        <translation>設定/取消設定異頻模式</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1023"/>
@@ -4543,12 +4543,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="51"/>
         <source>Send message (the Tx box)</source>
-        <translation>發送訊息 (Tx 方塊)</translation>
+        <translation>傳送訊息 (Tx 方塊)</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="52"/>
         <source>With Enter sends message checked, what Enter does while this set is in use: step through a contest QSO, or act like the Send message button.</source>
-        <translation>勾選「Enter 發送訊息」時，使用此組合期間按 Enter 的動作: 逐步進行競賽 QSO，或等同按下「發送訊息」按鈕。</translation>
+        <translation>勾選「Enter 鍵發送訊息」時，使用此組合期間按 Enter 的動作: 逐步進行競賽 QSO，或等同按下「傳送訊息」按鈕。</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="54"/>
@@ -4816,7 +4816,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="540"/>
         <source>Unable to invoke Stop Tx for pending JTTY text.</source>
-        <translation>無法對待發送的 JTTY 文字執行 Stop Tx。</translation>
+        <translation>無法對待發送的 JTTY 文字執行「停止發送」。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="555"/>
@@ -5855,7 +5855,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="977"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase right window. Double-click to erase both windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;清除 訊息視窗. 點擊兩次按鈕可清除接收及波段活動訊息視窗.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;清除接收訊息視窗. 點擊兩次按鈕可清除接收及波段活動訊息視窗.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="980"/>
@@ -6187,7 +6187,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;選擇 &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; 以手動選擇呼叫者。&lt;/p&gt;&lt;p&gt;選擇 &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; 以自動回應對您 CQ 的第一個解碼回覆。&lt;/p&gt;&lt;p&gt;選擇 &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; 以自動回應在 ARRL International Digital Contest 中得分最高的回覆,或一般情況下最遠的電台(若其訊息含有有效的網格)。&lt;/p&gt;&lt;p&gt;選擇 &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; 以自動回應對您 CQ 最強電台的回覆。&lt;/p&gt;&lt;p&gt;選擇 &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; 以自動回應對您 CQ 最弱電台的回覆。&lt;/p&gt;&lt;p&gt;當 CQ 或 QRZ 等待發送時,可在接收時段之前或期間啟用「Enable Tx」。只有在該時段啟用後解碼到的符合條件直接呼叫者,才能取代等待中的發射;較早的呼叫者不會被保留。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;選擇 &lt;span style=&quot; font-weight:600;&quot;&gt;CQ：無&lt;/span&gt; 以手動選擇呼叫者。&lt;/p&gt;&lt;p&gt;選擇 &lt;span style=&quot; font-weight:600;&quot;&gt;CQ：第一個&lt;/span&gt; 以自動回應對您 CQ 的第一個解碼回覆。&lt;/p&gt;&lt;p&gt;選擇 &lt;span style=&quot; font-weight:600;&quot;&gt;CQ：最遠距離&lt;/span&gt; 以自動回應在 ARRL International Digital Contest 中得分最高的回覆,或一般情況下最遠的電台(若其訊息含有有效的網格)。&lt;/p&gt;&lt;p&gt;選擇 &lt;span style=&quot; font-weight:600;&quot;&gt;CQ：最大 dB&lt;/span&gt; 以自動回應對您 CQ 最強電台的回覆。&lt;/p&gt;&lt;p&gt;選擇 &lt;span style=&quot; font-weight:600;&quot;&gt;CQ：最小 dB&lt;/span&gt; 以自動回應對您 CQ 最弱電台的回覆。&lt;/p&gt;&lt;p&gt;當 CQ 或 QRZ 等待發送時,可在接收時段之前或期間開啟「啟用發送」。只有在該時段啟用後解碼到的符合條件直接呼叫者,才能取代等待中的發射;較早的呼叫者不會被保留。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1762"/>
@@ -6218,7 +6218,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2032"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 30 s and Submode B.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切換到 T/R 30 s 和 Submode B.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切換到 T/R 30 s 和子模式 B。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2035"/>
@@ -6332,7 +6332,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="3436"/>
         <source>FT8 QRG8 in kHz.</source>
-        <translation></translation>
+        <translation>FT8 QRG8，單位為 kHz。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3461"/>
@@ -6357,37 +6357,37 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="3537"/>
         <source>FT8 QRG7 in kHz.</source>
-        <translation></translation>
+        <translation>FT8 QRG7，單位為 kHz。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3571"/>
         <source>FT8 QRG6 in kHz.</source>
-        <translation></translation>
+        <translation>FT8 QRG6，單位為 kHz。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3605"/>
         <source>FT8 QRG5 in kHz.</source>
-        <translation></translation>
+        <translation>FT8 QRG5，單位為 kHz。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3639"/>
         <source>FT8 QRG4 in kHz.</source>
-        <translation></translation>
+        <translation>FT8 QRG4，單位為 kHz。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3673"/>
         <source>FT8 QRG3 in kHz.</source>
-        <translation></translation>
+        <translation>FT8 QRG3，單位為 kHz。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3707"/>
         <source>FT8 QRG2 in kHz.</source>
-        <translation></translation>
+        <translation>FT8 QRG2，單位為 kHz。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3741"/>
         <source>FT8 QRG1 in kHz.</source>
-        <translation></translation>
+        <translation>FT8 QRG1，單位為 kHz。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3939"/>
@@ -6442,7 +6442,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="4053"/>
         <source>Now QueuedCall Exchange</source>
-        <translation>Now 佇列呼號 交換</translation>
+        <translation>現在 佇列呼號 交換</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4056"/>
@@ -6783,7 +6783,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="1210"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Wait &amp;amp; Call On/Off. Right-click to clear the DX Call box.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切換等待 &amp;amp; 呼叫 啟用/停用. 按右鍵以清除DX呼叫框.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切換等待 &amp;amp; 呼叫 啟用/停用. 按右鍵以清除 DX 呼號框.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2159"/>
@@ -7134,13 +7134,13 @@ Yellow when too low</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1573"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this to call CQ on the &amp;quot;Tx CQ&amp;quot; frequency. Rx will be on the current frequency and the CQ message wiill include the current Rx frequency so callers know which frequency to reply on.&lt;/p&gt;&lt;p&gt;Not available to nonstandard callsign holders.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;勾選此項以在「Tx CQ」頻率上呼叫 CQ。接收將在目前頻率上,且 CQ 訊息會包含目前的接收頻率,讓呼叫者知道要在哪個頻率回覆。&lt;/p&gt;&lt;p&gt;不適用於非標準呼號持有者。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;勾選此項以在「發送 CQ」頻率上呼叫 CQ。接收將在目前頻率上,且 CQ 訊息會包含目前的接收頻率,讓呼叫者知道要在哪個頻率回覆。&lt;/p&gt;&lt;p&gt;不適用於非標準呼號持有者。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1576"/>
         <source>Check this to call CQ on the &quot;Tx CQ&quot; frequency. Rx will be on the current frequency and the CQ message wiill include the current Rx frequency so callers know which frequency to reply on.
 Not available to nonstandard callsign holders.</source>
-        <translation>勾選此項以在「Tx CQ」頻率上呼叫 CQ。接收將在目前頻率上,且 CQ 訊息會包含目前的接收頻率,讓呼叫者知道要在哪個頻率回覆。
+        <translation>勾選此項以在「發送 CQ」頻率上呼叫 CQ。接收將在目前頻率上,且 CQ 訊息會包含目前的接收頻率,讓呼叫者知道要在哪個頻率回覆。
 不適用於非標準呼號持有者。</translation>
     </message>
     <message>
@@ -8573,7 +8573,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4136"/>
         <source>Enter sends, as chosen for the macro set in Edit macros. Run: CQ, then call + exchange, then TU and log. S&amp;P: my call, then exchange, then TU and log. Chat: like Send message, sending the Tx box with PTT off or ending the over with PTT on.</source>
-        <translation>Enter 鍵依「編輯巨集」中為巨集組設定的方式發送。Run：先 CQ，再呼號 + 交換資訊，然後 TU 並記錄。S&amp;P：先送我的呼號，再交換資訊，然後 TU 並記錄。Chat：同「發送訊息」，PTT 關閉時送出 Tx 輸入框內容，PTT 開啟時結束本次發話。</translation>
+        <translation>Enter 鍵依「編輯巨集」中為巨集組設定的方式發送。Run：先 CQ，再呼號 + 交換資訊，然後 TU 並記錄。S&amp;P：先送我的呼號，再交換資訊，然後 TU 並記錄。聊天：同「傳送訊息」，PTT 關閉時送出 Tx 輸入框內容，PTT 開啟時結束本次發話。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4139"/>
@@ -9107,7 +9107,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5234"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation>電台模式已變更或無法套用。請啟用 Tx 或調諧，以在目前的頻率上恢復數位操作。</translation>
+        <translation>電台模式已變更或無法套用。請按「啟用發送」或「調諧」，以在目前的頻率上恢復數位操作。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5236"/>
@@ -9117,7 +9117,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
         <source>Radio mode not ready; Enable Tx is off</source>
-        <translation>電台模式未就緒；啟用 Tx 已關閉</translation>
+        <translation>電台模式未就緒；「啟用發送」已關閉</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
@@ -9764,12 +9764,12 @@ to ensure the signal is clean and not distorted.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5279"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation>所選的發送訊息無法編碼。已關閉「啟用 Tx」。請修改所選訊息或檢查電台設定後再試。</translation>
+        <translation>所選的發送訊息無法編碼。已關閉「啟用發送」。請修改所選訊息或檢查電台設定後再試。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5284"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation>Tx 訊息無法編碼；啟用 Tx 已關閉</translation>
+        <translation>發送訊息無法編碼；「啟用發送」已關閉</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6042"/>
@@ -9878,7 +9878,7 @@ WSJT-X 不會在與 WSPR 子頻段
 Auto Seq would get stuck in an endless loop.</source>
         <translation>兩個使用非標準呼號的電台之間無法完成 QSO。
 
-Auto Seq 會陷入無限迴圈。</translation>
+「自動完成通聯」會陷入無限迴圈。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10421"/>
@@ -10305,10 +10305,10 @@ Click the MSK144 mode button to re-enable the Tx even/1st
 checkbox, or choose another station.</source>
         <translation>此電台與你在同一個時槽發射。
 
-當「Tx even/1st」核取方塊停用時，如果雙方都在偶數/第一
+當「發送偶數/第一」核取方塊停用時，如果雙方都在偶數/第一
 或都在奇數/第二時槽發射，就不能開始 QSO。
 
-按一下 MSK144 模式按鈕可重新啟用「Tx even/1st」
+按一下 MSK144 模式按鈕可重新啟用「發送偶數/第一」
 核取方塊，或選擇其他電台。</translation>
     </message>
     <message>
@@ -10319,7 +10319,7 @@ To do so, check &apos;Special operating activity&apos; and
 &apos;EU VHF Contest&apos; on the Settings | Advanced tab.</source>
         <translation>是否要切換到 EU VHF 競賽模式？
 
-若要切換，請在「設定 | 進階」分頁勾選「特殊操作活動」和
+若要切換，請在「設定 | 進階設定」分頁勾選「特殊操作活動」和
 「EU VHF Contest」。</translation>
     </message>
     <message>
@@ -10950,7 +10950,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16998"/>
         <source>SuperFox Tx stopped: invalid message tokens.</source>
-        <translation>SuperFox Tx 已停止：訊息 token 無效。</translation>
+        <translation>SuperFox Tx 已停止：訊息符記無效。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17001"/>
@@ -11020,7 +11020,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12827"/>
         <source>Are you sure you want to erase the list of Q65 callers?</source>
-        <translation>是否確定要清除 Q65呼叫者表?</translation>
+        <translation>是否確定要清除 Q65 呼叫者清單？</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12836"/>
@@ -11302,7 +11302,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1518"/>
         <source>FT8: a priori decoding with the callsigns already heard (JTDX hint decoding).</source>
-        <translation>FT8：以已聽到的呼號進行先驗解碼（JTDX hint 解碼）。</translation>
+        <translation>FT8：以已聽到的呼號進行先驗解碼（JTDX 提示解碼）。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1530"/>
@@ -11869,22 +11869,22 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2662"/>
         <source>Wanted (W&amp;P) and DXpedition lists…</source>
-        <translation>Wanted（W&amp;P）與 DXpedition 清單…</translation>
+        <translation>需求（W&amp;P）與 DXpedition 清單…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2666"/>
         <source>Wanted and DXpedition</source>
-        <translation>Wanted 與 DXpedition</translation>
+        <translation>需求與 DXpedition</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2669"/>
         <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>每行一個項目：呼號（K1ABC）、加星號的字首（3Y*）、加引號的 DXCC 實體（&quot;Bouvet&quot;）或 4 字元網格（JN70）。它們的解碼會套用 Wanted 或 DXpedition 顏色（設定 › 顏色）。</translation>
+        <translation>每行一個項目：呼號（K1ABC）、加星號的字首（3Y*）、加引號的 DXCC 實體（&quot;Bouvet&quot;）或 4 字元網格（JN70）。它們的解碼會套用需求或 DXpedition 顏色（設定 › 顏色）。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2676"/>
         <source>Wanted (W&amp;P)</source>
-        <translation>Wanted（W&amp;P）</translation>
+        <translation>需求（W&amp;P）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2681"/>
@@ -11894,7 +11894,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2688"/>
         <source>Remove an entry from the Wanted list when its QSO is logged (callsign, country, locator; prefixes with * stay)</source>
-        <translation>QSO 記入日誌後，從 Wanted 清單移除該項目（呼號、國家、網格；帶 * 的字首會保留）</translation>
+        <translation>QSO 記入日誌後，從需求清單移除該項目（呼號、國家、網格；帶 * 的字首會保留）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2717"/>
@@ -12164,7 +12164,7 @@ NBMODES 可透過 CAT 關閉它（Hamlib：IC-7300、IC-9700、IC-7610 及其他
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3121"/>
         <source>Astro window open</source>
-        <translation>Astro 視窗已開啟</translation>
+        <translation>天文資料視窗已開啟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3136"/>
@@ -12495,7 +12495,7 @@ Details are in the verbose log (COLLAUDO lines).</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4046"/>
         <source>CQRLOG connection — leave empty for the default socket, or enter host:port (e.g. 127.0.0.1:3306) or a UNIX socket path. CQRLOG must be open.</source>
-        <translation>CQRLOG 連線 — 留空使用預設 socket，或輸入 host:port（例如 127.0.0.1:3306）或 UNIX socket 路徑。CQRLOG 必須已開啟。</translation>
+        <translation>CQRLOG 連線 — 留空使用預設通訊端，或輸入 host:port（例如 127.0.0.1:3306）或 UNIX 通訊端路徑。CQRLOG 必須已開啟。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4054"/>
@@ -13499,7 +13499,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5831"/>
         <source>Settings › Frequencies › Station information</source>
-        <translation>設定 › 頻率 › 電台資訊</translation>
+        <translation>設定 › 頻率 › 電臺相關資料</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5833"/>
@@ -13616,7 +13616,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6081"/>
         <source>I continue with OpenSky anonymously (reduced limits). With OAuth2 credentials (client ID and secret) the limits go up.</source>
-        <translation>改以匿名方式使用 OpenSky(限制較低)。使用 OAuth2 憑證(client ID 與 secret)可提高限制。</translation>
+        <translation>改以匿名方式使用 OpenSky(限制較低)。使用 OAuth2 憑證(用戶端 ID 與密鑰)可提高限制。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6088"/>
@@ -13631,12 +13631,12 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6101"/>
         <source>Client ID</source>
-        <translation>Client ID</translation>
+        <translation>用戶端 ID</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6103"/>
         <source>Client secret</source>
-        <translation>Client secret</translation>
+        <translation>用戶端密鑰</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6105"/>
@@ -13687,7 +13687,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6271"/>
         <source>Doppler %1 Hz (144) · %2 Hz (432)</source>
-        <translation>Doppler %1 Hz (144) · %2 Hz (432)</translation>
+        <translation>都卜勒 %1 Hz (144) · %2 Hz (432)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6273"/>
@@ -13969,7 +13969,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6889"/>
         <source>CPU load about double (Raspberry Pi: not advised in Q65 Deep).</source>
-        <translation>CPU 負載約加倍(Raspberry Pi:Q65 Deep 不建議)。</translation>
+        <translation>CPU 負載約加倍(Raspberry Pi:不建議使用 Q65 深度解碼)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6893"/>
@@ -14110,7 +14110,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7249"/>
         <source>Fresnel corridor (from the IC8TEM–DX axis)</source>
-        <translation>Fresnel 走廊(自 IC8TEM–DX 軸線起算)</translation>
+        <translation>菲涅耳 走廊(自 IC8TEM–DX 軸線起算)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7250"/>
@@ -14286,12 +14286,12 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7830"/>
         <source>Update by itself and restart (only when not transmitting and Enable Tx is off)</source>
-        <translation>自行更新並重新啟動(僅在未發射且「啟用 Tx」關閉時)</translation>
+        <translation>自行更新並重新啟動(僅在未發射且「啟用發送」關閉時)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7835"/>
         <source>Test versions (drafts, need the token)</source>
-        <translation>測試版本(草稿,需要 token)</translation>
+        <translation>測試版本(草稿,需要權杖)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7836"/>
@@ -14316,12 +14316,12 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7844"/>
         <source>GitHub token:</source>
-        <translation>GitHub token:</translation>
+        <translation>GitHub 權杖:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7846"/>
         <source>Test versions are draft releases, visible only to the author and the collaborators. To see them NBMODES needs a personal GitHub token: github.com › Settings › Developer settings › Fine-grained tokens, repository NBMODES-IC8TEM only, permission Contents: Read and write (GitHub shows drafts only to those who can write). The token stays only in the system keychain.</source>
-        <translation>測試版本是草稿發行版,只有作者與協作者看得到。NBMODES 需要個人 GitHub token 才能看到它們:github.com › Settings › Developer settings › Fine-grained tokens,僅限 NBMODES-IC8TEM 儲存庫,權限 Contents: Read and write(GitHub 只對有寫入權限者顯示草稿)。token 只保存在系統金鑰鏈中。</translation>
+        <translation>測試版本是草稿發行版,只有作者與協作者看得到。NBMODES 需要個人 GitHub 權杖(token)才能看到它們:github.com › Settings › Developer settings › Fine-grained tokens,僅限 NBMODES-IC8TEM 儲存庫,權限 Contents: Read and write(GitHub 只對有寫入權限者顯示草稿)。權杖只保存在系統金鑰鏈中。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7855"/>
@@ -14338,12 +14338,12 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7868"/>
         <source>GitHub token</source>
-        <translation>GitHub token</translation>
+        <translation>GitHub 權杖</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7868"/>
         <source>The system keychain is not available: the token was not saved.</source>
-        <translation>系統金鑰鏈無法使用:token 未儲存。</translation>
+        <translation>系統金鑰鏈無法使用:權杖未儲存。</translation>
     </message>
     <message numerus="yes">
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7939"/>
@@ -14707,12 +14707,12 @@ UDP 伺服器 %2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15045"/>
         <source>Reference spectrum measurement stopped; Ref Spec is available</source>
-        <translation>參考頻譜量測已停止;Ref Spec 可用</translation>
+        <translation>參考頻譜量測已停止;「參考頻譜」可用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15046"/>
         <source>Reference spectrum saved; Ref Spec is available</source>
-        <translation>參考頻譜已儲存;Ref Spec 可用</translation>
+        <translation>參考頻譜已儲存;「參考頻譜」可用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15047"/>
@@ -14912,7 +14912,7 @@ UDP 伺服器 %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;將 DX 呼號加入忽略清單&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;在資料庫中查詢呼號,產生標準訊息&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;監聽&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;切換「啟用 Tx」&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;切換「啟用發送」&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;開啟 .wav 檔&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;變更操作員&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;開啟「記錄 QSO」視窗&lt;/td&gt;&lt;/tr&gt;
@@ -15058,7 +15058,7 @@ UDP 伺服器 %2:%3</translation>
     &lt;td&gt;&lt;b&gt;點兩下&lt;/b&gt;將第二個呼號複製到 DX 呼號、網格複製到 DX 網格,並將 Rx&lt;br/&gt;
         與 Tx 頻率改為解碼訊號的頻率,同時產生標準訊息。&lt;br/&gt;
         按住 &lt;b&gt;Alt&lt;/b&gt; 可避免&lt;b&gt;點兩下&lt;/b&gt;時啟用 Tx。&lt;br/&gt;
-        如果已勾選&lt;b&gt;保持 Tx 頻率&lt;/b&gt;,或訊息中第一個呼號是你自己的&lt;br/&gt;
+        如果已勾選&lt;b&gt;保持發送頻率&lt;/b&gt;,或訊息中第一個呼號是你自己的&lt;br/&gt;
         呼號,除非按住 &lt;b&gt;Ctrl&lt;/b&gt;,否則 Tx 頻率不會變更。
     &lt;/td&gt;
   &lt;/tr&gt;
@@ -15100,15 +15100,15 @@ UDP 伺服器 %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Tx 偶數/第一:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;發送偶數/第一:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;按右鍵&lt;/b&gt;切換核取方塊的啟用/停用。&lt;br/&gt;
         Fox 與 Hound 模式會鎖定所需的時序。
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;啟用 Tx 按鈕:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;啟用發送按鈕:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;點一下&lt;/b&gt;開啟/關閉自動 Tx 模式。&lt;br/&gt;
-        選擇 CQ: None 以外的任何 CQ 回應模式後,&lt;br/&gt;
+        選擇「CQ：無」以外的任何 CQ 回應模式後,&lt;br/&gt;
         &lt;b&gt;按右鍵&lt;/b&gt;開啟/關閉 Wait &amp; Pounce。
     &lt;/td&gt;
   &lt;/tr&gt;
@@ -15116,7 +15116,7 @@ UDP 伺服器 %2:%3</translation>
     &lt;td align=&quot;right&quot;&gt;清除按鈕:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;點一下&lt;/b&gt;清除 Rx 頻率視窗。&lt;br/&gt;
         &lt;b&gt;點兩下&lt;/b&gt;清除 Rx 頻率與頻段活動視窗。&lt;br/&gt;
-        如果已勾選&lt;b&gt;替代清除按鈕行為&lt;/b&gt;:&lt;br/&gt;
+        如果已勾選&lt;b&gt;備用擦除按鈕行為&lt;/b&gt;:&lt;br/&gt;
         &lt;b&gt;點一下&lt;/b&gt;清除頻段活動視窗。&lt;br/&gt;
         &lt;b&gt;按右鍵&lt;/b&gt;清除 Rx 頻率視窗。&lt;br/&gt;
         &lt;b&gt;點兩下&lt;/b&gt;清除 Rx 頻率與頻段活動視窗。
@@ -15256,7 +15256,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="896"/>
         <source>Enable a selection category in Settings &gt; Advanced &gt; Best S+P.</source>
-        <translation>請在 設定 &gt; 進階 &gt; Best S+P 中啟用一個選擇類別。</translation>
+        <translation>請在 設定 &gt; 進階設定 &gt; Best S+P 中啟用一個選擇類別。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="902"/>
@@ -15342,14 +15342,14 @@ If other WSJT-X instances share this log, they lose these contacts too.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4554"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4573"/>
         <source>Pwr TX</source>
-        <translation>Pwr TX</translation>
+        <translation>TX 功率</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13350"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1385"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4554"/>
         <source>Vol TX</source>
-        <translation>Vol TX</translation>
+        <translation>TX 音量</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13364"/>
@@ -15437,7 +15437,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation>解碼完成後,先選擇新的 DXCC 實體,再選擇此頻段尚未通聯的呼號。請在開始 QSO 前、Wait &amp; Call 與 Wait &amp; Pounce 都未啟用時待命。啟用其中任一個都會取消 Best S+P;直接回覆照常繼續。調整 Rx 與 Tx 音訊頻率不會取消待命。選擇方式在 設定 &gt; 進階 &gt; Best S+P 中設定。醒目標示顏色、啟用的規則與規則順序不影響選擇。已通聯比對依照「顏色」中的「依模式醒目標示」與「包含額外 WAE 實體」。待命兩分鐘後逾時。</translation>
+        <translation>解碼完成後,先選擇新的 DXCC 實體,再選擇此頻段尚未通聯的呼號。請在開始 QSO 前、Wait &amp; Call 與 Wait &amp; Pounce 都未啟用時待命。啟用其中任一個都會取消 Best S+P;直接回覆照常繼續。調整 Rx 與 Tx 音訊頻率不會取消待命。選擇方式在 設定 &gt; 進階設定 &gt; Best S+P 中設定。醒目標示顏色、啟用的規則與規則順序不影響選擇。已通聯比對依照「顏色」中的「依模式醒目提示顯示」與「包括額外的 WAE 實體」。待命兩分鐘後逾時。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="914"/>
@@ -15766,7 +15766,7 @@ Send Claude the file:
 Step: %4 · try %5 of %6
 Last message sent: %7
 Click: select · right click: close, repeat, back to queue</source>
-        <translation>Slot %1:%2%3
+        <translation>時槽 %1:%2%3
 步驟:%4 · 第 %5 次嘗試,共 %6 次
 最後發送的訊息:%7
 點擊:選取 · 右鍵:結束、重複、放回佇列</translation>
@@ -15788,7 +15788,7 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="573"/>
         <source>▶ slot %1 %2 %3 · try %4/%5</source>
-        <translation>▶ slot %1 %2 %3 · 嘗試 %4/%5</translation>
+        <translation>▶ 時槽 %1 %2 %3 · 嘗試 %4/%5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="574"/>
@@ -15798,32 +15798,32 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="581"/>
         <source>▶ %1  slot 1 · try %2/%3</source>
-        <translation>▶ %1  slot 1 · 嘗試 %2/%3</translation>
+        <translation>▶ %1  時槽 1 · 嘗試 %2/%3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="612"/>
         <source>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer active&lt;/b&gt; · %1 slots of %2 in use · in queue &lt;b&gt;%3&lt;/b&gt; · QSOs in this session %4 · power per slot %5 dB</source>
-        <translation>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer 啟用中&lt;/b&gt; · 使用中 slot %1/%2 · 佇列中 &lt;b&gt;%3&lt;/b&gt; · 本次 QSO 數 %4 · 每個 slot 功率 %5 dB</translation>
+        <translation>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer 啟用中&lt;/b&gt; · 使用中時槽 %1/%2 · 佇列中 &lt;b&gt;%3&lt;/b&gt; · 本次 QSO 數 %4 · 每個時槽功率 %5 dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="615"/>
         <source>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer active&lt;/b&gt; · in queue &lt;b&gt;%1&lt;/b&gt; · QSOs in this session %2 · 1 slot (LZ2HV limits, FT8 Activity or 1 chosen)</source>
-        <translation>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer 啟用中&lt;/b&gt; · 佇列中 &lt;b&gt;%1&lt;/b&gt; · 本次 QSO 數 %2 · 1 個 slot(LZ2HV 限制、FT8 Activity 或選擇了 1)</translation>
+        <translation>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer 啟用中&lt;/b&gt; · 佇列中 &lt;b&gt;%1&lt;/b&gt; · 本次 QSO 數 %2 · 1 個時槽(LZ2HV 限制、FT8 Activity 或選擇了 1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="620"/>
         <source>Queue empty: CQ follows after the RR73 (Halt to stop)</source>
-        <translation>佇列已空:RR73 之後接著 CQ(按 Halt 停止)</translation>
+        <translation>佇列已空:RR73 之後接著 CQ(按「停止發送」停止)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="625"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation>TX 已停止(Halt、watchdog 或錯誤):按「啟用 TX」從 CQ 重新開始</translation>
+        <translation>TX 已停止(停止發送、看門狗或錯誤):按「啟用 TX」從 CQ 重新開始</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1102"/>
         <source>Close the slot of %1</source>
-        <translation>結束 %1 的 slot</translation>
+        <translation>結束 %1 的時槽</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1103"/>
@@ -17355,7 +17355,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../models/StationList.cpp" line="390"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation>發射時的轉頻器偏移,與接收時不同時使用(搭配 Split Operation Rig 或 Fake It)。與 RX 偏移相同 = 同 RX。</translation>
+        <translation>發射時的轉頻器偏移,與接收時不同時使用(搭配「異頻操作」中的「無線電設備控制」或「軟體虛擬」)。與 RX 偏移相同 = 同 RX。</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="413"/>
@@ -17614,19 +17614,19 @@ Error(%2): %3</source>
         <location filename="../Transceiver/TCITransceiver.cpp" line="193"/>
         <source>ProxyConnectionRefused</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Proxy 連線被拒絕</translation>
+        <translation>代理伺服器連線被拒絕</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="194"/>
         <source>ProxyConnectionClosed</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Proxy 連線已關閉</translation>
+        <translation>代理伺服器連線已關閉</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="195"/>
         <source>ProxyConnectionTimeout</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Proxy 連線逾時</translation>
+        <translation>代理伺服器連線逾時</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="196"/>
@@ -18208,7 +18208,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/widegraph.cpp" line="57"/>
         <source>Click: RX frequency&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;Right-click: TX DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+click: RX and TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Double-click: decode there (Deep)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: DF tolerance at maximum, centred at mid band</source>
-        <translation>按一下：RX 頻率&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;按右鍵：TX DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+按一下：RX 與 TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;按兩下：在該處解碼 (Deep)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS：DF 容差設為最大，置於頻段中央</translation>
+        <translation>按一下：RX 頻率&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;按右鍵：TX DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+按一下：RX 與 TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;按兩下：在該處解碼 (深度)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS：DF 容差設為最大，置於頻段中央</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="72"/>
@@ -19119,7 +19119,7 @@ this setting allows you to select which audio input will be used
     <message>
         <location filename="../Configuration.ui" line="1392"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Attempt to connect to the radio with these settings.&lt;/p&gt;&lt;p&gt;The button will turn green if the connection is successful or red if there is a problem.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;嘗試使用這些設定連接到無線電設備.如果連接成功,該按鈕將變為綠色; 如果有問題,則為紅色.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;嘗試使用這些設定連接到無線電設備。&lt;/p&gt;&lt;p&gt;如果連接成功，該按鈕將變為綠色；如果有問題，則變為紅色。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1395"/>
@@ -19197,7 +19197,7 @@ radio interface behave as expected.</source>
     <message>
         <location filename="../Configuration.ui" line="406"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you double-click a decode, copy the clicked call to the clipboard, also when the double-click only puts it in the Multi Answer or Hunt queue. Automatic selections (Multi Answer, Hunt, auto-sequence) never copy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;按兩下解碼訊息時，將點選的呼號複製到剪貼簿，即使按兩下只是將它加入 Multi Answer 或 Hunt 佇列也一樣。自動選擇（Multi Answer、Hunt、自動序列）一律不會複製。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;按兩下解碼訊息時，將點選的呼號複製到剪貼簿，即使按兩下只是將它加入 Multi Answer 或獵取佇列也一樣。自動選擇（Multi Answer、獵取、自動序列）一律不會複製。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="409"/>
@@ -19207,12 +19207,12 @@ radio interface behave as expected.</source>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;結束程式時不保留 DX Call 與 DX Grid：下次啟動時兩者皆為空白。切換設定會重新啟動程式，因此屆時也會清空。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;結束程式時不保留 DX 呼號與 DX 網格：下次啟動時兩者皆為空白。切換設定會重新啟動程式，因此屆時也會清空。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation>結束時清除 DX Call 與 DX Grid</translation>
+        <translation>結束時清除 DX 呼號與 DX 網格</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="841"/>
@@ -19242,7 +19242,7 @@ radio interface behave as expected.</source>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用接在序列埠狀態線上的常開式腳踏開關切換接收與發送，效果如同按下 Tune，但不送出音調。踩下即發送，放開即接收。腳踏開關的發送在 3 分鐘後停止。&lt;/p&gt;&lt;p&gt;適用於使用 Doppler 追蹤的手動 CW EME：將 Mode 設為 None，無線電設備設為 CW 並關閉 break-in。&lt;/p&gt;&lt;p&gt;WSJT-X 會在此連接埠上拉高 DTR，因此腳踏開關可將 DTR 接到輸入腳位，並以約 10k 的下拉電阻接地。請使用未同時用於 CAT 或 PTT 的連接埠。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用接在序列埠狀態線上的常開式腳踏開關切換接收與發送，效果如同按下「調諧」，但不送出音調。踩下即發送，放開即接收。腳踏開關的發送在 3 分鐘後停止。&lt;/p&gt;&lt;p&gt;適用於使用都卜勒追蹤的手動 CW EME：將「無線電操作模式」設為「無」，無線電設備設為 CW 並關閉 break-in。&lt;/p&gt;&lt;p&gt;WSJT-X 會在此連接埠上拉高 DTR，因此腳踏開關可將 DTR 接到輸入腳位，並以約 10k 的下拉電阻接地。請使用未同時用於 CAT 或 PTT 的連接埠。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
@@ -19530,7 +19530,7 @@ both here.</source>
     <message>
         <location filename="../Configuration.ui" line="474"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow automatic Doppler tracking and split/Fake It/XIT to correct the transmit frequency while transmitting, including corrections of tens of kHz on microwave bands.&lt;/p&gt;&lt;p&gt;This option does not allow nominal dial or band changes while transmitting or tuning. Leave it unchecked if your rig cannot accept frequency-setting CAT commands while transmitting; WSJT-X will then make one midpoint Doppler correction before transmission starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;允許自動 Doppler 追蹤與 split/Fake It/XIT 在發送期間修正發送頻率，包括微波頻段上數十 kHz 的修正。&lt;/p&gt;&lt;p&gt;此選項不允許在發送或調諧期間變更標稱頻率或頻段。若您的無線電設備在發送期間無法接受設定頻率的 CAT 指令，請勿勾選；此時 WSJT-X 會在發送開始前進行一次中點 Doppler 修正。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;允許自動都卜勒追蹤與異頻/軟體虛擬/XIT 在發送期間修正發送頻率，包括微波頻段上數十 kHz 的修正。&lt;/p&gt;&lt;p&gt;此選項不允許在發送或調諧期間變更標稱頻率或頻段。若您的無線電設備在發送期間無法接受設定頻率的 CAT 指令，請勿勾選；此時 WSJT-X 會在發送開始前進行一次中點都卜勒修正。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="477"/>
@@ -20337,7 +20337,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4644"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;North American VHF/UHF/Microwave contests and others in which a 4-character grid locator is the required exchange.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;北美 VHF/UHF/Microwave 競賽和其他需要交換的 4 個字元網格定位的競賽.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;北美 VHF/UHF/微波競賽，以及其他以 4 字元網格定位作為必要交換內容的競賽。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4647"/>
@@ -20364,7 +20364,7 @@ Right click for insert and delete options.</source>
         <location filename="../Configuration.ui" line="4751"/>
         <location filename="../Configuration.ui" line="4754"/>
         <source>EU VHF Contest</source>
-        <translation></translation>
+        <translation>EU VHF 競賽</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3711"/>
@@ -20579,7 +20579,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4800"/>
         <source>FT RU Exch:</source>
-        <translation></translation>
+        <translation>FT RU 交換:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4896"/>
@@ -20630,7 +20630,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="5147"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wanted callsigns, grids, prefixes and directional calls. This alert category uses the entries from &amp;quot;Highlight orange&amp;quot; and &amp;quot;Highlight blue&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;想要的呼號、網格、字首和定向呼叫。此警示類別使用「橘色標示」和「藍色標示」中的項目。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;想要的呼號、網格、字首和定向呼叫。此警示類別使用「突出顯示橙色」和「突出顯示藍色」中的項目。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5150"/>
@@ -20665,7 +20665,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="5336"/>
         <source>Alert categories above the line require to have the box &quot;Show DXCC, grid, and worked-before status&quot; on the General tab checked.</source>
-        <translation>分隔線以上的警示類別需要在「一般」頁勾選「顯示 DXCC、網格和已通聯狀態」。</translation>
+        <translation>分隔線以上的警示類別需要在「一般」頁勾選「顯示 DXCC、網格與曾經通聯狀態」。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5411"/>
@@ -21441,7 +21441,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="5385"/>
         <source>Enable Audio Alerts</source>
-        <translation>開啟 音訊警報</translation>
+        <translation>啟用音訊警報</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5244"/>
@@ -21489,12 +21489,12 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="5539"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;篩選器只用於 Wait and Pounce、CQ: First 等功能 (仍會顯示所有訊息).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;篩選器只用於 Wait and Pounce、CQ：第一個 等功能 (仍會顯示所有訊息).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5542"/>
         <source>Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed)</source>
-        <translation>篩選器只用於 Wait and Pounce、CQ: First 等功能 (仍會顯示所有訊息)</translation>
+        <translation>篩選器只用於 Wait and Pounce、CQ：第一個 等功能 (仍會顯示所有訊息)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5645"/>
@@ -21559,7 +21559,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3807"/>
         <source>Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors.</source>
-        <translation>已通聯比對依照「顏色」頁的「依模式標示」和「包含額外 WAE 實體」。</translation>
+        <translation>已通聯比對依照「顏色」頁的「依模式醒目提示顯示」和「包括額外的 WAE 實體」。</translation>
     </message>
 </context>
 <context>
@@ -22488,7 +22488,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="156"/>
         <source>Do not show the a priori tag (a1...a9) at the end of the line; &apos;?&apos; stays</source>
-        <translation>行尾不顯示 a priori 標籤 (a1...a9); 「?」保留</translation>
+        <translation>行尾不顯示先驗標籤 (a1...a9); 「?」保留</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="180"/>
@@ -22630,7 +22630,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="304"/>
         <source>Dec · UTC · t (s) · dB · ms · DF · Message</source>
-        <translation>Dec · UTC · t (s) · dB · ms · DF · 訊息</translation>
+        <translation>解碼 · UTC · t (s) · dB · ms · DF · 訊息</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="511"/>
@@ -22666,7 +22666,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="522"/>
         <source>the Dec number matches the red line on the spectrum; the ms column is the ping length</source>
-        <translation>Dec 編號對應頻譜上的紅線; ms 欄是 ping 的長度</translation>
+        <translation>「解碼」編號對應頻譜上的紅線; ms 欄是 ping 的長度</translation>
     </message>
 </context>
 <context>
@@ -22980,7 +22980,7 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="565"/>
         <source>Split operation</source>
-        <translation>分頻操作</translation>
+        <translation>異頻操作</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="579"/>
@@ -23337,7 +23337,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation>雙擊：將電台調到該處並將呼號填入 DX Call · 右鍵：發送 spot 到 DX cluster</translation>
+        <translation>雙擊：將電台調到該處並將呼號填入 DX 呼號 · 右鍵：發送 spot 到 DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
@@ -23387,7 +23387,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="119"/>
         <source>Sends the decodes with a locator or a CQ to PSK Reporter, on their real frequency. It also needs &quot;Enable PSK Reporter Spotting&quot; in Settings › Reporting. Leave it off if the SDR frequency is not exact: the spots would be public and wrong.</source>
-        <translation>將含有網格定位或 CQ 的解碼以其實際頻率傳送到 PSK Reporter。另外也需要在 設定 › 回報 中啟用「Enable PSK Reporter Spotting」。若 SDR 頻率不準確請保持關閉：spot 是公開的，會是錯誤的資料。</translation>
+        <translation>將含有網格定位或 CQ 的解碼以其實際頻率傳送到 PSK Reporter。另外也需要在 設定 › 回報 中勾選「啟用 PSK Reporter 回報」。若 SDR 頻率不準確請保持關閉：spot 是公開的，會是錯誤的資料。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="208"/>
