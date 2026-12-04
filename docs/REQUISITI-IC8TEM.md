@@ -202,6 +202,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | L2a | lingue dai sorgenti WSJT-X + JTDX + MSHV (attuale): JTDX importato il 4/12 (9047d929d), compilato nella 1.3.4-local | 70% | 70% | no | no |
 | L2b | ulteriori lingue (set YA-NEC/YAEC, fino a 37) | 0% | 0% | no | no |
 | L4 | manuale riscritto in tutte le lingue | 0% | 0% | no | no |
+| JTDX-2 | altre funzioni da JTDX 2.2.160-rc9 (4/12): filtri sui messaggi (nascondi messaggi liberi, solo CQ, nascondi contest e telemetria, nascondi il proprio continente); liste di paesi, prefissi e locatori cercati che si svuotano al log; filtri sui messaggi UDP verso gli altri programmi; bande programmate per FT8; spot su DXSummit | 0% | 0% | no⁵ | no |
 
 | T3 | misura RAM/CPU dei tre modi a banda larga insieme | 0% | 0% | no | no |
 | T4 | (ascolto banda larga, da chiarire) | 0% | 0% | no | no |
@@ -215,6 +216,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 ² B1: la voce di frequenza in sé non chiede collaudo; «sì» solo per usarla davvero in aria sulla banda.
 ³ R8/R9/S3-S6: niente TX, ma la verifica finale vuole la radio/SDR in ricezione.
 ⁴ AGC−60: nessun TX; si prova solo che il comando CAT abbassi il guadagno in RX.
+⁵ JTDX-2: non serve collaudo in aria, ma una prova a vista (righe nascoste, liste, UDP verso un altro programma, cambio banda all'ora, spot visibile su DXSummit).
 
 **Definizione dei due commit lingue (richiesta IC8TEM 3/12):**
 - **L2a (attuale)** — le lingue già presenti nei codici di compilazione di WSJT-X, JTDX e MSHV. **WSJT-X: 14 lingue già attive e compilate** in NBMODES (CMakeLists LANGUAGES: ca, da, de, en, en_GB, es, hu, it, ja, pl, ru, uk, zh, zh_TW — file in translations/wsjtx_*.ts, selezionabili via UiLanguage/L10nLoader). **Da aggiungere**: le lingue che JTDX e MSHV hanno in più (dai loro repo: JTDX tipicamente aggiunge fr, cs, nl, pt, bg e varianti; MSHV aggiunge il bulgaro bg e altre), recuperando i loro .ts e mettendoli in LANGUAGES. Nota: le stringhe NUOVE di NBMODES (funzioni MSHV/IC8TEM) restano in inglese finché non tradotte a parte. Nessun collaudo RX/TX. **4/12 (9047d929d):** i 21 cataloghi dentro l'eseguibile di JTDX 2.2.160-rc9 estratti e importati con tools/import-jtdx-translations.py (solo stesso contesto, controlli su tag/entità/segnaposto/scorciatoie): 8 lingue nuove (fr 447, pt 488, pt_BR 479, sv 427, tr 437, et 465, hr 453, lv 170 voci) e voci vuote riempite in ca, hu, pl, ru, uk, zh, zh_TW; L10nLoader carica davvero pt_BR quando è scelto. Restano: lingue di MSHV (bg…), lupdate su tutte le lingue, traduzioni di base di Qt (qtbase_*.qm).
@@ -247,7 +249,7 @@ Fusione dei commit a lettera e a numero, dal più completo al meno. «Coll.» = 
 | 100% | **#13 chat EME** (emechat.com in Edge esterno + finestra Luna/Dgrd) — IN TESTA (richiesta IC8TEM 3/12) | sì | FATTO, compilato (1.2.3 a1c51f3, 1.3.0 e tutte le 1.3.x); resta la prova in aria |
 | 100% | #17 import CQRLOG + altri logbook · #18 wizard re-init · DGRD tr per banda · Layout finestra · AGC −60 dB (aggiornato 4/12) | no | FATTI |
 | 90% | correz. formattazione barra audio («Barre volumi», 1.3.0-local 46f048a e successive) | no | da provare |
-| 0% | G5 Impostazioni bozzetto · R6/R8/R9 · L2/L4 (L2a 70%) · T3/T4 · S3/S4/S6 · U7 MiChiama · benchmark WAV fine progetto | varia | DA FARE |
+| 0% | G5 Impostazioni bozzetto · R6/R8/R9 · L2/L4 (L2a 70%) · T3/T4 · S3/S4/S6 · U7 MiChiama · JTDX-2 (filtri messaggi, liste cercati, filtri UDP, bande programmate FT8, spot DXSummit) · benchmark WAV fine progetto | varia | DA FARE |
 
 Media complessiva: **70%**.
 
