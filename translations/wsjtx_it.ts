@@ -17563,6 +17563,22 @@ e i campi della Griglia DX quando viene inviato un messaggio di testo libero o 7
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ripristina la finestra da minimizzata se viene accettata una richiesta UDP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
+        <source>Do not send low-confidence (?) decodes over UDP</source>
+        <translation>Non mandare via UDP le decodifiche incerte (?)</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Decodes marked with ? (low confidence) are shown here but not sent to the other programs over UDP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Le decodifiche segnate con ? (incerte) si vedono qui ma non vengono mandate agli altri programmi via UDP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Send over UDP only CQ and messages to me</source>
+        <translation>Manda via UDP solo i CQ e i messaggi per me</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send over UDP only CQ (and QRZ) calls and messages that contain my callsign; the other decodes stay in this program.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Manda via UDP solo i CQ (e i QRZ) e i messaggi con il mio nominativo; le altre decodifiche restano in questo programma.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <location filename="../Configuration.ui" line="2592"/>
         <source>Accepted UDP request restores window</source>
         <translation>Richieste UDP accettate ripristinano la finestra</translation>

@@ -2828,6 +2828,27 @@ comments field.</string>
               </property>
              </widget>
             </item>
+            <!-- IC8TEM-Claude (4/12, da JTDX): filtri sulle decodifiche mandate via UDP -->
+            <item>
+             <widget class="QCheckBox" name="udp_no_low_confidence_check_box">
+              <property name="toolTip">
+               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Decodes marked with ? (low confidence) are shown here but not sent to the other programs over UDP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+              </property>
+              <property name="text">
+               <string>Do not send low-confidence (?) decodes over UDP</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QCheckBox" name="udp_cq_and_me_only_check_box">
+              <property name="toolTip">
+               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send over UDP only CQ (and QRZ) calls and messages that contain my callsign; the other decodes stay in this program.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+              </property>
+              <property name="text">
+               <string>Send over UDP only CQ and messages to me</string>
+              </property>
+             </widget>
+            </item>
            </layout>
           </item>
          </layout>

@@ -332,6 +332,9 @@ public:
   bool clear_DXcall () const;
   bool highlight_DXgrid () const;
   bool clear_DXgrid () const;
+  // IC8TEM-Claude (4/12, da JTDX): filtri sulle decodifiche mandate via UDP agli altri programmi
+  bool udp_no_low_confidence () const;
+  bool udp_cq_and_me_only () const;
   bool clear_dx_on_exit () const;   // IC8TEM-Claude (4/12, da JTDX): DX Call e DX Grid vuoti all'uscita
   bool erase_BandActivity () const;
   bool set_RXtoTX () const;

@@ -14201,6 +14201,20 @@ void MainWindow::postDecode (bool is_new, QString const& message)
   if (no_decodes_to_UDP) return;  // Don't send decoded messages to messageClient after a band change
   if (filtered) return;           // Don't send filtered messages to messageClient
   if (message.contains("$VERIFY$")) return;   // Don't send SuperFox OTP messages to messageClient
+  // IC8TEM-Claude (4/12, da JTDX): filtri sulle decodifiche mandate agli altri programmi
+  if (m_config.udp_no_low_confidence () || m_config.udp_cq_and_me_only ())
+    {
+      DecodedText const d {message};
+      if (m_config.udp_no_low_confidence () && d.isLowConfidence ()) return;
+      if (m_config.udp_cq_and_me_only ())
+        {
+          auto const words = d.message ().split (' ', SkipEmptyParts);
+          auto const my = m_config.my_callsign ();
+          bool const cq = !words.isEmpty () && (words.front ().startsWith ("CQ") || words.front () == "QRZ");
+          bool const toMe = !my.isEmpty () && (' ' + d.message () + ' ').contains (' ' + my + ' ');
+          if (!cq && !toMe) return;
+        }
+    }
   auto const& decode = message.trimmed ();
   auto const& parts = decode.left (22).split (' ', SkipEmptyParts);
   if (parts.size () >= 5)

@@ -1285,6 +1285,8 @@ private:
   bool accept_udp_requests_;
   bool udpWindowToFront_;
   bool udpWindowRestore_;
+  bool udp_no_low_confidence_;   // IC8TEM-Claude (4/12, da JTDX)
+  bool udp_cq_and_me_only_;   // IC8TEM-Claude (4/12, da JTDX)
   DataMode data_mode_;
   bool bLowSidelobes_;
   bool sortAlphabetically_;
@@ -1493,6 +1495,8 @@ bool Configuration::broadcast_to_cloudlog () const {return m_->bCloudLog_;}
 bool Configuration::lowSidelobes() const {return m_->bLowSidelobes_;}
 bool Configuration::udpWindowToFront () const {return m_->udpWindowToFront_;}
 bool Configuration::udpWindowRestore () const {return m_->udpWindowRestore_;}
+bool Configuration::udp_no_low_confidence () const {return m_->udp_no_low_confidence_;}
+bool Configuration::udp_cq_and_me_only () const {return m_->udp_cq_and_me_only_;}
 Bands * Configuration::bands () {return &m_->bands_;}
 Bands const * Configuration::bands () const {return &m_->bands_;}
 StationList * Configuration::stations () {return &m_->stations_;}
@@ -2931,6 +2935,8 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     ui_->accept_udp_requests_check_box,
     ui_->udpWindowToFront,
     ui_->udpWindowRestore,
+    ui_->udp_no_low_confidence_check_box,   // IC8TEM-Claude (4/12, da JTDX)
+    ui_->udp_cq_and_me_only_check_box,
     ui_->enable_n1mm_broadcast_check_box,
     ui_->n1mm_server_name_line_edit,
     ui_->n1mm_server_port_spin_box,
@@ -3830,6 +3836,8 @@ void Configuration::impl::initialize_models ()
   ui_->enable_n1mm_broadcast_check_box->setChecked (broadcast_to_n1mm_);
   ui_->udpWindowToFront->setChecked(udpWindowToFront_);
   ui_->udpWindowRestore->setChecked(udpWindowRestore_);
+  ui_->udp_no_low_confidence_check_box->setChecked (udp_no_low_confidence_);   // IC8TEM-Claude (4/12, da JTDX)
+  ui_->udp_cq_and_me_only_check_box->setChecked (udp_cq_and_me_only_);
   ui_->calibration_intercept_spin_box->setValue (calibration_.intercept);
   ui_->calibration_slope_ppm_spin_box->setValue (calibration_.slope_ppm);
   ui_->rbLowSidelobes->setChecked(bLowSidelobes_);
@@ -4348,6 +4356,8 @@ void Configuration::impl::read_settings ()
   accept_udp_requests_ = settings_->value ("AcceptUDPRequests", false).toBool ();
   udpWindowToFront_ = settings_->value ("udpWindowToFront",false).toBool ();
   udpWindowRestore_ = settings_->value ("udpWindowRestore",false).toBool ();
+  udp_no_low_confidence_ = settings_->value ("NBM/UdpNoLowConfidence", false).toBool ();   // IC8TEM-Claude (4/12, da JTDX)
+  udp_cq_and_me_only_ = settings_->value ("NBM/UdpCqAndMeOnly", false).toBool ();
   calibration_.intercept = settings_->value ("CalibrationIntercept", 0.).toDouble ();
   calibration_.slope_ppm = settings_->value ("CalibrationSlopePPM", 0.).toDouble ();
   sortAlphabetically_ = settings_->value("SortAlphabetically",true).toBool ();
@@ -4658,6 +4668,8 @@ void Configuration::impl::write_settings ()
   settings_->setValue ("AcceptUDPRequests", accept_udp_requests_);
   settings_->setValue ("udpWindowToFront", udpWindowToFront_);
   settings_->setValue ("udpWindowRestore", udpWindowRestore_);
+  settings_->setValue ("NBM/UdpNoLowConfidence", udp_no_low_confidence_);   // IC8TEM-Claude (4/12, da JTDX)
+  settings_->setValue ("NBM/UdpCqAndMeOnly", udp_cq_and_me_only_);
   settings_->setValue ("CalibrationIntercept", calibration_.intercept);
   settings_->setValue ("CalibrationSlopePPM", calibration_.slope_ppm);
   settings_->setValue ("SortAlphabetically", sortAlphabetically_);
@@ -5516,6 +5528,8 @@ void Configuration::impl::accept ()
 
   udpWindowToFront_ = ui_->udpWindowToFront->isChecked ();
   udpWindowRestore_ = ui_->udpWindowRestore->isChecked ();
+  udp_no_low_confidence_ = ui_->udp_no_low_confidence_check_box->isChecked ();   // IC8TEM-Claude (4/12, da JTDX)
+  udp_cq_and_me_only_ = ui_->udp_cq_and_me_only_check_box->isChecked ();
 
   if (macros_.stringList () != next_macros_.stringList ())
     {
