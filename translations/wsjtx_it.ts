@@ -4949,7 +4949,7 @@ Clic: seleziona · tasto destro: rispondi subito, togli</translation>
     </message>
     <message>
         <source>Worked = whole band group (HF / VHF-up)</source>
-        <translation>Lavorato = tutto il gruppo di bande (HF / VHF-up)</translation>
+        <translation>Lavorato = gruppo di bande (HF / VHF-up)</translation>
     </message>
     <message>
         <source>A station worked on any HF band (1.8-28 MHz) counts as worked on all HF bands; the same for 50 MHz and up. Used by Hide/Ignore worked before and by the new-call colours. From 50 MHz up a station that is a new DXCC or a new locator on this band is never counted as worked. 8 m (40 MHz) stays band by band.</source>
