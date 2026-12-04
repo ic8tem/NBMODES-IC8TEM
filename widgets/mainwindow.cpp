@@ -2156,12 +2156,29 @@ MainWindow::MainWindow(QDir const& temp_directory,
           auto * a = sub->addAction (text);
           a->setCheckable (true);
           a->setChecked (m_settings->value (key, def).toBool ());
+          a->setData (QVariantList {QString::fromLatin1 (key), def});
           connect (a, &QAction::toggled, this, [this, key] (bool on) {
               m_settings->setValue (key, on);
               nbmApplyWorkedStyle ();
             });
           return a;
         };
+      // IC8TEM-Claude (4/12, C13 revisione): le stesse chiavi si cambiano anche dalla scheda Notifiche
+      // (ora anche «Highlight other standard messages» = NBM/ColorEveryLine): all'apertura il menu
+      // rilegge le spunte, se no restavano vecchie e il primo clic riscriveva lo stesso valore
+      connect (sub, &QMenu::aboutToShow, this, [this, sub] {
+          for (auto * a : sub->actions ())
+            {
+              auto const d = a->data ().toList ();
+              if (!a->isCheckable () || d.size () != 2) continue;
+              QSignalBlocker block {a};
+              auto on = m_settings->value (d[0].toString (), d[1]).toBool ();
+              // sottolineato vale solo senza barrato (come nbmApplyWorkedStyle e la scheda Notifiche)
+              if (d[0].toString () == QLatin1String {"NBM/WorkedUnderline"})
+                on = on && !m_settings->value ("NBM/WorkedStrike", true).toBool ();
+              a->setChecked (on);
+            }
+        });
       add (tr ("Colour every line (CQ, reports, RRR, 73)"), "NBM/ColorEveryLine", false);
       sub->addSeparator ();
       add (tr ("Green background"), "NBM/WorkedBackground", false);

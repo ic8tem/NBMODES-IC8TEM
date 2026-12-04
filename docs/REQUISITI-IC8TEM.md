@@ -19,7 +19,7 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 | B1 | bande nuove (4m FT4 70194) | ~95% | compilare/usare davvero in aria | da verificare |
 | C16 | «lavorati» per gruppo di bande | 95% | prova col tuo log | — |
 | D11 | riduzione candidati FT8 (PC lenti) | 95% | prova su PC lento | — |
-| C13 | Notifiche: 5 voci (Other std msg, RR73/73, invertiti, Markers, Show DX) | 90% | codice | — |
+| C13 | Notifiche: 4 voci (Other std msg, RR73/73, invertiti, Markers); Show DX tolta, non identificata (4/12) | 98% | prova a vista | — |
 | M1/M2/M4 | Multi Answer (slot simultanei, SMSG) | 90% | **bug sequenza slot** (serve NBMODES-verbose.log) + prova aria | 1.3.0 (con bug) |
 | T1 | meno RAM/CPU | 90% | misura sul tuo PC | 1.3.0 |
 | T2 | ascolto HF a banda larga | 90% | segnalazione | — |
@@ -111,7 +111,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | U4 spia del livello audio nel riquadro Stato (1.0.3) | 100% | 90% | da vedere in aria |
 | G4 popup del bozzetto Popup (13 voci) | 100% | 85% | 1-2, 4-8, 10-13 dalla rc4a; 3 LIVETROPOVHF e 9 SDRangel dalla rc5d (SDRangel da provare con il programma vero) |
 | W1 Caccia W&P+ | 98% | 98% | rc4o-rc5d; 1.0.1 dal registro del 1/12: chi chiama resta 4 periodi, QSO contato una volta, prove entro il watchdog; 2% = prova in aria |
-| C13 scheda Notifiche come JTDX. Mancano «Other standard message», RR73/73, invertiti, Markers, Show DX | 90% | 90% | rc5d; 1.0.1: scheda «Alerts» rinominata «Avvisi sonori» (c'erano due «Notifiche»); «non mostrarli» e «Nascondi gia' lavorati» sono la stessa opzione (verificato) |
+| C13 scheda Notifiche come JTDX. 4/12: aggiunte «Other standard message» (colore + evidenzia), RR73/73 (stessa spunta di Colori), testo/sfondo invertiti, Markers (rosso/blu/nascondi carattere AP/altri standard); Show DX tolta, non identificata | 98% | 90% | rc5d; 1.0.1: scheda «Alerts» rinominata «Avvisi sonori» (c'erano due «Notifiche»); «non mostrarli» e «Nascondi gia' lavorati» sono la stessa opzione (verificato) |
 | M1, M2, M4 Multi Answer di MSHV | 90% | 90% | rc5f coda e uno slot; 1.0.1 slot simultanei FT8 come il Fox, SMSG, sblocco; 10% = prova in aria |
 | T1 meno RAM/CPU (GUI -40 MB) | 90% | 90% | rc4k; 1.0.1: onda di trasmissione da 348 a 58 MB (FST4 lunghi tolti), registro dettagliato 12 volte piu' piccolo; misura sul tuo PC |
 | T2 ascolto HF a banda larga | 90% | 90% | rc4b + rc4m; manca la segnalazione |
@@ -255,7 +255,7 @@ Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno
 8b. C15 rete neurale dei locatori cambiati (anticipata alla 1.0.2 il 1/12 15:42)
 
 **Dopo (1.0.3 e seguenti)**
-9. W1 prova in aria della Caccia; C13 voci mancanti in Notifiche (Other standard message, RR73/73, invertiti, Markers, Show DX)
+9. W1 prova in aria della Caccia; C13 prova a vista delle 4 voci nuove in Notifiche (Show DX tolta, non identificata)
 10. G5 Impostazioni nello stile dei bozzetti (il bozzetto va disegnato)
 12. N6, T3, T4 ascolto e segnalazione a banda larga
 13. R6 elenco radio e driver nativi; R9 IC-7610 Main+Sub; R8 QMAP/MAP65

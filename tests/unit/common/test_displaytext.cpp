@@ -8,6 +8,7 @@
 #include <QMouseEvent>
 #include <QMessageBox>
 #include <QNetworkAccessManager>
+#include <QPushButton>
 #include <QScrollBar>
 #include <QSettings>
 #include <QSignalSpy>
@@ -30,6 +31,7 @@
 #include "logbook/logbook.h"
 #include "models/DecodeHighlightingModel.hpp"
 #include "widgets/JttyMessages.hpp"
+#include "widgets/NbmNotifyPage.hpp"
 #include "widgets/displaytext.h"
 
 namespace
@@ -144,6 +146,25 @@ private:
       }
     settings_->sync ();
     configuration_.reset (new Configuration {&network_, QDir {directory_.path ()}, settings_.get (), nullptr});
+  }
+
+  // IC8TEM-Claude (4/12, C13): tutte le categorie «nuovo» accese, come in NBMODES/JTDX
+  void createConfigurationAllHighlights ()
+  {
+    createConfiguration (false);
+    auto highlights = DecodeHighlightingModel::default_items ();
+    for (auto& h : highlights) h.enabled_ = true;
+    configuration_.reset ();
+    settings_->setValue ("Configuration/DecodeHighlighting", QVariant::fromValue (highlights));
+    settings_->sync ();
+    configuration_.reset (new Configuration {&network_, QDir {directory_.path ()}, settings_.get (), nullptr});
+  }
+
+  static QTextCursor lastBlockOf (DisplayText const& display)
+  {
+    QTextCursor c {display.document ()};
+    c.movePosition (QTextCursor::End);
+    return c;
   }
 
   bool enableDecodesFromTopInSettings ()
@@ -299,6 +320,243 @@ private slots:
     QCOMPARE (c.blockCharFormat ().foreground ().color (), QColor (0x80, 0x80, 0x80));
     QVERIFY (c.blockCharFormat ().fontWeight () != int (QFont::Bold));
     nbm::currentDxCall ().clear ();
+  }
+
+  // IC8TEM-Claude (4/12, C13): voci JTDX della scheda Notifiche. Le righe usano il formato vero
+  // (due spazi dopo «~»), cosi' il primo nominativo del messaggio e' riconosciuto; ogni riga ha un
+  // periodo diverso, altrimenti la riga dopo dello stesso mittente sostituisce quella prima.
+  void otherStandardMessageColour ()
+  {
+    createConfigurationAllHighlights ();
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    QVERIFY (logbook.add ("TA2ABC", "KN40", "20m", "FT4", QByteArray {}));
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    style.n2Mode = 0;
+    style.everyLine = true;
+    style.otherStd = QColor {0x12, 0x34, 0x56};
+    DisplayText display;
+    display.set_configuration (configuration_.get ());
+    // rapporto da una stazione gia' lavorata (nessuna novita'): testo nel colore «altro messaggio standard»
+    QVERIFY (display.displayDecodedText (DecodedText {"060522 -10  0.3  815 ~  K1ABC TA2ABC -12"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    auto c = lastBlockOf (display);
+    QCOMPARE (c.blockCharFormat ().foreground ().color (), style.otherStd);
+    // rapporto da una stazione nuova: sfondo della novita' e grassetto, testo comunque colorato
+    QVERIFY (display.displayDecodedText (DecodedText {"060537 -10  0.3  815 ~  K1ABC VK2XYZ -12"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    c = lastBlockOf (display);
+    QVERIFY (c.blockFormat ().background ().style () != Qt::NoBrush);
+    QCOMPARE (c.blockCharFormat ().fontWeight (), int (QFont::Bold));
+    QVERIFY (c.blockCharFormat ().foreground ().style () != Qt::NoBrush);
+    // revisione C13: chi chiama me non resta nel colore «altro messaggio standard»
+    QVERIFY (display.displayDecodedText (DecodedText {"060607 -10  0.3  815 ~  W1AAA TA2ABC -12"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    c = lastBlockOf (display);
+    QVERIFY (c.blockCharFormat ().foreground ().color () != style.otherStd);
+    // revisione C13: con la spunta RR73/73 la riga 73 tiene i colori CQ/73
+    if (configuration_->highlight_73 ())
+      {
+        QVERIFY (display.displayDecodedText (DecodedText {"060622 -10  0.3  815 ~  K1ABC TA2ABC RR73"},
+                                             "W1AAA", "FT4", true, logbook, "20m"));
+        c = lastBlockOf (display);
+        QVERIFY (c.blockCharFormat ().foreground ().color () != style.otherStd);
+      }
+    // C2: il mio DX con un'altra stazione prende il colore scelto, non piu' il grigio fisso
+    nbm::currentDxCall () = "VK2XYZ";
+    QVERIFY (display.displayDecodedText (DecodedText {"060552 -10  0.3  815 ~  K9ZZZ VK2XYZ -05"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    c = lastBlockOf (display);
+    QCOMPARE (c.blockCharFormat ().foreground ().color (), style.otherStd);
+    style = nbm::WorkedStyle {};
+    nbm::currentDxCall ().clear ();
+  }
+
+  void otherStandardMarkerInsteadOfBackground ()
+  {
+    createConfigurationAllHighlights ();
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    style.n2Mode = 0;
+    style.everyLine = true;
+    style.markOther = true;
+    DisplayText display;
+    display.set_configuration (configuration_.get ());
+    QVERIFY (display.displayDecodedText (DecodedText {"060522 -10  0.3  815 ~  K1ABC VK2XYZ -12"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    auto const c = lastBlockOf (display);
+    QCOMPARE (c.blockFormat ().background ().style (), Qt::NoBrush);
+    int const st = c.block ().userState ();
+    QVERIFY (st > 0 && (st & 32));
+    QVERIFY (c.block ().userData ());
+    style = nbm::WorkedStyle {};
+  }
+
+  void myCallMarkers ()
+  {
+    createConfiguration (false);
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    style.n2Mode = 0;
+    style.markMyCall = true;
+    DisplayText display;
+    display.set_configuration (configuration_.get ());
+    // qualcuno mi chiama: segno rosso
+    QVERIFY (display.displayDecodedText (DecodedText {"060522 -10  0.3  815 ~  W1AAA K1ABC -10"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    int st = lastBlockOf (display).block ().userState ();
+    QVERIFY (st > 0 && (st & 8) && !(st & 16));
+    // e' il DX del QSO in corso: segno blu al posto del rosso
+    style.markPartner = true;
+    nbm::currentDxCall () = "K1ABC";
+    QVERIFY (display.displayDecodedText (DecodedText {"060537 -10  0.3  815 ~  W1AAA K1ABC R-10"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    st = lastBlockOf (display).block ().userState ();
+    QVERIFY (st > 0 && (st & 16) && !(st & 8));
+    // segni spenti: niente
+    style.markMyCall = false;
+    QVERIFY (display.displayDecodedText (DecodedText {"060552 -10  0.3  815 ~  W1AAA K1ABC RR73"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    st = lastBlockOf (display).block ().userState ();
+    QVERIFY (st == -1 || (st & 24) == 0);
+    style = nbm::WorkedStyle {};
+    nbm::currentDxCall ().clear ();
+  }
+
+  void hideHintChar ()
+  {
+    createConfiguration (false);
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    style.n2Mode = 0;
+    DisplayText display;
+    display.set_configuration (configuration_.get ());
+    QVERIFY (display.displayDecodedText (DecodedText {"060522 -10  0.3  815 ~  K1ABC VK2XYZ -12 a1"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    QVERIFY (lastBlockOf (display).block ().text ().contains (" a1"));
+    style.hideHint = true;
+    QVERIFY (display.displayDecodedText (DecodedText {"060537 -10  0.3  815 ~  K1ABC VK2XYZ -12 a1"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    QVERIFY (!lastBlockOf (display).block ().text ().contains ("a1"));
+    // decodifica incerta: la sigla sparisce, il «?» resta
+    QVERIFY (display.displayDecodedText (DecodedText {"060552 -10  0.3  815 ~  K1ABC VK2XYZ -12 ? a2"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    auto const text = lastBlockOf (display).block ().text ();
+    QVERIFY (!text.contains ("a2"));
+    QVERIFY (text.contains ("?"));
+    style = nbm::WorkedStyle {};
+  }
+
+  void inverseSwapsColours ()
+  {
+    createConfiguration (false, false, true);   // solo CQ acceso
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    style.n2Mode = 0;
+    DisplayText display;
+    display.set_configuration (configuration_.get ());
+    auto colours = [] (QTextCursor const& c) {
+        auto const bg = c.blockFormat ().background ();
+        auto const fg = c.blockCharFormat ().foreground ();
+        return qMakePair (bg.style () == Qt::NoBrush ? QColor {} : bg.color (),
+                          fg.style () == Qt::NoBrush ? QColor {} : fg.color ());
+      };
+    // riga di CQ: senza e con «inverti»
+    QVERIFY (display.displayDecodedText (DecodedText {"060522 -10  0.3  815 ~  CQ K1ABC FN42"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    auto const plain = colours (lastBlockOf (display));
+    QVERIFY (plain.first.isValid () || plain.second.isValid ());
+    style.inverse = true;
+    QVERIFY (display.displayDecodedText (DecodedText {"060537 -10  0.3  815 ~  CQ K1ABC FN42"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    auto const inverted = colours (lastBlockOf (display));
+    QCOMPARE (inverted.first, plain.second.isValid () ? plain.second : display.palette ().text ().color ());
+    QCOMPARE (inverted.second, plain.first.isValid () ? plain.first : display.palette ().base ().color ());
+    // riga trasmessa (il mio nominativo non e' il primo): non si inverte
+    style.inverse = false;
+    QVERIFY (display.displayDecodedText (DecodedText {"060552 -10  0.3  815 ~  K1ABC W1AAA FN42"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    auto const txPlain = colours (lastBlockOf (display));
+    style.inverse = true;
+    QVERIFY (display.displayDecodedText (DecodedText {"060607 -10  0.3  815 ~  K1ABC W1AAA FN42"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    auto const txInverse = colours (lastBlockOf (display));
+    QCOMPARE (txInverse.first, txPlain.first);
+    QCOMPARE (txInverse.second, txPlain.second);
+    style = nbm::WorkedStyle {};
+  }
+
+  void noMarkLeakAfterEarlyReturn ()
+  {
+    createConfiguration (false);
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    style.n2Mode = 0;
+    style.markMyCall = true;
+    DisplayText display;
+    display.set_configuration (configuration_.get ());
+    // «solo CQ»: la riga per me esce prima di essere scritta
+    QVERIFY (!display.displayDecodedText (DecodedText {"060522 -10  0.3  815 ~  W1AAA K1ABC -10"},
+                                          "W1AAA", "FT4", true, logbook, "20m", false, true));
+    QVERIFY (display.displayDecodedText (DecodedText {"060537 -10  0.3  815 ~  K9ZZZ VK2XYZ -05"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    int const st = lastBlockOf (display).block ().userState ();
+    QVERIFY (st == -1 || (st & 24) == 0);
+    style = nbm::WorkedStyle {};
+  }
+
+  void notifyPageMirrorsRr73 ()
+  {
+    createConfiguration (false);
+    auto findBox = [] (QWidget& page, QString const& text) -> QCheckBox * {
+        for (auto * b : page.findChildren<QCheckBox *> ()) if (b->text () == text) return b;
+        return nullptr;
+      };
+    auto findButton = [] (QWidget& page, QString const& text) -> QPushButton * {
+        for (auto * b : page.findChildren<QPushButton *> ()) if (b->text () == text) return b;
+        return nullptr;
+      };
+    QCheckBox target;
+    DecodeHighlightingModel model;
+    nbm::NotifyPage page {&model, settings_.get (), false};
+    page.bindRr73 (&target);
+    QVERIFY (findButton (page, "CQ in message"));
+    auto * rr73 = findBox (page, "RR73/73");
+    QVERIFY (rr73);
+    QVERIFY (!rr73->isChecked ());
+    rr73->setChecked (true);
+    QVERIFY (target.isChecked ());
+    QVERIFY (findButton (page, "CQ/73 in message"));
+    target.setChecked (false);
+    QVERIFY (!rr73->isChecked ());
+    // «inverti» va in NBM/Notify/Inverse
+    page.load ();
+    auto * inverse = findBox (page, "Inverse text/background color");
+    QVERIFY (inverse);
+    QVERIFY (!inverse->isChecked ());
+    inverse->setChecked (true);
+    QVERIFY (page.save ());
+    QCOMPARE (settings_->value ("NBM/Notify/Inverse").toBool (), true);
+    QCOMPARE (settings_->value ("NBM/Notify/MarkMyCall").toBool (), true);
+    // revisione C13: il colore «altro messaggio standard» non scelto non si salva (segue il tema)
+    QVERIFY (!settings_->contains ("NBM/Notify/OtherStdColor"));
   }
 
   void japaneseCatalogPreservesDecodeFacts ()

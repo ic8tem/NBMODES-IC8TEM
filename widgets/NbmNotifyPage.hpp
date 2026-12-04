@@ -32,7 +32,12 @@ namespace nbm
     static DecodeHighlightingModel::HighlightItems jtdxOrder (DecodeHighlightingModel::HighlightItems items, bool defaults);
     static void loadRules (QSettings * settings);   // regole per modo/bip lette all'avvio
 
+    // IC8TEM-Claude (4/12, C13): casella RR73/73 accanto al pulsante CQ, specchio di
+    // «Highlight also messages with 73 or RR73» (scheda Registro e LoTW)
+    void bindRr73 (QCheckBox * target);
+
   private:
+    static void mirror (QCheckBox * mine, QCheckBox * target);   // due caselle sempre uguali, nei due sensi
     using H = DecodeHighlightingModel::Highlight;
     struct Row
     {
@@ -66,6 +71,20 @@ namespace nbm
     QLabel * cqText_;
     QLabel * myText_;
     QPair<QLabel *, QLabel *> workedSwatch_;
+    // IC8TEM-Claude (4/12, C13): voci JTDX in piu'
+    QCheckBox * potential_;      // «Highlight other standard messages» = NBM/ColorEveryLine
+    QCheckBox * inverse_;
+    QCheckBox * markRed_;
+    QCheckBox * markBlue_;
+    QCheckBox * hideHint_;
+    QCheckBox * markOther_;
+    QCheckBox * rr73_;           // specchio di highlight_73_check_box (scheda Registro e LoTW)
+    QPushButton * cqButton_;
+    QLabel * otherText_;
+    QMap<int, QLabel *> otherSwatches_;   // tipo -> anteprima «altro messaggio standard»
+    QLabel * workedOther_;
+    QColor otherStd_;
+    bool otherStdChosen_ {false};   // colore scelto dall'operatore (se no segue il tema)
   };
 }
 

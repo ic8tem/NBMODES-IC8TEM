@@ -3472,6 +3472,8 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
         gl->addLayout (h, 4, 2);
       }
     notify_page_ = new nbm::NotifyPage {&next_decode_highlighing_model_, settings_, dark};
+    // IC8TEM-Claude (4/12, C13): casella RR73/73 della scheda Notifiche = «Highlight also messages with 73 or RR73»
+    notify_page_->bindRr73 (ui_->highlight_73_check_box);
     auto * scroll = new QScrollArea;
     scroll->setWidgetResizable (true);
     scroll->setFrameShape (QFrame::NoFrame);

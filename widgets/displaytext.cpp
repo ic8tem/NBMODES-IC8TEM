@@ -59,6 +59,13 @@ namespace
   // Trailing #? matches Q65's "copied last Tx" flag marker (e.g. "q3#"),
   // appended after the usual AP-type/averaging-count qualifier.
   QRegularExpression const ap_regexp {R"((?:\?\s)?(?:a[0-9]|q[0-9][0-9*]?#?)$)"};
+  // IC8TEM-Claude (4/12, C13): colore del segno «altri messaggi standard» (bit 32 di userState);
+  // il blocco di testo ne diventa proprietario
+  struct NbmMarkData final : QTextBlockUserData
+  {
+    QColor color;
+    explicit NbmMarkData (QColor c) : color {c} {}
+  };
 }
 
 using SpecOp = Configuration::SpecialOperatingActivity;
@@ -414,6 +421,7 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
   int const pskMark = nbm::workedStyle ().pskMark;
   if (m_nbmPskUnderline && pskMark == 1) m_nbmBlockMark |= 1;
   if (m_nbmPskUnderline && pskMark == 2) m_nbmBlockMark |= 2;
+  if (m_nbmMarkColor.isValid ()) m_nbmBlockMark |= 32;   // IC8TEM-Claude (4/12, C13): segno «altri messaggi»
   bool const pskLine = m_nbmPskUnderline && pskMark == 0;
   format.setFontUnderline (m_nbmUnderline || pskLine);
   if (pskLine)
@@ -425,6 +433,8 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
   m_nbmStrike = m_nbmUnderline = m_nbmBold = m_nbmPskUnderline = false;
   int const blockMark = m_nbmBlockMark;
   m_nbmBlockMark = 0;
+  auto const markColor = m_nbmMarkColor;
+  m_nbmMarkColor = QColor {};
   if (cursor.position ())
     {
       cursor.insertBlock (block_format, format);
@@ -435,6 +445,8 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
       cursor.setBlockCharFormat (format);
     }
   cursor.block ().setUserState (blockMark ? blockMark : -1);
+  // nullptr toglie un colore rimasto sul primo blocco riusato (documento vuoto)
+  cursor.block ().setUserData ((blockMark & 32) ? new NbmMarkData {markColor} : nullptr);
 
   int text_index {0};
   auto temp_format = format;
@@ -693,6 +705,11 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   QColor bg;
   QColor fg;
   bool CQcall = false;
+  // IC8TEM-Claude (4/12, C13): segni JTDX di questa riga; locali, cosi' un'uscita anticipata
+  // (return false) non li lascia alla riga dopo
+  int nbmMark {0};
+  QColor nbmMarkColor;
+  bool nbmMyCallLine {false}, nbmTxLine {false};
   auto is_73 = decodedText.messageWords().filter (message_73_regexp).size();
   if (decodedText.string ().contains (" CQ ")) {
     if (m_config->alert_CQ()) {
@@ -777,11 +794,17 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   auto ap_pos = message.lastIndexOf (ap_regexp);
   if (ap_pos >= 0)
     {
-      extra += message.mid (ap_pos) + QChar {' '};
+      auto const tag = message.mid (ap_pos);
+      // IC8TEM-Claude (4/12, C13): JTDX «Hide hint char»: niente sigla AP; il "?" di decodifica incerta resta
+      if (!nbm::workedStyle ().hideHint) extra += tag + QChar {' '};
+      else if (tag.startsWith ('?')) extra += QStringLiteral ("? ");
       message = message.left (ap_pos).trimmed ();
     }
-  if (CQcall || (is_73 && m_config->highlight_73()) || (mode == "FT4" && m_config->highlight_73() && m_config->NCCC_Sprint()
-      && (SpecOp::NA_VHF == m_config->special_op_id()) && decodedText.string().contains(" R ")))
+  // IC8TEM-Claude (4/12, C13 revisione): riga colorata come CQ/73 (spunta RR73/73): non prende il
+  // colore «altro messaggio standard» ne' la novita' delle altre righe
+  bool const nbmCq73Line = CQcall || (is_73 && m_config->highlight_73()) || (mode == "FT4" && m_config->highlight_73() && m_config->NCCC_Sprint()
+      && (SpecOp::NA_VHF == m_config->special_op_id()) && decodedText.string().contains(" R "));
+  if (nbmCq73Line)
     {
       if (displayDXCCEntity)
         {
@@ -828,6 +851,10 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   // NBMODES-IC8TEM (stile JTDX): ogni riga prende un colore, qualunque sia il messaggio
   // (CQ, rapporti, RRR, 73). Novita' -> sfondo della novita' (priorita' scelte in Impostazioni ›
   // Colori) e grassetto; nessuna novita' -> "gia' lavorato" (verde e barrato, modificabile).
+  // revisione C13: chi chiama me e le righe Tx tornano al colore di prima (lo schema classico non da'
+  // il colore del testo a MyCall/Tx: restava il grigio «altro messaggio standard» sullo sfondo rosso)
+  bool nbmOtherStdFg {false};
+  QColor nbmFgBeforeOther;
   {
     auto const& style = nbm::workedStyle ();
     if (style.everyLine && displayDXCCEntity && facts.worked && facts.entity && !facts.sender.isEmpty ())
@@ -835,14 +862,26 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         highlight_types news;
         for (auto t : facts.highlights)
           if (t != Highlight::CQ && t != Highlight::LotW && t != Highlight::Uncertain) news.push_back (t);
+        // IC8TEM-Claude (4/12, C13): JTDX, colore «altro messaggio standard» (newPotential)
+        if (!nbmCq73Line)
+          {
+            nbmFgBeforeOther = fg;
+            fg = style.otherStd;
+            nbmOtherStdFg = true;
+          }
         if (!news.empty ())
           {
-            if (!CQcall)   // le righe CQ hanno gia' i colori calcolati da appendWorkedB4
+            if (!nbmCq73Line)   // le righe CQ/73 hanno gia' i colori calcolati da appendWorkedB4
               {
                 QColor nbg, nfg;
                 set_colours (m_config, &nbg, &nfg, news);
-                if (nbg.isValid ()) bg = nbg;
-                if (nfg.isValid ()) fg = nfg;
+                if (style.markOther)
+                  nbmMarkColor = nbg.isValid () ? nbg : nfg;   // segno a fine riga invece dello sfondo
+                else
+                  {
+                    if (nbg.isValid ()) bg = nbg;
+                    if (nfg.isValid ()) fg = nfg;
+                  }
               }
             m_nbmBold = true;
           }
@@ -879,14 +918,28 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         }
           if ((tw.size () > 0 && tw[0].contains(myCall)) or decodedText.clean_string().contains("; " + myCall)) {
             highlight_types types {Highlight::MyCall};
+            if (nbmOtherStdFg && fg == nbm::workedStyle ().otherStd) fg = nbmFgBeforeOther;
             set_colours (m_config, &bg, &fg, types);
             m_nbmStrike = m_nbmUnderline = false;   // NBMODES: chi chiama me non e' mai barrato
             m_nbmBold = true;                       // rosso grassetto come in JTDX
+            nbmMyCallLine = true;
+            // IC8TEM-Claude (4/12, C13): segni JTDX a fine riga, rosso per chi mi chiama,
+            // blu se e' il DX del QSO in corso
+            auto const& ms = nbm::workedStyle ();
+            if (ms.markMyCall)
+              {
+                auto const& dx = nbm::currentDxCall ();
+                bool const partner = ms.markPartner && dx.size () > 2 && !facts.sender.isEmpty ()
+                  && Radio::base_callsign (facts.sender) == Radio::base_callsign (dx);
+                nbmMark |= partner ? 16 : 8;
+              }
             if (m_config->alert_MyCall()) play_MyCall = true;
           } else {
             highlight_types types {Highlight::Tx};
+            if (nbmOtherStdFg && fg == nbm::workedStyle ().otherStd) fg = nbmFgBeforeOther;
             set_colours (m_config, &bg, &fg, types);
             m_nbmStrike = m_nbmUnderline = false;
+            nbmTxLine = true;
           }
         }
     }
@@ -899,9 +952,9 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         auto const words = decodedText.messageWords ();
         bool const hasDx = words.contains (dx) || words.contains ("<" + dx + ">");
         bool const hasMe = decodedText.clean_string ().contains (myCall);
-        if (hasDx && !hasMe && !CQcall)
+        if (hasDx && !hasMe && !nbmCq73Line)
           {
-            fg = QColor {0x80, 0x80, 0x80};
+            fg = nbm::workedStyle ().otherStd;   // IC8TEM-Claude (4/12, C13): colore scelto nella scheda Notifiche
             m_nbmBold = false;
           }
       }
@@ -1064,6 +1117,20 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       m_nbmLastBySender[facts.sender] = {nbmPeriod, nbmFreq, c};
       if (m_nbmLastBySender.size () > 500) m_nbmLastBySender.clear ();
     };
+  // IC8TEM-Claude (4/12, C13): JTDX «Inverse text/background color»: per CQ/73, righe a me e (con
+  // «altri messaggi standard») tutte le ricevute; le righe senza colore restano come sono
+  {
+    auto const& is = nbm::workedStyle ();
+    if (is.inverse && !nbmTxLine && (nbmCq73Line || nbmMyCallLine || is.everyLine) && (fg.isValid () || bg.isValid ()))
+      {
+        QColor const nbg = fg.isValid () ? fg : palette ().text ().color ();
+        QColor const nfg = bg.isValid () ? bg : palette ().base ().color ();
+        bg = nbg;
+        fg = nfg;
+      }
+  }
+  m_nbmBlockMark |= nbmMark;
+  m_nbmMarkColor = nbmMarkColor;
   // messaggio composto della DXpedition (Fox/Hound): «A RR73; B <FOX> -10» su due righe come JTDX,
   // unite da una sottolineatura tratteggiata
   {
@@ -1077,13 +1144,21 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         auto const keepStrike = m_nbmStrike;
         auto const keepBold = m_nbmBold;
         auto const keepUnder = m_nbmUnderline;
+        // revisione C13: il segno «mi chiama» (8/16) solo sul rigo indirizzato al mio nominativo
+        auto const toMe = [&myCall] (QString const& call) {
+            auto bare = call;
+            bare.remove ('<').remove ('>');
+            return myCall.size () && Radio::base_callsign (bare) == Radio::base_callsign (myCall);
+          };
+        if (!toMe (m.captured (2))) m_nbmBlockMark &= ~(8 | 16);
         m_nbmBlockMark |= 4;
         insertText (prefix + m.captured (2) + ' ' + fox + " RR73", bg, fg, decodedText.call (), dxCall);
         m_nbmPskUnderline = keepPsk;
         m_nbmStrike = keepStrike;
         m_nbmBold = keepBold;
         m_nbmUnderline = keepUnder;
-        m_nbmBlockMark |= 4;
+        m_nbmBlockMark |= 4 | (toMe (m.captured (3)) ? nbmMark : (nbmMark & ~(8 | 16)));
+        m_nbmMarkColor = nbmMarkColor;
         auto second = prefix + m.captured (3) + ' ' + fox;   // stessa intestazione (ora, dB, DT, DF) anche sul secondo rigo (30/11)
         if (m.captured (5).size ()) second += ' ' + m.captured (5);
         second += m.captured (6);
@@ -1638,6 +1713,26 @@ void DisplayText::paintEvent (QPaintEvent * e)
           p.setPen (QPen {QColor {0x9a, 0x6a, 0x00}, 1});
           p.setBrush (QColor {0xff, 0xc8, 0x00});
           p.drawPolygon (d);
+        }
+      // IC8TEM-Claude (4/12, C13): segni JTDX a fine riga (rosso: mi chiamano; blu: il DX del QSO
+      // in corso; colore della novita': altri messaggi standard), dopo il rombo se c'e'
+      if (st & (8 | 16 | 32))
+        {
+          qreal textEnd = r.left () + document ()->documentMargin ();
+          if (b.layout () && b.layout ()->lineCount ()) textEnd += b.layout ()->lineAt (b.layout ()->lineCount () - 1).naturalTextWidth ();
+          qreal const h = r.height () * 0.7;
+          qreal x = textEnd + 6 + ((st & 2) ? r.height () * 0.6 + 6 : 0);
+          auto box = [&] (QColor const& c) {
+              p.setRenderHint (QPainter::Antialiasing);
+              p.setPen (Qt::NoPen);
+              p.setBrush (c);
+              p.drawRoundedRect (QRectF {x, r.center ().y () - h / 2, h * 0.6, h}, 2, 2);
+              x += h * 0.6 + 4;
+            };
+          if (st & 8) box (QColor {0xe0, 0x20, 0x20});
+          if (st & 16) box (QColor {0x20, 0x60, 0xe0});
+          if (st & 32)
+            if (auto * d = dynamic_cast<NbmMarkData *> (b.userData ())) box (d->color);
         }
       if (st & 4)
         {

@@ -13758,6 +13758,10 @@ Controlla l&apos;antenna</translation>
         <translation>nuovo DXCC sulla banda</translation>
     </message>
     <message>
+        <source>Queue empty: CQ follows after the RR73 (Halt to stop)</source>
+        <translation>Coda vuota: dopo l&apos;RR73 segue il CQ (Halt per fermare)</translation>
+    </message>
+    <message>
         <source>worked</source>
         <translation>già lavorato</translation>
     </message>
@@ -20339,6 +20343,50 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <translation>Bip alla prima decodifica</translation>
     </message>
     <message>
+        <source>Highlight other standard messages</source>
+        <translation>Evidenzia anche gli altri messaggi standard</translation>
+    </message>
+    <message>
+        <source>Check new DXCC/grid/call also on reports, RRR and 73, not only on CQ and calls to me</source>
+        <translation>Controlla nuovo DXCC/quadrato/nominativo anche su rapporti, RRR e 73, non solo su CQ e chiamate a me</translation>
+    </message>
+    <message>
+        <source>Inverse text/background color</source>
+        <translation>Inverti colore testo/sfondo</translation>
+    </message>
+    <message>
+        <source>Swap text and background colour of received messages</source>
+        <translation>Scambia il colore del testo e dello sfondo dei messaggi ricevuti</translation>
+    </message>
+    <message>
+        <source>Markers</source>
+        <translation>Segni</translation>
+    </message>
+    <message>
+        <source>red / my call in message</source>
+        <translation>rosso / mio nominativo nel messaggio</translation>
+    </message>
+    <message>
+        <source>blue / my call at QSO</source>
+        <translation>blu / mio nominativo nel QSO in corso</translation>
+    </message>
+    <message>
+        <source>Hide hint char</source>
+        <translation>Nascondi la sigla di aiuto</translation>
+    </message>
+    <message>
+        <source>Other standard messages</source>
+        <translation>Altri messaggi standard</translation>
+    </message>
+    <message>
+        <source>Use a marker at the end of the line instead of the background colour for other standard messages</source>
+        <translation>Per gli altri messaggi standard usa un segno in fondo alla riga invece del colore di sfondo</translation>
+    </message>
+    <message>
+        <source>Do not show the a priori tag (a1...a9) at the end of the line; &apos;?&apos; stays</source>
+        <translation>Non mostrare la sigla a priori (a1...a9) in fondo alla riga; il «?» resta</translation>
+    </message>
+    <message>
         <source>Configuration tips: click a button to choose its colour</source>
         <translation>Suggerimento: clicca un pulsante per sceglierne il colore</translation>
     </message>
@@ -20353,6 +20401,18 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <source>My Call in message</source>
         <translation>Mio nominativo nel messaggio</translation>
+    </message>
+    <message>
+        <source>RR73/73</source>
+        <translation>RR73/73</translation>
+    </message>
+    <message>
+        <source>CQ in message</source>
+        <translation>CQ nel messaggio</translation>
+    </message>
+    <message>
+        <source>Other standard message</source>
+        <translation>Altro messaggio standard</translation>
     </message>
     <message>
         <source>New CQZ</source>

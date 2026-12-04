@@ -35,6 +35,13 @@ namespace nbm
     bool huntOn {false};             // Caccia W&P+: segni ▶ n (coda) e 📶 (mi riceve) a fine riga
     bool huntPsk {false};
     QStringList huntQueue;
+    // IC8TEM-Claude (4/12, C13): voci della scheda Notifications di JTDX (scheda Notifiche)
+    QColor otherStd {0x80, 0x80, 0x80}; // JTDX colorStandardCall: altri messaggi standard e righe del mio DX con altri (C2)
+    bool inverse {false};               // JTDX txtColor: scambia testo e sfondo delle righe ricevute
+    bool markMyCall {false};            // JTDX redMarker: segno rosso a fine riga se c'e' il mio nominativo
+    bool markPartner {false};           // JTDX blueMarker: segno blu se chi mi chiama e' il DX del QSO in corso
+    bool hideHint {false};              // JTDX hidehintMarker: niente sigla AP (a1..a9, q..) a fine riga; resta il "?"
+    bool markOther {false};             // JTDX OtherStandardMessagesMarker: novita' sugli altri messaggi come segno, non sfondo
   };
   WorkedStyle& workedStyle ();
   QString& colourBand ();      // C5: banda della riga in corso (colori del suo gruppo)
@@ -109,9 +116,10 @@ private:
   bool m_nbmUnderline {false};
   bool m_nbmBold {false};
   int m_nbmBlockMark {0};
+  QColor m_nbmMarkColor;   // IC8TEM-Claude (4/12, C13): colore del segno «altri messaggi standard» (bit 32)
   // stesso mittente, stesso periodo, stessa frequenza: resta solo l'ultima decodifica (30/11)
   struct NbmLastLine {QString period; int freq; QTextCursor at;};
-  QHash<QString, NbmLastLine> m_nbmLastBySender;   // bit 1 linea gialla spessa, 2 rombo giallo, 4 tratteggio (doppia riga Fox)
+  QHash<QString, NbmLastLine> m_nbmLastBySender;   // bit 1 linea gialla spessa, 2 rombo giallo, 4 tratteggio (doppia riga Fox), 8 segno rosso, 16 segno blu, 32 segno «altri messaggi»
   QString appendWorkedB4(QString message, DecodeClassification const& classification
                          , QColor * bg, QColor * fg, QString extra
                          , QString const& state = QString {}

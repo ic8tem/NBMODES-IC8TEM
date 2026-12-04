@@ -3254,6 +3254,15 @@ void MainWindow::nbmApplyWorkedStyle ()
   st.pskUnderline = m_settings->value ("NBM/PskUnderline", true).toBool ();
   st.lotwMark = m_settings->value ("NBM/LotwMark", true).toBool ();
   st.pskMark = qBound (0, m_settings->value ("NBM/PskMark", 0).toInt (), 2);
+  // IC8TEM-Claude (4/12, C13): voci JTDX della scheda Notifiche (colore «altro messaggio standard»,
+  // testo/sfondo invertiti, segni a fine riga, sigla AP nascosta)
+  st.otherStd = m_settings->value ("NBM/Notify/OtherStdColor").value<QColor> ();
+  if (!st.otherStd.isValid ()) st.otherStd = dark ? QColor {0x96, 0xac, 0xa2} : QColor {0x80, 0x80, 0x80};
+  st.inverse = m_settings->value ("NBM/Notify/Inverse", false).toBool ();
+  st.markMyCall = m_settings->value ("NBM/Notify/MarkMyCall", true).toBool ();
+  st.markPartner = st.markMyCall && m_settings->value ("NBM/Notify/MarkQsoPartner", false).toBool ();
+  st.hideHint = m_settings->value ("NBM/Notify/HideHint", false).toBool ();
+  st.markOther = st.everyLine && m_settings->value ("NBM/Notify/MarkOtherStd", false).toBool ();
   // N2 (30/11 sera, IC8TEM): in aria le righe segnate dubbie erano troppe e, controllate, buone:
   // la regola e' tolta. La rete resta solo nel registro (righe «N2 DUBBIA») per riaddestrarla sui dati veri.
   st.n2Mode = 0;
@@ -3265,7 +3274,10 @@ void MainWindow::nbmApplyWorkedStyle ()
   // #9: la validazione su richiesta vive sotto lo stesso permesso di lettura PSKReporter della C8
   if (m_nbmPskVal) m_nbmPskVal->setEnabled (st.pskUnderline);
   LOG_INFO ("Colori: tutte le righe " << st.everyLine << ", gia' lavorato sfondo " << st.background
-            << " barrato " << st.strike << " sottolineato " << st.underline);
+            << " barrato " << st.strike << " sottolineato " << st.underline
+            << ", altri messaggi " << st.otherStd.name ().toStdString () << " inverso " << st.inverse
+            << " segni rosso " << st.markMyCall << " blu " << st.markPartner
+            << " altri " << st.markOther << " niente sigla AP " << st.hideHint);
 }
 
 bool MainWindow::nbmIsMsMode () const

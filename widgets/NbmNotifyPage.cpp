@@ -134,6 +134,32 @@ namespace nbm
     beepFirst_ = new QCheckBox {tr ("Beep on 1st decoded message"), box};
     g->addWidget (beepMyCall_, r, 2);
     g->addWidget (beepFirst_, r, 3);
+    // IC8TEM-Claude (4/12, C13): voci JTDX «altri messaggi standard», «inverti», segni a fine riga
+    ++r;
+    potential_ = new QCheckBox {tr ("Highlight other standard messages"), box};
+    potential_->setToolTip (tr ("Check new DXCC/grid/call also on reports, RRR and 73, not only on CQ and calls to me"));
+    inverse_ = new QCheckBox {tr ("Inverse text/background color"), box};
+    inverse_->setToolTip (tr ("Swap text and background colour of received messages"));
+    g->addWidget (potential_, r, 0, 1, 2);
+    g->addWidget (inverse_, r, 2, 1, 2);
+    ++r;
+    {
+      auto * h = new QHBoxLayout;
+      h->addWidget (new QLabel {tr ("Markers"), box});
+      markRed_ = new QCheckBox {tr ("red / my call in message"), box};
+      markBlue_ = new QCheckBox {tr ("blue / my call at QSO"), box};
+      hideHint_ = new QCheckBox {tr ("Hide hint char"), box};
+      markOther_ = new QCheckBox {tr ("Other standard messages"), box};
+      markOther_->setToolTip (tr ("Use a marker at the end of the line instead of the background colour for other standard messages"));
+      hideHint_->setToolTip (tr ("Do not show the a priori tag (a1...a9) at the end of the line; '?' stays"));
+      for (auto * w : {markRed_, markBlue_, hideHint_, markOther_}) h->addWidget (w);
+      h->addStretch (1);
+      g->addLayout (h, r, 0, 1, 5);
+    }
+    connect (markRed_, &QCheckBox::toggled, markBlue_, &QWidget::setEnabled);
+    connect (potential_, &QCheckBox::toggled, this, [this] (bool on) {markOther_->setEnabled (on); refreshPreview ();});
+    connect (inverse_, &QCheckBox::toggled, this, [this] {refreshPreview ();});
+    connect (markOther_, &QCheckBox::toggled, this, [this] {refreshPreview ();});
     g->setColumnStretch (4, 1);
     outer->addWidget (box);
 
@@ -165,17 +191,31 @@ namespace nbm
       ++t;
     }
     {
-      auto * cq = button (tr ("CQ/73 in message"));
+      // IC8TEM-Claude (4/12, C13): casella RR73/73 (come JTDX) e colore «altro messaggio standard»
+      rr73_ = new QCheckBox {tr ("RR73/73"), tableBox};
+      rr73_->setLayoutDirection (Qt::RightToLeft);   // come JTDX
+      rr73_->setChecked (true);                      // come «Configuration/Highlight73»; bindRr73 lo allinea
+      table_->addWidget (rr73_, t, 0, Qt::AlignRight);
+      cqButton_ = button (tr ("CQ/73 in message"));
       auto * my = button (tr ("My Call in message"));
-      table_->addWidget (cq, t, 1);
+      auto * other = button (tr ("Other standard message"));
+      table_->addWidget (cqButton_, t, 1);
       table_->addWidget (my, t, 2);
-      connect (cq, &QPushButton::clicked, this, [this] {pick (H::CQ, false, tr ("CQ/73 in message"));});
+      table_->addWidget (other, t, 3);
+      connect (cqButton_, &QPushButton::clicked, this, [this] {pick (H::CQ, false, cqButton_->text ());});
       connect (my, &QPushButton::clicked, this, [this] {pick (H::MyCall, false, tr ("My Call in message"));});
+      connect (rr73_, &QCheckBox::toggled, this, [this] (bool on) {cqButton_->setText (on ? tr ("CQ/73 in message") : tr ("CQ in message"));});
+      connect (other, &QPushButton::clicked, this, [this] {
+          auto const c = QColorDialog::getColor (otherStd_, this, tr ("Other standard message"));
+          if (c.isValid () && c != otherStd_) {otherStd_ = c; otherStdChosen_ = true; refreshPreview ();}
+        });
       ++t;
       cqText_ = swatch ();
       myText_ = swatch ();
+      otherText_ = swatch ();
       table_->addWidget (cqText_, t, 1);
       table_->addWidget (myText_, t, 2);
+      table_->addWidget (otherText_, t, 3);
       ++t;
     }
     for (auto const& d : kCats)
@@ -184,10 +224,13 @@ namespace nbm
           auto * b = button (rowText (h));
           auto * s1 = swatch ();
           auto * s2 = swatch ();
+          auto * s3 = swatch ();
           table_->addWidget (b, t, 0);
           table_->addWidget (s1, t, 1);
           table_->addWidget (s2, t, 2);
+          table_->addWidget (s3, t, 3);
           swatches_.insert (int (h), {s1, s2});
+          otherSwatches_.insert (int (h), s3);
           connect (b, &QPushButton::clicked, this, [this, h] {pick (h, true, rowText (h));});
           ++t;
         }
@@ -197,12 +240,14 @@ namespace nbm
       table_->addWidget (b, t, 0);
       table_->addWidget (workedSwatch_.first, t, 1);
       table_->addWidget (workedSwatch_.second, t, 2);
+      workedOther_ = swatch ();
+      table_->addWidget (workedOther_, t, 3);
       connect (b, &QPushButton::clicked, this, [this] {
           auto const c = QColorDialog::getColor (workedColor_.isValid () ? workedColor_ : QColor {Qt::white}, this, tr ("Worked one"));
           if (c.isValid ()) {workedColor_ = c; refreshPreview ();}
         });
     }
-    table_->setColumnStretch (3, 1);
+    table_->setColumnStretch (4, 1);
     outer->addWidget (tableBox);
     outer->addStretch (1);
   }
@@ -237,9 +282,24 @@ namespace nbm
   {
     QColor const cqFg = colorOf (H::CQ, false).isValid () ? colorOf (H::CQ, false) : palette ().text ().color ();
     QColor const myFg = colorOf (H::MyCall, false).isValid () ? colorOf (H::MyCall, false) : QColor {Qt::red};
+    // IC8TEM-Claude (4/12, C13): «inverti» scambia testo e sfondo (stessi ripieghi di displaytext);
+    // le righe trasmesse non si invertono
+    auto sty = [this] (QColor bg, QColor fg, bool strike) {
+        if (inverse_->isChecked ())
+          {
+            QColor const nbg = fg.isValid () ? fg : palette ().text ().color ();
+            fg = bg.isValid () ? bg : palette ().base ().color ();
+            bg = nbg;
+          }
+        return swatchStyle (bg, fg, strike);
+      };
+    bool const potential = potential_->isChecked ();
+    bool const asMarker = markOther_->isChecked ();
     txSwatch_->setStyleSheet (swatchStyle (colorOf (H::Tx, true), colorOf (H::Tx, false).isValid () ? colorOf (H::Tx, false) : cqFg, false));
-    cqText_->setStyleSheet (swatchStyle ({}, cqFg, false));
-    myText_->setStyleSheet (swatchStyle ({}, myFg, false));
+    cqText_->setStyleSheet (sty ({}, cqFg, false));
+    myText_->setStyleSheet (sty ({}, myFg, false));
+    otherText_->setVisible (potential);
+    otherText_->setStyleSheet (sty ({}, otherStd_, false));
     for (auto const& row : rows_)
       {
         bool const on = row.on->isChecked ();
@@ -251,20 +311,46 @@ namespace nbm
             auto const fg = colorOf (h, false).isValid () ? colorOf (h, false) : cqFg;
             s.first->setVisible (visible);
             s.second->setVisible (visible);
-            s.first->setStyleSheet (swatchStyle (bg, fg, false));
-            s.second->setStyleSheet (swatchStyle (bg, myFg, false));
+            s.first->setStyleSheet (sty (bg, fg, false));
+            s.second->setStyleSheet (sty (bg, myFg, false));
+            if (auto * o = otherSwatches_.value (int (h)))
+              {
+                // con il segno al posto dello sfondo, l'anteprima mostra il segno (■) e niente sfondo
+                o->setVisible (visible && potential);
+                o->setText (asMarker ? QString {"K1ABC <span style=\"color:%1\">&#9632;</span>"}
+                                         .arg ((bg.isValid () ? bg : fg).name ())
+                                     : QStringLiteral ("K1ABC"));
+                o->setStyleSheet (sty (asMarker ? QColor {} : bg, otherStd_, false));
+              }
           }
       }
     bool const w = workedOn_->isChecked ();
     workedSwatch_.first->setVisible (w);
     workedSwatch_.second->setVisible (w);
-    workedSwatch_.first->setStyleSheet (swatchStyle (workedColor_, cqFg, strike_->isChecked ()));
-    workedSwatch_.second->setStyleSheet (swatchStyle (workedColor_, myFg, strike_->isChecked ()));
+    workedOther_->setVisible (w && potential);
+    workedSwatch_.first->setStyleSheet (sty (workedColor_, cqFg, strike_->isChecked ()));
+    workedSwatch_.second->setStyleSheet (sty (workedColor_, myFg, strike_->isChecked ()));
+    workedOther_->setStyleSheet (sty (workedColor_, otherStd_, strike_->isChecked ()));
     auto f = workedSwatch_.first->font ();
     f.setStrikeOut (strike_->isChecked ());
     f.setUnderline (underline_->isChecked ());
     workedSwatch_.first->setFont (f);
     workedSwatch_.second->setFont (f);
+    workedOther_->setFont (f);
+  }
+
+  void NotifyPage::mirror (QCheckBox * mine, QCheckBox * target)
+  {
+    // il controllo di uguaglianza evita i giri infiniti senza bloccare i segnali (servono alle etichette)
+    mine->setChecked (target->isChecked ());
+    mine->setToolTip (target->toolTip ());
+    connect (target, &QCheckBox::toggled, mine, [mine] (bool on) {if (mine->isChecked () != on) mine->setChecked (on);});
+    connect (mine, &QCheckBox::toggled, target, [target] (bool on) {if (target->isChecked () != on) target->setChecked (on);});
+  }
+
+  void NotifyPage::bindRr73 (QCheckBox * target)
+  {
+    mirror (rr73_, target);
   }
 
   void NotifyPage::load ()
@@ -291,11 +377,36 @@ namespace nbm
     workedOn_->setChecked (settings_->value ("NBM/WorkedBackground", false).toBool ());
     strike_->setChecked (settings_->value ("NBM/WorkedStrike", true).toBool ());
     underline_->setChecked (!strike_->isChecked () && settings_->value ("NBM/WorkedUnderline", false).toBool ());
-    hide_->setChecked (settings_->value ("NBM/HideWorked", false).toBool ());
+    // revisione C13: senza NBM/HideWorked vale la vecchia chiave HideB4 (come il menu), se no l'OK spegneva
+    // «nascondi gia' lavorati» senza che l'operatore la toccasse
+    hide_->setChecked (settings_->value ("NBM/HideWorked", settings_->value ("HideB4", false)).toBool ());
     beepMyCall_->setChecked (settings_->value (kGroup + "BeepMyCall", false).toBool ());
     beepFirst_->setChecked (settings_->value (kGroup + "BeepFirst", false).toBool ());
     workedColor_ = settings_->value ("NBM/WorkedColor").value<QColor> ();
     if (!workedColor_.isValid ()) workedColor_ = dark_ ? QColor {0x26, 0x26, 0x26} : QColor {0xe8, 0xe8, 0xe8};
+    // IC8TEM-Claude (4/12, C13): voci JTDX; la casella RR73/73 segue da sola la scheda Registro e LoTW
+    QSignalBlocker b3 {potential_}, b4 {inverse_}, b5 {markRed_}, b6 {markBlue_}, b7 {hideHint_}, b8 {markOther_};
+    potential_->setChecked (settings_->value ("NBM/ColorEveryLine", false).toBool ());
+    inverse_->setChecked (settings_->value (kGroup + "Inverse", false).toBool ());
+    markRed_->setChecked (settings_->value (kGroup + "MarkMyCall", true).toBool ());
+    markBlue_->setChecked (settings_->value (kGroup + "MarkQsoPartner", false).toBool ());
+    markBlue_->setEnabled (markRed_->isChecked ());
+    hideHint_->setChecked (settings_->value (kGroup + "HideHint", false).toBool ());
+    markOther_->setChecked (settings_->value (kGroup + "MarkOtherStd", false).toBool ());
+    markOther_->setEnabled (potential_->isChecked ());
+    otherStd_ = settings_->value (kGroup + "OtherStdColor").value<QColor> ();
+    otherStdChosen_ = otherStd_.isValid ();
+    if (!otherStdChosen_)
+      {
+        // revisione C13: predefinito secondo il tema di adesso (dark_ e' quello di quando la pagina e' nata)
+        bool dark = dark_;
+        if (settings_->contains ("NBM/Theme"))
+          {
+            auto const theme = settings_->value ("NBM/Theme").toString ();
+            dark = theme == "Notte" || theme == "Nero" || theme == "Scia meteorica";
+          }
+        otherStd_ = dark ? QColor {0x96, 0xac, 0xa2} : QColor {0x80, 0x80, 0x80};
+      }
     refreshPreview ();
   }
 
@@ -326,6 +437,15 @@ namespace nbm
     set ("NBM/WorkedColor", workedColor_);
     set (kGroup + "BeepMyCall", beepMyCall_->isChecked ());
     set (kGroup + "BeepFirst", beepFirst_->isChecked ());
+    // IC8TEM-Claude (4/12, C13): voci JTDX
+    set ("NBM/ColorEveryLine", potential_->isChecked ());
+    set (kGroup + "Inverse", inverse_->isChecked ());
+    set (kGroup + "MarkMyCall", markRed_->isChecked ());
+    set (kGroup + "MarkQsoPartner", markBlue_->isChecked ());
+    set (kGroup + "HideHint", hideHint_->isChecked ());
+    set (kGroup + "MarkOtherStd", markOther_->isChecked ());
+    // revisione C13: si salva solo un colore scelto davvero, se no il predefinito segue il tema
+    if (otherStdChosen_) set (kGroup + "OtherStdColor", otherStd_);
     loadRules (settings_);
     return changed;
   }
