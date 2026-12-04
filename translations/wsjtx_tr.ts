@@ -460,22 +460,22 @@
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="135"/>
         <source>handshake None</source>
-        <translation>handshake Yok</translation>
+        <translation>el sıkışma Yok</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="136"/>
         <source>handshake XON/XOFF</source>
-        <translation>handshake XON/XOFF</translation>
+        <translation>el sıkışma XON/XOFF</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="137"/>
         <source>handshake Hardware</source>
-        <translation>handshake Donanım</translation>
+        <translation>el sıkışma Donanım</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="138"/>
         <source>handshake Default</source>
-        <translation>handshake Varsayılan</translation>
+        <translation>el sıkışma Varsayılan</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="141"/>
@@ -988,22 +988,22 @@
     <message>
         <location filename="../Configuration.cpp" line="2802"/>
         <source>Default CAT handshake</source>
-        <translation>Varsayılan CAT handshake</translation>
+        <translation>Varsayılan CAT el sıkışması</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2803"/>
         <source>No CAT handshake</source>
-        <translation>CAT handshake yok</translation>
+        <translation>CAT el sıkışması yok</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2804"/>
         <source>XON/XOFF CAT handshake</source>
-        <translation>XON/XOFF CAT handshake</translation>
+        <translation>XON/XOFF CAT el sıkışması</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2805"/>
         <source>Hardware CAT handshake</source>
-        <translation>Donanım CAT handshake</translation>
+        <translation>Donanım CAT el sıkışması</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2806"/>
@@ -1078,7 +1078,7 @@
     <message>
         <location filename="../Configuration.cpp" line="2820"/>
         <source>Fake It split operation</source>
-        <translation>Fake It split işlemi</translation>
+        <translation>Taklit split işlemi</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2821"/>
@@ -1287,7 +1287,7 @@
         <location filename="../Configuration.cpp" line="4828"/>
         <source>Serial port used for CAT control</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>CAT kontrolunda kullanılan seri port</translation>
+        <translation>CAT kontrolünde kullanılan seri port</translation>
     </message>
     <message>
         <source>TCI Server:</source>
@@ -1324,8 +1324,8 @@ Formats:
 	IPv4-address:port
 	[IPv6-address]:port</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>İsteğe bağlı hostname ve ağ servisi portu.
-Uygun bir varsayılan için boş bırakın.
+        <translation>Ağ hizmetinin isteğe bağlı ana bilgisayar adı ve portu.
+Bu bilgisayarda uygun bir varsayılan için boş bırakın.
 Formatlar:
 	hostname:port
 	IPv4-address:port
@@ -1637,7 +1637,7 @@ TCI-client1 ve TCI-client2 kendi adreslerini ayrı ayrı hatırlar.</translation
     <message>
         <location filename="../Configuration.cpp" line="2643"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tries the serial ports, speeds, handshake and RTS line until the radio answers, then proposes the settings that work.&lt;/p&gt;&lt;p&gt;The radio must be on and connected. It never transmits.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Telsiz yanıt verene kadar seri portları, hızları, handshake&apos;i ve RTS hattını dener, ardından çalışan ayarları önerir.&lt;/p&gt;&lt;p&gt;Telsiz açık ve bağlı olmalıdır. Asla gönderim yapmaz.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Telsiz yanıt verene kadar seri portları, hızları, el sıkışmayı ve RTS hattını dener, ardından çalışan ayarları önerir.&lt;/p&gt;&lt;p&gt;Telsiz açık ve bağlı olmalıdır. Asla gönderim yapmaz.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2670"/>
@@ -1727,7 +1727,7 @@ TCI-client1 ve TCI-client2 kendi adreslerini ayrı ayrı hatırlar.</translation
     <message>
         <location filename="../Configuration.cpp" line="5113"/>
         <source>Latitude and longitude must lie within the My Grid locator.</source>
-        <translation>Enlem ve boylam, Benim Grid&apos;im lokatörünün içinde olmalıdır.</translation>
+        <translation>Enlem ve boylam, Lokatörüm alanındaki lokatörün içinde olmalıdır.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5159"/>
@@ -1785,7 +1785,7 @@ Bir seri portu açmak, RTS ve DTR hatlarını bir anlığına değiştirebilir: 
     <message>
         <location filename="../Configuration.cpp" line="5322"/>
         <source>Up to %1 combinations of speed, handshake and RTS will be tried on %2 (at most a few minutes; you can stop at any time). The radio must be on and connected, and no other program may use its port. Radio control stays closed during the search. Nothing is transmitted.%3</source>
-        <translation>%2 üzerinde en fazla %1 hız, handshake ve RTS kombinasyonu denenecek (en çok birkaç dakika; istediğiniz zaman durdurabilirsiniz). Telsiz açık ve bağlı olmalı, portunu başka hiçbir program kullanmamalıdır. Arama sırasında telsiz kontrolü kapalı kalır. Hiçbir gönderim yapılmaz.%3</translation>
+        <translation>%2 üzerinde en fazla %1 hız, el sıkışma ve RTS kombinasyonu denenecek (en çok birkaç dakika; istediğiniz zaman durdurabilirsiniz). Telsiz açık ve bağlı olmalı, portunu başka hiçbir program kullanmamalıdır. Arama sırasında telsiz kontrolü kapalı kalır. Hiçbir gönderim yapılmaz.%3</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5351"/>
@@ -2085,12 +2085,12 @@ Uygulansın mı?</translation>
     <message>
         <location filename="../Configuration.cpp" line="6967"/>
         <source>Test PTT</source>
-        <translation>PTT test</translation>
+        <translation>PTT Testi</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6989"/>
         <source>The radio mode could not be confirmed. Check the radio mode and CAT settings, then try Test PTT again.</source>
-        <translation>Telsiz modu doğrulanamadı. Telsiz modunu ve CAT ayarlarını kontrol edip PTT test&apos;i yeniden deneyin.</translation>
+        <translation>Telsiz modu doğrulanamadı. Telsiz modunu ve CAT ayarlarını kontrol edip PTT Testi&apos;ni yeniden deneyin.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6998"/>
@@ -2105,7 +2105,7 @@ Uygulansın mı?</translation>
     <message>
         <location filename="../Configuration.cpp" line="7106"/>
         <source>Centre of the My Grid locator; enter precise coordinates for more accurate astronomical calculations.</source>
-        <translation>Benim Grid&apos;im lokatörünün merkezi; daha doğru astronomik hesaplamalar için hassas koordinatları girin.</translation>
+        <translation>Lokatörüm alanındaki lokatörün merkezi; daha doğru astronomik hesaplamalar için hassas koordinatları girin.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7107"/>
@@ -2192,7 +2192,7 @@ Uygulansın mı?</translation>
     <message>
         <location filename="../Configuration.cpp" line="3533"/>
         <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
-        <translation>Daha önce çalışılanlar yalnızca Benim çağrım ile yapılan QSO&apos;ları sayar (ADIF STATION_CALLSIGN veya OPERATOR); bu alanları olmayan QSO&apos;lar yine de sayılır</translation>
+        <translation>Daha önce çalışılanlar yalnızca Çağrı İşaretim ile yapılan QSO&apos;ları sayar (ADIF STATION_CALLSIGN veya OPERATOR); bu alanları olmayan QSO&apos;lar yine de sayılır</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3539"/>
@@ -4093,12 +4093,12 @@ Hata: %2 - %3</translation>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="82"/>
         <source>The FT8 Auto control was not found.</source>
-        <translation>FT8 Auto denetimi bulunamadı.</translation>
+        <translation>FT8 TX Etkinleştir denetimi bulunamadı.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="90"/>
         <source>Disabling Auto stopped the active FT8 transmission.</source>
-        <translation>Auto&apos;yu kapatmak etkin FT8 yayınını durdurdu.</translation>
+        <translation>TX Etkinleştir&apos;i kapatmak etkin FT8 yayınını durdurdu.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="97"/>
@@ -4143,7 +4143,7 @@ Hata: %2 - %3</translation>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="274"/>
         <source>The FT8 Auto control disappeared before retry.</source>
-        <translation>FT8 Auto denetimi yeniden denemeden önce kayboldu.</translation>
+        <translation>FT8 TX Etkinleştir denetimi yeniden denemeden önce kayboldu.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="295"/>
@@ -4605,7 +4605,7 @@ Hata: %2 - %3</translation>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="52"/>
         <source>With Enter sends message checked, what Enter does while this set is in use: step through a contest QSO, or act like the Send message button.</source>
-        <translation>&quot;Enter mesaj gönderir&quot; işaretliyken, bu set kullanılırken Enter&apos;ın yaptığı: yarışma QSO&apos;sunda bir sonraki adıma geçer veya Mesaj gönder düğmesi gibi davranır.</translation>
+        <translation>&quot;Enter mesajı gönderir&quot; işaretliyken, bu set kullanılırken Enter&apos;ın yaptığı: yarışma QSO&apos;sunda bir sonraki adıma geçer veya Mesaj gönder düğmesi gibi davranır.</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="54"/>
@@ -4873,7 +4873,7 @@ Hata: %2 - %3</translation>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="540"/>
         <source>Unable to invoke Stop Tx for pending JTTY text.</source>
-        <translation>Bekleyen JTTY metni için Tx Durdur çağrılamadı.</translation>
+        <translation>Bekleyen JTTY metni için &quot;TX&apos;i Durdur&quot; çağrılamadı.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="555"/>
@@ -5858,7 +5858,7 @@ Tıklama: seç · sağ tık: hemen yanıtla, kaldır</translation>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="50"/>
         <source>Multi Answer on</source>
-        <translation>Çoklu Yanıt açık</translation>
+        <translation>Multi Answer açık</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="516"/>
@@ -6770,7 +6770,7 @@ Log özeti: ADIF logunuzdaki ve ALL.TXT&apos;deki Çarşamba QSO&apos;ları.</tr
         <location filename="../widgets/mainwindow.cpp" line="12149"/>
         <source>USB dial frequency</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>USB dial frekansı</translation>
+        <translation>USB VFO frekansı</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4868"/>
@@ -7546,7 +7546,7 @@ basın. Liste Ayarlar&apos;da (F2) düzenlenebilir.</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Çağıranları elle seçmek için &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; seçin.&lt;/p&gt;&lt;p&gt;CQ&apos;nuza gelen ilk çözülmüş yanıta otomatik cevap vermek için &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; seçin.&lt;/p&gt;&lt;p&gt;ARRL International Digital Contest&apos;te en çok puan getiren yanıta ya da genel olarak, mesajında geçerli bir lokatör varsa en uzaktaki istasyona otomatik cevap vermek için &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; seçin.&lt;/p&gt;&lt;p&gt;CQ&apos;nuza yanıt veren en güçlü istasyona otomatik cevap vermek için &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; seçin.&lt;/p&gt;&lt;p&gt;CQ&apos;nuza yanıt veren en zayıf istasyona otomatik cevap vermek için &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; seçin.&lt;/p&gt;&lt;p&gt;Bir CQ veya QRZ beklemedeyken Enable Tx, bir alma periyodundan önce veya periyot sırasında etkinleştirilebilir. Bekleyen yayının yerini yalnızca o periyotta etkinleştirmeden sonra çözülen uygun doğrudan çağıranlar alabilir; daha önceki çağıranlar tutulmaz.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Çağıranları elle seçmek için &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; seçin.&lt;/p&gt;&lt;p&gt;CQ&apos;nuza gelen ilk çözülmüş yanıta otomatik cevap vermek için &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; seçin.&lt;/p&gt;&lt;p&gt;ARRL International Digital Contest&apos;te en çok puan getiren yanıta ya da genel olarak, mesajında geçerli bir lokatör varsa en uzaktaki istasyona otomatik cevap vermek için &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; seçin.&lt;/p&gt;&lt;p&gt;CQ&apos;nuza yanıt veren en güçlü istasyona otomatik cevap vermek için &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; seçin.&lt;/p&gt;&lt;p&gt;CQ&apos;nuza yanıt veren en zayıf istasyona otomatik cevap vermek için &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; seçin.&lt;/p&gt;&lt;p&gt;Bir CQ veya QRZ beklemedeyken TX Etkinleştir düğmesi bir alma periyodundan önce veya periyot sırasında açılabilir. Bekleyen yayının yerini yalnızca o periyotta düğme açıldıktan sonra çözülen uygun doğrudan çağıranlar alabilir; daha önceki çağıranlar tutulmaz.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4529"/>
@@ -9239,10 +9239,10 @@ Click the MSK144 mode button to re-enable the Tx even/1st
 checkbox, or choose another station.</source>
         <translation>Bu istasyon sizinle aynı zaman diliminde yayın yapıyor.
 
-Tx even/1st onay kutusu devre dışıyken, iki istasyon da
-Tx even/1st ya da Tx odd/2nd ise QSO başlatmamalısınız.
+TX çift/1. onay kutusu devre dışıyken, iki istasyon da
+TX çift/1. ya da TX tek/2. ise QSO başlatmamalısınız.
 
-Tx even/1st onay kutusunu yeniden etkinleştirmek için MSK144 mod
+TX çift/1. onay kutusunu yeniden etkinleştirmek için MSK144 mod
 düğmesine tıklayın veya başka bir istasyon seçin.</translation>
     </message>
     <message>
@@ -9253,7 +9253,7 @@ To do so, check &apos;Special operating activity&apos; and
 &apos;EU VHF Contest&apos; on the Settings | Advanced tab.</source>
         <translation>EU VHF Contest moduna geçmeli misiniz?
 
-Bunun için Ayarlar | Gelişmiş sekmesinde &apos;Special operating activity&apos; ve
+Bunun için Ayarlar | Gelişmiş sekmesinde &apos;Özel operasyon etkinliği&apos; ve
 &apos;EU VHF Contest&apos; seçeneklerini işaretleyin.</translation>
     </message>
     <message>
@@ -9492,12 +9492,12 @@ zaten CALL3.TXT&apos;de var, değiştirmek istiyor musunuz?</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5279"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation>Seçili yayın mesajı kodlanamıyor. Enable Tx kapatıldı. Yeniden denemeden önce seçili mesajı düzenleyin veya istasyon ayarlarını kontrol edin.</translation>
+        <translation>Seçili yayın mesajı kodlanamıyor. TX Etkinleştir kapatıldı. Yeniden denemeden önce seçili mesajı düzenleyin veya istasyon ayarlarını kontrol edin.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5284"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation>Tx mesajı kodlanamıyor; Enable Tx kapalı</translation>
+        <translation>Tx mesajı kodlanamıyor; TX Etkinleştir kapalı</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6042"/>
@@ -9543,7 +9543,7 @@ zaten CALL3.TXT&apos;de var, değiştirmek istiyor musunuz?</translation>
 Auto Seq would get stuck in an endless loop.</source>
         <translation>Standart dışı çağrı işaretine sahip iki istasyon arasında QSO yapılamaz.
 
-Auto Seq sonsuz bir döngüye takılır.</translation>
+Oto Sıra sonsuz bir döngüye takılır.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11001"/>
@@ -9610,7 +9610,7 @@ CQ: None ayarını başka bir seçenekle değiştirin.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12134"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation>Geçerli alma periyodunda Enable Tx etkinleştirildikten sonra bekleyen CQ&apos;nuza gelen yanıtlardan ya da Wait &amp; Pounce için CQ mesajlarından otomatik olarak bir istasyon seçer.</translation>
+        <translation>Geçerli alma periyodunda TX Etkinleştir açıldıktan sonra bekleyen CQ&apos;nuza gelen yanıtlardan ya da Wait &amp; Pounce için CQ mesajlarından otomatik olarak bir istasyon seçer.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12135"/>
@@ -9765,7 +9765,7 @@ CQ: None ayarını başka bir seçenekle değiştirin.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8780"/>
         <source>Tx not started: %1 s into the period would cut the start of the message; it starts in the next Tx period</source>
-        <translation>Tx başlatılmadı: periyodun %1 s içinde mesajın başı kesilirdi; bir sonraki Tx periyodunda başlar</translation>
+        <translation>Tx başlatılmadı: periyot başladıktan %1 s sonra başlamak mesajın başını keserdi; bir sonraki Tx periyodunda başlar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9606"/>
@@ -10139,12 +10139,12 @@ CQ: None ayarını başka bir seçenekle değiştirin.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13906"/>
         <source>Tune drive </source>
-        <translation>Tune sürüş seviyesi </translation>
+        <translation>Tune çıkış seviyesi </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13908"/>
         <source>Transmit drive </source>
-        <translation>Gönderim sürüş seviyesi </translation>
+        <translation>Gönderim çıkış seviyesi </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13939"/>
@@ -10438,7 +10438,7 @@ UDP sunucusu %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;WSJT-X hakkında&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ayarlar penceresini aç (Alt: Tx2 gönder)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Klavye kısayollarını göster (Alt: Tx3 gönder)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;DX Call, DX Grid ve Tx mesajları 1-4&apos;ü temizle (Alt: Tx4 gönder)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;DX Çağrı İşareti, DX Lokatör ve Tx mesajları 1-4&apos;ü temizle (Alt: Tx4 gönder)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+F4   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Programdan çık&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F5       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Özel fare komutlarını göster (Alt: Tx5 gönder)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Klasördeki sonraki dosyayı aç (Alt: CQ yanıt modunu değiştir)&lt;/td&gt;&lt;/tr&gt;
@@ -10459,19 +10459,19 @@ UDP sunucusu %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+C    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;CQ yanıt modunu değiştir&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+D    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;QSO frekansında yeniden çöz&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tam çözme (her iki pencere)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;TX even/1st&apos;i aç&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;TX even/1st&apos;i kapat&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;&quot;TX çift/1.&quot; seçeneğini aç&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;&quot;TX çift/1.&quot; seçeneğini kapat&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sil&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Serbest metin mesaj kutusunu düzenle&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Standart mesajları oluştur&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx&apos;i durdur&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Dx Call&apos;ı Yoksayılanlar listesine ekle&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;DX Çağrı İşareti&apos;ni Yoksayılanlar listesine ekle&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Çağrı işaretini veritabanında ara, standart mesajları oluştur&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitor&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;&quot;Enable Tx&quot;i aç/kapat&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitör&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;&quot;TX Etkinleştir&quot;i aç/kapat&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Bir .wav dosyası aç&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Operatörü değiştir&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;&quot;Log QSO&quot; penceresini aç&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;&quot;QSO&apos;yu Logla&quot; penceresini aç&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+R   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx4 mesajını RRR yap (FT4&apos;te değil)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx4 mesajını RR73 yap&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Aktif İstasyonlar penceresini yenile&lt;/td&gt;&lt;/tr&gt;
@@ -10611,10 +10611,10 @@ UDP sunucusu %2:%3</translation>
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Çözülen metin:&lt;/td&gt;
-    &lt;td&gt;&lt;b&gt;Çift tık&lt;/b&gt;: ikinci çağrı işaretini Dx Call&apos;a, lokatörü Dx Grid&apos;e kopyalar, Rx&lt;br/&gt;
+    &lt;td&gt;&lt;b&gt;Çift tık&lt;/b&gt;: ikinci çağrı işaretini DX Çağrı İşareti&apos;ne, lokatörü DX Lokatör&apos;e kopyalar, Rx&lt;br/&gt;
         ve Tx frekansını çözülen sinyalin frekansına getirir ve standart mesajları oluşturur.&lt;br/&gt;
         &lt;b&gt;Çift tıkta&lt;/b&gt; Tx&apos;in etkinleşmemesi için &lt;b&gt;Alt&lt;/b&gt; tuşunu basılı tutun.&lt;br/&gt;
-        &lt;b&gt;Hold Tx Freq&lt;/b&gt; işaretliyse veya mesajdaki ilk çağrı işareti sizin&lt;br/&gt;
+        &lt;b&gt;TX Frek. Sabit&lt;/b&gt; işaretliyse veya mesajdaki ilk çağrı işareti sizin&lt;br/&gt;
         çağrı işaretinizse, &lt;b&gt;Ctrl&lt;/b&gt; basılı tutulmadıkça Tx frekansı değişmez.
     &lt;/td&gt;
   &lt;/tr&gt;
@@ -10656,50 +10656,50 @@ UDP sunucusu %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Tx Even/1st:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;TX çift/1.:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Sağ tık&lt;/b&gt;: onay kutusunu etkin/devre dışı yapar.&lt;br/&gt;
         Fox ve Hound modları gerekli sırayı kilitler.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Enable Tx düğmesi:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;TX Etkinleştir düğmesi:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Tık&lt;/b&gt;: Otomatik Tx modunu açar/kapatır.&lt;br/&gt;
         &lt;b&gt;Sağ tık&lt;/b&gt;: CQ: None dışında bir CQ yanıt modu seçildikten&lt;br/&gt;
         sonra Wait &amp; Pounce&apos;u açar/kapatır.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Erase düğmesi:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Sil düğmesi:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Tık&lt;/b&gt;: Rx Frekansı penceresini siler.&lt;br/&gt;
         &lt;b&gt;Çift tık&lt;/b&gt;: Rx Frekansı ve Bant Etkinliği pencerelerini siler.&lt;br/&gt;
-        &lt;b&gt;Alternate Erase button behavior&lt;/b&gt; işaretliyse:&lt;br/&gt;
+        &lt;b&gt;Alternatif Sil düğmesi davranışı&lt;/b&gt; işaretliyse:&lt;br/&gt;
         &lt;b&gt;Tık&lt;/b&gt;: Bant Etkinliği penceresini siler.&lt;br/&gt;
         &lt;b&gt;Sağ tık&lt;/b&gt;: Rx Frekansı penceresini siler.&lt;br/&gt;
         &lt;b&gt;Çift tık&lt;/b&gt;: Rx Frekansı ve Bant Etkinliği pencerelerini siler.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;DX Call düğmesi:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;DX Çağrı İşareti düğmesi:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Tık&lt;/b&gt;: Wait &amp; Call&apos;ı açar/kapatır.&lt;br/&gt;
-        &lt;b&gt;Sağ tık&lt;/b&gt;: Dx Call, Dx Grid ve standart mesajları temizler.
+        &lt;b&gt;Sağ tık&lt;/b&gt;: DX Çağrı İşareti, DX Lokatör ve standart mesajları temizler.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Lookup düğmesi:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Arama düğmesi:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Tık&lt;/b&gt;: çağrı işaretini veritabanında arar.&lt;br/&gt;
-        &lt;b&gt;Sağ tık&lt;/b&gt;: Dx Call&apos;ı qrz.com&apos;da arar.
+        &lt;b&gt;Sağ tık&lt;/b&gt;: DX Çağrı İşareti&apos;ni qrz.com&apos;da arar.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Add düğmesi:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Ekle düğmesi:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Tık&lt;/b&gt;: çağrı işaretini ve lokatörü veritabanına ekler.&lt;br/&gt;
-        &lt;b&gt;Sağ tık&lt;/b&gt;: Dx Call&apos;ı hamqth.com&apos;da arar.
+        &lt;b&gt;Sağ tık&lt;/b&gt;: DX Çağrı İşareti&apos;ni hamqth.com&apos;da arar.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Ignore düğmesi:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Yoksay düğmesi:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Tık&lt;/b&gt;: çağrı işaretini Yoksayılanlar listesine ekler.&lt;br/&gt;
-       &lt;b&gt;Sağ tık&lt;/b&gt;: Dx Call&apos;ı qrzcq.com&apos;da arar.
+       &lt;b&gt;Sağ tık&lt;/b&gt;: DX Çağrı İşareti&apos;ni qrzcq.com&apos;da arar.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
@@ -10865,7 +10865,7 @@ Tip 1 son ekler:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation>Çözme bittiğinde önce yeni bir DXCC ülkesini, ardından bu bantta çalışılmamış bir çağrı işaretini seçer. QSO&apos;ya başlamadan önce, Wait &amp; Call ve Wait &amp; Pounce kapalıyken kurun. Bunlardan birini açmak Best S+P&apos;yi iptal eder; size yönelik yanıtlar normal şekilde sürer. Rx ve Tx ses frekansı ayarları kurulu durumu korur. Seçimi Ayarlar &gt; Gelişmiş &gt; Best S+P bölümünde yapılandırın. Vurgu renkleri, etkin kurallar ve kural sırası seçimi etkilemez. Daha önce çalışılanların eşleştirmesi Renkler sekmesindeki &apos;Highlight by Mode&apos; ve &apos;Include extra WAE entities&apos; ayarlarına uyar. Kurulum iki dakika sonra zaman aşımına uğrar.</translation>
+        <translation>Çözme bittiğinde önce yeni bir DXCC ülkesini, ardından bu bantta çalışılmamış bir çağrı işaretini seçer. QSO&apos;ya başlamadan önce, Wait &amp; Call ve Wait &amp; Pounce kapalıyken kurun. Bunlardan birini açmak Best S+P&apos;yi iptal eder; size yönelik yanıtlar normal şekilde sürer. Rx ve Tx ses frekansı ayarları kurulu durumu korur. Seçimi Ayarlar &gt; Gelişmiş &gt; Best S+P bölümünde yapılandırın. Vurgu renkleri, etkin kurallar ve kural sırası seçimi etkilemez. Daha önce çalışılanların eşleştirmesi Renkler sekmesindeki &apos;Moda Göre Vurgula&apos; ve &apos;Ek WAE ülkelerini dahil et&apos; ayarlarına uyar. Kurulum iki dakika sonra zaman aşımına uğrar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="914"/>
@@ -11190,7 +11190,7 @@ Tip 1 son ekler:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3833"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3880"/>
         <source>Wednesday FT8 Activity</source>
-        <translation>Çarşamba FT8 Activity</translation>
+        <translation>Wednesday FT8 Activity</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2150"/>
@@ -11623,7 +11623,7 @@ NBMODES onu CAT üzerinden kapatabilir (Hamlib: IC-7300, IC-9700, IC-7610 ve AGC
     <message>
         <location filename="../widgets/mainwindow.ui" line="412"/>
         <source>Callsign being worked (the same as DX Call). F10 jumps here; double-click a callsign in a decode pane to fill it.</source>
-        <translation>Çalışılan çağrı işareti (DX Call ile aynı). F10 buraya atlar; doldurmak için çözümleme panelinde bir çağrı işaretine çift tıklayın.</translation>
+        <translation>Çalışılan çağrı işareti (DX Çağrı İşareti ile aynı). F10 buraya atlar; doldurmak için çözümleme panelinde bir çağrı işaretine çift tıklayın.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="435"/>
@@ -11844,7 +11844,7 @@ NBMODES onu CAT üzerinden kapatabilir (Hamlib: IC-7300, IC-9700, IC-7610 ve AGC
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
         <source>Radio mode not ready; Enable Tx is off</source>
-        <translation>Telsiz modu hazır değil; Enable Tx kapalı</translation>
+        <translation>Telsiz modu hazır değil; TX Etkinleştir kapalı</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6170"/>
@@ -12026,12 +12026,12 @@ Bu logu paylaşan başka WSJT-X örnekleri varsa, onlar da bu QSO&apos;ları kay
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="956"/>
         <source>QSO already logged. Enter a new DX Call.</source>
-        <translation>QSO zaten loga kaydedildi. Yeni bir DX Call girin.</translation>
+        <translation>QSO zaten loga kaydedildi. Yeni bir DX Çağrı İşareti girin.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="957"/>
         <source>Enter a DX Call first.</source>
-        <translation>Önce bir DX Call girin.</translation>
+        <translation>Önce bir DX Çağrı İşareti girin.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1078"/>
@@ -12051,12 +12051,12 @@ Bu logu paylaşan başka WSJT-X örnekleri varsa, onlar da bu QSO&apos;ları kay
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1392"/>
         <source>Enter a DX Call before sending this macro.</source>
-        <translation>Bu makroyu göndermeden önce bir DX Call girin.</translation>
+        <translation>Bu makroyu göndermeden önce bir DX Çağrı İşareti girin.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1397"/>
         <source>Enter a Call next before sending this macro.</source>
-        <translation>Bu makroyu göndermeden önce sıradaki çağrı işaretini (Call next) girin.</translation>
+        <translation>Bu makroyu göndermeden önce &apos;Sonrakini çağır&apos; alanına bir çağrı işareti girin.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1487"/>
@@ -12066,7 +12066,7 @@ Bu logu paylaşan başka WSJT-X örnekleri varsa, onlar da bu QSO&apos;ları kay
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1004"/>
         <source>Monitor</source>
-        <translation>Monitor</translation>
+        <translation>Monitör</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1321"/>
@@ -12097,7 +12097,7 @@ Bu logu paylaşan başka WSJT-X örnekleri varsa, onlar da bu QSO&apos;ları kay
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7830"/>
         <source>Update by itself and restart (only when not transmitting and Enable Tx is off)</source>
-        <translation>Kendiliğinden güncelle ve yeniden başlat (yalnızca gönderim yapılmıyorken ve Enable Tx kapalıyken)</translation>
+        <translation>Kendiliğinden güncelle ve yeniden başlat (yalnızca gönderim yapılmıyorken ve TX Etkinleştir kapalıyken)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7835"/>
@@ -12284,7 +12284,7 @@ Bu logu paylaşan başka WSJT-X örnekleri varsa, onlar da bu QSO&apos;ları kay
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2326"/>
         <source>The test runs alone for some minutes and never transmits. Enable Tx is switched off. Start?</source>
-        <translation>Test birkaç dakika kendi kendine çalışır ve asla gönderim yapmaz. Enable Tx kapatılır. Başlatılsın mı?</translation>
+        <translation>Test birkaç dakika kendi kendine çalışır ve asla gönderim yapmaz. TX Etkinleştir kapatılır. Başlatılsın mı?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="430"/>
@@ -13242,7 +13242,7 @@ Antenninizi kontrol edin</translation>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="625"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation>TX durdu (Halt, watchdog veya hata): CQ&apos;dan yeniden başlamak için TX&apos;i Etkinleştir&apos;e basın</translation>
+        <translation>TX durdu (&quot;TX&apos;i durdur&quot;, watchdog veya hata): CQ&apos;dan yeniden başlamak için &quot;TX&apos;i etkinleştir&quot; düğmesine basın</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3660"/>
@@ -14543,7 +14543,7 @@ Antenninizi kontrol edin</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6889"/>
         <source>CPU load about double (Raspberry Pi: not advised in Q65 Deep).</source>
-        <translation>CPU yükü yaklaşık iki katı (Raspberry Pi: Q65 Deep&apos;te önerilmez).</translation>
+        <translation>CPU yükü yaklaşık iki katı (Raspberry Pi: Q65 Derin&apos;de önerilmez).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6893"/>
@@ -14925,7 +14925,7 @@ Antenninizi kontrol edin</translation>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="620"/>
         <source>Queue empty: CQ follows after the RR73 (Halt to stop)</source>
-        <translation>Kuyruk boş: RR73&apos;ten sonra CQ gelir (durdurmak için Halt)</translation>
+        <translation>Kuyruk boş: RR73&apos;ten sonra CQ gelir (durdurmak için &quot;TX&apos;i durdur&quot; düğmesine basın)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="156"/>
@@ -14963,7 +14963,7 @@ Antenninizi kontrol edin</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1878"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3086"/>
         <source>Lists: Q65 Pile-up and Multi Answer (Decode menu) · Hound queue when you are Fox</source>
-        <translation>Listeler: Q65 Pile-up ve Multi Answer (Çöz menüsü) · Fox iken Hound kuyruğu</translation>
+        <translation>Listeler: Q65 Pile-up ve Multi Answer (Kod Çöz menüsü) · Fox iken Hound kuyruğu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="573"/>
@@ -15305,7 +15305,7 @@ Antenninizi kontrol edin</translation>
     <message>
         <location filename="../widgets/mainwindow_qso.cpp" line="237"/>
         <source>Warning:  DX Call field is empty.</source>
-        <translation>Uyarı: DX Çağrı alanı boş.</translation>
+        <translation>Uyarı: DX Çağrı İşareti alanı boş.</translation>
     </message>
 </context>
 <context>
@@ -15319,7 +15319,7 @@ Antenninizi kontrol edin</translation>
     <message>
         <location filename="../widgets/messageaveraging.ui" line="29"/>
         <source>   UTC  Sync    DT  Freq   </source>
-        <translation>   UTC  Sync    DT  Frek   </translation>
+        <translation>   UTC  Senk    DT  Frek   </translation>
     </message>
 </context>
 <context>
@@ -16760,7 +16760,7 @@ Hata(%2): %3</translation>
     <message>
         <location filename="../models/StationList.cpp" line="390"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation>Yayındaki transverter ofseti, alımdakinden farklı olduğunda (Split Operation Rig veya Fake It ile kullanılır). RX ofsetine eşit = RX ile aynı.</translation>
+        <translation>Yayındaki transverter ofseti, alımdakinden farklı olduğunda (Split Çalışma: Telsiz veya Taklit ile kullanılır). RX ofsetine eşit = RX ile aynı.</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="438"/>
@@ -16868,7 +16868,7 @@ Hata(%2): %3</translation>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
         <source>Dial frequency</source>
-        <translation>Arama frekansı</translation>
+        <translation>VFO frekansı</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
@@ -18238,12 +18238,12 @@ diğer kullanıcıları etkilemez.</translation>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Çıkışta DX Call ve DX Grid saklanmaz: bir sonraki açılışta boş olurlar. Yapılandırma değiştirmek programı yeniden başlatır, bu yüzden o zaman da boşaltılırlar.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Çıkışta DX Çağrı İşareti ve DX Lokatör saklanmaz: bir sonraki açılışta boş olurlar. Yapılandırma değiştirmek programı yeniden başlatır, bu yüzden o zaman da boşaltılırlar.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation>Çıkışta DX Call ve DX Grid&apos;i temizle</translation>
+        <translation>Çıkışta DX Çağrı İşareti ve DX Lokatör alanlarını temizle</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="756"/>
@@ -18311,7 +18311,7 @@ diğer kullanıcıları etkilemez.</translation>
         <location filename="../Configuration.ui" line="1011"/>
         <source>Serial port used for CAT control.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>CAT kontrolunda kullanılan seri port.</translation>
+        <translation>CAT kontrolünde kullanılan seri port.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1035"/>
@@ -18561,7 +18561,7 @@ donanım arayüzünüz yoksa bu seçeneği kullanın.</translation>
         <location filename="../Configuration.ui" line="1638"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select the RS-232 serial port utilised for PTT control, this option is available when DTR or RTS is selected above as a transmit method.&lt;/p&gt;&lt;p&gt;This port can be the same one as the one used for CAT control.&lt;/p&gt;&lt;p&gt;For some interface types the special value CAT may be chosen, this is used for non-serial CAT interfaces that can control serial port control lines remotely (OmniRig for example).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PTT kontrolü için kullanılan RS-232 seri bağlantı noktasını seçin. Bu seçenek yukarıda iletim yöntemi olarak DTR veya RTS seçildiğinde kullanılabilir.&lt;/p&gt;&lt;p&gt;Bu bağlantı noktası CAT kontrolü için kullanılanla aynı olabilir.&lt;/p&gt;&lt;p&gt;Bazı arayüz türleri için CAT özel değeri seçilebilir, bu, seri port kontrol hatlarını uzaktan kontrol edebilen seri olmayan CAT arayüzleri için kullanılır ( Örneğin OmniRig).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PTT kontrolü için kullanılan RS-232 seri bağlantı noktasını seçin. Bu seçenek yukarıda iletim yöntemi olarak DTR veya RTS seçildiğinde kullanılabilir.&lt;/p&gt;&lt;p&gt;Bu bağlantı noktası CAT kontrolü için kullanılanla aynı olabilir.&lt;/p&gt;&lt;p&gt;Bazı arayüz türleri için CAT özel değeri seçilebilir, bu, seri port kontrol hatlarını uzaktan kontrol edebilen seri olmayan CAT arayüzleri için kullanılır (örneğin OmniRig).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="905"/>
@@ -18966,7 +18966,7 @@ seçmelisiniz.</translation>
     <message>
         <location filename="../Configuration.ui" line="474"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow automatic Doppler tracking and split/Fake It/XIT to correct the transmit frequency while transmitting, including corrections of tens of kHz on microwave bands.&lt;/p&gt;&lt;p&gt;This option does not allow nominal dial or band changes while transmitting or tuning. Leave it unchecked if your rig cannot accept frequency-setting CAT commands while transmitting; WSJT-X will then make one midpoint Doppler correction before transmission starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Otomatik Doppler takibinin ve split/Fake It/XIT&apos;in, mikrodalga bantlarında onlarca kHz&apos;lik düzeltmeler dahil, gönderme sırasında gönderme frekansını düzeltmesine izin verir.&lt;/p&gt;&lt;p&gt;Bu seçenek, gönderme veya ayar (tune) sırasında nominal frekans ya da bant değişikliğine izin vermez. Telsiziniz gönderme sırasında frekans ayarlayan CAT komutlarını kabul edemiyorsa işaretlemeyin; bu durumda WSJT-X gönderme başlamadan önce tek bir orta nokta Doppler düzeltmesi yapar.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Otomatik Doppler takibinin ve split/Taklit/XIT&apos;in, mikrodalga bantlarında onlarca kHz&apos;lik düzeltmeler dahil, gönderme sırasında gönderme frekansını düzeltmesine izin verir.&lt;/p&gt;&lt;p&gt;Bu seçenek, gönderme veya ayar (tune) sırasında nominal frekans ya da bant değişikliğine izin vermez. Telsiziniz gönderme sırasında frekans ayarlayan CAT komutlarını kabul edemiyorsa işaretlemeyin; bu durumda WSJT-X gönderme başlamadan önce tek bir orta nokta Doppler düzeltmesi yapar.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="477"/>
@@ -20563,7 +20563,7 @@ Ekleme ve silme seçenekleri için sağ tıklayın.</translation>
     <message>
         <location filename="../Configuration.ui" line="5336"/>
         <source>Alert categories above the line require to have the box &quot;Show DXCC, grid, and worked-before status&quot; on the General tab checked.</source>
-        <translation>Çizginin üstündeki uyarı kategorileri, Genel sekmesindeki &quot;DXCC, grid ve daha önce çalışılma durumunu göster&quot; kutusunun işaretli olmasını gerektirir.</translation>
+        <translation>Çizginin üstündeki uyarı kategorileri, Genel sekmesindeki &quot;DXCC, lokatör ve daha önce çalışılma durumunu göster&quot; kutusunun işaretli olmasını gerektirir.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4983"/>
@@ -22073,7 +22073,7 @@ Değerler dosyadan %3 tarafından en son kaydedildiği haliyle okunur: %3 şu an
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Fake It</source>
-        <translation>Sahte</translation>
+        <translation>Taklit</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
@@ -22393,15 +22393,15 @@ Değerler dosyadan %3 tarafından en son kaydedildiği haliyle okunur: %3 şu an
         <location filename="../widgets/NbmSettingsImport.cpp" line="1196"/>
         <source>The chosen values will be filled in Settings: press &quot;Open settings&quot;, check them and press OK to keep them (Cancel or &quot;Later&quot; discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
-        <translation>Seçilen değerler Ayarlar&apos;a doldurulacak: &quot;Ayarları aç&quot; düğmesine basın, değerleri kontrol edin ve saklamak için OK&apos;e basın (İptal veya &quot;Sonra&quot; bunları atar).
-OK&apos;e bastığınızda telsiz yeniden bağlanır: göndermeden önce PTT&apos;yi kontrol edin.</translation>
+        <translation>Seçilen değerler Ayarlar&apos;a doldurulacak: &quot;Ayarları aç&quot; düğmesine basın, değerleri kontrol edin ve saklamak için Tamam&apos;a basın (İptal veya &quot;Sonra&quot; bunları atar).
+Tamam&apos;a bastığınızda telsiz yeniden bağlanır: göndermeden önce PTT&apos;yi kontrol edin.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1197"/>
         <source>Settings opens now with the chosen values filled in: check them and press OK to keep them (Cancel discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
-        <translation>Ayarlar şimdi seçilen değerler doldurulmuş olarak açılıyor: değerleri kontrol edin ve saklamak için OK&apos;e basın (İptal bunları atar).
-OK&apos;e bastığınızda telsiz yeniden bağlanır: göndermeden önce PTT&apos;yi kontrol edin.</translation>
+        <translation>Ayarlar şimdi seçilen değerler doldurulmuş olarak açılıyor: değerleri kontrol edin ve saklamak için Tamam&apos;a basın (İptal bunları atar).
+Tamam&apos;a bastığınızda telsiz yeniden bağlanır: göndermeden önce PTT&apos;yi kontrol edin.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1200"/>
@@ -22516,7 +22516,7 @@ Costantino IC8TEM tarafından</translation>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation>Çift tıklama: telsizi oraya ayarla ve çağrı işaretini DX Call&apos;a koy · sağ tıklama: DX cluster&apos;a spot gönder</translation>
+        <translation>Çift tıklama: telsizi oraya ayarla ve çağrı işaretini DX Çağrı İşareti alanına koy · sağ tıklama: DX cluster&apos;a spot gönder</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="208"/>
@@ -22591,7 +22591,7 @@ Costantino IC8TEM tarafından</translation>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="119"/>
         <source>Sends the decodes with a locator or a CQ to PSK Reporter, on their real frequency. It also needs &quot;Enable PSK Reporter Spotting&quot; in Settings › Reporting. Leave it off if the SDR frequency is not exact: the spots would be public and wrong.</source>
-        <translation>Lokatör veya CQ içeren kod çözümlerini gerçek frekanslarında PSK Reporter&apos;a gönderir. Ayrıca Ayarlar › Raporlama bölümünde &quot;PSK Reporter Spotlama&quot; seçeneği de gerekir. SDR frekansı tam doğru değilse kapalı bırakın: spotlar herkese açık ve yanlış olur.</translation>
+        <translation>Lokatör veya CQ içeren kod çözümlerini gerçek frekanslarında PSK Reporter&apos;a gönderir. Ayrıca Ayarlar › Raporlama bölümünde &quot;PSK Reporter&apos;a spot göndermeyi etkinleştir&quot; seçeneği de gerekir. SDR frekansı tam doğru değilse kapalı bırakın: spotlar herkese açık ve yanlış olur.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="210"/>
