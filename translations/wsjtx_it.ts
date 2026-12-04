@@ -12442,6 +12442,34 @@ Controlla l&apos;antenna</translation>
         <translation>non caricato</translation>
     </message>
     <message>
+        <source>Activity</source>
+        <translation>Attività</translation>
+    </message>
+    <message>
+        <source>Last TX</source>
+        <translation>Ultimo TX</translation>
+    </message>
+    <message>
+        <source>Network</source>
+        <translation>Rete</translation>
+    </message>
+    <message>
+        <source>delay %1 ms</source>
+        <translation>ritardo %1 ms</translation>
+    </message>
+    <message>
+        <source>%1 · SWR %2</source>
+        <translation>%1 · ROS %2</translation>
+    </message>
+    <message>
+        <source>PSK %1 · LoTW %2</source>
+        <translation>PSK %1 · LoTW %2</translation>
+    </message>
+    <message>
+        <source>%L1 users</source>
+        <translation>%L1 utenti</translation>
+    </message>
+    <message>
         <source>Click: transmit this message now · Right-click: next message to transmit</source>
         <translation>Clic: trasmetti subito questo messaggio · Clic destro: prossimo messaggio da trasmettere</translation>
     </message>

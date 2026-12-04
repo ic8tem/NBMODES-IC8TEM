@@ -256,6 +256,10 @@ struct MainWindow::NbmMockup
   QPointer<QLabel> statusNet;
   QPointer<QLabel> statusDoppler;
   QPointer<QLabel> statusAudio;   // 1.0.3: spia del livello audio
+  QPointer<QLabel> statusLast;    // 4/12: ultimo messaggio trasmesso, riga a se'
+  QPointer<QLabel> statusRigKey;  // 4/12: etichette a sinistra delle righe che si nascondono
+  QPointer<QLabel> statusLastKey;
+  QPointer<QLabel> statusDopplerKey;
   float audioAvg {-1.f};
   int audioState {-1};
   QPointer<QLabel> q65Ftol;
@@ -1651,32 +1655,51 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     mk.statusNet = new QLabel {c};
     mk.statusDoppler = new QLabel {c};
     mk.statusAudio = new QLabel {c};
+    mk.statusLast = new QLabel {c};
+    mk.statusLast->setTextFormat (Qt::PlainText);
+    mk.statusAudio->setText (QStringLiteral ("—"));   // finche' non arriva il primo livello
     mk.statusAudio->setTextFormat (Qt::RichText);
+    mk.statusCat->setTextFormat (Qt::RichText);
     mk.statusAudio->setToolTip (tr ("Audio input level on the WSJT-X scale, averaged over a few seconds. "
                                     "Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) "
                                     "or too high (overload, decodes lost for everybody)."));
     mk.statusRig->setTextFormat (Qt::RichText);
     mk.statusOp->setTextFormat (Qt::RichText);
+    // 4/12 (richiesta IC8TEM «piu' ordine»): una riga per voce, etichetta grigia a sinistra e
+    // valore a destra, sempre nello stesso ordine; le righe senza dato (potenza/ROS senza CAT,
+    // Doppler senza finestra Astro, ultimo TX vuoto) si nascondono invece di lasciare «—».
     auto * g = new QGridLayout;
-    g->setHorizontalSpacing (12);
-    g->setVerticalSpacing (1);
+    g->setHorizontalSpacing (10);
+    g->setVerticalSpacing (2);
     QFont small = font ();
     small.setPointSizeF (small.pointSizeF () * 0.9);
-    for (auto * w : {mk.statusCat.data (), mk.statusTx.data (), mk.statusRig.data (), mk.statusOp.data (),
-                     mk.statusNet.data (), mk.statusDoppler.data (), mk.statusAudio.data ()})
-      {
-        w->setWordWrap (true);
-        w->setFont (small);
-      }
-    g->addWidget (mk.statusCat, 0, 0);
-    g->addWidget (mk.statusTx, 0, 1);
-    g->addWidget (mk.statusRig, 1, 0);
-    g->addWidget (mk.statusDoppler, 1, 1);
-    g->addWidget (mk.statusOp, 2, 0, 1, 2);
-    g->addWidget (mk.statusNet, 3, 0, 1, 2);
-    g->addWidget (mk.statusAudio, 4, 0, 1, 2);
-    g->setColumnStretch (0, 1);
+    int row = 0;
+    auto addRow = [&] (QString const& keyText, QLabel * value) -> QLabel * {
+      auto * key = new QLabel {keyText, c};
+      key->setObjectName ("nbmStatusKey");
+      key->setFont (small);
+      key->setStyleSheet ("color: gray");
+      value->setWordWrap (true);
+      value->setFont (small);
+      g->addWidget (key, row, 0, Qt::AlignLeft | Qt::AlignTop);
+      g->addWidget (value, row, 1, Qt::AlignTop);
+      ++row;
+      return key;
+    };
+    addRow (tr ("Radio"), mk.statusCat);
+    addRow (tr ("TX"), mk.statusTx);
+    mk.statusRigKey = addRow (tr ("Power"), mk.statusRig);
+    addRow (tr ("Activity"), mk.statusOp);
+    mk.statusLastKey = addRow (tr ("Last TX"), mk.statusLast);
+    mk.statusDopplerKey = addRow (tr ("Doppler"), mk.statusDoppler);
+    addRow (tr ("Network"), mk.statusNet);
+    addRow (tr ("Audio"), mk.statusAudio);
+    g->setColumnStretch (0, 0);
     g->setColumnStretch (1, 1);
+    mk.statusRig->setVisible (false);
+    mk.statusRigKey->setVisible (false);
+    mk.statusLast->setVisible (false);
+    mk.statusLastKey->setVisible (false);
     // IC8TEM-Claude (3/12): il corpo dello Stato va in un widget contenitore, NON in un layout
     // "nudo". makeCardCollapsible sposta nel pannello comprimibile le voci dopo il titolo, e Qt
     // non ri-genitora un sotto-layout che ha gia' un parent (addChildLayout lo rifiuta): con
@@ -2813,17 +2836,38 @@ void MainWindow::nbmRefreshMockup ()
     if (mk.pileupList) mk.pileupList->setVisible (!fox && pileup && mk.pileupList->count ());
   }
   if (mk.statusCat)
-    mk.statusCat->setText (rig.isEmpty () || rig == "None" ? tr ("CAT: no radio")
-                           : tr ("CAT: %1 · %2").arg (rig, m_config.is_transceiver_online () ? tr ("connected") : tr ("not connected")));
+    {
+      bool const online = m_config.is_transceiver_online ();
+      QString const text = rig.isEmpty () || rig == "None" ? tr ("no radio").toHtmlEscaped ()
+        : QString {"%1 <span style='color:%2'>●</span> %3"}.arg (rig.toHtmlEscaped (), online ? "#139650" : "#d93025",
+                                                                 (online ? tr ("connected") : tr ("not connected")).toHtmlEscaped ());
+      if (mk.statusCat->text () != text) mk.statusCat->setText (text);
+    }
   if (mk.statusTx)
-    mk.statusTx->setText (m_nbmAlc ? tr ("TX delay %1 ms · ALC %2 %").arg (qRound (m_config.txDelay () * 1000.)).arg (m_nbmAlc / 10)
-                                   : tr ("TX delay %1 ms").arg (qRound (m_config.txDelay () * 1000.)));
+    {
+      QString text = tr ("delay %1 ms").arg (qRound (m_config.txDelay () * 1000.));
+      if (m_nbmAlc) text += QString {" · ALC %1 %"}.arg (m_nbmAlc / 10);
+      if (mk.statusTx->text () != text) mk.statusTx->setText (text);
+    }
   if (mk.statusNet)
-    mk.statusNet->setText (tr ("PSK Reporter %1 · LoTW %2")
-                           .arg (m_config.spot_to_psk_reporter () ? tr ("on") : tr ("off"))
-                           .arg (m_config.lotw_users ().size () ? tr ("updated (%1 users)").arg (m_config.lotw_users ().size ())
-                                                                 : tr ("not loaded")));
-  if (mk.statusDoppler) mk.statusDoppler->setText (tr ("Doppler: %1").arg (m_astroWidget ? tr ("Astro window open") : tr ("—")));
+    {
+      auto const lotw = m_config.lotw_users ().size ();
+      QString const text = tr ("PSK %1 · LoTW %2")
+        .arg (m_config.spot_to_psk_reporter () ? tr ("on") : tr ("off"))
+        .arg (lotw ? tr ("%L1 users").arg (lotw) : tr ("not loaded"));
+      if (mk.statusNet->text () != text) mk.statusNet->setText (text);
+      mk.statusNet->setToolTip (tr ("PSK Reporter %1 · LoTW %2")
+                                .arg (m_config.spot_to_psk_reporter () ? tr ("on") : tr ("off"))
+                                .arg (lotw ? tr ("updated (%1 users)").arg (lotw) : tr ("not loaded")));
+    }
+  if (mk.statusDoppler)
+    {
+      // senza finestra Astro la riga Doppler non dice nulla: si nasconde
+      bool const astro = !m_astroWidget.isNull ();
+      mk.statusDoppler->setVisible (astro);
+      if (mk.statusDopplerKey) mk.statusDopplerKey->setVisible (astro);
+      if (astro) mk.statusDoppler->setText (tr ("Astro window open"));
+    }
 
   // controllo "nessun audio": in ricezione da piu' di 10 s senza blocchi audio -> riquadro rosso e log
   {
@@ -3217,7 +3261,7 @@ void MainWindow::nbmLevel (float db, float peakDb)
                                     tr ("OK"),
                                     tr ("high: lower it a little"),
                                     tr ("too high: overload, lower the level")};
-          mk.statusAudio->setText (tr ("Audio <b style='color:%1'>● %2 dB</b> · %3").arg (col[st]).arg (int (a + 0.5)).arg (advice[st]));
+          mk.statusAudio->setText (QString {"<b style='color:%1'>● %2 dB</b> · %3"}.arg (col[st]).arg (int (a + 0.5)).arg (advice[st].toHtmlEscaped ()));
           if (mk.audioState >= 0)
             LOG_INFO ("AUDIO livello " << int (a + 0.5) << " dB (picco " << int (peakDb + 0.5) << "): " << advice[st].toStdString ());
           mk.audioState = st;
@@ -6969,13 +7013,15 @@ void MainWindow::nbmRefreshStatusCard ()
     {
       bool const on = m_config.PWR_and_SWR () && m_config.is_transceiver_online ();
       mk.statusRig->setVisible (on);
+      if (mk.statusRigKey) mk.statusRigKey->setVisible (on);
       if (on)
         {
           QString pwr = m_nbmPowerW > 0 ? tr ("%1 W").arg (m_nbmPowerW) : tr ("—");
           QString ros = m_nbmSwr ? QString::number (m_nbmSwr / 100., 'f', m_nbmSwr < 1000 ? 2 : 1) : tr ("—");
           QString col = m_nbmSwr > 200 ? "#c62828" : m_nbmSwr > 150 ? "#b26a00" : QString {};
           if (!col.isEmpty ()) ros = QString {"<b style='color:%1'>%2</b>"}.arg (col, ros);
-          mk.statusRig->setText (tr ("TX power %1 · SWR %2").arg (pwr, ros));
+          QString const text = tr ("%1 · SWR %2").arg (pwr, ros);
+          if (mk.statusRig->text () != text) mk.statusRig->setText (text);
         }
     }
   if (mk.statusOp)
@@ -6988,10 +7034,19 @@ void MainWindow::nbmRefreshStatusCard ()
         parts << tr ("period %1/%2 s").arg (progressBar.value ()).arg (progressBar.maximum ());
       auto const wd = watchdog_label.text ().trimmed ();
       if (!wd.isEmpty ()) parts << wd.toHtmlEscaped ();
-      QString text = parts.join (" · ");
-      auto const last = last_tx_label.text ().trimmed ();
-      if (!last.isEmpty ()) text += "<br>" + last.toHtmlEscaped ();
+      QString const text = parts.join (" · ");
       if (mk.statusOp->text () != text) mk.statusOp->setText (text);
+    }
+  if (mk.statusLast)
+    {
+      // l'ultimo messaggio trasmesso ha una riga sua, senza il prefisso «Ultimo Tx:» (c'e' l'etichetta)
+      QString last = last_tx_label.text ().trimmed ();
+      QString const prefix = tr ("Last Tx: %1").arg (QString {}).trimmed ();
+      if (!prefix.isEmpty () && last.startsWith (prefix)) last = last.mid (prefix.size ()).trimmed ();
+      bool const show = !last.isEmpty ();
+      mk.statusLast->setVisible (show);
+      if (mk.statusLastKey) mk.statusLastKey->setVisible (show);
+      if (show && mk.statusLast->text () != last) mk.statusLast->setText (last);
     }
 }
 
