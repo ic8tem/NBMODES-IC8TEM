@@ -62,8 +62,10 @@ namespace nbm
     bool rowInfo (QTableWidget * t, int r, RowInfo& out) const;
     void contextMenu (QTableWidget * t, QPoint const& p);
     void updateHeard (QString const& call, QString const& grid, QString const& band, QString const& country,
-                      bool newDxcc, bool newBand, QString const& utc, double dialHz, int audio, int db);
-    struct Job {int index; QString utc; QVector<short> samples; float x[4] {1, 0, 0, 0}; double p {0.5};};
+                      bool newDxcc, bool newBand, QString const& utc, double dialHz, int audio, int db, QString const& mode);
+    // IC8TEM-Claude (4/12, T2): la dial e il modo del canale si fissano quando il periodo entra in coda; un Apply
+    // durante la decodifica cambia dials_ e mode_, ma le decodifiche in corso restano del canale e del modo veri
+    struct Job {int index; QString utc; QVector<short> samples; float x[4] {1, 0, 0, 0}; double p {0.5}; double dialHz {0}; QString mode;};
     // N6: rete leggera (un neurone, apprendimento in linea) che guarda lo spettro del canale e da' la precedenza a quelli con segnale
     void n6Features (Job& job) const;
     double n6Score (float const * x) const;

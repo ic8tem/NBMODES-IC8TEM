@@ -216,7 +216,7 @@ namespace nbm
   }
 
   void WideWatch::updateHeard (QString const& call, QString const& grid, QString const& band, QString const& country,
-                               bool newDxcc, bool newBand, QString const& utc, double dialHz, int audio, int db)
+                               bool newDxcc, bool newBand, QString const& utc, double dialHz, int audio, int db, QString const& mode)
   {
     auto const key = call + '|' + band;
     int count = 1, best = db;
@@ -233,7 +233,7 @@ namespace nbm
       }
     double const rf = dialHz + audio;
     heard_->insertRow (0);
-    QStringList const cols {call, band, mode_, QString::number (rf / 1e6, 'f', 4), QString::number (best), utc.left (6),
+    QStringList const cols {call, band, mode, QString::number (rf / 1e6, 'f', 4), QString::number (best), utc.left (6),
                             QString::number (count), country, newDxcc ? tr ("DXCC") : newBand ? tr ("band") : QString {}};
     for (int c = 0; c < cols.size (); ++c)
       {
@@ -282,6 +282,8 @@ namespace nbm
           {
             Job job;
             job.index = index;
+            job.dialHz = dials_.value (index);
+            job.mode = mode_;
             job.utc = QDateTime::fromMSecsSinceEpoch (periods_[index] * per, Qt::UTC).toString ("hhmmss");
             job.samples = b;
             n6Features (job);
@@ -313,7 +315,6 @@ namespace nbm
                  [this] (QString const& utc, double, int, int db, int df, QString const& msg, bool) {onDecoded (utc, db, df, msg);});
         connect (engine_.data (), &MshvEngine::finished, this, [this] {if (current_ >= 0) n6Learn (cur_, curDecodes_); decodeNext ();});
       }
-    if (engine_->mode () != mode_) engine_->setMode (mode_);
     // N6: prima i canali con piu' probabilita' di segnale; quelli quasi certamente vuoti si saltano se c'e' coda,
     // ma uno ogni cinque si decodifica lo stesso perche' la rete continui a imparare
     int best = 0;
@@ -328,6 +329,7 @@ namespace nbm
     cur_ = jobs_.takeAt (best);
     curDecodes_ = 0;
     current_ = cur_.index;
+    if (engine_->mode () != cur_.mode) engine_->setMode (cur_.mode);   // IC8TEM-Claude (4/12, T2): il modo del periodo, non quello attuale
     engine_->decodePeriod (cur_.samples.constData (), cur_.samples.size (), cur_.utc);
   }
 
@@ -423,15 +425,18 @@ namespace nbm
 
   void WideWatch::onDecoded (QString const& utc, int db, int df, QString const& message)
   {
-    if (current_ < 0 || current_ >= dials_.size ()) return;
-    double const rf = dials_[current_];
+    // IC8TEM-Claude (4/12, T2): dial e modo del periodo in decodifica (cur_), non dials_[current_]/mode_ che un Apply puo'
+    // aver gia' cambiato: altrimenti i DX sentiti su 20 m finirebbero su PSK Reporter come sentiti sulla nuova banda
+    if (current_ < 0 || cur_.dialHz <= 0) return;
+    double const rf = cur_.dialHz;
+    QString const mode = cur_.mode;
     QString const words = message.simplified ();
     auto const w = words.split (' ');
     QString call, grid, band;
     callGridOf (words, call, grid);
     bool newDxcc = false, newBand = false;
     // IC8TEM-Claude (4/12, T2): DXCC e novita' per la banda e il modo di questa finestra (prima: sempre FT8, senza banda)
-    QString const country = countryOf && !call.isEmpty () ? countryOf (call, rf + df, mode_, &band, &newDxcc, &newBand) : QString {};
+    QString const country = countryOf && !call.isEmpty () ? countryOf (call, rf + df, mode, &band, &newDxcc, &newBand) : QString {};
     table_->insertRow (0);
     QStringList const cols {utc.left (6), QString::number (rf / 1e6, 'f', 3), QString::number (db), QString::number (df), words, country};
     for (int c = 0; c < cols.size (); ++c)
@@ -439,16 +444,16 @@ namespace nbm
         auto * it = new QTableWidgetItem {cols[c]};
         if (newDxcc) it->setBackground (QColor {0xc0, 0x00, 0xc0, 60});            // DXCC nuovo, come i colori delle decodifiche
         if (w.value (0) == "CQ") {QFont f = it->font (); f.setBold (true); it->setFont (f);}
-        if (c == 0) it->setData (Qt::UserRole, mode_);
+        if (c == 0) it->setData (Qt::UserRole, mode);
         if (c == 1) it->setData (Qt::UserRole, rf);   // la dial esatta (i canali del segmento hanno 4 decimali)
         table_->setItem (0, c, it);
       }
     while (table_->rowCount () > 500) table_->removeRow (table_->rowCount () - 1);
-    if (!call.isEmpty ()) updateHeard (call, grid, band, country, newDxcc, newBand, utc, rf, df, db);
+    if (!call.isEmpty ()) updateHeard (call, grid, band, country, newDxcc, newBand, utc, rf, df, db, mode);
     ++decodes_;
     ++curDecodes_;
     status_->setText (tr ("%1 channels, %2 · %3 decodes · last %4 on %5 MHz").arg (dials_.size ()).arg (mode_).arg (decodes_)
                       .arg (call).arg (rf / 1e6, 0, 'f', 3));
-    Q_EMIT spotted (utc, rf + df, db, words, mode_);
+    Q_EMIT spotted (utc, rf + df, db, words, mode);
   }
 }
