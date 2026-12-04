@@ -2516,12 +2516,12 @@ oder wenden Sie sich an den DXLab-Support unter DXLab@groups.io.</translation>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="455"/>
         <source>New State</source>
-        <translation>Neuer Staat</translation>
+        <translation>Neuer Bundesstaat</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="456"/>
         <source>New State on Band/Mode</source>
-        <translation>Neuer Staat auf Band/Mode</translation>
+        <translation>Neuer Bundesstaat auf Band/Mode</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="457"/>
@@ -4556,7 +4556,7 @@ Fehler: %2 - %3</translation>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="52"/>
         <source>With Enter sends message checked, what Enter does while this set is in use: step through a contest QSO, or act like the Send message button.</source>
-        <translation>Wenn &quot;Enter sendet Nachricht&quot; angehakt ist: was Enter bei diesem Satz tut – einen Contest-QSO schrittweise abarbeiten oder wie die Schaltfläche Nachricht senden wirken.</translation>
+        <translation>Wenn &quot;Enter sendet Nachricht&quot; angehakt ist: was Enter bei diesem Satz tut – ein Contest-QSO schrittweise abarbeiten oder wie die Schaltfläche Nachricht senden wirken.</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="54"/>
@@ -5359,7 +5359,7 @@ Fehler: %2 - %3</translation>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1397"/>
         <source>Switching modes did not cancel JTTY review and clear its Decode state.</source>
-        <translation>Der Moduswechsel hat den JTTY-Rückblick nicht abgebrochen und seinen Decode-Status nicht zurückgesetzt.</translation>
+        <translation>Der Moduswechsel hat den JTTY-Rückblick nicht abgebrochen und seinen Dekodierstatus nicht zurückgesetzt.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1403"/>
@@ -5945,7 +5945,7 @@ Fehler: %2 - %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; wählen, um Anrufer manuell auszuwählen.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; wählen, um automatisch auf die erste dekodierte Antwort auf Ihren CQ-Ruf zu antworten.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; wählen, um automatisch auf die Antwort zu antworten, die im ARRL International Digital Contest die meisten Punkte bringt, bzw. allgemein auf die am weitesten entfernte Station, sofern ihre Nachricht einen gültigen Locator enthält.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; wählen, um automatisch auf die stärkste Antwort auf Ihren CQ-Ruf zu antworten.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; wählen, um automatisch auf die schwächste Antwort auf Ihren CQ-Ruf zu antworten.&lt;/p&gt;&lt;p&gt;Wenn ein CQ oder QRZ ansteht, kann „Enable Tx“ vor oder während einer Empfangsperiode aktiviert werden. Nur geeignete direkte Anrufer, die in dieser Periode nach der Aktivierung dekodiert wurden, können die anstehende Aussendung ersetzen; frühere Anrufer werden nicht gespeichert.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; wählen, um Anrufer manuell auszuwählen.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; wählen, um automatisch auf die erste dekodierte Antwort auf Ihren CQ-Ruf zu antworten.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; wählen, um automatisch auf die Antwort zu antworten, die im ARRL International Digital Contest die meisten Punkte bringt, bzw. allgemein auf die am weitesten entfernte Station, sofern ihre Nachricht einen gültigen Locator enthält.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; wählen, um automatisch auf die stärkste Antwort auf Ihren CQ-Ruf zu antworten.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; wählen, um automatisch auf die schwächste Antwort auf Ihren CQ-Ruf zu antworten.&lt;/p&gt;&lt;p&gt;Wenn ein CQ oder QRZ ansteht, kann „Tx aktivieren“ vor oder während einer Empfangsperiode aktiviert werden. Nur geeignete direkte Anrufer, die in dieser Periode nach der Aktivierung dekodiert wurden, können die anstehende Aussendung ersetzen; frühere Anrufer werden nicht gespeichert.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1762"/>
@@ -6445,7 +6445,7 @@ Für Inhaber nicht standardmäßiger Rufzeichen nicht verfügbar.</translation>
         <location filename="../widgets/mainwindow.ui" line="1639"/>
         <location filename="../widgets/mainwindow.ui" line="1645"/>
         <source>Best S+P</source>
-        <translation>Bestes S+P</translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1655"/>
@@ -8376,7 +8376,7 @@ RR73-Nachrichten sollten nur verwendet werden, wenn Sie einigermaßen sicher sin
     <message>
         <location filename="../widgets/mainwindow.ui" line="6370"/>
         <source>Use multithreaded FT8 decoder</source>
-        <translation>Multithreaded-FT8-Decoder verwenden</translation>
+        <translation>Multithread-fähigen FT8-Decoder verwenden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6381"/>
@@ -10076,7 +10076,7 @@ ist bereits in CALL3.TXT vorhanden. Möchten Sie den Eintrag ersetzen?</translat
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12127"/>
         <source>Wait and Call</source>
-        <translation>Warten und rufen</translation>
+        <translation>Wait and Call</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12129"/>
@@ -11101,7 +11101,7 @@ ist bereits in CALL3.TXT vorhanden. Möchten Sie den Eintrag ersetzen?</translat
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1788"/>
         <source>#  Freq  Call    Loc   El  Age</source>
-        <translation>#  Freq  Call    Loc   El  Alter</translation>
+        <translation>#  Freq  Rufz.   Loc   El  Alter</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1801"/>
@@ -11304,7 +11304,7 @@ ist bereits in CALL3.TXT vorhanden. Möchten Sie den Eintrag ersetzen?</translat
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3833"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3880"/>
         <source>Wednesday FT8 Activity</source>
-        <translation>FT8 Activity am Mittwoch</translation>
+        <translation>Wednesday FT8 Activity</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2150"/>
@@ -12192,7 +12192,7 @@ Die Quelle wurde schreibgeschützt geöffnet.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4086"/>
         <source>Optional: advanced options — special operating activities, decoding and waterfall.</source>
-        <translation>Optional: erweiterte Optionen — besondere Betriebsarten-Aktivitäten, Dekodierung und Wasserfall.</translation>
+        <translation>Optional: erweiterte Optionen — besondere Betriebsaktivitäten, Dekodierung und Wasserfall.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4087"/>
@@ -12710,17 +12710,17 @@ Die Quelle wurde schreibgeschützt geöffnet.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5231"/>
         <source>DX cluster…</source>
-        <translation>DX cluster…</translation>
+        <translation>DX-Cluster…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5234"/>
         <source>DX cluster settings…</source>
-        <translation>DX-cluster-Einstellungen…</translation>
+        <translation>DX-Cluster-Einstellungen…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5240"/>
         <source>Spot to DX cluster…</source>
-        <translation>Spot an DX cluster…</translation>
+        <translation>Spot an DX-Cluster…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5246"/>
@@ -12730,12 +12730,12 @@ Die Quelle wurde schreibgeschützt geöffnet.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5289"/>
         <source>DX cluster</source>
-        <translation>DX cluster</translation>
+        <translation>DX-Cluster</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5293"/>
         <source>DX cluster (separate window)</source>
-        <translation>DX cluster (eigenes Fenster)</translation>
+        <translation>DX-Cluster (eigenes Fenster)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5301"/>
@@ -12815,7 +12815,7 @@ Die Quelle wurde schreibgeschützt geöffnet.</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5466"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5468"/>
         <source>DX cluster: settings</source>
-        <translation>DX cluster: Einstellungen</translation>
+        <translation>DX-Cluster: Einstellungen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5479"/>
@@ -12929,7 +12929,7 @@ Die Quelle wurde schreibgeschützt geöffnet.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5612"/>
         <source>Spot to DX cluster</source>
-        <translation>Spot an DX cluster</translation>
+        <translation>Spot an DX-Cluster</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5630"/>
@@ -12973,7 +12973,7 @@ Die Quelle wurde schreibgeschützt geöffnet.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5676"/>
         <source>Choose the cluster in Tools › DX cluster…</source>
-        <translation>Wählen Sie den Cluster unter Werkzeuge › DX cluster…</translation>
+        <translation>Wählen Sie den Cluster unter Werkzeuge › DX-Cluster…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5677"/>
@@ -16782,7 +16782,7 @@ senden</translation>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="172"/>
         <source>scenario=%1 capture=%2 epoch=%3 obsolete=%4 committed=%5 accepted=%6 rejected=%7 rejected-end=%8 final-submissions=%9 generation=%10</source>
-        <translation>Szenario=%1 Erfassung=%2 Epoche=%3 veraltet=%4 übernommen=%5 akzeptiert=%6 abgelehnt=%7 abgelehnt-Ende=%8 Final-Einreichungen=%9 Generation=%10</translation>
+        <translation>scenario=%1 capture=%2 epoch=%3 obsolete=%4 committed=%5 accepted=%6 rejected=%7 rejected-end=%8 final-submissions=%9 generation=%10</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="196"/>
@@ -16792,12 +16792,12 @@ senden</translation>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="209"/>
         <source>Capture checkpoint failed: acknowledged=%1 error=%2</source>
-        <translation>Erfassungs-Checkpoint fehlgeschlagen: bestätigt=%1 Fehler=%2</translation>
+        <translation>Erfassungs-Checkpoint fehlgeschlagen: acknowledged=%1 error=%2</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="223"/>
         <source>%1 range=[%2,%3) epoch=%4</source>
-        <translation>%1 Bereich=[%2,%3) Epoche=%4</translation>
+        <translation>%1 range=[%2,%3) epoch=%4</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="230"/>
@@ -18579,7 +18579,7 @@ Ruhephase während der Dekodierung gesendet wird.</translation>
     <message>
         <location filename="../Configuration.ui" line="454"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx until 73 is received when in MSK144 or Q65 mode. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;In MSK144- oder Q65-Modus senden, bis 73 empfangen wurde.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Im MSK144- oder Q65-Modus senden, bis 73 empfangen wurde.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="457"/>
@@ -21264,7 +21264,7 @@ Rechtsklick für Einfüge- und Löschoptionen.</translation>
     <message>
         <location filename="../Configuration.ui" line="3777"/>
         <source>Best S+P</source>
-        <translation>Bestes S+P</translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3783"/>
@@ -21989,7 +21989,7 @@ Nach dem Schließen der anderen Instanz Wiederholen wählen.</translation>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
-        <translation>Ohne Freischaltung gelten die Grenzen von LZ2HV: nur 1 Slot in den KW-Teilbändern, in Q65 und auf VHF in Europa, und nur Standardprotokoll. Mit eingeschalteter «Mittwochs-FT8-Aktivität»: 1 Slot und kein SMSG. Mit mehreren Slots (FT8) wird die Leistung wie beim Fox auf die Slots aufgeteilt.</translation>
+        <translation>Ohne Freischaltung gelten die Grenzen von LZ2HV: nur 1 Slot in den KW-Teilbändern, in Q65 und auf VHF in Europa, und nur Standardprotokoll. Mit eingeschalteter «Wednesday FT8 Activity»: 1 Slot und kein SMSG. Mit mehreren Slots (FT8) wird die Leistung wie beim Fox auf die Slots aufgeteilt.</translation>
     </message>
 </context>
 <context>
@@ -22295,7 +22295,7 @@ Nach dem Schließen der anderen Instanz Wiederholen wählen.</translation>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="251"/>
         <source>ZAP carriers</source>
-        <translation>ZAP Träger</translation>
+        <translation>ZAP-Träger</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="252"/>
@@ -23062,7 +23062,7 @@ Datei › Einstellungen › Frequenzen (hier klicken zum Öffnen).</translation>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation>Doppelklick: Funkgerät dorthin abstimmen und das Rufzeichen in DX-Rufzeichen eintragen · Rechtsklick: Spot an den DX cluster</translation>
+        <translation>Doppelklick: Funkgerät dorthin abstimmen und das Rufzeichen in DX-Rufzeichen eintragen · Rechtsklick: Spot an den DX-Cluster</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
@@ -23117,7 +23117,7 @@ Datei › Einstellungen › Frequenzen (hier klicken zum Öffnen).</translation>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="208"/>
         <source>Spot %1 to the DX cluster…</source>
-        <translation>%1 an den DX cluster spotten…</translation>
+        <translation>%1 an den DX-Cluster spotten…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="210"/>
