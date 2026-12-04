@@ -2,7 +2,7 @@
 
 Lista di controllo obbligatoria: prima di ogni versione di collaudo (RC) ogni voce va segnata
 come FATTO, PARZIALE o NON ANCORA, e l'elenco va riportato a IC8TEM con la versione.
-Stato aggiornato al 29/11/2026 (rc3). **Ultimo aggiornamento: 3/12/2026, dopo la 1.3.0** (build collaudo run 47169155004).
+Stato aggiornato al 29/11/2026 (rc3). **Ultimo aggiornamento: 4/12/2026, dopo la 1.3.3-local (950c5c404)** (1.3.0: build collaudo run 47169155004).
 
 ## COMMIT PENDENTI — vista aggiornata post-1.3.0 (3/12)
 Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolte da questa vista (restano negli elenchi storici più sotto, per memoria). Qui solo ciò che è **pendente in codifica** (A) e ciò che è **finito in codifica ma da collaudare in radio** (B). «% cod.» = quanta parte è scritta e compilata (prove in simulazione/CI). Percentuali segnate «~» = da confermare con IC8TEM.
@@ -10,27 +10,27 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 ### A. Pendenti in codifica (< 100%)
 | Commit | Descrizione | % cod. | Cosa manca | Build |
 |---|---|---|---|---|
-| Menu Accessori | menù unico «Accessories» con sottomenù FT8/FT4, EME, Aircraft scatter, Chat&Cluster, Finestre (mappa approvata 3/12) | in corso | implementazione + compilazione | dev |
-| Barre volumi RX/TX | lunghezza minima fissa, niente restringimento proporzionale su finestra piccola, valore % leggibile | in corso | implementazione | dev |
-| #14 | audit formattazione Impostazioni (dialogo vuoto/scroll → adatta al contenuto) | ~60% | render verificato (NBM_DUMP_TABS) | parziale |
+| Menu Accessori | menù unico «Accessories» con sottomenù FT8/FT4, EME, Aircraft scatter, Chat&Cluster, Finestre (mappa approvata 3/12) | 100% | prova a vista (46f048a, cloud dc1f9af) | 1.3.0-local (46f048a) e successive |
+| Barre volumi RX/TX | lunghezza minima fissa, niente restringimento proporzionale su finestra piccola, valore in dB editabile | 90% | eventuale scorrimento + prova a vista (46f048a, cloud 5eba89e) | 1.3.0-local (46f048a) e successive |
+| #14 | audit formattazione Impostazioni (dialogo vuoto/scroll → adatta al contenuto) | 60% | render verificato (NBM_DUMP_TABS) + resto dell'audit (adatta al contenuto già in 46f048a, cloud 1bc16de) | 1.3.0-local (46f048a) e successive |
 | S8 | IC-7610 diretto (D3XX) e censimento | 70% | hardware | — |
 | S7 | SDRangel (REST + I/Q UDP) | 80% | SDRangel vero | — |
 | D9 | FT8/FT4 in tre tempi (fase tardiva) | 95% | prova in aria (già +3,9%/+2,1%) | 1.3.0 |
-| B1 | bande nuove (4m FT4 70194) | ~95% | compilare/usare davvero in aria | da verificare |
+| B1 | bande nuove (4m FT4 70194) | 95% | usare davvero in aria | 1.3.0 (dalla 1.2.2, 6b795ed4b) |
 | C16 | «lavorati» per gruppo di bande | 95% | prova col tuo log | — |
 | D11 | riduzione candidati FT8 (PC lenti) | 95% | prova su PC lento | — |
 | C13 | Notifiche: 4 voci (Other std msg, RR73/73, invertiti, Markers); Show DX tolta, non identificata (4/12) | 98% | prova a vista | — |
-| M1/M2/M4 | Multi Answer (slot simultanei, SMSG) | 90% | **bug sequenza slot** (serve NBMODES-verbose.log) + prova aria | 1.3.0 (con bug) |
-| T1 | meno RAM/CPU | 90% | misura sul tuo PC | 1.3.0 |
+| M1/M2/M4 | Multi Answer (slot simultanei, SMSG) | 90% | prova in aria delle correzioni MA/MAP (a2a8799, 715145a, a3799420d, e5e9df9c2); 51652b43c e 70857978c (4/12) non ancora in nessun installatore | 1.3.3-local (950c5c404) / 1.3.3-collaudo (9a747f68b) |
+| T1 | meno RAM/CPU | 80% | misura sul PC vecchio | 1.3.1 (3ff27d4) |
 | T2 | ascolto HF a banda larga | 90% | segnalazione | — |
 | C15 | rete dei locatori cambiati | 90% | addestramento su dati veri | — |
 | N6 | canali dell'ascolto banda larga | 90% | prova con SDR | — |
-| N7 | «chi mi sente» (PSKReporter) | 90% | prova in aria | — |
-| N8 | avviso tropo/Es dalle decodifiche | 90% | prova in aria | — |
-| R12 | rotore rotctld (clic→azimut, «fuori lobo») | 90% | prova col rotore | — |
-| L7 | log a QRZ Logbook + Club Log | 90% | prova con credenziali | — |
+| N7 | «chi mi sente» (PSKReporter) | 90% | prova in aria | 1.3.0 (cdbf37b) |
+| N8 | avviso tropo/Es dalle decodifiche | 90% | prova in aria | 1.3.0 (cdbf37b) |
+| R12 | rotore rotctld (clic→azimut, «fuori lobo») | 90% | prova col rotore | 1.3.0 (cdbf37b) |
+| L7 | log a QRZ Logbook + Club Log | 90% | prova con credenziali | 1.3.0 (cdbf37b) |
 | D10 | Decodium (Qt6) fase tardiva | 90% | prova in aria (non parte su Win7) | — |
-| L2a | lingue da WSJT-X/JTDX/MSHV (14 WSJT-X attive) | 40% | .ts di JTDX/MSHV in LANGUAGES | — |
+| L2a | lingue da WSJT-X/JTDX/MSHV: 14 WSJT-X + 8 nuove da JTDX (fr, pt, pt_BR, sv, tr, et, hr, lv; parziali) in 9047d929d | 70% | mancano le lingue di MSHV e lupdate (stringhe NBMODES nei .ts non italiani) | — |
 | N5 | falsi nei modi MS | 15% | WAV MS reali con false decodifiche | — |
 | B2 | crossband RX/TX (QO-100/RS-44) | 10% | meccanismo split/transverter | — |
 | #12 | riconoscitore MS a-priori | 5% | WAV veri (piano approvato) | — |
@@ -49,7 +49,7 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 | Commit | Descrizione | Build | RX | TX |
 |---|---|---|---|---|
 | MSK144 «tutti i ping» | mskrtd: ogni ping con SNR diverso, come MSHV | 1.3.0 | sì | — |
-| MSK144 doppia passata | (W)/(M)/(WM) WSJT-X+MSHV, fusione a tolleranza | 1.3.0 | sì | — |
+| MSK144 doppia passata | (W)/(M)/(WM) WSJT-X+MSHV, fusione a tolleranza | 1.3.0-local (46f048a) e successive | sì | — |
 | Modi MS via MSHV | FSK441/JTMS/JT6M/ISCAT (decoder unico MSHV, tutti i ping nativi) | runtime | sì | — |
 | AGC −60 / attenuazione RX per banda | slider per banda | 1.3.0 | sì | — |
 | EME Trx per banda | temp. rumore regolabile nel Dgrd nativo | 1.3.0 | sì (EME) | — |
@@ -59,9 +59,36 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 | W1 Caccia W&P+ | fix auto-sequenza (BG0FQU/JQ7GAD) | 1.3.0 | sì | sì |
 | #5/#6/#7 aircraft scatter | maschera orizzonte, rotore PstRotator UDP 12040, angolo d'arrivo | 1.3.0 | sì | — |
 | HOT A/B modi MS | angoli hot-spot MS davanti ai commit | 1.3.0 | sì | — |
-| U8 profili stazione | menù Profili (switch MultiSettings sicuro) | da pubblicare | — | — |
+| U8 profili stazione | menù Profili (switch MultiSettings sicuro) | 1.2.0 (272df8462) | — | — |
 
 > Nota: l'all-ping sui **modi veloci** (fast9) del 3/12 è stato **annullato** nella build 1.3.0 — non serve: in NBMODES FSK441/JTMS/JT6M/ISCAT passano già dal decoder MSHV, che mostra tutti i ping nativamente. Resta l'all-ping **MSK144** (mskrtd). Chiusi e tolti da questa vista anche (ora 100%): #17 import logbook, #18 wizard re-init, layout (striscia pillole + card comprimibili), colori finestra Locatori, #15/#16 installatore/crediti.
+
+### C. Commit del 4/12 dopo la 1.3.0 (installatori locali)
+Installatori locali: 1.3.0-local 46f048a, 1.3.1 a2a8799, 1.3.2-local e0965bb, 1.3.2-collaudo f4ad1f6, 1.3.3-collaudo 9a747f68b, 1.3.3-local 950c5c404. Dettaglio nel tracker Excel.
+
+| Commit | Descrizione | Hash | Build | Cosa manca |
+|---|---|---|---|---|
+| LOGV | log verboso: file unico NBMODES-verbose.log, sempre in append | b1203cb | 1.3.0-local (46f048a) e successive | prova |
+| MAP-73 | MAP: niente disable-TX-su-73 con slot simultanei | 5c07ee8 | 1.3.0-local (46f048a) e successive | prova in aria |
+| MA-clic | Multi Answer: doppio clic su un segnale = in coda MA | 9066bde | 1.3.0-local (46f048a) e successive | prova in aria |
+| PSK-20 | validazione PSKReporter (#9) solo per SNR <= -20 dB | 91070b3 | 1.3.0-local (46f048a) e successive | prova in aria |
+| Card Stato | card Stato comprimibile che si apre davvero | becb7b1 | 1.3.0-local (46f048a) e successive | prova a vista |
+| COLL MA-MAP | build di collaudo mirato Multi Answer + MAP (NBMODES-COLLAUDO) | 4a2ebb0 + 447bc9b | 1.3.1-collaudo (a2a8799) | prova in aria |
+| IK0NHT | correzioni dal log di IK0NHT (Multi Answer, Caccia, MAP, TX dopo Halt/watchdog) | c86bd5d + b551ebc + ec28de3 + a2a8799 | 1.3.1 (a2a8799) | prova in aria |
+| #15 nome pacchetto | il nome del pacchetto d'installazione non dice più «wsjtx» | 99ca1edf4 | 1.3.0-local (46f048a) e successive | — |
+| Stato griglia | card Stato a griglia (Radio, TX, Potenza, Attività, …) | e0965bb | 1.3.2-local (e0965bb) | prova a vista |
+| MA collaudo 4/12 | Multi Answer: CQ a coda vuota, niente QSO doppi, una riga TX per slot | 715145a | 1.3.2-collaudo (f4ad1f6) e successive | prova in aria |
+| Filtri trad. | Stato «Ricevendo, filtri accesi/scavalcati» tradotto | f4ad1f6 | 1.3.2-collaudo (f4ad1f6) e successive | — |
+| MAP/SMSG + Impostazioni | MAP: passate tardive, SMSG con rapporto pari, «?» accettati; Impostazioni OK senza perdere il periodo | a3799420d | 1.3.3-collaudo (9a747f68b) e 1.3.3-local | prova in aria |
+| MAP slot | MAP: chi aspetta solo la chiusura non occupa uno slot | e5e9df9c2 | 1.3.3-collaudo (9a747f68b) e 1.3.3-local | prova in aria |
+| Ripara Edge | voce «Ripara Edge / WebView2…» (Accessori ▸ EME) | 46f048a + 9a747f68b | 1.3.3-collaudo (9a747f68b) e 1.3.3-local | prova |
+| KST Low Band | chat KST: stanza Low Band su 160/80 m, numerazione vera delle stanze | 950c5c404 | 1.3.3-local (950c5c404) | prova |
+| Rig avvio | la lettura di frequenza all'avvio non fa più chiudere il CAT | 73fa2a53d | nessun installatore | compilare + prova |
+| Decodium stack | tools/pe-stack-reserve.py applicato a mano all'exe installato (stack 64 MB) | 4e387d2b4 | nessun installatore (tool) | prova in aria |
+| C16 etichetta | etichetta «Lavorato = gruppo di bande» accorciata | 24f365947 | nessun installatore | compilare |
+| MA rFirst + CQ | R+rapporto a chi risponde al CQ col rapporto; in seriale a coda vuota si torna in CQ | 51652b43c | nessun installatore | compilare + prova in aria |
+| MA rispondi subito | «Rispondi subito» dal tasto destro non cancella più la stazione | 70857978c | nessun installatore | compilare + prova in aria |
+| C13 Notifiche | 4 voci come JTDX (Show DX tolta) | ea5d42fa8 | nessun installatore | compilare + prova a vista |
 
 ---
 
@@ -110,17 +137,17 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | D8 FT8 multithread: recuperare le righe che la passata singola trova e il multithread perde (confronto dei 5 decoder del 1/12: 181 righe in 350 periodi) | 100% | 100% | 1.0.2 |
 | U4 spia del livello audio nel riquadro Stato (1.0.3) | 100% | 90% | da vedere in aria |
 | G4 popup del bozzetto Popup (13 voci) | 100% | 85% | 1-2, 4-8, 10-13 dalla rc4a; 3 LIVETROPOVHF e 9 SDRangel dalla rc5d (SDRangel da provare con il programma vero) |
-| W1 Caccia W&P+ | 98% | 98% | rc4o-rc5d; 1.0.1 dal registro del 1/12: chi chiama resta 4 periodi, QSO contato una volta, prove entro il watchdog; 2% = prova in aria |
+| W1 Caccia W&P+ | 100% | 98% | rc4o-rc5d; 1.0.1 dal registro del 1/12: chi chiama resta 4 periodi, QSO contato una volta, prove entro il watchdog; 2% = prova in aria |
 | C13 scheda Notifiche come JTDX. 4/12: aggiunte «Other standard message» (colore + evidenzia), RR73/73 (stessa spunta di Colori), testo/sfondo invertiti, Markers (rosso/blu/nascondi carattere AP/altri standard); Show DX tolta, non identificata | 98% | 90% | rc5d; 1.0.1: scheda «Alerts» rinominata «Avvisi sonori» (c'erano due «Notifiche»); «non mostrarli» e «Nascondi gia' lavorati» sono la stessa opzione (verificato) |
 | M1, M2, M4 Multi Answer di MSHV | 90% | 90% | rc5f coda e uno slot; 1.0.1 slot simultanei FT8 come il Fox, SMSG, sblocco; 10% = prova in aria |
-| T1 meno RAM/CPU (GUI -40 MB) | 90% | 90% | rc4k; 1.0.1: onda di trasmissione da 348 a 58 MB (FST4 lunghi tolti), registro dettagliato 12 volte piu' piccolo; misura sul tuo PC |
+| T1 meno RAM/CPU (GUI -40 MB) | 80% | 80% | rc4k; 1.0.1: onda di trasmissione da 348 a 58 MB (FST4 lunghi tolti), registro dettagliato 12 volte piu' piccolo; secondo giro 3ff27d4 compilato nella 1.3.1; misura sul PC vecchio |
 | T2 ascolto HF a banda larga | 90% | 90% | rc4b + rc4m; manca la segnalazione |
 | C15 locatori cambiati (dal registro 1/12: UX7QV, 9A4ZM, PD1UM aggiornati in aria) | 90% | 90% | 1.0.3: un neurone (regressione logistica, pesi a mano) al posto della soglia fissa, segnaposto di CALL3 riconosciuti (es. PM86TF su 447 JA), CALL3-imparati.txt tenuto sopra le fonti quando CALL3.TXT si riscrive; 10% = addestramento su dati veri |
 | D9 FT8/FT4 in tre tempi: fase tardiva sul periodo completo (idea JTDX_CONTEST), PRIORITA' 1/12 20:20 | 95% | 90% | 1.0.1 beta8 a una passata (+3,9%); 1.0.3 MSHV (+2,1%); 1.0.4: anche FT4 (7,5 s) con la stessa catena e terza fonte Decodium (D10); 5% = prova in aria |
 | S7 SDRangel (API REST + I/Q UDP) | 80% | 80% | rc5d; da provare con SDRangel vero |
-| S8 IC-7610 diretto (D3XX) e censimento | 70% | 70% | rc4b |
+| S8 IC-7610 diretto (D3XX) e censimento | 70% | 70% | rc4c |
 | X8 collaboratori l-papadopol e IZ0JNY | 50% | — | IN CODA (3/12): i collaboratori non rispondono; ripreso quando confermano su GitHub |
-| B1 bande nuove (dial singolo) | 95% | 0% | 60/40/70 MHz in elenco; 4m FT4 70194 aggiunto 3/12 (da compilare) |
+| B1 bande nuove (dial singolo) | 95% | 95% | 60/40/70 MHz in elenco; 4m FT4 70194 aggiunto 3/12 (compilato dalla 1.2.2, 6b795ed4b) |
 | B2 coppie RX/TX crossband | 10% | 0% | frequenze note (QO-100, RS-44, 160m Asia); serve meccanismo split/transverter |
 | N5 decodifiche false nei modi MS | 15% | 0% | servono registrazioni vere dei modi MS con false decodifiche; in 1.0.1 se arrivano i WAV |
 | G5 Impostazioni nello stile dei bozzetti | 0% | 0% | il bozzetto non esiste: va disegnato |
@@ -129,33 +156,33 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | R9 IC-7610 Main+Sub insieme | 0% | 0% | nel piano |
 | L2 le 37 lingue di YA-NEC | 0% | 0% | da fare |
 | L4 riscrittura completa del manuale in tutte le lingue | 0% | 0% | da fare |
-| N6 canali dell'ascolto a banda larga | 90% | 0% | 1.0.4: un neurone sullo spettro di ogni canale (occupazione, picco, persistenza), impara da solo dalle decodifiche; decodifica prima i canali con segnale e salta quelli vuoti quando il PC non sta al passo (1 su 5 lo prova lo stesso); sui WAV: segnale 0,99, rumore 0,01, scariche 0,25; 10% = prova con l'SDR |
+| N6 canali dell'ascolto a banda larga | 90% | 90% | 1.0.4: un neurone sullo spettro di ogni canale (occupazione, picco, persistenza), impara da solo dalle decodifiche; decodifica prima i canali con segnale e salta quelli vuoti quando il PC non sta al passo (1 su 5 lo prova lo stesso); sui WAV: segnale 0,99, rumore 0,01, scariche 0,25; 10% = prova con l'SDR |
 | T3 segnalazione DX multimodo HF | 0% | 0% | — |
 | T4 idee VKVSkimmer | 0% | 0% | — |
 | S3, S4, S6 SoapySDR, librerie dirette, OpenHPSDR; rtl_tcp/SpyServer/KiwiSDR | 0% | 0% | dopo il 4/12 |
 | U7 avviso «mi chiama» nel riquadro TX (bozzetto MiChiama, da approvare) | 0% | 0% | |
 | D10 Decodium (Qt6) nella fase tardiva | 90% | 90% | 1.0.7: jt9 di Decodium 94c6f44 compilato a parte con Qt6 dalla CI (cartella decodium, Hamlib 4.6.5 compilato apposta), terza fonte della fase tardiva FT8/FT4, regolatore proprio; Windows 7: non parte (Qt6), la fase tardiva va avanti con beta8 e MSHV; 10% = prova in aria |
-| C16 Gia' lavorati per gruppi di bande (HF 1,8-28 MHz / VHF-up da 50 MHz), richiesta 2/12 08:39 | 95% | 0% | 1.1.0: casella nel riquadro Filtri «Lavorato = tutto il gruppo di bande»: un nominativo lavorato su una banda del gruppo vale come lavorato su tutte (Nascondi/Ignora gia' lavorati, colori nuovo nominativo); da 50 MHz in su non si sovrappone a DXCC e quadrati (2/12 09:56: DXCC o quadrato nuovo sulla banda = resta da lavorare); 8 m resta banda per banda; 5% = prova col tuo log |
-| D11 Candidate list thinning (JTDX) per PC lenti, richiesta 2/12 08:39 | 95% | 0% | 1.1.0: primi tre gradini del regolatore (60/40/25% dei candidati) prima di togliere sensibilita' e cicli; menu Decodifica › Riduzione dei candidati FT8: Automatica, Spenta o fissa; misura 40 WAV: 40% -13% tempo -0,2% righe, 25% -26% tempo -0,9% righe; 5% = prova su un PC lento |
-| R12 rotore: clic su un nominativo = antenna verso il suo azimut (rotctld di Hamlib); avviso quando il DX e' fuori dal lobo (2/12 07:04) | 0% | 0% | |
-| N7 chi mi sente (PSK Reporter) | 90% | 0% | 1.1.1: finestra Vista, paese/stazioni/distanza/SNR/azimut ultima mezz'ora, interroga PSK Reporter ogni 5 min; 10% = prova in aria |
-| N8 avviso tropo/Es dalle decodifiche | 90% | 0% | 1.1.1: soglie 2 m >800 km, 6 m >1500 km; avviso con direzione e stazioni, solo decodifiche ricevute, niente rete; 10% = prova in aria |
-| R12 rotore (rotctld) | 90% | 0% | 1.1.1: doppio clic su una decodifica gira l'antenna sul suo azimut; avviso «fuori dal lobo»; server e lobo in Aiuto; 10% = prova col rotore |
-| L7 invio log a QRZ Logbook e Club Log | 90% | 0% | 1.1.1: a fine QSO, credenziali nel portachiavi, coda se un invio fallisce; menu Aiuto; 10% = prova con le credenziali |
-| U8 profili di stazione con un clic | 100% | 0% | 1.1.2 (codice in nbm-base, da pubblicare): menu «Profili» sulla barra con l'elenco delle Configurazioni di WSJT-X; l'attiva e' spuntata, le altre si cambiano con un clic che chiama MultiSettings::select_configuration (lo stesso switch sicuro del menu Configurazioni: radio, audio e tutto il profilo; nessuna impostazione toccata a mano); provato all'avvio senza crash |
-| N7 «chi mi sente» da PSK Reporter: paese, distanza, SNR medio per banda e direzione d'antenna, ultima mezz'ora (2/12 07:04) | 0% | 0% | |
-| L7 caricamento automatico del log su QRZ Logbook e Club Log (oltre a LoTW) a fine QSO, credenziali nel portachiavi (2/12 07:04) | 0% | 0% | |
-| N8 avviso di apertura tropo/Es: grafico delle distanze dell'ultima ora per banda, avviso con direzione (2 m oltre 800-1000 km, 6 m oltre 1500 km); meno di 3 MB, niente rete (2/12 07:05) | 0% | 0% | |
+| C16 Gia' lavorati per gruppi di bande (HF 1,8-28 MHz / VHF-up da 50 MHz), richiesta 2/12 08:39 | 95% | 95% | 1.1.0: casella nel riquadro Filtri «Lavorato = tutto il gruppo di bande»: un nominativo lavorato su una banda del gruppo vale come lavorato su tutte (Nascondi/Ignora gia' lavorati, colori nuovo nominativo); da 50 MHz in su non si sovrappone a DXCC e quadrati (2/12 09:56: DXCC o quadrato nuovo sulla banda = resta da lavorare); 8 m resta banda per banda; 5% = prova col tuo log |
+| D11 Candidate list thinning (JTDX) per PC lenti, richiesta 2/12 08:39 | 95% | 95% | 1.1.0: primi tre gradini del regolatore (60/40/25% dei candidati) prima di togliere sensibilita' e cicli; menu Decodifica › Riduzione dei candidati FT8: Automatica, Spenta o fissa; misura 40 WAV: 40% -13% tempo -0,2% righe, 25% -26% tempo -0,9% righe; 5% = prova su un PC lento |
+| R12 rotore: clic su un nominativo = antenna verso il suo azimut (rotctld di Hamlib); avviso quando il DX e' fuori dal lobo (2/12 07:04) | 90% | 90% | richiesta originale; doppione della riga «R12 rotore (rotctld)» 1.1.1 |
+| N7 chi mi sente (PSK Reporter) | 90% | 90% | 1.1.1: finestra Vista, paese/stazioni/distanza/SNR/azimut ultima mezz'ora, interroga PSK Reporter ogni 5 min; 10% = prova in aria |
+| N8 avviso tropo/Es dalle decodifiche | 90% | 90% | 1.1.1: soglie 2 m >800 km, 6 m >1500 km; avviso con direzione e stazioni, solo decodifiche ricevute, niente rete; 10% = prova in aria |
+| R12 rotore (rotctld) | 90% | 90% | 1.1.1: doppio clic su una decodifica gira l'antenna sul suo azimut; avviso «fuori dal lobo»; server e lobo in Aiuto; 10% = prova col rotore |
+| L7 invio log a QRZ Logbook e Club Log | 90% | 90% | 1.1.1: a fine QSO, credenziali nel portachiavi, coda se un invio fallisce; menu Aiuto; 10% = prova con le credenziali |
+| U8 profili di stazione con un clic | 100% | 100% | 1.2.0 (272df8462, in tutti gli installatori): menu «Profili» sulla barra con l'elenco delle Configurazioni di WSJT-X; l'attiva e' spuntata, le altre si cambiano con un clic che chiama MultiSettings::select_configuration (lo stesso switch sicuro del menu Configurazioni: radio, audio e tutto il profilo; nessuna impostazione toccata a mano); provato all'avvio senza crash |
+| N7 «chi mi sente» da PSK Reporter: paese, distanza, SNR medio per banda e direzione d'antenna, ultima mezz'ora (2/12 07:04) | 90% | 90% | richiesta originale; doppione della riga «N7 chi mi sente» 1.1.1 |
+| L7 caricamento automatico del log su QRZ Logbook e Club Log (oltre a LoTW) a fine QSO, credenziali nel portachiavi (2/12 07:04) | 90% | 90% | richiesta originale; doppione della riga «L7 invio log» 1.1.1 |
+| N8 avviso di apertura tropo/Es: grafico delle distanze dell'ultima ora per banda, avviso con direzione (2 m oltre 800-1000 km, 6 m oltre 1500 km); meno di 3 MB, niente rete (2/12 07:05) | 90% | 90% | richiesta originale; doppione della riga «N8 avviso tropo/Es» 1.1.1 |
 | **Media delle 67 righe** | **70%** | **69%** | 1.0.3 consegnata il 2/12 alle 01:06 |
 
 ## Tabella commit 3/12 (richiesta IC8TEM: codice, descrizione, % build attuale, % totale, collaudo RX/TX)
-«Build attuale» = **1.2.3 collaudo** (commit a1c51f3, run 47105856069, in compilazione) — contiene TUTTI i commit del 3/12 + la correzione del fallimento della 1.2.2 (test_displaytext). Non ancora dentro: Layout (card comprimibili/pillole, in corso), R6, L2a, barra. RX = serve collaudo in ricezione; TX = serve collaudo in trasmissione. [aggiornata 3/12 14:30; 4/12: #17, #18, DGRD, Layout, AGC −60 e barra segnati come fatti, vedi colonne]
+«Build attuale» = **1.3.3-local** (950c5c404; 1.3.3-collaudo da 9a747f68b); i commit dopo 950c5c404 (73fa2a53d, 4e387d2b4, 24f365947, 51652b43c, 70857978c, ea5d42fa8) non sono ancora in nessun installatore. Al 3/12 era la **1.2.3 collaudo** (commit a1c51f3, run 47105856069) — conteneva TUTTI i commit del 3/12 + la correzione del fallimento della 1.2.2 (test_displaytext). Non ancora dentro: Layout (card comprimibili/pillole, in corso), R6, L2a, barra. RX = serve collaudo in ricezione; TX = serve collaudo in trasmissione. [aggiornata 3/12 14:30; 4/12: #17, #18, DGRD, Layout, AGC −60 e barra segnati come fatti, vedi colonne]
 
 | Codice | Descrizione | % build attuale | % totale | Coll. RX | Coll. TX |
 |---|---|---|---|---|---|
-| #13 | Chat EME emechat.com (Edge esterno, per banda) + finestra Luna | 90% (URL fisso) | 100% | no | no |
+| #13 | Chat EME emechat.com (Edge esterno, per banda) + finestra Luna | 100% | 90% | sì | no |
 | DGRD | tr (temp. rumore) regolabile per banda nel motore nativo (default 80 K come WSJT-X/MSHV); Dgrd tolta dalla finestra chat — FATTO (a1c51f3, 1.2.3) | 100% | 100% | no | no |
-| #8 | Chat KST ON4KST (3 pannelli, distanza/azimuth, pallino aereo, ✓ PSK) | 100% | 90% | no¹ | no |
+| #8 | Chat KST ON4KST (3 pannelli, distanza/azimuth, pallino aereo, ✓ PSK) | 100% | 90% | sì¹ | no |
 | #9 | Validazione PSKReporter su richiesta delle righe tardive/deboli | 100% | 90% | sì | no |
 | B1 | 4m FT4 70194 (60m 5357 e 8m 40680 già presenti) | 100% | 95% | sì² | sì² |
 | W1 | Caccia W&P+ (fix auto-sequenza che si sballava) | 100% | 98% | sì | sì |
@@ -169,7 +196,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | R6 | elenco radio (WSJT-X + JTDX + MSHV, driver nativi) | 0% | 0% | no | no |
 | R8 | QMAP/MAP65 | 0% | 0% | sì³ | no |
 | R9 | IC-7610 Main+Sub insieme | 0% | 0% | sì³ | no |
-| L2a | lingue dai sorgenti WSJT-X + JTDX + MSHV (attuale) | 40% | 0% | no | no |
+| L2a | lingue dai sorgenti WSJT-X + JTDX + MSHV (attuale): JTDX importato il 4/12 (9047d929d), non ancora compilato | 40% | 70% | no | no |
 | L2b | ulteriori lingue (set YA-NEC/YAEC, fino a 37) | 0% | 0% | no | no |
 | L4 | manuale riscritto in tutte le lingue | 0% | 0% | no | no |
 
@@ -179,15 +206,15 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | U7 | «Mi chiama» (già fatto in area U1-U7? da riverificare) | 0% | 0% | no | no |
 | Layout | layout della finestra principale (bozzetto 3/12): striscia pillole + card comprimibili — FATTO (1.3.0; due layout alternativi nella 1.3.1) | 100% | 100% | no | no |
 | AGC−60 | ripiego AGC −60 dB quando non si cambia via CAT — FATTO (a1c51f3; slider per banda nella 1.3.0) | 100% | 100% | no⁴ | no |
-| barra | correzione formattazione barra di livello audio («Barre volumi»: valore dB editabile + larghezza minima, nella 1.3.1, 46f048a) | 90% | 90% | no | no |
+| barra | correzione formattazione barra di livello audio («Barre volumi»: valore dB editabile + larghezza minima, nella 1.3.0-local, 46f048a, e successive) | 90% | 90% | no | no |
 
-¹ #8: la chat è di rete; gli indicatori aereo/PSK usano dati già presenti, ma la chat funziona senza TX/RX radio.
+¹ #8: la chat è di rete e funziona senza TX/RX radio; «sì» solo per gli indicatori aereo/PSK, da vedere in aria.
 ² B1: la voce di frequenza in sé non chiede collaudo; «sì» solo per usarla davvero in aria sulla banda.
 ³ R8/R9/S3-S6: niente TX, ma la verifica finale vuole la radio/SDR in ricezione.
 ⁴ AGC−60: nessun TX; si prova solo che il comando CAT abbassi il guadagno in RX.
 
 **Definizione dei due commit lingue (richiesta IC8TEM 3/12):**
-- **L2a (attuale)** — le lingue già presenti nei codici di compilazione di WSJT-X, JTDX e MSHV. **WSJT-X: 14 lingue già attive e compilate** in NBMODES (CMakeLists LANGUAGES: ca, da, de, en, en_GB, es, hu, it, ja, pl, ru, uk, zh, zh_TW — file in translations/wsjtx_*.ts, selezionabili via UiLanguage/L10nLoader). **Da aggiungere**: le lingue che JTDX e MSHV hanno in più (dai loro repo: JTDX tipicamente aggiunge fr, cs, nl, pt, bg e varianti; MSHV aggiunge il bulgaro bg e altre), recuperando i loro .ts e mettendoli in LANGUAGES. Nota: le stringhe NUOVE di NBMODES (funzioni MSHV/IC8TEM) restano in inglese finché non tradotte a parte. Nessun collaudo RX/TX.
+- **L2a (attuale)** — le lingue già presenti nei codici di compilazione di WSJT-X, JTDX e MSHV. **WSJT-X: 14 lingue già attive e compilate** in NBMODES (CMakeLists LANGUAGES: ca, da, de, en, en_GB, es, hu, it, ja, pl, ru, uk, zh, zh_TW — file in translations/wsjtx_*.ts, selezionabili via UiLanguage/L10nLoader). **Da aggiungere**: le lingue che JTDX e MSHV hanno in più (dai loro repo: JTDX tipicamente aggiunge fr, cs, nl, pt, bg e varianti; MSHV aggiunge il bulgaro bg e altre), recuperando i loro .ts e mettendoli in LANGUAGES. Nota: le stringhe NUOVE di NBMODES (funzioni MSHV/IC8TEM) restano in inglese finché non tradotte a parte. Nessun collaudo RX/TX. **4/12 (9047d929d):** i 21 cataloghi dentro l'eseguibile di JTDX 2.2.160-rc9 estratti e importati con tools/import-jtdx-translations.py (solo stesso contesto, controlli su tag/entità/segnaposto/scorciatoie): 8 lingue nuove (fr 447, pt 488, pt_BR 479, sv 427, tr 437, et 465, hr 453, lv 170 voci) e voci vuote riempite in ca, hu, pl, ru, uk, zh, zh_TW; L10nLoader carica davvero pt_BR quando è scelto. Restano: lingue di MSHV (bg…), lupdate su tutte le lingue, traduzioni di base di Qt (qtbase_*.qm).
 - **L2b (ulteriori)** — il resto del set YA-NEC/YAEC (fino a 37 totali: fr, pt, pt-br, nl, sv, nb, is, et, lv, lt, cs, ro, el, tr, af, ar, he, ur, hi, bn, id, tl, th, ko, sk — con scrittura da destra a sinistra per arabo/ebraico/urdu). Dopo L2a.
 
 ## Lista unificata (lettera + #) ordinata per percentuale (3/12)
@@ -195,28 +222,29 @@ Fusione dei commit a lettera e a numero, dal più completo al meno. «Coll.» = 
 
 | % cod. | Commit | Coll. | Stato |
 |---|---|---|---|
-| **oggi** | W&P+ fix, #1 Sempre MA, HOT A/B, D9-FT4 | sì | compilati, nel prossimo build |
-| **oggi** | Locatore 4/6/8/10, riquadro+fumetto QRG, airscatter ≥50MHz, auto-mercoledì FT8 Activity, esclusione Caccia↔MA, sync FT8 Activity, opzioni FT8 Activity, modi regolamento default | no | compilati, nel prossimo build |
+| 100% | W&P+ fix, #1 Sempre MA, HOT A/B, D9-FT4 | sì | in build dalla 1.2.2 (6b795ed4b; in tutte le 1.3.x fino a 950c5c404), resta la prova in aria |
+| **oggi** | Locatore 4/6/8/10, riquadro+fumetto QRG, airscatter ≥50MHz, auto-mercoledì FT8 Activity, esclusione Caccia↔MA, sync FT8 Activity, opzioni FT8 Activity, modi regolamento default | no | FATTI, in build dalla 1.2.2 (6b795ed4b) e in tutte le 1.3.x |
 | 100% | **#1-#7, #11, #15, #16, #19** (FT8 Activity, filtri off, consegne 2 righe, FL+metri, orizzonte, rotore PstRotator, angolo arrivo, no Grafico veloce, installatore, VU2CPL, menu) | #5/#6/#7 sì, altri no | FATTI |
-| 100% | **G1-G22, C1-C14, D1-D8, R1-R11, A2-A6, U1-U7, L1/L3/L5/L6, X1/X3/X7/X9, E1-E5, N1-N2, S1/S2/S5, P1-P2, W2, M3** | no (chiusi) | FATTI |
-| 100% | U8 profili stazione | no | FATTO (da pubblicare) |
-| 98% | W1 Caccia W&P+ | sì | 2% prova in aria |
-| 95% | D9 tre tempi · C16 lavorati per gruppo bande · D11 riduzione candidati | sì | 5% prova (aria/log/PC lento) |
-| 90% | M1/M2/M4 Multi Answer · T1 RAM/CPU · C15 locatori · D10 Decodium · N6 canali banda larga · N7 chi mi sente · N8 tropo/Es · R12 rotore rotctld · L7 log QRZ/ClubLog · U4 spia audio · G4 popup | sì | 10% prova (aria/SDR/rotore/credenziali) |
-| 90% | C13 Notifiche (5 voci) · T2 segnalazione banda larga | no | serve codice/scelta (non prova in aria) |
-| 80% | S7 SDRangel | sì | con SDRangel vero |
+| 100% | **G1-G22, C1-C12, C14, D1-D8, R1-R11, A2-A6, U1-U6, L1/L3/L5/L6, X1/X3/X7/X9, E1-E5, N1-N2, S1/S2/S5, P1-P2, W2, M3** | no (chiusi) | FATTI |
+| 100% | U8 profili stazione | no | FATTO (1.2.0) |
+| 98% | W1 Caccia W&P+ | sì | codice completo (6b795ed4b, 1.2.2); 2% prova in aria |
+| 98% | C13 Notifiche (4 voci; Show DX tolta) | no | codice in ea5d42fa8, non ancora in nessun installatore (dopo 950c5c404): restano compilazione, 7 test nuovi e prova a vista |
+| 95% | D9 tre tempi · C16 lavorati per gruppo bande · D11 riduzione candidati · B1 4m FT4 (in build dalla 1.2.2) | sì | 5% prova (aria/log/PC lento) |
+| 90% | M1/M2/M4 Multi Answer · C15 locatori · D10 Decodium · N6 canali banda larga · N7 chi mi sente · N8 tropo/Es · R12 rotore rotctld · L7 log QRZ/ClubLog · U4 spia audio · G4 popup | sì | 10% prova (aria/SDR/rotore/credenziali) |
+| 90% | T2 segnalazione banda larga | no | serve codice/scelta (non prova in aria) |
+| 80% | S7 SDRangel · T1 RAM/CPU (secondo giro 3ff27d4, 1.3.1) | sì | con SDRangel vero / misura sul PC vecchio |
 | 70% | S8 IC-7610 D3XX | sì | hardware |
+| 60% | #14 audit formattazione Impostazioni (primo passo 46f048a) | no | render verificato + resto dell'audit |
 | 50% | X8 collaboratori | no | serve conferma GitHub |
-| 40% | #14 audit formattazione Impostazioni | no | build+render |
-| 30% | B1/B2 bande nuove | no | servono le frequenze |
 | 15% | N5 falsi modi MS | sì | servono WAV MS veri |
+| 10% | B2 coppie RX/TX crossband | sì | serve meccanismo split/transverter |
 | 5% | #12 riconoscitore MS a-priori | sì | piano approvato |
-| 90% | **#9 validazione PSKReporter** (su richiesta, throttle 10 min, ✓PSK) | sì | FATTO nel sorgente 3/12, da compilare e provare |
-| 90% | **#8 chat KST** (client telnet + finestra 3 pannelli + indicatori) | sì | FATTO nel sorgente 3/12, da compilare e provare in aria |
-| 90% | **#13 chat EME** (emechat.com in Edge esterno + finestra Luna/Dgrd) — IN TESTA (richiesta IC8TEM 3/12) | sì | FATTO nel sorgente 3/12, in compilazione CI |
+| 100% | **#9 validazione PSKReporter** (su richiesta, throttle 10 min, ✓PSK) | sì | FATTO, compilato (1.2.3 a1c51f3, 1.3.0 e tutte le 1.3.x); resta la prova in aria |
+| 100% | **#8 chat KST** (client telnet + finestra 3 pannelli + indicatori) | sì | FATTO, compilato (1.2.3 a1c51f3, 1.3.0 e tutte le 1.3.x); resta la prova in aria |
+| 100% | **#13 chat EME** (emechat.com in Edge esterno + finestra Luna/Dgrd) — IN TESTA (richiesta IC8TEM 3/12) | sì | FATTO, compilato (1.2.3 a1c51f3, 1.3.0 e tutte le 1.3.x); resta la prova in aria |
 | 100% | #17 import CQRLOG + altri logbook · #18 wizard re-init · DGRD tr per banda · Layout finestra · AGC −60 dB (aggiornato 4/12) | no | FATTI |
-| 90% | correz. formattazione barra audio («Barre volumi», 1.3.1) | no | da provare |
-| 0% | G5 Impostazioni bozzetto · R6/R8/R9 · L2/L4 (L2a 40%) · T3/T4 · S3/S4/S6 · U7 MiChiama · benchmark WAV fine progetto | varia | DA FARE |
+| 90% | correz. formattazione barra audio («Barre volumi», 1.3.0-local 46f048a e successive) | no | da provare |
+| 0% | G5 Impostazioni bozzetto · R6/R8/R9 · L2/L4 (L2a 70%) · T3/T4 · S3/S4/S6 · U7 MiChiama · benchmark WAV fine progetto | varia | DA FARE |
 
 Media complessiva: **70%**.
 
@@ -284,7 +312,7 @@ Risposte di IC8TEM (3/12) e logica inserita:
 - **Interferenza trovata durante l'audit**: esistono DUE toggle "FT8 Activity" — `m_nbmFt8Activity` (comportamento: 1 slot, worked-before, CALL3; `nbmSetFt8Activity`) e `m_nbmActActive`/`m_nbmActAct` (tabellone #19). Sync a una via FATTO (3/12): il toggle principale «Wednesday FT8 Activity» ora guida anche il tabellone #19 e la sua scheda, così si accende una sola FT8 Activity. RESTA: rimuovere il doppione di menu e portare l'auto-mercoledì anche sul toggle comportamentale.
 
 FATTO e compilato (entra nel prossimo build della cadenza 12 h ~05:00 e ~17:00):
-- **W1 Caccia W&P+**: corretto l'autoseq che "si sballava dopo l'aggancio" in sequenziale (BG0FQU/JQ7GAD: ripeteva Tx1/R-rapporto ignorando report e RR73). L'aggancio al target si rileva dal `dxCallEntry` (che l'iniezione sintetica imposta sempre), non da `m_hisCall` che restava indietro: così non si re-inietta la riga vecchia e la progressione non si azzera a Tx1. `widgets/mainwindow_multianswer.cpp`. Era il 2% "prova in aria" di W1 → W1 completo.
+- **W1 Caccia W&P+**: corretto l'autoseq che "si sballava dopo l'aggancio" in sequenziale (BG0FQU/JQ7GAD: ripeteva Tx1/R-rapporto ignorando report e RR73). L'aggancio al target si rileva dal `dxCallEntry` (che l'iniezione sintetica imposta sempre), non da `m_hisCall` che restava indietro: così non si re-inietta la riga vecchia e la progressione non si azzera a Tx1. `widgets/mainwindow_multianswer.cpp`. Codice W1 completo; resta il 2% "prova in aria".
 - **HOT A/B nei modi MS** (MSK144/FSK441/JTMS/JT6M/ISCAT): sulla riga di decode, azimut diretto ± δ con la tabella AMS di YA-MS (13° a 1000 km, 11° a 1250, 10° a ≥1500 km); hot spot classici AMS 203/W8WN, come MSHV. `widgets/mainwindow.cpp`.
 - **D9 FT4**: la fase tardiva FT4 passava `-p 7` (periodo 7,0) invece di 7,5 e la correzione automatica del decoder scatta solo se il periodo è il default 60 → finestra sbagliata; ora `-p 7.5` (beta8 e Decodium). `widgets/mainwindow_late.cpp`.
 - **Locatore 4/6/8/10**: il validatore accetta anche 8 e 10 caratteri (es. JN70CN83CL), subquadro esteso in maiuscolo. `validators/MaidenheadLocatorValidator.*`, `Configuration.cpp`.
@@ -297,12 +325,12 @@ FATTO e compilato (entra nel prossimo build della cadenza 12 h ~05:00 e ~17:00):
 T1 memoria (dati reali dal PC: nbmodes.exe 429 MB in uso / 1066 MB impegnata / 24 thread; decoder tardivi ~177 MB + CPU): il buffer audio `d2` da 43 MB è già lazy (non residente per i modi corti), l'airscatter è leggero e già gated; l'impegnata alta è committata non residente. Snellimenti ulteriori (regolatore decoder tardivi più aggressivo, split airscatter/KST in processo esterno) da fare con profilo sul PC, non alla cieca su build live. La strumentazione Aiuto › Risorse / righe RISORSE È il deliverable di misura di T1.
 
 IN CODA (confermati da IC8TEM il 3/12, da fare nei prossimi build):
-- **Dialogo Impostazioni (vuoto + scroll)**: nasce perché il dialogo si ridimensiona a una dimensione salvata (default 1000×760, `Configuration.cpp:2552` per il dump, geometria salvata in `window/geometry`) e non si adatta al contenuto del tab. Fix approvato: adattare al contenuto. Da fare con render verificato (NBM_DUMP_TABS), non alla cieca.
+- **Dialogo Impostazioni (vuoto + scroll)**: nasce perché il dialogo si ridimensiona a una dimensione salvata (default 1000×760, `Configuration.cpp:2552` per il dump, geometria salvata in `window/geometry`) e non si adatta al contenuto del tab. Fix approvato: adattare al contenuto. Fatto nel commit 46f048a (cloud 1bc16de, nella 1.3.0-local e successive); restano la verifica del render (NBM_DUMP_TABS) e il resto dell'audit.
 - **Linguetta Frequenze**: permettere di mostrare/nascondere le bande (non solo i preferiti WSJT-X), come MSHV-IC8TEM.
 - **Pillola EME nelle bande**: attiva solo Q65 e JT65 e toglie l'airscatter.
 - **Airscatter + KST in processo esterno**: valutare lo split (meno risorse impegnate) oltre al gating ≥50 MHz; KST chat (#8) ancora da implementare, nascerà già gated.
 - **Margini vuoti ai lati dell'Attività di Banda**: commit di grafica non impattante (in fondo alla coda).
-- Restano come da scaletta: **C13** (5 voci Notifiche), **T2** (spot al cluster della banda larga), **C15** (rete neurale locatori).
+- Restano come da scaletta: **T2** (spot al cluster della banda larga), **C15** (rete neurale locatori). **C13** (4 voci Notifiche) codificato il 4/12 in ea5d42fa8: da compilare e provare a vista.
 - **Fonte locatori candidata (C15) — STUDIATA (3/12, vhf.csv caricato)**: `call;locatore` 6-car, sep. `;`. 60.245 righe → 60.071 valide, 46.424 call unici. MA 8.940 call (~19%) hanno quadrati diversi (portatili/QTH diversi in contest). Uso proposto: fonte secondaria VHF SOTTO CALL3 e sotto le decodifiche vere; usare il quadrato della CSV solo se UNIVOCO per quel call, altrimenti non decidere dalla CSV (al massimo segnalare). Imbarcabile come file dati (~1 MB) caricato come ALLCALL7/CALL3.
 - **Power slider CAT**: slider potenza TX nel pannello Stato per le radio che supportano la potenza via CAT. Fattibile ma richiede di aggiungere `RIG_LEVEL_RFPOWER` (set) nel layer Transceiver (base + HamlibTransceiver), oggi non collegato (si legge solo "TX power · SWR"). Tocca il controllo radio: da provare sulle IC-7300/7610/9700 prima di spedire. **IN FONDO AI COMMIT** (bassa priorità, deciso da IC8TEM il 3/12).
 - **Layout finestra principale (bozzetto 3/12, IN CODA)** — immagine salvata: `docs/bozzetti/Layout-main-2026-12-03.png`. Schema: fascia sopra e fascia sotto da lasciare com'è; colonna sinistra = finestre decod (grande) con sotto la zona per messaggi/controlli; colonna destra = pannelli impilati Stato della radio, Multi Answer, FT8 Activity, Filtri; striscia verticale stretta all'estrema destra «1» = bande e modi SEMPRE a pillole. Da rileggere l'immagine quando si implementa.
@@ -319,14 +347,14 @@ Ritrovati rileggendo la conversazione compattata; aggiunti qui per non perderli:
 - **#13** Chat **N0UK** per EME 144 (finestra Luna comune, Dgrd, puntamento) — **FATTO nel sorgente 3/12**, da compilare e provare. Scelta IC8TEM 3/12: le chat EME sono web → si aprono in **browser esterno (Edge)**, niente client telnet né Qt WebEngine (pesante sul PC); a parte una **finestra EME locale**. Richiesta IC8TEM 3/12: usare **emechat.com** (aggregatore delle chat testuali EME: ON4KST, N0UK, HB9Q...) al posto della sola N0UK — messo in testa. Menu Strumenti: «EME window…» e «Open EME chat (emechat.com)». `nbmEmeChat()` apre `https://www.emechat.com` (NBM/EME/ChatUrl, modificabile) con `start msedge` su Windows, ripiego `QDesktopServices::openUrl`. `nbmEmeWindow()`: finestra con tabella (Call/Loc/Az°/El°/DX El°/Dgrd/Luna) sugli spot cluster VHF+ (6m/2m/70cm/23cm, ultimi 30 min), doppio clic→dxCall, pulsanti «Open N0UK chat (Edge)» e «Refresh», aggiornamento ogni 60 s. Dati Luna/Dgrd dal motore astronomico ereditato: chiama `astrosub` (lib/astrosub.f90) con mygrid+hisgrid → az/el Luna mia, elevazione Luna del DX, Dgrd; «Luna» ✓ verde quando entrambi vedono la Luna (finestra comune). Gate ≥50 MHz. File: agganci in mainwindow.{h,_nbmlayout}. **Build+link locali OK.** Da tarare: URL chat (campo in NBM/EME/ChatUrl) e se vuoi anche gli spot da UDP oltre al cluster.
 - **#8** Chat **KST** testuale (ON4KST telnet www.on4kst.info:23000), 3 pannelli, distanza/puntamento + indicatori (pallino viola/rosso/arancio, quadrato verde PSKReporter) — **FATTO nel sorgente 3/12**, da compilare e provare in aria. File nuovi: `widgets/NbmKstChat.{hpp,cpp}` (client telnet sul modello di NbmCluster: login nominativo+password, selezione gruppo di chat ~2,5 s dopo il login, riconnessione, parser tolleranti di messaggi e tabella utenti, ogni riga grezza comunque emessa), `widgets/NbmKstDialog.{hpp,cpp}` (3 pannelli: messaggi a sinistra, tabella stazioni a destra con Call/Loc/km/Az/Aereo/PSK e doppio clic→dxCall, riga input con Invia/Utenti). Agganci in mainwindow.{h,cpp,_nbmlayout}: menu Strumenti «KST chat…» + «KST chat settings…», gate ≥50 MHz (su HF un popup spiega che resta spenta per risparmiare, T1), impostazioni in NBM/KST/* (server, gruppo, comando utenti, nome) con password SOLO nel portachiavi (NBMODES-KST). Indicatori: distanza/azimuth da `nbmGridDistAz`; pallino aereo da aircraft scatter se acceso (`aircraft::windows`: viola=ora, rosso=≤3 min, arancio=vicino al cammino ma senza finestra); quadrato verde = `pskHeardMe()` o `pskValidated()` (#9). Da tarare in aria: comando esatto della tabella utenti ON4KST e numeri dei gruppi di chat (campo modificabile nelle impostazioni). CMake aggiornato. **Build+link locali OK.**
 - **#12** Riconoscitore MS a-priori (apprendimento online) per i call a fondo nei ping tagliati — PIANO APPROVATO (v1 = gate di confidenza appreso sulle decodifiche marginali, candidati = DX del QSO + banda recente + CALL3 locali + attivi su PSKReporter).
-- **#15** Installatore: nomina solo NBMODES (crediti WSJT-X mantenuti) — FATTO (1.2.1).
+- **#15** Installatore: nomina solo NBMODES (crediti WSJT-X mantenuti) — FATTO (1.2.1 + 99ca1edf4, in build da 1.3.0-local 46f048a).
 - **#16** Giro di verifica crediti ad altri — FATTO (aggiunto VU2CPL in about.cpp).
 - **#17** CQRLOG ha sorgenti pubbliche (GPL-2.0, repo ok2cqr/cqrlog, MySQL, modalità WSJT remota, API REST): import QSO possibile via ADIF/REST — FATTO (a1c51f3, 1.2.3).
 - **#18** Reinizializzazione da capo del programma con **popup a step** (wizard) — FATTO (a1c51f3 + 8e5513640, 1.3.0).
 - **#1/#2/#19** Tabellone FT8 Activity (QSO, moltiplicatori = quadrati a 4, punteggio = QSO×mult), disabilita "solo LoTW" e i filtri, si attiva SOLO dal menu a tendina — FATTO.
 - **#9** Validazione PSKReporter delle decodifiche tardive/deboli: solo conferma (non comanda la sequenza); inoltre le stazioni attive sulla banda su PSKReporter come fonte candidata per il riconoscitore MS (#12). FATTO nel sorgente (3/12), da compilare e provare in aria. Scelta IC8TEM 3/12: **validazione SU RICHIESTA** (non query periodica di banda): quando nasce una riga "L" tardiva, il mittente (non-CQ, non il mio call) viene accodato; `NbmPskValidate` interroga retrieve.pskreporter.info solo quando serve, con intervallo minimo 10 min fra richieste (lo stesso limite della C8 che condivide il collegamento), backoff a 40 min sul 429, cache 30 min per call. Esito nel registro ("PSK #9: CALL confermato attivo / nessuna conferma"), segno ✓PSK a fine riga sulle decodifiche successive del call, insieme `nbm::pskValidated()` condiviso (fonte per #12). Abilitato sotto lo stesso permesso di lettura PSKReporter della C8 (st.pskUnderline). File: widgets/NbmPskValidate.{hpp,cpp} (nuovi), agganci in mainwindow.{h,cpp}, mainwindow_nbmlayout.cpp, mainwindow_late.cpp, displaytext.cpp, CMake/Sources.cmake.
 - **AGC −60 dB (ripiego)**: quando non si riesce a cambiare l'AGC via CAT, dare comunque la possibilità di abbassare a −60 dB il rumore. (Richiesta interrotta la sera del 2/12, da riprendere.) FATTO (a1c51f3; slider per banda nella 1.3.0).
-- **Correzione formattazione barra di livello audio**: problemi di formattazione segnalati insieme all'AGC −60 dB. (Richiesta interrotta.) 90% — «Barre volumi» nella 1.3.1 (46f048a); si lega al #14 audit Impostazioni.
+- **Correzione formattazione barra di livello audio**: problemi di formattazione segnalati insieme all'AGC −60 dB. (Richiesta interrotta.) 90% — «Barre volumi» nella 1.3.0-local (46f048a) e successive; si lega al #14 audit Impostazioni.
 - **Benchmark WAV di fine progetto** (zip caricato dall'utente, 241 MB di WAV MSK144/FSK441): verificare che le decodifiche riportate siano corrette e quante ne prendono in più altri decoder (falsi/recuperati). Da fare A FINE PROGETTO (regola zip dell'utente). L'utente ha anticipato il 3/12 la richiesta di "addestrarti a verificare le decodifiche".
 
 ### Commit a numero (#) — percentuali e collaudo (per valutazione complessiva, 3/12)
@@ -339,13 +367,13 @@ Ritrovati rileggendo la conversazione compattata; aggiunti qui per non perderli:
 | #5 | Maschera d'orizzonte | 100% | 100% | sì (con aerei) | FATTO |
 | #6 | "Punta il rotore" → PstRotator UDP 12040 | 100% | 100% | sì (col rotore) | FATTO |
 | #7 | Filtro angolo di arrivo + pannello opzioni | 100% | 100% | sì (in aria) | FATTO |
-| #8 | Chat KST (ON4KST) | 90% | 0% | sì (in aria) | FATTO nel sorgente 3/12 (client telnet + finestra 3 pannelli + indicatori + portachiavi + gate ≥50 MHz); build+link locali OK; da compilare in CI e provare in aria |
-| #9 | Validazione PSKReporter decodifiche tardive/deboli | 90% | 0% | sì (in aria) | FATTO nel sorgente 3/12 (validazione su richiesta, throttle 10 min, segno ✓PSK); da compilare e provare in aria |
+| #8 | Chat KST (ON4KST) | 100% | 100% | sì (in aria) | FATTO (1.2.3 a1c51f3, 1.3.0 cdbf37b; Low Band 160/80 m + numerazione stanze in 950c5c404, 1.3.3-local): client telnet + finestra 3 pannelli + indicatori + portachiavi + gate ≥50 MHz; resta la prova in aria |
+| #9 | Validazione PSKReporter decodifiche tardive/deboli | 100% | 100% | sì (in aria) | FATTO (1.2.3 a1c51f3, 1.3.0 cdbf37b): validazione su richiesta, throttle 10 min, segno ✓PSK; resta la prova in aria |
 | #11 | Tolto "Grafico veloce", display MS di default | 100% | 100% | no (visivo/logica) | FATTO |
 | #12 | Riconoscitore MS a-priori (apprendimento online) | 5% | 0% | sì (su WAV veri) | PIANO APPROVATO |
-| #13 | Chat EME 144 (emechat.com) | 90% | 0% | sì (in aria) | FATTO nel sorgente 3/12 (emechat.com in Edge esterno + finestra Luna/Dgrd via astrosub); build+link locali OK; in compilazione CI |
-| #14 | Audit formattazione Impostazioni | 40% | 0% | no (build+render) | PARZIALE |
-| #15 | Installatore nomina solo NBMODES | 100% | 100% | no (verifica subito) | FATTO 1.2.1 |
+| #13 | Chat EME 144 (emechat.com) | 100% | 100% | sì (in aria) | FATTO (1.2.3 a1c51f3 URL per banda, nella 1.3.0 cdbf37b e successive): emechat.com in Edge esterno + finestra Luna/Dgrd via astrosub; resta la prova in aria |
+| #14 | Audit formattazione Impostazioni | 60% | 60% | no (build+render) | PARZIALE (primo passo 46f048a, 1.3.0-local e successive) |
+| #15 | Installatore nomina solo NBMODES | 100% | 100% | no (verifica subito) | FATTO (1.2.1 + 99ca1edf4, in build da 1.3.0-local 46f048a) |
 | #16 | Credito VU2CPL nell'About | 100% | 100% | no (visivo) | FATTO 1.2.1 |
 | #17 | Import QSO da CQRLOG | 100% | 100% | no (prova import) | FATTO (a1c51f3) |
 | #18 | Reinizializzazione da capo con popup a step | 100% | 100% | no (logica) | FATTO (a1c51f3 + 8e5513640) |
@@ -442,7 +470,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 ## Bande
 | # | Requisito | Stato |
 |---|-----------|-------|
-| B1 | Bande a dial singolo (voci semplici in FrequencyList.cpp). **60m (5 MHz)**: 5357 FT8/FT4 default — GIA' PRESENTE (riga 112). **8m (40 MHz)**: 40680 FT8 default, 40662 WSPR, 40680 FT4 — GIA' PRESENTE (commit 1/12, righe 320-323); IC8TEM: «solo quando attivata dal ministero, quindi inseriscila» → inserita come default. **4m (70 MHz)**: 70154 FT8 R1 default GIA' PRESENTE; MSK144 70230 R1 GIA' PRESENTE; **70194 FT4 R1 AGGIUNTO 3/12** (non-default, da EUROPEAN_SUGGESTED_FREQUENCIES). | QUASI FATTO (solo 4m FT4 aggiunto, da compilare) |
+| B1 | Bande a dial singolo (voci semplici in FrequencyList.cpp). **60m (5 MHz)**: 5357 FT8/FT4 default — GIA' PRESENTE (riga 112). **8m (40 MHz)**: 40680 FT8 default, 40662 WSPR, 40680 FT4 — GIA' PRESENTE (commit 1/12, righe 320-323); IC8TEM: «solo quando attivata dal ministero, quindi inseriscila» → inserita come default. **4m (70 MHz)**: 70154 FT8 R1 default GIA' PRESENTE; MSK144 70230 R1 GIA' PRESENTE; **70194 FT4 R1 AGGIUNTO 3/12** (non-default, da EUROPEAN_SUGGESTED_FREQUENCIES). | FATTO (compilato dalla 1.2.2, 6b795ed4b; resta solo la prova in aria) |
 | B2 | Coppie RX/TX crossband (RX e TX su bande diverse → serve meccanismo split/transverter separato, NON una voce di lista). **QO-100** (non-invertente, offset +8089,500 MHz): FT8 TX 2400,040 / RX 10489,540; FT4 TX 2400,044 / RX 10489,544. **RS-44** (invertente): up 145,935-995 / down 435,610-670. **160m Asia/Corea** (split): TX 1840 / RX 1908. Logging QO-100 → vedi V9. | NON ANCORA (serve meccanismo split) |
 
 ## Errori, log, avvio
@@ -483,7 +511,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | D4 | NB2 con e senza, AP storico, decoder SD MSHV, superldpc Decodium | PARZIALE rc4a: NB2 "con e senza" FT8 (impulsi 0/10 → 10/10 in simulazione, nessun falso), AP storico = hint JTDX; decoder SD MSHV e superldpc Decodium da verificare |
 | D5 | Modi MSKMS, FSK441, JTMS, ISCAT, JT6M | FATTO per 2/12 (MSKMS escluso): ricezione e trasmissione di JTMS, FSK441, FSK315, ISCAT-A/B, JT6M con i decoder e i generatori di MSHV (LZ2HV) dentro NBMODES; il modo scelto nel display MS vale in RX e TX; righe in Attivita' di banda e in ALL.TXT col nome del modo; collaudo automatico andata/ritorno dei 6 modi (nbm_ms_txgen_roundtrip) e test del Modulator. MSKMS (MSK144 con rapporti in dB dei modi MS, MSHV) fatto il 29/11 sera in RX e TX, collaudo andata/ritorno OK |
 | D6 | Modi tolti: FST4, FST4W, JT4, QRA64, JTTY e JT9 (29/11) – niente nella fascia Modo ne' nei menu | FATTO rc4a (FST4, FST4W, JT4, JTTY, JT9 nascosti da fascia Modo e menu; QRA64; JT9 salvato torna a FT8) |
-| D9 | FT8 in tre tempi (1/12 20:20, FATTO 1.0.1 con D8: Decodifica › Fase tardiva FT8, accesa; il decoder della beta8 a una passata rilegge lo stesso audio in un processo separato dopo la finale; righe «L» dopo il filtro anti-falsi (formato + ALLCALL7/CALL3 + nominativi sentiti nell'ultima ora), niente auto-sequenza ne' PSK Reporter; regolatore: salta se la finale ha superato 3,5 s, se la tardiva precedente e' ancora in corso o se dura oltre 10 s; righe FASE TARDIVA nel registro. Misura sui 350 periodi: +3,9% di righe (1,9 per periodo), 193 scartate dal filtro. Richiesta originale: PRIORITA' per la prossima compilazione): 1) decodifiche anticipate a ~11,8 e ~13,5 s come oggi, per vedere subito i forti e preparare la risposta; 2) decodifica finale a ~14,7 s come oggi, entro i 4 s utili, per l'auto-sequenza; 3) NUOVA fase in piu' facoltativa (idea di JTDX_CONTEST, +24% FT8 nella prova sui 66 periodi): continua sullo stesso audio completo durante il periodo successivo, su un thread separato, senza togliere tempo alle fasi 1 e 2; righe marcate come «tardive», filtro anti-falsi (formato + database + storico) attivo solo su quelle; si accende solo se il PC ha margine (governatore del carico), spenta sui PC lenti; tutto nel registro verboso. Verificare nel sorgente beta8 i tempi reali delle passate (nzhsym) | NON ANCORA |
+| D9 | FT8 in tre tempi (1/12 20:20, FATTO 1.0.1 con D8: Decodifica › Fase tardiva FT8, accesa; il decoder della beta8 a una passata rilegge lo stesso audio in un processo separato dopo la finale; righe «L» dopo il filtro anti-falsi (formato + ALLCALL7/CALL3 + nominativi sentiti nell'ultima ora), niente auto-sequenza ne' PSK Reporter; regolatore: salta se la finale ha superato 3,5 s, se la tardiva precedente e' ancora in corso o se dura oltre 10 s; righe FASE TARDIVA nel registro. Misura sui 350 periodi: +3,9% di righe (1,9 per periodo), 193 scartate dal filtro. Richiesta originale: PRIORITA' per la prossima compilazione): 1) decodifiche anticipate a ~11,8 e ~13,5 s come oggi, per vedere subito i forti e preparare la risposta; 2) decodifica finale a ~14,7 s come oggi, entro i 4 s utili, per l'auto-sequenza; 3) NUOVA fase in piu' facoltativa (idea di JTDX_CONTEST, +24% FT8 nella prova sui 66 periodi): continua sullo stesso audio completo durante il periodo successivo, su un thread separato, senza togliere tempo alle fasi 1 e 2; righe marcate come «tardive», filtro anti-falsi (formato + database + storico) attivo solo su quelle; si accende solo se il PC ha margine (governatore del carico), spenta sui PC lenti; tutto nel registro verboso. Verificare nel sorgente beta8 i tempi reali delle passate (nzhsym) | FATTO (1.0.1 95baf80d6, 1.0.3 f0789a166, 1.0.4 7b2e37416 anche FT4): 95%, resta la prova in aria |
 
 ## Prestazioni e varie
 | # | Requisito | Stato |
@@ -498,7 +526,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | N1 | Rete neurale piccola (solo CPU) che riconosce i ping nel display MS (meteora, aereo, scintilla, portante) e sceglie da sola le zone da ridecodificare; da accendere/spegnere, mai al posto del decoder | IN CORSO per 1/12: prima versione funzionante (casella «Auto (rete neurale)» nel display MS, rete 12-24-5 su periodi simulati: meteore 75%, scintille 93%, portanti 90%); da migliorare e misurare prima/dopo Misura 30/11 sera (60 periodi MSK144 simulati, 30 s, meteore/aerei/scintille/portanti, bench nbm_msk144_bench con zona): decodifica Deep del periodo intero 46/60 (48/60 con ZAP+NB2) in 686 s di CPU; solo le zone scelte dalla rete (meteora/aereo) 39/60 (40/60) in 9 s, cioe' l'85% delle decodifiche con l'1,3% della CPU; tutte le zone tranne le portanti 41/60 (42/60) in 50 s. I periodi mancanti avevano ping sotto la soglia di 4 dB della segmentazione: con 3 dB 41/60 (42), con 2 dB 43/60 (44/60 con ZAP+NB2) in 13-17 s, cioe' il 93% delle decodifiche con il 2% della CPU; nel programma la rete ora usa 2 dB e fino a 12 zone per periodo. Seconda rete (30/11 sera, richiesta di IC8TEM): impara se una zona si decodifica (200 periodi simulati, 3123 zone provate nel decoder, rete 20-16-1); il periodo si taglia a 1,5 dB, le zone si ordinano per probabilita' e si provano le prime 4: 48/60 decodificati con ZAP+NB2, uguale alla decodifica Deep del periodo intero (48/60), in 30 s invece di 686 s. |
 | N2 | Rete neurale per il filtro delle false decodifiche (SNR, errori corretti, DT, nominativo in CALL3, locatore plausibile, distanza); prima della consegna, prova su WAV con numeri prima/dopo; si tiene solo se migliora | PRIMA VERSIONE 30/11 sera (nbm-base): rete 21-8-1 su CPU (widgets/NbmFalseDecode, strumenti in tools/n2). Addestrata su 400 periodi FT8 simulati (8-35 stazioni di CALL3 per periodo, SNR -25..-3) + 200 periodi di solo rumore, decodificati con jt9 Deep: 4467 vere, 51 false. Prova incrociata 5 parti: false riconosciute 50/51, vere perse 1/4467 (una regola semplice sulle cifre ne perdeva 1632). Mai giudicati: messaggi per me, DXpedition «RR73;», portatili «/», testo libero normale. Colori › Decodifiche dubbie: mostra / grigie con ⚠ (predefinito) / nascondi; ogni riga dubbia nel registro «N2 DUBBIA». Da confermare sul campo con JTDX in parallelo prima di renderla piu' severa. 30/11 21:01 IC8TEM: in aria le righe grigie erano troppe e, controllate, buone: regola tolta dallo schermo (rc4p); la rete scrive solo nel registro («N2 DUBBIA») per riaddestrarla sui dati veri |
 | N5 | (accettata 30/11) N2 per i modi MS di MSHV (FSK441, FSK315, JTMS, ISCAT, JT6M): rete che stima le righe false, riaddestrata su periodi simulati con i generatori e i decoder di MSHV; segna, non cancella; misura prima/dopo | IN CORSO 30/11 sera: strumenti nbm_ms_gen e nbm_ms_ndecode, 600 periodi FSK441 (meta' solo rumore) |
-| N6 | (accettata 30/11) T2/T3: rete leggera che guarda lo spettro di ogni canale dell'ascolto a banda larga prima di decodificarlo e da' la precedenza a quelli con segnale FT8/FT4/FT2 | NON ANCORA |
+| N6 | (accettata 30/11) T2/T3: rete leggera che guarda lo spettro di ogni canale dell'ascolto a banda larga prima di decodificarlo e da' la precedenza a quelli con segnale FT8/FT4/FT2 | FATTO 1.0.4 (7b2e37416, NbmWideWatch): 90%, resta la prova con l'SDR |
 
 ## Lista delle cose da fare (richiesta del 29/11, in ordine di priorita')
 | # | Requisito | Stato |
