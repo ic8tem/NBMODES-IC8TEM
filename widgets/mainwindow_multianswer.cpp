@@ -486,6 +486,12 @@ void MainWindow::nbmMaRefresh ()
               .arg (QString::number (20.0 * std::log10 (1.0 / qMax (1, int (m_nbmMaSlots.size ()))), 'f', 1))
           : tr ("<b style='color:#1F6FD1'>Multi Answer active</b> · in queue <b>%1</b> · QSOs in this session %2 · 1 slot (LZ2HV limits, FT8 Activity or 1 chosen)")
               .arg (m_nbmMaQueue.size ()).arg (m_nbmMaQsos));
+      // IC8TEM-Claude (4/12, collaudo): dopo Halt, watchdog o errore la MA aspetta; prima non si vedeva
+      // e si continuava a mettere in coda stazioni che non partivano mai
+      if (!m_auto && (m_tx_watchdog || m_nbmHuntTxBlocked))
+        m_nbmMaStatus->setText (QStringLiteral ("<b style='color:#d93025'>%1</b><br>").arg (
+            tr ("TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ").toHtmlEscaped ())
+                                + m_nbmMaStatus->text ());
     }
 }
 
@@ -593,6 +599,7 @@ bool MainWindow::nbmMaMultiStep ()
       LOG_INFO ("MULTI ANSWER slot " << m_nbmMaSlots.size () << "/" << nmax << ": " << sl.call.toStdString () << " " << sl.sent.toStdString ());
     }
   // 3) messaggi del prossimo periodo (SMSG: un RR73 e un rapporto nuovo nello stesso messaggio)
+  bool const wasDriving = !m_nbmMaTxMsgs.isEmpty ();   // il periodo prima trasmetteva la MA
   m_nbmMaTxMsgs.clear ();
   int const base = ui->TxFreqSpinBox->value () - m_operatingFrequency.audioOffset ();
   QList<int> reportIdx, rr73Idx;
@@ -620,13 +627,27 @@ bool MainWindow::nbmMaMultiStep ()
   for (int i = 0; i < msgs.size () && i < nmax; ++i) m_nbmMaTxMsgs << qMakePair (msgs[i], base + 60 * i);
   if (m_nbmMaTxMsgs.isEmpty ())
     {
-      // niente QSO in corso: si torna al CQ normale
-      if (m_ntx != 6)
+      // niente QSO in corso: si torna al CQ normale; solo se trasmetteva la MA (4/12, revisione): un QSO
+      // avviato a mano dall'operatore (Ctrl+doppio clic, Tx1) a coda vuota non va cancellato a ogni periodo
+      if (m_ntx != 6 && wasDriving)
         {
           ui->dxCallEntry->clear ();
           ui->dxGridEntry->clear ();
           genStdMsgs (m_rpt);
           selectTx6Message ();
+        }
+      // IC8TEM-Claude (4/12, collaudo passo 13): l'ultimo QSO e' chiuso e la coda e' vuota: si torna in CQ
+      // davvero, con la TX accesa se la stava usando la MA (mai dopo Halt, watchdog o errore)
+      if (wasDriving)
+        {
+          if (!m_auto)
+            {
+              if (m_tx_watchdog || m_nbmHuntTxBlocked)
+                LOG_INFO ("MULTI ANSWER coda vuota ma TX ferma (Halt, watchdog o errore): niente CQ finche' non la riabilita l'operatore");
+              else auto_tx_mode (true);
+            }
+          if (m_auto) LOG_INFO ("MULTI ANSWER coda vuota: torno in CQ");
+          if (m_transmitting) m_restart = true;   // TX gia' partita con l'ultimo RR73: si passa subito al CQ
         }
       nbmMaRefresh ();
       return false;
@@ -641,15 +662,36 @@ bool MainWindow::nbmMaMultiStep ()
         LOG_INFO ("MULTI ANSWER TX ferma (Halt, watchdog o errore): non la riaccendo, la riabilita l'operatore");
       else auto_tx_mode (true);
     }
-  if (m_transmitting) m_restart = true;   // il decoder finisce a TX gia' partita: l'onda si rigenera subito
+  // il decoder finisce a TX gia' partita: l'onda si rigenera subito, ma solo se i messaggi sono cambiati
+  // (4/12, collaudo IC8TEM: «ripete il passaggio daccapo dopo il primo secondo» con lo stesso messaggio)
+  if (m_transmitting && m_nbmMaTxMsgs != m_nbmMaWaveMsgs) m_restart = true;
   nbmMaRefresh ();
+  return true;
+}
+
+bool MainWindow::nbmMaEchoTx ()
+{
+  // con piu' slot nella stessa onda: una riga per messaggio, sulla sua frequenza (come il Fox),
+  // invece di «primo messaggio +1» (collaudo 4/12: «non ha scritto che ho cliccato su VE6CV»)
+  if (m_mode != "FT8" || m_tune || m_nbmMaWaveMsgs.size () < 2 || nbmMaSlotsEffective () <= 1) return false;
+  for (auto const& m : m_nbmMaWaveMsgs)
+    {
+      write_all ("Tx", m.first);
+      if (m_config.TX_messages ())
+        ui->decodedTextBrowser2->displayTransmittedText (m.first, m_mode, m.second + m_operatingFrequency.audioOffset (),
+                                                         m_bFastMode, m_TRperiod, m_config.superFox ());
+    }
   return true;
 }
 
 // onda dei slot simultanei: ogni messaggio sulla sua frequenza, sommati e riportati al picco di uno
 bool MainWindow::nbmMaMultiWave (char * msgsent, int * itone)
 {
-  if (m_nbmMaTxMsgs.isEmpty () || nbmMaSlotsEffective () <= 1 || m_tune) return false;
+  if (m_nbmMaTxMsgs.isEmpty () || nbmMaSlotsEffective () <= 1 || m_tune)
+    {
+      m_nbmMaWaveMsgs.clear ();   // in aria va il messaggio normale, non l'onda MA
+      return false;
+    }
   int nsym = 79, nsps = 4 * 1920, icmplx = 0;
   float fsample = 48000.0f, bt = 2.0f;
   int nwave = nsym * nsps;
@@ -678,6 +720,7 @@ bool MainWindow::nbmMaMultiWave (char * msgsent, int * itone)
   float const g = peak > 0.0f ? 1.0f / peak : 1.0f;
   for (int k = 0; k < nwave; ++k) foxcom_.wave[k] = sum[size_t (k)] * g;
   std::memcpy (itone, first, sizeof first);
+  m_nbmMaWaveMsgs = m_nbmMaTxMsgs;
   auto const shown = (sent.value (0) + (sent.size () > 1 ? QStringLiteral (" +%1").arg (sent.size () - 1) : QString {}))
       .leftJustified (37, ' ', true).toLatin1 ();
   std::memcpy (msgsent, shown.constData (), 37);

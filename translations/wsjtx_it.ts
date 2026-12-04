@@ -12470,6 +12470,10 @@ Controlla l&apos;antenna</translation>
         <translation>%L1 utenti</translation>
     </message>
     <message>
+        <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
+        <translation>TX ferma (Halt, watchdog o errore): premi Abilita TX per ripartire dal CQ</translation>
+    </message>
+    <message>
         <source>Click: transmit this message now · Right-click: next message to transmit</source>
         <translation>Clic: trasmetti subito questo messaggio · Clic destro: prossimo messaggio da trasmettere</translation>
     </message>

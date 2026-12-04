@@ -1410,10 +1410,12 @@ private:
   QList<NbmMaSlot> m_nbmMaSlots;
   QHash<QString, QString> m_nbmMaSlotRx;               // nel periodo: nominativo dello slot -> terza parola
   QList<QPair<QString, int>> m_nbmMaTxMsgs;            // messaggi del prossimo periodo e frequenza audio
+  QList<QPair<QString, int>> m_nbmMaWaveMsgs;          // 4/12: messaggi dell'onda MA in aria (si rigenera solo se cambiano)
   QString m_nbmMaMultiPeriod;
   int nbmMaSlotsEffective () const;
   bool nbmMaMultiStep ();
   bool nbmMaMultiWave (char * msgsent, int * itone);
+  bool nbmMaEchoTx ();   // 4/12: una riga TX per slot nella finestra RX/TX e in ALL.TXT
   void nbmMaLogSlot (NbmMaSlot const&);
   QPointer<QLabel> m_nbmMaStatus;
   void nbmHuntComplete ();

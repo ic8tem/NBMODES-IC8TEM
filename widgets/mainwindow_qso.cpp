@@ -262,7 +262,11 @@ void MainWindow::applyLogCompletionEffects (QsoLogRequest const& request)
 {
   auto const context = request.context;
   if (ownsQsoContact (request)) {
-    if (!context->defersClear ()) {
+    // IC8TEM-Claude (4/12, collaudo passi 4 e 13): con il Multi Answer a slot la registrazione la fa
+    // nbmMaMultiStep all'RR73 e la TX resta sua: niente «ferma la TX dopo il log» (prima a coda vuota
+    // la TX restava spenta e il CQ non ripartiva; con altri in coda ripartiva solo a periodo iniziato)
+    bool const nbmMaSlots = m_nbmMaOn && nbmMaSlotsEffective () > 1;
+    if (!context->defersClear () && !nbmMaSlots) {
       DecodedMessageReaction::applyAutoTxStopAfterLogging (
         m_mode, m_config.repeat_Tx (), send_rr73_for_tx4 (), [this] {
           if (m_specOp == SpecOp::NA_VHF && m_mode == "FT4" && m_config.NCCC_Sprint ())

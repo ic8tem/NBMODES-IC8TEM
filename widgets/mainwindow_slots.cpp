@@ -157,6 +157,9 @@ bool MainWindow::setAutoTxEnabled (bool checked, TxControlOrigin origin, TxEnabl
   bool const ok = installAutoTxEnabled (checked);
   // IC8TEM-Claude (4/12, revisione): solo l'operatore (pulsante Abilita TX, tasti F) sblocca la Caccia dopo uno stop
   if (checked && ok && origin == TxControlOrigin::Local) m_nbmHuntTxBlocked = false;
+  // 4/12: la riga «TX ferma» della card Multi Answer segue subito Abilita TX; a ciclo d'eventi successivo,
+  // cosi' vede il blocco gia' ripristinato dalle QScopedValueRollback della fine normale del QSO
+  if (m_nbmMaOn) QTimer::singleShot (0, this, [this] {if (m_nbmMaOn) nbmMaRefresh ();});
   return ok;
 }
 

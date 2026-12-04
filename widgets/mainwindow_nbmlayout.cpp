@@ -430,8 +430,20 @@ namespace
     while (cardLayout->count () > headerIndex + 1)
       {
         auto * item = cardLayout->takeAt (headerIndex + 1);
-        if (item->widget ()) cl->addWidget (item->widget ());
-        else if (item->layout ()) cl->addLayout (item->layout ());
+        if (item->widget ()) cl->addWidget (item->widget (), 0, item->alignment ());   // allineamento conservato
+        else if (auto * lay = item->layout ())
+          {
+            // IC8TEM-Claude (4/12, card Decodifica: «Filtri…» sopra la casella NB2): un sotto-layout
+            // (riga Profondita', riga Filtri) non si puo' agganciare a un altro layout perche' ha gia' un
+            // genitore, e qui veniva pure distrutto (item == layout): i suoi controlli restavano sciolti
+            // nell'angolo della card. Ora va in un widget contenitore, che si sposta senza problemi.
+            auto * holder = new QWidget {content};
+            lay->setParent (nullptr);
+            holder->setLayout (lay);
+            lay->setContentsMargins (0, 0, 0, 0);
+            cl->addWidget (holder);
+            continue;   // il layout ora e' di holder: non va cancellato
+          }
         else {cl->addItem (item); continue;}
         delete item;
       }

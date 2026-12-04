@@ -8908,7 +8908,8 @@ void MainWindow::guiUpdate()
       m_currentMessageType = -1;
     }
     bool const superFoxFoxTx = m_mode=="FT8" && m_config.superFox() && m_specOp==SpecOp::FOX;
-    if(m_restart) {
+    if(m_restart && nbmMaEchoTx ()) {}   // MA a piu' slot: una riga per slot (4/12)
+    else if(m_restart) {
       if(!superFoxFoxTx && m_mode!="JTTY") write_all("Tx",m_currentMessage);
       if (m_config.TX_messages () and m_mode!="Echo" and !superFoxFoxTx) {
         ui->decodedTextBrowser2->displayTransmittedText(m_currentMessage.trimmed(),m_mode,
@@ -8932,12 +8933,18 @@ void MainWindow::guiUpdate()
     auto const previousCompletion = m_qsoCompletion;
     bool const repeatRr73 = updateRepeatTransmission (msg_parts);
     bool const firstRepeat = repeatRr73 && previousCompletion != m_qsoCompletion;
+    // IC8TEM-Claude (miglioria 3/12): in Multi Answer a slot simultanei (MAP) la sequenza, il log e il
+    // ritorno al CQ li gestisce nbmMaMultiStep (vedi sotto, «disable TX on 73»)
+    bool const nbmMaDriving = m_nbmMaOn && nbmMaSlotsEffective () > 1 && !m_nbmMaTxMsgs.isEmpty ();
     if (firstRepeat || m_sentFirst73 || (is_73 && CALLING == m_QSOProgress)) {
       m_qsoStop=t2;
       if(m_config.id_after_73 ()) {
         icw[0] = m_ncw;
       }
-      if((m_config.prompt_to_log() or m_config.autoLog()) && !m_tune && CALLING != m_QSOProgress)
+      // IC8TEM-Claude (4/12, collaudo): con la MA a slot il QSO e' gia' registrato da nbmMaLogSlot quando
+      // parte l'RR73; qui si registrava una seconda volta (CT7AUJ e R7OV doppi nel registro) e la TX si spegneva
+      if (nbmMaDriving) {}
+      else if((m_config.prompt_to_log() or m_config.autoLog()) && !m_tune && CALLING != m_QSOProgress)
         {
         if (m_config.repeat_Tx() && (m_mode=="MSK144" or m_mode=="Q65") && m_ntx != 4) cease_auto_Tx_after_QSO ();
         if (!(m_mode=="FT4" && SpecOp::NA_VHF==m_specOp && m_config.NCCC_Sprint())) scheduleLogQso();
@@ -8957,7 +8964,6 @@ void MainWindow::guiUpdate()
     // spegneva ("si e' fermato e non va avanti" / "di nuovo non e' partito"); inoltre l'SMSG compound,
     // che inizia con RR73, veniva costruito ma non emesso. Il percorso seriale (slot effettivi <=1) e
     // l'FT8 normale restano invariati: nbmMaTxMsgs e' pieno solo quando guida la MA simultanea.
-    bool const nbmMaDriving = m_nbmMaOn && nbmMaSlotsEffective () > 1 && !m_nbmMaTxMsgs.isEmpty ();
     if(is_73 and (m_config.disable_TX_on_73() or b) and !nbmMaDriving) {
       m_nextCall="";  //### Temporary: disable use of "TU;" messages;
       if(m_nextCall!="") {
@@ -9037,10 +9043,11 @@ void MainWindow::guiUpdate()
     if (m_mode != "FST4W" && m_mode != "WSPR" && m_mode!="Echo")
       {
         bool const superFoxFoxTx = m_mode=="FT8" && m_config.superFox() && m_specOp==SpecOp::FOX;
-        if(!m_tune && !superFoxFoxTx && m_mode!="JTTY") {
+        bool const maEcho = SpecOp::FOX!=m_specOp && nbmMaEchoTx ();   // MA a piu' slot: una riga per slot (4/12)
+        if(!maEcho && !m_tune && !superFoxFoxTx && m_mode!="JTTY") {
           write_all("Tx",m_currentMessage);
         }
-          if (m_config.TX_messages () && !m_tune && SpecOp::FOX!=m_specOp && m_mode != "JTTY") {
+          if (!maEcho && m_config.TX_messages () && !m_tune && SpecOp::FOX!=m_specOp && m_mode != "JTTY") {
               ui->decodedTextBrowser2->displayTransmittedText(current_message.trimmed(),
               m_mode,ui->TxFreqSpinBox->value(),m_bFastMode,m_TRperiod,m_config.superFox());
           }
