@@ -62,7 +62,7 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="75"/>
         <source>Ready only</source>
-        <translation>Nur bereit</translation>
+        <translation>Nur bereite</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="85"/>
@@ -108,23 +108,23 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="201"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to count only QSOs made on the chosen days (UTC) as worked, for example the days of a contest. # and &lt;span style=&quot; font-style:italic;&quot;&gt;Wanted only&lt;/span&gt; then mean not worked on this band on those days.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aktivieren, damit nur QSOs an den gewählten Tagen (UTC) als gearbeitet zählen, zum Beispiel an den Tagen eines Contests. # und &lt;span style=&quot; font-style:italic;&quot;&gt;Nur gesuchte&lt;/span&gt; bedeuten dann: an diesen Tagen auf diesem Band nicht gearbeitet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="204"/>
         <source>on days</source>
-        <translation type="unfinished"></translation>
+        <translation>an Tagen</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="211"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the days (UTC) whose QSOs count as worked: click a day to add or remove it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wählen Sie die Tage (UTC), deren QSOs als gearbeitet zählen: Klicken Sie auf einen Tag, um ihn hinzuzufügen oder zu entfernen.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="214"/>
         <location filename="../widgets/activeStations.cpp" line="273"/>
         <source>choose…</source>
-        <translation type="unfinished"></translation>
+        <translation>wählen…</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="231"/>
@@ -153,22 +153,22 @@
     <message>
         <location filename="../widgets/activeStations.cpp" line="273"/>
         <source>1 day</source>
-        <translation type="unfinished"></translation>
+        <translation>1 Tag</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="273"/>
         <source>%1 days</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 Tage</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="274"/>
         <source>Days (UTC) whose QSOs count as worked: %1. Click to change.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tage (UTC), deren QSOs als gearbeitet zählen: %1. Klicken zum Ändern.</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="286"/>
         <source>No days chosen: every QSO counts.</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine Tage gewählt: Jedes QSO zählt.</translation>
     </message>
 </context>
 <context>
@@ -253,27 +253,27 @@
     <message>
         <location filename="../widgets/astro.ui" line="237"/>
         <source>  kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>  kHz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="259"/>
         <source>Set kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>kHz setzen</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="276"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx shift relative to Rx sked frequency&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;TX-Versatz relativ zur RX-Sked-Frequenz&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="282"/>
         <source>  MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>  MHz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="285"/>
         <source>Tx Shift  </source>
-        <translation type="unfinished"></translation>
+        <translation>TX-Versatz  </translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="157"/>
@@ -332,12 +332,12 @@
     <message>
         <location filename="../widgets/astro.ui" line="379"/>
         <source>Dither </source>
-        <translation type="unfinished"></translation>
+        <translation>Dither </translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="402"/>
         <source>Ctl-Lock Sked Freq</source>
-        <translation type="unfinished"></translation>
+        <translation>Strg-Sperre Sked-Freq.</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="432"/>
@@ -392,7 +392,7 @@
     <message>
         <location filename="../widgets/about.ui" line="9"/>
         <source>About WSJT-X™</source>
-        <translation type="unfinished"></translation>
+        <translation>Über WSJT-X™</translation>
     </message>
     <message>
         <location filename="../widgets/about.ui" line="60"/>
@@ -405,12 +405,12 @@
     <message>
         <location filename="../widgets/plotter.cpp" line="534"/>
         <source>Input interrupted</source>
-        <translation type="unfinished"></translation>
+        <translation>Eingang unterbrochen</translation>
     </message>
     <message>
         <location filename="../widgets/plotter.cpp" line="950"/>
         <source>FTOL ±%1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>FTOL ±%1 Hz</translation>
     </message>
 </context>
 <context>
@@ -487,42 +487,42 @@
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="135"/>
         <source>handshake None</source>
-        <translation type="unfinished"></translation>
+        <translation>Handshake keiner</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="136"/>
         <source>handshake XON/XOFF</source>
-        <translation type="unfinished"></translation>
+        <translation>Handshake XON/XOFF</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="137"/>
         <source>handshake Hardware</source>
-        <translation type="unfinished"></translation>
+        <translation>Handshake Hardware</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="138"/>
         <source>handshake Default</source>
-        <translation type="unfinished"></translation>
+        <translation>Handshake Standard</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="141"/>
         <source>, RTS forced High</source>
-        <translation type="unfinished"></translation>
+        <translation>, RTS fest High</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="142"/>
         <source>, RTS forced Low</source>
-        <translation type="unfinished"></translation>
+        <translation>, RTS fest Low</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="143"/>
         <source>, 2 stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>, 2 Stoppbits</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="144"/>
         <source>, 1 stop bit</source>
-        <translation type="unfinished"></translation>
+        <translation>, 1 Stoppbit</translation>
     </message>
 </context>
 <context>
@@ -531,56 +531,56 @@
         <location filename="../Network/Cloudlog.cpp" line="493"/>
         <location filename="../Network/Cloudlog.cpp" line="525"/>
         <source>QSO could not be sent to Cloudlog.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO konnte nicht an Cloudlog gesendet werden.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="505"/>
         <location filename="../Network/Cloudlog.cpp" line="534"/>
         <source>QSO upload was rejected by Cloudlog.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO-Upload wurde von Cloudlog abgelehnt.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="506"/>
         <location filename="../Network/Cloudlog.cpp" line="560"/>
         <source>HTTP status %1. Response was not JSON.</source>
-        <translation type="unfinished"></translation>
+        <translation>HTTP-Status %1. Antwort war kein JSON.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="510"/>
         <source>Cloudlog returned an unexpected upload response.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog lieferte eine unerwartete Upload-Antwort.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="522"/>
         <source>Cloudlog reported upload status: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Von Cloudlog gemeldeter Upload-Status: %1</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="532"/>
         <location filename="../Network/Cloudlog.cpp" line="570"/>
         <source>HTTP status %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>HTTP-Status %1.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="548"/>
         <source>QSO could not be sent to Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO konnte nicht an Wavelog gesendet werden.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="558"/>
         <location filename="../Network/Cloudlog.cpp" line="583"/>
         <source>Wavelog returned an unexpected API v2 upload response.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog lieferte eine unerwartete Upload-Antwort der API v2.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="569"/>
         <source>QSO upload was rejected by Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO-Upload wurde von Wavelog abgelehnt.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="584"/>
         <source>HTTP status %1 did not include a valid ADIF import summary.</source>
-        <translation type="unfinished"></translation>
+        <translation>HTTP-Status %1 enthielt keine gültige ADIF-Import-Zusammenfassung.</translation>
     </message>
 </context>
 <context>
@@ -588,72 +588,72 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="667"/>
         <source>Enter a Cloudlog or Wavelog URL.</source>
-        <translation type="unfinished"></translation>
+        <translation>Geben Sie eine Cloudlog- oder Wavelog-URL ein.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="668"/>
         <source>The connection check needs a base URL before it can contact the API.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Verbindungsprüfung benötigt eine Basis-URL, bevor sie die API kontaktieren kann.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1113"/>
         <source>Cloudlog or Wavelog authentication endpoint was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Authentifizierungs-Endpunkt von Cloudlog oder Wavelog wurde nicht gefunden.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1114"/>
         <source>Tried /api/check_auth, /index.php/api/check_auth, and /index.php/api/auth.</source>
-        <translation type="unfinished"></translation>
+        <translation>Versucht: /api/check_auth, /index.php/api/check_auth und /index.php/api/auth.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1139"/>
         <source>API key is valid but read-only.</source>
-        <translation type="unfinished"></translation>
+        <translation>API-Schlüssel ist gültig, aber schreibgeschützt.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1145"/>
         <source>API key is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>API-Schlüssel ist ungültig.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1151"/>
         <source>Authentication response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Authentifizierungsantwort war nicht verwendbar.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1191"/>
         <source>Station profile response was not JSON.</source>
-        <translation type="unfinished"></translation>
+        <translation>Antwort zum Stationsprofil war kein JSON.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1208"/>
         <source>Configured station profile was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Konfiguriertes Stationsprofil wurde nicht gefunden.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1210"/>
         <source>No station profiles were returned by the server.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Server hat keine Stationsprofile zurückgegeben.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1211"/>
         <source>Available station profiles: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Verfügbare Stationsprofile: %1</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1254"/>
         <source>Wavelog dry-run QSO endpoint was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog-QSO-Endpunkt für den Testlauf (Dry-Run) wurde nicht gefunden.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1255"/>
         <source>Tried /api/qso/true and /index.php/api/qso/true after Wavelog was identified.</source>
-        <translation type="unfinished"></translation>
+        <translation>Versucht: /api/qso/true und /index.php/api/qso/true, nachdem Wavelog erkannt wurde.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1297"/>
         <source>Dry-run upload response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Antwort des Test-Uploads war nicht verwendbar.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="916"/>
@@ -662,147 +662,147 @@
         <location filename="../Network/Cloudlog.cpp" line="1310"/>
         <location filename="../Network/Cloudlog.cpp" line="1335"/>
         <source>Connection check passed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Verbindungsprüfung erfolgreich.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="772"/>
         <source>Live radio status could not be sent to Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>Live-Funkgerätestatus konnte nicht an Wavelog gesendet werden.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="774"/>
         <source>HTTP status %1 did not include a valid radio status response.</source>
-        <translation type="unfinished"></translation>
+        <translation>HTTP-Status %1 enthielt keine gültige Antwort zum Funkgerätestatus.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="828"/>
         <source>Wavelog API v2 was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 wurde nicht gefunden.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="829"/>
         <source>A wl2_ token requires Wavelog 3.1.0 or later.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein wl2_-Token erfordert Wavelog 3.1.0 oder neuer.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="869"/>
         <location filename="../Network/Cloudlog.cpp" line="954"/>
         <location filename="../Network/Cloudlog.cpp" line="1021"/>
         <source>Wavelog API v2 token is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Token für Wavelog API v2 ist ungültig.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="870"/>
         <location filename="../Network/Cloudlog.cpp" line="955"/>
         <source>The token was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Token wurde abgelehnt.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="877"/>
         <source>Wavelog API v2 token response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Token-Antwort der Wavelog API v2 war nicht verwendbar.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="903"/>
         <location filename="../Network/Cloudlog.cpp" line="1026"/>
         <source>Wavelog API v2 token is missing required scopes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dem Token für Wavelog API v2 fehlen erforderliche Berechtigungen (Scopes).</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="904"/>
         <source>Required scopes: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Erforderliche Scopes: %1</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="917"/>
         <source>Wavelog API v2 token has the required live radio reporting scope.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Token für Wavelog API v2 hat die erforderliche Berechtigung für die Live-Funkgerätemeldung.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="963"/>
         <source>Wavelog API v2 station response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stationsantwort der Wavelog API v2 war nicht verwendbar.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1011"/>
         <source>Wavelog API v2 token, station profile, and dry-run QSO upload were validated.</source>
-        <translation type="unfinished"></translation>
+        <translation>Token, Stationsprofil und Test-Upload eines QSOs für Wavelog API v2 wurden geprüft.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1017"/>
         <source>The API v2 QSO dry run was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der QSO-Testlauf über API v2 wurde abgelehnt.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1031"/>
         <source>Configured station profile was not available to the API token.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das konfigurierte Stationsprofil war für das API-Token nicht verfügbar.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1037"/>
         <source>Wavelog API v2 dry-run upload was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Test-Upload über Wavelog API v2 wurde abgelehnt.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1042"/>
         <source>Wavelog API v2 dry-run response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Testlauf-Antwort der Wavelog API v2 war nicht verwendbar.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1133"/>
         <source>API key is writable for live radio reporting.</source>
-        <translation type="unfinished"></translation>
+        <translation>API-Schlüssel ist für die Live-Funkgerätemeldung beschreibbar.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1140"/>
         <source>Generate a read/write API key before enabling uploads.</source>
-        <translation type="unfinished"></translation>
+        <translation>Erzeugen Sie einen API-Schlüssel mit Lese-/Schreibrechten, bevor Sie Uploads aktivieren.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1311"/>
         <source>Writable API key, station profile, and dry-run QSO upload were validated.</source>
-        <translation type="unfinished"></translation>
+        <translation>Beschreibbarer API-Schlüssel, Stationsprofil und Test-Upload eines QSOs wurden geprüft.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1319"/>
         <source>Dry-run QSO upload was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Test-Upload des QSOs wurde abgelehnt.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1320"/>
         <location filename="../Network/Cloudlog.cpp" line="1327"/>
         <source>The QSO dry-run upload was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Test-Upload des QSOs wurde abgelehnt.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1326"/>
         <source>Dry-run QSO upload returned an unexpected response.</source>
-        <translation type="unfinished"></translation>
+        <translation>Test-Upload des QSOs lieferte eine unerwartete Antwort.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1336"/>
         <source>Writable API key and station profile were validated. No safe dry-run QSO endpoint was identified, so no test QSO was uploaded.</source>
-        <translation type="unfinished"></translation>
+        <translation>Beschreibbarer API-Schlüssel und Stationsprofil wurden geprüft. Es wurde kein sicherer Testlauf-Endpunkt (Dry-Run) für QSOs gefunden, daher wurde kein Test-QSO hochgeladen.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1355"/>
         <source>Network error while checking Cloudlog or Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>Netzwerkfehler beim Prüfen von Cloudlog oder Wavelog.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1377"/>
         <source> HTTPS was unavailable; connected over HTTP.</source>
-        <translation type="unfinished"></translation>
+        <translation> HTTPS war nicht verfügbar; Verbindung über HTTP.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1395"/>
         <source>Cloudlog Error!</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog-Fehler!</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1399"/>
         <source>Reason: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Grund: %1</translation>
     </message>
 </context>
 <context>
@@ -913,7 +913,7 @@
     <message>
         <location filename="../Configuration.cpp" line="1580"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
-        <translation type="unfinished"></translation>
+        <translation>Öffnen Sie „Verlaufsquellen“ für den vollständigen Scanbericht und Diagnosedetails.</translation>
     </message>
 </context>
 <context>
@@ -935,317 +935,317 @@
         <location filename="../Configuration.cpp" line="2642"/>
         <location filename="../Configuration.cpp" line="5352"/>
         <source>Find CAT settings</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT-Einstellungen suchen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2643"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tries the serial ports, speeds, handshake and RTS line until the radio answers, then proposes the settings that work.&lt;/p&gt;&lt;p&gt;The radio must be on and connected. It never transmits.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Probiert serielle Ports, Geschwindigkeiten, Handshake und RTS-Leitung durch, bis das Funkgerät antwortet, und schlägt dann die funktionierenden Einstellungen vor.&lt;/p&gt;&lt;p&gt;Das Funkgerät muss eingeschaltet und angeschlossen sein. Es wird nie gesendet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2670"/>
         <source>System default</source>
-        <translation type="unfinished"></translation>
+        <translation>Systemstandard</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2671"/>
         <source>English</source>
-        <translation type="unfinished"></translation>
+        <translation>Englisch</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2750"/>
         <source>Wanted territory %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Gesuchtes Gebiet %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2764"/>
         <source>Blacklist keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Blacklist-Stichwort %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2778"/>
         <source>Whitelist keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Whitelist-Stichwort %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2792"/>
         <source>Always pass keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Stichwort %1 immer durchlassen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2794"/>
         <source>CAT control port</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT-Steuerport</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2795"/>
         <source>CAT baud rate</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT-Baudrate</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2796"/>
         <source>Default CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Standard-CAT-Datenbits</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2797"/>
         <source>Seven CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Sieben CAT-Datenbits</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2798"/>
         <source>Eight CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Acht CAT-Datenbits</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2799"/>
         <source>Default CAT stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Standard-CAT-Stoppbits</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2800"/>
         <source>One CAT stop bit</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein CAT-Stoppbit</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2801"/>
         <source>Two CAT stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Zwei CAT-Stoppbits</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2802"/>
         <source>Default CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>Standard-CAT-Handshake</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2803"/>
         <source>No CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>Kein CAT-Handshake</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2804"/>
         <source>XON/XOFF CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>XON/XOFF-CAT-Handshake</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2805"/>
         <source>Hardware CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>Hardware-CAT-Handshake</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2806"/>
         <source>Force DTR control line</source>
-        <translation type="unfinished"></translation>
+        <translation>DTR-Steuerleitung erzwingen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2807"/>
         <source>Force RTS control line</source>
-        <translation type="unfinished"></translation>
+        <translation>RTS-Steuerleitung erzwingen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2808"/>
         <source>VOX PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT-Methode VOX</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2809"/>
         <source>DTR PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT-Methode DTR</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2810"/>
         <source>CAT PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT-Methode CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2811"/>
         <source>RTS PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT-Methode RTS</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2812"/>
         <source>PTT control port</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT-Steuerport</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2813"/>
         <source>Rear or data transmit audio source</source>
-        <translation type="unfinished"></translation>
+        <translation>Sende-Audioquelle hinten bzw. Data</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2814"/>
         <source>Front or mic transmit audio source</source>
-        <translation type="unfinished"></translation>
+        <translation>Sende-Audioquelle vorne bzw. Mikrofon</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2815"/>
         <source>No radio mode control</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine Steuerung der Funkgeräte-Betriebsart</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2816"/>
         <source>USB radio mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Funkgeräte-Betriebsart USB</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2817"/>
         <source>Data or packet radio mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Funkgeräte-Betriebsart Data bzw. Packet</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2818"/>
         <source>No split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>Kein Split-Betrieb</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2819"/>
         <source>Rig split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>Split-Betrieb über das Funkgerät</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2820"/>
         <source>Fake It split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>Split-Betrieb „Fake It“</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2821"/>
         <source>CAT poll interval</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT-Abfrageintervall</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2822"/>
         <source>Footswitch T/R</source>
-        <translation type="unfinished"></translation>
+        <translation>Fußschalter T/R</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2823"/>
         <source>Use footswitch</source>
-        <translation type="unfinished"></translation>
+        <translation>Fußschalter verwenden</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2824"/>
         <source>Footswitch port</source>
-        <translation type="unfinished"></translation>
+        <translation>Fußschalter-Port</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2825"/>
         <source>Footswitch input line</source>
-        <translation type="unfinished"></translation>
+        <translation>Fußschalter-Eingangsleitung</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2826"/>
         <source>Frequency calibration slope</source>
-        <translation type="unfinished"></translation>
+        <translation>Steigung der Frequenzkalibrierung</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2827"/>
         <source>Frequency calibration intercept</source>
-        <translation type="unfinished"></translation>
+        <translation>Achsenabschnitt der Frequenzkalibrierung</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2828"/>
         <source>Working frequencies table</source>
-        <translation type="unfinished"></translation>
+        <translation>Tabelle der Arbeitsfrequenzen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2834"/>
         <source>Browse suggestions...</source>
-        <translation type="unfinished"></translation>
+        <translation>Vorschläge durchsuchen...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2835"/>
         <source>Dismiss</source>
-        <translation type="unfinished"></translation>
+        <translation>Schließen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2845"/>
         <source>Station information table</source>
-        <translation type="unfinished"></translation>
+        <translation>Tabelle der Stationsinformationen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2846"/>
         <source>Decode highlighting rules</source>
-        <translation type="unfinished"></translation>
+        <translation>Regeln für die Dekodierungs-Hervorhebung</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2847"/>
         <source>Highlighting rules and priorities for decoded messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hervorhebungsregeln und Prioritäten für dekodierte Nachrichten.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2848"/>
         <source>Decode highlighting actions</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktionen für die Dekodierungs-Hervorhebung</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2850"/>
         <source>Change colors or restore Default 1 colors and enabled state for the selected highlighting rule.</source>
-        <translation type="unfinished"></translation>
+        <translation>Farben ändern oder Farben und Aktivierungsstatus von Standard 1 für die gewählte Hervorhebungsregel wiederherstellen.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2851"/>
         <source>Move selected highlighting rule up</source>
-        <translation type="unfinished"></translation>
+        <translation>Gewählte Hervorhebungsregel nach oben verschieben</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2852"/>
         <source>Move the selected highlighting rule earlier in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die gewählte Hervorhebungsregel in der Prioritätsreihenfolge nach vorne verschieben.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2853"/>
         <source>Move selected highlighting rule down</source>
-        <translation type="unfinished"></translation>
+        <translation>Gewählte Hervorhebungsregel nach unten verschieben</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2854"/>
         <source>Move the selected highlighting rule later in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die gewählte Hervorhebungsregel in der Prioritätsreihenfolge nach hinten verschieben.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2855"/>
         <source>Decode highlighting color presets</source>
-        <translation type="unfinished"></translation>
+        <translation>Farbvorlagen für die Dekodierungs-Hervorhebung</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2856"/>
         <source>Apply colors to all decode highlighting rules without changing which rules are enabled or their priority.</source>
-        <translation type="unfinished"></translation>
+        <translation>Farben auf alle Hervorhebungsregeln anwenden, ohne zu ändern, welche Regeln aktiv sind oder welche Priorität sie haben.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2857"/>
         <source>Reset decode highlighting</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekodierungs-Hervorhebung zurücksetzen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2858"/>
         <source>Restore colors, enabled rules, and priority order to a complete default configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>Farben, aktive Regeln und Prioritätsreihenfolge auf eine vollständige Standardkonfiguration zurücksetzen.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2859"/>
         <source>Orange highlight callsigns and grids</source>
-        <translation type="unfinished"></translation>
+        <translation>Rufzeichen und Locator orange hervorheben</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2860"/>
         <source>Blue highlight callsigns and grids</source>
-        <translation type="unfinished"></translation>
+        <translation>Rufzeichen und Locator blau hervorheben</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2861"/>
         <source>Manage worked-before history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>Quellen für den Worked-before-Verlauf verwalten</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2862"/>
         <source>Worked-before history loading status</source>
-        <translation type="unfinished"></translation>
+        <translation>Ladestatus des Worked-before-Verlaufs</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2863"/>
         <source>Last scan result. Open History sources for source paths and error details.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ergebnis des letzten Scans. Öffnen Sie „Verlaufsquellen“ für Quellpfade und Fehlerdetails.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3196"/>
@@ -1260,7 +1260,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3208"/>
         <source>Failed to create samples directory</source>
-        <translation>Beispielverzeichnis konnte nicht erstellt werden</translation>
+        <translation>Verzeichnis für Samples konnte nicht erstellt werden</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3209"/>
@@ -1270,12 +1270,12 @@
     <message>
         <location filename="../Configuration.cpp" line="3440"/>
         <source>Add suggested frequencies ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Vorgeschlagene Frequenzen hinzufügen ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4836"/>
         <source>TCI server:</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI-Server:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4837"/>
@@ -1284,275 +1284,279 @@ Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation type="unfinished"></translation>
+        <translation>Adresse und Port des TCI-Servers für diese Konfiguration.
+Leer = localhost:40001.
+ExpertSDR3 / SunSDR: Port 40001; Thetis: Port 50001.
+#2 anhängen, um den zweiten Empfänger zu nutzen (z. B. localhost:40001#2).
+TCI-client1 und TCI-client2 merken sich jeweils ihre eigene Adresse.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6154"/>
         <source>Worked-before history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>Quellen für den Worked-before-Verlauf</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6163"/>
         <source>The WSJT-X log receives new QSOs. Additional ADIF sources supply read-only worked-before history; contacts are not copied into the WSJT-X log. Aliases of the primary log refer to the same writable file. Source and log file changes take effect after Settings OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das WSJT-X-Log nimmt neue QSOs auf. Zusätzliche ADIF-Quellen liefern einen schreibgeschützten Worked-before-Verlauf; die Kontakte werden nicht in das WSJT-X-Log kopiert. Aliase des Hauptlogs verweisen auf dieselbe beschreibbare Datei. Änderungen an Quellen und Logdatei werden nach OK in den Einstellungen wirksam.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6170"/>
         <source>WSJT-X log (new QSOs are saved here):</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X-Log (neue QSOs werden hier gespeichert):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6175"/>
         <location filename="../Configuration.cpp" line="6433"/>
         <source>Writable WSJT-X ADIF log</source>
-        <translation type="unfinished"></translation>
+        <translation>Beschreibbares WSJT-X-ADIF-Log</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6179"/>
         <source>Open folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Ordner öffnen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6182"/>
         <source>Open writable log folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Ordner des beschreibbaren Logs öffnen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6189"/>
         <source>Change &amp;log...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Log ändern...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6190"/>
         <source>Default log</source>
-        <translation type="unfinished"></translation>
+        <translation>Standard-Log</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6193"/>
         <source>Choose a different writable ADIF log file</source>
-        <translation type="unfinished"></translation>
+        <translation>Eine andere beschreibbare ADIF-Logdatei wählen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6194"/>
         <source>Use the default writable ADIF log file</source>
-        <translation type="unfinished"></translation>
+        <translation>Die standardmäßige beschreibbare ADIF-Logdatei verwenden</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6205"/>
         <source>Choose the file that receives new QSOs. To share one log between WSJT-X instances, choose the same file in each. Appends use a lock file next to it, so that folder must be writable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wählen Sie die Datei, die neue QSOs aufnimmt. Um ein Log zwischen mehreren WSJT-X-Instanzen zu teilen, wählen Sie in jeder dieselbe Datei. Beim Anhängen wird daneben eine Sperrdatei verwendet, daher muss der Ordner beschreibbar sein.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6207"/>
         <source>Go back to nbmodes_log.adi in the log directory.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zurück zu nbmodes_log.adi im Log-Verzeichnis.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6211"/>
         <source>Additional ADIF &amp;history sources (read-only):</source>
-        <translation type="unfinished"></translation>
+        <translation>Zusätzliche ADIF-&amp;Verlaufsquellen (schreibgeschützt):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6216"/>
         <source>Additional read-only ADIF history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>Zusätzliche schreibgeschützte ADIF-Verlaufsquellen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6217"/>
         <source>Source types, full paths, and folder scope. Removing a source does not delete its files.</source>
-        <translation type="unfinished"></translation>
+        <translation>Quelltypen, vollständige Pfade und Ordnerumfang. Das Entfernen einer Quelle löscht ihre Dateien nicht.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6227"/>
         <source>Folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Ordner</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6227"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>Datei</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6230"/>
         <source>Includes subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>Mit Unterordnern</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6230"/>
         <source>This folder only</source>
-        <translation type="unfinished"></translation>
+        <translation>Nur dieser Ordner</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6241"/>
         <source>Same file as primary log</source>
-        <translation type="unfinished"></translation>
+        <translation>Dieselbe Datei wie das Hauptlog</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6276"/>
         <source>Include &amp;subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Unterordner einbeziehen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6278"/>
         <source>Include subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>Unterordner einbeziehen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6279"/>
         <source>Also include ADIF files in folders beneath the selected folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>Auch ADIF-Dateien in Ordnern unterhalb des gewählten Ordners einbeziehen.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6283"/>
         <source>All .adi and .adif files in added folders are used for worked-before history. New files in added folders are included at startup, when you rescan, or when another change triggers a reload.</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle .adi- und .adif-Dateien in hinzugefügten Ordnern werden für den Worked-before-Verlauf verwendet. Neue Dateien in diesen Ordnern werden beim Start, beim erneuten Scannen oder bei einem durch eine andere Änderung ausgelösten Neuladen einbezogen.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6287"/>
         <source>Add &amp;files...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Dateien hinzufügen...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6288"/>
         <source>Add f&amp;older...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ordner hinzufügen...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6289"/>
         <source>&amp;Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Entfernen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6290"/>
         <source>Open fol&amp;der</source>
-        <translation type="unfinished"></translation>
+        <translation>Ordner ö&amp;ffnen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6295"/>
         <source>Add read-only ADIF history files</source>
-        <translation type="unfinished"></translation>
+        <translation>Schreibgeschützte ADIF-Verlaufsdateien hinzufügen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6296"/>
         <location filename="../Configuration.cpp" line="6353"/>
         <source>Add read-only ADIF history folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Schreibgeschützten ADIF-Verlaufsordner hinzufügen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6297"/>
         <source>Remove selected history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>Gewählte Verlaufsquellen entfernen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6298"/>
         <source>Open selected history source folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Ordner der gewählten Verlaufsquelle öffnen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6337"/>
         <source>Add read-only ADIF history</source>
-        <translation type="unfinished"></translation>
+        <translation>Schreibgeschützten ADIF-Verlauf hinzufügen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6339"/>
         <location filename="../Configuration.cpp" line="6435"/>
         <source>ADIF files (*.adi *.adif);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF-Dateien (*.adi *.adif);;Alle Dateien (*)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6347"/>
         <source>Already selected files and the writable WSJT-X log were skipped.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bereits gewählte Dateien und das beschreibbare WSJT-X-Log wurden übersprungen.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6380"/>
         <source>This folder is already selected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dieser Ordner ist bereits gewählt.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6385"/>
         <source>Removed from this selection. The files have not been deleted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aus der Auswahl entfernt. Die Dateien wurden nicht gelöscht.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6399"/>
         <source>Last scan of saved sources:</source>
-        <translation type="unfinished"></translation>
+        <translation>Letzter Scan der gespeicherten Quellen:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6406"/>
         <source>Worked-before scan result and source errors</source>
-        <translation type="unfinished"></translation>
+        <translation>Worked-before-Scanergebnis und Quellfehler</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6409"/>
         <source>Worked-before history has not been scanned.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Worked-before-Verlauf wurde noch nicht gescannt.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6415"/>
         <source>Rescan saved sources</source>
-        <translation type="unfinished"></translation>
+        <translation>Gespeicherte Quellen neu scannen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6419"/>
         <source>Scan the currently saved sources. This dialog&apos;s source changes take effect after Settings OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die aktuell gespeicherten Quellen scannen. Änderungen an den Quellen in diesem Dialog werden nach OK in den Einstellungen wirksam.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6426"/>
         <source>The previous log is no longer read for worked-before status unless you add it as a history source.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das vorherige Log wird für den Worked-before-Status nicht mehr gelesen, es sei denn, Sie fügen es als Verlaufsquelle hinzu.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6951"/>
         <source>Preparing radio mode. Click Cancel PTT test to cancel.</source>
-        <translation type="unfinished"></translation>
+        <translation>Betriebsart des Funkgeräts wird vorbereitet. Klicken Sie auf „PTT-Test abbrechen“, um abzubrechen.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6954"/>
         <source>Cannot prepare the radio mode for the PTT test. Check CAT and wait for transmit activity to stop, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Betriebsart des Funkgeräts kann für den PTT-Test nicht vorbereitet werden. Prüfen Sie CAT, warten Sie, bis das Senden beendet ist, und versuchen Sie es erneut.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6967"/>
         <source>Cancel PTT test</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT-Test abbrechen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6967"/>
         <source>Test PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT testen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6989"/>
         <source>The radio mode could not be confirmed. Check the radio mode and CAT settings, then try Test PTT again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Betriebsart des Funkgeräts konnte nicht bestätigt werden. Prüfen Sie Betriebsart und CAT-Einstellungen und versuchen Sie „PTT testen“ erneut.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6998"/>
         <source>PTT test canceled because the radio is no longer ready to transmit.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT-Test abgebrochen, weil das Funkgerät nicht mehr sendebereit ist.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7105"/>
         <source>Precise coordinates entered by user; used for astronomical calculations.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vom Benutzer eingegebene genaue Koordinaten; werden für astronomische Berechnungen verwendet.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7106"/>
         <source>Centre of the My Grid locator; enter precise coordinates for more accurate astronomical calculations.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mitte des eigenen Locators (My Grid); geben Sie genaue Koordinaten für präzisere astronomische Berechnungen ein.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7107"/>
         <source>Home-station latitude in decimal degrees. North is positive; south is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>Breitengrad der Heimatstation in Dezimalgrad. Nord ist positiv, Süd negativ.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7108"/>
         <source>Home-station longitude in decimal degrees. East is positive; west is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>Längengrad der Heimatstation in Dezimalgrad. Ost ist positiv, West negativ.</translation>
     </message>
     <message>
         <source>API key OK</source>
@@ -1589,142 +1593,142 @@ TCI-client1 and TCI-client2 each remember their own address.</source>
     <message>
         <location filename="../Configuration.cpp" line="3515"/>
         <source>or since</source>
-        <translation type="unfinished"></translation>
+        <translation>oder seit</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3516"/>
         <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
-        <translation type="unfinished"></translation>
+        <translation>Rufzeichen, deren letzter LoTW-Upload älter als dieses Datum ist, zählen nicht als LoTW-Benutzer (das Feld für die Tage wird ignoriert)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3530"/>
         <source>Logbook filtering</source>
-        <translation type="unfinished"></translation>
+        <translation>Logbuch-Filter</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3532"/>
         <source>Use current callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktuelles Rufzeichen verwenden</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3533"/>
         <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
-        <translation type="unfinished"></translation>
+        <translation>Worked before zählt nur die mit dem eigenen Rufzeichen (My Call) gemachten Kontakte (ADIF STATION_CALLSIGN oder OPERATOR); Kontakte ohne diese Felder zählen trotzdem</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3536"/>
         <source>YYYYMMDDHHMMSS</source>
-        <translation type="unfinished"></translation>
+        <translation>JJJJMMTTHHMMSS</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3539"/>
         <source>Only the contacts from this UTC date/time count as worked before (empty = all the log)</source>
-        <translation type="unfinished"></translation>
+        <translation>Nur Kontakte ab diesem Datum/dieser Uhrzeit (UTC) zählen als bereits gearbeitet (leer = gesamtes Log)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3543"/>
         <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
-        <translation type="unfinished"></translation>
+        <translation>Logbuch ab Datum/Uhrzeit filtern (JJJJMMTTHHMMSS)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3588"/>
         <source>Notifications</source>
-        <translation type="unfinished"></translation>
+        <translation>Benachrichtigungen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3590"/>
         <source>Alert sounds</source>
-        <translation type="unfinished"></translation>
+        <translation>Warntöne</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3591"/>
         <source>Log and LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>Log und LoTW</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3597"/>
         <source>Worked before</source>
-        <translation type="unfinished"></translation>
+        <translation>Bereits gearbeitet</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3602"/>
         <source>Rescan the ADIF log</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF-Log neu einlesen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3603"/>
         <source>LoTW user if uploaded within:</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW-Benutzer, wenn hochgeladen innerhalb von:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3644"/>
         <source>Default 1 colors (original)</source>
-        <translation type="unfinished"></translation>
+        <translation>Farben Standard 1 (Original)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3648"/>
         <source>Default 2 colors (alternative)</source>
-        <translation type="unfinished"></translation>
+        <translation>Farben Standard 2 (Alternative)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3653"/>
         <source>NBMODES colors (light themes)</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-Farben (helle Designs)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3656"/>
         <source>NBMODES colors (dark themes)</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-Farben (dunkle Designs)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3660"/>
         <source>Red/green color-vision friendly</source>
-        <translation type="unfinished"></translation>
+        <translation>Geeignet bei Rot-Grün-Sehschwäche</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3664"/>
         <source>Blue/yellow color-vision friendly</source>
-        <translation type="unfinished"></translation>
+        <translation>Geeignet bei Blau-Gelb-Sehschwäche</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3668"/>
         <source>High contrast</source>
-        <translation type="unfinished"></translation>
+        <translation>Hoher Kontrast</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3673"/>
         <source>Dark shack</source>
-        <translation type="unfinished"></translation>
+        <translation>Dunkles Shack</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3677"/>
         <source>Solarized</source>
-        <translation type="unfinished"></translation>
+        <translation>Solarized</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3681"/>
         <source>Monochrome</source>
-        <translation type="unfinished"></translation>
+        <translation>Monochrom</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3688"/>
         <source>Default 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Standard 1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3690"/>
         <source>Reset all decode highlighting and priorities to Default 1 values</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle Dekodierungs-Hervorhebungen und Prioritäten auf die Werte von Standard 1 zurücksetzen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3693"/>
         <source>Default 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Standard 2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3695"/>
         <source>Reset all decode highlighting and priorities to Default 2 values</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle Dekodierungs-Hervorhebungen und Prioritäten auf die Werte von Standard 2 zurücksetzen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4827"/>
@@ -1793,22 +1797,22 @@ Format:
     <message>
         <location filename="../Configuration.cpp" line="5089"/>
         <source>Invalid station coordinates</source>
-        <translation type="unfinished"></translation>
+        <translation>Ungültige Stationskoordinaten</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5090"/>
         <source>Latitude must be between -90 and +90 degrees, and longitude between -180 and +180 degrees.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Breitengrad muss zwischen -90 und +90 Grad liegen, der Längengrad zwischen -180 und +180 Grad.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5112"/>
         <source>Inconsistent station location</source>
-        <translation type="unfinished"></translation>
+        <translation>Widersprüchlicher Stationsstandort</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5113"/>
         <source>Latitude and longitude must lie within the My Grid locator.</source>
-        <translation type="unfinished"></translation>
+        <translation>Breiten- und Längengrad müssen innerhalb des eigenen Locators (My Grid) liegen.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5122"/>
@@ -1834,12 +1838,12 @@ Format:
     <message>
         <location filename="../Configuration.cpp" line="5159"/>
         <source>Invalid footswitch port</source>
-        <translation type="unfinished"></translation>
+        <translation>Ungültiger Fußschalter-Port</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5160"/>
         <source>Select a serial port for the footswitch that is not used for CAT or PTT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wählen Sie für den Fußschalter einen seriellen Port, der nicht für CAT oder PTT verwendet wird.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5169"/>
@@ -1865,73 +1869,78 @@ Format:
     <message>
         <location filename="../Configuration.cpp" line="5247"/>
         <source>The automatic search works only for radios controlled by Hamlib through a serial (COM) port.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die automatische Suche funktioniert nur bei Funkgeräten, die über Hamlib an einem seriellen (COM-)Port gesteuert werden.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5291"/>
         <source>No serial port to try: connect the radio and choose its CAT port.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kein serieller Port zum Ausprobieren: Schließen Sie das Funkgerät an und wählen Sie seinen CAT-Port.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5297"/>
         <source>
 
 The PTT port %1 is not tried, so the radio cannot transmit.</source>
-        <translation type="unfinished"></translation>
+        <translation>
+
+Der PTT-Port %1 wird nicht ausprobiert, daher kann das Funkgerät nicht senden.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5304"/>
         <source>The radio did not answer on %1. Try the other serial ports?</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Funkgerät hat auf %1 nicht geantwortet. Die anderen seriellen Ports ausprobieren?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5305"/>
         <source>Try the serial ports?</source>
-        <translation type="unfinished"></translation>
+        <translation>Serielle Ports ausprobieren?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5307"/>
         <source>Ports to try: %1.
 
 Opening a serial port can move its RTS and DTR lines for an instant: if one of these ports keys a radio (for example a second USB port of the radio set for PTT), the radio could transmit for a moment. If in doubt, turn the power down or connect a dummy load first.%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Zu prüfende Ports: %1.
+
+Das Öffnen eines seriellen Ports kann dessen RTS- und DTR-Leitungen kurz schalten: Wenn einer dieser Ports ein Funkgerät tastet (zum Beispiel ein zweiter USB-Port des Funkgeräts, der für PTT eingestellt ist), könnte das Funkgerät kurz senden. Im Zweifel vorher die Leistung reduzieren oder eine Dummy-Load anschließen.%2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5321"/>
         <source>Search the CAT settings automatically?</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT-Einstellungen automatisch suchen?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5322"/>
         <source>Up to %1 combinations of speed, handshake and RTS will be tried on %2 (at most a few minutes; you can stop at any time). The radio must be on and connected, and no other program may use its port. Radio control stays closed during the search. Nothing is transmitted.%3</source>
-        <translation type="unfinished"></translation>
+        <translation>Bis zu %1 Kombinationen aus Geschwindigkeit, Handshake und RTS werden an %2 ausprobiert (höchstens einige Minuten; Sie können jederzeit abbrechen). Das Funkgerät muss eingeschaltet und angeschlossen sein, und kein anderes Programm darf seinen Port verwenden. Die Funkgerätesteuerung bleibt während der Suche geschlossen. Es wird nichts gesendet.%3</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5351"/>
         <source>Searching the CAT settings...</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT-Einstellungen werden gesucht...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5351"/>
         <location filename="../Configuration.cpp" line="5360"/>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation>Stopp</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5370"/>
         <source>Stopping after the current try...</source>
-        <translation type="unfinished"></translation>
+        <translation>Wird nach dem aktuellen Versuch angehalten...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5393"/>
         <source>Try %1 of %2:
 %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Versuch %1 von %2:
+%3</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5423"/>
         <source>The radio answered.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Funkgerät hat geantwortet.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5424"/>
@@ -1941,34 +1950,41 @@ Opening a serial port can move its RTS and DTR lines for an instant: if one of t
 Frequency read from the radio: %2 MHz
 
 Apply them?</source>
-        <translation type="unfinished"></translation>
+        <translation>Funktionierende Einstellungen:
+%1
+
+Vom Funkgerät gelesene Frequenz: %2 MHz
+
+Übernehmen?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5456"/>
         <source>Windows refuses to open %1: another program is using it (or an earlier copy of this program did not release it). Close the other program, or restart the PC, and try again.
 
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Windows verweigert das Öffnen von %1: Ein anderes Programm verwendet den Port (oder eine frühere Instanz dieses Programms hat ihn nicht freigegeben). Schließen Sie das andere Programm oder starten Sie den PC neu und versuchen Sie es erneut.
+
+</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5460"/>
         <source>Check on the radio: CAT speed (e.g. CAT RATE), CAT RTS (set it OFF), CAT time-out, that the USB cable is the radio&apos;s own and the radio is on. Then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Prüfen Sie am Funkgerät: CAT-Geschwindigkeit (z. B. CAT RATE), CAT RTS (auf OFF stellen), CAT-Timeout, ob das USB-Kabel das des Funkgeräts ist und ob das Funkgerät eingeschaltet ist. Versuchen Sie es dann erneut.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5462"/>
         <source>The radio did not answer with any of %1 settings tried.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Funkgerät hat auf keine der %1 ausprobierten Einstellungen geantwortet.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6125"/>
         <source>Color Preset Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Fehler bei der Farbvorlage</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6126"/>
         <source>The selected color preset could not be applied. Reset decode highlighting to a default configuration and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die gewählte Farbvorlage konnte nicht angewendet werden. Setzen Sie die Dekodierungs-Hervorhebung auf eine Standardkonfiguration zurück und versuchen Sie es erneut.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6134"/>
@@ -2031,12 +2047,12 @@ Die zurückgesetzte Hamlib-Version wird nach einem Neustart verwendet</translati
     <message>
         <location filename="../Configuration.cpp" line="6935"/>
         <source>Cannot test PTT while TX inhibit is active</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT kann nicht getestet werden, solange die TX-Sperre aktiv ist</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6936"/>
         <source>Wait for the current inhibit hold to clear before testing changed radio settings or changing PTT state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Warten Sie, bis die aktuelle Sperre aufgehoben ist, bevor Sie geänderte Funkgeräteeinstellungen testen oder den PTT-Zustand ändern.</translation>
     </message>
     <message>
         <source>Error in network address</source>
@@ -2082,38 +2098,39 @@ Die zurückgesetzte Hamlib-Version wird nach einem Neustart verwendet</translati
     <message>
         <location filename="../Configuration.cpp" line="7458"/>
         <source>Invalid frequency: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ungültige Frequenz: %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7460"/>
         <source>Unknown region: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Unbekannte Region: %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7469"/>
         <source>%1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (%2)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7471"/>
         <source>Unknown mode: %1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>Unbekannter Modus: %1 (%2)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7474"/>
         <source>Invalid dates: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ungültige Daten: %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7475"/>
         <source>Some working frequencies were skipped</source>
-        <translation type="unfinished"></translation>
+        <translation>Einige Arbeitsfrequenzen wurden übersprungen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7476"/>
         <source>Imported %1 of %2 entries. Skipped %3:
 %4</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 von %2 Einträgen importiert. %3 übersprungen:
+%4</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7483"/>
@@ -2170,12 +2187,12 @@ Die zurückgesetzte Hamlib-Version wird nach einem Neustart verwendet</translati
     <message>
         <location filename="../Configuration.cpp" line="7609"/>
         <source>New suggested frequencies are available. Choose any you want to add without resetting your list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Neue vorgeschlagene Frequenzen sind verfügbar. Wählen Sie die gewünschten zum Hinzufügen aus, ohne Ihre Liste zurückzusetzen.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7610"/>
         <source>Suggested frequencies are available. Choose any you want to add without resetting your list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vorgeschlagene Frequenzen sind verfügbar. Wählen Sie die gewünschten zum Hinzufügen aus, ohne Ihre Liste zurückzusetzen.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7679"/>
@@ -2200,22 +2217,22 @@ Die zurückgesetzte Hamlib-Version wird nach einem Neustart verwendet</translati
     <message>
         <location filename="../Configuration.cpp" line="8356"/>
         <source>PTT test canceled because TX inhibit is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT-Test abgebrochen, weil die TX-Sperre aktiv ist.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8424"/>
         <source>Cannot change radio settings while TX inhibit is active</source>
-        <translation type="unfinished"></translation>
+        <translation>Funkgeräteeinstellungen können nicht geändert werden, solange die TX-Sperre aktiv ist</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8425"/>
         <source>Wait for the current inhibit hold to clear before applying settings that require restarting the radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Warten Sie, bis die aktuelle Sperre aufgehoben ist, bevor Sie Einstellungen übernehmen, die einen Neustart der Funkgerätesteuerung erfordern.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8601"/>
         <source>Frequency application could not be established. Retry rig control to restore the requested frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Frequenz konnte nicht gesetzt werden. Versuchen Sie die Funkgerätesteuerung erneut, um die gewünschte Frequenz wiederherzustellen.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8900"/>
@@ -2329,12 +2346,12 @@ oder wenden Sie sich an den DXLab-Support unter DXLab@groups.io.</translation>
     <message>
         <location filename="../widgets/DaysCalendar.cpp" line="78"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>Leeren</translation>
     </message>
     <message>
         <location filename="../widgets/DaysCalendar.cpp" line="79"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>Schließen</translation>
     </message>
 </context>
 <context>
@@ -2372,7 +2389,7 @@ oder wenden Sie sich an den DXLab-Support unter DXLab@groups.io.</translation>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="70"/>
         <source>&amp;Reset this item to Default 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Diesen Eintrag auf Standard 1 &amp;zurücksetzen</translation>
     </message>
     <message>
         <source>&amp;Reset this item to defaults</source>
@@ -2464,52 +2481,52 @@ oder wenden Sie sich an den DXLab-Support unter DXLab@groups.io.</translation>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="448"/>
         <source>New Prefix</source>
-        <translation type="unfinished"></translation>
+        <translation>Neues Präfix</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="449"/>
         <source>New DXCC in Band Group</source>
-        <translation type="unfinished"></translation>
+        <translation>Neues DXCC in Bandgruppe</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="450"/>
         <source>New Grid in Band Group</source>
-        <translation type="unfinished"></translation>
+        <translation>Neuer Locator in Bandgruppe</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="451"/>
         <source>New Call in Band Group</source>
-        <translation type="unfinished"></translation>
+        <translation>Neues Rufzeichen in Bandgruppe</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="452"/>
         <source>Wanted (W&amp;P)</source>
-        <translation type="unfinished"></translation>
+        <translation>Gesucht (W&amp;P)</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="453"/>
         <source>DXpedition</source>
-        <translation type="unfinished"></translation>
+        <translation>DXpedition</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="454"/>
         <source>Uncertain decode</source>
-        <translation type="unfinished"></translation>
+        <translation>Unsichere Dekodierung</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="455"/>
         <source>New State</source>
-        <translation type="unfinished"></translation>
+        <translation>Neuer Staat</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="456"/>
         <source>New State on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Neuer Staat auf Band/Mode</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="457"/>
         <source>New Prefix on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Neues Präfix auf Band/Mode</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="726"/>
@@ -2558,7 +2575,7 @@ oder wenden Sie sich an den DXLab-Support unter DXLab@groups.io.</translation>
     <message>
         <location filename="../WFPalette.cpp" line="232"/>
         <source>Import Palette Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Import der Palette fehlgeschlagen</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="240"/>
@@ -2568,12 +2585,12 @@ oder wenden Sie sich an den DXLab-Support unter DXLab@groups.io.</translation>
     <message>
         <location filename="../WFPalette.cpp" line="267"/>
         <source>Export Palette Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Export der Palette fehlgeschlagen</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="268"/>
         <source>Error writing waterfall palette file &quot;%1&quot;: %2.</source>
-        <translation type="unfinished">Fehler beim Schreiben der Wasserfall-Palettendatei &quot;%1&quot;: %2.</translation>
+        <translation>Fehler beim Schreiben der Wasserfall-Palettendatei &quot;%1&quot;: %2.</translation>
     </message>
 </context>
 <context>
@@ -2581,7 +2598,7 @@ oder wenden Sie sich an den DXLab-Support unter DXLab@groups.io.</translation>
     <message>
         <location filename="../WSPR/WSPRBandHopping.cpp" line="117"/>
         <source>Gray time:</source>
-        <translation>Graue Zeit:</translation>
+        <translation>Grayline-Zeit:</translation>
     </message>
 </context>
 <context>
@@ -2628,7 +2645,7 @@ oder wenden Sie sich an den DXLab-Support unter DXLab@groups.io.</translation>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="152"/>
         <source>Invalid contents entries ignored: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ungültige Inhaltseinträge ignoriert: %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="157"/>
@@ -2683,17 +2700,17 @@ Fehler: %2 - %3</translation>
     <message>
         <location filename="../widgets/displaytext.cpp" line="111"/>
         <source>Return to live activity</source>
-        <translation type="unfinished"></translation>
+        <translation>Zurück zur Live-Anzeige</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>Return to the live activity position</source>
-        <translation type="unfinished"></translation>
+        <translation>Zurück zur aktuellen Live-Position</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="118"/>
         <source>Live activity is paused while earlier entries are visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Live-Anzeige ist angehalten, solange ältere Einträge sichtbar sind.</translation>
     </message>
 </context>
 <context>
@@ -2775,465 +2792,466 @@ Fehler: %2 - %3</translation>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="56"/>
         <source>Cabrillo log for the ARRL EME contest</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo-Log für den ARRL EME Contest</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="71"/>
         <source>Logs</source>
-        <translation type="unfinished"></translation>
+        <translation>Logs</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="72"/>
         <source>The ADIF logs the entry is made from. Several are merged into one entry, and a QSO found in two of them counts once. Every log is only read.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die ADIF-Logs, aus denen der Beitrag erstellt wird. Mehrere werden zu einem Beitrag zusammengeführt; ein QSO, das in zwei davon steht, zählt einmal. Jedes Log wird nur gelesen.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="78"/>
         <source>Add file…</source>
-        <translation type="unfinished"></translation>
+        <translation>Datei hinzufügen…</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="79"/>
         <source>Add another ADIF log, e.g. one from another PC of the station. It is only read.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein weiteres ADIF-Log hinzufügen, z. B. von einem anderen PC der Station. Es wird nur gelesen.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="82"/>
         <source>Add WSJT-X&apos;s log</source>
-        <translation type="unfinished"></translation>
+        <translation>Log von WSJT-X hinzufügen</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="83"/>
         <source>Add WSJT-X&apos;s own ADIF log (%1).</source>
-        <translation type="unfinished"></translation>
+        <translation>Das eigene ADIF-Log von WSJT-X hinzufügen (%1).</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="86"/>
         <source>Only read.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nur gelesen.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="92"/>
         <source>Contest days</source>
-        <translation type="unfinished"></translation>
+        <translation>Contest-Tage</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="100"/>
         <source>No days chosen: nothing to export.</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine Tage gewählt: nichts zu exportieren.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="115"/>
         <source>Leave out QSOs made on the other band group&apos;s weekend</source>
-        <translation type="unfinished"></translation>
+        <translation>QSOs am Wochenende der anderen Bandgruppe auslassen</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="116"/>
         <source>50-1296 MHz and 2.3 GHz and up have their own contest weekends. A weekend&apos;s group is taken to be the one with more QSOs on it.</source>
-        <translation type="unfinished"></translation>
+        <translation>50-1296 MHz und ab 2,3 GHz haben eigene Contest-Wochenenden. Als Gruppe eines Wochenendes gilt die mit mehr QSOs.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="122"/>
         <source>Missing grids</source>
-        <translation type="unfinished"></translation>
+        <translation>Fehlende Locator</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="123"/>
         <source>QSOs logged without a grid, or whose grid needs checking. Type the grid and press Enter or Tab. The grids you type are remembered; the ADIF logs are not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSOs ohne Locator oder mit zu prüfendem Locator. Locator eingeben und Enter oder Tab drücken. Eingegebene Locator werden gespeichert; die ADIF-Logs werden nicht geändert.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="129"/>
         <source>Entry</source>
-        <translation type="unfinished"></translation>
+        <translation>Teilnahme</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="132"/>
         <source>Single operator</source>
-        <translation type="unfinished"></translation>
+        <translation>Einzelbetreiber</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="133"/>
         <source>Multioperator</source>
-        <translation type="unfinished"></translation>
+        <translation>Mehrbetreiber</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="137"/>
         <source>Operators</source>
-        <translation type="unfinished"></translation>
+        <translation>Operatoren</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="148"/>
         <source>Location</source>
-        <translation type="unfinished"></translation>
+        <translation>Standort</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="148"/>
         <source>ARRL section (US and Canada), else DX</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL-Sektion (USA und Kanada), sonst DX</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="149"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Name</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="150"/>
         <source>Address</source>
-        <translation type="unfinished"></translation>
+        <translation>Adresse</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="151"/>
         <source>City</source>
-        <translation type="unfinished"></translation>
+        <translation>Ort</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="152"/>
         <source>State/Province</source>
-        <translation type="unfinished"></translation>
+        <translation>Bundesland/Provinz</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="153"/>
         <source>Postcode</source>
-        <translation type="unfinished"></translation>
+        <translation>Postleitzahl</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="154"/>
         <source>Country</source>
-        <translation type="unfinished"></translation>
+        <translation>Land</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="155"/>
         <source>Email</source>
-        <translation type="unfinished"></translation>
+        <translation>E-Mail</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="155"/>
         <source>For ARRL&apos;s replies</source>
-        <translation type="unfinished"></translation>
+        <translation>Für Antworten der ARRL</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="171"/>
         <source>Upload at contests.arrl.org/arrlemescoresubmission.php</source>
-        <translation type="unfinished"></translation>
+        <translation>Hochladen unter contests.arrl.org/arrlemescoresubmission.php</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="174"/>
         <source>Save…</source>
-        <translation type="unfinished"></translation>
+        <translation>Speichern…</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="177"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>Schließen</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="277"/>
         <source>ADIF log for the Cabrillo entry (only read)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF-Log für den Cabrillo-Beitrag (nur lesen)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="278"/>
         <source>ADIF log (*.adi *.adif);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF-Log (*.adi *.adif);;Alle Dateien (*)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="321"/>
         <source>Cannot read %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 kann nicht gelesen werden: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="351"/>
         <source>no QSOs logged yet</source>
-        <translation type="unfinished"></translation>
+        <translation>noch keine QSOs geloggt</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="356"/>
         <source>cannot read it</source>
-        <translation type="unfinished"></translation>
+        <translation>nicht lesbar</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="365"/>
         <source>%1 QSOs, %2 on the days</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 QSOs, %2 an den gewählten Tagen</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="367"/>
         <source>, %1 WITHOUT A USABLE DATE (never counted)</source>
-        <translation type="unfinished"></translation>
+        <translation>, %1 OHNE GÜLTIGES DATUM (nie gezählt)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="382"/>
         <source>No log chosen - add one.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kein Log gewählt - bitte eines hinzufügen.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="391"/>
         <source>WSJT-X&apos;s log</source>
-        <translation type="unfinished"></translation>
+        <translation>Log von WSJT-X</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="392"/>
         <source>in %1</source>
-        <translation type="unfinished"></translation>
+        <translation>in %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="400"/>
         <source>Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>Entfernen</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="439"/>
         <source>choose…</source>
-        <translation type="unfinished"></translation>
+        <translation>wählen…</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="439"/>
         <source>1 day</source>
-        <translation type="unfinished"></translation>
+        <translation>1 Tag</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="439"/>
         <source>%1 days</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 Tage</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="440"/>
         <source>(choose the contest days)</source>
-        <translation type="unfinished"></translation>
+        <translation>(Contest-Tage wählen)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="469"/>
         <source>No log chosen - add one above.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kein Log gewählt - oben eines hinzufügen.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="470"/>
         <source>My Call is empty (Settings, General).</source>
-        <translation type="unfinished"></translation>
+        <translation>Eigenes Rufzeichen ist leer (Einstellungen, Allgemein).</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="471"/>
         <source>My Grid is empty or not a grid (Settings, General).</source>
-        <translation type="unfinished"></translation>
+        <translation>Eigener Locator ist leer oder ungültig (Einstellungen, Allgemein).</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="472"/>
         <source>Choose the contest days first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zuerst die Contest-Tage wählen.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="477"/>
         <source>Not a Saturday or Sunday: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kein Samstag oder Sonntag: %1.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="479"/>
         <source>No EME QSOs on these days, bands and modes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine EME-QSOs an diesen Tagen, Bändern und Modes.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="485"/>
         <source>%1 QSO(s) on the other band group&apos;s weekend left out: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 QSO(s) am Wochenende der anderen Bandgruppe ausgelassen: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="486"/>
         <source>%1 QSO(s) on the other band group&apos;s weekend - check: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 QSO(s) am Wochenende der anderen Bandgruppe - prüfen: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="494"/>
         <source>%1 QSO(s) need a grid: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 QSO(s) brauchen einen Locator: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="498"/>
         <source>%1 QSO(s) without a time left out: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 QSO(s) ohne Uhrzeit ausgelassen: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="517"/>
         <source>Logged as %1, not My Call %2 - check.</source>
-        <translation type="unfinished"></translation>
+        <translation>Geloggt als %1, nicht als eigenes Rufzeichen %2 - prüfen.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="520"/>
         <source>Logged from %1, not My Grid %2 - check.</source>
-        <translation type="unfinished"></translation>
+        <translation>Geloggt von %1, nicht vom eigenen Locator %2 - prüfen.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="523"/>
         <source>Some QSOs have no own grid: cannot be saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>Einige QSOs haben keinen eigenen Locator: Speichern nicht möglich.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="538"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Band</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="539"/>
         <source>Total</source>
-        <translation type="unfinished"></translation>
+        <translation>Gesamt</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="539"/>
         <source>QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation>QSOs</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="541"/>
         <source>Grids</source>
-        <translation type="unfinished"></translation>
+        <translation>Locator</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="543"/>
         <source>Claimed score %1 x %2 = %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Beanspruchte Punktzahl %1 x %2 = %3</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="559"/>
         <source>both groups equally</source>
-        <translation type="unfinished"></translation>
+        <translation>beide Gruppen gleich</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="560"/>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="561"/>
         <source>no QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation>keine QSOs</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="561"/>
         <source>Weekend %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Wochenende %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="563"/>
         <source>Weekends: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Wochenenden: %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="567"/>
         <source>%1 dupes</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 Doppelte</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="568"/>
         <source>%1 in two logs</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 in zwei Logs</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="569"/>
         <source>%1 satellite</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 über Satellit</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="570"/>
         <source>%1 not EME (PROP_MODE)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 nicht EME (PROP_MODE)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="571"/>
         <source>%1 in unticked modes</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 in nicht angehakten Modes</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="572"/>
         <source>Left out: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ausgelassen: %1.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="577"/>
         <source>Dupes (worked before on the band from the same grid): %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Doppelte (schon auf dem Band vom selben Locator gearbeitet): %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="586"/>
         <source>Also in the logs as operator: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Auch als Operator in den Logs: %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="604"/>
         <source>Modes</source>
-        <translation type="unfinished"></translation>
+        <translation>Modes</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="617"/>
         <source>untick any that weren&apos;t EME</source>
-        <translation type="unfinished"></translation>
+        <translation>Haken bei allen entfernen, die nicht EME waren</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="635"/>
         <source>Bands</source>
-        <translation type="unfinished"></translation>
+        <translation>Bänder</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="665"/>
         <source>logs disagree: %1 or %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Logs widersprechen sich: %1 oder %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="670"/>
         <source>%1: already counted - retype if it was another grid</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: schon gezählt - neu eingeben, falls es ein anderer Locator war</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="675"/>
         <source>entered</source>
-        <translation type="unfinished"></translation>
+        <translation>eingegeben</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="680"/>
         <source>%1 from another QSO - check</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 aus einem anderen QSO - prüfen</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="683"/>
         <source>needed</source>
-        <translation type="unfinished"></translation>
+        <translation>erforderlich</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="781"/>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="797"/>
         <source>Cabrillo log</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo-Log</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="782"/>
         <source>&quot;%1&quot; is one of the logs the entry is made from. Saving the Cabrillo file there would destroy that log: choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation>&quot;%1&quot; ist eines der Logs, aus denen der Beitrag erstellt wird. Die Cabrillo-Datei dort zu speichern würde dieses Log zerstören: bitte einen anderen Namen wählen.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="797"/>
         <source>Cannot write &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>&quot;%1&quot; kann nicht geschrieben werden: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="809"/>
         <source>Save Cabrillo log</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo-Log speichern</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="811"/>
         <source>Cabrillo log (*.log *.cbr);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo-Log (*.log *.cbr);;Alle Dateien (*)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="814"/>
         <source>Saved %1 QSOs (claimed score %2) to
 %3</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 QSOs (beanspruchte Punktzahl %2) gespeichert in
+%3</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="819"/>
         <source>The %1 grid(s) you typed are in the Cabrillo file only: the ADIF logs are not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die %1 eingegebenen Locator stehen nur in der Cabrillo-Datei: die ADIF-Logs werden nicht geändert.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="821"/>
         <source>Upload it at contests.arrl.org/arrlemescoresubmission.php.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hochladen unter contests.arrl.org/arrlemescoresubmission.php.</translation>
     </message>
 </context>
 <context>
@@ -3528,132 +3546,132 @@ Fehler: %2 - %3</translation>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="38"/>
         <source>Synthetic audio input has no detector sink.</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer Audioeingang hat keine Detektor-Senke.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="44"/>
         <source>Synthetic FT8 audio input requires a downsample factor of 1 or 4.</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer FT8-Audioeingang erfordert einen Downsampling-Faktor von 1 oder 4.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="50"/>
         <source>Synthetic JTTY audio input requires a downsample factor of 1 or 4.</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer JTTY-Audioeingang erfordert einen Downsampling-Faktor von 1 oder 4.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="55"/>
         <source>Synthetic audio input requires the mono input channel.</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer Audioeingang erfordert den Mono-Eingangskanal.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="63"/>
         <source>Receive handoff fixture requires a downsample factor of 1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Empfangsübergabe-Testdatei erfordert einen Downsampling-Faktor von 1.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="68"/>
         <source>Unable to initialize the detector for receive handoff input.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Detektor für den Empfangsübergabe-Eingang kann nicht initialisiert werden.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="92"/>
         <source>Synthetic receive handoff fixture ready</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetische Empfangsübergabe-Testdatei bereit</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="100"/>
         <source>Unable to open synthetic audio fixture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetische Audio-Testdatei %1 kann nicht geöffnet werden: %2</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="111"/>
         <source>Synthetic audio fixture must be mono, signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetische Audio-Testdatei muss Mono, 16-Bit mit Vorzeichen, Little-Endian-PCM sein.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="118"/>
         <source>Synthetic audio fixture must be %1 Hz for downsample factor %2; found %3 Hz.</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetische Audio-Testdatei muss %1 Hz für Downsampling-Faktor %2 haben; gefunden: %3 Hz.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="128"/>
         <source>Synthetic FT8 audio fixture must contain exactly %1 frames; found %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetische FT8-Audio-Testdatei muss genau %1 Frames enthalten; gefunden: %2.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="135"/>
         <source>Synthetic JTTY audio fixture must contain complete PCM frames.</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetische JTTY-Audio-Testdatei muss vollständige PCM-Frames enthalten.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="142"/>
         <source>Unable to read all PCM data from synthetic audio fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nicht alle PCM-Daten der synthetischen Audio-Testdatei konnten gelesen werden.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="147"/>
         <source>Synthetic audio input does not yet support big-endian hosts.</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer Audioeingang unterstützt noch keine Big-Endian-Systeme.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="152"/>
         <source>Unable to initialize the detector for synthetic audio input.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Detektor für den synthetischen Audioeingang kann nicht initialisiert werden.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="177"/>
         <source>Synthetic audio fixture ready</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetische Audio-Testdatei bereit</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="186"/>
         <source>Synthetic audio input suspended</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer Audioeingang angehalten</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="203"/>
         <source>Synthetic audio input receiving</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer Audioeingang empfängt</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="283"/>
         <source>Invalid receive handoff checkpoint %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ungültiger Empfangsübergabe-Prüfpunkt %1.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="301"/>
         <source>Receive handoff capture moved backwards: %1 to %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Empfangsübergabe-Aufnahme ging rückwärts: %1 nach %2.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="314"/>
         <source>Detector did not accept handoff audio at %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Detektor hat das Übergabe-Audio bei %1 nicht angenommen.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="325"/>
         <source>Receive handoff sink is not a Detector.</source>
-        <translation type="unfinished"></translation>
+        <translation>Empfangsübergabe-Senke ist kein Detektor.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="338"/>
         <source>FT8 rollover requires exhausted period A: frames=%1 emitting=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-Periodenwechsel erfordert abgeschlossene Periode A: Frames=%1, Ausgabe=%2.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="348"/>
         <source>FT8 rollover accepted %1 of %2 bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-Periodenwechsel hat %1 von %2 Bytes angenommen.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="474"/>
         <source>Detector accepted %1 of %2 synthetic PCM bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Detektor hat %1 von %2 synthetischen PCM-Bytes angenommen.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="492"/>
         <source>Synthetic audio fixture exhausted</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetische Audio-Testdatei erschöpft</translation>
     </message>
 </context>
 <context>
@@ -3661,72 +3679,72 @@ Fehler: %2 - %3</translation>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="56"/>
         <source>Invalid synthetic JTTY capture configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ungültige Konfiguration der synthetischen JTTY-Aufnahme.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="74"/>
         <source>Accelerated JTTY capture requires its expected audio extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>Beschleunigte JTTY-Aufnahme erfordert die erwartete Audiolänge.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="80"/>
         <source>Synthetic audio output requires a readable source.</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer Audioausgang erfordert eine lesbare Quelle.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="85"/>
         <source>Synthetic audio output requires a capture path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer Audioausgang erfordert einen Aufnahmepfad.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="90"/>
         <source>Synthetic audio output does not yet support big-endian hosts.</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer Audioausgang unterstützt noch keine Big-Endian-Systeme.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="107"/>
         <source>Synthetic audio output received an unsupported source frame size.</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer Audioausgang hat eine nicht unterstützte Quell-Framegröße erhalten.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="123"/>
         <source>Unable to open synthetic audio output capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Aufnahme des synthetischen Audioausgangs %1 kann nicht geöffnet werden: %2</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="241"/>
         <source>Synthetic audio output received a partial captured frame.</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer Audioausgang hat einen unvollständig aufgenommenen Frame erhalten.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="247"/>
         <source>Synthetic FT8 audio output exceeded its 15-second capture period.</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer FT8-Audioausgang hat seine 15-Sekunden-Aufnahmeperiode überschritten.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="253"/>
         <source>Synthetic audio output wrote %1 of %2 capture bytes: %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer Audioausgang hat %1 von %2 Aufnahme-Bytes geschrieben: %3</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="335"/>
         <source>Synthetic audio output source disappeared during capture.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Quelle des synthetischen Audioausgangs ist während der Aufnahme verschwunden.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="343"/>
         <source>Synthetic FT8 audio output continued beyond its 15-second capture period.</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer FT8-Audioausgang lief über seine 15-Sekunden-Aufnahmeperiode hinaus.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="359"/>
         <source>Synthetic audio output received %1 of %2 source bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer Audioausgang hat %1 von %2 Quell-Bytes erhalten.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="366"/>
         <source>Synthetic audio output received an invalid source byte count.</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer Audioausgang hat eine ungültige Anzahl Quell-Bytes erhalten.</translation>
     </message>
 </context>
 <context>
@@ -3735,17 +3753,17 @@ Fehler: %2 - %3</translation>
         <location filename="../FootswitchInput.cpp" line="33"/>
         <location filename="../FootswitchInput.cpp" line="131"/>
         <source>Footswitch: cannot open %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Fußschalter: %1 kann nicht geöffnet werden: %2</translation>
     </message>
     <message>
         <location filename="../FootswitchInput.cpp" line="154"/>
         <source>Footswitch: port error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Fußschalter: Portfehler: %1</translation>
     </message>
     <message>
         <location filename="../FootswitchInput.cpp" line="169"/>
         <source>Footswitch: %1 cannot read its input lines: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Fußschalter: %1 kann seine Eingangsleitungen nicht lesen: %2</translation>
     </message>
 </context>
 <context>
@@ -3866,17 +3884,17 @@ Fehler: %2 - %3</translation>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="49"/>
         <source>Offset in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Versatz in MHz</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="79"/>
         <source>Frequency offset in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Frequenzversatz in MHz</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="84"/>
         <source>Enter a frequency offset in MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>Einen Frequenzversatz in MHz eingeben.</translation>
     </message>
 </context>
 <context>
@@ -3948,12 +3966,12 @@ Fehler: %2 - %3</translation>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="49"/>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="79"/>
         <source>Frequency in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Frequenz in MHz</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="84"/>
         <source>Enter a positive frequency in MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>Eine positive Frequenz in MHz eingeben.</translation>
     </message>
 </context>
 <context>
@@ -4049,107 +4067,107 @@ Fehler: %2 - %3</translation>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="46"/>
         <source>Timed out after 60 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeitüberschreitung nach 60 Sekunden.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="69"/>
         <source>Synthetic output opened the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer Ausgang hat den falschen Aufnahmepfad geöffnet: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="75"/>
         <source>The FT8 output stream did not start exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der FT8-Ausgabestrom wurde nicht genau einmal gestartet.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="82"/>
         <source>The FT8 Auto control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das FT8-Steuerelement Auto wurde nicht gefunden.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="90"/>
         <source>Disabling Auto stopped the active FT8 transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Ausschalten von Auto hat die laufende FT8-Aussendung beendet.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="97"/>
         <source>Synthetic output reported non-silent FT8 audio more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer Ausgang hat mehr als einmal nicht-stilles FT8-Audio gemeldet.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="108"/>
         <source>The FT8 capture did not stop exactly once at the requested path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die FT8-Aufnahme wurde nicht genau einmal am angeforderten Pfad beendet.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="115"/>
         <source>Synthetic audio output failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer Audioausgang fehlgeschlagen: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="138"/>
         <source>A required FT8 transmit GUI control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein erforderliches FT8-Sende-Steuerelement der Oberfläche wurde nicht gefunden.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="150"/>
         <source>The application did not enter FT8 mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Programm ist nicht in den FT8-Modus gewechselt.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="188"/>
         <source>Unable to configure the requested FT8 transmission: Auto=%1 enabled=%2 frequency=%3 message=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die angeforderte FT8-Aussendung kann nicht eingerichtet werden: Auto=%1 aktiviert=%2 Frequenz=%3 Nachricht=%4.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="230"/>
         <source>The FT8 transmit controls disappeared before transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die FT8-Sende-Steuerelemente sind vor der Aussendung verschwunden.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="241"/>
         <source>Unable to start the synthetic FT8 transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die synthetische FT8-Aussendung kann nicht gestartet werden.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="274"/>
         <source>The FT8 Auto control disappeared before retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das FT8-Steuerelement Auto ist vor dem erneuten Versuch verschwunden.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="295"/>
         <source>The FT8 output lifecycle was not one start, non-silent transmission, and natural stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der FT8-Ausgabeablauf war nicht: ein Start, nicht-stille Aussendung und natürliches Ende.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="301"/>
         <source>FT8 audio began at frame %1; expected %2 +/- %3 frames.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-Audio begann bei Frame %1; erwartet %2 +/- %3 Frames.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="339"/>
         <source>The FT8 capture file was not created or is empty: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Die FT8-Aufnahmedatei wurde nicht erstellt oder ist leer: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="346"/>
         <source>Unable to reopen FT8 capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-Aufnahme %1 kann nicht erneut geöffnet werden: %2</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="357"/>
         <source>The FT8 capture is not 48 kHz mono signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die FT8-Aufnahme ist kein 48-kHz-Mono-PCM mit 16 Bit, Vorzeichen, Little-Endian.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="363"/>
         <source>The FT8 capture must contain exactly %1 frames; file=%2 reported=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die FT8-Aufnahme muss genau %1 Frames enthalten; Datei=%2, gemeldet=%3.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="408"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Unerwartetes modales Fenster: %1</translation>
     </message>
 </context>
 <context>
@@ -4222,7 +4240,7 @@ Fehler: %2 - %3</translation>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1178"/>
         <source>Ham Radio Deluxe sent an invalid reply to our command &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe hat eine ungültige Antwort auf unseren Befehl &quot;%1&quot; gesendet: %2</translation>
     </message>
     <message>
         <source>Ham Radio Deluxe sent an invalid reply to our command &quot;%1&quot;</source>
@@ -4377,60 +4395,60 @@ Fehler: %2 - %3</translation>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1012"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1097"/>
         <source>setting/unsetting split mode</source>
-        <translation>Split-Modus ein-/ausschalten</translation>
+        <translation>Ein-/Ausschalten des Split-Modus</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1023"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1078"/>
         <source>setting split mode</source>
-        <translation>Split-Modus setzen</translation>
+        <translation>Setzen des Split-Modus</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1066"/>
         <source>setting split TX frequency and mode</source>
-        <translation>Split-TX-Frequenz und -Modus setzen</translation>
+        <translation>Setzen von Split-TX-Frequenz und -Modus</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1071"/>
         <source>setting split TX frequency</source>
-        <translation>Split-TX-Frequenz setzen</translation>
+        <translation>Setzen der Split-TX-Frequenz</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1151"/>
         <source>getting split TX VFO mode</source>
-        <translation>Split-TX-VFO-Modus abfragen</translation>
+        <translation>Abfragen des Split-TX-VFO-Modus</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1158"/>
         <source>setting split TX VFO mode</source>
-        <translation>Split-TX-VFO-Modus setzen</translation>
+        <translation>Setzen des Split-TX-VFO-Modus</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1287"/>
         <source>getting PTT state</source>
-        <translation>PTT-Status abfragen</translation>
+        <translation>Abfragen des PTT-Status</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1349"/>
         <source>setting PTT on</source>
-        <translation>PTT einschalten</translation>
+        <translation>Einschalten der PTT</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1358"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1387"/>
         <source>setting PTT off</source>
-        <translation>PTT ausschalten</translation>
+        <translation>Ausschalten der PTT</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="362"/>
         <source>setting a configuration item</source>
-        <translation>Konfigurationseintrag setzen</translation>
+        <translation>Setzen eines Konfigurationseintrags</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="373"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="375"/>
         <source>getting a configuration item</source>
-        <translation>Konfigurationseintrag abfragen</translation>
+        <translation>Abfragen eines Konfigurationseintrags</translation>
     </message>
 </context>
 <context>
@@ -4467,130 +4485,130 @@ Fehler: %2 - %3</translation>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="20"/>
         <source>Rename...</source>
-        <translation type="unfinished"></translation>
+        <translation>Umbenennen...</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="21"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Löschen</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="22"/>
         <location filename="../widgets/JttyMacroEditor.cpp" line="177"/>
         <source>Restore defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Standardwerte wiederherstellen</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="25"/>
         <source>JTTY Macros</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Makros</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="27"/>
         <source>New...</source>
-        <translation type="unfinished"></translation>
+        <translation>Neu...</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="28"/>
         <source>Make a new set, starting from a copy of the one shown.</source>
-        <translation type="unfinished"></translation>
+        <translation>Einen neuen Satz anlegen, ausgehend von einer Kopie des angezeigten.</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="29"/>
         <source>Put back this built-in set&apos;s original macros.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Original-Makros dieses eingebauten Satzes wiederherstellen.</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="32"/>
         <source>Macro set:</source>
-        <translation type="unfinished"></translation>
+        <translation>Makrosatz:</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="39"/>
         <source>Key</source>
-        <translation type="unfinished"></translation>
+        <translation>Taste</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="39"/>
         <source>Label</source>
-        <translation type="unfinished"></translation>
+        <translation>Beschriftung</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="39"/>
         <source>Macro</source>
-        <translation type="unfinished"></translation>
+        <translation>Makro</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="47"/>
         <source>Run: F1 CQ, F2 exchange, F3 TU</source>
-        <translation type="unfinished"></translation>
+        <translation>Run: F1 CQ, F2 Austausch, F3 TU</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="49"/>
         <source>S&amp;P: F4 my call, F2 exchange, F3 TU</source>
-        <translation type="unfinished"></translation>
+        <translation>S&amp;P: F4 eigenes Rufzeichen, F2 Austausch, F3 TU</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="51"/>
         <source>Send message (the Tx box)</source>
-        <translation type="unfinished"></translation>
+        <translation>Nachricht senden (das Tx-Feld)</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="52"/>
         <source>With Enter sends message checked, what Enter does while this set is in use: step through a contest QSO, or act like the Send message button.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wenn &quot;Enter sendet Nachricht&quot; angehakt ist: was Enter bei diesem Satz tut – einen Contest-QSO schrittweise abarbeiten oder wie die Schaltfläche Nachricht senden wirken.</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="54"/>
         <source>Enter sends:</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter sendet:</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="58"/>
         <source>%M my call · %H DX call · %Q call next · %N serial number · %E exchange · %G grid · %R report · %[ PTT on · %] PTT off · %L log QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>%M eigenes Rufzeichen · %H DX-Rufzeichen · %Q nächstes Rufzeichen · %N laufende Nummer · %E Austausch · %G Locator · %R Rapport · %[ PTT ein · %] PTT aus · %L QSO loggen</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="143"/>
         <source>New macro set</source>
-        <translation type="unfinished"></translation>
+        <translation>Neuer Makrosatz</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="143"/>
         <location filename="../widgets/JttyMacroEditor.cpp" line="155"/>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Name:</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="144"/>
         <source>My set</source>
-        <translation type="unfinished"></translation>
+        <translation>Mein Satz</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="155"/>
         <location filename="../widgets/JttyMacroEditor.cpp" line="159"/>
         <source>Rename macro set</source>
-        <translation type="unfinished"></translation>
+        <translation>Makrosatz umbenennen</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="160"/>
         <source>That name is empty or already in use.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dieser Name ist leer oder wird bereits verwendet.</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="168"/>
         <source>Delete macro set</source>
-        <translation type="unfinished"></translation>
+        <translation>Makrosatz löschen</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="169"/>
         <source>Delete the macro set &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>Makrosatz &quot;%1&quot; löschen?</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="178"/>
         <source>Replace all macros in &quot;%1&quot; with the original ones?</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle Makros in &quot;%1&quot; durch die Originale ersetzen?</translation>
     </message>
 </context>
 <context>
@@ -4598,22 +4616,22 @@ Fehler: %2 - %3</translation>
     <message>
         <location filename="../JttyRecording.cpp" line="83"/>
         <source>JTTY recording received invalid audio coordinates.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Aufnahme hat ungültige Audio-Koordinaten erhalten.</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="92"/>
         <source>JTTY recording received discontinuous audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Aufnahme hat lückenhaftes Audio erhalten.</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="189"/>
         <source>JTTY recording stopped because the disk writer could not keep up.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Aufnahme beendet, weil das Schreiben auf die Festplatte nicht mithalten konnte.</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="203"/>
         <source>JTTY recording stopped because decoder finalization could not keep up.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Aufnahme beendet, weil der Abschluss der Dekodierung nicht mithalten konnte.</translation>
     </message>
 </context>
 <context>
@@ -4621,302 +4639,302 @@ Fehler: %2 - %3</translation>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="74"/>
         <source>JTTY request %1 was accepted more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Anforderung %1 wurde mehr als einmal angenommen.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="64"/>
         <source>The programmatic mode-change probe was accepted after abort.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die programmgesteuerte Moduswechsel-Probe wurde nach dem Abbruch angenommen.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="128"/>
         <source>JTTY request %1 completed more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Anforderung %1 wurde mehr als einmal abgeschlossen.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="141"/>
         <source>More than one JTTY transmit session drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mehr als eine JTTY-Sendesitzung wurde geleert.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="153"/>
         <source>Synthetic output opened the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer Ausgang hat den falschen Aufnahmepfad geöffnet: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="159"/>
         <source>JTTY output stream restarted more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Ausgabestrom wurde mehr als einmal neu gestartet.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="166"/>
         <source>Synthetic output reported non-silent playback more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer Ausgang hat mehr als einmal nicht-stille Wiedergabe gemeldet.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="190"/>
         <source>Synthetic output stopped the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer Ausgang hat den falschen Aufnahmepfad beendet: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="196"/>
         <source>JTTY output stream stopped more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Ausgabestrom wurde mehr als einmal beendet.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="203"/>
         <source>Synthetic audio output failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetischer Audioausgang fehlgeschlagen: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="270"/>
         <source>The JTTY mode action was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die JTTY-Modus-Aktion wurde nicht gefunden.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="303"/>
         <source>The FT8 mode action was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die FT8-Modus-Aktion wurde nicht gefunden.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="311"/>
         <source>The programmatic mode change did not enter FT8.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der programmgesteuerte Moduswechsel hat nicht zu FT8 geführt.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="330"/>
         <source>The JTTY stream remained active after a programmatic mode change.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der JTTY-Strom blieb nach einem programmgesteuerten Moduswechsel aktiv.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="337"/>
         <source>The application did not enter JTTY mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Programm ist nicht in den JTTY-Modus gewechselt.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="367"/>
         <source>The JTTY encoder did not produce a valid test waveform extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der JTTY-Encoder hat keine gültige Länge der Test-Wellenform erzeugt.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="387"/>
         <source>The first JTTY text request did not receive an identifier.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die erste JTTY-Textanforderung hat keine Kennung erhalten.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="409"/>
         <source>Non-silent playback began before the first request was accepted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nicht-stille Wiedergabe begann, bevor die erste Anforderung angenommen wurde.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="415"/>
         <source>The output stream restarted or stopped before the gapless append.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Ausgabestrom wurde vor dem lückenlosen Anhängen neu gestartet oder beendet.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="49"/>
         <source>Timed out after 180 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeitüberschreitung nach 180 Sekunden.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="69"/>
         <source>A request submitted during PTT release started before cancellation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Eine während der PTT-Freigabe gestellte Anforderung startete vor dem Abbruch.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="113"/>
         <source>JTTY request %1 was rejected with reason %2 (probe=%3, probe_started=%4, decoder_busy=%5). %6</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Anforderung %1 wurde mit Grund %2 abgelehnt (probe=%3, probe_started=%4, decoder_busy=%5). %6</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="123"/>
         <source>Cancelled JTTY work emitted a completion notification.</source>
-        <translation type="unfinished"></translation>
+        <translation>Abgebrochene JTTY-Arbeit hat eine Abschlussmeldung ausgegeben.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="179"/>
         <source>Synthetic playback delivered a stale or invalid append checkpoint.</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetische Wiedergabe lieferte einen veralteten oder ungültigen Anhänge-Prüfpunkt.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="348"/>
         <source>The long-message fixture exceeds the receive-side decode buffer width.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Testdatei für lange Nachrichten überschreitet die Breite des empfangsseitigen Dekodierpuffers.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="356"/>
         <source>A long-message fixture segment has an invalid length or waveform extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein Segment der Testdatei für lange Nachrichten hat eine ungültige Länge oder Wellenformlänge.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="373"/>
         <source>The JTTY transmit display was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die JTTY-Sendeanzeige wurde nicht gefunden.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="381"/>
         <source>Unable to configure the synthetic JTTY capture extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Länge der synthetischen JTTY-Aufnahme kann nicht eingestellt werden.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="423"/>
         <source>The gapless append missed its playback interval within the first message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das lückenlose Anhängen hat sein Wiedergabeintervall innerhalb der ersten Nachricht verfehlt.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="432"/>
         <source>A required JTTY input, send button, or transmit display was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein erforderliches JTTY-Eingabefeld, die Senden-Schaltfläche oder die Sendeanzeige wurde nicht gefunden.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="440"/>
         <source>The validated long JTTY draft was altered by submission.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der geprüfte lange JTTY-Entwurf wurde beim Absenden verändert.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="446"/>
         <source>The Send button did not expose pending long-message text.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Senden-Schaltfläche zeigte keinen ausstehenden Text einer langen Nachricht an.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="452"/>
         <source>Queued long-message text appeared as transmitted before its audio began.</source>
-        <translation type="unfinished"></translation>
+        <translation>Text einer langen Nachricht in der Warteschlange erschien als gesendet, bevor sein Audio begann.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="459"/>
         <source>Appending the second JTTY message restarted or stopped playback.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Anhängen der zweiten JTTY-Nachricht hat die Wiedergabe neu gestartet oder beendet.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="491"/>
         <source>JTTY transmit segment %1 appeared out of order or outside its echo window (frame %2, window %3-%4).</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Sendesegment %1 erschien in falscher Reihenfolge oder außerhalb seines Echo-Fensters (Frame %2, Fenster %3-%4).</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="507"/>
         <source>The newer unsent draft was lost before cancellation checks.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der neuere, nicht gesendete Entwurf ging vor den Abbruchprüfungen verloren.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="523"/>
         <source>A new long draft was not retained while PTT release was pending.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein neuer langer Entwurf wurde während der ausstehenden PTT-Freigabe nicht behalten.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="540"/>
         <source>Unable to invoke Stop Tx for pending JTTY text.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stop Tx für ausstehenden JTTY-Text kann nicht ausgelöst werden.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="555"/>
         <source>%1 did not cancel pending text exactly once, leaving the expected Tx box.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 hat ausstehenden Text nicht genau einmal abgebrochen und dabei das erwartete Tx-Feld belassen.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="566"/>
         <source>%1 left cancelled text in the QSO Frequency pane as if it had been sent.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 hat abgebrochenen Text im QSO-Frequenz-Bereich stehen lassen, als wäre er gesendet worden.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="580"/>
         <source>Cancelling deferred text restarted the captured audio stream.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Abbrechen von zurückgestelltem Text hat den aufgenommenen Audiostrom neu gestartet.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="600"/>
         <source>The transmit display did not expose every segment during playback.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Sendeanzeige hat während der Wiedergabe nicht jedes Segment angezeigt.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="607"/>
         <source>The accepted-request set did not contain exactly both submitted messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Menge der angenommenen Anforderungen enthielt nicht genau die beiden gesendeten Nachrichten.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="612"/>
         <source>JTTY text requests were not accepted in submission order.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Textanforderungen wurden nicht in der Reihenfolge des Absendens angenommen.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="617"/>
         <source>The completed-request set did not contain exactly both submitted messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Menge der abgeschlossenen Anforderungen enthielt nicht genau die beiden gesendeten Nachrichten.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="622"/>
         <source>JTTY text requests did not complete in FIFO order.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Textanforderungen wurden nicht in FIFO-Reihenfolge abgeschlossen.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="628"/>
         <source>The output stream lifecycle was not one start, one drain, and one stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Ablauf des Ausgabestroms war nicht: ein Start, ein Leeren und ein Ende.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="633"/>
         <source>The captured JTTY session contains an unexpected internal audio gap.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die aufgenommene JTTY-Sitzung enthält eine unerwartete interne Audiolücke.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="642"/>
         <source>Finishing queued transmission changed the newer unsent draft.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Abschluss der Aussendung aus der Warteschlange hat den neueren, nicht gesendeten Entwurf verändert.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="647"/>
         <source>The Send button still reports pending text after the session drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Senden-Schaltfläche meldet nach dem Leeren der Sitzung noch ausstehenden Text.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="655"/>
         <source>The transmit display omitted completed segment: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Sendeanzeige hat ein abgeschlossenes Segment ausgelassen: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="697"/>
         <source>Mode control %1 was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Modus-Steuerelement %1 wurde nicht gefunden.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="702"/>
         <source>Mode control %1 was unexpectedly %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Modus-Steuerelement %1 war unerwartet %2.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="703"/>
         <source>enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>aktiviert</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="703"/>
         <source>disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>deaktiviert</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="715"/>
         <source>The JTTY capture file was not created or is empty: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Die JTTY-Aufnahmedatei wurde nicht erstellt oder ist leer: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="723"/>
         <source>Unable to reopen JTTY capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Aufnahme %1 kann nicht erneut geöffnet werden: %2</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="734"/>
         <source>The JTTY capture is not 48 kHz mono signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die JTTY-Aufnahme ist kein 48-kHz-Mono-PCM mit 16 Bit, Vorzeichen, Little-Endian.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="744"/>
         <source>The JTTY capture has an invalid PCM extent: file frames=%1, expected audio frames=%2, reported frames=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die JTTY-Aufnahme hat eine ungültige PCM-Länge: Datei-Frames=%1, erwartete Audio-Frames=%2, gemeldete Frames=%3.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="792"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Unerwartetes modales Fenster: %1</translation>
     </message>
 </context>
 <context>
@@ -4924,434 +4942,434 @@ Fehler: %2 - %3</translation>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="97"/>
         <source>Timed out after 110 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeitüberschreitung nach 110 Sekunden.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="98"/>
         <source>Timed out waiting for JTTY audio or decoded text.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeitüberschreitung beim Warten auf JTTY-Audio oder dekodierten Text.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="127"/>
         <source>JTTY post-input checks did not advance for 20 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Prüfungen nach der Eingabe sind 20 Sekunden lang nicht vorangekommen.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="135"/>
         <source>Decoder backend restarted after FT8 publication.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekoder-Backend nach der FT8-Veröffentlichung neu gestartet.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="142"/>
         <source>FT8 scheduling started an overlapping or unexpected cycle.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die FT8-Ablaufplanung hat einen überlappenden oder unerwarteten Zyklus gestartet.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="146"/>
         <source>Unexpected decoder cycle %1 after FT8 publication %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Unerwarteter Decoderzyklus %1 nach FT8-Veröffentlichung %2.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="153"/>
         <source>Decoder backend failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Fehler im Decoder-Backend: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="189"/>
         <source>FT8 scheduling completion identity/count mismatch.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-Ablaufplanung: Abschluss-Identität/-Anzahl stimmt nicht überein.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="215"/>
         <source>Submitted FT8 completion mismatch: cycle=%1 expected=%2 count=%3 rollover=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>Übermittelter FT8-Abschluss stimmt nicht überein: Zyklus=%1 erwartet=%2 Anzahl=%3 Übergang=%4.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="298"/>
         <source>FT8 scheduling received a rejected, gapped, or wrong-period block.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die FT8-Ablaufplanung hat einen abgelehnten, lückenhaften oder periodenfremden Block erhalten.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="306"/>
         <source>Submitted FT8 rollover rejected epoch=%1 range=[%2,%3).</source>
-        <translation type="unfinished"></translation>
+        <translation>Übermittelter FT8-Periodenübergang abgelehnt: Epoche=%1 Bereich=[%2,%3).</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="316"/>
         <source>Submitted FT8 rollover mismatch: epoch=%1 expected_epoch=%2 range=[%3,%4) expected_start=%5 generation=%6.</source>
-        <translation type="unfinished"></translation>
+        <translation>Übermittelter FT8-Periodenübergang stimmt nicht überein: Epoche=%1 erwartete_Epoche=%2 Bereich=[%3,%4) erwarteter_Start=%5 Generation=%6.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="340"/>
         <source>JTTY fixture did not begin at its boundary-crossing capture offset.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die JTTY-Testdatei begann nicht an ihrem grenzüberschreitenden Aufnahme-Offset.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="373"/>
         <source>Synthetic audio source failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Synthetische Audioquelle fehlgeschlagen: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="381"/>
         <source>FT8 rollover requires one final publication outside receive DSP.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der FT8-Periodenübergang erfordert eine abschließende Veröffentlichung außerhalb der Empfangs-DSP.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="390"/>
         <source>FT8 final invocation has no committed decoder publication.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der abschließende FT8-Aufruf hat keine bestätigte Decoder-Veröffentlichung.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="413"/>
         <source>Unable to queue the FT8 rollover prefix.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das FT8-Übergangspräfix konnte nicht in die Warteschlange gestellt werden.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="422"/>
         <source>Timed out awaiting FT8 rollover: generation=%1 previous_epoch=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeitüberschreitung beim Warten auf den FT8-Periodenübergang: Generation=%1 vorherige_Epoche=%2.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="447"/>
         <source>FT8 rollover did not preserve active publication: epoch=%1 accepted=%2 end=%3 rejected=%4 generation=%5 active=%6.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der FT8-Periodenübergang hat die aktive Veröffentlichung nicht beibehalten: Epoche=%1 akzeptiert=%2 Ende=%3 abgelehnt=%4 Generation=%5 aktiv=%6.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="472"/>
         <source>FT8 scheduling point %1 has an unexpected order or decoder owner.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-Planungspunkt %1 hat eine unerwartete Reihenfolge oder einen unerwarteten Decoder-Besitzer.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="492"/>
         <source>FT8 half-symbol %1 violated scheduling: available=%2 captured=%3 published=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-Halbsymbol %1 hat die Ablaufplanung verletzt: verfügbar=%2 erfasst=%3 veröffentlicht=%4.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="514"/>
         <source>FT8 request has no scheduled trigger at half-symbol %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die FT8-Anforderung hat keinen geplanten Auslöser bei Halbsymbol %1.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="575"/>
         <source>FT8 half-symbol %1 request failed identity, configuration, scheduling, or audio validation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Anforderung für FT8-Halbsymbol %1 hat die Prüfung von Identität, Konfiguration, Ablaufplanung oder Audio nicht bestanden.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="597"/>
         <source>FT8 scheduling output arrived without an active invocation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ausgabe der FT8-Ablaufplanung ohne aktiven Aufruf eingetroffen.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="611"/>
         <source>FT8 half-symbol %1 cycle %2 reference %3 missing from %4.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-Halbsymbol %1, Zyklus %2: Referenz %3 fehlt in %4.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="626"/>
         <source>FT8 stage 41 delivered no reference message through raw output, GUI processing, and display.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-Stufe 41 hat keine Referenznachricht über Rohausgabe, GUI-Verarbeitung und Anzeige geliefert.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="634"/>
         <source>FT8 half-symbol 41 unexpectedly recovered the later-stage reference %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-Halbsymbol 41 hat unerwartet die Referenz %1 einer späteren Stufe wiederhergestellt.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="661"/>
         <source>Unable to open expected decode file %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Erwartete Dekodierdatei %1 kann nicht geöffnet werden: %2</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="676"/>
         <source>Expected decode file %1 contains no messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die erwartete Dekodierdatei %1 enthält keine Nachrichten.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="687"/>
         <source>Unable to open expected JTTY text file %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Erwartete JTTY-Textdatei %1 kann nicht geöffnet werden: %2</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="701"/>
         <source>Expected JTTY text file %1 contains no messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die erwartete JTTY-Textdatei %1 enthält keine Nachrichten.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="766"/>
         <source>A required FT8 decoder or monitoring GUI control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein erforderliches Bedienelement für den FT8-Decoder oder die Überwachung wurde nicht gefunden.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="784"/>
         <source>Unable to configure the %1-%2 Hz waterfall decode range.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Dekodierbereich %1-%2 Hz im Wasserfall kann nicht eingestellt werden.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="791"/>
         <source>Unable to prepare the complete FT8 fixture decode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die vollständige Dekodierung der FT8-Testdatei kann nicht vorbereitet werden.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="805"/>
         <source>Unable to configure the FT8 multithreaded decoder as requested.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der FT8-Multithread-Decoder kann nicht wie angefordert konfiguriert werden.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="815"/>
         <source>FT8 scheduling requires the 12 kHz reference fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die FT8-Ablaufplanung erfordert die 12-kHz-Referenztestdatei.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="822"/>
         <source>Cannot read the FT8 scheduling reference PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Referenz-PCM für die FT8-Ablaufplanung kann nicht gelesen werden.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="832"/>
         <source>Monitor did not enter the active state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Monitor wurde nicht aktiviert.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="837"/>
         <source>Synthetic input unexpectedly selected the disk-data path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der synthetische Eingang hat unerwartet den Pfad für Datenträgerdaten gewählt.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="845"/>
         <source>Unable to arm the synthetic audio source.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die synthetische Audioquelle kann nicht scharfgeschaltet werden.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="878"/>
         <source>A required JTTY mode, monitoring, or decode display control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein erforderliches Bedienelement für JTTY-Modus, Überwachung oder Dekodieranzeige wurde nicht gefunden.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="890"/>
         <source>The JTTY GUI action did not select JTTY mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die JTTY-GUI-Aktion hat den JTTY-Modus nicht ausgewählt.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="896"/>
         <source>Monitor did not enter the active state for JTTY.</source>
-        <translation type="unfinished"></translation>
+        <translation>Monitor wurde für JTTY nicht aktiviert.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="901"/>
         <source>Synthetic JTTY input unexpectedly selected the disk-data path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der synthetische JTTY-Eingang hat unerwartet den Pfad für Datenträgerdaten gewählt.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="910"/>
         <source>JTTY recording or logging controls were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bedienelemente für JTTY-Aufnahme oder -Logging wurden nicht gefunden.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="919"/>
         <source>JTTY recording validation requires a save directory inside the isolated test data directory: save=%1 data=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Prüfung der JTTY-Aufnahme erfordert ein Speicherverzeichnis innerhalb des isolierten Testdatenverzeichnisses: Speicher=%1 Daten=%2.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="938"/>
         <source>Timed out waiting for JTTY frequency checks to complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeitüberschreitung beim Warten auf den Abschluss der JTTY-Frequenzprüfungen.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="954"/>
         <location filename="../LiveAudioTestController.cpp" line="1350"/>
         <source>JTTY display options were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Anzeigeoptionen wurden nicht gefunden.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="965"/>
         <source>Unable to arm the synthetic JTTY audio source.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die synthetische JTTY-Audioquelle kann nicht scharfgeschaltet werden.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1008"/>
         <source>FT8 scheduling did not complete exactly one cycle per eligible invocation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die FT8-Ablaufplanung hat nicht genau einen Zyklus pro zulässigem Aufruf abgeschlossen.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1015"/>
         <source>The expected early standard and final configured MTD decoder invocations were not both observed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die erwarteten MTD-Decoderaufrufe (früher Standardaufruf und abschließender konfigurierter Aufruf) wurden nicht beide beobachtet.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1021"/>
         <source>The configured MTD invocation produced no decoder output.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der konfigurierte MTD-Aufruf hat keine Decoderausgabe erzeugt.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1047"/>
         <source>live MTD missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Live-MTD fehlt: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1052"/>
         <source>processed missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Verarbeitet fehlt: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1057"/>
         <source>display missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Anzeige fehlt: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1064"/>
         <source>Reference-message validation failed: %1; live MTD output: %2; processed output: %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Prüfung der Referenznachricht fehlgeschlagen: %1; Live-MTD-Ausgabe: %2; verarbeitete Ausgabe: %3</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1073"/>
         <source>Decoder messages were processed but none reached the GUI display path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Decodernachrichten wurden verarbeitet, aber keine hat den GUI-Anzeigepfad erreicht.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1159"/>
         <source>The expected JTTY messages did not reach both panes in FIFO order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die erwarteten JTTY-Nachrichten haben nicht beide Bereiche in FIFO-Reihenfolge erreicht.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1165"/>
         <source>The expected JTTY message reached both panes without an observed growing prefix.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die erwartete JTTY-Nachricht hat beide Bereiche erreicht, ohne dass ein wachsendes Präfix beobachtet wurde.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1173"/>
         <source>A JTTY message appeared more than once across the receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>Eine JTTY-Nachricht erschien über die Empfangsgrenze hinweg mehr als einmal.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1178"/>
         <location filename="../LiveAudioTestController.cpp" line="1226"/>
         <source>The displayed JTTY message could not be located: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Die angezeigte JTTY-Nachricht wurde nicht gefunden: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1183"/>
         <source>JTTY timestamps do not match the six-digit UTC column.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Zeitstempel passen nicht zur sechsstelligen UTC-Spalte.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1194"/>
         <source>A growing JTTY message changed display lines across the receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>Eine wachsende JTTY-Nachricht hat über die Empfangsgrenze hinweg die Anzeigezeile gewechselt.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1202"/>
         <source>The JTTY fixture did not cross the artificial receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die JTTY-Testdatei hat die künstliche Empfangsgrenze nicht überschritten.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1208"/>
         <source>JTTY still displays a cyclic progress indicator during reception.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY zeigt während des Empfangs noch eine zyklische Fortschrittsanzeige.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1213"/>
         <source>JTTY live reception did not create a readable ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der JTTY-Live-Empfang hat keine lesbare ALL.TXT erzeugt.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1220"/>
         <source>JTTY live reception did not log each expected message exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der JTTY-Live-Empfang hat nicht jede erwartete Nachricht genau einmal protokolliert.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1242"/>
         <source>JTTY ALL.TXT SNR, audio frequency, or message differs from the received decode.</source>
-        <translation type="unfinished"></translation>
+        <translation>SNR, Audiofrequenz oder Nachricht in der JTTY-ALL.TXT weichen von der empfangenen Dekodierung ab.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1252"/>
         <source>JTTY historical review is not available after live reception.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der JTTY-Verlaufsrückblick ist nach dem Live-Empfang nicht verfügbar.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1267"/>
         <source>The status progress control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Fortschrittsanzeige in der Statusleiste wurde nicht gefunden.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1280"/>
         <source>Historical JTTY review did not preserve live history in a separate review group.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der JTTY-Verlaufsrückblick hat den Live-Verlauf nicht in einer separaten Rückblickgruppe erhalten.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1288"/>
         <source>Historical JTTY review altered live message identity or produced duplicate review text.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der JTTY-Verlaufsrückblick hat die Identität von Live-Nachrichten verändert oder doppelten Rückblicktext erzeugt.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1294"/>
         <source>Historical JTTY review changed ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der JTTY-Verlaufsrückblick hat ALL.TXT verändert.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1299"/>
         <source>JTTY monitoring cannot be stopped after historical review.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die JTTY-Überwachung lässt sich nach dem Verlaufsrückblick nicht stoppen.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1317"/>
         <source>Stopped JTTY reception did not retain its stopped status and hidden progress indicator.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der gestoppte JTTY-Empfang hat seinen Status „gestoppt“ und die ausgeblendete Fortschrittsanzeige nicht beibehalten.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1333"/>
         <source>Unable to decode the isolated JTTY recording.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die isolierte JTTY-Aufnahme kann nicht dekodiert werden.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1339"/>
         <source>Cannot read JTTY replay log.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Wiedergabelog kann nicht gelesen werden.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1345"/>
         <source>Automatic JTTY WAV decoding did not log each message exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die automatische JTTY-WAV-Dekodierung hat nicht jede Nachricht genau einmal protokolliert.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1359"/>
         <source>Lowercase did not immediately refresh live, reviewed, and WAV JTTY history.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kleinschreibung hat den Live-, Rückblick- und WAV-Verlauf von JTTY nicht sofort aktualisiert.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1367"/>
         <source>Refreshing JTTY display options changed message history or ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Aktualisieren der JTTY-Anzeigeoptionen hat den Nachrichtenverlauf oder ALL.TXT verändert.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1373"/>
         <source>Cannot prepare the isolated fixture for the timed-mode UI check.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die isolierte Testdatei für die UI-Prüfung der zeitgesteuerten Modi kann nicht vorbereitet werden.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1383"/>
         <source>JTTY review is unavailable for cancellation validation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der JTTY-Rückblick ist für die Prüfung des Abbruchs nicht verfügbar.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1388"/>
         <source>JTTY review did not start before mode-switch cancellation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der JTTY-Rückblick wurde vor dem Abbruch durch Moduswechsel nicht gestartet.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1397"/>
         <source>Switching modes did not cancel JTTY review and clear its Decode state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Moduswechsel hat den JTTY-Rückblick nicht abgebrochen und seinen Decode-Status nicht zurückgesetzt.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1403"/>
         <source>Switching from JTTY to FT8 did not restore timed-mode progress.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Wechsel von JTTY zu FT8 hat den Fortschritt der zeitgesteuerten Modi nicht wiederhergestellt.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1505"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Unerwartetes modales Fenster: %1</translation>
     </message>
 </context>
 <context>
@@ -5740,68 +5758,68 @@ Fehler: %2 - %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="46"/>
         <source>Band Activity decode pane title</source>
-        <translation type="unfinished"></translation>
+        <translation>Titel des Dekodierbereichs Bandaktivität</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="49"/>
         <source>Title for the Band Activity decoded messages pane.</source>
-        <translation type="unfinished"></translation>
+        <translation>Titel des Bereichs mit den dekodierten Nachrichten der Bandaktivität.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="138"/>
         <source>Band Activity decoded messages headings</source>
-        <translation type="unfinished"></translation>
+        <translation>Spaltenköpfe der dekodierten Nachrichten der Bandaktivität</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="141"/>
         <location filename="../widgets/mainwindow.ui" line="296"/>
         <source>Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Spalten: UTC dB DT Freq Nachricht.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="160"/>
         <source>Band Activity decoded messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekodierte Nachrichten der Bandaktivität</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="163"/>
         <source>Decoded messages in the Band Activity pane. Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekodierte Nachrichten im Bereich Bandaktivität. Spalten: UTC dB DT Freq Nachricht.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="201"/>
         <source>Rx Frequency decode pane title</source>
-        <translation type="unfinished"></translation>
+        <translation>Titel des Dekodierbereichs Rx-Frequenz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="204"/>
         <source>Title for the Rx Frequency decoded messages pane.</source>
-        <translation type="unfinished"></translation>
+        <translation>Titel des Bereichs mit den dekodierten Nachrichten der Rx-Frequenz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="293"/>
         <source>Rx Frequency decoded messages headings</source>
-        <translation type="unfinished"></translation>
+        <translation>Spaltenköpfe der dekodierten Nachrichten der Rx-Frequenz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="318"/>
         <source>Rx Frequency decoded messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekodierte Nachrichten der Rx-Frequenz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="321"/>
         <source>Decoded messages in the Rx Frequency pane. Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekodierte Nachrichten im Bereich Rx-Frequenz. Spalten: UTC dB DT Freq Nachricht.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="343"/>
         <source>Check to display received messages in lower case.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktivieren, um empfangene Nachrichten in Kleinbuchstaben anzuzeigen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="346"/>
         <source>  Lower case</source>
-        <translation type="unfinished"></translation>
+        <translation>  Kleinbuchstaben</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="912"/>
@@ -5913,7 +5931,7 @@ Fehler: %2 - %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1365"/>
         <source>Adjust transmit drive level</source>
-        <translation type="unfinished"></translation>
+        <translation>Sendeansteuerung (Drive) einstellen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1587"/>
@@ -5927,13 +5945,13 @@ Fehler: %2 - %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; wählen, um Anrufer manuell auszuwählen.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; wählen, um automatisch auf die erste dekodierte Antwort auf Ihren CQ-Ruf zu antworten.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; wählen, um automatisch auf die Antwort zu antworten, die im ARRL International Digital Contest die meisten Punkte bringt, bzw. allgemein auf die am weitesten entfernte Station, sofern ihre Nachricht einen gültigen Locator enthält.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; wählen, um automatisch auf die stärkste Antwort auf Ihren CQ-Ruf zu antworten.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; wählen, um automatisch auf die schwächste Antwort auf Ihren CQ-Ruf zu antworten.&lt;/p&gt;&lt;p&gt;Wenn ein CQ oder QRZ ansteht, kann „Enable Tx“ vor oder während einer Empfangsperiode aktiviert werden. Nur geeignete direkte Anrufer, die in dieser Periode nach der Aktivierung dekodiert wurden, können die anstehende Aussendung ersetzen; frühere Anrufer werden nicht gespeichert.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1762"/>
         <location filename="../widgets/mainwindow.ui" line="1765"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to Tx in even-numbered minutes or sequences, starting at 0; uncheck for odd sequences. Right-click to toggle the checkbox enabled/disabled. Fox and Hound modes lock the required sequence.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aktivieren, um in geraden Minuten bzw. Sequenzen (ab 0) zu senden; deaktivieren für ungerade Sequenzen. Rechtsklick aktiviert/deaktiviert das Kontrollkästchen. In den Modi Fox und Hound ist die erforderliche Sequenz festgelegt.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2184"/>
@@ -6060,7 +6078,7 @@ Fehler: %2 - %3</translation>
         <location filename="../widgets/mainwindow.ui" line="4856"/>
         <location filename="../widgets/mainwindow.cpp" line="12149"/>
         <source>USB dial frequency</source>
-        <translation>USB-Wählfrequenz</translation>
+        <translation>USB-Skalenfrequenz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4868"/>
@@ -6376,37 +6394,37 @@ Für Inhaber nicht standardmäßiger Rufzeichen nicht verfügbar.</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="20"/>
         <source>NBMODES-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-IC8TEM</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="390"/>
         <source>Call:</source>
-        <translation type="unfinished"></translation>
+        <translation>Rufz.:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="412"/>
         <source>Callsign being worked (the same as DX Call). F10 jumps here; double-click a callsign in a decode pane to fill it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Rufzeichen der gearbeiteten Station (wie DX-Rufzeichen). F10 springt hierher; Doppelklick auf ein Rufzeichen in einem Dekodierbereich trägt es ein.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="435"/>
         <source>Sent:</source>
-        <translation type="unfinished"></translation>
+        <translation>Gesendet:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="451"/>
         <source>Exchange sent to this station, saved in the log. Filled in from the serial number or the contest exchange; edit it if needed.</source>
-        <translation type="unfinished"></translation>
+        <translation>An diese Station gesendeter Austausch, wird im Log gespeichert. Wird aus der laufenden Nummer oder dem Contest-Austausch übernommen; bei Bedarf bearbeiten.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="474"/>
         <source>Rcvd:</source>
-        <translation type="unfinished"></translation>
+        <translation>Empf.:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="490"/>
         <source>Exchange received from this station, saved in the log. Shift+double-click a word in a decode pane to add it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Von dieser Station empfangener Austausch, wird im Log gespeichert. Shift+Doppelklick auf ein Wort in einem Dekodierbereich fügt es hinzu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1623"/>
@@ -6451,17 +6469,17 @@ Wenn nicht aktiviert, können die Kalibrierergebnisse angezeigt werden.</transla
     <message>
         <location filename="../widgets/mainwindow.ui" line="1670"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Calibration skips reference frequencies outside the range that the rig reports.&lt;br/&gt;Check this if your radio can tune outside that range, for example an SDR that uses another radio&apos;s model.&lt;br/&gt;Checking or clearing it restarts calibration at the first usable reference.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Die Kalibrierung überspringt Referenzfrequenzen außerhalb des vom Transceiver gemeldeten Bereichs.&lt;br/&gt;Aktivieren, wenn Ihr Gerät auch außerhalb dieses Bereichs abstimmen kann, z. B. ein SDR, das das Modell eines anderen Geräts verwendet.&lt;br/&gt;Aktivieren oder Deaktivieren startet die Kalibrierung bei der ersten nutzbaren Referenz neu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1673"/>
         <source>Check this to use calibration references outside the range that the rig reports.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktivieren, um Kalibrierreferenzen außerhalb des vom Transceiver gemeldeten Bereichs zu verwenden.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1676"/>
         <source>Ignore range</source>
-        <translation type="unfinished"></translation>
+        <translation>Bereich ignorieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1919"/>
@@ -6538,7 +6556,7 @@ Wenn nicht aktiviert, können die Kalibrierergebnisse angezeigt werden.</transla
     <message>
         <location filename="../widgets/mainwindow.ui" line="2477"/>
         <source>Ctrl+2</source>
-        <translation>Strg+2</translation>
+        <translation>Ctrl+2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2383"/>
@@ -6555,7 +6573,7 @@ Doppelklick schaltet die Verwendung der Tx1-Nachricht zum Start eines QSOs mit e
     <message>
         <location filename="../widgets/mainwindow.ui" line="2396"/>
         <source>Ctrl+1</source>
-        <translation>Strg+1</translation>
+        <translation>Ctrl+1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2432"/>
@@ -6600,7 +6618,7 @@ Doppelklick schaltet die Verwendung der Tx1-Nachricht zum Start eines QSOs mit e
     <message>
         <location filename="../widgets/mainwindow.ui" line="2329"/>
         <source>Ctrl+6</source>
-        <translation>Strg+6</translation>
+        <translation>Ctrl+6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2610"/>
@@ -6617,12 +6635,12 @@ Doppelklick setzt auf die Standard-73-Nachricht zurück</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2623"/>
         <source>Ctrl+5</source>
-        <translation>Strg+5</translation>
+        <translation>Ctrl+5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2587"/>
         <source>Ctrl+3</source>
-        <translation>Strg+3</translation>
+        <translation>Ctrl+3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2517"/>
@@ -6649,7 +6667,7 @@ RR73 sollte nur verwendet werden, wenn Sie ausreichend sicher sind, dass keine W
     <message>
         <location filename="../widgets/mainwindow.ui" line="2376"/>
         <source>Ctrl+4</source>
-        <translation>Strg+4</translation>
+        <translation>Ctrl+4</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double-click to toggle between RRR and RR73 messages in Tx4 (not allowed for type2 compound call holders)&lt;/p&gt;&lt;p&gt;RR73 messages should only be used when you are reasonably confident that no message repetitions will be required&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -6728,7 +6746,7 @@ Liste hinzuzufügen. Die Liste kann unter Einstellungen (F2) verwaltet werden.</
         <location filename="../widgets/mainwindow.ui" line="2342"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4100"/>
         <source>Next</source>
-        <translation>Weiter</translation>
+        <translation>Nächste</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="569"/>
@@ -7209,14 +7227,16 @@ Liste hinzuzufügen. Die Liste kann unter Einstellungen (F2) verwaltet werden.</
     <message>
         <location filename="../widgets/mainwindow.ui" line="2362"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode&lt;/p&gt;&lt;p&gt;RR73 messages should only be used when you are reasonably confident that no message repetitions will be required&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Diese Nachricht im nächsten Tx-Intervall senden&lt;/p&gt;&lt;p&gt;Doppelklick wechselt in Tx4 zwischen RRR- und RR73-Nachricht, sofern der aktuelle Modus dies unterstützt&lt;/p&gt;&lt;p&gt;RR73-Nachrichten sollten nur verwendet werden, wenn Sie einigermaßen sicher sind, dass keine Wiederholungen nötig sein werden&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2365"/>
         <source>Send this message in next Tx interval
 Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode
 RR73 messages should only be used when you are reasonably confident that no message repetitions will be required</source>
-        <translation type="unfinished"></translation>
+        <translation>Diese Nachricht im nächsten Tx-Intervall senden
+Doppelklick wechselt in Tx4 zwischen RRR- und RR73-Nachricht, sofern der aktuelle Modus dies unterstützt
+RR73-Nachrichten sollten nur verwendet werden, wenn Sie einigermaßen sicher sind, dass keine Wiederholungen nötig sein werden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2416"/>
@@ -7227,14 +7247,16 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="2527"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode&lt;/p&gt;&lt;p&gt;RR73 messages should only be used when you are reasonably confident that no message repetitions will be required&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;JETZT zu dieser Tx-Nachricht wechseln&lt;/p&gt;&lt;p&gt;Doppelklick wechselt in Tx4 zwischen RRR- und RR73-Nachricht, sofern der aktuelle Modus dies unterstützt&lt;/p&gt;&lt;p&gt;RR73-Nachrichten sollten nur verwendet werden, wenn Sie einigermaßen sicher sind, dass keine Wiederholungen nötig sein werden&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2530"/>
         <source>Switch to this Tx message NOW
 Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode
 RR73 messages should only be used when you are reasonably confident that no message repetitions will be required</source>
-        <translation type="unfinished"></translation>
+        <translation>JETZT zu dieser Tx-Nachricht wechseln
+Doppelklick wechselt in Tx4 zwischen RRR- und RR73-Nachricht, sofern der aktuelle Modus dies unterstützt
+RR73-Nachrichten sollten nur verwendet werden, wenn Sie einigermaßen sicher sind, dass keine Wiederholungen nötig sein werden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2662"/>
@@ -7615,98 +7637,98 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="3939"/>
         <source>GroupBox</source>
-        <translation type="unfinished"></translation>
+        <translation>GroupBox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4006"/>
         <source>F1</source>
-        <translation type="unfinished">F1</translation>
+        <translation>F1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4013"/>
         <source>HisCall Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>HisCall Austausch</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4016"/>
         <source>F2</source>
-        <translation type="unfinished">F2</translation>
+        <translation>F2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4023"/>
         <source>TU CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>TU CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4026"/>
         <source>F3</source>
-        <translation type="unfinished">F3</translation>
+        <translation>F3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4033"/>
         <source>MyCall</source>
-        <translation type="unfinished"></translation>
+        <translation>MyCall</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4036"/>
         <source>F4</source>
-        <translation type="unfinished">F4</translation>
+        <translation>F4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4043"/>
         <source>HisCall</source>
-        <translation type="unfinished"></translation>
+        <translation>HisCall</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4046"/>
         <source>F5</source>
-        <translation type="unfinished">F5</translation>
+        <translation>F5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4053"/>
         <source>Now QueuedCall Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Jetzt QueuedCall Austausch</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4056"/>
         <source>F6</source>
-        <translation type="unfinished">F6</translation>
+        <translation>F6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4063"/>
         <source>HisCall AGN ?</source>
-        <translation type="unfinished"></translation>
+        <translation>HisCall AGN ?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4073"/>
         <source>Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Austausch</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4177"/>
         <source>Serial number of QSO for contest exchange.</source>
-        <translation type="unfinished"></translation>
+        <translation>Laufende QSO-Nummer für den Contest-Austausch.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4214"/>
         <source>Send and clear the message. Press Enter in the field.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nachricht senden und löschen. Enter im Feld drücken.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4217"/>
         <location filename="../widgets/mainwindow_jtty.cpp" line="871"/>
         <source>Send message</source>
-        <translation type="unfinished"></translation>
+        <translation>Nachricht senden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4248"/>
         <source>Call next </source>
-        <translation type="unfinished"></translation>
+        <translation>Nächsten rufen </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4274"/>
         <source>Serial Number </source>
-        <translation type="unfinished"></translation>
+        <translation>Seriennummer </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4740"/>
@@ -7864,32 +7886,32 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="5697"/>
         <source>Erase ADIF log</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF-Log löschen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5751"/>
         <source>Open ADIF log folder</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF-Log-Ordner öffnen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5754"/>
         <source>Open the folder containing the ADIF log in use</source>
-        <translation type="unfinished"></translation>
+        <translation>Öffnet den Ordner mit dem verwendeten ADIF-Log</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5971"/>
         <source>Export ARRL EME Cabrillo log ...</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL-EME-Cabrillo-Log exportieren ...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5974"/>
         <source>Cabrillo log for the ARRL EME contest from the ADIF log (or several logs, merged): the QSOs on the chosen days, with both grid squares on every line</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo-Log für den ARRL-EME-Contest aus dem ADIF-Log (oder mehreren zusammengeführten Logs): die QSOs der gewählten Tage, mit beiden Locatoren in jeder Zeile</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6721"/>
         <source>JTTY</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY</translation>
     </message>
     <message>
         <source>About WSJT-X</source>
@@ -7908,7 +7930,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="5569"/>
         <source>Ctrl+O</source>
-        <translation>Strg+O</translation>
+        <translation>Ctrl+O</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5574"/>
@@ -7928,102 +7950,102 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="3954"/>
         <source>Shift+F2</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3961"/>
         <source>Shift+F3</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3968"/>
         <source>Shift+F4</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3975"/>
         <source>Shift+F5</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3989"/>
         <source>Shift+F7</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3996"/>
         <source>Shift+F8</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4090"/>
         <source>Macro set </source>
-        <translation type="unfinished"></translation>
+        <translation>Makro-Satz </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4100"/>
         <source>Choose the macro set for F1-F8 and Shift+F1-F8.</source>
-        <translation type="unfinished"></translation>
+        <translation>Makro-Satz für F1-F8 und Shift+F1-F8 wählen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4113"/>
         <source>Edit the macros, their button labels, and the macro sets.</source>
-        <translation type="unfinished"></translation>
+        <translation>Makros, ihre Tastenbeschriftungen und die Makro-Sätze bearbeiten.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4116"/>
         <source>Edit macros...</source>
-        <translation type="unfinished"></translation>
+        <translation>Makros bearbeiten...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4136"/>
         <source>Enter sends, as chosen for the macro set in Edit macros. Run: CQ, then call + exchange, then TU and log. S&amp;P: my call, then exchange, then TU and log. Chat: like Send message, sending the Tx box with PTT off or ending the over with PTT on.</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter sendet, wie für den Makro-Satz in „Makros bearbeiten“ gewählt. Run: CQ, dann Rufzeichen + Austausch, dann TU und loggen. S&amp;P: mein Rufzeichen, dann Austausch, dann TU und loggen. Chat: wie „Nachricht senden“, sendet das Tx-Feld bei PTT aus oder beendet den Durchgang bei PTT ein.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4139"/>
         <source>Enter sends message</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter sendet Nachricht</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4201"/>
         <source>Transmit state. Rx: receiving. Tx: sending text. Diddle: PTT on, nothing to send. Tx → Rx: finishing what is queued, then back to receive. F9 turns PTT on and off; Esc stops immediately and clears the message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sendestatus. Rx: Empfang. Tx: Text wird gesendet. Diddle: PTT ein, nichts zu senden. Tx → Rx: Warteschlange wird abgearbeitet, dann zurück auf Empfang. F9 schaltet PTT ein und aus; Esc stoppt sofort und löscht die Nachricht.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4227"/>
         <source>JTTY frames sent / total frames required for the current message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gesendete JTTY-Frames / insgesamt benötigte Frames für die aktuelle Nachricht.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4267"/>
         <source>Ctrl+K sends now (one-shot). Alt+J starts a live session that keeps sending as you type, until Alt+K signs off. Ctrl+Shift+K clears the box. Ctrl+H inserts a chat opener.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+K sendet sofort (einmalig). Alt+J startet eine Live-Sitzung, die beim Tippen laufend sendet, bis Alt+K abschließt. Ctrl+Shift+K leert das Feld. Ctrl+H fügt eine Chat-Eröffnung ein.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4290"/>
         <source>Callsign to be worked next, sent by %Q. Ctrl+double-click a callsign in a decode pane to fill it. A macro with both %Q and %L (Run F6, TU NOW) logs the current QSO and makes this the new call.</source>
-        <translation type="unfinished"></translation>
+        <translation>Als Nächstes zu arbeitendes Rufzeichen, gesendet durch %Q. Ctrl+Doppelklick auf ein Rufzeichen in einem Dekodierfenster trägt es ein. Ein Makro mit %Q und %L (Run F6, TU NOW) loggt das aktuelle QSO und macht dieses zum neuen Rufzeichen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5011"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Q65 mode.&lt;br&gt; Ctrl+right-click to switch to Q65 Pileup mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Auf Q65-Modus umschalten.&lt;br&gt; Ctrl+Rechtsklick schaltet auf den Q65-Pileup-Modus.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5220"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Orange or red indicates that rig control needs recovery. Click to retry rig control and restore the requested frequency. S implies split mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Orange oder Rot bedeutet, dass die Funkgerätesteuerung wiederhergestellt werden muss. Klicken, um die Steuerung erneut zu versuchen und die gewünschte Frequenz wiederherzustellen. S bedeutet Split-Betrieb.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5223"/>
         <source>Orange or red indicates that rig control needs recovery. Click to retry rig control and restore the requested frequency. S implies split mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Orange oder Rot bedeutet, dass die Funkgerätesteuerung wiederhergestellt werden muss. Klicken, um die Steuerung erneut zu versuchen und die gewünschte Frequenz wiederherzustellen. S bedeutet Split-Betrieb.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5553"/>
         <source>About NBMODES-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>Über NBMODES-IC8TEM</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5590"/>
@@ -8108,17 +8130,17 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="5577"/>
         <source>Ctrl+X</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+X</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5585"/>
         <source>Alt+X</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+X</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5938"/>
         <source>Trademark policy</source>
-        <translation type="unfinished"></translation>
+        <translation>Markenrichtlinie</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6061"/>
@@ -8650,7 +8672,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
         <location filename="../widgets/mainwindow.ui" line="3947"/>
         <location filename="../widgets/mainwindow.ui" line="5933"/>
         <source>Shift+F1</source>
-        <translation>Umschalt+F1</translation>
+        <translation>Shift+F1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5946"/>
@@ -8726,12 +8748,12 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.cpp" line="738"/>
         <source>Ctrl+K sends now (one-shot). Alt+J starts a live session that keeps sending as you type, until Alt+K signs off. Ctrl+Shift+K clears the box. Ctrl+H inserts a chat opener. Ctrl+Up and Ctrl+Down recall earlier overs. Ctrl+= and Ctrl+- change the JTTY font size; Ctrl+0 restores it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+K sendet sofort (einmalig). Alt+J startet eine Live-Sitzung, die beim Tippen laufend sendet, bis Alt+K abschließt. Ctrl+Shift+K leert das Feld. Ctrl+H fügt eine Chat-Eröffnung ein. Ctrl+Up und Ctrl+Down holen frühere Durchgänge zurück. Ctrl+= und Ctrl+- ändern die JTTY-Schriftgröße; Ctrl+0 stellt sie wieder her.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="742"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Q65 mode.&lt;br&gt; Cmd+right-click to switch to Q65 Pileup mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Auf Q65-Modus umschalten.&lt;br&gt; Cmd+Rechtsklick schaltet auf den Q65-Pileup-Modus.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="853"/>
@@ -8754,65 +8776,65 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1586"/>
         <source>Find CAT settings...</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT-Einstellungen suchen...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1673"/>
         <source>it is also the CAT or PTT port</source>
-        <translation type="unfinished"></translation>
+        <translation>er ist auch der CAT- oder PTT-Port</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1681"/>
         <source>Footswitch is closed: release it to arm it</source>
-        <translation type="unfinished"></translation>
+        <translation>Fußschalter ist geschlossen: zum Scharfschalten loslassen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1684"/>
         <location filename="../widgets/mainwindow.cpp" line="13180"/>
         <source>Footswitch released: ready</source>
-        <translation type="unfinished"></translation>
+        <translation>Fußschalter losgelassen: bereit</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1693"/>
         <source>Footswitch transmission stopped after 3 minutes: release and press again to transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>Senden per Fußschalter nach 3 Minuten gestoppt: loslassen und erneut drücken, um zu senden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1698"/>
         <source>Footswitch active again on %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Fußschalter wieder aktiv an %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1708"/>
         <source>Footswitch released: its port is needed for CAT or PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>Fußschalter freigegeben: sein Port wird für CAT oder PTT benötigt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5117"/>
         <source>WSPR band-hopping period</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR-Bandwechselperiode</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5118"/>
         <source>SWR status</source>
-        <translation type="unfinished"></translation>
+        <translation>SWR-Status</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6941"/>
         <location filename="../widgets/mainwindow.cpp" line="6988"/>
         <location filename="../widgets/mainwindow.cpp" line="7002"/>
         <source>Decoder Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Decoder-Fehler</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6989"/>
         <source>The decoder subprocess exited unexpectedly.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Decoder-Unterprozess wurde unerwartet beendet.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6994"/>
         <source>jt9 exited unexpectedly with code %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>jt9 wurde unerwartet mit Code %1 beendet.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1428"/>
@@ -9349,7 +9371,7 @@ um sicherzustellen, dass das Signal sauber und unverzerrt ist.</translation>
 Must be 3Khz away from %1.
 WSJT-X will not operate in Fox mode
 overlapping the standard FT8 sub-bands.</source>
-        <translation>Bitte wählen Sie eine andere Wählfrequenz.
+        <translation>Bitte wählen Sie eine andere Dial-Frequenz.
 Sie muss mindestens 3 kHz von %1 entfernt sein.
 WSJT-X arbeitet im Fox-Modus nicht
 überlappend mit den Standard-FT8-Teilbändern.</translation>
@@ -9364,522 +9386,522 @@ WSJT-X arbeitet im Fox-Modus nicht
         <source>Please choose another dial frequency.
 WSJT-X will not operate in Fox mode
 overlapping the WSPR sub-bands.</source>
-        <translation>Bitte wählen Sie eine andere Wählfrequenz.
+        <translation>Bitte wählen Sie eine andere Dial-Frequenz.
 WSJT-X arbeitet im Fox-Modus nicht
 überlappend mit den WSPR-Teilbändern.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7003"/>
         <source>The decoder subprocess could not be stopped.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Decoder-Unterprozess konnte nicht gestoppt werden.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1734"/>
         <source>CQ: None</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Keine</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1735"/>
         <source>CQ: First</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Erste</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1736"/>
         <source>CQ: Max Dist</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Max. Entf.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1737"/>
         <source>CQ: Max dB</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Max. dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1738"/>
         <source>CQ: Min dB</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Min. dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2011"/>
         <source>Adapt to this computer...</source>
-        <translation type="unfinished"></translation>
+        <translation>An diesen Computer anpassen...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2029"/>
         <source>Hide stations that do not use LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>Stationen ohne LoTW ausblenden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2031"/>
         <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>Blendet Rufzeichen aus, die nicht innerhalb der eingestellten Anzahl Tage zu LoTW hochgeladen haben (Einstellungen › Farben). Stationen, die Sie rufen, bleiben immer sichtbar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2046"/>
         <source>Hide free-text messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Freitext-Nachrichten ausblenden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2047"/>
         <source>FT8/FT4: hides free-text messages (not CQ). Messages with your callsign always stay visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4: blendet Freitext-Nachrichten aus (nicht CQ). Nachrichten mit Ihrem Rufzeichen bleiben immer sichtbar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2049"/>
         <source>Hide contest messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Contest-Nachrichten ausblenden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2050"/>
         <source>FT8/FT4: hides CQ FD/RU/TEST and contest exchanges (RST 5x9, Field Day class). Messages with your callsign always stay visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4: blendet CQ FD/RU/TEST und Contest-Austausche aus (RST 5x9, Field-Day-Klasse). Nachrichten mit Ihrem Rufzeichen bleiben immer sichtbar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2052"/>
         <source>Hide telemetry messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Telemetrie-Nachrichten ausblenden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2053"/>
         <source>FT8: hides telemetry messages (a single hexadecimal word).</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8: blendet Telemetrie-Nachrichten aus (ein einzelnes Hexadezimalwort).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2063"/>
         <source>Edit ignore list...</source>
-        <translation type="unfinished"></translation>
+        <translation>Ignorierliste bearbeiten...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2065"/>
         <source>Update CALL3.TXT now</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT jetzt aktualisieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2067"/>
         <source>Update CALL3.TXT and LoTW every day</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT und LoTW täglich aktualisieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2078"/>
         <source>Adapt the decoder to the PC&apos;s power</source>
-        <translation type="unfinished"></translation>
+        <translation>Decoder an die Leistung des PCs anpassen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2080"/>
         <source>Measures how long each decode takes: if the PC cannot finish in time it lowers sensitivity, cycles or depth by itself, and raises them again when there is headroom. Your settings are not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Misst, wie lange jede Dekodierung dauert: Schafft der PC es nicht rechtzeitig, senkt er selbst Empfindlichkeit, Zyklen oder Tiefe und erhöht sie wieder, wenn Reserven da sind. Ihre Einstellungen werden nicht geändert.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2085"/>
         <source>Decoder adaptation to the PC on</source>
-        <translation type="unfinished"></translation>
+        <translation>Anpassung des Decoders an den PC ein</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2085"/>
         <source>Decoder adaptation to the PC off: your settings apply</source>
-        <translation type="unfinished"></translation>
+        <translation>Anpassung des Decoders an den PC aus: Ihre Einstellungen gelten</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2092"/>
         <source>FT8 candidate thinning (slow PCs)</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-Kandidatenreduzierung (langsame PCs)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2093"/>
         <source>Fewer FT8 candidates per pass, chosen by sync strength and distance from DT 0. On 40 test periods: 40% = 13% less time for 0.2% fewer decodes; 25% = 26% less time for 0.9% fewer.</source>
-        <translation type="unfinished"></translation>
+        <translation>Weniger FT8-Kandidaten pro Durchlauf, ausgewählt nach Sync-Stärke und Abstand von DT 0. Bei 40 Testperioden: 40% = 13% weniger Zeit bei 0,2% weniger Dekodierungen; 25% = 26% weniger Zeit bei 0,9% weniger.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2097"/>
         <source>Automatic (only when the PC is at its limit)</source>
-        <translation type="unfinished"></translation>
+        <translation>Automatisch (nur wenn der PC an seiner Grenze ist)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2098"/>
         <source>Off: all candidates</source>
-        <translation type="unfinished"></translation>
+        <translation>Aus: alle Kandidaten</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2122"/>
         <source>Fill in missing locators from G7VRD</source>
-        <translation type="unfinished"></translation>
+        <translation>Fehlende Locatoren von G7VRD ergänzen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2124"/>
         <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fragt für dekodierte Rufzeichen, die in CALL3.TXT fehlen oder nur einen 4-stelligen Locator haben, die öffentliche G7VRD-API nach dem 6-stelligen Locator (höchstens 40 pro Minute, einmal täglich pro Rufzeichen) und schreibt ihn in CALL3.TXT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2133"/>
         <source>Waterfall and spectrum drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Darstellung von Wasserfall und Spektrum</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2135"/>
         <source>Automatic (GPU if suitable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Automatisch (GPU, wenn geeignet)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2135"/>
         <source>Always with the GPU</source>
-        <translation type="unfinished"></translation>
+        <translation>Immer mit der GPU</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2135"/>
         <source>Always with the CPU</source>
-        <translation type="unfinished"></translation>
+        <translation>Immer mit der CPU</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2167"/>
         <source>%1 with the MSHV decoder and generator (LZ2HV), in the MS display</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 mit dem MSHV-Decoder und -Generator (LZ2HV), in der MS-Anzeige</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2182"/>
         <source>Mode and band buttons…</source>
-        <translation type="unfinished"></translation>
+        <translation>Modus- und Bandtasten…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2203"/>
         <source>Theme</source>
-        <translation type="unfinished"></translation>
+        <translation>Design</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2228"/>
         <source>Worked before</source>
-        <translation type="unfinished"></translation>
+        <translation>Bereits gearbeitet</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2256"/>
         <source>Colour every line (CQ, reports, RRR, 73)</source>
-        <translation type="unfinished"></translation>
+        <translation>Jede Zeile einfärben (CQ, Rapporte, RRR, 73)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2258"/>
         <source>Green background</source>
-        <translation type="unfinished"></translation>
+        <translation>Grüner Hintergrund</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2259"/>
         <source>Strikethrough</source>
-        <translation type="unfinished"></translation>
+        <translation>Durchgestrichen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2260"/>
         <source>Underline</source>
-        <translation type="unfinished"></translation>
+        <translation>Unterstrichen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2264"/>
         <source>Yellow underline: has copied me (PSKReporter)</source>
-        <translation type="unfinished"></translation>
+        <translation>Gelb unterstrichen: hat mich empfangen (PSKReporter)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2270"/>
         <source>   as a thin yellow line</source>
-        <translation type="unfinished"></translation>
+        <translation>   als dünne gelbe Linie</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2270"/>
         <source>   as a thick yellow line (3x)</source>
-        <translation type="unfinished"></translation>
+        <translation>   als dicke gelbe Linie (3x)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2270"/>
         <source>   as a yellow diamond</source>
-        <translation type="unfinished"></translation>
+        <translation>   als gelbe Raute</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2283"/>
         <source>LoTW mark at the end of the line</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW-Markierung am Zeilenende</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2517"/>
         <location filename="../widgets/mainwindow.cpp" line="2519"/>
         <source> Hz</source>
-        <translation type="unfinished"> Hz</translation>
+        <translation> Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2523"/>
         <source> s</source>
-        <translation type="unfinished"> s</translation>
+        <translation> s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2605"/>
         <source>%1.wav: invalid sample count %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1.wav: ungültige Sample-Anzahl %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4033"/>
         <source>Settings open in a moment: the decode of this period starts first</source>
-        <translation type="unfinished"></translation>
+        <translation>Einstellungen öffnen gleich: zuerst startet die Dekodierung dieser Periode</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5109"/>
         <source>Application status</source>
-        <translation type="unfinished"></translation>
+        <translation>Anwendungsstatus</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5110"/>
         <source>Current WSJT-X status messages and operating indicators.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktuelle WSJT-X-Statusmeldungen und Betriebsanzeigen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5113"/>
         <source>Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>Konfiguration</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5115"/>
         <source>Decode count</source>
-        <translation type="unfinished"></translation>
+        <translation>Anzahl Dekodierungen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5116"/>
         <source>Last transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>Zuletzt gesendete Nachricht</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5119"/>
         <source>Decode progress</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekodierfortschritt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5120"/>
         <source>Progress for the current decode operation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fortschritt der aktuellen Dekodierung.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5121"/>
         <source>Transmit watchdog</source>
-        <translation type="unfinished"></translation>
+        <translation>Sende-Watchdog</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5139"/>
         <source>TX is inhibited by an external interlock controller.</source>
-        <translation type="unfinished"></translation>
+        <translation>TX ist durch eine externe Verriegelungssteuerung gesperrt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5140"/>
         <source>TX is inhibited by %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>TX ist durch %1 gesperrt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5201"/>
         <source>Tune</source>
-        <translation type="unfinished"></translation>
+        <translation>Tune</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5222"/>
         <source>Tuning</source>
-        <translation type="unfinished"></translation>
+        <translation>Abstimmen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5234"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Betriebsmodus des Funkgeräts wurde geändert oder konnte nicht gesetzt werden. Enable Tx oder Tune aktivieren, um den Digitalbetrieb auf der aktuellen Dial-Frequenz fortzusetzen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5236"/>
         <source>Waiting for the radio to apply the configured digital mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Warte, bis das Funkgerät den konfigurierten Digitalmodus übernimmt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
         <source>Radio mode not ready; Enable Tx is off</source>
-        <translation type="unfinished"></translation>
+        <translation>Funkgerätemodus nicht bereit; Enable Tx ist aus</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
         <source>Preparing radio mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Funkgerätemodus wird vorbereitet</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5279"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die gewählte Sendenachricht kann nicht kodiert werden. Enable Tx wurde ausgeschaltet. Bearbeiten Sie die gewählte Nachricht oder prüfen Sie die Stationseinstellungen, bevor Sie es erneut versuchen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5284"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx-Nachricht kann nicht kodiert werden; Enable Tx ist aus</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6042"/>
         <source>EME Chart</source>
-        <translation type="unfinished"></translation>
+        <translation>EME-Diagramm</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6043"/>
         <source>Select Year</source>
-        <translation type="unfinished"></translation>
+        <translation>Jahr wählen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6170"/>
         <location filename="../WavDecodeTestController.cpp" line="300"/>
         <source>FST4W manual decoding is available only for WAV files.</source>
-        <translation type="unfinished"></translation>
+        <translation>Manuelles FST4W-Dekodieren ist nur für WAV-Dateien möglich.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6180"/>
         <location filename="../WavDecodeTestController.cpp" line="301"/>
         <location filename="../WavDecodeTestController.cpp" line="377"/>
         <source>No completed %1 reception is available to decode again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kein vollständiger %1-Empfang zum erneuten Dekodieren vorhanden.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6588"/>
         <source>FT8 input completion was rejected: automated=%1 awaiting=%2 frames=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>Abschluss der FT8-Eingabe abgelehnt: automatisiert=%1 wartend=%2 Frames=%3.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6598"/>
         <source>Unable to flush the final FT8 audio block.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der letzte FT8-Audioblock konnte nicht geleert werden.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6609"/>
         <source>FT8 input completed with %1 of %2 samples in the decode buffer.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-Eingabe abgeschlossen mit %1 von %2 Samples im Dekodierpuffer.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6632"/>
         <source>Output fault checks require an idle synthetic output.</source>
-        <translation type="unfinished"></translation>
+        <translation>Prüfungen von Ausgabefehlern erfordern eine untätige synthetische Ausgabe.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6676"/>
         <source>A stale output fault opened a dialog.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein veralteter Ausgabefehler hat einen Dialog geöffnet.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6681"/>
         <source>Output fault cleanup did not precede its dialog.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Bereinigung des Ausgabefehlers erfolgte nicht vor seinem Dialog.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6683"/>
         <source>A timed output underrun stopped transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein zeitgesteuerter Ausgabe-Unterlauf hat das Senden gestoppt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6689"/>
         <source>Timed out while delivering an output fault.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeitüberschreitung beim Zustellen eines Ausgabefehlers.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6708"/>
         <source>Output fault notification did not follow its expected route.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Meldung des Ausgabefehlers folgte nicht dem erwarteten Weg.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6736"/>
         <source>A terminal output fault did not request exactly one source stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein endgültiger Ausgabefehler hat nicht genau einen Quellenstopp angefordert.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6748"/>
         <source>A duplicate output fault repeated or prevented PTT release.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein doppelter Ausgabefehler hat die PTT-Freigabe wiederholt oder verhindert.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6764"/>
         <source>A stale output fault affected the current transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein veralteter Ausgabefehler hat die aktuelle Aussendung beeinflusst.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6770"/>
         <source>A timed underrun requested source cancellation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein zeitgesteuerter Unterlauf hat den Abbruch der Quelle angefordert.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6792"/>
         <source>Unable to stage a pending beacon source commit.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ausstehender Bake-Quellen-Commit konnte nicht vorbereitet werden.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6800"/>
         <source>A stopped source commit marked a beacon transmission as started.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein gestoppter Quellen-Commit hat eine Bake-Aussendung als gestartet markiert.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6813"/>
         <source>Timed out draining synthetic output stop requests.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeitüberschreitung beim Abarbeiten der Stoppanforderungen der synthetischen Ausgabe.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6820"/>
         <source>Timed out releasing synthetic PTT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeitüberschreitung beim Freigeben der synthetischen PTT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6956"/>
         <source>The decoder exited before completing its startup handshake (code %1).</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Decoder wurde vor Abschluss seines Start-Handshakes beendet (Code %1).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
         <source>The decoder did not complete its startup handshake within five seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Decoder hat seinen Start-Handshake nicht innerhalb von fünf Sekunden abgeschlossen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>
         <source>The decoder reported an incompatible or unexpected startup handshake (version %1).</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Decoder meldete einen inkompatiblen oder unerwarteten Start-Handshake (Version %1).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6967"/>
         <source>The decoder rejected the shared-memory contract: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Decoder hat die Shared-Memory-Vereinbarung abgelehnt: %1.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6971"/>
         <source>The decoder reported a malformed or out-of-order startup handshake.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Decoder meldete einen fehlerhaften oder ungeordneten Start-Handshake.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7125"/>
         <source>FT8 decoding is running behind; early passes are temporarily reduced.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-Dekodierung hinkt hinterher; frühe Durchläufe vorübergehend reduziert.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7142"/>
         <source>FT8 decoding caught up; configured early passes restored.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-Dekodierung hat aufgeholt; konfigurierte frühe Durchläufe wiederhergestellt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8604"/>
         <location filename="../widgets/mainwindow.cpp" line="15399"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="141"/>
         <source>PSK Reporter spot queue full; oldest spot dropped</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK-Reporter-Spot-Warteschlange voll; ältester Spot verworfen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8780"/>
         <source>Tx not started: %1 s into the period would cut the start of the message; it starts in the next Tx period</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx nicht gestartet: %1 s nach Periodenbeginn würde der Anfang der Nachricht abgeschnitten; sie startet in der nächsten Tx-Periode</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9578"/>
         <location filename="../widgets/mainwindow.cpp" line="9585"/>
         <source> Receiving, Filters On </source>
-        <translation type="unfinished"></translation>
+        <translation> Empfang, Filter ein </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9581"/>
         <source> Receiving, Filters bypassed </source>
-        <translation type="unfinished"></translation>
+        <translation> Empfang, Filter umgangen </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9606"/>
         <source>TX inhibited</source>
-        <translation type="unfinished"></translation>
+        <translation>TX gesperrt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9923"/>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1022"/>
         <source>JTTY transmission cancelled; some text may already have transmitted.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Aussendung abgebrochen; ein Teil des Textes wurde möglicherweise schon gesendet.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9996"/>
@@ -9890,14 +9912,16 @@ WSJT-X arbeitet im Fox-Modus nicht
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10343"/>
         <source>Hound: select a Fox at :00 or :30.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound: einen Fox bei :00 oder :30 wählen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10387"/>
         <source>A QSO between two stations with nonstandard callsigns won&apos;t work.
 
 Auto Seq would get stuck in an endless loop.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein QSO zwischen zwei Stationen mit nicht standardkonformen Rufzeichen funktioniert nicht.
+
+Auto Seq würde in einer Endlosschleife hängen bleiben.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10399"/>
@@ -9919,7 +9943,7 @@ wieder zu aktivieren, oder wählen Sie eine andere Station.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10421"/>
         <source>%1 is outside the antenna lobe (antenna %2°, DX %3°)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 liegt außerhalb der Antennenkeule (Antenne %2°, DX %3°)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10822"/>
@@ -9945,34 +9969,35 @@ Aktivieren Sie dazu „Besondere Betriebsaktivität“ und
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10873"/>
         <source>CQ %1</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10873"/>
         <source>%1 is calling CQ %2: the call is not for your continent</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ruft CQ %2: der Anruf gilt nicht Ihrem Kontinent</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11001"/>
         <source>%1 shorthand-message mode</source>
-        <translation type="unfinished"></translation>
+        <translation>%1-Kurznachrichtenmodus</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11002"/>
         <source>RR73 is not available in %1. Tx4 uses RRR in this mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>RR73 ist in %1 nicht verfügbar. Tx4 verwendet in diesem Modus RRR.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11567"/>
         <source>Wait &amp; Pounce requires a CQ response mode.
 Change CQ: None to another option.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wait &amp; Pounce erfordert einen CQ-Antwortmodus.
+Ändern Sie „CQ: Keine“ auf eine andere Option.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6153"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="291"/>
         <source>Decoder is starting; decode request skipped.</source>
-        <translation type="unfinished"></translation>
+        <translation>Decoder startet; Dekodieranforderung übersprungen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="426"/>
@@ -10007,7 +10032,7 @@ ist bereits in CALL3.TXT vorhanden. Möchten Sie den Eintrag ersetzen?</translat
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="833"/>
         <source>SuperFox free text may only contain spaces, digits, uppercase letters, and + - . / ?.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox-Freitext darf nur Leerzeichen, Ziffern, Großbuchstaben und + - . / ? enthalten.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11875"/>
@@ -10031,148 +10056,148 @@ ist bereits in CALL3.TXT vorhanden. Möchten Sie den Eintrag ersetzen?</translat
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12123"/>
         <source>DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>DX-Rufzeichen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12124"/>
         <source>Callsign of station to be worked.</source>
-        <translation type="unfinished"></translation>
+        <translation>Rufzeichen der zu arbeitenden Station.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12125"/>
         <source>DX grid</source>
-        <translation type="unfinished"></translation>
+        <translation>DX-Locator</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12126"/>
         <source>Locator of station to be worked.</source>
-        <translation type="unfinished"></translation>
+        <translation>Locator der zu arbeitenden Station.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12127"/>
         <source>Wait and Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Warten und rufen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12129"/>
         <source>Lookup DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>DX-Rufzeichen nachschlagen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12130"/>
         <source>Add DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>DX-Rufzeichen hinzufügen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12131"/>
         <source>Ignore DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>DX-Rufzeichen ignorieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12133"/>
         <source>CQ response mode</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ-Antwortmodus</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12134"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wählt automatisch eine Station aus den Antworten auf Ihren laufenden CQ, nachdem Enable Tx in der aktuellen Empfangsperiode aktiviert wurde, oder aus CQ-Nachrichten für Wait &amp; Pounce.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12135"/>
         <source>Transmit audio frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Sende-Audiofrequenz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12136"/>
         <source>Receive audio frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Empfangs-Audiofrequenz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12137"/>
         <source>Frequency tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation>Frequenztoleranz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12138"/>
         <source>Signal report</source>
-        <translation type="unfinished"></translation>
+        <translation>Rapport</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12139"/>
         <source>Transmit and receive period</source>
-        <translation type="unfinished"></translation>
+        <translation>Sende- und Empfangsperiode</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12140"/>
         <source>Submode</source>
-        <translation type="unfinished"></translation>
+        <translation>Untermodus</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12141"/>
         <source>Maximum drift</source>
-        <translation type="unfinished"></translation>
+        <translation>Maximale Drift</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12142"/>
         <source>Operating band</source>
-        <translation type="unfinished"></translation>
+        <translation>Betriebsband</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12143"/>
         <source>Operating band text</source>
-        <translation type="unfinished"></translation>
+        <translation>Text des Betriebsbands</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12144"/>
         <source>Transmit power attenuation</source>
-        <translation type="unfinished"></translation>
+        <translation>Dämpfung der Sendeleistung</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12145"/>
         <source>Adjust transmit drive attenuation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dämpfung des Sendepegels einstellen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12147"/>
         <source>Show or hide the menu bar.</source>
-        <translation type="unfinished"></translation>
+        <translation>Menüleiste ein- oder ausblenden.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12148"/>
         <source>Rig control status</source>
-        <translation type="unfinished"></translation>
+        <translation>Status der Funkgerätesteuerung</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12150"/>
         <source>Hound mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound-Modus</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12151"/>
         <source>Toggle FT8 hound mode. Right-click to toggle SuperFox mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-Hound-Modus ein-/ausschalten. Rechtsklick schaltet den SuperFox-Modus ein/aus.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12153"/>
         <source>Message panel selector</source>
-        <translation type="unfinished"></translation>
+        <translation>Auswahl des Nachrichtenbereichs</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12154"/>
         <source>Switches between standard messages, Fox queue, and band hopping pages. Press 1, 2, or 3 while focused to select a page.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wechselt zwischen den Seiten Standardnachrichten, Fox-Warteschlange und Bandwechsel. Bei Fokus 1, 2 oder 3 drücken, um eine Seite zu wählen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12164"/>
         <source>Standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Standardnachrichten</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12165"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3635"/>
         <source>Fox queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox-Warteschlange</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12166"/>
@@ -10180,262 +10205,262 @@ ist bereits in CALL3.TXT vorhanden. Möchten Sie den Eintrag ersetzen?</translat
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3635"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4410"/>
         <source>Band hopping</source>
-        <translation type="unfinished"></translation>
+        <translation>Bandwechsel</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12167"/>
         <source>Standard messages page</source>
-        <translation type="unfinished"></translation>
+        <translation>Seite Standardnachrichten</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12168"/>
         <source>Fox queue page</source>
-        <translation type="unfinished"></translation>
+        <translation>Seite Fox-Warteschlange</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12169"/>
         <source>Band hopping page</source>
-        <translation type="unfinished"></translation>
+        <translation>Seite Bandwechsel</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12170"/>
         <source>Hound queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound-Warteschlange</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12171"/>
         <source>Queued Hound callers available for Fox transmissions.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wartende Hound-Anrufer, verfügbar für Fox-Aussendungen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12172"/>
         <source>Fox transmissions in progress</source>
-        <translation type="unfinished"></translation>
+        <translation>Laufende Fox-Aussendungen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12173"/>
         <source>Hound callers currently in progress for Fox transmissions.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound-Anrufer, die gerade in Fox-Aussendungen bearbeitet werden.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12174"/>
         <source>Hound queue sort order</source>
-        <translation type="unfinished"></translation>
+        <translation>Sortierung der Hound-Warteschlange</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12175"/>
         <source>Hound queue list size</source>
-        <translation type="unfinished"></translation>
+        <translation>Listengröße der Hound-Warteschlange</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12176"/>
         <source>Fox transmission slots</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox-Sendeslots</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12177"/>
         <source>Fox CQ message</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox-CQ-Nachricht</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12178"/>
         <source>Reset Fox queues</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox-Warteschlangen zurücksetzen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12179"/>
         <source>Fox free text</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox-Freitext</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12180"/>
         <source>Send Fox free text</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox-Freitext senden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12182"/>
         <source>Enable FT8 QRG 1</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 1 aktivieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12183"/>
         <source>Enable FT8 QRG 2</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 2 aktivieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12184"/>
         <source>Enable FT8 QRG 3</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 3 aktivieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12185"/>
         <source>Enable FT8 QRG 4</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 4 aktivieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12186"/>
         <source>Enable FT8 QRG 5</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 5 aktivieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12187"/>
         <source>Enable FT8 QRG 6</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 6 aktivieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12188"/>
         <source>Enable FT8 QRG 7</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-QRG 7 aktivieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12189"/>
         <source>Enable FT8 QRG 8</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-QRG 8 aktivieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12190"/>
         <source>FT8 QRG 1 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frequenz FT8-QRG 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12191"/>
         <source>FT8 QRG 2 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frequenz FT8-QRG 2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12192"/>
         <source>FT8 QRG 3 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frequenz FT8-QRG 3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12193"/>
         <source>FT8 QRG 4 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frequenz FT8-QRG 4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12194"/>
         <source>FT8 QRG 5 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frequenz FT8-QRG 5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12195"/>
         <source>FT8 QRG 6 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frequenz FT8-QRG 6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12196"/>
         <source>FT8 QRG 7 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frequenz FT8-QRG 7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12197"/>
         <source>FT8 QRG 8 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frequenz FT8-QRG 8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12199"/>
         <source>Tx1 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx1-Nachricht</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12200"/>
         <source>Tx2 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx2-Nachricht</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12201"/>
         <source>Tx3 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx3-Nachricht</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12202"/>
         <source>Tx4 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx4-Nachricht</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12203"/>
         <source>Tx5 message macro</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx5-Nachrichtenmakro</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12204"/>
         <source>Tx6 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx6-Nachricht</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12205"/>
         <source>Tx5 message macro text</source>
-        <translation type="unfinished"></translation>
+        <translation>Makrotext der Tx5-Nachricht</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12207"/>
         <source>Select Tx1 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx1 für die nächste Aussendung wählen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12208"/>
         <source>Select Tx2 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx2 für die nächste Aussendung wählen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12209"/>
         <source>Select Tx3 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx3 für die nächste Aussendung wählen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12210"/>
         <source>Select Tx4 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx4 für die nächste Aussendung wählen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12211"/>
         <source>Select Tx5 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx5 für die nächste Aussendung wählen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12212"/>
         <source>Select Tx6 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx6 für die nächste Aussendung wählen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12213"/>
         <source>Transmit Tx1 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx1 jetzt senden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12214"/>
         <source>Transmit Tx2 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx2 jetzt senden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12215"/>
         <source>Transmit Tx3 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx3 jetzt senden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12216"/>
         <source>Transmit Tx4 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx4 jetzt senden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12217"/>
         <source>Transmit Tx5 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx5 jetzt senden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12218"/>
         <source>Transmit Tx6 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx6 jetzt senden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18732"/>
         <source>Ignore list</source>
-        <translation type="unfinished"></translation>
+        <translation>Ignorierliste</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18734"/>
         <source>One callsign per line. You can add, remove or paste a list: commas and spaces also work as separators. Matching is exact (ignoring K1ABC does not hide WK1ABC). No length limit. Portable callsigns are allowed: IC8TEM also hides IC8TEM/P and F/IC8TEM, IC8TEM/P hides only IC8TEM/P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein Rufzeichen pro Zeile. Sie können eine Liste ergänzen, kürzen oder einfügen: Kommas und Leerzeichen gelten ebenfalls als Trennzeichen. Der Vergleich ist exakt (K1ABC zu ignorieren blendet WK1ABC nicht aus). Keine Längenbegrenzung. Portabel-Rufzeichen sind erlaubt: IC8TEM blendet auch IC8TEM/P und F/IC8TEM aus, IC8TEM/P nur IC8TEM/P.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18741"/>
@@ -10446,92 +10471,92 @@ ist bereits in CALL3.TXT vorhanden. Möchten Sie den Eintrag ersetzen?</translat
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6344"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8149"/>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Abbrechen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18765"/>
         <source>Ignore list: %1 callsigns</source>
-        <translation type="unfinished"></translation>
+        <translation>Ignorierliste: %1 Rufzeichen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18778"/>
         <source>CALL3.TXT updated: </source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT aktualisiert: </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18778"/>
         <source>CALL3.TXT not updated: </source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT nicht aktualisiert: </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18781"/>
         <source>CALL3.TXT updated</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT aktualisiert</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18782"/>
         <source>CALL3.TXT not updated</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT nicht aktualisiert</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18793"/>
         <source>Updating CALL3.TXT...</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT wird aktualisiert...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18833"/>
         <source>cycles %1, sensitivity %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Zyklen %1, Empfindlichkeit %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18834"/>
         <source>, candidates %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>, Kandidaten %1%</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18839"/>
         <source>depth %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Tiefe %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18843"/>
         <source>Decoder back to your settings (last decode %1 s)</source>
-        <translation type="unfinished"></translation>
+        <translation>Decoder wieder auf Ihren Einstellungen (letzte Dekodierung %1 s)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18844"/>
         <source>PC at its limit (decode %1 s of %2 s available): decoder reduced to %3</source>
-        <translation type="unfinished"></translation>
+        <translation>PC an der Grenze (Dekodierung %1 s von %2 s verfügbar): Decoder reduziert auf %3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18846"/>
         <source>Headroom available (decode %1 s): decoder raised to %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Reserve vorhanden (Dekodierung %1 s): Decoder erhöht auf %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18877"/>
         <source>enough memory again: everything as before</source>
-        <translation type="unfinished"></translation>
+        <translation>wieder genug Speicher: alles wie vorher</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18878"/>
         <source>waterfall drawn by the CPU</source>
-        <translation type="unfinished"></translation>
+        <translation>Wasserfall von der CPU gezeichnet</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18879"/>
         <source>waterfall by the CPU and single-thread FT8 decoder</source>
-        <translation type="unfinished"></translation>
+        <translation>Wasserfall von der CPU und FT8-Decoder mit nur einem Thread</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18880"/>
         <source>waterfall by the CPU, single-thread FT8 decoder, G7VRD paused</source>
-        <translation type="unfinished"></translation>
+        <translation>Wasserfall von der CPU, FT8-Decoder mit nur einem Thread, G7VRD pausiert</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18881"/>
         <source>Free RAM %1 MB: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Freier RAM %1 MB: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="364"/>
@@ -10546,22 +10571,22 @@ ist bereits in CALL3.TXT vorhanden. Möchten Sie den Eintrag ersetzen?</translat
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="825"/>
         <source>All Decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle Dekodierungen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="825"/>
         <source>QSO Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO-Frequenz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13906"/>
         <source>Tune drive </source>
-        <translation type="unfinished"></translation>
+        <translation>Tune-Pegel </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13908"/>
         <source>Transmit drive </source>
-        <translation type="unfinished"></translation>
+        <translation>Sendepegel </translation>
     </message>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="10"/>
@@ -10637,1464 +10662,1470 @@ ist bereits in CALL3.TXT vorhanden. Möchten Sie den Eintrag ersetzen?</translat
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="728"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4561"/>
         <source>UTC · dB · DT · Freq · Message</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC · dB · DT · Freq · Nachricht</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="730"/>
         <source>for me and QSO in progress</source>
-        <translation type="unfinished"></translation>
+        <translation>für mich und laufendes QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="749"/>
         <source>Decodes in the last period · when the decoder delivered them, counted from the end of the period (average) · average DT of the decoded stations</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekodierungen der letzten Periode · wann der Decoder sie geliefert hat, ab Periodenende gezählt (Mittelwert) · mittlere DT der dekodierten Stationen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="763"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>Löschen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="767"/>
         <source>Clear the Band activity window (the decodes stay in ALL.TXT)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fenster Bandaktivität leeren (die Dekodierungen bleiben in ALL.TXT)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="768"/>
         <source>Clear the RX frequency window (the decodes stay in ALL.TXT)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fenster Rx-Frequenz leeren (die Dekodierungen bleiben in ALL.TXT)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="781"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4563"/>
         <source>Band activity</source>
-        <translation type="unfinished"></translation>
+        <translation>Bandaktivität</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="846"/>
         <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Left click on a digit lowers it by one, right click raises it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dial-Frequenz — hier das Mausrad drehen, um sie zu ändern: über einer Ziffer ändert es diese Ziffer, sonst ±1 kHz. Linksklick auf eine Ziffer verringert sie um eins, Rechtsklick erhöht sie.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="860"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="922"/>
         <source>%1 UTC · %2 · %3 s</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 UTC · %2 · %3 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="860"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="923"/>
         <source>2nd odd</source>
-        <translation type="unfinished"></translation>
+        <translation>2. ungerade</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="862"/>
         <source>UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC-Zeit und T/R-Periode: rot = Sendung läuft, grün = meine Sendeperiode, grau = Empfang</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="874"/>
         <source>Seconds of the minute at which I transmit (Tx even/1st sets them)</source>
-        <translation type="unfinished"></translation>
+        <translation>Sekunden der Minute, in denen ich sende (bestimmt durch Tx gerade/1.)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="875"/>
         <source>UTC time of this PC</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC-Zeit dieses PCs</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="897"/>
         <source>even min</source>
-        <translation type="unfinished"></translation>
+        <translation>gerade Min</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="897"/>
         <source>odd min</source>
-        <translation type="unfinished"></translation>
+        <translation>ungerade Min</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="923"/>
         <source>1st even</source>
-        <translation type="unfinished"></translation>
+        <translation>1. gerade</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="936"/>
         <source>Radio profile</source>
-        <translation type="unfinished"></translation>
+        <translation>Funkgeräteprofil</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="939"/>
         <source>Saved configurations (Configuration menu): choosing one activates it</source>
-        <translation type="unfinished"></translation>
+        <translation>Gespeicherte Konfigurationen (Menü Konfiguration): Auswahl aktiviert sie</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="949"/>
         <source>Instance: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Instanz: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="966"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4733"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5763"/>
         <source>Locator</source>
-        <translation type="unfinished"></translation>
+        <translation>Locator</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1002"/>
         <source>Enable TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TX aktivieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1003"/>
         <source>Halt TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TX stoppen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1004"/>
         <source>Monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>Monitor</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1037"/>
         <source>Tune duration</source>
-        <translation type="unfinished"></translation>
+        <translation>Tune-Dauer</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune for %1 s</source>
-        <translation type="unfinished"></translation>
+        <translation>Tune für %1 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune until stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>Tune bis zum Stoppen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1056"/>
         <source>Tune power: use the Vol TX slider</source>
-        <translation type="unfinished"></translation>
+        <translation>Tune-Leistung: Regler Vol TX verwenden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
         <source>Hunt W&amp;&amp;P+</source>
-        <translation type="unfinished"></translation>
+        <translation>Jagd W&amp;&amp;P+</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1177"/>
         <source>Hunt W&amp;P+ (from WSJT-Z): Pounce, priority queue, Auto Call Next, Auto CQ, Auto Answer. Off = NBMODES behaves as before</source>
-        <translation type="unfinished"></translation>
+        <translation>Jagd W&amp;P+ (aus WSJT-Z): Pounce, Prioritätswarteschlange, Auto Call Next, Auto CQ, Auto Answer. Aus = NBMODES verhält sich wie bisher</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1197"/>
         <source>button</source>
-        <translation type="unfinished"></translation>
+        <translation>Schaltfläche</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1201"/>
         <source>Hunt W&amp;P+ options</source>
-        <translation type="unfinished"></translation>
+        <translation>Optionen Jagd W&amp;P+</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1239"/>
         <source>Watchdog TX</source>
-        <translation type="unfinished"></translation>
+        <translation>Watchdog TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1243"/>
         <source> min</source>
-        <translation type="unfinished"></translation>
+        <translation> min</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1244"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3108"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3112"/>
         <source>off</source>
-        <translation type="unfinished"></translation>
+        <translation>aus</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1246"/>
         <source>TX watchdog: stops transmitting after this many minutes without operator activity (0 = off)</source>
-        <translation type="unfinished"></translation>
+        <translation>TX-Watchdog: beendet die Sendung nach so vielen Minuten ohne Bedieneraktivität (0 = aus)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1321"/>
         <source>Vol RX</source>
-        <translation type="unfinished"></translation>
+        <translation>Vol RX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1330"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1358"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1395"/>
         <source> dB</source>
-        <translation type="unfinished"></translation>
+        <translation> dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1332"/>
         <source>Receive volume in dB: type a value or use the slider</source>
-        <translation type="unfinished"></translation>
+        <translation>Empfangslautstärke in dB: Wert eingeben oder Schieberegler verwenden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1350"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6672"/>
         <source>AGC</source>
-        <translation type="unfinished"></translation>
+        <translation>AGC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1355"/>
         <source>Software RX attenuation 0…−80 dB, stored per band: use it when the radio&apos;s AGC cannot be lowered over CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>Software-RX-Dämpfung 0…−80 dB, pro Band gespeichert: verwenden, wenn sich die AGC des Funkgeräts nicht per CAT herunterregeln lässt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1359"/>
         <source>RX attenuation in dB: type a value or use the slider</source>
-        <translation type="unfinished"></translation>
+        <translation>RX-Dämpfung in dB: Wert eingeben oder Schieberegler verwenden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1397"/>
         <source>TX attenuation in dB: type a value or use the slider</source>
-        <translation type="unfinished"></translation>
+        <translation>TX-Dämpfung in dB: Wert eingeben oder Schieberegler verwenden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1488"/>
         <source>Noise blanker NB2 (with and without)</source>
-        <translation type="unfinished"></translation>
+        <translation>Noise Blanker NB2 (mit und ohne)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1489"/>
         <source>FT8: after the normal decode, impulses (sparks, power lines, ignition) are blanked in a copy of the audio and decoded again; only new messages are added.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8: Nach der normalen Dekodierung werden Impulse (Funken, Stromleitungen, Zündungen) in einer Kopie des Audios ausgetastet und erneut dekodiert; nur neue Nachrichten werden hinzugefügt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1502"/>
         <source>Drift recovery ±2 Hz/s (from 144 MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>Drift-Korrektur ±2 Hz/s (ab 144 MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1503"/>
         <source>FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) is not decoded, NBMODES looks for a linear drift up to ±2 Hz/s, corrects it and decodes again. Lines recovered this way end with &quot;d&quot;. Method of MadModem by IZ6NNH.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8, ab 144 MHz aufwärts: Wird der DX (oder, ohne DX-Rufzeichen, ein Signal nahe der RX-Frequenz) nicht dekodiert, sucht NBMODES eine lineare Drift bis ±2 Hz/s, korrigiert sie und dekodiert erneut. So gewonnene Zeilen enden mit &quot;d&quot;. Methode von MadModem von IZ6NNH.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1517"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1720"/>
         <source>AP history</source>
-        <translation type="unfinished"></translation>
+        <translation>AP-Verlauf</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1518"/>
         <source>FT8: a priori decoding with the callsigns already heard (JTDX hint decoding).</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8: A-priori-Dekodierung mit bereits gehörten Rufzeichen (Hint-Dekodierung von JTDX).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1530"/>
         <source>Depth</source>
-        <translation type="unfinished"></translation>
+        <translation>Tiefe</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1551"/>
         <source>DXCC, grid and continent filters on Band activity (filtered lines stay in ALL.TXT)</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC-, Locatorfeld- und Kontinentfilter für Bandaktivität (gefilterte Zeilen bleiben in ALL.TXT)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1558"/>
         <source>Filters…</source>
-        <translation type="unfinished"></translation>
+        <translation>Filter…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1559"/>
         <source>Hide, ignore or highlight stations by continent, worked status and lists</source>
-        <translation type="unfinished"></translation>
+        <translation>Stationen nach Kontinent, Gearbeitet-Status und Listen ausblenden, ignorieren oder hervorheben</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1567"/>
         <source>Only LoTW stations</source>
-        <translation type="unfinished"></translation>
+        <translation>Nur LoTW-Stationen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1576"/>
         <source>Hide worked before</source>
-        <translation type="unfinished"></translation>
+        <translation>Bereits gearbeitete ausblenden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1577"/>
         <source>Hides stations already worked on this band (same option as in the Filters window).</source>
-        <translation type="unfinished"></translation>
+        <translation>Blendet auf diesem Band bereits gearbeitete Stationen aus (dieselbe Option wie im Fenster Filter).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1584"/>
         <source>Worked = whole band group (HF / VHF-up)</source>
-        <translation type="unfinished"></translation>
+        <translation>Gearbeitet = ganze Bandgruppe (KW / ab UKW)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1585"/>
         <source>A station worked on any HF band (1.8-28 MHz) counts as worked on all HF bands; the same for 50 MHz and up. Used by Hide/Ignore worked before and by the new-call colours. From 50 MHz up a station that is a new DXCC or a new locator on this band is never counted as worked. 8 m (40 MHz) stays band by band.</source>
-        <translation type="unfinished"></translation>
+        <translation>Eine auf einem beliebigen KW-Band (1,8-28 MHz) gearbeitete Station gilt auf allen KW-Bändern als gearbeitet; ebenso ab 50 MHz aufwärts. Gilt für Bereits gearbeitete ausblenden/ignorieren und für die Farben neuer Rufzeichen. Ab 50 MHz zählt eine Station, die auf diesem Band ein neues DXCC oder ein neuer Locator ist, nie als gearbeitet. 8 m (40 MHz) bleibt bandweise.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1606"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1610"/>
         <source>Locators and DXCC…</source>
-        <translation type="unfinished"></translation>
+        <translation>Locatoren und DXCC…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1607"/>
         <source>Map of the locators and DXCC entities heard and worked</source>
-        <translation type="unfinished"></translation>
+        <translation>Karte der gehörten und gearbeiteten Locatoren und DXCC-Gebiete</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1614"/>
         <source>Filters: DXCC, grids, continents…</source>
-        <translation type="unfinished"></translation>
+        <translation>Filter: DXCC, Locatorfelder, Kontinente…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1652"/>
         <source>Decode ▾</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekodierung ▾</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1653"/>
         <source>Decoders in use and their CPU load; choose which ones to run</source>
-        <translation type="unfinished"></translation>
+        <translation>Verwendete Decoder und ihre CPU-Last; wählen, welche laufen sollen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1701"/>
         <source>Depth (only one)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tiefe (nur eine)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1710"/>
         <source>quick decode</source>
-        <translation type="unfinished"></translation>
+        <translation>schnelle Dekodierung</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1712"/>
         <source>more passes and AP</source>
-        <translation type="unfinished"></translation>
+        <translation>mehr Durchläufe und AP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1718"/>
         <source>False decode filter</source>
-        <translation type="unfinished"></translation>
+        <translation>Filter für Falschdekodierungen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1718"/>
         <source>JTDX rules: discarded ones marked in ALL.TXT</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX-Regeln: verworfene in ALL.TXT markiert</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1720"/>
         <source>callsigns heard recently</source>
-        <translation type="unfinished"></translation>
+        <translation>kürzlich gehörte Rufzeichen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1721"/>
         <source>coming in the next versions</source>
-        <translation type="unfinished"></translation>
+        <translation>kommt in den nächsten Versionen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1724"/>
         <source>SD decoder (MSHV)</source>
-        <translation type="unfinished"></translation>
+        <translation>SD-Decoder (MSHV)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1724"/>
         <source>FT8, in the QSO with the DX · always on</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8, im QSO mit dem DX · immer aktiv</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1725"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1727"/>
         <source>always on</source>
-        <translation type="unfinished"></translation>
+        <translation>immer aktiv</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1726"/>
         <source>superldpc + OSD (Decodium)</source>
-        <translation type="unfinished"></translation>
+        <translation>superldpc + OSD (Decodium)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1726"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4/FT2, OSD-Ordnung 0–3 · immer aktiv</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1728"/>
         <source>Double noise blanker</source>
-        <translation type="unfinished"></translation>
+        <translation>Doppelter Noise Blanker</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1728"/>
         <source>decode with and without NB, then merge</source>
-        <translation type="unfinished"></translation>
+        <translation>mit und ohne NB dekodieren, dann zusammenführen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1729"/>
         <source>Drift recovery (MadModem)</source>
-        <translation type="unfinished"></translation>
+        <translation>Drift-Korrektur (MadModem)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1729"/>
         <source>from 144 MHz up · max ±2 Hz/s · quadratic dechirp</source>
-        <translation type="unfinished"></translation>
+        <translation>ab 144 MHz aufwärts · max. ±2 Hz/s · quadratisches Dechirp</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1730"/>
         <source>Multiple FTOL Q65</source>
-        <translation type="unfinished"></translation>
+        <translation>Mehrfach-FTOL Q65</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1730"/>
         <source>narrow windows: 4 (1–8)</source>
-        <translation type="unfinished"></translation>
+        <translation>schmale Fenster: 4 (1–8)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1732"/>
         <source>Dual listening SDR + radio</source>
-        <translation type="unfinished"></translation>
+        <translation>Doppelempfang SDR + Funkgerät</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1732"/>
         <source>doubles the load</source>
-        <translation type="unfinished"></translation>
+        <translation>verdoppelt die Last</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1747"/>
         <source>✓ on · ☐ off · ▮ CPU load: lightest at the top, heaviest at the bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>✓ an · ☐ aus · ▮ CPU-Last: oben die leichtesten, unten die schwersten</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1768"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3065"/>
         <source>Q65 Pile-up</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65 Pile-up</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1778"/>
         <source>Multi Answer options</source>
-        <translation type="unfinished"></translation>
+        <translation>Optionen Multi Answer</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1788"/>
         <source>#  Freq  Call    Loc   El  Age</source>
-        <translation type="unfinished"></translation>
+        <translation>#  Freq  Call    Loc   El  Alter</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1801"/>
         <source>Fox: stations in QSO (▶) and Hounds in the queue, in order</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox: Stationen im QSO (▶) und Hounds in der Warteschlange, der Reihe nach</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1819"/>
         <source>Multi Answer: ▶ station in QSO, then the queue of who calls me (order chosen in the options). Double click: answer now · Ctrl+click: remove · right click: close slot, remove from the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer: ▶ Station im QSO, dann die Warteschlange der Anrufer (Reihenfolge in den Optionen gewählt). Doppelklick: sofort antworten · Strg+Klick: entfernen · Rechtsklick: Slot schließen, aus der Warteschlange entfernen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1870"/>
         <source>Click: answer with Tx3 (R + locator) · Ctrl+click: remove from the list · # = has copied you</source>
-        <translation type="unfinished"></translation>
+        <translation>Klick: mit Tx3 antworten (R + Locator) · Strg+Klick: aus der Liste entfernen · # = hat Sie empfangen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1878"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3086"/>
         <source>Lists: Q65 Pile-up and Multi Answer (Decode menu) · Hound queue when you are Fox</source>
-        <translation type="unfinished"></translation>
+        <translation>Listen: Q65 Pile-up und Multi Answer (Menü Dekodierung) · Hound-Warteschlange, wenn Sie Fox sind</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1893"/>
         <source>Status</source>
-        <translation type="unfinished"></translation>
+        <translation>Status</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1907"/>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
-        <translation type="unfinished"></translation>
+        <translation>Audio-Eingangspegel auf der WSJT-X-Skala, über einige Sekunden gemittelt. Ideal bei ruhigem Band: etwa 20-45 dB. Rot: zu niedrig (schwache Signale gehen verloren) oder zu hoch (Übersteuerung, Dekodierungen gehen für alle verloren).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1933"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5772"/>
         <source>Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>Funkgerät</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1934"/>
         <source>TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1935"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4377"/>
         <source>Power</source>
-        <translation type="unfinished"></translation>
+        <translation>Leistung</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1936"/>
         <source>Activity</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktivität</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1937"/>
         <source>Last TX</source>
-        <translation type="unfinished"></translation>
+        <translation>Letzte TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1938"/>
         <source>Doppler</source>
-        <translation type="unfinished"></translation>
+        <translation>Doppler</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1939"/>
         <source>Network</source>
-        <translation type="unfinished"></translation>
+        <translation>Netzwerk</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1940"/>
         <source>Audio</source>
-        <translation type="unfinished"></translation>
+        <translation>Audio</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1975"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6004"/>
         <source>FT8 Activity</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1982"/>
         <source>Clear the Activity scoreboard (QSOs and multipliers)</source>
-        <translation type="unfinished"></translation>
+        <translation>Activity-Punktestand löschen (QSOs und Multiplikatoren)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1993"/>
         <source>Show all stations</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle Stationen anzeigen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1994"/>
         <source>Turn off the LoTW-only, Filters and Hide-worked filters so every station shows and counts.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Filter Nur LoTW, Filter und Bereits gearbeitete ausblenden abschalten, damit jede Station angezeigt und gezählt wird.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2033"/>
         <source>Bands and modes on the right</source>
-        <translation type="unfinished"></translation>
+        <translation>Bänder und Modes rechts</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2035"/>
         <source>Choose where the band and mode pills go: along the top, or down the right side (not both)</source>
-        <translation type="unfinished"></translation>
+        <translation>Wählen, wo die Band- und Mode-Schaltflächen stehen: oben oder rechts am Rand (nicht beides)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2055"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4470"/>
         <source>Legend:</source>
-        <translation type="unfinished"></translation>
+        <translation>Legende:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2056"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4480"/>
         <source>● LoTW user</source>
-        <translation type="unfinished"></translation>
+        <translation>● LoTW-Nutzer</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2059"/>
         <source>calls you</source>
-        <translation type="unfinished"></translation>
+        <translation>ruft Sie</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2060"/>
         <source>your QSO partner</source>
-        <translation type="unfinished"></translation>
+        <translation>Ihr QSO-Partner</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2064"/>
         <source>End-of-line marker: red = the message is addressed to you, blue = it comes from the station of the QSO in progress. Turn it off in Settings › Notifications › Markers.</source>
-        <translation type="unfinished"></translation>
+        <translation>Markierung am Zeilenende: rot = die Nachricht ist an Sie gerichtet, blau = sie kommt von der Station des laufenden QSOs. Abschaltbar unter Einstellungen › Benachrichtigungen › Markierungen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2068"/>
         <source>d recovered with drift</source>
-        <translation type="unfinished"></translation>
+        <translation>d mit Drift-Korrektur gewonnen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2069"/>
         <source>S only from the SDR (dual listening)</source>
-        <translation type="unfinished"></translation>
+        <translation>S nur vom SDR (Doppelempfang)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2070"/>
         <source>AP2 = a priori</source>
-        <translation type="unfinished"></translation>
+        <translation>AP2 = a priori</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2071"/>
         <source># = has copied you (Pile-up)</source>
-        <translation type="unfinished"></translation>
+        <translation># = hat Sie empfangen (Pile-up)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2072"/>
         <source>L = late (3rd FT8 decode)</source>
-        <translation type="unfinished"></translation>
+        <translation>L = spät (3. FT8-Dekodierung)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2077"/>
         <source>⚑ Report a problem</source>
-        <translation type="unfinished"></translation>
+        <translation>⚑ Problem melden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2078"/>
         <source>Creates a zip with the detailed log of the last 15 minutes, the recent ALL.TXT and a screenshot of every open window, to send to Claude. Nothing is sent automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation>Erstellt eine ZIP-Datei mit dem ausführlichen Log der letzten 15 Minuten, der aktuellen ALL.TXT und einem Screenshot jedes offenen Fensters, zum Senden an Claude. Es wird nichts automatisch gesendet.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2089"/>
         <source>UTC time of this PC and its offset from the NTP server (right click: choose the server)</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC-Zeit dieses PCs und ihre Abweichung vom NTP-Server (Rechtsklick: Server wählen)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2095"/>
         <source>NTP server</source>
-        <translation type="unfinished"></translation>
+        <translation>NTP-Server</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2095"/>
         <source>NTP server to compare the PC clock with:</source>
-        <translation type="unfinished"></translation>
+        <translation>NTP-Server, mit dem die PC-Uhr verglichen wird:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2118"/>
         <source>PC clock offset from %1: %2 s (positive = PC ahead). FT8 needs it within ±0.5 s.</source>
-        <translation type="unfinished"></translation>
+        <translation>Abweichung der PC-Uhr von %1: %2 s (positiv = PC geht vor). FT8 braucht sie innerhalb ±0,5 s.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2120"/>
         <source>NTP server %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>NTP-Server %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2120"/>
         <source>waiting</source>
-        <translation type="unfinished"></translation>
+        <translation>wartet</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2148"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3833"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3880"/>
         <source>Wednesday FT8 Activity</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity am Mittwoch</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2150"/>
         <source>Worked before only since the start of the evening, no double slot or SMSG, CALL3.TXT check and all updates</source>
-        <translation type="unfinished"></translation>
+        <translation>Bereits gearbeitet nur seit Beginn des Abends, kein Doppel-Slot oder SMSG, Prüfung von CALL3.TXT und alle Aktualisierungen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2162"/>
         <source>Stop TX above SWR</source>
-        <translation type="unfinished"></translation>
+        <translation>TX oberhalb SWR stoppen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2177"/>
         <source>(off on bands with a transverter; needs Settings › Radio › check SWR)</source>
-        <translation type="unfinished"></translation>
+        <translation>(aus auf Bändern mit Transverter; erfordert Einstellungen › Funkgerät › SWR prüfen)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2179"/>
         <source>Lower Vol TX when the radio&apos;s ALC works</source>
-        <translation type="unfinished"></translation>
+        <translation>Vol TX senken, wenn die ALC des Funkgeräts arbeitet</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2194"/>
         <source>Spectrum controls</source>
-        <translation type="unfinished"></translation>
+        <translation>Spektrum-Bedienelemente</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2214"/>
         <source>rigctld server for other programs (127.0.0.1:%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>rigctld-Server für andere Programme (127.0.0.1:%1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2217"/>
         <source>Loggers and other programs use Hamlib model 2 (NET rigctl) on this address: they read and set NBMODES&apos; frequency without opening the radio&apos;s CAT port. PTT stays with NBMODES.</source>
-        <translation type="unfinished"></translation>
+        <translation>Logprogramme und andere Programme verwenden Hamlib-Modell 2 (NET rigctl) an dieser Adresse: sie lesen und setzen die Frequenz von NBMODES, ohne den CAT-Port des Funkgeräts zu öffnen. PTT bleibt bei NBMODES.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2225"/>
         <source>rigctld server</source>
-        <translation type="unfinished"></translation>
+        <translation>rigctld-Server</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2225"/>
         <source>Port %1 is already in use (is another rigctld running?)</source>
-        <translation type="unfinished"></translation>
+        <translation>Port %1 ist bereits belegt (läuft ein anderes rigctld?)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2245"/>
         <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI-Server für andere Programme (ws://127.0.0.1:%1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2248"/>
         <source>Programs that only speak TCI connect here: they read and set NBMODES&apos; frequency. Transmission stays with NBMODES.</source>
-        <translation type="unfinished"></translation>
+        <translation>Programme, die nur TCI sprechen, verbinden sich hier: sie lesen und setzen die Frequenz von NBMODES. Das Senden bleibt bei NBMODES.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2256"/>
         <source>TCI server</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI-Server</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2256"/>
         <source>Port %1 is already in use</source>
-        <translation type="unfinished"></translation>
+        <translation>Port %1 ist bereits belegt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2321"/>
         <source>Complete automatic test…</source>
-        <translation type="unfinished"></translation>
+        <translation>Vollständiger automatischer Test…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2322"/>
         <source>Runs alone, without the radio and never transmitting: decoders (also against JTDX), LIVETROPOVHF data, updates, windows with screenshots; report and zip in C:\nbtests.</source>
-        <translation type="unfinished"></translation>
+        <translation>Läuft selbstständig, ohne Funkgerät und ohne jemals zu senden: Decoder (auch gegen JTDX), LIVETROPOVHF-Daten, Aktualisierungen, Fenster mit Screenshots; Bericht und ZIP in C:\nbtests.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2325"/>
         <source>Complete automatic test</source>
-        <translation type="unfinished"></translation>
+        <translation>Vollständiger automatischer Test</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2326"/>
         <source>The test runs alone for some minutes and never transmits. Enable Tx is switched off. Start?</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Test läuft einige Minuten selbstständig und sendet nie. TX aktivieren wird ausgeschaltet. Starten?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2331"/>
         <source>Report a problem…</source>
-        <translation type="unfinished"></translation>
+        <translation>Problem melden…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2343"/>
         <source>Resources (RAM and CPU)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Ressourcen (RAM und CPU)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2383"/>
         <source>Warning: NBMODES is using %1% of the RAM and %2% of the CPU of this PC (alarm at %3%, see Help › Resources)</source>
-        <translation type="unfinished"></translation>
+        <translation>Achtung: NBMODES nutzt %1% des RAM und %2% der CPU dieses PCs (Alarm bei %3%, siehe Hilfe › Ressourcen)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2428"/>
         <source>Keep saved WAV files</source>
-        <translation type="unfinished"></translation>
+        <translation>Gespeicherte WAV-Dateien behalten</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
         <source>%1 days</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 Tage</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
         <source>Forever</source>
-        <translation type="unfinished"></translation>
+        <translation>Für immer</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2460"/>
         <source>SDR receive source…</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR-Empfangsquelle…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2521"/>
         <source>HF wide listening (SDR)…</source>
-        <translation type="unfinished"></translation>
+        <translation>KW-Breitbandempfang (SDR)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2533"/>
         <source>MSK144 double decode (WSJT-X + MSHV) — experimental</source>
-        <translation type="unfinished"></translation>
+        <translation>MSK144 Doppeldekodierung (WSJT-X + MSHV) — experimentell</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2554"/>
         <source>Import settings from WSJT-X / JTDX / MSHV…</source>
-        <translation type="unfinished"></translation>
+        <translation>Einstellungen aus WSJT-X / JTDX / MSHV importieren…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2570"/>
         <source>Q65 Pile-up (EME DXpedition)</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65 Pile-up (EME-DXpedition)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2586"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3065"/>
         <source>Multi Answer</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2588"/>
         <source>Answers in turn whoever calls me after my CQ, without CQ in between (MSHV protocol)</source>
-        <translation type="unfinished"></translation>
+        <translation>Antwortet der Reihe nach allen, die mich nach meinem CQ rufen, ohne CQ dazwischen (MSHV-Protokoll)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2591"/>
         <source>Multi Answer options…</source>
-        <translation type="unfinished"></translation>
+        <translation>Optionen Multi Answer…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2601"/>
         <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation type="unfinished"></translation>
+        <translation>Späte Phase FT8/FT4 (3. Dekodierung: beta8, MSHV, Decodium)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2603"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nach der endgültigen Dekodierung wird dasselbe Audio während der nächsten Periode von einem separaten Decoder erneut dekodiert; neue Zeilen erscheinen mit L (spät) markiert, nur nach dem Falschdekodierungsfilter, und starten nie die Auto-Sequenz. Wird automatisch übersprungen, wenn der PC keine freie Zeit hat.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2662"/>
         <source>Wanted (W&amp;P) and DXpedition lists…</source>
-        <translation type="unfinished"></translation>
+        <translation>Listen Gesucht (W&amp;P) und DXpedition…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2666"/>
         <source>Wanted and DXpedition</source>
-        <translation type="unfinished"></translation>
+        <translation>Gesucht und DXpedition</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2669"/>
         <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein Eintrag pro Zeile: ein Rufzeichen (K1ABC), ein Präfix mit Sternchen (3Y*), ein DXCC-Gebiet in Anführungszeichen (&quot;Bouvet&quot;) oder ein 4-stelliger Locator (JN70). Ihre Dekodierungen erhalten die Farbe Gesucht oder DXpedition (Einstellungen › Farben).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2676"/>
         <source>Wanted (W&amp;P)</source>
-        <translation type="unfinished"></translation>
+        <translation>Gesucht (W&amp;P)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2681"/>
         <source>DXpedition</source>
-        <translation type="unfinished"></translation>
+        <translation>DXpedition</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2688"/>
         <source>Remove an entry from the Wanted list when its QSO is logged (callsign, country, locator; prefixes with * stay)</source>
-        <translation type="unfinished"></translation>
+        <translation>Einen Eintrag aus der Gesucht-Liste entfernen, wenn sein QSO geloggt wird (Rufzeichen, Land, Locator; Präfixe mit * bleiben)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2717"/>
         <source>Import QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation>QSOs importieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2718"/>
         <source>From the QLog database…</source>
-        <translation type="unfinished"></translation>
+        <translation>Aus der QLog-Datenbank…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2719"/>
         <source>From the Log4OM 2 database…</source>
-        <translation type="unfinished"></translation>
+        <translation>Aus der Log4OM-2-Datenbank…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2720"/>
         <source>From the KLog database…</source>
-        <translation type="unfinished"></translation>
+        <translation>Aus der KLog-Datenbank…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2721"/>
         <source>From the PyQSO database…</source>
-        <translation type="unfinished"></translation>
+        <translation>Aus der PyQSO-Datenbank…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2722"/>
         <source>From CQRLOG…</source>
-        <translation type="unfinished"></translation>
+        <translation>Aus CQRLOG…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2723"/>
         <source>From another SQLite logbook…</source>
-        <translation type="unfinished"></translation>
+        <translation>Aus einem anderen SQLite-Logbuch…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2724"/>
         <source>From an ADIF file (any logbook)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Aus einer ADIF-Datei (beliebiges Logbuch)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2727"/>
         <source>Guided reconfiguration…</source>
-        <translation type="unfinished"></translation>
+        <translation>Geführte Neukonfiguration…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2737"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3990"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3992"/>
         <source>Acceptance tests</source>
-        <translation type="unfinished"></translation>
+        <translation>Abnahmetests</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2748"/>
         <source>JTDX in parallel (comparison)</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX parallel (Vergleich)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2750"/>
         <source>Opens JTDX with a copy of its settings without CAT and PTT, compares its decodes with NBMODES in the verbose log and restores everything on close</source>
-        <translation type="unfinished"></translation>
+        <translation>Öffnet JTDX mit einer Kopie seiner Einstellungen ohne CAT und PTT, vergleicht seine Dekodierungen mit NBMODES im ausführlichen Log und stellt beim Schließen alles wieder her</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2906"/>
         <source>Go to the %1 band on the frequency of the current mode (frequencies: File › Settings › Frequencies)</source>
-        <translation type="unfinished"></translation>
+        <translation>Zum %1-Band auf die Frequenz des aktuellen Modes wechseln (Frequenzen: Datei › Einstellungen › Frequenzen)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2907"/>
         <source>Message 1: his call, my call and my locator</source>
-        <translation type="unfinished"></translation>
+        <translation>Nachricht 1: sein Rufzeichen, mein Rufzeichen und mein Locator</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2908"/>
         <source>Message 2: report</source>
-        <translation type="unfinished"></translation>
+        <translation>Nachricht 2: Rapport</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2909"/>
         <source>Message 3: R plus report</source>
-        <translation type="unfinished"></translation>
+        <translation>Nachricht 3: R plus Rapport</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2910"/>
         <source>Message 4: RRR or RR73</source>
-        <translation type="unfinished"></translation>
+        <translation>Nachricht 4: RRR oder RR73</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2911"/>
         <source>Message 6: CQ (click the text to edit it)</source>
-        <translation type="unfinished"></translation>
+        <translation>Nachricht 6: CQ (zum Bearbeiten auf den Text klicken)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2912"/>
         <source>Noise blanker: percentage of the impulses to remove (0 = off)</source>
-        <translation type="unfinished"></translation>
+        <translation>Noise Blanker: Prozentsatz der zu entfernenden Impulse (0 = aus)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2913"/>
         <source>Serial number sent in contests</source>
-        <translation type="unfinished"></translation>
+        <translation>Im Contest gesendete laufende Nummer</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2914"/>
         <source>Lowest audio frequency searched by the decoder</source>
-        <translation type="unfinished"></translation>
+        <translation>Niedrigste vom Decoder durchsuchte Audiofrequenz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2915"/>
         <source>Highest audio frequency searched by the decoder</source>
-        <translation type="unfinished"></translation>
+        <translation>Höchste vom Decoder durchsuchte Audiofrequenz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2916"/>
         <source>Also answer stations already worked</source>
-        <translation type="unfinished"></translation>
+        <translation>Auch bereits gearbeiteten Stationen antworten</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2917"/>
         <source>Do not show the decodes containing my call in Band activity</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekodierungen mit meinem Rufzeichen nicht in Bandaktivität anzeigen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2918"/>
         <source>Show or hide the menu bar</source>
-        <translation type="unfinished"></translation>
+        <translation>Menüleiste ein- oder ausblenden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2919"/>
         <source>Transmission sequence among the stations (round robin)</source>
-        <translation type="unfinished"></translation>
+        <translation>Sendereihenfolge unter den Stationen (Round Robin)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2920"/>
         <source>WSPR transmit audio frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR-Sende-Audiofrequenz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2922"/>
         <source>Superfox: choose this slot</source>
-        <translation type="unfinished"></translation>
+        <translation>Superfox: diesen Slot wählen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2975"/>
         <source>Meteor scatter modes: AGC off</source>
-        <translation type="unfinished"></translation>
+        <translation>Meteor-Scatter-Modes: AGC aus</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2976"/>
         <source>In MS modes the radio&apos;s AGC must be off: it compresses pings and raises the noise.
 
 NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept the AGC command), or turn it off on the radio (Icom: AGC → OFF, by holding AGC). Then adjust Vol RX until the noise sits at 0 dB on the bar.</source>
-        <translation type="unfinished"></translation>
+        <translation>In MS-Modes muss die AGC des Funkgeräts aus sein: sie komprimiert die Pings und hebt das Rauschen an.
+
+NBMODES kann sie per CAT abschalten (Hamlib: IC-7300, IC-9700, IC-7610 und andere Geräte, die den AGC-Befehl annehmen), oder schalten Sie sie am Funkgerät ab (Icom: AGC → OFF, durch Gedrückthalten von AGC). Dann Vol RX einstellen, bis das Rauschen auf der Anzeige bei 0 dB liegt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2981"/>
         <source>Turn AGC off via CAT (also next times)</source>
-        <translation type="unfinished"></translation>
+        <translation>AGC per CAT abschalten (auch künftig)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2982"/>
         <source>Don&apos;t show again</source>
-        <translation type="unfinished"></translation>
+        <translation>Nicht mehr anzeigen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3002"/>
         <source>RX frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx-Frequenz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3003"/>
         <source>RX frequency · %1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx-Frequenz · %1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3042"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3093"/>
         <source>no radio</source>
-        <translation type="unfinished"></translation>
+        <translation>kein Funkgerät</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3054"/>
         <source>RX %1 · TX %2 MHz · at the radio %3</source>
-        <translation type="unfinished"></translation>
+        <translation>RX %1 · TX %2 MHz · am Funkgerät %3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3062"/>
         <source>multiple FTOL ±%1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>Mehrfach-FTOL ±%1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3062"/>
         <source>FTOL ±%1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>FTOL ±%1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3065"/>
         <source>Fox · Hounds</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox · Hounds</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3065"/>
         <source>Queues and lists</source>
-        <translation type="unfinished"></translation>
+        <translation>Warteschlangen und Listen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3085"/>
         <source>Fox: no Hound in the queue yet</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox: noch kein Hound in der Warteschlange</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3085"/>
         <source>Q65 Pile-up: callers appear here</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65 Pile-up: hier erscheinen die Anrufer</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3095"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5301"/>
         <source>connected</source>
-        <translation type="unfinished"></translation>
+        <translation>verbunden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3095"/>
         <source>not connected</source>
-        <translation type="unfinished"></translation>
+        <translation>nicht verbunden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3100"/>
         <source>delay %1 ms</source>
-        <translation type="unfinished"></translation>
+        <translation>Verzögerung %1 ms</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3107"/>
         <source>PSK %1 · LoTW %2</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK %1 · LoTW %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3108"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3112"/>
         <source>on</source>
-        <translation type="unfinished"></translation>
+        <translation>an</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3109"/>
         <source>%L1 users</source>
-        <translation type="unfinished"></translation>
+        <translation>%L1 Nutzer</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3109"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3113"/>
         <source>not loaded</source>
-        <translation type="unfinished"></translation>
+        <translation>nicht geladen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3111"/>
         <source>PSK Reporter %1 · LoTW %2</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK Reporter %1 · LoTW %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3113"/>
         <source>updated (%1 users)</source>
-        <translation type="unfinished"></translation>
+        <translation>aktualisiert (%1 Nutzer)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3121"/>
         <source>Astro window open</source>
-        <translation type="unfinished"></translation>
+        <translation>Astro-Fenster offen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3136"/>
         <source>the SDR</source>
-        <translation type="unfinished"></translation>
+        <translation>das SDR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3137"/>
         <source>the radio&apos;s TCI audio</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI-Audio des Funkgeräts</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3138"/>
         <source>sound card «%1»</source>
-        <translation type="unfinished"></translation>
+        <translation>Soundkarte «%1»</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3139"/>
         <source>none chosen</source>
-        <translation type="unfinished"></translation>
+        <translation>keine gewählt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3144"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3152"/>
         <source>No receive audio</source>
-        <translation type="unfinished"></translation>
+        <translation>Kein Empfangsaudio</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3145"/>
         <source>No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Seit %1 s kommt kein Audio von %2. Prüfen Sie den Eingang unter Einstellungen › Audio und ob das Funkgerät oder das virtuelle Kabel Audio sendet.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3289"/>
         <source>close</source>
-        <translation type="unfinished"></translation>
+        <translation>schließen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3563"/>
         <source>&amp;File</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Datei</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3564"/>
         <source>&amp;Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Konfiguration</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3568"/>
         <source>&amp;View</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ansicht</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3570"/>
         <source>&amp;Tools</source>
-        <translation type="unfinished"></translation>
+        <translation>E&amp;xtras</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3571"/>
         <source>&amp;Help</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Hilfe</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3605"/>
         <source>FT8/FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3606"/>
         <source>&amp;Accessories</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Zubehör</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3609"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8610"/>
         <source>EME</source>
-        <translation type="unfinished"></translation>
+        <translation>EME</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3610"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6310"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7251"/>
         <source>Aircraft scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>Aircraft Scatter</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3611"/>
         <source>Chat &amp;&amp; Cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>Chat &amp;&amp; Cluster</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3612"/>
         <source>Windows</source>
-        <translation type="unfinished"></translation>
+        <translation>Fenster</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3635"/>
         <source>Messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Nachrichten</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3660"/>
         <source>Click: transmit this message now · Right-click: next message to transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>Klick: diese Nachricht jetzt senden · Rechtsklick: als nächste zu sendende Nachricht</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3677"/>
         <source>Generate standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Standardnachrichten erzeugen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3773"/>
         <source>too low: raise the receiver or sound card level</source>
-        <translation type="unfinished"></translation>
+        <translation>zu niedrig: Pegel des Empfängers oder der Soundkarte erhöhen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3774"/>
         <source>low: a little more level would help</source>
-        <translation type="unfinished"></translation>
+        <translation>niedrig: etwas mehr Pegel wäre hilfreich</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3775"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6087"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3776"/>
         <source>high: lower it a little</source>
-        <translation type="unfinished"></translation>
+        <translation>hoch: etwas absenken</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3777"/>
         <source>too high: overload, lower the level</source>
-        <translation type="unfinished"></translation>
+        <translation>zu hoch: Übersteuerung, Pegel absenken</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3804"/>
         <source>CALL3.TXT not found</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT nicht gefunden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3821"/>
         <source>CALL3.TXT: %1 callsigns, %2 invalid callsigns, %3 invalid locators, %4 without locator, %5 duplicates</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT: %1 Rufzeichen, %2 ungültige Rufzeichen, %3 ungültige Locatoren, %4 ohne Locator, %5 Duplikate</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3835"/>
         <source>Start of the evening (UTC): earlier QSOs do not count as worked before.
 The log is not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Beginn des Abends (UTC): frühere QSOs zählen nicht als bereits gearbeitet.
+Das Log wird nicht verändert.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3864"/>
         <source>Worked before since %1 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>Bereits gearbeitet seit %1 UTC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3868"/>
         <source>LoTW user list: update started</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW-Nutzerliste: Aktualisierung gestartet</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3868"/>
         <source>LoTW user list: already up to date</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW-Nutzerliste: bereits aktuell</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3870"/>
         <source>CALL3.TXT: update started (separate summary when it finishes)</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT: Aktualisierung gestartet (eigene Zusammenfassung nach Abschluss)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3874"/>
         <source>G7VRD lookup of missing locators: on</source>
-        <translation type="unfinished"></translation>
+        <translation>G7VRD-Suche fehlender Locatoren: an</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3876"/>
         <source>Corrections from the cluster: come with the DX cluster window (rc4)</source>
-        <translation type="unfinished"></translation>
+        <translation>Korrekturen aus dem Cluster: kommen mit dem DX-Cluster-Fenster (rc4)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3878"/>
         <source>Double slot and SMSG: off (they come with Multi Answer, rc5)</source>
-        <translation type="unfinished"></translation>
+        <translation>Doppel-Slot und SMSG: aus (kommen mit Multi Answer, rc5)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3926"/>
         <source>writable folder %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ordner beschreibbar %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3927"/>
         <source>folder not writable %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ordner nicht beschreibbar %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3932"/>
         <source>CALL3.TXT missing (download it with Tools › updates)</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT fehlt (Download über Extras › Aktualisierungen)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3943"/>
         <source>decoder present: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Decoder vorhanden: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3944"/>
         <source>decoder not found or not executable: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Decoder nicht gefunden oder nicht ausführbar: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3954"/>
         <source>%1: TCI audio</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: TCI-Audio</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3957"/>
         <source>%1: no sound card chosen</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: keine Soundkarte gewählt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3964"/>
         <source>%1: «%2» is not connected</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: «%2» ist nicht angeschlossen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3965"/>
         <source>%1: «%2» does not accept 48 kHz 16 bit</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: «%2» unterstützt 48 kHz 16 Bit nicht</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3966"/>
         <source>%1: «%2» 48 kHz 16 bit</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: «%2» 48 kHz 16 Bit</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3980"/>
         <source>no radio chosen (CAT)</source>
-        <translation type="unfinished"></translation>
+        <translation>kein Funkgerät gewählt (CAT)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3981"/>
         <source>radio: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Funkgerät: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3987"/>
         <source>Acceptance tests: %1 OK, %2 warnings</source>
-        <translation type="unfinished"></translation>
+        <translation>Abnahmetests: %1 OK, %2 Warnungen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3994"/>
         <source>
 
 Details are in the verbose log (COLLAUDO lines).</source>
-        <translation type="unfinished"></translation>
+        <translation>
+
+Details stehen im ausführlichen Log (Zeilen COLLAUDO).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4001"/>
         <source>network: %1 reachable</source>
-        <translation type="unfinished"></translation>
+        <translation>Netzwerk: %1 erreichbar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4002"/>
         <source>network: %1 not resolved (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>Netzwerk: %1 nicht aufgelöst (%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4016"/>
         <source>QLog database</source>
-        <translation type="unfinished"></translation>
+        <translation>QLog-Datenbank</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4017"/>
         <source>SQLite database (*.db *.sqlite);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>SQLite-Datenbank (*.db *.sqlite);;Alle Dateien (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4021"/>
         <source>Log4OM 2 database</source>
-        <translation type="unfinished"></translation>
+        <translation>Log4OM-2-Datenbank</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4022"/>
         <source>Log4OM database (*.SQLite *.sqlite *.db);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Log4OM-Datenbank (*.SQLite *.sqlite *.db);;Alle Dateien (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4026"/>
         <source>KLog database</source>
-        <translation type="unfinished"></translation>
+        <translation>KLog-Datenbank</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4027"/>
         <source>KLog database (*.dat *.db *.sqlite);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>KLog-Datenbank (*.dat *.db *.sqlite);;Alle Dateien (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4031"/>
         <source>PyQSO database</source>
-        <translation type="unfinished"></translation>
+        <translation>PyQSO-Datenbank</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4032"/>
         <source>SQLite database (*.db *.sqlite *.pyqso);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>SQLite-Datenbank (*.db *.sqlite *.pyqso);;Alle Dateien (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4036"/>
         <source>SQLite logbook</source>
-        <translation type="unfinished"></translation>
+        <translation>SQLite-Logbuch</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4037"/>
         <source>SQLite database (*.db *.sqlite *.dat);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>SQLite-Datenbank (*.db *.sqlite *.dat);;Alle Dateien (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4045"/>
         <source>CQRLOG</source>
-        <translation type="unfinished"></translation>
+        <translation>CQRLOG</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4046"/>
         <source>CQRLOG connection — leave empty for the default socket, or enter host:port (e.g. 127.0.0.1:3306) or a UNIX socket path. CQRLOG must be open.</source>
-        <translation type="unfinished"></translation>
+        <translation>CQRLOG-Verbindung — leer lassen für den Standard-Socket, oder host:port (z. B. 127.0.0.1:3306) bzw. einen UNIX-Socket-Pfad eingeben. CQRLOG muss geöffnet sein.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4054"/>
         <source>ADIF file</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF-Datei</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4055"/>
         <source>ADIF (*.adi *.adif);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF (*.adi *.adif);;Alle Dateien (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4064"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4065"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4069"/>
         <source>QSO import</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO-Import</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4065"/>
         <source>Import failed:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Import fehlgeschlagen:
+%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4070"/>
@@ -12105,218 +12136,224 @@ imported into the NBMODES log: %3
 skipped (no callsign or date): %4
 
 The source was opened read-only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aus %1
+
+Gelesene QSOs: %2
+ins NBMODES-Log importiert: %3
+übersprungen (ohne Rufzeichen oder Datum): %4
+
+Die Quelle wurde schreibgeschützt geöffnet.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4082"/>
         <source>Callsign and locator</source>
-        <translation type="unfinished"></translation>
+        <translation>Rufzeichen und Locator</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4082"/>
         <source>Check your callsign and Maidenhead locator in the General tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>Prüfen Sie Rufzeichen und Maidenhead-Locator auf der Registerkarte Allgemein.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4083"/>
         <source>Sound cards</source>
-        <translation type="unfinished"></translation>
+        <translation>Soundkarten</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4083"/>
         <source>Check the input and output sound cards and the sample rate.</source>
-        <translation type="unfinished"></translation>
+        <translation>Prüfen Sie Eingangs- und Ausgangs-Soundkarte und die Abtastrate.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4084"/>
         <source>Radio and CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>Funkgerät und CAT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4084"/>
         <source>Check the radio model, the CAT port and the PTT method.</source>
-        <translation type="unfinished"></translation>
+        <translation>Prüfen Sie das Funkgerätemodell, den CAT-Port und die PTT-Methode.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4085"/>
         <source>Bands and frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Bänder und Frequenzen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4085"/>
         <source>Check the working frequencies and the bands you use.</source>
-        <translation type="unfinished"></translation>
+        <translation>Prüfen Sie die Arbeitsfrequenzen und die verwendeten Bänder.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4086"/>
         <source>Advanced (optional)</source>
-        <translation type="unfinished"></translation>
+        <translation>Erweitert (optional)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4086"/>
         <source>Optional: advanced options — special operating activities, decoding and waterfall.</source>
-        <translation type="unfinished"></translation>
+        <translation>Optional: erweiterte Optionen — besondere Betriebsarten-Aktivitäten, Dekodierung und Wasserfall.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4087"/>
         <source>Import your log</source>
-        <translation type="unfinished"></translation>
+        <translation>Ihr Log importieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4087"/>
         <source>Optional: import your QSOs from another logbook so &quot;worked before&quot; is right from the start. The source is only read, never changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Optional: Importieren Sie Ihre QSOs aus einem anderen Logbuch, damit &quot;bereits gearbeitet&quot; von Anfang an stimmt. Die Quelle wird nur gelesen, nie verändert.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4095"/>
         <source>Guided reconfiguration — step %1 of %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Geführte Neukonfiguration — Schritt %1 von %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4098"/>
         <source>Open settings…</source>
-        <translation type="unfinished"></translation>
+        <translation>Einstellungen öffnen…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4098"/>
         <source>Import QSOs…</source>
-        <translation type="unfinished"></translation>
+        <translation>QSOs importieren…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4099"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>Zurück</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4100"/>
         <source>Finish</source>
-        <translation type="unfinished"></translation>
+        <translation>Fertig</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4138"/>
         <source>Welcome to NBMODES-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>Willkommen bei NBMODES-IC8TEM</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4140"/>
         <source>The NBMODES log starts empty. You can import QSOs from your station log (the database is only read, never changed), so &quot;worked before&quot; and the decode colours are right from the start.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das NBMODES-Log startet leer. Sie können QSOs aus Ihrem Stationslog importieren (die Datenbank wird nur gelesen, nie verändert), damit &quot;bereits gearbeitet&quot; und die Farben der Dekodierungen von Anfang an stimmen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4144"/>
         <source>Import from QLog</source>
-        <translation type="unfinished"></translation>
+        <translation>Aus QLog importieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4145"/>
         <source>Import from Log4OM</source>
-        <translation type="unfinished"></translation>
+        <translation>Aus Log4OM importieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4146"/>
         <source>Import from ADIF file</source>
-        <translation type="unfinished"></translation>
+        <translation>Aus ADIF-Datei importieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4160"/>
         <source>Settings of other programs found on this computer: %1. You can import callsign, locator, audio, radio (CAT) and UDP from them: their files are only copied and read, nothing is deleted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Auf diesem Computer gefundene Einstellungen anderer Programme: %1. Sie können daraus Rufzeichen, Locator, Audio, Funkgerät (CAT) und UDP importieren: ihre Dateien werden nur kopiert und gelesen, nichts wird gelöscht.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4164"/>
         <source>Import settings from WSJT-X / JTDX / MSHV</source>
-        <translation type="unfinished"></translation>
+        <translation>Einstellungen aus WSJT-X / JTDX / MSHV importieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4180"/>
         <source>⚠ No input sound card has been chosen: without audio nothing is decoded. Choose it in Settings › Audio (or use the radio&apos;s TCI audio).</source>
-        <translation type="unfinished"></translation>
+        <translation>⚠ Es wurde keine Eingangs-Soundkarte gewählt: ohne Audio wird nichts dekodiert. Wählen Sie sie unter Einstellungen › Audio (oder verwenden Sie das TCI-Audio des Funkgeräts).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4185"/>
         <source>Then complete the general settings: callsign, locator, radio (CAT) and audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vervollständigen Sie dann die allgemeinen Einstellungen: Rufzeichen, Locator, Funkgerät (CAT) und Audio.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4189"/>
         <source>Open settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Einstellungen öffnen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4190"/>
         <source>Later</source>
-        <translation type="unfinished"></translation>
+        <translation>Später</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4256"/>
         <source>Who copied you (WSPRnet) · last 2 hours</source>
-        <translation type="unfinished"></translation>
+        <translation>Wer Sie empfangen hat (WSPRnet) · letzte 2 Stunden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4259"/>
         <source>UTC · Receiver · Locator · SNR · km · Az · Drift</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC · Empfänger · Locator · SNR · km · Az · Drift</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4268"/>
         <source>read from WSPRnet (via wspr.live) after each of your transmissions (read only, can be turned off in View)</source>
-        <translation type="unfinished"></translation>
+        <translation>von WSPRnet gelesen (über wspr.live) nach jeder Ihrer Sendungen (nur lesend, abschaltbar im Menü Ansicht)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4276"/>
         <source>  (nothing yet: the list arrives after your first transmission)</source>
-        <translation type="unfinished"></translation>
+        <translation>  (noch nichts: die Liste kommt nach Ihrer ersten Sendung)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4286"/>
         <source>WSPR cycle · 2 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR-Zyklus · 2 Minuten</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4317"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4346"/>
         <source>Transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Sendung</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4369"/>
         <source>TX frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>TX-Frequenz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4390"/>
         <source>Upload spots to WSPRnet</source>
-        <translation type="unfinished"></translation>
+        <translation>Spots zu WSPRnet hochladen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4391"/>
         <source>Prefer type 1 messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Nachrichten vom Typ 1 bevorzugen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4392"/>
         <source>Hide my own decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Eigene Dekodierungen ausblenden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4412"/>
         <source>UTC times</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC-Zeiten</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4419"/>
         <source>Band hopping active</source>
-        <translation type="unfinished"></translation>
+        <translation>Bandwechsel aktiv</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4441"/>
         <source>Transmit next cycle</source>
-        <translation type="unfinished"></translation>
+        <translation>Im nächsten Zyklus senden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4451"/>
         <source>level</source>
-        <translation type="unfinished"></translation>
+        <translation>Pegel</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4476"/>
@@ -12324,7 +12361,7 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="155"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="223"/>
         <source>new grid</source>
-        <translation type="unfinished"></translation>
+        <translation>neues Locatorfeld</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4477"/>
@@ -12333,576 +12370,576 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="153"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="221"/>
         <source>new DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>neues DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4478"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4800"/>
         <source>distance record</source>
-        <translation type="unfinished"></translation>
+        <translation>Entfernungsrekord</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4479"/>
         <source>already received (struck)</source>
-        <translation type="unfinished"></translation>
+        <translation>bereits empfangen (durchgestrichen)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4490"/>
         <source>WSPR: who copied you (WSPRnet)</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR: wer Sie empfangen hat (WSPRnet)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4560"/>
         <source>UTC · dB · DT · Freq MHz · Drift · Call · Locator · dBm · km · Az</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC · dB · DT · Freq MHz · Drift · Rufzeichen · Locator · dBm · km · Az</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4571"/>
         <source>WSPR spots · %1</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR-Spots · %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4584"/>
         <source>transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>Senden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4584"/>
         <source>receiving</source>
-        <translation type="unfinished"></translation>
+        <translation>Empfang</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4585"/>
         <source>decode at 1:54</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekodierung um 1:54</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4609"/>
         <source>next TX planned %1</source>
-        <translation type="unfinished"></translation>
+        <translation>nächste TX geplant %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4612"/>
         <source>no transmission (0 %)</source>
-        <translation type="unfinished"></translation>
+        <translation>keine Sendung (0 %)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4613"/>
         <source> · never two TX in a row</source>
-        <translation type="unfinished"></translation>
+        <translation> · nie zwei TX hintereinander</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4630"/>
         <source>type 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Typ 2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4630"/>
         <source>types 1 and 3</source>
-        <translation type="unfinished"></translation>
+        <translation>Typen 1 und 3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4630"/>
         <source>type 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Typ 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4642"/>
         <source>in %1: at the radio %2</source>
-        <translation type="unfinished"></translation>
+        <translation>in %1: am Funkgerät %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4651"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4697"/>
         <source>night</source>
-        <translation type="unfinished"></translation>
+        <translation>Nacht</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4651"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4697"/>
         <source>dawn</source>
-        <translation type="unfinished"></translation>
+        <translation>Morgendämmerung</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4651"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4697"/>
         <source>day</source>
-        <translation type="unfinished"></translation>
+        <translation>Tag</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4651"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4697"/>
         <source>dusk</source>
-        <translation type="unfinished"></translation>
+        <translation>Abenddämmerung</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4683"/>
         <source>%1 in the period: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 in der Periode: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4699"/>
         <source>now: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>jetzt: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4725"/>
         <source>  nobody yet in the last 2 hours</source>
-        <translation type="unfinished"></translation>
+        <translation>  noch niemand in den letzten 2 Stunden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4733"/>
         <source>Receiver</source>
-        <translation type="unfinished"></translation>
+        <translation>Empfänger</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4740"/>
         <source>   farthest today</source>
-        <translation type="unfinished"></translation>
+        <translation>   heute am weitesten</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4756"/>
         <source>%1 (your TX, %2 dBm)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (Ihre TX, %2 dBm)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4895"/>
         <source>Real frequency %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Tatsächliche Frequenz %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4896"/>
         <source> (radio %1 + transverter)</source>
-        <translation type="unfinished"></translation>
+        <translation> (Funkgerät %1 + Transverter)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4899"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4901"/>
         <source>Transmission outside the band limits</source>
-        <translation type="unfinished"></translation>
+        <translation>Sendung außerhalb der Bandgrenzen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4905"/>
         <source>Limits set for %1: %2 – %3 (can be corrected with «Correct limits»)</source>
-        <translation type="unfinished"></translation>
+        <translation>Grenzen für %1: %2 – %3 (korrigierbar mit «Grenzen korrigieren»)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4907"/>
         <source>It is only a warning: you decide.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dies ist nur eine Warnung: Sie entscheiden.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4913"/>
         <source>Transmit anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>Trotzdem senden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4914"/>
         <source>Correct limits</source>
-        <translation type="unfinished"></translation>
+        <translation>Grenzen korrigieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4934"/>
         <source>TX limits for %1</source>
-        <translation type="unfinished"></translation>
+        <translation>TX-Grenzen für %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4938"/>
         <source>Lower limit (MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>Untere Grenze (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4940"/>
         <source>Upper limit (MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>Obere Grenze (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5005"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5010"/>
         <source>Filters: DXCC, grids, continents</source>
-        <translation type="unfinished"></translation>
+        <translation>Filter: DXCC, Locatorfelder, Kontinente</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5014"/>
         <source>Continents</source>
-        <translation type="unfinished"></translation>
+        <translation>Kontinente</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5042"/>
         <source>show only</source>
-        <translation type="unfinished"></translation>
+        <translation>nur anzeigen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5044"/>
         <source>hide</source>
-        <translation type="unfinished"></translation>
+        <translation>ausblenden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5049"/>
         <source>DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5049"/>
         <source>e.g. Italy, OH, SP</source>
-        <translation type="unfinished"></translation>
+        <translation>z. B. Italy, OH, SP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5050"/>
         <source>Grids</source>
-        <translation type="unfinished"></translation>
+        <translation>Locatorfelder</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5050"/>
         <source>e.g. JN*, KN05, JO6*</source>
-        <translation type="unfinished"></translation>
+        <translation>z. B. JN*, KN05, JO6*</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5056"/>
         <source>Applies to</source>
-        <translation type="unfinished"></translation>
+        <translation>Gilt für</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5067"/>
         <source>decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekodierungen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5068"/>
         <source>cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>Cluster</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5069"/>
         <source>Wait and Pounce</source>
-        <translation type="unfinished"></translation>
+        <translation>Wait and Pounce</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5070"/>
         <source>sound alerts</source>
-        <translation type="unfinished"></translation>
+        <translation>Tonsignale</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5071"/>
         <source>only new (band)</source>
-        <translation type="unfinished"></translation>
+        <translation>nur neue (Band)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5097"/>
         <source>Worked and ignored stations</source>
-        <translation type="unfinished"></translation>
+        <translation>Gearbeitete und ignorierte Stationen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5103"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5140"/>
         <source>Hide</source>
-        <translation type="unfinished"></translation>
+        <translation>Ausblenden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5103"/>
         <source>not on LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>nicht bei LoTW</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5105"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5141"/>
         <source>Highlight</source>
-        <translation type="unfinished"></translation>
+        <translation>Hervorheben</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5106"/>
         <source>whitelist</source>
-        <translation type="unfinished"></translation>
+        <translation>Whitelist</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5107"/>
         <source>worked before</source>
-        <translation type="unfinished"></translation>
+        <translation>vorher gearbeitet</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5107"/>
         <source>worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>heute gearbeitet</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5107"/>
         <source>ignore list</source>
-        <translation type="unfinished"></translation>
+        <translation>Ignorierliste</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5118"/>
         <source>Hide messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Meldungen ausblenden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5119"/>
         <source>free text</source>
-        <translation type="unfinished"></translation>
+        <translation>Freitext</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5120"/>
         <source>contest</source>
-        <translation type="unfinished"></translation>
+        <translation>Contest</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5121"/>
         <source>telemetry</source>
-        <translation type="unfinished"></translation>
+        <translation>Telemetrie</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5127"/>
         <source>Territories</source>
-        <translation type="unfinished"></translation>
+        <translation>Gebiete</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5147"/>
         <source>the territories are set in Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>die Gebiete werden in den Einstellungen festgelegt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5154"/>
         <source>Grids with 4 or 6 characters, with * as wildcard. Filtered lines stay in ALL.TXT. «Filters» box on the main window to switch them on and off.</source>
-        <translation type="unfinished"></translation>
+        <translation>Locator mit 4 oder 6 Zeichen, mit * als Platzhalter. Gefilterte Zeilen bleiben in ALL.TXT. Mit dem Feld «Filter» im Hauptfenster werden sie ein- und ausgeschaltet.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5162"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8150"/>
         <source>Apply</source>
-        <translation type="unfinished"></translation>
+        <translation>Anwenden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5231"/>
         <source>DX cluster…</source>
-        <translation type="unfinished"></translation>
+        <translation>DX cluster…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5234"/>
         <source>DX cluster settings…</source>
-        <translation type="unfinished"></translation>
+        <translation>DX-cluster-Einstellungen…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5240"/>
         <source>Spot to DX cluster…</source>
-        <translation type="unfinished"></translation>
+        <translation>Spot an DX cluster…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5246"/>
         <source>Spot to DXSummit…</source>
-        <translation type="unfinished"></translation>
+        <translation>Spot an DXSummit…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5289"/>
         <source>DX cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5293"/>
         <source>DX cluster (separate window)</source>
-        <translation type="unfinished"></translation>
+        <translation>DX cluster (eigenes Fenster)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5301"/>
         <source>disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>getrennt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5310"/>
         <source>Bands</source>
-        <translation type="unfinished"></translation>
+        <translation>Bänder</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5330"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8087"/>
         <source>Modes</source>
-        <translation type="unfinished"></translation>
+        <translation>Modes</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5333"/>
         <source>only new grids/DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>nur neue Locator/DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5341"/>
         <source>Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>Kommentar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5367"/>
         <source>Click = QSY and DX call · double click = QSY and call · row colours as the decodes (JTDX)</source>
-        <translation type="unfinished"></translation>
+        <translation>Klick = QSY und DX-Call · Doppelklick = QSY und Anruf · Zeilenfarben wie bei den Decodes (JTDX)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5371"/>
         <source>Manual spot…</source>
-        <translation type="unfinished"></translation>
+        <translation>Manueller Spot…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5372"/>
         <source>Cluster command…</source>
-        <translation type="unfinished"></translation>
+        <translation>Cluster-Befehl…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5373"/>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Einstellungen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5374"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5384"/>
         <source>Disconnect</source>
-        <translation type="unfinished"></translation>
+        <translation>Trennen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5374"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5384"/>
         <source>Connect</source>
-        <translation type="unfinished"></translation>
+        <translation>Verbinden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5375"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8052"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>Schließen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5403"/>
         <source>Cluster command</source>
-        <translation type="unfinished"></translation>
+        <translation>Cluster-Befehl</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5403"/>
         <source>Command (e.g. sh/dx 20):</source>
-        <translation type="unfinished"></translation>
+        <translation>Befehl (z. B. sh/dx 20):</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5466"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5468"/>
         <source>DX cluster: settings</source>
-        <translation type="unfinished"></translation>
+        <translation>DX cluster: Einstellungen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5479"/>
         <source>host:port, e.g. dxspider.example:7300</source>
-        <translation type="unfinished"></translation>
+        <translation>host:port, z. B. dxspider.example:7300</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5480"/>
         <source>Add server…</source>
-        <translation type="unfinished"></translation>
+        <translation>Server hinzufügen…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5483"/>
         <source>Add server</source>
-        <translation type="unfinished"></translation>
+        <translation>Server hinzufügen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5483"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5520"/>
         <source>host:port</source>
-        <translation type="unfinished"></translation>
+        <translation>host:port</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5486"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8366"/>
         <source>Server</source>
-        <translation type="unfinished"></translation>
+        <translation>Server</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5492"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5754"/>
         <source>Callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>Rufzeichen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5497"/>
         <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nur im Schlüsselbund des Systems gespeichert, nie in der Einstellungsdatei.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5498"/>
         <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kein Schlüsselbund des Systems gefunden: Das Passwort gilt nur für diese Sitzung und wird nicht in die Einstellungsdatei geschrieben.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5502"/>
         <source>in the system keychain</source>
-        <translation type="unfinished"></translation>
+        <translation>im Schlüsselbund des Systems</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5502"/>
         <source>this session only (not saved)</source>
-        <translation type="unfinished"></translation>
+        <translation>nur für diese Sitzung (nicht gespeichert)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5505"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8370"/>
         <source>Password</source>
-        <translation type="unfinished"></translation>
+        <translation>Passwort</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5510"/>
         <source>Startup commands</source>
-        <translation type="unfinished"></translation>
+        <translation>Befehle beim Start</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5513"/>
         <source>automatic reconnection</source>
-        <translation type="unfinished"></translation>
+        <translation>automatische Wiederverbindung</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5517"/>
         <source>backup server if the first does not answer</source>
-        <translation type="unfinished"></translation>
+        <translation>Ersatzserver, falls der erste nicht antwortet</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5525"/>
         <source>Enable DXSummit spotting</source>
-        <translation type="unfinished"></translation>
+        <translation>Spots an DXSummit aktivieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5527"/>
         <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fügt &quot;Spot an DXSummit…&quot; zum Rechtsklick-Menü der Decodes hinzu. Ein Spot wird erst nach Ihrer Bestätigung an dxsummit.fi gesendet.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5534"/>
         <source>Test connection</source>
-        <translation type="unfinished"></translation>
+        <translation>Verbindung testen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5546"/>
         <source>testing…</source>
-        <translation type="unfinished"></translation>
+        <translation>Test läuft…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5550"/>
         <source>✓ %1 answers</source>
-        <translation type="unfinished"></translation>
+        <translation>✓ %1 antwortet</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5550"/>
         <source>✗ %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>✗ %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5612"/>
         <source>Spot to DXSummit</source>
-        <translation type="unfinished"></translation>
+        <translation>Spot an DXSummit</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5612"/>
         <source>Spot to DX cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>Spot an DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5630"/>
         <source>add the signal (%1 dB)</source>
-        <translation type="unfinished"></translation>
+        <translation>Signal hinzufügen (%1 dB)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5639"/>
         <source>dxsummit.fi · as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>dxsummit.fi · als %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5639"/>
@@ -12911,912 +12948,915 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5823"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5843"/>
         <source>not set</source>
-        <translation type="unfinished"></translation>
+        <translation>nicht festgelegt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5640"/>
         <source>Cluster: %1 · as %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Cluster: %1 · als %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5655"/>
         <source>Send spot</source>
-        <translation type="unfinished"></translation>
+        <translation>Spot senden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5662"/>
         <source>Spot text preview: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Vorschau des Spot-Texts: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5670"/>
         <source>Set your callsign in Settings › General</source>
-        <translation type="unfinished"></translation>
+        <translation>Legen Sie Ihr Rufzeichen unter Einstellungen › Allgemein fest</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5676"/>
         <source>Choose the cluster in Tools › DX cluster…</source>
-        <translation type="unfinished"></translation>
+        <translation>Wählen Sie den Cluster unter Werkzeuge › DX cluster…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5677"/>
         <source>Not connected now: it connects and sends the spot after the login</source>
-        <translation type="unfinished"></translation>
+        <translation>Derzeit nicht verbunden: Es wird verbunden und der Spot nach dem Login gesendet</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5694"/>
         <source>DXSummit: spot sent</source>
-        <translation type="unfinished"></translation>
+        <translation>DXSummit: Spot gesendet</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5694"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5703"/>
         <source>DXSummit: spot not sent (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>DXSummit: Spot nicht gesendet (%1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5725"/>
         <source>MSHV-IC8TEM folder (the one with settings/ms_settings)</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV-IC8TEM-Ordner (der mit settings/ms_settings)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5733"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5938"/>
         <source>Import from MSHV-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>Import aus MSHV-IC8TEM</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5733"/>
         <source>No MSHV-IC8TEM settings in %1 (settings/ms_settings not found)</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine MSHV-IC8TEM-Einstellungen in %1 (settings/ms_settings nicht gefunden)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5757"/>
         <source>valid callsign: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>gültiges Rufzeichen: importierbar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5757"/>
         <source>callsign not valid or empty</source>
-        <translation type="unfinished"></translation>
+        <translation>Rufzeichen ungültig oder leer</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5766"/>
         <source>valid locator: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>gültiger Locator: importierbar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5766"/>
         <source>locator not valid or empty</source>
-        <translation type="unfinished"></translation>
+        <translation>Locator ungültig oder leer</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5775"/>
         <source>check the model in Settings › Radio before OK</source>
-        <translation type="unfinished"></translation>
+        <translation>prüfen Sie das Modell unter Einstellungen › Funkgerät vor OK</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5775"/>
         <source>no radio in MSHV-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>kein Funkgerät in MSHV-IC8TEM</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5785"/>
         <source>CAT port</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT-Port</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5790"/>
         <source>%1 present: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 vorhanden: importierbar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5791"/>
         <source>%1 not found on this computer: import only if you connect it later</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 auf diesem Computer nicht gefunden: nur importieren, wenn Sie es später anschließen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5797"/>
         <source>PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5800"/>
         <source>PTT method: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT-Methode: importierbar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5811"/>
         <source>sound card present: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>Soundkarte vorhanden: importierbar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5811"/>
         <source>sound card not found with this name</source>
-        <translation type="unfinished"></translation>
+        <translation>Soundkarte mit diesem Namen nicht gefunden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5815"/>
         <source>Sound card input</source>
-        <translation type="unfinished"></translation>
+        <translation>Soundkarte Eingang</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5816"/>
         <source>Sound card output</source>
-        <translation type="unfinished"></translation>
+        <translation>Soundkarte Ausgang</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5820"/>
         <source>FT8 decode depth</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-Decodiertiefe</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5823"/>
         <source>importable</source>
-        <translation type="unfinished"></translation>
+        <translation>importierbar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5831"/>
         <source>Transverter offsets</source>
-        <translation type="unfinished"></translation>
+        <translation>Transverter-Offsets</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5831"/>
         <source>none</source>
-        <translation type="unfinished"></translation>
+        <translation>keine</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5831"/>
         <source>Settings › Frequencies › Station information</source>
-        <translation type="unfinished"></translation>
+        <translation>Einstellungen › Frequenzen › Stationsinformationen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5833"/>
         <source>nothing to import</source>
-        <translation type="unfinished"></translation>
+        <translation>nichts zu importieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5833"/>
         <source>to be entered by hand (with the TX offset column)</source>
-        <translation type="unfinished"></translation>
+        <translation>von Hand einzugeben (mit der Spalte TX-Offset)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5838"/>
         <source>Network rig server port</source>
-        <translation type="unfinished"></translation>
+        <translation>Port des Netzwerk-Rig-Servers</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5843"/>
         <source>importable (rigctld server, Tools)</source>
-        <translation type="unfinished"></translation>
+        <translation>importierbar (rigctld-Server, Werkzeuge)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5851"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5854"/>
         <source>Import from MSHV-IC8TEM item by item</source>
-        <translation type="unfinished"></translation>
+        <translation>Import aus MSHV-IC8TEM Punkt für Punkt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5877"/>
         <source>Import</source>
-        <translation type="unfinished"></translation>
+        <translation>Importieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5878"/>
         <source>Skip</source>
-        <translation type="unfinished"></translation>
+        <translation>Überspringen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5879"/>
         <source>Import all the safe ones</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle sicheren importieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5890"/>
         <source>Item %1 of %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Punkt %1 von %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5939"/>
         <source>Settings will now open with the imported values already filled in (%1). Check them and press OK to keep them, Cancel to discard them. MSHV-IC8TEM&apos;s files have not been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Jetzt öffnen sich die Einstellungen mit den bereits eingetragenen importierten Werten (%1). Prüfen Sie sie und drücken Sie OK, um sie zu übernehmen, oder Abbrechen, um sie zu verwerfen. Die Dateien von MSHV-IC8TEM wurden nicht verändert.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5977"/>
         <source>Aircraft scatter (ADS-B windows to the DX)</source>
-        <translation type="unfinished"></translation>
+        <translation>Aircraft Scatter (ADS-B-Fenster zum DX)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5981"/>
         <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ab 144 MHz aufwärts, mit dem Locator des DX: Flugzeugpositionen von airplanes.live (OpenSky als Reserve) und ein Hinweis, wenn ein Flugzeug das gemeinsame Volumen kreuzt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5990"/>
         <source>Aircraft scatter: send the windows to the DX (KST)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Aircraft Scatter: Fenster an den DX senden (KST)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5993"/>
         <source>Aircraft scatter options…</source>
-        <translation type="unfinished"></translation>
+        <translation>Aircraft-Scatter-Optionen…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5997"/>
         <source>FT8 Activity (Wednesday)</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity (Mittwoch)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6007"/>
         <source>FT8 Activity on</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity ein</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6007"/>
         <source>FT8 Activity off</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity aus</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6009"/>
         <source>FT8 Activity options…</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-Activity-Optionen…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6023"/>
         <source>FT8 Activity is a Wednesday event</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity ist eine Veranstaltung am Mittwoch</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6024"/>
         <source>Today is %1, not Wednesday, so FT8 Activity has been turned off — Multi Answer can use all its slots again. It will switch back on automatically next Wednesday.</source>
-        <translation type="unfinished"></translation>
+        <translation>Heute ist %1, nicht Mittwoch, daher wurde FT8 Activity ausgeschaltet — Multi Answer kann wieder alle Slots nutzen. Nächsten Mittwoch schaltet es sich automatisch wieder ein.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6075"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6077"/>
         <source>Aircraft source not available</source>
-        <translation type="unfinished"></translation>
+        <translation>Flugzeugquelle nicht verfügbar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6080"/>
         <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation type="unfinished"></translation>
+        <translation>airplanes.live antwortet seit 2 Minuten nicht.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6081"/>
         <source>I continue with OpenSky anonymously (reduced limits). With OAuth2 credentials (client ID and secret) the limits go up.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ich mache mit OpenSky anonym weiter (reduzierte Limits). Mit OAuth2-Zugangsdaten (Client-ID und Secret) steigen die Limits.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6088"/>
         <source>Enter OpenSky credentials</source>
-        <translation type="unfinished"></translation>
+        <translation>OpenSky-Zugangsdaten eingeben</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6096"/>
         <source>OpenSky credentials</source>
-        <translation type="unfinished"></translation>
+        <translation>OpenSky-Zugangsdaten</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6101"/>
         <source>Client ID</source>
-        <translation type="unfinished"></translation>
+        <translation>Client-ID</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6103"/>
         <source>Client secret</source>
-        <translation type="unfinished"></translation>
+        <translation>Client-Secret</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6105"/>
         <source>Saved only in the system keychain.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nur im Schlüsselbund des Systems gespeichert.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6106"/>
         <source>No system keychain: used for this session only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kein Schlüsselbund des Systems: gilt nur für diese Sitzung.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6252"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6254"/>
         <source>Aircraft scatter: window coming</source>
-        <translation type="unfinished"></translation>
+        <translation>Aircraft Scatter: Fenster kommt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6257"/>
         <source>large</source>
-        <translation type="unfinished"></translation>
+        <translation>groß</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6257"/>
         <source>small</source>
-        <translation type="unfinished"></translation>
+        <translation>klein</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6257"/>
         <source>medium</source>
-        <translation type="unfinished"></translation>
+        <translation>mittel</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6259"/>
         <source>In %1 s · %2 (%3, %4) · FL%5 (~%6 m)</source>
-        <translation type="unfinished"></translation>
+        <translation>In %1 s · %2 (%3, %4) · FL%5 (~%6 m)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6268"/>
         <source>Crosses the common volume %1 – %2 (%3)</source>
-        <translation type="unfinished"></translation>
+        <translation>Kreuzt das gemeinsame Volumen %1 – %2 (%3)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6270"/>
         <source>Start %1 duration ~%2 s</source>
-        <translation type="unfinished"></translation>
+        <translation>Beginn %1 Dauer ~%2 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6271"/>
         <source>Doppler %1 Hz (144) · %2 Hz (432)</source>
-        <translation type="unfinished"></translation>
+        <translation>Doppler %1 Hz (144) · %2 Hz (432)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6273"/>
         <source>Rotator %1° el %2°</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotor %1° El %2°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6275"/>
         <source>Point the rotator</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotor ausrichten</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6276"/>
         <source>Turn the antenna to the aircraft (azimuth and elevation)</source>
-        <translation type="unfinished"></translation>
+        <translation>Antenne auf das Flugzeug drehen (Azimut und Elevation)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6281"/>
         <source>Rotator: az %1° el %2°</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotor: Az %1° El %2°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6284"/>
         <source>Quiet 10 min</source>
-        <translation type="unfinished"></translation>
+        <translation>10 Min. Ruhe</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6311"/>
         <source>No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, Tools › Aircraft scatter switched on).</source>
-        <translation type="unfinished"></translation>
+        <translation>Kein Aircraft-Scatter-Fenster zum DX in den nächsten 15 Minuten (Rufzeichen und Locator des DX nötig, Werkzeuge › Aircraft Scatter eingeschaltet).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6316"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6319"/>
         <source>Aircraft scatter: send windows to the DX</source>
-        <translation type="unfinished"></translation>
+        <translation>Aircraft Scatter: Fenster an den DX senden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6322"/>
         <source>Message for ON4KST, chat 144 MHz:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nachricht für ON4KST, Chat 144 MHz:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6326"/>
         <source>include the frequency and the period</source>
-        <translation type="unfinished"></translation>
+        <translation>Frequenz und Periode angeben</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6337"/>
         <source>«Send» copies the message: paste it in the KST chat (Ctrl+V).</source>
-        <translation type="unfinished"></translation>
+        <translation>«Senden» kopiert die Nachricht: Fügen Sie sie im KST-Chat ein (Ctrl+V).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6342"/>
         <source>Send</source>
-        <translation type="unfinished"></translation>
+        <translation>Senden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6343"/>
         <source>Edit</source>
-        <translation type="unfinished"></translation>
+        <translation>Bearbeiten</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6481"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6484"/>
         <source>Resources (RAM and CPU)</source>
-        <translation type="unfinished"></translation>
+        <translation>Ressourcen (RAM und CPU)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6490"/>
         <source>Process</source>
-        <translation type="unfinished"></translation>
+        <translation>Prozess</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6490"/>
         <source>RAM in use</source>
-        <translation type="unfinished"></translation>
+        <translation>RAM belegt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6490"/>
         <source>RAM % of PC</source>
-        <translation type="unfinished"></translation>
+        <translation>RAM % des PCs</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6490"/>
         <source>Committed</source>
-        <translation type="unfinished"></translation>
+        <translation>Zugesichert</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6491"/>
         <source>CPU now (1 core)</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU jetzt (1 Kern)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6491"/>
         <source>CPU % of PC</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU % des PCs</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6491"/>
         <source>CPU total</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU gesamt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6491"/>
         <source>Threads</source>
-        <translation type="unfinished"></translation>
+        <translation>Threads</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6497"/>
         <source>RAM % of PC = share of the %1 MB of RAM of this PC; CPU % of PC = share of all %2 cores together (CPU now = percentage of one core in the last 2 s). From %3% the value turns red: here it is the value of the last 2 s, so a short decoder burst is enough. The RISORSE ALLARME line in the verbose log (and the warning in the status bar) uses instead the average of the last 60 s, so it appears only when the load lasts. Every 5 minutes the same values go into the verbose log as RISORSE lines, for before/after comparisons.</source>
-        <translation type="unfinished"></translation>
+        <translation>RAM % des PCs = Anteil an den %1 MB RAM dieses PCs; CPU % des PCs = Anteil an allen %2 Kernen zusammen (CPU jetzt = Prozent eines Kerns in den letzten 2 s). Ab %3% wird der Wert rot: Hier zählt der Wert der letzten 2 s, daher genügt schon eine kurze Spitze der Decoder. Die Zeile RISORSE ALLARME im ausführlichen Log (und die Warnung in der Statusleiste) verwendet dagegen den Mittelwert der letzten 60 s und erscheint daher nur bei anhaltender Last. Alle 5 Minuten werden dieselben Werte als RISORSE-Zeilen ins ausführliche Log geschrieben, für Vorher/Nachher-Vergleiche.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6543"/>
         <source>Total</source>
-        <translation type="unfinished"></translation>
+        <translation>Gesamt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6617"/>
         <source>SDR receive source</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR-Empfangsquelle</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6619"/>
         <source>Receive from the SDR instead of the sound card (TX stays on the radio)</source>
-        <translation type="unfinished"></translation>
+        <translation>Vom SDR statt von der Soundkarte empfangen (TX bleibt am Funkgerät)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6623"/>
         <source>I/Q WAV file (I left, Q right)</source>
-        <translation type="unfinished"></translation>
+        <translation>I/Q-WAV-Datei (I links, Q rechts)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6624"/>
         <source>ExtIO DLL, 64-bit only (most ExtIO for HDSDR are 32-bit)</source>
-        <translation type="unfinished"></translation>
+        <translation>ExtIO-DLL, nur 64 Bit (die meisten ExtIO für HDSDR sind 32 Bit)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6625"/>
         <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver from the Icom package)</source>
-        <translation type="unfinished"></translation>
+        <translation>IC-7610 direkt, I/Q-Port [USB 2] (FTDI-D3XX-Treiber aus dem Icom-Paket)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6626"/>
         <source>I/Q from a stereo sound card (FUNcube, Softrock, FiFi-SDR; sound card name in File or DLL)</source>
-        <translation type="unfinished"></translation>
+        <translation>I/Q von einer Stereo-Soundkarte (FUNcube, Softrock, FiFi-SDR; Soundkartenname in Datei oder DLL)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6627"/>
         <source>SDRplay RSP (SDRplay API 3.x)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRplay RSP (SDRplay API 3.x)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6628"/>
         <source>TCI I/Q (ExpertSDR, SunSDR; address in File or DLL, e.g. localhost:40001)</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI I/Q (ExpertSDR, SunSDR; Adresse in Datei oder DLL, z. B. localhost:40001)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6629"/>
         <source>SDRangel (all other SDRs; its program or start script in File or DLL, API 127.0.0.1:8091, I/Q on UDP 9998)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel (alle anderen SDR; sein Programm oder Startskript in Datei oder DLL, API 127.0.0.1:8091, I/Q über UDP 9998)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6632"/>
         <source>Source</source>
-        <translation type="unfinished"></translation>
+        <translation>Quelle</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6634"/>
         <source>Browse…</source>
-        <translation type="unfinished"></translation>
+        <translation>Durchsuchen…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6638"/>
         <source>File or DLL</source>
-        <translation type="unfinished"></translation>
+        <translation>Datei oder DLL</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6640"/>
         <source>SDR source</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR-Quelle</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6641"/>
         <source>WAV (*.wav)</source>
-        <translation type="unfinished"></translation>
+        <translation>WAV (*.wav)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6641"/>
         <source>DLL (*.dll)</source>
-        <translation type="unfinished"></translation>
+        <translation>DLL (*.dll)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6649"/>
         <source>Center frequency (IF)</source>
-        <translation type="unfinished"></translation>
+        <translation>Mittenfrequenz (ZF)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6653"/>
         <source>Sample rate (S/s)</source>
-        <translation type="unfinished"></translation>
+        <translation>Abtastrate (S/s)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6659"/>
         <source>Transverter offset (RF − IF)</source>
-        <translation type="unfinished"></translation>
+        <translation>Transverter-Offset (HF − ZF)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6664"/>
         <source>Audio gain</source>
-        <translation type="unfinished"></translation>
+        <translation>Audioverstärkung</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
         <source>LNA state</source>
-        <translation type="unfinished"></translation>
+        <translation>LNA-Stufe</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6677"/>
         <source>gain reduction</source>
-        <translation type="unfinished"></translation>
+        <translation>Verstärkungsreduzierung</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6681"/>
         <source>SDRplay RSP</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRplay RSP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6682"/>
         <source>Second channel (dual listening; also with the radio as main receiver)</source>
-        <translation type="unfinished"></translation>
+        <translation>Zweiter Kanal (Doppelempfang; auch mit dem Funkgerät als Hauptempfänger)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6697"/>
         <source>Dual listening</source>
-        <translation type="unfinished"></translation>
+        <translation>Doppelempfang</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6698"/>
         <source>SDRs listed here are controlled directly by NBMODES-IC8TEM; all other SDRs through SDRangel (separate program, not included). The SDRplay API, the FTDI D3XX driver (Icom USB I/Q package) and ExtIO DLLs are not included: install them from &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; and from the makers&apos; sites. Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die hier aufgeführten SDR steuert NBMODES-IC8TEM direkt; alle anderen SDR über SDRangel (separates Programm, nicht enthalten). Die SDRplay API, der FTDI-D3XX-Treiber (Icom-USB-I/Q-Paket) und ExtIO-DLLs sind nicht enthalten: Installieren Sie sie von &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; und von den Seiten der Hersteller. Beispiel für 144 MHz mit einem 28-MHz-Transverter: Mitte 28,350 MHz, Offset 116 MHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6835"/>
         <source>MS display, second channel: %1 MHz %2</source>
-        <translation type="unfinished"></translation>
+        <translation>MS-Anzeige, zweiter Kanal: %1 MHz %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6877"/>
         <source>Dual listening available</source>
-        <translation type="unfinished"></translation>
+        <translation>Doppelempfang verfügbar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6879"/>
         <source>🎧 Dual listening available</source>
-        <translation type="unfinished"></translation>
+        <translation>🎧 Doppelempfang verfügbar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6882"/>
         <source>I/Q file</source>
-        <translation type="unfinished"></translation>
+        <translation>I/Q-Datei</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6884"/>
         <source>the radio</source>
-        <translation type="unfinished"></translation>
+        <translation>das Funkgerät</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6885"/>
         <source>The profile uses &lt;b&gt;%1&lt;/b&gt; and there is also the radio &lt;b&gt;%2&lt;/b&gt;.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Profil verwendet &lt;b&gt;%1&lt;/b&gt;, und es gibt auch das Funkgerät &lt;b&gt;%2&lt;/b&gt;.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6886"/>
         <source>Do you want to decode both sources together? The decodes are merged and show S, R or S+R.</source>
-        <translation type="unfinished"></translation>
+        <translation>Möchten Sie beide Quellen gemeinsam decodieren? Die Decodes werden zusammengeführt und zeigen S, R oder S+R.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6889"/>
         <source>CPU load about double (Raspberry Pi: not advised in Q65 Deep).</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU-Last etwa doppelt so hoch (Raspberry Pi: in Q65 Deep nicht empfohlen).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6893"/>
         <source>Enable dual listening</source>
-        <translation type="unfinished"></translation>
+        <translation>Doppelempfang aktivieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6894"/>
         <source>One source only</source>
-        <translation type="unfinished"></translation>
+        <translation>Nur eine Quelle</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7001"/>
         <source>HF wide listening</source>
-        <translation type="unfinished"></translation>
+        <translation>KW-Breitbandempfang</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7001"/>
         <source>Choose the SDR first: File › SDR receive source.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wählen Sie zuerst das SDR: Datei › SDR-Empfangsquelle.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7086"/>
         <source>%1 decodes (%2 shown)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 Decodes (%2 angezeigt)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7087"/>
         <source>%1 decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 Decodes</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7089"/>
         <source>%1 · avg DT %4 s
 delivered %2 s (avg %3 s)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 · DT Ø %4 s
+geliefert %2 s (Ø %3 s)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7101"/>
         <source>QSO %1 · Mult %2 · Score %3</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1 · Mult %2 · Punkte %3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7106"/>
         <source>Multipliers: —</source>
-        <translation type="unfinished"></translation>
+        <translation>Multiplikatoren: —</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7106"/>
         <source>Multipliers: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Multiplikatoren: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7122"/>
         <source>Removed from the Wanted list: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Von der Gesucht-Liste entfernt: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7154"/>
         <source>Filters off: every station shows</source>
-        <translation type="unfinished"></translation>
+        <translation>Filter aus: Alle Stationen werden angezeigt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7161"/>
         <source>FT8 Activity options</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-Activity-Optionen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7163"/>
         <source>Confine to a start/end time window</source>
-        <translation type="unfinished"></translation>
+        <translation>Auf ein Zeitfenster (Beginn/Ende) beschränken</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7170"/>
         <source>Start (local)</source>
-        <translation type="unfinished"></translation>
+        <translation>Beginn (Ortszeit)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7171"/>
         <source>End (local)</source>
-        <translation type="unfinished"></translation>
+        <translation>Ende (Ortszeit)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7172"/>
         <source>Band rules: FT8/FT4 on 144 and 432 MHz; free mode on 1296 MHz.
 At the end time FT8 Activity stops by itself and shows the session summary; the log extract is the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bandregeln: FT8/FT4 auf 144 und 432 MHz; freie Betriebsart auf 1296 MHz.
+Zur Endzeit stoppt FT8 Activity von selbst und zeigt die Zusammenfassung der Sitzung; der Log-Auszug sind die Mittwochs-QSOs in Ihrem ADIF-Log und in ALL.TXT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7203"/>
         <source>FT8 Activity ended (%1–%2). Session: QSO %3 · Mult %4 · Score %5.
 Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity beendet (%1–%2). Sitzung: QSO %3 · Mult %4 · Punkte %5.
+Log-Auszug: die Mittwochs-QSOs in Ihrem ADIF-Log und in ALL.TXT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7213"/>
         <source>FT8 Activity ended</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity beendet</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7220"/>
         <source>Aircraft scatter options</source>
-        <translation type="unfinished"></translation>
+        <translation>Aircraft-Scatter-Optionen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7237"/>
         <source>discard below the horizon (profile, or ≤ 0° if absent)</source>
-        <translation type="unfinished"></translation>
+        <translation>unter dem Horizont verwerfen (Profil, oder ≤ 0°, falls keines)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7240"/>
         <source>no limit</source>
-        <translation type="unfinished"></translation>
+        <translation>keine Grenze</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7245"/>
         <source>Optimal arrival angle (best scatter)</source>
-        <translation type="unfinished"></translation>
+        <translation>Optimaler Einfallswinkel (bester Scatter)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7246"/>
         <source>Discard if arrival angle &gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Verwerfen, wenn Einfallswinkel &gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7247"/>
         <source>Horizon mask</source>
-        <translation type="unfinished"></translation>
+        <translation>Horizontmaske</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7248"/>
         <source>Maximum aircraft altitude</source>
-        <translation type="unfinished"></translation>
+        <translation>Maximale Flughöhe</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7249"/>
         <source>Fresnel corridor (from the IC8TEM–DX axis)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fresnel-Korridor (von der Achse IC8TEM–DX)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7250"/>
         <source>Window lead time</source>
-        <translation type="unfinished"></translation>
+        <translation>Vorlaufzeit des Fensters</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7256"/>
         <source>rotctld (Hamlib, TCP)</source>
-        <translation type="unfinished"></translation>
+        <translation>rotctld (Hamlib, TCP)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7257"/>
         <source>PstRotator (UDP)</source>
-        <translation type="unfinished"></translation>
+        <translation>PstRotator (UDP)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7263"/>
         <source>Test (bearing to DX)</source>
-        <translation type="unfinished"></translation>
+        <translation>Test (Richtung zum DX)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7264"/>
         <source>Protocol</source>
-        <translation type="unfinished"></translation>
+        <translation>Protokoll</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7266"/>
         <source>Host</source>
-        <translation type="unfinished"></translation>
+        <translation>Host</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7267"/>
         <source>Port</source>
-        <translation type="unfinished"></translation>
+        <translation>Port</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7269"/>
         <source>PstRotator: enable Setup → UDP control. Sent: &lt;PST&gt;&lt;TRACK&gt;0&lt;/TRACK&gt;&lt;AZIMUTH&gt;az&lt;/AZIMUTH&gt;&lt;ELEVATION&gt;el&lt;/ELEVATION&gt;&lt;/PST&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>PstRotator: Setup → UDP control aktivieren. Gesendet wird: &lt;PST&gt;&lt;TRACK&gt;0&lt;/TRACK&gt;&lt;AZIMUTH&gt;az&lt;/AZIMUTH&gt;&lt;ELEVATION&gt;el&lt;/ELEVATION&gt;&lt;/PST&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7273"/>
         <source>Rotator</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotor</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7283"/>
         <source>Rotator test: az %1°</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotortest: Az %1°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7365"/>
         <source>Where is jtdx.exe?</source>
-        <translation type="unfinished"></translation>
+        <translation>Wo ist jtdx.exe?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7365"/>
         <source>JTDX (jtdx.exe jtdx)</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX (jtdx.exe jtdx)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7371"/>
         <source>JTDX in parallel</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX parallel</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7371"/>
         <source>JTDX could not be started: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX konnte nicht gestartet werden: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7498"/>
         <source>no operator activity for %1 min</source>
-        <translation type="unfinished"></translation>
+        <translation>keine Aktivität des Operators seit %1 Min.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7504"/>
         <source>%1 QSOs reached</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 QSOs erreicht</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7727"/>
         <source>Hunt active</source>
-        <translation type="unfinished"></translation>
+        <translation>Jagd aktiv</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7731"/>
         <source>target &lt;b style=&apos;color:#1F6FD1&apos;&gt;%1&lt;/b&gt; (queue %2 of %3)</source>
-        <translation type="unfinished"></translation>
+        <translation>Ziel &lt;b style=&apos;color:#1F6FD1&apos;&gt;%1&lt;/b&gt; (Warteschlange %2 von %3)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7732"/>
         <source>target &lt;b style=&apos;color:#1F6FD1&apos;&gt;%1&lt;/b&gt; (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>Ziel &lt;b style=&apos;color:#1F6FD1&apos;&gt;%1&lt;/b&gt; (%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7736"/>
         <source>new grid/band</source>
-        <translation type="unfinished"></translation>
+        <translation>neuer Locator/neues Band</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7737"/>
         <source>farthest</source>
-        <translation type="unfinished"></translation>
+        <translation>am weitesten entfernt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7738"/>
         <source>who calls me</source>
-        <translation type="unfinished"></translation>
+        <translation>wer mich anruft</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7739"/>
         <source>next criterion: %1 on %2</source>
-        <translation type="unfinished"></translation>
+        <translation>nächstes Kriterium: %1 auf %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7739"/>
         <source>priority queue only</source>
-        <translation type="unfinished"></translation>
+        <translation>nur Prioritätswarteschlange</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7740"/>
         <source>QSOs in this session %1 / %2</source>
-        <translation type="unfinished"></translation>
+        <translation>QSOs in dieser Sitzung %1 / %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7741"/>
         <source>Auto CQ %1/%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto CQ %1/%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7742"/>
         <source>listening: %1 cycles</source>
-        <translation type="unfinished"></translation>
+        <translation>Hören: %1 Zyklen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7743"/>
         <source>stops by itself if you press nothing for %1 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>stoppt von selbst, wenn Sie %1 Minuten lang nichts drücken</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7759"/>
@@ -13827,393 +13867,394 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7759"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7760"/>
         <source>—</source>
-        <translation type="unfinished"></translation>
+        <translation>—</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7763"/>
         <source>%1 · SWR %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 · SWR %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7774"/>
         <source>period %1/%2 s</source>
-        <translation type="unfinished"></translation>
+        <translation>Periode %1/%2 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7800"/>
         <source>Automatic updates…</source>
-        <translation type="unfinished"></translation>
+        <translation>Automatische Updates…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7828"/>
         <source>Automatic updates</source>
-        <translation type="unfinished"></translation>
+        <translation>Automatische Updates</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7830"/>
         <source>Update by itself and restart (only when not transmitting and Enable Tx is off)</source>
-        <translation type="unfinished"></translation>
+        <translation>Selbst aktualisieren und neu starten (nur wenn nicht gesendet wird und Enable Tx aus ist)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7835"/>
         <source>Test versions (drafts, need the token)</source>
-        <translation type="unfinished"></translation>
+        <translation>Testversionen (Entwürfe, Token nötig)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7836"/>
         <source>Public versions only</source>
-        <translation type="unfinished"></translation>
+        <translation>Nur öffentliche Versionen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7838"/>
         <source>Versions:</source>
-        <translation type="unfinished"></translation>
+        <translation>Versionen:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7842"/>
         <source>saved in the system keychain (write a new one to replace it)</source>
-        <translation type="unfinished"></translation>
+        <translation>im Schlüsselbund des Systems gespeichert (zum Ersetzen einen neuen eingeben)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7843"/>
         <source>github_pat_…</source>
-        <translation type="unfinished"></translation>
+        <translation>github_pat_…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7844"/>
         <source>GitHub token:</source>
-        <translation type="unfinished"></translation>
+        <translation>GitHub-Token:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7846"/>
         <source>Test versions are draft releases, visible only to the author and the collaborators. To see them NBMODES needs a personal GitHub token: github.com › Settings › Developer settings › Fine-grained tokens, repository NBMODES-IC8TEM only, permission Contents: Read and write (GitHub shows drafts only to those who can write). The token stays only in the system keychain.</source>
-        <translation type="unfinished"></translation>
+        <translation>Testversionen sind Entwurfs-Releases, die nur für den Autor und die Mitwirkenden sichtbar sind. Um sie zu sehen, braucht NBMODES ein persönliches GitHub-Token: github.com › Settings › Developer settings › Fine-grained tokens, nur das Repository NBMODES-IC8TEM, Berechtigung Contents: Read and write (GitHub zeigt Entwürfe nur denen, die schreiben dürfen). Das Token bleibt nur im Schlüsselbund des Systems.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7855"/>
         <source>Installed version: %1
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Installierte Version: %1
+%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7861"/>
         <source>Check now</source>
-        <translation type="unfinished"></translation>
+        <translation>Jetzt prüfen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7868"/>
         <source>GitHub token</source>
-        <translation type="unfinished"></translation>
+        <translation>GitHub-Token</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7868"/>
         <source>The system keychain is not available: the token was not saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Schlüsselbund des Systems ist nicht verfügbar: Das Token wurde nicht gespeichert.</translation>
     </message>
     <message numerus="yes">
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7939"/>
         <source>COP30: %n Copernicus tile(s) (%1)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>COP30: %n Copernicus-Kachel (%1)</numerusform>
+            <numerusform>COP30: %n Copernicus-Kacheln (%1)</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7943"/>
         <source>today</source>
-        <translation type="unfinished"></translation>
+        <translation>heute</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7943"/>
         <source>yesterday</source>
-        <translation type="unfinished"></translation>
+        <translation>gestern</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7945"/>
         <source>GFS: %1Z run of %2</source>
-        <translation type="unfinished"></translation>
+        <translation>GFS: %1Z-Lauf vom %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7953"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7956"/>
         <source>LIVETROPOVHF data found</source>
-        <translation type="unfinished"></translation>
+        <translation>LIVETROPOVHF-Daten gefunden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7958"/>
         <source>permission</source>
-        <translation type="unfinished"></translation>
+        <translation>Erlaubnis</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7968"/>
         <source>In %1 there are:</source>
-        <translation type="unfinished"></translation>
+        <translation>In %1 befinden sich:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7974"/>
         <source>May I read them for aircraft scatter? &lt;b&gt;Read only&lt;/b&gt;, nothing is changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Darf ich sie für Aircraft Scatter lesen? &lt;b&gt;Nur lesen&lt;/b&gt;, nichts wird verändert.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7979"/>
         <source>Yes, read</source>
-        <translation type="unfinished"></translation>
+        <translation>Ja, lesen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7980"/>
         <source>Choose folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Ordner wählen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7981"/>
         <source>No, I download</source>
-        <translation type="unfinished"></translation>
+        <translation>Nein, ich lade selbst herunter</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7982"/>
         <source>Do not use LIVETROPOVHF data: aircraft scatter keeps the smooth 4/3 earth (NBMODES&apos; own download of terrain and GFS is coming in the next versions).</source>
-        <translation type="unfinished"></translation>
+        <translation>LIVETROPOVHF-Daten nicht verwenden: Aircraft Scatter bleibt bei der glatten 4/3-Erde (NBMODES lädt Gelände und GFS in den nächsten Versionen selbst herunter).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7993"/>
         <source>LIVETROPOVHF Dati folder</source>
-        <translation type="unfinished"></translation>
+        <translation>LIVETROPOVHF-Ordner Dati</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7998"/>
         <source>No COP30 tiles or GFS cache in this folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>In diesem Ordner gibt es keine COP30-Kacheln und keinen GFS-Cache.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8029"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8032"/>
         <source>SDRangel: start failed</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel: Start fehlgeschlagen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8034"/>
         <source>SDR source</source>
         <comment>popup 9 tag</comment>
-        <translation type="unfinished"></translation>
+        <translation>SDR-Quelle</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8045"/>
         <source>Log: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Log: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8050"/>
         <source>Run the script again</source>
-        <translation type="unfinished"></translation>
+        <translation>Skript erneut ausführen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8051"/>
         <source>Open log</source>
-        <translation type="unfinished"></translation>
+        <translation>Log öffnen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8074"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8077"/>
         <source>Mode and band buttons</source>
-        <translation type="unfinished"></translation>
+        <translation>Mode- und Bandtasten</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8080"/>
         <source>Lit buttons appear in the Mode and Band strips; switched off ones disappear (the mode stays in the Mode menu, the band in the frequency list). Band buttons come in two sets, HF or VHF/UHF, switched in View › VHF / UHF Buttons; the frequency of each band and mode is in File › Settings › Frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>Eingeschaltete Tasten erscheinen in den Leisten Mode und Band; ausgeschaltete verschwinden (der Mode bleibt im Menü Mode, das Band in der Frequenzliste). Die Bandtasten gibt es in zwei Gruppen, KW oder VHF/UHF, umschaltbar unter Ansicht › VHF / UHF Tasten; die Frequenz jedes Bandes und Modes steht unter Datei › Einstellungen › Frequenzen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8130"/>
         <source>Bands HF</source>
-        <translation type="unfinished"></translation>
+        <translation>Bänder KW</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8130"/>
         <source>Bands VHF / UHF</source>
-        <translation type="unfinished"></translation>
+        <translation>Bänder VHF / UHF</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8148"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8198"/>
         <source>KST chat…</source>
-        <translation type="unfinished"></translation>
+        <translation>KST-Chat…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8201"/>
         <source>KST chat settings…</source>
-        <translation type="unfinished"></translation>
+        <translation>KST-Chat-Einstellungen…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8311"/>
         <source>KST chat</source>
-        <translation type="unfinished"></translation>
+        <translation>KST-Chat</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8312"/>
         <source>The KST chat is meant for 50 MHz and up, plus 160 and 80 m (Low Band room); on the other HF bands it stays off to save resources.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der KST-Chat ist für 50 MHz und höher gedacht, dazu 160 und 80 m (Raum Low Band); auf den übrigen KW-Bändern bleibt er aus, um Ressourcen zu sparen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8324"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8344"/>
         <source>connecting…</source>
-        <translation type="unfinished"></translation>
+        <translation>verbinde…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8354"/>
         <source>KST chat settings</source>
-        <translation type="unfinished"></translation>
+        <translation>KST-Chat-Einstellungen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8360"/>
         <source>Room used from 50 MHz up. On 160 and 80 m the chat goes to the Low Band room by itself.</source>
-        <translation type="unfinished"></translation>
+        <translation>Raum ab 50 MHz aufwärts. Auf 160 und 80 m wechselt der Chat von selbst in den Raum Low Band.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8365"/>
         <source>saved in the system keychain</source>
-        <translation type="unfinished"></translation>
+        <translation>im Schlüsselbund des Systems gespeichert</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8365"/>
         <source>for this session only</source>
-        <translation type="unfinished"></translation>
+        <translation>nur für diese Sitzung</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8367"/>
         <source>Chat group</source>
-        <translation type="unfinished"></translation>
+        <translation>Chat-Raum</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8368"/>
         <source>Users command</source>
-        <translation type="unfinished"></translation>
+        <translation>Befehl Benutzerliste</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8369"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Name</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8402"/>
         <source>EME window…</source>
-        <translation type="unfinished"></translation>
+        <translation>EME-Fenster…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8405"/>
         <source>Open EME chat (emechat.com)</source>
-        <translation type="unfinished"></translation>
+        <translation>EME-Chat öffnen (emechat.com)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8408"/>
         <source>EME noise temperatures…</source>
-        <translation type="unfinished"></translation>
+        <translation>EME-Rauschtemperaturen…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8414"/>
         <source>Repair Edge / WebView2…</source>
-        <translation type="unfinished"></translation>
+        <translation>Edge / WebView2 reparieren…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8415"/>
         <source>If the EME chat says it cannot find msedge: reinstall the Microsoft Edge WebView2 runtime and check the Edge browser (asks for administrator rights).</source>
-        <translation type="unfinished"></translation>
+        <translation>Wenn der EME-Chat meldet, dass er msedge nicht findet: Microsoft-Edge-WebView2-Runtime neu installieren und den Edge-Browser prüfen (fragt nach Administratorrechten).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8480"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8491"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8497"/>
         <source>Repair Edge / WebView2</source>
-        <translation type="unfinished"></translation>
+        <translation>Edge / WebView2 reparieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8481"/>
         <source>Could not write the repair script to the temporary folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Reparaturskript konnte nicht in den temporären Ordner geschrieben werden.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8492"/>
         <source>The repair is starting in a separate window and will ask for administrator rights. When it finishes, close and reopen NBMODES, then try the EME chat again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Reparatur startet in einem eigenen Fenster und fragt nach Administratorrechten. Wenn sie fertig ist, NBMODES schließen und wieder öffnen, dann den EME-Chat erneut versuchen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8494"/>
         <source>Could not start the repair (PowerShell not available).</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Reparatur konnte nicht gestartet werden (PowerShell nicht verfügbar).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8498"/>
         <source>This repair is for Windows (Microsoft Edge / WebView2).</source>
-        <translation type="unfinished"></translation>
+        <translation>Diese Reparatur ist für Windows (Microsoft Edge / WebView2).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8512"/>
         <source>EME system noise temperature</source>
-        <translation type="unfinished"></translation>
+        <translation>EME-Systemrauschtemperatur</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8514"/>
         <source>System noise temperature Trx (K) per band. Default 80 K, as in WSJT-X and MSHV; raise it on the higher bands for a more accurate Dgrd in the Astronomical Data window.</source>
-        <translation type="unfinished"></translation>
+        <translation>Systemrauschtemperatur Trx (K) pro Band. Standard 80 K, wie in WSJT-X und MSHV; auf den höheren Bändern erhöhen, um einen genaueren Dgrd im Fenster Astronomische Daten zu erhalten.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8611"/>
         <source>EME is for 50 MHz and up.</source>
-        <translation type="unfinished"></translation>
+        <translation>EME ist für 50 MHz und höher.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8618"/>
         <source>EME – common Moon window</source>
-        <translation type="unfinished"></translation>
+        <translation>EME – gemeinsames Mondfenster</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8622"/>
         <source>Moon window and degradation on the stations seen on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>Mondfenster und Degradation für die auf dem Band gehörten Stationen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8630"/>
         <source>Loc</source>
-        <translation type="unfinished"></translation>
+        <translation>Loc</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8630"/>
         <source>Az°</source>
-        <translation type="unfinished"></translation>
+        <translation>Az°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8630"/>
         <source>El°</source>
-        <translation type="unfinished"></translation>
+        <translation>El°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8630"/>
         <source>DX El°</source>
-        <translation type="unfinished"></translation>
+        <translation>DX El°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8630"/>
         <source>Moon</source>
-        <translation type="unfinished"></translation>
+        <translation>Mond</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8642"/>
         <source>Open EME chat (Edge)</source>
-        <translation type="unfinished"></translation>
+        <translation>EME-Chat öffnen (Edge)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8644"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktualisieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8700"/>
         <source>both stations see the Moon now</source>
-        <translation type="unfinished"></translation>
+        <translation>beide Stationen sehen jetzt den Mond</translation>
     </message>
     <message>
         <source>SWR &gt; 2.5 !!!
@@ -14262,28 +14303,28 @@ UDP-Server %2:%3</translation>
         <location filename="../widgets/mainwindow.cpp" line="14914"/>
         <location filename="../widgets/mainwindow.cpp" line="14936"/>
         <source>Stop transmitting or tuning before changing the dial frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>Beenden Sie Senden oder Abstimmen, bevor Sie die Dial-Frequenz ändern.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15026"/>
         <location filename="../widgets/mainwindow.cpp" line="15069"/>
         <source>Measuring reference spectrum: %1 s remaining</source>
-        <translation type="unfinished"></translation>
+        <translation>Referenzspektrum wird gemessen: noch %1 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15045"/>
         <source>Reference spectrum measurement stopped; Ref Spec is available</source>
-        <translation type="unfinished"></translation>
+        <translation>Messung des Referenzspektrums gestoppt; Ref Spec ist verfügbar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15046"/>
         <source>Reference spectrum saved; Ref Spec is available</source>
-        <translation type="unfinished"></translation>
+        <translation>Referenzspektrum gespeichert; Ref Spec ist verfügbar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15047"/>
         <source>Reference spectrum measurement stopped; no reference spectrum is available</source>
-        <translation type="unfinished"></translation>
+        <translation>Messung des Referenzspektrums gestoppt; kein Referenzspektrum verfügbar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15077"/>
@@ -14298,7 +14339,7 @@ UDP-Server %2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15091"/>
         <source>Cannot remove &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>&quot;%1&quot; kann nicht entfernt werden: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15238"/>
@@ -14341,7 +14382,7 @@ UDP-Server %2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15792"/>
         <source>SuperFox cannot queue %1: unsupported callsign.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox kann %1 nicht in die Warteschlange stellen: Rufzeichen nicht unterstützt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16988"/>
@@ -14351,37 +14392,37 @@ UDP-Server %2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16998"/>
         <source>SuperFox Tx stopped: invalid message tokens.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx gestoppt: ungültige Nachrichtentokens.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17001"/>
         <source>SuperFox Tx stopped: invalid verification code.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx gestoppt: ungültiger Verifizierungscode.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17004"/>
         <source>SuperFox Tx stopped: invalid CQ call or grid.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx gestoppt: ungültiger CQ-Ruf oder Locator.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17007"/>
         <source>SuperFox Tx stopped: invalid callsign.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx gestoppt: ungültiges Rufzeichen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17010"/>
         <source>SuperFox Tx stopped: report is outside the SuperFox range.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx gestoppt: Rapport außerhalb des SuperFox-Bereichs.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17014"/>
         <source>SuperFox Tx stopped: free text contains unsupported characters.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx gestoppt: Freitext enthält nicht unterstützte Zeichen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17018"/>
         <source>SuperFox Tx stopped: message could not be packed.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx gestoppt: Nachricht konnte nicht gepackt werden.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17890"/>
@@ -14417,12 +14458,12 @@ UDP-Server %2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6702"/>
         <source>Hide AP information</source>
-        <translation type="unfinished"></translation>
+        <translation>AP-Informationen ausblenden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6705"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hide AP information&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;AP-Informationen ausblenden&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6713"/>
@@ -14433,86 +14474,86 @@ UDP-Server %2:%3</translation>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="117"/>
         <location filename="../LiveAudioTestController.cpp" line="1275"/>
         <source>JTTY review</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Rückschau</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5112"/>
         <location filename="../LiveAudioTestController.cpp" line="1313"/>
         <source>Transmit status</source>
-        <translation type="unfinished"></translation>
+        <translation>Sendestatus</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9601"/>
         <location filename="../LiveAudioTestController.cpp" line="1314"/>
         <source>Stopped</source>
-        <translation type="unfinished">Gestoppt</translation>
+        <translation>Gestoppt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="150"/>
         <source>Band hopping has no selected frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>Für Band Hopping sind keine Frequenzen ausgewählt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="209"/>
         <source>FT8 band schedule</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-Bandplan nach Uhrzeit</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="212"/>
         <source>At the start of each UTC hour moves to the FT8 band chosen for that hour, never while transmitting or in a QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Wechselt zu Beginn jeder UTC-Stunde auf das für diese Stunde gewählte FT8-Band, nie während des Sendens oder eines QSOs</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="223"/>
         <source>FT8 band schedule…</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-Bandplan nach Uhrzeit…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="310"/>
         <source>Band schedule: change to %1 postponed (TX or QSO in progress)</source>
-        <translation type="unfinished"></translation>
+        <translation>Bandplan: Wechsel auf %1 verschoben (TX oder QSO läuft)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="343"/>
         <source>Band schedule: switched to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Bandplan: auf %1 gewechselt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="194"/>
         <source>JTTY recording stopped: %1. Change the save setting to retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Aufnahme gestoppt: %1. Ändern Sie die Speichereinstellung, um es erneut zu versuchen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="518"/>
         <source>Finishing JTTY reception…</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Empfang wird beendet…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="541"/>
         <source>JTTY input did not acknowledge stopping; available audio was drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der JTTY-Eingang hat das Stoppen nicht bestätigt; das verfügbare Audio wurde abgearbeitet.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="587"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="641"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="714"/>
         <source>JTTY receive audio was lost; decoding restarted.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Empfangsaudio ging verloren; Decodierung neu gestartet.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="757"/>
         <source>Wait for the recording to finish decoding before reviewing it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Warten Sie, bis die Aufnahme fertig decodiert ist, bevor Sie sie ansehen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="777"/>
         <source>Audio for this waterfall row is no longer available.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Audio für diese Wasserfallzeile ist nicht mehr verfügbar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="791"/>
         <source>Review uses retained audio; earlier message context may be missing.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Rückschau verwendet das gespeicherte Audio; der Kontext früherer Nachrichten kann fehlen.</translation>
     </message>
     <message>
         <location filename="../HelpText.cpp" line="9"/>
@@ -14567,7 +14608,57 @@ UDP-Server %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Clear hung decoder status&lt;/td&gt;&lt;/tr&gt;
 
 &lt;/table&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;table cellspacing=1&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx stoppen, QSO abbrechen, Warteschlange der nächsten Anrufe leeren&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Online-Benutzerhandbuch (Alt: Tx6 senden)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Copyright-Hinweis&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Über WSJT-X&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Einstellungsfenster öffnen (Alt: Tx2 senden)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tastenkürzel anzeigen (Alt: Tx3 senden)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;DX-Call, DX-Locator, Tx-Nachrichten 1-4 löschen (Alt: Tx4 senden)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+F4   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Programm beenden&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F5       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Spezielle Mausbefehle anzeigen (Alt: Tx5 senden)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Nächste Datei im Verzeichnis öffnen (Alt: CQ-Antwortmodus wechseln)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F6 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Alle restlichen Dateien im Verzeichnis decodieren&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F7       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Fenster Nachrichtenmittelung anzeigen&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F11      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Rx-Frequenz um 1 Hz senken&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Identische Rx- und Tx-Frequenzen um 1 Hz senken&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx-Frequenz um 60 Hz (FT8) oder 90 Hz (FT4) senken&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Dial-Frequenz um 1000 Hz senken&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F12      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Rx-Frequenz um 1 Hz erhöhen&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Identische Rx- und Tx-Frequenzen um 1 Hz erhöhen&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx-Frequenz um 60 Hz (FT8) oder 90 Hz (FT4) erhöhen&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Dial-Frequenz um 1000 Hz erhöhen&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Aktuelle Aussendung auf diese Nummer in Tab 1 setzen&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctl+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Nächste Aussendung auf diese Nummer in Tab 1 setzen&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+A    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Aktive Stationen für QMAP löschen&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+B    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Status &quot;Best S+P&quot; umschalten&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+C    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;CQ-Antwortmodus wechseln&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+D    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Auf QSO-Frequenz erneut decodieren&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Vollständige Decodierung (beide Fenster)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;TX gerade/1. einschalten&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;TX gerade/1. ausschalten&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Löschen&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Freitextfeld bearbeiten&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Standardnachrichten erzeugen&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx anhalten&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;DX-Call zur Ignorierliste hinzufügen&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Rufzeichen in Datenbank suchen, Standardnachrichten erzeugen&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitor&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;&quot;Enable Tx&quot; umschalten&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Eine .wav-Datei öffnen&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Operator wechseln&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Fenster &quot;Log QSO&quot; öffnen&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+R   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx4-Nachricht auf RRR setzen (nicht in FT4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx4-Nachricht auf RR73 setzen&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Fenster Aktive Stationen aktualisieren&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitor stoppen&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tune-Status umschalten&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Nächste Datei im Verzeichnis öffnen&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Alle restlichen Dateien im Verzeichnis decodieren&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Status eines hängenden Decoders zurücksetzen&lt;/td&gt;&lt;/tr&gt;
+
+&lt;/table&gt;</translation>
     </message>
     <message>
         <location filename="../HelpText.cpp" line="69"/>
@@ -14683,7 +14774,118 @@ UDP-Server %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
 &lt;/table&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;table cellpadding=5&gt;
+  &lt;tr&gt;
+    &lt;th align=&quot;right&quot;&gt;Klick auf&lt;/th&gt;
+    &lt;th align=&quot;left&quot;&gt;Aktion&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Wasserfall:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Klick&lt;/b&gt; setzt die Rx-Frequenz.&lt;br/&gt;
+        &lt;b&gt;Rechtsklick&lt;/b&gt; setzt die Tx-Frequenz.&lt;br/&gt;
+        &lt;b&gt;Doppel-Rechtsklick&lt;/b&gt; setzt Rx- und Tx-Frequenz.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Decodierter Text:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Doppelklick&lt;/b&gt; kopiert das zweite Rufzeichen nach DX-Call, den Locator nach DX-Locator, setzt Rx-&lt;br/&gt;
+        und Tx-Frequenz auf die Frequenz des decodierten Signals und erzeugt die Standardnachrichten.&lt;br/&gt;
+        &lt;b&gt;Alt&lt;/b&gt; gedrückt halten, damit Tx beim &lt;b&gt;Doppelklick&lt;/b&gt; nicht aktiviert wird.&lt;br/&gt;
+        Ist &lt;b&gt;Hold Tx Freq&lt;/b&gt; angekreuzt oder ist das erste Rufzeichen der Nachricht Ihr&lt;br/&gt;
+        eigenes, wird die Tx-Frequenz nur geändert, wenn &lt;b&gt;Ctrl&lt;/b&gt; gedrückt ist.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Dial-Frequenz:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Mausrad drehen&lt;/b&gt; ändert die kHz-Werte, oder:&lt;br/&gt;
+        &lt;b&gt;Rechtsklick&lt;/b&gt; erhöht die Frequenz um 1 kHz.&lt;br/&gt;
+        &lt;b&gt;Linksklick&lt;/b&gt; senkt die Frequenz um 1 kHz.&lt;br/&gt;
+        Der Mauszeiger muss über der Anzeige der Dial-Frequenz stehen.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Taste H:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Klick&lt;/b&gt; schaltet den FT8-Hound-Modus ein/aus.&lt;br/&gt;
+        &lt;b&gt;Rechtsklick&lt;/b&gt; aktiviert oder deaktiviert den SuperFox-Modus.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Taste FT8:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Klick&lt;/b&gt; wechselt in den FT8-Hound-Modus.&lt;br/&gt;
+        &lt;b&gt;Rechtsklick&lt;/b&gt; schaltet die zuletzt verwendete Special Operating Activity ein/aus.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Taste Q65:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Klick&lt;/b&gt; wechselt zu Q65.&lt;br/&gt;
+        &lt;b&gt;%1+Rechtsklick&lt;/b&gt; wechselt in den Q65-Pileup-Modus.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Taste JT65:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Klick&lt;/b&gt; wechselt zu JT65.&lt;br/&gt;
+        &lt;b&gt;Rechtsklick&lt;/b&gt; wechselt zu JT9.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Taste Tx5:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Rechtsklick&lt;/b&gt; behält den Tx5-Freitext bei.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Tx Even/1st:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Rechtsklick&lt;/b&gt; aktiviert/deaktiviert das Kontrollkästchen.&lt;br/&gt;
+        Die Modi Fox und Hound sperren die erforderliche Sequenz.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Taste Enable Tx:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Klick&lt;/b&gt; schaltet den Auto-Tx-Modus ein/aus.&lt;br/&gt;
+        &lt;b&gt;Rechtsklick&lt;/b&gt; schaltet Wait &amp; Pounce ein/aus, nachdem ein&lt;br/&gt;
+        CQ-Antwortmodus außer CQ: None gewählt wurde.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Taste Erase:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Klick&lt;/b&gt; löscht das Fenster Rx-Frequenz.&lt;br/&gt;
+        &lt;b&gt;Doppelklick&lt;/b&gt; löscht die Fenster Rx-Frequenz und Bandaktivität.&lt;br/&gt;
+        Ist &lt;b&gt;Alternate Erase button behavior&lt;/b&gt; angekreuzt:&lt;br/&gt;
+        &lt;b&gt;Klick&lt;/b&gt; löscht das Fenster Bandaktivität.&lt;br/&gt;
+        &lt;b&gt;Rechtsklick&lt;/b&gt; löscht das Fenster Rx-Frequenz.&lt;br/&gt;
+        &lt;b&gt;Doppelklick&lt;/b&gt; löscht die Fenster Rx-Frequenz und Bandaktivität.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Taste DX Call:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Klick&lt;/b&gt; schaltet Wait &amp; Call ein/aus.&lt;br/&gt;
+        &lt;b&gt;Rechtsklick&lt;/b&gt; löscht DX-Call, DX-Locator und Standardnachrichten.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Taste Lookup:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Klick&lt;/b&gt; sucht das Rufzeichen in der Datenbank.&lt;br/&gt;
+        &lt;b&gt;Rechtsklick&lt;/b&gt; sucht den DX-Call auf qrz.com.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Taste Add:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Klick&lt;/b&gt; fügt Rufzeichen und Locator zur Datenbank hinzu.&lt;br/&gt;
+        &lt;b&gt;Rechtsklick&lt;/b&gt; sucht den DX-Call auf hamqth.com.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Taste Ignore:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Klick&lt;/b&gt; fügt das Rufzeichen zur Ignorierliste hinzu.&lt;br/&gt;
+       &lt;b&gt;Rechtsklick&lt;/b&gt; sucht den DX-Call auf qrzcq.com.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+  &lt;td align=&quot;right&quot;&gt;Bandtasten:&lt;/td&gt;
+  &lt;td&gt;&lt;b&gt;Klick&lt;/b&gt; schaltet die Standardfrequenzen von Band / Mode um.&lt;br/&gt;
+      &lt;b&gt;Rechtsklick&lt;/b&gt; schaltet die FT8-DXpedition-Frequenzen um.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</translation>
     </message>
     <message>
         <location filename="../HelpText.cpp" line="185"/>
@@ -14714,114 +14916,142 @@ UDP-Server %2:%3</translation>
  ZL    ZL7   ZL8   ZL9   ZP    ZS    ZS8   KC4   E5   
 
 Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
-        <translation type="unfinished"></translation>
+        <translation>Typ-1-Präfixe:
+
+ 1A    1S    3A    3B6   3B8   3B9   3C    3C0   3D2   3D2C  3D2R  3DA   3V    3W    3X   
+ 3Y    3YB   3YP   4J    4L    4S    4U1I  4U1U  4W    4X    5A    5B    5H    5N    5R   
+ 5T    5U    5V    5W    5X    5Z    6W    6Y    7O    7P    7Q    7X    8P    8Q    8R   
+ 9A    9G    9H    9J    9K    9L    9M2   9M6   9N    9Q    9U    9V    9X    9Y    A2   
+ A3    A4    A5    A6    A7    A9    AP    BS7   BV    BV9   BY    C2    C3    C5    C6   
+ C9    CE    CE0X  CE0Y  CE0Z  CE9   CM    CN    CP    CT    CT3   CU    CX    CY0   CY9  
+ D2    D4    D6    DL    DU    E3    E4    EA    EA6   EA8   EA9   EI    EK    EL    EP   
+ ER    ES    ET    EU    EX    EY    EZ    F     FG    FH    FJ    FK    FKC   FM    FO   
+ FOA   FOC   FOM   FP    FR    FRG   FRJ   FRT   FT5W  FT5X  FT5Z  FW    FY    M     MD   
+ MI    MJ    MM    MU    MW    H4    H40   HA    HB    HB0   HC    HC8   HH    HI    HK   
+ HK0A  HK0M  HL    HM    HP    HR    HS    HV    HZ    I     IS    IS0   J2    J3    J5   
+ J6    J7    J8    JA    JDM   JDO   JT    JW    JX    JY    K     KG4   KH0   KH1   KH2  
+ KH3   KH4   KH5   KH5K  KH6   KH7   KH8   KH9   KL    KP1   KP2   KP4   KP5   LA    LU   
+ LX    LY    LZ    OA    OD    OE    OH    OH0   OJ0   OK    OM    ON    OX    OY    OZ   
+ P2    P4    PA    PJ2   PJ7   PY    PY0F  PT0S  PY0T  PZ    R1F   R1M   S0    S2    S5   
+ S7    S9    SM    SP    ST    SU    SV    SVA   SV5   SV9   T2    T30   T31   T32   T33  
+ T5    T7    T8    T9    TA    TF    TG    TI    TI9   TJ    TK    TL    TN    TR    TT   
+ TU    TY    TZ    UA    UA2   UA9   UK    UN    UR    V2    V3    V4    V5    V6    V7   
+ V8    VE    VK    VK0H  VK0M  VK9C  VK9L  VK9M  VK9N  VK9W  VK9X  VP2E  VP2M  VP2V  VP5  
+ VP6   VP6D  VP8   VP8G  VP8H  VP8O  VP8S  VP9   VQ9   VR    VU    VU4   VU7   XE    XF4  
+ XT    XU    XW    XX9   XZ    YA    YB    YI    YJ    YK    YL    YN    YO    YS    YU   
+ YV    YV0   Z2    Z3    ZA    ZB    ZC4   ZD7   ZD8   ZD9   ZF    ZK1N  ZK1S  ZK2   ZK3  
+ ZL    ZL7   ZL8   ZL9   ZP    ZS    ZS8   KC4   E5   
+
+Typ-1-Suffixe:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1642"/>
         <source>Best S+P is not armed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P ist nicht scharfgeschaltet.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="896"/>
         <source>Enable a selection category in Settings &gt; Advanced &gt; Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktivieren Sie eine Auswahlkategorie unter Einstellungen &gt; Erweitert &gt; Best S+P.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="902"/>
         <location filename="../BestSPApplicationTestController.cpp" line="866"/>
         <source>Best S+P is available in FT4 while receiving.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P ist in FT4 während des Empfangs verfügbar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="932"/>
         <location filename="../BestSPApplicationTestController.cpp" line="911"/>
         <source>Best S+P armed. Waiting for decode completion.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P scharfgeschaltet. Warte auf das Ende der Decodierung.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="933"/>
         <location filename="../BestSPApplicationTestController.cpp" line="913"/>
         <source>Best S+P canceled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P abgebrochen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9615"/>
         <location filename="../widgets/mainwindow.cpp" line="18253"/>
         <location filename="../BestSPApplicationTestController.cpp" line="914"/>
         <source>Best S+P timed out.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P: Zeit abgelaufen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11876"/>
         <source>Cannot write to &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Kann nicht in &quot;%1&quot; schreiben</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12657"/>
         <source>Rx %1 Hz would put the dial at %2 MHz, outside the radio&apos;s range; Rx was not changed (check Ignore range to allow it).</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx %1 Hz würde die Dial-Frequenz auf %2 MHz setzen, außerhalb des Bereichs des Funkgeräts; Rx wurde nicht geändert (zum Zulassen Bereich ignorieren ankreuzen).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12892"/>
         <source>Are you sure you want to erase file %1?
 
 If other WSJT-X instances share this log, they lose these contacts too.</source>
-        <translation type="unfinished"></translation>
+        <translation>Möchten Sie die Datei %1 wirklich löschen?
+
+Wenn andere WSJT-X-Instanzen dieses Log gemeinsam nutzen, verlieren auch sie diese Verbindungen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12897"/>
         <source>Erase Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Löschen fehlgeschlagen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12898"/>
         <source>The log file could not be erased. It may be in use by another program or another WSJT-X instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Logdatei konnte nicht gelöscht werden. Sie wird möglicherweise von einem anderen Programm oder einer anderen WSJT-X-Instanz verwendet.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13123"/>
         <source>Footswitch: no port selected</source>
-        <translation type="unfinished"></translation>
+        <translation>Fußschalter: kein Port ausgewählt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13129"/>
         <source>Footswitch not started: %1 is also the CAT or PTT port</source>
-        <translation type="unfinished"></translation>
+        <translation>Fußschalter nicht gestartet: %1 ist auch der CAT- oder PTT-Port</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13134"/>
         <source>Footswitch active on %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Fußschalter aktiv an %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13155"/>
         <source>Footswitch ignored while WSJT-X is transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>Fußschalter wird ignoriert, während WSJT-X sendet</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13164"/>
         <source>Foot TX</source>
-        <translation type="unfinished"></translation>
+        <translation>Fuß-TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13350"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4554"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4573"/>
         <source>Pwr TX</source>
-        <translation type="unfinished"></translation>
+        <translation>Pwr TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13350"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1385"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4554"/>
         <source>Vol TX</source>
-        <translation type="unfinished"></translation>
+        <translation>Vol TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13364"/>
         <location filename="../widgets/mainwindow.cpp" line="13406"/>
         <source>SWR: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>SWR: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13403"/>
@@ -14830,17 +15060,21 @@ If other WSJT-X instances share this log, they lose these contacts too.</source>
 Transmission was stopped
 
 Check your antenna</source>
-        <translation type="unfinished"></translation>
+        <translation>SWR &gt; %1 !!!
+
+Senden wurde gestoppt
+
+Prüfen Sie Ihre Antenne</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13510"/>
         <source>The audio backend stopped: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Audio-Backend wurde beendet: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15120"/>
         <source>No FreqCal reference is within the radio&apos;s range (check Ignore range to use them).</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine FreqCal-Referenz liegt im Bereich des Funkgeräts (zum Verwenden Bereich ignorieren ankreuzen).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17316"/>
@@ -14848,7 +15082,7 @@ Check your antenna</source>
         <location filename="../widgets/mainwindow.cpp" line="17330"/>
         <location filename="../widgets/mainwindow.cpp" line="17337"/>
         <source>Hide stations from %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Stationen aus %1 ausblenden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17317"/>
@@ -14856,478 +15090,481 @@ Check your antenna</source>
         <location filename="../widgets/mainwindow.cpp" line="17331"/>
         <location filename="../widgets/mainwindow.cpp" line="17338"/>
         <source>Highlight stations from %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Stationen aus %1 hervorheben</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17346"/>
         <source>Hide stations worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>Heute gearbeitete Stationen ausblenden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17347"/>
         <source>Ignore stations worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>Heute gearbeitete Stationen ignorieren</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17348"/>
         <source>Highlight callsigns worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>Heute gearbeitete Rufzeichen hervorheben</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18291"/>
         <location filename="../BestSPApplicationTestController.cpp" line="916"/>
         <source>new DXCC entity</source>
-        <translation type="unfinished"></translation>
+        <translation>neues DXCC-Gebiet</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18291"/>
         <source>callsign not worked on this band</source>
-        <translation type="unfinished"></translation>
+        <translation>Rufzeichen auf diesem Band nicht gearbeitet</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18292"/>
         <location filename="../BestSPApplicationTestController.cpp" line="915"/>
         <source>Best S+P selected %1: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P hat %1 gewählt: %2.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="907"/>
         <location filename="../BestSPApplicationTestController.cpp" line="864"/>
         <source>Best S+P is available before starting a QSO.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P ist vor dem Start eines QSOs verfügbar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nach Ende der Decodierung wird zuerst ein neues DXCC-Gebiet gewählt, dann ein auf diesem Band nicht gearbeitetes Rufzeichen. Vor dem Start eines QSOs scharfschalten, mit Wait &amp; Call und Wait &amp; Pounce inaktiv. Das Aktivieren eines der beiden bricht Best S+P ab; direkte Antworten laufen normal weiter. Anpassungen der Rx- und Tx-Audiofrequenz erhalten die Scharfschaltung. Die Auswahl wird unter Einstellungen &gt; Erweitert &gt; Best S+P konfiguriert. Hervorhebungsfarben, aktivierte Regeln und Regelreihenfolge beeinflussen die Auswahl nicht. Der Abgleich mit bereits gearbeiteten folgt &apos;Highlight by Mode&apos; und &apos;Include extra WAE entities&apos; unter Farben. Die Scharfschaltung läuft nach zwei Minuten ab.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="914"/>
         <location filename="../BestSPApplicationTestController.cpp" line="553"/>
         <source>Turn off Wait &amp; Call before arming Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Schalten Sie Wait &amp; Call aus, bevor Sie Best S+P scharfschalten.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="918"/>
         <location filename="../BestSPApplicationTestController.cpp" line="555"/>
         <source>Turn off Wait &amp; Pounce before arming Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Schalten Sie Wait &amp; Pounce aus, bevor Sie Best S+P scharfschalten.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="879"/>
         <location filename="../BestSPApplicationTestController.cpp" line="557"/>
         <source>Best S+P canceled: Wait &amp; Call is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P abgebrochen: Wait &amp; Call ist aktiv.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="882"/>
         <location filename="../BestSPApplicationTestController.cpp" line="559"/>
         <location filename="../BestSPApplicationTestController.cpp" line="701"/>
         <source>Best S+P canceled: Wait &amp; Pounce is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P abgebrochen: Wait &amp; Pounce ist aktiv.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="72"/>
         <source>Who hears me (PSK Reporter)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Wer hört mich (PSK Reporter)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="73"/>
         <source>Countries that received me in the last 30 minutes, by band: stations, max distance, mean SNR, direction. Reads PSK Reporter.</source>
-        <translation type="unfinished"></translation>
+        <translation>Länder, die mich in den letzten 30 Minuten empfangen haben, nach Band: Stationen, maximale Entfernung, mittleres SNR, Richtung. Liest PSK Reporter.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="94"/>
         <source>Rotator (rotctld)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotor (rotctld)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="95"/>
         <source>Click a decode to turn the antenna to its azimuth (Hamlib rotctld). Set the server here.</source>
-        <translation type="unfinished"></translation>
+        <translation>Klick auf einen Decode dreht die Antenne auf dessen Azimut (Hamlib rotctld). Den Server hier einstellen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="100"/>
         <source>Rotator (rotctld)</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotor (rotctld)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="101"/>
         <source>rotctld address (host:port), empty to turn the rotator off:</source>
-        <translation type="unfinished"></translation>
+        <translation>rotctld-Adresse (host:port), leer zum Ausschalten des Rotors:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="103"/>
         <source>Rotator off</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotor aus</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="110"/>
         <source>Rotator: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotor: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="123"/>
         <source>Log upload %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Log-Upload %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="123"/>
         <source>ok</source>
-        <translation type="unfinished"></translation>
+        <translation>ok</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="123"/>
         <source>failed — %1</source>
-        <translation type="unfinished"></translation>
+        <translation>fehlgeschlagen — %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="127"/>
         <source>Credentials (system keychain)</source>
-        <translation type="unfinished"></translation>
+        <translation>Zugangsdaten (Schlüsselbund des Systems)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="132"/>
         <source>No system keychain: the credential lasts only for this session</source>
-        <translation type="unfinished"></translation>
+        <translation>Kein Schlüsselbund des Systems: Die Zugangsdaten gelten nur für diese Sitzung</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="135"/>
         <source>Log upload (QRZ, Club Log)</source>
-        <translation type="unfinished"></translation>
+        <translation>Log-Upload (QRZ, Club Log)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="136"/>
         <source>Upload each QSO to QRZ Logbook</source>
-        <translation type="unfinished"></translation>
+        <translation>Jedes QSO zu QRZ Logbook hochladen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="143"/>
         <source>QRZ Logbook API key:</source>
-        <translation type="unfinished"></translation>
+        <translation>QRZ-Logbook-API-Schlüssel:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="146"/>
         <source>Upload each QSO to Club Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Jedes QSO zu Club Log hochladen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="156"/>
         <source>Club Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="156"/>
         <source>Club Log e-mail:</source>
-        <translation type="unfinished"></translation>
+        <translation>Club-Log-E-Mail:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="158"/>
         <source>Club Log password:</source>
-        <translation type="unfinished"></translation>
+        <translation>Club-Log-Passwort:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="159"/>
         <source>Club Log application API key:</source>
-        <translation type="unfinished"></translation>
+        <translation>Club-Log-Anwendungs-API-Schlüssel:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="171"/>
         <source>&amp;Profiles</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Profile</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="182"/>
         <source>Default</source>
-        <translation type="unfinished"></translation>
+        <translation>Standard</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="206"/>
         <source>Create more profiles from Configurations…</source>
-        <translation type="unfinished"></translation>
+        <translation>Weitere Profile über Konfigurationen anlegen…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="212"/>
         <source>Manage profiles (Configurations)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Profile verwalten (Konfigurationen)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="234"/>
         <source>%1 opening to %2° on %3: %4</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 Öffnung Richtung %2° auf %3: %4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="247"/>
         <source>Who hears me (PSK Reporter)</source>
-        <translation type="unfinished"></translation>
+        <translation>Wer hört mich (PSK Reporter)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="256"/>
         <source>Country</source>
-        <translation type="unfinished"></translation>
+        <translation>Land</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="256"/>
         <source>Stations</source>
-        <translation type="unfinished"></translation>
+        <translation>Stationen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="256"/>
         <source>Max distance</source>
-        <translation type="unfinished"></translation>
+        <translation>Max. Entfernung</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="256"/>
         <source>Mean SNR</source>
-        <translation type="unfinished"></translation>
+        <translation>Mittleres SNR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="256"/>
         <source>Azimuth</source>
-        <translation type="unfinished"></translation>
+        <translation>Azimut</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="264"/>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="282"/>
         <source>all bands</source>
-        <translation type="unfinished"></translation>
+        <translation>alle Bänder</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="276"/>
         <source>Updated %1 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktualisiert %1 UTC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="276"/>
         <source>Waiting for PSK Reporter…</source>
-        <translation type="unfinished"></translation>
+        <translation>Warte auf PSK Reporter…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="299"/>
         <source>The radio did not accept the transmit (split) frequency %1 via CAT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Funkgerät hat die Sendefrequenz (Split) %1 über CAT nicht angenommen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="301"/>
         <source>The radio reports via CAT that it cannot tune %1: the frequency was not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Funkgerät meldet über CAT, dass es %1 nicht einstellen kann: Die Frequenz wurde nicht geändert.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="303"/>
         <source>The radio did not accept %1 via CAT (perhaps it does not have this band, or it does not answer on it).</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Funkgerät hat %1 über CAT nicht angenommen (vielleicht hat es dieses Band nicht oder antwortet darauf nicht).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="305"/>
         <source>You can change band or frequency right away: rig control restarts by itself with the new frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sie können sofort Band oder Frequenz wechseln: Die Rig-Steuerung startet von selbst mit der neuen Frequenz neu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="307"/>
         <source>Or go back to %1 MHz, the last frequency the radio accepted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Oder zurück auf %1 MHz, die letzte vom Funkgerät angenommene Frequenz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="322"/>
         <source>Band not accepted by the radio</source>
-        <translation type="unfinished"></translation>
+        <translation>Band vom Funkgerät nicht angenommen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="327"/>
         <source>Back to %1 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Zurück auf %1 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="329"/>
         <source>Retry %1 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 MHz erneut versuchen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="330"/>
         <source>Radio settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Funkgerät-Einstellungen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="179"/>
         <source>PTT dropped: JTTY was sending diddle with nothing to transmit. Press F9 to go back on the air.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT abgeschaltet: JTTY sendete Diddle ohne etwas zu senden. Drücken Sie F9, um wieder auf Sendung zu gehen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="438"/>
         <source>Frames: %1/%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Frames: %1/%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="512"/>
         <source>JTTY text not sent: a line does not fit in one message once encoded; shorten it and send again</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Text nicht gesendet: Eine Zeile passt kodiert nicht in eine Nachricht; bitte kürzen und erneut senden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="526"/>
         <source>Unsupported characters were replaced. Hover over Send to review the text.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nicht unterstützte Zeichen wurden ersetzt. Mauszeiger über Senden halten, um den Text zu prüfen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="579"/>
         <source>A JTTY segment exceeds the audio queue capacity.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein JTTY-Segment überschreitet die Kapazität der Audio-Warteschlange.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="853"/>
         <source>JTTY font size %1 pt</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Schriftgröße %1 pt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="872"/>
         <source>F9 turns PTT on and off: on, the message is sent as you type and diddle fills any gap; off finishes what is queued, then drops PTT. Esc stops immediately and clears the box.</source>
-        <translation type="unfinished"></translation>
+        <translation>F9 schaltet PTT ein und aus: Ein – die Nachricht wird beim Tippen gesendet und Diddle füllt Pausen; Aus – die Warteschlange wird abgearbeitet, dann fällt PTT ab. Esc stoppt sofort und leert das Feld.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="874"/>
         <source>Send (%1 left)</source>
-        <translation type="unfinished"></translation>
+        <translation>Senden (noch %1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="874"/>
         <source>Send (finishing)</source>
-        <translation type="unfinished"></translation>
+        <translation>Senden (wird beendet)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="875"/>
         <source>Pending text:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ausstehender Text:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="905"/>
         <source>Diddle</source>
-        <translation type="unfinished"></translation>
+        <translation>Diddle</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="905"/>
         <source>Tx</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="909"/>
         <source>Tx → Rx</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx → Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="912"/>
         <source>Rx</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="956"/>
         <source>QSO already logged. Enter a new DX Call.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO bereits geloggt. Neues DX-Rufzeichen eingeben.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="957"/>
         <source>Enter a DX Call first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zuerst ein DX-Rufzeichen eingeben.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1078"/>
         <source>JTTY transmission complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY-Aussendung abgeschlossen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1145"/>
         <source>The audio backend rejected a JTTY segment.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Audio-Backend hat ein JTTY-Segment abgelehnt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1193"/>
         <source>The JTTY audio backend timed out.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeitüberschreitung im JTTY-Audio-Backend.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1392"/>
         <source>Enter a DX Call before sending this macro.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vor dem Senden dieses Makros ein DX-Rufzeichen eingeben.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1397"/>
         <source>Enter a Call next before sending this macro.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vor dem Senden dieses Makros das nächste Rufzeichen eingeben.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1487"/>
         <source>%1: empty</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: leer</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="371"/>
         <source>SDRangel running (API %1%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel läuft (API %1%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="372"/>
         <source>UDP: no packets for 5 s</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP: seit 5 s keine Pakete</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="430"/>
         <source>Automatic test finished: %1 OK, %2 warnings, %3 errors.
 Send Claude the file:
 %4</source>
-        <translation type="unfinished"></translation>
+        <translation>Automatischer Test beendet: %1 OK, %2 Warnungen, %3 Fehler.
+Bitte diese Datei an Claude senden:
+%4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="440"/>
         <source>Automatic test</source>
-        <translation type="unfinished"></translation>
+        <translation>Automatischer Test</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="450"/>
         <location filename="../widgets/mainwindow_autotest.cpp" line="557"/>
         <source>Report a problem</source>
-        <translation type="unfinished"></translation>
+        <translation>Problem melden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="451"/>
         <source>What happened? (optional; the zip will contain the detailed log of the last 15 minutes, the recent ALL.TXT and a screenshot of every open window)</source>
-        <translation type="unfinished"></translation>
+        <translation>Was ist passiert? (optional; das ZIP enthält das ausführliche Log der letzten 15 Minuten, die aktuelle ALL.TXT und einen Screenshot jedes offenen Fensters)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="558"/>
         <source>Ready. Send this file (nothing has been sent automatically):
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Fertig. Diese Datei bitte senden (es wurde nichts automatisch gesendet):
+%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="559"/>
         <source>Open folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Ordner öffnen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="50"/>
         <source>Multi Answer on</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer ein</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="154"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="222"/>
         <source>new DXCC on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>neues DXCC auf dem Band</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="156"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="224"/>
         <source>worked</source>
-        <translation type="unfinished"></translation>
+        <translation>gearbeitet</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="516"/>
         <source>wait</source>
-        <translation type="unfinished"></translation>
+        <translation>warten</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="516"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="574"/>
         <source>report</source>
-        <translation type="unfinished"></translation>
+        <translation>Rapport</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="524"/>
@@ -15335,175 +15572,180 @@ Send Claude the file:
 Step: %4 · try %5 of %6
 Last message sent: %7
 Click: select · right click: close, repeat, back to queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Slot %1: %2%3
+Schritt: %4 · Versuch %5 von %6
+Zuletzt gesendete Nachricht: %7
+Klick: auswählen · Rechtsklick: beenden, wiederholen, zurück in die Warteschlange</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="554"/>
         <source>queue %1 · %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Warteschlange %1 · %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="556"/>
         <source>In queue, position %1: %2
 %3 dB · %4 Hz%5%6
 Click: select · right click: answer now, remove</source>
-        <translation type="unfinished"></translation>
+        <translation>In der Warteschlange, Position %1: %2
+%3 dB · %4 Hz%5%6
+Klick: auswählen · Rechtsklick: sofort antworten, entfernen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="573"/>
         <source>▶ slot %1 %2 %3 · try %4/%5</source>
-        <translation type="unfinished"></translation>
+        <translation>▶ Slot %1 %2 %3 · Versuch %4/%5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="574"/>
         <source>closing</source>
-        <translation type="unfinished"></translation>
+        <translation>wird beendet</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="581"/>
         <source>▶ %1  slot 1 · try %2/%3</source>
-        <translation type="unfinished"></translation>
+        <translation>▶ %1  Slot 1 · Versuch %2/%3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="612"/>
         <source>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer active&lt;/b&gt; · %1 slots of %2 in use · in queue &lt;b&gt;%3&lt;/b&gt; · QSOs in this session %4 · power per slot %5 dB</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer aktiv&lt;/b&gt; · %1 von %2 Slots belegt · in der Warteschlange &lt;b&gt;%3&lt;/b&gt; · QSOs in dieser Sitzung %4 · Leistung pro Slot %5 dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="615"/>
         <source>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer active&lt;/b&gt; · in queue &lt;b&gt;%1&lt;/b&gt; · QSOs in this session %2 · 1 slot (LZ2HV limits, FT8 Activity or 1 chosen)</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer aktiv&lt;/b&gt; · in der Warteschlange &lt;b&gt;%1&lt;/b&gt; · QSOs in dieser Sitzung %2 · 1 Slot (LZ2HV-Grenzen, FT8 Activity oder 1 gewählt)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="620"/>
         <source>Queue empty: CQ follows after the RR73 (Halt to stop)</source>
-        <translation type="unfinished"></translation>
+        <translation>Warteschlange leer: nach dem RR73 folgt CQ (Halt zum Anhalten)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="625"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>TX gestoppt (Halt, Watchdog oder Fehler): Enable TX drücken, um mit CQ neu zu beginnen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1102"/>
         <source>Close the slot of %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Slot von %1 beenden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1103"/>
         <source>Repeat (tries start again)</source>
-        <translation type="unfinished"></translation>
+        <translation>Wiederholen (Versuche beginnen von vorn)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1104"/>
         <source>Back to the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Zurück in die Warteschlange</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1153"/>
         <source>Answer %1 now</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 sofort antworten</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1154"/>
         <source>Remove from the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Aus der Warteschlange entfernen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="88"/>
         <source>Not checked yet</source>
-        <translation type="unfinished"></translation>
+        <translation>Noch nicht geprüft</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="143"/>
         <source>Automatic updates are only available on Windows</source>
-        <translation type="unfinished"></translation>
+        <translation>Automatische Updates gibt es nur unter Windows</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="160"/>
         <source>Checking GitHub…</source>
-        <translation type="unfinished"></translation>
+        <translation>GitHub wird geprüft…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="179"/>
         <source>The GitHub token is not valid or has expired</source>
-        <translation type="unfinished"></translation>
+        <translation>Das GitHub-Token ist ungültig oder abgelaufen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="180"/>
         <source>GitHub not reachable: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>GitHub nicht erreichbar: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="215"/>
         <source>Up to date among public versions; test versions need the GitHub token</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktuell unter den öffentlichen Versionen; für Testversionen wird das GitHub-Token benötigt</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="216"/>
         <source>Up to date (%1), checked at %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktuell (%1), geprüft um %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="222"/>
         <location filename="../widgets/NbmUpdater.cpp" line="289"/>
         <source>Version %1 ready: NBMODES restarts by itself when you are not transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>Version %1 bereit: NBMODES startet von selbst neu, wenn nicht gesendet wird</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="226"/>
         <source>Downloading %1…</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 wird heruntergeladen…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="263"/>
         <source>Download of %1 failed: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Download von %1 fehlgeschlagen: %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="272"/>
         <source>Package %1 discarded: checksum does not match</source>
-        <translation type="unfinished"></translation>
+        <translation>Paket %1 verworfen: Prüfsumme stimmt nicht</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="281"/>
         <source>Package %1 not valid: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Paket %1 ungültig: %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="377"/>
         <source>The folder %1 is not writable: install once by hand a version from rc4r on, then updates are silent</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Ordner %1 ist nicht beschreibbar: einmal eine Version ab rc4r von Hand installieren, danach laufen Updates im Hintergrund</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="383"/>
         <source>Version %1 ready: waiting until the other NBMODES windows are closed</source>
-        <translation type="unfinished"></translation>
+        <translation>Version %1 bereit: warte, bis die anderen NBMODES-Fenster geschlossen sind</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="412"/>
         <source>Cannot write the update script</source>
-        <translation type="unfinished"></translation>
+        <translation>Update-Skript kann nicht geschrieben werden</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="421"/>
         <source>Cannot start the update script</source>
-        <translation type="unfinished"></translation>
+        <translation>Update-Skript kann nicht gestartet werden</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="446"/>
         <source>Updated from %1 to %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktualisiert von %1 auf %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="463"/>
         <source>Update to %1 failed twice: it will not be retried (see the verbose log)</source>
-        <translation type="unfinished"></translation>
+        <translation>Update auf %1 zweimal fehlgeschlagen: wird nicht erneut versucht (siehe ausführliches Log)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="467"/>
         <source>Update to %1 did not complete: retrying</source>
-        <translation type="unfinished"></translation>
+        <translation>Update auf %1 nicht abgeschlossen: neuer Versuch</translation>
     </message>
 </context>
 <context>
@@ -15623,17 +15865,17 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="95"/>
         <source>No QSO table found in the database</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine QSO-Tabelle in der Datenbank gefunden</translation>
     </message>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="183"/>
         <source>The Qt MySQL driver (QMYSQL) is not available, so CQRLOG&apos;s embedded database cannot be read here. In CQRLOG use File → Export → ADIF and import the .adi file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Qt-MySQL-Treiber (QMYSQL) ist nicht verfügbar, daher kann die eingebettete Datenbank von CQRLOG hier nicht gelesen werden. In CQRLOG Datei → Exportieren → ADIF wählen und die .adi-Datei importieren.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="219"/>
         <source>(CQRLOG must be open, or export to ADIF and import the .adi instead.)</source>
-        <translation type="unfinished"></translation>
+        <translation>(CQRLOG muss geöffnet sein, oder nach ADIF exportieren und stattdessen die .adi importieren.)</translation>
     </message>
 </context>
 <context>
@@ -15685,7 +15927,7 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../Network/LotWUsers.cpp" line="101"/>
         <source>Failed to read LotW users CSV file: &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW-Benutzer-CSV-Datei konnte nicht gelesen werden: &apos;%1&apos;</translation>
     </message>
     <message>
         <source>OOB</source>
@@ -15723,327 +15965,327 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="74"/>
         <source>SDRangel: UDP port %1 busy (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel: UDP-Port %1 belegt (%2)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="154"/>
         <source>SDRangel running (API %1%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel läuft (API %1%2)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="177"/>
         <source>SDRangel not answering on API %1 (start it, or set the program/script in File or DLL)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel antwortet nicht auf API %1 (starten oder Programm/Skript unter Datei oder DLL angeben)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="178"/>
         <source>SDRangel not answering on API %1 after starting the script</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel antwortet nach dem Start des Skripts nicht auf API %1</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="193"/>
         <source>no receiving device in SDRangel device set 0 (choose it in SDRangel and save the configuration)</source>
-        <translation type="unfinished"></translation>
+        <translation>kein Empfangsgerät im SDRangel-Device-Set 0 (in SDRangel auswählen und Konfiguration speichern)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="200"/>
         <source>%1: centre frequency not accepted</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: Mittenfrequenz nicht akzeptiert</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="207"/>
         <source>device %1 not started</source>
-        <translation type="unfinished"></translation>
+        <translation>Gerät %1 nicht gestartet</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="211"/>
         <source>device %1 started</source>
-        <translation type="unfinished"></translation>
+        <translation>Gerät %1 gestartet</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="247"/>
         <source>UDP Sink channel not configured</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP-Sink-Kanal nicht konfiguriert</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="251"/>
         <source>UDP Sink channel, I/Q 48 kHz on %1 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP-Sink-Kanal, I/Q 48 kHz auf %1 MHz</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="261"/>
         <source>UDP Sink channel not created (plugin missing in SDRangel?)</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP-Sink-Kanal nicht angelegt (Plugin fehlt in SDRangel?)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="292"/>
         <source>I/Q over UDP arriving (port %1)</source>
-        <translation type="unfinished"></translation>
+        <translation>I/Q über UDP kommt an (Port %1)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="305"/>
         <source>UDP: no packets for 5 s</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP: seit 5 s keine Pakete</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="35"/>
         <source>none</source>
-        <translation type="unfinished"></translation>
+        <translation>keine</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="164"/>
         <source>Monitor %1: %2×%3 pixels, system scale %4%</source>
-        <translation type="unfinished"></translation>
+        <translation>Monitor %1: %2×%3 Pixel, Systemskalierung %4%</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="188"/>
         <source>%1 adapts to this computer</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 passt sich an diesen Computer an</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="199"/>
         <source>%1 has adjusted itself to this computer</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 hat sich an diesen Computer angepasst</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="205"/>
         <source>Processor: %1, %2 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>Prozessor: %1, %2 Threads</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="206"/>
         <source>System: %1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>System: %1 (%2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="207"/>
         <source>Memory: %1 GB</source>
-        <translation type="unfinished"></translation>
+        <translation>Arbeitsspeicher: %1 GB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="210"/>
         <source>not detected</source>
-        <translation type="unfinished"></translation>
+        <translation>nicht erkannt</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="211"/>
         <source>, %1 MB dedicated</source>
-        <translation type="unfinished"></translation>
+        <translation>, %1 MB dediziert</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="212"/>
         <source>, %1 MB shared</source>
-        <translation type="unfinished"></translation>
+        <translation>, %1 MB gemeinsam genutzt</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="214"/>
         <source>, current load %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>, aktuelle Last %1%</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="215"/>
         <source>Graphics card: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Grafikkarte: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="219"/>
         <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-Decoder: superldpc, schnelle AVX2-Version</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
         <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-Decoder: superldpc, SSE2-Version für Prozessoren ohne AVX2 (gleiche Dekodierungen, etwas langsamer)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="222"/>
         <source>Multithread FT8 decoder: %1 of %2 threads, to avoid using too much memory</source>
-        <translation type="unfinished"></translation>
+        <translation>Multithread-FT8-Decoder: %1 von %2 Threads, um nicht zu viel Speicher zu belegen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
         <source>Multithread FT8 decoder: all %1 available threads</source>
-        <translation type="unfinished"></translation>
+        <translation>Multithread-FT8-Decoder: alle %1 verfügbaren Threads</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="224"/>
         <source>Memory: audio buffers allocated only when needed; chat, aircraft and satellites loaded only when you open their window</source>
-        <translation type="unfinished"></translation>
+        <translation>Speicher: Audiopuffer nur bei Bedarf belegt; Chat, Flugzeuge und Satelliten werden erst geladen, wenn ihr Fenster geöffnet wird</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="225"/>
         <source>Interface: operating system scale for each monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>Oberfläche: Skalierung des Betriebssystems für jeden Monitor</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="229"/>
         <source>Waterfall and spectrum: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Wasserfall und Spektrum: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="230"/>
         <source>If free RAM drops below 500 MB: first the waterfall goes back to the CPU, then fewer FT8 threads, then G7VRD pauses</source>
-        <translation type="unfinished"></translation>
+        <translation>Wenn der freie RAM unter 500 MB fällt: zuerst geht der Wasserfall zurück auf die CPU, dann weniger FT8-Threads, dann pausiert G7VRD</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="233"/>
         <source>On %1 some recent network functions may not be available</source>
-        <translation type="unfinished"></translation>
+        <translation>Unter %1 sind einige neuere Netzwerkfunktionen eventuell nicht verfügbar</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="245"/>
         <source>What I found</source>
-        <translation type="unfinished"></translation>
+        <translation>Was ich gefunden habe</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="246"/>
         <source>How I adjusted</source>
-        <translation type="unfinished"></translation>
+        <translation>Wie ich mich angepasst habe</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="247"/>
         <source>You can change these choices in Configuration: your choices always take precedence. This notice reappears only if the computer or the monitors change.</source>
-        <translation type="unfinished"></translation>
+        <translation>Diese Einstellungen können unter Konfiguration geändert werden: Ihre Wahl hat immer Vorrang. Dieser Hinweis erscheint nur wieder, wenn sich Computer oder Monitore ändern.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="251"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="262"/>
         <source>Closing the program</source>
-        <translation type="unfinished"></translation>
+        <translation>Programm beenden</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="273"/>
         <source>Do you want to close %1?</source>
-        <translation type="unfinished"></translation>
+        <translation>Möchten Sie %1 beenden?</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="276"/>
         <source>Thank you for using me: I hope I was useful.</source>
-        <translation type="unfinished"></translation>
+        <translation>Danke, dass Sie mich benutzt haben: Ich hoffe, ich war nützlich.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="286"/>
         <source>Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>Ja</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="287"/>
         <source>No</source>
-        <translation type="unfinished"></translation>
+        <translation>Nein</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="224"/>
         <source>drawn by the CPU (your choice)</source>
-        <translation type="unfinished"></translation>
+        <translation>von der CPU gezeichnet (Ihre Wahl)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="225"/>
         <source>drawn by the CPU: OpenGL not available</source>
-        <translation type="unfinished"></translation>
+        <translation>von der CPU gezeichnet: OpenGL nicht verfügbar</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="226"/>
         <source>drawn by the GPU (your choice)</source>
-        <translation type="unfinished"></translation>
+        <translation>von der GPU gezeichnet (Ihre Wahl)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="227"/>
         <source>drawn by the CPU: only a software graphics driver is present</source>
-        <translation type="unfinished"></translation>
+        <translation>von der CPU gezeichnet: nur ein Software-Grafiktreiber vorhanden</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
-        <translation type="unfinished"></translation>
+        <translation>von der CPU gezeichnet: weniger als 3 GB RAM</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="231"/>
         <source>drawn by the CPU: the GPU is already %1% busy</source>
-        <translation type="unfinished"></translation>
+        <translation>von der CPU gezeichnet: die GPU ist bereits zu %1% ausgelastet</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="232"/>
         <source>drawn by the GPU (OpenGL)</source>
-        <translation type="unfinished"></translation>
+        <translation>von der GPU gezeichnet (OpenGL)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="32"/>
         <source>aircraft in the common volume now</source>
-        <translation type="unfinished"></translation>
+        <translation>Flugzeug jetzt im gemeinsamen Volumen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="33"/>
         <source>aircraft within 3 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>Flugzeug innerhalb von 3 Minuten</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="34"/>
         <source>aircraft aligned with the path but not high enough</source>
-        <translation type="unfinished"></translation>
+        <translation>Flugzeug auf dem Pfad, aber nicht hoch genug</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="181"/>
         <source>met.</source>
-        <translation type="unfinished"></translation>
+        <translation>Met.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="181"/>
         <source>air.</source>
-        <translation type="unfinished"></translation>
+        <translation>Flugz.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="194"/>
         <source>waiting for audio (MSK144, monitor on)</source>
-        <translation type="unfinished"></translation>
+        <translation>warte auf Audio (MSK144, Monitor ein)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="105"/>
         <source>priority queue %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Prioritätswarteschlange %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="115"/>
         <source>calls me, %1 km</source>
-        <translation type="unfinished"></translation>
+        <translation>ruft mich, %1 km</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="115"/>
         <source>calls me</source>
-        <translation type="unfinished"></translation>
+        <translation>ruft mich</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="126"/>
         <source>new DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>neues DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="130"/>
         <source>new grid on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>neues Großfeld auf dem Band</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="130"/>
         <source>new on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>neu auf dem Band</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="134"/>
         <source>farthest, %1 km</source>
-        <translation type="unfinished"></translation>
+        <translation>am weitesten, %1 km</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="257"/>
         <source>Receive level in MS modes: adjust Vol RX (or the radio&apos;s volume) until the noise sits at 0 dB, with the radio&apos;s AGC off</source>
-        <translation type="unfinished"></translation>
+        <translation>Empfangspegel in MS-Modi: Vol RX (oder die Lautstärke des Funkgeräts) so einstellen, dass das Rauschen bei 0 dB liegt, AGC des Funkgeräts aus</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1681"/>
         <source>CPU load</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU-Last</translation>
     </message>
 </context>
 <context>
@@ -16475,107 +16717,107 @@ senden</translation>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="38"/>
         <source>Timed out waiting for the full receive handoff. </source>
-        <translation type="unfinished"></translation>
+        <translation>Zeitüberschreitung beim Warten auf die vollständige Empfangsübergabe. </translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="78"/>
         <source>Required FT8 or monitoring control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Benötigtes FT8- oder Monitor-Bedienelement nicht gefunden.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="96"/>
         <source>Unable to configure ordinary FT8 final start.</source>
-        <translation type="unfinished"></translation>
+        <translation>Normaler FT8-Endstart kann nicht konfiguriert werden.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="108"/>
         <source>GUI consumed audio during the withheld second.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die GUI hat während der zurückgehaltenen Sekunde Audio verbraucht.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="110"/>
         <source>Backlog did not commit losslessly with a partial tail.</source>
-        <translation type="unfinished"></translation>
+        <translation>Rückstau wurde mit unvollständigem Ende nicht verlustfrei übernommen.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="114"/>
         <source>Partial tail was not delivered exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Unvollständiges Ende wurde nicht genau einmal geliefert.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="117"/>
         <source>Repeated flush duplicated the partial tail.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wiederholtes Leeren hat das unvollständige Ende dupliziert.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="127"/>
         <source>A was rejected or a final was submitted by 14.05 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>A wurde abgelehnt oder ein Final-Durchlauf wurde bis 14,05 Sekunden eingereicht.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="134"/>
         <source>Obsolete A entered DSP or submitted a final pass.</source>
-        <translation type="unfinished"></translation>
+        <translation>Veraltetes A gelangte in die DSP oder reichte einen Final-Durchlauf ein.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="140"/>
         <source>B did not begin with its first complete block at zero.</source>
-        <translation type="unfinished"></translation>
+        <translation>B begann nicht mit seinem ersten vollständigen Block bei null.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="144"/>
         <source>B stopped advancing after rollover.</source>
-        <translation type="unfinished"></translation>
+        <translation>B lief nach dem Überlauf nicht weiter.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="152"/>
         <source>Delayed A/B handoff did not reject A and commit B.</source>
-        <translation type="unfinished"></translation>
+        <translation>Verzögerte A/B-Übergabe hat A nicht abgelehnt und B nicht übernommen.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="156"/>
         <source>All three receive handoff stages passed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle drei Stufen der Empfangsübergabe bestanden.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="172"/>
         <source>scenario=%1 capture=%2 epoch=%3 obsolete=%4 committed=%5 accepted=%6 rejected=%7 rejected-end=%8 final-submissions=%9 generation=%10</source>
-        <translation type="unfinished"></translation>
+        <translation>Szenario=%1 Erfassung=%2 Epoche=%3 veraltet=%4 übernommen=%5 akzeptiert=%6 abgelehnt=%7 abgelehnt-Ende=%8 Final-Einreichungen=%9 Generation=%10</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="196"/>
         <source>Unable to command the audio fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>Audio-Testvorrichtung kann nicht angesteuert werden.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="209"/>
         <source>Capture checkpoint failed: acknowledged=%1 error=%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Erfassungs-Checkpoint fehlgeschlagen: bestätigt=%1 Fehler=%2</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="223"/>
         <source>%1 range=[%2,%3) epoch=%4</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 Bereich=[%2,%3) Epoche=%4</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="230"/>
         <source>Current-period audio was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Audio der aktuellen Periode wurde abgelehnt.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="232"/>
         <source>Rejected A ranges lost their epoch or continuity.</source>
-        <translation type="unfinished"></translation>
+        <translation>Abgelehnte A-Bereiche haben Epoche oder Kontinuität verloren.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="240"/>
         <source>Accepted ranges changed epoch, duplicated, or skipped samples.</source>
-        <translation type="unfinished"></translation>
+        <translation>Akzeptierte Bereiche haben die Epoche gewechselt, Samples dupliziert oder übersprungen.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="246"/>
         <source>Committed sample %1 was %2, expected %3.</source>
-        <translation type="unfinished"></translation>
+        <translation>Übernommenes Sample %1 war %2, erwartet %3.</translation>
     </message>
 </context>
 <context>
@@ -16620,7 +16862,8 @@ Fehler(%3): %4</translation>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="136"/>
         <source>SSL/TLS support not installed, cannot fetch:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>SSL/TLS-Unterstützung nicht installiert, Abruf nicht möglich:
+&quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="200"/>
@@ -16815,7 +17058,7 @@ Fehler(%2): %3</translation>
     <message>
         <location filename="../Audio/soundout.cpp" line="377"/>
         <source>No audio output stream is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kein Audio-Ausgabestream aktiv.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="424"/>
@@ -16853,12 +17096,12 @@ Fehler(%2): %3</translation>
     <message>
         <location filename="../widgets/SplashScreen.cpp" line="35"/>
         <source>NBMODES-IC8TEM — Welcome</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-IC8TEM — Willkommen</translation>
     </message>
     <message>
         <location filename="../widgets/SplashScreen.cpp" line="38"/>
         <source>NBMODES-IC8TEM startup information. Esc to close.</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-IC8TEM-Startinformationen. Esc zum Schließen.</translation>
     </message>
 </context>
 <context>
@@ -16899,12 +17142,12 @@ Fehler(%2): %3</translation>
     <message>
         <location filename="../models/StationList.cpp" line="385"/>
         <source>= RX</source>
-        <translation type="unfinished"></translation>
+        <translation>= RX</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="390"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation type="unfinished"></translation>
+        <translation>Transverter-Offset beim Senden, wenn er sich vom Empfang unterscheidet (verwendet mit Split Operation Rig oder Fake It). Gleich dem RX-Offset = wie RX.</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="413"/>
@@ -16929,7 +17172,7 @@ Fehler(%2): %3</translation>
     <message>
         <location filename="../models/StationList.cpp" line="438"/>
         <source>TX offset</source>
-        <translation type="unfinished"></translation>
+        <translation>TX-Offset</translation>
     </message>
 </context>
 <context>
@@ -16937,142 +17180,142 @@ Fehler(%2): %3</translation>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="34"/>
         <source>Show frequencies already in my list</source>
-        <translation type="unfinished"></translation>
+        <translation>Frequenzen anzeigen, die schon in meiner Liste sind</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="35"/>
         <source>New suggestions only</source>
-        <translation type="unfinished"></translation>
+        <translation>Nur neue Vorschläge</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="36"/>
         <source>Show selected only</source>
-        <translation type="unfinished"></translation>
+        <translation>Nur ausgewählte anzeigen</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="40"/>
         <source>Add suggested frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Vorgeschlagene Frequenzen hinzufügen</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="44"/>
         <source>Select the frequencies to add to your working list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Frequenzen auswählen, die der Arbeitsliste hinzugefügt werden sollen.</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="47"/>
         <source>All bands</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle Bänder</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="48"/>
         <source>All modes</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle Modi</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="49"/>
         <source>Filter suggested frequencies by band</source>
-        <translation type="unfinished"></translation>
+        <translation>Vorgeschlagene Frequenzen nach Band filtern</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="50"/>
         <source>Filter suggested frequencies by mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Vorgeschlagene Frequenzen nach Modus filtern</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="71"/>
         <source>Band:</source>
-        <translation type="unfinished"></translation>
+        <translation>Band:</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="74"/>
         <source>Mode:</source>
-        <translation type="unfinished"></translation>
+        <translation>Modus:</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="83"/>
         <source>Suggested frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Vorgeschlagene Frequenzen</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="84"/>
         <source>Check individual frequencies to add them to your working list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Einzelne Frequenzen anhaken, um sie der Arbeitsliste hinzuzufügen.</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="94"/>
         <source>Add selected</source>
-        <translation type="unfinished"></translation>
+        <translation>Ausgewählte hinzufügen</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>Hinzufügen</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Band</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Modus</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Region</source>
-        <translation type="unfinished"></translation>
+        <translation>Region</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
         <source>Dial frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Dial-Frequenz</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
         <source>Description</source>
-        <translation type="unfinished"></translation>
+        <translation>Beschreibung</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
         <source>Status</source>
-        <translation type="unfinished"></translation>
+        <translation>Status</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="203"/>
         <source>Add %1 MHz, %2, %3</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 MHz, %2, %3 hinzufügen</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="214"/>
         <source>Add selected (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>Ausgewählte hinzufügen (%1)</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="231"/>
         <source> MHz</source>
-        <translation type="unfinished"></translation>
+        <translation> MHz</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="233"/>
         <source>Already in your working list</source>
-        <translation type="unfinished"></translation>
+        <translation>Bereits in der Arbeitsliste</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="234"/>
         <source>New</source>
-        <translation type="unfinished"></translation>
+        <translation>Neu</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="249"/>
         <source>No suggested frequencies match these filters.</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine vorgeschlagene Frequenz passt zu diesen Filtern.</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="250"/>
         <source>Your working list already contains every shipped frequency suggestion.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Arbeitsliste enthält bereits alle mitgelieferten Frequenzvorschläge.</translation>
     </message>
 </context>
 <context>
@@ -17080,37 +17323,37 @@ Fehler(%2): %3</translation>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="179"/>
         <source>ConnectionRefused</source>
-        <translation>VerbindungAbgelehnt</translation>
+        <translation>Verbindung abgelehnt</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="180"/>
         <source>RemoteHostClosed</source>
-        <translation>RemoteHostGeschlossen</translation>
+        <translation>Gegenstelle hat Verbindung geschlossen</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="181"/>
         <source>HostNotFound</source>
-        <translation>HostNichtGefunden</translation>
+        <translation>Host nicht gefunden</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="182"/>
         <source>SocketAccess</source>
-        <translation>SocketZugriff</translation>
+        <translation>Socket-Zugriffsfehler</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="183"/>
         <source>SocketResource</source>
-        <translation>SocketRessource</translation>
+        <translation>Socket-Ressourcenfehler</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="184"/>
         <source>SocketTimeout</source>
-        <translation>SocketZeitüberschreitung</translation>
+        <translation>Socket-Zeitüberschreitung</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="185"/>
         <source>DatagramTooLarge</source>
-        <translation>DatagrammZuGroß</translation>
+        <translation>Datagramm zu groß</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="186"/>
@@ -17120,57 +17363,57 @@ Fehler(%2): %3</translation>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="187"/>
         <source>AddressInUse</source>
-        <translation>AdresseInVerwendung</translation>
+        <translation>Adresse bereits in Verwendung</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="188"/>
         <source>SocketAddressNotAvailable</source>
-        <translation>SocketAdresseNichtVerfügbar</translation>
+        <translation>Socket-Adresse nicht verfügbar</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="189"/>
         <source>UnsupportedSocketOperation</source>
-        <translation>NichtUnterstützteSocketOperation</translation>
+        <translation>Nicht unterstützte Socket-Operation</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="190"/>
         <source>UnfinishedSocketOperation</source>
-        <translation>UnbeendeteSocketOperation</translation>
+        <translation>Unvollendete Socket-Operation</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="191"/>
         <source>ProxyAuthenticationRequired</source>
-        <translation>ProxyAuthentifizierungErforderlich</translation>
+        <translation>Proxy-Authentifizierung erforderlich</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="192"/>
         <source>SslHandshakeFailed</source>
-        <translation>SslHandshakeFehlgeschlagen</translation>
+        <translation>SSL-Handshake fehlgeschlagen</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="193"/>
         <source>ProxyConnectionRefused</source>
-        <translation>ProxyVerbindungAbgelehnt</translation>
+        <translation>Proxy-Verbindung abgelehnt</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="194"/>
         <source>ProxyConnectionClosed</source>
-        <translation>ProxyVerbindungGeschlossen</translation>
+        <translation>Proxy-Verbindung geschlossen</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="195"/>
         <source>ProxyConnectionTimeout</source>
-        <translation>ProxyVerbindungZeitüberschreitung</translation>
+        <translation>Zeitüberschreitung der Proxy-Verbindung</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="196"/>
         <source>ProxyNotFound</source>
-        <translation>ProxyNichtGefunden</translation>
+        <translation>Proxy nicht gefunden</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="197"/>
         <source>ProxyProtocol</source>
-        <translation>ProxyProtokoll</translation>
+        <translation>Proxy-Protokollfehler</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="198"/>
@@ -17180,12 +17423,12 @@ Fehler(%2): %3</translation>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="199"/>
         <source>SslInternal</source>
-        <translation>SslIntern</translation>
+        <translation>Interner SSL-Fehler</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="200"/>
         <source>SslInvalidUserData</source>
-        <translation>SslUngültigeBenutzerdaten</translation>
+        <translation>Ungültige SSL-Benutzerdaten</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="201"/>
@@ -17195,12 +17438,12 @@ Fehler(%2): %3</translation>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="202"/>
         <source>UnknownSocket</source>
-        <translation>UnbekannterSocket</translation>
+        <translation>Unbekannter Socket</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="340"/>
         <source>UnknownSocketError</source>
-        <translation type="unfinished"></translation>
+        <translation>Unbekannter Socket-Fehler</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="341"/>
@@ -17210,7 +17453,7 @@ Fehler(%2): %3</translation>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="516"/>
         <source>TCI connection closed during startup</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI-Verbindung beim Start geschlossen</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="520"/>
@@ -17243,22 +17486,22 @@ Fehler(%2): %3</translation>
         <location filename="../Transceiver/TCITransceiver.cpp" line="762"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1743"/>
         <source>TCI sent an invalid VFO frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI hat eine ungültige VFO-Frequenz gesendet</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1444"/>
         <source>TCI: not connected to the TCI server (ExpertSDR/Thetis): check the address and that TCI is enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI: nicht mit dem TCI-Server (ExpertSDR/Thetis) verbunden: Adresse prüfen und ob TCI aktiviert ist</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1445"/>
         <source>TCI: the SDR program is not started (press Start/Power in ExpertSDR/Thetis)</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI: das SDR-Programm ist nicht gestartet (Start/Power in ExpertSDR/Thetis drücken)</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1446"/>
         <source>TCI: the SDR program is not ready yet</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI: das SDR-Programm ist noch nicht bereit</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1475"/>
@@ -17275,22 +17518,22 @@ Fehler(%2): %3</translation>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1517"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1525"/>
         <source>TCI failed set rxfreq</source>
-        <translation>TCI konnte rxfreq nicht setzen</translation>
+        <translation>TCI konnte RX-Frequenz nicht setzen</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1571"/>
         <source>TCI failed to enable split</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI konnte Split nicht aktivieren</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1588"/>
         <source>TCI failed set txfreq</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI konnte TX-Frequenz nicht setzen</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1608"/>
         <source>TCI failed to disable split</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI konnte Split nicht deaktivieren</translation>
     </message>
     <message>
         <source>TCI failed set mode</source>
@@ -17304,12 +17547,12 @@ Fehler(%2): %3</translation>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1855"/>
         <source>TCI source commitment; playout evidence is protocol-send dead reckoning, not DAC confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI-Quellübergabe; der Wiedergabenachweis ist eine Schätzung anhand des Protokollversands, keine DAC-Bestätigung</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1925"/>
         <source>TCI WebSocket send progress; no radio DAC or RF playback confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI-WebSocket-Sendefortschritt; keine Bestätigung der Wiedergabe durch DAC oder HF des Funkgeräts</translation>
     </message>
 </context>
 <context>
@@ -17325,162 +17568,162 @@ Fehler(%2): %3</translation>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="37"/>
         <source>Timed out waiting for %1 WAV decoding.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeitüberschreitung beim Warten auf die %1-WAV-Dekodierung.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="47"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Unerwartetes modales Fenster: %1</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="51"/>
         <source>Decoder backend failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Decoder-Backend fehlgeschlagen: %1</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="62"/>
         <source>%1 decoding did not resume after the decoder restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1-Dekodierung wurde nach dem Decoder-Neustart nicht fortgesetzt.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="69"/>
         <source>Manual decoding did not start after the decoder restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>Manuelle Dekodierung startete nach dem Decoder-Neustart nicht.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="73"/>
         <source>Decoder backend restarted during the test.</source>
-        <translation type="unfinished"></translation>
+        <translation>Decoder-Backend wurde während des Tests neu gestartet.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="83"/>
         <source>%1 decode cycle was aborted.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1-Dekodierzyklus wurde abgebrochen.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="90"/>
         <source>Unexpected %1 decode cycle %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Unerwarteter %1-Dekodierzyklus %2.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="101"/>
         <source>A short silent %1 WAV displayed a stale decode: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Eine kurze stille %1-WAV zeigte eine veraltete Dekodierung: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="119"/>
         <source>Incorrect %1 UTC in displayed line: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Falsche %1-UTC in der angezeigten Zeile: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="126"/>
         <source>The %1 message was absent from the decode display.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die %1-Nachricht fehlte in der Dekodieranzeige.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="141"/>
         <source>A WAV file and an expected message are required.</source>
-        <translation type="unfinished"></translation>
+        <translation>Eine WAV-Datei und eine erwartete Nachricht sind erforderlich.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="165"/>
         <source>A required %1 GUI control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein benötigtes %1-Bedienelement der GUI wurde nicht gefunden.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="188"/>
         <source>The noise blanker control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Bedienelement des Noise Blankers wurde nicht gefunden.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="195"/>
         <source>The FST4 search controls were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die FST4-Suchelemente wurden nicht gefunden.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="202"/>
         <source>The FST4W frequency control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das FST4W-Frequenzelement wurde nicht gefunden.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="214"/>
         <source>Unable to configure ordinary %1A decoding.</source>
-        <translation type="unfinished"></translation>
+        <translation>Normale %1A-Dekodierung kann nicht konfiguriert werden.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="226"/>
         <source>Unable to create the short WAV fixture directory.</source>
-        <translation type="unfinished"></translation>
+        <translation>Verzeichnis für die kurzen WAV-Testdateien kann nicht erstellt werden.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="236"/>
         <source>Unable to load the short %1 WAV: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Kurze %1-WAV kann nicht geladen werden: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="249"/>
         <source>The WAV load controls were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Bedienelemente zum Laden von WAV wurden nicht gefunden.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="259"/>
         <source>The short %1 WAV did not become ready for manual decoding.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die kurze %1-WAV wurde nicht bereit für die manuelle Dekodierung.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="276"/>
         <source>Manual decoding did not start for the short %1 WAV.</source>
-        <translation type="unfinished"></translation>
+        <translation>Manuelle Dekodierung der kurzen %1-WAV startete nicht.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="285"/>
         <source>%1 monitoring was not ready to resume after WAV loading.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1-Monitoring war nach dem Laden der WAV nicht bereit zur Fortsetzung.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="292"/>
         <source>%1 monitoring did not restore live decode controls.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1-Monitoring hat die Live-Dekodierelemente nicht wiederhergestellt.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="305"/>
         <source>%1 accepted a stale manual repeat after resuming live monitoring.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 hat nach Wiederaufnahme des Live-Monitorings eine veraltete manuelle Wiederholung akzeptiert.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="318"/>
         <source>Cycle %1 did not display the expected message: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Zyklus %1 zeigte nicht die erwartete Nachricht: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="332"/>
         <source>%1 decoding did not return to an idle disk-data state.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1-Dekodierung kehrte nicht in einen ruhenden Plattendaten-Zustand zurück.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="340"/>
         <source>Unable to start the %1 WAV load.</source>
-        <translation type="unfinished"></translation>
+        <translation>Laden der %1-WAV kann nicht gestartet werden.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="379"/>
         <source>%1 accepted a repeat with an incompatible reception period.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 hat eine Wiederholung mit inkompatibler Empfangsperiode akzeptiert.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="402"/>
         <source>Manual decoding did not start before the decoder restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>Manuelle Dekodierung startete nicht vor dem Decoder-Neustart.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="407"/>
         <source>The decoder restart was refused.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Decoder-Neustart wurde abgelehnt.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="412"/>
         <source>The decoder restart did not abort the active %1 cycle.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Decoder-Neustart hat den aktiven %1-Zyklus nicht abgebrochen.</translation>
     </message>
 </context>
 <context>
@@ -17567,7 +17810,7 @@ Fehler(%2): %3</translation>
     <message>
         <location filename="../widgets/widegraph.ui" line="74"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bedienelemente&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="213"/>
@@ -17624,7 +17867,7 @@ Fehler(%2): %3</translation>
     <message>
         <location filename="../widgets/widegraph.ui" line="411"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Apply a saved reference spectrum to flatten the received passband. Available after a reference spectrum has been measured.  (Not yet fully implemented.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ein gespeichertes Referenzspektrum anwenden, um den empfangenen Durchlassbereich zu glätten. Verfügbar, nachdem ein Referenzspektrum gemessen wurde.  (Noch nicht vollständig implementiert.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="423"/>
@@ -17716,43 +17959,43 @@ Fehler(%2): %3</translation>
     <message>
         <location filename="../widgets/widegraph.cpp" line="57"/>
         <source>Click: RX frequency&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;Right-click: TX DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+click: RX and TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Double-click: decode there (Deep)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: DF tolerance at maximum, centred at mid band</source>
-        <translation type="unfinished"></translation>
+        <translation>Klick: RX-Frequenz&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;Rechtsklick: TX-DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Strg+Klick: RX und TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Doppelklick: dort dekodieren (Deep)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: DF-Toleranz auf Maximum, in Bandmitte zentriert</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="72"/>
         <location filename="../widgets/widegraph.cpp" line="93"/>
         <source>Spectrum</source>
-        <translation type="unfinished"></translation>
+        <translation>Spektrum</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="74"/>
         <source>separate window · moves to a second monitor · position saved</source>
-        <translation type="unfinished"></translation>
+        <translation>separates Fenster · auf zweiten Monitor verschiebbar · Position wird gespeichert</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="79"/>
         <source>Palette</source>
-        <translation type="unfinished"></translation>
+        <translation>Palette</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="81"/>
         <source>Speed</source>
-        <translation type="unfinished"></translation>
+        <translation>Geschwindigkeit</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="86"/>
         <source>Main window</source>
-        <translation type="unfinished"></translation>
+        <translation>Hauptfenster</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="208"/>
         <source>Gain</source>
-        <translation type="unfinished"></translation>
+        <translation>Verstärkung</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="208"/>
         <source>Zero</source>
-        <translation type="unfinished"></translation>
+        <translation>Null</translation>
     </message>
     <message>
         <source>Wide Graph</source>
@@ -17786,183 +18029,183 @@ Fehler(%2): %3</translation>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="663"/>
         <source>Repeated CALL (possible missing &lt;EOR&gt;); later fields ignored</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL wiederholt (evtl. fehlt &lt;EOR&gt;); weitere Felder ignoriert</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="671"/>
         <source>Unterminated ADIF descriptor</source>
-        <translation type="unfinished"></translation>
+        <translation>Nicht abgeschlossener ADIF-Feldbezeichner</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="686"/>
         <source>Unreadable ADIF field length; scanning resumes at the next descriptor</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF-Feldlänge nicht lesbar; Suche wird beim nächsten Feldbezeichner fortgesetzt</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="692"/>
         <source>Malformed datatype suffix; declared payload length retained</source>
-        <translation type="unfinished"></translation>
+        <translation>Fehlerhaftes Datentyp-Suffix; angegebene Länge beibehalten</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="698"/>
         <source>Conflicting duplicate field; first readable value retained</source>
-        <translation type="unfinished"></translation>
+        <translation>Widersprüchliches doppeltes Feld; erster lesbarer Wert beibehalten</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="870"/>
         <source>Incomplete ADIF header or record</source>
-        <translation type="unfinished"></translation>
+        <translation>Unvollständiger ADIF-Header oder -Datensatz</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="871"/>
         <source>Unfinished tail not imported; end of file reached</source>
-        <translation type="unfinished"></translation>
+        <translation>Unvollständiges Dateiende nicht importiert; Dateiende erreicht</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="877"/>
         <source>Header read with warnings</source>
-        <translation type="unfinished"></translation>
+        <translation>Header mit Warnungen gelesen</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="898"/>
         <source>Contact before the log reset time (FT8 Activity)</source>
-        <translation type="unfinished"></translation>
+        <translation>Verbindung vor der Log-Rücksetzzeit (FT8 Activity)</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="909"/>
         <source>Contact made with another callsign (log filter)</source>
-        <translation type="unfinished"></translation>
+        <translation>Verbindung mit einem anderen Rufzeichen (Log-Filter)</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="927"/>
         <source>Contact imported with unavailable fields</source>
-        <translation type="unfinished"></translation>
+        <translation>Verbindung mit nicht verfügbaren Feldern importiert</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="928"/>
         <source>Contact imported</source>
-        <translation type="unfinished"></translation>
+        <translation>Verbindung importiert</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="933"/>
         <source>Contact skipped: CALL is unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>Verbindung übersprungen: CALL nicht verfügbar</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="935"/>
         <source>Missing or empty CALL</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL fehlt oder ist leer</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="954"/>
         <source>Error reading ADIF file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Fehler beim Lesen der ADIF-Datei: %1</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="960"/>
         <source>Error opening ADIF file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Fehler beim Öffnen der ADIF-Datei: %1</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="973"/>
         <source>%1 records imported; %2 partially imported; %3 records skipped; %4 unfinished tails. %5</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 Datensätze importiert; %2 teilweise importiert; %3 Datensätze übersprungen; %4 unvollständige Dateienden. %5</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="975"/>
         <source>Scan stopped early.</source>
-        <translation type="unfinished"></translation>
+        <translation>Suche vorzeitig beendet.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="976"/>
         <source>Scan reached end of file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Suche hat das Dateiende erreicht.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="978"/>
         <source>Line %1: %2%3. %4 %5 %6</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeile %1: %2%3. %4 %5 %6</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="983"/>
         <source>%1 additional diagnostics omitted.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 weitere Diagnosemeldungen ausgelassen.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1073"/>
         <source>Folder does not exist</source>
-        <translation type="unfinished"></translation>
+        <translation>Ordner existiert nicht</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1074"/>
         <source>Not a folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Kein Ordner</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1079"/>
         <source>Folder cannot be read or searched</source>
-        <translation type="unfinished"></translation>
+        <translation>Ordner kann nicht gelesen oder durchsucht werden</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1118"/>
         <source>Folder — %1 — %2 — %3 matching files</source>
-        <translation type="unfinished"></translation>
+        <translation>Ordner — %1 — %2 — %3 passende Dateien</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1121"/>
         <source>Includes subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>Mit Unterordnern</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1122"/>
         <source>This folder only</source>
-        <translation type="unfinished"></translation>
+        <translation>Nur dieser Ordner</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1125"/>
         <source>; discovery incomplete (%1 directory failures)</source>
-        <translation type="unfinished"></translation>
+        <translation>; Suche unvollständig (%1 Verzeichnisfehler)</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1497"/>
         <source>History loaded: %1 unique worked-before entries; %2 files loaded.</source>
-        <translation type="unfinished"></translation>
+        <translation>Verlauf geladen: %1 eindeutige Bereits-gearbeitet-Einträge; %2 Dateien geladen.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1501"/>
         <source>History loaded with warnings: %1 warnings; %2 contacts skipped; %3 partially imported; %4 unique worked-before entries.</source>
-        <translation type="unfinished"></translation>
+        <translation>Verlauf mit Warnungen geladen: %1 Warnungen; %2 Verbindungen übersprungen; %3 teilweise importiert; %4 eindeutige Bereits-gearbeitet-Einträge.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1506"/>
         <source>Incomplete history: %1 unique worked-before entries; %2 of %3 files loaded completely; %4 incomplete; %5 failed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Verlauf unvollständig: %1 eindeutige Bereits-gearbeitet-Einträge; %2 von %3 Dateien vollständig geladen; %4 unvollständig; %5 fehlgeschlagen.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1511"/>
         <source>History load failed: %1 unique worked-before entries; no files loaded; %2 failed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Laden des Verlaufs fehlgeschlagen: %1 eindeutige Bereits-gearbeitet-Einträge; keine Dateien geladen; %2 fehlgeschlagen.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1516"/>
         <source> The primary log was absent when scanned.</source>
-        <translation type="unfinished"></translation>
+        <translation> Das Haupt-Log war beim Durchsuchen nicht vorhanden.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1519"/>
         <source> Directory discovery failures: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation> Fehler bei der Verzeichnissuche: %1.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1523"/>
         <source>Folder matches may overlap; the overall loaded count represents unique files.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ordnertreffer können sich überschneiden; die Gesamtzahl der geladenen Dateien zählt jede Datei nur einmal.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1536"/>
         <location filename="../logbook/WorkedBefore.cpp" line="1561"/>
         <source>Loading history… Previous results remain in use until loading completes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Verlauf wird geladen… Die bisherigen Ergebnisse bleiben bis zum Abschluss in Verwendung.</translation>
     </message>
 </context>
 <context>
@@ -18189,7 +18432,8 @@ Fehler(%2): %3</translation>
         <location filename="../Configuration.ui" line="426"/>
         <source>Turns off automatic transmissions after sending a 73 or any other free
 text message.</source>
-        <translation>Schaltet automatische Aussendungen nach dem Senden von 73 oder einer anderen Freitextnachricht aus.</translation>
+        <translation>Schaltet automatische Aussendungen nach dem Senden von 73 oder einer anderen
+Freitextnachricht aus.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="430"/>
@@ -18225,47 +18469,47 @@ Ruhephase während der Dekodierung gesendet wird.</translation>
     <message>
         <location filename="../Configuration.ui" line="125"/>
         <source>Latitude:</source>
-        <translation type="unfinished"></translation>
+        <translation>Breite:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="126"/>
         <source>Home-station latitude in decimal degrees. North is positive; south is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>Breitengrad der Heimatstation in Dezimalgrad. Nord ist positiv, Süd ist negativ.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="127"/>
         <source>Longitude:</source>
-        <translation type="unfinished"></translation>
+        <translation>Länge:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="128"/>
         <source>Home-station longitude in decimal degrees. East is positive; west is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>Längengrad der Heimatstation in Dezimalgrad. Ost ist positiv, West ist negativ.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="196"/>
         <source>Language (requires restart):</source>
-        <translation type="unfinished"></translation>
+        <translation>Sprache (Neustart erforderlich):</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="212"/>
         <source>Select the interface language. The --language command-line option overrides this setting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sprache der Benutzeroberfläche auswählen. Die Befehlszeilenoption --language hat Vorrang vor dieser Einstellung.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="215"/>
         <source>Interface language</source>
-        <translation type="unfinished"></translation>
+        <translation>Sprache der Benutzeroberfläche</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
         <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Änderungen werden nach einem Neustart von NBMODES wirksam. Gilt für alle Stationskonfigurationen dieser Instanz.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
         <source>Changes take effect after restarting WSJT-X.</source>
-        <translation type="unfinished"></translation>
+        <translation>Änderungen werden nach einem Neustart von NBMODES wirksam.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="244"/>
@@ -18305,12 +18549,12 @@ Ruhephase während der Dekodierung gesendet wird.</translation>
     <message>
         <location filename="../Configuration.ui" line="406"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you double-click a decode, copy the clicked call to the clipboard, also when the double-click only puts it in the Multi Answer or Hunt queue. Automatic selections (Multi Answer, Hunt, auto-sequence) never copy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bei Doppelklick auf eine Dekodierung das angeklickte Rufzeichen in die Zwischenablage kopieren, auch wenn der Doppelklick es nur in die Multi-Answer- oder Hunt-Warteschlange stellt. Automatische Auswahlen (Multi Answer, Hunt, Auto-Sequenz) kopieren nie.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="409"/>
         <source>Double-click copies DX call to clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation>Doppelklick kopiert DX-Rufzeichen in die Zwischenablage</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="419"/>
@@ -18355,12 +18599,12 @@ Ruhephase während der Dekodierung gesendet wird.</translation>
     <message>
         <location filename="../Configuration.ui" line="474"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow automatic Doppler tracking and split/Fake It/XIT to correct the transmit frequency while transmitting, including corrections of tens of kHz on microwave bands.&lt;/p&gt;&lt;p&gt;This option does not allow nominal dial or band changes while transmitting or tuning. Leave it unchecked if your rig cannot accept frequency-setting CAT commands while transmitting; WSJT-X will then make one midpoint Doppler correction before transmission starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Automatische Doppler-Nachführung sowie Split/Fake It/XIT dürfen die Sendefrequenz während des Sendens korrigieren, einschließlich Korrekturen von einigen zehn kHz auf Mikrowellenbändern.&lt;/p&gt;&lt;p&gt;Diese Option erlaubt keine Änderung der Nennfrequenz oder des Bandes während des Sendens oder Abstimmens. Deaktiviert lassen, wenn Ihr Funkgerät während des Sendens keine CAT-Befehle zum Setzen der Frequenz annimmt; WSJT-X führt dann vor Sendebeginn eine einzige Doppler-Korrektur für die Mitte der Aussendung durch.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="477"/>
         <source>Allow Tx-frequency corrections while transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>Korrekturen der Tx-Frequenz während des Sendens zulassen</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="500"/>
@@ -18380,7 +18624,7 @@ Ruhephase während der Dekodierung gesendet wird.</translation>
     <message>
         <location filename="../Configuration.ui" line="513"/>
         <source>Tune watchdog timeout</source>
-        <translation type="unfinished"></translation>
+        <translation>Tune-Watchdog-Zeitlimit</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="516"/>
@@ -18395,7 +18639,7 @@ Ruhephase während der Dekodierung gesendet wird.</translation>
     <message>
         <location filename="../Configuration.ui" line="558"/>
         <source>Tx watchdog timeout</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx-Watchdog-Zeitlimit</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="597"/>
@@ -18405,7 +18649,7 @@ Ruhephase während der Dekodierung gesendet wird.</translation>
     <message>
         <location filename="../Configuration.ui" line="613"/>
         <source>CW ID interval</source>
-        <translation type="unfinished"></translation>
+        <translation>CW-ID-Intervall</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="622"/>
@@ -18480,12 +18724,12 @@ Ruhephase während der Dekodierung gesendet wird.</translation>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Beim Beenden DX-Rufzeichen und DX-Locator nicht behalten: Beim nächsten Start sind sie leer. Ein Konfigurationswechsel startet das Programm neu, daher werden sie auch dann geleert.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation type="unfinished"></translation>
+        <translation>DX-Rufzeichen und DX-Locator beim Beenden löschen</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="730"/>
@@ -18500,7 +18744,7 @@ Ruhephase während der Dekodierung gesendet wird.</translation>
     <message>
         <location filename="../Configuration.ui" line="740"/>
         <source>DXCC alignment spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>Abstand für DXCC-Ausrichtung</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="756"/>
@@ -18525,7 +18769,7 @@ Ruhephase während der Dekodierung gesendet wird.</translation>
     <message>
         <location filename="../Configuration.ui" line="776"/>
         <source>Distance and azimuth alignment spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>Abstand für Ausrichtung von Entfernung und Azimut</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="789"/>
@@ -19051,8 +19295,9 @@ Unless you have multiple radios connected on different
 channels; then you will usually want to select mono or
 both here.</source>
         <translation>Audio-Kanal für die Aussendung auswählen.
-Wenn nicht mehrere Funkgeräte an unterschiedlichen Kanälen angeschlossen sind,
-sollten Sie hier normalerweise Mono oder Beide wählen.</translation>
+Wenn nicht mehrere Funkgeräte an unterschiedlichen
+Kanälen angeschlossen sind, sollten Sie hier normalerweise
+Mono oder Beide wählen.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="391"/>
@@ -19142,12 +19387,12 @@ sollten Sie hier normalerweise Mono oder Beide wählen.</translation>
     <message>
         <location filename="../Configuration.ui" line="1967"/>
         <source>Output audio channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Audio-Ausgangskanal</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1997"/>
         <source>Input audio channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Audio-Eingangskanal</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2054"/>
@@ -19175,7 +19420,7 @@ sollten Sie hier normalerweise Mono oder Beide wählen.</translation>
     <message>
         <location filename="../Configuration.ui" line="2089"/>
         <source>TCI receive audio level</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI-Empfangs-Audiopegel</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2098"/>
@@ -19243,7 +19488,7 @@ sollten Sie hier normalerweise Mono oder Beide wählen.</translation>
     <message>
         <location filename="../Configuration.ui" line="2224"/>
         <source>Location:</source>
-        <translation>Standort:</translation>
+        <translation>Speicherort:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2251"/>
@@ -19303,7 +19548,7 @@ sollten Sie hier normalerweise Mono oder Beide wählen.</translation>
     <message>
         <location filename="../Configuration.ui" line="2328"/>
         <source>New &amp;macro:</source>
-        <translation type="unfinished"></translation>
+        <translation>Neues &amp;Makro:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2338"/>
@@ -19313,22 +19558,22 @@ sollten Sie hier normalerweise Mono oder Beide wählen.</translation>
     <message>
         <location filename="../Configuration.ui" line="2341"/>
         <source>Add Tx macro</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx-Makro hinzufügen</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2344"/>
         <source>Adds the entered message to the saved Tx macro list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fügt die eingegebene Nachricht zur Liste der gespeicherten Tx-Makros hinzu.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2351"/>
         <source>New Tx macro message</source>
-        <translation type="unfinished"></translation>
+        <translation>Neue Tx-Makro-Nachricht</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2354"/>
         <source>Enter a saved free-text message for the Tx5 dropdown. Free-text messages are limited to 13 characters including spaces.</source>
-        <translation type="unfinished"></translation>
+        <translation>Eine gespeicherte Freitextnachricht für die Tx5-Auswahlliste eingeben. Freitextnachrichten sind auf 13 Zeichen einschließlich Leerzeichen begrenzt.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2361"/>
@@ -19427,64 +19672,66 @@ im Kommentarfeld zu speichern.</translation>
     <message>
         <location filename="../Configuration.ui" line="1691"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Download the latest libhamlib-4.dll file from Hamlib SourceForge snapshots. &lt;/p&gt;&lt;p&gt;Note: This function is only available on Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Die neueste Datei libhamlib-4.dll aus den Hamlib-Snapshots auf SourceForge herunterladen. &lt;/p&gt;&lt;p&gt;Hinweis: Diese Funktion ist nur unter Windows verfügbar.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2364"/>
         <source>Delete Tx macro</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx-Makro löschen</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2367"/>
         <source>Deletes the selected Tx macro, or the focused macro if no row is selected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Löscht das ausgewählte Tx-Makro oder, wenn keine Zeile ausgewählt ist, das Makro mit dem Fokus.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2374"/>
         <source>Move &amp;Up</source>
-        <translation type="unfinished"></translation>
+        <translation>Nach &amp;oben</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2377"/>
         <source>Move Tx macro up</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx-Makro nach oben verschieben</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2380"/>
         <source>Moves the selected Tx macro one position earlier in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Verschiebt das ausgewählte Tx-Makro in der Liste um eine Position nach oben.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2387"/>
         <source>Move D&amp;own</source>
-        <translation type="unfinished"></translation>
+        <translation>Nach &amp;unten</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2390"/>
         <source>Move Tx macro down</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx-Makro nach unten verschieben</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2393"/>
         <source>Moves the selected Tx macro one position later in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Verschiebt das ausgewählte Tx-Makro in der Liste um eine Position nach unten.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2403"/>
         <source>Drag and drop items to rearrange order
 Right click for item specific actions
 Click, SHIFT+Click and, CTRL+Click to select items</source>
-        <translation type="unfinished"></translation>
+        <translation>Einträge per Drag &amp; Drop neu anordnen
+Rechtsklick für eintragsspezifische Aktionen
+Klick, Umschalt+Klick und Strg+Klick zum Auswählen</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2408"/>
         <source>Saved Tx macro messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Gespeicherte Tx-Makro-Nachrichten</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2411"/>
         <source>Saved free-text messages for the main window Tx5 dropdown. Use Move Up and Move Down or drag and drop to reorder messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gespeicherte Freitextnachrichten für die Tx5-Auswahlliste im Hauptfenster. Mit „Nach oben“ und „Nach unten“ oder per Drag &amp; Drop neu anordnen.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2572"/>
@@ -19637,19 +19884,19 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
         <location filename="../Configuration.ui" line="3106"/>
         <location filename="../Configuration.ui" line="3112"/>
         <source>Insert, delete, load, save, merge, or reset working frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>Arbeitsfrequenzen einfügen, löschen, laden, speichern, zusammenführen oder zurücksetzen.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3109"/>
         <source>Working frequencies actions</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktionen für Arbeitsfrequenzen</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3124"/>
         <location filename="../Configuration.ui" line="3222"/>
         <location filename="../Configuration.ui" line="3315"/>
         <source>Actions...</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktionen...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3155"/>
@@ -19665,12 +19912,12 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
         <location filename="../Configuration.ui" line="3204"/>
         <location filename="../Configuration.ui" line="3210"/>
         <source>Insert or delete station information rows.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeilen mit Stationsinformationen einfügen oder löschen.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3207"/>
         <source>Station information actions</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktionen für Stationsinformationen</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3250"/>
@@ -20218,7 +20465,8 @@ Rechtsklick für Einfüge- und Löschoptionen.</translation>
         <location filename="../Configuration.ui" line="4892"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Call CQ with an individual contest name instead of TEST, RU, or WW (for example CQ PACC).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;
 </source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;CQ mit einem individuellen Contestnamen statt TEST, RU oder WW rufen, zum Beispiel CQ PACC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;CQ mit einem individuellen Contestnamen statt TEST, RU oder WW rufen (zum Beispiel CQ PACC).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;
+</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4896"/>
@@ -20248,302 +20496,302 @@ Rechtsklick für Einfüge- und Löschoptionen.</translation>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Einen Fußschalter (Schließer) an einer Statusleitung einer seriellen Schnittstelle verwenden, um zwischen Empfang und Senden umzuschalten – wie mit Tune, aber ohne Ton. Drücken zum Senden, loslassen zum Empfangen. Sendungen per Fußschalter enden nach 3 Minuten.&lt;/p&gt;&lt;p&gt;Gedacht für manuelles CW-EME mit Doppler-Nachführung: Modus auf Keine stellen, das Funkgerät auf CW schalten und dessen Break-in ausschalten.&lt;/p&gt;&lt;p&gt;WSJT-X setzt DTR an dieser Schnittstelle, daher kann der Fußschalter DTR mit dem Eingangspin verbinden, mit einem Pull-down von etwa 10k gegen Masse. Eine Schnittstelle verwenden, die nicht auch für CAT oder PTT benutzt wird.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
         <source>Footswitch T/R</source>
-        <translation type="unfinished"></translation>
+        <translation>Fußschalter T/R</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1492"/>
         <source>Use footswitch</source>
-        <translation type="unfinished"></translation>
+        <translation>Fußschalter verwenden</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1515"/>
         <source>Serial port the footswitch is connected to.</source>
-        <translation type="unfinished"></translation>
+        <translation>Serielle Schnittstelle, an der der Fußschalter angeschlossen ist.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1528"/>
         <source>Input:</source>
-        <translation type="unfinished"></translation>
+        <translation>Eingang:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1538"/>
         <source>Serial port status line the footswitch drives.</source>
-        <translation type="unfinished"></translation>
+        <translation>Statusleitung der seriellen Schnittstelle, die der Fußschalter schaltet.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2066"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Receive audio via TCI. Unchecked: receive audio comes from the selected sound card.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Empfangsaudio über TCI. Nicht aktiviert: Das Empfangsaudio kommt von der gewählten Soundkarte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2069"/>
         <source>TCI audio RX</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI-Audio RX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2076"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit audio via TCI. Unchecked: transmit audio goes to the selected sound card (virtual audio cable) and the SDR transmits from its own audio source.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sendeaudio über TCI. Nicht aktiviert: Das Sendeaudio geht an die gewählte Soundkarte (virtuelles Audiokabel) und das SDR sendet aus seiner eigenen Audioquelle.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2079"/>
         <source>TCI audio TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI-Audio TX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2547"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add the distance between your grid and the DX grid (km or miles, as set in Display) to the comments field of the logged QSO. Nothing is added if a grid is missing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Die Entfernung zwischen Ihrem Locator und dem DX-Locator (km oder Meilen, wie unter Anzeige eingestellt) in das Kommentarfeld des geloggten QSOs eintragen. Fehlt ein Locator, wird nichts eingetragen.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2550"/>
         <source>Distance to comments</source>
-        <translation type="unfinished"></translation>
+        <translation>Entfernung in Kommentar</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2637"/>
         <source>PSK Reporter spotting</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK-Reporter-Spotting</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2666"/>
         <source>Application connections (WSJT-X UDP)</source>
-        <translation type="unfinished"></translation>
+        <translation>Anwendungsverbindungen (WSJT-X UDP)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2672"/>
         <source>Exchange decodes, status, and logged contacts with companion applications.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekodierungen, Status und geloggte Verbindungen mit Begleitprogrammen austauschen.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2687"/>
         <location filename="../Configuration.ui" line="2886"/>
         <source>Application address:</source>
-        <translation type="unfinished"></translation>
+        <translation>Anwendungsadresse:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2697"/>
         <source>Hostname or IPv4/IPv6 address of an application that receives WSJT-X UDP messages. Multicast group addresses are supported. Use the address from your companion application&apos;s setup instructions. Leave blank to disable this connection. PSK Reporter is configured separately above.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hostname oder IPv4-/IPv6-Adresse einer Anwendung, die WSJT-X-UDP-Nachrichten empfängt. Multicast-Gruppenadressen werden unterstützt. Die Adresse aus der Einrichtungsanleitung des Begleitprogramms verwenden. Leer lassen, um diese Verbindung zu deaktivieren. PSK Reporter wird oben separat konfiguriert.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2715"/>
         <location filename="../Configuration.ui" line="2934"/>
         <source>This address is for PSK Reporter. Enable PSK Reporter spotting above. Enter your receiving application&apos;s address here, or leave this field blank.</source>
-        <translation type="unfinished"></translation>
+        <translation>Diese Adresse gehört zu PSK Reporter. PSK-Reporter-Spotting oben aktivieren. Hier die Adresse Ihrer Empfangsanwendung eintragen oder das Feld leer lassen.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2750"/>
         <source>Port on which the companion application receives WSJT-X UDP messages. A port of zero disables this connection.</source>
-        <translation type="unfinished"></translation>
+        <translation>Port, auf dem das Begleitprogramm WSJT-X-UDP-Nachrichten empfängt. Port 0 deaktiviert diese Verbindung.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2804"/>
         <source>Allow companion applications receiving WSJT-X UDP messages to send supported requests back to WSJT-X.</source>
-        <translation type="unfinished"></translation>
+        <translation>Begleitprogrammen, die WSJT-X-UDP-Nachrichten empfangen, erlauben, unterstützte Anfragen an WSJT-X zurückzusenden.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2835"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Decodes marked with ? (low confidence) are shown here but not sent to the other programs over UDP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mit ? markierte Dekodierungen (geringe Zuverlässigkeit) werden hier angezeigt, aber nicht per UDP an andere Programme gesendet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2838"/>
         <source>Do not send low-confidence (?) decodes over UDP</source>
-        <translation type="unfinished"></translation>
+        <translation>Unsichere Dekodierungen (?) nicht per UDP senden</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2845"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send over UDP only CQ (and QRZ) calls and messages that contain my callsign; the other decodes stay in this program.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Per UDP nur CQ- (und QRZ-)Rufe sowie Nachrichten mit meinem Rufzeichen senden; die übrigen Dekodierungen bleiben in diesem Programm.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2848"/>
         <source>Send over UDP only CQ and messages to me</source>
-        <translation type="unfinished"></translation>
+        <translation>Per UDP nur CQ und Nachrichten an mich senden</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2860"/>
         <source>ADIF output (UDP)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF-Ausgabe (UDP)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2866"/>
         <source>Send logged contacts to an application configured to receive plain ADIF records.</source>
-        <translation type="unfinished"></translation>
+        <translation>Geloggte Verbindungen an eine Anwendung senden, die für den Empfang einfacher ADIF-Datensätze eingerichtet ist.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2876"/>
         <source>Send a plain ADIF record to the configured application whenever a contact is logged. This feed does not send decodes or status updates.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bei jedem geloggten QSO einen einfachen ADIF-Datensatz an die konfigurierte Anwendung senden. Dieser Kanal sendet keine Dekodierungen oder Statusmeldungen.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2879"/>
         <source>Enable ADIF output</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF-Ausgabe aktivieren</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2896"/>
         <source>IPv4 or IPv6 address of a logging application that receives plain ADIF records over UDP. For an application on this computer, use 127.0.0.1. Leave blank to disable forwarding. PSK Reporter is configured separately above.</source>
-        <translation type="unfinished"></translation>
+        <translation>IPv4- oder IPv6-Adresse eines Logprogramms, das einfache ADIF-Datensätze per UDP empfängt. Für ein Programm auf diesem Computer 127.0.0.1 verwenden. Leer lassen, um die Weiterleitung zu deaktivieren. PSK Reporter wird oben separat konfiguriert.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2913"/>
         <source>Port on which the logging application receives plain ADIF records over UDP. A port of zero disables forwarding.</source>
-        <translation type="unfinished"></translation>
+        <translation>Port, auf dem das Logprogramm einfache ADIF-Datensätze per UDP empfängt. Port 0 deaktiviert die Weiterleitung.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3312"/>
         <source>Change colors, or restore the selected highlighting rule to its Default 1 colors and enabled state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Farben ändern oder die gewählte Hervorhebungsregel auf ihre Farben und ihren Aktivierungszustand von Standard 1 zurücksetzen.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3325"/>
         <source>Move the selected highlighting rule earlier in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gewählte Hervorhebungsregel in der Prioritätsreihenfolge nach oben verschieben.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3328"/>
         <source>Move Up</source>
-        <translation type="unfinished"></translation>
+        <translation>Nach oben</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3335"/>
         <source>Move the selected highlighting rule later in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gewählte Hervorhebungsregel in der Prioritätsreihenfolge nach unten verschieben.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3338"/>
         <source>Move Down</source>
-        <translation type="unfinished"></translation>
+        <translation>Nach unten</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3362"/>
         <source>Apply a predefined color scheme without changing enabled rules or priority.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein vordefiniertes Farbschema anwenden, ohne aktive Regeln oder Priorität zu ändern.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3365"/>
         <source>Color presets...</source>
-        <translation type="unfinished"></translation>
+        <translation>Farbvorlagen...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3375"/>
         <source>Restore colors, enabled rules, and priority order to a complete default configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>Farben, aktive Regeln und Prioritätsreihenfolge auf eine vollständige Standardkonfiguration zurücksetzen.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3378"/>
         <source>Reset highlighting...</source>
-        <translation type="unfinished"></translation>
+        <translation>Hervorhebung zurücksetzen...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3418"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the check boxes to enable or disable rules. Right-click a rule to change or unset its foreground or background color, or restore its Default 1 colors and enabled state. Drag rules to change their priority; higher rules have higher priority.&lt;/p&gt;&lt;p&gt;Each foreground or background color can be set or unset. An unset color is not assigned by that rule, allowing a lower-priority rule to supply it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mit den Kontrollkästchen Regeln aktivieren oder deaktivieren. Rechtsklick auf eine Regel, um ihre Vorder- oder Hintergrundfarbe zu ändern oder aufzuheben oder ihre Farben und ihren Aktivierungszustand von Standard 1 wiederherzustellen. Regeln ziehen, um ihre Priorität zu ändern; weiter oben stehende Regeln haben höhere Priorität.&lt;/p&gt;&lt;p&gt;Jede Vorder- oder Hintergrundfarbe kann gesetzt oder aufgehoben werden. Eine aufgehobene Farbe wird von dieser Regel nicht vergeben, sodass eine Regel mit niedrigerer Priorität sie liefern kann.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3445"/>
         <source>Select additional ADIF files and folders to read for worked-before history. Source changes take effect when Settings is accepted with OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zusätzliche ADIF-Dateien und -Ordner für die Bereits-gearbeitet-Historie auswählen. Änderungen der Quellen werden wirksam, wenn die Einstellungen mit OK bestätigt werden.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3448"/>
         <source>History sources...</source>
-        <translation type="unfinished"></translation>
+        <translation>Historienquellen…</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3458"/>
         <source>Reload the writable ADIF log and saved supplemental history sources. Pending source changes take effect after Settings OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das beschreibbare ADIF-Log und die gespeicherten zusätzlichen Historienquellen neu laden. Ausstehende Quelländerungen werden nach OK in den Einstellungen wirksam.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3486"/>
         <source>Worked-before history has not been scanned.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Bereits-gearbeitet-Historie wurde noch nicht eingelesen.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3548"/>
         <location filename="../Configuration.ui" line="3568"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Highlight callsigns, grids, prefixes, or directional CQ calls with orange background color. Separate callsigns, grids, and directional calls with commas; spaces after commas are allowed. Include a trailing comma after each callsign or grid, and end each prefix with a semicolon. A leading comma is not required, and a single directional call needs no comma. Wildcards (*) are allowed after single-character prefixes to match compound-prefix entities too (e.g. ;K*;); without the wildcard, a single-character prefix only matches calls whose 2nd character is a digit. To exclude a 2- or 3-character prefix even when a wildcard would otherwise match it, place an exclamation mark before and after it (e.g. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rufzeichen, Locator, Präfixe oder gerichtete CQ-Rufe mit orangem Hintergrund hervorheben. Rufzeichen, Locator und gerichtete Rufe durch Kommas trennen; Leerzeichen nach Kommas sind erlaubt. Nach jedem Rufzeichen oder Locator ein Komma setzen und jedes Präfix mit einem Semikolon abschließen. Ein führendes Komma ist nicht nötig, und ein einzelner gerichteter Ruf braucht kein Komma. Platzhalter (*) sind nach einstelligen Präfixen erlaubt, um auch Gebiete mit zusammengesetztem Präfix zu erfassen (z. B. ;K*;); ohne Platzhalter passt ein einstelliges Präfix nur auf Rufzeichen, deren 2. Zeichen eine Ziffer ist. Um ein 2- oder 3-stelliges Präfix auszuschließen, auch wenn ein Platzhalter es sonst erfassen würde, ein Ausrufezeichen davor und dahinter setzen (z. B. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3558"/>
         <location filename="../Configuration.ui" line="3575"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Highlight callsigns, grids, prefixes, or directional CQ calls with blue background color. Separate callsigns, grids, and directional calls with commas; spaces after commas are allowed. Include a trailing comma after each callsign or grid, and end each prefix with a semicolon. A leading comma is not required, and a single directional call needs no comma. Wildcards (*) are allowed after single-character prefixes to match compound-prefix entities too (e.g. ;K*;); without the wildcard, a single-character prefix only matches calls whose 2nd character is a digit. To exclude a 2- or 3-character prefix even when a wildcard would otherwise match it, place an exclamation mark before and after it (e.g. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rufzeichen, Locator, Präfixe oder gerichtete CQ-Rufe mit blauem Hintergrund hervorheben. Rufzeichen, Locator und gerichtete Rufe durch Kommas trennen; Leerzeichen nach Kommas sind erlaubt. Nach jedem Rufzeichen oder Locator ein Komma setzen und jedes Präfix mit einem Semikolon abschließen. Ein führendes Komma ist nicht nötig, und ein einzelner gerichteter Ruf braucht kein Komma. Platzhalter (*) sind nach einstelligen Präfixen erlaubt, um auch Gebiete mit zusammengesetztem Präfix zu erfassen (z. B. ;K*;); ohne Platzhalter passt ein einstelliges Präfix nur auf Rufzeichen, deren 2. Zeichen eine Ziffer ist. Um ein 2- oder 3-stelliges Präfix auszuschließen, auch wenn ein Platzhalter es sonst erfassen würde, ein Ausrufezeichen davor und dahinter setzen (z. B. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3611"/>
         <source>LotW users CSV URL</source>
-        <translation type="unfinished"></translation>
+        <translation>URL der CSV-Datei der LoTW-Benutzer</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3835"/>
         <source>Cloudlog or Wavelog</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog oder Wavelog</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upload logged QSOs to Cloudlog or Wavelog. Disable this if WaveLogGate already uploads these contacts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Geloggte QSOs zu Cloudlog oder Wavelog hochladen. Deaktivieren, wenn WaveLogGate diese Verbindungen bereits hochlädt.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3882"/>
         <location filename="../Configuration.ui" line="3913"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your Cloudlog or Wavelog station profile.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ihr Stationsprofil in Cloudlog oder Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3885"/>
         <source>Station profile: </source>
-        <translation type="unfinished"></translation>
+        <translation>Stationsprofil: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3943"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check the Cloudlog or Wavelog connection, API key, station profile, and upload path where safe.&lt;/p&gt;&lt;p&gt;The button will turn green if the connection can upload QSOs, orange if the key is valid but read-only, and red if the configuration is unusable.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cloudlog- oder Wavelog-Verbindung, API-Schlüssel, Stationsprofil und, soweit gefahrlos möglich, den Upload-Pfad prüfen.&lt;/p&gt;&lt;p&gt;Die Schaltfläche wird grün, wenn über die Verbindung QSOs hochgeladen werden können, orange, wenn der Schlüssel gültig, aber schreibgeschützt ist, und rot, wenn die Konfiguration unbrauchbar ist.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3946"/>
         <source>Check Connection</source>
-        <translation type="unfinished"></translation>
+        <translation>Verbindung prüfen</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3953"/>
         <source>Send live frequency and mode changes to Cloudlog or Wavelog. Wavelog API v2 tokens also need the radio:write scope. Enable only one live-status publisher per radio. Disable this if WaveLogGate already reports this radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktuelle Frequenz- und Modusänderungen an Cloudlog oder Wavelog senden. Wavelog-API-v2-Token benötigen zusätzlich den Bereich radio:write. Pro Funkgerät nur einen Live-Status-Sender aktivieren. Deaktivieren, wenn WaveLogGate dieses Funkgerät bereits meldet.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3956"/>
         <source>Report live radio status to Cloudlog or Wavelog</source>
-        <translation type="unfinished"></translation>
+        <translation>Live-Status des Funkgeräts an Cloudlog oder Wavelog melden</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3959"/>
         <source>Report live radio status</source>
-        <translation type="unfinished"></translation>
+        <translation>Live-Status des Funkgeräts melden</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3966"/>
         <source>Radio name: </source>
-        <translation type="unfinished"></translation>
+        <translation>Funkgerätename: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3976"/>
         <source>Name identifying this WSJT-X radio in Cloudlog or Wavelog. Use a different name for each running instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Name, der dieses WSJT-X-Funkgerät in Cloudlog oder Wavelog kennzeichnet. Für jede laufende Instanz einen anderen Namen verwenden.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3982"/>
         <source>WSJT-X</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4039"/>
@@ -20579,7 +20827,7 @@ Rechtsklick für Einfüge- und Löschoptionen.</translation>
     <message>
         <location filename="../Configuration.ui" line="4105"/>
         <source>2x tone spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>Doppelter Tonabstand</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4108"/>
@@ -20594,7 +20842,7 @@ Rechtsklick für Einfüge- und Löschoptionen.</translation>
     <message>
         <location filename="../Configuration.ui" line="4121"/>
         <source>4x tone spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>Vierfacher Tonabstand</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4124"/>
@@ -20620,59 +20868,59 @@ Rechtsklick für Einfüge- und Löschoptionen.</translation>
     <message>
         <location filename="../Configuration.ui" line="4255"/>
         <source>eQSL.cc</source>
-        <translation type="unfinished"></translation>
+        <translation>eQSL.cc</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4302"/>
         <location filename="../Configuration.ui" line="4315"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your QTH nickname, if you have more than one QTH.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ihr QTH-Spitzname, falls Sie mehr als ein QTH haben.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4305"/>
         <source>QTH:</source>
-        <translation type="unfinished"></translation>
+        <translation>QTH:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4350"/>
         <location filename="../Configuration.ui" line="4353"/>
         <source>Enable special operating activity</source>
-        <translation type="unfinished"></translation>
+        <translation>Besondere Betriebsaktivität aktivieren</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4433"/>
         <source>Enable OTP verification</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP-Verifizierung aktivieren</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4462"/>
         <location filename="../Configuration.ui" line="4475"/>
         <source>OTP key</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP-Schlüssel</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4510"/>
         <location filename="../Configuration.ui" line="4523"/>
         <source>OTP interval</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP-Intervall</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4588"/>
         <location filename="../Configuration.ui" line="4617"/>
         <source>OTP URL</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP-URL</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4797"/>
         <location filename="../Configuration.ui" line="4810"/>
         <source>FT Roundup exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>FT-Roundup-Austausch</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4918"/>
         <location filename="../Configuration.ui" line="4931"/>
         <source>Contest name</source>
-        <translation type="unfinished"></translation>
+        <translation>Contestname</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4977"/>
@@ -20682,17 +20930,17 @@ Rechtsklick für Einfüge- und Löschoptionen.</translation>
     <message>
         <location filename="../Configuration.ui" line="5283"/>
         <source>default</source>
-        <translation type="unfinished"></translation>
+        <translation>Standard</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5304"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Test the alert sounds.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Die Alarmtöne testen.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5307"/>
         <source>Test</source>
-        <translation type="unfinished"></translation>
+        <translation>Test</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5336"/>
@@ -20987,7 +21235,7 @@ Rechtsklick für Einfüge- und Löschoptionen.</translation>
     <message>
         <location filename="../Configuration.ui" line="5257"/>
         <source>IMPORTANT </source>
-        <translation>WICHTIG</translation>
+        <translation>WICHTIG </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5006"/>
@@ -21016,27 +21264,27 @@ Rechtsklick für Einfüge- und Löschoptionen.</translation>
     <message>
         <location filename="../Configuration.ui" line="3777"/>
         <source>Best S+P</source>
-        <translation type="unfinished"></translation>
+        <translation>Bestes S+P</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3783"/>
         <source>New DXCC entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Neues DXCC-Gebiet</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3790"/>
         <source>Callsign not worked on this band</source>
-        <translation type="unfinished"></translation>
+        <translation>Rufzeichen auf diesem Band nicht gearbeitet</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3797"/>
         <source>New DXCC entities have priority. Highlight colors, enabled rules, and rule order do not affect selection.</source>
-        <translation type="unfinished"></translation>
+        <translation>Neue DXCC-Gebiete haben Vorrang. Hervorhebungsfarben, aktive Regeln und Regelreihenfolge beeinflussen die Auswahl nicht.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3807"/>
         <source>Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Bereits-gearbeitet-Abgleich folgt „Nach Modus hervorheben“ und „Zusätzliche WAE-Gebiete einbeziehen“ auf der Registerkarte Farben.</translation>
     </message>
 </context>
 <context>
@@ -21044,37 +21292,37 @@ Rechtsklick für Einfüge- und Löschoptionen.</translation>
     <message>
         <location filename="../main.cpp" line="148"/>
         <source>Lock file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Sperrdatei: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="154"/>
         <source>Owner process: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Besitzerprozess: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="157"/>
         <source>Owner application: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Besitzeranwendung: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="161"/>
         <source>Owner host: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Besitzerhost: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="166"/>
         <source>Owner information is not available.</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine Informationen zum Besitzer verfügbar.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="244"/>
         <source>Remove error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Fehler beim Entfernen: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="250"/>
         <source>Another instance may be running</source>
-        <translation type="unfinished"></translation>
+        <translation>Möglicherweise läuft bereits eine andere Instanz</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="252"/>
@@ -21085,22 +21333,28 @@ Use a unique rig name to run more than one instance.
 
 If WSJT-X crashed or will not restart, choose Remove Lock File. 
 Choose Retry after closing the other instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X konnte seine temporäre Instanzdatei nicht sperren. 
+
+Wenn noch ein anderes WSJT-X-Fenster läuft, Nein wählen. 
+Für mehr als eine Instanz einen eindeutigen Funkgerätenamen verwenden. 
+
+Wenn WSJT-X abgestürzt ist oder nicht neu startet, Sperrdatei entfernen wählen. 
+Nach dem Schließen der anderen Instanz Wiederholen wählen.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="259"/>
         <source>Remove Lock File</source>
-        <translation type="unfinished"></translation>
+        <translation>Sperrdatei entfernen</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="877"/>
         <source>Unable to remove stale lock file</source>
-        <translation type="unfinished"></translation>
+        <translation>Veraltete Sperrdatei konnte nicht entfernt werden</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="878"/>
         <source>Close any running WSJT-X instance or remove the lock file manually after confirming WSJT-X is not running.</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle laufenden WSJT-X-Instanzen schließen oder die Sperrdatei manuell entfernen, nachdem sichergestellt ist, dass WSJT-X nicht läuft.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="918"/>
@@ -21155,7 +21409,9 @@ Choose Retry after closing the other instance.</source>
         <source>If you make fair use of any part of WSJT-X, MAP65, QMAP, or our associated utility programs under terms of the GNU General Public License, you must display the following copyright notice prominently in your derivative work:
 
 &quot;The algorithms, source code, look-and-feel of WSJT-X, MAP65, QMAP, and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, ISCAT, JT4, JT6M, JT9, JT65, JTMS, JTTY, MSK144, QRA64, Q65, and WSPR are Copyright (C) 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; Uwe Risse, DG2YCB; Brian Moran, N9ADG; Roger Rehr, W3SZ; John Nelson, G4KLA; Charlie Suckling, DL3WDG; Terrell Deppe, KJ5HST; David Christle, KD0BTO; and other members of the WSJT™ Development Team.&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Wenn Sie Teile von WSJT-X, MAP65, QMAP oder unseren zugehörigen Hilfsprogrammen gemäß den Bedingungen der GNU General Public License im Rahmen der fairen Nutzung verwenden, müssen Sie den folgenden Copyright-Hinweis gut sichtbar in Ihrem abgeleiteten Werk anzeigen:
+
+&quot;The algorithms, source code, look-and-feel of WSJT-X, MAP65, QMAP, and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, ISCAT, JT4, JT6M, JT9, JT65, JTMS, JTTY, MSK144, QRA64, Q65, and WSPR are Copyright (C) 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; Uwe Risse, DG2YCB; Brian Moran, N9ADG; Roger Rehr, W3SZ; John Nelson, G4KLA; Charlie Suckling, DL3WDG; Terrell Deppe, KJ5HST; David Christle, KD0BTO; and other members of the WSJT™ Development Team.&quot;</translation>
     </message>
 </context>
 <context>
@@ -21163,27 +21419,27 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="109"/>
         <source>FT8 band schedule</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8-Bandplan nach Uhrzeit</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="112"/>
         <source>Use band schedule (FT8)</source>
-        <translation type="unfinished"></translation>
+        <translation>Bandplan nach Uhrzeit verwenden (FT8)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="115"/>
         <source>At the start of each UTC hour the program moves to the chosen FT8 band, only when it is not transmitting and not in a QSO (otherwise it retries every minute).</source>
-        <translation type="unfinished"></translation>
+        <translation>Zu Beginn jeder UTC-Stunde wechselt das Programm auf das gewählte FT8-Band, aber nur, wenn es nicht sendet und kein QSO läuft (sonst neuer Versuch jede Minute).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="128"/>
         <source>No change</source>
-        <translation type="unfinished"></translation>
+        <translation>Kein Wechsel</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="144"/>
         <source>%1-%2 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>%1-%2 UTC</translation>
     </message>
 </context>
 <context>
@@ -21191,43 +21447,43 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="72"/>
         <source>error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Fehler: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="105"/>
         <source>no server</source>
-        <translation type="unfinished"></translation>
+        <translation>kein Server</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="109"/>
         <source>connecting to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Verbinde mit %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="119"/>
         <location filename="../widgets/NbmCluster.cpp" line="140"/>
         <source>disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>getrennt</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="128"/>
         <source>connected</source>
-        <translation type="unfinished"></translation>
+        <translation>verbunden</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="151"/>
         <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation type="unfinished"></translation>
+        <translation>vom Server geschlossen: möglicherweise benutzt ein anderes Programm %1 auf diesem Cluster (eine SSID verwenden, z. B. %1-2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="199"/>
         <source>connected as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>verbunden als %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="232"/>
         <source>the server blocks logins for %1 s: retrying later</source>
-        <translation type="unfinished"></translation>
+        <translation>der Server sperrt Anmeldungen für %1 s: neuer Versuch später</translation>
     </message>
 </context>
 <context>
@@ -21235,104 +21491,104 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="91"/>
         <source>Locators and DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>Locator und DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="108"/>
         <source>Callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>Rufzeichen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="110"/>
         <source>Locator</source>
-        <translation type="unfinished"></translation>
+        <translation>Locator</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="112"/>
         <location filename="../widgets/NbmGridWindow.cpp" line="223"/>
         <source>DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="114"/>
         <source>Cont.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kont.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="116"/>
         <source>CQ zone</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ-Zone</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="118"/>
         <source>ITU zone</source>
-        <translation type="unfinished"></translation>
+        <translation>ITU-Zone</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="127"/>
         <source>confirmed only (LoTW)</source>
-        <translation type="unfinished"></translation>
+        <translation>nur bestätigte (LoTW)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
         <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine LoTW-Bestätigungen im Log. Laden Sie Ihren Bericht von LoTW herunter (lotwreport.adi, mit QSL-Details) und fügen Sie ihn unter Einstellungen › Farben › Historienquellen… hinzu: Die Bestätigungen werden daraus gelesen, ohne die QSOs doppelt zu zählen.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Band</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
         <source>Others</source>
-        <translation type="unfinished"></translation>
+        <translation>Andere</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
         <location filename="../widgets/NbmGridWindow.cpp" line="259"/>
         <source>Tot.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ges.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="174"/>
         <source>new grid on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>neuer Locator auf dem Band</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="175"/>
         <source>new DXCC on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>neues DXCC auf dem Band</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="179"/>
         <source>band in use</source>
-        <translation type="unfinished"></translation>
+        <translation>aktives Band</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="222"/>
         <source>Grids</source>
-        <translation type="unfinished"></translation>
+        <translation>Locator</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="224"/>
         <source>Callsigns</source>
-        <translation type="unfinished"></translation>
+        <translation>Rufzeichen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="225"/>
         <source>CQ zones</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ-Zonen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="226"/>
         <source>ITU zones</source>
-        <translation type="unfinished"></translation>
+        <translation>ITU-Zonen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="227"/>
         <source>Continents</source>
-        <translation type="unfinished"></translation>
+        <translation>Kontinente</translation>
     </message>
 </context>
 <context>
@@ -21341,172 +21597,172 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmHunt.cpp" line="179"/>
         <location filename="../widgets/NbmHunt.cpp" line="183"/>
         <source>Hunt W&amp;P+</source>
-        <translation type="unfinished"></translation>
+        <translation>Jagd W&amp;P+</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="186"/>
         <source>opens with ⚙ next to the button</source>
-        <translation type="unfinished"></translation>
+        <translation>öffnet sich mit ⚙ neben der Schaltfläche</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="211"/>
         <source>Target</source>
-        <translation type="unfinished"></translation>
+        <translation>Ziel</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="212"/>
         <source>Lock on a callsign until the QSO ends (Pounce)</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein Rufzeichen bis zum QSO-Ende festhalten (Pounce)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="215"/>
         <source>Priority queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Prioritätswarteschlange</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="217"/>
         <source>Ctrl + double click = add</source>
-        <translation type="unfinished"></translation>
+        <translation>Strg + Doppelklick = hinzufügen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="227"/>
         <source>Who to call next (Auto Call Next)</source>
-        <translation type="unfinished"></translation>
+        <translation>Wen als Nächstes rufen (Auto Call Next)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="228"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>Neues DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="229"/>
         <source>New grid / new band</source>
-        <translation type="unfinished"></translation>
+        <translation>Neuer Locator / neues Band</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="230"/>
         <source>Farthest first (distance from my locator)</source>
-        <translation type="unfinished"></translation>
+        <translation>Weiteste zuerst (Entfernung von meinem Locator)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="231"/>
         <source>Answer who calls me (replies to my CQ come first)</source>
-        <translation type="unfinished"></translation>
+        <translation>Anrufern antworten (Antworten auf meinen CQ zuerst)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="232"/>
         <source>LoTW users only</source>
-        <translation type="unfinished"></translation>
+        <translation>Nur LoTW-Benutzer</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="233"/>
         <source>Stations hearing me first (PSKReporter) 📶</source>
-        <translation type="unfinished"></translation>
+        <translation>Stationen, die mich hören, zuerst (PSKReporter) 📶</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="236"/>
         <source>Minimum SNR</source>
-        <translation type="unfinished"></translation>
+        <translation>Minimales SNR</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="237"/>
         <source> dB</source>
-        <translation type="unfinished"></translation>
+        <translation> dB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="238"/>
         <source>Continents</source>
-        <translation type="unfinished"></translation>
+        <translation>Kontinente</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="240"/>
         <source>all</source>
-        <translation type="unfinished"></translation>
+        <translation>alle</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="242"/>
         <source>outside my continent</source>
-        <translation type="unfinished"></translation>
+        <translation>außerhalb meines Kontinents</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="252"/>
         <source>Automatic (Auto CQ / Auto Answer)</source>
-        <translation type="unfinished"></translation>
+        <translation>Automatisch (Auto CQ / Auto Answer)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="255"/>
         <source>Auto CQ: calls CQ by itself</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto CQ: ruft selbstständig CQ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="256"/>
         <source> times</source>
-        <translation type="unfinished"></translation>
+        <translation> Mal</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="260"/>
         <source>Auto Answer: answers the filtered stations by itself</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto Answer: antwortet selbstständig den gefilterten Stationen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="261"/>
         <source>Alternate CQ and answers</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ und Antworten abwechseln</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="263"/>
         <source>Limits and safety</source>
-        <translation type="unfinished"></translation>
+        <translation>Grenzen und Sicherheit</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="266"/>
         <source>QSOs per session</source>
-        <translation type="unfinished"></translation>
+        <translation>QSOs pro Sitzung</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="273"/>
         <source>Listen without TX every</source>
-        <translation type="unfinished"></translation>
+        <translation>Ohne TX hören alle</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="274"/>
         <source> QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation> QSOs</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="275"/>
         <source>for</source>
-        <translation type="unfinished"></translation>
+        <translation>für</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="276"/>
         <source> cycles</source>
-        <translation type="unfinished"></translation>
+        <translation> Durchgänge</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="280"/>
         <source>Quick RR73 (double click on Tx2)</source>
-        <translation type="unfinished"></translation>
+        <translation>Schnelles RR73 (Doppelklick auf Tx2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="283"/>
         <source>Stop if the operator touches nothing for</source>
-        <translation type="unfinished"></translation>
+        <translation>Anhalten, wenn der Operator nichts berührt für</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="284"/>
         <source> min</source>
-        <translation type="unfinished"></translation>
+        <translation> min</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="288"/>
         <source>The TX watchdog and the inactivity stop stay always at hand; they can be switched off.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der TX-Watchdog und der Inaktivitätsstopp bleiben immer griffbereit; sie lassen sich abschalten.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="307"/>
         <source>Click to remove %1 from the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Klicken, um %1 aus der Warteschlange zu entfernen</translation>
     </message>
 </context>
 <context>
@@ -21514,17 +21770,17 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmJtdx.cpp" line="73"/>
         <source>cannot create %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 kann nicht erstellt werden</translation>
     </message>
     <message>
         <location filename="../widgets/NbmJtdx.cpp" line="125"/>
         <source>cannot write %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 kann nicht geschrieben werden</translation>
     </message>
     <message>
         <location filename="../widgets/NbmJtdx.cpp" line="139"/>
         <source>JTDX not found</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX nicht gefunden</translation>
     </message>
 </context>
 <context>
@@ -21532,38 +21788,38 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="68"/>
         <source>error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Fehler: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="98"/>
         <source>no server</source>
-        <translation type="unfinished"></translation>
+        <translation>kein Server</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="100"/>
         <source>connecting to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Verbinde mit %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="110"/>
         <location filename="../widgets/NbmKstChat.cpp" line="128"/>
         <source>disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>getrennt</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="117"/>
         <source>connected</source>
-        <translation type="unfinished"></translation>
+        <translation>verbunden</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="181"/>
         <source>logging in as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Anmeldung als %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="192"/>
         <source>in chat as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>im Chat als %1</translation>
     </message>
 </context>
 <context>
@@ -21571,67 +21827,67 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="45"/>
         <source>KST chat</source>
-        <translation type="unfinished"></translation>
+        <translation>KST-Chat</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="52"/>
         <source>Chat messages appear here</source>
-        <translation type="unfinished"></translation>
+        <translation>Chatnachrichten erscheinen hier</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Rufz.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>Loc</source>
-        <translation type="unfinished"></translation>
+        <translation>Loc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>km</source>
-        <translation type="unfinished"></translation>
+        <translation>km</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>Az°</source>
-        <translation type="unfinished"></translation>
+        <translation>Az°</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>Air</source>
-        <translation type="unfinished"></translation>
+        <translation>Flugz.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>PSK</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="75"/>
         <source>Message, or a command starting with /</source>
-        <translation type="unfinished"></translation>
+        <translation>Nachricht oder Befehl, der mit / beginnt</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="76"/>
         <source>Send</source>
-        <translation type="unfinished"></translation>
+        <translation>Senden</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="77"/>
         <source>Users</source>
-        <translation type="unfinished"></translation>
+        <translation>Benutzer</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="87"/>
         <source>not connected</source>
-        <translation type="unfinished"></translation>
+        <translation>nicht verbunden</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="131"/>
         <source>on PSKReporter</source>
-        <translation type="unfinished"></translation>
+        <translation>bei PSKReporter</translation>
     </message>
 </context>
 <context>
@@ -21639,12 +21895,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmLogUpload.cpp" line="66"/>
         <source>API key missing</source>
-        <translation type="unfinished"></translation>
+        <translation>API-Schlüssel fehlt</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogUpload.cpp" line="79"/>
         <source>credentials missing</source>
-        <translation type="unfinished"></translation>
+        <translation>Zugangsdaten fehlen</translation>
     </message>
 </context>
 <context>
@@ -21653,87 +21909,87 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="54"/>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="58"/>
         <source>Multi Answer</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="61"/>
         <source>Multi Answer Auto Seq protocol of MSHV (LZ2HV) with the slot unlock of MSHV-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi-Answer-Auto-Seq-Protokoll von MSHV (LZ2HV) mit der Slot-Freischaltung von MSHV-IC8TEM</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="89"/>
         <source>TX slots at most</source>
-        <translation type="unfinished"></translation>
+        <translation>TX-Slots höchstens</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="89"/>
         <source>(1-5)</source>
-        <translation type="unfinished"></translation>
+        <translation>(1-5)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="90"/>
         <source>Compound message SMSG (RR73 + report, like the Fox)</source>
-        <translation type="unfinished"></translation>
+        <translation>Zusammengesetzte Nachricht SMSG (RR73 + Rapport, wie beim Fox)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="92"/>
         <source>standard</source>
-        <translation type="unfinished"></translation>
+        <translation>Standard</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="93"/>
         <source>non-standard</source>
-        <translation type="unfinished"></translation>
+        <translation>Nicht-Standard</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="96"/>
         <source>Protocol</source>
-        <translation type="unfinished"></translation>
+        <translation>Protokoll</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="98"/>
         <source>new ones, then the farthest</source>
-        <translation type="unfinished"></translation>
+        <translation>neue zuerst, dann die weitesten</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="99"/>
         <source>the strongest</source>
-        <translation type="unfinished"></translation>
+        <translation>die stärksten</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="100"/>
         <source>order of arrival</source>
-        <translation type="unfinished"></translation>
+        <translation>Reihenfolge des Eintreffens</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="103"/>
         <source>Queue order</source>
-        <translation type="unfinished"></translation>
+        <translation>Reihenfolge der Warteschlange</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="108"/>
         <source>Tries per slot before leaving it</source>
-        <translation type="unfinished"></translation>
+        <translation>Versuche pro Slot, bevor er verlassen wird</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="109"/>
         <source>Skip who is already worked on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>Bereits auf dem Band gearbeitete überspringen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="110"/>
         <source>Unlock the TX slots (MSHV-IC8TEM)</source>
-        <translation type="unfinished"></translation>
+        <translation>TX-Slots freischalten (MSHV-IC8TEM)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="111"/>
         <source>Auto-sequence follows who answers after I changed call (like JTDX)</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto-Sequenz folgt dem, der nach meinem Rufwechsel antwortet (wie JTDX)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ohne Freischaltung gelten die Grenzen von LZ2HV: nur 1 Slot in den KW-Teilbändern, in Q65 und auf VHF in Europa, und nur Standardprotokoll. Mit eingeschalteter «Mittwochs-FT8-Aktivität»: 1 Slot und kein SMSG. Mit mehreren Slots (FT8) wird die Leistung wie beim Fox auf die Slots aufgeteilt.</translation>
     </message>
 </context>
 <context>
@@ -21741,268 +21997,268 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="45"/>
         <source>Check and highlight new CQZ</source>
-        <translation type="unfinished"></translation>
+        <translation>Neue CQ-Zone prüfen und hervorheben</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="46"/>
         <source>Check and highlight new ITUZ</source>
-        <translation type="unfinished"></translation>
+        <translation>Neue ITU-Zone prüfen und hervorheben</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="47"/>
         <source>Check and highlight new DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>Neues DXCC prüfen und hervorheben</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="48"/>
         <source>Check and highlight new state</source>
-        <translation type="unfinished"></translation>
+        <translation>Neuen Bundesstaat prüfen und hervorheben</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="49"/>
         <source>Check and highlight new grids</source>
-        <translation type="unfinished"></translation>
+        <translation>Neue Locator prüfen und hervorheben</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="50"/>
         <source>Check and highlight new prefixes</source>
-        <translation type="unfinished"></translation>
+        <translation>Neue Präfixe prüfen und hervorheben</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="51"/>
         <source>Check and highlight new calls</source>
-        <translation type="unfinished"></translation>
+        <translation>Neue Rufzeichen prüfen und hervorheben</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="60"/>
         <source>New CQZ</source>
-        <translation type="unfinished"></translation>
+        <translation>Neue CQ-Zone</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="61"/>
         <source>New CQZ on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Neue CQ-Zone auf Band/Modus</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="62"/>
         <source>New ITUZ</source>
-        <translation type="unfinished"></translation>
+        <translation>Neue ITU-Zone</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="63"/>
         <source>New ITUZ on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Neue ITU-Zone auf Band/Modus</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="64"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>Neues DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="65"/>
         <source>New DXCC on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Neues DXCC auf Band/Modus</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="66"/>
         <source>New State</source>
-        <translation type="unfinished"></translation>
+        <translation>Neuer Bundesstaat</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="67"/>
         <source>New State on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Neuer Bundesstaat auf Band/Modus</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="68"/>
         <source>New Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Neuer Locator</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="69"/>
         <source>New Grid on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Neuer Locator auf Band/Modus</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="70"/>
         <source>New Prefix</source>
-        <translation type="unfinished"></translation>
+        <translation>Neues Präfix</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="71"/>
         <source>New Prefix on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Neues Präfix auf Band/Modus</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="72"/>
         <source>New Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Neues Rufzeichen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="73"/>
         <source>New Call on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Neues Rufzeichen auf Band/Modus</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="97"/>
         <source>&apos;New one&apos; and &apos;worked B4&apos; status notifications</source>
-        <translation type="unfinished"></translation>
+        <translation>Statusmeldungen „Neu“ und „Bereits gearbeitet“</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="103"/>
         <source>per band</source>
-        <translation type="unfinished"></translation>
+        <translation>pro Band</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="104"/>
         <source>per mode</source>
-        <translation type="unfinished"></translation>
+        <translation>pro Modus</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="104"/>
         <source>Beep as well</source>
-        <translation type="unfinished"></translation>
+        <translation>Auch Piepton</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="121"/>
         <source>Highlight worked ones</source>
-        <translation type="unfinished"></translation>
+        <translation>Bereits gearbeitete hervorheben</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="122"/>
         <source>strike it</source>
-        <translation type="unfinished"></translation>
+        <translation>durchstreichen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="123"/>
         <source>underline it</source>
-        <translation type="unfinished"></translation>
+        <translation>unterstreichen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="124"/>
         <source>don&apos;t show it</source>
-        <translation type="unfinished"></translation>
+        <translation>nicht anzeigen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="133"/>
         <source>Beep on my call</source>
-        <translation type="unfinished"></translation>
+        <translation>Piepton bei meinem Rufzeichen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="134"/>
         <source>Beep on 1st decoded message</source>
-        <translation type="unfinished"></translation>
+        <translation>Piepton bei der 1. dekodierten Nachricht</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="139"/>
         <source>Highlight other standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Andere Standardnachrichten hervorheben</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="140"/>
         <source>Check new DXCC/grid/call also on reports, RRR and 73, not only on CQ and calls to me</source>
-        <translation type="unfinished"></translation>
+        <translation>Neues DXCC/Locator/Rufzeichen auch bei Rapporten, RRR und 73 prüfen, nicht nur bei CQ und Anrufen an mich</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="141"/>
         <source>Inverse text/background color</source>
-        <translation type="unfinished"></translation>
+        <translation>Text-/Hintergrundfarbe umkehren</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="142"/>
         <source>Swap text and background colour of received messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Text- und Hintergrundfarbe empfangener Nachrichten vertauschen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="148"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="166"/>
         <source>Markers</source>
-        <translation type="unfinished"></translation>
+        <translation>Markierungen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="149"/>
         <source>red / my call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>rot / mein Rufzeichen in Nachricht</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="150"/>
         <source>blue / my call at QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>blau / mein Rufzeichen im QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="151"/>
         <source>Red marker at the end of the line when the message is addressed to you</source>
-        <translation type="unfinished"></translation>
+        <translation>Rote Markierung am Zeilenende, wenn die Nachricht an Sie gerichtet ist</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="152"/>
         <source>Blue marker instead of red when the message comes from the station of the QSO in progress</source>
-        <translation type="unfinished"></translation>
+        <translation>Blaue statt roter Markierung, wenn die Nachricht von der Station des laufenden QSOs kommt</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="153"/>
         <source>Hide hint char</source>
-        <translation type="unfinished"></translation>
+        <translation>Hinweiszeichen ausblenden</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="154"/>
         <source>Other standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Andere Standardnachrichten</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="155"/>
         <source>Use a marker at the end of the line instead of the background colour for other standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Für andere Standardnachrichten eine Markierung am Zeilenende statt der Hintergrundfarbe verwenden</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="156"/>
         <source>Do not show the a priori tag (a1...a9) at the end of the line; &apos;?&apos; stays</source>
-        <translation type="unfinished"></translation>
+        <translation>A-priori-Kennung (a1...a9) am Zeilenende nicht anzeigen; &apos;?&apos; bleibt</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="180"/>
         <source>Configuration tips: click a button to choose its colour</source>
-        <translation type="unfinished"></translation>
+        <translation>Konfigurationstipp: Auf eine Schaltfläche klicken, um ihre Farbe zu wählen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="200"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="204"/>
         <source>Transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>Gesendete Nachricht</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="209"/>
         <source>RR73/73</source>
-        <translation type="unfinished"></translation>
+        <translation>RR73/73</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="213"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="221"/>
         <source>CQ/73 in message</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ/73 in Nachricht</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="214"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="220"/>
         <source>My Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>Mein Rufzeichen in Nachricht</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="215"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="223"/>
         <source>Other standard message</source>
-        <translation type="unfinished"></translation>
+        <translation>Andere Standardnachricht</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="221"/>
         <source>CQ in message</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ in Nachricht</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="252"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="260"/>
         <source>Worked one</source>
-        <translation type="unfinished"></translation>
+        <translation>Bereits gearbeitet</translation>
     </message>
 </context>
 <context>
@@ -22010,12 +22266,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmNtp.cpp" line="38"/>
         <source>no reply</source>
-        <translation type="unfinished"></translation>
+        <translation>keine Antwort</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNtp.cpp" line="54"/>
         <source>server not found</source>
-        <translation type="unfinished"></translation>
+        <translation>Server nicht gefunden</translation>
     </message>
 </context>
 <context>
@@ -22024,118 +22280,118 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmPingDisplay.cpp" line="221"/>
         <location filename="../widgets/NbmPingDisplay.cpp" line="226"/>
         <source>Meteor scatter display</source>
-        <translation type="unfinished"></translation>
+        <translation>Meteorscatter-Anzeige</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="237"/>
         <source>Reception and transmission with the MSHV decoder and generator (LZ2HV); the radio stays on the MSK144 frequency settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Empfang und Senden mit dem Decoder und Generator von MSHV (LZ2HV); das Funkgerät bleibt auf den Frequenzeinstellungen von MSK144</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="247"/>
         <source>same view for all MS modes, as in MSHV</source>
-        <translation type="unfinished"></translation>
+        <translation>gleiche Ansicht für alle MS-Modi, wie in MSHV</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="251"/>
         <source>ZAP carriers</source>
-        <translation type="unfinished"></translation>
+        <translation>ZAP Träger</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="252"/>
         <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
-        <translation type="unfinished"></translation>
+        <translation>Feste Träger (Birdies, Nebenaussendungen) im Audioband werden aus dem mittleren Spektrum ermittelt und vor dem Decoder mit schmalen Notches entfernt (MSK144).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="254"/>
         <source>NB2 (spares the pings)</source>
-        <translation type="unfinished"></translation>
+        <translation>NB2 (schont die Pings)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="255"/>
         <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
-        <translation type="unfinished"></translation>
+        <translation>Nur kurze Impulse (bis etwa 8 ms) weit über dem Rauschen werden ausgetastet; ein längerer Anstieg wie ein Ping bleibt unberührt (MSK144).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="262"/>
         <source>Auto (neural network)</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto (neuronales Netz)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="263"/>
         <source>N1: at the end of each period a small neural network finds meteor and aircraft pings (not sparks or carriers) and decodes those areas by itself, as with a left click.</source>
-        <translation type="unfinished"></translation>
+        <translation>N1: Am Ende jeder Periode findet ein kleines neuronales Netz Meteor- und Flugzeug-Pings (keine Funken oder Träger) und dekodiert diese Bereiche selbstständig, wie bei einem Linksklick.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="267"/>
         <source>Previous period</source>
-        <translation type="unfinished"></translation>
+        <translation>Vorherige Periode</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="276"/>
         <source>Main window</source>
-        <translation type="unfinished"></translation>
+        <translation>Hauptfenster</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="293"/>
         <source>waterfall · power curve · red lines = decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Wasserfall · Leistungskurve · rote Linien = Dekodierungen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="297"/>
         <source>left click: narrow window</source>
-        <translation type="unfinished"></translation>
+        <translation>Linksklick: schmales Fenster</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="297"/>
         <source>right click: double window</source>
-        <translation type="unfinished"></translation>
+        <translation>Rechtsklick: doppeltes Fenster</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="301"/>
         <source>Ping decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Ping-Dekodierungen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="304"/>
         <source>Dec · UTC · t (s) · dB · ms · DF · Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Dec · UTC · t (s) · dB · ms · DF · Nachricht</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="511"/>
         <location filename="../widgets/NbmPingDisplay.cpp" line="514"/>
         <source>Selected ping</source>
-        <translation type="unfinished"></translation>
+        <translation>Gewählter Ping</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="512"/>
         <source>zoom of the area clicked below (%1–%2 s)</source>
-        <translation type="unfinished"></translation>
+        <translation>Vergrößerung des unten angeklickten Bereichs (%1–%2 s)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="514"/>
         <source>click on a ping below</source>
-        <translation type="unfinished"></translation>
+        <translation>unten auf einen Ping klicken</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="515"/>
         <source>Whole period</source>
-        <translation type="unfinished"></translation>
+        <translation>Ganze Periode</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="516"/>
         <source>previous</source>
-        <translation type="unfinished"></translation>
+        <translation>vorherige</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="521"/>
         <source>click</source>
-        <translation type="unfinished"></translation>
+        <translation>Klick</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="522"/>
         <source>the Dec number matches the red line on the spectrum; the ms column is the ping length</source>
-        <translation type="unfinished"></translation>
+        <translation>die Dec-Nummer entspricht der roten Linie im Spektrum; die Spalte ms ist die Ping-Dauer</translation>
     </message>
 </context>
 <context>
@@ -22143,22 +22399,22 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="289"/>
         <source>SDR input needs the 48 kHz audio path (downsample factor 4).</source>
-        <translation type="unfinished"></translation>
+        <translation>Der SDR-Eingang benötigt den 48-kHz-Audiopfad (Dezimierungsfaktor 4).</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="303"/>
         <source>SDR source &quot;%1&quot; is not available on this computer.</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR-Quelle &quot;%1&quot; ist auf diesem Computer nicht verfügbar.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="309"/>
         <source>Failed to initialize audio sink device</source>
-        <translation type="unfinished"></translation>
+        <translation>Audio-Ausgabegerät konnte nicht initialisiert werden</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="352"/>
         <source>SDR source &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR-Quelle &quot;%1&quot;: %2</translation>
     </message>
 </context>
 <context>
@@ -22166,479 +22422,482 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="947"/>
         <source>%1 (%2 configurations)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (%2 Konfigurationen)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="965"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="967"/>
         <source>Import settings from WSJT-X / JTDX / MSHV</source>
-        <translation type="unfinished"></translation>
+        <translation>Einstellungen aus WSJT-X / JTDX / MSHV importieren</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="974"/>
         <source>Other .ini file…</source>
-        <translation type="unfinished"></translation>
+        <translation>Andere .ini-Datei…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="975"/>
         <source>MSHV folder…</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV-Ordner…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="986"/>
         <source>Parameter</source>
-        <translation type="unfinished"></translation>
+        <translation>Parameter</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="986"/>
         <source>NBMODES now</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES jetzt</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="986"/>
         <source>Imported</source>
-        <translation type="unfinished"></translation>
+        <translation>Importiert</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="986"/>
         <source>Note</source>
-        <translation type="unfinished"></translation>
+        <translation>Hinweis</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="994"/>
         <source>The files of the other program are only read: a copy is kept in %1. Before anything changes, the NBMODES settings are copied there too. Nothing is deleted. Nothing is ticked unless it is safe and different; the values are only saved when you press OK in Settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Dateien des anderen Programms werden nur gelesen: Eine Kopie bleibt in %1. Bevor sich etwas ändert, werden auch die NBMODES-Einstellungen dorthin kopiert. Es wird nichts gelöscht. Angehakt ist nur, was sicher und abweichend ist; die Werte werden erst gespeichert, wenn Sie in den Einstellungen OK drücken.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1001"/>
         <source>Import selected</source>
-        <translation type="unfinished"></translation>
+        <translation>Auswahl importieren</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1047"/>
         <source>No WSJT-X, JTDX or MSHV settings found on this computer: choose a file or a folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine Einstellungen von WSJT-X, JTDX oder MSHV auf diesem Computer gefunden: eine Datei oder einen Ordner wählen.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1060"/>
         <source>%1: %2
 Values are read from the file as %3 last saved it: if %3 is open now, close it first to get the latest values.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: %2
+Die Werte werden aus der Datei so gelesen, wie %3 sie zuletzt gespeichert hat: Ist %3 gerade geöffnet, zuerst schließen, um die aktuellsten Werte zu erhalten.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1074"/>
         <source>WSJT-X or JTDX settings file</source>
-        <translation type="unfinished"></translation>
+        <translation>Einstellungsdatei von WSJT-X oder JTDX</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1076"/>
         <source>Settings (*.ini)</source>
-        <translation type="unfinished"></translation>
+        <translation>Einstellungen (*.ini)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1081"/>
         <source>This is a settings file of NBMODES itself.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dies ist eine Einstellungsdatei von NBMODES selbst.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1088"/>
         <source>MSHV folder (the one with settings/ms_settings)</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV-Ordner (der mit settings/ms_settings)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="688"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1092"/>
         <source>No MSHV settings in %1 (settings/ms_settings not found)</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine MSHV-Einstellungen in %1 (settings/ms_settings nicht gefunden)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="188"/>
         <source>Could not copy %1 to %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 konnte nicht nach %2 kopiert werden</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="207"/>
         <source>Could not read %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 konnte nicht gelesen werden</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="242"/>
         <source>Could not write %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 konnte nicht geschrieben werden</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="278"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="282"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="287"/>
         <source>default</source>
-        <translation type="unfinished"></translation>
+        <translation>Standard</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="286"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="287"/>
         <source>Hardware</source>
-        <translation type="unfinished"></translation>
+        <translation>Hardware</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Rig</source>
-        <translation type="unfinished"></translation>
+        <translation>Funkgerät</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Fake It</source>
-        <translation type="unfinished"></translation>
+        <translation>Simuliert</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
         <source>Region %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Region %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="301"/>
         <source>on</source>
-        <translation type="unfinished"></translation>
+        <translation>ein</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="301"/>
         <source>off</source>
-        <translation type="unfinished"></translation>
+        <translation>aus</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="381"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="713"/>
         <source>Callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>Rufzeichen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="385"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="717"/>
         <source>not a valid callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>kein gültiges Rufzeichen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="392"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="724"/>
         <source>Locator</source>
-        <translation type="unfinished"></translation>
+        <translation>Locator</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="396"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="728"/>
         <source>not a valid locator</source>
-        <translation type="unfinished"></translation>
+        <translation>kein gültiger Locator</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="407"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="736"/>
         <source>IARU region</source>
-        <translation type="unfinished"></translation>
+        <translation>IARU-Region</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="422"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="748"/>
         <source>no sound card with this name on this computer</source>
-        <translation type="unfinished"></translation>
+        <translation>keine Soundkarte mit diesem Namen auf diesem Computer</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="438"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="753"/>
         <source>Sound card input</source>
-        <translation type="unfinished"></translation>
+        <translation>Soundkarte Eingang</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="439"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="758"/>
         <source>Input channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Eingangskanal</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="440"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="754"/>
         <source>Sound card output</source>
-        <translation type="unfinished"></translation>
+        <translation>Soundkarte Ausgang</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="441"/>
         <source>Output channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Ausgangskanal</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="450"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="770"/>
         <source>Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>Funkgerät</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="456"/>
         <source>this model is not in the NBMODES radio list: choose it by hand in Settings › Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>dieses Modell ist nicht in der Funkgeräteliste von NBMODES: in Einstellungen › Funkgerät von Hand auswählen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="462"/>
         <source>the radio is reconnected when you press OK in Settings: check the PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>das Funkgerät wird neu verbunden, wenn Sie in den Einstellungen OK drücken: PTT prüfen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="475"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="794"/>
         <source>CAT port</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT-Port</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="482"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="554"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="802"/>
         <source>%1 not found on this computer: tick it only if you will connect it</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 auf diesem Computer nicht gefunden: nur anhaken, wenn Sie ihn anschließen werden</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="485"/>
         <source>goes with the radio model: check it by hand</source>
-        <translation type="unfinished"></translation>
+        <translation>hängt vom Funkgerätemodell ab: von Hand prüfen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="496"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="815"/>
         <source>CAT baud rate</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT-Baudrate</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="524"/>
         <source>Data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Datenbits</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="526"/>
         <source>Stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Stoppbits</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="528"/>
         <source>Handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>Handshake</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="536"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="830"/>
         <source>PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT-Methode</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="541"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="834"/>
         <source>check the PTT port before transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>vor dem Senden den PTT-Port prüfen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="549"/>
         <source>PTT port</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT-Port</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="565"/>
         <source>Split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>Split-Betrieb</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="579"/>
         <source>CAT poll interval (s)</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT-Abfrageintervall (s)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="589"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="866"/>
         <source>UDP server</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP-Server</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="593"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="870"/>
         <source>it may point to JTAlert or GridTracker: tick it only if NBMODES should send there too</source>
-        <translation type="unfinished"></translation>
+        <translation>kann auf JTAlert oder GridTracker zeigen: nur anhaken, wenn NBMODES auch dorthin senden soll</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="602"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="881"/>
         <source>UDP server port</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP-Server-Port</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="607"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="886"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="906"/>
         <source>not a valid port</source>
-        <translation type="unfinished"></translation>
+        <translation>kein gültiger Port</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="624"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="855"/>
         <source>Spot to PSK Reporter</source>
-        <translation type="unfinished"></translation>
+        <translation>Spots an PSK Reporter</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="625"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="843"/>
         <source>Prompt me to log QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Zum Loggen des QSOs auffordern</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="638"/>
         <source>on, contests only</source>
-        <translation type="unfinished"></translation>
+        <translation>ein, nur in Contests</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="638"/>
         <source>on, every QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>ein, bei jedem QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="641"/>
         <source>Log QSO automatically</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO automatisch loggen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="654"/>
         <source>Frequency list</source>
-        <translation type="unfinished"></translation>
+        <translation>Frequenzliste</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="655"/>
         <source>present</source>
-        <translation type="unfinished"></translation>
+        <translation>vorhanden</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="657"/>
         <source>not imported: NBMODES keeps its own band plan</source>
-        <translation type="unfinished"></translation>
+        <translation>nicht importiert: NBMODES behält seinen eigenen Bandplan</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="663"/>
         <source>Other configurations</source>
-        <translation type="unfinished"></translation>
+        <translation>Andere Konfigurationen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="666"/>
         <source>not read: only the configuration in use is imported</source>
-        <translation type="unfinished"></translation>
+        <translation>nicht gelesen: nur die aktive Konfiguration wird importiert</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="671"/>
         <source>Macros, colours, log uploads, passwords</source>
-        <translation type="unfinished"></translation>
+        <translation>Makros, Farben, Log-Uploads, Passwörter</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="673"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="916"/>
         <source>never imported</source>
-        <translation type="unfinished"></translation>
+        <translation>nie importiert</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="739"/>
         <source>MSHV numbers the regions its own way: set it by hand</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV nummeriert die Regionen auf eigene Weise: von Hand einstellen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="761"/>
         <source>meaning not verified: set it by hand</source>
-        <translation type="unfinished"></translation>
+        <translation>Bedeutung nicht geprüft: von Hand einstellen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="776"/>
         <source>MSHV has its own radio list: choose the model by hand in Settings › Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV hat eine eigene Funkgeräteliste: das Modell in Einstellungen › Funkgerät von Hand wählen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="781"/>
         <source>MSHV has its own radio list: tick it only if it is really the same model</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV hat eine eigene Funkgeräteliste: nur anhaken, wenn es wirklich dasselbe Modell ist</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="803"/>
         <source>the NBMODES radio does not use a serial port: choose the radio model by hand first</source>
-        <translation type="unfinished"></translation>
+        <translation>das NBMODES-Funkgerät verwendet keine serielle Schnittstelle: zuerst das Funkgerätemodell von Hand wählen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="804"/>
         <source>choose the radio model by hand if it is not the right one</source>
-        <translation type="unfinished"></translation>
+        <translation>das Funkgerätemodell von Hand wählen, falls es nicht das richtige ist</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="859"/>
         <source>meaning not verified: tick it only if you are sure</source>
-        <translation type="unfinished"></translation>
+        <translation>Bedeutung nicht geprüft: nur ankreuzen, wenn Sie sicher sind</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="898"/>
         <source>Network rig server port</source>
-        <translation type="unfinished"></translation>
+        <translation>Port des Netzwerk-Rig-Servers</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="905"/>
         <source>rigctld server, Tools menu: saved at once (not through Settings), used from the next start</source>
-        <translation type="unfinished"></translation>
+        <translation>rigctld-Server, Menü Werkzeuge: wird sofort gespeichert (nicht über die Einstellungen), gilt ab dem nächsten Start</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="914"/>
         <source>Macros, colours, other MSHV settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Makros, Farben, weitere MSHV-Einstellungen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1029"/>
         <source>same value</source>
-        <translation type="unfinished"></translation>
+        <translation>gleicher Wert</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1122"/>
         <source>Nothing selected: nothing has been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nichts ausgewählt: es wurde nichts geändert.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1133"/>
         <source>Could not save a copy of the NBMODES settings to %1: nothing has been imported.</source>
-        <translation type="unfinished"></translation>
+        <translation>Eine Kopie der NBMODES-Einstellungen konnte nicht in %1 gespeichert werden: es wurde nichts importiert.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1196"/>
         <source>The chosen values will be filled in Settings: press &quot;Open settings&quot;, check them and press OK to keep them (Cancel or &quot;Later&quot; discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die gewählten Werte werden in den Einstellungen eingetragen: &quot;Einstellungen öffnen&quot; drücken, prüfen und mit OK übernehmen (Abbrechen oder &quot;Später&quot; verwirft sie).
+Das Funkgerät wird beim Drücken von OK neu verbunden: vor dem Senden die PTT prüfen.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1197"/>
         <source>Settings opens now with the chosen values filled in: check them and press OK to keep them (Cancel discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Einstellungen öffnen sich jetzt mit den gewählten Werten: prüfen und mit OK übernehmen (Abbrechen verwirft sie).
+Das Funkgerät wird beim Drücken von OK neu verbunden: vor dem Senden die PTT prüfen.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1200"/>
         <source>Not imported, the NBMODES radio uses another kind of port (choose the radio model first): %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Nicht importiert, das Funkgerät in NBMODES verwendet eine andere Portart (zuerst das Funkgerätemodell wählen): %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1203"/>
         <source>Saved at once, used from the next start of NBMODES: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Sofort gespeichert, gilt ab dem nächsten Start von NBMODES: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1204"/>
         <source>Nothing has been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Es wurde nichts geändert.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1205"/>
         <source>Copies: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Kopien: %1</translation>
     </message>
 </context>
 <context>
@@ -22647,81 +22906,85 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <location filename="../widgets/NbmStrips.cpp" line="82"/>
         <source>narrow-band digital modes
 by Costantino IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>Schmalband-Digitalmodi
+von Costantino IC8TEM</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="94"/>
         <source>Open spectrum</source>
-        <translation type="unfinished"></translation>
+        <translation>Spektrum öffnen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="95"/>
         <location filename="../widgets/NbmStrips.cpp" line="296"/>
         <source>Open MS display</source>
-        <translation type="unfinished"></translation>
+        <translation>MS-Anzeige öffnen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="96"/>
         <source>Open the wide spectrum and waterfall window</source>
-        <translation type="unfinished"></translation>
+        <translation>Fenster mit Breitbandspektrum und Wasserfall öffnen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="97"/>
         <source>Open the meteor scatter display (pings and their decodes)</source>
-        <translation type="unfinished"></translation>
+        <translation>Meteorscatter-Anzeige öffnen (Pings und ihre Dekodierungen)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="121"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Modus</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="123"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Band</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="181"/>
         <source>%1: coming in the next versions</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: kommt in den nächsten Versionen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="202"/>
         <source>Choose which mode buttons appear here (like the Mode Switcher Buttons of MSHV).
 Click, or View › Mode buttons.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wählen, welche Modus-Schaltflächen hier erscheinen (wie die Mode Switcher Buttons von MSHV).
+Hier klicken oder Ansicht › Modus-Schaltflächen.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="204"/>
         <source>Modes: View › Mode buttons</source>
-        <translation type="unfinished"></translation>
+        <translation>Modi: Ansicht › Modus-Schaltflächen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="242"/>
         <source>Two sets of band buttons: HF (160 m - 70 cm, with 8 m and 4 m) or VHF/UHF (8 m - 1,25 cm),
 switched in View › VHF / UHF Buttons. The frequency used on each band comes from
 File › Settings › Frequencies (click here to open it).</source>
-        <translation type="unfinished"></translation>
+        <translation>Zwei Gruppen von Band-Schaltflächen: KW (160 m - 70 cm, mit 8 m und 4 m) oder VHF/UHF (8 m - 1,25 cm),
+umschaltbar unter Ansicht › VHF-/UHF-Schaltflächen. Die Frequenz jedes Bandes stammt aus
+Datei › Einstellungen › Frequenzen (hier klicken zum Öffnen).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="296"/>
         <source>Spot map</source>
-        <translation type="unfinished"></translation>
+        <translation>Spot-Karte</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="297"/>
         <source>underlined orange = in the band hopping rotation</source>
-        <translation type="unfinished"></translation>
+        <translation>orange unterstrichen = im Bandwechsel-Zyklus</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="304"/>
         <source>Bands: View › VHF / UHF Buttons · frequencies: File › Settings › Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Bänder: Ansicht › VHF-/UHF-Schaltflächen · Frequenzen: Datei › Einstellungen › Frequenzen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="334"/>
         <source>Choose modes and bands</source>
-        <translation type="unfinished"></translation>
+        <translation>Modi und Bänder wählen</translation>
     </message>
 </context>
 <context>
@@ -22729,162 +22992,162 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="38"/>
         <source>HF wide listening (FT8/FT4 from the SDR)</source>
-        <translation type="unfinished"></translation>
+        <translation>KW-Breitbandempfang (FT8/FT4 vom SDR)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="46"/>
         <source>Frequencies (MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>Frequenzen (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="48"/>
         <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band</source>
-        <translation type="unfinished"></translation>
+        <translation>Durch Kommas getrennte Dial-Frequenzen in MHz; alle müssen im Band des SDR liegen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="53"/>
         <source>Apply</source>
-        <translation type="unfinished"></translation>
+        <translation>Übernehmen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="59"/>
         <source>Whole segment</source>
-        <translation type="unfinished"></translation>
+        <translation>Ganzes Segment</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="68"/>
         <source>Fill</source>
-        <translation type="unfinished"></translation>
+        <translation>Füllen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="69"/>
         <source>Puts in the list one channel every 2.8 kHz over the whole segment; then press Apply. Channels the decoder cannot follow in time are skipped, the status line says how many</source>
-        <translation type="unfinished"></translation>
+        <translation>Trägt im ganzen Segment alle 2,8 kHz einen Kanal in die Liste ein; danach Übernehmen drücken. Kanäle, die der Decoder nicht rechtzeitig verarbeiten kann, werden übersprungen; die Statuszeile zeigt, wie viele</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="81"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="81"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>MHz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="81"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>dB</source>
-        <translation type="unfinished"></translation>
+        <translation>dB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="81"/>
         <source>Audio Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>Audio-Hz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="81"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Nachricht</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="81"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="237"/>
         <source>DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>Doppelklick: Funkgerät dorthin abstimmen und das Rufzeichen in DX-Rufzeichen eintragen · Rechtsklick: Spot an den DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Rufzeichen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Band</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Modus</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>Count</source>
-        <translation type="unfinished"></translation>
+        <translation>Anzahl</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>New</source>
-        <translation type="unfinished"></translation>
+        <translation>Neu</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="87"/>
         <source>One row per call and band, the latest on top · double click: tune the radio there · right click: spot it (always with the confirmation window)</source>
-        <translation type="unfinished"></translation>
+        <translation>Eine Zeile pro Rufzeichen und Band, die neueste oben · Doppelklick: Funkgerät dorthin abstimmen · Rechtsklick: spotten (immer mit Bestätigungsfenster)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="112"/>
         <source>All decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle Dekodierungen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="113"/>
         <source>DX heard</source>
-        <translation type="unfinished"></translation>
+        <translation>Gehörte DX</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="118"/>
         <source>Report these decodes to PSK Reporter</source>
-        <translation type="unfinished"></translation>
+        <translation>Diese Dekodierungen an PSK Reporter melden</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="119"/>
         <source>Sends the decodes with a locator or a CQ to PSK Reporter, on their real frequency. It also needs &quot;Enable PSK Reporter Spotting&quot; in Settings › Reporting. Leave it off if the SDR frequency is not exact: the spots would be public and wrong.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sendet die Dekodierungen mit Locator oder CQ an PSK Reporter, auf ihrer tatsächlichen Frequenz. Zusätzlich muss &quot;PSK-Reporter-Spotting aktivieren&quot; unter Einstellungen › Berichte eingeschaltet sein. Ausgeschaltet lassen, wenn die SDR-Frequenz nicht genau ist: die Spots wären öffentlich und falsch.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="208"/>
         <source>Spot %1 to the DX cluster…</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 an den DX cluster spotten…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="210"/>
         <source>Spot %1 to DXSummit…</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 an DXSummit spotten…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="211"/>
         <source>Tune the radio there</source>
-        <translation type="unfinished"></translation>
+        <translation>Funkgerät dorthin abstimmen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="237"/>
         <source>band</source>
-        <translation type="unfinished"></translation>
+        <translation>Band</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="270"/>
         <source>%1 channels, %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 Kanäle, %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="298"/>
         <source>%1 channels, %2 - %3 periods skipped: too many channels for this PC</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 Kanäle, %2 - %3 Perioden übersprungen: zu viele Kanäle für diesen PC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="455"/>
         <source>%1 channels, %2 · %3 decodes · last %4 on %5 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 Kanäle, %2 · %3 Dekodierungen · zuletzt %4 auf %5 MHz</translation>
     </message>
 </context>
 <context>
