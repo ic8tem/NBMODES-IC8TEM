@@ -11781,7 +11781,7 @@ The log is not changed.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3876"/>
         <source>Corrections from the cluster: come with the DX cluster window (rc4)</source>
-        <translation>Исправления из кластера: появятся вместе с окном DX cluster (rc4)</translation>
+        <translation>Исправления из кластера: появятся вместе с окном «DX-кластер» (rc4)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3878"/>
@@ -13152,7 +13152,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6311"/>
         <source>No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, Tools › Aircraft scatter switched on).</source>
-        <translation>В ближайшие 15 минут нет окон aircraft scatter в сторону DX (нужны позывной и локатор DX, включённый Инструменты › Aircraft scatter).</translation>
+        <translation>В ближайшие 15 минут нет окон aircraft scatter в сторону DX (нужны позывной и локатор DX и включённый пункт «Aircraft scatter» в меню Дополнения › Отражение от самолётов).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6316"/>
@@ -20992,7 +20992,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="5699"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Отменить (Cancel) или применить (OK) изменения конфигурации, включая&lt;/p&gt;&lt;p&gt;сброс интерфейса трансивера и применение изменений звуковой карты&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Отменить (Отмена) или применить (OK) изменения конфигурации, включая&lt;/p&gt;&lt;p&gt;сброс интерфейса трансивера и применение изменений звуковой карты&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3777"/>
@@ -21722,7 +21722,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
-        <translation>Без разблокировки действуют ограничения LZ2HV: только 1 слот в КВ-подынтервалах, в Q65 и на УКВ в Европе, и только стандартный протокол. При включённой «Wednesday FT8 Activity»: 1 слот и без SMSG. При нескольких слотах (FT8) мощность делится между ними, как у Fox.</translation>
+        <translation>Без разблокировки действуют ограничения LZ2HV: только 1 слот в КВ-подынтервалах, в Q65 и на УКВ в Европе, и только стандартный протокол. При включённой «FT8 Activity по средам»: 1 слот и без SMSG. При нескольких слотах (FT8) мощность делится между ними, как у Fox.</translation>
     </message>
 </context>
 <context>
