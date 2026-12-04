@@ -1728,7 +1728,7 @@ TCI-client1 i TCI-client2 pamte svaki svoju adresu.</translation>
     <message>
         <location filename="../Configuration.cpp" line="5113"/>
         <source>Latitude and longitude must lie within the My Grid locator.</source>
-        <translation>Geografska širina i dužina moraju biti unutar lokatora My Grid.</translation>
+        <translation>Geografska širina i dužina moraju biti unutar lokatora iz polja Moj Lokator.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5159"/>
@@ -2106,7 +2106,7 @@ Primijeniti ih?</translation>
     <message>
         <location filename="../Configuration.cpp" line="7106"/>
         <source>Centre of the My Grid locator; enter precise coordinates for more accurate astronomical calculations.</source>
-        <translation>Središte lokatora My Grid; unesite precizne koordinate za točnije astronomske izračune.</translation>
+        <translation>Središte lokatora iz polja Moj Lokator; unesite precizne koordinate za točnije astronomske izračune.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7107"/>
@@ -2193,7 +2193,7 @@ Primijeniti ih?</translation>
     <message>
         <location filename="../Configuration.cpp" line="3533"/>
         <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
-        <translation>Već odrađeno računa samo veze održane s My Call (ADIF STATION_CALLSIGN ili OPERATOR); veze bez tih polja i dalje se računaju</translation>
+        <translation>Već odrađeno računa samo veze održane sa znakom iz polja Moj Znak (ADIF STATION_CALLSIGN ili OPERATOR); veze bez tih polja i dalje se računaju</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3539"/>
@@ -7554,7 +7554,7 @@ definirani popis. Popis se uređuje u Postavkama (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Odaberite &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Nitko&lt;/span&gt; za ručni odabir pozivatelja.&lt;/p&gt;&lt;p&gt;Odaberite &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Prvi&lt;/span&gt; za automatski odgovor na prvi dekodirani odgovor na vaš CQ.&lt;/p&gt;&lt;p&gt;Odaberite &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Najveća udaljenost&lt;/span&gt; za automatski odgovor na odgovor koji donosi najviše bodova u ARRL International Digital Contestu, odnosno općenito najudaljenijoj stanici, ako njezina poruka sadrži valjani lokator.&lt;/p&gt;&lt;p&gt;Odaberite &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Najviše dB&lt;/span&gt; za automatski odgovor najjačoj stanici koja odgovara na vaš CQ.&lt;/p&gt;&lt;p&gt;Odaberite &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Najmanje dB&lt;/span&gt; za automatski odgovor najslabijoj stanici koja odgovara na vaš CQ.&lt;/p&gt;&lt;p&gt;Kad je CQ ili QRZ na čekanju, Enable Tx se može uključiti prije ili tijekom razdoblja prijema. Samo prikladni izravni pozivatelji dekodirani nakon uključivanja u tom razdoblju mogu zamijeniti odašiljanje na čekanju; raniji pozivatelji se ne pamte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Odaberite &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Nitko&lt;/span&gt; za ručni odabir pozivatelja.&lt;/p&gt;&lt;p&gt;Odaberite &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Prvi&lt;/span&gt; za automatski odgovor na prvi dekodirani odgovor na vaš CQ.&lt;/p&gt;&lt;p&gt;Odaberite &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Najveća udaljenost&lt;/span&gt; za automatski odgovor na odgovor koji donosi najviše bodova u ARRL International Digital Contestu, odnosno općenito najudaljenijoj stanici, ako njezina poruka sadrži valjani lokator.&lt;/p&gt;&lt;p&gt;Odaberite &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Najviše dB&lt;/span&gt; za automatski odgovor najjačoj stanici koja odgovara na vaš CQ.&lt;/p&gt;&lt;p&gt;Odaberite &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Najmanje dB&lt;/span&gt; za automatski odgovor najslabijoj stanici koja odgovara na vaš CQ.&lt;/p&gt;&lt;p&gt;Kad je CQ ili QRZ na čekanju, Pokreni Tx se može uključiti prije ili tijekom razdoblja prijema. Samo prikladni izravni pozivatelji dekodirani nakon uključivanja u tom razdoblju mogu zamijeniti odašiljanje na čekanju; raniji pozivatelji se ne pamte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4529"/>
@@ -9496,12 +9496,12 @@ već je u CALL3.TXT, želite li ga zamijeniti?</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5279"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation>Odabranu poruku za odašiljanje nije moguće kodirati. Enable Tx je isključen. Uredite odabranu poruku ili provjerite postavke stanice prije ponovnog pokušaja.</translation>
+        <translation>Odabranu poruku za odašiljanje nije moguće kodirati. Pokreni Tx je isključen. Uredite odabranu poruku ili provjerite postavke stanice prije ponovnog pokušaja.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5284"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation>Tx poruku nije moguće kodirati; Enable Tx je isključen</translation>
+        <translation>Tx poruku nije moguće kodirati; Pokreni Tx je isključen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6042"/>
@@ -9614,7 +9614,7 @@ Promijenite CQ: Nitko u neku drugu opciju.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12134"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation>Automatski bira stanicu iz odgovora na vaš CQ na čekanju nakon što je Enable Tx uključen u trenutnom razdoblju prijema, ili iz CQ poruka za Wait &amp; Pounce.</translation>
+        <translation>Automatski bira stanicu iz odgovora na vaš CQ na čekanju nakon što je Pokreni Tx uključen u trenutnom razdoblju prijema, ili iz CQ poruka za Wait &amp; Pounce.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12135"/>
@@ -10442,7 +10442,7 @@ UDP server %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;O programu WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Otvori prozor postavki (Alt: odašilji Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Prikaži tipkovničke prečace (Alt: odašilji Tx3)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Obriši DX Call, DX Grid, Tx poruke 1-4 (Alt: odašilji Tx4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Obriši DX Znak, DX Lokator, Tx poruke 1-4 (Alt: odašilji Tx4)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+F4   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Izlaz iz programa&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F5       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Prikaži posebne naredbe miša (Alt: odašilji Tx5)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Otvori sljedeću datoteku u mapi (Alt: promijeni način odgovora na CQ)&lt;/td&gt;&lt;/tr&gt;
@@ -10469,13 +10469,13 @@ UDP server %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Uredi okvir poruke slobodnog teksta&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Generiraj standardne poruke&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Zaustavi Tx&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Dodaj Dx Call na popis ignoriranih&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Dodaj DX Znak na popis ignoriranih&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Potraži pozivni znak u bazi, generiraj standardne poruke&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitor&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Uključi/isključi &quot;Enable Tx&quot;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitoriraj&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Uključi/isključi &quot;Pokreni Tx&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Otvori .wav datoteku&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Promijeni operatora&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Otvori prozor &quot;Log QSO&quot;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Otvori prozor &quot;Upiši QSO&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+R   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Postavi Tx4 poruku na RRR (ne u FT4)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Postavi Tx4 poruku na RR73&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Osvježi prozor aktivnih stanica&lt;/td&gt;&lt;/tr&gt;
@@ -10615,10 +10615,10 @@ UDP server %2:%3</translation>
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Dekodirani tekst:&lt;/td&gt;
-    &lt;td&gt;&lt;b&gt;Dvoklik&lt;/b&gt; kopira drugi pozivni znak u Dx Call, lokator u Dx Grid, mijenja Rx&lt;br/&gt;
+    &lt;td&gt;&lt;b&gt;Dvoklik&lt;/b&gt; kopira drugi pozivni znak u DX Znak, lokator u DX Lokator, mijenja Rx&lt;br/&gt;
         i Tx frekvenciju na frekvenciju dekodiranog signala i generira standardne poruke.&lt;br/&gt;
         Držite &lt;b&gt;Alt&lt;/b&gt; da se Tx ne omogući pri &lt;b&gt;dvokliku&lt;/b&gt;.&lt;br/&gt;
-        Ako je označeno &lt;b&gt;Hold Tx Freq&lt;/b&gt; ili je prvi pozivni znak u poruci vaš&lt;br/&gt;
+        Ako je označeno &lt;b&gt;Zadrži Tx frek.&lt;/b&gt; ili je prvi pozivni znak u poruci vaš&lt;br/&gt;
         vlastiti, Tx frekvencija se ne mijenja osim ako držite &lt;b&gt;Ctrl&lt;/b&gt;.
     &lt;/td&gt;
   &lt;/tr&gt;
@@ -10660,50 +10660,50 @@ UDP server %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Tx Even/1st:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Tx parni/1.:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Desni klik&lt;/b&gt; omogućuje/onemogućuje potvrdni okvir.&lt;br/&gt;
         Fox i Hound načini zaključavaju potrebni slijed.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Tipka Enable Tx:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Tipka Pokreni Tx:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klik&lt;/b&gt; uključuje/isključuje Auto-Tx način.&lt;br/&gt;
         &lt;b&gt;Desni klik&lt;/b&gt; uključuje/isključuje Wait &amp; Pounce nakon odabira&lt;br/&gt;
-        bilo kojeg načina odgovora na CQ osim CQ: None.
+        bilo kojeg načina odgovora na CQ osim CQ: Nitko.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Tipka Erase:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Tipka Obriši:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klik&lt;/b&gt; briše prozor Rx frekvencije.&lt;br/&gt;
         &lt;b&gt;Dvoklik&lt;/b&gt; briše prozore Rx frekvencije i aktivnosti na opsegu.&lt;br/&gt;
-        Ako je označeno &lt;b&gt;Alternate Erase button behavior&lt;/b&gt;:&lt;br/&gt;
+        Ako je označeno &lt;b&gt;Alternativno ponašanje gumba Obriši&lt;/b&gt;:&lt;br/&gt;
         &lt;b&gt;Klik&lt;/b&gt; briše prozor aktivnosti na opsegu.&lt;br/&gt;
         &lt;b&gt;Desni klik&lt;/b&gt; briše prozor Rx frekvencije.&lt;br/&gt;
         &lt;b&gt;Dvoklik&lt;/b&gt; briše prozore Rx frekvencije i aktivnosti na opsegu.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Tipka DX Call:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Tipka DX Znak:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klik&lt;/b&gt; uključuje/isključuje Wait &amp; Call.&lt;br/&gt;
-        &lt;b&gt;Desni klik&lt;/b&gt; briše Dx Call, Dx Grid i standardne poruke.
+        &lt;b&gt;Desni klik&lt;/b&gt; briše DX Znak, DX Lokator i standardne poruke.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Tipka Lookup:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Tipka Potraži:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klik&lt;/b&gt; traži pozivni znak u bazi.&lt;br/&gt;
-        &lt;b&gt;Desni klik&lt;/b&gt; traži Dx Call na qrz.com.
+        &lt;b&gt;Desni klik&lt;/b&gt; traži DX Znak na qrz.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Tipka Add:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Tipka Dodaj:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klik&lt;/b&gt; dodaje pozivni znak i lokator u bazu.&lt;br/&gt;
-        &lt;b&gt;Desni klik&lt;/b&gt; traži Dx Call na hamqth.com.
+        &lt;b&gt;Desni klik&lt;/b&gt; traži DX Znak na hamqth.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Tipka Ignore:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Tipka Ignoriraj:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klik&lt;/b&gt; dodaje pozivni znak na popis ignoriranih.&lt;br/&gt;
-       &lt;b&gt;Desni klik&lt;/b&gt; traži Dx Call na qrzcq.com.
+       &lt;b&gt;Desni klik&lt;/b&gt; traži DX Znak na qrzcq.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
@@ -10869,7 +10869,7 @@ Sufiksi tipa 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation>Nakon završetka dekodiranja najprije odabire novi DXCC entitet, zatim pozivni znak koji nije rađen na ovom opsegu. Naoružajte ga prije početka QSO-a, s isključenim Wait &amp; Call i Wait &amp; Pounce. Uključivanje bilo kojeg od njih otkazuje Best S+P; izravni odgovori nastavljaju se normalno. Podešavanja Rx i Tx audio frekvencije zadržavaju naoružanost. Odabir se podešava u Postavke &gt; Napredno &gt; Best S+P. Boje isticanja, omogućena pravila i redoslijed pravila ne utječu na odabir. Usporedba s već rađenima slijedi &apos;Highlight by Mode&apos; i &apos;Include extra WAE entities&apos; u kartici Boje. Naoružanost istječe nakon dvije minute.</translation>
+        <translation>Nakon završetka dekodiranja najprije odabire novi DXCC entitet, zatim pozivni znak koji nije rađen na ovom opsegu. Naoružajte ga prije početka QSO-a, s isključenim Wait &amp; Call i Wait &amp; Pounce. Uključivanje bilo kojeg od njih otkazuje Best S+P; izravni odgovori nastavljaju se normalno. Podešavanja Rx i Tx audio frekvencije zadržavaju naoružanost. Odabir se podešava u Postavke &gt; Napredno &gt; Best S+P. Boje isticanja, omogućena pravila i redoslijed pravila ne utječu na odabir. Usporedba s već rađenima slijedi &apos;Isticanje po načinu rada&apos; i &apos;Uključi dodatne WAE entitete&apos; u kartici Boje. Naoružanost istječe nakon dvije minute.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="914"/>
@@ -11627,7 +11627,7 @@ NBMODES ga može isključiti preko CAT-a (Hamlib: IC-7300, IC-9700, IC-7610 i dr
     <message>
         <location filename="../widgets/mainwindow.ui" line="412"/>
         <source>Callsign being worked (the same as DX Call). F10 jumps here; double-click a callsign in a decode pane to fill it.</source>
-        <translation>Pozivni znak s kojim se radi (isti kao DX Call). F10 skače ovamo; dvoklik na pozivni znak u prozoru dekodiranja ga upisuje.</translation>
+        <translation>Pozivni znak s kojim se radi (isti kao DX Znak). F10 skače ovamo; dvoklik na pozivni znak u prozoru dekodiranja ga upisuje.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="435"/>
@@ -12030,12 +12030,12 @@ Ako druge instance WSJT-X dijele ovaj dnevnik, i one će izgubiti ove veze.</tra
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="956"/>
         <source>QSO already logged. Enter a new DX Call.</source>
-        <translation>QSO je već upisan u dnevnik. Unesite novi DX Call.</translation>
+        <translation>QSO je već upisan u dnevnik. Unesite novi DX Znak.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="957"/>
         <source>Enter a DX Call first.</source>
-        <translation>Najprije unesite DX Call.</translation>
+        <translation>Najprije unesite DX Znak.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1078"/>
@@ -12055,7 +12055,7 @@ Ako druge instance WSJT-X dijele ovaj dnevnik, i one će izgubiti ove veze.</tra
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1392"/>
         <source>Enter a DX Call before sending this macro.</source>
-        <translation>Unesite DX Call prije slanja ovog makroa.</translation>
+        <translation>Unesite DX Znak prije slanja ovog makroa.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1397"/>
@@ -16783,7 +16783,7 @@ Greška(%2): %3</translation>
     <message>
         <location filename="../models/StationList.cpp" line="390"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation>Pomak transvertera pri predaji, kad se razlikuje od onog pri prijemu (koristi se sa Split Operation Rig ili Fake It). Jednako RX pomaku = isto kao RX.</translation>
+        <translation>Pomak transvertera pri predaji, kad se razlikuje od onog pri prijemu (koristi se uz Split operacija: Uređaj ili Fake It). Jednako RX pomaku = isto kao RX.</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="438"/>
@@ -20312,7 +20312,7 @@ Kliknite desnom tipkom miša za opcije umetanja i brisanja.</translation>
     <message>
         <location filename="../Configuration.ui" line="3312"/>
         <source>Change colors, or restore the selected highlighting rule to its Default 1 colors and enabled state.</source>
-        <translation>Promijenite boje ili vratite odabrano pravilo isticanja na boje i stanje uključenosti iz Default 1.</translation>
+        <translation>Promijenite boje ili vratite boje Zadano 1 i stanje uključenosti za odabrano pravilo isticanja.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3362"/>
@@ -20337,7 +20337,7 @@ Kliknite desnom tipkom miša za opcije umetanja i brisanja.</translation>
     <message>
         <location filename="../Configuration.ui" line="3418"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the check boxes to enable or disable rules. Right-click a rule to change or unset its foreground or background color, or restore its Default 1 colors and enabled state. Drag rules to change their priority; higher rules have higher priority.&lt;/p&gt;&lt;p&gt;Each foreground or background color can be set or unset. An unset color is not assigned by that rule, allowing a lower-priority rule to supply it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Potvrdnim okvirima uključujete ili isključujete pravila. Desnim klikom na pravilo promijenite ili poništite boju teksta ili pozadine, ili vratite njegove boje i stanje uključenosti iz Default 1. Povucite pravila za promjenu prioriteta; pravila koja su više imaju veći prioritet.&lt;/p&gt;&lt;p&gt;Svaka boja teksta ili pozadine može biti postavljena ili nepostavljena. Nepostavljenu boju to pravilo ne dodjeljuje, pa je može dati pravilo nižeg prioriteta.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Potvrdnim okvirima uključujete ili isključujete pravila. Desnim klikom na pravilo promijenite ili poništite boju teksta ili pozadine, ili mu vratite boje Zadano 1 i stanje uključenosti. Povucite pravila za promjenu prioriteta; pravila koja su više imaju veći prioritet.&lt;/p&gt;&lt;p&gt;Svaka boja teksta ili pozadine može biti postavljena ili nepostavljena. Nepostavljenu boju to pravilo ne dodjeljuje, pa je može dati pravilo nižeg prioriteta.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4430"/>
@@ -20765,12 +20765,12 @@ Kliknite desnom tipkom miša za opcije umetanja i brisanja.</translation>
     <message>
         <location filename="../Configuration.ui" line="5539"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Koristi filtre samo za Wait and Pounce, CQ: First itd. (sve se poruke i dalje prikazuju).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Koristi filtre samo za Wait and Pounce, CQ: Prvi itd. (sve se poruke i dalje prikazuju).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5542"/>
         <source>Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed)</source>
-        <translation>Koristi filtre samo za Wait and Pounce, CQ: First itd. (sve se poruke i dalje prikazuju)</translation>
+        <translation>Koristi filtre samo za Wait and Pounce, CQ: Prvi itd. (sve se poruke i dalje prikazuju)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5607"/>
@@ -22536,7 +22536,7 @@ autor Costantino IC8TEM</translation>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation>Dvostruki klik: ugodi radio tamo i upiši znak u DX Call · desni klik: spot na DX cluster</translation>
+        <translation>Dvostruki klik: ugodi radio tamo i upiši znak u DX Znak · desni klik: spot na DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="208"/>
