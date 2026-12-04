@@ -1528,7 +1528,7 @@ Vraćeni Hamlib koristit će se nakon ponovnog pokretanja</translation>
         <location filename="../Configuration.cpp" line="7492"/>
         <source>Incorrect file magic</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Neispravna datoteka magic</translation>
+        <translation>Neispravan magični broj datoteke</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7501"/>
@@ -1564,7 +1564,7 @@ Vraćeni Hamlib koristit će se nakon ponovnog pokretanja</translation>
         <location filename="../Configuration.cpp" line="7579"/>
         <source>Reset Working Frequencies</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Reset Radnih Frekvencija</translation>
+        <translation>Vraćanje radnih frekvencija na zadane</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7580"/>
@@ -4328,7 +4328,7 @@ Pogreška: %2 - %3</translation>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="313"/>
         <source>Hamlib error: %1 while %2</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Hamlib greška: %1 dok %2</translation>
+        <translation>Pogreška Hamliba: %1 tijekom radnje: %2</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="622"/>
@@ -15511,7 +15511,7 @@ Provjerite antenu</translation>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="193"/>
         <source>no receiving device in SDRangel device set 0 (choose it in SDRangel and save the configuration)</source>
-        <translation>nema prijemnog uređaja u SDRangel device setu 0 (odaberi ga u SDRangelu i spremi konfiguraciju)</translation>
+        <translation>nema prijemnog uređaja u skupu uređaja 0 SDRangela (odaberi ga u SDRangelu i spremi konfiguraciju)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="200"/>
@@ -16446,7 +16446,7 @@ Greška(%3): %4</translation>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="212"/>
         <source>Redirect not followed: %1</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Preusmjeravanje nije uslijedilo: %1</translation>
+        <translation>Preusmjeravanje nije praćeno: %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="241"/>
@@ -16749,7 +16749,7 @@ Greška(%2): %3</translation>
         <location filename="../models/StationList.cpp" line="363"/>
         <source>Frequency offset</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Ofset frekvencija</translation>
+        <translation>Ofset frekvencije</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="413"/>
@@ -16891,7 +16891,7 @@ Greška(%2): %3</translation>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
         <source>Dial frequency</source>
-        <translation>Frekvencija biranja</translation>
+        <translation>Frekvencija na skali</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
@@ -18251,12 +18251,12 @@ mirnom periodu kada se vrši dekodiranje.</translation>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pri izlazu ne čuvaj DX Call i DX Grid: pri sljedećem pokretanju bit će prazni. Promjena konfiguracije ponovno pokreće program, pa se i tada prazne.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pri izlazu ne čuvaj DX pozivni znak i DX lokator: pri sljedećem pokretanju bit će prazni. Promjena konfiguracije ponovno pokreće program, pa se i tada prazne.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation>Isprazni DX Call i DX Grid pri izlazu</translation>
+        <translation>Isprazni DX pozivni znak i DX lokator pri izlazu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="756"/>
@@ -18413,7 +18413,7 @@ mirnom periodu kada se vrši dekodiranje.</translation>
         <location filename="../Configuration.ui" line="1222"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flow control protocol used between this computer and your radio&apos;s CAT interface (usually &amp;quot;None&amp;quot; but some require &amp;quot;Hardware&amp;quot;).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Protokol kontrole protoka koji se koristi između ovog računala i CAT sučelja vašeg radija(obično &amp;quot;Ništa&amp;quot; ali neki zahtijevaju &amp;quot;Hardware&amp;quot;).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Protokol kontrole protoka koji se koristi između ovog računala i CAT sučelja vašeg radija (obično &amp;quot;Ništa&amp;quot;, ali neki zahtijevaju &amp;quot;Hardverski&amp;quot;).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1225"/>
@@ -18490,7 +18490,7 @@ neki, osobito neki Kenwood uređaji, je zahtijevaju).</translation>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Koristite nožnu sklopku (normalno otvorenu) spojenu na statusnu liniju serijskog porta za prebacivanje između prijema i predaje, kao da kliknete Tune, ali bez slanja tona. Pritisnite za predaju, otpustite za prijem. Predaja nožnom sklopkom prestaje nakon 3 minute.&lt;/p&gt;&lt;p&gt;Namijenjeno ručnom CW EME radu s praćenjem Dopplera: postavite Mode na None, stavite uređaj u CW i isključite mu break-in.&lt;/p&gt;&lt;p&gt;WSJT-X aktivira DTR na ovom portu, pa nožna sklopka može spojiti DTR na ulazni pin, uz pull-down otpornik od oko 10k prema masi. Koristite port koji se ne koristi i za CAT ili PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Koristite nožnu sklopku (normalno otvorenu) spojenu na statusnu liniju serijskog porta za prebacivanje između prijema i predaje, kao da kliknete Tune, ali bez slanja tona. Pritisnite za predaju, otpustite za prijem. Predaja nožnom sklopkom prestaje nakon 3 minute.&lt;/p&gt;&lt;p&gt;Namijenjeno ručnom CW EME radu s praćenjem Dopplera: postavite Mod na Ništa, stavite uređaj u CW i isključite mu break-in.&lt;/p&gt;&lt;p&gt;WSJT-X aktivira DTR na ovom portu, pa nožna sklopka može spojiti DTR na ulazni pin, uz pull-down otpornik od oko 10k prema masi. Koristite port koji se ne koristi i za CAT ili PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
@@ -18573,7 +18573,7 @@ drugo hardversko sučelje za PTT.</translation>
         <location filename="../Configuration.ui" line="1638"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select the RS-232 serial port utilised for PTT control, this option is available when DTR or RTS is selected above as a transmit method.&lt;/p&gt;&lt;p&gt;This port can be the same one as the one used for CAT control.&lt;/p&gt;&lt;p&gt;For some interface types the special value CAT may be chosen, this is used for non-serial CAT interfaces that can control serial port control lines remotely (OmniRig for example).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Odaberite RS-232 serijski ulaz koji se koristi za PTT kontrolu, ova je opcija dostupna kad su DTR ili RTS odabrani kao metoda prijenosa.&lt;/p&gt;&lt;p&gt;Ovaj port može biti isti kao onaj koji se koristi za kontrolu CAT-a.&lt;/p&gt;&lt;p&gt;Za neke tipove sučelja može se odabrati posebna vrijednost CAT, koja se koristi za neserijska CAT sučelja koja mogu daljinski upravljati upravljačkim linijama serijskih priključaka (na primjer OmniRig).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Odaberite RS-232 serijski port koji se koristi za PTT kontrolu, ova je opcija dostupna kad su DTR ili RTS odabrani kao metoda odašiljanja.&lt;/p&gt;&lt;p&gt;Ovaj port može biti isti kao onaj koji se koristi za kontrolu CAT-a.&lt;/p&gt;&lt;p&gt;Za neke tipove sučelja može se odabrati posebna vrijednost CAT, koja se koristi za neserijska CAT sučelja koja mogu daljinski upravljati upravljačkim linijama serijskih priključaka (na primjer OmniRig).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="905"/>
@@ -18666,7 +18666,7 @@ ova postavka omogućava vam odabir audio ulaza
         <location filename="../Configuration.ui" line="1784"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Interval to poll rig for status. Longer intervals will mean that changes to the rig will take longer to be detected.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Interval slanja upita o statusa uređaju. Dulji intervali znače da će promjene na uređaju trajati duže prije nego što se otkriju.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Interval slanja upita o statusu uređaju. Dulji intervali znače da će promjene na uređaju trajati duže prije nego što se otkriju.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1787"/>
@@ -19518,7 +19518,7 @@ polje komentara.</translation>
         <location filename="../Configuration.ui" line="2979"/>
         <source>Default frequencies and band specific station details setup</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Postavljanje zadanih frekvencija i pojedinosti postaje</translation>
+        <translation>Postavljanje zadanih frekvencija i pojedinosti postaje po opsezima</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2985"/>
@@ -19604,7 +19604,7 @@ polje komentara.</translation>
 Right click for insert and delete options.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
         <translation>Stavke se mogu uređivati.
-Kliknite desnom tipkom miša za umetanje i brisanje opcija.</translation>
+Kliknite desnom tipkom miša za opcije umetanja i brisanja.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3298"/>
@@ -20561,13 +20561,13 @@ Kliknite desnom tipkom miša za umetanje i brisanje opcija.</translation>
         <location filename="../Configuration.ui" line="5190"/>
         <source>New Grid</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Novi Lokator</translation>
+        <translation>Novi lokator</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5110"/>
         <source>My Call in message</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Moj Znak u poruci</translation>
+        <translation>Moj znak u poruci</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5113"/>
@@ -20815,7 +20815,7 @@ Kliknite desnom tipkom miša za umetanje i brisanje opcija.</translation>
     <message>
         <location filename="../Configuration.ui" line="3777"/>
         <source>Best S+P</source>
-        <translation>Najbolji S+P</translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3783"/>
@@ -21533,7 +21533,7 @@ Odaberite Pokušaj ponovno nakon zatvaranja druge instance.</translation>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
-        <translation>Bez otključavanja vrijede ograničenja LZ2HV-a: samo 1 slot u HF podopsezima, u Q65 i na VHF-u u Europi, te samo standardni protokol. Kad je uključena «FT8 aktivnost srijedom»: 1 slot i bez SMSG-a. S više slotova (FT8) snaga se dijeli među njima, kao kod Foxa.</translation>
+        <translation>Bez otključavanja vrijede ograničenja LZ2HV-a: samo 1 slot u HF podopsezima, u Q65 i na VHF-u u Europi, te samo standardni protokol. Kad je uključena «Wednesday FT8 Activity»: 1 slot i bez SMSG-a. S više slotova (FT8) snaga se dijeli među njima, kao kod Foxa.</translation>
     </message>
 </context>
 <context>
