@@ -1434,9 +1434,9 @@ Formats:
         <translation>A hálózati szolgáltatás opcionális gazdagépneve és portja.
 Hagyja üresen ezen gép javasolt alapértelmezett beállításához.
 Formátumok:
-	hostname:port
-	IPv4-address:port
-	[IPv6-address]:port</translation>
+	gazdagépnév:port
+	IPv4-cím:port
+	[IPv6-cím]:port</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4857"/>
@@ -2049,7 +2049,7 @@ A visszaállított Hamlib újraindítás után lesz használatban</translation>
     <message>
         <location filename="../Configuration.cpp" line="7419"/>
         <source>Are you sure you want to discard your current working frequencies and replace them with the loaded ones?</source>
-        <translation>Biztos, hogy el akarja távolítani a jelenlegi munkafrekvenciákat, és lecseréli ezeket a betöltöttekkel?</translation>
+        <translation>Biztos, hogy el akarja vetni a jelenlegi munkafrekvenciákat, és lecserélni őket a betöltöttekre?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7431"/>
@@ -2143,7 +2143,7 @@ A visszaállított Hamlib újraindítás után lesz használatban</translation>
     <message>
         <location filename="../Configuration.cpp" line="7580"/>
         <source>Are you sure you want to discard your current working frequencies and replace them with default ones?</source>
-        <translation>Biztos, hogy el akarja távolítani a jelenlegi munkafrekvenciákat, és lecseréli ezeket az alapértelmezettekre?</translation>
+        <translation>Biztos, hogy el akarja vetni a jelenlegi munkafrekvenciákat, és lecserélni őket az alapértelmezettekre?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7609"/>
@@ -2695,7 +2695,7 @@ Hiba: %2 - %3</translation>
     <message>
         <location filename="../widgets/echograph.ui" line="104"/>
         <source>Bins/Pixel  </source>
-        <translation>Bins/Pixel  </translation>
+        <translation>Bin/képpont  </translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="117"/>
@@ -3279,7 +3279,7 @@ Hiba: %2 - %3</translation>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="344"/>
         <source>Amplitude</source>
-        <translation>Amplitudó</translation>
+        <translation>Amplitúdó</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="350"/>
@@ -4227,7 +4227,7 @@ Hiba: %2 - %3</translation>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1226"/>
         <source>Ham Radio Deluxe failed to reply to command &quot;%1&quot; %2
 </source>
-        <translation>A Ham Radio Deluxe nem válaszolt a &quot;%1&quot; %2 parancsra
+        <translation>A Ham Radio Deluxe nem válaszolt a(z) &quot;%1&quot; parancsra %2
 </translation>
     </message>
     <message>
@@ -5496,7 +5496,7 @@ Hiba: %2 - %3</translation>
     <message>
         <location filename="../widgets/logqso.cpp" line="43"/>
         <source>Sporadic E</source>
-        <translation>Sporadic E</translation>
+        <translation>Sporadikus E</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="44"/>
@@ -5506,7 +5506,7 @@ Hiba: %2 - %3</translation>
     <message>
         <location filename="../widgets/logqso.cpp" line="45"/>
         <source>Field aligned irregularities</source>
-        <translation>Térben létrejövő egyenetlenségek</translation>
+        <translation>Geomágneses térhez igazodó egyenetlenségek</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="46"/>
@@ -5516,7 +5516,7 @@ Hiba: %2 - %3</translation>
     <message>
         <location filename="../widgets/logqso.cpp" line="47"/>
         <source>Ionoscatter</source>
-        <translation>Ionoszférikus visszaverődés</translation>
+        <translation>Ionoszférikus szórás</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="48"/>
@@ -5662,7 +5662,7 @@ Hiba: %2 - %3</translation>
     <message>
         <location filename="../widgets/logqso.cpp" line="442"/>
         <source>Check exchange sent and received</source>
-        <translation>Küldött és vett kontrol-szám ellenőrzés</translation>
+        <translation>Küldött és vett csereadat ellenőrzése</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="450"/>
@@ -5778,7 +5778,7 @@ Hiba(%2): %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="912"/>
         <source>Log &amp;QSO</source>
-        <translation>Log &amp;QSO</translation>
+        <translation>&amp;QSO naplózása</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="925"/>
@@ -6294,7 +6294,7 @@ Hiba(%2): %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1676"/>
         <source>Ignore range</source>
-        <translation>Tartomány figyelmen kívül</translation>
+        <translation>Tartomány figyelmen kívül hagyása</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
@@ -7310,7 +7310,7 @@ RR73 üzenetet csak akkor használjon, ha kellően biztos benne, hogy nem lesz s
     <message>
         <location filename="../widgets/mainwindow.ui" line="6582"/>
         <source>Use subpass</source>
-        <translation>Alátovábbítás (subpass) használata</translation>
+        <translation>Részmenet (subpass) használata</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6590"/>
@@ -8309,7 +8309,7 @@ meghatározott listához. A listát a Beállításokban (F2) lehet karbantartani
     <message>
         <location filename="../widgets/mainwindow.ui" line="5590"/>
         <source>Delete all *.wav &amp;&amp; *.c2 files in SaveDir</source>
-        <translation>Az összes *.wav és *.c2 fájl törlése a  mentési könyvtárból (save-ból)</translation>
+        <translation>Az összes *.wav és *.c2 fájl törlése a mentési könyvtárból (SaveDir)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5612"/>
@@ -9224,7 +9224,7 @@ már szerepel a CALL3.TXT-ben, szeretné lecserélni?</translation>
         <location filename="../widgets/mainwindow.cpp" line="12836"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="807"/>
         <source>Confirm Reset</source>
-        <translation>Reset megerősítése</translation>
+        <translation>Visszaállítás megerősítése</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6941"/>
@@ -9471,7 +9471,7 @@ jelölőnégyzet újbóli engedélyezéséhez, vagy válasszon másik állomást
         <source>Wait &amp; Pounce requires a CQ response mode.
 Change CQ: None to another option.</source>
         <translation>A Wait &amp; Pounce CQ-válasz módot igényel.
-Állítsa a CQ: None beállítást egy másik lehetőségre.</translation>
+Állítsa a „CQ: nincs” beállítást egy másik lehetőségre.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12123"/>
@@ -10462,7 +10462,7 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12858"/>
         <source>Cabrillo Log saved</source>
-        <translation>Cabrillo Log mentve</translation>
+        <translation>Cabrillo napló mentve</translation>
     </message>
     <message>
         <source>Are you sure you want to erase file wsjtx_log.adi?</source>
@@ -14181,7 +14181,7 @@ UDP szerver %2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15587"/>
         <source>TOTP: No seed entered in fox configuration to generate verification code.</source>
-        <translation>TOTP: Nincs megadva seed a Fox konfigurációban az ellenőrző kód előállításához.</translation>
+        <translation>TOTP: Nincs megadva kezdőérték (seed) a Fox konfigurációban az ellenőrző kód előállításához.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15792"/>
@@ -14191,7 +14191,7 @@ UDP szerver %2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16988"/>
         <source>TOTP SF: seed not long enough.</source>
-        <translation>TOTP SF: a seed nem elég hosszú.</translation>
+        <translation>TOTP SF: a kezdőérték (seed) nem elég hosszú.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16998"/>
@@ -16443,7 +16443,7 @@ küldése</translation>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2114"/>
         <source>Please QSL via LoTW</source>
-        <translation>Kérem, QSL-t LoTW-n keresztül</translation>
+        <translation>Kérem, küldjön QSL-t LoTW-n keresztül</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2198"/>
@@ -17391,7 +17391,7 @@ Hiba(%2): %3</translation>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="188"/>
         <source>The noise blanker control was not found.</source>
-        <translation>A zajzár (noise blanker) vezérlő nem található.</translation>
+        <translation>A zajkioltó (noise blanker) vezérlő nem található.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="195"/>
@@ -17426,7 +17426,7 @@ Hiba(%2): %3</translation>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="259"/>
         <source>The short %1 WAV did not become ready for manual decoding.</source>
-        <translation>A rövid %1 WAV nem vált készen kézi dekódolásra.</translation>
+        <translation>A rövid %1 WAV nem állt készen a kézi dekódolásra.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="276"/>
@@ -17489,7 +17489,7 @@ Hiba(%2): %3</translation>
     <message>
         <location filename="../widgets/widegraph.ui" line="14"/>
         <source>Dialog</source>
-        <translation>Dialog</translation>
+        <translation>Párbeszédablak</translation>
     </message>
     <message>
         <source>Controls</source>
@@ -17581,7 +17581,7 @@ Hiba(%2): %3</translation>
     <message>
         <location filename="../widgets/widegraph.ui" line="213"/>
         <source>Bins/Pixel  </source>
-        <translation>Bins/Pixel  </translation>
+        <translation>Bin/képpont  </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="262"/>
@@ -18090,7 +18090,7 @@ Hiba(%2): %3</translation>
     <message>
         <location filename="../Configuration.ui" line="308"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to have decodes for a new period start at the top of the Band Activity window and not scroll off the top when the window is full.&lt;/p&gt;&lt;p&gt;This is to aid selecting decodes to double-click while decoding is still in progress. Use the Band Activity vertical scroll bar to reveal decodes past the bottom of the window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Jelölje be, hogy az új periódus dekódolásai a Sáv-aktivitás ablak tetején kezdődjenek, és ne gördüljön le felülről, amikor az ablak megtelt.&lt;/p&gt;&lt;p&gt;Ez megkönnyíti a dekódolás kiválasztását a dupla kattintáshoz, miközben a dekódolás még folyamatban van. A Sáv-aktivítás függőleges görgetősávjának segítségével az ablak alján túlfutó dekódolásokat is megjelenítheti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Jelölje be, hogy az új periódus dekódolásai a Sáv-aktivitás ablak tetején kezdődjenek, és ne gördüljön le felülről, amikor az ablak megtelt.&lt;/p&gt;&lt;p&gt;Ez megkönnyíti a dekódolás kiválasztását a dupla kattintáshoz, miközben a dekódolás még folyamatban van. A Sáv-aktivitás függőleges görgetősávjának segítségével az ablak alján túlfutó dekódolásokat is megjelenítheti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="311"/>
@@ -18196,7 +18196,7 @@ Hiba(%2): %3</translation>
     <message>
         <location filename="../Configuration.ui" line="381"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this if you wish to automatically return to the last monitored frequency when monitor is enabled, leave it unchecked if you wish to have the current rig frequency maintained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Jelölje be ezt, ha automatikusan vissza kíván térni az utoljára használt vételi frekvenciára amikor a Vétel engedélyezve van; ne jelölje ezt be, ha azt szeretné, hogy a rig aktuális frekvenciája maradjon meg.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Jelölje be ezt, ha automatikusan vissza kíván térni az utoljára használt vételi frekvenciára amikor a Vétel engedélyezve van; ne jelölje ezt be, ha azt szeretné, hogy a rádió aktuális frekvenciája maradjon meg.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="384"/>
@@ -18554,7 +18554,7 @@ időszakban kerül elküldésre, amikor a dekódolás megtörtént.</translation
     <message>
         <location filename="../Configuration.ui" line="1049"/>
         <source>Baud Rate:</source>
-        <translation>Baud Rate:</translation>
+        <translation>Átviteli sebesség (baud):</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1065"/>
@@ -18806,7 +18806,7 @@ ez a beállítás lehetővé teszi, hogy kiválassza, melyik hangbemenetet haszn
     <message>
         <location filename="../Configuration.ui" line="1754"/>
         <source>Rig:</source>
-        <translation>Rig:</translation>
+        <translation>Rádió:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1774"/>
@@ -18864,7 +18864,7 @@ az elvárásoknak megfelelően viselkednek-e.</translation>
     <message>
         <location filename="../Configuration.ui" line="860"/>
         <source>Rig</source>
-        <translation>Rig</translation>
+        <translation>Rádió</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1923"/>
@@ -19542,7 +19542,7 @@ Jobb klikk a beillesztési és törlési lehetőségekhez.</translation>
     <message>
         <location filename="../Configuration.ui" line="2656"/>
         <source>Use TCP/IP connection</source>
-        <translation>TCP/IP kapcsolat használat</translation>
+        <translation>TCP/IP kapcsolat használata</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3461"/>
@@ -19776,7 +19776,7 @@ Jobb klikk a beillesztési és törlési lehetőségekhez.</translation>
     <message>
         <location filename="../Configuration.ui" line="4706"/>
         <source>FD Exch:</source>
-        <translation>FD Exch:</translation>
+        <translation>FD kontrol-szám:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4728"/>
@@ -19878,12 +19878,12 @@ Jobb klikk a beillesztési és törlési lehetőségekhez.</translation>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kilépéskor a DX Call és a DX Grid nem marad meg: a következő indításkor üresek. A konfiguráció váltása újraindítja a programot, így ekkor is kiürülnek.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kilépéskor a DX hívójel és a DX lokátor nem marad meg: a következő indításkor üresek. A konfiguráció váltása újraindítja a programot, így ekkor is kiürülnek.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation>DX Call és DX Grid törlése kilépéskor</translation>
+        <translation>DX hívójel és DX lokátor törlése kilépéskor</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
@@ -20964,7 +20964,7 @@ Kattintás, SHIFT+kattintás és CTRL+kattintás az elemek kijelöléséhez</tra
     <message>
         <location filename="../Configuration.ui" line="3777"/>
         <source>Best S+P</source>
-        <translation>Legjobb S+P</translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3783"/>
