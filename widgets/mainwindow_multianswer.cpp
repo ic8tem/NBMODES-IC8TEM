@@ -57,7 +57,7 @@ void MainWindow::nbmMaSet (bool on)
   m_nbmMaLeft.clear ();
   m_nbmMaIgnored.clear ();
   m_nbmMaPrevDriving = false;
-  if (on) m_nbmHuntTxBlocked = false;   // IC8TEM-Claude (4/12, revisione): accendere MA autorizza la sua TX
+  if (on) m_nbmHuntTxBlocked = m_nbmMaHalt = false;   // IC8TEM-Claude (4/12, revisione): accendere MA autorizza la sua TX
   m_nbmMaSlots.clear ();
   m_nbmMaTxMsgs.clear ();
   m_nbmMaCqAfterQso = false;
@@ -201,7 +201,7 @@ bool MainWindow::nbmMaEnqueueClicked (DecodedText const& d)
   if (!m_auto && !m_tune)
     {
       LOG_INFO ("MULTI ANSWER clic su " << call.toStdString () << " con la TX ferma: riabilito la TX");
-      m_nbmHuntTxBlocked = false;   // come Abilita TX: l'operatore autorizza la ripresa
+      m_nbmHuntTxBlocked = m_nbmMaHalt = false;   // come Abilita TX: l'operatore autorizza la ripresa
       setAutoTxEnabled (true, TxControlOrigin::Local, TxEnableIntent::DecodedSelection);
       if (!m_auto) LOG_WARN ("MULTI ANSWER: la TX non si e' riabilitata (limiti di banda, Tune o modo radio)");
     }
@@ -429,7 +429,7 @@ bool MainWindow::nbmMaComplete ()
     return false;   // QSO in corso ma non del target (scelto dall'operatore): non si interviene
   // IC8TEM-Claude (4/12, revisione): dopo Halt, watchdog o errore MA non riaccende la TX per il prossimo della coda
   // (prima lo faceva: stessa regola della Caccia, la riabilita solo l'operatore)
-  if (!m_auto && (m_tx_watchdog || m_nbmHuntTxBlocked))
+  if (!m_auto && (m_tx_watchdog || m_nbmMaHalt))
     {
       nbmMaRefresh ();
       return false;
@@ -615,11 +615,11 @@ void MainWindow::nbmMaRefresh ()
               .arg (m_nbmMaQueue.size ()).arg (m_nbmMaQsos));
       // IC8TEM-Claude (4/12, revisione): durante l'RR73 il pulsante TX e' gia' spento, ma a coda vuota si torna in CQ:
       // si dice, e come fermarlo
-      if (m_nbmMaCqAfterQso && eff <= 1 && m_nbmMaQueue.isEmpty () && m_nbmMaTarget.isEmpty () && !m_nbmHuntTxBlocked)
+      if (m_nbmMaCqAfterQso && eff <= 1 && m_nbmMaQueue.isEmpty () && m_nbmMaTarget.isEmpty () && !m_nbmMaHalt)
         m_nbmMaStatus->setText (m_nbmMaStatus->text () + QStringLiteral ("<br>") + tr ("Queue empty: CQ follows after the RR73 (Halt to stop)").toHtmlEscaped ());
       // IC8TEM-Claude (4/12, collaudo): dopo Halt, watchdog o errore la MA aspetta; prima non si vedeva
       // e si continuava a mettere in coda stazioni che non partivano mai
-      if (!m_auto && (m_tx_watchdog || m_nbmHuntTxBlocked))
+      if (!m_auto && (m_tx_watchdog || m_nbmMaHalt))
         m_nbmMaStatus->setText (QStringLiteral ("<b style='color:#d93025'>%1</b><br>").arg (
             tr ("TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ").toHtmlEscaped ())
                                 + m_nbmMaStatus->text ());
@@ -669,7 +669,7 @@ bool MainWindow::nbmMaMultiStep ()
   m_nbmMaMultiPeriod = m_nbmMaPeriod;
   // IC8TEM-Claude (4/12, revisione): TX ferma da Halt, watchdog o errore: il MAP resta fermo del tutto
   // (prima avanzava gli slot, prendeva chiamanti dalla coda e registrava QSO il cui RR73 non era mai andato in aria)
-  if (!m_auto && (m_tx_watchdog || m_nbmHuntTxBlocked))
+  if (!m_auto && (m_tx_watchdog || m_nbmMaHalt))
     {
       // niente messaggi vecchi alla ripresa: gli slot in corso si lasciano, alla riabilitazione si riparte dal CQ
       if (!m_nbmMaSlots.isEmpty () || !m_nbmMaTxMsgs.isEmpty ())
@@ -934,7 +934,7 @@ bool MainWindow::nbmMaMultiStep ()
         {
           if (!m_auto)
             {
-              if (m_tx_watchdog || m_nbmHuntTxBlocked)
+              if (m_tx_watchdog || m_nbmMaHalt)
                 LOG_INFO ("MULTI ANSWER coda vuota ma TX ferma (Halt, watchdog o errore): niente CQ finche' non la riabilita l'operatore");
               else auto_tx_mode (true);
             }
@@ -950,7 +950,7 @@ bool MainWindow::nbmMaMultiStep ()
   // IC8TEM-Claude (4/12, revisione): dopo Halt, watchdog o errore il MAP non riaccende la TX da solo
   if (!m_auto)
     {
-      if (m_tx_watchdog || m_nbmHuntTxBlocked)
+      if (m_tx_watchdog || m_nbmMaHalt)
         LOG_INFO ("MULTI ANSWER TX ferma (Halt, watchdog o errore): non la riaccendo, la riabilita l'operatore");
       else auto_tx_mode (true);
     }
@@ -1177,7 +1177,7 @@ void MainWindow::nbmMaMarkClicked (QString const& key, bool right, QPoint const&
           // (m_nbmDecodeFinalPass ancora del periodo prima) chiuderebbe slot prima di leggere le risposte.
           if (nbmMaSlotsEffective () > 1 && busy < nbmMaSlotsEffective () && !m_transmitting
               && m_nbmMaMultiPeriod == m_nbmMaPeriod
-              && !(!m_auto && (m_tx_watchdog || m_nbmHuntTxBlocked)))
+              && !(!m_auto && (m_tx_watchdog || m_nbmMaHalt)))
             nbmMaMultiStep ();
         }
       else if (got == now)
@@ -1192,7 +1192,7 @@ void MainWindow::nbmMaMarkClicked (QString const& key, bool right, QPoint const&
             QScopedValueRollback<bool> selectionContext {m_bDoubleClicked, true};
             processSyntheticMessage (DecodedText {e.line}, DecodedMessageReaction::SelectionOrigin::AutomaticSelection);
           }
-          if (!m_auto && !m_tx_watchdog && !m_nbmHuntTxBlocked) auto_tx_mode (true);
+          if (!m_auto && !m_tx_watchdog && !m_nbmMaHalt) auto_tx_mode (true);
         }
       else if (got == remove)
         {

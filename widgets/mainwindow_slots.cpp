@@ -155,9 +155,16 @@ bool MainWindow::setAutoTxEnabled (bool checked, TxControlOrigin origin, TxEnabl
     return false;
   }
   if (!checked) cancelRigTune ();
+  bool const wasAuto = m_auto;
   bool const ok = installAutoTxEnabled (checked);
   // IC8TEM-Claude (4/12, revisione): solo l'operatore (pulsante Abilita TX, tasti F) sblocca la Caccia dopo uno stop
-  if (checked && ok && origin == TxControlOrigin::Local) m_nbmHuntTxBlocked = false;
+  if (checked && ok && origin == TxControlOrigin::Local) m_nbmHuntTxBlocked = m_nbmMaHalt = false;
+  // IC8TEM-Claude (4/12, log 12:31/12:47/13:00: la MA si fermava ogni volta nel periodo dopo un RR73): per la MA
+  // e' un Halt solo lo stop dell'operatore (Abilita TX tolta, Halt/Stop), il watchdog o un errore; uno
+  // spegnimento automatico (fine QSO, Wait, ...) non la ferma: la TX la riaccende lei al passo dopo
+  if (!checked && origin == TxControlOrigin::Local && wasAuto) m_nbmMaHalt = true;
+  if (!checked && origin != TxControlOrigin::Local && wasAuto && m_nbmMaOn)
+    LOG_INFO ("MULTI ANSWER: TX spenta in automatico (non e' un Halt): la MA la riaccende se ha messaggi");
   // IC8TEM-Claude (4/12, log 12:47 ZL1RPC/WB3BBG: «ha messo in coda ma ho dovuto cliccare abilita tx ed ha fatto
   // cq»): con la MA a piu' slot e gente in coda, Abilita TX (o il doppio clic) prepara subito i messaggi per la
   // coda prima che parta la TX; prima partiva il CQ e la coda si serviva solo al periodo dopo
@@ -672,7 +679,7 @@ void MainWindow::requestTxStop (TxEvidence::TxStopReason reason)
   noteTxStopReason (reason);
   // IC8TEM-Claude (4/12, revisione): stop vero (Halt, errore, DX occupato): Caccia e MA non riaccendono la TX.
   // Non in noteTxStopReason: li' passano anche gli errori audio solo segnalati, con la TX che continua.
-  m_nbmHuntTxBlocked = true;
+  m_nbmHuntTxBlocked = m_nbmMaHalt = true;
   bool const pending_start = m_tx_when_ready || ptt1Timer.isActive ();
   m_tx_when_ready = false;
   ptt1Timer.stop ();

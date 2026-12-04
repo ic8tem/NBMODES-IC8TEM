@@ -4622,7 +4622,7 @@ void MainWindow::stopWRTimeout()
     }
   if (!attempt || attempt->call != Radio::base_callsign(m_hisCall) || attempt->mode != m_mode
       || attempt->band != nominalRxBand () || attempt->period != m_TRperiod) return;
-  if (m_auto) m_nbmHuntTxBlocked = true;   // IC8TEM-Claude (4/12): timeout delle funzioni Wait, la Caccia non riaccende
+  if (m_auto) m_nbmHuntTxBlocked = m_nbmMaHalt = true;   // IC8TEM-Claude (4/12): timeout delle funzioni Wait, la Caccia non riaccende
   auto_tx_mode(false);
 }
 
@@ -4641,7 +4641,7 @@ void MainWindow::stopWCTimeout()
   if (owner == WaitCallTimeoutOwner::None) return;
   if (owner == WaitCallTimeoutOwner::WaitAndCall && ui->DX_Call_Button->isChecked())
     ui->DX_Call_Button->click();
-  if (m_auto) m_nbmHuntTxBlocked = true;   // IC8TEM-Claude (4/12): timeout delle funzioni Wait, la Caccia non riaccende
+  if (m_auto) m_nbmHuntTxBlocked = m_nbmMaHalt = true;   // IC8TEM-Claude (4/12): timeout delle funzioni Wait, la Caccia non riaccende
   auto_tx_mode(false);
 }
 
@@ -8584,7 +8584,7 @@ void MainWindow::guiUpdate()
     Frequency onAirFreq = m_operatingFrequency.rx () + ui->TxFreqSpinBox->value();
     if ((onAirFreq > 10139900 and onAirFreq < 10140320) and m_mode!="WSPR" and m_mode!="FST4W") {
       m_bTxTime=false;
-      if (m_auto) {auto_tx_mode (false); m_nbmHuntTxBlocked = true;}   // IC8TEM-Claude (4/12): la Caccia non riaccende
+      if (m_auto) {auto_tx_mode (false); m_nbmHuntTxBlocked = m_nbmMaHalt = true;}   // IC8TEM-Claude (4/12): la Caccia non riaccende
       if(onAirFreq!=m_onAirFreq0) {
         m_onAirFreq0=onAirFreq;
         auto const& message = tr ("Please choose another Tx frequency."
@@ -8600,7 +8600,7 @@ void MainWindow::guiUpdate()
       auto const guard = FoxGuardBands::check (m_operatingFrequency.rx ());
       if (guard.blocked) {
         m_bTxTime=false;
-        if (m_auto) {auto_tx_mode (false); m_nbmHuntTxBlocked = true;}   // IC8TEM-Claude (4/12): la Caccia non riaccende
+        if (m_auto) {auto_tx_mode (false); m_nbmHuntTxBlocked = m_nbmMaHalt = true;}   // IC8TEM-Claude (4/12): la Caccia non riaccende
         if (m_tune) stop_tuning();
 
         QString message;
@@ -8930,7 +8930,7 @@ void MainWindow::guiUpdate()
           processBeaconActions (m_beaconTxController.txStopped (failedPlanId));
         }
       show_generated_message_error ();
-      m_nbmHuntTxBlocked = true;   // IC8TEM-Claude (4/12, revisione): niente giro TX accesa/bloccata con la Caccia
+      m_nbmHuntTxBlocked = m_nbmMaHalt = true;   // IC8TEM-Claude (4/12, revisione): niente giro TX accesa/bloccata con la Caccia
       if (m_auto) auto_tx_mode (false);
       if (m_transmitting) {
         stopTx ();
@@ -10285,7 +10285,7 @@ void MainWindow::handleDecodeSelection(
     // pressing ALT while double-clicking on a call only adds the callsign to DX Call Box
     if(SpecOp::FOX!=m_specOp && modifiers==Qt::AltModifier) {
         m_bDoubleClicked = false;
-        if (m_auto) {auto_tx_mode (false); m_nbmHuntTxBlocked = true;}   // IC8TEM-Claude (4/12): Alt = scelta dell'operatore senza TX
+        if (m_auto) {auto_tx_mode (false); m_nbmHuntTxBlocked = m_nbmMaHalt = true;}   // IC8TEM-Claude (4/12): Alt = scelta dell'operatore senza TX
     }
     // MSK144 QSY: set RF freq so next received MSK144 signal is at 1500 Hz
     if(m_mode=="MSK144" && hasMsk144BaseFrequency () && message.frequencyOffset() > 0
@@ -10305,7 +10305,7 @@ void MainWindow::handleDecodeSelection(
         }
       if(modifiers==Qt::AltModifier or modifiers==(Qt::ControlModifier+Qt::AltModifier)) {
         m_bDoubleClicked = false;
-        if (m_auto) {auto_tx_mode (false); m_nbmHuntTxBlocked = true;}   // IC8TEM-Claude (4/12): Alt = scelta dell'operatore senza TX
+        if (m_auto) {auto_tx_mode (false); m_nbmHuntTxBlocked = m_nbmMaHalt = true;}   // IC8TEM-Claude (4/12): Alt = scelta dell'operatore senza TX
       }
     }
     m_muted = false;
@@ -13062,7 +13062,7 @@ void MainWindow::stopFootswitchTx ()
 void MainWindow::stopTuneATU()
 {
   noteTxStopReason (TxEvidence::TxStopReason::Watchdog);
-  m_nbmHuntTxBlocked = true;    // IC8TEM-Claude (4/12, revisione): dopo un Tune Caccia e MA non riaccendono da sole
+  m_nbmHuntTxBlocked = m_nbmMaHalt = true;    // IC8TEM-Claude (4/12, revisione): dopo un Tune Caccia e MA non riaccendono da sole
   tuneATU_Timer.stop ();        // stop tune watchdog when stopping Tune manually
   on_tuneButton_clicked(false);
   m_bTxTime=false;
@@ -13359,7 +13359,7 @@ void MainWindow::handle_transceiver_failure (QString const& reason)
   if (m_operatingFrequency.recoveryRequired ()) m_first_error = false;
   noteTxStopReason (TxEvidence::TxStopReason::Error);
   // IC8TEM-Claude (4/12, revisione): guasto del rig/audio con TX in corso o abilitata: Caccia e MA non riaccendono
-  if (m_auto || m_transmitting) m_nbmHuntTxBlocked = true;
+  if (m_auto || m_transmitting) m_nbmHuntTxBlocked = m_nbmMaHalt = true;
   if (m_jttyTxLifecycle.active () || !m_jttyTransmitQueue.empty ()) {
     stopTx ();
     m_jttyQueueNotice = tr ("The audio backend stopped: %1").arg (reason);
@@ -15047,7 +15047,7 @@ void MainWindow::tx_watchdog (bool triggered)
       LOG_WARN ("WATCHDOG: TX fermata dopo " << m_idleMinutes << " min con lo stesso messaggio \""
                 << m_msgSent0.trimmed ().toStdString () << "\" (limite " << m_config.watchdog () << " min)");
       noteTxStopReason (TxEvidence::TxStopReason::Watchdog);
-      m_nbmHuntTxBlocked = true;   // IC8TEM-Claude (4/12, revisione): Caccia e MA non riaccendono dopo il watchdog
+      m_nbmHuntTxBlocked = m_nbmMaHalt = true;   // IC8TEM-Claude (4/12, revisione): Caccia e MA non riaccendono dopo il watchdog
       m_bTxTime=false;
       if (m_tune) stop_tuning ();
       if (m_auto) auto_tx_mode (false);

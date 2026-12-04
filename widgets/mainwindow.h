@@ -1458,6 +1458,7 @@ private:
   QString m_nbmHuntReason;
   int m_nbmHuntTries {0};
   QHash<QString, qint64> m_nbmHuntDropped;   // IC8TEM-Claude (4/12): bersagli lasciati dalla Caccia e quando (10 min)
+  bool m_nbmMaHalt {false};                  // IC8TEM-Claude (4/12): Halt/Stop/Abilita TX tolta dall'operatore, watchdog, errore: la MA non riaccende
   bool m_nbmHuntTxBlocked {false};           // IC8TEM-Claude (4/12, revisione): stop di sicurezza/operatore dall'ultima Abilita TX: la Caccia non riaccende
   bool m_nbmDecodeFinalPass {true};          // IC8TEM-Claude (4/12, revisione): la decodifica appena finita e' l'ultima del periodo
   int m_nbmHuntCq {0};
