@@ -1210,7 +1210,24 @@ void DisplayText::displayTransmittedText(QString text, QString modeTx, qint32 tx
       insertText (t2, bg, fg);
       insertText (t3, bg, fg);
     } else {
-      insertText (t, bg, fg);
+      // IC8TEM-Claude (4/12): SMSG della Multi Answer «A RR73; B <IC8TEM> -12»: nella finestra di
+      // trasmissione su due righe come le decodifiche composte (una per corrispondente, unite dalla
+      // sottolineatura tratteggiata) invece della riga grezza con «;» e «< >»
+      static QRegularExpression const compound {R"(^(\S+) RR73; (\S+) <([^>]+)>\s*([+-]\d+)?\s*$)"};
+      auto const header = t.left (t.size () - text.size ());
+      auto const m = modeTx.startsWith (QLatin1String ("FT8fox")) ? QRegularExpressionMatch {}
+                                                                  : compound.match (text.trimmed ());
+      if (m.hasMatch ())
+        {
+          m_nbmBlockMark |= 4;
+          insertText (header + m.captured (1) + ' ' + m.captured (3) + " RR73", bg, fg);
+          m_nbmBlockMark |= 4;
+          auto second = header + m.captured (2) + ' ' + m.captured (3);
+          if (m.captured (4).size ()) second += ' ' + m.captured (4);
+          insertText (second, bg, fg);
+        }
+      else
+        insertText (t, bg, fg);
     }
 }
 
