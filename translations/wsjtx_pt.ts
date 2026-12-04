@@ -7548,7 +7548,7 @@ predefinida. A lista pode ser gerida nas Definições (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selecione &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Nenhum&lt;/span&gt; para escolher manualmente as estações que chamam.&lt;/p&gt;&lt;p&gt;Selecione &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Primeiro&lt;/span&gt; para responder automaticamente à primeira resposta descodificada ao seu CQ.&lt;/p&gt;&lt;p&gt;Selecione &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Dist. máx.&lt;/span&gt; para responder automaticamente à resposta que dá mais pontos no ARRL International Digital Contest ou, em geral, à estação mais distante, se a sua mensagem tiver um locator válido.&lt;/p&gt;&lt;p&gt;Selecione &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: dB máx.&lt;/span&gt; para responder automaticamente à resposta mais forte ao seu CQ.&lt;/p&gt;&lt;p&gt;Selecione &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: dB mín.&lt;/span&gt; para responder automaticamente à resposta mais fraca ao seu CQ.&lt;/p&gt;&lt;p&gt;Quando um CQ ou QRZ está pendente, Enable Tx pode ser armado antes ou durante um período de receção. Só as estações elegíveis que chamam diretamente, descodificadas depois de armado nesse período, podem substituir a transmissão pendente; as chamadas anteriores não são guardadas.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selecione &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Nenhum&lt;/span&gt; para escolher manualmente as estações que chamam.&lt;/p&gt;&lt;p&gt;Selecione &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Primeiro&lt;/span&gt; para responder automaticamente à primeira resposta descodificada ao seu CQ.&lt;/p&gt;&lt;p&gt;Selecione &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Dist. máx.&lt;/span&gt; para responder automaticamente à resposta que dá mais pontos no ARRL International Digital Contest ou, em geral, à estação mais distante, se a sua mensagem tiver um locator válido.&lt;/p&gt;&lt;p&gt;Selecione &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: dB máx.&lt;/span&gt; para responder automaticamente à resposta mais forte ao seu CQ.&lt;/p&gt;&lt;p&gt;Selecione &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: dB mín.&lt;/span&gt; para responder automaticamente à resposta mais fraca ao seu CQ.&lt;/p&gt;&lt;p&gt;Quando um CQ ou QRZ está pendente, Ligar Tx pode ser armado antes ou durante um período de receção. Só as estações elegíveis que chamam diretamente, descodificadas depois de armado nesse período, podem substituir a transmissão pendente; as chamadas anteriores não são guardadas.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4529"/>
@@ -9252,10 +9252,10 @@ ou escolha outra estação.</translation>
 
 To do so, check &apos;Special operating activity&apos; and
 &apos;EU VHF Contest&apos; on the Settings | Advanced tab.</source>
-        <translation>Deve mudar para o modo EU VHF Contest?
+        <translation>Deve mudar para o modo Concurso EU VHF?
 
 Para isso, marque &apos;Atividade operacional especial&apos; e
-&apos;EU VHF Contest&apos; no separador Configurações | Avançado.</translation>
+&apos;Concurso EU VHF&apos; no separador Configurações | Avançado.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10827"/>
@@ -9492,12 +9492,12 @@ já está em CALL3.TXT, deseja substituí-lo?</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5279"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation>A mensagem de transmissão selecionada não pode ser codificada. Enable Tx foi desligado. Edite a mensagem selecionada ou verifique as configurações da estação antes de tentar novamente.</translation>
+        <translation>A mensagem de transmissão selecionada não pode ser codificada. Ligar Tx foi desligado. Edite a mensagem selecionada ou verifique as configurações da estação antes de tentar novamente.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5284"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation>Não é possível codificar a mensagem Tx; Enable Tx está desligado</translation>
+        <translation>Não é possível codificar a mensagem Tx; Ligar Tx está desligado</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6042"/>
@@ -9610,7 +9610,7 @@ Mude CQ: Nenhum para outra opção.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12134"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation>Seleciona automaticamente uma estação entre as respostas ao seu CQ pendente depois de Enable Tx ser armado no período de receção atual, ou entre as mensagens CQ no modo Wait &amp; Pounce.</translation>
+        <translation>Seleciona automaticamente uma estação entre as respostas ao seu CQ pendente depois de Ligar Tx ser armado no período de receção atual, ou entre as mensagens CQ no modo Wait &amp; Pounce.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12135"/>
@@ -10188,12 +10188,12 @@ Servidor UDP %2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15045"/>
         <source>Reference spectrum measurement stopped; Ref Spec is available</source>
-        <translation>Medição do espetro de referência parada; Ref Spec disponível</translation>
+        <translation>Medição do espetro de referência parada; Espec ref disponível</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15046"/>
         <source>Reference spectrum saved; Ref Spec is available</source>
-        <translation>Espetro de referência guardado; Ref Spec disponível</translation>
+        <translation>Espetro de referência guardado; Espec ref disponível</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15047"/>
@@ -10438,7 +10438,7 @@ Servidor UDP %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Acerca do WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abrir a janela de definições (Alt: transmitir Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Mostrar os atalhos de teclado (Alt: transmitir Tx3)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Limpar DX Call, DX Grid, mensagens Tx 1-4 (Alt: transmitir Tx4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Limpar Indicativo DX, Locator DX, mensagens Tx 1-4 (Alt: transmitir Tx4)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+F4   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sair do programa&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F5       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Mostrar os comandos especiais do rato (Alt: transmitir Tx5)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abrir o ficheiro seguinte da pasta (Alt: alternar o modo de resposta a CQ)&lt;/td&gt;&lt;/tr&gt;
@@ -10465,18 +10465,18 @@ Servidor UDP %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Editar a caixa de mensagem de texto livre&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Gerar mensagens padrão&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Parar Tx&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Adicionar o DX Call à lista de ignorados&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Adicionar o Indicativo DX à lista de ignorados&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Procurar o indicativo na base de dados, gerar mensagens padrão&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitor&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Alternar &quot;Ativar Tx&quot;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitorizar&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Alternar &quot;Ligar Tx&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abrir um ficheiro .wav&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Mudar de operador&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abrir a janela &quot;Log QSO&quot;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abrir a janela &quot;Registar QSO&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+R   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Definir a mensagem Tx4 como RRR (não em FT4)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Definir a mensagem Tx4 como RR73&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Atualizar a janela de estações ativas&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Parar a monitorização&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Alternar o estado Tune&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Alternar o estado Sintonizar&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abrir o ficheiro seguinte da pasta&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Descodificar todos os ficheiros restantes da pasta&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Limpar o estado de descodificador bloqueado&lt;/td&gt;&lt;/tr&gt;
@@ -10611,10 +10611,10 @@ Servidor UDP %2:%3</translation>
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Texto descodificado:&lt;/td&gt;
-    &lt;td&gt;&lt;b&gt;Duplo clique&lt;/b&gt; para copiar o segundo indicativo para Dx Call, o locator para Dx Grid, mudar as frequências&lt;br/&gt;
+    &lt;td&gt;&lt;b&gt;Duplo clique&lt;/b&gt; para copiar o segundo indicativo para Indicativo DX, o locator para Locator DX, mudar as frequências&lt;br/&gt;
         Rx e Tx para a frequência do sinal descodificado e gerar as mensagens padrão.&lt;br/&gt;
         Mantenha &lt;b&gt;Alt&lt;/b&gt; premido para impedir que o Tx seja ativado com o &lt;b&gt;duplo clique&lt;/b&gt;.&lt;br/&gt;
-        Se &lt;b&gt;Hold Tx Freq&lt;/b&gt; estiver marcado ou o primeiro indicativo da mensagem for o seu&lt;br/&gt;
+        Se &lt;b&gt;Fixar freq. Tx&lt;/b&gt; estiver marcado ou o primeiro indicativo da mensagem for o seu&lt;br/&gt;
         próprio indicativo, a frequência Tx não é alterada, a menos que mantenha &lt;b&gt;Ctrl&lt;/b&gt; premido.
     &lt;/td&gt;
   &lt;/tr&gt;
@@ -10656,50 +10656,50 @@ Servidor UDP %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Tx Even/1st:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Tx par/1.º:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Clique direito&lt;/b&gt; para ativar/desativar a caixa de verificação.&lt;br/&gt;
         Os modos Fox e Hound bloqueiam a sequência necessária.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Botão Enable Tx:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Botão Ligar Tx:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Clique&lt;/b&gt; para ligar/desligar o modo Auto-Tx.&lt;br/&gt;
         &lt;b&gt;Clique direito&lt;/b&gt; para ligar/desligar Wait &amp; Pounce depois de selecionar&lt;br/&gt;
-        qualquer modo de resposta a CQ diferente de CQ: None.
+        qualquer modo de resposta a CQ diferente de CQ: Nenhum.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Botão Erase:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Botão Apagar:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Clique&lt;/b&gt; para apagar a janela Frequência Rx.&lt;br/&gt;
         &lt;b&gt;Duplo clique&lt;/b&gt; para apagar as janelas Frequência Rx e Atividade da banda.&lt;br/&gt;
-        Se &lt;b&gt;Alternate Erase button behavior&lt;/b&gt; estiver marcado:&lt;br/&gt;
+        Se &lt;b&gt;Comportamento alternativo do botão Apagar&lt;/b&gt; estiver marcado:&lt;br/&gt;
         &lt;b&gt;Clique&lt;/b&gt; para apagar a janela Atividade da banda.&lt;br/&gt;
         &lt;b&gt;Clique direito&lt;/b&gt; para apagar a janela Frequência Rx.&lt;br/&gt;
         &lt;b&gt;Duplo clique&lt;/b&gt; para apagar as janelas Frequência Rx e Atividade da banda.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Botão DX Call:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Botão Indicativo DX:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Clique&lt;/b&gt; para ligar/desligar Wait &amp; Call.&lt;br/&gt;
-        &lt;b&gt;Clique direito&lt;/b&gt; para limpar Dx Call, Dx Grid e as mensagens padrão.
+        &lt;b&gt;Clique direito&lt;/b&gt; para limpar Indicativo DX, Locator DX e as mensagens padrão.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Botão Lookup:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Botão Consultar:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Clique&lt;/b&gt; para procurar o indicativo na base de dados.&lt;br/&gt;
-        &lt;b&gt;Clique direito&lt;/b&gt; para procurar o Dx Call em qrz.com.
+        &lt;b&gt;Clique direito&lt;/b&gt; para procurar o Indicativo DX em qrz.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Botão Add:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Botão Adicionar:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Clique&lt;/b&gt; para adicionar o indicativo e o locator à base de dados.&lt;br/&gt;
-        &lt;b&gt;Clique direito&lt;/b&gt; para procurar o Dx Call em hamqth.com.
+        &lt;b&gt;Clique direito&lt;/b&gt; para procurar o Indicativo DX em hamqth.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Botão Ignore:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Botão Ignorar:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Clique&lt;/b&gt; para adicionar o indicativo à lista de ignorados.&lt;br/&gt;
-       &lt;b&gt;Clique direito&lt;/b&gt; para procurar o Dx Call em qrzcq.com.
+       &lt;b&gt;Clique direito&lt;/b&gt; para procurar o Indicativo DX em qrzcq.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
@@ -11623,7 +11623,7 @@ O NBMODES pode desligá-lo via CAT (Hamlib: IC-7300, IC-9700, IC-7610 e outros r
     <message>
         <location filename="../widgets/mainwindow.ui" line="412"/>
         <source>Callsign being worked (the same as DX Call). F10 jumps here; double-click a callsign in a decode pane to fill it.</source>
-        <translation>Indicativo em trabalho (o mesmo que DX Call). F10 salta para aqui; faça duplo clique num indicativo num painel de descodificações para o preencher.</translation>
+        <translation>Indicativo em trabalho (o mesmo que Indicativo DX). F10 salta para aqui; faça duplo clique num indicativo num painel de descodificações para o preencher.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="435"/>
@@ -12026,12 +12026,12 @@ Se outras instâncias do WSJT-X partilharem este log, também perdem estes conta
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="956"/>
         <source>QSO already logged. Enter a new DX Call.</source>
-        <translation>QSO já registado. Introduza um novo DX Call.</translation>
+        <translation>QSO já registado. Introduza um novo Indicativo DX.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="957"/>
         <source>Enter a DX Call first.</source>
-        <translation>Introduza primeiro um DX Call.</translation>
+        <translation>Introduza primeiro um Indicativo DX.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1078"/>
@@ -12051,7 +12051,7 @@ Se outras instâncias do WSJT-X partilharem este log, também perdem estes conta
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1392"/>
         <source>Enter a DX Call before sending this macro.</source>
-        <translation>Introduza um DX Call antes de enviar esta macro.</translation>
+        <translation>Introduza um Indicativo DX antes de enviar esta macro.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1397"/>
@@ -15736,7 +15736,7 @@ Verifique a antena</translation>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="229"/>
         <source>Waterfall and spectrum: %1</source>
-        <translation>Waterfall e espectro: %1</translation>
+        <translation>Cascata e espectro: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="230"/>
@@ -16801,7 +16801,7 @@ Erro(%2): %3</translation>
     <message>
         <location filename="../models/StationList.cpp" line="390"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation>Desvio do transverter em transmissão, quando difere do da receção (usado com Split Operation Rig ou Fake It). Igual ao desvio RX = como em RX.</translation>
+        <translation>Desvio do transverter em transmissão, quando difere do da receção (usado com Operação Split: Rádio ou Simular). Igual ao desvio RX = como em RX.</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="438"/>
@@ -19416,7 +19416,7 @@ ambos aqui.</translation>
         <location filename="../Configuration.ui" line="2509"/>
         <source>The program will pop up a partially completed Log QSO dialog when you send a 73 or free text message.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>O programa abre uma caixa de diálogo Log QSO parcialmente preenchida quando envia um 73 ou uma mensagem de texto livre.</translation>
+        <translation>O programa abre uma caixa de diálogo Registar QSO parcialmente preenchida quando envia um 73 ou uma mensagem de texto livre.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2512"/>
@@ -20802,12 +20802,12 @@ Clique com o botão direito do rato para opções de inserir e eliminar.</transl
     <message>
         <location filename="../Configuration.ui" line="5539"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Usar os filtros só para Wait and Pounce, CQ: First, etc. (todas as mensagens continuam a ser mostradas).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Usar os filtros só para Wait and Pounce, CQ: Primeiro, etc. (todas as mensagens continuam a ser mostradas).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5542"/>
         <source>Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed)</source>
-        <translation>Usar os filtros só para Wait and Pounce, CQ: First, etc. (todas as mensagens continuam a ser mostradas)</translation>
+        <translation>Usar os filtros só para Wait and Pounce, CQ: Primeiro, etc. (todas as mensagens continuam a ser mostradas)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5607"/>
@@ -22573,7 +22573,7 @@ por Costantino IC8TEM</translation>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation>Duplo clique: sintonizar o rádio aí e pôr o indicativo em DX Call · botão direito: spot para o DX cluster</translation>
+        <translation>Duplo clique: sintonizar o rádio aí e pôr o indicativo em Indicativo DX · botão direito: spot para o DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="208"/>
