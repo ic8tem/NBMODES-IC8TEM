@@ -12432,6 +12432,26 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <translation>Dove stanno le pillole di bande e modi: in alto oppure in colonna sul bordo destro (non tutte e due)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2119"/>
+        <source>Main window arrangement</source>
+        <translation>Disposizione finestra</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2127"/>
+        <source>Automatic</source>
+        <translation>Automatica</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2128"/>
+        <source>Band activity full height</source>
+        <translation>Attività di banda a tutta altezza</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2129"/>
+        <source>Classic</source>
+        <translation>Classica</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="2029"/>
         <source>Hide stations that do not use LoTW</source>
         <translation>Nascondi chi non usa LoTW</translation>

@@ -422,6 +422,21 @@ struct MainWindow::NbmMockup
   int needCol {0};                         // ... e con Tx in colonna
   QList<int> sizesLeft;                    // misure del divisore nelle due disposizioni
   QList<int> sizesRight;
+  // IC8TEM-Claude (4/12, layout 1.3.12 corretto): scheda dei comandi compattabile e scelta manuale
+  QVBoxLayout * qsoV {nullptr};            // layout verticale della scheda dei comandi
+  QPointer<QWidget> infoW;                 // frequenza, orologio, periodo, radio, DX Call/Locatore
+  QPointer<QWidget> infoRowW;              // riga sopra i comandi (compattazione 2): info + strumento
+  QHBoxLayout * infoRowLayout {nullptr};
+  QPointer<QWidget> meter;                 // strumento di WSJT-X (di solito nascosto)
+  QPointer<QWidget> volW;                  // Vol RX / AGC / Vol TX (contenitore di volRow)
+  QSpacerItem * volGap {nullptr};          // spazio fra i pulsanti grandi e i volumi sulla stessa riga
+  int compact {0};                         // 0 come 1.3.11, 1 volumi sotto, 2 anche info sopra
+  int needs[2][3] {};                      // minimo scheda [Tx in colonna][compattazione]
+  int rowTop {0}, rowInfo {0}, rowCmd {0}, rowBig {0}, rowVol {0}, rowTxGrid {0}, rowTxCol {0};
+  QString arrangement {QStringLiteral ("auto")};   // NBM/Layout/Arrangement: auto, band, classic
+  bool fallback {false};                   // scelta manuale che non entra: ripiego
+  bool choiceChanged {false};
+  QString loggedArrangement;
 };
 
 namespace
@@ -460,6 +475,31 @@ namespace
     }
   private:
     std::function<void ()> f_;
+  };
+
+  // IC8TEM-Claude (4/12, layout 1.3.12 corretto): colonna sinistra del corpo. In 1.3.12 il suo minimo
+  // era imposto con setMinimumWidth: Qt lo fa rispettare anche quando il layout del corpo ha meno
+  // spazio (finestra massimizzata), cosi' la colonna si allargava SOTTO la colonna Stato/Decodifica.
+  // Qui il minimo e' solo un suggerimento (minimumSizeHint): fa crescere il minimo della finestra
+  // come in 1.3.11, ma se lo spazio non basta la colonna si stringe e il contenuto resta dentro.
+  class NbmLeftColumn final : public QWidget
+  {
+  public:
+    explicit NbmLeftColumn (QWidget * parent) : QWidget {parent} {}
+    void setMinWidthHint (int w)
+    {
+      if (w == w_) return;
+      w_ = w;
+      updateGeometry ();
+    }
+    QSize minimumSizeHint () const override
+    {
+      QSize s = QWidget::minimumSizeHint ();
+      if (w_ >= 0) s.setWidth (w_);
+      return s;
+    }
+  private:
+    int w_ {-1};
   };
 
   // larghezza minima vera di un riquadro dopo uno spostamento di widget: i layout annidati tengono in
@@ -702,7 +742,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   auto * bodyLayout = new QHBoxLayout {body};
   bodyLayout->setContentsMargins (16, 12, 16, 12);
   bodyLayout->setSpacing (16);
-  auto * left = new QWidget {body};
+  auto * left = new NbmLeftColumn {body};   // IC8TEM-Claude (4/12, layout 1.3.12 corretto): minimo solo suggerito
   auto * leftLayout = new QVBoxLayout {left};
   mk.leftLayout = leftLayout;
   mk.bars = bars;
@@ -831,6 +871,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   auto * qsoV = new QVBoxLayout {qso};
   qsoV->setContentsMargins (14, 12, 14, 10);
   qsoV->setSpacing (10);
+  mk.qsoV = qsoV;   // IC8TEM-Claude (4/12, layout 1.3.12 corretto)
   auto * top = new QHBoxLayout;
   top->setSpacing (18);
   mk.qsoTopLayout = top;   // IC8TEM-Claude (4/12, layout banda a tutta altezza)
@@ -971,7 +1012,16 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   detach (ui->DX_controls_widget);
   info->addWidget (ui->DX_controls_widget);
   info->addStretch (1);
-  top->addLayout (info, 0);
+  // IC8TEM-Claude (4/12, layout 1.3.12 corretto): il blocco sta in un widget proprio, cosi' nelle
+  // colonne strette puo' salire sopra i comandi (nbmSetCardCompact) invece di stare a fianco
+  {
+    auto * infoW = new QWidget {qso};
+    infoW->setObjectName ("nbmQsoInfo");
+    info->setContentsMargins (0, 0, 0, 0);
+    infoW->setLayout (info);
+    top->addWidget (infoW, 0);
+    mk.infoW = infoW;
+  }
 
   // messaggi Tx1-Tx6 (le altre pagine di WSJT-X, Fox/Hound, JTTY, WSPR, Echo, restano qui)
   detach (ui->controls_stack_widget);
@@ -984,7 +1034,22 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       detach (meter);
       meter->setMaximumHeight (150);
       top->addWidget (meter, 0, Qt::AlignTop);
+      mk.meter = meter;   // IC8TEM-Claude (4/12, layout 1.3.12 corretto)
     }
+  {
+    // IC8TEM-Claude (4/12, layout 1.3.12 corretto): riga sopra i comandi, vuota e nascosta finche'
+    // la scheda non deve stringersi al massimo (allora ci salgono info e strumento)
+    auto * infoRowW = new QWidget {qso};
+    infoRowW->setObjectName ("nbmQsoInfoRow");
+    auto * irl = new QHBoxLayout {infoRowW};
+    irl->setContentsMargins (0, 0, 0, 0);
+    irl->setSpacing (18);
+    irl->addStretch (1);
+    infoRowW->hide ();
+    qsoV->addWidget (infoRowW, 0);
+    mk.infoRowW = infoRowW;
+    mk.infoRowLayout = irl;
+  }
   {
     auto * topW = new QWidget {qso};
     topW->setLayout (top);
@@ -1084,11 +1149,19 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     bigRow = big;
     mk.bigRow = big;
     // volumi e livello sulla stessa riga dei pulsanti (bozzetto Main-comandi approvato)
-    volRow = new QHBoxLayout;
+    // IC8TEM-Claude (4/12, layout 1.3.12 corretto): i volumi stanno in un widget proprio, cosi' quando
+    // lo spazio e' poco (e sempre con Attivita' di banda a tutta altezza) vanno su una riga sotto
+    // i pulsanti grandi invece di sommare la loro larghezza a quella dei pulsanti (nbmSetCardCompact)
+    auto * volW = new QWidget {qso};
+    volW->setObjectName ("nbmVolRow");
+    volRow = new QHBoxLayout {volW};
+    volRow->setContentsMargins (0, 0, 0, 0);
     volRow->setSpacing (8);
     mk.volRow = volRow;
-    big->addSpacing (16);
-    big->addLayout (volRow);
+    mk.volW = volW;
+    mk.volGap = new QSpacerItem {16, 0, QSizePolicy::Fixed, QSizePolicy::Minimum};
+    big->addItem (mk.volGap);
+    big->addWidget (volW, 1);
     big->addStretch (1);
     qsoV->addLayout (big);
   }
@@ -2039,6 +2112,38 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         LOG_INFO ("Layout pillole bande/modi: " << (on ? "a destra" : "in alto"));
       });
     ui->menuView->addAction (m_nbmLayoutSideAct);
+    // IC8TEM-Claude (4/12, layout 1.3.12 corretto): Vista › Disposizione finestra: Automatica (come
+    // prima, sceglie da sola), Attivita' di banda a tutta altezza, Classica. Una scelta che non entra
+    // nella larghezza ripiega sulla disposizione piu' vicina che entra (e il log lo dice).
+    {
+      auto * arrMenu = ui->menuView->addMenu (tr ("Main window arrangement"));
+      auto * grp = new QActionGroup {arrMenu};
+      grp->setExclusive (true);
+      QString saved = m_settings->value ("NBM/Layout/Arrangement", QStringLiteral ("auto")).toString ();
+      if (saved != QLatin1String ("band") && saved != QLatin1String ("classic")) saved = QStringLiteral ("auto");
+      mk.arrangement = saved;
+      QList<QPair<QString, QString>> const choices {
+        {QStringLiteral ("auto"), tr ("Automatic")},
+        {QStringLiteral ("band"), tr ("Band activity full height")},
+        {QStringLiteral ("classic"), tr ("Classic")}};
+      for (auto const& ch : choices)
+        {
+          auto * a = arrMenu->addAction (ch.second);
+          a->setCheckable (true);
+          a->setChecked (ch.first == saved);
+          grp->addAction (a);
+          QString const id = ch.first;
+          connect (a, &QAction::triggered, this, [this, id] {
+              if (!m_nbmMock || m_nbmMock->arrangement == id) return;
+              m_settings->setValue ("NBM/Layout/Arrangement", id);
+              m_nbmMock->arrangement = id;
+              m_nbmMock->choiceChanged = true;
+              LOG_INFO ("Disposizione finestra scelta dall'operatore: "
+                        << (id == "band" ? "Attivita' di banda a tutta altezza" : id == "classic" ? "classica" : "automatica"));
+              nbmFitMainArrangementSoon ();
+            });
+        }
+    }
     nbmApplyLayout ();   // applica la scelta salvata (default: pillole in alto)
   }
 
@@ -3343,6 +3448,12 @@ void MainWindow::nbmApplyLayout ()
 //   3  classica: comandi sotto i due pannelli, Tx1-Tx6 in griglia 2x3 (come prima del 4/12)
 // Si sceglie la prima che entra nella larghezza della colonna sinistra, misurando i minimi veri
 // (niente numeri fissi); per salire a una disposizione migliore servono 24 px di margine.
+// IC8TEM-Claude (4/12, layout 1.3.12 corretto): ogni disposizione ha anche una compattazione della
+// scheda (nbmSetCardCompact: 0 come 1.3.11, 1 volumi sotto i pulsanti, 2 anche info sopra i comandi);
+// si prova prima la meno compatta. Vista › Disposizione finestra puo' fissare la famiglia (banda a
+// tutta altezza o classica); se non entra si ripiega sulla piu' vicina che entra. Il minimo della
+// colonna sinistra e' solo suggerito (NbmLeftColumn): niente piu' scheda disegnata sotto la colonna
+// Stato/Decodifica quando la finestra massimizzata non basta.
 void MainWindow::nbmFitMainArrangementSoon ()
 {
   if (!m_nbmMock || m_nbmMock->fitPending) return;
@@ -3365,10 +3476,13 @@ void MainWindow::nbmFitMainArrangement ()
   auto * qso = mk.qsoCard.data ();
   auto * sp = ui->decodes_splitter;
   if (!left->isVisible () || left->width () < 100) return;   // finestra non ancora mostrata
+  // IC8TEM-Claude (4/12, layout 1.3.12 corretto): il minimo della colonna sinistra e' solo suggerito
+  auto * leftCol = dynamic_cast<NbmLeftColumn *> (left);
+  if (left->minimumWidth () != 0) left->setMinimumWidth (0);   // mai un minimo imposto: vedi NbmLeftColumn
   if (qso->isHidden ())
     {
       // vista SWL: niente scheda, nessun vincolo di larghezza; si aggiorna solo la colonna destra
-      left->setMinimumWidth (0);
+      if (leftCol) leftCol->setMinWidthHint (-1);
       nbmSetMainArrangement (mk.qsoRight, mk.txColumn);
       return;
     }
@@ -3381,48 +3495,115 @@ void MainWindow::nbmFitMainArrangement ()
   QString const key = QStringLiteral ("%1|%2|%3|%4|%5|%6|%7|%8").arg (m_mode).arg (ui->controls_stack_widget->currentIndex ())
                           .arg (ui->tabWidget->currentIndex ()).arg (font ().toString ()).arg (int (mk.wspr)).arg (int (colOk))
                           .arg (m_TRperiod).arg (txBoxW);
+  int const huge = std::numeric_limits<int>::max () / 4;
   if (key != mk.fitKey)
     {
-      // misura una volta per modo/pagina/carattere: Tx in griglia e (se ammessa) in colonna
+      // IC8TEM-Claude (4/12, layout 1.3.12 corretto): misura una volta per modo/pagina/carattere ogni
+      // combinazione Tx in griglia/colonna x compattazione 0/1/2 della scheda, e i minimi delle righe
       mk.fitKey = key;
-      bool const was = mk.txColumn;
+      bool const wasCol = mk.txColumn;
+      int const wasCompact = mk.compact;
       left->setUpdatesEnabled (false);
-      nbmPlaceTxRows (false);
-      mk.needGrid = nbmMeasureMinWidth (qso);
-      mk.needCol = std::numeric_limits<int>::max () / 4;
-      if (colOk)
+      auto wmin = [] (QWidget * w) {return w && !w->isHidden () ? w->minimumSizeHint ().width () : 0;};
+      for (int col = 0; col < 2; ++col)
         {
-          nbmPlaceTxRows (true);
-          mk.needCol = nbmMeasureMinWidth (qso);
+          if (col && !colOk)
+            {
+              for (int c = 0; c < 3; ++c) mk.needs[1][c] = huge;
+              mk.rowTxCol = 0;
+              continue;
+            }
+          nbmPlaceTxRows (col != 0);
+          for (int c = 0; c < 3; ++c)
+            {
+              nbmSetCardCompact (c);
+              mk.needs[col][c] = nbmMeasureMinWidth (qso);
+              if (c != 1) continue;
+              // volumi su una riga propria: ogni riga si legge da sola
+              int const txW = wmin (ui->controls_stack_widget);
+              if (col)
+                mk.rowTxCol = txW;
+              else
+                {
+                  mk.rowTxGrid = txW;
+                  mk.rowTop = wmin (mk.qsoTop);
+                  mk.rowInfo = wmin (mk.infoW);
+                  mk.rowCmd = wmin (qso->findChild<QWidget *> (QStringLiteral ("nbmMoreBar")));
+                  mk.rowBig = mk.bigRow ? mk.bigRow->minimumSize ().width () : 0;
+                  mk.rowVol = wmin (mk.volW);
+                }
+            }
         }
-      if (mk.txColumn != was) nbmPlaceTxRows (was);
+      nbmPlaceTxRows (wasCol);
+      nbmSetCardCompact (wasCompact);
+      mk.needGrid = mk.needs[0][0];
+      mk.needCol = mk.needs[1][0];
       left->setUpdatesEnabled (true);
     }
   int const handle = sp->handleWidth ();
   int const bandMin = nbmBandPaneMinWidth (ui->decodedTextBrowser, sp->widget (0));
   int const rhMin = ui->rh_decodes_widget->isHidden () ? 0 : ui->rh_decodes_widget->minimumSizeHint ().width ();
-  auto need = [&] (int t) {
-      int const q = (t == 0 || t == 2) ? mk.needCol : mk.needGrid;
-      return t < 2 ? bandMin + handle + std::max (q, rhMin) : q;
+  int const classicBand = (sp->widget (0) ? sp->widget (0)->minimumSizeHint ().width () : 0) + handle + rhMin;
+  auto need = [&] (int t, int c) {
+      int const q = mk.needs[(t == 0 || t == 2) ? 1 : 0][c];
+      return t < 2 ? bandMin + handle + std::max (q, rhMin) : std::max (q, classicBand);
     };
-  int tier = 3;
-  for (int t = 0; t < 3; ++t)
+  // IC8TEM-Claude (4/12, layout 1.3.12 corretto): candidati dalla preferita alla piu' compatta; con
+  // Attivita' di banda a tutta altezza i volumi stanno sempre su una riga propria (compattazione 1, 2)
+  struct Cand {int t; int c;};
+  QVector<Cand> all;
+  for (int t = 0; t < 4; ++t)
     {
       if ((t == 0 || t == 2) && !colOk) continue;
       if (t < 2 && mk.wspr) continue;   // WSPR: niente Tx/QSO nella scheda, resta la disposizione classica
-      int const margin = (mk.tier >= 0 && t < mk.tier) ? 24 : 0;
-      if (need (t) + margin <= W) {tier = t; break;}
+      for (int c = t < 2 ? 1 : 0; c < 3; ++c) all.push_back ({t, c});
     }
-  // la finestra puo' sempre stringersi fino alla disposizione classica (come prima del 4/12):
-  // il minimo della colonna sinistra non segue la disposizione scelta, altrimenti non si scende piu'
-  {
-    auto * band = sp->widget (0);
-    int const classic = std::max (mk.needGrid, (band ? band->minimumSizeHint ().width () : 0) + handle + rhMin);
-    if (left->minimumWidth () != classic) left->setMinimumWidth (classic);
-  }
+  int cur = -1;
+  for (int i = 0; i < all.size (); ++i)
+    if (all[i].t == mk.tier && all[i].c == mk.compact) cur = i;
+  bool const fresh = mk.choiceChanged;   // scelta appena fatta dal menu: niente margine
+  mk.choiceChanged = false;
+  auto fits = [&] (int i) {
+      int const margin = (!fresh && cur >= 0 && i < cur) ? 24 : 0;
+      return need (all[i].t, all[i].c) + margin <= W;
+    };
+  auto inFamily = [&] (int i) {
+      if (mk.arrangement == QLatin1String ("band")) return all[i].t < 2;
+      if (mk.arrangement == QLatin1String ("classic")) return all[i].t >= 2;
+      return true;
+    };
+  int pick = -1;
+  for (int i = 0; i < all.size () && pick < 0; ++i)
+    if (inFamily (i) && fits (i)) pick = i;
+  // scelta manuale che non entra: la disposizione piu' vicina che entra (dalla lista, nell'ordine)
+  for (int i = 0; i < all.size () && pick < 0; ++i)
+    if (fits (i)) pick = i;
+  // non entra niente: la piu' compatta della scelta (o di tutte); la colonna si stringe come in 1.3.11
+  if (pick < 0)
+    for (int i = all.size () - 1; i >= 0 && pick < 0; --i)
+      if (inFamily (i)) pick = i;
+  if (pick < 0) pick = all.size () - 1;
+  bool const fallback = !inFamily (pick);
+  int const tier = all[pick].t;
+  int const compact = all[pick].c;
+  // minimo suggerito della colonna sinistra = la disposizione piu' compatta (la finestra puo'
+  // sempre stringersi fin li', come prima del 4/12), piu' le altre righe della colonna
+  int minNeed = huge;
+  for (auto const& cd : all) minNeed = std::min (minNeed, need (cd.t, cd.c));
+  for (int i = 0; i < mk.leftLayout->count (); ++i)
+    if (auto * it = mk.leftLayout->itemAt (i))
+      if (it->widget () != qso && it->widget () != sp) minNeed = std::max (minNeed, it->minimumSize ().width ());
+  if (leftCol) leftCol->setMinWidthHint (minNeed);
   bool const right = tier < 2;
   bool const column = tier == 0 || tier == 2;
-  bool const changed = tier != mk.tier;
+  bool const changed = tier != mk.tier || compact != mk.compact || fallback != mk.fallback
+      || mk.arrangement != mk.loggedArrangement;
+  if (compact != mk.compact)
+    {
+      left->setUpdatesEnabled (false);
+      nbmSetCardCompact (compact);
+      left->setUpdatesEnabled (true);
+    }
   nbmSetMainArrangement (right, column);
   // IC8TEM-Claude (4/12, layout banda a tutta altezza): il minimo del pannello segue il carattere
   // delle decodifiche anche se cambia dopo il passaggio a tutta altezza
@@ -3444,15 +3625,111 @@ void MainWindow::nbmFitMainArrangement ()
   if (changed)
     {
       mk.tier = tier;
+      mk.fallback = fallback;
+      mk.loggedArrangement = mk.arrangement;
       static char const * const what[] {
         "Attivita' di banda a tutta altezza a sinistra, Frequenza RX e comandi a destra, Tx1-Tx6 in colonna",
         "Attivita' di banda a tutta altezza a sinistra, Frequenza RX e comandi a destra, Tx1-Tx6 in griglia 2x3 sopra i comandi",
-        "classica (finestra stretta): comandi sotto i due pannelli, Tx1-Tx6 in colonna",
-        "classica (finestra stretta): comandi sotto i due pannelli, Tx1-Tx6 in griglia 2x3"};
-      LOG_INFO ("Disposizione finestra: " << what[tier] << " (larghezza " << W << " px, servono "
-                << need (tier) << " px; scheda min griglia " << mk.needGrid << ", colonna "
-                << (colOk ? std::to_string (mk.needCol) : std::string {"non ammessa"}) << ")");
+        "classica: comandi sotto i due pannelli, Tx1-Tx6 in colonna",
+        "classica: comandi sotto i due pannelli, Tx1-Tx6 in griglia 2x3"};
+      // IC8TEM-Claude (4/12, layout 1.3.12 corretto): compattazione, scelta del menu, ripiego e minimi
+      // di ogni riga della scheda (alta = info + comandi + strumento; pulsanti grandi; volumi; Tx)
+      static char const * const how[] {
+        "", "; volumi su una riga propria",
+        "; volumi su una riga propria, frequenza/orologio/DX sopra i comandi"};
+      auto num = [huge] (int v) {return v >= huge ? std::string {"-"} : std::to_string (v);};
+      int const n = need (tier, compact);
+      LOG_INFO ("Disposizione finestra: " << what[tier] << how[compact]
+                << " (scelta " << (mk.arrangement == QLatin1String ("band") ? "Attivita' di banda a tutta altezza"
+                                   : mk.arrangement == QLatin1String ("classic") ? "classica" : "automatica")
+                << (fallback ? ", che non entra: ripiego sulla disposizione piu' vicina che entra" : "")
+                << (n > W ? ", non entra nemmeno questa: la colonna si stringe" : "")
+                << "; larghezza " << W << " px, servono " << n << " px; scheda min griglia "
+                << num (mk.needs[0][0]) << "/" << num (mk.needs[0][1]) << "/" << num (mk.needs[0][2])
+                << ", colonna " << (colOk ? num (mk.needs[1][0]) + "/" + num (mk.needs[1][1]) + "/" + num (mk.needs[1][2])
+                                          : std::string {"non ammessa"})
+                << " (compattazione 0/1/2); righe min: alta " << mk.rowTop << " (info " << mk.rowInfo
+                << ", comandi " << mk.rowCmd << "), pulsanti grandi " << mk.rowBig << ", volumi " << mk.rowVol
+                << ", Tx griglia " << mk.rowTxGrid << ", Tx colonna " << mk.rowTxCol
+                << "; banda " << bandMin << ", Frequenza RX " << rhMin << ", minimo colonna " << minNeed << ")");
     }
+}
+
+void MainWindow::nbmSetCardCompact (int level)
+{
+  // IC8TEM-Claude (4/12, layout 1.3.12 corretto): scheda dei comandi piu' stretta senza togliere nulla
+  //   0  come 1.3.11: volumi sulla riga dei pulsanti grandi, info a sinistra dei comandi
+  //   1  volumi su una riga propria sotto i pulsanti grandi
+  //   2  come 1, e frequenza/orologio/periodo/DX (con lo strumento) su una riga sopra i comandi
+  // Si spostano solo i widget fra i layout: segnali, nomi e valori restano quelli di prima.
+  if (!m_nbmMock) return;
+  auto& mk = *m_nbmMock;
+  if (!mk.qsoCard || !mk.qsoV || !mk.bigRow || !mk.volW || !mk.infoW || !mk.infoRowW || !mk.infoRowLayout
+      || !mk.qsoTopLayout) return;
+  level = std::max (0, std::min (2, level));
+  auto * vol = mk.volW.data ();
+  bool const volBelow = level >= 1;
+  if (volBelow == (mk.bigRow->indexOf (vol) >= 0))
+    {
+      bool const hidden = vol->isHidden ();
+      if (volBelow)
+        {
+          mk.bigRow->removeWidget (vol);
+          int at = mk.qsoV->count ();
+          for (int i = 0; i < mk.qsoV->count (); ++i)
+            if (mk.qsoV->itemAt (i)->layout () == mk.bigRow) at = i + 1;
+          mk.qsoV->insertWidget (at, vol, 0);
+          if (mk.volGap) mk.volGap->changeSize (0, 0, QSizePolicy::Fixed, QSizePolicy::Minimum);
+        }
+      else
+        {
+          mk.qsoV->removeWidget (vol);
+          mk.bigRow->insertWidget (std::max (0, mk.bigRow->count () - 1), vol, 1);   // prima del riempitivo finale
+          if (mk.volGap) mk.volGap->changeSize (16, 0, QSizePolicy::Fixed, QSizePolicy::Minimum);
+        }
+      vol->setVisible (!hidden);
+      mk.bigRow->invalidate ();
+    }
+  bool const infoUp = level >= 2;
+  auto * info = mk.infoW.data ();
+  auto * top = mk.qsoTopLayout;
+  auto * irl = mk.infoRowLayout;
+  if (infoUp == (top->indexOf (info) >= 0))
+    {
+      QWidget * const meter = mk.meter.data ();
+      bool const infoHidden = info->isHidden ();
+      bool const meterHidden = meter ? meter->isHidden () : true;
+      if (infoUp)
+        {
+          top->removeWidget (info);
+          irl->insertWidget (0, info, 0);
+          if (meter && top->indexOf (meter) >= 0)
+            {
+              top->removeWidget (meter);
+              irl->addWidget (meter, 0, Qt::AlignTop);
+            }
+        }
+      else
+        {
+          irl->removeWidget (info);
+          top->insertWidget (0, info, 0);
+          if (meter && irl->indexOf (meter) >= 0)
+            {
+              irl->removeWidget (meter);
+              int at = top->count ();
+              for (int i = 0; i < top->count (); ++i)
+                if (top->itemAt (i)->layout () == mk.cmdCol) at = i + 1;   // subito dopo i comandi
+              top->insertWidget (at, meter, 0, Qt::AlignTop);
+            }
+        }
+      // il cambio di genitore nasconde: si rimette com'era
+      info->setVisible (!infoHidden);
+      if (meter) meter->setVisible (!meterHidden);
+    }
+  bool const rowShown = infoUp && !mk.wspr;
+  if (mk.infoRowW->isHidden () == rowShown) mk.infoRowW->setVisible (rowShown);
+  mk.compact = level;
+  mk.qsoCard->updateGeometry ();
 }
 
 void MainWindow::nbmSetMainArrangement (bool right, bool column)
@@ -3514,8 +3791,10 @@ void MainWindow::nbmPlaceTxRows (bool column)
   for (int i = 0; i < 6; ++i) {g->removeWidget (rb[i]); g->removeWidget (tb[i]); g->removeWidget (tx[i]);}
   for (int c = 0; c < 8; ++c) g->setColumnStretch (c, 0);
   for (int r = 0; r < 8; ++r) g->setRowStretch (r, 0);
-  // in colonna il messaggio deve leggersi tutto: almeno «CQ DX IK0ABC JN61»
-  int const minTx = column ? QFontMetrics {ui->tx1->font ()}.horizontalAdvance (QStringLiteral ("CQ DX IK0ABC JN61")) + 24 : 90;
+  // in colonna il messaggio deve leggersi tutto
+  // IC8TEM-Claude (4/12, layout 1.3.12 corretto): minimo = un rapporto tipico «JL2TAW IC8TEM R-15»
+  // piu' la cornice del campo (prima «CQ DX IK0ABC JN61» + 24 px)
+  int const minTx = column ? QFontMetrics {ui->tx1->font ()}.horizontalAdvance (QStringLiteral ("JL2TAW IC8TEM R-15")) + 12 : 90;
   for (int i = 0; i < 6; ++i)
     {
       int const row = column ? i : i / 2;
@@ -4543,10 +4822,11 @@ void MainWindow::nbmRefreshWspr ()
         if (w) w->setVisible (wspr);
       if (mk.wsprHeardCard) mk.wsprHeardCard->setVisible (wspr && m_settings->value ("NBM/WsprHeard", true).toBool ());
       if (mk.qsoTop) mk.qsoTop->setVisible (!wspr);
+      if (mk.infoRowW) mk.infoRowW->setVisible (!wspr && mk.compact >= 2);   // IC8TEM-Claude (4/12, layout 1.3.12 corretto)
       if (mk.aside) mk.aside->setMinimumWidth (wspr ? 340 : 260);
-      if (mk.rxGain) mk.rxGain->setMinimumWidth (wspr ? 80 : 110);   // opzione 3: larghezza minima, non fissa
+      if (mk.rxGain) mk.rxGain->setMinimumWidth (wspr ? 80 : 90);   // opzione 3: larghezza minima, non fissa; IC8TEM-Claude (4/12, layout 1.3.12 corretto): 90 come all'avvio, non 110
       ui->pbTxNext->setMinimumWidth (ui->pbTxNext->fontMetrics ().horizontalAdvance (ui->pbTxNext->text ()) + 48);
-      ui->outAttenuation->setMinimumWidth (wspr ? 80 : 120);
+      ui->outAttenuation->setMinimumWidth (wspr ? 80 : 90);   // IC8TEM-Claude (4/12, layout 1.3.12 corretto): 90 come all'avvio, non 120
       if (mk.legendNormal) mk.legendNormal->setVisible (!wspr);
       if (mk.legendWspr) mk.legendWspr->setVisible (wspr);
       ui->DecodeButton->setVisible (!wspr);

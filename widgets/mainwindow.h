@@ -1535,6 +1535,9 @@ private:
   void nbmSetMainArrangement (bool right, bool column); // scheda dei comandi sotto Frequenza RX (right)
   void nbmFitMainArrangement ();                        // sceglie la disposizione che entra nella larghezza
   void nbmFitMainArrangementSoon ();                    // idem, al giro successivo del ciclo degli eventi
+  // IC8TEM-Claude (4/12, layout 1.3.12 corretto): scheda dei comandi piu' stretta (0 come 1.3.11,
+  // 1 volumi su una riga propria, 2 anche frequenza/orologio/DX sopra i comandi)
+  void nbmSetCardCompact (int level);
   void nbmApplyTooltips ();
   void nbmApplyLogFilter ();
   bool nbmDialDigitClick (QMouseEvent *);
