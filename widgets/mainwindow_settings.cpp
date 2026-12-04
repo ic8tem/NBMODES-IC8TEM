@@ -108,6 +108,17 @@ void MainWindow::writeSettings()
   m_settings->remove ("JTTY_IncludeTime");
   m_settings->endGroup();
 
+  // IC8TEM-Claude (4/12, layout banda a tutta altezza): misure del divisore con la chiave nuova e la
+  // disposizione a cui valgono (la vecchia Common/SplitterState resta per compatibilita' con WSJT-X)
+  {
+    auto const right = ui->decodes_splitter->property ("nbmRightCol");
+    if (right.isValid ())
+      {
+        m_settings->setValue ("NBM/Layout/MainSplitV2", ui->decodes_splitter->saveState ());
+        m_settings->setValue ("NBM/Layout/MainSplitV2Right", right.toBool ());
+      }
+  }
+
   // do this in the General group because we save the parameters from various places
   if(m_mode=="JT9") {
         m_settings->setValue("SubMode",ui->sbSubmode->value());
