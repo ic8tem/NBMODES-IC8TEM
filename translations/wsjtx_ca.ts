@@ -6893,7 +6893,7 @@ La llista es pot mantenir a la configuració (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; per triar manualment les estacions que criden.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; per respondre automàticament a la primera resposta descodificada al teu CQ.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; per respondre automàticament a la resposta que dona més punts a l&apos;ARRL International Digital Contest o, en general, a l&apos;estació més llunyana, si el seu missatge té un locator vàlid.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; per respondre automàticament a la resposta més forta al teu CQ.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; per respondre automàticament a la resposta més feble al teu CQ.&lt;/p&gt;&lt;p&gt;Quan hi ha un CQ o QRZ pendent, Activar TX es pot armar abans o durant un període de recepció. Només les estacions elegibles que criden directament, descodificades després d&apos;armar-lo en aquell període, poden substituir la transmissió pendent; les anteriors no es conserven.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: cap&lt;/span&gt; per triar manualment les estacions que criden.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: el primer&lt;/span&gt; per respondre automàticament a la primera resposta descodificada al teu CQ.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: distància màx.&lt;/span&gt; per respondre automàticament a la resposta que dona més punts a l&apos;ARRL International Digital Contest o, en general, a l&apos;estació més llunyana, si el seu missatge té un locator vàlid.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: dB màx.&lt;/span&gt; per respondre automàticament a la resposta més forta al teu CQ.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: dB mín.&lt;/span&gt; per respondre automàticament a la resposta més feble al teu CQ.&lt;/p&gt;&lt;p&gt;Quan hi ha un CQ o QRZ pendent, Activa TX es pot armar abans o durant un període de recepció. Només les estacions elegibles que criden directament, descodificades després d&apos;armar-lo en aquell període, poden substituir la transmissió pendent; les anteriors no es conserven.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>2/2</source>
@@ -9478,7 +9478,7 @@ sobre les subbandes de WSPR.</translation>
 Auto Seq would get stuck in an endless loop.</source>
         <translation>Un QSO entre dues estacions amb indicatius no estàndard no funcionarà.
 
-L&apos;Auto Seq quedaria encallat en un bucle infinit.</translation>
+La Seqüència Automàtica quedaria encallada en un bucle infinit.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10399"/>
@@ -14295,12 +14295,12 @@ Servidor UDP %2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15045"/>
         <source>Reference spectrum measurement stopped; Ref Spec is available</source>
-        <translation>Mesura de l&apos;espectre de referència aturada; Ref Spec està disponible</translation>
+        <translation>Mesura de l&apos;espectre de referència aturada; Ref Espec està disponible</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15046"/>
         <source>Reference spectrum saved; Ref Spec is available</source>
-        <translation>Espectre de referència desat; Ref Spec està disponible</translation>
+        <translation>Espectre de referència desat; Ref Espec està disponible</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15047"/>
@@ -14701,7 +14701,7 @@ Servidor UDP %2:%3</translation>
     &lt;td&gt;&lt;b&gt;Doble clic&lt;/b&gt; per copiar el segon indicatiu a Indicatiu DX, el locator a Quadrícula DX, canviar les&lt;br/&gt;
         freqüències Rx i Tx a la del senyal descodificat i generar missatges estàndard.&lt;br/&gt;
         Mantén premut &lt;b&gt;Alt&lt;/b&gt; per evitar que s&apos;activi Tx amb el &lt;b&gt;doble clic&lt;/b&gt;.&lt;br/&gt;
-        Si &lt;b&gt;Mantén freq. Tx&lt;/b&gt; està marcat o el primer indicatiu del missatge és el teu&lt;br/&gt;
+        Si &lt;b&gt;Mantén freq. TX&lt;/b&gt; està marcat o el primer indicatiu del missatge és el teu&lt;br/&gt;
         propi indicatiu, la freqüència Tx no canvia tret que mantinguis premut &lt;b&gt;Ctrl&lt;/b&gt;.
     &lt;/td&gt;
   &lt;/tr&gt;
@@ -14749,10 +14749,10 @@ Servidor UDP %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Botó Activa Tx:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Botó Activa TX:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Clic&lt;/b&gt; per activar/desactivar el mode Auto-Tx.&lt;br/&gt;
         &lt;b&gt;Clic dret&lt;/b&gt; per activar/desactivar Wait &amp; Pounce després de seleccionar&lt;br/&gt;
-        qualsevol mode de resposta a CQ diferent de CQ: None.
+        qualsevol mode de resposta a CQ diferent de CQ: cap.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
@@ -17108,7 +17108,7 @@ Error (%2): %3</translation>
     <message>
         <location filename="../models/StationList.cpp" line="390"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation>Desplaçament del transvertidor en transmissió, quan és diferent del de recepció (s&apos;utilitza amb Split Operation Rig o Fake It). Igual al desplaçament RX = igual que en RX.</translation>
+        <translation>Desplaçament del transvertidor en transmissió, quan és diferent del de recepció (s&apos;utilitza amb Operació Split: Equip o Falseja-ho). Igual al desplaçament RX = igual que en RX.</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="413"/>
@@ -18618,7 +18618,7 @@ període tranquil quan es fa la descodificació.</translation>
     <message>
         <location filename="../Configuration.ui" line="474"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow automatic Doppler tracking and split/Fake It/XIT to correct the transmit frequency while transmitting, including corrections of tens of kHz on microwave bands.&lt;/p&gt;&lt;p&gt;This option does not allow nominal dial or band changes while transmitting or tuning. Leave it unchecked if your rig cannot accept frequency-setting CAT commands while transmitting; WSJT-X will then make one midpoint Doppler correction before transmission starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Permet que el seguiment Doppler automàtic i split/Fake It/XIT corregeixin la freqüència de transmissió mentre es transmet, incloses correccions de desenes de kHz a les bandes de microones.&lt;/p&gt;&lt;p&gt;Aquesta opció no permet canvis de freqüència nominal ni de banda mentre es transmet o se sintonitza. Deixa-la desmarcada si l&apos;equip no accepta ordres CAT de freqüència durant la transmissió; aleshores WSJT-X farà una única correcció Doppler al punt mitjà abans de començar la transmissió.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Permet que el seguiment Doppler automàtic i split/Falseja-ho/XIT corregeixin la freqüència de transmissió mentre es transmet, incloses correccions de desenes de kHz a les bandes de microones.&lt;/p&gt;&lt;p&gt;Aquesta opció no permet canvis de freqüència nominal ni de banda mentre es transmet o se sintonitza. Deixa-la desmarcada si l&apos;equip no accepta ordres CAT de freqüència durant la transmissió; aleshores WSJT-X farà una única correcció Doppler al punt mitjà abans de començar la transmissió.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="477"/>
@@ -19990,7 +19990,7 @@ Fes clic amb el botó dret per a les opcions d&apos;inserció i eliminació.</tr
     <message>
         <location filename="../Configuration.ui" line="3312"/>
         <source>Change colors, or restore the selected highlighting rule to its Default 1 colors and enabled state.</source>
-        <translation>Canvia els colors, o restaura la regla de ressaltat seleccionada als colors i l&apos;estat d&apos;activació de Default 1.</translation>
+        <translation>Canvia els colors, o restaura la regla de ressaltat seleccionada als colors i l&apos;estat d&apos;activació de Predeterminats 1.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3362"/>
@@ -21147,7 +21147,7 @@ Fes clic amb el botó dret per a les opcions d&apos;inserció i eliminació.</tr
     <message>
         <location filename="../Configuration.ui" line="3418"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the check boxes to enable or disable rules. Right-click a rule to change or unset its foreground or background color, or restore its Default 1 colors and enabled state. Drag rules to change their priority; higher rules have higher priority.&lt;/p&gt;&lt;p&gt;Each foreground or background color can be set or unset. An unset color is not assigned by that rule, allowing a lower-priority rule to supply it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Utilitzeu les caselles per activar o desactivar les regles. Feu clic amb el botó dret sobre una regla per canviar o anul·lar el seu color de primer pla o de fons, o per restaurar els colors i l&apos;estat d&apos;activació de Default 1. Arrossegueu les regles per canviar-ne la prioritat; les regles de més amunt tenen més prioritat.&lt;/p&gt;&lt;p&gt;Cada color de primer pla o de fons es pot definir o anul·lar. Un color anul·lat no l&apos;assigna aquesta regla, de manera que el pot proporcionar una regla de prioritat inferior.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Utilitzeu les caselles per activar o desactivar les regles. Feu clic amb el botó dret sobre una regla per canviar o anul·lar el seu color de primer pla o de fons, o per restaurar els colors i l&apos;estat d&apos;activació de Predeterminats 1. Arrossegueu les regles per canviar-ne la prioritat; les regles de més amunt tenen més prioritat.&lt;/p&gt;&lt;p&gt;Cada color de primer pla o de fons es pot definir o anul·lar. Un color anul·lat no l&apos;assigna aquesta regla, de manera que el pot proporcionar una regla de prioritat inferior.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5020"/>
@@ -21193,12 +21193,12 @@ Fes clic amb el botó dret per a les opcions d&apos;inserció i eliminació.</tr
     <message>
         <location filename="../Configuration.ui" line="5539"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Utilitza els filtres només per a Wait and Pounce, CQ: First, etc. (tots els missatges es continuen mostrant).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Utilitza els filtres només per a Wait and Pounce, CQ: el primer, etc. (tots els missatges es continuen mostrant).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5542"/>
         <source>Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed)</source>
-        <translation>Utilitza els filtres només per a Wait and Pounce, CQ: First, etc. (tots els missatges es continuen mostrant)</translation>
+        <translation>Utilitza els filtres només per a Wait and Pounce, CQ: el primer, etc. (tots els missatges es continuen mostrant)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5607"/>
