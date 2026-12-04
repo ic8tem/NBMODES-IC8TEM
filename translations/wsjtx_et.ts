@@ -6647,7 +6647,7 @@ Logiväljavõte: kolmapäevased QSO-d sinu ADIF-logis ja ALL.TXT-s.</translation
     <message>
         <location filename="../widgets/mainwindow.ui" line="3111"/>
         <source>  Band Hopping  </source>
-        <translation>  Band Hopping  </translation>
+        <translation>  Lainealade vahetus  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4455"/>
@@ -7419,12 +7419,12 @@ vajutage sisestusklahvi (ENTER). Loendit saab hallata Seadetes (F2).</translatio
     <message>
         <location filename="../widgets/mainwindow.ui" line="2824"/>
         <source>N List     </source>
-        <translation>N List     </translation>
+        <translation>N loend     </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2943"/>
         <source>N Slots    </source>
-        <translation>N Slots    </translation>
+        <translation>N pesad    </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2855"/>
@@ -8531,7 +8531,7 @@ RR73 sõnumeid tuleks kasutada ainult siis, kui oled üsna kindel, et sõnumi ko
     <message>
         <location filename="../widgets/mainwindow.ui" line="6311"/>
         <source>Full Duplex Mode</source>
-        <translation>Full duplex režiim</translation>
+        <translation>Täisdupleksrežiim</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6319"/>
@@ -11193,7 +11193,7 @@ Tüüp 1 sufiksid:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3833"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3880"/>
         <source>Wednesday FT8 Activity</source>
-        <translation>Kolmapäevane FT8 Activity</translation>
+        <translation>Wednesday FT8 Activity</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2150"/>
@@ -11604,7 +11604,7 @@ Allikas avati ainult lugemiseks.</translation>
         <source>In MS modes the radio&apos;s AGC must be off: it compresses pings and raises the noise.
 
 NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept the AGC command), or turn it off on the radio (Icom: AGC → OFF, by holding AGC). Then adjust Vol RX until the noise sits at 0 dB on the bar.</source>
-        <translation>MS režiimides peab raadio AGC olema väljas: see surub pinge kokku ja tõstab müra.
+        <translation>MS režiimides peab raadio AGC olema väljas: see surub pingid kokku ja tõstab müra.
 
 NBMODES saab selle CAT kaudu välja lülitada (Hamlib: IC-7300, IC-9700, IC-7610 ja teised raadiod, mis AGC käsku toetavad), või lülita see raadiost välja (Icom: AGC → OFF, hoides AGC nuppu all). Seejärel reguleeri Vol RX nii, et müra oleks riba 0 dB juures.</translation>
     </message>
@@ -11626,7 +11626,7 @@ NBMODES saab selle CAT kaudu välja lülitada (Hamlib: IC-7300, IC-9700, IC-7610
     <message>
         <location filename="../widgets/mainwindow.ui" line="412"/>
         <source>Callsign being worked (the same as DX Call). F10 jumps here; double-click a callsign in a decode pane to fill it.</source>
-        <translation>Töödeldav kutsung (sama mis DX Call). F10 viib siia; topeltklõps kutsungil dekodeeringute paneelis täidab selle.</translation>
+        <translation>Praegu töötatav kutsung (sama mis DX Call). F10 viib siia; topeltklõps kutsungil dekodeeringute paneelis täidab selle.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="435"/>
@@ -11716,7 +11716,7 @@ NBMODES saab selle CAT kaudu välja lülitada (Hamlib: IC-7300, IC-9700, IC-7610
     <message>
         <location filename="../widgets/mainwindow.ui" line="4136"/>
         <source>Enter sends, as chosen for the macro set in Edit macros. Run: CQ, then call + exchange, then TU and log. S&amp;P: my call, then exchange, then TU and log. Chat: like Send message, sending the Tx box with PTT off or ending the over with PTT on.</source>
-        <translation>Enter saadab nii, nagu makrokomplektile menüüs Muuda makrosid valitud. Run: CQ, siis kutsung + vahetus, siis TU ja logimine. S&amp;P: minu kutsung, siis vahetus, siis TU ja logimine. Chat: nagu Saada teade, saadab Tx kasti, kui PTT on väljas, või lõpetab ülemineku, kui PTT on sees.</translation>
+        <translation>Enter saadab nii, nagu makrokomplektile menüüs Muuda makrosid valitud. Run: CQ, siis kutsung + vahetus, siis TU ja logimine. S&amp;P: minu kutsung, siis vahetus, siis TU ja logimine. Chat: nagu Saada teade, saadab Tx kasti, kui PTT on väljas, või lõpetab saatekorra, kui PTT on sees.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4139"/>
@@ -11741,7 +11741,7 @@ NBMODES saab selle CAT kaudu välja lülitada (Hamlib: IC-7300, IC-9700, IC-7610
     <message>
         <location filename="../widgets/mainwindow.ui" line="4290"/>
         <source>Callsign to be worked next, sent by %Q. Ctrl+double-click a callsign in a decode pane to fill it. A macro with both %Q and %L (Run F6, TU NOW) logs the current QSO and makes this the new call.</source>
-        <translation>Järgmisena töödeldav kutsung, saadetakse %Q abil. Ctrl+topeltklõps kutsungil dekodeeringute paneelis täidab selle. Makro, milles on nii %Q kui %L (Run F6, TU NOW), logib käimasoleva QSO ja teeb sellest uue kutsungi.</translation>
+        <translation>Järgmisena töötatav kutsung, saadetakse %Q abil. Ctrl+topeltklõps kutsungil dekodeeringute paneelis täidab selle. Makro, milles on nii %Q kui %L (Run F6, TU NOW), logib käimasoleva QSO ja teeb sellest uue kutsungi.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5011"/>
@@ -11786,7 +11786,7 @@ NBMODES saab selle CAT kaudu välja lülitada (Hamlib: IC-7300, IC-9700, IC-7610
     <message>
         <location filename="../widgets/mainwindow.cpp" line="738"/>
         <source>Ctrl+K sends now (one-shot). Alt+J starts a live session that keeps sending as you type, until Alt+K signs off. Ctrl+Shift+K clears the box. Ctrl+H inserts a chat opener. Ctrl+Up and Ctrl+Down recall earlier overs. Ctrl+= and Ctrl+- change the JTTY font size; Ctrl+0 restores it.</source>
-        <translation>Ctrl+K saadab kohe (ühekordselt). Alt+J alustab otseseanssi, mis saadab trükkimise ajal, kuni Alt+K lõpetab. Ctrl+Shift+K tühjendab kasti. Ctrl+H lisab vestluse avalause. Ctrl+Up ja Ctrl+Down toovad tagasi varasemad üleminekud. Ctrl+= ja Ctrl+- muudavad JTTY kirja suurust; Ctrl+0 taastab selle.</translation>
+        <translation>Ctrl+K saadab kohe (ühekordselt). Alt+J alustab otseseanssi, mis saadab trükkimise ajal, kuni Alt+K lõpetab. Ctrl+Shift+K tühjendab kasti. Ctrl+H lisab vestluse avalause. Ctrl+Up ja Ctrl+Down toovad tagasi varasemad saatekorrad. Ctrl+= ja Ctrl+- muudavad JTTY kirja suurust; Ctrl+0 taastab selle.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="742"/>
@@ -12609,7 +12609,7 @@ Saada Claude&apos;ile fail:
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3611"/>
         <source>Chat &amp;&amp; Cluster</source>
-        <translation>Chat &amp;&amp; Cluster</translation>
+        <translation>Vestlus &amp;&amp; klaster</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3612"/>
@@ -12843,7 +12843,7 @@ Saada Claude&apos;ile fail:
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4613"/>
         <source> · never two TX in a row</source>
-        <translation> · kunagi kaks TX-i järjest</translation>
+        <translation> · mitte kunagi kaks TX-i järjest</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4630"/>
@@ -13614,23 +13614,23 @@ Kontrolli antenni</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5293"/>
         <source>DX cluster (separate window)</source>
-        <translation>DX cluster (eraldi aken)</translation>
+        <translation>DX-klaster (eraldi aken)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5234"/>
         <source>DX cluster settings…</source>
-        <translation>DX clusteri seaded…</translation>
+        <translation>DX-klastri seaded…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5466"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5468"/>
         <source>DX cluster: settings</source>
-        <translation>DX cluster: seaded</translation>
+        <translation>DX-klaster: seaded</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5231"/>
         <source>DX cluster…</source>
-        <translation>DX cluster…</translation>
+        <translation>DX-klaster…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5374"/>
@@ -13674,12 +13674,12 @@ Kontrolli antenni</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5612"/>
         <source>Spot to DX cluster</source>
-        <translation>Spot DX clusterisse</translation>
+        <translation>Spot DX-klastrisse</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5240"/>
         <source>Spot to DX cluster…</source>
-        <translation>Spot DX clusterisse…</translation>
+        <translation>Spot DX-klastrisse…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5510"/>
@@ -13982,12 +13982,12 @@ Kontrolli antenni</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6101"/>
         <source>Client ID</source>
-        <translation>Client ID</translation>
+        <translation>Kliendi ID</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6103"/>
         <source>Client secret</source>
-        <translation>Client secret</translation>
+        <translation>Kliendi saladus</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6268"/>
@@ -14017,7 +14017,7 @@ Kontrolli antenni</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6081"/>
         <source>I continue with OpenSky anonymously (reduced limits). With OAuth2 credentials (client ID and secret) the limits go up.</source>
-        <translation>Jätkan OpenSkyga anonüümselt (piiratud limiidid). OAuth2 mandaadiga (client ID ja secret) on limiidid suuremad.</translation>
+        <translation>Jätkan OpenSkyga anonüümselt (piiratud limiidid). OAuth2 mandaadiga (kliendi ID ja saladus) on limiidid suuremad.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6322"/>
@@ -14442,7 +14442,7 @@ Kontrolli antenni</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6649"/>
         <source>Center frequency (IF)</source>
-        <translation>Keskmine sagedus (IF)</translation>
+        <translation>Kesksagedus (IF)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6653"/>
@@ -14705,7 +14705,7 @@ Kontrolli antenni</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5676"/>
         <source>Choose the cluster in Tools › DX cluster…</source>
-        <translation>Vali klaster menüüs Tööriistad › DX cluster…</translation>
+        <translation>Vali klaster menüüs Tööriistad › DX-klaster…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1239"/>
@@ -15592,7 +15592,7 @@ Kontrolli antenni</translation>
         <location filename="../WFPalette.cpp" line="79"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; too many colors.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Viga jugapaleti faili &quot;%1:%2&quot; lugemisel liiga palju värve.</translation>
+        <translation>Viga jugapaleti faili &quot;%1:%2&quot; lugemisel: liiga palju värve.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="85"/>
@@ -16984,7 +16984,7 @@ Viga(%2): %3</translation>
         <location filename="../Transceiver/TCITransceiver.cpp" line="184"/>
         <source>SocketTimeout</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>LiideseTimeout</translation>
+        <translation>LiideseAegumine</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="185"/>
@@ -17025,7 +17025,7 @@ Viga(%2): %3</translation>
         <location filename="../Transceiver/TCITransceiver.cpp" line="191"/>
         <source>ProxyAuthenticationRequired</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>VajalikProxyAudentimine</translation>
+        <translation>VajalikProxiAutentimine</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="192"/>
@@ -17048,7 +17048,7 @@ Viga(%2): %3</translation>
         <location filename="../Transceiver/TCITransceiver.cpp" line="195"/>
         <source>ProxyConnectionTimeout</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>ProxiÜhenduseTimeout</translation>
+        <translation>ProxiÜhenduseAegumine</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="196"/>
@@ -18271,12 +18271,12 @@ vaiksel perioodil peale dekodeerimise lõppu.</translation>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Programmist väljumisel ei säilitata DX Call ja DX Grid välju: järgmisel käivitamisel on need tühjad. Konfiguratsiooni vahetamine taaskäivitab programmi, seega tühjendatakse need ka siis.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Programmist väljumisel ei säilitata DX kutsungi ja DX lokaatori välju: järgmisel käivitamisel on need tühjad. Konfiguratsiooni vahetamine taaskäivitab programmi, seega tühjendatakse need ka siis.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation>Tühjenda DX Call ja DX Grid väljumisel</translation>
+        <translation>Tühjenda DX kutsung ja DX lokaator väljumisel</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="756"/>
@@ -18370,7 +18370,7 @@ vaiksel perioodil peale dekodeerimise lõppu.</translation>
         <location filename="../Configuration.ui" line="1117"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of data bits used to communicate with your radio&apos;s CAT interface (usually eight).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kasutatud andmebittide arv (tavaliselt kaheksa).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Raadio CAT liidesega suhtlemiseks kasutatavate andmebittide arv (tavaliselt kaheksa).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1120"/>
@@ -18513,7 +18513,7 @@ mõned, eriti osa Kenwoodi rigisid, vajavad seda).</translation>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kasuta tavaliselt avatud jalglülitit, mis on ühendatud jadapordi olekuliiniga, et lülituda vastuvõtu ja saate vahel nagu Tune klõpsamisel, kuid ilma tooni saatmata. Vajuta saatmiseks, vabasta vastuvõtuks. Jalglülitiga saatmine peatub 3 minuti pärast.&lt;/p&gt;&lt;p&gt;Mõeldud käsitsi CW EME jaoks Doppleri jälgimisega: sea režiimiks None, pane rig CW peale ja lülita selle break-in välja.&lt;/p&gt;&lt;p&gt;WSJT-X aktiveerib selle pordi DTR-i, nii et jalglüliti saab ühendada DTR-i sisendviiguga, umbes 10k maandusse tõmbetakistiga. Kasuta porti, mida ei kasutata ka CAT-i ega PTT jaoks.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kasuta tavaliselt avatud jalglülitit, mis on ühendatud jadapordi olekuliiniga, et lülituda vastuvõtu ja saate vahel nagu Tune klõpsamisel, kuid ilma tooni saatmata. Vajuta saatmiseks, vabasta vastuvõtuks. Jalglülitiga saatmine peatub 3 minuti pärast.&lt;/p&gt;&lt;p&gt;Mõeldud käsitsi CW EME jaoks Doppleri jälgimisega: sea režiimiks Puudub, pane rig CW peale ja lülita selle break-in välja.&lt;/p&gt;&lt;p&gt;WSJT-X aktiveerib selle pordi DTR-i, nii et jalglüliti saab ühendada DTR-i sisendviiguga, umbes 10k maandusse tõmbetakistiga. Kasuta porti, mida ei kasutata ka CAT-i ega PTT jaoks.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
@@ -18550,7 +18550,7 @@ mõned, eriti osa Kenwoodi rigisid, vajavad seda).</translation>
         <location filename="../Configuration.ui" line="1560"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;No PTT activation, instead the radio&apos;s automatic VOX is used to key the transmitter.&lt;/p&gt;&lt;p&gt;Use this if you have no radio interface hardware.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pole PTT aktiveerimist programmist,kasutatakse raadio VOX funktsiooni.&lt;/p&gt;&lt;p&gt;Kasuta seda, kui sul pole riistvaralist ühendust raadioga.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pole PTT aktiveerimist programmist, kasutatakse raadio VOX funktsiooni.&lt;/p&gt;&lt;p&gt;Kasuta seda, kui sul pole riistvaralist ühendust raadioga.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1563"/>
@@ -18685,7 +18685,7 @@ See säte lubab valida millist audio sisendit kasutada
         <location filename="../Configuration.ui" line="1784"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Interval to poll rig for status. Longer intervals will mean that changes to the rig will take longer to be detected.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rigi oleku kontrolli periood. Suurem periood tähendab,et kõik muutused võtavad kauem aega.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rigi oleku kontrolli periood. Pikema perioodi korral avastatakse rigi muudatused hiljem.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1787"/>
@@ -19503,7 +19503,7 @@ kommentaaride välja.</translation>
         <location filename="../Configuration.ui" line="2814"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Indicate acceptance of an incoming UDP request. The effect of this option varies depending on the operating system and window manager, its intent is to notify the acceptance of an incoming UDP request even if this application is minimized or hidden.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Märkige saabuva UDP päringu aktsepteerimine. Selle valiku mõju sõltub operatsioonisüsteemist ja haldurist. Selle eesmärk on teavitada saabuva UDP päringu aktsepteerimisest, isegi kui see rakendus on viidud miinimumini või peidetud.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Märkige saabuva UDP päringu aktsepteerimine. Selle valiku mõju sõltub operatsioonisüsteemist ja aknahaldurist. Selle eesmärk on teavitada saabuva UDP päringu aktsepteerimisest, isegi kui see rakendus on viidud miinimumini või peidetud.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2817"/>
@@ -20311,7 +20311,7 @@ Lisamise ja kustutamise valikute jaoks tee paremklõps.</translation>
         <location filename="../Configuration.ui" line="4010"/>
         <location filename="../Configuration.ui" line="4036"/>
         <source>For offline sensitivity tests</source>
-        <translation>Võrguühenduseta tundlikkuse testideks</translation>
+        <translation>Mitte-reaalajas tundlikkuse testideks</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2095"/>
@@ -20810,7 +20810,7 @@ Lisamise ja kustutamise valikute jaoks tee paremklõps.</translation>
     <message>
         <location filename="../Configuration.ui" line="5683"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use “worked today and yesterday” instead of “worked today” for the 3 related Quick Filters.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kasuta 3 seotud kiirfiltri puhul “töötatud täna ja eile” asemel “töötatud täna”.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kasuta 3 seotud kiirfiltri puhul “töötatud täna” asemel “töötatud täna ja eile”.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5686"/>
@@ -21286,7 +21286,7 @@ Vali Proovi uuesti pärast teise eksemplari sulgemist.</translation>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="283"/>
         <source>Stop if the operator touches nothing for</source>
-        <translation>Peatu, kui operaator ei puuduta midagi</translation>
+        <translation>Peatu, kui operaator pole midagi puudutanud üle</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="284"/>
