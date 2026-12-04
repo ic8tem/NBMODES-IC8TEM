@@ -19,6 +19,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <limits>
 #include <vector>
 
 extern "C" {
@@ -1005,14 +1006,44 @@ void MainWindow::nbmMaMarkClicked (QString const& key, bool right, QPoint const&
       row = -1;   // revisione 4/12: ricerca dopo il menu (la coda puo' essere cambiata nel frattempo)
       for (int i = 0; i < m_nbmMaQueue.size (); ++i) if (m_nbmMaQueue[i].call == call) row = i;
       if (row < 0) {nbmMaRefresh (); return;}
-      if (got == now)
+      // IC8TEM-Claude (4/12, IC8TEM: «rispondi subito non fa salire dalla coda la stazione ma la cancella»): con
+      // gli slot simultanei il bersaglio seriale m_nbmMaTarget non lo usa nessuno e la stazione spariva. Ora con
+      // gli slot va in cima alla coda e prende il primo slot libero (subito, se ce n'e' uno); in seriale si
+      // risponde come dalla coda (TX accesa, mai dopo Halt, watchdog o errore). Senza riga decodificata
+      // (rimessa in coda dalla tacca) anche in seriale va in cima alla coda.
+      if (got == now && (nbmMaSlotsEffective () > 1 || m_nbmMaQueue[row].line.isEmpty ()))
+        {
+          auto e = m_nbmMaQueue.takeAt (row);
+          e.score = std::numeric_limits<int>::max ();
+          e.ms = QDateTime::currentMSecsSinceEpoch ();   // revisione: con 0 la pulizia della coda (>16 periodi) la cancellava
+          m_nbmMaQueue.prepend (e);
+          LOG_INFO ("MULTI ANSWER rispondo subito a " << call.toStdString ()
+                    << ": in cima alla coda (se trasmette nel mio stesso periodo aspetta che si liberino gli slot)");
+          int const busy = int (std::count_if (m_nbmMaSlots.cbegin (), m_nbmMaSlots.cend (), [this] (NbmMaSlot const& s) {
+              return !(s.state == 2 && s.rr73At != m_nbmMaPeriod);
+            }));
+          // slot libero e niente TX in corso: entra subito nei messaggi del prossimo periodo (a TX in corso lo
+          // prende la prossima passata del decoder, senza ricominciare la trasmissione a meta'). Solo se il
+          // periodo in decodifica e' gia' stato elaborato: a meta' della prima passata di un periodo nuovo
+          // (m_nbmDecodeFinalPass ancora del periodo prima) chiuderebbe slot prima di leggere le risposte.
+          if (nbmMaSlotsEffective () > 1 && busy < nbmMaSlotsEffective () && !m_transmitting
+              && m_nbmMaMultiPeriod == m_nbmMaPeriod
+              && !(!m_auto && (m_tx_watchdog || m_nbmHuntTxBlocked)))
+            nbmMaMultiStep ();
+        }
+      else if (got == now)
         {
           auto const e = m_nbmMaQueue.takeAt (row);
           m_nbmMaTarget = e.call;
           m_nbmMaTries = 0;
+          m_nbmMaTxTo.clear ();
+          m_nbmMaCqAfterQso = false;
           LOG_INFO ("MULTI ANSWER rispondo subito a " << e.call.toStdString () << " (tacca)");
-          if (!e.line.isEmpty ())
+          {
+            QScopedValueRollback<bool> selectionContext {m_bDoubleClicked, true};
             processSyntheticMessage (DecodedText {e.line}, DecodedMessageReaction::SelectionOrigin::AutomaticSelection);
+          }
+          if (!m_auto && !m_tx_watchdog && !m_nbmHuntTxBlocked) auto_tx_mode (true);
         }
       else if (got == remove)
         {
