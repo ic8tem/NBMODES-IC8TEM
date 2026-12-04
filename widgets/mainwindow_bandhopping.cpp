@@ -250,56 +250,55 @@ void MainWindow::nbmBandScheduleTick ()
   auto const nowMs = QDateTime::currentMSecsSinceEpoch ();
   // memorizzo quando ho visto l'ultima volta TX abilitato/in corso: serve a capire se un
   // QSO lasciato a metà (stato di sequenza non a CQ) è davvero ancora in corso
-  if (m_transmitting || m_auto || ui->autoButton->isChecked () || ui->tuneButton->isChecked ())
-    m_nbmBandSchedBusyMs = nowMs;
   // IC8TEM-Claude (4/12, JTDX-2): anche un QSO appena impostato (doppio clic: stato e
   // nominativo DX cambiati) senza Enable TX conta come attività. Lo seguo anche a programma
   // spento, così all'accensione lo stato vecchio non sembra un cambio
-  auto const qsoSig = QString::number (static_cast<int> (m_QSOProgress)) + ' ' + ui->dxCallEntry->text ();
-  if (qsoSig != m_nbmBandSchedLastQso)
-    {
-      if (!m_nbmBandSchedLastQso.isNull () && m_QSOProgress != CALLING) m_nbmBandSchedBusyMs = nowMs;
-      m_nbmBandSchedLastQso = qsoSig;
-    }
+  // IC8TEM-Claude (4/12, prove simulate): la logica sta ora in funzioni pure di
+  // NbmBandSchedule.hpp (stesso comportamento), provate in test_nbm_band_schedule_sim
+  nbm::bandScheduleNoteActivity (m_nbmBandSchedBusyMs, m_nbmBandSchedLastQso, nowMs,
+                                 m_transmitting || m_auto || ui->autoButton->isChecked () || ui->tuneButton->isChecked (),
+                                 m_QSOProgress, ui->dxCallEntry->text ());
   if (!m_nbmBandSched.on || m_mode != "FT8") return;
 
   // IC8TEM-Claude (4/12, JTDX-2): il minuteTimer gira libero e può scattare fino a ~1 s prima
-  // del minuto; se sono in anticipo aspetto il confine, così leggo l'ora nuova e il cambio
-  // cade sul bordo del periodo e non un minuto dopo
-  auto const msInMinute = nowMs % (60 * 1000);
-  if (msInMinute > 30 * 1000)
+  // del minuto; se sono in anticipo aspetto il confine (WaitBoundary), così leggo l'ora nuova
+  // e il cambio cade sul bordo del periodo e non un minuto dopo
+  auto const step = nbm::bandScheduleStep (m_nbmBandSched, true, nowMs, m_nbmBandSchedDoneHour,
+                                           m_config.bands ()->find (m_operatingFrequency.rx ()));
+  switch (step.kind)
     {
-      QTimer::singleShot (static_cast<int> (60 * 1000 - msInMinute) + 100, this, &MainWindow::nbmBandScheduleTick);
+    case nbm::BandScheduleStep::WaitBoundary:
+      QTimer::singleShot (step.retryInMs, this, &MainWindow::nbmBandScheduleTick);
       return;
+    case nbm::BandScheduleStep::Settled:
+      m_nbmBandSchedDoneHour = step.hour;   // nessun cambio previsto, o sono già sulla banda giusta
+      return;
+    case nbm::BandScheduleStep::Off:
+    case nbm::BandScheduleStep::AlreadyDone:
+      return;
+    case nbm::BandScheduleStep::Pending:
+      break;
     }
-  auto const nowUtc = QDateTime::fromMSecsSinceEpoch (nowMs, Qt::UTC);
-  int const h = nowUtc.time ().hour ();
-  if (h == m_nbmBandSchedDoneHour) return;
-  auto const target = m_nbmBandSched.bandForHour (h);
+  int const h = step.hour;
+  auto const target = step.target;
   auto const hh = QString {"%1"}.arg (h, 2, 10, QChar {'0'});
-  if (target.isEmpty () || m_config.bands ()->find (m_operatingFrequency.rx ()) == target)
-    {
-      m_nbmBandSchedDoneHour = h;   // nessun cambio previsto, o sono già sulla banda giusta
-      return;
-    }
 
   // blocchi: mai in TX, in sintonia, con TX abilitato, durante un QSO o con Multi Answer / Hunt attivi
-  bool const qsoOpen = m_QSOProgress != CALLING && m_QSOProgress != SIGNOFF
-    && nowMs - m_nbmBandSchedBusyMs < 3 * 60 * 1000;
-  char const * why = nullptr;
   // IC8TEM-Claude (4/12, JTDX-2): a Monitor spento o con la radio lasciata all'operatore
   // (modo cambiato dal pannello) la manopola non si tocca, come negli altri cambi automatici
-  if (!m_monitoring) why = "Monitor spento";
-  else if (m_config.radio_mode_yielded ()) why = "modo della radio cambiato dall'operatore";
-  else if (m_transmitting) why = "in trasmissione";
-  else if (ui->tuneButton->isChecked ()) why = "Tune attivo";
-  else if (m_auto || ui->autoButton->isChecked ()) why = "Enable TX attivo";
-  else if (qsoOpen) why = "QSO in corso";
-  else if (m_nbmMaOn && !m_nbmMaTarget.isEmpty ()) why = "Multi Answer in QSO";
-  else if (!m_nbmHuntTarget.isEmpty ()) why = "Hunt attivo";
-  else if (ui->pbBandHopping->isChecked ()) why = "Band Hopping acceso";
-  else if (m_operatingFrequency.recoveryRequired ()) why = "frequenza della radio da ripristinare";
-  else if (!nominalFrequencyChangeAllowed (FrequencyRequestOrigin::Automatic)) why = "cambio frequenza non permesso ora";
+  nbm::BandScheduleBlockers blk;
+  blk.monitoring = m_monitoring;
+  blk.radioModeYielded = m_config.radio_mode_yielded ();
+  blk.transmitting = m_transmitting;
+  blk.tune = ui->tuneButton->isChecked ();
+  blk.txEnabled = m_auto || ui->autoButton->isChecked ();
+  blk.qsoOpen = nbm::bandScheduleQsoOpen (m_QSOProgress, nowMs, m_nbmBandSchedBusyMs);
+  blk.multiAnswerInQso = m_nbmMaOn && !m_nbmMaTarget.isEmpty ();
+  blk.huntActive = !m_nbmHuntTarget.isEmpty ();
+  blk.bandHopping = ui->pbBandHopping->isChecked ();
+  blk.recoveryRequired = m_operatingFrequency.recoveryRequired ();
+  blk.changeAllowed = nominalFrequencyChangeAllowed (FrequencyRequestOrigin::Automatic);
+  char const * why = nbm::bandScheduleBlockReason (blk);
   if (why)
     {
       // riprovo al prossimo minuto (resta nella stessa ora); nel log una riga sola per ora

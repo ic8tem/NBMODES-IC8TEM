@@ -550,3 +550,48 @@ add_executable (test_nbm_colors
 target_include_directories (test_nbm_colors PRIVATE ${CMAKE_SOURCE_DIR}/lib)
 target_link_libraries (test_nbm_colors wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Test Qt5::WebSockets Boost::log_setup)
 add_test (NAME test_nbm_colors COMMAND test_nbm_colors)
+
+# IC8TEM-Claude (4/12, prove simulate): banco di prove simulate (niente radio, rete o porte seriali)
+# Wanted / DXpedition: evidenziazione e rimozione dopo un QSO registrato (cty.dat e log finti)
+add_executable (test_nbm_wanted_sim test_nbm_wanted_sim.cpp)
+target_link_libraries (test_nbm_wanted_sim wsjt_qt wsjt_cxx wsjt_fort_common
+  Boost::log_setup Qt5::Test)
+add_test (NAME test_nbm_wanted_sim COMMAND test_nbm_wanted_sim)
+set_tests_properties (test_nbm_wanted_sim PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  TIMEOUT 60)
+
+# IC8TEM-Claude (4/12, prove simulate): C16 lavorati per gruppo di bande (log ADIF finto)
+add_executable (test_nbm_worked_group_sim test_nbm_worked_group_sim.cpp)
+target_link_libraries (test_nbm_worked_group_sim wsjt_qt wsjt_cxx wsjt_fort_common
+  Boost::log_setup Qt5::Test)
+add_test (NAME test_nbm_worked_group_sim COMMAND test_nbm_worked_group_sim)
+set_tests_properties (test_nbm_worked_group_sim PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  TIMEOUT 60)
+
+# IC8TEM-Claude (4/12, prove simulate): allarme risorse con sequenze simulate (solo logica)
+add_executable (test_nbm_resources_sim
+  test_nbm_resources_sim.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmResources.cpp
+  ${CMAKE_SOURCE_DIR}/Logger.cpp
+)
+target_link_libraries (test_nbm_resources_sim wsjt_qt Boost::log_setup Qt5::Test)
+if (WIN32)
+  target_link_libraries (test_nbm_resources_sim psapi)
+endif ()
+add_test (NAME test_nbm_resources_sim COMMAND test_nbm_resources_sim)
+set_tests_properties (test_nbm_resources_sim PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  TIMEOUT 60)
+
+# IC8TEM-Claude (4/12, prove simulate): bande programmate FT8 con orologio e stazione finti
+add_executable (test_nbm_band_schedule_sim
+  test_nbm_band_schedule_sim.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmBandSchedule.cpp
+)
+target_link_libraries (test_nbm_band_schedule_sim Qt5::Test Qt5::Widgets)
+add_test (NAME test_nbm_band_schedule_sim COMMAND test_nbm_band_schedule_sim)
+set_tests_properties (test_nbm_band_schedule_sim PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  TIMEOUT 30)
