@@ -762,6 +762,106 @@
 <context>
     <name>Configuration::impl</name>
     <message>
+        <source>Find CAT settings</source>
+        <translation>Cerca impostazioni CAT</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tries the serial ports, speeds, handshake and RTS line until the radio answers, then proposes the settings that work.&lt;/p&gt;&lt;p&gt;The radio must be on and connected. It never transmits.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Prova le porte seriali, le velocità, l'handshake e la linea RTS finché la radio risponde, poi propone le impostazioni che funzionano.&lt;/p&gt;&lt;p&gt;La radio deve essere accesa e collegata. Non trasmette mai.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>The automatic search works only for radios controlled by Hamlib through a serial (COM) port.</source>
+        <translation>La ricerca automatica funziona solo con le radio controllate da Hamlib attraverso una porta seriale (COM).</translation>
+    </message>
+    <message>
+        <source>No serial port to try: connect the radio and choose its CAT port.</source>
+        <translation>Nessuna porta seriale da provare: collega la radio e scegli la sua porta CAT.</translation>
+    </message>
+    <message>
+        <source>
+
+The PTT port %1 is not tried, so the radio cannot transmit.</source>
+        <translation>
+
+La porta del PTT %1 non viene provata, così la radio non può trasmettere.</translation>
+    </message>
+    <message>
+        <source>Search the CAT settings automatically?</source>
+        <translation>Cercare automaticamente le impostazioni CAT?</translation>
+    </message>
+    <message>
+        <source>Up to %1 combinations of speed, handshake and RTS will be tried on %2 (at most a few minutes; you can stop at any time). The radio must be on and connected, and no other program may use its port. Radio control stays closed during the search. Nothing is transmitted.%3</source>
+        <translation>Verranno provate su %2 fino a %1 combinazioni di velocità, handshake e RTS (al massimo qualche minuto; puoi fermarla quando vuoi). La radio deve essere accesa e collegata, e nessun altro programma deve usare la sua porta. Durante la ricerca il controllo della radio resta chiuso. Non viene trasmesso nulla.%3</translation>
+    </message>
+    <message>
+        <source>The radio did not answer on %1. Try the other serial ports?</source>
+        <translation>La radio non ha risposto su %1. Provo le altre porte seriali?</translation>
+    </message>
+    <message>
+        <source>Try the serial ports?</source>
+        <translation>Provo le porte seriali?</translation>
+    </message>
+    <message>
+        <source>Ports to try: %1.
+
+Opening a serial port can move its RTS and DTR lines for an instant: if one of these ports keys a radio (for example a second USB port of the radio set for PTT), the radio could transmit for a moment. If in doubt, turn the power down or connect a dummy load first.%2</source>
+        <translation>Porte da provare: %1.
+
+Aprire una porta seriale può muovere per un istante le sue linee RTS e DTR: se una di queste porte comanda il PTT di una radio (per esempio la seconda porta USB della radio impostata per il PTT), la radio potrebbe trasmettere per un attimo. Nel dubbio, abbassa prima la potenza o collega un carico fittizio.%2</translation>
+    </message>
+    <message>
+        <source>Searching the CAT settings...</source>
+        <translation>Ricerca delle impostazioni CAT...</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Ferma</translation>
+    </message>
+    <message>
+        <source>Stopping after the current try...</source>
+        <translation>Mi fermo dopo la prova in corso...</translation>
+    </message>
+    <message>
+        <source>Try %1 of %2:
+%3</source>
+        <translation>Prova %1 di %2:
+%3</translation>
+    </message>
+    <message>
+        <source>The radio answered.</source>
+        <translation>La radio ha risposto.</translation>
+    </message>
+    <message>
+        <source>Working settings:
+%1
+
+Frequency read from the radio: %2 MHz
+
+Apply them?</source>
+        <translation>Impostazioni che funzionano:
+%1
+
+Frequenza letta dalla radio: %2 MHz
+
+Le applico?</translation>
+    </message>
+    <message>
+        <source>Windows refuses to open %1: another program is using it (or an earlier copy of this program did not release it). Close the other program, or restart the PC, and try again.
+
+</source>
+        <translation>Windows non permette di aprire %1: la sta usando un altro programma (oppure una copia precedente di questo programma non l'ha rilasciata). Chiudi l'altro programma, o riavvia il PC, e riprova.
+
+</translation>
+    </message>
+    <message>
+        <source>Check on the radio: CAT speed (e.g. CAT RATE), CAT RTS (set it OFF), CAT time-out, that the USB cable is the radio's own and the radio is on. Then try again.</source>
+        <translation>Controlla sulla radio: velocità CAT (es. CAT RATE), CAT RTS (mettilo su OFF), CAT TIME OUT, che il cavo USB sia quello della radio e che la radio sia accesa. Poi riprova.</translation>
+    </message>
+    <message>
+        <source>The radio did not answer with any of %1 settings tried.</source>
+        <translation>La radio non ha risposto con nessuna delle %1 impostazioni provate.</translation>
+    </message>
+    <message>
         <source>Latitude:</source>
         <translation>Latitudine:</translation>
     </message>
@@ -4723,6 +4823,10 @@ Errore (%2):%3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Find CAT settings...</source>
+        <translation>Cerca impostazioni CAT...</translation>
+    </message>
     <message>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
         <translation>Livello dell&apos;audio in ingresso sulla scala di WSJT-X, medio di qualche secondo. Ideale a banda tranquilla: circa 20-45 dB. Rosso: troppo basso (si perdono i deboli) o troppo alto (saturazione, si perdono decodifiche di tutti).</translation>
@@ -20696,6 +20800,41 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
         <translation>Senza sblocco valgono i limiti di LZ2HV: 1 solo slot nelle sottobande HF, in Q65 e in VHF Europa, e solo protocollo standard. Con «FT8 Activity del mercoledì» acceso: 1 slot e niente SMSG. Con più slot (FT8) la potenza si divide fra gli slot, come nel Fox.</translation>
+    </message>
+</context>
+<context>
+    <name>CatAutoDetect</name>
+    <message>
+        <source>handshake None</source>
+        <translation>handshake Nessuno</translation>
+    </message>
+    <message>
+        <source>handshake XON/XOFF</source>
+        <translation>handshake XON/XOFF</translation>
+    </message>
+    <message>
+        <source>handshake Hardware</source>
+        <translation>handshake Hardware</translation>
+    </message>
+    <message>
+        <source>handshake Default</source>
+        <translation>handshake Predefinito</translation>
+    </message>
+    <message>
+        <source>, RTS forced High</source>
+        <translation>, RTS forzata alta</translation>
+    </message>
+    <message>
+        <source>, RTS forced Low</source>
+        <translation>, RTS forzata bassa</translation>
+    </message>
+    <message>
+        <source>, 2 stop bits</source>
+        <translation>, 2 bit di stop</translation>
+    </message>
+    <message>
+        <source>, 1 stop bit</source>
+        <translation>, 1 bit di stop</translation>
     </message>
 </context>
 </TS>

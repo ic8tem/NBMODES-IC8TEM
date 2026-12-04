@@ -98,6 +98,8 @@ public:
 
   void select_tab (int);
   void select_frequencies_tab ();   // NBMODES: link «bande» della fascia in alto
+  // IC8TEM-Claude (4/12): alla prossima apertura delle Impostazioni parte la ricerca automatica del CAT
+  void request_cat_auto_detect ();
   int exec ();
   bool is_active () const;
 

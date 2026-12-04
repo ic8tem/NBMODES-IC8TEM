@@ -46,6 +46,7 @@ set (wsjt_qt_CXXSRCS
   Transceiver/PollingTransceiver.cpp
   Transceiver/HamlibMode.cpp
   Transceiver/HamlibTransceiver.cpp
+  Transceiver/CatAutoDetect.cpp
   Transceiver/TCITransceiver.cpp
   Transceiver/HRDMessage.cpp
   Transceiver/HRDTransceiver.cpp

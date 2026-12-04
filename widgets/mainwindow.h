@@ -1106,6 +1106,7 @@ private:
   bool m_automated_test;
   MultiSettings * m_multi_settings;
   QPushButton * m_configurations_button;
+  QPushButton * m_catSearchButton {nullptr};   // IC8TEM-Claude (4/12): ricerca automatica del CAT
   QSettings * m_settings;
   QString m_base_style_sheet;
   QScopedPointer<Ui::MainWindow> ui;

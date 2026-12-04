@@ -1558,6 +1558,8 @@ MainWindow::MainWindow(QDir const& temp_directory,
   m_multi_settings->create_menu_actions (this, ui->menuConfig);
   m_configurations_button = m_rigErrorMessageBox.addButton (tr ("Configurations...")
                                                             , QMessageBox::ActionRole);
+  m_catSearchButton = m_rigErrorMessageBox.addButton (tr ("Find CAT settings...")
+                                                      , QMessageBox::ActionRole);
 
   // set up message text validators
   ui->tx1->setValidator (new QRegExpValidator {MainWindow::message_alphabet, this});
@@ -13487,6 +13489,12 @@ void MainWindow::rigFailure (QString const& reason)
       if (clicked_button == m_configurations_button)
         {
           ui->menuConfig->exec (QCursor::pos ());
+        }
+      else if (clicked_button == m_catSearchButton)
+        {
+          // apre le Impostazioni sulla scheda Radio e lì parte la ricerca automatica delle impostazioni CAT
+          m_config.request_cat_auto_detect ();
+          QTimer::singleShot (0, this, SLOT (on_actionSettings_triggered ()));
         }
       else
         {

@@ -211,6 +211,12 @@
 #include <QJsonDocument>
 #include <QJsonArray>
 #include <QSerialPortInfo>
+#include <QProgressDialog>
+#include <QFutureWatcher>
+#include <QtConcurrent>
+#include <QEventLoop>
+#include <QPointer>
+#include <atomic>
 #include <QItemSelectionModel>
 #include <QMenu>
 #include <QFrame>
@@ -238,6 +244,7 @@
 #include "item_delegates/FrequencyDeltaDelegate.hpp"
 #include "item_delegates/MessageItemDelegate.hpp"
 #include "Transceiver/TransceiverFactory.hpp"
+#include "Transceiver/CatAutoDetect.hpp"
 #include "Transceiver/Transceiver.hpp"
 #include "models/Bands.hpp"
 #include "models/IARURegions.hpp"
@@ -785,6 +792,10 @@ private:
   bool rig_restart_required (TransceiverFactory::ParameterPack const&, bool) const;
   bool tx_inhibit_blocks_rig_restart (TransceiverFactory::ParameterPack const&, bool) const;
   void warn_tx_inhibit_restart_blocked ();
+  void cat_auto_detect ();
+  QPushButton * cat_auto_detect_button_ {nullptr};
+  bool cat_auto_detect_running_ {false};
+  bool cat_auto_detect_on_show_ {false};
   //bool set_mode ();
   void close_rig (bool failed = false);
   TransceiverFactory::ParameterPack gather_rig_data ();
@@ -2572,6 +2583,14 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       lay->setContentsMargins (qMin (m.left (), 9), qMin (m.top (), 6),
                                qMin (m.right (), 9), qMin (m.bottom (), 6));
     }
+
+  // IC8TEM-Claude (4/12): ricerca automatica delle impostazioni CAT, accanto a «Test CAT»
+  cat_auto_detect_button_ = new QPushButton {tr ("Find CAT settings"), this};
+  cat_auto_detect_button_->setToolTip (tr ("<html><head/><body><p>Tries the serial ports, speeds, handshake and RTS line "
+                                           "until the radio answers, then proposes the settings that work.</p>"
+                                           "<p>The radio must be on and connected. It never transmits.</p></body></html>"));
+  ui_->horizontalLayout_11->insertWidget (1, cat_auto_detect_button_);
+  connect (cat_auto_detect_button_, &QPushButton::clicked, this, [this] {cat_auto_detect ();});
 
   // Strumento di audit (gated): con NBM_DUMP_TABS=<cartella> salva ogni linguetta delle
   // Impostazioni come PNG, per rivedere formattazione e porzioni vuote. Non tocca l'uso normale.
@@ -4883,6 +4902,13 @@ void Configuration::impl::set_rig_invariants ()
                                    || TransceiverFactory::basic_transceiver_name_ != rig);
   ui_->split_operation_group_box->setEnabled (WSJT_RIG_NONE_CAN_SPLIT
                                               || TransceiverFactory::basic_transceiver_name_ != rig);
+  if (cat_auto_detect_button_)
+    {
+      auto const caps = transceiver_factory_.supported_transceivers ().value (rig);
+      cat_auto_detect_button_->setEnabled (!cat_auto_detect_running_ && is_serial_CAT
+                                           && ui_->test_CAT_push_button->isEnabled ()
+                                           && caps.model_number_ && caps.model_number_ < 99899u);
+    }
 }
 
 auto Configuration::impl::validate_radio_settings () -> RadioValidationError
@@ -5115,7 +5141,253 @@ int Configuration::impl::exec ()
   initialize_models ();
   nbm_apply_prefill ();
 
+  if (cat_auto_detect_on_show_)
+    {
+      cat_auto_detect_on_show_ = false;
+      QTimer::singleShot (300, this, [this] {cat_auto_detect ();});
+    }
+
   return QDialog::exec();
+}
+
+void Configuration::request_cat_auto_detect ()
+{
+  m_->cat_auto_detect_on_show_ = true;
+  m_->ui_->configuration_tabs->setCurrentIndex (1);
+}
+
+// IC8TEM-Claude (4/12, registro IQ6TC FTDX-10): la radio non risponde al CAT («0 chars»). Si provano,
+// con Hamlib, velocità, handshake e RTS sulla porta configurata finché la radio dice la sua frequenza, poi
+// (solo con il consenso dell'utente) le altre porte COM, e si propone il risultato. Le prove girano in un
+// thread di lavoro; il controllo normale della radio resta chiuso intanto (open_rig/have_rig lo rifiutano).
+void Configuration::impl::cat_auto_detect ()
+{
+  if (cat_auto_detect_running_ || !isVisible ()) return;
+  auto const rig = ui_->rig_combo_box->currentText ();
+  auto const caps = transceiver_factory_.supported_transceivers ().value (rig);
+  if (TransceiverFactory::Capabilities::serial != transceiver_factory_.CAT_port_type (rig)
+      || !caps.model_number_ || caps.model_number_ >= 99899u)
+    {
+      MessageBox::information_message (this, tr ("The automatic search works only for radios controlled by Hamlib "
+                                                  "through a serial (COM) port."));
+      return;
+    }
+  auto const params = gather_rig_data ();
+  if (tx_inhibit_blocks_rig_restart (params, true))
+    {
+      warn_tx_inhibit_restart_blocked ();
+      return;
+    }
+
+  CatAutoDetect::Settings current;
+  current.port = params.serial_port.trimmed ();
+  current.baud = params.baud;
+  current.data_bits = params.data_bits;
+  current.stop_bits = params.stop_bits;
+  current.handshake = params.handshake;
+  current.rts = params.force_rts ? (params.rts_high ? CatAutoDetect::Rts::high : CatAutoDetect::Rts::low)
+                                 : CatAutoDetect::Rts::unset;
+  current.force_dtr = params.force_dtr;
+  current.dtr_high = params.dtr_high;
+
+  // PTT su DTR/RTS: sulla stessa porta del CAT quella linea non si forza e Hamlib la tiene bassa; su un'altra
+  // porta, quella porta non si apre affatto (aprirla potrebbe mandare in trasmissione la radio)
+  bool const serial_ptt = TransceiverFactory::PTT_method_DTR == params.ptt_type
+    || TransceiverFactory::PTT_method_RTS == params.ptt_type;
+  auto const ptt_port = params.ptt_port.trimmed ();
+  bool const ptt_on_cat_port = serial_ptt && (ptt_port.isEmpty () || "None" == ptt_port || ptt_port == current.port);
+  QString const ptt_reserved = serial_ptt && !ptt_on_cat_port ? ptt_port : QString {};
+  auto const ptt_line = !ptt_on_cat_port ? CatAutoDetect::PttLine::none
+    : TransceiverFactory::PTT_method_RTS == params.ptt_type ? CatAutoDetect::PttLine::rts : CatAutoDetect::PttLine::dtr;
+
+  QStringList ports;
+  for (auto const& info : QSerialPortInfo::availablePorts ())
+    {
+      if (info.portName ().contains ("NULL")) continue;
+      ports << info.systemLocation ().remove (QRegularExpression {R"(^\\\\\.\\)"});
+    }
+  std::sort (ports.begin (), ports.end (), [] (QString const& a, QString const& b) {return serial_port_name_less (a, b);});
+
+  auto const own_list = CatAutoDetect::candidates_on_port (current, ptt_line);
+  auto const other_list = CatAutoDetect::candidates_other_ports (current, ports, ptt_reserved);
+  if (own_list.isEmpty () && other_list.isEmpty ())
+    {
+      MessageBox::information_message (this, tr ("No serial port to try: connect the radio and choose its CAT port."));
+      return;
+    }
+  QString skipped;
+  if (!ptt_reserved.isEmpty ())
+    {
+      skipped = tr ("\n\nThe PTT port %1 is not tried, so the radio cannot transmit.").arg (ptt_reserved);
+    }
+  // le altre porte si aprono solo con un consenso esplicito: aprire una porta può muovere per un istante
+  // le sue linee RTS/DTR, e una di quelle porte potrebbe essere il PTT della radio
+  auto const consent_other_ports = [&] (bool after_failure) {
+      QStringList names;
+      for (auto const& s : other_list) if (!names.contains (s.port)) names << s.port;
+      auto const title = after_failure ? tr ("The radio did not answer on %1. Try the other serial ports?").arg (current.port)
+                                       : tr ("Try the serial ports?");
+      return MessageBox::Yes == MessageBox::query_message (this, title,
+          tr ("Ports to try: %1.\n\nOpening a serial port can move its RTS and DTR lines for an instant: if one of these "
+              "ports keys a radio (for example a second USB port of the radio set for PTT), the radio could transmit "
+              "for a moment. If in doubt, turn the power down or connect a dummy load first.%2")
+          .arg (names.join (", ")).arg (skipped));
+    };
+
+  QList<CatAutoDetect::Settings> first_list {own_list};
+  bool other_ports_done {false};
+  if (first_list.isEmpty ())
+    {
+      if (!consent_other_ports (false)) return;
+      first_list = other_list;
+      other_ports_done = true;
+    }
+  else if (MessageBox::Yes != MessageBox::query_message (this, tr ("Search the CAT settings automatically?"),
+                                                         tr ("Up to %1 combinations of speed, handshake and RTS will be tried on %2 "
+                                                             "(at most a few minutes; you can stop at any time). "
+                                                             "The radio must be on and connected, and no other program may use its port. "
+                                                             "Radio control stays closed during the search. Nothing is transmitted.%3")
+                                                         .arg (first_list.size ()).arg (current.port).arg (skipped)))
+    {
+      return;
+    }
+
+  // la calibrazione azzera rig_active_ senza fermare la radio: se le connessioni ci sono ancora, la radio
+  // tiene ancora la porta e va chiusa davvero
+  bool const was_active = rig_active_ || !rig_connections_.isEmpty ();
+  if (was_active) rig_active_ = true;
+  close_rig ();
+  cat_auto_detect_running_ = true;
+  cat_auto_detect_button_->setEnabled (false);
+
+  // il controllo normale della radio chiude la porta nel suo thread: la prima prova aspetta che abbia finito
+  // (una chiamata bloccante accodata dopo stop_transceiver), così la porta è davvero libera
+  QPointer<QObject> barrier;
+  if (was_active && transceiver_thread_)
+    {
+      barrier = new QObject;
+      barrier->moveToThread (transceiver_thread_);
+    }
+
+  auto const model = caps.model_number_;
+  auto const run_phase = [&] (QList<CatAutoDetect::Settings> const& list) {
+      auto const cancel = std::make_shared<std::atomic<bool>> (false);
+      QProgressDialog progress {tr ("Searching the CAT settings..."), tr ("Stop"), 0, list.size (), this};
+      progress.setWindowTitle (tr ("Find CAT settings"));
+      progress.setWindowModality (Qt::WindowModal);
+      progress.setMinimumDuration (0);
+      progress.setAutoClose (false);
+      progress.setAutoReset (false);
+      progress.setMinimumWidth (420);
+      progress.setValue (0);
+      // Ferma non nasconde la finestra: resta visibile (e modale) finché la prova in corso non è finita
+      auto * stop_button = new QPushButton {tr ("Stop")};
+      progress.setCancelButton (stop_button);
+      QObject::disconnect (&progress, SIGNAL (canceled ()), &progress, SLOT (cancel ()));
+      QPointer<QProgressDialog> dialog {&progress};
+      QPointer<QPushButton> stop {stop_button};
+      auto const stopping = [cancel, dialog, stop] {
+          cancel->store (true);
+          if (stop) stop->setEnabled (false);
+          if (dialog)
+            {
+              dialog->setLabelText (tr ("Stopping after the current try..."));
+              if (!dialog->isVisible ()) dialog->show ();
+            }
+        };
+      connect (&progress, &QProgressDialog::canceled, this, stopping);
+      connect (&progress, &QDialog::rejected, this, stopping);
+
+      QFutureWatcher<CatAutoDetect::Result> watcher;
+      QEventLoop loop;
+      connect (&watcher, &QFutureWatcher<CatAutoDetect::Result>::finished, &loop, &QEventLoop::quit);
+      QPointer<QObject> wait_on {barrier};
+      barrier.clear ();
+      watcher.setFuture (QtConcurrent::run ([model, list, cancel, dialog, wait_on] {
+            if (wait_on)
+              {
+                QMetaObject::invokeMethod (wait_on.data (), [] {}, Qt::BlockingQueuedConnection);
+              }
+            return CatAutoDetect::run (model, list, *cancel, [dialog, cancel] (int done, int total, QString const& what) {
+                QMetaObject::invokeMethod (qApp, [dialog, cancel, done, total, what] {
+                    if (dialog && !cancel->load ())
+                      {
+                        dialog->setMaximum (total);
+                        dialog->setValue (done);
+                        dialog->setLabelText (tr ("Try %1 of %2:\n%3").arg (done).arg (total).arg (what));
+                      }
+                  }, Qt::QueuedConnection);
+              });
+          }));
+      progress.show ();
+      if (!watcher.isFinished ()) loop.exec ();
+      progress.hide ();
+      if (wait_on) wait_on->deleteLater ();
+      return watcher.result ();
+    };
+
+  auto result = run_phase (first_list);
+  if (!result.found && !result.cancelled && !other_ports_done && !other_list.isEmpty () && isVisible ()
+      && consent_other_ports (true))
+    {
+      auto const more = run_phase (other_list);
+      auto busy = result.busy_ports;
+      for (auto const& p : more.busy_ports) if (!busy.contains (p)) busy << p;
+      auto const tried = result.tried + more.tried;
+      result = more;
+      result.busy_ports = busy;
+      result.tried = tried;
+    }
+  if (barrier) barrier->deleteLater ();
+  cat_auto_detect_running_ = false;
+
+  if (result.found)
+    {
+      auto const& s = result.settings;
+      if (MessageBox::Yes == MessageBox::query_message (this, tr ("The radio answered."),
+                                                        tr ("Working settings:\n%1\n\nFrequency read from the radio: %2 MHz\n\nApply them?")
+                                                        .arg (CatAutoDetect::describe (s))
+                                                        .arg (result.frequency_hz / 1e6, 0, 'f', 6)))
+        {
+          ui_->CAT_port_combo_box->setCurrentText (s.port);
+          if (ui_->CAT_port_combo_box->currentText () != s.port) ui_->CAT_port_combo_box->setEditText (s.port);
+          ui_->CAT_serial_baud_combo_box->setCurrentText (QString::number (s.baud));
+          if (auto * b = ui_->CAT_handshake_button_group->button (s.handshake)) b->setChecked (true);
+          if (auto * b = ui_->CAT_stop_bits_button_group->button (s.stop_bits)) b->setChecked (true);
+          if (CatAutoDetect::PttLine::rts != s.ptt_line)
+            {
+              ui_->force_RTS_combo_box->setCurrentIndex (CatAutoDetect::Rts::high == s.rts ? 1
+                                                         : CatAutoDetect::Rts::low == s.rts ? 2 : 0);
+            }
+          if (CatAutoDetect::PttLine::dtr != s.ptt_line)
+            {
+              ui_->force_DTR_combo_box->setCurrentIndex (s.force_dtr ? (s.dtr_high ? 1 : 2) : 0);
+            }
+          set_rig_invariants ();
+          on_test_CAT_push_button_clicked ();
+          // se il Test CAT non è partito (per esempio un'altra impostazione non valida), la radio che era
+          // collegata non deve restare chiusa
+          if (was_active && !rig_active_) open_rig (true);
+          set_rig_invariants ();
+          return;
+        }
+    }
+  else if (!result.cancelled)
+    {
+      QString detail;
+      if (!result.busy_ports.isEmpty ())
+        {
+          detail = tr ("Windows refuses to open %1: another program is using it (or an earlier copy of this program "
+                       "did not release it). Close the other program, or restart the PC, and try again.\n\n")
+            .arg (result.busy_ports.join (", "));
+        }
+      detail += tr ("Check on the radio: CAT speed (e.g. CAT RATE), CAT RTS (set it OFF), CAT time-out, "
+                    "that the USB cable is the radio's own and the radio is on. Then try again.");
+      MessageBox::warning_message (this, tr ("The radio did not answer with any of %1 settings tried.").arg (result.tried),
+                                   detail);
+    }
+  if (was_active) open_rig (true);
+  set_rig_invariants ();
 }
 
 void Configuration::nbm_set_prefill (QVariantMap const& values) {m_->nbm_prefill_ = values;}
@@ -7761,6 +8033,7 @@ void Configuration::impl::on_pb_test_alerts_clicked (bool)
 
 bool Configuration::impl::have_rig ()
 {
+  if (cat_auto_detect_running_) return false;   // la ricerca automatica del CAT sta usando la porta
   if (!open_rig ())
     {
       MessageBox::critical_message (this, tr ("Rig control error")
@@ -7820,6 +8093,7 @@ QString Configuration::impl::summarize_transceiver_failure (QString const& reaso
 bool Configuration::impl::open_rig (bool force)
 {
   auto result = false;
+  if (cat_auto_detect_running_) return false;   // la ricerca automatica del CAT sta usando la porta
 
   auto const rig_data = gather_rig_data ();
   if (tx_inhibit_blocks_rig_restart (rig_data, force))
