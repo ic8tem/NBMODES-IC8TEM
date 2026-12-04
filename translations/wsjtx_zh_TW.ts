@@ -1072,7 +1072,8 @@
     <message>
         <location filename="../Configuration.cpp" line="3868"/>
         <source>TCI Server:</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI 伺服器:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3869"/>
@@ -1082,7 +1083,13 @@ Formats:
 	hostname:port
 	IPv4-address:port
 	[IPv6-address]:port</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI 服務的可選主機名稱和埠.
+為此機器上的合理預設值留空.
+格式:
+	主機名稱:埠號
+	IPv4-位址:埠號
+	[IPv6-位址]:埠號</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3881"/>
@@ -2131,19 +2138,25 @@ Error: %2 - %3</source>
         <location filename="../Network/FileDownload.cpp" line="75"/>
         <source>Network Error - SSL/TLS support not installed, cannot fetch:
 &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>網路錯誤 - 未安裝SSL/TLS支持, 無法獲取:
+&apos;%1&apos;</translation>
     </message>
     <message>
         <location filename="../Network/FileDownload.cpp" line="87"/>
         <source>Network Error - Too many redirects:
 &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>網路錯誤 - 重定嚮太多:
+&apos;%1&apos;</translation>
     </message>
     <message>
         <location filename="../Network/FileDownload.cpp" line="101"/>
         <source>Network Error:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>網路錯誤:
+%1</translation>
     </message>
 </context>
 <context>
@@ -4880,7 +4893,8 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="5244"/>
         <source>QSO RX freq sensitivity</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>通聯接收頻率靈敏度</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5252"/>
@@ -4960,7 +4974,8 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="6203"/>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>自動</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6249"/>
@@ -5038,7 +5053,8 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="6463"/>
         <source>Hide FT8 dupe messages</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>隱藏 FT8 重復訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6471"/>
@@ -7431,7 +7447,8 @@ to ensure the signal is clean and not distorted.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4243"/>
         <source>Configuration</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>配置檔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4245"/>
@@ -9322,7 +9339,8 @@ No</source>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="32"/>
         <source>Message Creator</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>創建訊息</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="87"/>
@@ -9390,7 +9408,8 @@ No</source>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="385"/>
         <source>160 M</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>160 米</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="400"/>
@@ -9447,7 +9466,8 @@ No</source>
         <location filename="../widgets/QSYMessageCreator.ui" line="747"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1457"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>模式</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="574"/>
@@ -9461,7 +9481,8 @@ No</source>
         <location filename="../widgets/QSYMessageCreator.ui" line="1126"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1710"/>
         <source>SAVE</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>儲存</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="632"/>
@@ -9612,22 +9633,26 @@ Message</source>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1969"/>
         <source>General</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>一般</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2020"/>
         <source>Please call me by phone</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>請打電話給我</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2027"/>
         <source>Please check Ping Jockey</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>請檢查 Ping Jockey</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2034"/>
         <source>You are in the log</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>您在紀錄中</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2044"/>
@@ -9637,42 +9662,50 @@ Message</source>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2051"/>
         <source>You are not in Contest Mode</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>您不是在競賽模式中</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2058"/>
         <source>Your audio is distorted</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>您的音頻失真了</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2065"/>
         <source>Your transmitter is overmodulated</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>您的發射機被過度調制了</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2072"/>
         <source>Please check ON4KST</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>請檢查 ON4KST</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2079"/>
         <source>Please transmit above 1000 Hz</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>請在1000赫茲以上發送</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2086"/>
         <source>Check your email</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>檢查您的電子郵件</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2093"/>
         <source>Please check HB9Q Logger</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>請檢查 HB9Q Logger</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2100"/>
         <source>Please check your PC Clock</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>請檢查您的電腦時鐘</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2107"/>
@@ -9682,12 +9715,14 @@ Message</source>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2114"/>
         <source>Please QSL via LoTW</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>請 QSL 經過 LoTW</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2198"/>
         <source>Send Message</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>發送訊息</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.cpp" line="35"/>
@@ -10166,32 +10201,38 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="175"/>
         <source>ConnectionRefused</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>連接被拒絕</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="176"/>
         <source>RemoteHostClosed</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>遠端主機已關閉</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="177"/>
         <source>HostNotFound</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>未找到主機</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="178"/>
         <source>SocketAccess</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Socket訪問</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="179"/>
         <source>SocketResource</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Socket資源</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="180"/>
         <source>SocketTimeout</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Socket超時</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="181"/>
@@ -10201,32 +10242,38 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="182"/>
         <source>Network</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>網路</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="183"/>
         <source>AddressInUse</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>位址在使用</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="184"/>
         <source>SocketAddressNotAvailable</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Socket位址不可用</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="185"/>
         <source>UnsupportedSocketOperation</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>不支援的Socket操作</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="186"/>
         <source>UnfinishedSocketOperation</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>未完成的Socket操作</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="187"/>
         <source>ProxyAuthenticationRequired</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>需要代理身份驗證</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="188"/>
@@ -10236,52 +10283,62 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="189"/>
         <source>ProxyConnectionRefused</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>代理連接被拒絕</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="190"/>
         <source>ProxyConnectionClosed</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>代理連接已關閉</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="191"/>
         <source>ProxyConnectionTimeout</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>代理連接超時</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="192"/>
         <source>ProxyNotFound</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>代理未找到</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="193"/>
         <source>ProxyProtocol</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>代理協定</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="194"/>
         <source>Operation</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>操作</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="195"/>
         <source>SslInternal</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>SSL內部</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="196"/>
         <source>SslInvalidUserData</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>SSL無效用戶數據</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="197"/>
         <source>Temporary</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>臨時</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="198"/>
         <source>UnknownSocket</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>未知Socket</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="335"/>
@@ -10291,33 +10348,39 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="336"/>
         <source>TCI websocket error: %1</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI websocket 錯誤: %1</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="487"/>
         <source>TCI SDR could not be switched on</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI SDR 無法開啟</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="490"/>
         <source>TCI SDR is not switched on</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI SDR 未打開</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="497"/>
         <source>TCI RX2 could not be enabled</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI RX2  無法啟用</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="505"/>
         <source>TCI Audio could not be switched on</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI 音訊無法開啟</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="528"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1532"/>
         <source>TCI could not be opened</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI 無法開啟</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="723"/>
@@ -10330,29 +10393,34 @@ Error(%2): %3</source>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1380"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1382"/>
         <source>TCI failed to set ptt</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI 未能設定 ptt</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1389"/>
         <source>TCI should use PTT via CAT</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI 應通過 CAT 使用 PTT</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1417"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1424"/>
         <source>TCI failed set rxfreq</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI 設定接收頻率失敗</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1436"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1523"/>
         <source>TCI failed set mode</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI 設定模式失敗</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1705"/>
         <source>TCI modulator not Idle</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI 調製器不空閒</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1757"/>

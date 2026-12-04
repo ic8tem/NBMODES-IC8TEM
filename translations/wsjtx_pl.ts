@@ -7671,7 +7671,8 @@ jeśli nakłada się on na podpasma WSPR.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4243"/>
         <source>Configuration</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Konfiguracja</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4245"/>

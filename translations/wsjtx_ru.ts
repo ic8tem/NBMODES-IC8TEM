@@ -428,7 +428,8 @@
     <message>
         <location filename="../GetUserId.cpp" line="29"/>
         <source>Callsign</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Позывной</translation>
     </message>
 </context>
 <context>
@@ -1072,7 +1073,8 @@
     <message>
         <location filename="../Configuration.cpp" line="3868"/>
         <source>TCI Server:</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI сервер:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3869"/>
@@ -1082,7 +1084,13 @@ Formats:
 	hostname:port
 	IPv4-address:port
 	[IPv6-address]:port</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Опционально имя хоста и номер порта TCI сервера.
+Можно оставить поля пустыми чтобы использовать значения по умолчанию на этом компьютере.
+Поддерживаемый формат:
+	имя_хоста:порт
+	IPv4-адрес:порт
+	[IPv6-адрес]:порт</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3881"/>
@@ -1184,7 +1192,8 @@ Format:
     <message>
         <location filename="../Configuration.cpp" line="4631"/>
         <source>Error Loading CTY.DAT</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Ошибка загрузки файла CTY.DAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4684"/>
@@ -1205,7 +1214,8 @@ Format:
     <message>
         <location filename="../Configuration.cpp" line="4789"/>
         <source>Error Loading libhamlib-4.dll</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>сбой загрузки libhamlib-4.dll</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4812"/>
@@ -1219,12 +1229,16 @@ New Hamlib will be used after restart</source>
         <source>Hamlib successfully reverted 
 
 Reverted Hamlib will be used after restart</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Hamlib возвращен к предыдущей версии
+
+для использования перезагрузите программу</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4836"/>
         <source>No Hamlib update found that could be reverted</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Не найдена предыдущая версия Hamlib</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5057"/>
@@ -1664,7 +1678,8 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../WSPR/WSPRBandHopping.cpp" line="117"/>
         <source>Gray time:</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Серое время:</translation>
     </message>
 </context>
 <context>
@@ -6145,7 +6160,8 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="5244"/>
         <source>QSO RX freq sensitivity</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Чувствительность на приемной частоте QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5252"/>
@@ -6567,7 +6583,8 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="6203"/>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Авто</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6249"/>
@@ -6645,7 +6662,8 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="6463"/>
         <source>Hide FT8 dupe messages</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Скрыть повторные FT8 сообщения</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6471"/>
@@ -7457,7 +7475,8 @@ overlapping the WSPR sub-bands.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4243"/>
         <source>Configuration</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Конфигурация</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4245"/>
@@ -9785,32 +9804,38 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="175"/>
         <source>ConnectionRefused</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>ОтказаноСоединении</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="176"/>
         <source>RemoteHostClosed</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>УдаленныйХостЗакрыт</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="177"/>
         <source>HostNotFound</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>ХостНеНайден</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="178"/>
         <source>SocketAccess</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>СокетДоступ</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="179"/>
         <source>SocketResource</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>СокетРесурс</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="180"/>
         <source>SocketTimeout</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>СокетТаймаут</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="181"/>
@@ -9820,32 +9845,38 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="182"/>
         <source>Network</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Сеть</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="183"/>
         <source>AddressInUse</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>АдресИспользуется</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="184"/>
         <source>SocketAddressNotAvailable</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>СокетАдресНедоступен</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="185"/>
         <source>UnsupportedSocketOperation</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>СокетОперацияНеПоддерживается</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="186"/>
         <source>UnfinishedSocketOperation</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>СокетОперацияНезавершена</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="187"/>
         <source>ProxyAuthenticationRequired</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>ТребуетсяПроксиАутенфикация</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="188"/>
@@ -9855,52 +9886,62 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="189"/>
         <source>ProxyConnectionRefused</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>ОтказВПроксиСоединении</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="190"/>
         <source>ProxyConnectionClosed</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>ПроксиСоединениеЗакрыто</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="191"/>
         <source>ProxyConnectionTimeout</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>ТаймаутПроксиСоединения</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="192"/>
         <source>ProxyNotFound</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>ПроксиНеНайден</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="193"/>
         <source>ProxyProtocol</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>ПроксиПротокол</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="194"/>
         <source>Operation</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Работа</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="195"/>
         <source>SslInternal</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>SslВнутренний</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="196"/>
         <source>SslInvalidUserData</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>SslНеверныеДанныеПользователя</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="197"/>
         <source>Temporary</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Временный</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="198"/>
         <source>UnknownSocket</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>НеизвестныйСокет</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="335"/>
@@ -9910,33 +9951,39 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="336"/>
         <source>TCI websocket error: %1</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI websocket ошибка: %1</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="487"/>
         <source>TCI SDR could not be switched on</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Невозможно включить TCI SDR</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="490"/>
         <source>TCI SDR is not switched on</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI SDR не включен</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="497"/>
         <source>TCI RX2 could not be enabled</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI: сбой включения управления RX2</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="505"/>
         <source>TCI Audio could not be switched on</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Невозможно включить TCI звук</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="528"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1532"/>
         <source>TCI could not be opened</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Невозможно открыть TCI</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="723"/>
@@ -9949,29 +9996,34 @@ Error(%2): %3</source>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1380"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1382"/>
         <source>TCI failed to set ptt</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Сбой управления PTT через TCI</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1389"/>
         <source>TCI should use PTT via CAT</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI должен использовать PTT через CAT</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1417"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1424"/>
         <source>TCI failed set rxfreq</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Сбой установки RX частоты через TCI</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1436"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1523"/>
         <source>TCI failed set mode</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Сбой установки вида модуляции через TCI</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1705"/>
         <source>TCI modulator not Idle</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI модулятор уже используется</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1757"/>
@@ -10131,12 +10183,14 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/widegraph.ui" line="372"/>
         <source>Bars</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Границы</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="385"/>
         <source>Freq</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Частота</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="411"/>
@@ -10651,7 +10705,8 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="451"/>
         <source> seconds</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation> секунд</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="480"/>
@@ -11341,7 +11396,8 @@ both here.</source>
         <location filename="../Configuration.ui" line="1491"/>
         <location filename="../Configuration.ui" line="1523"/>
         <source>Update Hamlib</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Обновить Hamlib</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1497"/>
@@ -11356,17 +11412,20 @@ both here.</source>
     <message>
         <location filename="../Configuration.ui" line="1507"/>
         <source>Revert Update</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Откат обновления</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1532"/>
         <source>In use:</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Используется:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1552"/>
         <source>Backed up:</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>В резерве:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1568"/>
@@ -12956,7 +13015,8 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="4984"/>
         <source>Filters</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Фильтры</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5013"/>

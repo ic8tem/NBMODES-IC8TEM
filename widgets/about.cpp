@@ -39,6 +39,7 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
     "VK7MO, VR2UPU, W3DJS, W4TI, W4TV, and W9MDB.<br /><br />"
     "<b>Altri codici e idee, con i loro autori</b><br />"
     "JTDX (decoder FT8 multithread ft8var) &mdash; UA3DJY, ES1JA e team JTDX, GPLv3<br />"
+    "Traduzioni dell'interfaccia (fr, pt, pt-BR, sv, tr, et, hr, lv e parte delle altre) dai traduttori di JTDX 2.2.160-rc9, GPLv3<br />"
     "<b>Decoder LDPC(174,91)</b><br />"
     "Codice LDPC e CRC-14 del protocollo FT8: Steve Franke, K9AN, e Joe Taylor, K1JT (QEX);<br />"
     "decoder BP e OSD di WSJT-X (K9AN, K1JT) e varianti JTDX (UA3DJY);<br />"

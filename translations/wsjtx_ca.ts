@@ -1069,7 +1069,8 @@
     <message>
         <location filename="../Configuration.cpp" line="3868"/>
         <source>TCI Server:</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Servidor TCI:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3869"/>
@@ -1079,7 +1080,13 @@ Formats:
 	hostname:port
 	IPv4-address:port
 	[IPv6-address]:port</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Nom d&apos;amfitrió i port opcional del servei TCI.
+Deixa-ho en blanc per obtenir un valor predeterminat raonable en aquesta màquina.
+Formats:
+	nom d&apos;amfitrió:port
+	Adreça-IPv4:port
+	[Adreça-IPv6]:port</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3881"/>
@@ -1181,7 +1188,8 @@ Format:
     <message>
         <location filename="../Configuration.cpp" line="4631"/>
         <source>Error Loading CTY.DAT</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Error en llegir CTY.DAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4684"/>
@@ -1202,14 +1210,18 @@ Format:
     <message>
         <location filename="../Configuration.cpp" line="4789"/>
         <source>Error Loading libhamlib-4.dll</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Error en carregar libhamlib-4.dll</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4812"/>
         <source>Hamlib Update successful 
 
 New Hamlib will be used after restart</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Actualització de Hamlib correcta 
+
+El nou Hamlib s&apos;utilitzarà després del reinici</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4831"/>
@@ -1221,7 +1233,8 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="4836"/>
         <source>No Hamlib update found that could be reverted</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>No s&apos;ha trobat cap actualització de Hamlib que es pugui revertir</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5057"/>
@@ -6237,7 +6250,8 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="5244"/>
         <source>QSO RX freq sensitivity</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Sensibilitat de freqüència QSO RX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5252"/>
@@ -6741,7 +6755,8 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="6463"/>
         <source>Hide FT8 dupe messages</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Amagar els missatges de FT8 duplicats</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6471"/>
@@ -7558,7 +7573,8 @@ overlapping the WSPR sub-bands.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4243"/>
         <source>Configuration</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Configuració</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4245"/>
@@ -9043,7 +9059,8 @@ No</source>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="32"/>
         <source>Message Creator</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Creador de missatges</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="87"/>
@@ -9182,7 +9199,8 @@ No</source>
         <location filename="../widgets/QSYMessageCreator.ui" line="1126"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1710"/>
         <source>SAVE</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>DESA</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="632"/>
@@ -9338,17 +9356,20 @@ Message</source>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2020"/>
         <source>Please call me by phone</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Si us plau, truca&apos;m per fonia</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2027"/>
         <source>Please check Ping Jockey</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Si us plau, comprova Ping Jockey</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2034"/>
         <source>You are in the log</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Estàs al log</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2044"/>
@@ -9358,42 +9379,50 @@ Message</source>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2051"/>
         <source>You are not in Contest Mode</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>No estàs en mode concurs</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2058"/>
         <source>Your audio is distorted</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>El teu àudio està distorsionat</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2065"/>
         <source>Your transmitter is overmodulated</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>El teu transmissor està sobremodulat</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2072"/>
         <source>Please check ON4KST</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Si us plau, comprova ON4KST</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2079"/>
         <source>Please transmit above 1000 Hz</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Transmet per sobre de 1000 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2086"/>
         <source>Check your email</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Comprova el teu correu electrònic</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2093"/>
         <source>Please check HB9Q Logger</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Comprova HB9Q Logger</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2100"/>
         <source>Please check your PC Clock</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Comprova el rellotge del teu ordinador</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2107"/>
@@ -9403,12 +9432,14 @@ Message</source>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2114"/>
         <source>Please QSL via LoTW</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Si us plau, QSL mitjançant LoTW</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2198"/>
         <source>Send Message</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Enviar missatge</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.cpp" line="35"/>
@@ -9887,32 +9918,38 @@ Error(%2): %3</translation>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="175"/>
         <source>ConnectionRefused</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Connexió rebutjada</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="176"/>
         <source>RemoteHostClosed</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Amfitrió remot tancat</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="177"/>
         <source>HostNotFound</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Amfitrió no trobat</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="178"/>
         <source>SocketAccess</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Accés al sòcol</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="179"/>
         <source>SocketResource</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Recurs de sòcol</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="180"/>
         <source>SocketTimeout</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Temps d&apos;espera del sòcol</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="181"/>
@@ -9922,32 +9959,38 @@ Error(%2): %3</translation>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="182"/>
         <source>Network</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Xarxa</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="183"/>
         <source>AddressInUse</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Adreça en ús</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="184"/>
         <source>SocketAddressNotAvailable</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>L&apos;adreça del sòcol no està disponible</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="185"/>
         <source>UnsupportedSocketOperation</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Operació de sòcol no admesa</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="186"/>
         <source>UnfinishedSocketOperation</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Operació de socket sense acabar</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="187"/>
         <source>ProxyAuthenticationRequired</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Es requereix autenticació de servidor intermediari</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="188"/>
@@ -9957,52 +10000,62 @@ Error(%2): %3</translation>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="189"/>
         <source>ProxyConnectionRefused</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>S&apos;ha rebutjat la connexió de servidor intermediari</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="190"/>
         <source>ProxyConnectionClosed</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Connexió del servidor intermediari tancada</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="191"/>
         <source>ProxyConnectionTimeout</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Temps d&apos;espera de connexió de servidor intermediari</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="192"/>
         <source>ProxyNotFound</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>No s&apos;ha trobat el servidor intermediari</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="193"/>
         <source>ProxyProtocol</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Protocol intermediari (Proxy)</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="194"/>
         <source>Operation</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Operació</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="195"/>
         <source>SslInternal</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Ssl intern</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="196"/>
         <source>SslInvalidUserData</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Dades d&apos;usuari SSL no vàlids</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="197"/>
         <source>Temporary</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Temporal</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="198"/>
         <source>UnknownSocket</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Socket desconegut</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="335"/>
@@ -10012,33 +10065,39 @@ Error(%2): %3</translation>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="336"/>
         <source>TCI websocket error: %1</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Error de connexió web TCI: %1</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="487"/>
         <source>TCI SDR could not be switched on</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>No s&apos;ha pogut activar el TCI SDR</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="490"/>
         <source>TCI SDR is not switched on</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>no està activat el TCI SDR</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="497"/>
         <source>TCI RX2 could not be enabled</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>no s&apos;ha pogut activar el TCI RX2</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="505"/>
         <source>TCI Audio could not be switched on</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>No s&apos;ha pogut activar l&apos;àudio TCI</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="528"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1532"/>
         <source>TCI could not be opened</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>No s&apos;ha pogut obrir el TCI</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="723"/>
@@ -10051,29 +10110,34 @@ Error(%2): %3</translation>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1380"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1382"/>
         <source>TCI failed to set ptt</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>no ha pogut configurar el ptt TCI</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1389"/>
         <source>TCI should use PTT via CAT</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI s&apos;ha d’utilitzar PTT mitjançant CAT</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1417"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1424"/>
         <source>TCI failed set rxfreq</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI ha fallat en establir la freqüència de RX</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1436"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1523"/>
         <source>TCI failed set mode</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>ha fallat en el mode de configuració TCI</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1705"/>
         <source>TCI modulator not Idle</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Modulador TCI no inactiu</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1757"/>
@@ -10233,7 +10297,8 @@ Error(%2): %3</translation>
     <message>
         <location filename="../widgets/widegraph.ui" line="372"/>
         <source>Bars</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Barres</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="385"/>
@@ -10747,7 +10812,8 @@ període tranquil quan es fa la descodificació.</translation>
     <message>
         <location filename="../Configuration.ui" line="451"/>
         <source> seconds</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation> segons</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="480"/>
@@ -11124,7 +11190,8 @@ uns pocs, particularment alguns equips de Kenwood, ho requereixen.</translation>
         <location filename="../Configuration.ui" line="1491"/>
         <location filename="../Configuration.ui" line="1523"/>
         <source>Update Hamlib</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Actualitza Hamlib</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1497"/>
@@ -11139,17 +11206,20 @@ uns pocs, particularment alguns equips de Kenwood, ho requereixen.</translation>
     <message>
         <location filename="../Configuration.ui" line="1507"/>
         <source>Revert Update</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Revertir l&apos;actualització</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1532"/>
         <source>In use:</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>En ús:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1552"/>
         <source>Backed up:</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Còpia de seguretat:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1568"/>
@@ -13067,7 +13137,8 @@ Fes clic amb el botó dret per a les opcions d&apos;inserció i eliminació.</tr
     <message>
         <location filename="../Configuration.ui" line="4984"/>
         <source>Filters</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Filtres</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5013"/>

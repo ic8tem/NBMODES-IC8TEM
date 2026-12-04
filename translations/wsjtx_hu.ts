@@ -5224,7 +5224,8 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="5244"/>
         <source>QSO RX freq sensitivity</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Érzékenység a vételi frekvencián</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5252"/>
@@ -5484,7 +5485,8 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="6203"/>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Automatikus</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6249"/>
@@ -5562,7 +5564,8 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="6463"/>
         <source>Hide FT8 dupe messages</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>FT8 dupla üzenetek elrejtése</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6471"/>
@@ -7599,7 +7602,8 @@ már szerepel a CALL3.TXT ben, szeretné ezt kicserélni?</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4243"/>
         <source>Configuration</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Konfiguráció</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4245"/>
@@ -9074,14 +9078,16 @@ No</source>
         <location filename="../widgets/QSYMessageCreator.ui" line="747"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1457"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Üzemmód</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="574"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="726"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1958"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Sáv</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="614"/>
@@ -10139,12 +10145,14 @@ Hiba(%2): %3</translation>
     <message>
         <location filename="../widgets/widegraph.ui" line="372"/>
         <source>Bars</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Sávjelzők</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="385"/>
         <source>Freq</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Frekvencia</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="411"/>
@@ -10653,7 +10661,8 @@ időszakban kerül elküldésre, amikor a dekódolás megtörtént.</translation
     <message>
         <location filename="../Configuration.ui" line="451"/>
         <source> seconds</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation> másodperc</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="480"/>
@@ -12962,7 +12971,8 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="4984"/>
         <source>Filters</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Szűrők</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5013"/>

@@ -91,10 +91,24 @@ L10nLoader::L10nLoader (QApplication * app, QLocale const& locale, QString const
   // Install base catalogs first so regional catalogs can override individual strings.
   m_->load_translator ("wsjtx_" + base_language, translations_dir);
   m_->load_translator (selected_locale, "wsjtx", "_", translations_dir);
+  // IC8TEM-Claude (4/12, L2a): Qt mette «pt» prima di «pt-BR» negli uiLanguages di pt_BR, quindi una
+  // scelta esplicita come pt_BR caricava solo wsjtx_pt (portoghese europeo). Il catalogo esatto della
+  // scelta si installa per ultimo, cosi' vince sugli altri.
+  QString exact_override {language_override};
+  exact_override.replace ('-', '_');
+  bool const regional_override = exact_override.contains ('_');
+  if (regional_override)
+    {
+      m_->load_translator ("wsjtx_" + exact_override, translations_dir);
+    }
 
   // Local catalogs let translators preview only the selected interface language.
   m_->load_translator ("wsjtx_" + base_language);
   m_->load_translator (selected_locale, "wsjtx", "_");
+  if (regional_override)
+    {
+      m_->load_translator ("wsjtx_" + exact_override);
+    }
 }
 
 L10nLoader::~L10nLoader ()

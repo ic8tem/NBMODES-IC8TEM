@@ -672,12 +672,20 @@ set (LANGUAGES
   ja				# Japanese
   #no				# Norwegian
   pl				# Polish
-  #pt				# Portuguese
   ru				# Russian
-  #sv				# Swedish
   uk				# Ukrainian
   zh				# Chinese
   zh_TW				# Chinese traditional
+  # NBMODES-IC8TEM (L2a, 4/12): lingue nuove dalle traduzioni di JTDX 2.2.160-rc9
+  # (tools/import-jtdx-translations.py): parziali, il resto resta in inglese
+  et				# Estonian
+  fr				# French
+  hr				# Croatian
+  lv				# Latvian
+  pt				# Portuguese
+  pt_BR				# Portuguese (Brazil)
+  sv				# Swedish
+  tr				# Turkish
   )
 foreach (lang_ ${LANGUAGES})
   file (TO_NATIVE_PATH ${CMAKE_SOURCE_DIR}/translations/wsjtx_${lang_}.ts ts_)

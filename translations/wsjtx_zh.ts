@@ -7850,7 +7850,8 @@ to ensure the signal is clean and not distorted.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4243"/>
         <source>Configuration</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>配置档</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4245"/>

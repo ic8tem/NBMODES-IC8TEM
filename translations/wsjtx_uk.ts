@@ -291,7 +291,8 @@
     <message>
         <location filename="../models/Bands.cpp" line="139"/>
         <source>Band name</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Діапазон</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="140"/>
@@ -410,7 +411,8 @@
     <message>
         <location filename="../GetUserId.cpp" line="29"/>
         <source>Callsign</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Кличний сигнал</translation>
     </message>
 </context>
 <context>
@@ -1358,22 +1360,27 @@ Reverted Hamlib will be used after restart</source>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="75"/>
         <source>Failed to connect to DX Lab Suite Commander
 </source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Помилка  підключення до DX Lab Suite Commander
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="131"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly reading frequency: </source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>DX Lab Suite Commander невірно &apos; реагує на скановану частоту: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="178"/>
         <source>DX Lab Suite Commander sent an unrecognised TX state: </source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>DX Lab Suite Commander відправив нерозпізнаний стан TX: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="184"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling TX status: </source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>DX Lab Suite Commander не відповів&apos; правильно, опитуючи статус TX: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="192"/>
@@ -1385,27 +1392,32 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="274"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling frequency: </source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>DX Lab Suite Commander не відповідав&apos; правильно на частоту запитів: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="295"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling TX frequency: </source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>DX Lab Suite Commander не відповідав&apos; правильно, опитуючи частоту передачі: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="314"/>
         <source>DX Lab Suite Commander sent an unrecognised split state: </source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>DX Lab Suite Commander відправив нерозпізнаний стан split: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="320"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling split status: </source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>DX Lab Suite Commander не відповідав вірно, опитуючи статус  split: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="376"/>
         <source>DX Lab Suite Commander sent an unrecognised mode: &quot;</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>DX Lab Suite Commander відправив нерозпізнаний режим: &quot;</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="383"/>
@@ -1416,7 +1428,9 @@ or contact DXLab support at DXLab@groups.io.</source>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="397"/>
         <source>DX Lab Suite Commander send command failed
 </source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Команда з DX Lab Suite Commander не виконана
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="409"/>
@@ -1428,17 +1442,21 @@ or contact DXLab support at DXLab@groups.io.</source>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="426"/>
         <source>DX Lab Suite Commander send command &quot;%1&quot; read reply failed: %2
 </source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>На команду з DX Lab Suite Commander &quot;%1&quot; не вдалося отримати відповідь:%2
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="437"/>
         <source>DX Lab Suite Commander retries exhausted sending command &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>DX Lab Suite Commander повторює видану команду &quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="495"/>
         <source>DX Lab Suite Commander sent an unrecognized frequency</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>DX Lab Suite Commander відправив некоректну частоту</translation>
     </message>
 </context>
 <context>
@@ -1596,18 +1614,21 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../WFPalette.cpp" line="207"/>
         <source>Insert &amp;after ...</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Вставити &amp;після ...</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="222"/>
         <source>Import Palette</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Імпорт  палітри</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="222"/>
         <location filename="../WFPalette.cpp" line="240"/>
         <source>Palettes (*.pal)</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Палітри (*.pal)</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="232"/>
@@ -1617,7 +1638,8 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../WFPalette.cpp" line="240"/>
         <source>Export Palette</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Експорт  палітри</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="267"/>
@@ -1635,7 +1657,8 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../WSPR/WSPRBandHopping.cpp" line="117"/>
         <source>Gray time:</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Сірий час:</translation>
     </message>
 </context>
 <context>
@@ -1654,14 +1677,17 @@ or contact DXLab support at DXLab@groups.io.</source>
         <location filename="../SampleDownloader/Directory.cpp" line="115"/>
         <location filename="../SampleDownloader/Directory.cpp" line="191"/>
         <source>URL Error</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Помилка URL</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="116"/>
         <location filename="../SampleDownloader/Directory.cpp" line="192"/>
         <source>Invalid URL:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Помилковий URL:
+&quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="134"/>
@@ -1672,53 +1698,64 @@ or contact DXLab support at DXLab@groups.io.</source>
         <location filename="../SampleDownloader/Directory.cpp" line="227"/>
         <location filename="../SampleDownloader/Directory.cpp" line="234"/>
         <source>JSON Error</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Помилка  JSON</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="135"/>
         <source>Contents file syntax error %1 at character offset %2</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Синтаксична помилка %1 файла контента при зміщенні символа %2</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="142"/>
         <source>Contents file top level must be a JSON array</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Верхній рівень файла контента повинен бути масивом JSON</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="153"/>
         <source>File System Error</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Помилка файлової системи</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="154"/>
         <source>Failed to open &quot;%1&quot;
 Error: %2 - %3</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Не вдалося відкрити &quot;%1&quot;
+Помилка: %2 - %3</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="210"/>
         <source>Contents entries must be a JSON array</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Записи контенту мають  бути  масивом JSON</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="216"/>
         <source>Contents entries must have a valid type</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Записи контенту повинні мати допустимий тип</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="222"/>
         <source>Contents entries must have a valid name</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Зміст  записів повинен мати правильне ім&quot;я</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="228"/>
         <source>Contents entries must be JSON objects</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Записи контенту повинні бути об&quot;єктами JSON</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="235"/>
         <source>Contents directories must be relative and within &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Каталоги контенту повинні бути відносними та  находитися в межах &quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="321"/>
@@ -1728,7 +1765,8 @@ Error: %2 - %3</source>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="321"/>
         <source>Authentication required</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Потрібна  аутентификація</translation>
     </message>
 </context>
 <context>
@@ -1833,7 +1871,8 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/EmulateSplitTransceiver.cpp" line="61"/>
         <source>Emulated split mode requires rig to be in simplex mode</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Емульований режим split вимагає, щоб трансивер був  у  сімплексному режимі</translation>
     </message>
 </context>
 <context>
@@ -2457,7 +2496,8 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Configuration.cpp" line="360"/>
         <source>&amp;Mode:</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>&amp;Мода:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="361"/>
@@ -2724,60 +2764,73 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="113"/>
         <source>Failed to connect to Ham Radio Deluxe
 </source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Помилка зв&quot;язку з Ham Radio Deluxe
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="122"/>
         <source>Failed to open file &quot;%1&quot;: %2.</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Помилка відкриття  файла &quot;%1&quot;: %2.</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="137"/>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="159"/>
         <source>Ham Radio Deluxe: no rig found</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Ham Radio Deluxe:  трансівер не виявлено</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="381"/>
         <source>Ham Radio Deluxe: rig doesn&apos;t support mode</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Ham Radio Deluxe: трансівер не підтримує  режим</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="400"/>
         <source>Ham Radio Deluxe: sent an unrecognised mode</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Ham Radio Deluxe: відправив невідомий режим</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="435"/>
         <source>Ham Radio Deluxe: item not found in %1 dropdown list</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Ham Radio Deluxe: елемент не знайдено у списку %1</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="479"/>
         <source>Ham Radio Deluxe: button not available</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Ham Radio Deluxe: кнопка недоступна</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="845"/>
         <source>Ham Radio Deluxe didn&apos;t respond as expected</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Ham Radio Deluxe некоректно відповів</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="989"/>
         <source>Ham Radio Deluxe: rig has disappeared or changed</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Ham Radio Deluxe: трансівер вимкнуто або змінено</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1004"/>
         <source>Ham Radio Deluxe send command &quot;%1&quot; failed %2
 </source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Ham Radio Deluxe відправити команду &quot;%1&quot; не вдалося %2
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1017"/>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1030"/>
         <source>Ham Radio Deluxe: failed to write command &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Ham Radio Deluxe: не  вдалося записати команду &quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1057"/>
@@ -2788,7 +2841,9 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1105"/>
         <source>Ham Radio Deluxe failed to reply to command &quot;%1&quot; %2
 </source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Ham Radio Deluxe не відповів на команду &quot;%1&quot; %2
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1115"/>
@@ -2798,7 +2853,8 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1128"/>
         <source>Ham Radio Deluxe didn&apos;t respond to command &quot;%1&quot; as expected</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Ham Radio Deluxe не відповідає на команду &quot;%1&quot;  як  очікувалось</translation>
     </message>
 </context>
 <context>
@@ -2806,99 +2862,117 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="314"/>
         <source>Hamlib error: %1 while %2</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Помилка Hamlib %1 поки %2</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="323"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="744"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1114"/>
         <source>getting current VFO</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>вибір  поточного VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="335"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="714"/>
         <source>setting current VFO</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Встановлення поточного VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="358"/>
         <source>setting a configuration item</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>налаштування елементів  конфігурації</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="369"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="371"/>
         <source>getting a configuration item</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>зчитування елементів конфигурації</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="385"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="433"/>
         <source>Hamlib initialisation error</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Помилка  ініциалізації Hamlib</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="493"/>
         <source>Unsupported CAT type</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Не підтримуваний тип CAT</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="564"/>
         <source>Hamlib settings file error: %1 at character offset %2</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Помилка файла налаштувань Hamlib : %1 зі зміщенням символа %2</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="570"/>
         <source>Hamlib settings file error: top level must be a JSON object</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Помилка  файла налаштувань Hamlib: верхній рівень має бути об&quot;єктом JSON</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="582"/>
         <source>Hamlib settings file error: config must be a JSON object</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Помилка файла налаштувань Hamlib: config має бути об&quot;єктом JSON</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="606"/>
         <source>opening connection to rig</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>поточне з&quot;єднання з трансівером</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="656"/>
         <source>getting current frequency</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>отримання поточної частоти</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="660"/>
         <source>getting current mode</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>отримання поточного режиму</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="689"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="709"/>
         <source>exchanging VFOs</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>обмін VFOs</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="697"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1167"/>
         <source>getting other VFO frequency</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>отримання частоти іншого VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="701"/>
         <source>getting other VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>отримання режиму іншого VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="723"/>
         <source>getting frequency</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Отримання частоти</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="727"/>
         <source>getting mode</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Отримання моди</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="795"/>
@@ -2906,7 +2980,8 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="817"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1149"/>
         <source>getting current VFO frequency</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>отримання частоти поточного VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="801"/>
@@ -2916,7 +2991,8 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="895"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="967"/>
         <source>setting frequency</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>встановлення частоти</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="885"/>
@@ -2924,7 +3000,8 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1067"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1080"/>
         <source>getting current VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>отримання режиму поточного VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="891"/>
@@ -2933,55 +3010,65 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1073"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1086"/>
         <source>setting current VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>встановлення режиму поточного VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="954"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1038"/>
         <source>setting/unsetting split mode</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>встановити/скасувати режим split</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="965"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1020"/>
         <source>setting split mode</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>встановити режим split</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1008"/>
         <source>setting split TX frequency and mode</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>встановити split для частоти та моди TX</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1013"/>
         <source>setting split TX frequency</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>встановити split для частоти TX</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1091"/>
         <source>getting split TX VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>отримання режиму split TX VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1098"/>
         <source>setting split TX VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>встановлення split режиму TX VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1204"/>
         <source>getting PTT state</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>отримання  статусу  PTT</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1273"/>
         <source>setting PTT on</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>активація PTT</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1282"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1311"/>
         <source>setting PTT off</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>деактивація PTT</translation>
     </message>
 </context>
 <context>
@@ -5795,7 +5882,8 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4426"/>
         <source>Tx Next</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Наступний Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4453"/>
@@ -7109,7 +7197,8 @@ WSJT-X не працюватиме в режимі експедиції
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4243"/>
         <source>Configuration</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Конфигурація</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4245"/>
@@ -8498,7 +8587,8 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../Transceiver/PollingTransceiver.cpp" line="186"/>
         <source>Unexpected rig error</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Непередбачувана помилка  трансівера</translation>
     </message>
 </context>
 <context>
@@ -8516,12 +8606,14 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../WFPalette.cpp" line="56"/>
         <source>Too many colours in palette.</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Забагато  кольорів  у  палітрі.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="79"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; too many colors.</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Помилка зчитування палітри водоспаду &quot;%1:%2&quot; забагато кольорів.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="85"/>
@@ -9081,7 +9173,8 @@ Message</source>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="296"/>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="307"/>
         <source>File System Error</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Помилка  файлової  системи</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="40"/>
@@ -9089,13 +9182,19 @@ Message</source>
 &quot;%1&quot;
 to: &quot;%2&quot;
 Error(%3): %4</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Неможливо перейменувати файл :
+&quot;%1&quot;
+to: &quot;%2&quot;
+Помилка(%3): %4</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="111"/>
         <source>Cannot delete file:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Неможливо видалити  файл:
+&quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="192"/>
@@ -9107,18 +9206,22 @@ Error(%3): %4</source>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="193"/>
         <source>Too many redirects: %1</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Забагато перенаправлень : %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="205"/>
         <source>Redirect not followed: %1</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Перенаправлення не виконано %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="234"/>
         <source>Cannot commit changes to:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Неможливо зафіксувати зміни у:
+&quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="284"/>
@@ -9138,7 +9241,10 @@ Error(%2): %3</source>
         <source>Cannot write to file:
 &quot;%1&quot;
 Error(%2): %3</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Неможливо  записати у файл:
+&quot;%1&quot;
+Помилка(%2): %3</translation>
     </message>
 </context>
 <context>
@@ -9147,7 +9253,8 @@ Error(%2): %3</source>
         <location filename="../SampleDownloader.cpp" line="91"/>
         <location filename="../SampleDownloader.cpp" line="101"/>
         <source>Download Samples</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Завантажити приклади</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="104"/>
@@ -9195,17 +9302,20 @@ Error(%2): %3</source>
     <message>
         <location filename="../Audio/soundin.cpp" line="46"/>
         <source>An error opening the audio input device has occurred.</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Помилка при відкритті пристрою  введення  звуку.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="51"/>
         <source>An error occurred during read from the audio input device.</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Помилка  зчитування  з пристрою  введення звуку.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="56"/>
         <source>Non-recoverable error, audio input device not usable at this time.</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Невідновлювана помилка, звуковий пристрій  введення звуку не використовується.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="117"/>
@@ -9215,17 +9325,20 @@ Error(%2): %3</source>
     <message>
         <location filename="../Audio/soundin.cpp" line="123"/>
         <source>Requested input audio format is not supported on device.</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Запитуваний  формат вхідного звукового сигналу не підтримується  на цьому пристрої.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="157"/>
         <source>Failed to initialize audio sink device</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Не вдалося ініціалізувати звуковий пристрій</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="197"/>
         <source>Idle</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Очікування</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="202"/>
@@ -9235,22 +9348,26 @@ Error(%2): %3</source>
     <message>
         <location filename="../Audio/soundin.cpp" line="206"/>
         <source>Suspended</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Призупинено</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="211"/>
         <source>Interrupted</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Перервано</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="218"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Помилка</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="222"/>
         <source>Stopped</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Зупинено</translation>
     </message>
 </context>
 <context>
@@ -9258,17 +9375,20 @@ Error(%2): %3</source>
     <message>
         <location filename="../Audio/soundout.cpp" line="55"/>
         <source>An error opening the audio output device has occurred.</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Помилка  при відкриванні звукової  карти.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="59"/>
         <source>An error occurred during write to the audio output device.</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Помилка  запису інформації в звукову карту.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="63"/>
         <source>Audio data not being fed to the audio output device fast enough.</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Аудіодані  не транслюються  на звукову карту  достатньо швидко.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="67"/>
@@ -9278,12 +9398,14 @@ Error(%2): %3</source>
     <message>
         <location filename="../Audio/soundout.cpp" line="102"/>
         <source>Requested output audio format is not valid.</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Запитуваний вихідний   аудіоформат недійсний.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="107"/>
         <source>Requested output audio format is not supported on device.</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Запитуваний формат виводу звука не підтримується на пристрої.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="134"/>
@@ -9304,32 +9426,38 @@ Error(%2): %3</source>
     <message>
         <location filename="../Audio/soundout.cpp" line="308"/>
         <source>Idle</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Очікування</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="313"/>
         <source>Sending</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Відправка</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="318"/>
         <source>Suspended</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Призупинено</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="323"/>
         <source>Interrupted</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Перерваний</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="330"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Помилка</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="334"/>
         <source>Stopped</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Зупинка</translation>
     </message>
 </context>
 <context>
@@ -9355,7 +9483,8 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.cpp" line="462"/>
         <source>&amp;Band:</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>&amp;Діапазон:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="463"/>
@@ -9373,7 +9502,8 @@ Error(%2): %3</source>
     <message>
         <location filename="../models/StationList.cpp" line="302"/>
         <source>Band name</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Назва  діапазону</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="328"/>
@@ -9393,7 +9523,8 @@ Error(%2): %3</source>
     <message>
         <location filename="../models/StationList.cpp" line="373"/>
         <source>Offset</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Зміщення</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="374"/>
@@ -9406,32 +9537,38 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="175"/>
         <source>ConnectionRefused</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Відмова  в  з”єднанні</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="176"/>
         <source>RemoteHostClosed</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Віддалений Хост закрито</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="177"/>
         <source>HostNotFound</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Хост не знайдено</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="178"/>
         <source>SocketAccess</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Сокет Доступ</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="179"/>
         <source>SocketResource</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Сокет Ресурс</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="180"/>
         <source>SocketTimeout</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Сокет Таймаут</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="181"/>
@@ -9441,32 +9578,38 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="182"/>
         <source>Network</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Мережа</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="183"/>
         <source>AddressInUse</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Адреса  використовується</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="184"/>
         <source>SocketAddressNotAvailable</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Сокет адреси  недоступний</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="185"/>
         <source>UnsupportedSocketOperation</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Сокет Операція не підтримується</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="186"/>
         <source>UnfinishedSocketOperation</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Сокет Операція  не завершена</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="187"/>
         <source>ProxyAuthenticationRequired</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Потрібна  Проксі  аутентификація</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="188"/>
@@ -9476,52 +9619,62 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="189"/>
         <source>ProxyConnectionRefused</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Відмова в Проксі з”єднанні</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="190"/>
         <source>ProxyConnectionClosed</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Проксі  з”єднання  закрито</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="191"/>
         <source>ProxyConnectionTimeout</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Таймаут Проксі  з”єднання</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="192"/>
         <source>ProxyNotFound</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Проксі не знайдено</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="193"/>
         <source>ProxyProtocol</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Проксі  Протокол</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="194"/>
         <source>Operation</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Робота</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="195"/>
         <source>SslInternal</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>SslВнутрішній</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="196"/>
         <source>SslInvalidUserData</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Невірні дані користувача</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="197"/>
         <source>Temporary</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Тимчасовий</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="198"/>
         <source>UnknownSocket</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Невідомий Сокет</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="335"/>
@@ -9531,33 +9684,39 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="336"/>
         <source>TCI websocket error: %1</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI websocket помилка: %1</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="487"/>
         <source>TCI SDR could not be switched on</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Неможливо ввімкнути  TCI SDR</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="490"/>
         <source>TCI SDR is not switched on</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI SDR не ввімкнуто</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="497"/>
         <source>TCI RX2 could not be enabled</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI: збій  вмикання  управління RX2</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="505"/>
         <source>TCI Audio could not be switched on</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Неможливо ввімкнути  TCI звук</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="528"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1532"/>
         <source>TCI could not be opened</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Неможливо відкрити  TCI</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="723"/>
@@ -9570,29 +9729,34 @@ Error(%2): %3</source>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1380"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1382"/>
         <source>TCI failed to set ptt</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Збій  управління PTT через TCI</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1389"/>
         <source>TCI should use PTT via CAT</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI повинен  використовувати  PTT через CAT</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1417"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1424"/>
         <source>TCI failed set rxfreq</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Збій  встановлення  RX частот через TCI</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1436"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1523"/>
         <source>TCI failed set mode</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Збій  встановлення  вида модуляції  через TCI</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1705"/>
         <source>TCI modulator not Idle</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>TCI модулятор вже використовується?</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1757"/>
@@ -9610,7 +9774,8 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TransceiverBase.cpp" line="14"/>
         <source>Unexpected rig error</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Непедбачувана помилка  трансівера</translation>
     </message>
 </context>
 <context>
@@ -10477,7 +10642,8 @@ or bandwidth is selected).</source>
     <message>
         <location filename="../Configuration.ui" line="973"/>
         <source>Baud Rate:</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Швидкість:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="989"/>
@@ -10609,7 +10775,8 @@ or bandwidth is selected).</source>
     <message>
         <location filename="../Configuration.ui" line="1187"/>
         <source>XON/XOFF</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
+        <translation>Програмне</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1197"/>
