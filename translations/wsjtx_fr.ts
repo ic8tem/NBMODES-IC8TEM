@@ -188,7 +188,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="68"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit takes place on sked frequency and receive frequency is  corrected for own echoes. &lt;/p&gt;&lt;p&gt;This mode can be used for calling CQ, or when using Echo mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;L&apos;émission a lieu sur la fréquence de sked et la fréquence de réception est corrigée pour vos propres échos. &lt;/p&gt;&lt;p&gt;Ce mode peut servir pour lancer appel (CQ) ou en mode Echo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;L&apos;émission a lieu sur la fréquence de sked et la fréquence de réception est corrigée pour vos propres échos. &lt;/p&gt;&lt;p&gt;Ce mode peut servir pour lancer un appel (CQ) ou en mode Echo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="71"/>
@@ -1338,7 +1338,7 @@ Formats :
         <location filename="../Configuration.cpp" line="4857"/>
         <source>USB Device:</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Périphérique USB:</translation>
+        <translation>Périphérique USB :</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4858"/>
@@ -2254,13 +2254,13 @@ Les appliquer ?</translation>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="178"/>
         <source>DX Lab Suite Commander sent an unrecognised TX state: </source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>DX Lab Suite Commander a envoyé un état TX non reconnu: </translation>
+        <translation>DX Lab Suite Commander a envoyé un état TX non reconnu : </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="184"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling TX status: </source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>DX Lab Suite Commander n&apos;a pas répondu correctement au sondage sur l&apos;état du TX: </translation>
+        <translation>DX Lab Suite Commander n&apos;a pas répondu correctement au sondage sur l&apos;état du TX : </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="192"/>
@@ -2281,7 +2281,7 @@ ou contactez le support DXLab à DXLab@groups.io.</translation>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="300"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling TX frequency: </source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>DX Lab Suite Commander n&apos;a pas répondu correctement à l&apos;interrogation de la fréquence TX: </translation>
+        <translation>DX Lab Suite Commander n&apos;a pas répondu correctement à l&apos;interrogation de la fréquence TX : </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="319"/>
@@ -2310,7 +2310,7 @@ ou contactez le support DXLab à DXLab@groups.io.</translation>
         <source>DX Lab Suite Commander send command failed
 </source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>La commande d&apos;envoi de DX Lab Suite Commander a échoué
+        <translation>Échec de l&apos;envoi de la commande à DX Lab Suite Commander
 </translation>
     </message>
     <message>
@@ -3929,7 +3929,7 @@ Erreur : %2 - %3</translation>
         <location filename="../Configuration.cpp" line="511"/>
         <source>IARU &amp;Region:</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&amp;Région IARU:</translation>
+        <translation>&amp;Région IARU :</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="512"/>
@@ -3940,7 +3940,7 @@ Erreur : %2 - %3</translation>
         <location filename="../Configuration.cpp" line="513"/>
         <source>&amp;Frequency (MHz):</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&amp;Fréquence (MHz):</translation>
+        <translation>&amp;Fréquence (MHz) :</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="514"/>
@@ -6037,7 +6037,7 @@ Extrait du log : les QSO du mercredi de votre log ADIF et de ALL.TXT.</translati
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7220"/>
         <source>Aircraft scatter options</source>
-        <translation>Options Aircraft scatter</translation>
+        <translation>Options de diffusion par avions</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7237"/>
@@ -6316,7 +6316,7 @@ Extrait du log : les QSO du mercredi de votre log ADIF et de ALL.TXT.</translati
     <message>
         <location filename="../widgets/mainwindow.ui" line="955"/>
         <source>&amp;Monitor</source>
-        <translation>&amp;Monitor</translation>
+        <translation>&amp;Moniteur</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="977"/>
@@ -9688,7 +9688,7 @@ Remplacez « CQ: Aucun » par une autre option.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4033"/>
         <source>Settings open in a moment: the decode of this period starts first</source>
-        <translation>Réglages dans un instant : le décodage de cette période démarre d&apos;abord</translation>
+        <translation>Les Réglages s&apos;ouvriront dans un instant : le décodage de cette période démarre d&apos;abord</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6632"/>
@@ -10463,7 +10463,7 @@ Serveur UDP %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Arrêter Tx&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ajouter le DX Call à la liste des ignorés&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Chercher l&apos;indicatif dans la base de données, générer les messages standard&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitor&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Écoute&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Activer/désactiver « Activer Tx »&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ouvrir un fichier .wav&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Changer d&apos;opérateur&lt;/td&gt;&lt;/tr&gt;
@@ -10861,7 +10861,7 @@ Suffixes de type 1 :    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation>Une fois le décodage terminé, choisit d&apos;abord une nouvelle entité DXCC, puis un indicatif non contacté sur cette bande. Armez-le avant de commencer un QSO, avec Wait &amp; Call et Wait &amp; Pounce inactifs. Activer l&apos;un des deux annule Best S+P ; les réponses directes continuent normalement. Les réglages des fréquences audio Rx et Tx conservent l&apos;armement. La sélection se configure dans Paramètres &gt; Avancé &gt; Best S+P. Les couleurs de surbrillance, les règles actives et leur ordre n&apos;influent pas sur la sélection. La comparaison avec les stations déjà contactées suit « Surligner par mode » et « Inclure les entités WAE supplémentaires » dans Couleurs. L&apos;armement expire après deux minutes.</translation>
+        <translation>Une fois le décodage terminé, Best S+P choisit d&apos;abord une nouvelle entité DXCC, puis un indicatif non contacté sur cette bande. Armez-le avant de commencer un QSO, avec Wait &amp; Call et Wait &amp; Pounce inactifs. Activer l&apos;un des deux annule Best S+P ; les réponses directes continuent normalement. Les réglages des fréquences audio Rx et Tx conservent l&apos;armement. La sélection se configure dans Paramètres &gt; Avancé &gt; Best S+P. Les couleurs de surbrillance, les règles actives et leur ordre n&apos;influent pas sur la sélection. La comparaison avec les stations déjà contactées suit « Surligner par mode » et « Inclure les entités WAE supplémentaires » dans Couleurs. L&apos;armement expire après deux minutes.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="914"/>
@@ -11186,7 +11186,7 @@ Suffixes de type 1 :    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3833"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3880"/>
         <source>Wednesday FT8 Activity</source>
-        <translation>FT8 Activity du mercredi</translation>
+        <translation>Wednesday FT8 Activity</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2150"/>
@@ -11940,7 +11940,7 @@ Si d&apos;autres instances de WSJT-X partagent ce log, elles perdront aussi ces 
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4554"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4573"/>
         <source>Pwr TX</source>
-        <translation>Pwr TX</translation>
+        <translation>Puiss. TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13350"/>
@@ -12062,7 +12062,7 @@ Si d&apos;autres instances de WSJT-X partagent ce log, elles perdront aussi ces 
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1004"/>
         <source>Monitor</source>
-        <translation>Monitor</translation>
+        <translation>Écoute</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1321"/>
@@ -13975,12 +13975,12 @@ Vérifiez votre antenne</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6101"/>
         <source>Client ID</source>
-        <translation>Client ID</translation>
+        <translation>ID client</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6103"/>
         <source>Client secret</source>
-        <translation>Client secret</translation>
+        <translation>Secret client</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6268"/>
@@ -16237,7 +16237,7 @@ message</translation>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2114"/>
         <source>Please QSL via LoTW</source>
-        <translation>Merci de QSL via LoTW</translation>
+        <translation>Merci de confirmer le QSO via LoTW</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2198"/>
@@ -17899,7 +17899,7 @@ Erreur(%2) : %3</translation>
         <location filename="../Configuration.ui" line="49"/>
         <source>My C&amp;all:</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Mon indic&amp;atif:</translation>
+        <translation>Mon indic&amp;atif :</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="59"/>
@@ -18240,12 +18240,12 @@ période de silence, une fois le décodage terminé.</translation>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;À la sortie, ne pas conserver DX Call et DX Grid : ils sont vides au démarrage suivant. Changer de configuration redémarre le programme, ils sont donc aussi vidés dans ce cas.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;À la sortie, ne pas conserver l&apos;indicatif DX et le locator DX : ils sont vides au démarrage suivant. Changer de configuration redémarre le programme, ils sont donc aussi vidés dans ce cas.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation>Vider DX Call et DX Grid à la sortie</translation>
+        <translation>Vider l&apos;indicatif DX et le locator DX à la sortie</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="756"/>
@@ -18540,9 +18540,9 @@ quelques-unes, notamment certains transceivers Kenwood, l&apos;exigent).</transl
 use this option if your radio supports it and you have no
 other hardware interface for PTT.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Certaines radios supportent les PTT via des commandes CAT,
-utilisez cette option si votre radio la prend en charge et que vous n&apos;avez pas
-d&apos;autre interface matérielle pour les PTT.</translation>
+        <translation>Certaines radios prennent en charge le PTT via des commandes CAT,
+utilisez cette option si votre radio le prend en charge et que vous n&apos;avez pas
+d&apos;autre interface matérielle pour le PTT.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1594"/>
@@ -18593,8 +18593,8 @@ d&apos;autre interface matérielle pour les PTT.</translation>
 or bandwidth is selected).</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
         <translation>Ne pas permettre au programme de régler le mode radio
-(non recommandé mais à utiliser si le mauvais mode
-ou la largeur de bande est sélectionnée).</translation>
+(non recommandé mais à utiliser si un mauvais mode
+ou une mauvaise largeur de bande est sélectionné).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="873"/>
@@ -18970,7 +18970,7 @@ les deux ici.</translation>
     <message>
         <location filename="../Configuration.ui" line="474"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow automatic Doppler tracking and split/Fake It/XIT to correct the transmit frequency while transmitting, including corrections of tens of kHz on microwave bands.&lt;/p&gt;&lt;p&gt;This option does not allow nominal dial or band changes while transmitting or tuning. Leave it unchecked if your rig cannot accept frequency-setting CAT commands while transmitting; WSJT-X will then make one midpoint Doppler correction before transmission starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Permettre au suivi Doppler automatique et au split/Fake It/XIT de corriger la fréquence d&apos;émission pendant l&apos;émission, y compris des corrections de plusieurs dizaines de kHz sur les bandes hyperfréquences.&lt;/p&gt;&lt;p&gt;Cette option ne permet pas de changer la fréquence nominale ou la bande pendant l&apos;émission ou l&apos;accord. Laissez-la décochée si votre transceiver n&apos;accepte pas les commandes CAT de réglage de fréquence pendant l&apos;émission ; WSJT-X fera alors une seule correction Doppler au point milieu avant le début de l&apos;émission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Permettre au suivi Doppler automatique et au split/Simuler/XIT de corriger la fréquence d&apos;émission pendant l&apos;émission, y compris des corrections de plusieurs dizaines de kHz sur les bandes hyperfréquences.&lt;/p&gt;&lt;p&gt;Cette option ne permet pas de changer la fréquence nominale ou la bande pendant l&apos;émission ou l&apos;accord. Laissez-la décochée si votre transceiver n&apos;accepte pas les commandes CAT de réglage de fréquence pendant l&apos;émission ; WSJT-X fera alors une seule correction Doppler au point milieu avant le début de l&apos;émission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="477"/>
@@ -20426,7 +20426,7 @@ Clic droit pour les options d&apos;insertion et de suppression.</translation>
         <location filename="../Configuration.ui" line="4055"/>
         <source>Tx delay:</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Délai TX:</translation>
+        <translation>Délai TX :</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4065"/>
@@ -20806,7 +20806,7 @@ Clic droit pour les options d&apos;insertion et de suppression.</translation>
     <message>
         <location filename="../Configuration.ui" line="5699"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Annuler (Annuler) ou appliquer (OK) les modifications de configuration, y compris&lt;/p&gt;&lt;p&gt;la réinitialisation de l&apos;interface radio et l&apos;application des changements de carte son&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Abandonner (Annuler) ou appliquer (OK) les modifications de configuration, y compris&lt;/p&gt;&lt;p&gt;la réinitialisation de l&apos;interface radio et l&apos;application des changements de carte son&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3777"/>
