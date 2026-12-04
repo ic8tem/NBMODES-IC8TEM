@@ -412,6 +412,21 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
       block_format.setBackground (bg);
     }
   format.clearForeground ();
+  // IC8TEM-Claude (4/12): testo mai invisibile. I colori scuri (Notte/Nero) hanno il testo bianco senza
+  // sfondo per CQ/73; se il pannello e' chiaro (tema chiaro, o tema non ancora applicato al primo
+  // avvio) la riga spariva bianco su bianco. Se il testo non si distingue dallo sfondo effettivo
+  // si usa il colore del testo del pannello, o nero/bianco secondo lo sfondo.
+  if (fg.isValid ())
+    {
+      QColor const back = bg.isValid () ? bg : palette ().base ().color ();
+      auto const luma = [] (QColor const& c) {return 0.299 * c.redF () + 0.587 * c.greenF () + 0.114 * c.blueF ();};
+      if (qAbs (luma (fg) - luma (back)) < 0.25)
+        {
+          QColor const text = palette ().text ().color ();
+          fg = qAbs (luma (text) - luma (back)) >= 0.25 ? text
+             : (luma (back) < 0.5 ? QColor {Qt::white} : QColor {Qt::black});
+        }
+    }
   if (fg.isValid ())
     {
       format.setForeground (fg);
