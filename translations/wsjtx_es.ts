@@ -7914,7 +7914,7 @@ Cuando no está marcado, pueden verse los resultados de la calibración.</transl
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; para elegir manualmente a quién responder.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; para responder automáticamente a la primera respuesta decodificada a tu CQ.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; para responder automáticamente a la respuesta que da más puntos en el ARRL International Digital Contest o, en general, a la estación más lejana, si su mensaje contiene un locator válido.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; para responder automáticamente a la respuesta más fuerte a tu CQ.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; para responder automáticamente a la respuesta más débil a tu CQ.&lt;/p&gt;&lt;p&gt;Cuando hay un CQ o QRZ pendiente, se puede pulsar Activar TX antes o durante un periodo de recepción. Solo las estaciones que llaman directamente y son válidas, decodificadas en ese periodo después de activarlo, pueden sustituir la transmisión pendiente; las llamadas anteriores no se conservan.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: ninguno&lt;/span&gt; para elegir manualmente a quién responder.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: el primero&lt;/span&gt; para responder automáticamente a la primera respuesta decodificada a tu CQ.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: dist. máx.&lt;/span&gt; para responder automáticamente a la respuesta que da más puntos en el ARRL International Digital Contest o, en general, a la estación más lejana, si su mensaje contiene un locator válido.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: dB máx.&lt;/span&gt; para responder automáticamente a la respuesta más fuerte a tu CQ.&lt;/p&gt;&lt;p&gt;Selecciona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: dB mín.&lt;/span&gt; para responder automáticamente a la respuesta más débil a tu CQ.&lt;/p&gt;&lt;p&gt;Cuando hay un CQ o QRZ pendiente, se puede pulsar Activar TX antes o durante un periodo de recepción. Solo las estaciones que llaman directamente y son válidas, decodificadas en ese periodo después de activarlo, pueden sustituir la transmisión pendiente; las llamadas anteriores no se conservan.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1762"/>
@@ -13422,7 +13422,7 @@ Cambie «CQ: ninguno» por otra opción.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12134"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation>Selecciona automáticamente una estación entre las respuestas a su CQ pendiente tras activar Enable Tx en el periodo de recepción actual, o entre los mensajes CQ en Wait &amp; Pounce.</translation>
+        <translation>Selecciona automáticamente una estación entre las respuestas a su CQ pendiente tras pulsar Activar TX en el periodo de recepción actual, o entre los mensajes CQ en Wait &amp; Pounce.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12135"/>
@@ -13728,7 +13728,7 @@ Cambie «CQ: ninguno» por otra opción.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5234"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation>El modo de la radio cambió o no se pudo aplicar. Active Enable Tx o Sintonizar para reanudar la operación digital en la frecuencia actual del dial.</translation>
+        <translation>El modo de la radio cambió o no se pudo aplicar. Pulse Activar TX o Sintonizar para reanudar la operación digital en la frecuencia actual del dial.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5236"/>
@@ -13738,7 +13738,7 @@ Cambie «CQ: ninguno» por otra opción.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
         <source>Radio mode not ready; Enable Tx is off</source>
-        <translation>Modo de la radio no listo; Enable Tx está desactivado</translation>
+        <translation>Modo de la radio no listo; Activar TX está desactivado</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
@@ -14382,12 +14382,12 @@ Chequee su antena</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15045"/>
         <source>Reference spectrum measurement stopped; Ref Spec is available</source>
-        <translation>Medición del espectro de referencia detenida; Ref Spec está disponible</translation>
+        <translation>Medición del espectro de referencia detenida; Ref Espec está disponible</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15046"/>
         <source>Reference spectrum saved; Ref Spec is available</source>
-        <translation>Espectro de referencia guardado; Ref Spec está disponible</translation>
+        <translation>Espectro de referencia guardado; Ref Espec está disponible</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15047"/>
@@ -14932,12 +14932,12 @@ superponiendo las subbandas WSPR.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5279"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation>El mensaje de transmisión seleccionado no se puede codificar. Se ha desactivado Enable Tx. Edite el mensaje seleccionado o revise los ajustes de la estación antes de volver a intentarlo.</translation>
+        <translation>El mensaje de transmisión seleccionado no se puede codificar. Se ha desactivado Activar TX. Edite el mensaje seleccionado o revise los ajustes de la estación antes de volver a intentarlo.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5284"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation>No se puede codificar el mensaje de TX; Enable Tx está desactivado</translation>
+        <translation>No se puede codificar el mensaje de TX; Activar TX está desactivado</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6042"/>
@@ -14989,7 +14989,7 @@ superponiendo las subbandas WSPR.</translation>
 Auto Seq would get stuck in an endless loop.</source>
         <translation>Un QSO entre dos estaciones con indicativos no estándar no funcionará.
 
-Auto Seq se quedaría atascado en un bucle infinito.</translation>
+Secuencia Auto. se quedaría atascada en un bucle infinito.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10399"/>
@@ -15349,10 +15349,10 @@ Servidor UDP %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Añadir el indicativo DX a la lista de ignorados&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Buscar indicativo en la base de datos, generar mensajes estándar&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitorizar&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Activar/desactivar &quot;Enable Tx&quot;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Activar/desactivar &quot;Activar TX&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abrir un archivo .wav&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Cambiar operador&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abrir ventana &quot;Log QSO&quot;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abrir ventana &quot;Guardar QSO&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+R   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Poner el mensaje Tx4 en RRR (no en FT4)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Poner el mensaje Tx4 en RR73&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Actualizar la ventana de estaciones activas&lt;/td&gt;&lt;/tr&gt;
@@ -15495,7 +15495,7 @@ Servidor UDP %2:%3</translation>
     &lt;td&gt;&lt;b&gt;Doble clic&lt;/b&gt; para copiar el segundo indicativo a Indicativo DX, el locator a Locator DX, cambiar las frecuencias&lt;br/&gt;
         de RX y TX a la de la señal decodificada y generar los mensajes estándar.&lt;br/&gt;
         Mantenga pulsado &lt;b&gt;Alt&lt;/b&gt; para que el &lt;b&gt;doble clic&lt;/b&gt; no habilite la TX.&lt;br/&gt;
-        Si &lt;b&gt;Hold Tx Freq&lt;/b&gt; está marcado o el primer indicativo del mensaje es el&lt;br/&gt;
+        Si &lt;b&gt;Mantener Frec. TX&lt;/b&gt; está marcado o el primer indicativo del mensaje es el&lt;br/&gt;
         suyo, la frecuencia de TX no cambia a menos que mantenga pulsado &lt;b&gt;Ctrl&lt;/b&gt;.
     &lt;/td&gt;
   &lt;/tr&gt;
@@ -15543,7 +15543,7 @@ Servidor UDP %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Botón Enable Tx:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Botón Activar TX:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Clic&lt;/b&gt; para activar/desactivar el modo Auto-Tx.&lt;br/&gt;
         &lt;b&gt;Clic derecho&lt;/b&gt; para activar/desactivar Wait &amp; Pounce tras seleccionar&lt;br/&gt;
         cualquier modo de respuesta a CQ distinto de CQ: ninguno.
@@ -15869,7 +15869,7 @@ Compruebe la antena</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation>Al terminar la decodificación, selecciona primero una nueva entidad DXCC y luego un indicativo no trabajado en esta banda. Ármelo antes de iniciar un QSO, con Wait &amp; Call y Wait &amp; Pounce desactivados. Activar cualquiera de ellos cancela Best S+P; las respuestas dirigidas siguen con normalidad. Los ajustes de frecuencia de audio de Rx y Tx mantienen el armado. La selección se configura en Ajustes &gt; Avanzado &gt; Best S+P. Los colores de resaltado, las reglas activas y su orden no afectan a la selección. La comparación con los ya trabajados sigue &apos;Highlight by Mode&apos; e &apos;Include extra WAE entities&apos; en Colores. El armado caduca a los dos minutos.</translation>
+        <translation>Al terminar la decodificación, selecciona primero una nueva entidad DXCC y luego un indicativo no trabajado en esta banda. Ármelo antes de iniciar un QSO, con Wait &amp; Call y Wait &amp; Pounce desactivados. Activar cualquiera de ellos cancela Best S+P; las respuestas dirigidas siguen con normalidad. Los ajustes de frecuencia de audio de Rx y Tx mantienen el armado. La selección se configura en Ajustes &gt; Avanzado &gt; Best S+P. Los colores de resaltado, las reglas activas y su orden no afectan a la selección. La comparación con los ya trabajados sigue &apos;Destacar por modo&apos; e &apos;Incluir entidades WAE adicionales&apos; en Colores. El armado caduca a los dos minutos.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="914"/>
@@ -17899,7 +17899,7 @@ Error(%2): %3</translation>
     <message>
         <location filename="../models/StationList.cpp" line="390"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation>Desplazamiento del transverter en transmisión, cuando es distinto del de recepción (se usa con Split Operation Rig o Fake It). Igual al desplazamiento RX = igual que en RX.</translation>
+        <translation>Desplazamiento del transverter en transmisión, cuando es distinto del de recepción (se usa con Operación en &quot;Split&quot;: Equipo o Fingir &quot;Split&quot;). Igual al desplazamiento RX = igual que en RX.</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="413"/>
@@ -19387,7 +19387,7 @@ período de silencio cuando se ha realizado la decodificación.</translation>
     <message>
         <location filename="../Configuration.ui" line="474"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow automatic Doppler tracking and split/Fake It/XIT to correct the transmit frequency while transmitting, including corrections of tens of kHz on microwave bands.&lt;/p&gt;&lt;p&gt;This option does not allow nominal dial or band changes while transmitting or tuning. Leave it unchecked if your rig cannot accept frequency-setting CAT commands while transmitting; WSJT-X will then make one midpoint Doppler correction before transmission starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Permite que el seguimiento Doppler automático y split/Fake It/XIT corrijan la frecuencia de TX durante la transmisión, incluidas correcciones de decenas de kHz en bandas de microondas.&lt;/p&gt;&lt;p&gt;Esta opción no permite cambiar la frecuencia nominal del dial ni la banda durante la transmisión o la sintonía. Déjala desmarcada si tu equipo no acepta comandos CAT de ajuste de frecuencia mientras transmite; el programa hará entonces una única corrección Doppler para el punto medio antes de empezar a transmitir.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Permite que el seguimiento Doppler automático y split/Fingir &quot;Split&quot;/XIT corrijan la frecuencia de TX durante la transmisión, incluidas correcciones de decenas de kHz en bandas de microondas.&lt;/p&gt;&lt;p&gt;Esta opción no permite cambiar la frecuencia nominal del dial ni la banda durante la transmisión o la sintonía. Déjala desmarcada si tu equipo no acepta comandos CAT de ajuste de frecuencia mientras transmite; el programa hará entonces una única corrección Doppler para el punto medio antes de empezar a transmitir.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="477"/>
@@ -22047,12 +22047,12 @@ Clic derecho para opciones de insertar y borrar.</translation>
     <message>
         <location filename="../Configuration.ui" line="5539"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Usar filtros solo para Wait and Pounce, CQ: First, etc. (se siguen mostrando todos los mensajes).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Usar filtros solo para Wait and Pounce, CQ: el primero, etc. (se siguen mostrando todos los mensajes).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5542"/>
         <source>Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed)</source>
-        <translation>Usar filtros solo para Wait and Pounce, CQ: First, etc. (se siguen mostrando todos los mensajes)</translation>
+        <translation>Usar filtros solo para Wait and Pounce, CQ: el primero, etc. (se siguen mostrando todos los mensajes)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5607"/>
@@ -22874,7 +22874,7 @@ Elija Reintentar después de cerrar la otra instancia.</translation>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
-        <translation>Sin desbloqueo se aplican los límites de LZ2HV: 1 solo slot en las subbandas de HF, en Q65 y en VHF Europa, y solo protocolo estándar. Con «Wednesday FT8 Activity» activado: 1 slot y sin SMSG. Con más slots (FT8) la potencia se reparte entre ellos, como en el Fox.</translation>
+        <translation>Sin desbloqueo se aplican los límites de LZ2HV: 1 solo slot en las subbandas de HF, en Q65 y en VHF Europa, y solo protocolo estándar. Con «FT8 Activity de los miércoles» activado: 1 slot y sin SMSG. Con más slots (FT8) la potencia se reparte entre ellos, como en el Fox.</translation>
     </message>
 </context>
 <context>
@@ -23947,7 +23947,7 @@ Archivo › Ajustes › Frecuencias (haz clic aquí para abrirlo).</translation>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation>Doble clic: sintoniza la radio ahí y pone el indicativo en DX Call · clic derecho: spot al DX cluster</translation>
+        <translation>Doble clic: sintoniza la radio ahí y pone el indicativo en Indicativo DX · clic derecho: spot al DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
