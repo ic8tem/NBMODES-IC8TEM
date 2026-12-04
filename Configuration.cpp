@@ -3526,7 +3526,14 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
           form->addRow (QString {}, ui_->LotW_CSV_status_label);
         ui_->LotW_CSV_status_label->setStyleSheet ("QLabel {color: palette(mid);}");
       }
-    if (auto * v = qobject_cast<QBoxLayout *> (ui_->colors_tab->layout ()))
+    // IC8TEM-Claude (4/12, «ancora problemi grafica»): dopo SettingsDialogLayout::install il layout della
+    // scheda e' quello esterno (solo l'area scorrevole): lo stretch finiva accanto all'area scorrevole e la
+    // tagliava a meta' altezza. Si lavora sul layout interno, dentro l'area scorrevole.
+    // Le due righe di pulsanti della lista colori (nascosti) restavano alte 20 px per i distanziatori: via.
+    for (auto * h : {ui_->horizontalLayout_20, ui_->highlighting_global_actions_layout})
+      for (int i = h->count () - 1; i >= 0; --i)
+        if (h->itemAt (i)->spacerItem ()) delete h->takeAt (i);
+    if (auto * v = qobject_cast<QBoxLayout *> (ui_->verticalLayout_7))
       {
         for (int i = v->count () - 1; i >= 0; --i)
           if (v->itemAt (i)->spacerItem ()) delete v->takeAt (i);
