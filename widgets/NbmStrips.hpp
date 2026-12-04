@@ -49,6 +49,16 @@ namespace nbm
     // destro (una pillola per riga, larghezza dalla pillola più larga, niente note e separatori);
     // false = fasce in alto. width non serve più (resta per compatibilità)
     void setSide (bool side, int width = 0);
+    // IC8TEM-Claude (4/12, richiesta IC8TEM: «scegliere quali modi e quali bande»): pulsanti delle bande
+    // nascosti dall'operatore (nomi oggetto pbXXX). Valgono sopra la scelta HF / VHF-UHF di WSJT-X: un
+    // pulsante nascosto resta nascosto anche quando il programma rimostra il suo gruppo
+    void setHiddenBands (QStringList const& objectNames);
+    QStringList hiddenBands () const {return hiddenBands_;}
+    QList<QList<QPushButton *>> bandGroups () const {return bandGroups_;}
+    // larghezze della colonna rifatte (dopo che il programma ha rimisurato le pillole delle bande)
+    void refreshSideWidths () {if (side_) applySideWidths ();}   // in alto le misura nbmFitBandPill
+  protected:
+    bool eventFilter (QObject *, QEvent *) override;
   private:
     void rebuildBands ();
     QString bandHintText () const;
@@ -63,6 +73,7 @@ namespace nbm
     QPushButton * msButton_ {nullptr};
     QLabel * bandHint_ {nullptr};
     QLabel * modeHint_ {nullptr};
+    QString modeHintText_;
     QList<QWidget *> separators_;
     QList<QLabel *> stripLabels_;
     bool side_ {false};
@@ -70,6 +81,8 @@ namespace nbm
     FlowLayout * bands_;
     QPointer<QComboBox> bandSource_;
     QList<QPushButton *> bandPills_;
+    QList<QList<QPushButton *>> bandGroups_;
+    QStringList hiddenBands_;
     int modeGroups_ {0};
   };
 }

@@ -12286,6 +12286,26 @@ Manda a Claude il file:
         <translation>I pulsanti accesi compaiono nella fascia Modo; quelli spenti spariscono (il modo resta nel menu Modo). Bande: due gruppi di pulsanti, HF o VHF/UHF, che si cambiano in Vista › Pulsanti VHF / UHF; la frequenza di ogni banda e modo è in File › Impostazioni › Frequenze.</translation>
     </message>
     <message>
+        <source>Mode and band buttons…</source>
+        <translation>Pulsanti dei modi e delle bande…</translation>
+    </message>
+    <message>
+        <source>Mode and band buttons</source>
+        <translation>Pulsanti dei modi e delle bande</translation>
+    </message>
+    <message>
+        <source>Lit buttons appear in the Mode and Band strips; switched off ones disappear (the mode stays in the Mode menu, the band in the frequency list). Band buttons come in two sets, HF or VHF/UHF, switched in View › VHF / UHF Buttons; the frequency of each band and mode is in File › Settings › Frequencies.</source>
+        <translation>I pulsanti accesi compaiono nelle fasce Modo e Banda; quelli spenti spariscono (il modo resta nel menu Modo, la banda nell&apos;elenco delle frequenze). I pulsanti delle bande sono in due gruppi, HF o VHF/UHF, che si cambiano in Vista › Pulsanti VHF / UHF; la frequenza di ogni banda e modo è in File › Impostazioni › Frequenze.</translation>
+    </message>
+    <message>
+        <source>Bands HF</source>
+        <translation>Bande HF</translation>
+    </message>
+    <message>
+        <source>Bands VHF / UHF</source>
+        <translation>Bande VHF / UHF</translation>
+    </message>
+    <message>
         <source>Fox: stations in QSO (▶) and Hounds in the queue, in order</source>
         <translation>Fox: stazioni in QSO (▶) e Hound in coda, in ordine</translation>
     </message>
@@ -19855,11 +19875,15 @@ File › Impostazioni › Frequenze (clic qui per aprirla).</translation>
         <source>Choose which mode buttons appear here (like the Mode Switcher Buttons of MSHV).
 Click, or View › Mode buttons.</source>
         <translation>Scegli quali pulsanti dei modi compaiono qui (come i Mode Switcher Buttons di MSHV).
-Clic qui, oppure Vista › Pulsanti dei modi.</translation>
+Clic qui, oppure Vista › Pulsanti dei modi e delle bande.</translation>
     </message>
     <message>
         <source>Modes: View › Mode buttons</source>
-        <translation>Modi: Vista › Pulsanti dei modi</translation>
+        <translation>Modi: Vista › Pulsanti dei modi e delle bande</translation>
+    </message>
+    <message>
+        <source>Choose modes and bands</source>
+        <translation>Scegli modi e bande</translation>
     </message>
     <message>
         <source>narrow-band digital modes

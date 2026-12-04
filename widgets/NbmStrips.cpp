@@ -9,6 +9,7 @@
 #include <QRegularExpression>
 #include <QVBoxLayout>
 #include <QFontMetrics>
+#include <QEvent>
 
 #include <algorithm>
 
@@ -200,11 +201,12 @@ namespace nbm
     hint->setCursor (Qt::PointingHandCursor);
     hint->setToolTip (tr ("Choose which mode buttons appear here (like the Mode Switcher Buttons of MSHV).\n"
                           "Click, or View › Mode buttons."));
-    hint->setText (QString {"<a href='modes' style='color:#5f6b7a'>⚙ %1</a>"}.arg (tr ("Modes: View › Mode buttons").toHtmlEscaped ()));
+    modeHintText_ = QString {"<a href='modes' style='color:#5f6b7a'>⚙ %1</a>"}.arg (tr ("Modes: View › Mode buttons").toHtmlEscaped ());
+    hint->setText (modeHintText_);
     connect (hint, &QLabel::linkActivated, this, [this] (QString const&) {Q_EMIT openModeSettings ();});
     modes_->insertWidget (modes_->count () - 1, hint);
     modeHint_ = hint;
-    hint->setVisible (!side_);
+    if (side_) setSide (true);   // in colonna: testo corto «Scegli modi e bande»
   }
 
   void TopBars::adoptBandButtons (QList<QList<QPushButton *>> const& groups)
@@ -228,7 +230,10 @@ namespace nbm
             b->setCursor (Qt::PointingHandCursor);
             fitPill (b);
             bands_->insertWidget (insertAt++, b);
+            b->installEventFilter (this);   // vedi eventFilter: bande nascoste dall'operatore
+            if (hiddenBands_.contains (b->objectName ())) b->hide ();
           }
+        bandGroups_ << g;
       }
     auto * hint = new QLabel {parent};
     hint->setObjectName ("nbmStripHint");
@@ -299,11 +304,36 @@ namespace nbm
       .arg (tr ("Bands: View › VHF / UHF Buttons · frequencies: File › Settings › Frequencies").toHtmlEscaped ());
   }
 
+  void TopBars::setHiddenBands (QStringList const& objectNames)
+  {
+    hiddenBands_ = objectNames;
+    for (auto const& g : bandGroups_)
+      for (auto * b : g)
+        if (b && hiddenBands_.contains (b->objectName ())) b->hide ();
+    // quelle tornate visibili le rimostra il programma (gruppo HF o VHF/UHF): vedi nbmModeButtonsDialog
+  }
+
+  bool TopBars::eventFilter (QObject * o, QEvent * e)
+  {
+    // il programma rimostra i pulsanti del gruppo HF o VHF/UHF a ogni cambio di frequenza: quelli
+    // nascosti dall'operatore si rinascondono subito, prima che vengano disegnati
+    if (e->type () == QEvent::Show && hiddenBands_.contains (o->objectName ()))
+      if (auto * w = qobject_cast<QWidget *> (o)) QMetaObject::invokeMethod (w, "hide", Qt::QueuedConnection);
+    return QWidget::eventFilter (o, e);
+  }
+
   void TopBars::setSide (bool side, int)
   {
     side_ = side;
     for (auto * s : separators_) s->setVisible (!side);
-    if (modeHint_) modeHint_->setVisible (!side);
+    // in colonna resta un collegamento corto per scegliere modi e bande
+    if (modeHint_)
+      {
+        modeHint_->setVisible (true);
+        modeHint_->setWordWrap (side);
+        modeHint_->setText (side ? QString {"<a href='modes' style='color:#5f6b7a'>⚙ %1</a>"}.arg (tr ("Choose modes and bands").toHtmlEscaped ())
+                                 : modeHintText_);
+      }
     if (bandHint_) bandHint_->setVisible (!side);
     for (auto * l : {modes_, bands_})
       l->setContentsMargins (side ? 8 : 20, 7, side ? 8 : 20, 7);
@@ -319,12 +349,15 @@ namespace nbm
     for (auto * l : {modes_, bands_})
       for (int i = 0; i < l->count (); ++i)
         if (auto * b = qobject_cast<QPushButton *> (l->itemAt (i)->widget ())) pills << b;
-    int col = 0;
+    // larghezza della colonna: solo le pillole che si vedono (quelle spente dall'operatore non contano)
+    int col = 0, colAll = 0;
     for (auto * b : pills)
       {
         fitPill (b);
-        col = std::max (col, b->width ());
+        colAll = std::max (colAll, b->width ());
+        if (!b->isHidden ()) col = std::max (col, b->width ());
       }
+    if (col == 0) col = colAll;
     if (side_ && col > 0)
       {
         for (auto * b : pills) b->setFixedWidth (col);

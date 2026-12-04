@@ -2339,6 +2339,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                          ui->pb10, ui->pb8, ui->pb6, ui->pb50, ui->pb4, ui->pb2, ui->pb144, ui->pb220, ui->pb70,
                          ui->pb432, ui->pb902, ui->pb23, ui->pb13, ui->pb9, ui->pb5G, ui->pb10G, ui->pb24G})
           if (b && b->isVisible ()) nbmFitBandPill (b);
+        // IC8TEM-Claude (4/12): in colonna le pillole delle bande tornano larghe come quelle dei modi
+        if (auto * tb = qobject_cast<nbm::TopBars *> (m_nbmBars.data ())) tb->refreshSideWidths ();
         // AGC-60 per banda: ricarica lo slider quando cambia la banda
         if (m_nbmRxAtten)
           {
@@ -7611,35 +7613,79 @@ void MainWindow::nbmModeButtonsDialog ()
   auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
   if (!bars) return;
   QDialog dlg {this};
-  dlg.setWindowTitle (tr ("Mode buttons"));
+  dlg.setWindowTitle (tr ("Mode and band buttons"));
   auto * v = new QVBoxLayout {&dlg};
   v->setContentsMargins (16, 14, 16, 14);
-  auto * title = new QLabel {tr ("Mode buttons"), &dlg};
+  auto * title = new QLabel {tr ("Mode and band buttons"), &dlg};
   title->setObjectName ("nbmCardTitle");
   v->addWidget (title);
-  auto * hint = new QLabel {tr ("Lit buttons appear in the Mode strip; switched off ones disappear (the mode stays in the Mode menu). "
-                                "Bands: two sets of buttons, HF or VHF/UHF, switched in View › VHF / UHF Buttons; the frequency "
-                                "of each band and mode is in File › Settings › Frequencies."), &dlg};
+  auto * hint = new QLabel {tr ("Lit buttons appear in the Mode and Band strips; switched off ones disappear (the mode stays in "
+                                "the Mode menu, the band in the frequency list). Band buttons come in two sets, HF or VHF/UHF, "
+                                "switched in View › VHF / UHF Buttons; the frequency of each band and mode is in "
+                                "File › Settings › Frequencies."), &dlg};
   hint->setWordWrap (true);
   hint->setObjectName ("nbmMuted");
   v->addWidget (hint);
   auto * box = new QGroupBox {tr ("Modes"), &dlg};
-  auto * flow = new QHBoxLayout {box};
+  // IC8TEM-Claude (4/12, richiesta IC8TEM: «scegliere quali modi e quali bande»): pillole su una griglia
+  // di 8 colonne, così la finestra resta stretta anche con le 16 bande VHF/UHF
+  int const kCols = 8;
+  auto * flow = new QGridLayout {box};
   flow->setSpacing (6);
   auto const hidden = m_settings->value ("NBM/HiddenModes").toStringList ();
   QList<QPushButton *> pills;
-  for (auto const& m : bars->modeNames ())
-    {
-      auto * b = new QPushButton {m, box};
+  auto makePill = [] (QString const& text, QWidget * parent, bool on) {
+      auto * b = new QPushButton {text, parent};
       b->setCheckable (true);
       b->setProperty ("nbmPill", true);
-      b->setChecked (!hidden.contains (m));
+      b->setChecked (on);
       b->setMinimumWidth (b->sizeHint ().width () + 8);
-      flow->addWidget (b);
+      return b;
+    };
+  for (auto const& m : bars->modeNames ())
+    {
+      auto * b = makePill (m, box, !hidden.contains (m));
+      flow->addWidget (b, pills.size () / kCols, pills.size () % kCols);
       pills << b;
     }
-  flow->addStretch (1);
   v->addWidget (box);
+  // bande: una pillola per banda. WSJT-X ha due pulsanti per 6 m, 2 m e 70 cm (pb6/pb50, pb2/pb144,
+  // pb70/pb432: uno nel gruppo HF, l'altro nel gruppo VHF/UHF), con lo stesso nome: spegnere «6 m»
+  // nasconde tutti e due. Chiavi salvate = nomi dei pulsanti (pb160 …)
+  auto const hiddenBands = m_settings->value ("NBM/HiddenBands").toStringList ();
+  QList<QPushButton *> bandPills;
+  QMap<QString, QStringList> keysByLabel;
+  QStringList hfLabels, vhfLabels;
+  auto const groups = bars->bandGroups ();
+  for (int gi = 0; gi < groups.size (); ++gi)
+    for (auto * src : groups[gi])
+      {
+        if (!src) continue;
+        auto const label = src->text ();
+        if (!keysByLabel.contains (label)) (gi == 0 ? hfLabels : vhfLabels) << label;
+        keysByLabel[label] << src->objectName ();
+      }
+  for (int gi = 0; gi < 2; ++gi)
+    {
+      auto const& labels = gi == 0 ? hfLabels : vhfLabels;
+      if (labels.isEmpty ()) continue;
+      auto * bbox = new QGroupBox {gi == 0 ? tr ("Bands HF") : tr ("Bands VHF / UHF"), &dlg};
+      auto * grid = new QGridLayout {bbox};
+      grid->setSpacing (6);
+      int n = 0;
+      for (auto const& label : labels)
+        {
+          auto const keys = keysByLabel.value (label);
+          bool on = true;
+          for (auto const& k : keys) if (hiddenBands.contains (k)) on = false;
+          auto * b = makePill (label, bbox, on);
+          b->setProperty ("nbmBandKeys", keys);
+          grid->addWidget (b, n / kCols, n % kCols);
+          ++n;
+          bandPills << b;
+        }
+      v->addWidget (bbox);
+    }
   auto * row = new QHBoxLayout;
   auto * all = new QPushButton {tr ("All"), &dlg};
   auto * cancel = new QPushButton {tr ("Cancel"), &dlg};
@@ -7650,7 +7696,10 @@ void MainWindow::nbmModeButtonsDialog ()
   row->addWidget (cancel);
   row->addWidget (ok);
   v->addLayout (row);
-  connect (all, &QPushButton::clicked, &dlg, [&pills] {for (auto * b : pills) b->setChecked (true);});
+  connect (all, &QPushButton::clicked, &dlg, [&pills, &bandPills] {
+      for (auto * b : pills) b->setChecked (true);
+      for (auto * b : bandPills) b->setChecked (true);
+    });
   connect (cancel, &QPushButton::clicked, &dlg, &QDialog::reject);
   connect (ok, &QPushButton::clicked, &dlg, &QDialog::accept);
   if (dlg.exec () != QDialog::Accepted) return;
@@ -7659,6 +7708,18 @@ void MainWindow::nbmModeButtonsDialog ()
   m_settings->setValue ("NBM/HiddenModes", off);
   bars->setHiddenModes (off);
   LOG_INFO ("Pulsanti dei modi: nascosti " << (off.isEmpty () ? QString {"nessuno"} : off.join (", ")).toStdString ());
+  QStringList offBands, offBandNames;
+  for (auto * b : bandPills)
+    if (!b->isChecked ())
+      {
+        offBands << b->property ("nbmBandKeys").toStringList ();
+        offBandNames << b->text ();
+      }
+  m_settings->setValue ("NBM/HiddenBands", offBands);
+  bars->setHiddenBands (offBands);
+  check_button_color ();          // rimostra quelle riaccese (gruppo HF o VHF/UHF del momento)
+  bars->refreshSideWidths ();
+  LOG_INFO ("Pulsanti delle bande: nascosti " << (offBandNames.isEmpty () ? QString {"nessuno"} : offBandNames.join (", ")).toStdString ());
 }
 
 // ---------------------------------------------------------------- #8 chat KST (ON4KST)

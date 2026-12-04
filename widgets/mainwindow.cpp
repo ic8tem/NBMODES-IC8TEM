@@ -2151,9 +2151,10 @@ MainWindow::MainWindow(QDir const& temp_directory,
         // pulsanti dei modi scelti dall'utente, come i Mode Switcher Buttons di MSHV (1/12)
         bars->addModeHint ();
         bars->setHiddenModes (m_settings->value ("NBM/HiddenModes").toStringList ());
+        bars->setHiddenBands (m_settings->value ("NBM/HiddenBands").toStringList ());   // IC8TEM-Claude (4/12)
         connect (bars, &nbm::TopBars::openModeSettings, this, [this] {nbmModeButtonsDialog ();});
         {
-          auto * act = new QAction {tr ("Mode buttons…"), this};
+          auto * act = new QAction {tr ("Mode and band buttons…"), this};
           connect (act, &QAction::triggered, this, [this] {nbmModeButtonsDialog ();});
           ui->menuView->addAction (act);
         }
@@ -17761,6 +17762,9 @@ void MainWindow::check_button_color()
       set_style_sheet_if_changed(last_tx_label, "");
       set_style_sheet_if_changed(ui->genStdMsgsPushButton, "");
     }
+  // IC8TEM-Claude (4/12): i pulsanti delle bande spenti dall'operatore restano nascosti, subito, senza
+  // il lampo del mostra-e-nascondi (la rete di sicurezza in TopBars::eventFilter resta)
+  if (auto * tb = qobject_cast<nbm::TopBars *> (m_nbmBars.data ())) tb->setHiddenBands (tb->hiddenBands ());
 }
 
 
