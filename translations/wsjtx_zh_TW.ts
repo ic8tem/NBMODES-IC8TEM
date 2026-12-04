@@ -20,7 +20,7 @@
         <location filename="../widgets/AbstractLogWindow.cpp" line="67"/>
         <source>Are you sure you want to delete the %n selected QSO(s) from the log?</source>
         <translation>
-            <numerusform>是否確定要從日誌中刪除 %n 選取的通聯資料?</numerusform>
+            <numerusform>是否確定要從日誌中刪除選取的 %n 筆通聯紀錄?</numerusform>
         </translation>
     </message>
 </context>
@@ -57,12 +57,12 @@
         <location filename="../widgets/activeStations.ui" line="85"/>
         <location filename="../widgets/activeStations.cpp" line="123"/>
         <source># Wanted only</source>
-        <translation># 僅渴望</translation>
+        <translation># 僅限需求</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="130"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set maximum elapsed number of T/R sequences.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;設定T/R的最大運行次數.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;設定經過的 T/R 序列最大數目.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="136"/>
@@ -72,28 +72,28 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="201"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to count only QSOs made on the chosen days (UTC) as worked, for example the days of a contest. # and &lt;span style=&quot; font-style:italic;&quot;&gt;Wanted only&lt;/span&gt; then mean not worked on this band on those days.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;勾選後只把在所選日期 (UTC) 完成的通聯算作已通聯，例如競賽的那幾天。此時 # 與 &lt;span style=&quot; font-style:italic;&quot;&gt;僅限需求&lt;/span&gt; 表示在那些日期內尚未在此波段通聯。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="204"/>
         <source>on days</source>
-        <translation type="unfinished"></translation>
+        <translation>於日期</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="211"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the days (UTC) whose QSOs count as worked: click a day to add or remove it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;選擇哪些日期 (UTC) 的通聯算作已通聯：點擊某一天即可加入或移除。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="214"/>
         <location filename="../widgets/activeStations.cpp" line="273"/>
         <source>choose…</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇…</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="231"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click on a line to call that station. &lt;/p&gt;&lt;p&gt;When using QMAP, single click to transfer QSO data and sked frequency to WSJT-X, and double click to call that station.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;點擊一行即可呼叫該電台。&lt;/p&gt;&lt;p&gt;使用 QMAP 時，單擊可將通聯資料與 sked 頻率傳送到 WSJT-X，雙擊則呼叫該電台。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="92"/>
@@ -103,7 +103,7 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="102"/>
         <source>Rate:</source>
-        <translation>比率:</translation>
+        <translation>速率:</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="34"/>
@@ -118,7 +118,7 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="75"/>
         <source>Ready only</source>
-        <translation>僅顯示準備</translation>
+        <translation>僅限可呼叫</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="24"/>
@@ -142,32 +142,32 @@
     <message>
         <location filename="../widgets/activeStations.cpp" line="132"/>
         <source>Message</source>
-        <translation type="unfinished">訊息</translation>
+        <translation>訊息</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="133"/>
         <source>My call only</source>
-        <translation type="unfinished"></translation>
+        <translation>僅我的呼號</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="273"/>
         <source>1 day</source>
-        <translation type="unfinished"></translation>
+        <translation>1 天</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="273"/>
         <source>%1 days</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 天</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="274"/>
         <source>Days (UTC) whose QSOs count as worked: %1. Click to change.</source>
-        <translation type="unfinished"></translation>
+        <translation>通聯算作已通聯的日期 (UTC)：%1。點擊可變更。</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="286"/>
         <source>No days chosen: every QSO counts.</source>
-        <translation type="unfinished"></translation>
+        <translation>未選擇日期：所有通聯都計入。</translation>
     </message>
 </context>
 <context>
@@ -181,7 +181,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="55"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;One station does all Doppler shift correction, their QSO partner receives and transmits on the sked frequency.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;一個站執行所有多普勒換檔校正, 他們的通聯合作夥伴接收和傳輸 sked 頻率.&lt;/p&gt;&lt;p&gt;如果無線電設備在傳輸單校正時不接受 CAT QSY 命令則在整個傳輸期間應用.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;由一個電台負責所有多普勒頻移校正, 其通聯對象在 sked 頻率上接收和發射.&lt;/p&gt;&lt;p&gt;如果無線電設備在發射時不接受 CAT QSY 命令, 則整個發射期間只套用一次校正.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="58"/>
@@ -191,7 +191,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="68"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit takes place on sked frequency and receive frequency is  corrected for own echoes. &lt;/p&gt;&lt;p&gt;This mode can be used for calling CQ, or when using Echo mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;傳輸以 sked 頻率進行, 接收頻率被校正為自己的 Echo. &lt;/p&gt;&lt;p&gt;此模式可用於呼叫 CQ 或使用 Echo 模式時.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在 sked 頻率上發射, 接收頻率則針對自己的回波進行校正. &lt;/p&gt;&lt;p&gt;此模式可用於呼叫 CQ 或使用 Echo 模式時.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="71"/>
@@ -201,7 +201,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="78"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Both stations correct for Doppler shift such that they would be heard on the moon at the sked frequency.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;p&gt;Use this option also for Echo mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;兩個站都對多普勒移位進行校正, 這樣它們就會在月球上以sked頻率聽到.&lt;/p&gt;&lt;p&gt;如果無線電設備在傳輸單校正時不接受 CAT QSY 命令, 則在整個傳輸期間應用.&lt;/p&gt;&lt;p&gt;對於 Echo 模式也使用此選項&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;兩個電台都進行多普勒頻移校正, 使其在月球上聽起來位於 sked 頻率.&lt;/p&gt;&lt;p&gt;如果無線電設備在發射時不接受 CAT QSY 命令, 則整個發射期間只套用一次校正.&lt;/p&gt;&lt;p&gt;Echo 模式也使用此選項.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="81"/>
@@ -211,7 +211,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="91"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DX station announces their TX Freq, which is entered as the Sked Freq. Correction applied to RX and TX so you appear on the DX&apos;s station&apos;s own echo Freq.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DX電臺宣佈其發送頻率, 這是輸入作為Sked頻率修正應用於接收和發送, 所以你出現在DX電臺自己的 Echo 頻率.&lt;/p&gt;&lt;p&gt;如果無線電設備在傳輸單個校正時不接受 CAT QSY 命令則在整個傳輸期間應用.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DX 電台公布其發射頻率, 輸入為 Sked 頻率. 校正套用於接收和發射, 使你出現在 DX 電台自己的回波頻率上.&lt;/p&gt;&lt;p&gt;如果無線電設備在發射時不接受 CAT QSY 命令, 則整個發射期間只套用一次校正.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="94"/>
@@ -221,7 +221,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="104"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tune radio manually and select this mode to put your echo on the same frequency.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;手動調諧無線電設備並選擇此模式, 將 Echo 置於相同頻率.&lt;/p&gt;&lt;p&gt;如果無線電設備在傳輸單個校正時不接受 CAT QSY 命令則在整個傳輸期間應用.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;手動調諧無線電設備並選擇此模式, 將自己的回波置於相同頻率.&lt;/p&gt;&lt;p&gt;如果無線電設備在發射時不接受 CAT QSY 命令, 則整個發射期間只套用一次校正.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="107"/>
@@ -231,7 +231,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="117"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;No Doppler shift correction is applied. This may be used when the QSO partner does full Doppler correction to your grid square.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;未應用多普勒換檔校正. 當通聯合作夥伴對網格方進行完全多普勒校正時可能會使用.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;不套用多普勒頻移校正. 當通聯對象對你的網格進行完整多普勒校正時可使用此選項.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="120"/>
@@ -252,42 +252,42 @@
     <message>
         <location filename="../widgets/astro.ui" line="237"/>
         <source>  kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>  kHz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="259"/>
         <source>Set kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>設定 kHz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="276"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx shift relative to Rx sked frequency&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;發送相對於接收 sked 頻率的偏移&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="282"/>
         <source>  MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>  MHz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="285"/>
         <source>Tx Shift  </source>
-        <translation type="unfinished"></translation>
+        <translation>發送偏移  </translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="313"/>
         <source>Enable</source>
-        <translation type="unfinished"></translation>
+        <translation>啟用</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="379"/>
         <source>Dither </source>
-        <translation type="unfinished"></translation>
+        <translation>抖動 </translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="402"/>
         <source>Ctl-Lock Sked Freq</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctl 鎖定 Sked 頻率</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="157"/>
@@ -311,7 +311,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="354"/>
         <source>  Hz</source>
-        <translation>  赫茲</translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="357"/>
@@ -375,7 +375,7 @@
     <message>
         <location filename="../widgets/about.ui" line="9"/>
         <source>About WSJT-X™</source>
-        <translation type="unfinished"></translation>
+        <translation>關於 WSJT-X™</translation>
     </message>
     <message>
         <location filename="../widgets/about.ui" line="60"/>
@@ -388,12 +388,12 @@
     <message>
         <location filename="../widgets/plotter.cpp" line="534"/>
         <source>Input interrupted</source>
-        <translation type="unfinished"></translation>
+        <translation>輸入中斷</translation>
     </message>
     <message>
         <location filename="../widgets/plotter.cpp" line="950"/>
         <source>FTOL ±%1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>FTOL ±%1 Hz</translation>
     </message>
 </context>
 <context>
@@ -401,7 +401,7 @@
     <message>
         <location filename="../models/CabrilloLog.cpp" line="93"/>
         <source>Freq(MHz)</source>
-        <translation>頻率(兆赫)</translation>
+        <translation>頻率(MHz)</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="94"/>
@@ -470,42 +470,42 @@
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="135"/>
         <source>handshake None</source>
-        <translation type="unfinished"></translation>
+        <translation>交握 無</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="136"/>
         <source>handshake XON/XOFF</source>
-        <translation type="unfinished"></translation>
+        <translation>交握 XON/XOFF</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="137"/>
         <source>handshake Hardware</source>
-        <translation type="unfinished"></translation>
+        <translation>交握 硬體</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="138"/>
         <source>handshake Default</source>
-        <translation type="unfinished"></translation>
+        <translation>交握 預設</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="141"/>
         <source>, RTS forced High</source>
-        <translation type="unfinished"></translation>
+        <translation>，RTS 強制高電位</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="142"/>
         <source>, RTS forced Low</source>
-        <translation type="unfinished"></translation>
+        <translation>，RTS 強制低電位</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="143"/>
         <source>, 2 stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>，2 個停止位元</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="144"/>
         <source>, 1 stop bit</source>
-        <translation type="unfinished"></translation>
+        <translation>，1 個停止位元</translation>
     </message>
 </context>
 <context>
@@ -514,56 +514,56 @@
         <location filename="../Network/Cloudlog.cpp" line="493"/>
         <location filename="../Network/Cloudlog.cpp" line="525"/>
         <source>QSO could not be sent to Cloudlog.</source>
-        <translation type="unfinished"></translation>
+        <translation>通聯無法傳送到 Cloudlog。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="505"/>
         <location filename="../Network/Cloudlog.cpp" line="534"/>
         <source>QSO upload was rejected by Cloudlog.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog 拒絕了通聯上傳。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="506"/>
         <location filename="../Network/Cloudlog.cpp" line="560"/>
         <source>HTTP status %1. Response was not JSON.</source>
-        <translation type="unfinished"></translation>
+        <translation>HTTP 狀態 %1。回應不是 JSON 格式。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="510"/>
         <source>Cloudlog returned an unexpected upload response.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog 傳回了非預期的上傳回應。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="522"/>
         <source>Cloudlog reported upload status: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog 回報的上傳狀態：%1</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="532"/>
         <location filename="../Network/Cloudlog.cpp" line="570"/>
         <source>HTTP status %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>HTTP 狀態 %1。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="548"/>
         <source>QSO could not be sent to Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>通聯無法傳送到 Wavelog。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="558"/>
         <location filename="../Network/Cloudlog.cpp" line="583"/>
         <source>Wavelog returned an unexpected API v2 upload response.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog 傳回了非預期的 API v2 上傳回應。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="569"/>
         <source>QSO upload was rejected by Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog 拒絕了通聯上傳。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="584"/>
         <source>HTTP status %1 did not include a valid ADIF import summary.</source>
-        <translation type="unfinished"></translation>
+        <translation>HTTP 狀態 %1 未包含有效的 ADIF 匯入摘要。</translation>
     </message>
 </context>
 <context>
@@ -571,72 +571,72 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="667"/>
         <source>Enter a Cloudlog or Wavelog URL.</source>
-        <translation type="unfinished"></translation>
+        <translation>請輸入 Cloudlog 或 Wavelog 的 URL。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="668"/>
         <source>The connection check needs a base URL before it can contact the API.</source>
-        <translation type="unfinished"></translation>
+        <translation>連線檢查需要基本 URL 才能連線到 API。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1113"/>
         <source>Cloudlog or Wavelog authentication endpoint was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到 Cloudlog 或 Wavelog 的驗證端點。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1114"/>
         <source>Tried /api/check_auth, /index.php/api/check_auth, and /index.php/api/auth.</source>
-        <translation type="unfinished"></translation>
+        <translation>已嘗試 /api/check_auth、/index.php/api/check_auth 與 /index.php/api/auth。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1139"/>
         <source>API key is valid but read-only.</source>
-        <translation type="unfinished"></translation>
+        <translation>API 金鑰有效，但為唯讀。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1145"/>
         <source>API key is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>API 金鑰無效。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1151"/>
         <source>Authentication response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>驗證回應無法使用。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1191"/>
         <source>Station profile response was not JSON.</source>
-        <translation type="unfinished"></translation>
+        <translation>電台設定檔回應不是 JSON 格式。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1208"/>
         <source>Configured station profile was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到所設定的電台設定檔。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1210"/>
         <source>No station profiles were returned by the server.</source>
-        <translation type="unfinished"></translation>
+        <translation>伺服器未傳回任何電台設定檔。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1211"/>
         <source>Available station profiles: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>可用的電台設定檔：%1</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1254"/>
         <source>Wavelog dry-run QSO endpoint was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到 Wavelog 的試運行 (dry-run) 通聯端點。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1255"/>
         <source>Tried /api/qso/true and /index.php/api/qso/true after Wavelog was identified.</source>
-        <translation type="unfinished"></translation>
+        <translation>識別出 Wavelog 後，已嘗試 /api/qso/true 與 /index.php/api/qso/true。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1297"/>
         <source>Dry-run upload response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>試運行上傳的回應無法使用。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="916"/>
@@ -645,147 +645,147 @@
         <location filename="../Network/Cloudlog.cpp" line="1310"/>
         <location filename="../Network/Cloudlog.cpp" line="1335"/>
         <source>Connection check passed.</source>
-        <translation type="unfinished"></translation>
+        <translation>連線檢查通過。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="772"/>
         <source>Live radio status could not be sent to Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>即時電台狀態無法傳送到 Wavelog。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="774"/>
         <source>HTTP status %1 did not include a valid radio status response.</source>
-        <translation type="unfinished"></translation>
+        <translation>HTTP 狀態 %1 未包含有效的電台狀態回應。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="828"/>
         <source>Wavelog API v2 was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到 Wavelog API v2。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="829"/>
         <source>A wl2_ token requires Wavelog 3.1.0 or later.</source>
-        <translation type="unfinished"></translation>
+        <translation>wl2_ 權杖需要 Wavelog 3.1.0 或更新版本。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="869"/>
         <location filename="../Network/Cloudlog.cpp" line="954"/>
         <location filename="../Network/Cloudlog.cpp" line="1021"/>
         <source>Wavelog API v2 token is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 權杖無效。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="870"/>
         <location filename="../Network/Cloudlog.cpp" line="955"/>
         <source>The token was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>權杖遭到拒絕。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="877"/>
         <source>Wavelog API v2 token response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 權杖回應無法使用。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="903"/>
         <location filename="../Network/Cloudlog.cpp" line="1026"/>
         <source>Wavelog API v2 token is missing required scopes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 權杖缺少必要的權限範圍。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="904"/>
         <source>Required scopes: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>必要的權限範圍：%1</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="917"/>
         <source>Wavelog API v2 token has the required live radio reporting scope.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 權杖具有即時電台回報所需的權限範圍。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="963"/>
         <source>Wavelog API v2 station response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 電台回應無法使用。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1011"/>
         <source>Wavelog API v2 token, station profile, and dry-run QSO upload were validated.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 權杖、電台設定檔與試運行通聯上傳皆已驗證。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1017"/>
         <source>The API v2 QSO dry run was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>API v2 通聯試運行遭到拒絕。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1031"/>
         <source>Configured station profile was not available to the API token.</source>
-        <translation type="unfinished"></translation>
+        <translation>所設定的電台設定檔無法供此 API 權杖使用。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1037"/>
         <source>Wavelog API v2 dry-run upload was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 試運行上傳遭到拒絕。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1042"/>
         <source>Wavelog API v2 dry-run response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog API v2 試運行回應無法使用。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1133"/>
         <source>API key is writable for live radio reporting.</source>
-        <translation type="unfinished"></translation>
+        <translation>API 金鑰可寫入，可用於即時電台回報。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1140"/>
         <source>Generate a read/write API key before enabling uploads.</source>
-        <translation type="unfinished"></translation>
+        <translation>啟用上傳前，請先產生可讀寫的 API 金鑰。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1311"/>
         <source>Writable API key, station profile, and dry-run QSO upload were validated.</source>
-        <translation type="unfinished"></translation>
+        <translation>可寫入的 API 金鑰、電台設定檔與試運行通聯上傳皆已驗證。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1319"/>
         <source>Dry-run QSO upload was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>試運行通聯上傳遭到拒絕。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1320"/>
         <location filename="../Network/Cloudlog.cpp" line="1327"/>
         <source>The QSO dry-run upload was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>通聯試運行上傳遭到拒絕。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1326"/>
         <source>Dry-run QSO upload returned an unexpected response.</source>
-        <translation type="unfinished"></translation>
+        <translation>試運行通聯上傳傳回了非預期的回應。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1336"/>
         <source>Writable API key and station profile were validated. No safe dry-run QSO endpoint was identified, so no test QSO was uploaded.</source>
-        <translation type="unfinished"></translation>
+        <translation>可寫入的 API 金鑰與電台設定檔已驗證。未找到安全的試運行通聯端點，因此未上傳測試通聯。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1355"/>
         <source>Network error while checking Cloudlog or Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>檢查 Cloudlog 或 Wavelog 時發生網路錯誤。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1377"/>
         <source> HTTPS was unavailable; connected over HTTP.</source>
-        <translation type="unfinished"></translation>
+        <translation> HTTPS 無法使用；已改用 HTTP 連線。</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1395"/>
         <source>Cloudlog Error!</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog 錯誤！</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1399"/>
         <source>Reason: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>原因：%1</translation>
     </message>
 </context>
 <context>
@@ -896,7 +896,7 @@
     <message>
         <location filename="../Configuration.cpp" line="1580"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟「歷史紀錄來源」可查看完整的掃描報告與診斷詳細資料。</translation>
     </message>
 </context>
 <context>
@@ -918,317 +918,317 @@
         <location filename="../Configuration.cpp" line="2642"/>
         <location filename="../Configuration.cpp" line="5352"/>
         <source>Find CAT settings</source>
-        <translation type="unfinished"></translation>
+        <translation>尋找 CAT 設定</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2643"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tries the serial ports, speeds, handshake and RTS line until the radio answers, then proposes the settings that work.&lt;/p&gt;&lt;p&gt;The radio must be on and connected. It never transmits.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;依序嘗試序列埠、速率、交握與 RTS 線，直到無線電設備回應，然後建議可用的設定。&lt;/p&gt;&lt;p&gt;無線電設備必須開機並已連接。過程中絕不會發射。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2670"/>
         <source>System default</source>
-        <translation type="unfinished"></translation>
+        <translation>系統預設</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2671"/>
         <source>English</source>
-        <translation type="unfinished"></translation>
+        <translation>英文</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2750"/>
         <source>Wanted territory %1</source>
-        <translation type="unfinished"></translation>
+        <translation>需求地區 %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2764"/>
         <source>Blacklist keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>黑名單關鍵字 %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2778"/>
         <source>Whitelist keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>白名單關鍵字 %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2792"/>
         <source>Always pass keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>一律放行關鍵字 %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2794"/>
         <source>CAT control port</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT 控制埠</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2795"/>
         <source>CAT baud rate</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT 鮑率</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2796"/>
         <source>Default CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>預設 CAT 資料位元</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2797"/>
         <source>Seven CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>7 個 CAT 資料位元</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2798"/>
         <source>Eight CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>8 個 CAT 資料位元</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2799"/>
         <source>Default CAT stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>預設 CAT 停止位元</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2800"/>
         <source>One CAT stop bit</source>
-        <translation type="unfinished"></translation>
+        <translation>1 個 CAT 停止位元</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2801"/>
         <source>Two CAT stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>2 個 CAT 停止位元</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2802"/>
         <source>Default CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>預設 CAT 交握</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2803"/>
         <source>No CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>無 CAT 交握</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2804"/>
         <source>XON/XOFF CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>XON/XOFF CAT 交握</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2805"/>
         <source>Hardware CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>硬體 CAT 交握</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2806"/>
         <source>Force DTR control line</source>
-        <translation type="unfinished"></translation>
+        <translation>強制 DTR 控制線</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2807"/>
         <source>Force RTS control line</source>
-        <translation type="unfinished"></translation>
+        <translation>強制 RTS 控制線</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2808"/>
         <source>VOX PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>VOX PTT 方式</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2809"/>
         <source>DTR PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>DTR PTT 方式</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2810"/>
         <source>CAT PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT PTT 方式</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2811"/>
         <source>RTS PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>RTS PTT 方式</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2812"/>
         <source>PTT control port</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT 控制埠</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2813"/>
         <source>Rear or data transmit audio source</source>
-        <translation type="unfinished"></translation>
+        <translation>後面板或資料發送音訊來源</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2814"/>
         <source>Front or mic transmit audio source</source>
-        <translation type="unfinished"></translation>
+        <translation>前面板或麥克風發送音訊來源</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2815"/>
         <source>No radio mode control</source>
-        <translation type="unfinished"></translation>
+        <translation>不控制無線電模式</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2816"/>
         <source>USB radio mode</source>
-        <translation type="unfinished"></translation>
+        <translation>USB 無線電模式</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2817"/>
         <source>Data or packet radio mode</source>
-        <translation type="unfinished"></translation>
+        <translation>資料或封包無線電模式</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2818"/>
         <source>No split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>不使用異頻操作</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2819"/>
         <source>Rig split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>無線電設備異頻操作</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2820"/>
         <source>Fake It split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>Fake It 異頻操作</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2821"/>
         <source>CAT poll interval</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT 輪詢間隔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2822"/>
         <source>Footswitch T/R</source>
-        <translation type="unfinished"></translation>
+        <translation>腳踏開關 T/R</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2823"/>
         <source>Use footswitch</source>
-        <translation type="unfinished"></translation>
+        <translation>使用腳踏開關</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2824"/>
         <source>Footswitch port</source>
-        <translation type="unfinished"></translation>
+        <translation>腳踏開關連接埠</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2825"/>
         <source>Footswitch input line</source>
-        <translation type="unfinished"></translation>
+        <translation>腳踏開關輸入線</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2826"/>
         <source>Frequency calibration slope</source>
-        <translation type="unfinished"></translation>
+        <translation>頻率校準斜率</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2827"/>
         <source>Frequency calibration intercept</source>
-        <translation type="unfinished"></translation>
+        <translation>頻率校準截距</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2828"/>
         <source>Working frequencies table</source>
-        <translation type="unfinished"></translation>
+        <translation>工作頻率表</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2834"/>
         <source>Browse suggestions...</source>
-        <translation type="unfinished"></translation>
+        <translation>瀏覽建議…</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2835"/>
         <source>Dismiss</source>
-        <translation type="unfinished"></translation>
+        <translation>關閉</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2845"/>
         <source>Station information table</source>
-        <translation type="unfinished"></translation>
+        <translation>電台資訊表</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2846"/>
         <source>Decode highlighting rules</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼標示規則</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2847"/>
         <source>Highlighting rules and priorities for decoded messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼訊息的標示規則與優先順序。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2848"/>
         <source>Decode highlighting actions</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼標示動作</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2850"/>
         <source>Change colors or restore Default 1 colors and enabled state for the selected highlighting rule.</source>
-        <translation type="unfinished"></translation>
+        <translation>變更所選標示規則的顏色，或將其顏色與啟用狀態恢復為預設 1。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2851"/>
         <source>Move selected highlighting rule up</source>
-        <translation type="unfinished"></translation>
+        <translation>將所選標示規則上移</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2852"/>
         <source>Move the selected highlighting rule earlier in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>將所選標示規則在優先順序中往前移。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2853"/>
         <source>Move selected highlighting rule down</source>
-        <translation type="unfinished"></translation>
+        <translation>將所選標示規則下移</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2854"/>
         <source>Move the selected highlighting rule later in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>將所選標示規則在優先順序中往後移。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2855"/>
         <source>Decode highlighting color presets</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼標示配色預設</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2856"/>
         <source>Apply colors to all decode highlighting rules without changing which rules are enabled or their priority.</source>
-        <translation type="unfinished"></translation>
+        <translation>將顏色套用到所有解碼標示規則，不變更哪些規則已啟用及其優先順序。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2857"/>
         <source>Reset decode highlighting</source>
-        <translation type="unfinished"></translation>
+        <translation>重置解碼標示</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2858"/>
         <source>Restore colors, enabled rules, and priority order to a complete default configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>將顏色、已啟用的規則與優先順序恢復為完整的預設設定。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2859"/>
         <source>Orange highlight callsigns and grids</source>
-        <translation type="unfinished"></translation>
+        <translation>以橙色標示呼號與網格</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2860"/>
         <source>Blue highlight callsigns and grids</source>
-        <translation type="unfinished"></translation>
+        <translation>以藍色標示呼號與網格</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2861"/>
         <source>Manage worked-before history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>管理已通聯歷史紀錄來源</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2862"/>
         <source>Worked-before history loading status</source>
-        <translation type="unfinished"></translation>
+        <translation>已通聯歷史紀錄載入狀態</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2863"/>
         <source>Last scan result. Open History sources for source paths and error details.</source>
-        <translation type="unfinished"></translation>
+        <translation>上次掃描結果。開啟「歷史紀錄來源」可查看來源路徑與錯誤詳細資料。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3196"/>
@@ -1253,102 +1253,102 @@
     <message>
         <location filename="../Configuration.cpp" line="3440"/>
         <source>Add suggested frequencies ...</source>
-        <translation type="unfinished"></translation>
+        <translation>加入建議頻率 ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3515"/>
         <source>or since</source>
-        <translation type="unfinished"></translation>
+        <translation>或自</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3516"/>
         <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
-        <translation type="unfinished"></translation>
+        <translation>最後一次 LoTW 上傳早於此日期的呼號不算作 LoTW 使用者 (忽略天數欄位)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3530"/>
         <source>Logbook filtering</source>
-        <translation type="unfinished"></translation>
+        <translation>日誌篩選</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3532"/>
         <source>Use current callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>使用目前的呼號</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3533"/>
         <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
-        <translation type="unfinished"></translation>
+        <translation>「已通聯」只計算以我的呼號 (ADIF STATION_CALLSIGN 或 OPERATOR) 完成的通聯；沒有這些欄位的通聯仍會計入</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3536"/>
         <source>YYYYMMDDHHMMSS</source>
-        <translation type="unfinished"></translation>
+        <translation>YYYYMMDDHHMMSS</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3539"/>
         <source>Only the contacts from this UTC date/time count as worked before (empty = all the log)</source>
-        <translation type="unfinished"></translation>
+        <translation>只有自此 UTC 日期/時間起的通聯算作已通聯 (空白 = 整個日誌)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3543"/>
         <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
-        <translation type="unfinished"></translation>
+        <translation>自此日期/時間起篩選日誌 (YYYYMMDDHHMMSS)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3588"/>
         <source>Notifications</source>
-        <translation type="unfinished"></translation>
+        <translation>通知</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3590"/>
         <source>Alert sounds</source>
-        <translation type="unfinished"></translation>
+        <translation>提示音</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3591"/>
         <source>Log and LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>日誌與 LoTW</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3597"/>
         <source>Worked before</source>
-        <translation type="unfinished"></translation>
+        <translation>已通聯</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3602"/>
         <source>Rescan the ADIF log</source>
-        <translation type="unfinished"></translation>
+        <translation>重新掃描 ADIF 日誌</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3603"/>
         <source>LoTW user if uploaded within:</source>
-        <translation type="unfinished"></translation>
+        <translation>若在以下期間內上傳即視為 LoTW 使用者：</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3653"/>
         <source>NBMODES colors (light themes)</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES 配色 (淺色主題)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3656"/>
         <source>NBMODES colors (dark themes)</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES 配色 (深色主題)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3690"/>
         <source>Reset all decode highlighting and priorities to Default 1 values</source>
-        <translation type="unfinished"></translation>
+        <translation>將所有解碼標示與優先順序重置為預設 1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3695"/>
         <source>Reset all decode highlighting and priorities to Default 2 values</source>
-        <translation type="unfinished"></translation>
+        <translation>將所有解碼標示與優先順序重置為預設 2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4836"/>
         <source>TCI server:</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI 伺服器：</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4837"/>
@@ -1357,275 +1357,279 @@ Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation type="unfinished"></translation>
+        <translation>此設定使用的 TCI 伺服器位址與連接埠。
+空白 = localhost:40001。
+ExpertSDR3 / SunSDR：連接埠 40001；Thetis：連接埠 50001。
+加上 #2 可使用第二個接收機 (例如 localhost:40001#2)。
+TCI-client1 與 TCI-client2 各自記住自己的位址。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6154"/>
         <source>Worked-before history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>已通聯歷史紀錄來源</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6163"/>
         <source>The WSJT-X log receives new QSOs. Additional ADIF sources supply read-only worked-before history; contacts are not copied into the WSJT-X log. Aliases of the primary log refer to the same writable file. Source and log file changes take effect after Settings OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X 日誌接收新的通聯。額外的 ADIF 來源提供唯讀的已通聯歷史紀錄；通聯不會複製到 WSJT-X 日誌中。主日誌的別名指向同一個可寫入檔案。來源與日誌檔案的變更在設定中按 OK 後生效。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6170"/>
         <source>WSJT-X log (new QSOs are saved here):</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X 日誌 (新的通聯儲存在此)：</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6175"/>
         <location filename="../Configuration.cpp" line="6433"/>
         <source>Writable WSJT-X ADIF log</source>
-        <translation type="unfinished"></translation>
+        <translation>可寫入的 WSJT-X ADIF 日誌</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6179"/>
         <source>Open folder</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟資料夾</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6182"/>
         <source>Open writable log folder</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟可寫入日誌所在資料夾</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6189"/>
         <source>Change &amp;log...</source>
-        <translation type="unfinished"></translation>
+        <translation>變更日誌(&amp;L)...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6190"/>
         <source>Default log</source>
-        <translation type="unfinished"></translation>
+        <translation>預設日誌</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6193"/>
         <source>Choose a different writable ADIF log file</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇其他可寫入的 ADIF 日誌檔案</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6194"/>
         <source>Use the default writable ADIF log file</source>
-        <translation type="unfinished"></translation>
+        <translation>使用預設的可寫入 ADIF 日誌檔案</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6205"/>
         <source>Choose the file that receives new QSOs. To share one log between WSJT-X instances, choose the same file in each. Appends use a lock file next to it, so that folder must be writable.</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇接收新通聯的檔案。若要在多個 WSJT-X 執行個體之間共用一個日誌，請在每個執行個體中選擇同一個檔案。附加寫入時會在旁邊使用鎖定檔，因此該資料夾必須可寫入。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6207"/>
         <source>Go back to nbmodes_log.adi in the log directory.</source>
-        <translation type="unfinished"></translation>
+        <translation>回到日誌目錄中的 nbmodes_log.adi。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6211"/>
         <source>Additional ADIF &amp;history sources (read-only):</source>
-        <translation type="unfinished"></translation>
+        <translation>額外的 ADIF 歷史紀錄來源 (唯讀)(&amp;H)：</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6216"/>
         <source>Additional read-only ADIF history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>額外的唯讀 ADIF 歷史紀錄來源</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6217"/>
         <source>Source types, full paths, and folder scope. Removing a source does not delete its files.</source>
-        <translation type="unfinished"></translation>
+        <translation>來源類型、完整路徑與資料夾範圍。移除來源不會刪除其檔案。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6227"/>
         <source>Folder</source>
-        <translation type="unfinished"></translation>
+        <translation>資料夾</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6227"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>檔案</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6230"/>
         <source>Includes subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>包含子資料夾</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6230"/>
         <source>This folder only</source>
-        <translation type="unfinished"></translation>
+        <translation>僅此資料夾</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6241"/>
         <source>Same file as primary log</source>
-        <translation type="unfinished"></translation>
+        <translation>與主日誌為同一檔案</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6276"/>
         <source>Include &amp;subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>包含子資料夾(&amp;S)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6278"/>
         <source>Include subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>包含子資料夾</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6279"/>
         <source>Also include ADIF files in folders beneath the selected folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>同時包含所選資料夾下層資料夾中的 ADIF 檔案。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6283"/>
         <source>All .adi and .adif files in added folders are used for worked-before history. New files in added folders are included at startup, when you rescan, or when another change triggers a reload.</source>
-        <translation type="unfinished"></translation>
+        <translation>已加入資料夾中的所有 .adi 與 .adif 檔案都會用於已通聯歷史紀錄。已加入資料夾中的新檔案會在啟動時、重新掃描時，或其他變更觸發重新載入時納入。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6287"/>
         <source>Add &amp;files...</source>
-        <translation type="unfinished"></translation>
+        <translation>新增檔案(&amp;F)...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6288"/>
         <source>Add f&amp;older...</source>
-        <translation type="unfinished"></translation>
+        <translation>新增資料夾(&amp;O)...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6289"/>
         <source>&amp;Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>移除(&amp;R)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6290"/>
         <source>Open fol&amp;der</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟資料夾(&amp;D)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6295"/>
         <source>Add read-only ADIF history files</source>
-        <translation type="unfinished"></translation>
+        <translation>新增唯讀 ADIF 歷史紀錄檔案</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6296"/>
         <location filename="../Configuration.cpp" line="6353"/>
         <source>Add read-only ADIF history folder</source>
-        <translation type="unfinished"></translation>
+        <translation>新增唯讀 ADIF 歷史紀錄資料夾</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6297"/>
         <source>Remove selected history sources</source>
-        <translation type="unfinished"></translation>
+        <translation>移除所選的歷史紀錄來源</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6298"/>
         <source>Open selected history source folder</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟所選歷史紀錄來源的資料夾</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6337"/>
         <source>Add read-only ADIF history</source>
-        <translation type="unfinished"></translation>
+        <translation>新增唯讀 ADIF 歷史紀錄</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6339"/>
         <location filename="../Configuration.cpp" line="6435"/>
         <source>ADIF files (*.adi *.adif);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF 檔案 (*.adi *.adif);;所有檔案 (*)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6347"/>
         <source>Already selected files and the writable WSJT-X log were skipped.</source>
-        <translation type="unfinished"></translation>
+        <translation>已略過已選取的檔案與可寫入的 WSJT-X 日誌。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6380"/>
         <source>This folder is already selected.</source>
-        <translation type="unfinished"></translation>
+        <translation>此資料夾已選取。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6385"/>
         <source>Removed from this selection. The files have not been deleted.</source>
-        <translation type="unfinished"></translation>
+        <translation>已從選取中移除。檔案並未被刪除。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6399"/>
         <source>Last scan of saved sources:</source>
-        <translation type="unfinished"></translation>
+        <translation>已儲存來源的上次掃描：</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6406"/>
         <source>Worked-before scan result and source errors</source>
-        <translation type="unfinished"></translation>
+        <translation>已通聯掃描結果與來源錯誤</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6409"/>
         <source>Worked-before history has not been scanned.</source>
-        <translation type="unfinished"></translation>
+        <translation>已通聯歷史紀錄尚未掃描。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6415"/>
         <source>Rescan saved sources</source>
-        <translation type="unfinished"></translation>
+        <translation>重新掃描已儲存的來源</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6419"/>
         <source>Scan the currently saved sources. This dialog&apos;s source changes take effect after Settings OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>掃描目前已儲存的來源。此對話框中的來源變更在設定中按 OK 後生效。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6426"/>
         <source>The previous log is no longer read for worked-before status unless you add it as a history source.</source>
-        <translation type="unfinished"></translation>
+        <translation>除非將先前的日誌加入為歷史紀錄來源，否則不再讀取它來判斷已通聯狀態。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6951"/>
         <source>Preparing radio mode. Click Cancel PTT test to cancel.</source>
-        <translation type="unfinished"></translation>
+        <translation>正在準備無線電模式。點擊「取消 PTT 測試」可取消。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6954"/>
         <source>Cannot prepare the radio mode for the PTT test. Check CAT and wait for transmit activity to stop, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法為 PTT 測試準備無線電模式。請檢查 CAT 並等待發射結束，然後再試一次。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6967"/>
         <source>Cancel PTT test</source>
-        <translation type="unfinished"></translation>
+        <translation>取消 PTT 測試</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6967"/>
         <source>Test PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>測試 PTT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6989"/>
         <source>The radio mode could not be confirmed. Check the radio mode and CAT settings, then try Test PTT again.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法確認無線電模式。請檢查無線電模式與 CAT 設定，然後再按一次「測試 PTT」。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6998"/>
         <source>PTT test canceled because the radio is no longer ready to transmit.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT 測試已取消，因為無線電設備已不再準備好發射。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7105"/>
         <source>Precise coordinates entered by user; used for astronomical calculations.</source>
-        <translation type="unfinished"></translation>
+        <translation>使用者輸入的精確座標；用於天文計算。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7106"/>
         <source>Centre of the My Grid locator; enter precise coordinates for more accurate astronomical calculations.</source>
-        <translation type="unfinished"></translation>
+        <translation>我的網格定位的中心點；輸入精確座標可讓天文計算更準確。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7107"/>
         <source>Home-station latitude in decimal degrees. North is positive; south is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>本台緯度，以十進位度數表示。北為正，南為負。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7108"/>
         <source>Home-station longitude in decimal degrees. East is positive; west is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>本台經度，以十進位度數表示。東為正，西為負。</translation>
     </message>
     <message>
         <source>API key OK</source>
@@ -1662,57 +1666,57 @@ TCI-client1 and TCI-client2 each remember their own address.</source>
     <message>
         <location filename="../Configuration.cpp" line="3644"/>
         <source>Default 1 colors (original)</source>
-        <translation type="unfinished"></translation>
+        <translation>預設 1 配色 (原始)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3648"/>
         <source>Default 2 colors (alternative)</source>
-        <translation type="unfinished"></translation>
+        <translation>預設 2 配色 (替代)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3660"/>
         <source>Red/green color-vision friendly</source>
-        <translation type="unfinished"></translation>
+        <translation>適合紅綠色覺辨識障礙</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3664"/>
         <source>Blue/yellow color-vision friendly</source>
-        <translation type="unfinished"></translation>
+        <translation>適合藍黃色覺辨識障礙</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3668"/>
         <source>High contrast</source>
-        <translation type="unfinished"></translation>
+        <translation>高對比</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3673"/>
         <source>Dark shack</source>
-        <translation type="unfinished"></translation>
+        <translation>昏暗電台室</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3677"/>
         <source>Solarized</source>
-        <translation type="unfinished"></translation>
+        <translation>Solarized</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3681"/>
         <source>Monochrome</source>
-        <translation type="unfinished"></translation>
+        <translation>單色</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3688"/>
         <source>Default 1</source>
-        <translation type="unfinished"></translation>
+        <translation>預設 1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3693"/>
         <source>Default 2</source>
-        <translation type="unfinished"></translation>
+        <translation>預設 2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4827"/>
         <source>Serial Port:</source>
-        <translation>串口:</translation>
+        <translation>序列埠:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4828"/>
@@ -1752,12 +1756,12 @@ Formats:
 	hostname:port
 	IPv4-address:port
 	[IPv6-address]:port</source>
-        <translation>可選主機名和網路服務埠.
-為無線電設備合理預設值保留空白.
+        <translation>可選的網路服務主機名稱與連接埠.
+留空則使用本機的合理預設值.
 格式:
-	主機名:埠號
-	IP v4-地址:埠號
-	[IPv6-地址]:埠號</translation>
+	主機名稱:連接埠
+	IPv4-位址:連接埠
+	[IPv6-位址]:連接埠</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4857"/>
@@ -1778,33 +1782,33 @@ Format:
     <message>
         <location filename="../Configuration.cpp" line="5089"/>
         <source>Invalid station coordinates</source>
-        <translation type="unfinished"></translation>
+        <translation>無效的電台座標</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5090"/>
         <source>Latitude must be between -90 and +90 degrees, and longitude between -180 and +180 degrees.</source>
-        <translation type="unfinished"></translation>
+        <translation>緯度必須介於 -90 與 +90 度之間，經度必須介於 -180 與 +180 度之間。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5112"/>
         <source>Inconsistent station location</source>
-        <translation type="unfinished"></translation>
+        <translation>電台位置不一致</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5113"/>
         <source>Latitude and longitude must lie within the My Grid locator.</source>
-        <translation type="unfinished"></translation>
+        <translation>緯度與經度必須位於我的網格定位範圍內。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5122"/>
         <location filename="../Configuration.cpp" line="5130"/>
         <source>Invalid audio input device</source>
-        <translation>無效的音頻輸入設備</translation>
+        <translation>無效的音訊輸入設備</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5138"/>
         <source>Invalid audio output device</source>
-        <translation>無效的音頻輸出設備</translation>
+        <translation>無效的音訊輸出設備</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5145"/>
@@ -1819,12 +1823,12 @@ Format:
     <message>
         <location filename="../Configuration.cpp" line="5159"/>
         <source>Invalid footswitch port</source>
-        <translation type="unfinished"></translation>
+        <translation>無效的腳踏開關連接埠</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5160"/>
         <source>Select a serial port for the footswitch that is not used for CAT or PTT.</source>
-        <translation type="unfinished"></translation>
+        <translation>請為腳踏開關選擇一個未用於 CAT 或 PTT 的序列埠。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5169"/>
@@ -1845,78 +1849,83 @@ Format:
     <message>
         <location filename="../Configuration.cpp" line="5186"/>
         <source>Pending DNS lookup, please try again later</source>
-        <translation>等待域名系統查找, 請稍後再試</translation>
+        <translation>等待 DNS 查詢, 請稍後再試</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5247"/>
         <source>The automatic search works only for radios controlled by Hamlib through a serial (COM) port.</source>
-        <translation type="unfinished"></translation>
+        <translation>自動搜尋僅適用於透過序列 (COM) 埠由 Hamlib 控制的無線電設備。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5291"/>
         <source>No serial port to try: connect the radio and choose its CAT port.</source>
-        <translation type="unfinished"></translation>
+        <translation>沒有可嘗試的序列埠：請連接無線電設備並選擇其 CAT 連接埠。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5297"/>
         <source>
 
 The PTT port %1 is not tried, so the radio cannot transmit.</source>
-        <translation type="unfinished"></translation>
+        <translation>
+
+不會嘗試 PTT 連接埠 %1，因此無線電設備不會發射。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5304"/>
         <source>The radio did not answer on %1. Try the other serial ports?</source>
-        <translation type="unfinished"></translation>
+        <translation>無線電設備在 %1 上沒有回應。要嘗試其他序列埠嗎？</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5305"/>
         <source>Try the serial ports?</source>
-        <translation type="unfinished"></translation>
+        <translation>要嘗試序列埠嗎？</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5307"/>
         <source>Ports to try: %1.
 
 Opening a serial port can move its RTS and DTR lines for an instant: if one of these ports keys a radio (for example a second USB port of the radio set for PTT), the radio could transmit for a moment. If in doubt, turn the power down or connect a dummy load first.%2</source>
-        <translation type="unfinished"></translation>
+        <translation>要嘗試的連接埠：%1。
+
+開啟序列埠可能會使其 RTS 與 DTR 線瞬間變化：若其中某個連接埠控制無線電設備的發射 (例如無線電設備設定為 PTT 的第二個 USB 連接埠)，無線電設備可能會短暫發射。若有疑慮，請先調低功率或接上假負載。%2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5321"/>
         <source>Search the CAT settings automatically?</source>
-        <translation type="unfinished"></translation>
+        <translation>要自動搜尋 CAT 設定嗎？</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5322"/>
         <source>Up to %1 combinations of speed, handshake and RTS will be tried on %2 (at most a few minutes; you can stop at any time). The radio must be on and connected, and no other program may use its port. Radio control stays closed during the search. Nothing is transmitted.%3</source>
-        <translation type="unfinished"></translation>
+        <translation>將在 %2 上嘗試最多 %1 種速率、交握與 RTS 組合 (最多幾分鐘；可隨時停止)。無線電設備必須開機並已連接，且不得有其他程式使用其連接埠。搜尋期間無線電控制保持關閉。不會發射任何訊號。%3</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5351"/>
         <source>Searching the CAT settings...</source>
-        <translation type="unfinished"></translation>
+        <translation>正在搜尋 CAT 設定...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5351"/>
         <location filename="../Configuration.cpp" line="5360"/>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation>停止</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5370"/>
         <source>Stopping after the current try...</source>
-        <translation type="unfinished"></translation>
+        <translation>目前的嘗試結束後停止...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5393"/>
         <source>Try %1 of %2:
 %3</source>
-        <translation type="unfinished"></translation>
+        <translation>第 %1 次嘗試 (共 %2 次)：
+%3</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5423"/>
         <source>The radio answered.</source>
-        <translation type="unfinished"></translation>
+        <translation>無線電設備已回應。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5424"/>
@@ -1926,34 +1935,41 @@ Opening a serial port can move its RTS and DTR lines for an instant: if one of t
 Frequency read from the radio: %2 MHz
 
 Apply them?</source>
-        <translation type="unfinished"></translation>
+        <translation>可用的設定：
+%1
+
+從無線電設備讀取的頻率：%2 MHz
+
+要套用這些設定嗎？</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5456"/>
         <source>Windows refuses to open %1: another program is using it (or an earlier copy of this program did not release it). Close the other program, or restart the PC, and try again.
 
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Windows 拒絕開啟 %1：另一個程式正在使用它 (或本程式先前的執行個體未釋放它)。請關閉其他程式或重新啟動電腦，然後再試一次。
+
+</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5460"/>
         <source>Check on the radio: CAT speed (e.g. CAT RATE), CAT RTS (set it OFF), CAT time-out, that the USB cable is the radio&apos;s own and the radio is on. Then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>請在無線電設備上檢查：CAT 速率 (例如 CAT RATE)、CAT RTS (設為 OFF)、CAT 逾時、USB 線是否為無線電設備原廠的，以及無線電設備是否已開機。然後再試一次。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5462"/>
         <source>The radio did not answer with any of %1 settings tried.</source>
-        <translation type="unfinished"></translation>
+        <translation>嘗試了 %1 種設定，無線電設備都沒有回應。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6125"/>
         <source>Color Preset Error</source>
-        <translation type="unfinished"></translation>
+        <translation>配色預設錯誤</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6126"/>
         <source>The selected color preset could not be applied. Reset decode highlighting to a default configuration and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法套用所選的配色預設。請將解碼標示重置為預設設定，然後再試一次。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6134"/>
@@ -1977,7 +1993,7 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6606"/>
         <source>WSJT-X Decoded Text Font Chooser</source>
-        <translation>WSJT-X 解碼文本字型選擇</translation>
+        <translation>WSJT-X 解碼文字字型選擇</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6643"/>
@@ -2016,12 +2032,12 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="6935"/>
         <source>Cannot test PTT while TX inhibit is active</source>
-        <translation type="unfinished"></translation>
+        <translation>TX 禁止啟用時無法測試 PTT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6936"/>
         <source>Wait for the current inhibit hold to clear before testing changed radio settings or changing PTT state.</source>
-        <translation type="unfinished"></translation>
+        <translation>請等待目前的禁止保持解除後，再測試變更的無線電設定或變更 PTT 狀態。</translation>
     </message>
     <message>
         <source>Error in network address</source>
@@ -2035,7 +2051,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7385"/>
         <source>MAC-ambiguous multicast groups addresses not supported</source>
-        <translation>不支援MAC不明確的多播組地址</translation>
+        <translation>不支援 MAC 位址不明確的多點傳送群組位址</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7411"/>
@@ -2047,7 +2063,7 @@ Reverted Hamlib will be used after restart</source>
         <location filename="../Configuration.cpp" line="7431"/>
         <location filename="../Configuration.cpp" line="7532"/>
         <source>Frequency files (*.qrg *.qrg.json);;All files (*.*)</source>
-        <translation>頻率檔案 (*.qrg);;所有檔案 (*.*)</translation>
+        <translation>頻率檔案 (*.qrg *.qrg.json);;所有檔案 (*.*)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7418"/>
@@ -2067,38 +2083,39 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7458"/>
         <source>Invalid frequency: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>無效的頻率：%1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7460"/>
         <source>Unknown region: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>未知的區域：%1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7469"/>
         <source>%1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (%2)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7471"/>
         <source>Unknown mode: %1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>未知的模式：%1 (%2)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7474"/>
         <source>Invalid dates: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>無效的日期：%1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7475"/>
         <source>Some working frequencies were skipped</source>
-        <translation type="unfinished"></translation>
+        <translation>部分工作頻率已被略過</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7476"/>
         <source>Imported %1 of %2 entries. Skipped %3:
 %4</source>
-        <translation type="unfinished"></translation>
+        <translation>已匯入 %1 / %2 筆項目。略過 %3 筆：
+%4</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7483"/>
@@ -2155,12 +2172,12 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7609"/>
         <source>New suggested frequencies are available. Choose any you want to add without resetting your list.</source>
-        <translation type="unfinished"></translation>
+        <translation>有新的建議頻率可用。選擇您要加入的頻率，不會重置您的清單。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7610"/>
         <source>Suggested frequencies are available. Choose any you want to add without resetting your list.</source>
-        <translation type="unfinished"></translation>
+        <translation>有建議頻率可用。選擇您要加入的頻率，不會重置您的清單。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7679"/>
@@ -2185,22 +2202,22 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="8356"/>
         <source>PTT test canceled because TX inhibit is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT 測試已取消，因為 TX 禁止已啟用。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8424"/>
         <source>Cannot change radio settings while TX inhibit is active</source>
-        <translation type="unfinished"></translation>
+        <translation>TX 禁止啟用時無法變更無線電設定</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8425"/>
         <source>Wait for the current inhibit hold to clear before applying settings that require restarting the radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>請等待目前的禁止保持解除後，再套用需要重新啟動無線電設備的設定。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8601"/>
         <source>Frequency application could not be established. Retry rig control to restore the requested frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法完成頻率設定。請重試無線電控制以恢復所要求的頻率。</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8900"/>
@@ -2226,7 +2243,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="131"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly reading frequency: </source>
-        <translation>DX Lab Suite Commander讀取頻率沒有正確響應: </translation>
+        <translation>DX Lab Suite Commander 讀取頻率時沒有正確回應: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="178"/>
@@ -2236,7 +2253,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="184"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling TX status: </source>
-        <translation>DX Lab Suite Commander 沒有測試正確響應輪詢發送狀態: </translation>
+        <translation>DX Lab Suite Commander 輪詢發送狀態時沒有正確回應: </translation>
     </message>
     <message>
         <source>DX Lab Suite Commander rig did not respond to PTT: </source>
@@ -2247,17 +2264,19 @@ Reverted Hamlib will be used after restart</source>
         <source>Transceiver did not respond to PTT On/Off quickly enough; 
 reduce DX Lab Suite Commander&apos;s &apos;Command Interval&apos; setting 
 or contact DXLab support at DXLab@groups.io.</source>
-        <translation type="unfinished"></translation>
+        <translation>無線電設備對 PTT 開/關的回應不夠快；
+請減小 DX Lab Suite Commander 的「Command Interval」設定
+或聯絡 DXLab 支援：DXLab@groups.io。</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="279"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling frequency: </source>
-        <translation>DX Lab Suite Commander 沒有正確響應輪詢頻率: </translation>
+        <translation>DX Lab Suite Commander 輪詢頻率時沒有正確回應: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="300"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling TX frequency: </source>
-        <translation>DX Lab Suite Commander 沒有正確響應輪詢發送頻率: </translation>
+        <translation>DX Lab Suite Commander 輪詢發送頻率時沒有正確回應: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="319"/>
@@ -2267,7 +2286,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="325"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling split status: </source>
-        <translation>DX Lab Suite Commander 沒有正確響應輪詢異頻狀態： </translation>
+        <translation>DX Lab Suite Commander 輪詢異頻狀態時沒有正確回應: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="381"/>
@@ -2277,7 +2296,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="388"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling mode: </source>
-        <translation>DX Lab Suite Commander 沒有正確響應輪詢模式: </translation>
+        <translation>DX Lab Suite Commander 輪詢模式時沒有正確回應: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="402"/>
@@ -2297,7 +2316,7 @@ or contact DXLab support at DXLab@groups.io.</source>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="431"/>
         <source>DX Lab Suite Commander send command &quot;%1&quot; read reply failed: %2
 </source>
-        <translation>DX Lab Suite Commander 發送命令 &quot;%1&quot; 讀取回復失敗: %2
+        <translation>DX Lab Suite Commander 發送命令 &quot;%1&quot; 讀取回覆失敗: %2
 </translation>
     </message>
     <message>
@@ -2316,12 +2335,12 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../widgets/DaysCalendar.cpp" line="78"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>清除</translation>
     </message>
     <message>
         <location filename="../widgets/DaysCalendar.cpp" line="79"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>關閉</translation>
     </message>
 </context>
 <context>
@@ -2359,7 +2378,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="70"/>
         <source>&amp;Reset this item to Default 1</source>
-        <translation type="unfinished"></translation>
+        <translation>將此項目重置為預設 1(&amp;R)</translation>
     </message>
     <message>
         <source>&amp;Reset this item to defaults</source>
@@ -2376,7 +2395,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="433"/>
         <source>My Call in message</source>
-        <translation>我的訊息</translation>
+        <translation>我的呼號在訊息內</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="434"/>
@@ -2446,57 +2465,57 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="447"/>
         <source>LoTW User</source>
-        <translation>LoTW用戶</translation>
+        <translation>LoTW 使用者</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="448"/>
         <source>New Prefix</source>
-        <translation type="unfinished"></translation>
+        <translation>新字首</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="449"/>
         <source>New DXCC in Band Group</source>
-        <translation type="unfinished"></translation>
+        <translation>波段群組內新 DXCC</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="450"/>
         <source>New Grid in Band Group</source>
-        <translation type="unfinished"></translation>
+        <translation>波段群組內新網格</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="451"/>
         <source>New Call in Band Group</source>
-        <translation type="unfinished"></translation>
+        <translation>波段群組內新呼號</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="452"/>
         <source>Wanted (W&amp;P)</source>
-        <translation type="unfinished"></translation>
+        <translation>需求 (W&amp;P)</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="453"/>
         <source>DXpedition</source>
-        <translation type="unfinished"></translation>
+        <translation>DXpedition</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="454"/>
         <source>Uncertain decode</source>
-        <translation type="unfinished"></translation>
+        <translation>不確定的解碼</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="455"/>
         <source>New State</source>
-        <translation type="unfinished"></translation>
+        <translation>新的州</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="456"/>
         <source>New State on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>波段/模式上的新州</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="457"/>
         <source>New Prefix on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>波段/模式上的新字首</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="726"/>
@@ -2529,12 +2548,12 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../WFPalette.cpp" line="207"/>
         <source>Insert &amp;after ...</source>
-        <translation>插入之後(&amp;a)...</translation>
+        <translation>在後方插入(&amp;a) ...</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="222"/>
         <source>Import Palette</source>
-        <translation>導入主題</translation>
+        <translation>匯入調色板</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="222"/>
@@ -2545,7 +2564,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../WFPalette.cpp" line="232"/>
         <source>Import Palette Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>匯入調色板失敗</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="240"/>
@@ -2555,12 +2574,12 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../WFPalette.cpp" line="267"/>
         <source>Export Palette Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>匯出調色板失敗</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="268"/>
         <source>Error writing waterfall palette file &quot;%1&quot;: %2.</source>
-        <translation type="unfinished">讀取瀑布調色板檔案時錯誤 &quot;%1&quot;: %2.</translation>
+        <translation>寫入瀑布圖調色板檔案 &quot;%1&quot; 時發生錯誤: %2.</translation>
     </message>
 </context>
 <context>
@@ -2605,17 +2624,17 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="134"/>
         <source>Contents file syntax error %1 at character offset %2</source>
-        <translation>內容檔案語法錯誤 %1 字符偏移量 %2</translation>
+        <translation>內容檔案語法錯誤 %1，位於字元偏移量 %2</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="141"/>
         <source>Contents file top level must be a JSON array</source>
-        <translation>檔案內容頂層必須是JSON陣列</translation>
+        <translation>內容檔案的頂層必須是 JSON 陣列</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="152"/>
         <source>Invalid contents entries ignored: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>已忽略無效的內容項目: %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="157"/>
@@ -2670,17 +2689,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/displaytext.cpp" line="111"/>
         <source>Return to live activity</source>
-        <translation type="unfinished"></translation>
+        <translation>回到即時活動</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>Return to the live activity position</source>
-        <translation type="unfinished"></translation>
+        <translation>回到即時活動的位置</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="118"/>
         <source>Live activity is paused while earlier entries are visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>顯示較早的項目時，即時活動會暫停。</translation>
     </message>
 </context>
 <context>
@@ -2714,12 +2733,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/echograph.ui" line="156"/>
         <source>Zero</source>
-        <translation>準位</translation>
+        <translation>零點</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="163"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Echo spectrum zero&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Echo 頻譜零度&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Echo 頻譜零點&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="195"/>
@@ -2762,465 +2781,466 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="56"/>
         <source>Cabrillo log for the ARRL EME contest</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL EME 競賽的 Cabrillo 日誌</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="71"/>
         <source>Logs</source>
-        <translation type="unfinished"></translation>
+        <translation>日誌</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="72"/>
         <source>The ADIF logs the entry is made from. Several are merged into one entry, and a QSO found in two of them counts once. Every log is only read.</source>
-        <translation type="unfinished"></translation>
+        <translation>用來產生參賽資料的 ADIF 日誌。多個日誌會合併成一份參賽資料，同一個 QSO 出現在兩個日誌中只計算一次。所有日誌都只會被讀取。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="78"/>
         <source>Add file…</source>
-        <translation type="unfinished"></translation>
+        <translation>新增檔案…</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="79"/>
         <source>Add another ADIF log, e.g. one from another PC of the station. It is only read.</source>
-        <translation type="unfinished"></translation>
+        <translation>新增另一個 ADIF 日誌，例如電台另一台電腦上的日誌。只會被讀取。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="82"/>
         <source>Add WSJT-X&apos;s log</source>
-        <translation type="unfinished"></translation>
+        <translation>新增 WSJT-X 的日誌</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="83"/>
         <source>Add WSJT-X&apos;s own ADIF log (%1).</source>
-        <translation type="unfinished"></translation>
+        <translation>新增 WSJT-X 自身的 ADIF 日誌 (%1)。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="86"/>
         <source>Only read.</source>
-        <translation type="unfinished"></translation>
+        <translation>唯讀。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="92"/>
         <source>Contest days</source>
-        <translation type="unfinished"></translation>
+        <translation>競賽日期</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="100"/>
         <source>No days chosen: nothing to export.</source>
-        <translation type="unfinished"></translation>
+        <translation>未選擇日期: 沒有可匯出的內容。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="115"/>
         <source>Leave out QSOs made on the other band group&apos;s weekend</source>
-        <translation type="unfinished"></translation>
+        <translation>排除在另一個波段組週末所做的 QSO</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="116"/>
         <source>50-1296 MHz and 2.3 GHz and up have their own contest weekends. A weekend&apos;s group is taken to be the one with more QSOs on it.</source>
-        <translation type="unfinished"></translation>
+        <translation>50-1296 MHz 與 2.3 GHz 以上各有自己的競賽週末。某個週末屬於哪個波段組，以該週末 QSO 較多的一組為準。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="122"/>
         <source>Missing grids</source>
-        <translation type="unfinished"></translation>
+        <translation>缺少的網格</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="123"/>
         <source>QSOs logged without a grid, or whose grid needs checking. Type the grid and press Enter or Tab. The grids you type are remembered; the ADIF logs are not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>未記錄網格或網格需要檢查的 QSO。輸入網格後按 Enter 或 Tab。輸入的網格會被記住；ADIF 日誌不會被修改。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="129"/>
         <source>Entry</source>
-        <translation type="unfinished"></translation>
+        <translation>參賽資料</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="132"/>
         <source>Single operator</source>
-        <translation type="unfinished"></translation>
+        <translation>單一操作員</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="133"/>
         <source>Multioperator</source>
-        <translation type="unfinished"></translation>
+        <translation>多操作員</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="137"/>
         <source>Operators</source>
-        <translation type="unfinished"></translation>
+        <translation>操作員</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="148"/>
         <source>Location</source>
-        <translation type="unfinished"></translation>
+        <translation>所在地</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="148"/>
         <source>ARRL section (US and Canada), else DX</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL 分區 (美國與加拿大)，其他地區填 DX</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="149"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>姓名</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="150"/>
         <source>Address</source>
-        <translation type="unfinished"></translation>
+        <translation>地址</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="151"/>
         <source>City</source>
-        <translation type="unfinished"></translation>
+        <translation>城市</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="152"/>
         <source>State/Province</source>
-        <translation type="unfinished"></translation>
+        <translation>州/省</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="153"/>
         <source>Postcode</source>
-        <translation type="unfinished"></translation>
+        <translation>郵遞區號</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="154"/>
         <source>Country</source>
-        <translation type="unfinished"></translation>
+        <translation>國家</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="155"/>
         <source>Email</source>
-        <translation type="unfinished"></translation>
+        <translation>電子郵件</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="155"/>
         <source>For ARRL&apos;s replies</source>
-        <translation type="unfinished"></translation>
+        <translation>供 ARRL 回覆用</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="171"/>
         <source>Upload at contests.arrl.org/arrlemescoresubmission.php</source>
-        <translation type="unfinished"></translation>
+        <translation>上傳至 contests.arrl.org/arrlemescoresubmission.php</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="174"/>
         <source>Save…</source>
-        <translation type="unfinished"></translation>
+        <translation>儲存…</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="177"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>關閉</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="277"/>
         <source>ADIF log for the Cabrillo entry (only read)</source>
-        <translation type="unfinished"></translation>
+        <translation>用於 Cabrillo 參賽資料的 ADIF 日誌 (唯讀)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="278"/>
         <source>ADIF log (*.adi *.adif);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF 日誌 (*.adi *.adif);;所有檔案 (*)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="321"/>
         <source>Cannot read %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>無法讀取 %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="351"/>
         <source>no QSOs logged yet</source>
-        <translation type="unfinished"></translation>
+        <translation>尚未記錄任何 QSO</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="356"/>
         <source>cannot read it</source>
-        <translation type="unfinished"></translation>
+        <translation>無法讀取</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="365"/>
         <source>%1 QSOs, %2 on the days</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 個 QSO，所選日期內 %2 個</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="367"/>
         <source>, %1 WITHOUT A USABLE DATE (never counted)</source>
-        <translation type="unfinished"></translation>
+        <translation>，%1 個沒有可用日期 (不會計入)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="382"/>
         <source>No log chosen - add one.</source>
-        <translation type="unfinished"></translation>
+        <translation>未選擇日誌 - 請新增一個。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="391"/>
         <source>WSJT-X&apos;s log</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X 的日誌</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="392"/>
         <source>in %1</source>
-        <translation type="unfinished"></translation>
+        <translation>位於 %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="400"/>
         <source>Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>移除</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="439"/>
         <source>choose…</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇…</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="439"/>
         <source>1 day</source>
-        <translation type="unfinished"></translation>
+        <translation>1 天</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="439"/>
         <source>%1 days</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 天</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="440"/>
         <source>(choose the contest days)</source>
-        <translation type="unfinished"></translation>
+        <translation>(請選擇競賽日期)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="469"/>
         <source>No log chosen - add one above.</source>
-        <translation type="unfinished"></translation>
+        <translation>未選擇日誌 - 請在上方新增一個。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="470"/>
         <source>My Call is empty (Settings, General).</source>
-        <translation type="unfinished"></translation>
+        <translation>我的呼號是空的 (設定，一般)。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="471"/>
         <source>My Grid is empty or not a grid (Settings, General).</source>
-        <translation type="unfinished"></translation>
+        <translation>我的網格是空的或不是有效的網格 (設定，一般)。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="472"/>
         <source>Choose the contest days first.</source>
-        <translation type="unfinished"></translation>
+        <translation>請先選擇競賽日期。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="477"/>
         <source>Not a Saturday or Sunday: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>不是星期六或星期日: %1。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="479"/>
         <source>No EME QSOs on these days, bands and modes.</source>
-        <translation type="unfinished"></translation>
+        <translation>在這些日期、波段和模式中沒有 EME QSO。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="485"/>
         <source>%1 QSO(s) on the other band group&apos;s weekend left out: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>已排除 %1 個在另一個波段組週末的 QSO: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="486"/>
         <source>%1 QSO(s) on the other band group&apos;s weekend - check: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 個 QSO 在另一個波段組的週末 - 請檢查: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="494"/>
         <source>%1 QSO(s) need a grid: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 個 QSO 需要網格: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="498"/>
         <source>%1 QSO(s) without a time left out: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>已排除 %1 個沒有時間的 QSO: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="517"/>
         <source>Logged as %1, not My Call %2 - check.</source>
-        <translation type="unfinished"></translation>
+        <translation>記錄的呼號是 %1，不是我的呼號 %2 - 請檢查。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="520"/>
         <source>Logged from %1, not My Grid %2 - check.</source>
-        <translation type="unfinished"></translation>
+        <translation>記錄的網格是 %1，不是我的網格 %2 - 請檢查。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="523"/>
         <source>Some QSOs have no own grid: cannot be saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>部分 QSO 沒有自己的網格: 無法儲存。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="538"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>波段</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="539"/>
         <source>Total</source>
-        <translation type="unfinished"></translation>
+        <translation>總計</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="539"/>
         <source>QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="541"/>
         <source>Grids</source>
-        <translation type="unfinished"></translation>
+        <translation>網格</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="543"/>
         <source>Claimed score %1 x %2 = %3</source>
-        <translation type="unfinished"></translation>
+        <translation>申報得分 %1 x %2 = %3</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="559"/>
         <source>both groups equally</source>
-        <translation type="unfinished"></translation>
+        <translation>兩組相同</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="560"/>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="561"/>
         <source>no QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation>沒有 QSO</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="561"/>
         <source>Weekend %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>週末 %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="563"/>
         <source>Weekends: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>週末: %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="567"/>
         <source>%1 dupes</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 個重複</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="568"/>
         <source>%1 in two logs</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 個在兩個日誌中</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="569"/>
         <source>%1 satellite</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 個經由衛星</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="570"/>
         <source>%1 not EME (PROP_MODE)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 個非 EME (PROP_MODE)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="571"/>
         <source>%1 in unticked modes</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 個在未勾選的模式</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="572"/>
         <source>Left out: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>已排除: %1。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="577"/>
         <source>Dupes (worked before on the band from the same grid): %1</source>
-        <translation type="unfinished"></translation>
+        <translation>重複 (先前已從同一網格在該波段通聯過): %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="586"/>
         <source>Also in the logs as operator: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>也以操作員身分出現在日誌中: %1</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="604"/>
         <source>Modes</source>
-        <translation type="unfinished"></translation>
+        <translation>模式</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="617"/>
         <source>untick any that weren&apos;t EME</source>
-        <translation type="unfinished"></translation>
+        <translation>取消勾選非 EME 的模式</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="635"/>
         <source>Bands</source>
-        <translation type="unfinished"></translation>
+        <translation>波段</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="665"/>
         <source>logs disagree: %1 or %2</source>
-        <translation type="unfinished"></translation>
+        <translation>日誌不一致: %1 或 %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="670"/>
         <source>%1: already counted - retype if it was another grid</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: 已計入 - 如果是另一個網格請重新輸入</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="675"/>
         <source>entered</source>
-        <translation type="unfinished"></translation>
+        <translation>已輸入</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="680"/>
         <source>%1 from another QSO - check</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 來自另一個 QSO - 請檢查</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="683"/>
         <source>needed</source>
-        <translation type="unfinished"></translation>
+        <translation>需要輸入</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="781"/>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="797"/>
         <source>Cabrillo log</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo 日誌</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="782"/>
         <source>&quot;%1&quot; is one of the logs the entry is made from. Saving the Cabrillo file there would destroy that log: choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation>&quot;%1&quot; 是用來產生參賽資料的日誌之一。將 Cabrillo 檔案儲存在那裡會毀掉該日誌: 請選擇其他名稱。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="797"/>
         <source>Cannot write &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>無法寫入 &quot;%1&quot;: %2</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="809"/>
         <source>Save Cabrillo log</source>
-        <translation type="unfinished"></translation>
+        <translation>儲存 Cabrillo 日誌</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="811"/>
         <source>Cabrillo log (*.log *.cbr);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo 日誌 (*.log *.cbr);;所有檔案 (*)</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="814"/>
         <source>Saved %1 QSOs (claimed score %2) to
 %3</source>
-        <translation type="unfinished"></translation>
+        <translation>已儲存 %1 個 QSO (申報得分 %2) 至
+%3</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="819"/>
         <source>The %1 grid(s) you typed are in the Cabrillo file only: the ADIF logs are not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>您輸入的 %1 個網格只存在於 Cabrillo 檔案中: ADIF 日誌不會被修改。</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="821"/>
         <source>Upload it at contests.arrl.org/arrlemescoresubmission.php.</source>
-        <translation type="unfinished"></translation>
+        <translation>請上傳至 contests.arrl.org/arrlemescoresubmission.php。</translation>
     </message>
 </context>
 <context>
@@ -3247,7 +3267,7 @@ Error: %2 - %3</source>
         <location filename="../EqualizationToolsDialog.cpp" line="307"/>
         <location filename="../EqualizationToolsDialog.cpp" line="348"/>
         <source>Freq (Hz)</source>
-        <translation>頻率 (赫茲)</translation>
+        <translation>頻率 (Hz)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="309"/>
@@ -3267,7 +3287,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="325"/>
         <source>Proposed</source>
-        <translation>提出</translation>
+        <translation>建議值</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="330"/>
@@ -3277,7 +3297,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="333"/>
         <source>Group Delay</source>
-        <translation>組延遲</translation>
+        <translation>群延遲</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="344"/>
@@ -3287,7 +3307,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="350"/>
         <source>Relative Power (dB)</source>
-        <translation>相對功率 (分貝)</translation>
+        <translation>相對功率 (dB)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="356"/>
@@ -3315,7 +3335,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../MultiSettings.cpp" line="122"/>
         <source>Configuration to Clone From</source>
-        <translation>從複製中的設定</translation>
+        <translation>要複製的來源設定</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="127"/>
@@ -3408,7 +3428,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="174"/>
         <source>Claimed-Score:</source>
-        <translation>聲稱-得分:</translation>
+        <translation>申報得分:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="194"/>
@@ -3468,22 +3488,22 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/fastgraph.ui" line="138"/>
         <source>Waterfall zero</source>
-        <translation>瀑布零度</translation>
+        <translation>瀑布圖零點</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="173"/>
         <source>Spectrum zero</source>
-        <translation>頻譜零度</translation>
+        <translation>頻譜零點</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="208"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set reasonable levels for gain and zero sliders.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;為增益和零滑塊設定合理的水平.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;為增益與零點滑桿設定合理的準位。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="211"/>
         <source>Auto Level</source>
-        <translation>自動電平</translation>
+        <translation>自動準位</translation>
     </message>
 </context>
 <context>
@@ -3493,7 +3513,7 @@ Error: %2 - %3</source>
         <source>Network Error - SSL/TLS support not installed, cannot fetch:
 &apos;%1&apos;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>網路錯誤 - 未安裝SSL/TLS支持, 無法獲取:
+        <translation>網路錯誤 - 未安裝 SSL/TLS 支援，無法擷取:
 &apos;%1&apos;</translation>
     </message>
     <message>
@@ -3501,7 +3521,7 @@ Error: %2 - %3</source>
         <source>Network Error - Too many redirects:
 &apos;%1&apos;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>網路錯誤 - 重定嚮太多:
+        <translation>網路錯誤 - 重新導向次數過多:
 &apos;%1&apos;</translation>
     </message>
     <message>
@@ -3518,132 +3538,132 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="38"/>
         <source>Synthetic audio input has no detector sink.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成音訊輸入沒有偵測器接收端。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="44"/>
         <source>Synthetic FT8 audio input requires a downsample factor of 1 or 4.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成 FT8 音訊輸入需要降取樣因子為 1 或 4。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="50"/>
         <source>Synthetic JTTY audio input requires a downsample factor of 1 or 4.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成 JTTY 音訊輸入需要降取樣因子為 1 或 4。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="55"/>
         <source>Synthetic audio input requires the mono input channel.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成音訊輸入需要單聲道輸入通道。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="63"/>
         <source>Receive handoff fixture requires a downsample factor of 1.</source>
-        <translation type="unfinished"></translation>
+        <translation>接收交接測試素材需要降取樣因子為 1。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="68"/>
         <source>Unable to initialize the detector for receive handoff input.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法為接收交接輸入初始化偵測器。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="92"/>
         <source>Synthetic receive handoff fixture ready</source>
-        <translation type="unfinished"></translation>
+        <translation>合成接收交接測試素材已就緒</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="100"/>
         <source>Unable to open synthetic audio fixture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>無法開啟合成音訊測試素材 %1: %2</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="111"/>
         <source>Synthetic audio fixture must be mono, signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成音訊測試素材必須是單聲道、有號 16 位元 little-endian PCM。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="118"/>
         <source>Synthetic audio fixture must be %1 Hz for downsample factor %2; found %3 Hz.</source>
-        <translation type="unfinished"></translation>
+        <translation>降取樣因子為 %2 時，合成音訊測試素材必須是 %1 Hz；實際為 %3 Hz。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="128"/>
         <source>Synthetic FT8 audio fixture must contain exactly %1 frames; found %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成 FT8 音訊測試素材必須正好包含 %1 個訊框；實際為 %2 個。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="135"/>
         <source>Synthetic JTTY audio fixture must contain complete PCM frames.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成 JTTY 音訊測試素材必須包含完整的 PCM 訊框。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="142"/>
         <source>Unable to read all PCM data from synthetic audio fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法從合成音訊測試素材讀取全部 PCM 資料。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="147"/>
         <source>Synthetic audio input does not yet support big-endian hosts.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成音訊輸入尚不支援 big-endian 主機。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="152"/>
         <source>Unable to initialize the detector for synthetic audio input.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法為合成音訊輸入初始化偵測器。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="177"/>
         <source>Synthetic audio fixture ready</source>
-        <translation type="unfinished"></translation>
+        <translation>合成音訊測試素材已就緒</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="186"/>
         <source>Synthetic audio input suspended</source>
-        <translation type="unfinished"></translation>
+        <translation>合成音訊輸入已暫停</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="203"/>
         <source>Synthetic audio input receiving</source>
-        <translation type="unfinished"></translation>
+        <translation>合成音訊輸入接收中</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="283"/>
         <source>Invalid receive handoff checkpoint %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>無效的接收交接檢查點 %1。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="301"/>
         <source>Receive handoff capture moved backwards: %1 to %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>接收交接擷取位置倒退: %1 到 %2。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="314"/>
         <source>Detector did not accept handoff audio at %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>偵測器未接受位於 %1 的交接音訊。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="325"/>
         <source>Receive handoff sink is not a Detector.</source>
-        <translation type="unfinished"></translation>
+        <translation>接收交接接收端不是 Detector。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="338"/>
         <source>FT8 rollover requires exhausted period A: frames=%1 emitting=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 週期切換需要週期 A 已用完: frames=%1 emitting=%2。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="348"/>
         <source>FT8 rollover accepted %1 of %2 bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 週期切換接受了 %2 位元組中的 %1 個。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="474"/>
         <source>Detector accepted %1 of %2 synthetic PCM bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>偵測器接受了 %2 個合成 PCM 位元組中的 %1 個。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="492"/>
         <source>Synthetic audio fixture exhausted</source>
-        <translation type="unfinished"></translation>
+        <translation>合成音訊測試素材已用完</translation>
     </message>
 </context>
 <context>
@@ -3651,72 +3671,72 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="56"/>
         <source>Invalid synthetic JTTY capture configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>無效的合成 JTTY 擷取設定。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="74"/>
         <source>Accelerated JTTY capture requires its expected audio extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>加速的 JTTY 擷取需要其預期的音訊長度。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="80"/>
         <source>Synthetic audio output requires a readable source.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成音訊輸出需要可讀取的來源。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="85"/>
         <source>Synthetic audio output requires a capture path.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成音訊輸出需要擷取路徑。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="90"/>
         <source>Synthetic audio output does not yet support big-endian hosts.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成音訊輸出尚不支援 big-endian 主機。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="107"/>
         <source>Synthetic audio output received an unsupported source frame size.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成音訊輸出收到不支援的來源訊框大小。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="123"/>
         <source>Unable to open synthetic audio output capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>無法開啟合成音訊輸出擷取 %1: %2</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="241"/>
         <source>Synthetic audio output received a partial captured frame.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成音訊輸出收到不完整的擷取訊框。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="247"/>
         <source>Synthetic FT8 audio output exceeded its 15-second capture period.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成 FT8 音訊輸出超過了 15 秒的擷取週期。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="253"/>
         <source>Synthetic audio output wrote %1 of %2 capture bytes: %3</source>
-        <translation type="unfinished"></translation>
+        <translation>合成音訊輸出寫入了 %2 個擷取位元組中的 %1 個: %3</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="335"/>
         <source>Synthetic audio output source disappeared during capture.</source>
-        <translation type="unfinished"></translation>
+        <translation>擷取期間合成音訊輸出的來源消失了。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="343"/>
         <source>Synthetic FT8 audio output continued beyond its 15-second capture period.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成 FT8 音訊輸出持續超過了 15 秒的擷取週期。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="359"/>
         <source>Synthetic audio output received %1 of %2 source bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成音訊輸出收到 %2 個來源位元組中的 %1 個。</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="366"/>
         <source>Synthetic audio output received an invalid source byte count.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成音訊輸出收到無效的來源位元組數。</translation>
     </message>
 </context>
 <context>
@@ -3725,17 +3745,17 @@ Error: %2 - %3</source>
         <location filename="../FootswitchInput.cpp" line="33"/>
         <location filename="../FootswitchInput.cpp" line="131"/>
         <source>Footswitch: cannot open %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>腳踏開關: 無法開啟 %1: %2</translation>
     </message>
     <message>
         <location filename="../FootswitchInput.cpp" line="154"/>
         <source>Footswitch: port error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>腳踏開關: 連接埠錯誤: %1</translation>
     </message>
     <message>
         <location filename="../FootswitchInput.cpp" line="169"/>
         <source>Footswitch: %1 cannot read its input lines: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>腳踏開關: %1 無法讀取其輸入線: %2</translation>
     </message>
 </context>
 <context>
@@ -3776,7 +3796,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="17"/>
         <source>Fox Log</source>
-        <translation>狐狸日誌</translation>
+        <translation>Fox 日誌</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="26"/>
@@ -3803,7 +3823,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="92"/>
         <source>Rate:</source>
-        <translation>率:</translation>
+        <translation>速率:</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="99"/>
@@ -3848,7 +3868,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="85"/>
         <source>Are you sure you want to erase file FoxQSO.txt and start a new Fox log?</source>
-        <translation>是否確實要清除 FoxQSO.txt 檔案並使用新的狐狸日誌?</translation>
+        <translation>確定要清除 FoxQSO.txt 檔案並開始新的 Fox 日誌嗎?</translation>
     </message>
 </context>
 <context>
@@ -3856,17 +3876,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="49"/>
         <source>Offset in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>偏移量 (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="79"/>
         <source>Frequency offset in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>頻率偏移量 (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="84"/>
         <source>Enter a frequency offset in MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>請輸入以 MHz 為單位的頻率偏移量。</translation>
     </message>
 </context>
 <context>
@@ -3879,7 +3899,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Configuration.cpp" line="511"/>
         <source>IARU &amp;Region:</source>
-        <translation>IA&amp;RU 區域:</translation>
+        <translation>IARU 區域(&amp;R):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="512"/>
@@ -3889,7 +3909,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Configuration.cpp" line="513"/>
         <source>&amp;Frequency (MHz):</source>
-        <translation>頻率 (M&amp;Hz):</translation>
+        <translation>頻率 (MHz)(&amp;F):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="514"/>
@@ -3938,12 +3958,12 @@ Error: %2 - %3</source>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="49"/>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="79"/>
         <source>Frequency in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>頻率 (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="84"/>
         <source>Enter a positive frequency in MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>請輸入以 MHz 為單位的正頻率。</translation>
     </message>
 </context>
 <context>
@@ -3970,7 +3990,7 @@ Error: %2 - %3</source>
         <location filename="../models/FrequencyList.cpp" line="906"/>
         <location filename="../models/FrequencyList.cpp" line="1255"/>
         <source>Frequency (MHz)</source>
-        <translation>頻率 (兆赫)</translation>
+        <translation>頻率 (MHz)</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="927"/>
@@ -4039,107 +4059,107 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="46"/>
         <source>Timed out after 60 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>60 秒後逾時。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="69"/>
         <source>Synthetic output opened the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>合成輸出開啟了錯誤的擷取路徑: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="75"/>
         <source>The FT8 output stream did not start exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 輸出串流並未正好啟動一次。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="82"/>
         <source>The FT8 Auto control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到 FT8 Auto 控制項。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="90"/>
         <source>Disabling Auto stopped the active FT8 transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>停用 Auto 時停止了進行中的 FT8 發射。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="97"/>
         <source>Synthetic output reported non-silent FT8 audio more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成輸出不只一次回報非靜音的 FT8 音訊。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="108"/>
         <source>The FT8 capture did not stop exactly once at the requested path.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 擷取並未在要求的路徑上正好停止一次。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="115"/>
         <source>Synthetic audio output failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>合成音訊輸出失敗: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="138"/>
         <source>A required FT8 transmit GUI control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到必要的 FT8 發射 GUI 控制項。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="150"/>
         <source>The application did not enter FT8 mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>應用程式沒有進入 FT8 模式。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="188"/>
         <source>Unable to configure the requested FT8 transmission: Auto=%1 enabled=%2 frequency=%3 message=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法設定要求的 FT8 發射: Auto=%1 enabled=%2 frequency=%3 message=%4。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="230"/>
         <source>The FT8 transmit controls disappeared before transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 發射控制項在發射前消失了。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="241"/>
         <source>Unable to start the synthetic FT8 transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法啟動合成 FT8 發射。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="274"/>
         <source>The FT8 Auto control disappeared before retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Auto 控制項在重試前消失了。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="295"/>
         <source>The FT8 output lifecycle was not one start, non-silent transmission, and natural stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 輸出生命週期不是一次啟動、非靜音發射與自然停止。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="301"/>
         <source>FT8 audio began at frame %1; expected %2 +/- %3 frames.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 音訊從第 %1 訊框開始；預期為 %2 +/- %3 訊框。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="339"/>
         <source>The FT8 capture file was not created or is empty: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 擷取檔案未建立或是空的: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="346"/>
         <source>Unable to reopen FT8 capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>無法重新開啟 FT8 擷取 %1: %2</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="357"/>
         <source>The FT8 capture is not 48 kHz mono signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 擷取不是 48 kHz 單聲道、有號 16 位元 little-endian PCM。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="363"/>
         <source>The FT8 capture must contain exactly %1 frames; file=%2 reported=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 擷取必須正好包含 %1 個訊框；file=%2 reported=%3。</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="408"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>非預期的強制回應視窗: %1</translation>
     </message>
 </context>
 <context>
@@ -4189,7 +4209,7 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1069"/>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1081"/>
         <source>Ham Radio Deluxe didn&apos;t respond as expected</source>
-        <translation>Ham Radio Deluxe 沒有如預期的那樣響應</translation>
+        <translation>Ham Radio Deluxe 沒有如預期般回應</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1110"/>
@@ -4212,7 +4232,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1178"/>
         <source>Ham Radio Deluxe sent an invalid reply to our command &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe 對我們的命令 &quot;%1&quot; 傳回了無效的回覆: %2</translation>
     </message>
     <message>
         <source>Ham Radio Deluxe sent an invalid reply to our command &quot;%1&quot;</source>
@@ -4222,7 +4242,7 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1226"/>
         <source>Ham Radio Deluxe failed to reply to command &quot;%1&quot; %2
 </source>
-        <translation>Ham Radio Deluxe 無法回復命令 &quot;%1&quot; %2
+        <translation>Ham Radio Deluxe 未回覆命令 &quot;%1&quot; %2
 </translation>
     </message>
     <message>
@@ -4247,17 +4267,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="580"/>
         <source>Hamlib settings file error: %1 at character offset %2</source>
-        <translation>Hamlib 設定檔案錯誤: %1 字符偏移量 %2</translation>
+        <translation>Hamlib 設定檔案錯誤: %1，位於字元偏移量 %2</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="586"/>
         <source>Hamlib settings file error: top level must be a JSON object</source>
-        <translation>Hamlib 設定檔案錯誤: 頂層必須是 JSON 對象</translation>
+        <translation>Hamlib 設定檔案錯誤: 頂層必須是 JSON 物件</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="598"/>
         <source>Hamlib settings file error: config must be a JSON object</source>
-        <translation>Hamlib 設定檔案錯誤: 配置必須是JSON對象</translation>
+        <translation>Hamlib 設定檔案錯誤: config 必須是 JSON 物件</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="501"/>
@@ -4267,12 +4287,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="313"/>
         <source>Hamlib error: %1 while %2</source>
-        <translation>Hamlib 錯誤: %1 當 %2</translation>
+        <translation>Hamlib 錯誤: %2 時發生 %1</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="622"/>
         <source>opening connection to rig</source>
-        <translation>開啟連接無線電設備</translation>
+        <translation>開啟與無線電設備的連線</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="692"/>
@@ -4457,130 +4477,130 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="20"/>
         <source>Rename...</source>
-        <translation type="unfinished"></translation>
+        <translation>重新命名...</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="21"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>刪除</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="22"/>
         <location filename="../widgets/JttyMacroEditor.cpp" line="177"/>
         <source>Restore defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>還原預設值</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="25"/>
         <source>JTTY Macros</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 巨集</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="27"/>
         <source>New...</source>
-        <translation type="unfinished"></translation>
+        <translation>新增...</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="28"/>
         <source>Make a new set, starting from a copy of the one shown.</source>
-        <translation type="unfinished"></translation>
+        <translation>以目前顯示的組合為範本，建立新的組合。</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="29"/>
         <source>Put back this built-in set&apos;s original macros.</source>
-        <translation type="unfinished"></translation>
+        <translation>還原這個內建組合的原始巨集。</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="32"/>
         <source>Macro set:</source>
-        <translation type="unfinished"></translation>
+        <translation>巨集組合:</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="39"/>
         <source>Key</source>
-        <translation type="unfinished"></translation>
+        <translation>按鍵</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="39"/>
         <source>Label</source>
-        <translation type="unfinished"></translation>
+        <translation>標籤</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="39"/>
         <source>Macro</source>
-        <translation type="unfinished"></translation>
+        <translation>巨集</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="47"/>
         <source>Run: F1 CQ, F2 exchange, F3 TU</source>
-        <translation type="unfinished"></translation>
+        <translation>Run: F1 CQ, F2 交換, F3 TU</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="49"/>
         <source>S&amp;P: F4 my call, F2 exchange, F3 TU</source>
-        <translation type="unfinished"></translation>
+        <translation>S&amp;P: F4 我的呼號, F2 交換, F3 TU</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="51"/>
         <source>Send message (the Tx box)</source>
-        <translation type="unfinished"></translation>
+        <translation>發送訊息 (Tx 方塊)</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="52"/>
         <source>With Enter sends message checked, what Enter does while this set is in use: step through a contest QSO, or act like the Send message button.</source>
-        <translation type="unfinished"></translation>
+        <translation>勾選「Enter 發送訊息」時，使用此組合期間按 Enter 的動作: 逐步進行競賽 QSO，或等同按下「發送訊息」按鈕。</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="54"/>
         <source>Enter sends:</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter 發送:</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="58"/>
         <source>%M my call · %H DX call · %Q call next · %N serial number · %E exchange · %G grid · %R report · %[ PTT on · %] PTT off · %L log QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>%M 我的呼號 · %H DX 呼號 · %Q 下一個呼號 · %N 序號 · %E 交換 · %G 網格 · %R 報告 · %[ PTT 開啟 · %] PTT 關閉 · %L 記錄 QSO</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="143"/>
         <source>New macro set</source>
-        <translation type="unfinished"></translation>
+        <translation>新增巨集組合</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="143"/>
         <location filename="../widgets/JttyMacroEditor.cpp" line="155"/>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>名稱:</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="144"/>
         <source>My set</source>
-        <translation type="unfinished"></translation>
+        <translation>我的組合</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="155"/>
         <location filename="../widgets/JttyMacroEditor.cpp" line="159"/>
         <source>Rename macro set</source>
-        <translation type="unfinished"></translation>
+        <translation>重新命名巨集組合</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="160"/>
         <source>That name is empty or already in use.</source>
-        <translation type="unfinished"></translation>
+        <translation>名稱是空的或已被使用。</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="168"/>
         <source>Delete macro set</source>
-        <translation type="unfinished"></translation>
+        <translation>刪除巨集組合</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="169"/>
         <source>Delete the macro set &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>要刪除巨集組合 &quot;%1&quot; 嗎?</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="178"/>
         <source>Replace all macros in &quot;%1&quot; with the original ones?</source>
-        <translation type="unfinished"></translation>
+        <translation>要將 &quot;%1&quot; 中的所有巨集替換為原始巨集嗎?</translation>
     </message>
 </context>
 <context>
@@ -4588,22 +4608,22 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyRecording.cpp" line="83"/>
         <source>JTTY recording received invalid audio coordinates.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 錄音收到無效的音訊座標。</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="92"/>
         <source>JTTY recording received discontinuous audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 錄音收到不連續的音訊。</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="189"/>
         <source>JTTY recording stopped because the disk writer could not keep up.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 錄音已停止，因為磁碟寫入跟不上。</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="203"/>
         <source>JTTY recording stopped because decoder finalization could not keep up.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 錄音已停止，因為解碼器收尾處理跟不上。</translation>
     </message>
 </context>
 <context>
@@ -4611,302 +4631,302 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="74"/>
         <source>JTTY request %1 was accepted more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 要求 %1 被接受了不只一次。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="64"/>
         <source>The programmatic mode-change probe was accepted after abort.</source>
-        <translation type="unfinished"></translation>
+        <translation>程式化模式切換探測在中止後仍被接受。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="128"/>
         <source>JTTY request %1 completed more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 要求 %1 完成了不只一次。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="141"/>
         <source>More than one JTTY transmit session drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>不只一個 JTTY 發射工作階段被排空。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="153"/>
         <source>Synthetic output opened the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>合成輸出開啟了錯誤的擷取路徑: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="159"/>
         <source>JTTY output stream restarted more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 輸出串流重新啟動了不只一次。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="166"/>
         <source>Synthetic output reported non-silent playback more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成輸出不只一次回報非靜音播放。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="190"/>
         <source>Synthetic output stopped the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>合成輸出停止了錯誤的擷取路徑: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="196"/>
         <source>JTTY output stream stopped more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 輸出串流停止了不只一次。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="203"/>
         <source>Synthetic audio output failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>合成音訊輸出失敗: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="270"/>
         <source>The JTTY mode action was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到 JTTY 模式動作。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="303"/>
         <source>The FT8 mode action was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到 FT8 模式動作。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="311"/>
         <source>The programmatic mode change did not enter FT8.</source>
-        <translation type="unfinished"></translation>
+        <translation>程式化模式切換沒有進入 FT8。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="330"/>
         <source>The JTTY stream remained active after a programmatic mode change.</source>
-        <translation type="unfinished"></translation>
+        <translation>程式化模式切換後 JTTY 串流仍處於作用中。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="337"/>
         <source>The application did not enter JTTY mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>應用程式沒有進入 JTTY 模式。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="367"/>
         <source>The JTTY encoder did not produce a valid test waveform extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 編碼器沒有產生有效的測試波形長度。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="387"/>
         <source>The first JTTY text request did not receive an identifier.</source>
-        <translation type="unfinished"></translation>
+        <translation>第一個 JTTY 文字要求沒有取得識別碼。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="409"/>
         <source>Non-silent playback began before the first request was accepted.</source>
-        <translation type="unfinished"></translation>
+        <translation>在第一個要求被接受之前就開始了非靜音播放。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="415"/>
         <source>The output stream restarted or stopped before the gapless append.</source>
-        <translation type="unfinished"></translation>
+        <translation>輸出串流在無間隙附加之前重新啟動或停止了。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="49"/>
         <source>Timed out after 180 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>180 秒後逾時。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="69"/>
         <source>A request submitted during PTT release started before cancellation.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT 釋放期間送出的要求在取消前就開始了。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="113"/>
         <source>JTTY request %1 was rejected with reason %2 (probe=%3, probe_started=%4, decoder_busy=%5). %6</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 要求 %1 被拒絕，原因 %2 (probe=%3, probe_started=%4, decoder_busy=%5)。%6</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="123"/>
         <source>Cancelled JTTY work emitted a completion notification.</source>
-        <translation type="unfinished"></translation>
+        <translation>已取消的 JTTY 工作發出了完成通知。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="179"/>
         <source>Synthetic playback delivered a stale or invalid append checkpoint.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成播放傳回過時或無效的附加檢查點。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="348"/>
         <source>The long-message fixture exceeds the receive-side decode buffer width.</source>
-        <translation type="unfinished"></translation>
+        <translation>長訊息測試素材超過了接收端解碼緩衝區的寬度。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="356"/>
         <source>A long-message fixture segment has an invalid length or waveform extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>長訊息測試素材的某個片段長度或波形範圍無效。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="373"/>
         <source>The JTTY transmit display was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到 JTTY 發射顯示區。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="381"/>
         <source>Unable to configure the synthetic JTTY capture extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法設定合成 JTTY 擷取長度。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="423"/>
         <source>The gapless append missed its playback interval within the first message.</source>
-        <translation type="unfinished"></translation>
+        <translation>無間隙附加在第一則訊息內錯過了其播放區間。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="432"/>
         <source>A required JTTY input, send button, or transmit display was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到必要的 JTTY 輸入、發送按鈕或發射顯示區。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="440"/>
         <source>The validated long JTTY draft was altered by submission.</source>
-        <translation type="unfinished"></translation>
+        <translation>已驗證的 JTTY 長草稿在送出時被更改了。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="446"/>
         <source>The Send button did not expose pending long-message text.</source>
-        <translation type="unfinished"></translation>
+        <translation>發送按鈕沒有顯示待發送的長訊息文字。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="452"/>
         <source>Queued long-message text appeared as transmitted before its audio began.</source>
-        <translation type="unfinished"></translation>
+        <translation>排隊中的長訊息文字在其音訊開始前就顯示為已發射。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="459"/>
         <source>Appending the second JTTY message restarted or stopped playback.</source>
-        <translation type="unfinished"></translation>
+        <translation>附加第二則 JTTY 訊息時重新啟動或停止了播放。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="491"/>
         <source>JTTY transmit segment %1 appeared out of order or outside its echo window (frame %2, window %3-%4).</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 發射片段 %1 順序錯誤或超出其回顯視窗 (訊框 %2，視窗 %3-%4)。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="507"/>
         <source>The newer unsent draft was lost before cancellation checks.</source>
-        <translation type="unfinished"></translation>
+        <translation>較新的未發送草稿在取消檢查前遺失了。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="523"/>
         <source>A new long draft was not retained while PTT release was pending.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT 釋放等待期間未保留新的長草稿。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="540"/>
         <source>Unable to invoke Stop Tx for pending JTTY text.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法對待發送的 JTTY 文字執行 Stop Tx。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="555"/>
         <source>%1 did not cancel pending text exactly once, leaving the expected Tx box.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 沒有正好取消一次待發送文字，並留下預期的 Tx 方塊內容。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="566"/>
         <source>%1 left cancelled text in the QSO Frequency pane as if it had been sent.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 將已取消的文字留在 QSO 頻率窗格中，彷彿已發送。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="580"/>
         <source>Cancelling deferred text restarted the captured audio stream.</source>
-        <translation type="unfinished"></translation>
+        <translation>取消延後的文字時重新啟動了擷取的音訊串流。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="600"/>
         <source>The transmit display did not expose every segment during playback.</source>
-        <translation type="unfinished"></translation>
+        <translation>播放期間發射顯示區沒有顯示每個片段。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="607"/>
         <source>The accepted-request set did not contain exactly both submitted messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>已接受的要求集合並未正好包含兩則送出的訊息。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="612"/>
         <source>JTTY text requests were not accepted in submission order.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 文字要求未依送出順序被接受。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="617"/>
         <source>The completed-request set did not contain exactly both submitted messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>已完成的要求集合並未正好包含兩則送出的訊息。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="622"/>
         <source>JTTY text requests did not complete in FIFO order.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 文字要求未依 FIFO 順序完成。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="628"/>
         <source>The output stream lifecycle was not one start, one drain, and one stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>輸出串流生命週期不是一次啟動、一次排空與一次停止。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="633"/>
         <source>The captured JTTY session contains an unexpected internal audio gap.</source>
-        <translation type="unfinished"></translation>
+        <translation>擷取的 JTTY 工作階段包含非預期的內部音訊間隙。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="642"/>
         <source>Finishing queued transmission changed the newer unsent draft.</source>
-        <translation type="unfinished"></translation>
+        <translation>完成排隊的發射時更改了較新的未發送草稿。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="647"/>
         <source>The Send button still reports pending text after the session drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>工作階段排空後，發送按鈕仍回報有待發送文字。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="655"/>
         <source>The transmit display omitted completed segment: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>發射顯示區遺漏了已完成的片段: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="697"/>
         <source>Mode control %1 was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到模式控制項 %1。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="702"/>
         <source>Mode control %1 was unexpectedly %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>模式控制項 %1 意外處於 %2 狀態。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="703"/>
         <source>enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>已啟用</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="703"/>
         <source>disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>已停用</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="715"/>
         <source>The JTTY capture file was not created or is empty: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 擷取檔案未建立或是空的: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="723"/>
         <source>Unable to reopen JTTY capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>無法重新開啟 JTTY 擷取 %1: %2</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="734"/>
         <source>The JTTY capture is not 48 kHz mono signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 擷取不是 48 kHz 單聲道、有號 16 位元 little-endian PCM。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="744"/>
         <source>The JTTY capture has an invalid PCM extent: file frames=%1, expected audio frames=%2, reported frames=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 擷取的 PCM 長度無效: 檔案訊框=%1，預期音訊訊框=%2，回報訊框=%3。</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="792"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>非預期的強制回應視窗: %1</translation>
     </message>
 </context>
 <context>
@@ -4914,434 +4934,434 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="97"/>
         <source>Timed out after 110 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>110 秒後逾時。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="98"/>
         <source>Timed out waiting for JTTY audio or decoded text.</source>
-        <translation type="unfinished"></translation>
+        <translation>等待 JTTY 音訊或解碼文字逾時。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="127"/>
         <source>JTTY post-input checks did not advance for 20 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 輸入後檢查已 20 秒沒有進展。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="135"/>
         <source>Decoder backend restarted after FT8 publication.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 發布後解碼器後端重新啟動了。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="142"/>
         <source>FT8 scheduling started an overlapping or unexpected cycle.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 排程啟動了重疊或非預期的週期。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="146"/>
         <source>Unexpected decoder cycle %1 after FT8 publication %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>在 FT8 發布 %2 之後出現非預期的解碼器週期 %1。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="153"/>
         <source>Decoder backend failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器後端失敗:%1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="189"/>
         <source>FT8 scheduling completion identity/count mismatch.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 排程完成的識別/數量不符。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="215"/>
         <source>Submitted FT8 completion mismatch: cycle=%1 expected=%2 count=%3 rollover=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>已提交的 FT8 完成不符:cycle=%1 expected=%2 count=%3 rollover=%4。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="298"/>
         <source>FT8 scheduling received a rejected, gapped, or wrong-period block.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 排程收到被拒絕、有間隙或週期錯誤的區塊。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="306"/>
         <source>Submitted FT8 rollover rejected epoch=%1 range=[%2,%3).</source>
-        <translation type="unfinished"></translation>
+        <translation>已提交的 FT8 換週期被拒絕 epoch=%1 range=[%2,%3)。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="316"/>
         <source>Submitted FT8 rollover mismatch: epoch=%1 expected_epoch=%2 range=[%3,%4) expected_start=%5 generation=%6.</source>
-        <translation type="unfinished"></translation>
+        <translation>已提交的 FT8 換週期不符:epoch=%1 expected_epoch=%2 range=[%3,%4) expected_start=%5 generation=%6。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="340"/>
         <source>JTTY fixture did not begin at its boundary-crossing capture offset.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 測試樣本未從其跨越邊界的擷取偏移處開始。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="373"/>
         <source>Synthetic audio source failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>合成音訊來源失敗:%1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="381"/>
         <source>FT8 rollover requires one final publication outside receive DSP.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 換週期需要在接收 DSP 之外進行一次最終發布。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="390"/>
         <source>FT8 final invocation has no committed decoder publication.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 最終呼叫沒有已提交的解碼器發布。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="413"/>
         <source>Unable to queue the FT8 rollover prefix.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法將 FT8 換週期前綴排入佇列。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="422"/>
         <source>Timed out awaiting FT8 rollover: generation=%1 previous_epoch=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>等待 FT8 換週期逾時:generation=%1 previous_epoch=%2。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="447"/>
         <source>FT8 rollover did not preserve active publication: epoch=%1 accepted=%2 end=%3 rejected=%4 generation=%5 active=%6.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 換週期未保留作用中的發布:epoch=%1 accepted=%2 end=%3 rejected=%4 generation=%5 active=%6。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="472"/>
         <source>FT8 scheduling point %1 has an unexpected order or decoder owner.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 排程點 %1 的順序或解碼器擁有者不符預期。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="492"/>
         <source>FT8 half-symbol %1 violated scheduling: available=%2 captured=%3 published=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 半符號 %1 違反排程:available=%2 captured=%3 published=%4。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="514"/>
         <source>FT8 request has no scheduled trigger at half-symbol %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 請求在半符號 %1 沒有已排程的觸發。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="575"/>
         <source>FT8 half-symbol %1 request failed identity, configuration, scheduling, or audio validation.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 半符號 %1 的請求未通過識別、設定、排程或音訊驗證。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="597"/>
         <source>FT8 scheduling output arrived without an active invocation.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 排程輸出在沒有作用中呼叫時到達。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="611"/>
         <source>FT8 half-symbol %1 cycle %2 reference %3 missing from %4.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 半符號 %1 週期 %2 的參考 %3 在 %4 中缺失。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="626"/>
         <source>FT8 stage 41 delivered no reference message through raw output, GUI processing, and display.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 第 41 階段未透過原始輸出、GUI 處理及顯示傳遞任何參考訊息。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="634"/>
         <source>FT8 half-symbol 41 unexpectedly recovered the later-stage reference %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 半符號 41 意外地還原出較後階段的參考 %1。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="661"/>
         <source>Unable to open expected decode file %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>無法開啟預期的解碼檔案 %1:%2</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="676"/>
         <source>Expected decode file %1 contains no messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>預期的解碼檔案 %1 不含任何訊息。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="687"/>
         <source>Unable to open expected JTTY text file %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>無法開啟預期的 JTTY 文字檔 %1:%2</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="701"/>
         <source>Expected JTTY text file %1 contains no messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>預期的 JTTY 文字檔 %1 不含任何訊息。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="766"/>
         <source>A required FT8 decoder or monitoring GUI control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到必要的 FT8 解碼器或監聽 GUI 控制項。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="784"/>
         <source>Unable to configure the %1-%2 Hz waterfall decode range.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法設定 %1-%2 Hz 的瀑布圖解碼範圍。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="791"/>
         <source>Unable to prepare the complete FT8 fixture decode.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法準備完整的 FT8 測試樣本解碼。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="805"/>
         <source>Unable to configure the FT8 multithreaded decoder as requested.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法依要求設定 FT8 多執行緒解碼器。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="815"/>
         <source>FT8 scheduling requires the 12 kHz reference fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 排程需要 12 kHz 參考測試樣本。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="822"/>
         <source>Cannot read the FT8 scheduling reference PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法讀取 FT8 排程參考 PCM。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="832"/>
         <source>Monitor did not enter the active state.</source>
-        <translation type="unfinished"></translation>
+        <translation>監聽未進入作用中狀態。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="837"/>
         <source>Synthetic input unexpectedly selected the disk-data path.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成輸入意外地選擇了磁碟資料路徑。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="845"/>
         <source>Unable to arm the synthetic audio source.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法啟用合成音訊來源。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="878"/>
         <source>A required JTTY mode, monitoring, or decode display control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到必要的 JTTY 模式、監聽或解碼顯示控制項。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="890"/>
         <source>The JTTY GUI action did not select JTTY mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY GUI 動作未選擇 JTTY 模式。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="896"/>
         <source>Monitor did not enter the active state for JTTY.</source>
-        <translation type="unfinished"></translation>
+        <translation>監聽未針對 JTTY 進入作用中狀態。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="901"/>
         <source>Synthetic JTTY input unexpectedly selected the disk-data path.</source>
-        <translation type="unfinished"></translation>
+        <translation>合成 JTTY 輸入意外地選擇了磁碟資料路徑。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="910"/>
         <source>JTTY recording or logging controls were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到 JTTY 錄音或記錄控制項。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="919"/>
         <source>JTTY recording validation requires a save directory inside the isolated test data directory: save=%1 data=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 錄音驗證需要位於隔離測試資料目錄內的儲存目錄:save=%1 data=%2。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="938"/>
         <source>Timed out waiting for JTTY frequency checks to complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>等待 JTTY 頻率檢查完成逾時。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="954"/>
         <location filename="../LiveAudioTestController.cpp" line="1350"/>
         <source>JTTY display options were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到 JTTY 顯示選項。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="965"/>
         <source>Unable to arm the synthetic JTTY audio source.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法啟用合成 JTTY 音訊來源。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1008"/>
         <source>FT8 scheduling did not complete exactly one cycle per eligible invocation.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 排程未針對每次符合條件的呼叫恰好完成一個週期。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1015"/>
         <source>The expected early standard and final configured MTD decoder invocations were not both observed.</source>
-        <translation type="unfinished"></translation>
+        <translation>未同時觀察到預期的早期標準 MTD 解碼器呼叫與最終設定的 MTD 解碼器呼叫。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1021"/>
         <source>The configured MTD invocation produced no decoder output.</source>
-        <translation type="unfinished"></translation>
+        <translation>已設定的 MTD 呼叫未產生任何解碼器輸出。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1047"/>
         <source>live MTD missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>即時 MTD 缺失:%1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1052"/>
         <source>processed missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>處理結果缺失:%1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1057"/>
         <source>display missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>顯示缺失:%1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1064"/>
         <source>Reference-message validation failed: %1; live MTD output: %2; processed output: %3</source>
-        <translation type="unfinished"></translation>
+        <translation>參考訊息驗證失敗:%1;即時 MTD 輸出:%2;處理後輸出:%3</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1073"/>
         <source>Decoder messages were processed but none reached the GUI display path.</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器訊息已處理,但沒有任何訊息到達 GUI 顯示路徑。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1159"/>
         <source>The expected JTTY messages did not reach both panes in FIFO order.</source>
-        <translation type="unfinished"></translation>
+        <translation>預期的 JTTY 訊息未依 FIFO 順序到達兩個窗格。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1165"/>
         <source>The expected JTTY message reached both panes without an observed growing prefix.</source>
-        <translation type="unfinished"></translation>
+        <translation>預期的 JTTY 訊息到達了兩個窗格,但未觀察到逐步增長的前綴。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1173"/>
         <source>A JTTY message appeared more than once across the receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>有 JTTY 訊息跨越接收邊界出現了不只一次。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1178"/>
         <location filename="../LiveAudioTestController.cpp" line="1226"/>
         <source>The displayed JTTY message could not be located: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到所顯示的 JTTY 訊息:%1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1183"/>
         <source>JTTY timestamps do not match the six-digit UTC column.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 時間戳記與六位數 UTC 欄位不符。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1194"/>
         <source>A growing JTTY message changed display lines across the receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>逐步增長的 JTTY 訊息在跨越接收邊界時換了顯示行。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1202"/>
         <source>The JTTY fixture did not cross the artificial receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 測試樣本未跨越人為設定的接收邊界。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1208"/>
         <source>JTTY still displays a cyclic progress indicator during reception.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 在接收期間仍顯示週期進度指示器。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1213"/>
         <source>JTTY live reception did not create a readable ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 即時接收未建立可讀取的 ALL.TXT。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1220"/>
         <source>JTTY live reception did not log each expected message exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 即時接收未將每則預期訊息恰好記錄一次。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1242"/>
         <source>JTTY ALL.TXT SNR, audio frequency, or message differs from the received decode.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY ALL.TXT 的 SNR、音訊頻率或訊息與接收到的解碼不同。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1252"/>
         <source>JTTY historical review is not available after live reception.</source>
-        <translation type="unfinished"></translation>
+        <translation>即時接收後無法使用 JTTY 歷史檢視。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1267"/>
         <source>The status progress control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到狀態進度控制項。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1280"/>
         <source>Historical JTTY review did not preserve live history in a separate review group.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 歷史檢視未將即時歷史保留在獨立的檢視群組中。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1288"/>
         <source>Historical JTTY review altered live message identity or produced duplicate review text.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 歷史檢視改變了即時訊息的識別,或產生了重複的檢視文字。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1294"/>
         <source>Historical JTTY review changed ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 歷史檢視變更了 ALL.TXT。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1299"/>
         <source>JTTY monitoring cannot be stopped after historical review.</source>
-        <translation type="unfinished"></translation>
+        <translation>歷史檢視後無法停止 JTTY 監聽。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1317"/>
         <source>Stopped JTTY reception did not retain its stopped status and hidden progress indicator.</source>
-        <translation type="unfinished"></translation>
+        <translation>已停止的 JTTY 接收未保持其停止狀態及隱藏的進度指示器。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1333"/>
         <source>Unable to decode the isolated JTTY recording.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法解碼隔離的 JTTY 錄音。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1339"/>
         <source>Cannot read JTTY replay log.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法讀取 JTTY 重播記錄。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1345"/>
         <source>Automatic JTTY WAV decoding did not log each message exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>自動 JTTY WAV 解碼未將每則訊息恰好記錄一次。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1359"/>
         <source>Lowercase did not immediately refresh live, reviewed, and WAV JTTY history.</source>
-        <translation type="unfinished"></translation>
+        <translation>小寫設定未立即更新即時、已檢視及 WAV 的 JTTY 歷史。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1367"/>
         <source>Refreshing JTTY display options changed message history or ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>更新 JTTY 顯示選項時變更了訊息歷史或 ALL.TXT。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1373"/>
         <source>Cannot prepare the isolated fixture for the timed-mode UI check.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法為計時模式 UI 檢查準備隔離的測試樣本。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1383"/>
         <source>JTTY review is unavailable for cancellation validation.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 檢視無法用於取消驗證。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1388"/>
         <source>JTTY review did not start before mode-switch cancellation.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 檢視未在切換模式取消前開始。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1397"/>
         <source>Switching modes did not cancel JTTY review and clear its Decode state.</source>
-        <translation type="unfinished"></translation>
+        <translation>切換模式未取消 JTTY 檢視並清除其解碼狀態。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1403"/>
         <source>Switching from JTTY to FT8 did not restore timed-mode progress.</source>
-        <translation type="unfinished"></translation>
+        <translation>從 JTTY 切換到 FT8 未恢復計時模式的進度。</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1505"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>非預期的強制回應視窗:%1</translation>
     </message>
 </context>
 <context>
@@ -5460,7 +5480,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/logqso.ui" line="555"/>
         <source>RX Frequency</source>
-        <translation>接收信息</translation>
+        <translation>接收頻率</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="37"/>
@@ -5480,7 +5500,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/logqso.cpp" line="40"/>
         <source>Back scatter</source>
-        <translation>背面反射</translation>
+        <translation>背向散射</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="41"/>
@@ -5495,7 +5515,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/logqso.cpp" line="43"/>
         <source>Sporadic E</source>
-        <translation>零星 E</translation>
+        <translation>突發 E 層</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="44"/>
@@ -5510,7 +5530,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/logqso.cpp" line="46"/>
         <source>Internet-assisted</source>
-        <translation>互聯網輔助</translation>
+        <translation>網際網路輔助</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="47"/>
@@ -5520,7 +5540,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/logqso.cpp" line="48"/>
         <source>IRLP</source>
-        <translation>互聯網電台連接</translation>
+        <translation>IRLP</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="49"/>
@@ -5555,7 +5575,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/logqso.cpp" line="54"/>
         <source>Tropospheric ducting</source>
-        <translation type="unfinished"></translation>
+        <translation>對流層波導</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="64"/>
@@ -5661,7 +5681,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/logqso.cpp" line="442"/>
         <source>Check exchange sent and received</source>
-        <translation>選擇已交換的發出及接收</translation>
+        <translation>檢查發送與接收的交換資訊</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="450"/>
@@ -5676,7 +5696,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/logqso.cpp" line="469"/>
         <source>Cannot open &quot;%1&quot; for append</source>
-        <translation>無法開啟 &quot;%1&quot; 的附加</translation>
+        <translation>無法開啟 &quot;%1&quot; 以附加內容</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="470"/>
@@ -5697,7 +5717,7 @@ Error: %2 - %3</source>
         <location filename="../widgets/mainwindow_modes.cpp" line="676"/>
         <location filename="../widgets/mainwindow_modes.cpp" line="909"/>
         <source>Band Activity</source>
-        <translation>波段內訊息</translation>
+        <translation>波段活動</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="147"/>
@@ -5715,7 +5735,7 @@ Error: %2 - %3</source>
         <location filename="../widgets/mainwindow_modes.cpp" line="676"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3002"/>
         <source>Rx Frequency</source>
-        <translation>通聯解碼訊息</translation>
+        <translation>接收頻率</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="818"/>
@@ -5787,7 +5807,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5134"/>
         <source>CQ messages only.</source>
-        <translation>僅CQ信息.</translation>
+        <translation>僅 CQ 訊息.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5137"/>
@@ -5865,12 +5885,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1037"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Decode most recent Rx period at QSO Frequency&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在通聯頻率下解碼訊息&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在通聯頻率解碼最近一次接收時段&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1040"/>
         <source>Decode most recent Rx period at QSO Frequency</source>
-        <translation>在通聯頻率下解碼訊息</translation>
+        <translation>在通聯頻率解碼最近一次接收時段</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1054"/>
@@ -5921,7 +5941,7 @@ Error: %2 - %3</source>
         <location filename="../widgets/mainwindow.ui" line="1152"/>
         <location filename="../widgets/mainwindow.cpp" line="12146"/>
         <source>Menus</source>
-        <translation>顯示工具列</translation>
+        <translation>選單</translation>
     </message>
     <message>
         <source>Recommended audio settings</source>
@@ -5934,7 +5954,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6167"/>
         <source>SuperFox User Guide</source>
-        <translation>超級狐狸使用者指南</translation>
+        <translation>SuperFox 使用者指南</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6183"/>
@@ -5967,25 +5987,25 @@ Error: %2 - %3</source>
         <location filename="../widgets/mainwindow.ui" line="6223"/>
         <location filename="../widgets/mainwindow.cpp" line="17313"/>
         <source>Hide stations from Territory 1</source>
-        <translation>隱藏區域中的呼號1</translation>
+        <translation>隱藏區域 1 的電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6231"/>
         <location filename="../widgets/mainwindow.cpp" line="17320"/>
         <source>Hide stations from Territory 2</source>
-        <translation>隱藏區域中的呼號2</translation>
+        <translation>隱藏區域 2 的電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6239"/>
         <location filename="../widgets/mainwindow.cpp" line="17327"/>
         <source>Hide stations from Territory 3</source>
-        <translation>隱藏區域中的呼號3</translation>
+        <translation>隱藏區域 3 的電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6247"/>
         <location filename="../widgets/mainwindow.cpp" line="17334"/>
         <source>Hide stations from Territory 4</source>
-        <translation>隱藏區域中的呼號4</translation>
+        <translation>隱藏區域 4 的電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6327"/>
@@ -6006,137 +6026,137 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="46"/>
         <source>Band Activity decode pane title</source>
-        <translation type="unfinished"></translation>
+        <translation>波段活動解碼窗格標題</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="49"/>
         <source>Title for the Band Activity decoded messages pane.</source>
-        <translation type="unfinished"></translation>
+        <translation>波段活動解碼訊息窗格的標題。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="138"/>
         <source>Band Activity decoded messages headings</source>
-        <translation type="unfinished"></translation>
+        <translation>波段活動解碼訊息欄位標題</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="141"/>
         <location filename="../widgets/mainwindow.ui" line="296"/>
         <source>Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>欄位:UTC dB DT Freq 訊息。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="160"/>
         <source>Band Activity decoded messages</source>
-        <translation type="unfinished"></translation>
+        <translation>波段活動解碼訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="163"/>
         <source>Decoded messages in the Band Activity pane. Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>波段活動窗格中的解碼訊息。欄位:UTC dB DT Freq 訊息。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="201"/>
         <source>Rx Frequency decode pane title</source>
-        <translation type="unfinished"></translation>
+        <translation>接收頻率解碼窗格標題</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="204"/>
         <source>Title for the Rx Frequency decoded messages pane.</source>
-        <translation type="unfinished"></translation>
+        <translation>接收頻率解碼訊息窗格的標題。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="293"/>
         <source>Rx Frequency decoded messages headings</source>
-        <translation type="unfinished"></translation>
+        <translation>接收頻率解碼訊息欄位標題</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="318"/>
         <source>Rx Frequency decoded messages</source>
-        <translation type="unfinished"></translation>
+        <translation>接收頻率解碼訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="321"/>
         <source>Decoded messages in the Rx Frequency pane. Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>接收頻率窗格中的解碼訊息。欄位:UTC dB DT Freq 訊息。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="343"/>
         <source>Check to display received messages in lower case.</source>
-        <translation type="unfinished"></translation>
+        <translation>勾選以小寫顯示接收到的訊息。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="346"/>
         <source>  Lower case</source>
-        <translation type="unfinished"></translation>
+        <translation>  小寫</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="582"/>
         <source>23</source>
-        <translation type="unfinished"></translation>
+        <translation>23</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="637"/>
         <source>33</source>
-        <translation type="unfinished"></translation>
+        <translation>33</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="679"/>
         <source>10G</source>
-        <translation type="unfinished"></translation>
+        <translation>10G</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="721"/>
         <source>13</source>
-        <translation type="unfinished"></translation>
+        <translation>13</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="734"/>
         <source>24G</source>
-        <translation type="unfinished"></translation>
+        <translation>24G</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="747"/>
         <location filename="../widgets/mainwindow.ui" line="6419"/>
         <source>4</source>
-        <translation type="unfinished"></translation>
+        <translation>4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="760"/>
         <location filename="../widgets/mainwindow.ui" line="6460"/>
         <source>8</source>
-        <translation type="unfinished"></translation>
+        <translation>8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="773"/>
         <source>1.25</source>
-        <translation type="unfinished"></translation>
+        <translation>1.25</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="847"/>
         <source>5G</source>
-        <translation type="unfinished"></translation>
+        <translation>5G</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="860"/>
         <location filename="../widgets/mainwindow.ui" line="6468"/>
         <location filename="../widgets/mainwindow.ui" line="6471"/>
         <source>9</source>
-        <translation type="unfinished"></translation>
+        <translation>9</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4214"/>
         <source>Send and clear the message. Press Enter in the field.</source>
-        <translation type="unfinished"></translation>
+        <translation>傳送並清除訊息。在欄位中按 Enter。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5144"/>
         <source>Bypass Filters toggled via Settings or the Filters menu.</source>
-        <translation type="unfinished"></translation>
+        <translation>可在設定或過濾器選單中切換略過過濾器。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="941"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle monitoring On/Off. &lt;br&gt;Yellow when saving .wav files.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切換監聽 開/關。&lt;br&gt;儲存 .wav 檔案時顯示黃色。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1350"/>
@@ -6153,7 +6173,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1365"/>
         <source>Adjust transmit drive level</source>
-        <translation type="unfinished"></translation>
+        <translation>調整發射驅動位準</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1387"/>
@@ -6167,33 +6187,33 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;選擇 &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; 以手動選擇呼叫者。&lt;/p&gt;&lt;p&gt;選擇 &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; 以自動回應對您 CQ 的第一個解碼回覆。&lt;/p&gt;&lt;p&gt;選擇 &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; 以自動回應在 ARRL International Digital Contest 中得分最高的回覆,或一般情況下最遠的電台(若其訊息含有有效的網格)。&lt;/p&gt;&lt;p&gt;選擇 &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; 以自動回應對您 CQ 最強電台的回覆。&lt;/p&gt;&lt;p&gt;選擇 &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; 以自動回應對您 CQ 最弱電台的回覆。&lt;/p&gt;&lt;p&gt;當 CQ 或 QRZ 等待發送時,可在接收時段之前或期間啟用「Enable Tx」。只有在該時段啟用後解碼到的符合條件直接呼叫者,才能取代等待中的發射;較早的呼叫者不會被保留。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1762"/>
         <location filename="../widgets/mainwindow.ui" line="1765"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to Tx in even-numbered minutes or sequences, starting at 0; uncheck for odd sequences. Right-click to toggle the checkbox enabled/disabled. Fox and Hound modes lock the required sequence.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;勾選以在偶數分鐘或序列(從 0 開始)發射;取消勾選則為奇數序列。按右鍵可切換此核取方塊的啟用/停用。Fox 與 Hound 模式會鎖定所需序列。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2000"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 15 s and Submode C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切換到 T/R 60 s 和 Submode B.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt; {15 ?}</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切換到 T/R 15 s 和子模式 C。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2003"/>
         <source>15C</source>
-        <translation type="unfinished"></translation>
+        <translation>15C</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2016"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 15 s and Submode A.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切換到 T/R 15 s 和子模式 A。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2019"/>
         <source>15A</source>
-        <translation type="unfinished"></translation>
+        <translation>15A</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2032"/>
@@ -6208,7 +6228,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2048"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切換到 T/R 60 s 和 Submode B.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切換到 T/R 60 s 和子模式 C。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2051"/>
@@ -6218,34 +6238,36 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2064"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode D.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切換到 T/R 60 s 和子模式 D。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2067"/>
         <source>60D</source>
-        <translation type="unfinished"></translation>
+        <translation>60D</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2080"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode E.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切換到 T/R 60 s 和子模式 E。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2083"/>
         <source>60E</source>
-        <translation type="unfinished"></translation>
+        <translation>60E</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2362"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode&lt;/p&gt;&lt;p&gt;RR73 messages should only be used when you are reasonably confident that no message repetitions will be required&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在下一個發送間隔傳送此訊息&lt;/p&gt;&lt;p&gt;按兩下可在 Tx4 的 RRR 與 RR73 訊息之間切換(目前模式支援時)&lt;/p&gt;&lt;p&gt;只有在您相當確定不需要重複訊息時,才應使用 RR73 訊息&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2365"/>
         <source>Send this message in next Tx interval
 Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode
 RR73 messages should only be used when you are reasonably confident that no message repetitions will be required</source>
-        <translation type="unfinished"></translation>
+        <translation>在下一個發送間隔傳送此訊息
+按兩下可在 Tx4 的 RRR 與 RR73 訊息之間切換(目前模式支援時)
+只有在您相當確定不需要重複訊息時,才應使用 RR73 訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2416"/>
@@ -6256,34 +6278,36 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="2527"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode&lt;/p&gt;&lt;p&gt;RR73 messages should only be used when you are reasonably confident that no message repetitions will be required&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;立即切換到此發送訊息&lt;/p&gt;&lt;p&gt;按兩下可在 Tx4 的 RRR 與 RR73 訊息之間切換(目前模式支援時)&lt;/p&gt;&lt;p&gt;只有在您相當確定不需要重複訊息時,才應使用 RR73 訊息&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2530"/>
         <source>Switch to this Tx message NOW
 Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode
 RR73 messages should only be used when you are reasonably confident that no message repetitions will be required</source>
-        <translation type="unfinished"></translation>
+        <translation>立即切換到此發送訊息
+按兩下可在 Tx4 的 RRR 與 RR73 訊息之間切換(目前模式支援時)
+只有在您相當確定不需要重複訊息時,才應使用 RR73 訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2887"/>
         <source>Age</source>
-        <translation type="unfinished"></translation>
+        <translation>時間</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2892"/>
         <source>Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>洲</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2897"/>
         <source>Score</source>
-        <translation type="unfinished"></translation>
+        <translation>分數</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3098"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle band hopping On/Off. Band hopping occurs every other full minute. Changes to the checkboxes take effect immediately.&lt;br/&gt;Right-click to switch to the next selected band hopping frequency, or to test the default audio device, when band hopping is disabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切換跳頻段 開/關。每隔一個整分鐘跳換一次頻段。核取方塊的變更會立即生效。&lt;br/&gt;停用跳頻段時,按右鍵可切換到下一個選定的跳頻段頻率,或測試預設音訊裝置。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3360"/>
@@ -6368,123 +6392,123 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="3939"/>
         <source>GroupBox</source>
-        <translation type="unfinished"></translation>
+        <translation>群組方塊</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4006"/>
         <source>F1</source>
-        <translation type="unfinished"></translation>
+        <translation>F1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4013"/>
         <source>HisCall Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>對方呼號 交換</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4016"/>
         <source>F2</source>
-        <translation type="unfinished"></translation>
+        <translation>F2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4023"/>
         <source>TU CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>TU CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4026"/>
         <source>F3</source>
-        <translation type="unfinished"></translation>
+        <translation>F3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4033"/>
         <source>MyCall</source>
-        <translation type="unfinished"></translation>
+        <translation>我的呼號</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4036"/>
         <source>F4</source>
-        <translation type="unfinished"></translation>
+        <translation>F4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4043"/>
         <source>HisCall</source>
-        <translation type="unfinished"></translation>
+        <translation>對方呼號</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4046"/>
         <source>F5</source>
-        <translation type="unfinished"></translation>
+        <translation>F5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4053"/>
         <source>Now QueuedCall Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Now 佇列呼號 交換</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4056"/>
         <source>F6</source>
-        <translation type="unfinished"></translation>
+        <translation>F6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4063"/>
         <source>HisCall AGN ?</source>
-        <translation type="unfinished"></translation>
+        <translation>對方呼號 AGN ?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4073"/>
         <source>Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>交換</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4177"/>
         <source>Serial number of QSO for contest exchange.</source>
-        <translation type="unfinished"></translation>
+        <translation>競賽交換用的通聯序號。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4217"/>
         <location filename="../widgets/mainwindow_jtty.cpp" line="871"/>
         <source>Send message</source>
-        <translation type="unfinished"></translation>
+        <translation>傳送訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4248"/>
         <source>Call next </source>
-        <translation type="unfinished"></translation>
+        <translation>呼叫下一個 </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4274"/>
         <source>Serial Number </source>
-        <translation type="unfinished"></translation>
+        <translation>序號 </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4740"/>
         <source>Spacing  </source>
-        <translation type="unfinished"></translation>
+        <translation>間距  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4759"/>
         <source>Fixed Tone</source>
-        <translation type="unfinished"></translation>
+        <translation>固定音調</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4778"/>
         <source>K1JT</source>
-        <translation type="unfinished"></translation>
+        <translation>K1JT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4803"/>
         <source>CW</source>
-        <translation type="unfinished"></translation>
+        <translation>CW</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4911"/>
         <source>Toggle FT8 hound mode On/Off.&lt;br&gt;Right-click to activate or deactivate SuperFox mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>切換 FT8 Hound 模式 開/關。&lt;br&gt;按右鍵可啟用或停用 SuperFox 模式。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4939"/>
         <source>Switch to FT8 mode.&lt;br&gt;Right-click to toggle last used contest mode On/Off.</source>
-        <translation type="unfinished"></translation>
+        <translation>切換到 FT8 模式。&lt;br&gt;按右鍵可切換上次使用的競賽模式 開/關。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5036"/>
@@ -6494,27 +6518,27 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="5052"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Echo mode&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切換到 Echo 模式&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5366"/>
         <source>Parameters</source>
-        <translation type="unfinished"></translation>
+        <translation>參數</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5370"/>
         <source>Decoder sensitivity</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器靈敏度</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5378"/>
         <source>Decoder start</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器啟動</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5388"/>
         <source>Number of threads</source>
-        <translation type="unfinished"></translation>
+        <translation>執行緒數</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5406"/>
@@ -6525,37 +6549,37 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="5414"/>
         <source>Decoding cycles</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼週期</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5577"/>
         <source>Ctrl+X</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+X</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5585"/>
         <source>Alt+X</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+X</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5628"/>
         <source>Remove saved files after 30 days</source>
-        <translation>30天后刪除保存的檔案</translation>
+        <translation>30 天後刪除儲存的檔案</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5938"/>
         <source>Trademark policy</source>
-        <translation type="unfinished"></translation>
+        <translation>商標政策</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5971"/>
         <source>Export ARRL EME Cabrillo log ...</source>
-        <translation type="unfinished"></translation>
+        <translation>匯出 ARRL EME Cabrillo 日誌 ...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5974"/>
         <source>Cabrillo log for the ARRL EME contest from the ADIF log (or several logs, merged): the QSOs on the chosen days, with both grid squares on every line</source>
-        <translation type="unfinished"></translation>
+        <translation>從 ADIF 日誌(或合併的多個日誌)產生 ARRL EME 競賽的 Cabrillo 日誌:包含所選日期的通聯,每行都有雙方的網格</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6090"/>
@@ -6565,17 +6589,17 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="6154"/>
         <source>How to deal with rig control errors</source>
-        <translation type="unfinished"></translation>
+        <translation>如何處理電台控制錯誤</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6157"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How to deal with rig control errors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;如何處理電台控制錯誤。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6175"/>
         <source>Message Creator</source>
-        <translation type="unfinished"></translation>
+        <translation>訊息產生器</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6311"/>
@@ -6585,22 +6609,22 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="6346"/>
         <source>Enable Message Popups</source>
-        <translation type="unfinished"></translation>
+        <translation>啟用訊息彈出視窗</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6354"/>
         <source>QSY Monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>QSY 監視器</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6362"/>
         <source>Ignore stations worked before on band</source>
-        <translation type="unfinished"></translation>
+        <translation>忽略在波段上曾通聯的電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6370"/>
         <source>Use multithreaded FT8 decoder</source>
-        <translation type="unfinished"></translation>
+        <translation>使用多執行緒 FT8 解碼器</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6381"/>
@@ -6612,139 +6636,139 @@ RR73 messages should only be used when you are reasonably confident that no mess
         <location filename="../widgets/mainwindow.ui" line="6427"/>
         <location filename="../widgets/mainwindow.ui" line="6430"/>
         <source>5</source>
-        <translation type="unfinished"></translation>
+        <translation>5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6449"/>
         <location filename="../widgets/mainwindow.ui" line="6452"/>
         <source>7</source>
-        <translation type="unfinished"></translation>
+        <translation>7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6490"/>
         <location filename="../widgets/mainwindow.ui" line="6493"/>
         <source>11</source>
-        <translation type="unfinished"></translation>
+        <translation>11</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6509"/>
         <source>Low</source>
-        <translation type="unfinished">低</translation>
+        <translation>低</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6520"/>
         <source>Medium</source>
-        <translation type="unfinished"></translation>
+        <translation>中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6528"/>
         <source>High</source>
-        <translation type="unfinished">高</translation>
+        <translation>高</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6563"/>
         <source>Minimum</source>
-        <translation type="unfinished"></translation>
+        <translation>最低</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6571"/>
         <source>Use low thresholds</source>
-        <translation type="unfinished"></translation>
+        <translation>使用低閾值</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6582"/>
         <source>Use subpass</source>
-        <translation type="unfinished"></translation>
+        <translation>使用子處理程序</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6590"/>
         <source>2-Stage</source>
-        <translation type="unfinished"></translation>
+        <translation>2 階段</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6598"/>
         <source>3-Stage</source>
-        <translation type="unfinished"></translation>
+        <translation>3 階段</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6606"/>
         <source>Early</source>
-        <translation type="unfinished"></translation>
+        <translation>提早</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6625"/>
         <source>Late</source>
-        <translation type="unfinished"></translation>
+        <translation>延後</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6633"/>
         <source>Wideband DX Call search</source>
-        <translation type="unfinished"></translation>
+        <translation>寬頻 DX 呼號搜尋</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6641"/>
         <source>Hide FT8 dupe messages</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>隱藏 FT8 重復訊息</translation>
+        <translation>隱藏 FT8 重複訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6649"/>
         <source>VHF / UHF Buttons</source>
-        <translation type="unfinished"></translation>
+        <translation>VHF / UHF 按鈕</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6657"/>
         <location filename="../widgets/mainwindow.cpp" line="17314"/>
         <source>Highlight stations from Territory 1</source>
-        <translation type="unfinished"></translation>
+        <translation>突出顯示區域 1 的電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6665"/>
         <location filename="../widgets/mainwindow.cpp" line="17321"/>
         <source>Highlight stations from Territory 2</source>
-        <translation type="unfinished"></translation>
+        <translation>突出顯示區域 2 的電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6673"/>
         <location filename="../widgets/mainwindow.cpp" line="17328"/>
         <source>Highlight stations from Territory 3</source>
-        <translation type="unfinished"></translation>
+        <translation>突出顯示區域 3 的電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6681"/>
         <location filename="../widgets/mainwindow.cpp" line="17335"/>
         <source>Highlight stations from Territory 4</source>
-        <translation type="unfinished"></translation>
+        <translation>突出顯示區域 4 的電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6689"/>
         <source>Disable clicks on waterfall</source>
-        <translation type="unfinished"></translation>
+        <translation>停用瀑布圖上的點擊</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6694"/>
         <source>Download EME Ephemeris Chart</source>
-        <translation type="unfinished"></translation>
+        <translation>下載 EME 星曆圖表</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6702"/>
         <source>Hide AP information</source>
-        <translation type="unfinished"></translation>
+        <translation>隱藏 AP 資訊</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6705"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hide AP information&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;隱藏 AP 資訊&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6713"/>
         <source>Highlight Whitelist entries</source>
-        <translation type="unfinished"></translation>
+        <translation>突出顯示白名單項目</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6721"/>
         <source>JTTY</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2184"/>
@@ -6778,7 +6802,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="4553"/>
         <source>Prefer Type 1 messages</source>
-        <translation>首選類型 1 資訊</translation>
+        <translation>優先使用類型 1 訊息</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;No own call decodes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -6809,7 +6833,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
         <location filename="../widgets/mainwindow.ui" line="4856"/>
         <location filename="../widgets/mainwindow.cpp" line="12149"/>
         <source>USB dial frequency</source>
-        <translation>上邊帶頻率</translation>
+        <translation>USB 刻度頻率</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4868"/>
@@ -6819,7 +6843,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="1456"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;30dB recommended when only noise present&lt;br/&gt;Green when good&lt;br/&gt;Red when clipping may occur&lt;br/&gt;Yellow when too low&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;綠色範圍為最好&lt;br/&gt;紅色範圍可能發生訊號剪裁&lt;br/&gt;黃色範圍為太低&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;只有雜訊時建議 30dB&lt;br/&gt;綠色表示良好&lt;br/&gt;紅色表示可能發生削波&lt;br/&gt;黃色表示太低&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1459"/>
@@ -6832,10 +6856,10 @@ RR73 messages should only be used when you are reasonably confident that no mess
 Green when good
 Red when clipping may occur
 Yellow when too low</source>
-        <translation>當只存在噪音時建議30dB
-綠色範圍為最好
-紅色範圍可能發生訊號剪裁
-黃色範圍為太低</translation>
+        <translation>只有雜訊時建議 30dB
+綠色表示良好
+紅色表示可能發生削波
+黃色表示太低</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1213"/>
@@ -6892,7 +6916,7 @@ Yellow when too low</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5192"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select operating band or enter frequency in MHz or enter kHz increment followed by k.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;選擇工作頻段或輸入兆赫頻率或輸入千赫增量,然後輸入 k.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;選擇工作波段,或輸入以 MHz 為單位的頻率,或輸入 kHz 增量並在後面加上 k。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5195"/>
@@ -6902,7 +6926,7 @@ Yellow when too low</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5198"/>
         <source>Select operating band or enter frequency in MHz or enter kHz increment followed by k.</source>
-        <translation>選擇工作頻段或輸入兆赫頻率或輸入千赫增量,然後輸入 k.</translation>
+        <translation>選擇工作波段,或輸入以 MHz 為單位的頻率,或輸入 kHz 增量並在後面加上 k。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2092"/>
@@ -6935,7 +6959,7 @@ Yellow when too low</source>
         <location filename="../widgets/mainwindow.ui" line="4426"/>
         <location filename="../widgets/mainwindow.ui" line="4737"/>
         <source>  Hz</source>
-        <translation>  赫茲</translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1903"/>
@@ -6963,7 +6987,7 @@ Yellow when too low</source>
         <location filename="../widgets/mainwindow.ui" line="1839"/>
         <location filename="../widgets/mainwindow.ui" line="3821"/>
         <source>Frequency tolerance (Hz)</source>
-        <translation>頻率容差值 (赫茲)</translation>
+        <translation>頻率容差 (Hz)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1845"/>
@@ -6990,12 +7014,12 @@ Yellow when too low</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2229"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Synchronizing threshold.  Lower numbers accept weaker sync signals.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;同步閾值. 較低的數位接受較弱的同步訊號.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;同步閾值。數值越低可接受越弱的同步訊號。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2232"/>
         <source>Synchronizing threshold. Lower numbers accept weaker sync signals.</source>
-        <translation>同步閾值. 較低的數位接受較弱的同步訊號.</translation>
+        <translation>同步閾值。數值越低可接受越弱的同步訊號。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2238"/>
@@ -7022,7 +7046,7 @@ Yellow when too low</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1587"/>
         <source>Decode other Hounds calling above 1000 Hz audio offset</source>
-        <translation>解碼高於1000赫茲音頻偏移的其他獵犬呼叫</translation>
+        <translation>解碼音訊偏移高於 1000 Hz 呼叫的其他 Hound</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1690"/>
@@ -7090,17 +7114,17 @@ Yellow when too low</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1768"/>
         <source>Tx even/1st</source>
-        <translation>發送偶數/奇數</translation>
+        <translation>發送偶數/第一</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1548"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frequency to call CQ on in kHz above the current MHz&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;呼叫CQ 的頻率以千赫高於目前的兆赫&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;呼叫 CQ 的頻率,以高於目前 MHz 的 kHz 表示&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1551"/>
         <source>Frequency to call CQ on in kHz above the current MHz</source>
-        <translation>呼叫 CQ 的頻率以千赫高於目前的兆赫</translation>
+        <translation>呼叫 CQ 的頻率,以高於目前 MHz 的 kHz 表示</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1554"/>
@@ -7110,14 +7134,14 @@ Yellow when too low</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1573"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this to call CQ on the &amp;quot;Tx CQ&amp;quot; frequency. Rx will be on the current frequency and the CQ message wiill include the current Rx frequency so callers know which frequency to reply on.&lt;/p&gt;&lt;p&gt;Not available to nonstandard callsign holders.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;勾選此項, 以發送CQ呼叫. 接收將在當前頻率上,CQ訊息將顯示在當前的接收資訊視窗, 以便呼叫者知道回覆的頻率.&lt;/p&gt;&lt;p&gt; 不適用於非標準呼號持有者.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;勾選此項以在「Tx CQ」頻率上呼叫 CQ。接收將在目前頻率上,且 CQ 訊息會包含目前的接收頻率,讓呼叫者知道要在哪個頻率回覆。&lt;/p&gt;&lt;p&gt;不適用於非標準呼號持有者。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1576"/>
         <source>Check this to call CQ on the &quot;Tx CQ&quot; frequency. Rx will be on the current frequency and the CQ message wiill include the current Rx frequency so callers know which frequency to reply on.
 Not available to nonstandard callsign holders.</source>
-        <translation>勾選此項, 以發送CQ呼叫. 接收將在當前頻率上,CQ訊息將顯示在當前的接器資訊視窗, 以便呼叫者知道回覆的頻率.
-不適用於非標準呼號持有者.</translation>
+        <translation>勾選此項以在「Tx CQ」頻率上呼叫 CQ。接收將在目前頻率上,且 CQ 訊息會包含目前的接收頻率,讓呼叫者知道要在哪個頻率回覆。
+不適用於非標準呼號持有者。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1590"/>
@@ -7144,17 +7168,17 @@ Not available to nonstandard callsign holders.</source>
         <location filename="../widgets/mainwindow.ui" line="1613"/>
         <location filename="../widgets/SpecOpLabel.cpp" line="11"/>
         <source>Fox</source>
-        <translation>狐狸</translation>
+        <translation>Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1623"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to monitor Sh messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;選擇以監視速記訊息.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;勾選以監視 Sh 訊息。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1626"/>
         <source>Check to monitor Sh messages.</source>
-        <translation>選擇以監視速記訊息.</translation>
+        <translation>勾選以監視 Sh 訊息。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1629"/>
@@ -7170,16 +7194,16 @@ Not available to nonstandard callsign holders.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1655"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this to start recording calibration data.&lt;br/&gt;While measuring calibration correction is disabled.&lt;br/&gt;When not checked you can view the calibration results.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;勾選可開始記錄校準資料.&lt;br/&gt;當測量校準校正被禁用時.&lt;br/&gt;未檢查時您可以檢視校準結果.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;勾選以開始記錄校準資料。&lt;br/&gt;測量期間會停用校準修正。&lt;br/&gt;未勾選時可檢視校準結果。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1658"/>
         <source>Check this to start recording calibration data.
 While measuring calibration correction is disabled.
 When not checked you can view the calibration results.</source>
-        <translation>勾選可開始記錄校準資料.
-當測量校準校正被禁用時.
-未檢查時您可以檢視校準結果.</translation>
+        <translation>勾選以開始記錄校準資料。
+測量期間會停用校準修正。
+未勾選時可檢視校準結果。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1663"/>
@@ -7197,12 +7221,12 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1919"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Signal report: Signal-to-noise ratio in 2500 Hz reference bandwidth (dB).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;信號報告: 參考2500赫茲頻寬 (dB) 中的信噪比.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;信號報告:在 2500 Hz 參考頻寬中的信噪比 (dB)。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1922"/>
         <source>Signal report: Signal-to-noise ratio in 2500 Hz reference bandwidth (dB).</source>
-        <translation>信號報告: 參考2500赫茲頻寬 (dB) 中的信噪比.</translation>
+        <translation>信號報告:在 2500 Hz 參考頻寬中的信噪比 (dB)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1928"/>
@@ -7274,7 +7298,7 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2383"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在下一個發送間隔中傳送此訊息&lt;/p&gt;&lt;p&gt;按兩下以切換使用 發送 1 訊息以啟動電臺的通聯 (不允許 1 型複合呼叫持有者)&lt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在下一個發送間隔中傳送此訊息&lt;/p&gt;&lt;p&gt;按兩下以切換是否使用 Tx1 訊息開始與電台通聯(1 型複合呼號持有者不適用)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2386"/>
@@ -7445,10 +7469,10 @@ RR73 訊息僅在您有理由相信不需要重複訊息時才應使用</transla
 or select a predefined macro from the dropdown list.
 Press ENTER to add the current text to the predefined
 list. The list can be maintained in Settings (F2).</source>
-        <translation>輸入自訂義文字資訊(最多13個字元)
-或從下拉清單中選擇預定義的巨集.
-按Enter將目前的文字加入預先定義的
-清單. 該清單可在設定(F2)中維護.</translation>
+        <translation>輸入自訂文字訊息（最多 13 個字元）
+或從下拉清單中選擇預先定義的巨集。
+按 Enter 將目前的文字加入預先定義的
+清單。此清單可在設定（F2）中維護。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2339"/>
@@ -7507,7 +7531,7 @@ list. The list can be maintained in Settings (F2).</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1312"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Search for callsign in database. &lt;br&gt;Right-click searches for callsign on QRZ.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在資料庫中搜索呼號. &lt;br&gt;右鍵按下在 QRZ.com 上搜索呼號.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在資料庫中搜尋呼號。&lt;br&gt;右鍵按一下可在 QRZ.com 上搜尋呼號。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>CQ AN</source>
@@ -7566,7 +7590,7 @@ list. The list can be maintained in Settings (F2).</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2877"/>
         <source>S/N (dB)</source>
-        <translation>信噪比(分貝)</translation>
+        <translation>訊雜比 (dB)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2882"/>
@@ -7620,7 +7644,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4470"/>
         <source>Tx Pct </source>
-        <translation>發送 Pct </translation>
+        <translation>發送百分比 </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4499"/>
@@ -7650,12 +7674,12 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4547"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;6 digit locators cause 2 different messages to be sent, the second contains the full locator but only a hashed callsign, other stations must have decoded the first once before they can decode your call in the second. Check this option to only send 4 digit locators if it will avoid the two message protocol.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;6 位定位器會導致發送 2 個不同的訊息, 第二個包含完整定位器, 但只有哈希呼號,其他電臺必須解碼第一個一次, 然後才能在第二個中解碼您的呼叫. 如果此選項將避免兩個訊息協定, 則選中此選項僅發送 4 位定位器.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;6 碼網格會讓系統發送 2 則不同的訊息：第二則包含完整網格，但呼號只以雜湊值表示，其他電台必須先解碼過一次第一則，才能在第二則中解出你的呼號。勾選此項後，若能避免使用兩則訊息的協定，就只發送 4 碼網格。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4550"/>
         <source>6 digit locators cause 2 different messages to be sent, the second contains the full locator but only a hashed callsign, other stations must have decoded the first once before they can decode your call in the second. Check this option to only send 4 digit locators if it will avoid the two message protocol.</source>
-        <translation>6 位定位器會導致發送 2 個不同的訊息, 第二個包含完整定位器, 但只有哈希呼號,其他電臺必須解碼第一個一次, 然後才能在第二個中解碼您的呼叫. 如果此選項將避免兩個訊息協定, 則選中此選項僅發送 4 位定位器.</translation>
+        <translation>6 碼網格會讓系統發送 2 則不同的訊息：第二則包含完整網格，但呼號只以雜湊值表示，其他電台必須先解碼過一次第一則，才能在第二則中解出你的呼號。勾選此項後，若能避免使用兩則訊息的協定，就只發送 4 碼網格。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4563"/>
@@ -7670,7 +7694,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4613"/>
         <source>Set Tx power in dBm (dB above 1 mW) as part of your WSPR message.</source>
-        <translation>將發送功率設定為 dBm （dB 高於 1 mW） 作為 WSPR 訊息的一部分.</translation>
+        <translation>以 dBm（相對於 1 mW 的 dB 值）設定發射功率，作為 WSPR 訊息的一部分。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1420"/>
@@ -7873,7 +7897,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4986"/>
         <source>Switch to MSK144 mode</source>
-        <translation>切換到MSK14模式</translation>
+        <translation>切換到 MSK144 模式</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4989"/>
@@ -7888,67 +7912,67 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="179"/>
         <source>PTT dropped: JTTY was sending diddle with nothing to transmit. Press F9 to go back on the air.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT 已關閉：JTTY 在沒有內容可發送時持續送出 diddle。按 F9 重新上線發射。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="438"/>
         <source>Frames: %1/%2</source>
-        <translation type="unfinished"></translation>
+        <translation>訊框：%1/%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="512"/>
         <source>JTTY text not sent: a line does not fit in one message once encoded; shorten it and send again</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 文字未送出：有一行編碼後無法放進一則訊息，請縮短後重新發送</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="526"/>
         <source>Unsupported characters were replaced. Hover over Send to review the text.</source>
-        <translation type="unfinished"></translation>
+        <translation>不支援的字元已被替換。將滑鼠移到「發送」上可檢視文字。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="579"/>
         <source>A JTTY segment exceeds the audio queue capacity.</source>
-        <translation type="unfinished"></translation>
+        <translation>一個 JTTY 片段超出了音訊佇列的容量。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="853"/>
         <source>JTTY font size %1 pt</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 字型大小 %1 pt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="872"/>
         <source>F9 turns PTT on and off: on, the message is sent as you type and diddle fills any gap; off finishes what is queued, then drops PTT. Esc stops immediately and clears the box.</source>
-        <translation type="unfinished"></translation>
+        <translation>F9 開關 PTT：開啟時，訊息會隨你輸入即時送出，空檔由 diddle 填補；關閉時會先送完佇列中的內容，再放開 PTT。Esc 立即停止並清空輸入框。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="874"/>
         <source>Send (%1 left)</source>
-        <translation type="unfinished"></translation>
+        <translation>發送（剩餘 %1）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="874"/>
         <source>Send (finishing)</source>
-        <translation type="unfinished"></translation>
+        <translation>發送（收尾中）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="875"/>
         <source>Pending text:</source>
-        <translation type="unfinished"></translation>
+        <translation>待送文字：</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="905"/>
         <source>Diddle</source>
-        <translation type="unfinished"></translation>
+        <translation>Diddle</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="905"/>
         <source>Tx</source>
-        <translation type="unfinished"></translation>
+        <translation>發送</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="909"/>
         <source>Tx → Rx</source>
-        <translation type="unfinished"></translation>
+        <translation>發送 → 接收</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="912"/>
@@ -7958,42 +7982,42 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="956"/>
         <source>QSO already logged. Enter a new DX Call.</source>
-        <translation type="unfinished"></translation>
+        <translation>此 QSO 已記錄。請輸入新的 DX 呼號。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="957"/>
         <source>Enter a DX Call first.</source>
-        <translation type="unfinished"></translation>
+        <translation>請先輸入 DX 呼號。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1078"/>
         <source>JTTY transmission complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 發送完成。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1145"/>
         <source>The audio backend rejected a JTTY segment.</source>
-        <translation type="unfinished"></translation>
+        <translation>音訊後端拒絕了一個 JTTY 片段。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1193"/>
         <source>The JTTY audio backend timed out.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 音訊後端逾時。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1392"/>
         <source>Enter a DX Call before sending this macro.</source>
-        <translation type="unfinished"></translation>
+        <translation>發送此巨集前請先輸入 DX 呼號。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1397"/>
         <source>Enter a Call next before sending this macro.</source>
-        <translation type="unfinished"></translation>
+        <translation>發送此巨集前請先輸入下一個呼號。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1487"/>
         <source>%1: empty</source>
-        <translation type="unfinished"></translation>
+        <translation>%1：空白</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2915"/>
@@ -8003,7 +8027,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2782"/>
         <source>Queue</source>
-        <translation>隊列</translation>
+        <translation>佇列</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle FT8 hound mode On/Off.&lt;br&gt; Right-click to toggle last used contest mode On/Off.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -8016,7 +8040,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1125"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle a pure Tx tone On/Off &lt;br&gt;Right-click to tune rig&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;打開/關閉 純發射音調&lt;br &gt;右鍵單擊以調整裝備&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;開啟/關閉純音發射&lt;br&gt;右鍵按一下可調諧電台&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2672"/>
@@ -8031,7 +8055,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2662"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit free text message at the next opportunity.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;下次發送自定義信息.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在下一次機會發送自由文字訊息。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2665"/>
@@ -8041,12 +8065,12 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2937"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum number of concurrent streams for Fox transmissions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;狐狸傳輸的最大並發流數量.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fox 發射的最大同時串流數。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2821"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum number of callsigns to be displayed in the queue.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;隊列中顯示的最大呼號數.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;佇列中顯示的最大呼號數。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2905"/>
@@ -8061,7 +8085,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2852"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select a desired sort order for callsigns in the queue.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;為隊列中的呼號選擇所需的排序順序.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;為佇列中的呼號選擇排序方式。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set the maximum permitted SNR for callers to be included in the queue.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -8070,7 +8094,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2799"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clear all queues.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;清除所有隊列.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;清除所有佇列。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2792"/>
@@ -8178,7 +8202,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5582"/>
         <source>Decode remaining files in directory</source>
-        <translation>開啟剩餘檔案</translation>
+        <translation>解碼目錄中剩餘的檔案</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5590"/>
@@ -8262,17 +8286,17 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6117"/>
         <source>Reduce false decodes</source>
-        <translation>减少錯誤解碼</translation>
+        <translation>減少錯誤解碼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6061"/>
         <source>Don&apos;t split ALL.TXT</source>
-        <translation>不分折 ALL.TXT</translation>
+        <translation>不分割 ALL.TXT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6069"/>
         <source>Split ALL.TXT yearly</source>
-        <translation>分折每年 ALL.TXT</translation>
+        <translation>每年分割 ALL.TXT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6101"/>
@@ -8292,12 +8316,12 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6128"/>
         <source>Default event logging</source>
-        <translation>默認事件記錄</translation>
+        <translation>預設事件記錄</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6144"/>
         <source>Disable event logging</source>
-        <translation>禁用事件記錄</translation>
+        <translation>停用事件記錄</translation>
     </message>
     <message>
         <source>Copy main text window to WSJT-X.txt</source>
@@ -8311,7 +8335,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6162"/>
         <source>Erase list of Q65 callers</source>
-        <translation>删除Q65呼叫者清單</translation>
+        <translation>刪除 Q65 呼叫者清單</translation>
     </message>
     <message>
         <source>FT4 NS (NCCC Sprints)</source>
@@ -8360,7 +8384,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6077"/>
         <source>Split ALL.TXT monthly</source>
-        <translation>分折每月 ALL.TXT</translation>
+        <translation>每月分割 ALL.TXT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6085"/>
@@ -8381,7 +8405,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5728"/>
         <source>List of Type 1 prefixes and suffixes</source>
-        <translation>型態 1 前置與後綴清單</translation>
+        <translation>第 1 類前綴與後綴清單</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5733"/>
@@ -8411,7 +8435,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5775"/>
         <source>Enable averaging</source>
-        <translation>平均值</translation>
+        <translation>啟用平均</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5783"/>
@@ -8444,142 +8468,142 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="20"/>
         <source>NBMODES-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-IC8TEM</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="390"/>
         <source>Call:</source>
-        <translation type="unfinished"></translation>
+        <translation>呼號：</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="412"/>
         <source>Callsign being worked (the same as DX Call). F10 jumps here; double-click a callsign in a decode pane to fill it.</source>
-        <translation type="unfinished"></translation>
+        <translation>正在通聯的呼號（與 DX 呼號相同）。按 F10 跳到此處；在解碼窗格中雙擊呼號即可填入。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="435"/>
         <source>Sent:</source>
-        <translation type="unfinished"></translation>
+        <translation>送出：</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="451"/>
         <source>Exchange sent to this station, saved in the log. Filled in from the serial number or the contest exchange; edit it if needed.</source>
-        <translation type="unfinished"></translation>
+        <translation>送給此電台的交換資訊，會存入日誌。由序號或競賽交換內容自動填入；必要時可修改。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="474"/>
         <source>Rcvd:</source>
-        <translation type="unfinished"></translation>
+        <translation>收到：</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="490"/>
         <source>Exchange received from this station, saved in the log. Shift+double-click a word in a decode pane to add it.</source>
-        <translation type="unfinished"></translation>
+        <translation>從此電台收到的交換資訊，會存入日誌。在解碼窗格中 Shift+雙擊某個字即可加入。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1670"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Calibration skips reference frequencies outside the range that the rig reports.&lt;br/&gt;Check this if your radio can tune outside that range, for example an SDR that uses another radio&apos;s model.&lt;br/&gt;Checking or clearing it restarts calibration at the first usable reference.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;校準會略過電台回報範圍以外的參考頻率。&lt;br/&gt;如果你的電台能調諧到該範圍以外（例如使用其他電台型號設定的 SDR），請勾選此項。&lt;br/&gt;勾選或取消勾選都會讓校準從第一個可用的參考頻率重新開始。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1673"/>
         <source>Check this to use calibration references outside the range that the rig reports.</source>
-        <translation type="unfinished"></translation>
+        <translation>勾選後可使用電台回報範圍以外的校準參考頻率。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1676"/>
         <source>Ignore range</source>
-        <translation type="unfinished"></translation>
+        <translation>忽略範圍</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3954"/>
         <source>Shift+F2</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3961"/>
         <source>Shift+F3</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3968"/>
         <source>Shift+F4</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3975"/>
         <source>Shift+F5</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3982"/>
         <source>Shift+F6</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3989"/>
         <source>Shift+F7</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3996"/>
         <source>Shift+F8</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4090"/>
         <source>Macro set </source>
-        <translation type="unfinished"></translation>
+        <translation>巨集組 </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4100"/>
         <source>Choose the macro set for F1-F8 and Shift+F1-F8.</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇 F1-F8 與 Shift+F1-F8 使用的巨集組。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4113"/>
         <source>Edit the macros, their button labels, and the macro sets.</source>
-        <translation type="unfinished"></translation>
+        <translation>編輯巨集、按鈕標籤與巨集組。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4116"/>
         <source>Edit macros...</source>
-        <translation type="unfinished"></translation>
+        <translation>編輯巨集...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4136"/>
         <source>Enter sends, as chosen for the macro set in Edit macros. Run: CQ, then call + exchange, then TU and log. S&amp;P: my call, then exchange, then TU and log. Chat: like Send message, sending the Tx box with PTT off or ending the over with PTT on.</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter 鍵依「編輯巨集」中為巨集組設定的方式發送。Run：先 CQ，再呼號 + 交換資訊，然後 TU 並記錄。S&amp;P：先送我的呼號，再交換資訊，然後 TU 並記錄。Chat：同「發送訊息」，PTT 關閉時送出 Tx 輸入框內容，PTT 開啟時結束本次發話。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4139"/>
         <source>Enter sends message</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter 鍵發送訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4201"/>
         <source>Transmit state. Rx: receiving. Tx: sending text. Diddle: PTT on, nothing to send. Tx → Rx: finishing what is queued, then back to receive. F9 turns PTT on and off; Esc stops immediately and clears the message.</source>
-        <translation type="unfinished"></translation>
+        <translation>發射狀態。接收：正在接收。發送：正在發送文字。Diddle：PTT 開啟但沒有內容可發送。發送 → 接收：送完佇列內容後回到接收。F9 開關 PTT；Esc 立即停止並清除訊息。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4227"/>
         <source>JTTY frames sent / total frames required for the current message.</source>
-        <translation type="unfinished"></translation>
+        <translation>已發送的 JTTY 訊框數 / 目前訊息所需的總訊框數。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4267"/>
         <source>Ctrl+K sends now (one-shot). Alt+J starts a live session that keeps sending as you type, until Alt+K signs off. Ctrl+Shift+K clears the box. Ctrl+H inserts a chat opener.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+K 立即發送（單次）。Alt+J 開始即時模式，隨你輸入持續發送，直到 Alt+K 結束。Ctrl+Shift+K 清空輸入框。Ctrl+H 插入聊天開場白。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4290"/>
         <source>Callsign to be worked next, sent by %Q. Ctrl+double-click a callsign in a decode pane to fill it. A macro with both %Q and %L (Run F6, TU NOW) logs the current QSO and makes this the new call.</source>
-        <translation type="unfinished"></translation>
+        <translation>下一個要通聯的呼號，由 %Q 送出。在解碼窗格中 Ctrl+雙擊呼號即可填入。同時含有 %Q 與 %L 的巨集（Run F6、TU NOW）會記錄目前的 QSO，並將此呼號設為新的呼號。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5011"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Q65 mode.&lt;br&gt; Ctrl+right-click to switch to Q65 Pileup mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切換到 Q65 模式。&lt;br&gt; Ctrl+右鍵按一下可切換到 Q65 Pileup 模式。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5055"/>
@@ -8590,32 +8614,32 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5220"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Orange or red indicates that rig control needs recovery. Click to retry rig control and restore the requested frequency. S implies split mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;橘色或紅色表示電台控制需要恢復。按一下可重試電台控制並恢復所要求的頻率。S 表示分頻（split）模式。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5223"/>
         <source>Orange or red indicates that rig control needs recovery. Click to retry rig control and restore the requested frequency. S implies split mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>橘色或紅色表示電台控制需要恢復。按一下可重試電台控制並恢復所要求的頻率。S 表示分頻（split）模式。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5553"/>
         <source>About NBMODES-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>關於 NBMODES-IC8TEM</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5697"/>
         <source>Erase ADIF log</source>
-        <translation type="unfinished"></translation>
+        <translation>清除 ADIF 日誌</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5751"/>
         <source>Open ADIF log folder</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟 ADIF 日誌資料夾</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5754"/>
         <source>Open the folder containing the ADIF log in use</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟目前使用中 ADIF 日誌所在的資料夾</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5807"/>
@@ -8640,7 +8664,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5828"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Download sample audio files demonstrating the various modes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;下載演示各種模式的示例音頻檔案.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;下載示範各種模式的範例音訊檔案。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5836"/>
@@ -8660,7 +8684,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5857"/>
         <source>Enable AP for DX Call</source>
-        <translation>開啟 AP 為 DX 呼叫</translation>
+        <translation>對 DX 呼號啟用 AP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5865"/>
@@ -8716,7 +8740,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5925"/>
         <source>Solve for calibration parameters</source>
-        <translation>修正校準參數</translation>
+        <translation>求解校準參數</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5930"/>
@@ -8762,7 +8786,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5989"/>
         <source>Erase WSPR hashtable</source>
-        <translation>清除 WSPR 哈希表</translation>
+        <translation>清除 WSPR 雜湊表</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4964"/>
@@ -8803,12 +8827,12 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="738"/>
         <source>Ctrl+K sends now (one-shot). Alt+J starts a live session that keeps sending as you type, until Alt+K signs off. Ctrl+Shift+K clears the box. Ctrl+H inserts a chat opener. Ctrl+Up and Ctrl+Down recall earlier overs. Ctrl+= and Ctrl+- change the JTTY font size; Ctrl+0 restores it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+K 立即發送（單次）。Alt+J 開始即時模式，隨你輸入持續發送，直到 Alt+K 結束。Ctrl+Shift+K 清空輸入框。Ctrl+H 插入聊天開場白。Ctrl+Up 與 Ctrl+Down 叫出先前的發話。Ctrl+= 與 Ctrl+- 調整 JTTY 字型大小；Ctrl+0 恢復預設。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="742"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Q65 mode.&lt;br&gt; Cmd+right-click to switch to Q65 Pileup mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切換到 Q65 模式。&lt;br&gt; Cmd+右鍵按一下可切換到 Q65 Pileup 模式。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="853"/>
@@ -8827,403 +8851,403 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1586"/>
         <source>Find CAT settings...</source>
-        <translation type="unfinished"></translation>
+        <translation>尋找 CAT 設定...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1673"/>
         <source>it is also the CAT or PTT port</source>
-        <translation type="unfinished"></translation>
+        <translation>它同時也是 CAT 或 PTT 連接埠</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1681"/>
         <source>Footswitch is closed: release it to arm it</source>
-        <translation type="unfinished"></translation>
+        <translation>腳踏開關已按下：請放開以啟用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1684"/>
         <location filename="../widgets/mainwindow.cpp" line="13180"/>
         <source>Footswitch released: ready</source>
-        <translation type="unfinished"></translation>
+        <translation>腳踏開關已放開：就緒</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1693"/>
         <source>Footswitch transmission stopped after 3 minutes: release and press again to transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>腳踏開關發射已在 3 分鐘後停止：放開後再按一次即可發射</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1698"/>
         <source>Footswitch active again on %1</source>
-        <translation type="unfinished"></translation>
+        <translation>腳踏開關已在 %1 上重新啟用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1708"/>
         <source>Footswitch released: its port is needed for CAT or PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>腳踏開關已釋放：其連接埠需用於 CAT 或 PTT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2011"/>
         <source>Adapt to this computer...</source>
-        <translation type="unfinished"></translation>
+        <translation>依這台電腦調整...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2029"/>
         <source>Hide stations that do not use LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>隱藏未使用 LoTW 的電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2031"/>
         <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>隱藏在設定天數內（設定 › 顏色）未上傳到 LoTW 的呼號。呼叫你的電台一律保持顯示。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2046"/>
         <source>Hide free-text messages</source>
-        <translation type="unfinished"></translation>
+        <translation>隱藏自由文字訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2047"/>
         <source>FT8/FT4: hides free-text messages (not CQ). Messages with your callsign always stay visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4：隱藏自由文字訊息（不含 CQ）。含有你呼號的訊息一律保持顯示。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2049"/>
         <source>Hide contest messages</source>
-        <translation type="unfinished"></translation>
+        <translation>隱藏競賽訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2050"/>
         <source>FT8/FT4: hides CQ FD/RU/TEST and contest exchanges (RST 5x9, Field Day class). Messages with your callsign always stay visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4：隱藏 CQ FD/RU/TEST 與競賽交換訊息（RST 5x9、Field Day 類別）。含有你呼號的訊息一律保持顯示。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2052"/>
         <source>Hide telemetry messages</source>
-        <translation type="unfinished"></translation>
+        <translation>隱藏遙測訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2053"/>
         <source>FT8: hides telemetry messages (a single hexadecimal word).</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8：隱藏遙測訊息（單一個十六進位字組）。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2063"/>
         <source>Edit ignore list...</source>
-        <translation type="unfinished"></translation>
+        <translation>編輯忽略清單...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2065"/>
         <source>Update CALL3.TXT now</source>
-        <translation type="unfinished"></translation>
+        <translation>立即更新 CALL3.TXT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2067"/>
         <source>Update CALL3.TXT and LoTW every day</source>
-        <translation type="unfinished"></translation>
+        <translation>每天更新 CALL3.TXT 與 LoTW</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2078"/>
         <source>Adapt the decoder to the PC&apos;s power</source>
-        <translation type="unfinished"></translation>
+        <translation>依電腦效能調整解碼器</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2080"/>
         <source>Measures how long each decode takes: if the PC cannot finish in time it lowers sensitivity, cycles or depth by itself, and raises them again when there is headroom. Your settings are not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>測量每次解碼所需的時間：如果電腦來不及在時限內完成，會自動降低靈敏度、循環次數或深度，有餘裕時再調回。你的設定不會被更改。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2085"/>
         <source>Decoder adaptation to the PC on</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器依電腦調整：開啟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2085"/>
         <source>Decoder adaptation to the PC off: your settings apply</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器依電腦調整：關閉，套用你的設定</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2092"/>
         <source>FT8 candidate thinning (slow PCs)</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 候選精簡（慢速電腦）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2093"/>
         <source>Fewer FT8 candidates per pass, chosen by sync strength and distance from DT 0. On 40 test periods: 40% = 13% less time for 0.2% fewer decodes; 25% = 26% less time for 0.9% fewer.</source>
-        <translation type="unfinished"></translation>
+        <translation>每一輪處理較少的 FT8 候選，依同步強度及與 DT 0 的距離挑選。以 40 個測試週期計：40% = 時間減少 13%，解碼減少 0.2%；25% = 時間減少 26%，解碼減少 0.9%。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2097"/>
         <source>Automatic (only when the PC is at its limit)</source>
-        <translation type="unfinished"></translation>
+        <translation>自動（僅在電腦達到極限時）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2098"/>
         <source>Off: all candidates</source>
-        <translation type="unfinished"></translation>
+        <translation>關閉：全部候選</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2122"/>
         <source>Fill in missing locators from G7VRD</source>
-        <translation type="unfinished"></translation>
+        <translation>從 G7VRD 補齊缺少的網格</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2124"/>
         <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>對於 CALL3.TXT 中沒有、或只有 4 碼網格的已解碼呼號，向 G7VRD 公開 API 查詢 6 碼網格（每分鐘最多 40 次，每個呼號每天一次），並寫入 CALL3.TXT。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2133"/>
         <source>Waterfall and spectrum drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>瀑布圖與頻譜繪製</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2135"/>
         <source>Automatic (GPU if suitable)</source>
-        <translation type="unfinished"></translation>
+        <translation>自動（GPU 合適時使用）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2135"/>
         <source>Always with the GPU</source>
-        <translation type="unfinished"></translation>
+        <translation>一律使用 GPU</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2135"/>
         <source>Always with the CPU</source>
-        <translation type="unfinished"></translation>
+        <translation>一律使用 CPU</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2167"/>
         <source>%1 with the MSHV decoder and generator (LZ2HV), in the MS display</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 使用 MSHV 解碼器與產生器（LZ2HV），在 MS 顯示中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2182"/>
         <source>Mode and band buttons…</source>
-        <translation type="unfinished"></translation>
+        <translation>模式與波段按鈕…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2203"/>
         <source>Theme</source>
-        <translation type="unfinished"></translation>
+        <translation>主題</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2228"/>
         <source>Worked before</source>
-        <translation type="unfinished"></translation>
+        <translation>曾經通聯</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2256"/>
         <source>Colour every line (CQ, reports, RRR, 73)</source>
-        <translation type="unfinished"></translation>
+        <translation>所有行都上色（CQ、報告、RRR、73）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2258"/>
         <source>Green background</source>
-        <translation type="unfinished"></translation>
+        <translation>綠色背景</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2259"/>
         <source>Strikethrough</source>
-        <translation type="unfinished"></translation>
+        <translation>刪除線</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2260"/>
         <source>Underline</source>
-        <translation type="unfinished"></translation>
+        <translation>底線</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2264"/>
         <source>Yellow underline: has copied me (PSKReporter)</source>
-        <translation type="unfinished"></translation>
+        <translation>黃色底線：已收到我（PSKReporter）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2270"/>
         <source>   as a thin yellow line</source>
-        <translation type="unfinished"></translation>
+        <translation>   以細黃線顯示</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2270"/>
         <source>   as a thick yellow line (3x)</source>
-        <translation type="unfinished"></translation>
+        <translation>   以粗黃線顯示（3x）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2270"/>
         <source>   as a yellow diamond</source>
-        <translation type="unfinished"></translation>
+        <translation>   以黃色菱形顯示</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2283"/>
         <source>LoTW mark at the end of the line</source>
-        <translation type="unfinished"></translation>
+        <translation>行尾的 LoTW 標記</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4033"/>
         <source>Settings open in a moment: the decode of this period starts first</source>
-        <translation type="unfinished"></translation>
+        <translation>設定即將開啟：先開始本週期的解碼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5117"/>
         <source>WSPR band-hopping period</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR 波段跳躍週期</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5118"/>
         <source>SWR status</source>
-        <translation type="unfinished"></translation>
+        <translation>SWR 狀態</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5201"/>
         <source>Tune</source>
-        <translation type="unfinished"></translation>
+        <translation>調諧</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5222"/>
         <source>Tuning</source>
-        <translation type="unfinished"></translation>
+        <translation>調諧中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5234"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>電台模式已變更或無法套用。請啟用 Tx 或調諧，以在目前的頻率上恢復數位操作。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5236"/>
         <source>Waiting for the radio to apply the configured digital mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>正在等待電台套用已設定的數位模式。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
         <source>Radio mode not ready; Enable Tx is off</source>
-        <translation type="unfinished"></translation>
+        <translation>電台模式未就緒；啟用 Tx 已關閉</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
         <source>Preparing radio mode</source>
-        <translation type="unfinished"></translation>
+        <translation>正在準備電台模式</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6170"/>
         <location filename="../WavDecodeTestController.cpp" line="300"/>
         <source>FST4W manual decoding is available only for WAV files.</source>
-        <translation type="unfinished"></translation>
+        <translation>FST4W 手動解碼僅適用於 WAV 檔案。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6180"/>
         <location filename="../WavDecodeTestController.cpp" line="301"/>
         <location filename="../WavDecodeTestController.cpp" line="377"/>
         <source>No completed %1 reception is available to decode again.</source>
-        <translation type="unfinished"></translation>
+        <translation>沒有可重新解碼的完整 %1 接收資料。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6632"/>
         <source>Output fault checks require an idle synthetic output.</source>
-        <translation type="unfinished"></translation>
+        <translation>輸出故障檢查需要閒置的合成輸出。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6676"/>
         <source>A stale output fault opened a dialog.</source>
-        <translation type="unfinished"></translation>
+        <translation>一個過時的輸出故障開啟了對話框。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6681"/>
         <source>Output fault cleanup did not precede its dialog.</source>
-        <translation type="unfinished"></translation>
+        <translation>輸出故障的清理未在其對話框之前執行。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6683"/>
         <source>A timed output underrun stopped transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>定時輸出欠載（underrun）已停止發射。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6689"/>
         <source>Timed out while delivering an output fault.</source>
-        <translation type="unfinished"></translation>
+        <translation>傳遞輸出故障時逾時。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6708"/>
         <source>Output fault notification did not follow its expected route.</source>
-        <translation type="unfinished"></translation>
+        <translation>輸出故障通知未依預期路徑傳遞。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6736"/>
         <source>A terminal output fault did not request exactly one source stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>終止性輸出故障未恰好要求一次音源停止。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6748"/>
         <source>A duplicate output fault repeated or prevented PTT release.</source>
-        <translation type="unfinished"></translation>
+        <translation>重複的輸出故障造成 PTT 重複釋放或無法釋放。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6764"/>
         <source>A stale output fault affected the current transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>一個過時的輸出故障影響了目前的發射。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6770"/>
         <source>A timed underrun requested source cancellation.</source>
-        <translation type="unfinished"></translation>
+        <translation>定時欠載要求取消音源。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6792"/>
         <source>Unable to stage a pending beacon source commit.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法暫存待處理的信標音源提交。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6800"/>
         <source>A stopped source commit marked a beacon transmission as started.</source>
-        <translation type="unfinished"></translation>
+        <translation>已停止的音源提交將信標發射標記為已開始。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6813"/>
         <source>Timed out draining synthetic output stop requests.</source>
-        <translation type="unfinished"></translation>
+        <translation>清空合成輸出停止要求時逾時。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6820"/>
         <source>Timed out releasing synthetic PTT.</source>
-        <translation type="unfinished"></translation>
+        <translation>釋放合成 PTT 時逾時。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6941"/>
         <location filename="../widgets/mainwindow.cpp" line="6988"/>
         <location filename="../widgets/mainwindow.cpp" line="7002"/>
         <source>Decoder Error</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器錯誤</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6956"/>
         <source>The decoder exited before completing its startup handshake (code %1).</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器在完成啟動交握前就已結束（代碼 %1）。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6960"/>
         <source>The decoder did not complete its startup handshake within five seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器未在五秒內完成啟動交握。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6963"/>
         <source>The decoder reported an incompatible or unexpected startup handshake (version %1).</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器回報了不相容或非預期的啟動交握（版本 %1）。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6967"/>
         <source>The decoder rejected the shared-memory contract: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器拒絕了共享記憶體協定：%1。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6971"/>
         <source>The decoder reported a malformed or out-of-order startup handshake.</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器回報了格式錯誤或順序錯亂的啟動交握。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6989"/>
         <source>The decoder subprocess exited unexpectedly.</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器子行程意外結束。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6994"/>
         <source>jt9 exited unexpectedly with code %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>jt9 意外結束，代碼 %1。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1428"/>
@@ -9278,12 +9302,12 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1774"/>
         <source>Click OK to retry</source>
-        <translation>單擊 確定 重試</translation>
+        <translation>按「確定」重試</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2605"/>
         <source>%1.wav: invalid sample count %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1.wav：取樣數 %2 無效</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2683"/>
@@ -9309,7 +9333,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="3346"/>
         <source>Error saving c2 file</source>
-        <translation>保存c2檔案錯誤</translation>
+        <translation>儲存 c2 檔案時發生錯誤</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="14"/>
@@ -9364,25 +9388,25 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="88"/>
         <source>Subprocess Error</source>
-        <translation>子流程錯誤</translation>
+        <translation>子行程錯誤</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="89"/>
         <source>Subprocess failed with exit code %1</source>
-        <translation>子流程失敗, 退出代碼為 %1</translation>
+        <translation>子行程失敗，結束代碼為 %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="91"/>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="117"/>
         <source>Running: %1
 %2</source>
-        <translation>運行: %1
+        <translation>執行中: %1
 %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="116"/>
         <source>Subprocess error</source>
-        <translation>子進程錯誤</translation>
+        <translation>子行程錯誤</translation>
     </message>
     <message>
         <source>Reference spectrum saved</source>
@@ -9451,12 +9475,12 @@ to ensure the signal is clean and not distorted.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5494"/>
         <source>Invalid data in fmt.all at line %1</source>
-        <translation>在 %1 行中 fmt.all 的錯誤資料</translation>
+        <translation>fmt.all 第 %1 行的資料無效</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5500"/>
         <source>Good Calibration Solution</source>
-        <translation>良好的校準解決方案</translation>
+        <translation>校準解良好</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5501"/>
@@ -9480,7 +9504,7 @@ to ensure the signal is clean and not distorted.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6021"/>
         <source>No data read from disk. Wrong file format?</source>
-        <translation>沒有資料從磁碟讀取. 檔案格式錯誤?</translation>
+        <translation>未從磁碟讀取到任何資料。檔案格式錯誤？</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6028"/>
@@ -9490,7 +9514,7 @@ to ensure the signal is clean and not distorted.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6029"/>
         <source>Are you sure you want to delete all *.wav and *.c2 files in &quot;%1&quot;?</source>
-        <translation>是否確認刪除所有 *.wav 和 *.c2 檔案在 &quot;%1&quot;?</translation>
+        <translation>確定要刪除 &quot;%1&quot; 中所有的 *.wav 和 *.c2 檔案嗎？</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6081"/>
@@ -9602,7 +9626,7 @@ to ensure the signal is clean and not distorted.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6598"/>
         <source>Unable to flush the final FT8 audio block.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法送出最後一個 FT8 音訊區塊。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7658"/>
@@ -9616,12 +9640,12 @@ to ensure the signal is clean and not distorted.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8715"/>
         <source>Please choose another Tx frequency. WSJT-X will not knowingly transmit another mode in the WSPR sub-band on 30m.</source>
-        <translation>請選擇其他發送頻率. WSJT-X 不會故意傳輸另一個模式在 WSPR 30米子波段上.</translation>
+        <translation>請選擇其他發射頻率。WSJT-X 不會刻意在 30m 的 WSPR 子頻段發射其他模式。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8719"/>
         <source>WSPR Guard Band</source>
-        <translation>WSPR護衛頻帶</translation>
+        <translation>WSPR 保護頻段</translation>
     </message>
     <message>
         <source>Scanned ADIF log, %1 worked-before records created. CTY: %2</source>
@@ -9630,71 +9654,71 @@ to ensure the signal is clean and not distorted.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7003"/>
         <source>The decoder subprocess could not be stopped.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法停止解碼器子行程。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1734"/>
         <source>CQ: None</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ：無</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1735"/>
         <source>CQ: First</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ：第一個</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1736"/>
         <source>CQ: Max Dist</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ：最遠距離</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1737"/>
         <source>CQ: Max dB</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ：最大 dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1738"/>
         <source>CQ: Min dB</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ：最小 dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2517"/>
         <location filename="../widgets/mainwindow.cpp" line="2519"/>
         <source> Hz</source>
-        <translation type="unfinished"> 赫茲</translation>
+        <translation> Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2523"/>
         <source> s</source>
-        <translation type="unfinished"> 秒</translation>
+        <translation> s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5109"/>
         <source>Application status</source>
-        <translation type="unfinished"></translation>
+        <translation>應用程式狀態</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5110"/>
         <source>Current WSJT-X status messages and operating indicators.</source>
-        <translation type="unfinished"></translation>
+        <translation>目前的 WSJT-X 狀態訊息與操作指示。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="117"/>
         <location filename="../LiveAudioTestController.cpp" line="1275"/>
         <source>JTTY review</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 檢視</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5112"/>
         <location filename="../LiveAudioTestController.cpp" line="1313"/>
         <source>Transmit status</source>
-        <translation type="unfinished"></translation>
+        <translation>發射狀態</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9601"/>
         <location filename="../LiveAudioTestController.cpp" line="1314"/>
         <source>Stopped</source>
-        <translation type="unfinished">停止</translation>
+        <translation>已停止</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5113"/>
@@ -9705,84 +9729,84 @@ to ensure the signal is clean and not distorted.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5115"/>
         <source>Decode count</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼數</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5116"/>
         <source>Last transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>最後發送的訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5119"/>
         <source>Decode progress</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼進度</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5120"/>
         <source>Progress for the current decode operation.</source>
-        <translation type="unfinished"></translation>
+        <translation>目前解碼作業的進度。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5121"/>
         <source>Transmit watchdog</source>
-        <translation type="unfinished"></translation>
+        <translation>發射看門狗</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5139"/>
         <source>TX is inhibited by an external interlock controller.</source>
-        <translation type="unfinished"></translation>
+        <translation>發射已被外部互鎖控制器禁止。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5140"/>
         <source>TX is inhibited by %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>發射已被 %1 禁止。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5279"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation type="unfinished"></translation>
+        <translation>所選的發送訊息無法編碼。已關閉「啟用 Tx」。請修改所選訊息或檢查電台設定後再試。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5284"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx 訊息無法編碼；啟用 Tx 已關閉</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6042"/>
         <source>EME Chart</source>
-        <translation type="unfinished"></translation>
+        <translation>EME 圖表</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6043"/>
         <source>Select Year</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇年份</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6588"/>
         <source>FT8 input completion was rejected: automated=%1 awaiting=%2 frames=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 輸入完成被拒絕：automated=%1 awaiting=%2 frames=%3。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6609"/>
         <source>FT8 input completed with %1 of %2 samples in the decode buffer.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 輸入完成，解碼緩衝區中有 %1 / %2 個取樣。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7125"/>
         <source>FT8 decoding is running behind; early passes are temporarily reduced.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 解碼進度落後；暫時減少早期解碼輪次。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7142"/>
         <source>FT8 decoding caught up; configured early passes restored.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 解碼已趕上；已恢復設定的早期解碼輪次。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8604"/>
         <location filename="../widgets/mainwindow.cpp" line="15399"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="141"/>
         <source>PSK Reporter spot queue full; oldest spot dropped</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK Reporter spot 佇列已滿；已捨棄最舊的 spot</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8733"/>
@@ -9790,17 +9814,19 @@ to ensure the signal is clean and not distorted.</source>
 Must be 3Khz away from %1.
 WSJT-X will not operate in Fox mode
 overlapping the standard FT8 sub-bands.</source>
-        <translation>請選擇其他頻率.
-必須3Khz距離%1.
-WSJT-X 不會運行狐狸模式在
-重疊標準FT8 子頻帶.</translation>
+        <translation>請選擇其他頻率。
+必須與 %1 相距 3 kHz。
+WSJT-X 不會在與標準 FT8 子頻段
+重疊的頻率上以 Fox 模式運作。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8738"/>
         <source>Please choose another dial frequency.
 WSJT-X will not operate in Fox mode
 overlapping the WSPR sub-bands.</source>
-        <translation type="unfinished"></translation>
+        <translation>請選擇其他頻率。
+WSJT-X 不會在與 WSPR 子頻段
+重疊的頻率上以 Fox 模式運作。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8744"/>
@@ -9810,29 +9836,29 @@ overlapping the WSPR sub-bands.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8780"/>
         <source>Tx not started: %1 s into the period would cut the start of the message; it starts in the next Tx period</source>
-        <translation type="unfinished"></translation>
+        <translation>未開始發射：在週期開始 %1 s 後發射會截掉訊息開頭；將在下一個發射週期開始</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9578"/>
         <location filename="../widgets/mainwindow.cpp" line="9585"/>
         <source> Receiving, Filters On </source>
-        <translation type="unfinished"></translation>
+        <translation> 接收中，濾波器開啟 </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9581"/>
         <source> Receiving, Filters bypassed </source>
-        <translation type="unfinished"></translation>
+        <translation> 接收中，濾波器旁路 </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9606"/>
         <source>TX inhibited</source>
-        <translation type="unfinished"></translation>
+        <translation>發射已禁止</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9923"/>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1022"/>
         <source>JTTY transmission cancelled; some text may already have transmitted.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 發送已取消；部分文字可能已經發出。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9996"/>
@@ -9843,45 +9869,48 @@ overlapping the WSPR sub-bands.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10343"/>
         <source>Hound: select a Fox at :00 or :30.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound：請在 :00 或 :30 選擇 Fox。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10387"/>
         <source>A QSO between two stations with nonstandard callsigns won&apos;t work.
 
 Auto Seq would get stuck in an endless loop.</source>
-        <translation type="unfinished"></translation>
+        <translation>兩個使用非標準呼號的電台之間無法完成 QSO。
+
+Auto Seq 會陷入無限迴圈。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10421"/>
         <source>%1 is outside the antenna lobe (antenna %2°, DX %3°)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 在天線波瓣之外（天線 %2°，DX %3°）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10873"/>
         <source>CQ %1</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10873"/>
         <source>%1 is calling CQ %2: the call is not for your continent</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 正在呼叫 CQ %2：此呼叫不是針對你所在的洲</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11001"/>
         <source>%1 shorthand-message mode</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 簡寫訊息模式</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11002"/>
         <source>RR73 is not available in %1. Tx4 uses RRR in this mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 不支援 RR73。此模式下 Tx4 使用 RRR。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11567"/>
         <source>Wait &amp; Pounce requires a CQ response mode.
 Change CQ: None to another option.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wait &amp; Pounce 需要 CQ 回應模式。
+請將「CQ：無」改為其他選項。</translation>
     </message>
     <message>
         <source>If you make fair use of any part of WSJT-X under terms of the GNU General Public License, you must display the following copyright notice prominently in your derivative work:
@@ -10274,13 +10303,13 @@ or Tx odd/2nd, while the Tx even/1st checkbox is disabled.
 
 Click the MSK144 mode button to re-enable the Tx even/1st
 checkbox, or choose another station.</source>
-        <translation>這個電臺和你在同一個時隙發射.
+        <translation>此電台與你在同一個時槽發射。
 
-如果兩個電臺都發送偶數/第一, 則不能開始QSO
-或者發射 奇數/第二, 同時禁用發射 偶數第一 核取方塊
+當「Tx even/1st」核取方塊停用時，如果雙方都在偶數/第一
+或都在奇數/第二時槽發射，就不能開始 QSO。
 
-點擊MSK144按鈕, 重新啟用 發射 偶數/第一
-核取方塊, 或選擇其他電臺.</translation>
+按一下 MSK144 模式按鈕可重新啟用「Tx even/1st」
+核取方塊，或選擇其他電台。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10822"/>
@@ -10288,10 +10317,10 @@ checkbox, or choose another station.</source>
 
 To do so, check &apos;Special operating activity&apos; and
 &apos;EU VHF Contest&apos; on the Settings | Advanced tab.</source>
-        <translation>是否應切換到 歐洲 VHF 競賽模式?
+        <translation>是否要切換到 EU VHF 競賽模式？
 
-為此, 請檢查 &apos;特殊操作活動&apos; 和
-設定高級選項卡上的 &apos;歐洲 VHF 競賽&apos;.</translation>
+若要切換，請在「設定 | 進階」分頁勾選「特殊操作活動」和
+「EU VHF Contest」。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10827"/>
@@ -10307,7 +10336,7 @@ To do so, check &apos;Special operating activity&apos; and
         <location filename="../widgets/mainwindow.cpp" line="6153"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="291"/>
         <source>Decoder is starting; decode request skipped.</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器正在啟動；已略過解碼要求。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="426"/>
@@ -10332,7 +10361,7 @@ To do so, check &apos;Special operating activity&apos; and
         <source>%1
 is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>%1
-CALL3.TXT已存在, 要替換檔案嗎?</translation>
+已在 CALL3.TXT 中，要取代嗎？</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_qso.cpp" line="237"/>
@@ -10342,7 +10371,7 @@ CALL3.TXT已存在, 要替換檔案嗎?</translation>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="833"/>
         <source>SuperFox free text may only contain spaces, digits, uppercase letters, and + - . / ?.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox 自由文字只能包含空格、數字、大寫字母及 + - . / ?。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11875"/>
@@ -10366,148 +10395,148 @@ CALL3.TXT已存在, 要替換檔案嗎?</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12123"/>
         <source>DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>DX 呼號</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12124"/>
         <source>Callsign of station to be worked.</source>
-        <translation type="unfinished"></translation>
+        <translation>要通聯的電台呼號。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12125"/>
         <source>DX grid</source>
-        <translation type="unfinished"></translation>
+        <translation>DX 網格</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12126"/>
         <source>Locator of station to be worked.</source>
-        <translation type="unfinished"></translation>
+        <translation>要通聯的電台網格。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12127"/>
         <source>Wait and Call</source>
-        <translation type="unfinished"></translation>
+        <translation>等待並呼叫</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12129"/>
         <source>Lookup DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>查詢 DX 呼號</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12130"/>
         <source>Add DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>新增 DX 呼號</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12131"/>
         <source>Ignore DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>忽略 DX 呼號</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12133"/>
         <source>CQ response mode</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ 回應模式</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12134"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation type="unfinished"></translation>
+        <translation>在目前接收週期內啟用 Tx 後，自動從回應你 CQ 的電台中選擇一個；或在 Wait &amp; Pounce 時從 CQ 訊息中選擇。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12135"/>
         <source>Transmit audio frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>發射音訊頻率</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12136"/>
         <source>Receive audio frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>接收音訊頻率</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12137"/>
         <source>Frequency tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation>頻率容差</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12138"/>
         <source>Signal report</source>
-        <translation type="unfinished"></translation>
+        <translation>訊號報告</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12139"/>
         <source>Transmit and receive period</source>
-        <translation type="unfinished"></translation>
+        <translation>發射與接收週期</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12140"/>
         <source>Submode</source>
-        <translation type="unfinished"></translation>
+        <translation>子模式</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12141"/>
         <source>Maximum drift</source>
-        <translation type="unfinished"></translation>
+        <translation>最大漂移</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12142"/>
         <source>Operating band</source>
-        <translation type="unfinished"></translation>
+        <translation>操作波段</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12143"/>
         <source>Operating band text</source>
-        <translation type="unfinished"></translation>
+        <translation>操作波段文字</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12144"/>
         <source>Transmit power attenuation</source>
-        <translation type="unfinished"></translation>
+        <translation>發射功率衰減</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12145"/>
         <source>Adjust transmit drive attenuation.</source>
-        <translation type="unfinished"></translation>
+        <translation>調整發射驅動衰減。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12147"/>
         <source>Show or hide the menu bar.</source>
-        <translation type="unfinished"></translation>
+        <translation>顯示或隱藏選單列。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12148"/>
         <source>Rig control status</source>
-        <translation type="unfinished"></translation>
+        <translation>電台控制狀態</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12150"/>
         <source>Hound mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound 模式</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12151"/>
         <source>Toggle FT8 hound mode. Right-click to toggle SuperFox mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>切換 FT8 Hound 模式。按右鍵切換 SuperFox 模式。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12153"/>
         <source>Message panel selector</source>
-        <translation type="unfinished"></translation>
+        <translation>訊息面板選擇器</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12154"/>
         <source>Switches between standard messages, Fox queue, and band hopping pages. Press 1, 2, or 3 while focused to select a page.</source>
-        <translation type="unfinished"></translation>
+        <translation>在標準訊息、Fox 佇列與跳頻段頁面之間切換。取得焦點時按 1、2 或 3 選擇頁面。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12164"/>
         <source>Standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>標準訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12165"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3635"/>
         <source>Fox queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox 佇列</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12166"/>
@@ -10515,262 +10544,262 @@ CALL3.TXT已存在, 要替換檔案嗎?</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3635"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4410"/>
         <source>Band hopping</source>
-        <translation type="unfinished"></translation>
+        <translation>跳頻段</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12167"/>
         <source>Standard messages page</source>
-        <translation type="unfinished"></translation>
+        <translation>標準訊息頁面</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12168"/>
         <source>Fox queue page</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox 佇列頁面</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12169"/>
         <source>Band hopping page</source>
-        <translation type="unfinished"></translation>
+        <translation>跳頻段頁面</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12170"/>
         <source>Hound queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound 佇列</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12171"/>
         <source>Queued Hound callers available for Fox transmissions.</source>
-        <translation type="unfinished"></translation>
+        <translation>排入佇列、可供 Fox 發射使用的 Hound 呼叫者。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12172"/>
         <source>Fox transmissions in progress</source>
-        <translation type="unfinished"></translation>
+        <translation>進行中的 Fox 發射</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12173"/>
         <source>Hound callers currently in progress for Fox transmissions.</source>
-        <translation type="unfinished"></translation>
+        <translation>目前 Fox 發射中正在處理的 Hound 呼叫者。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12174"/>
         <source>Hound queue sort order</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound 佇列排序方式</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12175"/>
         <source>Hound queue list size</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound 佇列清單大小</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12176"/>
         <source>Fox transmission slots</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox 發射時槽</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12177"/>
         <source>Fox CQ message</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox CQ 訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12178"/>
         <source>Reset Fox queues</source>
-        <translation type="unfinished"></translation>
+        <translation>重置 Fox 佇列</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12179"/>
         <source>Fox free text</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox 自由文字</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12180"/>
         <source>Send Fox free text</source>
-        <translation type="unfinished"></translation>
+        <translation>發送 Fox 自由文字</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12182"/>
         <source>Enable FT8 QRG 1</source>
-        <translation type="unfinished"></translation>
+        <translation>啟用 FT8 QRG 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12183"/>
         <source>Enable FT8 QRG 2</source>
-        <translation type="unfinished"></translation>
+        <translation>啟用 FT8 QRG 2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12184"/>
         <source>Enable FT8 QRG 3</source>
-        <translation type="unfinished"></translation>
+        <translation>啟用 FT8 QRG 3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12185"/>
         <source>Enable FT8 QRG 4</source>
-        <translation type="unfinished"></translation>
+        <translation>啟用 FT8 QRG 4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12186"/>
         <source>Enable FT8 QRG 5</source>
-        <translation type="unfinished"></translation>
+        <translation>啟用 FT8 QRG 5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12187"/>
         <source>Enable FT8 QRG 6</source>
-        <translation type="unfinished"></translation>
+        <translation>啟用 FT8 QRG 6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12188"/>
         <source>Enable FT8 QRG 7</source>
-        <translation type="unfinished"></translation>
+        <translation>啟用 FT8 QRG 7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12189"/>
         <source>Enable FT8 QRG 8</source>
-        <translation type="unfinished"></translation>
+        <translation>啟用 FT8 QRG 8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12190"/>
         <source>FT8 QRG 1 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 1 頻率</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12191"/>
         <source>FT8 QRG 2 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 2 頻率</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12192"/>
         <source>FT8 QRG 3 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 3 頻率</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12193"/>
         <source>FT8 QRG 4 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 4 頻率</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12194"/>
         <source>FT8 QRG 5 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 5 頻率</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12195"/>
         <source>FT8 QRG 6 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 6 頻率</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12196"/>
         <source>FT8 QRG 7 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 7 頻率</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12197"/>
         <source>FT8 QRG 8 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 8 頻率</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12199"/>
         <source>Tx1 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx1 訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12200"/>
         <source>Tx2 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx2 訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12201"/>
         <source>Tx3 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx3 訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12202"/>
         <source>Tx4 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx4 訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12203"/>
         <source>Tx5 message macro</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx5 訊息巨集</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12204"/>
         <source>Tx6 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx6 訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12205"/>
         <source>Tx5 message macro text</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx5 訊息巨集文字</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12207"/>
         <source>Select Tx1 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇 Tx1 作為下一次發射</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12208"/>
         <source>Select Tx2 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇 Tx2 作為下一次發射</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12209"/>
         <source>Select Tx3 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇 Tx3 作為下一次發射</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12210"/>
         <source>Select Tx4 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇 Tx4 作為下一次發射</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12211"/>
         <source>Select Tx5 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇 Tx5 作為下一次發射</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12212"/>
         <source>Select Tx6 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇 Tx6 作為下一次發射</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12213"/>
         <source>Transmit Tx1 now</source>
-        <translation type="unfinished"></translation>
+        <translation>立即發射 Tx1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12214"/>
         <source>Transmit Tx2 now</source>
-        <translation type="unfinished"></translation>
+        <translation>立即發射 Tx2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12215"/>
         <source>Transmit Tx3 now</source>
-        <translation type="unfinished"></translation>
+        <translation>立即發射 Tx3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12216"/>
         <source>Transmit Tx4 now</source>
-        <translation type="unfinished"></translation>
+        <translation>立即發射 Tx4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12217"/>
         <source>Transmit Tx5 now</source>
-        <translation type="unfinished"></translation>
+        <translation>立即發射 Tx5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12218"/>
         <source>Transmit Tx6 now</source>
-        <translation type="unfinished"></translation>
+        <translation>立即發射 Tx6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18732"/>
         <source>Ignore list</source>
-        <translation type="unfinished"></translation>
+        <translation>忽略清單</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18734"/>
         <source>One callsign per line. You can add, remove or paste a list: commas and spaces also work as separators. Matching is exact (ignoring K1ABC does not hide WK1ABC). No length limit. Portable callsigns are allowed: IC8TEM also hides IC8TEM/P and F/IC8TEM, IC8TEM/P hides only IC8TEM/P.</source>
-        <translation type="unfinished"></translation>
+        <translation>每行一個呼號。可新增、移除或貼上清單：逗號與空格也可作為分隔符號。比對為完全相符（忽略 K1ABC 不會隱藏 WK1ABC）。無長度限制。允許攜帶式呼號：IC8TEM 也會隱藏 IC8TEM/P 與 F/IC8TEM，IC8TEM/P 只隱藏 IC8TEM/P。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18741"/>
@@ -10781,192 +10810,192 @@ CALL3.TXT已存在, 要替換檔案嗎?</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6344"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8149"/>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>取消</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18765"/>
         <source>Ignore list: %1 callsigns</source>
-        <translation type="unfinished"></translation>
+        <translation>忽略清單：%1 個呼號</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18778"/>
         <source>CALL3.TXT updated: </source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT 已更新： </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18778"/>
         <source>CALL3.TXT not updated: </source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT 未更新： </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18781"/>
         <source>CALL3.TXT updated</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT 已更新</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18782"/>
         <source>CALL3.TXT not updated</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT 未更新</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18793"/>
         <source>Updating CALL3.TXT...</source>
-        <translation type="unfinished"></translation>
+        <translation>正在更新 CALL3.TXT...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18833"/>
         <source>cycles %1, sensitivity %2</source>
-        <translation type="unfinished"></translation>
+        <translation>週期 %1，靈敏度 %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18834"/>
         <source>, candidates %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>，候選 %1%</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18839"/>
         <source>depth %1</source>
-        <translation type="unfinished"></translation>
+        <translation>深度 %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18843"/>
         <source>Decoder back to your settings (last decode %1 s)</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器已恢復為您的設定（上次解碼 %1 s）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18844"/>
         <source>PC at its limit (decode %1 s of %2 s available): decoder reduced to %3</source>
-        <translation type="unfinished"></translation>
+        <translation>電腦已達極限（解碼 %1 s，可用 %2 s）：解碼器降為 %3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18846"/>
         <source>Headroom available (decode %1 s): decoder raised to %2</source>
-        <translation type="unfinished"></translation>
+        <translation>仍有餘裕（解碼 %1 s）：解碼器提升為 %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18877"/>
         <source>enough memory again: everything as before</source>
-        <translation type="unfinished"></translation>
+        <translation>記憶體再次足夠：一切恢復原狀</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18878"/>
         <source>waterfall drawn by the CPU</source>
-        <translation type="unfinished"></translation>
+        <translation>瀑布圖由 CPU 繪製</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18879"/>
         <source>waterfall by the CPU and single-thread FT8 decoder</source>
-        <translation type="unfinished"></translation>
+        <translation>瀑布圖由 CPU 繪製，FT8 解碼器單執行緒</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18880"/>
         <source>waterfall by the CPU, single-thread FT8 decoder, G7VRD paused</source>
-        <translation type="unfinished"></translation>
+        <translation>瀑布圖由 CPU 繪製，FT8 解碼器單執行緒，G7VRD 暫停</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18881"/>
         <source>Free RAM %1 MB: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>可用 RAM %1 MB：%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="364"/>
         <source>Stations calling DXpedition %1</source>
-        <translation>呼叫遠征電臺 %1</translation>
+        <translation>呼叫 DXpedition %1 的電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="398"/>
         <source>Show Already Worked</source>
-        <translation type="unfinished"></translation>
+        <translation>顯示已通聯</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="825"/>
         <source>All Decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>所有解碼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="825"/>
         <source>QSO Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO 頻率</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13906"/>
         <source>Tune drive </source>
-        <translation type="unfinished"></translation>
+        <translation>調諧驅動 </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13908"/>
         <source>Transmit drive </source>
-        <translation type="unfinished"></translation>
+        <translation>發射驅動 </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15568"/>
         <source>Directional calls not yet supported in SuperFox mode</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox 模式尚不支援定向呼叫</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15587"/>
         <source>TOTP: No seed entered in fox configuration to generate verification code.</source>
-        <translation type="unfinished"></translation>
+        <translation>TOTP：Fox 設定中未輸入用於產生驗證碼的種子。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15792"/>
         <source>SuperFox cannot queue %1: unsupported callsign.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox 無法將 %1 排入佇列：不支援的呼號。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16988"/>
         <source>TOTP SF: seed not long enough.</source>
-        <translation type="unfinished"></translation>
+        <translation>TOTP SF：種子長度不足。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16998"/>
         <source>SuperFox Tx stopped: invalid message tokens.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx 已停止：訊息 token 無效。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17001"/>
         <source>SuperFox Tx stopped: invalid verification code.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx 已停止：驗證碼無效。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17004"/>
         <source>SuperFox Tx stopped: invalid CQ call or grid.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx 已停止：CQ 呼叫或網格無效。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17007"/>
         <source>SuperFox Tx stopped: invalid callsign.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx 已停止：呼號無效。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17010"/>
         <source>SuperFox Tx stopped: report is outside the SuperFox range.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx 已停止：報告超出 SuperFox 範圍。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17014"/>
         <source>SuperFox Tx stopped: free text contains unsupported characters.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx 已停止：自由文字含有不支援的字元。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17018"/>
         <source>SuperFox Tx stopped: message could not be packed.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx 已停止：無法封裝訊息。</translation>
     </message>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="10"/>
         <source>Super Fox</source>
-        <translation>超級狐狸</translation>
+        <translation>Super Fox</translation>
     </message>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="14"/>
         <source>Super Hound</source>
-        <translation>超級獵犬</translation>
+        <translation>Super Hound</translation>
     </message>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="15"/>
         <source>Hound</source>
-        <translation>獵犬</translation>
+        <translation>Hound</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="909"/>
@@ -10986,7 +11015,7 @@ CALL3.TXT已存在, 要替換檔案嗎?</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12811"/>
         <source>Are you sure you want to erase file ALL.TXT?</source>
-        <translation>是否確實要清除 ALL.Txt 檔案?</translation>
+        <translation>是否確定要清除 ALL.TXT 檔案？</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12827"/>
@@ -11007,7 +11036,7 @@ CALL3.TXT已存在, 要替換檔案嗎?</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12838"/>
         <source>Doing this will remove all QSO records for the current contest. They will be kept in the ADIF log file but will not be available for export in your Cabrillo log.</source>
-        <translation>執行此動作將移除目前競賽的所有通聯紀錄. 它們將保留在 ADIF 日誌檔案中, 但無法匯出到您的Cabrillo Log中.</translation>
+        <translation>執行此動作將移除目前競賽的所有 QSO 紀錄。它們仍會保留在 ADIF 日誌檔案中，但無法匯出到您的 Cabrillo 日誌。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12858"/>
@@ -11021,1470 +11050,1476 @@ CALL3.TXT已存在, 要替換檔案嗎?</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12906"/>
         <source>Are you sure you want to erase the WSPR hashtable?</source>
-        <translation>是否確定要清除 WSPR 哈希表?</translation>
+        <translation>是否確定要清除 WSPR 雜湊表？</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="728"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4561"/>
         <source>UTC · dB · DT · Freq · Message</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC · dB · DT · 頻率 · 訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="730"/>
         <source>for me and QSO in progress</source>
-        <translation type="unfinished"></translation>
+        <translation>給我的訊息與進行中的 QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="749"/>
         <source>Decodes in the last period · when the decoder delivered them, counted from the end of the period (average) · average DT of the decoded stations</source>
-        <translation type="unfinished"></translation>
+        <translation>上一週期的解碼 · 解碼器交出結果的時間，自週期結束起算（平均）· 已解碼電台的平均 DT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="763"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>清除</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="767"/>
         <source>Clear the Band activity window (the decodes stay in ALL.TXT)</source>
-        <translation type="unfinished"></translation>
+        <translation>清除頻段活動視窗（解碼仍保留在 ALL.TXT 中）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="768"/>
         <source>Clear the RX frequency window (the decodes stay in ALL.TXT)</source>
-        <translation type="unfinished"></translation>
+        <translation>清除 RX 頻率視窗（解碼仍保留在 ALL.TXT 中）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="781"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4563"/>
         <source>Band activity</source>
-        <translation type="unfinished"></translation>
+        <translation>頻段活動</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="846"/>
         <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Left click on a digit lowers it by one, right click raises it.</source>
-        <translation type="unfinished"></translation>
+        <translation>刻度頻率 — 在此轉動滑鼠滾輪即可變更：在某一位數上會變更該位數，其他位置則為 ±1 kHz。在位數上按左鍵減一，按右鍵加一。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="860"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="922"/>
         <source>%1 UTC · %2 · %3 s</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 UTC · %2 · %3 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="860"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="923"/>
         <source>2nd odd</source>
-        <translation type="unfinished"></translation>
+        <translation>第二奇數</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="862"/>
         <source>UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC 時間與 T/R 週期：紅色 = 發射中，綠色 = 我的發射週期，灰色 = 接收</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="874"/>
         <source>Seconds of the minute at which I transmit (Tx even/1st sets them)</source>
-        <translation type="unfinished"></translation>
+        <translation>我發射時所在的每分鐘秒數（由 Tx 偶數/第一 設定）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="875"/>
         <source>UTC time of this PC</source>
-        <translation type="unfinished"></translation>
+        <translation>本電腦的 UTC 時間</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="897"/>
         <source>even min</source>
-        <translation type="unfinished"></translation>
+        <translation>偶數分</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="897"/>
         <source>odd min</source>
-        <translation type="unfinished"></translation>
+        <translation>奇數分</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="923"/>
         <source>1st even</source>
-        <translation type="unfinished"></translation>
+        <translation>第一偶數</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="936"/>
         <source>Radio profile</source>
-        <translation type="unfinished"></translation>
+        <translation>電台設定檔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="939"/>
         <source>Saved configurations (Configuration menu): choosing one activates it</source>
-        <translation type="unfinished"></translation>
+        <translation>已儲存的組態（組態選單）：選擇其中一個即會啟用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="949"/>
         <source>Instance: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>執行個體：%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="966"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4733"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5763"/>
         <source>Locator</source>
-        <translation type="unfinished"></translation>
+        <translation>網格定位</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1002"/>
         <source>Enable TX</source>
-        <translation type="unfinished"></translation>
+        <translation>啟用 TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1003"/>
         <source>Halt TX</source>
-        <translation type="unfinished"></translation>
+        <translation>停止 TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1004"/>
         <source>Monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>監聽</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1037"/>
         <source>Tune duration</source>
-        <translation type="unfinished"></translation>
+        <translation>調諧時間</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune for %1 s</source>
-        <translation type="unfinished"></translation>
+        <translation>調諧 %1 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune until stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>持續調諧直到停止</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1056"/>
         <source>Tune power: use the Vol TX slider</source>
-        <translation type="unfinished"></translation>
+        <translation>調諧功率：使用 Vol TX 滑桿</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
         <source>Hunt W&amp;&amp;P+</source>
-        <translation type="unfinished"></translation>
+        <translation>獵取 W&amp;&amp;P+</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1177"/>
         <source>Hunt W&amp;P+ (from WSJT-Z): Pounce, priority queue, Auto Call Next, Auto CQ, Auto Answer. Off = NBMODES behaves as before</source>
-        <translation type="unfinished"></translation>
+        <translation>獵取 W&amp;P+（來自 WSJT-Z）：Pounce、優先佇列、Auto Call Next、Auto CQ、Auto Answer。關閉 = NBMODES 的行為與以前相同</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1197"/>
         <source>button</source>
-        <translation type="unfinished"></translation>
+        <translation>按鈕</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1201"/>
         <source>Hunt W&amp;P+ options</source>
-        <translation type="unfinished"></translation>
+        <translation>獵取 W&amp;P+ 選項</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1239"/>
         <source>Watchdog TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TX 看門狗</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1243"/>
         <source> min</source>
-        <translation type="unfinished"></translation>
+        <translation> 分</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1244"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3108"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3112"/>
         <source>off</source>
-        <translation type="unfinished"></translation>
+        <translation>關閉</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1246"/>
         <source>TX watchdog: stops transmitting after this many minutes without operator activity (0 = off)</source>
-        <translation type="unfinished"></translation>
+        <translation>TX 看門狗：操作員無動作達此分鐘數後停止發射（0 = 關閉）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1321"/>
         <source>Vol RX</source>
-        <translation type="unfinished"></translation>
+        <translation>Vol RX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1330"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1358"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1395"/>
         <source> dB</source>
-        <translation type="unfinished"></translation>
+        <translation> dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1332"/>
         <source>Receive volume in dB: type a value or use the slider</source>
-        <translation type="unfinished"></translation>
+        <translation>接收音量（dB）：輸入數值或使用滑桿</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1350"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6672"/>
         <source>AGC</source>
-        <translation type="unfinished"></translation>
+        <translation>AGC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1355"/>
         <source>Software RX attenuation 0…−80 dB, stored per band: use it when the radio&apos;s AGC cannot be lowered over CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>軟體 RX 衰減 0…−80 dB，依頻段儲存：當無法透過 CAT 降低電台的 AGC 時使用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1359"/>
         <source>RX attenuation in dB: type a value or use the slider</source>
-        <translation type="unfinished"></translation>
+        <translation>RX 衰減（dB）：輸入數值或使用滑桿</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1397"/>
         <source>TX attenuation in dB: type a value or use the slider</source>
-        <translation type="unfinished"></translation>
+        <translation>TX 衰減（dB）：輸入數值或使用滑桿</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1488"/>
         <source>Noise blanker NB2 (with and without)</source>
-        <translation type="unfinished"></translation>
+        <translation>雜訊消除器 NB2（開與關兩次解碼）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1489"/>
         <source>FT8: after the normal decode, impulses (sparks, power lines, ignition) are blanked in a copy of the audio and decoded again; only new messages are added.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8：正常解碼之後，在音訊副本中消除脈衝（火花、電力線、點火），再次解碼；只加入新的訊息。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1502"/>
         <source>Drift recovery ±2 Hz/s (from 144 MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>頻漂修正 ±2 Hz/s（144 MHz 以上）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1503"/>
         <source>FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) is not decoded, NBMODES looks for a linear drift up to ±2 Hz/s, corrects it and decodes again. Lines recovered this way end with &quot;d&quot;. Method of MadModem by IZ6NNH.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8，144 MHz 以上：當 DX（或在沒有 DX 呼號時，RX 頻率附近的訊號）無法解碼時，NBMODES 會尋找最多 ±2 Hz/s 的線性頻漂，加以修正後再次解碼。以此方式救回的行以「d」結尾。方法來自 IZ6NNH 的 MadModem。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1517"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1720"/>
         <source>AP history</source>
-        <translation type="unfinished"></translation>
+        <translation>AP 歷史</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1518"/>
         <source>FT8: a priori decoding with the callsigns already heard (JTDX hint decoding).</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8：以已聽到的呼號進行先驗解碼（JTDX hint 解碼）。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1530"/>
         <source>Depth</source>
-        <translation type="unfinished"></translation>
+        <translation>深度</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1551"/>
         <source>DXCC, grid and continent filters on Band activity (filtered lines stay in ALL.TXT)</source>
-        <translation type="unfinished"></translation>
+        <translation>頻段活動的 DXCC、網格與大洲過濾器（被過濾的行仍保留在 ALL.TXT 中）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1558"/>
         <source>Filters…</source>
-        <translation type="unfinished"></translation>
+        <translation>過濾器…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1559"/>
         <source>Hide, ignore or highlight stations by continent, worked status and lists</source>
-        <translation type="unfinished"></translation>
+        <translation>依大洲、通聯狀態與清單來隱藏、忽略或標示電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1567"/>
         <source>Only LoTW stations</source>
-        <translation type="unfinished"></translation>
+        <translation>只顯示 LoTW 電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1576"/>
         <source>Hide worked before</source>
-        <translation type="unfinished"></translation>
+        <translation>隱藏已通聯</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1577"/>
         <source>Hides stations already worked on this band (same option as in the Filters window).</source>
-        <translation type="unfinished"></translation>
+        <translation>隱藏在此頻段已通聯過的電台（與過濾器視窗中的選項相同）。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1584"/>
         <source>Worked = whole band group (HF / VHF-up)</source>
-        <translation type="unfinished"></translation>
+        <translation>已通聯 = 整個頻段群組（HF / VHF 以上）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1585"/>
         <source>A station worked on any HF band (1.8-28 MHz) counts as worked on all HF bands; the same for 50 MHz and up. Used by Hide/Ignore worked before and by the new-call colours. From 50 MHz up a station that is a new DXCC or a new locator on this band is never counted as worked. 8 m (40 MHz) stays band by band.</source>
-        <translation type="unfinished"></translation>
+        <translation>在任一 HF 頻段（1.8-28 MHz）通聯過的電台，視為在所有 HF 頻段都已通聯；50 MHz 以上亦同。用於「隱藏/忽略已通聯」以及新呼號的顏色。50 MHz 以上，若電台在此頻段是新的 DXCC 或新的網格，則永遠不視為已通聯。8 m（40 MHz）仍逐頻段計算。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1606"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1610"/>
         <source>Locators and DXCC…</source>
-        <translation type="unfinished"></translation>
+        <translation>網格與 DXCC…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1607"/>
         <source>Map of the locators and DXCC entities heard and worked</source>
-        <translation type="unfinished"></translation>
+        <translation>已聽到與已通聯的網格及 DXCC 實體地圖</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1614"/>
         <source>Filters: DXCC, grids, continents…</source>
-        <translation type="unfinished"></translation>
+        <translation>過濾器：DXCC、網格、大洲…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1652"/>
         <source>Decode ▾</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼 ▾</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1653"/>
         <source>Decoders in use and their CPU load; choose which ones to run</source>
-        <translation type="unfinished"></translation>
+        <translation>使用中的解碼器及其 CPU 負載；選擇要執行哪些</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1701"/>
         <source>Depth (only one)</source>
-        <translation type="unfinished"></translation>
+        <translation>深度（僅一個）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1710"/>
         <source>quick decode</source>
-        <translation type="unfinished"></translation>
+        <translation>快速解碼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1712"/>
         <source>more passes and AP</source>
-        <translation type="unfinished"></translation>
+        <translation>更多遍數與 AP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1718"/>
         <source>False decode filter</source>
-        <translation type="unfinished"></translation>
+        <translation>錯誤解碼過濾器</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1718"/>
         <source>JTDX rules: discarded ones marked in ALL.TXT</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX 規則：被捨棄者會在 ALL.TXT 中標記</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1720"/>
         <source>callsigns heard recently</source>
-        <translation type="unfinished"></translation>
+        <translation>最近聽到的呼號</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1721"/>
         <source>coming in the next versions</source>
-        <translation type="unfinished"></translation>
+        <translation>將於後續版本推出</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1724"/>
         <source>SD decoder (MSHV)</source>
-        <translation type="unfinished"></translation>
+        <translation>SD 解碼器（MSHV）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1724"/>
         <source>FT8, in the QSO with the DX · always on</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8，與 DX 的 QSO 中 · 永遠開啟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1725"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1727"/>
         <source>always on</source>
-        <translation type="unfinished"></translation>
+        <translation>永遠開啟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1726"/>
         <source>superldpc + OSD (Decodium)</source>
-        <translation type="unfinished"></translation>
+        <translation>superldpc + OSD（Decodium）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1726"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4/FT2，OSD 階數 0–3 · 永遠開啟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1728"/>
         <source>Double noise blanker</source>
-        <translation type="unfinished"></translation>
+        <translation>雙重雜訊消除器</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1728"/>
         <source>decode with and without NB, then merge</source>
-        <translation type="unfinished"></translation>
+        <translation>開與關 NB 各解碼一次，再合併</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1729"/>
         <source>Drift recovery (MadModem)</source>
-        <translation type="unfinished"></translation>
+        <translation>頻漂修正（MadModem）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1729"/>
         <source>from 144 MHz up · max ±2 Hz/s · quadratic dechirp</source>
-        <translation type="unfinished"></translation>
+        <translation>144 MHz 以上 · 最大 ±2 Hz/s · 二次去啁啾</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1730"/>
         <source>Multiple FTOL Q65</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65 多重 FTOL</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1730"/>
         <source>narrow windows: 4 (1–8)</source>
-        <translation type="unfinished"></translation>
+        <translation>窄視窗：4（1–8）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1732"/>
         <source>Dual listening SDR + radio</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR + 電台雙重接收</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1732"/>
         <source>doubles the load</source>
-        <translation type="unfinished"></translation>
+        <translation>負載加倍</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1747"/>
         <source>✓ on · ☐ off · ▮ CPU load: lightest at the top, heaviest at the bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>✓ 開 · ☐ 關 · ▮ CPU 負載：最輕的在上，最重的在下</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1768"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3065"/>
         <source>Q65 Pile-up</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65 Pile-up</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1778"/>
         <source>Multi Answer options</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer 選項</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1788"/>
         <source>#  Freq  Call    Loc   El  Age</source>
-        <translation type="unfinished"></translation>
+        <translation>#  頻率  呼號    網格   仰角  時間</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1801"/>
         <source>Fox: stations in QSO (▶) and Hounds in the queue, in order</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox：QSO 中的電台（▶）與佇列中的 Hound，依順序</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1819"/>
         <source>Multi Answer: ▶ station in QSO, then the queue of who calls me (order chosen in the options). Double click: answer now · Ctrl+click: remove · right click: close slot, remove from the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer：▶ QSO 中的電台，接著是呼叫我的佇列（順序在選項中設定）。按兩下：立即回覆 · Ctrl+按一下：移除 · 按右鍵：關閉時槽，從佇列移除</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1870"/>
         <source>Click: answer with Tx3 (R + locator) · Ctrl+click: remove from the list · # = has copied you</source>
-        <translation type="unfinished"></translation>
+        <translation>按一下：以 Tx3（R + 網格）回覆 · Ctrl+按一下：從清單移除 · # = 已抄收您</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1878"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3086"/>
         <source>Lists: Q65 Pile-up and Multi Answer (Decode menu) · Hound queue when you are Fox</source>
-        <translation type="unfinished"></translation>
+        <translation>清單：Q65 Pile-up 與 Multi Answer（解碼選單）· 您是 Fox 時的 Hound 佇列</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1893"/>
         <source>Status</source>
-        <translation type="unfinished"></translation>
+        <translation>狀態</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1907"/>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
-        <translation type="unfinished"></translation>
+        <translation>音訊輸入位準（WSJT-X 刻度），取數秒平均。頻段安靜時最佳：約 20-45 dB。紅色：太低（弱訊號遺失）或太高（過載，所有人的解碼都會遺失）。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1933"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5772"/>
         <source>Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1934"/>
         <source>TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1935"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4377"/>
         <source>Power</source>
-        <translation type="unfinished"></translation>
+        <translation>功率</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1936"/>
         <source>Activity</source>
-        <translation type="unfinished"></translation>
+        <translation>活動</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1937"/>
         <source>Last TX</source>
-        <translation type="unfinished"></translation>
+        <translation>上次 TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1938"/>
         <source>Doppler</source>
-        <translation type="unfinished"></translation>
+        <translation>都卜勒</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1939"/>
         <source>Network</source>
-        <translation type="unfinished"></translation>
+        <translation>網路</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1940"/>
         <source>Audio</source>
-        <translation type="unfinished"></translation>
+        <translation>音訊</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1975"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6004"/>
         <source>FT8 Activity</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1982"/>
         <source>Clear the Activity scoreboard (QSOs and multipliers)</source>
-        <translation type="unfinished"></translation>
+        <translation>清除 Activity 計分板（QSO 與倍數）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1993"/>
         <source>Show all stations</source>
-        <translation type="unfinished"></translation>
+        <translation>顯示所有電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1994"/>
         <source>Turn off the LoTW-only, Filters and Hide-worked filters so every station shows and counts.</source>
-        <translation type="unfinished"></translation>
+        <translation>關閉「只顯示 LoTW」、過濾器與「隱藏已通聯」過濾，讓所有電台都顯示並計入。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2033"/>
         <source>Bands and modes on the right</source>
-        <translation type="unfinished"></translation>
+        <translation>頻段與模式放在右側</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2035"/>
         <source>Choose where the band and mode pills go: along the top, or down the right side (not both)</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇頻段與模式按鈕的位置：沿頂端，或沿右側（不能兩者並存）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2055"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4470"/>
         <source>Legend:</source>
-        <translation type="unfinished"></translation>
+        <translation>圖例：</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2056"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4480"/>
         <source>● LoTW user</source>
-        <translation type="unfinished"></translation>
+        <translation>● LoTW 使用者</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2059"/>
         <source>calls you</source>
-        <translation type="unfinished"></translation>
+        <translation>呼叫您</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2060"/>
         <source>your QSO partner</source>
-        <translation type="unfinished"></translation>
+        <translation>您的 QSO 對象</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2064"/>
         <source>End-of-line marker: red = the message is addressed to you, blue = it comes from the station of the QSO in progress. Turn it off in Settings › Notifications › Markers.</source>
-        <translation type="unfinished"></translation>
+        <translation>行尾標記：紅色 = 訊息是發給您的，藍色 = 來自進行中 QSO 的電台。可在 設定 › 通知 › 標記 中關閉。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2068"/>
         <source>d recovered with drift</source>
-        <translation type="unfinished"></translation>
+        <translation>d 經頻漂修正救回</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2069"/>
         <source>S only from the SDR (dual listening)</source>
-        <translation type="unfinished"></translation>
+        <translation>S 僅來自 SDR（雙重接收）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2070"/>
         <source>AP2 = a priori</source>
-        <translation type="unfinished"></translation>
+        <translation>AP2 = 先驗</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2071"/>
         <source># = has copied you (Pile-up)</source>
-        <translation type="unfinished"></translation>
+        <translation># = 已抄收您（Pile-up）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2072"/>
         <source>L = late (3rd FT8 decode)</source>
-        <translation type="unfinished"></translation>
+        <translation>L = 延遲（FT8 第三次解碼）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2077"/>
         <source>⚑ Report a problem</source>
-        <translation type="unfinished"></translation>
+        <translation>⚑ 回報問題</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2078"/>
         <source>Creates a zip with the detailed log of the last 15 minutes, the recent ALL.TXT and a screenshot of every open window, to send to Claude. Nothing is sent automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation>建立一個 zip，內含最近 15 分鐘的詳細記錄、近期的 ALL.TXT 以及每個開啟視窗的螢幕截圖，用來傳送給 Claude。不會自動傳送任何東西。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2089"/>
         <source>UTC time of this PC and its offset from the NTP server (right click: choose the server)</source>
-        <translation type="unfinished"></translation>
+        <translation>本電腦的 UTC 時間及其與 NTP 伺服器的偏差（按右鍵：選擇伺服器）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2095"/>
         <source>NTP server</source>
-        <translation type="unfinished"></translation>
+        <translation>NTP 伺服器</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2095"/>
         <source>NTP server to compare the PC clock with:</source>
-        <translation type="unfinished"></translation>
+        <translation>用來比對電腦時鐘的 NTP 伺服器：</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2118"/>
         <source>PC clock offset from %1: %2 s (positive = PC ahead). FT8 needs it within ±0.5 s.</source>
-        <translation type="unfinished"></translation>
+        <translation>電腦時鐘與 %1 的偏差：%2 s（正值 = 電腦較快）。FT8 需要在 ±0.5 s 以內。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2120"/>
         <source>NTP server %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>NTP 伺服器 %1：%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2120"/>
         <source>waiting</source>
-        <translation type="unfinished"></translation>
+        <translation>等待中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2148"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3833"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3880"/>
         <source>Wednesday FT8 Activity</source>
-        <translation type="unfinished"></translation>
+        <translation>週三 FT8 Activity</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2150"/>
         <source>Worked before only since the start of the evening, no double slot or SMSG, CALL3.TXT check and all updates</source>
-        <translation type="unfinished"></translation>
+        <translation>「已通聯」只從當晚開始計算，不使用雙時槽或 SMSG，檢查 CALL3.TXT 並執行所有更新</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2162"/>
         <source>Stop TX above SWR</source>
-        <translation type="unfinished"></translation>
+        <translation>SWR 超過時停止 TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2177"/>
         <source>(off on bands with a transverter; needs Settings › Radio › check SWR)</source>
-        <translation type="unfinished"></translation>
+        <translation>（使用轉頻器的頻段上關閉；需要 設定 › 電台 › 檢查 SWR）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2179"/>
         <source>Lower Vol TX when the radio&apos;s ALC works</source>
-        <translation type="unfinished"></translation>
+        <translation>電台 ALC 動作時降低 Vol TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2194"/>
         <source>Spectrum controls</source>
-        <translation type="unfinished"></translation>
+        <translation>頻譜控制</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2214"/>
         <source>rigctld server for other programs (127.0.0.1:%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>供其他程式使用的 rigctld 伺服器（127.0.0.1:%1）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2217"/>
         <source>Loggers and other programs use Hamlib model 2 (NET rigctl) on this address: they read and set NBMODES&apos; frequency without opening the radio&apos;s CAT port. PTT stays with NBMODES.</source>
-        <translation type="unfinished"></translation>
+        <translation>日誌程式與其他程式使用 Hamlib 型號 2（NET rigctl）連到此位址：它們可讀取並設定 NBMODES 的頻率，而不必開啟電台的 CAT 連接埠。PTT 仍由 NBMODES 控制。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2225"/>
         <source>rigctld server</source>
-        <translation type="unfinished"></translation>
+        <translation>rigctld 伺服器</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2225"/>
         <source>Port %1 is already in use (is another rigctld running?)</source>
-        <translation type="unfinished"></translation>
+        <translation>連接埠 %1 已被使用（是否有另一個 rigctld 正在執行？）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2245"/>
         <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>供其他程式使用的 TCI 伺服器（ws://127.0.0.1:%1）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2248"/>
         <source>Programs that only speak TCI connect here: they read and set NBMODES&apos; frequency. Transmission stays with NBMODES.</source>
-        <translation type="unfinished"></translation>
+        <translation>只支援 TCI 的程式連到這裡：它們可讀取並設定 NBMODES 的頻率。發射仍由 NBMODES 控制。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2256"/>
         <source>TCI server</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI 伺服器</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2256"/>
         <source>Port %1 is already in use</source>
-        <translation type="unfinished"></translation>
+        <translation>連接埠 %1 已被使用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2321"/>
         <source>Complete automatic test…</source>
-        <translation type="unfinished"></translation>
+        <translation>完整自動測試…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2322"/>
         <source>Runs alone, without the radio and never transmitting: decoders (also against JTDX), LIVETROPOVHF data, updates, windows with screenshots; report and zip in C:\nbtests.</source>
-        <translation type="unfinished"></translation>
+        <translation>自行執行，不需電台且絕不發射：解碼器（也與 JTDX 比較）、LIVETROPOVHF 資料、更新、視窗與螢幕截圖；報告與 zip 存於 C:\nbtests。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2325"/>
         <source>Complete automatic test</source>
-        <translation type="unfinished"></translation>
+        <translation>完整自動測試</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2326"/>
         <source>The test runs alone for some minutes and never transmits. Enable Tx is switched off. Start?</source>
-        <translation type="unfinished"></translation>
+        <translation>測試會自行執行數分鐘且絕不發射。「啟用 Tx」將被關閉。要開始嗎？</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2331"/>
         <source>Report a problem…</source>
-        <translation type="unfinished"></translation>
+        <translation>回報問題…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2343"/>
         <source>Resources (RAM and CPU)…</source>
-        <translation type="unfinished"></translation>
+        <translation>資源（RAM 與 CPU）…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2383"/>
         <source>Warning: NBMODES is using %1% of the RAM and %2% of the CPU of this PC (alarm at %3%, see Help › Resources)</source>
-        <translation type="unfinished"></translation>
+        <translation>警告：NBMODES 正在使用本電腦 %1% 的 RAM 與 %2% 的 CPU（警報門檻 %3%，見 說明 › 資源）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2428"/>
         <source>Keep saved WAV files</source>
-        <translation type="unfinished"></translation>
+        <translation>保留已儲存的 WAV 檔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
         <source>%1 days</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 天</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2433"/>
         <source>Forever</source>
-        <translation type="unfinished"></translation>
+        <translation>永久</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2460"/>
         <source>SDR receive source…</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR 接收來源…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2521"/>
         <source>HF wide listening (SDR)…</source>
-        <translation type="unfinished"></translation>
+        <translation>HF 寬頻接收（SDR）…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2533"/>
         <source>MSK144 double decode (WSJT-X + MSHV) — experimental</source>
-        <translation type="unfinished"></translation>
+        <translation>MSK144 雙重解碼（WSJT-X + MSHV）— 實驗性</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2554"/>
         <source>Import settings from WSJT-X / JTDX / MSHV…</source>
-        <translation type="unfinished"></translation>
+        <translation>從 WSJT-X / JTDX / MSHV 匯入設定…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2570"/>
         <source>Q65 Pile-up (EME DXpedition)</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65 Pile-up（EME DXpedition）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2586"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3065"/>
         <source>Multi Answer</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2588"/>
         <source>Answers in turn whoever calls me after my CQ, without CQ in between (MSHV protocol)</source>
-        <translation type="unfinished"></translation>
+        <translation>在我的 CQ 之後依序回覆呼叫我的電台，中間不再發 CQ（MSHV 協定）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2591"/>
         <source>Multi Answer options…</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer 選項…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2601"/>
         <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4 延遲階段（第三次解碼：beta8、MSHV、Decodium）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2603"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
-        <translation type="unfinished"></translation>
+        <translation>最終解碼之後，同一段音訊會在下一週期由另一個解碼器再次解碼；新的行會標記為 L（延遲），只在通過防錯誤過濾後才出現，且絕不啟動自動序列。電腦沒有空閒時間時會自動略過。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2662"/>
         <source>Wanted (W&amp;P) and DXpedition lists…</source>
-        <translation type="unfinished"></translation>
+        <translation>Wanted（W&amp;P）與 DXpedition 清單…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2666"/>
         <source>Wanted and DXpedition</source>
-        <translation type="unfinished"></translation>
+        <translation>Wanted 與 DXpedition</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2669"/>
         <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation type="unfinished"></translation>
+        <translation>每行一個項目：呼號（K1ABC）、加星號的字首（3Y*）、加引號的 DXCC 實體（&quot;Bouvet&quot;）或 4 字元網格（JN70）。它們的解碼會套用 Wanted 或 DXpedition 顏色（設定 › 顏色）。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2676"/>
         <source>Wanted (W&amp;P)</source>
-        <translation type="unfinished"></translation>
+        <translation>Wanted（W&amp;P）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2681"/>
         <source>DXpedition</source>
-        <translation type="unfinished"></translation>
+        <translation>DXpedition</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2688"/>
         <source>Remove an entry from the Wanted list when its QSO is logged (callsign, country, locator; prefixes with * stay)</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO 記入日誌後，從 Wanted 清單移除該項目（呼號、國家、網格；帶 * 的字首會保留）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2717"/>
         <source>Import QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation>匯入 QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2718"/>
         <source>From the QLog database…</source>
-        <translation type="unfinished"></translation>
+        <translation>從 QLog 資料庫…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2719"/>
         <source>From the Log4OM 2 database…</source>
-        <translation type="unfinished"></translation>
+        <translation>從 Log4OM 2 資料庫…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2720"/>
         <source>From the KLog database…</source>
-        <translation type="unfinished"></translation>
+        <translation>從 KLog 資料庫…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2721"/>
         <source>From the PyQSO database…</source>
-        <translation type="unfinished"></translation>
+        <translation>從 PyQSO 資料庫…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2722"/>
         <source>From CQRLOG…</source>
-        <translation type="unfinished"></translation>
+        <translation>從 CQRLOG…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2723"/>
         <source>From another SQLite logbook…</source>
-        <translation type="unfinished"></translation>
+        <translation>從其他 SQLite 日誌…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2724"/>
         <source>From an ADIF file (any logbook)…</source>
-        <translation type="unfinished"></translation>
+        <translation>從 ADIF 檔案（任何日誌程式）…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2727"/>
         <source>Guided reconfiguration…</source>
-        <translation type="unfinished"></translation>
+        <translation>引導式重新設定…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2737"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3990"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3992"/>
         <source>Acceptance tests</source>
-        <translation type="unfinished"></translation>
+        <translation>驗收測試</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2748"/>
         <source>JTDX in parallel (comparison)</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX 並行（比較）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2750"/>
         <source>Opens JTDX with a copy of its settings without CAT and PTT, compares its decodes with NBMODES in the verbose log and restores everything on close</source>
-        <translation type="unfinished"></translation>
+        <translation>以不含 CAT 與 PTT 的設定副本開啟 JTDX，在詳細記錄中比較其與 NBMODES 的解碼，並在關閉時全部還原</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2906"/>
         <source>Go to the %1 band on the frequency of the current mode (frequencies: File › Settings › Frequencies)</source>
-        <translation type="unfinished"></translation>
+        <translation>切換到 %1 頻段，使用目前模式的頻率（頻率：檔案 › 設定 › 頻率）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2907"/>
         <source>Message 1: his call, my call and my locator</source>
-        <translation type="unfinished"></translation>
+        <translation>訊息 1：對方呼號、我的呼號與我的網格</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2908"/>
         <source>Message 2: report</source>
-        <translation type="unfinished"></translation>
+        <translation>訊息 2：報告</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2909"/>
         <source>Message 3: R plus report</source>
-        <translation type="unfinished"></translation>
+        <translation>訊息 3：R 加報告</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2910"/>
         <source>Message 4: RRR or RR73</source>
-        <translation type="unfinished"></translation>
+        <translation>訊息 4：RRR 或 RR73</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2911"/>
         <source>Message 6: CQ (click the text to edit it)</source>
-        <translation type="unfinished"></translation>
+        <translation>訊息 6：CQ（按一下文字即可編輯）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2912"/>
         <source>Noise blanker: percentage of the impulses to remove (0 = off)</source>
-        <translation type="unfinished"></translation>
+        <translation>雜訊消除器：要移除的脈衝百分比（0 = 關閉）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2913"/>
         <source>Serial number sent in contests</source>
-        <translation type="unfinished"></translation>
+        <translation>競賽中發送的序號</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2914"/>
         <source>Lowest audio frequency searched by the decoder</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器搜尋的最低音訊頻率</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2915"/>
         <source>Highest audio frequency searched by the decoder</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器搜尋的最高音訊頻率</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2916"/>
         <source>Also answer stations already worked</source>
-        <translation type="unfinished"></translation>
+        <translation>也回覆已通聯過的電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2917"/>
         <source>Do not show the decodes containing my call in Band activity</source>
-        <translation type="unfinished"></translation>
+        <translation>不要在頻段活動中顯示含有我呼號的解碼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2918"/>
         <source>Show or hide the menu bar</source>
-        <translation type="unfinished"></translation>
+        <translation>顯示或隱藏選單列</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2919"/>
         <source>Transmission sequence among the stations (round robin)</source>
-        <translation type="unfinished"></translation>
+        <translation>電台間的發射順序（輪流）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2920"/>
         <source>WSPR transmit audio frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR 發射音訊頻率</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2922"/>
         <source>Superfox: choose this slot</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox：選擇此時槽</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2975"/>
         <source>Meteor scatter modes: AGC off</source>
-        <translation type="unfinished"></translation>
+        <translation>流星散射模式：AGC 關閉</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2976"/>
         <source>In MS modes the radio&apos;s AGC must be off: it compresses pings and raises the noise.
 
 NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept the AGC command), or turn it off on the radio (Icom: AGC → OFF, by holding AGC). Then adjust Vol RX until the noise sits at 0 dB on the bar.</source>
-        <translation type="unfinished"></translation>
+        <translation>在 MS 模式下必須關閉電台的 AGC：它會壓縮 ping 並提高雜訊。
+
+NBMODES 可透過 CAT 關閉它（Hamlib：IC-7300、IC-9700、IC-7610 及其他接受 AGC 指令的電台），或請在電台上關閉（Icom：長按 AGC → OFF）。然後調整 Vol RX，直到雜訊落在指示條的 0 dB。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2981"/>
         <source>Turn AGC off via CAT (also next times)</source>
-        <translation type="unfinished"></translation>
+        <translation>透過 CAT 關閉 AGC（之後也一樣）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2982"/>
         <source>Don&apos;t show again</source>
-        <translation type="unfinished"></translation>
+        <translation>不再顯示</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3002"/>
         <source>RX frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>RX 頻率</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3003"/>
         <source>RX frequency · %1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>RX 頻率 · %1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3042"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3093"/>
         <source>no radio</source>
-        <translation type="unfinished"></translation>
+        <translation>無電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3054"/>
         <source>RX %1 · TX %2 MHz · at the radio %3</source>
-        <translation type="unfinished"></translation>
+        <translation>RX %1 · TX %2 MHz · 電台端 %3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3062"/>
         <source>multiple FTOL ±%1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>多重 FTOL ±%1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3062"/>
         <source>FTOL ±%1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>FTOL ±%1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3065"/>
         <source>Fox · Hounds</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox · Hound</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3065"/>
         <source>Queues and lists</source>
-        <translation type="unfinished"></translation>
+        <translation>佇列與清單</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3085"/>
         <source>Fox: no Hound in the queue yet</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox：佇列中尚無 Hound</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3085"/>
         <source>Q65 Pile-up: callers appear here</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65 Pile-up：呼叫者會顯示在這裡</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3095"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5301"/>
         <source>connected</source>
-        <translation type="unfinished"></translation>
+        <translation>已連線</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3095"/>
         <source>not connected</source>
-        <translation type="unfinished"></translation>
+        <translation>未連線</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3100"/>
         <source>delay %1 ms</source>
-        <translation type="unfinished"></translation>
+        <translation>延遲 %1 ms</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3107"/>
         <source>PSK %1 · LoTW %2</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK %1 · LoTW %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3108"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3112"/>
         <source>on</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3109"/>
         <source>%L1 users</source>
-        <translation type="unfinished"></translation>
+        <translation>%L1 位使用者</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3109"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3113"/>
         <source>not loaded</source>
-        <translation type="unfinished"></translation>
+        <translation>未載入</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3111"/>
         <source>PSK Reporter %1 · LoTW %2</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK Reporter %1 · LoTW %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3113"/>
         <source>updated (%1 users)</source>
-        <translation type="unfinished"></translation>
+        <translation>已更新（%1 位使用者）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3121"/>
         <source>Astro window open</source>
-        <translation type="unfinished"></translation>
+        <translation>Astro 視窗已開啟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3136"/>
         <source>the SDR</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3137"/>
         <source>the radio&apos;s TCI audio</source>
-        <translation type="unfinished"></translation>
+        <translation>電台的 TCI 音訊</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3138"/>
         <source>sound card «%1»</source>
-        <translation type="unfinished"></translation>
+        <translation>音效卡「%1」</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3139"/>
         <source>none chosen</source>
-        <translation type="unfinished"></translation>
+        <translation>未選擇</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3144"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3152"/>
         <source>No receive audio</source>
-        <translation type="unfinished"></translation>
+        <translation>沒有接收音訊</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3145"/>
         <source>No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>已有 %1 s 未從 %2 收到音訊。請在 設定 › 音訊 中檢查輸入，並確認電台或虛擬音訊線正在送出音訊。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3289"/>
         <source>close</source>
-        <translation type="unfinished"></translation>
+        <translation>關閉</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3563"/>
         <source>&amp;File</source>
-        <translation type="unfinished"></translation>
+        <translation>檔案(&amp;F)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3564"/>
         <source>&amp;Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>組態(&amp;C)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3568"/>
         <source>&amp;View</source>
-        <translation type="unfinished"></translation>
+        <translation>檢視(&amp;V)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3570"/>
         <source>&amp;Tools</source>
-        <translation type="unfinished"></translation>
+        <translation>工具(&amp;T)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3571"/>
         <source>&amp;Help</source>
-        <translation type="unfinished"></translation>
+        <translation>說明(&amp;H)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3605"/>
         <source>FT8/FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3606"/>
         <source>&amp;Accessories</source>
-        <translation type="unfinished"></translation>
+        <translation>附件(&amp;A)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3609"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8610"/>
         <source>EME</source>
-        <translation type="unfinished"></translation>
+        <translation>EME</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3610"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6310"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7251"/>
         <source>Aircraft scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>飛機散射</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3611"/>
         <source>Chat &amp;&amp; Cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>聊天 &amp;&amp; Cluster</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3612"/>
         <source>Windows</source>
-        <translation type="unfinished"></translation>
+        <translation>視窗</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3635"/>
         <source>Messages</source>
-        <translation type="unfinished"></translation>
+        <translation>訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3660"/>
         <source>Click: transmit this message now · Right-click: next message to transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>按一下：立即發射此訊息 · 按右鍵：設為下一則要發射的訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3677"/>
         <source>Generate standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>產生標準訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3773"/>
         <source>too low: raise the receiver or sound card level</source>
-        <translation type="unfinished"></translation>
+        <translation>太低：提高接收機或音效卡位準</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3774"/>
         <source>low: a little more level would help</source>
-        <translation type="unfinished"></translation>
+        <translation>偏低：再高一點會更好</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3775"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6087"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3776"/>
         <source>high: lower it a little</source>
-        <translation type="unfinished"></translation>
+        <translation>偏高：稍微調低</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3777"/>
         <source>too high: overload, lower the level</source>
-        <translation type="unfinished"></translation>
+        <translation>太高：過載，請降低位準</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3804"/>
         <source>CALL3.TXT not found</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到 CALL3.TXT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3821"/>
         <source>CALL3.TXT: %1 callsigns, %2 invalid callsigns, %3 invalid locators, %4 without locator, %5 duplicates</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT：%1 個呼號，%2 個無效呼號，%3 個無效網格，%4 個無網格，%5 個重複</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3835"/>
         <source>Start of the evening (UTC): earlier QSOs do not count as worked before.
 The log is not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>當晚開始時間（UTC）：之前的 QSO 不算作已通聯。
+日誌不會被更改。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3864"/>
         <source>Worked before since %1 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>自 %1 UTC 起的已通聯</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3868"/>
         <source>LoTW user list: update started</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW 使用者清單：已開始更新</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3868"/>
         <source>LoTW user list: already up to date</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW 使用者清單：已是最新</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3870"/>
         <source>CALL3.TXT: update started (separate summary when it finishes)</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT：已開始更新（完成時另行摘要）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3874"/>
         <source>G7VRD lookup of missing locators: on</source>
-        <translation type="unfinished"></translation>
+        <translation>G7VRD 查詢缺少的網格：開啟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3876"/>
         <source>Corrections from the cluster: come with the DX cluster window (rc4)</source>
-        <translation type="unfinished"></translation>
+        <translation>來自 Cluster 的修正：隨 DX cluster 視窗提供（rc4）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3878"/>
         <source>Double slot and SMSG: off (they come with Multi Answer, rc5)</source>
-        <translation type="unfinished"></translation>
+        <translation>雙時槽與 SMSG：關閉（隨 Multi Answer 提供，rc5）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3926"/>
         <source>writable folder %1</source>
-        <translation type="unfinished"></translation>
+        <translation>資料夾可寫入 %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3927"/>
         <source>folder not writable %1</source>
-        <translation type="unfinished"></translation>
+        <translation>資料夾無法寫入 %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3932"/>
         <source>CALL3.TXT missing (download it with Tools › updates)</source>
-        <translation type="unfinished"></translation>
+        <translation>缺少 CALL3.TXT（請用 工具 › 更新 下載）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3943"/>
         <source>decoder present: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器存在：%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3944"/>
         <source>decoder not found or not executable: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到解碼器或無法執行：%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3954"/>
         <source>%1: TCI audio</source>
-        <translation type="unfinished"></translation>
+        <translation>%1：TCI 音訊</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3957"/>
         <source>%1: no sound card chosen</source>
-        <translation type="unfinished"></translation>
+        <translation>%1：未選擇音效卡</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3964"/>
         <source>%1: «%2» is not connected</source>
-        <translation type="unfinished"></translation>
+        <translation>%1：「%2」未連接</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3965"/>
         <source>%1: «%2» does not accept 48 kHz 16 bit</source>
-        <translation type="unfinished"></translation>
+        <translation>%1：「%2」不支援 48 kHz 16 bit</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3966"/>
         <source>%1: «%2» 48 kHz 16 bit</source>
-        <translation type="unfinished"></translation>
+        <translation>%1：「%2」48 kHz 16 bit</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3980"/>
         <source>no radio chosen (CAT)</source>
-        <translation type="unfinished"></translation>
+        <translation>未選擇電台（CAT）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3981"/>
         <source>radio: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>電台：%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3987"/>
         <source>Acceptance tests: %1 OK, %2 warnings</source>
-        <translation type="unfinished"></translation>
+        <translation>驗收測試：%1 項 OK，%2 項警告</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3994"/>
         <source>
 
 Details are in the verbose log (COLLAUDO lines).</source>
-        <translation type="unfinished"></translation>
+        <translation>
+
+詳細內容在詳細記錄中（COLLAUDO 行）。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4001"/>
         <source>network: %1 reachable</source>
-        <translation type="unfinished"></translation>
+        <translation>網路：%1 可連線</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4002"/>
         <source>network: %1 not resolved (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>網路：%1 無法解析（%2）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4016"/>
         <source>QLog database</source>
-        <translation type="unfinished"></translation>
+        <translation>QLog 資料庫</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4017"/>
         <source>SQLite database (*.db *.sqlite);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>SQLite 資料庫 (*.db *.sqlite);;所有檔案 (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4021"/>
         <source>Log4OM 2 database</source>
-        <translation type="unfinished"></translation>
+        <translation>Log4OM 2 資料庫</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4022"/>
         <source>Log4OM database (*.SQLite *.sqlite *.db);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Log4OM 資料庫 (*.SQLite *.sqlite *.db);;所有檔案 (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4026"/>
         <source>KLog database</source>
-        <translation type="unfinished"></translation>
+        <translation>KLog 資料庫</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4027"/>
         <source>KLog database (*.dat *.db *.sqlite);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>KLog 資料庫 (*.dat *.db *.sqlite);;所有檔案 (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4031"/>
         <source>PyQSO database</source>
-        <translation type="unfinished"></translation>
+        <translation>PyQSO 資料庫</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4032"/>
         <source>SQLite database (*.db *.sqlite *.pyqso);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>SQLite 資料庫 (*.db *.sqlite *.pyqso);;所有檔案 (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4036"/>
         <source>SQLite logbook</source>
-        <translation type="unfinished"></translation>
+        <translation>SQLite 日誌</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4037"/>
         <source>SQLite database (*.db *.sqlite *.dat);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>SQLite 資料庫 (*.db *.sqlite *.dat);;所有檔案 (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4045"/>
         <source>CQRLOG</source>
-        <translation type="unfinished"></translation>
+        <translation>CQRLOG</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4046"/>
         <source>CQRLOG connection — leave empty for the default socket, or enter host:port (e.g. 127.0.0.1:3306) or a UNIX socket path. CQRLOG must be open.</source>
-        <translation type="unfinished"></translation>
+        <translation>CQRLOG 連線 — 留空使用預設 socket，或輸入 host:port（例如 127.0.0.1:3306）或 UNIX socket 路徑。CQRLOG 必須已開啟。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4054"/>
         <source>ADIF file</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF 檔案</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4055"/>
         <source>ADIF (*.adi *.adif);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF (*.adi *.adif);;所有檔案 (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4064"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4065"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4069"/>
         <source>QSO import</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO 匯入</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4065"/>
         <source>Import failed:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>匯入失敗：
+%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4070"/>
@@ -12495,218 +12530,224 @@ imported into the NBMODES log: %3
 skipped (no callsign or date): %4
 
 The source was opened read-only.</source>
-        <translation type="unfinished"></translation>
+        <translation>來源：%1
+
+讀取的 QSO：%2
+匯入 NBMODES 日誌：%3
+略過（無呼號或日期）：%4
+
+來源以唯讀方式開啟。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4082"/>
         <source>Callsign and locator</source>
-        <translation type="unfinished"></translation>
+        <translation>呼號與網格</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4082"/>
         <source>Check your callsign and Maidenhead locator in the General tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>請在「一般」分頁檢查您的呼號與 Maidenhead 網格。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4083"/>
         <source>Sound cards</source>
-        <translation type="unfinished"></translation>
+        <translation>音效卡</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4083"/>
         <source>Check the input and output sound cards and the sample rate.</source>
-        <translation type="unfinished"></translation>
+        <translation>請檢查輸入與輸出音效卡以及取樣率。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4084"/>
         <source>Radio and CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>電台與 CAT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4084"/>
         <source>Check the radio model, the CAT port and the PTT method.</source>
-        <translation type="unfinished"></translation>
+        <translation>請檢查電台型號、CAT 連接埠與 PTT 方式。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4085"/>
         <source>Bands and frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>頻段與頻率</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4085"/>
         <source>Check the working frequencies and the bands you use.</source>
-        <translation type="unfinished"></translation>
+        <translation>請檢查工作頻率與您使用的頻段。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4086"/>
         <source>Advanced (optional)</source>
-        <translation type="unfinished"></translation>
+        <translation>進階（選用）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4086"/>
         <source>Optional: advanced options — special operating activities, decoding and waterfall.</source>
-        <translation type="unfinished"></translation>
+        <translation>選用：進階選項 — 特殊運用活動、解碼與瀑布圖。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4087"/>
         <source>Import your log</source>
-        <translation type="unfinished"></translation>
+        <translation>匯入您的日誌</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4087"/>
         <source>Optional: import your QSOs from another logbook so &quot;worked before&quot; is right from the start. The source is only read, never changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>選用：從其他日誌匯入您的 QSO，讓「已通聯」從一開始就正確。來源只會被讀取，絕不更改。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4095"/>
         <source>Guided reconfiguration — step %1 of %2</source>
-        <translation type="unfinished"></translation>
+        <translation>引導式重新設定 — 第 %1 步，共 %2 步</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4098"/>
         <source>Open settings…</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟設定…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4098"/>
         <source>Import QSOs…</source>
-        <translation type="unfinished"></translation>
+        <translation>匯入 QSO…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4099"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>上一步</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4100"/>
         <source>Finish</source>
-        <translation type="unfinished"></translation>
+        <translation>完成</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4138"/>
         <source>Welcome to NBMODES-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>歡迎使用 NBMODES-IC8TEM</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4140"/>
         <source>The NBMODES log starts empty. You can import QSOs from your station log (the database is only read, never changed), so &quot;worked before&quot; and the decode colours are right from the start.</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES 日誌一開始是空的。您可以從電台日誌匯入 QSO（資料庫只會被讀取，絕不更改），讓「已通聯」與解碼顏色從一開始就正確。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4144"/>
         <source>Import from QLog</source>
-        <translation type="unfinished"></translation>
+        <translation>從 QLog 匯入</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4145"/>
         <source>Import from Log4OM</source>
-        <translation type="unfinished"></translation>
+        <translation>從 Log4OM 匯入</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4146"/>
         <source>Import from ADIF file</source>
-        <translation type="unfinished"></translation>
+        <translation>從 ADIF 檔案匯入</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4160"/>
         <source>Settings of other programs found on this computer: %1. You can import callsign, locator, audio, radio (CAT) and UDP from them: their files are only copied and read, nothing is deleted.</source>
-        <translation type="unfinished"></translation>
+        <translation>在本電腦上找到其他程式的設定：%1。您可以從中匯入呼號、網格、音訊、電台（CAT）與 UDP：它們的檔案只會被複製與讀取，不會刪除任何東西。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4164"/>
         <source>Import settings from WSJT-X / JTDX / MSHV</source>
-        <translation type="unfinished"></translation>
+        <translation>從 WSJT-X / JTDX / MSHV 匯入設定</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4180"/>
         <source>⚠ No input sound card has been chosen: without audio nothing is decoded. Choose it in Settings › Audio (or use the radio&apos;s TCI audio).</source>
-        <translation type="unfinished"></translation>
+        <translation>⚠ 尚未選擇輸入音效卡：沒有音訊就無法解碼。請在 設定 › 音訊 中選擇（或使用電台的 TCI 音訊）。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4185"/>
         <source>Then complete the general settings: callsign, locator, radio (CAT) and audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>接著完成一般設定：呼號、網格、電台（CAT）與音訊。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4189"/>
         <source>Open settings</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟設定</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4190"/>
         <source>Later</source>
-        <translation type="unfinished"></translation>
+        <translation>稍後</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4256"/>
         <source>Who copied you (WSPRnet) · last 2 hours</source>
-        <translation type="unfinished"></translation>
+        <translation>誰收到了您（WSPRnet）· 最近 2 小時</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4259"/>
         <source>UTC · Receiver · Locator · SNR · km · Az · Drift</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC · 接收站 · 網格 · SNR · km · 方位 · 頻漂</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4268"/>
         <source>read from WSPRnet (via wspr.live) after each of your transmissions (read only, can be turned off in View)</source>
-        <translation type="unfinished"></translation>
+        <translation>每次發射後從 WSPRnet 讀取（透過 wspr.live）（唯讀，可在「檢視」中關閉）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4276"/>
         <source>  (nothing yet: the list arrives after your first transmission)</source>
-        <translation type="unfinished"></translation>
+        <translation>  （尚無資料：清單會在您第一次發射後出現）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4286"/>
         <source>WSPR cycle · 2 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR 週期 · 2 分鐘</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4317"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4346"/>
         <source>Transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>發射</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4369"/>
         <source>TX frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>TX 頻率</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4390"/>
         <source>Upload spots to WSPRnet</source>
-        <translation type="unfinished"></translation>
+        <translation>上傳 spot 到 WSPRnet</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4391"/>
         <source>Prefer type 1 messages</source>
-        <translation type="unfinished"></translation>
+        <translation>優先使用類型 1 訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4392"/>
         <source>Hide my own decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>隱藏我自己的解碼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4412"/>
         <source>UTC times</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC 時間</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4419"/>
         <source>Band hopping active</source>
-        <translation type="unfinished"></translation>
+        <translation>跳頻段已啟用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4441"/>
         <source>Transmit next cycle</source>
-        <translation type="unfinished"></translation>
+        <translation>下一週期發射</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4451"/>
         <source>level</source>
-        <translation type="unfinished"></translation>
+        <translation>位準</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4476"/>
@@ -12714,7 +12755,7 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="155"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="223"/>
         <source>new grid</source>
-        <translation type="unfinished"></translation>
+        <translation>新網格</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4477"/>
@@ -12723,576 +12764,576 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="153"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="221"/>
         <source>new DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>新 DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4478"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4800"/>
         <source>distance record</source>
-        <translation type="unfinished"></translation>
+        <translation>距離紀錄</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4479"/>
         <source>already received (struck)</source>
-        <translation type="unfinished"></translation>
+        <translation>已接收過（刪除線）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4490"/>
         <source>WSPR: who copied you (WSPRnet)</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR：誰收到了您（WSPRnet）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4560"/>
         <source>UTC · dB · DT · Freq MHz · Drift · Call · Locator · dBm · km · Az</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC · dB · DT · 頻率 MHz · 頻漂 · 呼號 · 網格 · dBm · km · 方位</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4571"/>
         <source>WSPR spots · %1</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR spot · %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4584"/>
         <source>transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>發射中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4584"/>
         <source>receiving</source>
-        <translation type="unfinished"></translation>
+        <translation>接收中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4585"/>
         <source>decode at 1:54</source>
-        <translation type="unfinished"></translation>
+        <translation>於 1:54 解碼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4609"/>
         <source>next TX planned %1</source>
-        <translation type="unfinished"></translation>
+        <translation>下次預定 TX %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4612"/>
         <source>no transmission (0 %)</source>
-        <translation type="unfinished"></translation>
+        <translation>不發射（0 %）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4613"/>
         <source> · never two TX in a row</source>
-        <translation type="unfinished"></translation>
+        <translation> · 絕不連續兩次 TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4630"/>
         <source>type 2</source>
-        <translation type="unfinished"></translation>
+        <translation>類型 2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4630"/>
         <source>types 1 and 3</source>
-        <translation type="unfinished"></translation>
+        <translation>類型 1 與 3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4630"/>
         <source>type 1</source>
-        <translation type="unfinished"></translation>
+        <translation>類型 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4642"/>
         <source>in %1: at the radio %2</source>
-        <translation type="unfinished"></translation>
+        <translation>於 %1:在電台 %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4651"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4697"/>
         <source>night</source>
-        <translation type="unfinished"></translation>
+        <translation>夜間</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4651"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4697"/>
         <source>dawn</source>
-        <translation type="unfinished"></translation>
+        <translation>黎明</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4651"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4697"/>
         <source>day</source>
-        <translation type="unfinished"></translation>
+        <translation>白天</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4651"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4697"/>
         <source>dusk</source>
-        <translation type="unfinished"></translation>
+        <translation>黃昏</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4683"/>
         <source>%1 in the period: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 在此時段:%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4699"/>
         <source>now: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>現在:%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4725"/>
         <source>  nobody yet in the last 2 hours</source>
-        <translation type="unfinished"></translation>
+        <translation>  最近 2 小時內尚無人</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4733"/>
         <source>Receiver</source>
-        <translation type="unfinished"></translation>
+        <translation>接收機</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4740"/>
         <source>   farthest today</source>
-        <translation type="unfinished"></translation>
+        <translation>   今日最遠</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4756"/>
         <source>%1 (your TX, %2 dBm)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1(你的 TX,%2 dBm)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4895"/>
         <source>Real frequency %1</source>
-        <translation type="unfinished"></translation>
+        <translation>實際頻率 %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4896"/>
         <source> (radio %1 + transverter)</source>
-        <translation type="unfinished"></translation>
+        <translation> (電台 %1 + 轉頻器)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4899"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4901"/>
         <source>Transmission outside the band limits</source>
-        <translation type="unfinished"></translation>
+        <translation>發射超出頻段限制</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4905"/>
         <source>Limits set for %1: %2 – %3 (can be corrected with «Correct limits»)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 的設定限制:%2 – %3(可用「修正限制」更正)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4907"/>
         <source>It is only a warning: you decide.</source>
-        <translation type="unfinished"></translation>
+        <translation>這只是警告:由你決定。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4913"/>
         <source>Transmit anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>仍要發射</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4914"/>
         <source>Correct limits</source>
-        <translation type="unfinished"></translation>
+        <translation>修正限制</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4934"/>
         <source>TX limits for %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 的 TX 限制</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4938"/>
         <source>Lower limit (MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>下限 (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4940"/>
         <source>Upper limit (MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>上限 (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5005"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5010"/>
         <source>Filters: DXCC, grids, continents</source>
-        <translation type="unfinished"></translation>
+        <translation>過濾:DXCC、網格、洲別</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5014"/>
         <source>Continents</source>
-        <translation type="unfinished"></translation>
+        <translation>洲別</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5042"/>
         <source>show only</source>
-        <translation type="unfinished"></translation>
+        <translation>僅顯示</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5044"/>
         <source>hide</source>
-        <translation type="unfinished"></translation>
+        <translation>隱藏</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5049"/>
         <source>DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5049"/>
         <source>e.g. Italy, OH, SP</source>
-        <translation type="unfinished"></translation>
+        <translation>例如 Italy, OH, SP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5050"/>
         <source>Grids</source>
-        <translation type="unfinished"></translation>
+        <translation>網格</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5050"/>
         <source>e.g. JN*, KN05, JO6*</source>
-        <translation type="unfinished"></translation>
+        <translation>例如 JN*, KN05, JO6*</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5056"/>
         <source>Applies to</source>
-        <translation type="unfinished"></translation>
+        <translation>套用於</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5067"/>
         <source>decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5068"/>
         <source>cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>cluster</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5069"/>
         <source>Wait and Pounce</source>
-        <translation type="unfinished"></translation>
+        <translation>Wait and Pounce</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5070"/>
         <source>sound alerts</source>
-        <translation type="unfinished"></translation>
+        <translation>聲音提示</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5071"/>
         <source>only new (band)</source>
-        <translation type="unfinished"></translation>
+        <translation>僅新的(頻段)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5097"/>
         <source>Worked and ignored stations</source>
-        <translation type="unfinished"></translation>
+        <translation>已通聯及忽略的電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5103"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5140"/>
         <source>Hide</source>
-        <translation type="unfinished"></translation>
+        <translation>隱藏</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5103"/>
         <source>not on LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>不在 LoTW</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5105"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5141"/>
         <source>Highlight</source>
-        <translation type="unfinished"></translation>
+        <translation>醒目標示</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5106"/>
         <source>whitelist</source>
-        <translation type="unfinished"></translation>
+        <translation>白名單</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5107"/>
         <source>worked before</source>
-        <translation type="unfinished"></translation>
+        <translation>以前通聯過</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5107"/>
         <source>worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>今日已通聯</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5107"/>
         <source>ignore list</source>
-        <translation type="unfinished"></translation>
+        <translation>忽略清單</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5118"/>
         <source>Hide messages</source>
-        <translation type="unfinished"></translation>
+        <translation>隱藏訊息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5119"/>
         <source>free text</source>
-        <translation type="unfinished"></translation>
+        <translation>自由文字</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5120"/>
         <source>contest</source>
-        <translation type="unfinished"></translation>
+        <translation>競賽</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5121"/>
         <source>telemetry</source>
-        <translation type="unfinished"></translation>
+        <translation>遙測</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5127"/>
         <source>Territories</source>
-        <translation type="unfinished"></translation>
+        <translation>地區</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5147"/>
         <source>the territories are set in Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>地區在「設定」中設定</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5154"/>
         <source>Grids with 4 or 6 characters, with * as wildcard. Filtered lines stay in ALL.TXT. «Filters» box on the main window to switch them on and off.</source>
-        <translation type="unfinished"></translation>
+        <translation>4 或 6 字元的網格,可用 * 作萬用字元。被過濾的行仍保留在 ALL.TXT 中。主視窗上的「過濾」核取方塊可開啟或關閉過濾。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5162"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8150"/>
         <source>Apply</source>
-        <translation type="unfinished"></translation>
+        <translation>套用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5231"/>
         <source>DX cluster…</source>
-        <translation type="unfinished"></translation>
+        <translation>DX cluster…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5234"/>
         <source>DX cluster settings…</source>
-        <translation type="unfinished"></translation>
+        <translation>DX cluster 設定…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5240"/>
         <source>Spot to DX cluster…</source>
-        <translation type="unfinished"></translation>
+        <translation>Spot 至 DX cluster…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5246"/>
         <source>Spot to DXSummit…</source>
-        <translation type="unfinished"></translation>
+        <translation>Spot 至 DXSummit…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5289"/>
         <source>DX cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5293"/>
         <source>DX cluster (separate window)</source>
-        <translation type="unfinished"></translation>
+        <translation>DX cluster(獨立視窗)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5301"/>
         <source>disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>未連線</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5310"/>
         <source>Bands</source>
-        <translation type="unfinished"></translation>
+        <translation>頻段</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5330"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8087"/>
         <source>Modes</source>
-        <translation type="unfinished"></translation>
+        <translation>模式</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5333"/>
         <source>only new grids/DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>僅新的網格/DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5341"/>
         <source>Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>註解</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5367"/>
         <source>Click = QSY and DX call · double click = QSY and call · row colours as the decodes (JTDX)</source>
-        <translation type="unfinished"></translation>
+        <translation>點一下 = QSY 並設為 DX 呼號 · 點兩下 = QSY 並呼叫 · 行的顏色同解碼(JTDX)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5371"/>
         <source>Manual spot…</source>
-        <translation type="unfinished"></translation>
+        <translation>手動 Spot…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5372"/>
         <source>Cluster command…</source>
-        <translation type="unfinished"></translation>
+        <translation>Cluster 指令…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5373"/>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>設定</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5374"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5384"/>
         <source>Disconnect</source>
-        <translation type="unfinished"></translation>
+        <translation>中斷連線</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5374"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5384"/>
         <source>Connect</source>
-        <translation type="unfinished"></translation>
+        <translation>連線</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5375"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8052"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>關閉</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5403"/>
         <source>Cluster command</source>
-        <translation type="unfinished"></translation>
+        <translation>Cluster 指令</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5403"/>
         <source>Command (e.g. sh/dx 20):</source>
-        <translation type="unfinished"></translation>
+        <translation>指令(例如 sh/dx 20):</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5466"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5468"/>
         <source>DX cluster: settings</source>
-        <translation type="unfinished"></translation>
+        <translation>DX cluster:設定</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5479"/>
         <source>host:port, e.g. dxspider.example:7300</source>
-        <translation type="unfinished"></translation>
+        <translation>主機:連接埠,例如 dxspider.example:7300</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5480"/>
         <source>Add server…</source>
-        <translation type="unfinished"></translation>
+        <translation>新增伺服器…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5483"/>
         <source>Add server</source>
-        <translation type="unfinished"></translation>
+        <translation>新增伺服器</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5483"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5520"/>
         <source>host:port</source>
-        <translation type="unfinished"></translation>
+        <translation>主機:連接埠</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5486"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8366"/>
         <source>Server</source>
-        <translation type="unfinished"></translation>
+        <translation>伺服器</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5492"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5754"/>
         <source>Callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>呼號</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5497"/>
         <source>Saved only in the system keychain, never in the settings file.</source>
-        <translation type="unfinished"></translation>
+        <translation>僅儲存在系統金鑰鏈中,絕不寫入設定檔。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5498"/>
         <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到系統金鑰鏈:密碼僅用於本次工作階段,不會寫入設定檔。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5502"/>
         <source>in the system keychain</source>
-        <translation type="unfinished"></translation>
+        <translation>在系統金鑰鏈中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5502"/>
         <source>this session only (not saved)</source>
-        <translation type="unfinished"></translation>
+        <translation>僅限本次工作階段(不儲存)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5505"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8370"/>
         <source>Password</source>
-        <translation type="unfinished"></translation>
+        <translation>密碼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5510"/>
         <source>Startup commands</source>
-        <translation type="unfinished"></translation>
+        <translation>啟動時指令</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5513"/>
         <source>automatic reconnection</source>
-        <translation type="unfinished"></translation>
+        <translation>自動重新連線</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5517"/>
         <source>backup server if the first does not answer</source>
-        <translation type="unfinished"></translation>
+        <translation>第一台未回應時使用備用伺服器</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5525"/>
         <source>Enable DXSummit spotting</source>
-        <translation type="unfinished"></translation>
+        <translation>啟用 DXSummit spot</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5527"/>
         <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation type="unfinished"></translation>
+        <translation>在解碼的右鍵選單中加入「Spot 至 DXSummit…」。只有在你確認後才會將 spot 送至 dxsummit.fi。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5534"/>
         <source>Test connection</source>
-        <translation type="unfinished"></translation>
+        <translation>測試連線</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5546"/>
         <source>testing…</source>
-        <translation type="unfinished"></translation>
+        <translation>測試中…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5550"/>
         <source>✓ %1 answers</source>
-        <translation type="unfinished"></translation>
+        <translation>✓ %1 有回應</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5550"/>
         <source>✗ %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>✗ %1:%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5612"/>
         <source>Spot to DXSummit</source>
-        <translation type="unfinished"></translation>
+        <translation>Spot 至 DXSummit</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5612"/>
         <source>Spot to DX cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>Spot 至 DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5630"/>
         <source>add the signal (%1 dB)</source>
-        <translation type="unfinished"></translation>
+        <translation>加入訊號強度 (%1 dB)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5639"/>
         <source>dxsummit.fi · as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>dxsummit.fi · 以 %1 身分</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5639"/>
@@ -13301,1308 +13342,1312 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5823"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5843"/>
         <source>not set</source>
-        <translation type="unfinished"></translation>
+        <translation>未設定</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5640"/>
         <source>Cluster: %1 · as %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Cluster:%1 · 以 %2 身分</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5655"/>
         <source>Send spot</source>
-        <translation type="unfinished"></translation>
+        <translation>送出 spot</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5662"/>
         <source>Spot text preview: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Spot 文字預覽:%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5670"/>
         <source>Set your callsign in Settings › General</source>
-        <translation type="unfinished"></translation>
+        <translation>請在 設定 › 一般 中設定你的呼號</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5676"/>
         <source>Choose the cluster in Tools › DX cluster…</source>
-        <translation type="unfinished"></translation>
+        <translation>請在 工具 › DX cluster… 中選擇 cluster</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5677"/>
         <source>Not connected now: it connects and sends the spot after the login</source>
-        <translation type="unfinished"></translation>
+        <translation>目前未連線:將會連線並在登入後送出 spot</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5694"/>
         <source>DXSummit: spot sent</source>
-        <translation type="unfinished"></translation>
+        <translation>DXSummit:spot 已送出</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5694"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5703"/>
         <source>DXSummit: spot not sent (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>DXSummit:spot 未送出 (%1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5725"/>
         <source>MSHV-IC8TEM folder (the one with settings/ms_settings)</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV-IC8TEM 資料夾(含 settings/ms_settings 的那個)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5733"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5938"/>
         <source>Import from MSHV-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>從 MSHV-IC8TEM 匯入</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5733"/>
         <source>No MSHV-IC8TEM settings in %1 (settings/ms_settings not found)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 中沒有 MSHV-IC8TEM 設定(找不到 settings/ms_settings)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5757"/>
         <source>valid callsign: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>呼號有效:可匯入</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5757"/>
         <source>callsign not valid or empty</source>
-        <translation type="unfinished"></translation>
+        <translation>呼號無效或為空</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5766"/>
         <source>valid locator: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>網格定位有效:可匯入</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5766"/>
         <source>locator not valid or empty</source>
-        <translation type="unfinished"></translation>
+        <translation>網格定位無效或為空</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5775"/>
         <source>check the model in Settings › Radio before OK</source>
-        <translation type="unfinished"></translation>
+        <translation>按 OK 前請在 設定 › 電台 中檢查型號</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5775"/>
         <source>no radio in MSHV-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV-IC8TEM 中沒有電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5785"/>
         <source>CAT port</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT 連接埠</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5790"/>
         <source>%1 present: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 存在:可匯入</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5791"/>
         <source>%1 not found on this computer: import only if you connect it later</source>
-        <translation type="unfinished"></translation>
+        <translation>此電腦上找不到 %1:僅在你之後會接上時才匯入</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5797"/>
         <source>PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5800"/>
         <source>PTT method: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT 方式:可匯入</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5811"/>
         <source>sound card present: importable</source>
-        <translation type="unfinished"></translation>
+        <translation>音效卡存在:可匯入</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5811"/>
         <source>sound card not found with this name</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到此名稱的音效卡</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5815"/>
         <source>Sound card input</source>
-        <translation type="unfinished"></translation>
+        <translation>音效卡輸入</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5816"/>
         <source>Sound card output</source>
-        <translation type="unfinished"></translation>
+        <translation>音效卡輸出</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5820"/>
         <source>FT8 decode depth</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 解碼深度</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5823"/>
         <source>importable</source>
-        <translation type="unfinished"></translation>
+        <translation>可匯入</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5831"/>
         <source>Transverter offsets</source>
-        <translation type="unfinished"></translation>
+        <translation>轉頻器偏移</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5831"/>
         <source>none</source>
-        <translation type="unfinished"></translation>
+        <translation>無</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5831"/>
         <source>Settings › Frequencies › Station information</source>
-        <translation type="unfinished"></translation>
+        <translation>設定 › 頻率 › 電台資訊</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5833"/>
         <source>nothing to import</source>
-        <translation type="unfinished"></translation>
+        <translation>沒有可匯入的項目</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5833"/>
         <source>to be entered by hand (with the TX offset column)</source>
-        <translation type="unfinished"></translation>
+        <translation>需手動輸入(使用 TX 偏移欄)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5838"/>
         <source>Network rig server port</source>
-        <translation type="unfinished"></translation>
+        <translation>網路電台伺服器連接埠</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5843"/>
         <source>importable (rigctld server, Tools)</source>
-        <translation type="unfinished"></translation>
+        <translation>可匯入(rigctld 伺服器,工具)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5851"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5854"/>
         <source>Import from MSHV-IC8TEM item by item</source>
-        <translation type="unfinished"></translation>
+        <translation>逐項從 MSHV-IC8TEM 匯入</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5877"/>
         <source>Import</source>
-        <translation type="unfinished"></translation>
+        <translation>匯入</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5878"/>
         <source>Skip</source>
-        <translation type="unfinished"></translation>
+        <translation>略過</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5879"/>
         <source>Import all the safe ones</source>
-        <translation type="unfinished"></translation>
+        <translation>匯入所有安全的項目</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5890"/>
         <source>Item %1 of %2</source>
-        <translation type="unfinished"></translation>
+        <translation>第 %1 項,共 %2 項</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5939"/>
         <source>Settings will now open with the imported values already filled in (%1). Check them and press OK to keep them, Cancel to discard them. MSHV-IC8TEM&apos;s files have not been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>現在將開啟「設定」,並已填入匯入的值 (%1)。請檢查後按 OK 保留,或按「取消」捨棄。MSHV-IC8TEM 的檔案未被更改。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5977"/>
         <source>Aircraft scatter (ADS-B windows to the DX)</source>
-        <translation type="unfinished"></translation>
+        <translation>飛機散射(朝向 DX 的 ADS-B 時窗)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5981"/>
         <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>144 MHz 以上,需有 DX 的網格定位:飛機位置來自 airplanes.live(OpenSky 為備援),並在飛機穿越共同空域時提醒。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5990"/>
         <source>Aircraft scatter: send the windows to the DX (KST)…</source>
-        <translation type="unfinished"></translation>
+        <translation>飛機散射:將時窗傳送給 DX (KST)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5993"/>
         <source>Aircraft scatter options…</source>
-        <translation type="unfinished"></translation>
+        <translation>飛機散射選項…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5997"/>
         <source>FT8 Activity (Wednesday)</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity(星期三)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6007"/>
         <source>FT8 Activity on</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity 開啟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6007"/>
         <source>FT8 Activity off</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity 關閉</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6009"/>
         <source>FT8 Activity options…</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity 選項…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6023"/>
         <source>FT8 Activity is a Wednesday event</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity 是星期三的活動</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6024"/>
         <source>Today is %1, not Wednesday, so FT8 Activity has been turned off — Multi Answer can use all its slots again. It will switch back on automatically next Wednesday.</source>
-        <translation type="unfinished"></translation>
+        <translation>今天是%1,不是星期三,因此 FT8 Activity 已關閉 — Multi Answer 可再次使用所有時槽。下個星期三將自動重新開啟。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6075"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6077"/>
         <source>Aircraft source not available</source>
-        <translation type="unfinished"></translation>
+        <translation>飛機資料來源無法使用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6080"/>
         <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation type="unfinished"></translation>
+        <translation>airplanes.live 已 2 分鐘沒有回應。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6081"/>
         <source>I continue with OpenSky anonymously (reduced limits). With OAuth2 credentials (client ID and secret) the limits go up.</source>
-        <translation type="unfinished"></translation>
+        <translation>改以匿名方式使用 OpenSky(限制較低)。使用 OAuth2 憑證(client ID 與 secret)可提高限制。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6088"/>
         <source>Enter OpenSky credentials</source>
-        <translation type="unfinished"></translation>
+        <translation>輸入 OpenSky 憑證</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6096"/>
         <source>OpenSky credentials</source>
-        <translation type="unfinished"></translation>
+        <translation>OpenSky 憑證</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6101"/>
         <source>Client ID</source>
-        <translation type="unfinished"></translation>
+        <translation>Client ID</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6103"/>
         <source>Client secret</source>
-        <translation type="unfinished"></translation>
+        <translation>Client secret</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6105"/>
         <source>Saved only in the system keychain.</source>
-        <translation type="unfinished"></translation>
+        <translation>僅儲存在系統金鑰鏈中。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6106"/>
         <source>No system keychain: used for this session only.</source>
-        <translation type="unfinished"></translation>
+        <translation>沒有系統金鑰鏈:僅用於本次工作階段。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6252"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6254"/>
         <source>Aircraft scatter: window coming</source>
-        <translation type="unfinished"></translation>
+        <translation>飛機散射:時窗即將到來</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6257"/>
         <source>large</source>
-        <translation type="unfinished"></translation>
+        <translation>大</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6257"/>
         <source>small</source>
-        <translation type="unfinished"></translation>
+        <translation>小</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6257"/>
         <source>medium</source>
-        <translation type="unfinished"></translation>
+        <translation>中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6259"/>
         <source>In %1 s · %2 (%3, %4) · FL%5 (~%6 m)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 秒後 · %2 (%3, %4) · FL%5 (~%6 m)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6268"/>
         <source>Crosses the common volume %1 – %2 (%3)</source>
-        <translation type="unfinished"></translation>
+        <translation>穿越共同空域 %1 – %2 (%3)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6270"/>
         <source>Start %1 duration ~%2 s</source>
-        <translation type="unfinished"></translation>
+        <translation>開始 %1,持續約 %2 秒</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6271"/>
         <source>Doppler %1 Hz (144) · %2 Hz (432)</source>
-        <translation type="unfinished"></translation>
+        <translation>Doppler %1 Hz (144) · %2 Hz (432)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6273"/>
         <source>Rotator %1° el %2°</source>
-        <translation type="unfinished"></translation>
+        <translation>旋轉器 %1° 仰角 %2°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6275"/>
         <source>Point the rotator</source>
-        <translation type="unfinished"></translation>
+        <translation>轉動旋轉器</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6276"/>
         <source>Turn the antenna to the aircraft (azimuth and elevation)</source>
-        <translation type="unfinished"></translation>
+        <translation>將天線轉向飛機(方位角與仰角)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6281"/>
         <source>Rotator: az %1° el %2°</source>
-        <translation type="unfinished"></translation>
+        <translation>旋轉器:方位 %1° 仰角 %2°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6284"/>
         <source>Quiet 10 min</source>
-        <translation type="unfinished"></translation>
+        <translation>靜音 10 分鐘</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6311"/>
         <source>No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, Tools › Aircraft scatter switched on).</source>
-        <translation type="unfinished"></translation>
+        <translation>未來 15 分鐘內沒有朝向 DX 的飛機散射時窗(需要 DX 呼號與網格定位,並開啟 工具 › 飛機散射)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6316"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6319"/>
         <source>Aircraft scatter: send windows to the DX</source>
-        <translation type="unfinished"></translation>
+        <translation>飛機散射:將時窗傳送給 DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6322"/>
         <source>Message for ON4KST, chat 144 MHz:</source>
-        <translation type="unfinished"></translation>
+        <translation>給 ON4KST 的訊息,144 MHz 聊天室:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6326"/>
         <source>include the frequency and the period</source>
-        <translation type="unfinished"></translation>
+        <translation>包含頻率與時段</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6337"/>
         <source>«Send» copies the message: paste it in the KST chat (Ctrl+V).</source>
-        <translation type="unfinished"></translation>
+        <translation>「送出」會複製訊息:請貼到 KST 聊天室 (Ctrl+V)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6342"/>
         <source>Send</source>
-        <translation type="unfinished"></translation>
+        <translation>送出</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6343"/>
         <source>Edit</source>
-        <translation type="unfinished"></translation>
+        <translation>編輯</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6481"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6484"/>
         <source>Resources (RAM and CPU)</source>
-        <translation type="unfinished"></translation>
+        <translation>資源(RAM 與 CPU)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6490"/>
         <source>Process</source>
-        <translation type="unfinished"></translation>
+        <translation>行程</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6490"/>
         <source>RAM in use</source>
-        <translation type="unfinished"></translation>
+        <translation>使用中的 RAM</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6490"/>
         <source>RAM % of PC</source>
-        <translation type="unfinished"></translation>
+        <translation>佔電腦 RAM %</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6490"/>
         <source>Committed</source>
-        <translation type="unfinished"></translation>
+        <translation>已認可</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6491"/>
         <source>CPU now (1 core)</source>
-        <translation type="unfinished"></translation>
+        <translation>目前 CPU(1 核心)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6491"/>
         <source>CPU % of PC</source>
-        <translation type="unfinished"></translation>
+        <translation>佔電腦 CPU %</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6491"/>
         <source>CPU total</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU 總計</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6491"/>
         <source>Threads</source>
-        <translation type="unfinished"></translation>
+        <translation>執行緒</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6497"/>
         <source>RAM % of PC = share of the %1 MB of RAM of this PC; CPU % of PC = share of all %2 cores together (CPU now = percentage of one core in the last 2 s). From %3% the value turns red: here it is the value of the last 2 s, so a short decoder burst is enough. The RISORSE ALLARME line in the verbose log (and the warning in the status bar) uses instead the average of the last 60 s, so it appears only when the load lasts. Every 5 minutes the same values go into the verbose log as RISORSE lines, for before/after comparisons.</source>
-        <translation type="unfinished"></translation>
+        <translation>佔電腦 RAM % = 佔此電腦 %1 MB RAM 的比例;佔電腦 CPU % = 佔全部 %2 個核心合計的比例(目前 CPU = 最近 2 秒單一核心的百分比)。從 %3% 起數值變成紅色:這裡顯示的是最近 2 秒的值,因此解碼器短暫的尖峰就足以觸發。詳細記錄中的 RISORSE ALLARME 行(以及狀態列的警告)則使用最近 60 秒的平均值,因此只有在負載持續時才會出現。每 5 分鐘相同的數值會以 RISORSE 行寫入詳細記錄,以便前後比較。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6543"/>
         <source>Total</source>
-        <translation type="unfinished"></translation>
+        <translation>總計</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6617"/>
         <source>SDR receive source</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR 接收來源</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6619"/>
         <source>Receive from the SDR instead of the sound card (TX stays on the radio)</source>
-        <translation type="unfinished"></translation>
+        <translation>從 SDR 接收而非音效卡(TX 仍使用電台)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6623"/>
         <source>I/Q WAV file (I left, Q right)</source>
-        <translation type="unfinished"></translation>
+        <translation>I/Q WAV 檔(左聲道 I,右聲道 Q)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6624"/>
         <source>ExtIO DLL, 64-bit only (most ExtIO for HDSDR are 32-bit)</source>
-        <translation type="unfinished"></translation>
+        <translation>ExtIO DLL,僅限 64 位元(大多數 HDSDR 的 ExtIO 為 32 位元)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6625"/>
         <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver from the Icom package)</source>
-        <translation type="unfinished"></translation>
+        <translation>IC-7610 直接連接,[USB 2] I/Q 連接埠(Icom 套件中的 FTDI D3XX 驅動程式)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6626"/>
         <source>I/Q from a stereo sound card (FUNcube, Softrock, FiFi-SDR; sound card name in File or DLL)</source>
-        <translation type="unfinished"></translation>
+        <translation>來自立體聲音效卡的 I/Q(FUNcube、Softrock、FiFi-SDR;音效卡名稱填在「檔案或 DLL」)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6627"/>
         <source>SDRplay RSP (SDRplay API 3.x)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRplay RSP(SDRplay API 3.x)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6628"/>
         <source>TCI I/Q (ExpertSDR, SunSDR; address in File or DLL, e.g. localhost:40001)</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI I/Q(ExpertSDR、SunSDR;位址填在「檔案或 DLL」,例如 localhost:40001)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6629"/>
         <source>SDRangel (all other SDRs; its program or start script in File or DLL, API 127.0.0.1:8091, I/Q on UDP 9998)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel(其他所有 SDR;其程式或啟動指令碼填在「檔案或 DLL」,API 127.0.0.1:8091,I/Q 走 UDP 9998)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6632"/>
         <source>Source</source>
-        <translation type="unfinished"></translation>
+        <translation>來源</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6634"/>
         <source>Browse…</source>
-        <translation type="unfinished"></translation>
+        <translation>瀏覽…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6638"/>
         <source>File or DLL</source>
-        <translation type="unfinished"></translation>
+        <translation>檔案或 DLL</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6640"/>
         <source>SDR source</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR 來源</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6641"/>
         <source>WAV (*.wav)</source>
-        <translation type="unfinished"></translation>
+        <translation>WAV (*.wav)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6641"/>
         <source>DLL (*.dll)</source>
-        <translation type="unfinished"></translation>
+        <translation>DLL (*.dll)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6649"/>
         <source>Center frequency (IF)</source>
-        <translation type="unfinished"></translation>
+        <translation>中心頻率 (IF)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6653"/>
         <source>Sample rate (S/s)</source>
-        <translation type="unfinished"></translation>
+        <translation>取樣率 (S/s)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6659"/>
         <source>Transverter offset (RF − IF)</source>
-        <translation type="unfinished"></translation>
+        <translation>轉頻器偏移 (RF − IF)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6664"/>
         <source>Audio gain</source>
-        <translation type="unfinished"></translation>
+        <translation>音訊增益</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6675"/>
         <source>LNA state</source>
-        <translation type="unfinished"></translation>
+        <translation>LNA 狀態</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6677"/>
         <source>gain reduction</source>
-        <translation type="unfinished"></translation>
+        <translation>增益衰減</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6681"/>
         <source>SDRplay RSP</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRplay RSP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6682"/>
         <source>Second channel (dual listening; also with the radio as main receiver)</source>
-        <translation type="unfinished"></translation>
+        <translation>第二通道(雙重監聽;也可搭配電台作為主接收機)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6697"/>
         <source>Dual listening</source>
-        <translation type="unfinished"></translation>
+        <translation>雙重監聽</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6698"/>
         <source>SDRs listed here are controlled directly by NBMODES-IC8TEM; all other SDRs through SDRangel (separate program, not included). The SDRplay API, the FTDI D3XX driver (Icom USB I/Q package) and ExtIO DLLs are not included: install them from &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; and from the makers&apos; sites. Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>此清單中的 SDR 由 NBMODES-IC8TEM 直接控制;其他所有 SDR 則透過 SDRangel(獨立程式,未附帶)。SDRplay API、FTDI D3XX 驅動程式(Icom USB I/Q 套件)與 ExtIO DLL 均未附帶:請從 &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; 及各製造商網站安裝。144 MHz 搭配 28 MHz 轉頻器的範例:中心 28.350 MHz,偏移 116 MHz。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6835"/>
         <source>MS display, second channel: %1 MHz %2</source>
-        <translation type="unfinished"></translation>
+        <translation>MS 顯示,第二通道:%1 MHz %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6877"/>
         <source>Dual listening available</source>
-        <translation type="unfinished"></translation>
+        <translation>可使用雙重監聽</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6879"/>
         <source>🎧 Dual listening available</source>
-        <translation type="unfinished"></translation>
+        <translation>🎧 可使用雙重監聽</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6882"/>
         <source>I/Q file</source>
-        <translation type="unfinished"></translation>
+        <translation>I/Q 檔案</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6884"/>
         <source>the radio</source>
-        <translation type="unfinished"></translation>
+        <translation>電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6885"/>
         <source>The profile uses &lt;b&gt;%1&lt;/b&gt; and there is also the radio &lt;b&gt;%2&lt;/b&gt;.</source>
-        <translation type="unfinished"></translation>
+        <translation>設定檔使用 &lt;b&gt;%1&lt;/b&gt;,另外還有電台 &lt;b&gt;%2&lt;/b&gt;。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6886"/>
         <source>Do you want to decode both sources together? The decodes are merged and show S, R or S+R.</source>
-        <translation type="unfinished"></translation>
+        <translation>要同時解碼兩個來源嗎?解碼結果會合併並標示 S、R 或 S+R。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6889"/>
         <source>CPU load about double (Raspberry Pi: not advised in Q65 Deep).</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU 負載約加倍(Raspberry Pi:Q65 Deep 不建議)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6893"/>
         <source>Enable dual listening</source>
-        <translation type="unfinished"></translation>
+        <translation>啟用雙重監聽</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6894"/>
         <source>One source only</source>
-        <translation type="unfinished"></translation>
+        <translation>僅一個來源</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7001"/>
         <source>HF wide listening</source>
-        <translation type="unfinished"></translation>
+        <translation>HF 寬頻監聽</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7001"/>
         <source>Choose the SDR first: File › SDR receive source.</source>
-        <translation type="unfinished"></translation>
+        <translation>請先選擇 SDR:檔案 › SDR 接收來源。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7086"/>
         <source>%1 decodes (%2 shown)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 筆解碼(顯示 %2 筆)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7087"/>
         <source>%1 decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 筆解碼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7089"/>
         <source>%1 · avg DT %4 s
 delivered %2 s (avg %3 s)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 · 平均 DT %4 秒
+送達 %2 秒(平均 %3 秒)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7101"/>
         <source>QSO %1 · Mult %2 · Score %3</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1 · 乘數 %2 · 分數 %3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7106"/>
         <source>Multipliers: —</source>
-        <translation type="unfinished"></translation>
+        <translation>乘數:—</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7106"/>
         <source>Multipliers: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>乘數:%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7122"/>
         <source>Removed from the Wanted list: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>已從想要清單移除:%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7154"/>
         <source>Filters off: every station shows</source>
-        <translation type="unfinished"></translation>
+        <translation>過濾已關閉:顯示所有電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7161"/>
         <source>FT8 Activity options</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity 選項</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7163"/>
         <source>Confine to a start/end time window</source>
-        <translation type="unfinished"></translation>
+        <translation>限制在開始/結束時間範圍內</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7170"/>
         <source>Start (local)</source>
-        <translation type="unfinished"></translation>
+        <translation>開始(當地時間)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7171"/>
         <source>End (local)</source>
-        <translation type="unfinished"></translation>
+        <translation>結束(當地時間)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7172"/>
         <source>Band rules: FT8/FT4 on 144 and 432 MHz; free mode on 1296 MHz.
 At the end time FT8 Activity stops by itself and shows the session summary; the log extract is the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>頻段規則:144 與 432 MHz 使用 FT8/FT4;1296 MHz 模式不限。
+到結束時間時 FT8 Activity 會自行停止並顯示本次摘要;記錄摘錄為你的 ADIF 記錄及 ALL.TXT 中星期三的 QSO。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7203"/>
         <source>FT8 Activity ended (%1–%2). Session: QSO %3 · Mult %4 · Score %5.
 Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity 已結束 (%1–%2)。本次:QSO %3 · 乘數 %4 · 分數 %5。
+記錄摘錄:你的 ADIF 記錄及 ALL.TXT 中星期三的 QSO。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7213"/>
         <source>FT8 Activity ended</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity 已結束</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7220"/>
         <source>Aircraft scatter options</source>
-        <translation type="unfinished"></translation>
+        <translation>飛機散射選項</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7237"/>
         <source>discard below the horizon (profile, or ≤ 0° if absent)</source>
-        <translation type="unfinished"></translation>
+        <translation>捨棄地平線以下(依設定檔,若無則 ≤ 0°)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7240"/>
         <source>no limit</source>
-        <translation type="unfinished"></translation>
+        <translation>無限制</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7245"/>
         <source>Optimal arrival angle (best scatter)</source>
-        <translation type="unfinished"></translation>
+        <translation>最佳到達角(散射最佳)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7246"/>
         <source>Discard if arrival angle &gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>捨棄到達角大於</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7247"/>
         <source>Horizon mask</source>
-        <translation type="unfinished"></translation>
+        <translation>地平線遮罩</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7248"/>
         <source>Maximum aircraft altitude</source>
-        <translation type="unfinished"></translation>
+        <translation>飛機最大高度</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7249"/>
         <source>Fresnel corridor (from the IC8TEM–DX axis)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fresnel 走廊(自 IC8TEM–DX 軸線起算)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7250"/>
         <source>Window lead time</source>
-        <translation type="unfinished"></translation>
+        <translation>時窗提前時間</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7256"/>
         <source>rotctld (Hamlib, TCP)</source>
-        <translation type="unfinished"></translation>
+        <translation>rotctld(Hamlib,TCP)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7257"/>
         <source>PstRotator (UDP)</source>
-        <translation type="unfinished"></translation>
+        <translation>PstRotator (UDP)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7263"/>
         <source>Test (bearing to DX)</source>
-        <translation type="unfinished"></translation>
+        <translation>測試(朝向 DX 的方位)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7264"/>
         <source>Protocol</source>
-        <translation type="unfinished"></translation>
+        <translation>協定</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7266"/>
         <source>Host</source>
-        <translation type="unfinished"></translation>
+        <translation>主機</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7267"/>
         <source>Port</source>
-        <translation type="unfinished"></translation>
+        <translation>連接埠</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7269"/>
         <source>PstRotator: enable Setup → UDP control. Sent: &lt;PST&gt;&lt;TRACK&gt;0&lt;/TRACK&gt;&lt;AZIMUTH&gt;az&lt;/AZIMUTH&gt;&lt;ELEVATION&gt;el&lt;/ELEVATION&gt;&lt;/PST&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>PstRotator:請啟用 Setup → UDP control。送出內容:&lt;PST&gt;&lt;TRACK&gt;0&lt;/TRACK&gt;&lt;AZIMUTH&gt;az&lt;/AZIMUTH&gt;&lt;ELEVATION&gt;el&lt;/ELEVATION&gt;&lt;/PST&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7273"/>
         <source>Rotator</source>
-        <translation type="unfinished"></translation>
+        <translation>旋轉器</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7283"/>
         <source>Rotator test: az %1°</source>
-        <translation type="unfinished"></translation>
+        <translation>旋轉器測試:方位 %1°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7365"/>
         <source>Where is jtdx.exe?</source>
-        <translation type="unfinished"></translation>
+        <translation>jtdx.exe 在哪裡?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7365"/>
         <source>JTDX (jtdx.exe jtdx)</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX (jtdx.exe jtdx)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7371"/>
         <source>JTDX in parallel</source>
-        <translation type="unfinished"></translation>
+        <translation>同時執行 JTDX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7371"/>
         <source>JTDX could not be started: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>無法啟動 JTDX:%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7498"/>
         <source>no operator activity for %1 min</source>
-        <translation type="unfinished"></translation>
+        <translation>操作員已 %1 分鐘沒有動作</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7504"/>
         <source>%1 QSOs reached</source>
-        <translation type="unfinished"></translation>
+        <translation>已達 %1 個 QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7727"/>
         <source>Hunt active</source>
-        <translation type="unfinished"></translation>
+        <translation>搜獵進行中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7731"/>
         <source>target &lt;b style=&apos;color:#1F6FD1&apos;&gt;%1&lt;/b&gt; (queue %2 of %3)</source>
-        <translation type="unfinished"></translation>
+        <translation>目標 &lt;b style=&apos;color:#1F6FD1&apos;&gt;%1&lt;/b&gt;(佇列第 %2 個,共 %3 個)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7732"/>
         <source>target &lt;b style=&apos;color:#1F6FD1&apos;&gt;%1&lt;/b&gt; (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>目標 &lt;b style=&apos;color:#1F6FD1&apos;&gt;%1&lt;/b&gt;(%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7736"/>
         <source>new grid/band</source>
-        <translation type="unfinished"></translation>
+        <translation>新網格/頻段</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7737"/>
         <source>farthest</source>
-        <translation type="unfinished"></translation>
+        <translation>最遠</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7738"/>
         <source>who calls me</source>
-        <translation type="unfinished"></translation>
+        <translation>呼叫我的</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7739"/>
         <source>next criterion: %1 on %2</source>
-        <translation type="unfinished"></translation>
+        <translation>下一個條件:%1,於 %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7739"/>
         <source>priority queue only</source>
-        <translation type="unfinished"></translation>
+        <translation>僅優先佇列</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7740"/>
         <source>QSOs in this session %1 / %2</source>
-        <translation type="unfinished"></translation>
+        <translation>本次 QSO %1 / %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7741"/>
         <source>Auto CQ %1/%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto CQ %1/%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7742"/>
         <source>listening: %1 cycles</source>
-        <translation type="unfinished"></translation>
+        <translation>監聽:%1 個週期</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7743"/>
         <source>stops by itself if you press nothing for %1 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>若 %1 分鐘內未按任何鍵會自行停止</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7759"/>
         <source>%1 W</source>
-        <translation>%1 瓦</translation>
+        <translation>%1 W</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7759"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7760"/>
         <source>—</source>
-        <translation type="unfinished"></translation>
+        <translation>—</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7763"/>
         <source>%1 · SWR %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 · SWR %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7774"/>
         <source>period %1/%2 s</source>
-        <translation type="unfinished"></translation>
+        <translation>週期 %1/%2 秒</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7800"/>
         <source>Automatic updates…</source>
-        <translation type="unfinished"></translation>
+        <translation>自動更新…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7828"/>
         <source>Automatic updates</source>
-        <translation type="unfinished"></translation>
+        <translation>自動更新</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7830"/>
         <source>Update by itself and restart (only when not transmitting and Enable Tx is off)</source>
-        <translation type="unfinished"></translation>
+        <translation>自行更新並重新啟動(僅在未發射且「啟用 Tx」關閉時)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7835"/>
         <source>Test versions (drafts, need the token)</source>
-        <translation type="unfinished"></translation>
+        <translation>測試版本(草稿,需要 token)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7836"/>
         <source>Public versions only</source>
-        <translation type="unfinished"></translation>
+        <translation>僅公開版本</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7838"/>
         <source>Versions:</source>
-        <translation type="unfinished"></translation>
+        <translation>版本:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7842"/>
         <source>saved in the system keychain (write a new one to replace it)</source>
-        <translation type="unfinished"></translation>
+        <translation>已儲存在系統金鑰鏈中(輸入新的即可取代)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7843"/>
         <source>github_pat_…</source>
-        <translation type="unfinished"></translation>
+        <translation>github_pat_…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7844"/>
         <source>GitHub token:</source>
-        <translation type="unfinished"></translation>
+        <translation>GitHub token:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7846"/>
         <source>Test versions are draft releases, visible only to the author and the collaborators. To see them NBMODES needs a personal GitHub token: github.com › Settings › Developer settings › Fine-grained tokens, repository NBMODES-IC8TEM only, permission Contents: Read and write (GitHub shows drafts only to those who can write). The token stays only in the system keychain.</source>
-        <translation type="unfinished"></translation>
+        <translation>測試版本是草稿發行版,只有作者與協作者看得到。NBMODES 需要個人 GitHub token 才能看到它們:github.com › Settings › Developer settings › Fine-grained tokens,僅限 NBMODES-IC8TEM 儲存庫,權限 Contents: Read and write(GitHub 只對有寫入權限者顯示草稿)。token 只保存在系統金鑰鏈中。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7855"/>
         <source>Installed version: %1
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>已安裝版本:%1
+%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7861"/>
         <source>Check now</source>
-        <translation type="unfinished"></translation>
+        <translation>立即檢查</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7868"/>
         <source>GitHub token</source>
-        <translation type="unfinished"></translation>
+        <translation>GitHub token</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7868"/>
         <source>The system keychain is not available: the token was not saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>系統金鑰鏈無法使用:token 未儲存。</translation>
     </message>
     <message numerus="yes">
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7939"/>
         <source>COP30: %n Copernicus tile(s) (%1)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>COP30:%n 個 Copernicus 圖塊 (%1)</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7943"/>
         <source>today</source>
-        <translation type="unfinished"></translation>
+        <translation>今天</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7943"/>
         <source>yesterday</source>
-        <translation type="unfinished"></translation>
+        <translation>昨天</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7945"/>
         <source>GFS: %1Z run of %2</source>
-        <translation type="unfinished"></translation>
+        <translation>GFS:%2 的 %1Z 執行</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7953"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7956"/>
         <source>LIVETROPOVHF data found</source>
-        <translation type="unfinished"></translation>
+        <translation>已找到 LIVETROPOVHF 資料</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7958"/>
         <source>permission</source>
-        <translation type="unfinished"></translation>
+        <translation>權限</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7968"/>
         <source>In %1 there are:</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 中有:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7974"/>
         <source>May I read them for aircraft scatter? &lt;b&gt;Read only&lt;/b&gt;, nothing is changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>我可以讀取它們用於飛機散射嗎?&lt;b&gt;僅讀取&lt;/b&gt;,不會更改任何內容。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7979"/>
         <source>Yes, read</source>
-        <translation type="unfinished"></translation>
+        <translation>是,讀取</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7980"/>
         <source>Choose folder</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇資料夾</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7981"/>
         <source>No, I download</source>
-        <translation type="unfinished"></translation>
+        <translation>不,我自己下載</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7982"/>
         <source>Do not use LIVETROPOVHF data: aircraft scatter keeps the smooth 4/3 earth (NBMODES&apos; own download of terrain and GFS is coming in the next versions).</source>
-        <translation type="unfinished"></translation>
+        <translation>不使用 LIVETROPOVHF 資料:飛機散射維持平滑 4/3 地球模型(NBMODES 自行下載地形與 GFS 的功能將在後續版本推出)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7993"/>
         <source>LIVETROPOVHF Dati folder</source>
-        <translation type="unfinished"></translation>
+        <translation>LIVETROPOVHF Dati 資料夾</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7998"/>
         <source>No COP30 tiles or GFS cache in this folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>此資料夾中沒有 COP30 圖塊或 GFS 快取。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8029"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8032"/>
         <source>SDRangel: start failed</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel:啟動失敗</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8034"/>
         <source>SDR source</source>
         <comment>popup 9 tag</comment>
-        <translation type="unfinished"></translation>
+        <translation>SDR 來源</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8045"/>
         <source>Log: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>記錄:%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8050"/>
         <source>Run the script again</source>
-        <translation type="unfinished"></translation>
+        <translation>重新執行指令碼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8051"/>
         <source>Open log</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟記錄</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8074"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8077"/>
         <source>Mode and band buttons</source>
-        <translation type="unfinished"></translation>
+        <translation>模式與頻段按鈕</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8080"/>
         <source>Lit buttons appear in the Mode and Band strips; switched off ones disappear (the mode stays in the Mode menu, the band in the frequency list). Band buttons come in two sets, HF or VHF/UHF, switched in View › VHF / UHF Buttons; the frequency of each band and mode is in File › Settings › Frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>點亮的按鈕會出現在「模式」與「頻段」列中;關閉的則會消失(模式仍保留在「模式」選單,頻段仍保留在頻率清單)。頻段按鈕分為 HF 與 VHF/UHF 兩組,可在 檢視 › VHF / UHF 按鈕 中切換;各頻段與模式的頻率在 檔案 › 設定 › 頻率 中。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8130"/>
         <source>Bands HF</source>
-        <translation type="unfinished"></translation>
+        <translation>HF 頻段</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8130"/>
         <source>Bands VHF / UHF</source>
-        <translation type="unfinished"></translation>
+        <translation>VHF / UHF 頻段</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8148"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>全部</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8198"/>
         <source>KST chat…</source>
-        <translation type="unfinished"></translation>
+        <translation>KST 聊天室…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8201"/>
         <source>KST chat settings…</source>
-        <translation type="unfinished"></translation>
+        <translation>KST 聊天室設定…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8311"/>
         <source>KST chat</source>
-        <translation type="unfinished"></translation>
+        <translation>KST 聊天室</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8312"/>
         <source>The KST chat is meant for 50 MHz and up, plus 160 and 80 m (Low Band room); on the other HF bands it stays off to save resources.</source>
-        <translation type="unfinished"></translation>
+        <translation>KST 聊天室用於 50 MHz 以上,以及 160 與 80 m(Low Band 聊天室);在其他 HF 頻段會保持關閉以節省資源。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8324"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8344"/>
         <source>connecting…</source>
-        <translation type="unfinished"></translation>
+        <translation>連線中…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8354"/>
         <source>KST chat settings</source>
-        <translation type="unfinished"></translation>
+        <translation>KST 聊天室設定</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8360"/>
         <source>Room used from 50 MHz up. On 160 and 80 m the chat goes to the Low Band room by itself.</source>
-        <translation type="unfinished"></translation>
+        <translation>50 MHz 以上使用的聊天室。在 160 與 80 m 時會自動切換到 Low Band 聊天室。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8365"/>
         <source>saved in the system keychain</source>
-        <translation type="unfinished"></translation>
+        <translation>已儲存在系統金鑰鏈中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8365"/>
         <source>for this session only</source>
-        <translation type="unfinished"></translation>
+        <translation>僅限本次工作階段</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8367"/>
         <source>Chat group</source>
-        <translation type="unfinished"></translation>
+        <translation>聊天室群組</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8368"/>
         <source>Users command</source>
-        <translation type="unfinished"></translation>
+        <translation>使用者清單指令</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8369"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>名稱</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8402"/>
         <source>EME window…</source>
-        <translation type="unfinished"></translation>
+        <translation>EME 視窗…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8405"/>
         <source>Open EME chat (emechat.com)</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟 EME 聊天室 (emechat.com)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8408"/>
         <source>EME noise temperatures…</source>
-        <translation type="unfinished"></translation>
+        <translation>EME 雜訊溫度…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8414"/>
         <source>Repair Edge / WebView2…</source>
-        <translation type="unfinished"></translation>
+        <translation>修復 Edge / WebView2…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8415"/>
         <source>If the EME chat says it cannot find msedge: reinstall the Microsoft Edge WebView2 runtime and check the Edge browser (asks for administrator rights).</source>
-        <translation type="unfinished"></translation>
+        <translation>如果 EME 聊天室顯示找不到 msedge:請重新安裝 Microsoft Edge WebView2 執行階段並檢查 Edge 瀏覽器(需要系統管理員權限)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8480"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8491"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8497"/>
         <source>Repair Edge / WebView2</source>
-        <translation type="unfinished"></translation>
+        <translation>修復 Edge / WebView2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8481"/>
         <source>Could not write the repair script to the temporary folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法將修復指令碼寫入暫存資料夾。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8492"/>
         <source>The repair is starting in a separate window and will ask for administrator rights. When it finishes, close and reopen NBMODES, then try the EME chat again.</source>
-        <translation type="unfinished"></translation>
+        <translation>修復將在獨立視窗中啟動,並會要求系統管理員權限。完成後請關閉並重新開啟 NBMODES,再試一次 EME 聊天室。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8494"/>
         <source>Could not start the repair (PowerShell not available).</source>
-        <translation type="unfinished"></translation>
+        <translation>無法啟動修復(PowerShell 無法使用)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8498"/>
         <source>This repair is for Windows (Microsoft Edge / WebView2).</source>
-        <translation type="unfinished"></translation>
+        <translation>此修復適用於 Windows(Microsoft Edge / WebView2)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8512"/>
         <source>EME system noise temperature</source>
-        <translation type="unfinished"></translation>
+        <translation>EME 系統雜訊溫度</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8514"/>
         <source>System noise temperature Trx (K) per band. Default 80 K, as in WSJT-X and MSHV; raise it on the higher bands for a more accurate Dgrd in the Astronomical Data window.</source>
-        <translation type="unfinished"></translation>
+        <translation>各頻段的系統雜訊溫度 Trx (K)。預設 80 K,與 WSJT-X 及 MSHV 相同;在較高頻段請調高,以便在「天文資料」視窗中得到更準確的 Dgrd。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8611"/>
         <source>EME is for 50 MHz and up.</source>
-        <translation type="unfinished"></translation>
+        <translation>EME 適用於 50 MHz 以上。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8618"/>
         <source>EME – common Moon window</source>
-        <translation type="unfinished"></translation>
+        <translation>EME – 共同月亮時窗</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8622"/>
         <source>Moon window and degradation on the stations seen on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>此頻段上所見電台的月亮時窗與劣化</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8630"/>
         <source>Loc</source>
-        <translation type="unfinished"></translation>
+        <translation>定位</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8630"/>
         <source>Az°</source>
-        <translation type="unfinished"></translation>
+        <translation>Az°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8630"/>
         <source>El°</source>
-        <translation type="unfinished"></translation>
+        <translation>El°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8630"/>
         <source>DX El°</source>
-        <translation type="unfinished"></translation>
+        <translation>DX El°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8630"/>
         <source>Moon</source>
-        <translation type="unfinished"></translation>
+        <translation>月亮</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8642"/>
         <source>Open EME chat (Edge)</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟 EME 聊天室 (Edge)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8644"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>重新整理</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8700"/>
         <source>both stations see the Moon now</source>
-        <translation type="unfinished"></translation>
+        <translation>兩站目前都看得到月亮</translation>
     </message>
     <message>
         <source>SWR &gt; 2.5 !!!
@@ -14651,48 +14696,48 @@ UDP 伺服器 %2:%3</translation>
         <location filename="../widgets/mainwindow.cpp" line="14914"/>
         <location filename="../widgets/mainwindow.cpp" line="14936"/>
         <source>Stop transmitting or tuning before changing the dial frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>變更頻率前請先停止發射或調諧。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15026"/>
         <location filename="../widgets/mainwindow.cpp" line="15069"/>
         <source>Measuring reference spectrum: %1 s remaining</source>
-        <translation type="unfinished"></translation>
+        <translation>正在量測參考頻譜:剩餘 %1 秒</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15045"/>
         <source>Reference spectrum measurement stopped; Ref Spec is available</source>
-        <translation type="unfinished"></translation>
+        <translation>參考頻譜量測已停止;Ref Spec 可用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15046"/>
         <source>Reference spectrum saved; Ref Spec is available</source>
-        <translation type="unfinished"></translation>
+        <translation>參考頻譜已儲存;Ref Spec 可用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15047"/>
         <source>Reference spectrum measurement stopped; no reference spectrum is available</source>
-        <translation type="unfinished"></translation>
+        <translation>參考頻譜量測已停止;沒有可用的參考頻譜</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15077"/>
         <source>Phase Training Disabled</source>
-        <translation>關閉階段訓練</translation>
+        <translation>相位訓練已停用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15080"/>
         <source>Phase Training Enabled</source>
-        <translation>開啟階段訓練</translation>
+        <translation>相位訓練已啟用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15091"/>
         <source>Cannot remove &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>無法移除「%1」:%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15238"/>
         <source> WD:0m </source>
-        <translation> WD:溢出 </translation>
+        <translation> WD:0分 </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15241"/>
@@ -14736,7 +14781,7 @@ UDP 伺服器 %2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17916"/>
         <source>&quot;%1&quot; added to Ignore List</source>
-        <translation>&quot;%1&quot; 已増加到忽略清單</translation>
+        <translation>「%1」已加入忽略清單</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17937"/>
@@ -14750,32 +14795,32 @@ UDP 伺服器 %2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="150"/>
         <source>Band hopping has no selected frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>跳頻段沒有選取任何頻率。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="209"/>
         <source>FT8 band schedule</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 頻段排程</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="212"/>
         <source>At the start of each UTC hour moves to the FT8 band chosen for that hour, never while transmitting or in a QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>在每個 UTC 整點切換到該小時所選的 FT8 頻段,發射中或 QSO 進行中時絕不切換</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="223"/>
         <source>FT8 band schedule…</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 頻段排程…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="310"/>
         <source>Band schedule: change to %1 postponed (TX or QSO in progress)</source>
-        <translation type="unfinished"></translation>
+        <translation>頻段排程:切換到 %1 已延後(TX 或 QSO 進行中)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="343"/>
         <source>Band schedule: switched to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>頻段排程:已切換到 %1</translation>
     </message>
     <message>
         <location filename="../HelpText.cpp" line="9"/>
@@ -14830,7 +14875,57 @@ UDP 伺服器 %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Clear hung decoder status&lt;/td&gt;&lt;/tr&gt;
 
 &lt;/table&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;table cellspacing=1&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;停止 Tx、中止 QSO、清除下一個呼叫佇列&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;線上使用者指南(Alt:發射 Tx6)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;版權聲明&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;關於 WSJT-X&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;開啟設定視窗(Alt:發射 Tx2)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;顯示鍵盤快速鍵(Alt:發射 Tx3)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;清除 DX 呼號、DX 網格、Tx 訊息 1-4(Alt:發射 Tx4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+F4   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;結束程式&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F5       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;顯示特殊滑鼠指令(Alt:發射 Tx5)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;開啟目錄中的下一個檔案(Alt:循環切換 CQ 回應模式)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F6 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;解碼目錄中所有剩餘檔案&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F7       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;顯示訊息平均視窗&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F11      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Rx 頻率下移 1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;相同的 Rx 與 Tx 頻率一起下移 1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx 頻率下移 60 Hz (FT8) 或 90 Hz (FT4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;電台頻率下移 1000 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F12      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Rx 頻率上移 1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;相同的 Rx 與 Tx 頻率一起上移 1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx 頻率上移 60 Hz (FT8) 或 90 Hz (FT4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;電台頻率上移 1000 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;將目前發射設為分頁 1 上的此編號&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctl+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;將下一次發射設為分頁 1 上的此編號&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+A    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;清除 QMAP 的活躍電台&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+B    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;切換「Best S+P」狀態&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+C    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;循環切換 CQ 回應模式&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+D    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;在 QSO 頻率重新解碼&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;完整解碼(兩個視窗)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;開啟 TX 偶數/第一&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;關閉 TX 偶數/第一&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;清除&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;編輯自由文字訊息框&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;產生標準訊息&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;停止 Tx&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;將 DX 呼號加入忽略清單&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;在資料庫中查詢呼號,產生標準訊息&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;監聽&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;切換「啟用 Tx」&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;開啟 .wav 檔&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;變更操作員&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;開啟「記錄 QSO」視窗&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+R   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;將 Tx4 訊息設為 RRR(FT4 不適用)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;將 Tx4 訊息設為 RR73&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;重新整理活躍電台視窗&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;停止監聽&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;切換調諧狀態&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;開啟目錄中的下一個檔案&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;解碼目錄中所有剩餘檔案&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;清除解碼器卡住狀態&lt;/td&gt;&lt;/tr&gt;
+
+&lt;/table&gt;</translation>
     </message>
     <message>
         <location filename="../HelpText.cpp" line="69"/>
@@ -14946,7 +15041,118 @@ UDP 伺服器 %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
 &lt;/table&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;table cellpadding=5&gt;
+  &lt;tr&gt;
+    &lt;th align=&quot;right&quot;&gt;點擊位置&lt;/th&gt;
+    &lt;th align=&quot;left&quot;&gt;動作&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;瀑布圖:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;點一下&lt;/b&gt;設定 Rx 頻率。&lt;br/&gt;
+        &lt;b&gt;按右鍵&lt;/b&gt;設定 Tx 頻率。&lt;br/&gt;
+        &lt;b&gt;右鍵點兩下&lt;/b&gt;同時設定 Rx 與 Tx 頻率。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;解碼文字:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;點兩下&lt;/b&gt;將第二個呼號複製到 DX 呼號、網格複製到 DX 網格,並將 Rx&lt;br/&gt;
+        與 Tx 頻率改為解碼訊號的頻率,同時產生標準訊息。&lt;br/&gt;
+        按住 &lt;b&gt;Alt&lt;/b&gt; 可避免&lt;b&gt;點兩下&lt;/b&gt;時啟用 Tx。&lt;br/&gt;
+        如果已勾選&lt;b&gt;保持 Tx 頻率&lt;/b&gt;,或訊息中第一個呼號是你自己的&lt;br/&gt;
+        呼號,除非按住 &lt;b&gt;Ctrl&lt;/b&gt;,否則 Tx 頻率不會變更。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;電台頻率:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;轉動滑鼠滾輪&lt;/b&gt;變更 kHz 數值,或:&lt;br/&gt;
+        &lt;b&gt;按右鍵&lt;/b&gt;頻率增加 1 kHz。&lt;br/&gt;
+        &lt;b&gt;按左鍵&lt;/b&gt;頻率減少 1 kHz。&lt;br/&gt;
+        滑鼠指標必須位於電台頻率顯示上。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;H 按鈕:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;點一下&lt;/b&gt;開啟/關閉 FT8 Hound 模式。&lt;br/&gt;
+        &lt;b&gt;按右鍵&lt;/b&gt;啟用或停用 SuperFox 模式。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;FT8 按鈕:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;點一下&lt;/b&gt;切換到 FT8 Hound 模式。&lt;br/&gt;
+        &lt;b&gt;按右鍵&lt;/b&gt;開啟/關閉上次使用的特殊操作活動。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Q65 按鈕:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;點一下&lt;/b&gt;切換到 Q65 模式。&lt;br/&gt;
+        &lt;b&gt;%1+右鍵&lt;/b&gt;切換到 Q65 Pileup 模式。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;JT65 按鈕:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;點一下&lt;/b&gt;切換到 JT65 模式。&lt;br/&gt;
+        &lt;b&gt;按右鍵&lt;/b&gt;切換到 JT9 模式。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Tx5 按鈕:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;按右鍵&lt;/b&gt;保留 Tx5 自由文字。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Tx 偶數/第一:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;按右鍵&lt;/b&gt;切換核取方塊的啟用/停用。&lt;br/&gt;
+        Fox 與 Hound 模式會鎖定所需的時序。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;啟用 Tx 按鈕:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;點一下&lt;/b&gt;開啟/關閉自動 Tx 模式。&lt;br/&gt;
+        選擇 CQ: None 以外的任何 CQ 回應模式後,&lt;br/&gt;
+        &lt;b&gt;按右鍵&lt;/b&gt;開啟/關閉 Wait &amp; Pounce。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;清除按鈕:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;點一下&lt;/b&gt;清除 Rx 頻率視窗。&lt;br/&gt;
+        &lt;b&gt;點兩下&lt;/b&gt;清除 Rx 頻率與頻段活動視窗。&lt;br/&gt;
+        如果已勾選&lt;b&gt;替代清除按鈕行為&lt;/b&gt;:&lt;br/&gt;
+        &lt;b&gt;點一下&lt;/b&gt;清除頻段活動視窗。&lt;br/&gt;
+        &lt;b&gt;按右鍵&lt;/b&gt;清除 Rx 頻率視窗。&lt;br/&gt;
+        &lt;b&gt;點兩下&lt;/b&gt;清除 Rx 頻率與頻段活動視窗。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;DX 呼號按鈕:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;點一下&lt;/b&gt;開啟/關閉 Wait &amp; Call。&lt;br/&gt;
+        &lt;b&gt;按右鍵&lt;/b&gt;清除 DX 呼號、DX 網格與標準訊息。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;查詢按鈕:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;點一下&lt;/b&gt;在資料庫中搜尋呼號。&lt;br/&gt;
+        &lt;b&gt;按右鍵&lt;/b&gt;在 qrz.com 上搜尋 DX 呼號。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;新增按鈕:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;點一下&lt;/b&gt;將呼號與網格加入資料庫。&lt;br/&gt;
+        &lt;b&gt;按右鍵&lt;/b&gt;在 hamqth.com 上搜尋 DX 呼號。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;忽略按鈕:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;點一下&lt;/b&gt;將呼號加入忽略清單。&lt;br/&gt;
+       &lt;b&gt;按右鍵&lt;/b&gt;在 qrzcq.com 上搜尋 DX 呼號。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+  &lt;td align=&quot;right&quot;&gt;頻段按鈕:&lt;/td&gt;
+  &lt;td&gt;&lt;b&gt;點一下&lt;/b&gt;切換頻段/模式預設頻率。&lt;br/&gt;
+      &lt;b&gt;按右鍵&lt;/b&gt;切換 FT8 DXpedition 頻率。
+    &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</translation>
     </message>
     <message>
         <location filename="../HelpText.cpp" line="185"/>
@@ -14977,151 +15183,179 @@ UDP 伺服器 %2:%3</translation>
  ZL    ZL7   ZL8   ZL9   ZP    ZS    ZS8   KC4   E5   
 
 Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
-        <translation type="unfinished"></translation>
+        <translation>類型 1 前綴:
+
+ 1A    1S    3A    3B6   3B8   3B9   3C    3C0   3D2   3D2C  3D2R  3DA   3V    3W    3X   
+ 3Y    3YB   3YP   4J    4L    4S    4U1I  4U1U  4W    4X    5A    5B    5H    5N    5R   
+ 5T    5U    5V    5W    5X    5Z    6W    6Y    7O    7P    7Q    7X    8P    8Q    8R   
+ 9A    9G    9H    9J    9K    9L    9M2   9M6   9N    9Q    9U    9V    9X    9Y    A2   
+ A3    A4    A5    A6    A7    A9    AP    BS7   BV    BV9   BY    C2    C3    C5    C6   
+ C9    CE    CE0X  CE0Y  CE0Z  CE9   CM    CN    CP    CT    CT3   CU    CX    CY0   CY9  
+ D2    D4    D6    DL    DU    E3    E4    EA    EA6   EA8   EA9   EI    EK    EL    EP   
+ ER    ES    ET    EU    EX    EY    EZ    F     FG    FH    FJ    FK    FKC   FM    FO   
+ FOA   FOC   FOM   FP    FR    FRG   FRJ   FRT   FT5W  FT5X  FT5Z  FW    FY    M     MD   
+ MI    MJ    MM    MU    MW    H4    H40   HA    HB    HB0   HC    HC8   HH    HI    HK   
+ HK0A  HK0M  HL    HM    HP    HR    HS    HV    HZ    I     IS    IS0   J2    J3    J5   
+ J6    J7    J8    JA    JDM   JDO   JT    JW    JX    JY    K     KG4   KH0   KH1   KH2  
+ KH3   KH4   KH5   KH5K  KH6   KH7   KH8   KH9   KL    KP1   KP2   KP4   KP5   LA    LU   
+ LX    LY    LZ    OA    OD    OE    OH    OH0   OJ0   OK    OM    ON    OX    OY    OZ   
+ P2    P4    PA    PJ2   PJ7   PY    PY0F  PT0S  PY0T  PZ    R1F   R1M   S0    S2    S5   
+ S7    S9    SM    SP    ST    SU    SV    SVA   SV5   SV9   T2    T30   T31   T32   T33  
+ T5    T7    T8    T9    TA    TF    TG    TI    TI9   TJ    TK    TL    TN    TR    TT   
+ TU    TY    TZ    UA    UA2   UA9   UK    UN    UR    V2    V3    V4    V5    V6    V7   
+ V8    VE    VK    VK0H  VK0M  VK9C  VK9L  VK9M  VK9N  VK9W  VK9X  VP2E  VP2M  VP2V  VP5  
+ VP6   VP6D  VP8   VP8G  VP8H  VP8O  VP8S  VP9   VQ9   VR    VU    VU4   VU7   XE    XF4  
+ XT    XU    XW    XX9   XZ    YA    YB    YI    YJ    YK    YL    YN    YO    YS    YU   
+ YV    YV0   Z2    Z3    ZA    ZB    ZC4   ZD7   ZD8   ZD9   ZF    ZK1N  ZK1S  ZK2   ZK3  
+ ZL    ZL7   ZL8   ZL9   ZP    ZS    ZS8   KC4   E5   
+
+類型 1 後綴:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="194"/>
         <source>JTTY recording stopped: %1. Change the save setting to retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 錄製已停止:%1。請變更儲存設定後再試。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="518"/>
         <source>Finishing JTTY reception…</source>
-        <translation type="unfinished"></translation>
+        <translation>正在結束 JTTY 接收…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="541"/>
         <source>JTTY input did not acknowledge stopping; available audio was drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 輸入未確認停止;已清空可用的音訊。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="587"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="641"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="714"/>
         <source>JTTY receive audio was lost; decoding restarted.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY 接收音訊遺失;已重新開始解碼。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="757"/>
         <source>Wait for the recording to finish decoding before reviewing it.</source>
-        <translation type="unfinished"></translation>
+        <translation>請等待錄音解碼完成後再檢視。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="777"/>
         <source>Audio for this waterfall row is no longer available.</source>
-        <translation type="unfinished"></translation>
+        <translation>此瀑布圖行的音訊已無法取得。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="791"/>
         <source>Review uses retained audio; earlier message context may be missing.</source>
-        <translation type="unfinished"></translation>
+        <translation>檢視使用保留的音訊;可能缺少先前訊息的上下文。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1642"/>
         <source>Best S+P is not armed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P 未待命。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="896"/>
         <source>Enable a selection category in Settings &gt; Advanced &gt; Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>請在 設定 &gt; 進階 &gt; Best S+P 中啟用一個選擇類別。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="902"/>
         <location filename="../BestSPApplicationTestController.cpp" line="866"/>
         <source>Best S+P is available in FT4 while receiving.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P 可在 FT4 接收時使用。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="932"/>
         <location filename="../BestSPApplicationTestController.cpp" line="911"/>
         <source>Best S+P armed. Waiting for decode completion.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P 已待命。等待解碼完成。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="933"/>
         <location filename="../BestSPApplicationTestController.cpp" line="913"/>
         <source>Best S+P canceled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P 已取消。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9615"/>
         <location filename="../widgets/mainwindow.cpp" line="18253"/>
         <location filename="../BestSPApplicationTestController.cpp" line="914"/>
         <source>Best S+P timed out.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P 已逾時。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11876"/>
         <source>Cannot write to &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>無法寫入「%1」</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12657"/>
         <source>Rx %1 Hz would put the dial at %2 MHz, outside the radio&apos;s range; Rx was not changed (check Ignore range to allow it).</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx %1 Hz 會使電台頻率變成 %2 MHz,超出電台範圍;Rx 未變更(勾選「忽略範圍」即可允許)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12892"/>
         <source>Are you sure you want to erase file %1?
 
 If other WSJT-X instances share this log, they lose these contacts too.</source>
-        <translation type="unfinished"></translation>
+        <translation>確定要刪除檔案 %1 嗎?
+
+如果有其他 WSJT-X 執行個體共用此記錄,它們也會失去這些通聯。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12897"/>
         <source>Erase Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>刪除失敗</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12898"/>
         <source>The log file could not be erased. It may be in use by another program or another WSJT-X instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法刪除記錄檔。可能正被其他程式或其他 WSJT-X 執行個體使用。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13123"/>
         <source>Footswitch: no port selected</source>
-        <translation type="unfinished"></translation>
+        <translation>腳踏開關:未選擇連接埠</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13129"/>
         <source>Footswitch not started: %1 is also the CAT or PTT port</source>
-        <translation type="unfinished"></translation>
+        <translation>腳踏開關未啟動:%1 同時也是 CAT 或 PTT 連接埠</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13134"/>
         <source>Footswitch active on %1</source>
-        <translation type="unfinished"></translation>
+        <translation>腳踏開關已在 %1 啟用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13155"/>
         <source>Footswitch ignored while WSJT-X is transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X 發射中,忽略腳踏開關</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13164"/>
         <source>Foot TX</source>
-        <translation type="unfinished"></translation>
+        <translation>腳踏 TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13350"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4554"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4573"/>
         <source>Pwr TX</source>
-        <translation type="unfinished"></translation>
+        <translation>Pwr TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13350"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1385"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4554"/>
         <source>Vol TX</source>
-        <translation type="unfinished"></translation>
+        <translation>Vol TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13364"/>
         <location filename="../widgets/mainwindow.cpp" line="13406"/>
         <source>SWR: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>SWR:%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13403"/>
@@ -15130,17 +15364,21 @@ If other WSJT-X instances share this log, they lose these contacts too.</source>
 Transmission was stopped
 
 Check your antenna</source>
-        <translation type="unfinished"></translation>
+        <translation>SWR &gt; %1 !!!
+
+已停止發射
+
+請檢查天線</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13510"/>
         <source>The audio backend stopped: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>音訊後端已停止:%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15120"/>
         <source>No FreqCal reference is within the radio&apos;s range (check Ignore range to use them).</source>
-        <translation type="unfinished"></translation>
+        <translation>沒有任何 FreqCal 參考頻率在電台範圍內(勾選「忽略範圍」即可使用)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17316"/>
@@ -15148,7 +15386,7 @@ Check your antenna</source>
         <location filename="../widgets/mainwindow.cpp" line="17330"/>
         <location filename="../widgets/mainwindow.cpp" line="17337"/>
         <source>Hide stations from %1</source>
-        <translation type="unfinished"></translation>
+        <translation>隱藏來自 %1 的電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17317"/>
@@ -15156,368 +15394,371 @@ Check your antenna</source>
         <location filename="../widgets/mainwindow.cpp" line="17331"/>
         <location filename="../widgets/mainwindow.cpp" line="17338"/>
         <source>Highlight stations from %1</source>
-        <translation type="unfinished"></translation>
+        <translation>醒目標示來自 %1 的電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17346"/>
         <source>Hide stations worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>隱藏今日已通聯的電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17347"/>
         <source>Ignore stations worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>忽略今日已通聯的電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17348"/>
         <source>Highlight callsigns worked today</source>
-        <translation type="unfinished"></translation>
+        <translation>醒目標示今日已通聯的呼號</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18291"/>
         <location filename="../BestSPApplicationTestController.cpp" line="916"/>
         <source>new DXCC entity</source>
-        <translation type="unfinished"></translation>
+        <translation>新的 DXCC 實體</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18291"/>
         <source>callsign not worked on this band</source>
-        <translation type="unfinished"></translation>
+        <translation>此頻段尚未通聯的呼號</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18292"/>
         <location filename="../BestSPApplicationTestController.cpp" line="915"/>
         <source>Best S+P selected %1: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P 已選擇 %1:%2。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="907"/>
         <location filename="../BestSPApplicationTestController.cpp" line="864"/>
         <source>Best S+P is available before starting a QSO.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P 可在開始 QSO 前使用。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼完成後,先選擇新的 DXCC 實體,再選擇此頻段尚未通聯的呼號。請在開始 QSO 前、Wait &amp; Call 與 Wait &amp; Pounce 都未啟用時待命。啟用其中任一個都會取消 Best S+P;直接回覆照常繼續。調整 Rx 與 Tx 音訊頻率不會取消待命。選擇方式在 設定 &gt; 進階 &gt; Best S+P 中設定。醒目標示顏色、啟用的規則與規則順序不影響選擇。已通聯比對依照「顏色」中的「依模式醒目標示」與「包含額外 WAE 實體」。待命兩分鐘後逾時。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="914"/>
         <location filename="../BestSPApplicationTestController.cpp" line="553"/>
         <source>Turn off Wait &amp; Call before arming Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>請先關閉 Wait &amp; Call 再讓 Best S+P 待命。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="918"/>
         <location filename="../BestSPApplicationTestController.cpp" line="555"/>
         <source>Turn off Wait &amp; Pounce before arming Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>請先關閉 Wait &amp; Pounce 再讓 Best S+P 待命。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="879"/>
         <location filename="../BestSPApplicationTestController.cpp" line="557"/>
         <source>Best S+P canceled: Wait &amp; Call is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P 已取消:Wait &amp; Call 已啟用。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="882"/>
         <location filename="../BestSPApplicationTestController.cpp" line="559"/>
         <location filename="../BestSPApplicationTestController.cpp" line="701"/>
         <source>Best S+P canceled: Wait &amp; Pounce is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P 已取消:Wait &amp; Pounce 已啟用。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="72"/>
         <source>Who hears me (PSK Reporter)…</source>
-        <translation type="unfinished"></translation>
+        <translation>誰聽到我 (PSK Reporter)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="73"/>
         <source>Countries that received me in the last 30 minutes, by band: stations, max distance, mean SNR, direction. Reads PSK Reporter.</source>
-        <translation type="unfinished"></translation>
+        <translation>最近 30 分鐘內收到我訊號的國家,依頻段列出:電台數、最遠距離、平均 SNR、方向。資料來自 PSK Reporter。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="94"/>
         <source>Rotator (rotctld)…</source>
-        <translation type="unfinished"></translation>
+        <translation>旋轉器 (rotctld)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="95"/>
         <source>Click a decode to turn the antenna to its azimuth (Hamlib rotctld). Set the server here.</source>
-        <translation type="unfinished"></translation>
+        <translation>點一下解碼即可將天線轉向其方位角 (Hamlib rotctld)。請在此設定伺服器。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="100"/>
         <source>Rotator (rotctld)</source>
-        <translation type="unfinished"></translation>
+        <translation>旋轉器 (rotctld)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="101"/>
         <source>rotctld address (host:port), empty to turn the rotator off:</source>
-        <translation type="unfinished"></translation>
+        <translation>rotctld 位址(主機:連接埠),留空則關閉旋轉器:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="103"/>
         <source>Rotator off</source>
-        <translation type="unfinished"></translation>
+        <translation>旋轉器已關閉</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="110"/>
         <source>Rotator: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>旋轉器:%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="123"/>
         <source>Log upload %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>記錄上傳 %1:%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="123"/>
         <source>ok</source>
-        <translation type="unfinished"></translation>
+        <translation>成功</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="123"/>
         <source>failed — %1</source>
-        <translation type="unfinished"></translation>
+        <translation>失敗 — %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="127"/>
         <source>Credentials (system keychain)</source>
-        <translation type="unfinished"></translation>
+        <translation>憑證(系統金鑰鏈)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="132"/>
         <source>No system keychain: the credential lasts only for this session</source>
-        <translation type="unfinished"></translation>
+        <translation>沒有系統金鑰鏈:憑證僅在本次工作階段有效</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="135"/>
         <source>Log upload (QRZ, Club Log)</source>
-        <translation type="unfinished"></translation>
+        <translation>記錄上傳(QRZ、Club Log)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="136"/>
         <source>Upload each QSO to QRZ Logbook</source>
-        <translation type="unfinished"></translation>
+        <translation>將每個 QSO 上傳至 QRZ Logbook</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="143"/>
         <source>QRZ Logbook API key:</source>
-        <translation type="unfinished"></translation>
+        <translation>QRZ Logbook API 金鑰:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="146"/>
         <source>Upload each QSO to Club Log</source>
-        <translation type="unfinished"></translation>
+        <translation>將每個 QSO 上傳至 Club Log</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="156"/>
         <source>Club Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="156"/>
         <source>Club Log e-mail:</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log 電子郵件:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="158"/>
         <source>Club Log password:</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log 密碼:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="159"/>
         <source>Club Log application API key:</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log 應用程式 API 金鑰:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="171"/>
         <source>&amp;Profiles</source>
-        <translation type="unfinished"></translation>
+        <translation>設定檔(&amp;P)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="182"/>
         <source>Default</source>
-        <translation type="unfinished"></translation>
+        <translation>預設</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="206"/>
         <source>Create more profiles from Configurations…</source>
-        <translation type="unfinished"></translation>
+        <translation>從設定建立更多設定檔…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="212"/>
         <source>Manage profiles (Configurations)…</source>
-        <translation type="unfinished"></translation>
+        <translation>管理設定檔(設定)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="234"/>
         <source>%1 opening to %2° on %3: %4</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 開通至 %2°,於 %3:%4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="247"/>
         <source>Who hears me (PSK Reporter)</source>
-        <translation type="unfinished"></translation>
+        <translation>誰聽到我(PSK Reporter)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="256"/>
         <source>Country</source>
-        <translation type="unfinished"></translation>
+        <translation>國家</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="256"/>
         <source>Stations</source>
-        <translation type="unfinished"></translation>
+        <translation>電台</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="256"/>
         <source>Max distance</source>
-        <translation type="unfinished"></translation>
+        <translation>最大距離</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="256"/>
         <source>Mean SNR</source>
-        <translation type="unfinished"></translation>
+        <translation>平均 SNR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="256"/>
         <source>Azimuth</source>
-        <translation type="unfinished"></translation>
+        <translation>方位角</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="264"/>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="282"/>
         <source>all bands</source>
-        <translation type="unfinished"></translation>
+        <translation>所有波段</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="276"/>
         <source>Updated %1 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>更新於 %1 UTC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="276"/>
         <source>Waiting for PSK Reporter…</source>
-        <translation type="unfinished"></translation>
+        <translation>正在等待 PSK Reporter…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="299"/>
         <source>The radio did not accept the transmit (split) frequency %1 via CAT.</source>
-        <translation type="unfinished"></translation>
+        <translation>電台未透過 CAT 接受發射(split)頻率 %1。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="301"/>
         <source>The radio reports via CAT that it cannot tune %1: the frequency was not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>電台透過 CAT 回報無法調諧到 %1:頻率未變更。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="303"/>
         <source>The radio did not accept %1 via CAT (perhaps it does not have this band, or it does not answer on it).</source>
-        <translation type="unfinished"></translation>
+        <translation>電台未透過 CAT 接受 %1(可能沒有此波段,或在此波段沒有回應)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="305"/>
         <source>You can change band or frequency right away: rig control restarts by itself with the new frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>您可以立即變更波段或頻率:電台控制會以新頻率自動重新啟動。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="307"/>
         <source>Or go back to %1 MHz, the last frequency the radio accepted.</source>
-        <translation type="unfinished"></translation>
+        <translation>或回到 %1 MHz,即電台最後接受的頻率。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="322"/>
         <source>Band not accepted by the radio</source>
-        <translation type="unfinished"></translation>
+        <translation>電台不接受此波段</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="327"/>
         <source>Back to %1 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>回到 %1 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="329"/>
         <source>Retry %1 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>重試 %1 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="330"/>
         <source>Radio settings</source>
-        <translation type="unfinished"></translation>
+        <translation>電台設定</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="371"/>
         <source>SDRangel running (API %1%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel 執行中(API %1%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="372"/>
         <source>UDP: no packets for 5 s</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP:已 5 秒沒有封包</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="430"/>
         <source>Automatic test finished: %1 OK, %2 warnings, %3 errors.
 Send Claude the file:
 %4</source>
-        <translation type="unfinished"></translation>
+        <translation>自動測試完成:%1 正常,%2 個警告,%3 個錯誤。
+請將此檔案傳給 Claude:
+%4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="440"/>
         <source>Automatic test</source>
-        <translation type="unfinished"></translation>
+        <translation>自動測試</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="450"/>
         <location filename="../widgets/mainwindow_autotest.cpp" line="557"/>
         <source>Report a problem</source>
-        <translation type="unfinished"></translation>
+        <translation>回報問題</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="451"/>
         <source>What happened? (optional; the zip will contain the detailed log of the last 15 minutes, the recent ALL.TXT and a screenshot of every open window)</source>
-        <translation type="unfinished"></translation>
+        <translation>發生了什麼事?(選填;zip 檔將包含最近 15 分鐘的詳細記錄、最近的 ALL.TXT,以及每個開啟視窗的螢幕截圖)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="558"/>
         <source>Ready. Send this file (nothing has been sent automatically):
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>完成。請傳送此檔案(不會自動傳送任何東西):
+%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="559"/>
         <source>Open folder</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟資料夾</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="50"/>
         <source>Multi Answer on</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer 已開啟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="154"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="222"/>
         <source>new DXCC on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>此波段的新 DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="156"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="224"/>
         <source>worked</source>
-        <translation type="unfinished"></translation>
+        <translation>已通聯</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="516"/>
         <source>wait</source>
-        <translation type="unfinished"></translation>
+        <translation>等待</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="516"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="574"/>
         <source>report</source>
-        <translation type="unfinished"></translation>
+        <translation>報告</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="524"/>
@@ -15525,175 +15766,180 @@ Send Claude the file:
 Step: %4 · try %5 of %6
 Last message sent: %7
 Click: select · right click: close, repeat, back to queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Slot %1:%2%3
+步驟:%4 · 第 %5 次嘗試,共 %6 次
+最後發送的訊息:%7
+點擊:選取 · 右鍵:結束、重複、放回佇列</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="554"/>
         <source>queue %1 · %2</source>
-        <translation type="unfinished"></translation>
+        <translation>佇列 %1 · %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="556"/>
         <source>In queue, position %1: %2
 %3 dB · %4 Hz%5%6
 Click: select · right click: answer now, remove</source>
-        <translation type="unfinished"></translation>
+        <translation>在佇列中,第 %1 位:%2
+%3 dB · %4 Hz%5%6
+點擊:選取 · 右鍵:立即回應、移除</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="573"/>
         <source>▶ slot %1 %2 %3 · try %4/%5</source>
-        <translation type="unfinished"></translation>
+        <translation>▶ slot %1 %2 %3 · 嘗試 %4/%5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="574"/>
         <source>closing</source>
-        <translation type="unfinished"></translation>
+        <translation>結束中</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="581"/>
         <source>▶ %1  slot 1 · try %2/%3</source>
-        <translation type="unfinished"></translation>
+        <translation>▶ %1  slot 1 · 嘗試 %2/%3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="612"/>
         <source>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer active&lt;/b&gt; · %1 slots of %2 in use · in queue &lt;b&gt;%3&lt;/b&gt; · QSOs in this session %4 · power per slot %5 dB</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer 啟用中&lt;/b&gt; · 使用中 slot %1/%2 · 佇列中 &lt;b&gt;%3&lt;/b&gt; · 本次 QSO 數 %4 · 每個 slot 功率 %5 dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="615"/>
         <source>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer active&lt;/b&gt; · in queue &lt;b&gt;%1&lt;/b&gt; · QSOs in this session %2 · 1 slot (LZ2HV limits, FT8 Activity or 1 chosen)</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer 啟用中&lt;/b&gt; · 佇列中 &lt;b&gt;%1&lt;/b&gt; · 本次 QSO 數 %2 · 1 個 slot(LZ2HV 限制、FT8 Activity 或選擇了 1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="620"/>
         <source>Queue empty: CQ follows after the RR73 (Halt to stop)</source>
-        <translation type="unfinished"></translation>
+        <translation>佇列已空:RR73 之後接著 CQ(按 Halt 停止)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="625"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>TX 已停止(Halt、watchdog 或錯誤):按「啟用 TX」從 CQ 重新開始</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1102"/>
         <source>Close the slot of %1</source>
-        <translation type="unfinished"></translation>
+        <translation>結束 %1 的 slot</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1103"/>
         <source>Repeat (tries start again)</source>
-        <translation type="unfinished"></translation>
+        <translation>重複(嘗試次數重新計算)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1104"/>
         <source>Back to the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>放回佇列</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1153"/>
         <source>Answer %1 now</source>
-        <translation type="unfinished"></translation>
+        <translation>立即回應 %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1154"/>
         <source>Remove from the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>從佇列移除</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="88"/>
         <source>Not checked yet</source>
-        <translation type="unfinished"></translation>
+        <translation>尚未檢查</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="143"/>
         <source>Automatic updates are only available on Windows</source>
-        <translation type="unfinished"></translation>
+        <translation>自動更新僅適用於 Windows</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="160"/>
         <source>Checking GitHub…</source>
-        <translation type="unfinished"></translation>
+        <translation>正在檢查 GitHub…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="179"/>
         <source>The GitHub token is not valid or has expired</source>
-        <translation type="unfinished"></translation>
+        <translation>GitHub token 無效或已過期</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="180"/>
         <source>GitHub not reachable: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>無法連線 GitHub:%1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="215"/>
         <source>Up to date among public versions; test versions need the GitHub token</source>
-        <translation type="unfinished"></translation>
+        <translation>公開版本已是最新;測試版本需要 GitHub token</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="216"/>
         <source>Up to date (%1), checked at %2</source>
-        <translation type="unfinished"></translation>
+        <translation>已是最新(%1),檢查於 %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="222"/>
         <location filename="../widgets/NbmUpdater.cpp" line="289"/>
         <source>Version %1 ready: NBMODES restarts by itself when you are not transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>版本 %1 已就緒:NBMODES 會在您未發射時自動重新啟動</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="226"/>
         <source>Downloading %1…</source>
-        <translation type="unfinished"></translation>
+        <translation>正在下載 %1…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="263"/>
         <source>Download of %1 failed: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>下載 %1 失敗:%2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="272"/>
         <source>Package %1 discarded: checksum does not match</source>
-        <translation type="unfinished"></translation>
+        <translation>已捨棄套件 %1:校驗碼不符</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="281"/>
         <source>Package %1 not valid: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>套件 %1 無效:%2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="377"/>
         <source>The folder %1 is not writable: install once by hand a version from rc4r on, then updates are silent</source>
-        <translation type="unfinished"></translation>
+        <translation>資料夾 %1 無法寫入:請手動安裝一次 rc4r 或更新的版本,之後即可靜默更新</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="383"/>
         <source>Version %1 ready: waiting until the other NBMODES windows are closed</source>
-        <translation type="unfinished"></translation>
+        <translation>版本 %1 已就緒:等待其他 NBMODES 視窗關閉</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="412"/>
         <source>Cannot write the update script</source>
-        <translation type="unfinished"></translation>
+        <translation>無法寫入更新指令碼</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="421"/>
         <source>Cannot start the update script</source>
-        <translation type="unfinished"></translation>
+        <translation>無法啟動更新指令碼</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="446"/>
         <source>Updated from %1 to %2</source>
-        <translation type="unfinished"></translation>
+        <translation>已從 %1 更新至 %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="463"/>
         <source>Update to %1 failed twice: it will not be retried (see the verbose log)</source>
-        <translation type="unfinished"></translation>
+        <translation>更新至 %1 已失敗兩次:將不再重試(請見詳細記錄)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="467"/>
         <source>Update to %1 did not complete: retrying</source>
-        <translation type="unfinished"></translation>
+        <translation>更新至 %1 未完成:重試中</translation>
     </message>
 </context>
 <context>
@@ -15707,7 +15953,7 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/messageaveraging.ui" line="29"/>
         <source>   UTC  Sync    DT  Freq   </source>
-        <translation></translation>
+        <translation>   UTC  Sync    DT  Freq   </translation>
     </message>
 </context>
 <context>
@@ -15767,7 +16013,7 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../MultiSettings.cpp" line="687"/>
         <source>Confirm overwrite of all values for configuration &quot;%1&quot; with values from &quot;%2&quot;?</source>
-        <translation>確認覆蓋設定 &quot;%1&quot; 的設定值, 以及來自 &quot;%2&quot;的設定值?</translation>
+        <translation>確認以「%2」的值覆寫設定「%1」的所有值?</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="732"/>
@@ -15777,7 +16023,7 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../MultiSettings.cpp" line="733"/>
         <source>Confirm reset to default values for configuration &quot;%1&quot;?</source>
-        <translation>確認重置為設定預設值 &quot;%1&quot;?</translation>
+        <translation>確認將設定「%1」重設為預設值?</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="819"/>
@@ -15813,17 +16059,17 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="95"/>
         <source>No QSO table found in the database</source>
-        <translation type="unfinished"></translation>
+        <translation>資料庫中找不到 QSO 資料表</translation>
     </message>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="183"/>
         <source>The Qt MySQL driver (QMYSQL) is not available, so CQRLOG&apos;s embedded database cannot be read here. In CQRLOG use File → Export → ADIF and import the .adi file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Qt MySQL 驅動程式(QMYSQL)無法使用,因此無法在此讀取 CQRLOG 的內嵌資料庫。請在 CQRLOG 中使用 File → Export → ADIF,再匯入 .adi 檔案。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="219"/>
         <source>(CQRLOG must be open, or export to ADIF and import the .adi instead.)</source>
-        <translation type="unfinished"></translation>
+        <translation>(CQRLOG 必須開啟,或改為匯出 ADIF 並匯入 .adi 檔。)</translation>
     </message>
 </context>
 <context>
@@ -15849,12 +16095,12 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../Transceiver/OmniRigTransceiver.cpp" line="739"/>
         <source>OmniRig: don&apos;t know how to set rig frequency</source>
-        <translation>OmniRig:無法設置無線電設備頻率</translation>
+        <translation>OmniRig:不知道如何設定電台頻率</translation>
     </message>
     <message>
         <location filename="../Transceiver/OmniRigTransceiver.cpp" line="359"/>
         <source>OmniRig COM/OLE error: %1 at %2: %3 (%4)</source>
-        <translation>OmniRig COM/OLE 錯誤: %1 at %2: %3 (%4)</translation>
+        <translation>OmniRig COM/OLE 錯誤:%1 於 %2:%3 (%4)</translation>
     </message>
 </context>
 <context>
@@ -15875,7 +16121,7 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../Network/LotWUsers.cpp" line="101"/>
         <source>Failed to read LotW users CSV file: &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>無法讀取 LotW 使用者 CSV 檔案: &apos;%1&apos;</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="56"/>
@@ -15890,7 +16136,7 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../WFPalette.cpp" line="85"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; invalid triplet.</source>
-        <translation>讀取瀑布調色板檔案時錯誤 &quot;%1:%2&quot; 無效的檔案.</translation>
+        <translation>讀取瀑布圖調色盤檔案 &quot;%1:%2&quot; 時錯誤:無效的三元組.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="97"/>
@@ -15900,7 +16146,7 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../WFPalette.cpp" line="105"/>
         <source>Error opening waterfall palette file &quot;%1&quot;: %2.</source>
-        <translation>讀取瀑布調色板檔案時錯誤 &quot;%1&quot;: %2.</translation>
+        <translation>開啟瀑布圖調色盤檔案 &quot;%1&quot; 時錯誤:%2.</translation>
     </message>
     <message>
         <source>Error writing waterfall palette file &quot;%1&quot;: %2.</source>
@@ -15909,327 +16155,327 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="74"/>
         <source>SDRangel: UDP port %1 busy (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel:UDP 連接埠 %1 已被占用(%2)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="154"/>
         <source>SDRangel running (API %1%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel 執行中(API %1%2)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="177"/>
         <source>SDRangel not answering on API %1 (start it, or set the program/script in File or DLL)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel 在 API %1 上沒有回應(請啟動它,或在「檔案或 DLL」中指定程式/指令碼)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="178"/>
         <source>SDRangel not answering on API %1 after starting the script</source>
-        <translation type="unfinished"></translation>
+        <translation>啟動指令碼後 SDRangel 在 API %1 上仍沒有回應</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="193"/>
         <source>no receiving device in SDRangel device set 0 (choose it in SDRangel and save the configuration)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel device set 0 中沒有接收裝置(請在 SDRangel 中選擇並儲存設定)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="200"/>
         <source>%1: centre frequency not accepted</source>
-        <translation type="unfinished"></translation>
+        <translation>%1:中心頻率未被接受</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="207"/>
         <source>device %1 not started</source>
-        <translation type="unfinished"></translation>
+        <translation>裝置 %1 未啟動</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="211"/>
         <source>device %1 started</source>
-        <translation type="unfinished"></translation>
+        <translation>裝置 %1 已啟動</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="247"/>
         <source>UDP Sink channel not configured</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP Sink 通道未設定</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="251"/>
         <source>UDP Sink channel, I/Q 48 kHz on %1 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP Sink 通道,I/Q 48 kHz,於 %1 MHz</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="261"/>
         <source>UDP Sink channel not created (plugin missing in SDRangel?)</source>
-        <translation type="unfinished"></translation>
+        <translation>未建立 UDP Sink 通道(SDRangel 缺少外掛?)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="292"/>
         <source>I/Q over UDP arriving (port %1)</source>
-        <translation type="unfinished"></translation>
+        <translation>正在接收 UDP I/Q(連接埠 %1)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="305"/>
         <source>UDP: no packets for 5 s</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP:已 5 秒沒有封包</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="35"/>
         <source>none</source>
-        <translation type="unfinished"></translation>
+        <translation>無</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="164"/>
         <source>Monitor %1: %2×%3 pixels, system scale %4%</source>
-        <translation type="unfinished"></translation>
+        <translation>螢幕 %1:%2×%3 像素,系統縮放 %4%</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="188"/>
         <source>%1 adapts to this computer</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 會自動適應這台電腦</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="199"/>
         <source>%1 has adjusted itself to this computer</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 已自動調整以適應這台電腦</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="205"/>
         <source>Processor: %1, %2 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>處理器:%1,%2 個執行緒</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="206"/>
         <source>System: %1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>系統:%1(%2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="207"/>
         <source>Memory: %1 GB</source>
-        <translation type="unfinished"></translation>
+        <translation>記憶體:%1 GB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="210"/>
         <source>not detected</source>
-        <translation type="unfinished"></translation>
+        <translation>未偵測到</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="211"/>
         <source>, %1 MB dedicated</source>
-        <translation type="unfinished"></translation>
+        <translation>,%1 MB 專用</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="212"/>
         <source>, %1 MB shared</source>
-        <translation type="unfinished"></translation>
+        <translation>,%1 MB 共用</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="214"/>
         <source>, current load %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>,目前負載 %1%</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="215"/>
         <source>Graphics card: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>顯示卡:%1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="219"/>
         <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 解碼器:superldpc,快速 AVX2 版本</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
         <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 解碼器:superldpc,適用無 AVX2 處理器的 SSE2 版本(解碼結果相同,稍慢)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="222"/>
         <source>Multithread FT8 decoder: %1 of %2 threads, to avoid using too much memory</source>
-        <translation type="unfinished"></translation>
+        <translation>多執行緒 FT8 解碼器:使用 %1 / %2 個執行緒,以免占用過多記憶體</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
         <source>Multithread FT8 decoder: all %1 available threads</source>
-        <translation type="unfinished"></translation>
+        <translation>多執行緒 FT8 解碼器:使用全部 %1 個可用執行緒</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="224"/>
         <source>Memory: audio buffers allocated only when needed; chat, aircraft and satellites loaded only when you open their window</source>
-        <translation type="unfinished"></translation>
+        <translation>記憶體:音訊緩衝區僅在需要時配置;聊天、飛機和衛星資料僅在開啟其視窗時載入</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="225"/>
         <source>Interface: operating system scale for each monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>介面:每個螢幕使用作業系統的縮放比例</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="229"/>
         <source>Waterfall and spectrum: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>瀑布圖和頻譜:%1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="230"/>
         <source>If free RAM drops below 500 MB: first the waterfall goes back to the CPU, then fewer FT8 threads, then G7VRD pauses</source>
-        <translation type="unfinished"></translation>
+        <translation>若可用 RAM 低於 500 MB:先將瀑布圖改回 CPU 繪製,再減少 FT8 執行緒,最後暫停 G7VRD</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="233"/>
         <source>On %1 some recent network functions may not be available</source>
-        <translation type="unfinished"></translation>
+        <translation>在 %1 上,部分較新的網路功能可能無法使用</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="245"/>
         <source>What I found</source>
-        <translation type="unfinished"></translation>
+        <translation>偵測結果</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="246"/>
         <source>How I adjusted</source>
-        <translation type="unfinished"></translation>
+        <translation>調整方式</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="247"/>
         <source>You can change these choices in Configuration: your choices always take precedence. This notice reappears only if the computer or the monitors change.</source>
-        <translation type="unfinished"></translation>
+        <translation>您可以在「設定」中變更這些選擇:您的選擇永遠優先。只有在電腦或螢幕變更時才會再次顯示此通知。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="251"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>確定</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="262"/>
         <source>Closing the program</source>
-        <translation type="unfinished"></translation>
+        <translation>關閉程式</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="273"/>
         <source>Do you want to close %1?</source>
-        <translation type="unfinished"></translation>
+        <translation>要關閉 %1 嗎?</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="276"/>
         <source>Thank you for using me: I hope I was useful.</source>
-        <translation type="unfinished"></translation>
+        <translation>感謝您的使用:希望我對您有所幫助。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="286"/>
         <source>Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>是</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="287"/>
         <source>No</source>
-        <translation type="unfinished"></translation>
+        <translation>否</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="224"/>
         <source>drawn by the CPU (your choice)</source>
-        <translation type="unfinished"></translation>
+        <translation>由 CPU 繪製(您的選擇)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="225"/>
         <source>drawn by the CPU: OpenGL not available</source>
-        <translation type="unfinished"></translation>
+        <translation>由 CPU 繪製:OpenGL 無法使用</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="226"/>
         <source>drawn by the GPU (your choice)</source>
-        <translation type="unfinished"></translation>
+        <translation>由 GPU 繪製(您的選擇)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="227"/>
         <source>drawn by the CPU: only a software graphics driver is present</source>
-        <translation type="unfinished"></translation>
+        <translation>由 CPU 繪製:僅有軟體繪圖驅動程式</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
-        <translation type="unfinished"></translation>
+        <translation>由 CPU 繪製:RAM 少於 3 GB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="231"/>
         <source>drawn by the CPU: the GPU is already %1% busy</source>
-        <translation type="unfinished"></translation>
+        <translation>由 CPU 繪製:GPU 已有 %1% 負載</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="232"/>
         <source>drawn by the GPU (OpenGL)</source>
-        <translation type="unfinished"></translation>
+        <translation>由 GPU 繪製(OpenGL)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="32"/>
         <source>aircraft in the common volume now</source>
-        <translation type="unfinished"></translation>
+        <translation>目前在共同空域內的飛機</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="33"/>
         <source>aircraft within 3 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>3 分鐘內到達的飛機</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="34"/>
         <source>aircraft aligned with the path but not high enough</source>
-        <translation type="unfinished"></translation>
+        <translation>與路徑對齊但高度不足的飛機</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="181"/>
         <source>met.</source>
-        <translation type="unfinished"></translation>
+        <translation>流星</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="181"/>
         <source>air.</source>
-        <translation type="unfinished"></translation>
+        <translation>飛機</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="194"/>
         <source>waiting for audio (MSK144, monitor on)</source>
-        <translation type="unfinished"></translation>
+        <translation>等待音訊(MSK144,監聽已開啟)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="105"/>
         <source>priority queue %1</source>
-        <translation type="unfinished"></translation>
+        <translation>優先佇列 %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="115"/>
         <source>calls me, %1 km</source>
-        <translation type="unfinished"></translation>
+        <translation>呼叫我,%1 km</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="115"/>
         <source>calls me</source>
-        <translation type="unfinished"></translation>
+        <translation>呼叫我</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="126"/>
         <source>new DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>新 DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="130"/>
         <source>new grid on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>此波段的新網格</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="130"/>
         <source>new on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>此波段新電台</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="134"/>
         <source>farthest, %1 km</source>
-        <translation type="unfinished"></translation>
+        <translation>最遠,%1 km</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="257"/>
         <source>Receive level in MS modes: adjust Vol RX (or the radio&apos;s volume) until the noise sits at 0 dB, with the radio&apos;s AGC off</source>
-        <translation type="unfinished"></translation>
+        <translation>MS 模式的接收電平:調整 Vol RX(或電台音量),直到雜訊位於 0 dB,並關閉電台的 AGC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1681"/>
         <source>CPU load</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU 負載</translation>
     </message>
 </context>
 <context>
@@ -16237,24 +16483,26 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="26"/>
         <source>WSJT-X Popup</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X 彈出視窗</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="44"/>
         <source>TextLabel</source>
-        <translation type="unfinished"></translation>
+        <translation>文字標籤</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="72"/>
         <source>Reply 
 Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>回覆 
+是</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="92"/>
         <source>Reply 
 No</source>
-        <translation type="unfinished"></translation>
+        <translation>回覆 
+否</translation>
     </message>
 </context>
 <context>
@@ -16263,57 +16511,57 @@ No</source>
         <location filename="../widgets/QSYMessageCreator.ui" line="32"/>
         <source>Message Creator</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>創建訊息</translation>
+        <translation>訊息建立器</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="87"/>
         <source>HF</source>
-        <translation type="unfinished"></translation>
+        <translation>HF</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="143"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1042"/>
         <source>SSB</source>
-        <translation type="unfinished"></translation>
+        <translation>SSB</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="161"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1060"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1937"/>
         <source>CW</source>
-        <translation type="unfinished"></translation>
+        <translation>CW</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="176"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1075"/>
         <source>FM</source>
-        <translation type="unfinished"></translation>
+        <translation>FM</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="191"/>
         <source>FST4</source>
-        <translation type="unfinished"></translation>
+        <translation>FST4</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="206"/>
         <source>FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>FT4</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="221"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1090"/>
         <source>FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="236"/>
         <source>JT9</source>
-        <translation type="unfinished"></translation>
+        <translation>JT9</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="251"/>
         <source>JT65</source>
-        <translation type="unfinished"></translation>
+        <translation>JT65</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="274"/>
@@ -16321,12 +16569,12 @@ No</source>
         <location filename="../widgets/QSYMessageCreator.ui" line="1772"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="2131"/>
         <source>Message</source>
-        <translation type="unfinished">訊息</translation>
+        <translation>訊息</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="367"/>
         <source>630 M</source>
-        <translation type="unfinished"></translation>
+        <translation>630 米</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="385"/>
@@ -16337,52 +16585,52 @@ No</source>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="400"/>
         <source>80 M</source>
-        <translation type="unfinished"></translation>
+        <translation>80 米</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="415"/>
         <source>60 M</source>
-        <translation type="unfinished"></translation>
+        <translation>60 米</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="430"/>
         <source>40 M</source>
-        <translation type="unfinished"></translation>
+        <translation>40 米</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="445"/>
         <source>30 M</source>
-        <translation type="unfinished"></translation>
+        <translation>30 米</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="460"/>
         <source>20 M</source>
-        <translation type="unfinished"></translation>
+        <translation>20 米</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="475"/>
         <source>17 M</source>
-        <translation type="unfinished"></translation>
+        <translation>17 米</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="490"/>
         <source>15 M</source>
-        <translation type="unfinished"></translation>
+        <translation>15 米</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="505"/>
         <source>12 M</source>
-        <translation type="unfinished"></translation>
+        <translation>12 米</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="520"/>
         <source>28 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>28 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="538"/>
         <source>29 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>29 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="553"/>
@@ -16397,7 +16645,7 @@ No</source>
         <location filename="../widgets/QSYMessageCreator.ui" line="726"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1958"/>
         <source>Band</source>
-        <translation type="unfinished">波段</translation>
+        <translation>波段</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="614"/>
@@ -16412,7 +16660,7 @@ No</source>
         <location filename="../widgets/QSYMessageCreator.ui" line="1265"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1747"/>
         <source>kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>kHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="659"/>
@@ -16420,138 +16668,139 @@ No</source>
         <location filename="../widgets/QSYMessageCreator.ui" line="1728"/>
         <source>Send
 Message</source>
-        <translation type="unfinished"></translation>
+        <translation>發送
+訊息</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="691"/>
         <source>VHF</source>
-        <translation type="unfinished"></translation>
+        <translation>VHF</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="792"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1502"/>
         <source>50 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>50 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="810"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1520"/>
         <source>144 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>144 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="825"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1535"/>
         <source>222 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>222 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="840"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1550"/>
         <source>432 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>432 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="855"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1565"/>
         <source>902 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>902 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="870"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1580"/>
         <source>903 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>903 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="885"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1595"/>
         <source>1296 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>1296 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="900"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1610"/>
         <source>2304 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>2304 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="915"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1625"/>
         <source>3400 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>3400 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="930"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1640"/>
         <source>5760 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>5760 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="945"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1655"/>
         <source>10368 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>10368 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="960"/>
         <source>24192 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>24192 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="982"/>
         <source>40 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>40 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1000"/>
         <source>70 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>70 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1105"/>
         <source>MSK144</source>
-        <translation type="unfinished"></translation>
+        <translation>MSK144</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1305"/>
         <source>FM MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>FM MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1422"/>
         <source>EME</source>
-        <translation type="unfinished"></translation>
+        <translation>EME</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1670"/>
         <source>24048 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>24048 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1859"/>
         <source>Q65-30B</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-30B</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1877"/>
         <source>Q65-60C</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-60C</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1892"/>
         <source>Q65-60D</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-60D</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1907"/>
         <source>Q65-60E</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-60E</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1922"/>
         <source>Q65-120D</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-120D</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1969"/>
@@ -16580,7 +16829,7 @@ Message</source>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2044"/>
         <source>You are transmitting in the wrong time slot</source>
-        <translation type="unfinished"></translation>
+        <translation>您在錯誤的時段發射</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2051"/>
@@ -16592,13 +16841,13 @@ Message</source>
         <location filename="../widgets/QSYMessageCreator.ui" line="2058"/>
         <source>Your audio is distorted</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>您的音頻失真了</translation>
+        <translation>您的音訊失真了</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2065"/>
         <source>Your transmitter is overmodulated</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>您的發射機被過度調制了</translation>
+        <translation>您的發射機過度調變了</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2072"/>
@@ -16610,7 +16859,7 @@ Message</source>
         <location filename="../widgets/QSYMessageCreator.ui" line="2079"/>
         <source>Please transmit above 1000 Hz</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>請在1000赫茲以上發送</translation>
+        <translation>請在 1000 Hz 以上發射</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2086"/>
@@ -16633,13 +16882,13 @@ Message</source>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2107"/>
         <source>You are transmitting on top of a rare DX station</source>
-        <translation type="unfinished"></translation>
+        <translation>您正在一個稀有 DX 電台的頻率上發射</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2114"/>
         <source>Please QSL via LoTW</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>請 QSL 經過 LoTW</translation>
+        <translation>請透過 LoTW QSL</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2198"/>
@@ -16650,7 +16899,7 @@ Message</source>
     <message>
         <location filename="../widgets/QSYMessageCreator.cpp" line="35"/>
         <source>MessageCreator</source>
-        <translation type="unfinished"></translation>
+        <translation>訊息建立器</translation>
     </message>
 </context>
 <context>
@@ -16658,17 +16907,17 @@ Message</source>
     <message>
         <location filename="../widgets/qsymonitor.ui" line="32"/>
         <source>QSYMonitor</source>
-        <translation type="unfinished"></translation>
+        <translation>QSY 監視器</translation>
     </message>
     <message>
         <location filename="../widgets/qsymonitor.ui" line="60"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>清除</translation>
     </message>
     <message>
         <location filename="../widgets/qsymonitor.cpp" line="24"/>
         <source>QSY Monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>QSY 監視器</translation>
     </message>
 </context>
 <context>
@@ -16676,107 +16925,107 @@ Message</source>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="38"/>
         <source>Timed out waiting for the full receive handoff. </source>
-        <translation type="unfinished"></translation>
+        <translation>等待完整接收交接逾時。 </translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="78"/>
         <source>Required FT8 or monitoring control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到必要的 FT8 或監聽控制項。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="96"/>
         <source>Unable to configure ordinary FT8 final start.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法設定一般 FT8 最終啟動。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="108"/>
         <source>GUI consumed audio during the withheld second.</source>
-        <translation type="unfinished"></translation>
+        <translation>GUI 在保留的那一秒內消耗了音訊。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="110"/>
         <source>Backlog did not commit losslessly with a partial tail.</source>
-        <translation type="unfinished"></translation>
+        <translation>含部分尾段的積壓資料未能無損提交。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="114"/>
         <source>Partial tail was not delivered exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>部分尾段未恰好傳遞一次。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="117"/>
         <source>Repeated flush duplicated the partial tail.</source>
-        <translation type="unfinished"></translation>
+        <translation>重複清空造成部分尾段重複。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="127"/>
         <source>A was rejected or a final was submitted by 14.05 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>A 被拒絕,或在 14.05 秒前已提交最終結果。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="134"/>
         <source>Obsolete A entered DSP or submitted a final pass.</source>
-        <translation type="unfinished"></translation>
+        <translation>過時的 A 進入了 DSP 或提交了最終處理。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="140"/>
         <source>B did not begin with its first complete block at zero.</source>
-        <translation type="unfinished"></translation>
+        <translation>B 未從零位置的第一個完整區塊開始。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="144"/>
         <source>B stopped advancing after rollover.</source>
-        <translation type="unfinished"></translation>
+        <translation>B 在換週期後停止前進。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="152"/>
         <source>Delayed A/B handoff did not reject A and commit B.</source>
-        <translation type="unfinished"></translation>
+        <translation>延遲的 A/B 交接未拒絕 A 並提交 B。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="156"/>
         <source>All three receive handoff stages passed.</source>
-        <translation type="unfinished"></translation>
+        <translation>三個接收交接階段全部通過。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="172"/>
         <source>scenario=%1 capture=%2 epoch=%3 obsolete=%4 committed=%5 accepted=%6 rejected=%7 rejected-end=%8 final-submissions=%9 generation=%10</source>
-        <translation type="unfinished"></translation>
+        <translation>scenario=%1 capture=%2 epoch=%3 obsolete=%4 committed=%5 accepted=%6 rejected=%7 rejected-end=%8 final-submissions=%9 generation=%10</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="196"/>
         <source>Unable to command the audio fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法控制音訊測試裝置。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="209"/>
         <source>Capture checkpoint failed: acknowledged=%1 error=%2</source>
-        <translation type="unfinished"></translation>
+        <translation>擷取檢查點失敗:acknowledged=%1 error=%2</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="223"/>
         <source>%1 range=[%2,%3) epoch=%4</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 range=[%2,%3) epoch=%4</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="230"/>
         <source>Current-period audio was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>目前週期的音訊被拒絕。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="232"/>
         <source>Rejected A ranges lost their epoch or continuity.</source>
-        <translation type="unfinished"></translation>
+        <translation>被拒絕的 A 範圍遺失了 epoch 或連續性。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="240"/>
         <source>Accepted ranges changed epoch, duplicated, or skipped samples.</source>
-        <translation type="unfinished"></translation>
+        <translation>已接受範圍的 epoch 改變,或樣本重複或被跳過。</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="246"/>
         <source>Committed sample %1 was %2, expected %3.</source>
-        <translation type="unfinished"></translation>
+        <translation>已提交樣本 %1 為 %2,預期為 %3。</translation>
     </message>
 </context>
 <context>
@@ -16797,9 +17046,9 @@ Message</source>
 &quot;%1&quot;
 to: &quot;%2&quot;
 Error(%3): %4</source>
-        <translation>無法重命名檔案:
+        <translation>無法重新命名檔案:
 &quot;%1&quot;
-到: &quot;%2&quot;
+為: &quot;%2&quot;
 錯誤(%3): %4</translation>
     </message>
     <message>
@@ -16821,17 +17070,18 @@ Error(%3): %4</source>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="136"/>
         <source>SSL/TLS support not installed, cannot fetch:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>未安裝 SSL/TLS 支援,無法擷取:
+&quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="200"/>
         <source>Too many redirects: %1</source>
-        <translation>太多重新定向: %1</translation>
+        <translation>重新導向次數過多: %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="212"/>
         <source>Redirect not followed: %1</source>
-        <translation>未遵循重新定向:%1</translation>
+        <translation>未遵循重新導向: %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="241"/>
@@ -16918,32 +17168,32 @@ Error(%2): %3</source>
     <message>
         <location filename="../Audio/soundin.cpp" line="47"/>
         <source>An error opening the audio input device has occurred.</source>
-        <translation>開啟音頻輸入設備時錯誤.</translation>
+        <translation>開啟音訊輸入裝置時發生錯誤.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="53"/>
         <source>An error occurred during read from the audio input device.</source>
-        <translation>從音頻輸入設備讀取時錯誤.</translation>
+        <translation>從音訊輸入裝置讀取時發生錯誤.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="59"/>
         <source>Non-recoverable error, audio input device not usable at this time.</source>
-        <translation>不可恢復的錯誤, 音頻輸入設備此時不可用.</translation>
+        <translation>無法復原的錯誤,音訊輸入裝置目前無法使用.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="123"/>
         <source>Requested input audio format is not valid.</source>
-        <translation>請求輸入的音頻格式無效.</translation>
+        <translation>要求的輸入音訊格式無效.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="131"/>
         <source>Requested input audio format is not supported on device.</source>
-        <translation>設備不支援請求輸入的音頻格式.</translation>
+        <translation>裝置不支援要求的輸入音訊格式.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="168"/>
         <source>Failed to initialize audio sink device</source>
-        <translation>無法初始化音頻接收設備</translation>
+        <translation>無法初始化音訊接收裝置</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="208"/>
@@ -16981,32 +17231,32 @@ Error(%2): %3</source>
     <message>
         <location filename="../Audio/soundout.cpp" line="106"/>
         <source>An error opening the audio output device has occurred.</source>
-        <translation>開啟音頻輸出設備時錯誤.</translation>
+        <translation>開啟音訊輸出裝置時發生錯誤.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="110"/>
         <source>An error occurred during write to the audio output device.</source>
-        <translation>寫入音頻輸出設備期間錯誤.</translation>
+        <translation>寫入音訊輸出裝置時發生錯誤.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="114"/>
         <source>Audio data not being fed to the audio output device fast enough.</source>
-        <translation>音頻數據未以足夠快的速度饋送到音頻輸出設備.</translation>
+        <translation>音訊資料送往音訊輸出裝置的速度不夠快.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="118"/>
         <source>Non-recoverable error, audio output device not usable at this time.</source>
-        <translation>不可恢復錯誤, 音頻輸出設備此時不可用.</translation>
+        <translation>無法復原的錯誤,音訊輸出裝置目前無法使用.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="164"/>
         <source>Requested output audio format is not valid.</source>
-        <translation>請求的輸出音頻格式無效.</translation>
+        <translation>要求的輸出音訊格式無效.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="168"/>
         <source>Requested output audio format is not supported on device.</source>
-        <translation>設備不支援請求輸出的音頻格式.</translation>
+        <translation>裝置不支援要求的輸出音訊格式.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="208"/>
@@ -17016,7 +17266,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Audio/soundout.cpp" line="377"/>
         <source>No audio output stream is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>沒有作用中的音訊輸出串流。</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="424"/>
@@ -17054,12 +17304,12 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/SplashScreen.cpp" line="35"/>
         <source>NBMODES-IC8TEM — Welcome</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-IC8TEM — 歡迎</translation>
     </message>
     <message>
         <location filename="../widgets/SplashScreen.cpp" line="38"/>
         <source>NBMODES-IC8TEM startup information. Esc to close.</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES-IC8TEM 啟動資訊。按 Esc 關閉。</translation>
     </message>
 </context>
 <context>
@@ -17077,7 +17327,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.cpp" line="616"/>
         <source>&amp;Offset (MHz):</source>
-        <translation>偏移 (M&amp;Hz):</translation>
+        <translation>偏移 (MHz)(&amp;O):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="617"/>
@@ -17100,12 +17350,12 @@ Error(%2): %3</source>
     <message>
         <location filename="../models/StationList.cpp" line="385"/>
         <source>= RX</source>
-        <translation type="unfinished"></translation>
+        <translation>= RX</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="390"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation type="unfinished"></translation>
+        <translation>發射時的轉頻器偏移,與接收時不同時使用(搭配 Split Operation Rig 或 Fake It)。與 RX 偏移相同 = 同 RX。</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="413"/>
@@ -17130,7 +17380,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../models/StationList.cpp" line="438"/>
         <source>TX offset</source>
-        <translation type="unfinished"></translation>
+        <translation>TX 偏移</translation>
     </message>
 </context>
 <context>
@@ -17138,142 +17388,142 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="34"/>
         <source>Show frequencies already in my list</source>
-        <translation type="unfinished"></translation>
+        <translation>顯示已在我清單中的頻率</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="35"/>
         <source>New suggestions only</source>
-        <translation type="unfinished"></translation>
+        <translation>僅顯示新建議</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="36"/>
         <source>Show selected only</source>
-        <translation type="unfinished"></translation>
+        <translation>僅顯示已選取</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="40"/>
         <source>Add suggested frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>新增建議頻率</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="44"/>
         <source>Select the frequencies to add to your working list.</source>
-        <translation type="unfinished"></translation>
+        <translation>選取要加入工作清單的頻率。</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="47"/>
         <source>All bands</source>
-        <translation type="unfinished"></translation>
+        <translation>所有波段</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="48"/>
         <source>All modes</source>
-        <translation type="unfinished"></translation>
+        <translation>所有模式</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="49"/>
         <source>Filter suggested frequencies by band</source>
-        <translation type="unfinished"></translation>
+        <translation>依波段篩選建議頻率</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="50"/>
         <source>Filter suggested frequencies by mode</source>
-        <translation type="unfinished"></translation>
+        <translation>依模式篩選建議頻率</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="71"/>
         <source>Band:</source>
-        <translation type="unfinished"></translation>
+        <translation>波段:</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="74"/>
         <source>Mode:</source>
-        <translation type="unfinished"></translation>
+        <translation>模式:</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="83"/>
         <source>Suggested frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>建議頻率</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="84"/>
         <source>Check individual frequencies to add them to your working list.</source>
-        <translation type="unfinished"></translation>
+        <translation>勾選個別頻率以加入工作清單。</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="94"/>
         <source>Add selected</source>
-        <translation type="unfinished"></translation>
+        <translation>新增已選取</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>新增</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>波段</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>模式</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Region</source>
-        <translation type="unfinished"></translation>
+        <translation>區域</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
         <source>Dial frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>刻度頻率</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
         <source>Description</source>
-        <translation type="unfinished"></translation>
+        <translation>描述</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
         <source>Status</source>
-        <translation type="unfinished"></translation>
+        <translation>狀態</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="203"/>
         <source>Add %1 MHz, %2, %3</source>
-        <translation type="unfinished"></translation>
+        <translation>新增 %1 MHz,%2,%3</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="214"/>
         <source>Add selected (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>新增已選取(%1)</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="231"/>
         <source> MHz</source>
-        <translation type="unfinished"></translation>
+        <translation> MHz</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="233"/>
         <source>Already in your working list</source>
-        <translation type="unfinished"></translation>
+        <translation>已在您的工作清單中</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="234"/>
         <source>New</source>
-        <translation type="unfinished"></translation>
+        <translation>新</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="249"/>
         <source>No suggested frequencies match these filters.</source>
-        <translation type="unfinished"></translation>
+        <translation>沒有符合這些篩選條件的建議頻率。</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="250"/>
         <source>Your working list already contains every shipped frequency suggestion.</source>
-        <translation type="unfinished"></translation>
+        <translation>您的工作清單已包含所有內建的建議頻率。</translation>
     </message>
 </context>
 <context>
@@ -17282,7 +17532,7 @@ Error(%2): %3</source>
         <location filename="../Transceiver/TCITransceiver.cpp" line="179"/>
         <source>ConnectionRefused</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>連接被拒絕</translation>
+        <translation>連線被拒絕</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="180"/>
@@ -17300,7 +17550,7 @@ Error(%2): %3</source>
         <location filename="../Transceiver/TCITransceiver.cpp" line="182"/>
         <source>SocketAccess</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Socket訪問</translation>
+        <translation>Socket 存取錯誤</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="183"/>
@@ -17312,12 +17562,12 @@ Error(%2): %3</source>
         <location filename="../Transceiver/TCITransceiver.cpp" line="184"/>
         <source>SocketTimeout</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Socket超時</translation>
+        <translation>Socket 逾時</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="185"/>
         <source>DatagramTooLarge</source>
-        <translation type="unfinished"></translation>
+        <translation>資料包過大</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="186"/>
@@ -17329,7 +17579,7 @@ Error(%2): %3</source>
         <location filename="../Transceiver/TCITransceiver.cpp" line="187"/>
         <source>AddressInUse</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>位址在使用</translation>
+        <translation>位址已在使用中</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="188"/>
@@ -17358,25 +17608,25 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="192"/>
         <source>SslHandshakeFailed</source>
-        <translation type="unfinished"></translation>
+        <translation>SSL 交握失敗</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="193"/>
         <source>ProxyConnectionRefused</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>代理連接被拒絕</translation>
+        <translation>Proxy 連線被拒絕</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="194"/>
         <source>ProxyConnectionClosed</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>代理連接已關閉</translation>
+        <translation>Proxy 連線已關閉</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="195"/>
         <source>ProxyConnectionTimeout</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>代理連接超時</translation>
+        <translation>Proxy 連線逾時</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="196"/>
@@ -17406,7 +17656,7 @@ Error(%2): %3</source>
         <location filename="../Transceiver/TCITransceiver.cpp" line="200"/>
         <source>SslInvalidUserData</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>SSL無效用戶數據</translation>
+        <translation>SSL 無效的使用者資料</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="201"/>
@@ -17423,7 +17673,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="340"/>
         <source>UnknownSocketError</source>
-        <translation type="unfinished"></translation>
+        <translation>未知的 Socket 錯誤</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="341"/>
@@ -17434,7 +17684,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="516"/>
         <source>TCI connection closed during startup</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI 連線在啟動期間關閉</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="520"/>
@@ -17452,7 +17702,7 @@ Error(%2): %3</source>
         <location filename="../Transceiver/TCITransceiver.cpp" line="529"/>
         <source>TCI RX2 could not be enabled</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>TCI RX2  無法啟用</translation>
+        <translation>TCI RX2 無法啟用</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="537"/>
@@ -17472,35 +17722,35 @@ Error(%2): %3</source>
         <location filename="../Transceiver/TCITransceiver.cpp" line="762"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1743"/>
         <source>TCI sent an invalid VFO frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI 傳送了無效的 VFO 頻率</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1444"/>
         <source>TCI: not connected to the TCI server (ExpertSDR/Thetis): check the address and that TCI is enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI:未連線到 TCI 伺服器(ExpertSDR/Thetis):請檢查位址並確認已啟用 TCI</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1445"/>
         <source>TCI: the SDR program is not started (press Start/Power in ExpertSDR/Thetis)</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI:SDR 程式未啟動(請在 ExpertSDR/Thetis 中按 Start/Power)</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1446"/>
         <source>TCI: the SDR program is not ready yet</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI:SDR 程式尚未就緒</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1475"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1477"/>
         <source>TCI failed to set ptt</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>TCI 未能設定 ptt</translation>
+        <translation>TCI 無法設定 PTT</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1485"/>
         <source>TCI should use PTT via CAT</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>TCI 應通過 CAT 使用 PTT</translation>
+        <translation>TCI 應透過 CAT 使用 PTT</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1517"/>
@@ -17512,17 +17762,17 @@ Error(%2): %3</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1571"/>
         <source>TCI failed to enable split</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI 無法啟用 split</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1588"/>
         <source>TCI failed set txfreq</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI 設定 TX 頻率失敗</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1608"/>
         <source>TCI failed to disable split</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI 無法停用 split</translation>
     </message>
     <message>
         <source>TCI failed set mode</source>
@@ -17533,17 +17783,17 @@ Error(%2): %3</source>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1803"/>
         <source>TCI modulator not Idle</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>TCI 調製器不空閒</translation>
+        <translation>TCI 調變器非閒置</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1855"/>
         <source>TCI source commitment; playout evidence is protocol-send dead reckoning, not DAC confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI 來源已提交;播放依據為協定發送的推算(dead reckoning),並非 DAC 確認</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1925"/>
         <source>TCI WebSocket send progress; no radio DAC or RF playback confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI WebSocket 發送進度;無電台 DAC 或 RF 播放確認</translation>
     </message>
 </context>
 <context>
@@ -17559,162 +17809,162 @@ Error(%2): %3</source>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="37"/>
         <source>Timed out waiting for %1 WAV decoding.</source>
-        <translation type="unfinished"></translation>
+        <translation>等待 %1 WAV 解碼逾時。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="47"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>意外的對話視窗:%1</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="51"/>
         <source>Decoder backend failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器後端失敗:%1</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="62"/>
         <source>%1 decoding did not resume after the decoder restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器重新啟動後 %1 解碼未恢復。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="69"/>
         <source>Manual decoding did not start after the decoder restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器重新啟動後手動解碼未開始。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="73"/>
         <source>Decoder backend restarted during the test.</source>
-        <translation type="unfinished"></translation>
+        <translation>測試期間解碼器後端重新啟動。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="83"/>
         <source>%1 decode cycle was aborted.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 解碼週期被中止。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="90"/>
         <source>Unexpected %1 decode cycle %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>意外的 %1 解碼週期 %2。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="101"/>
         <source>A short silent %1 WAV displayed a stale decode: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>簡短的靜音 %1 WAV 顯示了過時的解碼:%2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="119"/>
         <source>Incorrect %1 UTC in displayed line: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>顯示行中的 %1 UTC 不正確:%2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="126"/>
         <source>The %1 message was absent from the decode display.</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼顯示中沒有 %1 訊息。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="141"/>
         <source>A WAV file and an expected message are required.</source>
-        <translation type="unfinished"></translation>
+        <translation>需要 WAV 檔案和預期訊息。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="165"/>
         <source>A required %1 GUI control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到必要的 %1 GUI 控制項。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="188"/>
         <source>The noise blanker control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到雜訊抑制器控制項。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="195"/>
         <source>The FST4 search controls were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到 FST4 搜尋控制項。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="202"/>
         <source>The FST4W frequency control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到 FST4W 頻率控制項。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="214"/>
         <source>Unable to configure ordinary %1A decoding.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法設定一般 %1A 解碼。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="226"/>
         <source>Unable to create the short WAV fixture directory.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法建立簡短 WAV 測試檔案目錄。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="236"/>
         <source>Unable to load the short %1 WAV: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>無法載入簡短 %1 WAV:%2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="249"/>
         <source>The WAV load controls were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到 WAV 載入控制項。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="259"/>
         <source>The short %1 WAV did not become ready for manual decoding.</source>
-        <translation type="unfinished"></translation>
+        <translation>簡短 %1 WAV 未就緒,無法手動解碼。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="276"/>
         <source>Manual decoding did not start for the short %1 WAV.</source>
-        <translation type="unfinished"></translation>
+        <translation>簡短 %1 WAV 的手動解碼未開始。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="285"/>
         <source>%1 monitoring was not ready to resume after WAV loading.</source>
-        <translation type="unfinished"></translation>
+        <translation>載入 WAV 後 %1 監聽未就緒,無法恢復。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="292"/>
         <source>%1 monitoring did not restore live decode controls.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 監聽未恢復即時解碼控制項。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="305"/>
         <source>%1 accepted a stale manual repeat after resuming live monitoring.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 在恢復即時監聽後接受了過時的手動重複。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="318"/>
         <source>Cycle %1 did not display the expected message: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>週期 %1 未顯示預期訊息:%2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="332"/>
         <source>%1 decoding did not return to an idle disk-data state.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 解碼未回到閒置的磁碟資料狀態。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="340"/>
         <source>Unable to start the %1 WAV load.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法開始載入 %1 WAV。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="379"/>
         <source>%1 accepted a repeat with an incompatible reception period.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 接受了接收週期不相容的重複。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="402"/>
         <source>Manual decoding did not start before the decoder restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器重新啟動前手動解碼未開始。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="407"/>
         <source>The decoder restart was refused.</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器重新啟動被拒絕。</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="412"/>
         <source>The decoder restart did not abort the active %1 cycle.</source>
-        <translation type="unfinished"></translation>
+        <translation>解碼器重新啟動未中止進行中的 %1 週期。</translation>
     </message>
 </context>
 <context>
@@ -17742,7 +17992,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/widegraph.ui" line="455"/>
         <source>Total power (dB)</source>
-        <translation>總功率 (分貝)</translation>
+        <translation>總功率 (dB)</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="488"/>
@@ -17765,7 +18015,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/widegraph.ui" line="644"/>
         <source> %</source>
-        <translation></translation>
+        <translation> %</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="647"/>
@@ -17789,7 +18039,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/widegraph.ui" line="414"/>
         <source>Ref Spec</source>
-        <translation>參考規格</translation>
+        <translation>參考頻譜</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="666"/>
@@ -17804,17 +18054,17 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/widegraph.ui" line="207"/>
         <source>Compression factor for frequency scale</source>
-        <translation>頻率刻度系數</translation>
+        <translation>頻率刻度壓縮係數</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="74"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;控制項&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="213"/>
         <source>Bins/Pixel  </source>
-        <translation>頻譜刻度  </translation>
+        <translation>Bins/像素  </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="262"/>
@@ -17831,7 +18081,7 @@ Error(%2): %3</source>
         <location filename="../widgets/widegraph.ui" line="275"/>
         <location filename="../widgets/widegraph.ui" line="279"/>
         <source>Off</source>
-        <translation>取消</translation>
+        <translation>關閉</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="284"/>
@@ -17866,17 +18116,17 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/widegraph.ui" line="411"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Apply a saved reference spectrum to flatten the received passband. Available after a reference spectrum has been measured.  (Not yet fully implemented.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;套用已儲存的參考頻譜，使接收通帶變得平坦。須先量測參考頻譜後才能使用。（尚未完全實作。）&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="423"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select data for spectral display&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;選擇用於頻譜顯示的數據&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;選擇頻譜顯示所用的資料&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="430"/>
         <source>Current</source>
-        <translation>當前</translation>
+        <translation>目前</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="435"/>
@@ -17901,12 +18151,12 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/widegraph.ui" line="140"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frequency at left edge of waterfall&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;波段在瀑布左邊緣顯示&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;瀑布圖左邊緣的頻率&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="143"/>
         <source> Hz</source>
-        <translation> 赫茲</translation>
+        <translation> Hz</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="146"/>
@@ -17921,7 +18171,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/widegraph.ui" line="241"/>
         <source>  Hz</source>
-        <translation>  赫茲</translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="244"/>
@@ -17941,60 +18191,60 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/widegraph.ui" line="569"/>
         <source>Waterfall zero</source>
-        <translation>瀑布零度</translation>
+        <translation>瀑布圖零點</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="606"/>
         <source>Spectrum zero</source>
-        <translation>頻譜零度</translation>
+        <translation>頻譜零點</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="36"/>
         <location filename="../widgets/widegraph.cpp" line="185"/>
         <location filename="../widgets/widegraph.cpp" line="187"/>
         <source>User Defined</source>
-        <translation>用戶定義</translation>
+        <translation>使用者定義</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="57"/>
         <source>Click: RX frequency&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;Right-click: TX DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+click: RX and TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Double-click: decode there (Deep)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: DF tolerance at maximum, centred at mid band</source>
-        <translation type="unfinished"></translation>
+        <translation>按一下：RX 頻率&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;按右鍵：TX DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+按一下：RX 與 TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;按兩下：在該處解碼 (Deep)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS：DF 容差設為最大，置於頻段中央</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="72"/>
         <location filename="../widgets/widegraph.cpp" line="93"/>
         <source>Spectrum</source>
-        <translation type="unfinished"></translation>
+        <translation>頻譜</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="74"/>
         <source>separate window · moves to a second monitor · position saved</source>
-        <translation type="unfinished"></translation>
+        <translation>獨立視窗 · 可移到第二台螢幕 · 位置會儲存</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="79"/>
         <source>Palette</source>
-        <translation type="unfinished"></translation>
+        <translation>調色盤</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="81"/>
         <source>Speed</source>
-        <translation type="unfinished"></translation>
+        <translation>速度</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="86"/>
         <source>Main window</source>
-        <translation type="unfinished"></translation>
+        <translation>主視窗</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="208"/>
         <source>Gain</source>
-        <translation type="unfinished"></translation>
+        <translation>增益</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="208"/>
         <source>Zero</source>
-        <translation type="unfinished"></translation>
+        <translation>零點</translation>
     </message>
     <message>
         <source>Wide Graph</source>
@@ -18028,183 +18278,183 @@ Error(%2): %3</source>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="663"/>
         <source>Repeated CALL (possible missing &lt;EOR&gt;); later fields ignored</source>
-        <translation type="unfinished"></translation>
+        <translation>重複的 CALL（可能缺少 &lt;EOR&gt;）；忽略之後的欄位</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="671"/>
         <source>Unterminated ADIF descriptor</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF 描述元未結束</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="686"/>
         <source>Unreadable ADIF field length; scanning resumes at the next descriptor</source>
-        <translation type="unfinished"></translation>
+        <translation>無法讀取 ADIF 欄位長度；從下一個描述元繼續掃描</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="692"/>
         <source>Malformed datatype suffix; declared payload length retained</source>
-        <translation type="unfinished"></translation>
+        <translation>資料型別後綴格式錯誤；保留宣告的內容長度</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="698"/>
         <source>Conflicting duplicate field; first readable value retained</source>
-        <translation type="unfinished"></translation>
+        <translation>重複欄位內容衝突；保留第一個可讀取的值</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="870"/>
         <source>Incomplete ADIF header or record</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF 檔頭或記錄不完整</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="871"/>
         <source>Unfinished tail not imported; end of file reached</source>
-        <translation type="unfinished"></translation>
+        <translation>未完成的結尾未匯入；已到達檔案結尾</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="877"/>
         <source>Header read with warnings</source>
-        <translation type="unfinished"></translation>
+        <translation>檔頭已讀取，但有警告</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="898"/>
         <source>Contact before the log reset time (FT8 Activity)</source>
-        <translation type="unfinished"></translation>
+        <translation>通聯早於日誌重設時間（FT8 Activity）</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="909"/>
         <source>Contact made with another callsign (log filter)</source>
-        <translation type="unfinished"></translation>
+        <translation>通聯使用的是其他呼號（日誌篩選）</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="927"/>
         <source>Contact imported with unavailable fields</source>
-        <translation type="unfinished"></translation>
+        <translation>通聯已匯入，但有欄位無法使用</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="928"/>
         <source>Contact imported</source>
-        <translation type="unfinished"></translation>
+        <translation>通聯已匯入</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="933"/>
         <source>Contact skipped: CALL is unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>略過通聯：CALL 無法使用</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="935"/>
         <source>Missing or empty CALL</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL 缺少或為空</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="954"/>
         <source>Error reading ADIF file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>讀取 ADIF 檔案時發生錯誤：%1</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="960"/>
         <source>Error opening ADIF file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟 ADIF 檔案時發生錯誤：%1</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="973"/>
         <source>%1 records imported; %2 partially imported; %3 records skipped; %4 unfinished tails. %5</source>
-        <translation type="unfinished"></translation>
+        <translation>已匯入 %1 筆記錄；%2 筆部分匯入；略過 %3 筆記錄；%4 個未完成的結尾。%5</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="975"/>
         <source>Scan stopped early.</source>
-        <translation type="unfinished"></translation>
+        <translation>掃描提前停止。</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="976"/>
         <source>Scan reached end of file.</source>
-        <translation type="unfinished"></translation>
+        <translation>掃描已到達檔案結尾。</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="978"/>
         <source>Line %1: %2%3. %4 %5 %6</source>
-        <translation type="unfinished"></translation>
+        <translation>第 %1 行：%2%3。%4 %5 %6</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="983"/>
         <source>%1 additional diagnostics omitted.</source>
-        <translation type="unfinished"></translation>
+        <translation>另有 %1 則診斷訊息未顯示。</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1073"/>
         <source>Folder does not exist</source>
-        <translation type="unfinished"></translation>
+        <translation>資料夾不存在</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1074"/>
         <source>Not a folder</source>
-        <translation type="unfinished"></translation>
+        <translation>不是資料夾</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1079"/>
         <source>Folder cannot be read or searched</source>
-        <translation type="unfinished"></translation>
+        <translation>無法讀取或搜尋資料夾</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1118"/>
         <source>Folder — %1 — %2 — %3 matching files</source>
-        <translation type="unfinished"></translation>
+        <translation>資料夾 — %1 — %2 — %3 個符合的檔案</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1121"/>
         <source>Includes subfolders</source>
-        <translation type="unfinished"></translation>
+        <translation>包含子資料夾</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1122"/>
         <source>This folder only</source>
-        <translation type="unfinished"></translation>
+        <translation>僅此資料夾</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1125"/>
         <source>; discovery incomplete (%1 directory failures)</source>
-        <translation type="unfinished"></translation>
+        <translation>；搜尋不完整（%1 個資料夾發生錯誤）</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1497"/>
         <source>History loaded: %1 unique worked-before entries; %2 files loaded.</source>
-        <translation type="unfinished"></translation>
+        <translation>歷史記錄已載入：%1 筆不重複的曾通聯項目；已載入 %2 個檔案。</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1501"/>
         <source>History loaded with warnings: %1 warnings; %2 contacts skipped; %3 partially imported; %4 unique worked-before entries.</source>
-        <translation type="unfinished"></translation>
+        <translation>歷史記錄已載入，但有警告：%1 個警告；略過 %2 筆通聯；%3 筆部分匯入；%4 筆不重複的曾通聯項目。</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1506"/>
         <source>Incomplete history: %1 unique worked-before entries; %2 of %3 files loaded completely; %4 incomplete; %5 failed.</source>
-        <translation type="unfinished"></translation>
+        <translation>歷史記錄不完整：%1 筆不重複的曾通聯項目；%3 個檔案中有 %2 個完整載入；%4 個不完整；%5 個失敗。</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1511"/>
         <source>History load failed: %1 unique worked-before entries; no files loaded; %2 failed.</source>
-        <translation type="unfinished"></translation>
+        <translation>歷史記錄載入失敗：%1 筆不重複的曾通聯項目；沒有載入任何檔案；%2 個失敗。</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1516"/>
         <source> The primary log was absent when scanned.</source>
-        <translation type="unfinished"></translation>
+        <translation> 掃描時主要日誌不存在。</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1519"/>
         <source> Directory discovery failures: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation> 資料夾搜尋錯誤：%1。</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1523"/>
         <source>Folder matches may overlap; the overall loaded count represents unique files.</source>
-        <translation type="unfinished"></translation>
+        <translation>資料夾的符合結果可能重疊；載入總數以不重複的檔案計算。</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1536"/>
         <location filename="../logbook/WorkedBefore.cpp" line="1561"/>
         <source>Loading history… Previous results remain in use until loading completes.</source>
-        <translation type="unfinished"></translation>
+        <translation>正在載入歷史記錄… 載入完成前仍使用先前的結果。</translation>
     </message>
 </context>
 <context>
@@ -18222,7 +18472,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="33"/>
         <source>General station details and settings.</source>
-        <translation>設定電臺詳細訊息.</translation>
+        <translation>一般電臺資料與設定。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="39"/>
@@ -18272,27 +18522,27 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="137"/>
         <source>Message generation for type 2 compound callsign holders:</source>
-        <translation>發送呼號前綴或後綴方式:</translation>
+        <translation>類型 2 複合呼號持有者的訊息產生方式:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="153"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type 2 compound callsigns are those with prefixes or suffixes not included in the allowed shortlist (See Help-&amp;gt;Add-on prefixes and suffixes).&lt;/p&gt;&lt;p&gt;This option determines which generated messages should contain your full type 2 compound call sign rather than your base callsign. It only applies if you have a type 2 compound callsign.&lt;/p&gt;&lt;p&gt;This option controls the way the messages that are used to answer CQ calls are generated. Generated messages 6 (CQ) and 5 (73) will always contain your full callsign. The JT65 and JT9 protocols allow for some standard messages with your full call at the expense of another piece of information such as the DX call or your locator.&lt;/p&gt;&lt;p&gt;Choosing message 1 omits the DX callsign which may be an issue when replying to CQ calls. Choosing message 3 also omits the DX callsign and many versions of this and other software will not extract the report. Choosing neither means that your full callsign only goes in your message 5 (73) so your QSO partner may log the wrong callsign.&lt;/p&gt;&lt;p&gt;None of these options are perfect, message 3 is usually best but be aware your QSO partner may not log the report you send them.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;複合呼號類型2是那些前綴或後綴不包括在允許的決選名單中 (請參閱說明-&amp; gt; 載入項目前綴和後綴).&lt;p&gt;&lt;p&gt;這個選項確定哪些產生的資訊應包含完整類型2複合呼號, 而不是基本呼號.它僅適用於類型為2的複合呼號.&lt;/p&gt;&lt;p&gt;這個選項控制用於應答 CQ 呼叫的資訊產生方式.產生的資訊 6 (CQ) 和 5 (73) 將始終包含您的完整呼號.jt65 和 jt9 協定允許在您的完整呼叫中使用一些標準資訊, 而犧牲了另一條資訊, 如 DX 呼叫或您的定位.&lt;/p&gt;&lt;p&gt;選擇資訊1省略 DX 呼號, 這在答覆 CQ 呼叫時可能是一個問題.選擇資訊3也會省略 DX 呼號, 此軟體和其他軟體的許多版本都不會提取報告.選擇這兩個都意味著你的完整呼號只會出現在你的資訊 5 (73) 中, 所以你的通聯夥伴我的日誌是錯誤的呼號.&lt;/p&gt;&lt;p&gt;這些選項都不是完美的, 資訊 3 是最好的, 但請注意, 您的通聯合作夥伴可能不會記錄您傳送的報告.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;類型 2 複合呼號是指前綴或後綴不在允許清單中的呼號（請參閱 說明-&amp;gt;附加前綴與後綴）。&lt;/p&gt;&lt;p&gt;此選項決定哪些產生的訊息應包含您完整的類型 2 複合呼號，而非基本呼號。僅在您使用類型 2 複合呼號時適用。&lt;/p&gt;&lt;p&gt;此選項控制用來回覆 CQ 呼叫的訊息產生方式。產生的訊息 6 (CQ) 與 5 (73) 一律包含您的完整呼號。JT65 與 JT9 協定允許某些標準訊息包含您的完整呼號，但會犧牲另一項資訊，例如 DX 呼號或您的定位。&lt;/p&gt;&lt;p&gt;選擇訊息 1 會省略 DX 呼號，回覆 CQ 呼叫時可能造成問題。選擇訊息 3 也會省略 DX 呼號，且本軟體及其他軟體的許多版本將無法擷取報告。兩者皆不選表示您的完整呼號只會出現在訊息 5 (73) 中，因此對方可能記錄錯誤的呼號。&lt;/p&gt;&lt;p&gt;這些選項都不完美，通常以訊息 3 最佳，但請注意對方可能不會記錄您傳送的報告。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="160"/>
         <source>Full call in Tx1</source>
-        <translation>完整呼號在 發送1</translation>
+        <translation>Tx1 使用完整呼號</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="165"/>
         <source>Full call in Tx3</source>
-        <translation>完整呼號在 發送3</translation>
+        <translation>Tx3 使用完整呼號</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="170"/>
         <source>Full call in Tx5 only</source>
-        <translation>完整呼號在 發送5</translation>
+        <translation>僅 Tx5 使用完整呼號</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="190"/>
@@ -18317,7 +18567,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="308"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to have decodes for a new period start at the top of the Band Activity window and not scroll off the top when the window is full.&lt;/p&gt;&lt;p&gt;This is to aid selecting decodes to double-click while decoding is still in progress. Use the Band Activity vertical scroll bar to reveal decodes past the bottom of the window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;檢查新週期的解碼從 波段活動 視窗的頂部開始,而不是在視窗已滿時從頂部滾動.&lt;/p&gt;&lt;p&gt;這是為了幫助選擇解碼, 以按兩下, 而解碼仍在進行中. 使用 波段活動 垂直滾動條顯示視窗底部的解碼.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;勾選後，新週期的解碼會從波段活動視窗頂端開始顯示，視窗滿時也不會捲出頂端。&lt;/p&gt;&lt;p&gt;這樣在解碼仍在進行時，較容易選取要按兩下的解碼。使用波段活動視窗的垂直捲軸可查看超出視窗底部的解碼。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="311"/>
@@ -18327,12 +18577,12 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="264"/>
         <source>Set the font characteristics for the application.</source>
-        <translation>設置應用程序的字型.</translation>
+        <translation>設定程式的字型。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="267"/>
         <source>Font...</source>
-        <translation>程序字型...</translation>
+        <translation>字型...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="298"/>
@@ -18352,7 +18602,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="257"/>
         <source>&amp;Blank line between decoding periods</source>
-        <translation>解碼過程中插入分隔線(&amp;B)</translation>
+        <translation>在解碼週期之間插入空白行(&amp;B)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="288"/>
@@ -18367,7 +18617,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="362"/>
         <source>Behavior</source>
-        <translation>偏好設定</translation>
+        <translation>行為</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="484"/>
@@ -18381,7 +18631,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="555"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of minutes before unattended transmissions are aborted&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;無線電設備發送到達設定分鐘數後，停止發送&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;無人值守發送在幾分鐘後自動中止&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="561"/>
@@ -18409,7 +18659,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="368"/>
         <source>Don&apos;t start decoding until the monitor button is clicked.</source>
-        <translation>軟體開啟時, 關閉監聽按鈕.</translation>
+        <translation>按下監聽按鈕前不開始解碼。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="371"/>
@@ -18419,7 +18669,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="381"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this if you wish to automatically return to the last monitored frequency when monitor is enabled, leave it unchecked if you wish to have the current rig frequency maintained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;如果您希望在啟用監聽時自動返回到無線電設備最後一個監聽頻率.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;若希望啟用監聽時自動回到上次監聽的頻率，請勾選此項；若希望維持無線電設備目前的頻率，請勿勾選。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="384"/>
@@ -18429,13 +18679,14 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="398"/>
         <source>Alternate F1-F6 bindings</source>
-        <translation>競賽模式時綁定F1-F6功能</translation>
+        <translation>替代的 F1-F6 按鍵配置</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="426"/>
         <source>Turns off automatic transmissions after sending a 73 or any other free
 text message.</source>
-        <translation>傳送73後關閉發送.</translation>
+        <translation>發送 73 或其他自由文字
+訊息後關閉自動發送。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="430"/>
@@ -18462,15 +18713,15 @@ text message.</source>
 This might be required under your countries licence regulations.
 It will not interfere with other users as it is always sent in the
 quiet period when decoding is done.</source>
-        <translation>每隔几分鐘定期發送 CW ID.
-這可能是必需根據您所在的國家/地區的執照規定.
-它不會干擾其他用戶,因為它總是
-在解碼完成後的安靜期間發送.</translation>
+        <translation>每隔幾分鐘定期發送 CW ID。
+您所在國家的執照規定可能要求這樣做。
+它不會干擾其他使用者，因為它一律在
+解碼完成後的安靜時段發送。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="416"/>
         <source>Automatic transmission mode.</source>
-        <translation>雙擊呼號即可直接發送訊息.</translation>
+        <translation>自動發送模式。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="419"/>
@@ -18480,7 +18731,7 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="447"/>
         <source>Calling CQ forces Call 1st</source>
-        <translation>CQ呼叫時強制第1</translation>
+        <translation>呼叫 CQ 時強制 Call 1st</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="648"/>
@@ -18494,7 +18745,7 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="274"/>
         <source>Highlight DX Grid in message</source>
-        <translation>在消息中突出顯示DX網格</translation>
+        <translation>在訊息中突出顯示 DX 網格</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="345"/>
@@ -18524,7 +18775,7 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="500"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Disable the Tune watchdog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;禁用調諧監察器.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;停用調諧看門狗。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="813"/>
@@ -18539,7 +18790,7 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="981"/>
         <source>Settings that control your CAT interface.</source>
-        <translation>控制CAT界面的設定.</translation>
+        <translation>控制 CAT 介面的設定。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="984"/>
@@ -18553,7 +18804,7 @@ quiet period when decoding is done.</source>
         <location filename="../Configuration.ui" line="2740"/>
         <location filename="../Configuration.ui" line="2903"/>
         <source>Port:</source>
-        <translation>串口:</translation>
+        <translation>連接埠:</translation>
     </message>
     <message>
         <source>Show principal prefix instead of country name</source>
@@ -18582,12 +18833,12 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="1065"/>
         <source>Serial port data rate which must match the setting of your radio.</source>
-        <translation>序列埠位元數必須與您的無線電設備設定相匹配.</translation>
+        <translation>序列埠傳輸速率，必須與無線電設備的設定一致。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1117"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of data bits used to communicate with your radio&apos;s CAT interface (usually eight).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;用於與無線電設備 CAT 介面通信的數據位元 (通常為 8 ).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;與無線電設備 CAT 介面通訊時使用的資料位元數（通常為 8）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1120"/>
@@ -18607,12 +18858,12 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="1142"/>
         <source>Se&amp;ven</source>
-        <translation>Se&amp;ven 7</translation>
+        <translation>7(&amp;v)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1155"/>
         <source>E&amp;ight</source>
-        <translation>E&amp;ight 8</translation>
+        <translation>8(&amp;i)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1171"/>
@@ -18638,17 +18889,17 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="1196"/>
         <source>On&amp;e</source>
-        <translation>On&amp;e 1</translation>
+        <translation>1(&amp;e)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1206"/>
         <source>T&amp;wo</source>
-        <translation>T&amp;wo 2</translation>
+        <translation>2(&amp;w)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1222"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flow control protocol used between this computer and your radio&apos;s CAT interface (usually &amp;quot;None&amp;quot; but some require &amp;quot;Hardware&amp;quot;).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;電腦和無線電設備 CAT 介面 之間使用的流量控制協議 (通常是 &quot;None&quot;,但有些要求&quot;硬件&quot;).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;電腦與無線電設備 CAT 介面之間使用的流量控制協定（通常為「無」，但有些需要「硬體」）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1225"/>
@@ -18659,7 +18910,7 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="1247"/>
         <source>&amp;None</source>
-        <translation></translation>
+        <translation>無(&amp;N)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1260"/>
@@ -18676,9 +18927,9 @@ quiet period when decoding is done.</source>
         <source>Flow control using the RTS and CTS RS-232 control lines
 not often used but some radios have it as an option and 
 a few, particularly some Kenwood rigs, require it).</source>
-        <translation>使用 RTS 和 CTS RS-232 控制線控制
- 不經常使用但有些無線電設備有它作為一個選項並且
-  很少,特別是一些 健伍無線電設備,需要它).</translation>
+        <translation>使用 RTS 與 CTS RS-232 控制線的流量控制
+不常用，但有些無線電設備提供此選項，
+少數機種（特別是部分 Kenwood 設備）必須使用。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1278"/>
@@ -18694,7 +18945,7 @@ a few, particularly some Kenwood rigs, require it).</source>
         <location filename="../Configuration.ui" line="1294"/>
         <location filename="../Configuration.ui" line="1297"/>
         <source>Force Control Lines</source>
-        <translation>硬體流量控制</translation>
+        <translation>強制控制線</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1314"/>
@@ -18730,7 +18981,7 @@ a few, particularly some Kenwood rigs, require it).</source>
     <message>
         <location filename="../Configuration.ui" line="1560"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;No PTT activation, instead the radio&apos;s automatic VOX is used to key the transmitter.&lt;/p&gt;&lt;p&gt;Use this if you have no radio interface hardware.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;如果您沒有無線電設備介面硬件,沒法PTT而是使用無線電設備的自動聲控來發送,請使用此選項.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;不使用 PTT 啟動，改用無線電設備的自動 VOX 來啟動發送。&lt;/p&gt;&lt;p&gt;若您沒有無線電介面硬體，請使用此選項。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1563"/>
@@ -18740,7 +18991,7 @@ a few, particularly some Kenwood rigs, require it).</source>
     <message>
         <location filename="../Configuration.ui" line="1573"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the RS-232 DTR control line to toggle your radio&apos;s PTT, requires hardware to interface the line.&lt;/p&gt;&lt;p&gt;Some commercial interface units also use this method.&lt;/p&gt;&lt;p&gt;The DTR control line of the CAT serial port may be used for this or a DTR control line on a different serial port may be used.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用 RS-232 DTR 控制線路切換無線電設備的 PTT, 需要硬體來介面線路.&lt;/p&gt;&lt;p&gt;某些商業介面單元也使用此方法.&lt;/p&gt;&lt;p&gt;CAT 串列埠的 DTR 控制線路可用於此或可用於其他串行埠上的 DTR 控制線路.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用 RS-232 DTR 控制線切換無線電設備的 PTT，需要連接該線路的介面硬體。&lt;/p&gt;&lt;p&gt;部分市售介面也使用此方法。&lt;/p&gt;&lt;p&gt;可使用 CAT 序列埠的 DTR 控制線，也可使用其他序列埠的 DTR 控制線。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1576"/>
@@ -18764,7 +19015,7 @@ PTT的其它硬體介面.</translation>
     <message>
         <location filename="../Configuration.ui" line="1604"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the RS-232 RTS control line to toggle your radio&apos;s PTT, requires hardware to interface the line.&lt;/p&gt;&lt;p&gt;Some commercial interface units also use this method.&lt;/p&gt;&lt;p&gt;The RTS control line of the CAT serial port may be used for this or a RTS control line on a different serial port may be used. Note that this option is not available on the CAT serial port when hardware flow control is used.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用 RS-232 RTS 控制線路切換無線電設備的 PTT, 需要硬體來介面線路.&lt;/p&gt;&lt;p&gt;某些商業介面單元也使用此方法.&lt;/p&gt;&lt;p&gt;CAT 串列埠的 RTS 控制線路可用於此或可能用於其他串行埠上的 RTS 控制線路. 請注意,使用硬體流控制時, CAT 串行埠上不可用此選項.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用 RS-232 RTS 控制線切換無線電設備的 PTT，需要連接該線路的介面硬體。&lt;/p&gt;&lt;p&gt;部分市售介面也使用此方法。&lt;/p&gt;&lt;p&gt;可使用 CAT 序列埠的 RTS 控制線，也可使用其他序列埠的 RTS 控制線。請注意，CAT 序列埠使用硬體流量控制時無法使用此選項。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1607"/>
@@ -18774,7 +19025,7 @@ PTT的其它硬體介面.</translation>
     <message>
         <location filename="../Configuration.ui" line="1638"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select the RS-232 serial port utilised for PTT control, this option is available when DTR or RTS is selected above as a transmit method.&lt;/p&gt;&lt;p&gt;This port can be the same one as the one used for CAT control.&lt;/p&gt;&lt;p&gt;For some interface types the special value CAT may be chosen, this is used for non-serial CAT interfaces that can control serial port control lines remotely (OmniRig for example).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;選擇用於 PTT 控制的RS-232 序列埠,當選擇上述DTR或RTS作為發送方法時,此選項可用.此埠號可以與用於CAT控制的埠號相同.對於某些介面類型,可以選擇特殊值CAT,這用於可以遠程控制串口控制線的非串行CAT介面 (例如 omnirig).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;選擇用於 PTT 控制的 RS-232 序列埠，於上方選擇 DTR 或 RTS 作為發送方式時可用。&lt;/p&gt;&lt;p&gt;此連接埠可與 CAT 控制使用的連接埠相同。&lt;/p&gt;&lt;p&gt;某些介面類型可選擇特殊值 CAT，用於可遠端控制序列埠控制線的非序列 CAT 介面（例如 OmniRig）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="905"/>
@@ -18789,7 +19040,7 @@ PTT的其它硬體介面.</translation>
     <message>
         <location filename="../Configuration.ui" line="914"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;USB is usually the correct modulation mode,&lt;/p&gt;&lt;p&gt;unless the radio has a special data or packet mode setting&lt;/p&gt;&lt;p&gt;for AFSK operation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;上邊帶通常是正確的調制模式,除非無線電設備具有用於AFSK操作的特殊數據或數據包模式設定.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;USB 通常是正確的調變模式，&lt;/p&gt;&lt;p&gt;除非無線電設備有專用於 AFSK 操作的&lt;/p&gt;&lt;p&gt;資料或封包模式設定。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="917"/>
@@ -18801,9 +19052,9 @@ PTT的其它硬體介面.</translation>
         <source>Don&apos;t allow the program to set the radio mode
 (not recommended but use if the wrong mode
 or bandwidth is selected).</source>
-        <translation>不允許程序設定無線電設備模式
-(不建議使用但如果選擇錯誤的模式
-或帶寬).</translation>
+        <translation>不允許程式設定無線電設備模式
+（不建議，但若選到錯誤的模式
+或頻寬時可使用）。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="873"/>
@@ -18819,26 +19070,26 @@ or bandwidth is selected).</source>
     <message>
         <location filename="../Configuration.ui" line="948"/>
         <source>Data/P&amp;kt</source>
-        <translation>數據/封包(&amp;k)</translation>
+        <translation>資料/封包(&amp;k)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1885"/>
         <source>Some radios can select the audio input using a CAT command,
 this setting allows you to select which audio input will be used
 (if it is available then generally the Rear/Data option is best).</source>
-        <translation>一些無線電設備可以使用 CAT 命令選擇音頻輸入,
-此設定允許您選擇將使用的音頻輸入
-(如果可用,則通常 後方/數據 選項是最佳選擇).</translation>
+        <translation>部分無線電設備可用 CAT 指令選擇音訊輸入，
+此設定可讓您選擇要使用的音訊輸入
+（若可用，一般以 後方/資料 選項最佳）。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1890"/>
         <source>Transmit Audio Source</source>
-        <translation>無線電設備音訊來源</translation>
+        <translation>發送音訊來源</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1896"/>
         <source>Rear&amp;/Data</source>
-        <translation>後方&amp;/數據埠</translation>
+        <translation>後方/資料(&amp;/)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1906"/>
@@ -18853,12 +19104,12 @@ this setting allows you to select which audio input will be used
     <message>
         <location filename="../Configuration.ui" line="1774"/>
         <source>Poll Interval:</source>
-        <translation>詢問間隔:</translation>
+        <translation>輪詢間隔:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1784"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Interval to poll rig for status. Longer intervals will mean that changes to the rig will take longer to be detected.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;軟體與無線電設備溝通的時間間隔.時間間隔較長對無線電設備需更改更長的時間才能檢測到.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;輪詢無線電設備狀態的間隔。間隔越長，偵測到無線電設備變更所需的時間越久。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1787"/>
@@ -18882,11 +19133,11 @@ Click again to deactivate. Normally no power should be
 output since there is no audio being generated at this time.
 Check that any Tx indication on your radio and/or your
 radio interface behave as expected.</source>
-        <translation>嘗試激活無線電設備.
-再次單擊以停用.通常沒有功率輸出
-因為此時沒有音頻生成.檢查無線電設備
-和/或您的無線電設備介面上
-的任何發送指示是否如預期的那樣.</translation>
+        <translation>嘗試啟動發送機。
+再按一次即可停止。此時通常不應有功率
+輸出，因為目前沒有產生音訊。
+請檢查無線電設備和/或無線電介面上
+的發送指示是否如預期運作。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1436"/>
@@ -18901,67 +19152,67 @@ radio interface behave as expected.</source>
     <message>
         <location filename="../Configuration.ui" line="125"/>
         <source>Latitude:</source>
-        <translation type="unfinished"></translation>
+        <translation>緯度:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="126"/>
         <source>Home-station latitude in decimal degrees. North is positive; south is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>本台緯度，以十進位度數表示。北緯為正值，南緯為負值。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="127"/>
         <source>Longitude:</source>
-        <translation type="unfinished"></translation>
+        <translation>經度:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="128"/>
         <source>Home-station longitude in decimal degrees. East is positive; west is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>本台經度，以十進位度數表示。東經為正值，西經為負值。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="196"/>
         <source>Language (requires restart):</source>
-        <translation type="unfinished"></translation>
+        <translation>語言（需重新啟動）:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="212"/>
         <source>Select the interface language. The --language command-line option overrides this setting.</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇介面語言。命令列選項 --language 會覆蓋此設定。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="215"/>
         <source>Interface language</source>
-        <translation type="unfinished"></translation>
+        <translation>介面語言</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
         <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>變更在重新啟動 WSJT-X 後生效。此執行個體中的所有電臺設定共用此設定。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
         <source>Changes take effect after restarting WSJT-X.</source>
-        <translation type="unfinished"></translation>
+        <translation>變更在重新啟動 WSJT-X 後生效。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="406"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you double-click a decode, copy the clicked call to the clipboard, also when the double-click only puts it in the Multi Answer or Hunt queue. Automatic selections (Multi Answer, Hunt, auto-sequence) never copy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;按兩下解碼訊息時，將點選的呼號複製到剪貼簿，即使按兩下只是將它加入 Multi Answer 或 Hunt 佇列也一樣。自動選擇（Multi Answer、Hunt、自動序列）一律不會複製。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="409"/>
         <source>Double-click copies DX call to clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation>按兩下時將 DX 呼號複製到剪貼簿</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;結束程式時不保留 DX Call 與 DX Grid：下次啟動時兩者皆為空白。切換設定會重新啟動程式，因此屆時也會清空。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation type="unfinished"></translation>
+        <translation>結束時清除 DX Call 與 DX Grid</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="841"/>
@@ -18991,32 +19242,32 @@ radio interface behave as expected.</source>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用接在序列埠狀態線上的常開式腳踏開關切換接收與發送，效果如同按下 Tune，但不送出音調。踩下即發送，放開即接收。腳踏開關的發送在 3 分鐘後停止。&lt;/p&gt;&lt;p&gt;適用於使用 Doppler 追蹤的手動 CW EME：將 Mode 設為 None，無線電設備設為 CW 並關閉 break-in。&lt;/p&gt;&lt;p&gt;WSJT-X 會在此連接埠上拉高 DTR，因此腳踏開關可將 DTR 接到輸入腳位，並以約 10k 的下拉電阻接地。請使用未同時用於 CAT 或 PTT 的連接埠。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
         <source>Footswitch T/R</source>
-        <translation type="unfinished"></translation>
+        <translation>腳踏開關收發切換</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1492"/>
         <source>Use footswitch</source>
-        <translation type="unfinished"></translation>
+        <translation>使用腳踏開關</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1515"/>
         <source>Serial port the footswitch is connected to.</source>
-        <translation type="unfinished"></translation>
+        <translation>腳踏開關所連接的序列埠。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1528"/>
         <source>Input:</source>
-        <translation type="unfinished"></translation>
+        <translation>輸入:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1538"/>
         <source>Serial port status line the footswitch drives.</source>
-        <translation type="unfinished"></translation>
+        <translation>腳踏開關所驅動的序列埠狀態線。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1923"/>
@@ -19026,7 +19277,7 @@ radio interface behave as expected.</source>
     <message>
         <location filename="../Configuration.ui" line="1926"/>
         <source>Audio interface settings</source>
-        <translation>音效裝置裝置設定</translation>
+        <translation>音訊介面設定</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1932"/>
@@ -19045,68 +19296,70 @@ If this is your default device for system sounds then
 ensure that all system sounds are disabled otherwise
 you will broadcast any systems sounds generated during
 transmitting periods.</source>
-        <translation>選擇要用於發送的音頻信號.
-如果這是您的預設值設備的系統聲音
-然後確保所有系統聲音被禁用
-否則您將任何系統生成的聲音
-向外發送輸出.</translation>
+        <translation>選擇用於發送的音訊裝置。
+若這是系統音效的預設裝置，
+請務必停用所有系統音效，否則
+發送期間產生的任何系統音效
+都會被發射出去。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2364"/>
         <source>Delete Tx macro</source>
-        <translation type="unfinished"></translation>
+        <translation>刪除 Tx 巨集</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2367"/>
         <source>Deletes the selected Tx macro, or the focused macro if no row is selected.</source>
-        <translation type="unfinished"></translation>
+        <translation>刪除選取的 Tx 巨集；若未選取任何列，則刪除目前焦點所在的巨集。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2374"/>
         <source>Move &amp;Up</source>
-        <translation type="unfinished"></translation>
+        <translation>上移(&amp;U)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2377"/>
         <source>Move Tx macro up</source>
-        <translation type="unfinished"></translation>
+        <translation>上移 Tx 巨集</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2380"/>
         <source>Moves the selected Tx macro one position earlier in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>將選取的 Tx 巨集在清單中上移一個位置。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2387"/>
         <source>Move D&amp;own</source>
-        <translation type="unfinished"></translation>
+        <translation>下移(&amp;o)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2390"/>
         <source>Move Tx macro down</source>
-        <translation type="unfinished"></translation>
+        <translation>下移 Tx 巨集</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2393"/>
         <source>Moves the selected Tx macro one position later in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>將選取的 Tx 巨集在清單中下移一個位置。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2403"/>
         <source>Drag and drop items to rearrange order
 Right click for item specific actions
 Click, SHIFT+Click and, CTRL+Click to select items</source>
-        <translation type="unfinished"></translation>
+        <translation>拖放項目以重新排列順序
+按右鍵可使用項目專屬動作
+按一下、SHIFT+按一下與 CTRL+按一下可選取項目</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2408"/>
         <source>Saved Tx macro messages</source>
-        <translation type="unfinished"></translation>
+        <translation>已儲存的 Tx 巨集訊息</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2411"/>
         <source>Saved free-text messages for the main window Tx5 dropdown. Use Move Up and Move Down or drag and drop to reorder messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>主視窗 Tx5 下拉選單中已儲存的自由文字訊息。使用「上移」與「下移」或拖放來重新排列訊息。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2486"/>
@@ -19121,37 +19374,37 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="2526"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log &apos;ZZ00&apos; as grid if the other station doesn&apos;t send you a grid.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;若對方電臺未傳送網格，以 &apos;ZZ00&apos; 作為網格記錄。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2529"/>
         <source>Fill missing grids with &apos;ZZ00&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>以 &apos;ZZ00&apos; 填入缺少的網格</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2575"/>
         <source>Log automatically</source>
-        <translation type="unfinished"></translation>
+        <translation>自動記錄</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2582"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use &apos;Log automatically&apos; only for special operating activities.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;僅在特殊操作活動時使用「自動記錄」。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2585"/>
         <source>Contesting only</source>
-        <translation type="unfinished"></translation>
+        <translation>僅限競賽</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2617"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Shorten 6-digit grid entries and log 4-digit grids instead.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;將 6 位網格縮短，改以 4 位網格記錄。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2620"/>
         <source>Log 4-digit grids</source>
-        <translation type="unfinished"></translation>
+        <translation>記錄 4 位網格</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enter the service port number of the UDP server that WSJT-X should send updates to. If this is zero no updates will be sent.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -19165,17 +19418,17 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="2770"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When sending updates to a multicast group address it is necessary to specify which network interface(s) to send them to. If the loop-back interface is multicast capable then at least that one will be selected.&lt;/p&gt;&lt;p&gt;For most users the loop-back interface is all that is needed, that will allow multiple other applications on the same machine to interoperate with WSJT-X. If applications running on other hosts are to receive status updates then a suitable network interface should be used.&lt;/p&gt;&lt;p&gt;On some Linux systems it may be necessary to enable multicast on the loop-back network interface.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;向組播組地址發送更新時需要指定要將其發送到哪個網路介面. 如果環回介面支援組播則至少將選擇該介面.&lt;/p&gt;&lt;p&gt;對於大多數用戶來說迴圈回式介面是所有需要的, 將允許同一台電腦上的多個其他應用程式與 WSJT-X 進行互通. 如果在其他主機上運行的應用程式要接收狀態更新則應使用合適的網路介面.&lt;/p&gt;&lt;p&gt;在某些 Linux 系統上可能需要在環回網路介面上啟用組播.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;將更新傳送到多點傳送群組位址時，必須指定要透過哪些網路介面傳送。若回送介面支援多點傳送，至少會選取該介面。&lt;/p&gt;&lt;p&gt;對大多數使用者而言，只需要回送介面，即可讓同一台電腦上的其他應用程式與 WSJT-X 互通。若其他主機上的應用程式需要接收狀態更新，則應使用合適的網路介面。&lt;/p&gt;&lt;p&gt;在某些 Linux 系統上，可能需要在回送網路介面上啟用多點傳送。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2787"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sets the number or router hops that multicast datagrams are allowed to make. Almost everyone should set this to 1 to keep outgoing multicast traffic withn the local subnet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;設定允許組播數據報進行的數位或路由器躍點. 幾乎每個人都應該將此設定為 1 以保持傳出的組播流量與本地子網.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;設定多點傳送資料包可經過的路由器躍點數。幾乎所有人都應設為 1，讓傳出的多點傳送流量保持在本地子網路內。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2777"/>
         <source>Multicast TTL:</source>
-        <translation>組播 TTL :</translation>
+        <translation>多點傳送 TTL:</translation>
     </message>
     <message>
         <source>Reset Highlighting to WSJT-X default</source>
@@ -19184,7 +19437,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="3531"/>
         <source>Highlight also messages with 73 or RR73</source>
-        <translation>突出顯示 73 或 RR73 訊息</translation>
+        <translation>也突出顯示含 73 或 RR73 的訊息</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Highlight callsigns or grids with orange background color. Callsigns and/or grids must be separated by a comma, and there must be a comma after each callsign.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -19212,7 +19465,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="2030"/>
         <source>Select the audio CODEC to use for receiving.</source>
-        <translation>選擇音效裝置聲道.</translation>
+        <translation>選擇用於接收的音訊裝置。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1941"/>
@@ -19222,7 +19475,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="1994"/>
         <source>Select the channel to use for receiving.</source>
-        <translation>選擇音效裝置聲道.</translation>
+        <translation>選擇用於接收的聲道。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1971"/>
@@ -19254,104 +19507,105 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
 Unless you have multiple radios connected on different
 channels; then you will usually want to select mono or
 both here.</source>
-        <translation>選擇用於發送訊號的音效裝置聲道.
-如果您在連接多台無線電設備; 請確定音效裝置聲道
-是否選擇正確.</translation>
+        <translation>選擇用於發送的音訊聲道。
+除非您在不同聲道上連接了多台無線電設備，
+否則通常應在此選擇單聲道或
+雙聲道。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="391"/>
         <source>Enable VHF and submode features</source>
-        <translation>啟用甚高頻和子功能</translation>
+        <translation>啟用 VHF 與子模式功能</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="437"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Open the Astronomical Data window automatically when switching to Q65 or JT65 mode and Decode after EME delay is enabled, and close it when no longer needed.&lt;/p&gt;&lt;p&gt;Open the QSYMessage Creator automatically if the VHF Features are enabled and such QSY messages are applicable.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切換到 Q65 或 JT65 模式且已啟用「EME 延遲後解碼」時，自動開啟天文資料視窗，不再需要時自動關閉。&lt;/p&gt;&lt;p&gt;若已啟用 VHF 功能且適用 QSY 訊息，則自動開啟 QSY 訊息產生器。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="440"/>
         <source>Auto-open/close Astronomical data window</source>
-        <translation type="unfinished"></translation>
+        <translation>自動開啟/關閉天文資料視窗</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="474"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow automatic Doppler tracking and split/Fake It/XIT to correct the transmit frequency while transmitting, including corrections of tens of kHz on microwave bands.&lt;/p&gt;&lt;p&gt;This option does not allow nominal dial or band changes while transmitting or tuning. Leave it unchecked if your rig cannot accept frequency-setting CAT commands while transmitting; WSJT-X will then make one midpoint Doppler correction before transmission starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;允許自動 Doppler 追蹤與 split/Fake It/XIT 在發送期間修正發送頻率，包括微波頻段上數十 kHz 的修正。&lt;/p&gt;&lt;p&gt;此選項不允許在發送或調諧期間變更標稱頻率或頻段。若您的無線電設備在發送期間無法接受設定頻率的 CAT 指令，請勿勾選；此時 WSJT-X 會在發送開始前進行一次中點 Doppler 修正。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="477"/>
         <source>Allow Tx-frequency corrections while transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>允許在發送期間修正 Tx 頻率</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="503"/>
         <source>Tune watchdog   </source>
-        <translation type="unfinished"></translation>
+        <translation>調諧看門狗   </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="513"/>
         <source>Tune watchdog timeout</source>
-        <translation type="unfinished"></translation>
+        <translation>調諧看門狗逾時</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="545"/>
         <source>Tx watchdog: </source>
-        <translation type="unfinished"></translation>
+        <translation>Tx 看門狗: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="558"/>
         <source>Tx watchdog timeout</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx 看門狗逾時</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="597"/>
         <source>ID Inter&amp;val:</source>
-        <translation type="unfinished"></translation>
+        <translation>ID 間隔(&amp;v):</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="613"/>
         <source>CW ID interval</source>
-        <translation type="unfinished"></translation>
+        <translation>CW ID 間隔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="671"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase Band Activity and Rx frequency windows after band change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切換頻段後清除波段活動與 Rx 頻率視窗。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="674"/>
         <source>Erase decodes after band change</source>
-        <translation type="unfinished"></translation>
+        <translation>切換頻段後清除解碼</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="705"/>
         <source>Align DXCC/distance/azimuth</source>
-        <translation type="unfinished"></translation>
+        <translation>對齊 DXCC/距離/方位角</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="737"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Increase or decrease the space between message text and DXCC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;增加或減少訊息文字與 DXCC 之間的間距。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="740"/>
         <source>DXCC alignment spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC 對齊間距</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="776"/>
         <source>Distance and azimuth alignment spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>距離與方位角對齊間距</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="789"/>
         <source>Less button coloring (restart required)</source>
-        <translation type="unfinished"></translation>
+        <translation>減少按鈕著色（需重新啟動）</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1691"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Download the latest libhamlib-4.dll file from Hamlib SourceForge snapshots. &lt;/p&gt;&lt;p&gt;Note: This function is only available on Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;從 SourceForge 上的 Hamlib 快照下載最新的 libhamlib-4.dll 檔案。 &lt;/p&gt;&lt;p&gt;注意：此功能僅適用於 Windows。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1951"/>
@@ -19361,57 +19615,57 @@ both here.</source>
     <message>
         <location filename="../Configuration.ui" line="1967"/>
         <source>Output audio channel</source>
-        <translation type="unfinished"></translation>
+        <translation>輸出音訊聲道</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1997"/>
         <source>Input audio channel</source>
-        <translation type="unfinished"></translation>
+        <translation>輸入音訊聲道</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2054"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Refresh audio device list.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;重新整理音訊裝置清單。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2057"/>
         <source>Refresh</source>
-        <translation type="unfinished">更新</translation>
+        <translation>重新整理</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2086"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rx audio level&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rx 音訊位準&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2089"/>
         <source>TCI receive audio level</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI 接收音訊位準</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2098"/>
         <source>Rx </source>
-        <translation type="unfinished"></translation>
+        <translation>Rx </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2130"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sort audio device names alphabetically.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;依字母順序排序音訊裝置名稱。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2133"/>
         <source>Sort alphabetically</source>
-        <translation type="unfinished"></translation>
+        <translation>依字母排序</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2140"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hide the usually unusable ALSA CARD subdevices on Linux.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在 Linux 上隱藏通常無法使用的 ALSA CARD 子裝置。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2143"/>
         <source>Hide ALSA CARD subdevices (Linux only)</source>
-        <translation type="unfinished"></translation>
+        <translation>隱藏 ALSA CARD 子裝置（僅限 Linux）</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2155"/>
@@ -19427,7 +19681,7 @@ both here.</source>
     <message>
         <location filename="../Configuration.ui" line="2180"/>
         <source>Path to which .WAV files are saved.</source>
-        <translation>.WAV 檔案被儲存到那條路徑.</translation>
+        <translation>.WAV 檔案的儲存路徑。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2190"/>
@@ -19464,12 +19718,12 @@ both here.</source>
     <message>
         <location filename="../Configuration.ui" line="2260"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables additional line in azel.dat for Dpol parameter.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在 azel.dat 中加入一行 Dpol 參數。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2263"/>
         <source>Enable extra line in azel.dat</source>
-        <translation type="unfinished"></translation>
+        <translation>在 azel.dat 中啟用額外的一行</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2273"/>
@@ -19514,7 +19768,7 @@ both here.</source>
     <message>
         <location filename="../Configuration.ui" line="2328"/>
         <source>New &amp;macro:</source>
-        <translation type="unfinished"></translation>
+        <translation>新巨集(&amp;m):</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2338"/>
@@ -19524,22 +19778,22 @@ both here.</source>
     <message>
         <location filename="../Configuration.ui" line="2341"/>
         <source>Add Tx macro</source>
-        <translation type="unfinished"></translation>
+        <translation>新增 Tx 巨集</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2344"/>
         <source>Adds the entered message to the saved Tx macro list.</source>
-        <translation type="unfinished"></translation>
+        <translation>將輸入的訊息加入已儲存的 Tx 巨集清單。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2351"/>
         <source>New Tx macro message</source>
-        <translation type="unfinished"></translation>
+        <translation>新的 Tx 巨集訊息</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2354"/>
         <source>Enter a saved free-text message for the Tx5 dropdown. Free-text messages are limited to 13 characters including spaces.</source>
-        <translation type="unfinished"></translation>
+        <translation>輸入要儲存到 Tx5 下拉選單的自由文字訊息。自由文字訊息最多 13 個字元（含空格）。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2361"/>
@@ -19572,7 +19826,7 @@ Click, SHIFT+Click and, CRTL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="2509"/>
         <source>The program will pop up a partially completed Log QSO dialog when you send a 73 or free text message.</source>
-        <translation>當您發送73或自定義訊息時,程式將自動彈出完成通聯紀錄對話框.</translation>
+        <translation>發送 73 或自由文字訊息時，程式會彈出已部分填好的通聯記錄對話框。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2512"/>
@@ -19590,15 +19844,15 @@ Click, SHIFT+Click and, CRTL+Click to select items</source>
 saved by this program.
 Check this option to save the sent and received reports in the
 comments field.</source>
-        <translation>一些日誌程式不接受這類型的報告
-由該程序儲存.
-選中此選項可將發送和接收的報告儲存在
-注釋字段.</translation>
+        <translation>有些日誌程式不接受本程式
+儲存的報告格式。
+勾選此選項可將發送與接收的報告儲存在
+備註欄位中。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2563"/>
         <source>d&amp;B reports to comments</source>
-        <translation>將d&amp;B報告寫入備註欄</translation>
+        <translation>將 dB 報告寫入備註欄(&amp;B)</translation>
     </message>
     <message>
         <source>Check this option to force the clearing of the DX Call
@@ -19618,7 +19872,7 @@ and DX Grid fields when a 73 or free text message is sent.</source>
     <message>
         <location filename="../Configuration.ui" line="2610"/>
         <source>Con&amp;vert mode to RTTY</source>
-        <translation>將日誌紀錄轉成&amp;RTTY模式</translation>
+        <translation>將模式轉換為 RTTY(&amp;v)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2519"/>
@@ -19638,7 +19892,7 @@ and DX Grid fields when a 73 or free text message is sent.</source>
     <message>
         <location filename="../Configuration.ui" line="244"/>
         <source>Show &amp;DXCC, grid, and worked-before status    </source>
-        <translation>顯示 &amp;DXCC、網格與曾經通聯狀態    </translation>
+        <translation>顯示 DXCC、網格與曾經通聯狀態(&amp;D)    </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="281"/>
@@ -19658,12 +19912,12 @@ and DX Grid fields when a 73 or free text message is sent.</source>
     <message>
         <location filename="../Configuration.ui" line="664"/>
         <source>Show distance in messages with grid</source>
-        <translation>在信息中帶網格的顯示距離</translation>
+        <translation>在含網格的訊息中顯示距離</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="688"/>
         <source>Show U.S. States in messages with grid</source>
-        <translation>在信息中帶有網格的顯示美國各州</translation>
+        <translation>在含網格的訊息中顯示美國州名</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="702"/>
@@ -19696,12 +19950,12 @@ and DX Grid fields when a 73 or free text message is sent.</source>
     <message>
         <location filename="../Configuration.ui" line="766"/>
         <source>Show azimuth in messages with grid</source>
-        <translation>在信息中帶網格的顯示方位角</translation>
+        <translation>在含網格的訊息中顯示方位角</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="773"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Increase or decrease the space between DXCC and distance/azimuth.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;新增或减少DXCC與距離/方位之間的間距.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;增加或減少 DXCC 與距離/方位角之間的間距。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Log automatically (contesting only)</source>
@@ -19719,12 +19973,12 @@ and DX Grid fields when a 73 or free text message is sent.</source>
     <message>
         <location filename="../Configuration.ui" line="2646"/>
         <source>Enable &amp;PSK Reporter Spotting</source>
-        <translation>啟用&amp;PSK Reporter Spotting</translation>
+        <translation>啟用 PSK Reporter 回報(&amp;P)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2653"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this option if a reliable connection is needed&lt;/p&gt;&lt;p&gt;Most users do not need this, the default uses UDP which is more efficient. Only check this if you have evidence that UDP traffic from you to PSK Reporter is being lost.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;如果需要可靠的連接, 請勾選此選項&lt;/p&gt;&lt;p&gt;大多數使用者不需要勾選, 預設使用UDP 效率較高. .&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;需要可靠連線時請勾選此選項&lt;/p&gt;&lt;p&gt;大多數使用者不需要，預設使用效率較高的 UDP。只有在確定您傳往 PSK Reporter 的 UDP 流量有遺失時才勾選。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2656"/>
@@ -19759,7 +20013,7 @@ and DX Grid fields when a 73 or free text message is sent.</source>
     <message>
         <location filename="../Configuration.ui" line="2814"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Indicate acceptance of an incoming UDP request. The effect of this option varies depending on the operating system and window manager, its intent is to notify the acceptance of an incoming UDP request even if this application is minimized or hidden.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;指示接受傳入的 UDP 請求.此選項的效果因操作系統和視窗管理器而異,其目的是通知接受傳入的 UDP 請求,即使此應用程序最小化或隱藏&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;表示已接受傳入的 UDP 請求。此選項的效果依作業系統與視窗管理員而異，目的是即使本程式已最小化或隱藏，也能提示已接受傳入的 UDP 請求。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2817"/>
@@ -19837,12 +20091,12 @@ and DX Grid fields when a 73 or free text message is sent.</source>
     <message>
         <location filename="../Configuration.ui" line="3035"/>
         <source>Intercept:</source>
-        <translation>攔截:</translation>
+        <translation>截距:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3048"/>
         <source> Hz</source>
-        <translation> 赫茲</translation>
+        <translation> Hz</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3085"/>
@@ -19853,24 +20107,24 @@ and DX Grid fields when a 73 or free text message is sent.</source>
         <location filename="../Configuration.ui" line="3106"/>
         <location filename="../Configuration.ui" line="3112"/>
         <source>Insert, delete, load, save, merge, or reset working frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>插入、刪除、載入、儲存、合併或重設工作頻率。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3109"/>
         <source>Working frequencies actions</source>
-        <translation type="unfinished"></translation>
+        <translation>工作頻率動作</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3124"/>
         <location filename="../Configuration.ui" line="3222"/>
         <location filename="../Configuration.ui" line="3315"/>
         <source>Actions...</source>
-        <translation type="unfinished"></translation>
+        <translation>動作...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3155"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Right click to maintain the working frequencies list.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;點選右鍵保持工作頻率清單.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;按右鍵可管理工作頻率清單。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3183"/>
@@ -19881,19 +20135,19 @@ and DX Grid fields when a 73 or free text message is sent.</source>
         <location filename="../Configuration.ui" line="3204"/>
         <location filename="../Configuration.ui" line="3210"/>
         <source>Insert or delete station information rows.</source>
-        <translation type="unfinished"></translation>
+        <translation>插入或刪除電臺資訊列。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3207"/>
         <source>Station information actions</source>
-        <translation type="unfinished"></translation>
+        <translation>電臺資訊動作</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3250"/>
         <source>Items may be edited.
 Right click for insert and delete options.</source>
-        <translation>專案可以編輯
-右鍵按下以插入與刪除選項.</translation>
+        <translation>項目可以編輯。
+按右鍵可使用插入與刪除選項。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3298"/>
@@ -19908,22 +20162,22 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3325"/>
         <source>Move the selected highlighting rule earlier in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>將選取的醒目提示規則在優先順序中上移。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3328"/>
         <source>Move Up</source>
-        <translation type="unfinished"></translation>
+        <translation>上移</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3335"/>
         <source>Move the selected highlighting rule later in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>將選取的醒目提示規則在優先順序中下移。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3338"/>
         <source>Move Down</source>
-        <translation type="unfinished"></translation>
+        <translation>下移</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click to scan the wsjtx_log.adi ADIF file again for worked before information&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -19964,22 +20218,22 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3498"/>
         <source>Check to for grid highlighting to only apply to unworked grid fields</source>
-        <translation>檢查到網格突出顯示僅套用於未通聯的網格欄位</translation>
+        <translation>勾選後，網格醒目提示只套用於未通聯的網格區</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3501"/>
         <source>Only grid Fields sought</source>
-        <translation>僅尋求網格欄位</translation>
+        <translation>僅標示網格區</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3587"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls for Logbook of the World user lookup.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;控制 LoTW 使用者尋找日誌.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;LoTW 使用者查詢的相關設定。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3590"/>
         <source>Logbook of the World User Validation</source>
-        <translation>LoTW 已驗證使用者</translation>
+        <translation>LoTW 使用者驗證</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3596"/>
@@ -19998,7 +20252,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3621"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Push this button to fetch the latest LotW user&apos;s upload date and time data file.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;按下此按鈕即可取得最新的 LoRW 使用者的上傳日期和時間資料檔.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;按此按鈕可取得最新的 LoTW 使用者上傳日期與時間資料檔。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3624"/>
@@ -20008,12 +20262,12 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3685"/>
         <source>Age of last upload less than:</source>
-        <translation>上次上傳的日期小於:</translation>
+        <translation>上次上傳距今少於:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3635"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Adjust this spin box to set the age threshold of LotW user&apos;s last upload date that is accepted as a current LotW user.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;調整此旋轉框以設定 LoTW 使用者最後一個上傳日期的日期閾值,該日期被接受為當前 LoTW 使用者.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;調整此數值，設定 LoTW 使用者最後上傳日期的期限，在此期限內者視為目前的 LoTW 使用者。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3641"/>
@@ -20028,12 +20282,12 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4172"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;User-selectable parameters for JT65 VHF/UHF/Microwave decoding.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用者可選參數用於JT65 VHF/UHF/Microwave 的解碼.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;JT65 VHF/UHF/微波解碼的使用者可調參數。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4175"/>
         <source>JT65 VHF/UHF/Microwave decoding parameters</source>
-        <translation>JT65 VHF/UHF/Microwave 解碼參數</translation>
+        <translation>JT65 VHF/UHF/微波解碼參數</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4181"/>
@@ -20053,7 +20307,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4217"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Higher levels will increase the probability of decoding, but will also increase probability of a false decode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;較高的水準會增加解碼的概率,但也會增加錯誤解碼的概率.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;等級越高，解碼機率越高，但錯誤解碼的機率也會增加。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4227"/>
@@ -20115,12 +20369,12 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3711"/>
         <source>CTY File Download</source>
-        <translation>CTY 文件下載</translation>
+        <translation>CTY 檔案下載</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3717"/>
         <source>CTY File Version: </source>
-        <translation>CTY 文件版本: </translation>
+        <translation>CTY 檔案版本: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3724"/>
@@ -20144,7 +20398,7 @@ Right click for insert and delete options.</source>
         <location filename="../Configuration.ui" line="4672"/>
         <location filename="../Configuration.ui" line="4725"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL Field Day exchange: number of transmitters, Class, and ARRL/RAC section or &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL Field Day 交換: 發送機數量, 類別別, 和 ARRL/RAC 部份或 &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL Field Day 交換：發送機數量、類別，以及 ARRL/RAC 分區或 &amp;quot;DX&amp;quot;。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4344"/>
@@ -20180,7 +20434,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4858"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL International Digital Contest&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL 國際數位競賽&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4861"/>
@@ -20190,7 +20444,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4842"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;World-Wide Digi-mode contest&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;全球數位模式競賽&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4845"/>
@@ -20201,12 +20455,12 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4877"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Exchange 4-character locator instead of signal report.  Provides q3-level sensitivities for the DX operator.  Especially useful for 6m EME DXpeditions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;交換4個字元的定位而不是訊號報告. 為DX操作員提供 q3級 靈敏度. 特別適用於6m EME DX遠征特别有用.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;交換 4 字元定位而非訊號報告。為 DX 操作員提供 q3 等級的靈敏度。特別適用於 6m EME DX 遠征。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4880"/>
         <source>Q65 Pileup</source>
-        <translation>Q65 堆叠</translation>
+        <translation>Q65 Pileup</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3994"/>
@@ -20216,7 +20470,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4000"/>
         <source>Degrade S/N of .wav file: </source>
-        <translation>降低信噪比的 .wav文件: </translation>
+        <translation>降低 .wav 檔案的訊噪比: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4010"/>
@@ -20228,7 +20482,7 @@ Right click for insert and delete options.</source>
         <location filename="../Configuration.ui" line="2095"/>
         <location filename="../Configuration.ui" line="4013"/>
         <source> dB</source>
-        <translation> 分貝</translation>
+        <translation> dB</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4026"/>
@@ -20238,7 +20492,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4039"/>
         <source>  Hz</source>
-        <translation>  赫茲</translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4055"/>
@@ -20248,7 +20502,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4065"/>
         <source>Minimum delay between assertion of PTT and start of Tx audio.</source>
-        <translation>PTT 驗證與發送音訊啟動之間的最小延遲.</translation>
+        <translation>從 PTT 啟動到 Tx 音訊開始之間的最短延遲。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4068"/>
@@ -20264,7 +20518,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4102"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Generate Tx audio with twice the normal tone spacing.  Intended for special LF/MF transmitters that use a divide-by-2 before generating RF.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;產生具有正常音調間距兩倍的發送音頻.  適用於在產生射頻之前使用除以 2 的特殊 LF/MF 發送器.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;以兩倍正常音調間距產生 Tx 音訊。適用於產生 RF 前先除以 2 的特殊 LF/MF 發送機。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4108"/>
@@ -20274,7 +20528,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4118"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Generate Tx audio with four times the normal tone spacing. Intended for special LF/MF transmitters that use a divide-by-4 before generating RF.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;具有正常音調間距四倍的發送音頻. 適用於在產生射頻之前使用除以 4 的特殊 LF/MF 發送器.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;以四倍正常音調間距產生 Tx 音訊。適用於產生 RF 前先除以 4 的特殊 LF/MF 發送機。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4124"/>
@@ -20290,37 +20544,37 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4149"/>
         <source>Low sidelobes</source>
-        <translation>低側邊</translation>
+        <translation>低旁瓣</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4159"/>
         <source>Most sensitive</source>
-        <translation>最敏銳</translation>
+        <translation>最高靈敏度</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4797"/>
         <location filename="../Configuration.ui" line="4810"/>
         <source>FT Roundup exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>FT Roundup 交換</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4892"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Call CQ with an individual contest name instead of TEST, RU, or WW (for example CQ PACC).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;
 </source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用單一個競賽名稱呼叫, 而不是CQ TEST, RU, or WW (例如 CQ PACC).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;以個別競賽名稱呼叫 CQ，而非 TEST、RU 或 WW（例如 CQ PACC）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;
 </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4766"/>
         <location filename="../Configuration.ui" line="4819"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT Roundup and similar contests. Exchange is US state, Canadian province, or &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT Roundup 和類似比賽. Exchange 為美國州, 加拿大省或 &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT Roundup 及類似競賽。交換內容為美國州名、加拿大省名或 &amp;quot;DX&amp;quot;。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4769"/>
         <location filename="../Configuration.ui" line="4772"/>
         <source>FT Roundup messages</source>
-        <translation></translation>
+        <translation>FT Roundup 訊息</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4800"/>
@@ -20330,13 +20584,13 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4896"/>
         <source>CQ with individual contest name</source>
-        <translation>CQ 單獨競賽名稱</translation>
+        <translation>以個別競賽名稱呼叫 CQ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4918"/>
         <location filename="../Configuration.ui" line="4931"/>
         <source>Contest name</source>
-        <translation type="unfinished"></translation>
+        <translation>競賽名稱</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4921"/>
@@ -20346,72 +20600,72 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4983"/>
         <source>Ensure that you have made meaningful settings on the Colors tab, so that you see which message triggered the alert.</source>
-        <translation type="unfinished"></translation>
+        <translation>請確認已在「顏色」分頁做好適當設定，才能看出是哪則訊息觸發了警示。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5006"/>
         <source>NOTES</source>
-        <translation type="unfinished"></translation>
+        <translation>注意事項</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5013"/>
         <source>Ensure that your rig is NOT connected via &quot;Default Device&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>請確認您的無線電設備「不是」透過「預設裝置」連接。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5059"/>
         <source>&quot;Wanted callsigns, grids, prefixes and directional calls&quot; uses the entries from &quot;Highlight orange&quot; and &quot;Highlight blue&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>「想要的呼號、網格、前綴與定向呼叫」使用「突出顯示橙色」與「突出顯示藍色」中的項目。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5066"/>
         <source>This requirement is fulfilled when your rig is connected via USB audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>當您的無線電設備透過 USB 音訊連接時，即符合此要求。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5130"/>
         <source>Message received</source>
-        <translation type="unfinished"></translation>
+        <translation>收到訊息</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5147"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wanted callsigns, grids, prefixes and directional calls. This alert category uses the entries from &amp;quot;Highlight orange&amp;quot; and &amp;quot;Highlight blue&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;想要的呼號、網格、字首和定向呼叫。此警示類別使用「橘色標示」和「藍色標示」中的項目。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5150"/>
         <source>Wanted callsigns, grids, prefixes and directional calls</source>
-        <translation type="unfinished"></translation>
+        <translation>想要的呼號、網格、字首和定向呼叫</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5257"/>
         <source>IMPORTANT </source>
-        <translation type="unfinished"></translation>
+        <translation>重要 </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5266"/>
         <source>Voices:</source>
-        <translation type="unfinished"></translation>
+        <translation>語音:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5283"/>
         <source>default</source>
-        <translation type="unfinished"></translation>
+        <translation>預設</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5304"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Test the alert sounds.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;測試警示音。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5307"/>
         <source>Test</source>
-        <translation type="unfinished"></translation>
+        <translation>測試</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5336"/>
         <source>Alert categories above the line require to have the box &quot;Show DXCC, grid, and worked-before status&quot; on the General tab checked.</source>
-        <translation type="unfinished"></translation>
+        <translation>分隔線以上的警示類別需要在「一般」頁勾選「顯示 DXCC、網格和已通聯狀態」。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5411"/>
@@ -20421,12 +20675,12 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="5504"/>
         <source>Hide messages containing the following callsigns or keywords:</source>
-        <translation>隱藏包含以下呼號或關鍵字的消息:</translation>
+        <translation>隱藏包含以下呼號或關鍵字的訊息:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5523"/>
         <source>Show only messages containing the following callsigns or keywords:</source>
-        <translation>僅顯示包含以下呼號或關鍵字的消息:</translation>
+        <translation>僅顯示包含以下呼號或關鍵字的訊息:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="318"/>
@@ -20441,7 +20695,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="454"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx until 73 is received when in MSK144 or Q65 mode. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在MSK144或Q65模式下, 继续发射直到接收到73. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在 MSK144 或 Q65 模式下持續發射, 直到收到 73. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Open the Astronomical Data window automatically when switching to Q65 or JT65 mode and Decode after EME delay is enabled, and close it when no longer needed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -20484,7 +20738,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="1668"/>
         <source>32-bit</source>
-        <translation>32-位元</translation>
+        <translation>32 位元</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1675"/>
@@ -20503,7 +20757,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="1703"/>
         <source>In use:</source>
-        <translation>在使用:</translation>
+        <translation>使用中:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1723"/>
@@ -20513,12 +20767,12 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="1739"/>
         <source>64-bit</source>
-        <translation>64-位元</translation>
+        <translation>64 位元</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1830"/>
         <source>Rig Data</source>
-        <translation>無線電設備數據</translation>
+        <translation>電台資料</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1836"/>
@@ -20533,201 +20787,201 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="1859"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Read and display transmit PWR and SWR of your rig.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;讀取並顯示您的無線電設備的發射 功率和駐波比.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;讀取並顯示電台的發射功率和駐波比.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1862"/>
         <source>Read and display PWR and SWR</source>
-        <translation>讀取並顯示 功率和駐波比</translation>
+        <translation>讀取並顯示功率和駐波比</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2066"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Receive audio via TCI. Unchecked: receive audio comes from the selected sound card.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;透過 TCI 接收音訊。未勾選時: 接收音訊來自所選的音效卡。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2069"/>
         <source>TCI audio RX</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI 音訊 RX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2076"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit audio via TCI. Unchecked: transmit audio goes to the selected sound card (virtual audio cable) and the SDR transmits from its own audio source.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;透過 TCI 發射音訊。未勾選時: 發射音訊送到所選的音效卡 (虛擬音訊線), SDR 從自己的音訊來源發射。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2079"/>
         <source>TCI audio TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI 音訊 TX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2547"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add the distance between your grid and the DX grid (km or miles, as set in Display) to the comments field of the logged QSO. Nothing is added if a grid is missing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;把你的網格與 DX 網格之間的距離 (km 或英里, 依「顯示」中的設定) 加入記錄 QSO 的備註欄。缺少網格時不加入任何內容。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2550"/>
         <source>Distance to comments</source>
-        <translation type="unfinished"></translation>
+        <translation>距離寫入備註</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2637"/>
         <source>PSK Reporter spotting</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK Reporter 回報</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2666"/>
         <source>Application connections (WSJT-X UDP)</source>
-        <translation type="unfinished"></translation>
+        <translation>應用程式連線 (WSJT-X UDP)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2672"/>
         <source>Exchange decodes, status, and logged contacts with companion applications.</source>
-        <translation type="unfinished"></translation>
+        <translation>與輔助應用程式交換解碼、狀態和已記錄的通聯。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2687"/>
         <location filename="../Configuration.ui" line="2886"/>
         <source>Application address:</source>
-        <translation type="unfinished"></translation>
+        <translation>應用程式位址:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2697"/>
         <source>Hostname or IPv4/IPv6 address of an application that receives WSJT-X UDP messages. Multicast group addresses are supported. Use the address from your companion application&apos;s setup instructions. Leave blank to disable this connection. PSK Reporter is configured separately above.</source>
-        <translation type="unfinished"></translation>
+        <translation>接收 WSJT-X UDP 訊息的應用程式之主機名稱或 IPv4/IPv6 位址。支援多點傳送群組位址。請使用輔助應用程式設定說明中的位址。留空則停用此連線。PSK Reporter 另在上方設定。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2715"/>
         <location filename="../Configuration.ui" line="2934"/>
         <source>This address is for PSK Reporter. Enable PSK Reporter spotting above. Enter your receiving application&apos;s address here, or leave this field blank.</source>
-        <translation type="unfinished"></translation>
+        <translation>此位址是 PSK Reporter 的。請在上方啟用 PSK Reporter 回報。在此輸入接收端應用程式的位址, 或將此欄留空。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2750"/>
         <source>Port on which the companion application receives WSJT-X UDP messages. A port of zero disables this connection.</source>
-        <translation type="unfinished"></translation>
+        <translation>輔助應用程式接收 WSJT-X UDP 訊息的連接埠。連接埠為零時停用此連線。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2804"/>
         <source>Allow companion applications receiving WSJT-X UDP messages to send supported requests back to WSJT-X.</source>
-        <translation type="unfinished"></translation>
+        <translation>允許接收 WSJT-X UDP 訊息的輔助應用程式向 WSJT-X 回傳支援的請求。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2835"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Decodes marked with ? (low confidence) are shown here but not sent to the other programs over UDP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;標有 ? (低可信度) 的解碼會在此顯示, 但不會透過 UDP 傳送給其他程式。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2838"/>
         <source>Do not send low-confidence (?) decodes over UDP</source>
-        <translation type="unfinished"></translation>
+        <translation>不透過 UDP 傳送低可信度 (?) 解碼</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2845"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send over UDP only CQ (and QRZ) calls and messages that contain my callsign; the other decodes stay in this program.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;只透過 UDP 傳送 CQ (及 QRZ) 呼叫和含有我的呼號的訊息; 其他解碼留在本程式中。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2848"/>
         <source>Send over UDP only CQ and messages to me</source>
-        <translation type="unfinished"></translation>
+        <translation>只透過 UDP 傳送 CQ 和給我的訊息</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2860"/>
         <source>ADIF output (UDP)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF 輸出 (UDP)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2866"/>
         <source>Send logged contacts to an application configured to receive plain ADIF records.</source>
-        <translation type="unfinished"></translation>
+        <translation>將已記錄的通聯傳送到設定為接收純 ADIF 記錄的應用程式。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2876"/>
         <source>Send a plain ADIF record to the configured application whenever a contact is logged. This feed does not send decodes or status updates.</source>
-        <translation type="unfinished"></translation>
+        <translation>每記錄一筆通聯, 就傳送一筆純 ADIF 記錄到所設定的應用程式。此傳送不包含解碼或狀態更新。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2879"/>
         <source>Enable ADIF output</source>
-        <translation type="unfinished"></translation>
+        <translation>啟用 ADIF 輸出</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2896"/>
         <source>IPv4 or IPv6 address of a logging application that receives plain ADIF records over UDP. For an application on this computer, use 127.0.0.1. Leave blank to disable forwarding. PSK Reporter is configured separately above.</source>
-        <translation type="unfinished"></translation>
+        <translation>透過 UDP 接收純 ADIF 記錄的日誌應用程式之 IPv4 或 IPv6 位址。若應用程式在本機上, 請使用 127.0.0.1。留空則停用轉送。PSK Reporter 另在上方設定。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2913"/>
         <source>Port on which the logging application receives plain ADIF records over UDP. A port of zero disables forwarding.</source>
-        <translation type="unfinished"></translation>
+        <translation>日誌應用程式透過 UDP 接收純 ADIF 記錄的連接埠。連接埠為零時停用轉送。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3312"/>
         <source>Change colors, or restore the selected highlighting rule to its Default 1 colors and enabled state.</source>
-        <translation type="unfinished"></translation>
+        <translation>變更顏色, 或將所選的標示規則還原為「預設 1」的顏色和啟用狀態。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3362"/>
         <source>Apply a predefined color scheme without changing enabled rules or priority.</source>
-        <translation type="unfinished"></translation>
+        <translation>套用預先定義的配色方案, 不變更已啟用的規則或優先順序。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3365"/>
         <source>Color presets...</source>
-        <translation type="unfinished"></translation>
+        <translation>預設配色...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3375"/>
         <source>Restore colors, enabled rules, and priority order to a complete default configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>將顏色、已啟用的規則和優先順序還原為完整的預設設定。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3378"/>
         <source>Reset highlighting...</source>
-        <translation type="unfinished"></translation>
+        <translation>重設標示...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3418"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the check boxes to enable or disable rules. Right-click a rule to change or unset its foreground or background color, or restore its Default 1 colors and enabled state. Drag rules to change their priority; higher rules have higher priority.&lt;/p&gt;&lt;p&gt;Each foreground or background color can be set or unset. An unset color is not assigned by that rule, allowing a lower-priority rule to supply it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;用核取方塊啟用或停用規則。在規則上按右鍵可變更或取消其前景色或背景色, 或還原為「預設 1」的顏色和啟用狀態。拖曳規則可變更其優先順序; 越上面的規則優先順序越高。&lt;/p&gt;&lt;p&gt;每個前景色或背景色都可以設定或取消。取消的顏色不由該規則指定, 而由優先順序較低的規則提供。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3445"/>
         <source>Select additional ADIF files and folders to read for worked-before history. Source changes take effect when Settings is accepted with OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇要讀取已通聯歷史的其他 ADIF 檔案和資料夾。來源變更會在以「確定」接受設定後生效。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3448"/>
         <source>History sources...</source>
-        <translation type="unfinished"></translation>
+        <translation>歷史來源…</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3458"/>
         <source>Reload the writable ADIF log and saved supplemental history sources. Pending source changes take effect after Settings OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>重新載入可寫入的 ADIF 日誌和已儲存的補充歷史來源。尚未套用的來源變更會在按下設定的「確定」後生效。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3486"/>
         <source>Worked-before history has not been scanned.</source>
-        <translation type="unfinished"></translation>
+        <translation>尚未掃描已通聯歷史。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3548"/>
         <location filename="../Configuration.ui" line="3568"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Highlight callsigns, grids, prefixes, or directional CQ calls with orange background color. Separate callsigns, grids, and directional calls with commas; spaces after commas are allowed. Include a trailing comma after each callsign or grid, and end each prefix with a semicolon. A leading comma is not required, and a single directional call needs no comma. Wildcards (*) are allowed after single-character prefixes to match compound-prefix entities too (e.g. ;K*;); without the wildcard, a single-character prefix only matches calls whose 2nd character is a digit. To exclude a 2- or 3-character prefix even when a wildcard would otherwise match it, place an exclamation mark before and after it (e.g. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;以橘色背景色標示呼號、網格、字首或定向 CQ 呼叫。呼號、網格和定向呼叫之間以逗號分隔; 逗號後可以有空格。每個呼號或網格後面要加逗號, 每個字首以分號結尾。開頭不需要逗號, 單一定向呼叫也不需要逗號。單字元字首後可使用萬用字元 (*), 以同時比對複合字首的實體 (例如 ;K*;); 沒有萬用字元時, 單字元字首只比對第 2 個字元為數字的呼號。要排除 2 或 3 字元的字首 (即使萬用字元原本會比對到它), 請在其前後各加一個驚嘆號 (例如 ;K*;!KH6!KL!KP!)。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3558"/>
         <location filename="../Configuration.ui" line="3575"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Highlight callsigns, grids, prefixes, or directional CQ calls with blue background color. Separate callsigns, grids, and directional calls with commas; spaces after commas are allowed. Include a trailing comma after each callsign or grid, and end each prefix with a semicolon. A leading comma is not required, and a single directional call needs no comma. Wildcards (*) are allowed after single-character prefixes to match compound-prefix entities too (e.g. ;K*;); without the wildcard, a single-character prefix only matches calls whose 2nd character is a digit. To exclude a 2- or 3-character prefix even when a wildcard would otherwise match it, place an exclamation mark before and after it (e.g. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;以藍色背景色標示呼號、網格、字首或定向 CQ 呼叫。呼號、網格和定向呼叫之間以逗號分隔; 逗號後可以有空格。每個呼號或網格後面要加逗號, 每個字首以分號結尾。開頭不需要逗號, 單一定向呼叫也不需要逗號。單字元字首後可使用萬用字元 (*), 以同時比對複合字首的實體 (例如 ;K*;); 沒有萬用字元時, 單字元字首只比對第 2 個字元為數字的呼號。要排除 2 或 3 字元的字首 (即使萬用字元原本會比對到它), 請在其前後各加一個驚嘆號 (例如 ;K*;!KH6!KL!KP!)。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3611"/>
         <source>LotW users CSV URL</source>
-        <translation type="unfinished"></translation>
+        <translation>LotW 使用者 CSV 網址</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3614"/>
@@ -20737,27 +20991,27 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3734"/>
         <source>CALL3 File Download</source>
-        <translation>CALL3 文件下載</translation>
+        <translation>CALL3 檔案下載</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3740"/>
         <source>CALL3 File Version:</source>
-        <translation>CALL3 文件版本:</translation>
+        <translation>CALL3 檔案版本:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3747"/>
         <source>Dowload latest CALL3.TXT file.</source>
-        <translation>下載最新的 CALL3.TXT 文件.</translation>
+        <translation>下載最新的 CALL3.TXT 檔案.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3750"/>
         <source>Download CALL3.TXT for terrestrial use</source>
-        <translation>下載 CALL3.TXT 供 IARU 分區使用</translation>
+        <translation>下載地面通聯用的 CALL3.TXT</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3757"/>
         <source>Dowload latest CALL3.TXT file for EME. This version is suitable for JT65 Deep Search.</source>
-        <translation>為EME下載最新 CALL3.TXT 檔案. 該版本適用於 JT65 深度搜索.</translation>
+        <translation>下載 EME 用的最新 CALL3.TXT 檔案. 此版本適用於 JT65 深度搜尋.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3760"/>
@@ -20767,235 +21021,235 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3832"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upload logged QSOs to Cloudlog or Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;將已記錄的 QSO 上傳到 Cloudlog 或 Wavelog。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3835"/>
         <source>Cloudlog or Wavelog</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog 或 Wavelog</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upload logged QSOs to Cloudlog or Wavelog. Disable this if WaveLogGate already uploads these contacts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;將已記錄的 QSO 上傳到 Cloudlog 或 Wavelog。若 WaveLogGate 已上傳這些通聯, 請停用此項。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3844"/>
         <location filename="../Configuration.ui" line="3847"/>
         <source>Upload QSOs to Cloudlog or Wavelog</source>
-        <translation type="unfinished"></translation>
+        <translation>上傳 QSO 到 Cloudlog 或 Wavelog</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3856"/>
         <location filename="../Configuration.ui" line="3936"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;API URL for Cloudlog or Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cloudlog 或 Wavelog 的 API 網址。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3869"/>
         <location filename="../Configuration.ui" line="3926"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your API key.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;你的 API 金鑰。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3882"/>
         <location filename="../Configuration.ui" line="3913"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your Cloudlog or Wavelog station profile.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;你的 Cloudlog 或 Wavelog 電台設定檔。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3885"/>
         <source>Station profile: </source>
-        <translation type="unfinished"></translation>
+        <translation>電台設定檔: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3943"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check the Cloudlog or Wavelog connection, API key, station profile, and upload path where safe.&lt;/p&gt;&lt;p&gt;The button will turn green if the connection can upload QSOs, orange if the key is valid but read-only, and red if the configuration is unusable.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在安全的情況下檢查 Cloudlog 或 Wavelog 的連線、API 金鑰、電台設定檔和上傳路徑。&lt;/p&gt;&lt;p&gt;若連線可以上傳 QSO, 按鈕會變綠色; 若金鑰有效但唯讀, 會變橘色; 若設定無法使用, 會變紅色。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3946"/>
         <source>Check Connection</source>
-        <translation type="unfinished"></translation>
+        <translation>檢查連線</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3953"/>
         <source>Send live frequency and mode changes to Cloudlog or Wavelog. Wavelog API v2 tokens also need the radio:write scope. Enable only one live-status publisher per radio. Disable this if WaveLogGate already reports this radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>將即時頻率和模式變更傳送到 Cloudlog 或 Wavelog。Wavelog API v2 權杖還需要 radio:write 權限範圍。每部電台只啟用一個即時狀態發布者。若 WaveLogGate 已回報此電台, 請停用此項。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3956"/>
         <source>Report live radio status to Cloudlog or Wavelog</source>
-        <translation type="unfinished"></translation>
+        <translation>向 Cloudlog 或 Wavelog 回報電台即時狀態</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3959"/>
         <source>Report live radio status</source>
-        <translation type="unfinished"></translation>
+        <translation>回報電台即時狀態</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3966"/>
         <source>Radio name: </source>
-        <translation type="unfinished"></translation>
+        <translation>電台名稱: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3976"/>
         <source>Name identifying this WSJT-X radio in Cloudlog or Wavelog. Use a different name for each running instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>在 Cloudlog 或 Wavelog 中識別此 WSJT-X 電台的名稱。每個執行中的實例請使用不同的名稱。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3982"/>
         <source>WSJT-X</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4105"/>
         <source>2x tone spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>2 倍音調間距</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4121"/>
         <source>4x tone spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>4 倍音調間距</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4252"/>
         <location filename="../Configuration.ui" line="4261"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upload logged QSOs to eqsl.cc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;將已記錄的 QSO 上傳到 eqsl.cc。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4255"/>
         <source>eQSL.cc</source>
-        <translation type="unfinished"></translation>
+        <translation>eQSL.cc</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4264"/>
         <location filename="../Configuration.ui" line="4267"/>
         <source>Upload QSOs to eQSL.cc</source>
-        <translation type="unfinished"></translation>
+        <translation>上傳 QSO 到 eQSL.cc</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4276"/>
         <location filename="../Configuration.ui" line="4332"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your username.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;你的使用者名稱。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4279"/>
         <source>Username:</source>
-        <translation type="unfinished"></translation>
+        <translation>使用者名稱:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4289"/>
         <location filename="../Configuration.ui" line="4322"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your logon password.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;你的登入密碼。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4292"/>
         <source>Password:</source>
-        <translation type="unfinished"></translation>
+        <translation>密碼:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4302"/>
         <location filename="../Configuration.ui" line="4315"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your QTH nickname, if you have more than one QTH.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;你的 QTH 暱稱 (若你有多個 QTH)。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4305"/>
         <source>QTH:</source>
-        <translation type="unfinished"></translation>
+        <translation>QTH:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4350"/>
         <location filename="../Configuration.ui" line="4353"/>
         <source>Enable special operating activity</source>
-        <translation type="unfinished"></translation>
+        <translation>啟用特殊操作活動</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4430"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click to enable OTP method of Fox verification. Requires internet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;按一下以啟用 Fox 驗證的 OTP 方法。需要網際網路。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4433"/>
         <source>Enable OTP verification</source>
-        <translation type="unfinished"></translation>
+        <translation>啟用 OTP 驗證</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4436"/>
         <source>OTP</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4462"/>
         <location filename="../Configuration.ui" line="4475"/>
         <source>OTP key</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP 金鑰</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4484"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fox&apos;s key to generate OTP Codes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fox 用來產生 OTP 碼的金鑰。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4487"/>
         <source>M2ZUU5CW6EVOY2HU</source>
-        <translation type="unfinished"></translation>
+        <translation>M2ZUU5CW6EVOY2HU</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4510"/>
         <location filename="../Configuration.ui" line="4523"/>
         <source>OTP interval</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP 間隔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4513"/>
         <source>Interval</source>
-        <translation type="unfinished"></translation>
+        <translation>間隔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4526"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Interval at which the OTP messages are sent. Select 1 to sign every message.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;傳送 OTP 訊息的間隔。選 1 則每則訊息都簽章。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4559"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show OTP messages in the Band Activity window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在「波段活動」視窗中顯示 OTP 訊息。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4562"/>
         <source>Show OTP messages</source>
-        <translation type="unfinished"></translation>
+        <translation>顯示 OTP 訊息</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4588"/>
         <location filename="../Configuration.ui" line="4617"/>
         <source>OTP URL</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP 網址</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4591"/>
         <source>OTP URL:</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP 網址:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4626"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;URL used to verify OTP codes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;用來驗證 OTP 碼的網址。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4629"/>
         <source>https://www.9dx.cc</source>
-        <translation type="unfinished"></translation>
+        <translation>https://www.9dx.cc</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4660"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle the NCCC Sprint FT4 short message protocol On/Off.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;啟用/停用 NCCC Sprint FT4短信息協議.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;啟用/停用 NCCC Sprint FT4 短訊息協定.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4663"/>
@@ -21036,7 +21290,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3872"/>
         <source>API Key: </source>
-        <translation>API密匙: </translation>
+        <translation>API 金鑰: </translation>
     </message>
     <message>
         <source>Station ID: </source>
@@ -21053,17 +21307,17 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4379"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this box to transmit (Fox) or receive (Hound) the SuperFox waveform.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;勾選此框以發送 (狐狸) 或接收 (獵犬) 超級狐狸 波形.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;勾選此框以發射 (Fox) 或接收 (Hound) SuperFox 波形.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4382"/>
         <source>SuperFox mode</source>
-        <translation>超級狐狸模式</translation>
+        <translation>SuperFox 模式</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4465"/>
         <source>Key:</source>
-        <translation>密鑰:</translation>
+        <translation>金鑰:</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SuperFox operator must enter a valid key to enable transmission.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -21112,7 +21366,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="5110"/>
         <source>My Call in message</source>
-        <translation>我呼號在訊息內</translation>
+        <translation>訊息中有我的呼號</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5113"/>
@@ -21129,13 +21383,13 @@ Right click for insert and delete options.</source>
         <location filename="../Configuration.ui" line="5207"/>
         <location filename="../Configuration.ui" line="5210"/>
         <source>New ITU Zone</source>
-        <translation>新ITU區</translation>
+        <translation>新 ITU 分區</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5120"/>
         <location filename="../Configuration.ui" line="5123"/>
         <source>New CQ Zone</source>
-        <translation>新CQ區</translation>
+        <translation>新 CQ 分區</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5197"/>
@@ -21147,42 +21401,42 @@ Right click for insert and delete options.</source>
         <location filename="../Configuration.ui" line="5157"/>
         <location filename="../Configuration.ui" line="5160"/>
         <source>New DXCC on Band</source>
-        <translation>新DXCC 波段</translation>
+        <translation>本波段新 DXCC</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5224"/>
         <location filename="../Configuration.ui" line="5227"/>
         <source>New ITU Zone on Band</source>
-        <translation>新ITU 區 波段</translation>
+        <translation>本波段新 ITU 分區</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5167"/>
         <location filename="../Configuration.ui" line="5170"/>
         <source>New Continent on Band</source>
-        <translation>新大洲 波段</translation>
+        <translation>本波段新大洲</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5177"/>
         <location filename="../Configuration.ui" line="5180"/>
         <source>New Grid on Band</source>
-        <translation>新網格 波段</translation>
+        <translation>本波段新網格</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5234"/>
         <location filename="../Configuration.ui" line="5237"/>
         <source>New CQ Zone on Band</source>
-        <translation>新CQ區 波段</translation>
+        <translation>本波段新 CQ 分區</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5137"/>
         <location filename="../Configuration.ui" line="5140"/>
         <source>DX Call or DX Grid in message</source>
-        <translation>DX呼號或DX網格在信息內</translation>
+        <translation>訊息中有 DX 呼號或 DX 網格</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5370"/>
         <source>Toggle Audio Alerts on/off. Alerts will be played on &quot;DefaultAudioDevice&quot;. DON&apos;T ENABLE AUDIO ALERTS WHEN YOUR RIG IS CONNECTED VIA THIS SOUNDCARD !!!</source>
-        <translation>切換 啟用/停用 音訊警報. 警報將在 &quot;默認音訊設備&quot; 上播放. 當你的無線電設備通過這個聲卡連接時, 不要啟用音訊警報 !!!</translation>
+        <translation>切換音訊警報開/關. 警報將在 &quot;DefaultAudioDevice&quot; 上播放. 若你的電台透過這張音效卡連接, 請勿啟用音訊警報 !!!</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5385"/>
@@ -21193,12 +21447,12 @@ Right click for insert and delete options.</source>
         <location filename="../Configuration.ui" line="5244"/>
         <location filename="../Configuration.ui" line="5247"/>
         <source>CQ in message</source>
-        <translation>CQ 訊息</translation>
+        <translation>訊息中有 CQ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5329"/>
         <source>Use of this feature requires that your computer is equipped with two sound cards.</source>
-        <translation>使用此功能您的電腦需要配備兩個聲卡.</translation>
+        <translation>使用此功能, 你的電腦需要配備兩張音效卡.</translation>
     </message>
     <message>
         <source>This requirement is fulfilled when your rig is connected via USB audio (FT-991, IC-7300, etc.).</source>
@@ -21207,7 +21461,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="5020"/>
         <source>Audio Alerts will be played on the default audio device (usually the loudspeaker of your PC).</source>
-        <translation>音訊警報將在默認音訊設備 (通常是電腦的揚聲器) 上播放.</translation>
+        <translation>音訊警報將在預設音訊裝置 (通常是電腦的喇叭) 上播放.</translation>
     </message>
     <message>
         <source>WARNING: THIS FEATURE IS FOR EXPERIENCED USERS ONLY !!!</source>
@@ -21220,37 +21474,37 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="5607"/>
         <source>Always pass messages with the following keywords:</source>
-        <translation>始終通過帶有以下關鍵字的訊息:</translation>
+        <translation>一律放行包含以下關鍵字的訊息:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5466"/>
         <source>Filters for the Band Activity window</source>
-        <translation>波段活動視窗的篩檢程式</translation>
+        <translation>波段活動視窗的篩選器</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5440"/>
         <source>Territories 1-4 for the Hide checkboxes in the View menu</source>
-        <translation>查看菜單中隱藏覆選框的區域1-4</translation>
+        <translation>檢視選單中「隱藏」核取方塊用的區域 1-4</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5539"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用過濾器 等待和突襲, CQ:第一, 等. 僅 (仍顯示所有消息).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;篩選器只用於 Wait and Pounce、CQ: First 等功能 (仍會顯示所有訊息).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5542"/>
         <source>Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed)</source>
-        <translation>使用過濾器 等待和突襲, CQ:第一, 等. 僅 (仍顯示所有消息)</translation>
+        <translation>篩選器只用於 Wait and Pounce、CQ: First 等功能 (仍會顯示所有訊息)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5645"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Apply filters only to the callsigns of the calling stations. Usually the second word of the messages is analyzed, for directional calls the third word.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;只對呼叫電台的呼號使用過濾. 通常分析消息的第二個字, 對於定向呼叫, 分析第三個字.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;篩選只套用於呼叫電台的呼號. 通常分析訊息的第二個字, 定向呼叫則分析第三個字.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5648"/>
         <source>Apply filters only to the callsigns of the calling stations</source>
-        <translation>應用過濾僅對呼叫電台的呼號</translation>
+        <translation>篩選只套用於呼叫電台的呼號</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5447"/>
@@ -21265,17 +21519,17 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="5667"/>
         <source>Always Pass</source>
-        <translation>始終通過</translation>
+        <translation>一律放行</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5683"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use “worked today and yesterday” instead of “worked today” for the 3 related Quick Filters.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;3 個相關的快速篩選改用「今天和昨天已通聯」, 而非「今天已通聯」。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5686"/>
         <source>Quick Filters: Hide/Ignore/Highlight &quot;worked today and yesterday&quot; instead of &quot;worked today&quot; (UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>快速篩選: 隱藏/忽略/標示「今天和昨天已通聯」而非「今天已通聯」(UTC)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5699"/>
@@ -21285,27 +21539,27 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3777"/>
         <source>Best S+P</source>
-        <translation type="unfinished"></translation>
+        <translation>最佳 S+P</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3783"/>
         <source>New DXCC entity</source>
-        <translation type="unfinished"></translation>
+        <translation>新 DXCC 實體</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3790"/>
         <source>Callsign not worked on this band</source>
-        <translation type="unfinished"></translation>
+        <translation>本波段未通聯過的呼號</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3797"/>
         <source>New DXCC entities have priority. Highlight colors, enabled rules, and rule order do not affect selection.</source>
-        <translation type="unfinished"></translation>
+        <translation>新 DXCC 實體優先。標示顏色、已啟用的規則和規則順序不影響選擇。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3807"/>
         <source>Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors.</source>
-        <translation type="unfinished"></translation>
+        <translation>已通聯比對依照「顏色」頁的「依模式標示」和「包含額外 WAE 實體」。</translation>
     </message>
 </context>
 <context>
@@ -21313,37 +21567,37 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../main.cpp" line="148"/>
         <source>Lock file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>鎖定檔: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="154"/>
         <source>Owner process: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>擁有者處理程序: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="157"/>
         <source>Owner application: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>擁有者應用程式: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="161"/>
         <source>Owner host: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>擁有者主機: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="166"/>
         <source>Owner information is not available.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法取得擁有者資訊。</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="244"/>
         <source>Remove error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>移除錯誤: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="250"/>
         <source>Another instance may be running</source>
-        <translation type="unfinished"></translation>
+        <translation>可能有另一個實例正在執行</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="252"/>
@@ -21354,22 +21608,28 @@ Use a unique rig name to run more than one instance.
 
 If WSJT-X crashed or will not restart, choose Remove Lock File. 
 Choose Retry after closing the other instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X 無法鎖定其暫存實例檔。 
+
+若另一個 WSJT-X 視窗仍在執行, 請選「否」。 
+要執行多個實例, 請使用不同的電台名稱。 
+
+若 WSJT-X 當掉或無法重新啟動, 請選「移除鎖定檔」。 
+關閉另一個實例後請選「重試」。</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="259"/>
         <source>Remove Lock File</source>
-        <translation type="unfinished"></translation>
+        <translation>移除鎖定檔</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="877"/>
         <source>Unable to remove stale lock file</source>
-        <translation type="unfinished"></translation>
+        <translation>無法移除過期的鎖定檔</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="878"/>
         <source>Close any running WSJT-X instance or remove the lock file manually after confirming WSJT-X is not running.</source>
-        <translation type="unfinished"></translation>
+        <translation>請關閉任何執行中的 WSJT-X 實例, 或在確認 WSJT-X 沒有執行後手動移除鎖定檔。</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="918"/>
@@ -21424,7 +21684,9 @@ Choose Retry after closing the other instance.</source>
         <source>If you make fair use of any part of WSJT-X, MAP65, QMAP, or our associated utility programs under terms of the GNU General Public License, you must display the following copyright notice prominently in your derivative work:
 
 &quot;The algorithms, source code, look-and-feel of WSJT-X, MAP65, QMAP, and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, ISCAT, JT4, JT6M, JT9, JT65, JTMS, JTTY, MSK144, QRA64, Q65, and WSPR are Copyright (C) 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; Uwe Risse, DG2YCB; Brian Moran, N9ADG; Roger Rehr, W3SZ; John Nelson, G4KLA; Charlie Suckling, DL3WDG; Terrell Deppe, KJ5HST; David Christle, KD0BTO; and other members of the WSJT™ Development Team.&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>若你依 GNU 通用公共授權條款合理使用 WSJT-X、MAP65、QMAP 或相關公用程式的任何部分, 必須在你的衍生作品中明顯顯示以下版權聲明:
+
+「WSJT-X、MAP65、QMAP 及相關程式的演算法、原始碼、外觀與操作方式, 以及 FSK441、FST4、FST4W、FT4、FT8、ISCAT、JT4、JT6M、JT9、JT65、JTMS、JTTY、MSK144、QRA64、Q65 和 WSPR 模式的協定規格, 版權所有 (C) 2001-2026, 屬於以下一位或多位作者: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; Uwe Risse, DG2YCB; Brian Moran, N9ADG; Roger Rehr, W3SZ; John Nelson, G4KLA; Charlie Suckling, DL3WDG; Terrell Deppe, KJ5HST; David Christle, KD0BTO; 以及 WSJT™ 開發團隊的其他成員。」</translation>
     </message>
 </context>
 <context>
@@ -21432,27 +21694,27 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="109"/>
         <source>FT8 band schedule</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 波段排程</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="112"/>
         <source>Use band schedule (FT8)</source>
-        <translation type="unfinished"></translation>
+        <translation>使用波段排程 (FT8)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="115"/>
         <source>At the start of each UTC hour the program moves to the chosen FT8 band, only when it is not transmitting and not in a QSO (otherwise it retries every minute).</source>
-        <translation type="unfinished"></translation>
+        <translation>每個 UTC 整點開始時, 程式會切換到所選的 FT8 波段, 但只在沒有發射且不在 QSO 中時才切換 (否則每分鐘重試)。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="128"/>
         <source>No change</source>
-        <translation type="unfinished"></translation>
+        <translation>不變更</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="144"/>
         <source>%1-%2 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>%1-%2 UTC</translation>
     </message>
 </context>
 <context>
@@ -21460,43 +21722,43 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="72"/>
         <source>error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>錯誤: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="105"/>
         <source>no server</source>
-        <translation type="unfinished"></translation>
+        <translation>無伺服器</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="109"/>
         <source>connecting to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>正在連線到 %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="119"/>
         <location filename="../widgets/NbmCluster.cpp" line="140"/>
         <source>disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>已中斷連線</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="128"/>
         <source>connected</source>
-        <translation type="unfinished"></translation>
+        <translation>已連線</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="151"/>
         <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation type="unfinished"></translation>
+        <translation>被伺服器關閉: 可能有另一個程式在此 cluster 上使用 %1 (請使用 SSID, 例如 %1-2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="199"/>
         <source>connected as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>已以 %1 連線</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="232"/>
         <source>the server blocks logins for %1 s: retrying later</source>
-        <translation type="unfinished"></translation>
+        <translation>伺服器封鎖登入 %1 秒: 稍後重試</translation>
     </message>
 </context>
 <context>
@@ -21504,104 +21766,104 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="91"/>
         <source>Locators and DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>網格和 DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="108"/>
         <source>Callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>呼號</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="110"/>
         <source>Locator</source>
-        <translation type="unfinished"></translation>
+        <translation>網格</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="112"/>
         <location filename="../widgets/NbmGridWindow.cpp" line="223"/>
         <source>DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="114"/>
         <source>Cont.</source>
-        <translation type="unfinished"></translation>
+        <translation>洲</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="116"/>
         <source>CQ zone</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ 分區</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="118"/>
         <source>ITU zone</source>
-        <translation type="unfinished"></translation>
+        <translation>ITU 分區</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="127"/>
         <source>confirmed only (LoTW)</source>
-        <translation type="unfinished"></translation>
+        <translation>僅已確認 (LoTW)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
         <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation type="unfinished"></translation>
+        <translation>日誌中沒有 LoTW 確認。請從 LoTW 下載你的報告 (lotwreport.adi, 含 QSL 詳細資料), 並在 設定 › 顏色 › 歷史來源… 中加入: 確認會從中讀取, 而不會重複計算 QSO。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>波段</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
         <source>Others</source>
-        <translation type="unfinished"></translation>
+        <translation>其他</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
         <location filename="../widgets/NbmGridWindow.cpp" line="259"/>
         <source>Tot.</source>
-        <translation type="unfinished"></translation>
+        <translation>合計</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="174"/>
         <source>new grid on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>本波段新網格</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="175"/>
         <source>new DXCC on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>本波段新 DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="179"/>
         <source>band in use</source>
-        <translation type="unfinished"></translation>
+        <translation>使用中的波段</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="222"/>
         <source>Grids</source>
-        <translation type="unfinished"></translation>
+        <translation>網格</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="224"/>
         <source>Callsigns</source>
-        <translation type="unfinished"></translation>
+        <translation>呼號</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="225"/>
         <source>CQ zones</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ 分區</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="226"/>
         <source>ITU zones</source>
-        <translation type="unfinished"></translation>
+        <translation>ITU 分區</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="227"/>
         <source>Continents</source>
-        <translation type="unfinished"></translation>
+        <translation>洲</translation>
     </message>
 </context>
 <context>
@@ -21610,172 +21872,172 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmHunt.cpp" line="179"/>
         <location filename="../widgets/NbmHunt.cpp" line="183"/>
         <source>Hunt W&amp;P+</source>
-        <translation type="unfinished"></translation>
+        <translation>獵取 W&amp;P+</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="186"/>
         <source>opens with ⚙ next to the button</source>
-        <translation type="unfinished"></translation>
+        <translation>用按鈕旁的 ⚙ 開啟</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="211"/>
         <source>Target</source>
-        <translation type="unfinished"></translation>
+        <translation>目標</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="212"/>
         <source>Lock on a callsign until the QSO ends (Pounce)</source>
-        <translation type="unfinished"></translation>
+        <translation>鎖定一個呼號直到 QSO 結束 (Pounce)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="215"/>
         <source>Priority queue</source>
-        <translation type="unfinished"></translation>
+        <translation>優先佇列</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="217"/>
         <source>Ctrl + double click = add</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl + 雙擊 = 加入</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="227"/>
         <source>Who to call next (Auto Call Next)</source>
-        <translation type="unfinished"></translation>
+        <translation>下一個要呼叫誰 (Auto Call Next)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="228"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>新 DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="229"/>
         <source>New grid / new band</source>
-        <translation type="unfinished"></translation>
+        <translation>新網格 / 新波段</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="230"/>
         <source>Farthest first (distance from my locator)</source>
-        <translation type="unfinished"></translation>
+        <translation>最遠的優先 (與我的網格的距離)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="231"/>
         <source>Answer who calls me (replies to my CQ come first)</source>
-        <translation type="unfinished"></translation>
+        <translation>回覆呼叫我的人 (回覆我 CQ 的優先)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="232"/>
         <source>LoTW users only</source>
-        <translation type="unfinished"></translation>
+        <translation>僅 LoTW 使用者</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="233"/>
         <source>Stations hearing me first (PSKReporter) 📶</source>
-        <translation type="unfinished"></translation>
+        <translation>能收到我的電台優先 (PSKReporter) 📶</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="236"/>
         <source>Minimum SNR</source>
-        <translation type="unfinished"></translation>
+        <translation>最低 SNR</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="237"/>
         <source> dB</source>
-        <translation type="unfinished"></translation>
+        <translation> dB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="238"/>
         <source>Continents</source>
-        <translation type="unfinished"></translation>
+        <translation>洲</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="240"/>
         <source>all</source>
-        <translation type="unfinished"></translation>
+        <translation>全部</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="242"/>
         <source>outside my continent</source>
-        <translation type="unfinished"></translation>
+        <translation>我的洲以外</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="252"/>
         <source>Automatic (Auto CQ / Auto Answer)</source>
-        <translation type="unfinished"></translation>
+        <translation>自動 (Auto CQ / Auto Answer)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="255"/>
         <source>Auto CQ: calls CQ by itself</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto CQ: 自動呼叫 CQ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="256"/>
         <source> times</source>
-        <translation type="unfinished"></translation>
+        <translation> 次</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="260"/>
         <source>Auto Answer: answers the filtered stations by itself</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto Answer: 自動回覆篩選後的電台</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="261"/>
         <source>Alternate CQ and answers</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ 和回覆交替</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="263"/>
         <source>Limits and safety</source>
-        <translation type="unfinished"></translation>
+        <translation>限制與安全</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="266"/>
         <source>QSOs per session</source>
-        <translation type="unfinished"></translation>
+        <translation>每節 QSO 數</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="273"/>
         <source>Listen without TX every</source>
-        <translation type="unfinished"></translation>
+        <translation>不發射只收聽, 每</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="274"/>
         <source> QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation> 個 QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="275"/>
         <source>for</source>
-        <translation type="unfinished"></translation>
+        <translation>持續</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="276"/>
         <source> cycles</source>
-        <translation type="unfinished"></translation>
+        <translation> 個週期</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="280"/>
         <source>Quick RR73 (double click on Tx2)</source>
-        <translation type="unfinished"></translation>
+        <translation>快速 RR73 (雙擊 Tx2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="283"/>
         <source>Stop if the operator touches nothing for</source>
-        <translation type="unfinished"></translation>
+        <translation>操作員無任何操作時停止, 時間</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="284"/>
         <source> min</source>
-        <translation type="unfinished"></translation>
+        <translation> 分鐘</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="288"/>
         <source>The TX watchdog and the inactivity stop stay always at hand; they can be switched off.</source>
-        <translation type="unfinished"></translation>
+        <translation>TX 看門狗和閒置停止隨時可用; 也可以關閉。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="307"/>
         <source>Click to remove %1 from the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>按一下將 %1 從佇列中移除</translation>
     </message>
 </context>
 <context>
@@ -21783,17 +22045,17 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmJtdx.cpp" line="73"/>
         <source>cannot create %1</source>
-        <translation type="unfinished"></translation>
+        <translation>無法建立 %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmJtdx.cpp" line="125"/>
         <source>cannot write %1</source>
-        <translation type="unfinished"></translation>
+        <translation>無法寫入 %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmJtdx.cpp" line="139"/>
         <source>JTDX not found</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到 JTDX</translation>
     </message>
 </context>
 <context>
@@ -21801,38 +22063,38 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="68"/>
         <source>error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>錯誤: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="98"/>
         <source>no server</source>
-        <translation type="unfinished"></translation>
+        <translation>無伺服器</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="100"/>
         <source>connecting to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>正在連線到 %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="110"/>
         <location filename="../widgets/NbmKstChat.cpp" line="128"/>
         <source>disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>已中斷連線</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="117"/>
         <source>connected</source>
-        <translation type="unfinished"></translation>
+        <translation>已連線</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="181"/>
         <source>logging in as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>正在以 %1 登入</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="192"/>
         <source>in chat as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>以 %1 在聊天室中</translation>
     </message>
 </context>
 <context>
@@ -21840,67 +22102,67 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="45"/>
         <source>KST chat</source>
-        <translation type="unfinished"></translation>
+        <translation>KST 聊天</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="52"/>
         <source>Chat messages appear here</source>
-        <translation type="unfinished"></translation>
+        <translation>聊天訊息顯示在這裡</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>呼號</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>Loc</source>
-        <translation type="unfinished"></translation>
+        <translation>網格</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>km</source>
-        <translation type="unfinished"></translation>
+        <translation>km</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>Az°</source>
-        <translation type="unfinished"></translation>
+        <translation>方位°</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>Air</source>
-        <translation type="unfinished"></translation>
+        <translation>飛機</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>PSK</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="75"/>
         <source>Message, or a command starting with /</source>
-        <translation type="unfinished"></translation>
+        <translation>訊息, 或以 / 開頭的指令</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="76"/>
         <source>Send</source>
-        <translation type="unfinished"></translation>
+        <translation>傳送</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="77"/>
         <source>Users</source>
-        <translation type="unfinished"></translation>
+        <translation>使用者</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="87"/>
         <source>not connected</source>
-        <translation type="unfinished"></translation>
+        <translation>未連線</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="131"/>
         <source>on PSKReporter</source>
-        <translation type="unfinished"></translation>
+        <translation>在 PSKReporter 上</translation>
     </message>
 </context>
 <context>
@@ -21908,12 +22170,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmLogUpload.cpp" line="66"/>
         <source>API key missing</source>
-        <translation type="unfinished"></translation>
+        <translation>缺少 API 金鑰</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogUpload.cpp" line="79"/>
         <source>credentials missing</source>
-        <translation type="unfinished"></translation>
+        <translation>缺少帳號憑證</translation>
     </message>
 </context>
 <context>
@@ -21922,87 +22184,87 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="54"/>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="58"/>
         <source>Multi Answer</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="61"/>
         <source>Multi Answer Auto Seq protocol of MSHV (LZ2HV) with the slot unlock of MSHV-IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV (LZ2HV) 的 Multi Answer Auto Seq 協定, 加上 MSHV-IC8TEM 的時槽解鎖</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="89"/>
         <source>TX slots at most</source>
-        <translation type="unfinished"></translation>
+        <translation>最多 TX 時槽數</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="89"/>
         <source>(1-5)</source>
-        <translation type="unfinished"></translation>
+        <translation>(1-5)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="90"/>
         <source>Compound message SMSG (RR73 + report, like the Fox)</source>
-        <translation type="unfinished"></translation>
+        <translation>複合訊息 SMSG (RR73 + 報告, 如同 Fox)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="92"/>
         <source>standard</source>
-        <translation type="unfinished"></translation>
+        <translation>標準</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="93"/>
         <source>non-standard</source>
-        <translation type="unfinished"></translation>
+        <translation>非標準</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="96"/>
         <source>Protocol</source>
-        <translation type="unfinished"></translation>
+        <translation>協定</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="98"/>
         <source>new ones, then the farthest</source>
-        <translation type="unfinished"></translation>
+        <translation>新的優先, 其次最遠</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="99"/>
         <source>the strongest</source>
-        <translation type="unfinished"></translation>
+        <translation>最強的</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="100"/>
         <source>order of arrival</source>
-        <translation type="unfinished"></translation>
+        <translation>到達順序</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="103"/>
         <source>Queue order</source>
-        <translation type="unfinished"></translation>
+        <translation>佇列順序</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="108"/>
         <source>Tries per slot before leaving it</source>
-        <translation type="unfinished"></translation>
+        <translation>每個時槽放棄前的嘗試次數</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="109"/>
         <source>Skip who is already worked on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>略過本波段已通聯的電台</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="110"/>
         <source>Unlock the TX slots (MSHV-IC8TEM)</source>
-        <translation type="unfinished"></translation>
+        <translation>解鎖 TX 時槽 (MSHV-IC8TEM)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="111"/>
         <source>Auto-sequence follows who answers after I changed call (like JTDX)</source>
-        <translation type="unfinished"></translation>
+        <translation>我換呼叫後, 自動序列跟隨回覆的電台 (如同 JTDX)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
-        <translation type="unfinished"></translation>
+        <translation>未解鎖時適用 LZ2HV 的限制: 在 HF 子波段、Q65 和歐洲 VHF 只有 1 個時槽, 且只用標準協定。開啟「週三 FT8 活動」時: 1 個時槽且無 SMSG。使用多個時槽 (FT8) 時, 功率由各時槽分攤, 如同 Fox。</translation>
     </message>
 </context>
 <context>
@@ -22010,268 +22272,268 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="45"/>
         <source>Check and highlight new CQZ</source>
-        <translation type="unfinished"></translation>
+        <translation>檢查並標示新 CQ 分區</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="46"/>
         <source>Check and highlight new ITUZ</source>
-        <translation type="unfinished"></translation>
+        <translation>檢查並標示新 ITU 分區</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="47"/>
         <source>Check and highlight new DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>檢查並標示新 DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="48"/>
         <source>Check and highlight new state</source>
-        <translation type="unfinished"></translation>
+        <translation>檢查並標示新州</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="49"/>
         <source>Check and highlight new grids</source>
-        <translation type="unfinished"></translation>
+        <translation>檢查並標示新網格</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="50"/>
         <source>Check and highlight new prefixes</source>
-        <translation type="unfinished"></translation>
+        <translation>檢查並標示新字首</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="51"/>
         <source>Check and highlight new calls</source>
-        <translation type="unfinished"></translation>
+        <translation>檢查並標示新呼號</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="60"/>
         <source>New CQZ</source>
-        <translation type="unfinished"></translation>
+        <translation>新 CQ 分區</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="61"/>
         <source>New CQZ on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>本波段/模式新 CQ 分區</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="62"/>
         <source>New ITUZ</source>
-        <translation type="unfinished"></translation>
+        <translation>新 ITU 分區</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="63"/>
         <source>New ITUZ on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>本波段/模式新 ITU 分區</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="64"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>新 DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="65"/>
         <source>New DXCC on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>本波段/模式新 DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="66"/>
         <source>New State</source>
-        <translation type="unfinished"></translation>
+        <translation>新州</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="67"/>
         <source>New State on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>本波段/模式新州</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="68"/>
         <source>New Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>新網格</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="69"/>
         <source>New Grid on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>本波段/模式新網格</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="70"/>
         <source>New Prefix</source>
-        <translation type="unfinished"></translation>
+        <translation>新字首</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="71"/>
         <source>New Prefix on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>本波段/模式新字首</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="72"/>
         <source>New Call</source>
-        <translation type="unfinished"></translation>
+        <translation>新呼號</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="73"/>
         <source>New Call on Band/Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>本波段/模式新呼號</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="97"/>
         <source>&apos;New one&apos; and &apos;worked B4&apos; status notifications</source>
-        <translation type="unfinished"></translation>
+        <translation>「新的」與「已通聯」狀態通知</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="103"/>
         <source>per band</source>
-        <translation type="unfinished"></translation>
+        <translation>按波段</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="104"/>
         <source>per mode</source>
-        <translation type="unfinished"></translation>
+        <translation>按模式</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="104"/>
         <source>Beep as well</source>
-        <translation type="unfinished"></translation>
+        <translation>同時嗶聲</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="121"/>
         <source>Highlight worked ones</source>
-        <translation type="unfinished"></translation>
+        <translation>標示已通聯的</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="122"/>
         <source>strike it</source>
-        <translation type="unfinished"></translation>
+        <translation>加刪除線</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="123"/>
         <source>underline it</source>
-        <translation type="unfinished"></translation>
+        <translation>加底線</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="124"/>
         <source>don&apos;t show it</source>
-        <translation type="unfinished"></translation>
+        <translation>不顯示</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="133"/>
         <source>Beep on my call</source>
-        <translation type="unfinished"></translation>
+        <translation>有我的呼號時嗶聲</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="134"/>
         <source>Beep on 1st decoded message</source>
-        <translation type="unfinished"></translation>
+        <translation>第一則解碼訊息時嗶聲</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="139"/>
         <source>Highlight other standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>標示其他標準訊息</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="140"/>
         <source>Check new DXCC/grid/call also on reports, RRR and 73, not only on CQ and calls to me</source>
-        <translation type="unfinished"></translation>
+        <translation>在報告、RRR 和 73 中也檢查新 DXCC/網格/呼號, 而不只在 CQ 和呼叫我的訊息中</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="141"/>
         <source>Inverse text/background color</source>
-        <translation type="unfinished"></translation>
+        <translation>反轉文字/背景顏色</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="142"/>
         <source>Swap text and background colour of received messages</source>
-        <translation type="unfinished"></translation>
+        <translation>對調接收訊息的文字和背景顏色</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="148"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="166"/>
         <source>Markers</source>
-        <translation type="unfinished"></translation>
+        <translation>標記</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="149"/>
         <source>red / my call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>紅色 / 訊息中有我的呼號</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="150"/>
         <source>blue / my call at QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>藍色 / QSO 中的我的呼號</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="151"/>
         <source>Red marker at the end of the line when the message is addressed to you</source>
-        <translation type="unfinished"></translation>
+        <translation>訊息是發給你的時, 在行尾顯示紅色標記</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="152"/>
         <source>Blue marker instead of red when the message comes from the station of the QSO in progress</source>
-        <translation type="unfinished"></translation>
+        <translation>訊息來自進行中 QSO 的電台時, 以藍色標記取代紅色</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="153"/>
         <source>Hide hint char</source>
-        <translation type="unfinished"></translation>
+        <translation>隱藏提示字元</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="154"/>
         <source>Other standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>其他標準訊息</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="155"/>
         <source>Use a marker at the end of the line instead of the background colour for other standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>其他標準訊息在行尾使用標記, 而非背景顏色</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="156"/>
         <source>Do not show the a priori tag (a1...a9) at the end of the line; &apos;?&apos; stays</source>
-        <translation type="unfinished"></translation>
+        <translation>行尾不顯示 a priori 標籤 (a1...a9); 「?」保留</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="180"/>
         <source>Configuration tips: click a button to choose its colour</source>
-        <translation type="unfinished"></translation>
+        <translation>設定提示: 按一下按鈕以選擇其顏色</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="200"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="204"/>
         <source>Transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>已發射的訊息</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="209"/>
         <source>RR73/73</source>
-        <translation type="unfinished"></translation>
+        <translation>RR73/73</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="213"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="221"/>
         <source>CQ/73 in message</source>
-        <translation type="unfinished"></translation>
+        <translation>訊息中有 CQ/73</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="214"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="220"/>
         <source>My Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>訊息中有我的呼號</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="215"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="223"/>
         <source>Other standard message</source>
-        <translation type="unfinished"></translation>
+        <translation>其他標準訊息</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="221"/>
         <source>CQ in message</source>
-        <translation type="unfinished"></translation>
+        <translation>訊息中有 CQ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="252"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="260"/>
         <source>Worked one</source>
-        <translation type="unfinished"></translation>
+        <translation>已通聯</translation>
     </message>
 </context>
 <context>
@@ -22279,12 +22541,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmNtp.cpp" line="38"/>
         <source>no reply</source>
-        <translation type="unfinished"></translation>
+        <translation>無回應</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNtp.cpp" line="54"/>
         <source>server not found</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到伺服器</translation>
     </message>
 </context>
 <context>
@@ -22293,118 +22555,118 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmPingDisplay.cpp" line="221"/>
         <location filename="../widgets/NbmPingDisplay.cpp" line="226"/>
         <source>Meteor scatter display</source>
-        <translation type="unfinished"></translation>
+        <translation>流星散射顯示</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="237"/>
         <source>Reception and transmission with the MSHV decoder and generator (LZ2HV); the radio stays on the MSK144 frequency settings</source>
-        <translation type="unfinished"></translation>
+        <translation>以 MSHV (LZ2HV) 的解碼器和產生器接收與發射; 電台維持 MSK144 的頻率設定</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="247"/>
         <source>same view for all MS modes, as in MSHV</source>
-        <translation type="unfinished"></translation>
+        <translation>所有 MS 模式使用相同檢視, 如同 MSHV</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="251"/>
         <source>ZAP carriers</source>
-        <translation type="unfinished"></translation>
+        <translation>ZAP 載波</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="252"/>
         <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
-        <translation type="unfinished"></translation>
+        <translation>從平均頻譜找出音訊頻帶內的固定載波 (birdie、雜散), 並在解碼器之前以窄陷波濾除 (MSK144)。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="254"/>
         <source>NB2 (spares the pings)</source>
-        <translation type="unfinished"></translation>
+        <translation>NB2 (保留 ping)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="255"/>
         <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
-        <translation type="unfinished"></translation>
+        <translation>只消除遠高於雜訊的短脈衝 (最長約 8 ms); 像 ping 這樣較長的上升不受影響 (MSK144)。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="262"/>
         <source>Auto (neural network)</source>
-        <translation type="unfinished"></translation>
+        <translation>自動 (神經網路)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="263"/>
         <source>N1: at the end of each period a small neural network finds meteor and aircraft pings (not sparks or carriers) and decodes those areas by itself, as with a left click.</source>
-        <translation type="unfinished"></translation>
+        <translation>N1: 每個週期結束時, 一個小型神經網路會找出流星和飛機的 ping (不含火花或載波), 並自動解碼這些區域, 如同按左鍵一樣。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="267"/>
         <source>Previous period</source>
-        <translation type="unfinished"></translation>
+        <translation>上一個週期</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="276"/>
         <source>Main window</source>
-        <translation type="unfinished"></translation>
+        <translation>主視窗</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="293"/>
         <source>waterfall · power curve · red lines = decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>瀑布圖 · 功率曲線 · 紅線 = 解碼</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="297"/>
         <source>left click: narrow window</source>
-        <translation type="unfinished"></translation>
+        <translation>左鍵: 窄視窗</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="297"/>
         <source>right click: double window</source>
-        <translation type="unfinished"></translation>
+        <translation>右鍵: 雙倍視窗</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="301"/>
         <source>Ping decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Ping 解碼</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="304"/>
         <source>Dec · UTC · t (s) · dB · ms · DF · Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Dec · UTC · t (s) · dB · ms · DF · 訊息</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="511"/>
         <location filename="../widgets/NbmPingDisplay.cpp" line="514"/>
         <source>Selected ping</source>
-        <translation type="unfinished"></translation>
+        <translation>所選的 ping</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="512"/>
         <source>zoom of the area clicked below (%1–%2 s)</source>
-        <translation type="unfinished"></translation>
+        <translation>下方點選區域的放大 (%1–%2 s)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="514"/>
         <source>click on a ping below</source>
-        <translation type="unfinished"></translation>
+        <translation>點選下方的一個 ping</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="515"/>
         <source>Whole period</source>
-        <translation type="unfinished"></translation>
+        <translation>整個週期</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="516"/>
         <source>previous</source>
-        <translation type="unfinished"></translation>
+        <translation>上一個</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="521"/>
         <source>click</source>
-        <translation type="unfinished"></translation>
+        <translation>點選</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="522"/>
         <source>the Dec number matches the red line on the spectrum; the ms column is the ping length</source>
-        <translation type="unfinished"></translation>
+        <translation>Dec 編號對應頻譜上的紅線; ms 欄是 ping 的長度</translation>
     </message>
 </context>
 <context>
@@ -22412,22 +22674,22 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="289"/>
         <source>SDR input needs the 48 kHz audio path (downsample factor 4).</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR 輸入需要 48 kHz 音訊路徑 (降取樣倍數 4)。</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="303"/>
         <source>SDR source &quot;%1&quot; is not available on this computer.</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR 來源 &quot;%1&quot; 在這台電腦上無法使用。</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="309"/>
         <source>Failed to initialize audio sink device</source>
-        <translation type="unfinished"></translation>
+        <translation>無法初始化音訊接收裝置</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="352"/>
         <source>SDR source &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR 來源 &quot;%1&quot;: %2</translation>
     </message>
 </context>
 <context>
@@ -22435,479 +22697,482 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="947"/>
         <source>%1 (%2 configurations)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (%2 個設定)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="965"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="967"/>
         <source>Import settings from WSJT-X / JTDX / MSHV</source>
-        <translation type="unfinished"></translation>
+        <translation>從 WSJT-X / JTDX / MSHV 匯入設定</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="974"/>
         <source>Other .ini file…</source>
-        <translation type="unfinished"></translation>
+        <translation>其他 .ini 檔案…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="975"/>
         <source>MSHV folder…</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV 資料夾…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="986"/>
         <source>Parameter</source>
-        <translation type="unfinished"></translation>
+        <translation>參數</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="986"/>
         <source>NBMODES now</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES 目前</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="986"/>
         <source>Imported</source>
-        <translation type="unfinished"></translation>
+        <translation>匯入的</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="986"/>
         <source>Note</source>
-        <translation type="unfinished"></translation>
+        <translation>附註</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="994"/>
         <source>The files of the other program are only read: a copy is kept in %1. Before anything changes, the NBMODES settings are copied there too. Nothing is deleted. Nothing is ticked unless it is safe and different; the values are only saved when you press OK in Settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>另一個程式的檔案只會被讀取: 副本保存在 %1。在任何變更之前, NBMODES 的設定也會先複製到那裡。不會刪除任何東西。只有安全且不同的項目才會被勾選; 數值只在你於設定中按「確定」時才儲存。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1001"/>
         <source>Import selected</source>
-        <translation type="unfinished"></translation>
+        <translation>匯入所選項目</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1047"/>
         <source>No WSJT-X, JTDX or MSHV settings found on this computer: choose a file or a folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>在這台電腦上找不到 WSJT-X、JTDX 或 MSHV 的設定: 請選擇檔案或資料夾。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1060"/>
         <source>%1: %2
 Values are read from the file as %3 last saved it: if %3 is open now, close it first to get the latest values.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: %2
+數值讀自 %3 上次儲存的檔案: 若 %3 目前開著, 請先關閉它以取得最新數值。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1074"/>
         <source>WSJT-X or JTDX settings file</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X 或 JTDX 設定檔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1076"/>
         <source>Settings (*.ini)</source>
-        <translation type="unfinished"></translation>
+        <translation>設定 (*.ini)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1081"/>
         <source>This is a settings file of NBMODES itself.</source>
-        <translation type="unfinished"></translation>
+        <translation>這是 NBMODES 本身的設定檔。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1088"/>
         <source>MSHV folder (the one with settings/ms_settings)</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV 資料夾 (含 settings/ms_settings 的那個)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="688"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1092"/>
         <source>No MSHV settings in %1 (settings/ms_settings not found)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 中沒有 MSHV 設定 (找不到 settings/ms_settings)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="188"/>
         <source>Could not copy %1 to %2</source>
-        <translation type="unfinished"></translation>
+        <translation>無法將 %1 複製到 %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="207"/>
         <source>Could not read %1</source>
-        <translation type="unfinished"></translation>
+        <translation>無法讀取 %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="242"/>
         <source>Could not write %1</source>
-        <translation type="unfinished"></translation>
+        <translation>無法寫入 %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="278"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="282"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="287"/>
         <source>default</source>
-        <translation type="unfinished"></translation>
+        <translation>預設</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="286"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>無</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="287"/>
         <source>Hardware</source>
-        <translation type="unfinished"></translation>
+        <translation>硬體</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Rig</source>
-        <translation type="unfinished"></translation>
+        <translation>電台</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Fake It</source>
-        <translation type="unfinished"></translation>
+        <translation>模擬</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>全部</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
         <source>Region %1</source>
-        <translation type="unfinished"></translation>
+        <translation>第 %1 區</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="301"/>
         <source>on</source>
-        <translation type="unfinished"></translation>
+        <translation>開</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="301"/>
         <source>off</source>
-        <translation type="unfinished"></translation>
+        <translation>關</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="381"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="713"/>
         <source>Callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>呼號</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="385"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="717"/>
         <source>not a valid callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>不是有效的呼號</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="392"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="724"/>
         <source>Locator</source>
-        <translation type="unfinished"></translation>
+        <translation>網格</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="396"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="728"/>
         <source>not a valid locator</source>
-        <translation type="unfinished"></translation>
+        <translation>不是有效的網格</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="407"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="736"/>
         <source>IARU region</source>
-        <translation type="unfinished"></translation>
+        <translation>IARU 分區</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="422"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="748"/>
         <source>no sound card with this name on this computer</source>
-        <translation type="unfinished"></translation>
+        <translation>這台電腦上沒有此名稱的音效卡</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="438"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="753"/>
         <source>Sound card input</source>
-        <translation type="unfinished"></translation>
+        <translation>音效卡輸入</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="439"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="758"/>
         <source>Input channel</source>
-        <translation type="unfinished"></translation>
+        <translation>輸入聲道</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="440"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="754"/>
         <source>Sound card output</source>
-        <translation type="unfinished"></translation>
+        <translation>音效卡輸出</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="441"/>
         <source>Output channel</source>
-        <translation type="unfinished"></translation>
+        <translation>輸出聲道</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="450"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="770"/>
         <source>Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>電台</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="456"/>
         <source>this model is not in the NBMODES radio list: choose it by hand in Settings › Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>此型號不在 NBMODES 的電台清單中: 請在 設定 › 電台 中手動選擇</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="462"/>
         <source>the radio is reconnected when you press OK in Settings: check the PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>在設定中按「確定」時會重新連接電台: 請檢查 PTT</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="475"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="794"/>
         <source>CAT port</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT 連接埠</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="482"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="554"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="802"/>
         <source>%1 not found on this computer: tick it only if you will connect it</source>
-        <translation type="unfinished"></translation>
+        <translation>這台電腦上找不到 %1: 只有在你將會連接它時才勾選</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="485"/>
         <source>goes with the radio model: check it by hand</source>
-        <translation type="unfinished"></translation>
+        <translation>取決於電台型號: 請手動檢查</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="496"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="815"/>
         <source>CAT baud rate</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT 鮑率</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="524"/>
         <source>Data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>資料位元</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="526"/>
         <source>Stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>停止位元</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="528"/>
         <source>Handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>交握</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="536"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="830"/>
         <source>PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT 方式</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="541"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="834"/>
         <source>check the PTT port before transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>發射前請檢查 PTT 連接埠</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="549"/>
         <source>PTT port</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT 連接埠</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="565"/>
         <source>Split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>分頻操作</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="579"/>
         <source>CAT poll interval (s)</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT 輪詢間隔 (s)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="589"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="866"/>
         <source>UDP server</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP 伺服器</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="593"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="870"/>
         <source>it may point to JTAlert or GridTracker: tick it only if NBMODES should send there too</source>
-        <translation type="unfinished"></translation>
+        <translation>它可能指向 JTAlert 或 GridTracker: 只有在 NBMODES 也要傳送到那裡時才勾選</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="602"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="881"/>
         <source>UDP server port</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP 伺服器連接埠</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="607"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="886"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="906"/>
         <source>not a valid port</source>
-        <translation type="unfinished"></translation>
+        <translation>不是有效的連接埠</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="624"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="855"/>
         <source>Spot to PSK Reporter</source>
-        <translation type="unfinished"></translation>
+        <translation>回報到 PSK Reporter</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="625"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="843"/>
         <source>Prompt me to log QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>提示我記錄 QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="638"/>
         <source>on, contests only</source>
-        <translation type="unfinished"></translation>
+        <translation>開, 僅限比賽</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="638"/>
         <source>on, every QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>開, 每個 QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="641"/>
         <source>Log QSO automatically</source>
-        <translation type="unfinished"></translation>
+        <translation>自動記錄 QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="654"/>
         <source>Frequency list</source>
-        <translation type="unfinished"></translation>
+        <translation>頻率清單</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="655"/>
         <source>present</source>
-        <translation type="unfinished"></translation>
+        <translation>存在</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="657"/>
         <source>not imported: NBMODES keeps its own band plan</source>
-        <translation type="unfinished"></translation>
+        <translation>未匯入: NBMODES 保留自己的波段計劃</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="663"/>
         <source>Other configurations</source>
-        <translation type="unfinished"></translation>
+        <translation>其他設定</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="666"/>
         <source>not read: only the configuration in use is imported</source>
-        <translation type="unfinished"></translation>
+        <translation>未讀取: 只匯入使用中的設定</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="671"/>
         <source>Macros, colours, log uploads, passwords</source>
-        <translation type="unfinished"></translation>
+        <translation>巨集、顏色、日誌上傳、密碼</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="673"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="916"/>
         <source>never imported</source>
-        <translation type="unfinished"></translation>
+        <translation>從不匯入</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="739"/>
         <source>MSHV numbers the regions its own way: set it by hand</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV 以自己的方式為分區編號: 請手動設定</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="761"/>
         <source>meaning not verified: set it by hand</source>
-        <translation type="unfinished"></translation>
+        <translation>含義未經確認: 請手動設定</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="776"/>
         <source>MSHV has its own radio list: choose the model by hand in Settings › Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV 有自己的電台清單: 請在 設定 › 電台 中手動選擇型號</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="781"/>
         <source>MSHV has its own radio list: tick it only if it is really the same model</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV 有自己的電台清單: 只有確定是相同型號時才勾選</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="803"/>
         <source>the NBMODES radio does not use a serial port: choose the radio model by hand first</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES 的電台不使用序列埠: 請先手動選擇電台型號</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="804"/>
         <source>choose the radio model by hand if it is not the right one</source>
-        <translation type="unfinished"></translation>
+        <translation>若電台型號不對, 請手動選擇</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="859"/>
         <source>meaning not verified: tick it only if you are sure</source>
-        <translation type="unfinished"></translation>
+        <translation>含義未經確認：只有在確定時才勾選</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="898"/>
         <source>Network rig server port</source>
-        <translation type="unfinished"></translation>
+        <translation>網路電台伺服器連接埠</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="905"/>
         <source>rigctld server, Tools menu: saved at once (not through Settings), used from the next start</source>
-        <translation type="unfinished"></translation>
+        <translation>rigctld 伺服器，工具選單：立即儲存（不經過設定），下次啟動時生效</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="914"/>
         <source>Macros, colours, other MSHV settings</source>
-        <translation type="unfinished"></translation>
+        <translation>巨集、顏色及其他 MSHV 設定</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1029"/>
         <source>same value</source>
-        <translation type="unfinished"></translation>
+        <translation>相同值</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1122"/>
         <source>Nothing selected: nothing has been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>未選取任何項目：未做任何變更。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1133"/>
         <source>Could not save a copy of the NBMODES settings to %1: nothing has been imported.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法將 NBMODES 設定的副本儲存到 %1：未匯入任何內容。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1196"/>
         <source>The chosen values will be filled in Settings: press &quot;Open settings&quot;, check them and press OK to keep them (Cancel or &quot;Later&quot; discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
-        <translation type="unfinished"></translation>
+        <translation>所選的值將預先填入設定：請按「開啟設定」，檢查後按 OK 保留（按取消或「稍後」則捨棄）。
+按 OK 時會重新連接電台：發射前請先檢查 PTT。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1197"/>
         <source>Settings opens now with the chosen values filled in: check them and press OK to keep them (Cancel discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
-        <translation type="unfinished"></translation>
+        <translation>現在將開啟設定，並預先填入所選的值：請檢查後按 OK 保留（按取消則捨棄）。
+按 OK 時會重新連接電台：發射前請先檢查 PTT。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1200"/>
         <source>Not imported, the NBMODES radio uses another kind of port (choose the radio model first): %1</source>
-        <translation type="unfinished"></translation>
+        <translation>未匯入，NBMODES 的電台使用另一種連接埠（請先選擇電台型號）：%1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1203"/>
         <source>Saved at once, used from the next start of NBMODES: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>已立即儲存，下次啟動 NBMODES 時生效：%1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1204"/>
         <source>Nothing has been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>未做任何變更。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1205"/>
         <source>Copies: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>副本：%1</translation>
     </message>
 </context>
 <context>
@@ -22916,81 +23181,85 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <location filename="../widgets/NbmStrips.cpp" line="82"/>
         <source>narrow-band digital modes
 by Costantino IC8TEM</source>
-        <translation type="unfinished"></translation>
+        <translation>窄頻數位模式
+Costantino IC8TEM 製作</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="94"/>
         <source>Open spectrum</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟頻譜</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="95"/>
         <location filename="../widgets/NbmStrips.cpp" line="296"/>
         <source>Open MS display</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟 MS 顯示</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="96"/>
         <source>Open the wide spectrum and waterfall window</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟寬頻譜與瀑布圖視窗</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="97"/>
         <source>Open the meteor scatter display (pings and their decodes)</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟流星散射顯示（ping 及其解碼）</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="121"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>模式</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="123"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>波段</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="181"/>
         <source>%1: coming in the next versions</source>
-        <translation type="unfinished"></translation>
+        <translation>%1：將在後續版本中提供</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="202"/>
         <source>Choose which mode buttons appear here (like the Mode Switcher Buttons of MSHV).
 Click, or View › Mode buttons.</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇此處顯示哪些模式按鈕（類似 MSHV 的 Mode Switcher Buttons）。
+按一下此處，或 檢視 › 模式按鈕。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="204"/>
         <source>Modes: View › Mode buttons</source>
-        <translation type="unfinished"></translation>
+        <translation>模式：檢視 › 模式按鈕</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="242"/>
         <source>Two sets of band buttons: HF (160 m - 70 cm, with 8 m and 4 m) or VHF/UHF (8 m - 1,25 cm),
 switched in View › VHF / UHF Buttons. The frequency used on each band comes from
 File › Settings › Frequencies (click here to open it).</source>
-        <translation type="unfinished"></translation>
+        <translation>兩組波段按鈕：HF（160 m - 70 cm，含 8 m 與 4 m）或 VHF/UHF（8 m - 1,25 cm），
+在 檢視 › VHF / UHF 按鈕 中切換。各波段使用的頻率來自
+檔案 › 設定 › 頻率（按一下此處開啟）。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="296"/>
         <source>Spot map</source>
-        <translation type="unfinished"></translation>
+        <translation>Spot 地圖</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="297"/>
         <source>underlined orange = in the band hopping rotation</source>
-        <translation type="unfinished"></translation>
+        <translation>橘色底線 = 在波段跳頻輪替中</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="304"/>
         <source>Bands: View › VHF / UHF Buttons · frequencies: File › Settings › Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>波段：檢視 › VHF / UHF 按鈕 · 頻率：檔案 › 設定 › 頻率</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="334"/>
         <source>Choose modes and bands</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇模式與波段</translation>
     </message>
 </context>
 <context>
@@ -22998,162 +23267,162 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="38"/>
         <source>HF wide listening (FT8/FT4 from the SDR)</source>
-        <translation type="unfinished"></translation>
+        <translation>HF 寬頻監聽（來自 SDR 的 FT8/FT4）</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="46"/>
         <source>Frequencies (MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>頻率 (MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="48"/>
         <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band</source>
-        <translation type="unfinished"></translation>
+        <translation>以逗號分隔的 MHz 標示頻率；全部必須落在 SDR 頻寬內</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="53"/>
         <source>Apply</source>
-        <translation type="unfinished"></translation>
+        <translation>套用</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="59"/>
         <source>Whole segment</source>
-        <translation type="unfinished"></translation>
+        <translation>整個頻段</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="68"/>
         <source>Fill</source>
-        <translation type="unfinished"></translation>
+        <translation>填入</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="69"/>
         <source>Puts in the list one channel every 2.8 kHz over the whole segment; then press Apply. Channels the decoder cannot follow in time are skipped, the status line says how many</source>
-        <translation type="unfinished"></translation>
+        <translation>在整個頻段內每 2.8 kHz 放入一個頻道到清單；然後按套用。解碼器來不及處理的頻道會被略過，狀態列會顯示數量</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="81"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="81"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>MHz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="81"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>dB</source>
-        <translation type="unfinished"></translation>
+        <translation>dB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="81"/>
         <source>Audio Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>音訊 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="81"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>訊息</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="81"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="237"/>
         <source>DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>雙擊：將電台調到該處並將呼號填入 DX Call · 右鍵：發送 spot 到 DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>呼號</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>波段</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>模式</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>Count</source>
-        <translation type="unfinished"></translation>
+        <translation>次數</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>New</source>
-        <translation type="unfinished"></translation>
+        <translation>新</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="87"/>
         <source>One row per call and band, the latest on top · double click: tune the radio there · right click: spot it (always with the confirmation window)</source>
-        <translation type="unfinished"></translation>
+        <translation>每個呼號與波段一列，最新的在最上方 · 雙擊：將電台調到該處 · 右鍵：發送 spot（一律顯示確認視窗）</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="112"/>
         <source>All decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>全部解碼</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="113"/>
         <source>DX heard</source>
-        <translation type="unfinished"></translation>
+        <translation>聽到的 DX</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="118"/>
         <source>Report these decodes to PSK Reporter</source>
-        <translation type="unfinished"></translation>
+        <translation>將這些解碼回報到 PSK Reporter</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="119"/>
         <source>Sends the decodes with a locator or a CQ to PSK Reporter, on their real frequency. It also needs &quot;Enable PSK Reporter Spotting&quot; in Settings › Reporting. Leave it off if the SDR frequency is not exact: the spots would be public and wrong.</source>
-        <translation type="unfinished"></translation>
+        <translation>將含有網格定位或 CQ 的解碼以其實際頻率傳送到 PSK Reporter。另外也需要在 設定 › 回報 中啟用「Enable PSK Reporter Spotting」。若 SDR 頻率不準確請保持關閉：spot 是公開的，會是錯誤的資料。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="208"/>
         <source>Spot %1 to the DX cluster…</source>
-        <translation type="unfinished"></translation>
+        <translation>發送 %1 的 spot 到 DX cluster…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="210"/>
         <source>Spot %1 to DXSummit…</source>
-        <translation type="unfinished"></translation>
+        <translation>發送 %1 的 spot 到 DXSummit…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="211"/>
         <source>Tune the radio there</source>
-        <translation type="unfinished"></translation>
+        <translation>將電台調到該處</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="237"/>
         <source>band</source>
-        <translation type="unfinished"></translation>
+        <translation>波段</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="270"/>
         <source>%1 channels, %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 個頻道，%2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="298"/>
         <source>%1 channels, %2 - %3 periods skipped: too many channels for this PC</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 個頻道，%2 - 略過 %3 個週期：頻道太多，此電腦無法負荷</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="455"/>
         <source>%1 channels, %2 · %3 decodes · last %4 on %5 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 個頻道，%2 · %3 個解碼 · 最後一個 %4，於 %5 MHz</translation>
     </message>
 </context>
 <context>
@@ -23166,7 +23435,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;雙擊一種顏色進行編輯.&lt;/p&gt;&lt;p&gt;右鍵單擊可插入或刪除顏色.&lt;/p&gt;&lt;p&gt;頂部的顏色代表微弱的信號&lt;/p&gt;&lt;p&gt;底部的顏色代表強烈&lt;/p&gt;&lt;p&gt;信號. 您最多可以有256種顏色.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;雙擊顏色即可編輯。&lt;/p&gt;&lt;p&gt;按右鍵可插入或刪除顏色。&lt;/p&gt;&lt;p&gt;上方的顏色代表弱訊號，&lt;/p&gt;&lt;p&gt;下方的顏色代表強訊號。&lt;/p&gt;&lt;p&gt;最多可設定 256 種顏色。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 </TS>
