@@ -6529,7 +6529,7 @@ Når den ikke er markeret, kan du se kalibreringsresultaterne.</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vælg &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; for at vælge kaldende stationer manuelt.&lt;/p&gt;&lt;p&gt;Vælg &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; for automatisk at svare den første dekodede station, der svarer på dit CQ.&lt;/p&gt;&lt;p&gt;Vælg &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; for automatisk at svare den station, der giver flest point i ARRL International Digital Contest, eller generelt den fjerneste station, hvis dens meddelelse har en gyldig lokator.&lt;/p&gt;&lt;p&gt;Vælg &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; for automatisk at svare den stærkeste station, der svarer på dit CQ.&lt;/p&gt;&lt;p&gt;Vælg &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; for automatisk at svare den svageste station, der svarer på dit CQ.&lt;/p&gt;&lt;p&gt;Når CQ eller QRZ venter, kan Enable Tx aktiveres før eller under en modtageperiode. Kun berettigede direkte kaldere, der dekodes efter aktiveringen i den periode, kan erstatte den ventende transmission; tidligere kaldere gemmes ikke.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vælg &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Ingen&lt;/span&gt; for at vælge kaldende stationer manuelt.&lt;/p&gt;&lt;p&gt;Vælg &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Første&lt;/span&gt; for automatisk at svare den første dekodede station, der svarer på dit CQ.&lt;/p&gt;&lt;p&gt;Vælg &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Maks. afstand&lt;/span&gt; for automatisk at svare den station, der giver flest point i ARRL International Digital Contest, eller generelt den fjerneste station, hvis dens meddelelse har en gyldig lokator.&lt;/p&gt;&lt;p&gt;Vælg &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Maks. dB&lt;/span&gt; for automatisk at svare den stærkeste station, der svarer på dit CQ.&lt;/p&gt;&lt;p&gt;Vælg &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min. dB&lt;/span&gt; for automatisk at svare den svageste station, der svarer på dit CQ.&lt;/p&gt;&lt;p&gt;Når CQ eller QRZ venter, kan Aktiver Tx aktiveres før eller under en modtageperiode. Kun berettigede direkte kaldere, der dekodes efter aktiveringen i den periode, kan erstatte den ventende transmission; tidligere kaldere gemmes ikke.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1762"/>
@@ -7263,7 +7263,7 @@ liste. Listen kan vedligeholdes i Indstillinger (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1210"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Wait &amp;amp; Call On/Off. Right-click to clear the DX Call box.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Slå Wait &amp;amp; Call til/fra. Højreklik for at rydde feltet DX Call.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Slå Wait &amp;amp; Call til/fra. Højreklik for at rydde feltet DX kaldesignal.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1312"/>
@@ -14981,7 +14981,7 @@ oven i WSPR-delbåndene.</translation>
 Auto Seq would get stuck in an endless loop.</source>
         <translation>En QSO mellem to stationer med ikke-standard kaldesignaler vil ikke fungere.
 
-Auto Seq ville sidde fast i en endeløs løkke.</translation>
+Auto Sekv ville sidde fast i en endeløs løkke.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10399"/>
@@ -15487,7 +15487,7 @@ UDP-server %2:%3</translation>
     &lt;td&gt;&lt;b&gt;Dobbeltklik&lt;/b&gt; for at kopiere andet kaldesignal til DX-kaldesignal, lokator til DX-grid, ændre Rx-&lt;br/&gt;
         og Tx-frekvens til det dekodede signals frekvens og generere standardbeskeder.&lt;br/&gt;
         Hold &lt;b&gt;Alt&lt;/b&gt; nede for at undgå, at Tx aktiveres ved &lt;b&gt;dobbeltklik&lt;/b&gt;.&lt;br/&gt;
-        Hvis &lt;b&gt;Hold Tx Freq&lt;/b&gt; er markeret, eller første kaldesignal i beskeden er dit&lt;br/&gt;
+        Hvis &lt;b&gt;Hold Tx Frekv&lt;/b&gt; er markeret, eller første kaldesignal i beskeden er dit&lt;br/&gt;
         eget, ændres Tx-frekvensen ikke, medmindre &lt;b&gt;Ctrl&lt;/b&gt; holdes nede.
     &lt;/td&gt;
   &lt;/tr&gt;
@@ -17891,7 +17891,7 @@ Fejl(%2): %3</translation>
     <message>
         <location filename="../models/StationList.cpp" line="390"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation>Transverter-offset ved sending, når det er forskelligt fra modtagning (bruges med Split Operation Rig eller Fake It). Lig med RX-offset = samme som RX.</translation>
+        <translation>Transverter-offset ved sending, når det er forskelligt fra modtagning (bruges med Split-drift Radio eller Fake It). Lig med RX-offset = samme som RX.</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="413"/>
@@ -21281,12 +21281,12 @@ Højreklik for at indsætte eller slette.</translation>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ved afslutning gemmes DX Call og DX Grid ikke: de er tomme ved næste start. Skift af konfiguration genstarter programmet, så de tømmes også dér.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ved afslutning gemmes DX kaldesignal og DX Grid ikke: de er tomme ved næste start. Skift af konfiguration genstarter programmet, så de tømmes også dér.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation>Ryd DX Call og DX Grid ved afslutning</translation>
+        <translation>Ryd DX kaldesignal og DX Grid ved afslutning</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
@@ -21405,7 +21405,7 @@ Klik, SHIFT+klik og CTRL+klik for at vælge elementer</translation>
     <message>
         <location filename="../Configuration.ui" line="2547"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add the distance between your grid and the DX grid (km or miles, as set in Display) to the comments field of the logged QSO. Nothing is added if a grid is missing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tilføj afstanden mellem din grid og DX-grid (km eller miles, som indstillet under Display) til kommentarfeltet i den loggede QSO. Intet tilføjes, hvis en grid mangler.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tilføj afstanden mellem din grid og DX-grid (km eller miles, som indstillet under Visning) til kommentarfeltet i den loggede QSO. Intet tilføjes, hvis en grid mangler.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2550"/>
@@ -21898,7 +21898,7 @@ Klik, SHIFT+klik og CTRL+klik for at vælge elementer</translation>
         <location filename="../Configuration.ui" line="5137"/>
         <location filename="../Configuration.ui" line="5140"/>
         <source>DX Call or DX Grid in message</source>
-        <translation>DX Call eller DX Grid i besked</translation>
+        <translation>DX kaldesignal eller DX Grid i besked</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5187"/>
@@ -22016,7 +22016,7 @@ Klik, SHIFT+klik og CTRL+klik for at vælge elementer</translation>
     <message>
         <location filename="../Configuration.ui" line="5466"/>
         <source>Filters for the Band Activity window</source>
-        <translation>Filtre for Band Activity vinduet</translation>
+        <translation>Filtre for vinduet Båndaktivitet</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5504"/>
@@ -22031,12 +22031,12 @@ Klik, SHIFT+klik og CTRL+klik for at vælge elementer</translation>
     <message>
         <location filename="../Configuration.ui" line="5539"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brug kun filtre til Wait and Pounce, CQ: First osv. (alle beskeder vises stadig).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brug kun filtre til Wait and Pounce, CQ: Første osv. (alle beskeder vises stadig).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5542"/>
         <source>Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed)</source>
-        <translation>Brug kun filtre til Wait and Pounce, CQ: First osv. (alle beskeder vises stadig)</translation>
+        <translation>Brug kun filtre til Wait and Pounce, CQ: Første osv. (alle beskeder vises stadig)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5607"/>
@@ -22101,7 +22101,7 @@ Klik, SHIFT+klik og CTRL+klik for at vælge elementer</translation>
     <message>
         <location filename="../Configuration.ui" line="3807"/>
         <source>Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors.</source>
-        <translation>Worked-before-matchning følger &apos;Highlight by Mode&apos; og &apos;Include extra WAE entities&apos; under Farver.</translation>
+        <translation>Worked-before-matchning følger &apos;Fremhæv pr. mode&apos; og &apos;Inkluder ekstra WAE lande&apos; under Farver.</translation>
     </message>
 </context>
 <context>
@@ -23891,7 +23891,7 @@ Fil › Indstillinger › Frekvenser (klik her for at åbne den).</translation>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation>Dobbeltklik: stil radioen dertil og sæt kaldesignalet i DX Call · højreklik: spot til DX cluster</translation>
+        <translation>Dobbeltklik: stil radioen dertil og sæt kaldesignalet i DX kaldesignal · højreklik: spot til DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
