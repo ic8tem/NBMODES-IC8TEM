@@ -25,6 +25,7 @@
 #include <QTextStream>
 #include <QThread>
 #include "commons.h"
+#include "NbmResources.hpp"
 #ifdef Q_OS_WIN
 #ifndef NOMINMAX
 #define NOMINMAX
@@ -207,6 +208,8 @@ void MainWindow::nbmLateMaybeStart ()
             {
               m_nbmLateDecProc = new QProcess {this};
               m_nbmLateDecProc->setProcessChannelMode (QProcess::SeparateChannels);
+              // IC8TEM-Claude (4/12, risorse): nel Job Object dei decoder, per misurarne la CPU anche da finito
+              nbm::trackChildProcess (m_nbmLateDecProc.data ());
               // IC8TEM-Claude (4/12, log IK0NHT): nel registro di IK0NHT Decodium usciva a ogni periodo con
               // 0xC00000FD (stack overflow), 271 volte su 271, e non veniva mai fermato. Ora si contano gli errori
               // di fila (codice diverso da 0, crash, mancato avvio): al primo si scrive l'inizio dello stderr
@@ -297,6 +300,7 @@ void MainWindow::nbmLateMaybeStart ()
   if (!m_nbmLateProc)
     {
       m_nbmLateProc = new QProcess {this};
+      nbm::trackChildProcess (m_nbmLateProc.data ());   // IC8TEM-Claude (4/12, risorse): CPU anche da finito
       connect (m_nbmLateProc.data (), QOverload<int, QProcess::ExitStatus>::of (&QProcess::finished), this,
                [this] (int, QProcess::ExitStatus) {nbmLateFinished ();});
     }

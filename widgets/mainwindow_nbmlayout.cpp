@@ -132,6 +132,7 @@
 #include <QDialogButtonBox>
 #include <QRadioButton>
 #include "NbmResources.hpp"
+#include "NbmHostDialogs.hpp"   // nbm::totalRamMB ()
 #include "lib/nbm_mscleaner.hpp"
 #include "NbmAircraft.hpp"
 #include "widgets/NbmRotator.hpp"   // #6: tasto "Punta il rotore" nel popup aircraft
@@ -162,33 +163,62 @@
 
 namespace
 {
-  // IC8TEM-Claude (4/12, risorse in percentuale): CPU di ogni processo in % di UN nucleo rispetto alla lettura
-  // precedente dello stesso chiamante (-1 = prima lettura); 'last' resta del chiamante (verboso, finestra, allarme)
-  QList<double> nbmCpuOneCore (QHash<qint64, QPair<double, qint64>> & last, QList<nbm::ProcessUsage> const& list, qint64 now)
+  // IC8TEM-Claude (4/12, risorse): stato della misura di un chiamante (verboso, finestra, allarme). Chiave
+  // (pid, creazione): un pid riusato da un processo nuovo non eredita la lettura del vecchio. Tempi su orologio
+  // monotono (nbm::monoMs), non sull'ora del PC che la sincronizzazione può spostare
+  struct NbmCpuState
   {
+    QHash<QPair<qint64, quint64>, QPair<double, qint64>> last;   // (pid, creazione) -> (CPU s, ms monotoni)
+    double lastJob {-1};      // CPU s del Job Object dei decoder alla lettura precedente
+    qint64 lastMs {-1};
+    double dtSeconds {-1};    // durata dell'ultimo intervallo
+    double jobOneCore {-1};   // decoder del Job Object (anche finiti) nell'ultimo intervallo, % di un nucleo; -1 = non noto
+  };
+
+  // IC8TEM-Claude (4/12, risorse in percentuale): CPU di ogni processo in % di UN nucleo rispetto alla lettura
+  // precedente dello stesso chiamante (-1 = prima lettura)
+  QList<double> nbmCpuOneCore (NbmCpuState & st, QList<nbm::ProcessUsage> const& list)
+  {
+    qint64 const now = nbm::monoMs ();
+    double const job = nbm::jobCpuSeconds ();
+    double const dt = st.lastMs >= 0 && now > st.lastMs ? (now - st.lastMs) / 1000.0 : -1;
     QList<double> cpu;
-    QHash<qint64, QPair<double, qint64>> next;
+    QHash<QPair<qint64, quint64>, QPair<double, qint64>> next;
     for (auto const& u : list)
       {
+        auto const key = qMakePair (u.pid, u.created);
         double v = -1;
-        if (last.contains (u.pid) && now > last[u.pid].second)
-          v = std::max (0., 100.0 * (u.cpuSeconds - last[u.pid].first) / ((now - last[u.pid].second) / 1000.0));
-        next[u.pid] = {u.cpuSeconds, now};
+        auto const it = st.last.constFind (key);
+        if (it != st.last.cend () && now > it->second)
+          v = std::max (0., 100.0 * (u.cpuSeconds - it->first) / ((now - it->second) / 1000.0));
+        // IC8TEM-Claude (4/12, risorse): processo nuovo (un decoder nato dopo la lettura precedente): tutta la sua
+        // CPU dall'avvio cade nell'intervallo, invece di -1 fino alla lettura dopo (quando spesso è già finito)
+        else if (it == st.last.cend () && dt > 0 && u.ageSeconds > 0)
+          v = 100.0 * u.cpuSeconds / std::max (dt, u.ageSeconds);
+        next[key] = {u.cpuSeconds, now};
         cpu << v;
       }
-    last = next;   // i processi finiti escono dalla tabella
+    st.jobOneCore = job >= 0 && st.lastJob >= 0 && dt > 0 ? std::max (0., 100.0 * (job - st.lastJob) / dt) : -1;
+    st.dtSeconds = dt;
+    st.lastJob = job;
+    st.lastMs = now;
+    st.last = next;   // i processi finiti escono dalla tabella
     return cpu;
   }
 
   // quota del PC: RAM sulla RAM fisica, CPU su tutti i nuclei; CPU non nota se manca il programma stesso
-  nbm::ResourceShare nbmShare (QList<nbm::ProcessUsage> const& list, QList<double> const& cpu, double totalRam)
+  // IC8TEM-Claude (4/12, risorse): con il Job Object la CPU dei decoder viene dal suo totale (anche quelli già
+  // finiti) e i processi nel Job Object non si contano una seconda volta
+  nbm::ResourceShare nbmShare (QList<nbm::ProcessUsage> const& list, QList<double> const& cpu, double totalRam,
+                               double jobOneCore)
   {
     nbm::ResourceShare s;
-    double ram = 0, c = 0;
+    double ram = 0, c = std::max (0., jobOneCore);
     bool known = !cpu.isEmpty () && cpu.first () >= 0;
     for (int i = 0; i < list.size (); ++i)
       {
         ram += list[i].ramMB;
+        if (jobOneCore >= 0 && list[i].inJob) continue;
         if (i < cpu.size () && cpu[i] >= 0) c += cpu[i];
       }
     s.ramPct = totalRam > 0 ? 100. * ram / totalRam : 0;
@@ -2179,29 +2209,39 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     // IC8TEM-Claude (4/12, richiesta IC8TEM): allarme quando NBMODES e i suoi decoder arrivano al 30% della RAM
     // o della CPU del PC. Misura ogni 10 s (leggera: una fotografia dei processi), riga nel verboso a ogni
     // cambio di stato e avviso nella barra di stato; si riarma sotto il 25%
+    // IC8TEM-Claude (4/12, risorse): decisione sulla media degli ultimi 60 s (6 misure) e avviso nella barra di
+    // stato al massimo una volta ogni 10 minuti; i decoder per periodo entrano nel Job Object (vedi sotto)
+    nbm::trackChildProcess (&p1);   // WSPR: nbmodes-wsprd a ogni periodo
     {
       struct AlarmState
       {
-        QHash<qint64, QPair<double, qint64>> last;
+        NbmCpuState cpu;
         nbm::ResourceAlarm alarm;
+        QElapsedTimer warned;
       };
       auto state = std::make_shared<AlarmState> ();
       auto * a = new QTimer {this};
       a->setInterval (10 * 1000);
       connect (a, &QTimer::timeout, this, [this, state] {
           auto const list = nbm::measureProcesses ();
-          auto const cpu = nbmCpuOneCore (state->last, list, QDateTime::currentMSecsSinceEpoch ());
-          auto const share = nbmShare (list, cpu, nbm::totalRamMB ());
+          auto const cpu = nbmCpuOneCore (state->cpu, list);
+          auto const share = nbmShare (list, cpu, nbm::totalRamMB (), state->cpu.jobOneCore);
           bool const wasRam = state->alarm.ramOn (), wasCpu = state->alarm.cpuOn ();
           auto const lines = state->alarm.update (share);
           if (lines.isEmpty ()) return;
+          auto const avg = state->alarm.average ();
           for (auto const& l : lines)
-            LOG_INFO (l.toStdString () << " (RAM " << nbmPct (share.ramPct).toStdString () << "%, CPU "
-                      << nbmPct (share.cpuPct).toStdString () << "%, modo " << m_mode << ")");
-          if ((state->alarm.ramOn () && !wasRam) || (state->alarm.cpuOn () && !wasCpu))
-            statusBar ()->showMessage (tr ("Warning: NBMODES is using %1% of the RAM and %2% of the CPU of this PC "
-                                           "(alarm at %3%, see Help › Resources)")
-                                       .arg (nbmPct (share.ramPct)).arg (nbmPct (share.cpuPct)).arg (int (nbm::ResourceAlarm::kOn)), 60000);
+            LOG_INFO (l.toStdString () << " (media 60 s: RAM " << nbmPct (avg.ramPct).toStdString () << "%, CPU "
+                      << nbmPct (avg.cpuPct).toStdString () << "%; ultima misura: RAM " << nbmPct (share.ramPct).toStdString ()
+                      << "%, CPU " << nbmPct (share.cpuPct).toStdString () << "%; modo " << m_mode << ")");
+          if (((state->alarm.ramOn () && !wasRam) || (state->alarm.cpuOn () && !wasCpu))
+              && (!state->warned.isValid () || state->warned.elapsed () >= 10 * 60 * 1000))
+            {
+              state->warned.start ();
+              statusBar ()->showMessage (tr ("Warning: NBMODES is using %1% of the RAM and %2% of the CPU of this PC "
+                                             "(alarm at %3%, see Help › Resources)")
+                                         .arg (nbmPct (avg.ramPct)).arg (nbmPct (avg.cpuPct)).arg (int (nbm::ResourceAlarm::kOn)), 60000);
+            }
         });
       a->start ();
     }
@@ -5976,10 +6016,9 @@ void MainWindow::nbmPruneSavedWav ()
 // ---------------------------------------------------------------- T1: misura delle risorse
 void MainWindow::nbmLogResources ()
 {
-  static QHash<qint64, QPair<double, qint64>> last;   // pid -> (CPU s, ms del momento)
-  auto const now = QDateTime::currentMSecsSinceEpoch ();
+  static NbmCpuState st;   // IC8TEM-Claude (4/12, risorse): (pid, creazione) -> CPU, orologio monotono, Job Object
   auto const list = nbm::measureProcesses ();
-  auto const cpu = nbmCpuOneCore (last, list, now);
+  auto const cpu = nbmCpuOneCore (st, list);
   double const totalRam = nbm::totalRamMB ();
   int const cores = std::max (1, nbm::cpuCount ());
   QStringList parts;
@@ -5996,9 +6035,16 @@ void MainWindow::nbmLogResources ()
       ram += u.ramMB;
       commit += u.commitMB;
     }
-  auto const share = nbmShare (list, cpu, totalRam);
+  auto const share = nbmShare (list, cpu, totalRam, st.jobOneCore);
+  // IC8TEM-Claude (4/12, risorse): con il Job Object anche la CPU di tutti i decoder dall'ultima riga RISORSE,
+  // compresi quelli nati e finiti fra due righe (la fotografia li perde)
+  QString job;
+  if (st.jobOneCore >= 0 && st.dtSeconds > 0)
+    job = QString {", decoder (tutti, anche finiti) CPU %1% del PC negli ultimi %2 min"}
+            .arg (nbmPct (st.jobOneCore / cores)).arg (std::max (1, qRound (st.dtSeconds / 60.)));
   LOG_INFO ("RISORSE modo " << m_mode << ", totale RAM " << qRound (ram) << " MB su " << qRound (totalRam) << " MB del PC ("
-            << nbmPct (share.ramPct).toStdString () << "%), CPU " << nbmPct (share.cpuPct).toStdString () << "% del PC, impegnata "
+            << nbmPct (share.ramPct).toStdString () << "%), CPU " << nbmPct (share.cpuPct).toStdString () << "% del PC"
+            << job.toStdString () << ", impegnata "
             << qRound (commit) << " MB; " << parts.join ("; ") << " (" << cores << " nuclei; allarme al "
             << int (nbm::ResourceAlarm::kOn) << "% del PC)");
 }
@@ -6031,13 +6077,12 @@ void MainWindow::nbmResourcesWindow ()
   note->setObjectName ("nbmMuted");
   v->addWidget (note);
   auto * timer = new QTimer {dlg};
-  auto prev = std::make_shared<QHash<qint64, QPair<double, qint64>>> ();
+  auto prev = std::make_shared<NbmCpuState> ();
   auto refresh = [table, prev, totalRam] {
-      auto const now = QDateTime::currentMSecsSinceEpoch ();
       auto const list = nbm::measureProcesses ();
-      auto const cpu = nbmCpuOneCore (*prev, list, now);
+      auto const cpu = nbmCpuOneCore (*prev, list);
       int const cores = std::max (1, nbm::cpuCount ());
-      auto const share = nbmShare (list, cpu, totalRam);
+      auto const share = nbmShare (list, cpu, totalRam, prev->jobOneCore);
       table->setRowCount (list.size () + 1);
       auto put = [table] (int r, QStringList const& cells, QList<double> const& pct, bool bold) {
           for (int c = 0; c < cells.size (); ++c)

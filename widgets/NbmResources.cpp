@@ -1,10 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmResources.hpp"
 
+#include <algorithm>
+
 #include <QCoreApplication>
 #include <QDir>
+#include <QElapsedTimer>
 #include <QFile>
+#include <QProcess>
 #include <QThread>
+
+#include "Logger.hpp"
 
 #ifdef Q_OS_WIN
 #include <windows.h>
@@ -18,44 +24,111 @@ namespace nbm
 {
   int cpuCount () {return QThread::idealThreadCount ();}
 
-  double totalRamMB ()
+  // IC8TEM-Claude (4/12, risorse): orologio monotono condiviso, partito alla prima lettura
+  qint64 monoMs ()
   {
-#ifdef Q_OS_WIN
-    MEMORYSTATUSEX m {};
-    m.dwLength = sizeof m;
-    if (GlobalMemoryStatusEx (&m)) return m.ullTotalPhys / 1048576.0;
-    return 0;
-#else
-    long const pages = sysconf (_SC_PHYS_PAGES);
-    long const size = sysconf (_SC_PAGE_SIZE);
-    return pages > 0 && size > 0 ? double (pages) * size / 1048576.0 : 0;
-#endif
+    static QElapsedTimer const t = [] {QElapsedTimer e; e.start (); return e;} ();
+    return t.elapsed ();
   }
 
   QStringList ResourceAlarm::update (ResourceShare const& s)
   {
     QStringList out;
+    // IC8TEM-Claude (4/12, risorse): decisione sulla media degli ultimi 60 s, solo a finestra piena
+    window_ << s;
+    while (window_.size () > kWindow) window_.removeFirst ();
+    if (window_.size () < kWindow) return out;
+    auto const a = average ();
     auto step = [&out] (bool & on, double v, char const * what) {
         if (v < 0) return;
+        // IC8TEM-Claude (4/12, risorse): una cifra decimale (con %.0f 24,6 usciva «25% (sotto il 25%)»)
         if (!on && v >= kOn)
           {
             on = true;
-            out << QString::asprintf ("RISORSE ALLARME: %s al %.0f%% del PC (soglia %.0f%%)", what, v, kOn);
+            out << QString::asprintf ("RISORSE ALLARME: %s al %.1f%% del PC in media negli ultimi 60 s (soglia %.0f%%)", what, v, kOn);
           }
         else if (on && v < kOff)
           {
             on = false;
-            out << QString::asprintf ("RISORSE rientrato: %s al %.0f%% del PC (sotto il %.0f%%)", what, v, kOff);
+            out << QString::asprintf ("RISORSE rientrato: %s al %.1f%% del PC in media negli ultimi 60 s (sotto il %.0f%%)", what, v, kOff);
           }
       };
-    step (ram_, s.ramPct, "RAM");
-    step (cpu_, s.cpuPct, "CPU");
+    step (ram_, a.ramPct, "RAM");
+    step (cpu_, a.cpuPct, "CPU");
     return out;
+  }
+
+  ResourceShare ResourceAlarm::average () const
+  {
+    ResourceShare a;
+    if (window_.isEmpty ()) return a;
+    double ram = 0, cpu = 0;
+    int n = 0;
+    for (auto const& s : window_)
+      {
+        ram += s.ramPct;
+        if (s.cpuPct >= 0) {cpu += s.cpuPct; ++n;}
+      }
+    a.ramPct = ram / window_.size ();
+    a.cpuPct = n ? cpu / n : -1;
+    return a;
+  }
+
+  namespace
+  {
+    // IC8TEM-Claude (4/12, risorse): gli aiutanti che NBMODES avvia (decoder per periodo, decoder principale,
+    // WSPR); il resto dei figli (startDetached di browser e powershell, cmd di user_hardware, SDRangel) non
+    // conta nella quota di NBMODES
+    bool isHelper (QString const& name)
+    {
+      static QStringList const helpers {"nbmodes-decoder", "nbmodes-decodium", "nbmodes-wsprd", "jt9", "wsprd"};
+      auto n = name.toLower ();
+      if (n.endsWith (".exe")) n.chop (4);
+      for (auto const& h : helpers)
+        if (n == h || (n.size () == 15 && h.startsWith (n)))   // Linux: comm tagliato a 15 caratteri
+          return true;
+      return false;
+    }
   }
 
 #ifdef Q_OS_WIN
   namespace
   {
+    HANDLE g_job {nullptr};
+    bool g_jobBroken {false};
+
+    void jobOff (char const * why, DWORD err)
+    {
+      g_jobBroken = true;
+      BOOL in = FALSE;
+      IsProcessInJob (GetCurrentProcess (), nullptr, &in);
+      LOG_INFO ("RISORSE: misura dei decoder senza Job Object (" << why << ", errore " << err
+                << (in ? ", NBMODES è già in un Job Object e questo Windows non li annida" : "")
+                << "); la CPU dei decoder finiti fra due misure non si vede");
+    }
+
+    void assignToJob (qint64 pid)
+    {
+      if (g_jobBroken || pid <= 0) return;
+      if (!g_job)
+        {
+          g_job = CreateJobObjectW (nullptr, nullptr);   // senza limiti, niente KILL_ON_JOB_CLOSE
+          if (!g_job) {jobOff ("creazione non riuscita", GetLastError ()); return;}
+        }
+      HANDLE h = OpenProcess (PROCESS_SET_QUOTA | PROCESS_TERMINATE | PROCESS_QUERY_LIMITED_INFORMATION, FALSE, DWORD (pid));
+      if (!h) return;   // già finito
+      if (!AssignProcessToJobObject (g_job, h))
+        {
+          DWORD const err = GetLastError ();
+          DWORD code = 0;
+          if (!(GetExitCodeProcess (h, &code) && code != STILL_ACTIVE))   // un decoder già finito non conta
+            jobOff ("assegnazione non riuscita", err);
+        }
+      CloseHandle (h);
+    }
+
+    quint64 ticks (FILETIME f) {return (quint64 (f.dwHighDateTime) << 32) | f.dwLowDateTime;}
+
     bool fill (DWORD pid, ProcessUsage & u)
     {
       HANDLE h = OpenProcess (PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
@@ -73,18 +146,47 @@ namespace nbm
       FILETIME c, e, k, us;
       if (GetProcessTimes (h, &c, &e, &k, &us))
         {
-          auto const t = [] (FILETIME f) {return ((quint64 (f.dwHighDateTime) << 32) | f.dwLowDateTime) / 1e7;};
-          u.cpuSeconds = t (k) + t (us);
+          u.cpuSeconds = (ticks (k) + ticks (us)) / 1e7;
+          // IC8TEM-Claude (4/12, risorse): creazione (chiave contro i pid riusati) ed età del processo
+          u.created = ticks (c);
+          FILETIME now;
+          GetSystemTimeAsFileTime (&now);
+          u.ageSeconds = ticks (now) > u.created ? (ticks (now) - u.created) / 1e7 : 0;
+        }
+      if (g_job && !g_jobBroken)
+        {
+          BOOL in = FALSE;
+          u.inJob = IsProcessInJob (h, g_job, &in) && in;
         }
       CloseHandle (h);
       return true;
     }
   }
 
+  void trackChildProcess (QProcess * p)
+  {
+    if (!p) return;
+    QObject::connect (p, &QProcess::started, p, [p] {assignToJob (p->processId ());});
+  }
+
+  double jobCpuSeconds ()
+  {
+    if (g_jobBroken) return -1;
+    if (!g_job) return 0;   // nessun decoder ancora avviato
+    JOBOBJECT_BASIC_ACCOUNTING_INFORMATION a {};
+    if (!QueryInformationJobObject (g_job, JobObjectBasicAccountingInformation, &a, sizeof a, nullptr)) return -1;
+    return (a.TotalUserTime.QuadPart + a.TotalKernelTime.QuadPart) / 1e7;
+  }
+
   QList<ProcessUsage> measureProcesses ()
   {
     QList<ProcessUsage> out;
     DWORD const me = GetCurrentProcessId ();
+    // IC8TEM-Claude (4/12, risorse): nascita di NBMODES, per scartare i figli «più vecchi» (pid riusato)
+    static quint64 const born = [] {
+        FILETIME c, e, k, us;
+        return GetProcessTimes (GetCurrentProcess (), &c, &e, &k, &us) ? ticks (c) : quint64 (0);
+      } ();
     HANDLE snap = CreateToolhelp32Snapshot (TH32CS_SNAPPROCESS, 0);
     if (snap == INVALID_HANDLE_VALUE) return out;
     PROCESSENTRY32W e {};
@@ -97,9 +199,11 @@ namespace nbm
         u.pid = e.th32ProcessID;
         u.name = QString::fromWCharArray (e.szExeFile);
         u.threads = int (e.cntThreads);
-        fill (e.th32ProcessID, u);
-        if (e.th32ProcessID == me) out.prepend (u);
-        else children << u;
+        if (!fill (e.th32ProcessID, u) && e.th32ProcessID != me) continue;
+        if (e.th32ProcessID == me) {out.prepend (u); continue;}
+        if (born && u.created && u.created < born) continue;
+        if (!u.inJob && !isHelper (u.name)) continue;
+        children << u;
       }
     CloseHandle (snap);
     return out + children;
@@ -120,6 +224,11 @@ namespace nbm
       double const hz = sysconf (_SC_CLK_TCK);
       u.cpuSeconds = (f[11].toDouble () + f[12].toDouble ()) / hz;
       u.threads = f[17].toInt ();
+      // IC8TEM-Claude (4/12, risorse): avvio in tick dall'accensione (chiave contro i pid riusati) ed età
+      u.created = f[19].toULongLong ();
+      QFile up {"/proc/uptime"};
+      if (up.open (QIODevice::ReadOnly))
+        u.ageSeconds = std::max (0., QString::fromLatin1 (up.readAll ()).section (' ', 0, 0).toDouble () - u.created / hz);
       u.commitMB = f[20].toDouble () / 1048576.0;
       u.ramMB = f[21].toDouble () * sysconf (_SC_PAGESIZE) / 1048576.0;
       u.pid = pid;
@@ -138,6 +247,10 @@ namespace nbm
     }
   }
 
+  // IC8TEM-Claude (4/12, risorse): niente Job Object fuori da Windows, si usa la fotografia dei processi
+  void trackChildProcess (QProcess *) {}
+  double jobCpuSeconds () {return -1;}
+
   QList<ProcessUsage> measureProcesses ()
   {
     QList<ProcessUsage> out;
@@ -151,7 +264,9 @@ namespace nbm
         if (!ok || pid == me) continue;
         ProcessUsage u;
         qint64 parent {0};
-        if (fill (pid, u, &parent) && parent == me) out << u;
+        // IC8TEM-Claude (4/12, risorse): solo aiutanti di NBMODES nati dopo NBMODES
+        if (fill (pid, u, &parent) && parent == me && (!self.created || u.created >= self.created) && isHelper (u.name))
+          out << u;
       }
     return out;
   }
