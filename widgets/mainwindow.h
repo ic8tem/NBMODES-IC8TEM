@@ -1413,6 +1413,7 @@ private:
   QHash<QString, QString> m_nbmMaSlotRx;               // nel periodo: nominativo dello slot -> terza parola
   QList<QPair<QString, int>> m_nbmMaTxMsgs;            // messaggi del prossimo periodo e frequenza audio
   QList<QPair<QString, int>> m_nbmMaWaveMsgs;          // 4/12: messaggi dell'onda MA in aria (si rigenera solo se cambiano)
+  QList<QPair<QString, int>> m_nbmMaWaveOnAir;         // 4/12: i messaggi dell'onda MA codificati davvero (eco TX)
   QString m_nbmMaMultiPeriod;
   bool m_nbmMaPrevDriving {false};                     // 4/12: la MA trasmetteva nel periodo prima (passate successive)
   QSet<QString> m_nbmMaIgnored;                        // 4/12: tolti dall'operatore, non tornano in coda (fino a MA spenta)

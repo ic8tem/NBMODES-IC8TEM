@@ -671,7 +671,14 @@ bool MainWindow::nbmMaMultiStep ()
       m_txFirst = txFirst;
       ui->txFirstCheckBox->setChecked (txFirst);
     }
-  while (m_nbmMaSlots.size () < nmax && !m_nbmMaQueue.isEmpty ())
+  // revisione 4/12: chi ha gia' avuto l'RR73 e aspetta solo la chiusura (alla passata finale) non trasmette
+  // piu' nulla: non occupa posto, cosi' il prossimo della coda parte gia' dalla prima passata
+  auto const busySlots = [this] {
+      return int (std::count_if (m_nbmMaSlots.cbegin (), m_nbmMaSlots.cend (), [this] (NbmMaSlot const& s) {
+          return !(s.state == 2 && s.rr73At != m_nbmMaPeriod);
+        }));
+    };
+  while (busySlots () < nmax && !m_nbmMaQueue.isEmpty ())
     {
       int best = -1;
       for (int i = 0; i < m_nbmMaQueue.size (); ++i)
@@ -794,8 +801,9 @@ bool MainWindow::nbmMaEchoTx ()
 {
   // con piu' slot nella stessa onda: una riga per messaggio, sulla sua frequenza (come il Fox),
   // invece di «primo messaggio +1» (collaudo 4/12: «non ha scritto che ho cliccato su VE6CV»)
-  if (m_mode != "FT8" || m_tune || m_nbmMaWaveMsgs.size () < 2 || nbmMaSlotsEffective () <= 1) return false;
-  for (auto const& m : m_nbmMaWaveMsgs)
+  if (m_mode != "FT8" || m_tune || m_nbmMaWaveMsgs.isEmpty () || m_nbmMaWaveOnAir.size () < 2
+      || nbmMaSlotsEffective () <= 1) return false;
+  for (auto const& m : m_nbmMaWaveOnAir)
     {
       write_all ("Tx", m.first);
       if (m_config.TX_messages ())
@@ -818,6 +826,7 @@ bool MainWindow::nbmMaMultiWave (char * msgsent, int * itone)
   int nwave = nsym * nsps;
   std::vector<float> one (size_t (nwave) + 16, 0.0f), sum (size_t (nwave) + 16, 0.0f);
   QStringList sent;
+  QList<QPair<QString, int>> onAir;   // revisione 4/12: per l'eco solo i messaggi davvero nell'onda
   int first[79] {};
   for (int i = 0; i < m_nbmMaTxMsgs.size (); ++i)
     {
@@ -841,7 +850,9 @@ bool MainWindow::nbmMaMultiWave (char * msgsent, int * itone)
       gen_ft8wave_ (tones, &nsym, &nsps, &bt, &fsample, &f0, one.data (), one.data (), &icmplx, &nwave);
       for (int k = 0; k < nwave; ++k) sum[size_t (k)] += one[size_t (k)];
       sent << QString::fromLatin1 (ms).trimmed ();
+      onAir << m_nbmMaTxMsgs[i];
     }
+  m_nbmMaWaveOnAir = onAir;
   if (sent.isEmpty ())
     {
       m_nbmMaWaveMsgs.clear ();
