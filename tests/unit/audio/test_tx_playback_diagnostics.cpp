@@ -58,9 +58,10 @@ private:
       TxEvidence::TxStopReason::UserHalt,
       TxEvidence::TxStopReason::Watchdog,
       TxEvidence::TxStopReason::Error,
-      TxEvidence::TxStopReason::ModeChange
+      TxEvidence::TxStopReason::ModeChange,
+      TxEvidence::TxStopReason::DxQsoOnTxFrequency
     };
-    for (int index = 0; index != 5; ++index)
+    for (int index = 0; index != 6; ++index)
       {
         auto const session = recorder.beginSession ("FT8", 12000);
         auto const generation = recorder.beginGeneration (session);
@@ -69,7 +70,7 @@ private:
         QCOMPARE (decision.reason, reasons[index]);
         QCOMPARE (decision.tail_ms, index + 1);
       }
-    QCOMPARE (recorder.terminalSessions ().size (), 5);
+    QCOMPARE (recorder.terminalSessions ().size (), 6);
   }
 
   Q_SLOT void constructs_bounded_commit_extents ()
@@ -95,7 +96,8 @@ private:
       TxEvidence::TxStopReason::UserHalt,
       TxEvidence::TxStopReason::Watchdog,
       TxEvidence::TxStopReason::Error,
-      TxEvidence::TxStopReason::ModeChange
+      TxEvidence::TxStopReason::ModeChange,
+      TxEvidence::TxStopReason::DxQsoOnTxFrequency
     };
     for (auto reason : reasons)
       {

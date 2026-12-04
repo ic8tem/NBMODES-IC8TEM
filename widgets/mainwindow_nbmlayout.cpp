@@ -6640,6 +6640,7 @@ void MainWindow::nbmHuntSet (bool on, QString const& why)
   m_nbmHuntCq = 0;
   m_nbmHuntListen = 0;
   if (on) m_nbmHuntQsos = 0;
+  if (on) m_nbmHuntTxBlocked = false;   // IC8TEM-Claude (4/12, revisione): accendere la Caccia autorizza la sua TX
   LOG_INFO ("CACCIA " << (on ? "accesa" : "spenta") << (why.isEmpty () ? "" : " (" + why.toStdString () + ")"));
   if (!on && m_auto && !m_transmitting) auto_tx_mode (false);
   nbmHuntUpdate ();
@@ -6742,7 +6743,7 @@ void MainWindow::nbmHuntComplete ()
   if (m_nbmHuntListen > 0)
     {
       --m_nbmHuntListen;
-      if (m_auto) auto_tx_mode (false);
+      if (m_auto) {QScopedValueRollback<bool> pause {m_nbmHuntTxBlocked}; auto_tx_mode (false);}   // pausa della Caccia
       LOG_INFO ("CACCIA ascolto senza TX, restano " << m_nbmHuntListen << " cicli");
       nbmHuntUpdate ();
       return;
@@ -6759,8 +6760,11 @@ void MainWindow::nbmHuntComplete ()
       return;
     }
   // IC8TEM-Claude (4/12, revisione): la Caccia non riaccende MAI la TX fermata da Halt, watchdog o errore
-  // (altrimenti il watchdog non servirebbe piu'): lascia il suo bersaglio e aspetta che l'operatore riattivi la TX
-  if (!m_auto && (m_tx_watchdog || !m_hisCall.isEmpty ()))
+  // (altrimenti il watchdog non servirebbe piu'): lascia il suo bersaglio e aspetta che l'operatore riattivi la TX.
+  // m_nbmHuntTxBlocked: dall'ultima Abilita TX (o accensione della Caccia) c'e' stato un Halt, watchdog, errore,
+  // cambio modo, messaggio non generabile o banda vietata. Le pause della Caccia e la fine di un QSO non bloccano.
+  // Prima un Halt durante il CQ della Caccia (nominativo DX vuoto) veniva scavalcato al periodo dopo.
+  if (!m_auto && (m_tx_watchdog || m_nbmHuntTxBlocked))
     {
       if (!m_nbmHuntTarget.isEmpty () && m_hisCall == m_nbmHuntTarget)
         {
@@ -6795,7 +6799,10 @@ void MainWindow::nbmHuntComplete ()
           int const byWatchdog = qMax (1, int (m_config.watchdog () * 60.0 / (2.0 * trp)) - 1);
           maxTries = qMin (maxTries, byWatchdog);
         }
-      if (m_nbmHuntTries < maxTries)
+      // IC8TEM-Claude (4/12, revisione): all'ultima chiamata si lascia solo dopo la passata finale del decoder
+      // (la risposta debole spesso esce solo li', ~15,5 s; prima si lasciava gia' alla passata anticipata)
+      // Se la finale non arriva (decoder ancora occupato, la richiesta viene scartata) si lascia al periodo dopo.
+      if (m_nbmHuntTries < maxTries || (m_nbmHuntTries == maxTries && !m_nbmDecodeFinalPass))
         {
           // IC8TEM-Claude (4/12, log IK0NHT): una riga per chiamata (quindi al massimo una per periodo)
           if (newPeriod)
@@ -6903,7 +6910,7 @@ void MainWindow::nbmHuntComplete ()
         }
       else if (m_auto && callingCq)
         {
-          auto_tx_mode (false);
+          {QScopedValueRollback<bool> pause {m_nbmHuntTxBlocked}; auto_tx_mode (false);}   // pausa della Caccia
           LOG_INFO ("CACCIA Auto CQ: " << m_nbmHunt.autoCqTimes << " CQ senza risposta, TX spenta");
         }
     }
@@ -6914,7 +6921,10 @@ void MainWindow::nbmHuntComplete ()
     {
       ui->dxCallEntry->clear ();
       ui->dxGridEntry->clear ();
-      if (m_auto) auto_tx_mode (false);
+      // messaggi rigenerati senza il nominativo lasciato (prima Tx1..Tx5 lo chiamavano ancora)
+      genStdMsgs (m_rpt);
+      selectTx6Message ();
+      if (m_auto) {QScopedValueRollback<bool> pause {m_nbmHuntTxBlocked}; auto_tx_mode (false);}   // pausa della Caccia
       LOG_INFO ("CACCIA nessun altro bersaglio: TX spenta, riprende al prossimo candidato");
     }
   nbmHuntUpdate ();

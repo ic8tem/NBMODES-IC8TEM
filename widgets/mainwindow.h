@@ -453,6 +453,7 @@ private:
     bool obsolete {false};
     Ft8MtdDecodeCoordinator::Stage ft8Stage {Ft8MtdDecodeCoordinator::Stage::None};
     qint64 ft8Period {-1};
+    bool nbmEarlyPass {false};   // IC8TEM-Claude (4/12): passata FT8 anticipata, fissata alla pubblicazione della richiesta
   };
 
   static constexpr int MaxActiveStationRows = 50;
@@ -1434,6 +1435,8 @@ private:
   QString m_nbmHuntReason;
   int m_nbmHuntTries {0};
   QHash<QString, qint64> m_nbmHuntDropped;   // IC8TEM-Claude (4/12): bersagli lasciati dalla Caccia e quando (10 min)
+  bool m_nbmHuntTxBlocked {false};           // IC8TEM-Claude (4/12, revisione): stop di sicurezza/operatore dall'ultima Abilita TX: la Caccia non riaccende
+  bool m_nbmDecodeFinalPass {true};          // IC8TEM-Claude (4/12, revisione): la decodifica appena finita e' l'ultima del periodo
   int m_nbmHuntCq {0};
   int m_nbmHuntQsos {0};
   int m_nbmHuntListen {0};

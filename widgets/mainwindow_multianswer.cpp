@@ -54,6 +54,7 @@ void MainWindow::nbmMaSet (bool on)
   m_nbmMaTries = 0;
   m_nbmMaTxTo.clear ();    // IC8TEM-Claude (4/12, log IK0NHT): si riparte da zero anche con prove e lasciati
   m_nbmMaLeft.clear ();
+  if (on) m_nbmHuntTxBlocked = false;   // IC8TEM-Claude (4/12, revisione): accendere MA autorizza la sua TX
   m_nbmMaSlots.clear ();
   m_nbmMaTxMsgs.clear ();
   if (on) m_nbmMaQsos = 0;
@@ -301,6 +302,7 @@ bool MainWindow::nbmMaComplete ()
   // qui basta NON interferire finche' il QSO del target e' in corso.
   bool const workingTarget = !m_nbmMaTarget.isEmpty ()
     && Radio::base_callsign (ui->dxCallEntry->text ()) == Radio::base_callsign (m_nbmMaTarget);
+  bool gaveUpNow = false;   // IC8TEM-Claude (4/12, revisione): bersaglio lasciato in questo passaggio
   // QSO in corso con il bersaglio: prove senza risposta (senza re-iniettare nulla)
   if (workingTarget && m_QSOProgress != CALLING && m_QSOProgress != SIGNOFF)
     {
@@ -308,14 +310,25 @@ bool MainWindow::nbmMaComplete ()
       // IC8TEM-Claude (4/12, log IK0NHT): si conta una prova solo se dall'ultimo conteggio e' partita
       // una TX verso il bersaglio (nbmMaTxStarted), al massimo una per periodo decodificato
       qint64 const decodedStart = (now - period / 2) / period * period;   // inizio del periodo appena decodificato
-      if (m_nbmMaTxTo != m_nbmMaTarget || m_nbmMaTxFirstMs >= decodedStart) return true;   // nessuna TX, o risposta non ancora decodificabile
-      if (m_nbmMaTriedPeriod == m_nbmMaPeriod) return true;   // una prova per periodo (il decoder FT8 finisce a piu' passate)
-      m_nbmMaTriedPeriod = m_nbmMaPeriod;
-      if (m_nbmMaTxLastMs > m_nbmMaTxFirstMs) m_nbmMaTxFirstMs = m_nbmMaTxLastMs; else m_nbmMaTxTo.clear ();
-      if (++m_nbmMaTries < m_nbmMa.tries) {nbmMaRefresh (); return true;}
+      // IC8TEM-Claude (4/12, revisione): una prova per periodo (il decoder FT8 finisce a piu' passate), ma si
+      // lascia solo all'ultima passata: la risposta debole arriva spesso solo nella finale (~15,5 s)
+      if (m_nbmMaTriedPeriod == m_nbmMaPeriod)
+        {
+          if (m_nbmMaTries < m_nbmMa.tries || (m_nbmMaTries == m_nbmMa.tries && !m_nbmDecodeFinalPass)) return true;
+        }
+      else
+        {
+          if (m_nbmMaTxTo != m_nbmMaTarget || m_nbmMaTxFirstMs >= decodedStart) return true;   // nessuna TX, o risposta non ancora decodificabile
+          m_nbmMaTriedPeriod = m_nbmMaPeriod;
+          if (m_nbmMaTxLastMs > m_nbmMaTxFirstMs) m_nbmMaTxFirstMs = m_nbmMaTxLastMs; else m_nbmMaTxTo.clear ();
+          // se la finale non arriva (decoder occupato) si lascia al periodo dopo
+          ++m_nbmMaTries;
+          if (m_nbmMaTries < m_nbmMa.tries || (m_nbmMaTries == m_nbmMa.tries && !m_nbmDecodeFinalPass)) {nbmMaRefresh (); return true;}
+        }
       LOG_INFO ("MULTI ANSWER " << m_nbmMaTarget.toStdString () << " non risponde dopo " << m_nbmMaTries << " prove: lo lascio"
                 << " (non lo riadotto per 10 minuti)");
       m_nbmMaLeft.insert (Radio::base_callsign (m_nbmMaTarget), now);   // IC8TEM-Claude (4/12, log IK0NHT)
+      gaveUpNow = true;
       m_nbmMaTarget.clear ();
       m_nbmMaTries = 0;
     }
@@ -325,6 +338,13 @@ bool MainWindow::nbmMaComplete ()
            && (!m_hisCall.isEmpty () || !ui->dxCallEntry->text ().trimmed ().isEmpty ())
            && !(dxAnswered && m_nbmMaLeft.contains (Radio::base_callsign (ui->dxCallEntry->text ().trimmed ()))))
     return false;   // QSO in corso ma non del target (scelto dall'operatore): non si interviene
+  // IC8TEM-Claude (4/12, revisione): dopo Halt, watchdog o errore MA non riaccende la TX per il prossimo della coda
+  // (prima lo faceva: stessa regola della Caccia, la riabilita solo l'operatore)
+  if (!m_auto && (m_tx_watchdog || m_nbmHuntTxBlocked))
+    {
+      nbmMaRefresh ();
+      return false;
+    }
   // il prossimo della coda
   int best = -1;
   for (int i = 0; i < m_nbmMaQueue.size (); ++i)
@@ -351,7 +371,13 @@ bool MainWindow::nbmMaComplete ()
       return true;
     }
   // coda vuota dopo un QSO: si torna al CQ
-  if (m_nbmMaTarget.isEmpty () && m_ntx != 6 && (m_QSOProgress == CALLING || m_QSOProgress == SIGNOFF || m_QSOProgress == ROGERS))
+  // IC8TEM-Claude (4/12, revisione): anche dopo aver lasciato chi non risponde (di solito in REPORT/ROGER_REPORT):
+  // prima l'auto-sequenza continuava a chiamarlo fino al watchdog, senza piu' contare le prove
+  // (in qualunque stato, anche REPLYING, ma solo nel passaggio in cui MA lo lascia: un QSO avviato dopo
+  // dall'operatore con la stessa stazione non viene toccato)
+  bool const leftInDx = gaveUpNow;
+  if (m_nbmMaTarget.isEmpty () && m_ntx != 6
+      && (m_QSOProgress == CALLING || m_QSOProgress == SIGNOFF || m_QSOProgress == ROGERS || leftInDx))
     {
       ui->dxCallEntry->clear ();
       ui->dxGridEntry->clear ();
@@ -595,7 +621,13 @@ bool MainWindow::nbmMaMultiStep ()
   QStringList logLine;
   for (auto const& m : m_nbmMaTxMsgs) logLine << QStringLiteral ("%1 Hz «%2»").arg (m.second).arg (m.first);
   LOG_INFO ("MULTI ANSWER prossimo periodo, " << m_nbmMaTxMsgs.size () << " slot: " << logLine.join (QStringLiteral (" · ")).toStdString ());
-  if (!m_auto) auto_tx_mode (true);
+  // IC8TEM-Claude (4/12, revisione): dopo Halt, watchdog o errore il MAP non riaccende la TX da solo
+  if (!m_auto)
+    {
+      if (m_tx_watchdog || m_nbmHuntTxBlocked)
+        LOG_INFO ("MULTI ANSWER TX ferma (Halt, watchdog o errore): non la riaccendo, la riabilita l'operatore");
+      else auto_tx_mode (true);
+    }
   if (m_transmitting) m_restart = true;   // il decoder finisce a TX gia' partita: l'onda si rigenera subito
   nbmMaRefresh ();
   return true;

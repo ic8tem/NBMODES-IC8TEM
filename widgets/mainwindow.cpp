@@ -4552,6 +4552,7 @@ void MainWindow::stopWRTimeout()
   cancelWaitRetry(true);
   if (!attempt || attempt->call != Radio::base_callsign(m_hisCall) || attempt->mode != m_mode
       || attempt->band != nominalRxBand () || attempt->period != m_TRperiod) return;
+  if (m_auto) m_nbmHuntTxBlocked = true;   // IC8TEM-Claude (4/12): timeout delle funzioni Wait, la Caccia non riaccende
   auto_tx_mode(false);
 }
 
@@ -4565,6 +4566,7 @@ void MainWindow::stopWCTimeout()
   if (owner == WaitCallTimeoutOwner::None) return;
   if (owner == WaitCallTimeoutOwner::WaitAndCall && ui->DX_Call_Button->isChecked())
     ui->DX_Call_Button->click();
+  if (m_auto) m_nbmHuntTxBlocked = true;   // IC8TEM-Claude (4/12): timeout delle funzioni Wait, la Caccia non riaccende
   auto_tx_mode(false);
 }
 
@@ -6994,6 +6996,12 @@ MainWindow::DecodePublishResult MainWindow::publishDecodeRequest (
   m_activeJt9Decode.context = currentDecodeOperatingContext ();
   m_activeJt9Decode.ft8Stage = ft8Stage;
   m_activeJt9Decode.ft8Period = ft8Period;
+  // IC8TEM-Claude (4/12, revisione): il tipo di passata si legge adesso, non a fine decodifica (dec_data.params
+  // nel frattempo puo' essere gia' stato riscritto dal tick successivo)
+  m_activeJt9Decode.nbmEarlyPass = Ft8MtdDecodeCoordinator::Stage::None != ft8Stage
+    ? Ft8MtdDecodeCoordinator::Stage::Final != ft8Stage
+    : (m_mode == "FT8" && !m_diskData
+       && (dec_data.params.nzhsym == m_earlyDecode || dec_data.params.nzhsym == m_earlyDecode2));
   if (!m_decoderBackend->submit (copySamples ? DecoderBackend::Audio::Current
                                              : DecoderBackend::Audio::Retained))
     {
@@ -8318,6 +8326,9 @@ void MainWindow::readFromStdout()                             //readFromStdout
             m_activeJt9Decode.ft8Stage, m_activeJt9Decode.ft8Period);
           m_decoderCompletedSinceStart = true;
           completeBestSP (completedRequest);
+          // IC8TEM-Claude (4/12, revisione): in FT8 le passate anticipate non sono l'ultima del periodo; MA e Caccia
+          // lasciano un bersaglio solo all'ultima (una risposta debole arriva spesso solo nella finale)
+          m_nbmDecodeFinalPass = !m_activeJt9Decode.nbmEarlyPass;
           if (!nbmMaComplete ()) nbmHuntComplete ();   // Multi Answer e W2 prima della Caccia
           if (decodeContext.mode == "FT8" || decodeContext.mode == "FT4") nbmLateMaybeStart ();   // D9: fase tardiva dopo la finale
           nbmActivityCheckWindow ();   // FT8 Activity: stop automatico a fine orario (se confinata)
@@ -8498,7 +8509,7 @@ void MainWindow::guiUpdate()
     Frequency onAirFreq = m_operatingFrequency.rx () + ui->TxFreqSpinBox->value();
     if ((onAirFreq > 10139900 and onAirFreq < 10140320) and m_mode!="WSPR" and m_mode!="FST4W") {
       m_bTxTime=false;
-      if (m_auto) auto_tx_mode (false);
+      if (m_auto) {auto_tx_mode (false); m_nbmHuntTxBlocked = true;}   // IC8TEM-Claude (4/12): la Caccia non riaccende
       if(onAirFreq!=m_onAirFreq0) {
         m_onAirFreq0=onAirFreq;
         auto const& message = tr ("Please choose another Tx frequency."
@@ -8514,7 +8525,7 @@ void MainWindow::guiUpdate()
       auto const guard = FoxGuardBands::check (m_operatingFrequency.rx ());
       if (guard.blocked) {
         m_bTxTime=false;
-        if (m_auto) auto_tx_mode (false);
+        if (m_auto) {auto_tx_mode (false); m_nbmHuntTxBlocked = true;}   // IC8TEM-Claude (4/12): la Caccia non riaccende
         if (m_tune) stop_tuning();
 
         QString message;
@@ -8844,6 +8855,7 @@ void MainWindow::guiUpdate()
           processBeaconActions (m_beaconTxController.txStopped (failedPlanId));
         }
       show_generated_message_error ();
+      m_nbmHuntTxBlocked = true;   // IC8TEM-Claude (4/12, revisione): niente giro TX accesa/bloccata con la Caccia
       if (m_auto) auto_tx_mode (false);
       if (m_transmitting) {
         stopTx ();
@@ -8954,7 +8966,11 @@ void MainWindow::guiUpdate()
         if(m_config.repeat_Tx() && (m_mode=="MSK144" or m_mode=="Q65")) {
            if (!repeatRr73) startWaitRetry(true, int(20000.0*m_TRperiod), m_dateTimeSeqStart, false);  // send RR73 up to 10 times
         } else {
-          auto_tx_mode (false);
+          {
+            // IC8TEM-Claude (4/12, revisione): fine normale del QSO, non e' uno stop che blocca la Caccia
+            QScopedValueRollback<bool> qsoEnd {m_nbmHuntTxBlocked};
+            auto_tx_mode (false);
+          }
           if(b) {
             m_ntx=6;
             ui->txrb6->setChecked(true);
@@ -9561,6 +9577,9 @@ void MainWindow::recordRawTxPlayout (TxEvidence::TxRawPlayoutSnapshot const& sna
 
 void MainWindow::noteTxStopReason (TxEvidence::TxStopReason reason)
 {
+  // IC8TEM-Claude (4/12, revisione): Halt, watchdog, errore, cambio modo, DX occupato: la Caccia non riaccende
+  // la TX finche' l'operatore non la riabilita (o riaccende la Caccia)
+  if (reason != TxEvidence::TxStopReason::NormalEnd) m_nbmHuntTxBlocked = true;
   // NBMODES: chi ferma la TX resta nel log verboso (IC-7300: PTT che cade dopo 2 s senza audio, 29/11)
   if (reason != TxEvidence::TxStopReason::NormalEnd)
     // IC8TEM-Claude (4/12, log IK0NHT): aggiunto il motivo 5 (arresto automatico anti-QRM)
@@ -10057,6 +10076,12 @@ void MainWindow::handleDecodeSelection(
       QString nl = line;
       nl.remove (QChar (0x25CF)).remove (QChar (0x25C6)).remove (QChar (0x26A0)).remove (QChar (0x25B6)).remove (QStringLiteral ("📶"));
       DecodedText const d {nl.trimmed ().left (61).remove ("TU; ")};
+      {
+        // IC8TEM-Claude (4/12, revisione): scelto dall'operatore, non e' piu' tra i lasciati di MA
+        QString ec, eg;
+        d.deCallAndGrid (ec, eg);
+        if (!ec.isEmpty ()) m_nbmMaLeft.remove (Radio::base_callsign (ec));
+      }
       if (nbmMaEnqueueClicked (d)) return;
     }
   setBestSPArmed (false);
@@ -10114,6 +10139,12 @@ void MainWindow::handleDecodeSelection(
   QString hiscall;
   QString hisgrid;
   message.deCallAndGrid(/*out*/hiscall,hisgrid);
+  // IC8TEM-Claude (4/12, revisione): l'operatore sceglie di persona una stazione lasciata da Multi Answer:
+  // il QSO e' suo, MA non deve trattarlo come il QSO abbandonato
+  if (!hiscall.isEmpty () && selection_origin != DecodedMessageReaction::SelectionOrigin::AutomaticSelection
+      && selection_origin != DecodedMessageReaction::SelectionOrigin::Synthetic
+      && m_nbmMaLeft.remove (Radio::base_callsign (hiscall)))
+    LOG_INFO ("MULTI ANSWER " << hiscall.toStdString () << " scelto dall'operatore: non e' piu' tra i lasciati");
   LOG_INFO ("DOPPIO CLIC: \"" << nbmLine.trimmed ().left (80).toStdString () << "\" -> nominativo \""
             << hiscall.toStdString () << "\" locatore \"" << (hisgrid.contains (Radio::decoded_grid_pattern ()) ? hisgrid.toStdString () : std::string {"-"}) << "\"" << (hiscall.isEmpty () ? " · NON RICONOSCIUTO" : ""));
   if (is77BitMode () && modifiers!=Qt::AltModifier
@@ -10158,7 +10189,7 @@ void MainWindow::handleDecodeSelection(
     // pressing ALT while double-clicking on a call only adds the callsign to DX Call Box
     if(SpecOp::FOX!=m_specOp && modifiers==Qt::AltModifier) {
         m_bDoubleClicked = false;
-        if (m_auto) auto_tx_mode (false);
+        if (m_auto) {auto_tx_mode (false); m_nbmHuntTxBlocked = true;}   // IC8TEM-Claude (4/12): Alt = scelta dell'operatore senza TX
     }
     // MSK144 QSY: set RF freq so next received MSK144 signal is at 1500 Hz
     if(m_mode=="MSK144" && hasMsk144BaseFrequency () && message.frequencyOffset() > 0
@@ -10178,7 +10209,7 @@ void MainWindow::handleDecodeSelection(
         }
       if(modifiers==Qt::AltModifier or modifiers==(Qt::ControlModifier+Qt::AltModifier)) {
         m_bDoubleClicked = false;
-        if (m_auto) auto_tx_mode (false);
+        if (m_auto) {auto_tx_mode (false); m_nbmHuntTxBlocked = true;}   // IC8TEM-Claude (4/12): Alt = scelta dell'operatore senza TX
       }
     }
     m_muted = false;
@@ -10461,7 +10492,21 @@ bool MainWindow::applyQsoReactionEffect(DecodedMessageReaction::QsoReactionEffec
     LOG_INFO ("TX: arresto automatico, il DX e' in QSO con un altro sulla mia frequenza TX ("
               << ui->TxFreqSpinBox->value () << " Hz): \""
               << message.string ().trimmed ().toStdString () << "\"");
-    requestTxStop (TxEvidence::TxStopReason::DxQsoOnTxFrequency);
+    {
+      // IC8TEM-Claude (4/12, revisione): con la Caccia, il bersaglio in QSO con un altro non e' uno stop
+      // dell'operatore: si lascia il bersaglio e la Caccia prosegue con il prossimo (non si blocca)
+      bool const huntTarget = m_nbmHuntOn && !m_nbmHuntTarget.isEmpty () && m_hisCall == m_nbmHuntTarget;
+      QScopedValueRollback<bool> keep {m_nbmHuntTxBlocked};
+      requestTxStop (TxEvidence::TxStopReason::DxQsoOnTxFrequency);
+      if (huntTarget)
+        {
+          LOG_INFO ("CACCIA " << m_nbmHuntTarget.toStdString () << " e' in QSO con un altro: lo lascio, passo al prossimo");
+          m_nbmHuntDropped.insert (m_nbmHuntTarget, QDateTime::currentMSecsSinceEpoch ());
+          m_nbmHuntTarget.clear ();
+          m_nbmHuntTries = 0;
+        }
+      else keep.commit ();   // senza Caccia (o QSO dell'operatore) lo stop resta un blocco
+    }
     break;
   case Effect::Kind::LogStopped:
     LOG_INFO("STOPPED!");
@@ -11535,6 +11580,8 @@ void MainWindow::cease_auto_Tx_after_QSO ()
       // ensure that auto Tx is disabled even if disable Tx
       // on 73 is not checked, unless in Fox mode where it is allowed
       // to be a robot.
+      // IC8TEM-Claude (4/12, revisione): fine normale del QSO, non e' uno stop che blocca la Caccia
+      QScopedValueRollback<bool> qsoEnd {m_nbmHuntTxBlocked};
       auto_tx_mode (false);
     }
 }

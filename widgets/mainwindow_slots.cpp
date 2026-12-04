@@ -154,12 +154,19 @@ bool MainWindow::setAutoTxEnabled (bool checked, TxControlOrigin origin, TxEnabl
     return false;
   }
   if (!checked) cancelRigTune ();
-  return installAutoTxEnabled (checked);
+  bool const ok = installAutoTxEnabled (checked);
+  // IC8TEM-Claude (4/12, revisione): solo l'operatore (pulsante Abilita TX, tasti F) sblocca la Caccia dopo uno stop
+  if (checked && ok && origin == TxControlOrigin::Local) m_nbmHuntTxBlocked = false;
+  return ok;
 }
 
 bool MainWindow::installAutoTxEnabled (bool checked)
 {
   ui->autoButton->setChecked (checked);
+  // IC8TEM-Claude (4/12, revisione): ogni TX spenta blocca la Caccia (Abilita TX tolta, Halt UDP, Tune, ...);
+  // fanno eccezione solo le pause della Caccia stessa e la fine normale del QSO (che ripristinano il valore).
+  // Conta solo il passaggio accesa -> spenta: un «spegni» a TX gia' spenta non blocca una pausa della Caccia.
+  if (!checked && m_auto) m_nbmHuntTxBlocked = true;
   m_config.transceiver_tune (false);  // reset rig tuning
   if (checked) cancelWaitRetry (true);
   else invalidateWaitRetries ();
