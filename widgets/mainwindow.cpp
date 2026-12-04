@@ -2197,6 +2197,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
           });
         ui->verticalLayout_6->insertWidget (0, bars);
         nbmBuildMockupLayout (bars);
+        nbmUpdateTx1Tip ();   // IC8TEM-Claude (5/12, Tx1 dal clic destro, revisione): la disposizione ha riscritto il suggerimento di txb1
         // schermi piccoli (1366x768 e simili): fascia compatta
         if (auto * scr = screen ()) bars->setCompact (scr->availableGeometry ().height () < 800);
       }
@@ -10167,7 +10168,11 @@ void MainWindow::nbmUpdateTx1Tip ()
                      .arg (first.toHtmlEscaped (), how.toHtmlEscaped (), once.toHtmlEscaped (), now.toHtmlEscaped ()));
       w->setAccessibleDescription (first + '\n' + how + '\n' + once + '\n' + now);
     };
-  apply (ui->txb1, tr ("Switch to this Tx message NOW"));
+  // IC8TEM-Claude (5/12, revisione): con la disposizione NBMODES (nbmArrangeTxGrid: clic destro = prossimo
+  // messaggio) la prima riga resta quella degli altri tasti Tx, altrimenti quella originale di WSJT-X
+  bool const nbmGrid = ui->txb1->contextMenuPolicy () == Qt::CustomContextMenu;
+  apply (ui->txb1, nbmGrid ? tr ("Click: transmit this message now · Right-click: next message to transmit")
+                           : tr ("Switch to this Tx message NOW"));
   apply (ui->txrb1, tr ("Send this message in next Tx interval"));
 }
 
@@ -10520,6 +10525,13 @@ void MainWindow::handleDecodeSelection(
             nbmRestoreTx1 = true;
           }
       }
+    // IC8TEM-Claude (5/12, Tx1 dal clic destro, revisione): «Chiama col rapporto (Tx2)» vale per tutto il QSO,
+    // non solo per la prima reazione: le decodifiche successive dell'auto-sequenza di questo DX si comportano
+    // come in un QSO partito col rapporto (preferenza Tx1 spenta), compreso lo stop quando il DX risponde a
+    // un altro. Ogni altra scelta manuale (doppio clic semplice, menu Tx1) azzera la forzatura.
+    if (selection_origin == DecodedMessageReaction::SelectionOrigin::ManualLeftPane
+        || selection_origin == DecodedMessageReaction::SelectionOrigin::ManualRightPane)
+      m_nbmQsoReportFirstCall = (nbmForced && m_nbmFirstTxForce == 2) ? Radio::base_callsign (hiscall) : QString {};
     processMessage (message, modifiers, selection_origin);
     if (nbmRestoreTx1) ui->tx1->setEnabled (elide_tx1_not_allowed () || m_tx1_enabled_preference);
     nbmCallToClipboard (hiscall, true);   // IC8TEM-Claude (4/12, da JTDX): il DX appena scelto va negli appunti
@@ -10617,7 +10629,11 @@ DecodedMessageReaction::QsoReactionSnapshot MainWindow::qsoReactionSnapshot(
   snapshot.tx1Enabled = (m_nbmFirstTxForce
                          && (selection_origin == DecodedMessageReaction::SelectionOrigin::ManualLeftPane
                              || selection_origin == DecodedMessageReaction::SelectionOrigin::ManualRightPane))
-    ? m_nbmFirstTxForce == 1 : ui->tx1->isEnabled();
+    ? m_nbmFirstTxForce == 1
+    // IC8TEM-Claude (5/12, Tx1 dal clic destro, revisione): QSO aperto con «Chiama col rapporto (Tx2)»:
+    // per lo stesso DX l'auto-sequenza continua come un QSO partito col rapporto
+    : (!m_nbmQsoReportFirstCall.isEmpty () && Radio::base_callsign (m_hisCall) == m_nbmQsoReportFirstCall)
+    ? false : ui->tx1->isEnabled();
   snapshot.autoEnabled = m_auto;
   snapshot.autoButtonChecked = ui->autoButton->isChecked();
   snapshot.autoReply = m_bAutoReply;
@@ -11382,6 +11398,7 @@ void MainWindow::TxAgain()
 
 void MainWindow::clearDX ()
 {
+  m_nbmQsoReportFirstCall.clear ();   // IC8TEM-Claude (5/12, Tx1 dal clic destro): fine della forzatura per QSO
   endQsoRepeat (QsoRepeatEnd::Superseded);
   set_dateTimeQSO (-1);
   if (m_QSOProgress != CALLING) {
