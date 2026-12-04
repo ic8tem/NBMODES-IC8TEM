@@ -2,7 +2,7 @@
 
 Lista di controllo obbligatoria: prima di ogni versione di collaudo (RC) ogni voce va segnata
 come FATTO, PARZIALE o NON ANCORA, e l'elenco va riportato a IC8TEM con la versione.
-Stato aggiornato al 29/11/2026 (rc3). **Ultimo aggiornamento: 4/12/2026, dopo la 1.3.4-local (6897c0f48)** (1.3.0: build collaudo run 47169155004).
+Stato aggiornato al 29/11/2026 (rc3). **Ultimo aggiornamento: 4/12/2026, dopo la 1.3.5-local (20dcb7e9e)** (1.3.0: build collaudo run 47169155004).
 
 ## COMMIT PENDENTI — vista aggiornata post-1.3.0 (3/12)
 Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolte da questa vista (restano negli elenchi storici più sotto, per memoria). Qui solo ciò che è **pendente in codifica** (A) e ciò che è **finito in codifica ma da collaudare in radio** (B). «% cod.» = quanta parte è scritta e compilata (prove in simulazione/CI). Percentuali segnate «~» = da confermare con IC8TEM.
@@ -64,7 +64,7 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 > Nota: l'all-ping sui **modi veloci** (fast9) del 3/12 è stato **annullato** nella build 1.3.0 — non serve: in NBMODES FSK441/JTMS/JT6M/ISCAT passano già dal decoder MSHV, che mostra tutti i ping nativamente. Resta l'all-ping **MSK144** (mskrtd). Chiusi e tolti da questa vista anche (ora 100%): #17 import logbook, #18 wizard re-init, layout (striscia pillole + card comprimibili), colori finestra Locatori, #15/#16 installatore/crediti.
 
 ### C. Commit del 4/12 dopo la 1.3.0 (installatori locali)
-Installatori locali: 1.3.0-local 46f048a, 1.3.1 a2a8799, 1.3.2-local e0965bb, 1.3.2-collaudo f4ad1f6, 1.3.3-collaudo 9a747f68b, 1.3.3-local 950c5c404, 1.3.4-local 6897c0f48. Dettaglio nel tracker Excel.
+Installatori locali: 1.3.0-local 46f048a, 1.3.1 a2a8799, 1.3.2-local e0965bb, 1.3.2-collaudo f4ad1f6, 1.3.3-collaudo 9a747f68b, 1.3.3-local 950c5c404, 1.3.4-local 6897c0f48, 1.3.5-local 20dcb7e9e. Dettaglio nel tracker Excel.
 
 | Commit | Descrizione | Hash | Build | Cosa manca |
 |---|---|---|---|---|
@@ -92,6 +92,7 @@ Installatori locali: 1.3.0-local 46f048a, 1.3.1 a2a8799, 1.3.2-local e0965bb, 1.
 | cty.dat | paesi DXCC VER20250613 (da JTDX) | de515ddae | 1.3.4-local (6897c0f48) | — |
 | L2a lingue | 8 lingue nuove da JTDX + voci mancanti in 7 | 9047d929d | 1.3.4-local (6897c0f48) | prova a vista |
 | Opzioni JTDX | distanza nel commento del QSO, doppio clic copia il nominativo, DX Call/Grid vuoti all'uscita (spente di default) | 6897c0f48 | 1.3.4-local (6897c0f48) | prova a vista |
+| Filtri messaggi | come JTDX: nascondi messaggi liberi, di contest e di telemetria (FT8/FT4); il proprio nominativo resta visibile | 20dcb7e9e | 1.3.5-local (20dcb7e9e) | prova a vista |
 
 ---
 
@@ -179,7 +180,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | **Media delle 67 righe** | **70%** | **69%** | 1.0.3 consegnata il 2/12 alle 01:06 |
 
 ## Tabella commit 3/12 (richiesta IC8TEM: codice, descrizione, % build attuale, % totale, collaudo RX/TX)
-«Build attuale» = **1.3.4-local** (6897c0f48; 1.3.3-collaudo da 9a747f68b): contiene tutti i commit di codice del ramo; 4e387d2b4 è uno strumento applicato a mano. Al 3/12 era la **1.2.3 collaudo** (commit a1c51f3, run 47105856069) — conteneva TUTTI i commit del 3/12 + la correzione del fallimento della 1.2.2 (test_displaytext). Non ancora dentro: Layout (card comprimibili/pillole, in corso), R6, L2a, barra. RX = serve collaudo in ricezione; TX = serve collaudo in trasmissione. [aggiornata 3/12 14:30; 4/12: #17, #18, DGRD, Layout, AGC −60 e barra segnati come fatti, vedi colonne]
+«Build attuale» = **1.3.5-local** (20dcb7e9e; 1.3.3-collaudo da 9a747f68b): contiene tutti i commit di codice del ramo; 4e387d2b4 è uno strumento applicato a mano. Al 3/12 era la **1.2.3 collaudo** (commit a1c51f3, run 47105856069) — conteneva TUTTI i commit del 3/12 + la correzione del fallimento della 1.2.2 (test_displaytext). Non ancora dentro: Layout (card comprimibili/pillole, in corso), R6, L2a, barra. RX = serve collaudo in ricezione; TX = serve collaudo in trasmissione. [aggiornata 3/12 14:30; 4/12: #17, #18, DGRD, Layout, AGC −60 e barra segnati come fatti, vedi colonne]
 
 | Codice | Descrizione | % build attuale | % totale | Coll. RX | Coll. TX |
 |---|---|---|---|---|---|
@@ -202,7 +203,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | L2a | lingue dai sorgenti WSJT-X + JTDX + MSHV (attuale): JTDX importato il 4/12 (9047d929d), compilato nella 1.3.4-local | 70% | 70% | no | no |
 | L2b | ulteriori lingue (set YA-NEC/YAEC, fino a 37) | 0% | 0% | no | no |
 | L4 | manuale riscritto in tutte le lingue | 0% | 0% | no | no |
-| JTDX-2 | altre funzioni da JTDX 2.2.160-rc9 (4/12): filtri sui messaggi (nascondi messaggi liberi, solo CQ, nascondi contest e telemetria, nascondi il proprio continente); liste di paesi, prefissi e locatori cercati che si svuotano al log; filtri sui messaggi UDP verso gli altri programmi; bande programmate per FT8; spot su DXSummit | 0% | 0% | no⁵ | no |
+| JTDX-2 | altre funzioni da JTDX 2.2.160-rc9 (4/12): filtri sui messaggi (nascondi messaggi liberi, solo CQ, nascondi contest e telemetria, nascondi il proprio continente); liste di paesi, prefissi e locatori cercati che si svuotano al log; filtri sui messaggi UDP verso gli altri programmi; bande programmate per FT8; spot su DXSummit — filtri sui messaggi FATTI (20dcb7e9e, 1.3.5-local), il resto da codificare | 20% | 20% | no⁵ | no |
 
 | T3 | misura RAM/CPU dei tre modi a banda larga insieme | 0% | 0% | no | no |
 | T4 | (ascolto banda larga, da chiarire) | 0% | 0% | no | no |
