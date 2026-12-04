@@ -5946,7 +5946,7 @@ Błąd: %2 - %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wybierz &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt;, aby wybierać wołające stacje ręcznie.&lt;/p&gt;&lt;p&gt;Wybierz &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt;, aby automatycznie odpowiadać na pierwszą zdekodowaną odpowiedź na Twoje CQ.&lt;/p&gt;&lt;p&gt;Wybierz &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt;, aby automatycznie odpowiadać na odpowiedź dającą najwięcej punktów w ARRL International Digital Contest lub ogólnie najbardziej odległej stacji, jeśli jej wiadomość zawiera prawidłowy lokator.&lt;/p&gt;&lt;p&gt;Wybierz &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt;, aby automatycznie odpowiadać najsilniejszej stacji odpowiadającej na Twoje CQ.&lt;/p&gt;&lt;p&gt;Wybierz &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt;, aby automatycznie odpowiadać najsłabszej stacji odpowiadającej na Twoje CQ.&lt;/p&gt;&lt;p&gt;Gdy oczekuje CQ lub QRZ, przycisk Włącz TX można uzbroić przed okresem odbioru lub w jego trakcie. Tylko kwalifikujące się stacje wołające bezpośrednio, zdekodowane w tym okresie po uzbrojeniu, mogą zastąpić oczekującą transmisję; wcześniejsze wołające stacje nie są zachowywane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wybierz &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: brak&lt;/span&gt;, aby wybierać wołające stacje ręcznie.&lt;/p&gt;&lt;p&gt;Wybierz &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: pierwszy&lt;/span&gt;, aby automatycznie odpowiadać na pierwszą zdekodowaną odpowiedź na Twoje CQ.&lt;/p&gt;&lt;p&gt;Wybierz &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: maks. odległość&lt;/span&gt;, aby automatycznie odpowiadać na odpowiedź dającą najwięcej punktów w ARRL International Digital Contest lub ogólnie najbardziej odległej stacji, jeśli jej wiadomość zawiera prawidłowy lokator.&lt;/p&gt;&lt;p&gt;Wybierz &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: maks. dB&lt;/span&gt;, aby automatycznie odpowiadać najsilniejszej stacji odpowiadającej na Twoje CQ.&lt;/p&gt;&lt;p&gt;Wybierz &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: min. dB&lt;/span&gt;, aby automatycznie odpowiadać najsłabszej stacji odpowiadającej na Twoje CQ.&lt;/p&gt;&lt;p&gt;Gdy oczekuje CQ lub QRZ, przycisk Włącz TX można uzbroić przed okresem odbioru lub w jego trakcie. Tylko kwalifikujące się stacje wołające bezpośrednio, zdekodowane w tym okresie po uzbrojeniu, mogą zastąpić oczekującą transmisję; wcześniejsze wołające stacje nie są zachowywane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1762"/>
@@ -6356,13 +6356,13 @@ Czerwony — może wystąpić przesterowanie
     <message>
         <location filename="../widgets/mainwindow.ui" line="1573"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this to call CQ on the &amp;quot;Tx CQ&amp;quot; frequency. Rx will be on the current frequency and the CQ message wiill include the current Rx frequency so callers know which frequency to reply on.&lt;/p&gt;&lt;p&gt;Not available to nonstandard callsign holders.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zaznacz, aby wywoływać CQ na częstotliwości „Tx CQ”. RX pozostanie na bieżącej częstotliwości, a wiadomość CQ będzie zawierać bieżącą częstotliwość RX, aby wołające stacje wiedziały, gdzie odpowiedzieć.&lt;/p&gt;&lt;p&gt;Opcja niedostępna dla posiadaczy niestandardowych znaków wywoławczych.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zaznacz, aby wywoływać CQ na częstotliwości „TX CQ”. RX pozostanie na bieżącej częstotliwości, a wiadomość CQ będzie zawierać bieżącą częstotliwość RX, aby wołające stacje wiedziały, gdzie odpowiedzieć.&lt;/p&gt;&lt;p&gt;Opcja niedostępna dla posiadaczy niestandardowych znaków wywoławczych.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1576"/>
         <source>Check this to call CQ on the &quot;Tx CQ&quot; frequency. Rx will be on the current frequency and the CQ message wiill include the current Rx frequency so callers know which frequency to reply on.
 Not available to nonstandard callsign holders.</source>
-        <translation>Zaznacz, aby wywoływać CQ na częstotliwości „Tx CQ”. RX pozostanie na bieżącej częstotliwości, a wiadomość CQ będzie zawierać bieżącą częstotliwość RX, aby wołające stacje wiedziały, gdzie odpowiedzieć.
+        <translation>Zaznacz, aby wywoływać CQ na częstotliwości „TX CQ”. RX pozostanie na bieżącej częstotliwości, a wiadomość CQ będzie zawierać bieżącą częstotliwość RX, aby wołające stacje wiedziały, gdzie odpowiedzieć.
 Opcja niedostępna dla posiadaczy niestandardowych znaków wywoławczych.</translation>
     </message>
     <message>
@@ -10015,7 +10015,7 @@ jeśli nakłada się on na podpasma WSPR.</translation>
 Auto Seq would get stuck in an endless loop.</source>
         <translation>QSO między dwiema stacjami z niestandardowymi znakami nie zadziała.
 
-Auto Seq utknąłby w nieskończonej pętli.</translation>
+Auto sekwencja utknęłaby w nieskończonej pętli.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10399"/>
@@ -10048,7 +10048,7 @@ To do so, check &apos;Special operating activity&apos; and
         <translation>Czy chcesz przełączyć na tryb EU VHF Contest?
 
 Aby to zrobić, zaznacz „Specjalna aktywność operatorska” oraz
-„EU VHF Contest” na karcie Ustawienia | Zaawansowane.</translation>
+„Zawody EU VHF” na karcie Ustawienia | Zaawansowane.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10827"/>
@@ -10891,7 +10891,7 @@ znajduje się już w CALL3.TXT. Czy chcesz go zastąpić?</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1056"/>
         <source>Tune power: use the Vol TX slider</source>
-        <translation>Moc strojenia: użyj suwaka Vol TX</translation>
+        <translation>Moc strojenia: użyj suwaka Gł. TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
@@ -11418,7 +11418,7 @@ znajduje się już w CALL3.TXT. Czy chcesz go zastąpić?</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2179"/>
         <source>Lower Vol TX when the radio&apos;s ALC works</source>
-        <translation>Zmniejsz Vol TX, gdy działa ALC radia</translation>
+        <translation>Zmniejsz Gł. TX, gdy działa ALC radia</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2194"/>
@@ -13986,7 +13986,7 @@ Wyciąg z logu: środowe QSO w Twoim logu ADIF i w ALL.TXT.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7830"/>
         <source>Update by itself and restart (only when not transmitting and Enable Tx is off)</source>
-        <translation>Aktualizuj samodzielnie i uruchom ponownie (tylko gdy nie nadajesz i Enable Tx jest wyłączone)</translation>
+        <translation>Aktualizuj samodzielnie i uruchom ponownie (tylko gdy nie nadajesz i Włącz TX jest wyłączone)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7835"/>
@@ -14409,12 +14409,12 @@ Serwer UDP %2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15045"/>
         <source>Reference spectrum measurement stopped; Ref Spec is available</source>
-        <translation>Pomiar widma odniesienia zatrzymany; Ref Spec jest dostępne</translation>
+        <translation>Pomiar widma odniesienia zatrzymany; Widmo ref. jest dostępne</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15046"/>
         <source>Reference spectrum saved; Ref Spec is available</source>
-        <translation>Widmo odniesienia zapisane; Ref Spec jest dostępne</translation>
+        <translation>Widmo odniesienia zapisane; Widmo ref. jest dostępne</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15047"/>
@@ -14727,7 +14727,7 @@ Serwer UDP %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ustaw bieżące nadawanie na ten numer w zakładce 1&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctl+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ustaw następne nadawanie na ten numer w zakładce 1&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+A    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Wyczyść Aktywne stacje dla QMAP&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+B    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Przełącz stan &quot;Best S+P&quot;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+B    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Przełącz stan &quot;Najlepszy S+P&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+C    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Przełączaj tryb odpowiedzi na CQ&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+D    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Dekoduj ponownie na częstotliwości QSO&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Pełne dekodowanie (oba okna)&lt;/td&gt;&lt;/tr&gt;
@@ -14740,7 +14740,7 @@ Serwer UDP %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Dodaj znak DX do listy ignorowanych&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Wyszukaj znak w bazie danych, generuj standardowe wiadomości&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Nasłuch&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Przełącz &quot;Enable Tx&quot;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Przełącz &quot;Włącz TX&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Otwórz plik .wav&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Zmień operatora&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Otwórz okno &quot;Log QSO&quot;&lt;/td&gt;&lt;/tr&gt;
@@ -14934,10 +14934,10 @@ Serwer UDP %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Przycisk Enable Tx:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Przycisk Włącz TX:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Kliknij&lt;/b&gt;, aby włączyć/wyłączyć tryb Auto-TX.&lt;br/&gt;
         &lt;b&gt;Kliknij prawym&lt;/b&gt;, aby włączyć/wyłączyć Wait &amp; Pounce po wybraniu&lt;br/&gt;
-        dowolnego trybu odpowiedzi na CQ innego niż CQ: None.
+        dowolnego trybu odpowiedzi na CQ innego niż CQ: brak.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
@@ -14951,13 +14951,13 @@ Serwer UDP %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Przycisk DX Call:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Przycisk Znak DX:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Kliknij&lt;/b&gt;, aby włączyć/wyłączyć Wait &amp; Call.&lt;br/&gt;
         &lt;b&gt;Kliknij prawym&lt;/b&gt;, aby wyczyścić znak DX, lokator DX i standardowe wiadomości.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Przycisk Lookup:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Przycisk Wyszukaj:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Kliknij&lt;/b&gt;, aby wyszukać znak w bazie danych.&lt;br/&gt;
         &lt;b&gt;Kliknij prawym&lt;/b&gt;, aby wyszukać znak DX na qrz.com.
     &lt;/td&gt;
@@ -15042,24 +15042,24 @@ Sufiksy typu 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1642"/>
         <source>Best S+P is not armed.</source>
-        <translation>Best S+P nie jest uzbrojone.</translation>
+        <translation>Najlepszy S+P nie jest uzbrojony.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="896"/>
         <source>Enable a selection category in Settings &gt; Advanced &gt; Best S+P.</source>
-        <translation>Włącz kategorię wyboru w Ustawienia &gt; Zaawansowane &gt; Best S+P.</translation>
+        <translation>Włącz kategorię wyboru w Ustawienia &gt; Zaawansowane &gt; Najlepszy S+P.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="902"/>
         <location filename="../BestSPApplicationTestController.cpp" line="866"/>
         <source>Best S+P is available in FT4 while receiving.</source>
-        <translation>Best S+P jest dostępne w FT4 podczas odbioru.</translation>
+        <translation>Najlepszy S+P jest dostępny w FT4 podczas odbioru.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="932"/>
         <location filename="../BestSPApplicationTestController.cpp" line="911"/>
         <source>Best S+P armed. Waiting for decode completion.</source>
-        <translation>Best S+P uzbrojone. Oczekiwanie na zakończenie dekodowania.</translation>
+        <translation>Najlepszy S+P uzbrojony. Oczekiwanie na zakończenie dekodowania.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="933"/>
@@ -15217,43 +15217,43 @@ Sprawdź antenę</translation>
         <location filename="../widgets/mainwindow.cpp" line="18292"/>
         <location filename="../BestSPApplicationTestController.cpp" line="915"/>
         <source>Best S+P selected %1: %2.</source>
-        <translation>Best S+P wybrało %1: %2.</translation>
+        <translation>Najlepszy S+P wybrał %1: %2.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="907"/>
         <location filename="../BestSPApplicationTestController.cpp" line="864"/>
         <source>Best S+P is available before starting a QSO.</source>
-        <translation>Best S+P jest dostępne przed rozpoczęciem QSO.</translation>
+        <translation>Najlepszy S+P jest dostępny przed rozpoczęciem QSO.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation>Po zakończeniu dekodowania wybiera najpierw nowy podmiot DXCC, potem znak niezaliczony na tym paśmie. Uzbrój przed rozpoczęciem QSO, przy nieaktywnych Wait &amp; Call i Wait &amp; Pounce. Włączenie któregokolwiek z nich anuluje Best S+P; odpowiedzi kierowane działają normalnie. Zmiany częstotliwości audio Rx i Tx zachowują uzbrojenie. Wybór konfiguruje się w Ustawienia &gt; Zaawansowane &gt; Best S+P. Kolory podświetlania, włączone reguły i kolejność reguł nie wpływają na wybór. Porównanie z wcześniej zaliczonymi stosuje &apos;Podświetlaj według trybu&apos; i &apos;Uwzględniaj dodatkowe podmioty WAE&apos; z karty Kolory. Uzbrojenie wygasa po dwóch minutach.</translation>
+        <translation>Po zakończeniu dekodowania wybiera najpierw nowy podmiot DXCC, potem znak niezaliczony na tym paśmie. Uzbrój przed rozpoczęciem QSO, przy nieaktywnych Wait &amp; Call i Wait &amp; Pounce. Włączenie któregokolwiek z nich anuluje Najlepszy S+P; odpowiedzi kierowane działają normalnie. Zmiany częstotliwości audio Rx i Tx zachowują uzbrojenie. Wybór konfiguruje się w Ustawienia &gt; Zaawansowane &gt; Najlepszy S+P. Kolory podświetlania, włączone reguły i kolejność reguł nie wpływają na wybór. Porównanie z wcześniej zaliczonymi stosuje &apos;Podświetlaj według trybu&apos; i &apos;Uwzględniaj dodatkowe podmioty WAE&apos; z karty Kolory. Uzbrojenie wygasa po dwóch minutach.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="914"/>
         <location filename="../BestSPApplicationTestController.cpp" line="553"/>
         <source>Turn off Wait &amp; Call before arming Best S+P.</source>
-        <translation>Wyłącz Wait &amp; Call przed uzbrojeniem Best S+P.</translation>
+        <translation>Wyłącz Wait &amp; Call przed uzbrojeniem „Najlepszy S+P”.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="918"/>
         <location filename="../BestSPApplicationTestController.cpp" line="555"/>
         <source>Turn off Wait &amp; Pounce before arming Best S+P.</source>
-        <translation>Wyłącz Wait &amp; Pounce przed uzbrojeniem Best S+P.</translation>
+        <translation>Wyłącz Wait &amp; Pounce przed uzbrojeniem „Najlepszy S+P”.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="879"/>
         <location filename="../BestSPApplicationTestController.cpp" line="557"/>
         <source>Best S+P canceled: Wait &amp; Call is active.</source>
-        <translation>Best S+P anulowane: Wait &amp; Call jest aktywne.</translation>
+        <translation>Najlepszy S+P anulowany: Wait &amp; Call jest aktywne.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="882"/>
         <location filename="../BestSPApplicationTestController.cpp" line="559"/>
         <location filename="../BestSPApplicationTestController.cpp" line="701"/>
         <source>Best S+P canceled: Wait &amp; Pounce is active.</source>
-        <translation>Best S+P anulowane: Wait &amp; Pounce jest aktywne.</translation>
+        <translation>Najlepszy S+P anulowany: Wait &amp; Pounce jest aktywne.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="72"/>
@@ -17242,7 +17242,7 @@ Błąd(%2): %3</translation>
     <message>
         <location filename="../models/StationList.cpp" line="390"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation>Przesunięcie transwertera przy nadawaniu, jeśli różni się od przesunięcia przy odbiorze (używane z Split Operation Rig lub Fake It). Równe przesunięciu RX = tak samo jak RX.</translation>
+        <translation>Przesunięcie transwertera przy nadawaniu, jeśli różni się od przesunięcia przy odbiorze (używane z opcją Radio lub Fake It w sekcji Praca split). Równe przesunięciu RX = tak samo jak RX.</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="413"/>
@@ -22083,7 +22083,7 @@ Po zamknięciu drugiej instancji wybierz Ponów.</translation>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
-        <translation>Bez odblokowania obowiązują limity LZ2HV: tylko 1 slot w podzakresach HF, w Q65 i na VHF w Europie oraz tylko protokół standardowy. Przy włączonym «Wednesday FT8 Activity»: 1 slot i bez SMSG. Przy większej liczbie slotów (FT8) moc jest dzielona między nie, jak u Fox.</translation>
+        <translation>Bez odblokowania obowiązują limity LZ2HV: tylko 1 slot w podzakresach HF, w Q65 i na VHF w Europie oraz tylko protokół standardowy. Przy włączonym «Środowe FT8 Activity»: 1 slot i bez SMSG. Przy większej liczbie slotów (FT8) moc jest dzielona między nie, jak u Fox.</translation>
     </message>
 </context>
 <context>
@@ -23156,7 +23156,7 @@ Plik › Ustawienia › Częstotliwości (kliknij tutaj, aby otworzyć).</transl
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation>Dwuklik: przestrój tam radio i wpisz znak do DX Call · prawy przycisk: spot do DX cluster</translation>
+        <translation>Dwuklik: przestrój tam radio i wpisz znak do pola Znak DX · prawy przycisk: spot do DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
