@@ -5582,7 +5582,7 @@ Fejl: %2 - %3</translation>
     <message>
         <location filename="../widgets/logqso.cpp" line="42"/>
         <source>Earth-moon-earth</source>
-        <translation>Earth-moon-earth</translation>
+        <translation>Jord-Måne-Jord</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="43"/>
@@ -19597,7 +19597,7 @@ den stille periode, når dekodningen udføres.</translation>
     <message>
         <location filename="../Configuration.ui" line="1120"/>
         <source>Data bits</source>
-        <translation>Data bits</translation>
+        <translation>Databits</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1123"/>
@@ -19627,7 +19627,7 @@ den stille periode, når dekodningen udføres.</translation>
     <message>
         <location filename="../Configuration.ui" line="1174"/>
         <source>Stop bits</source>
-        <translation>Stop bits</translation>
+        <translation>Stopbits</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1177"/>
