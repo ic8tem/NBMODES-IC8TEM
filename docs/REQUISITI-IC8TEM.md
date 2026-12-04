@@ -2,7 +2,7 @@
 
 Lista di controllo obbligatoria: prima di ogni versione di collaudo (RC) ogni voce va segnata
 come FATTO, PARZIALE o NON ANCORA, e l'elenco va riportato a IC8TEM con la versione.
-Stato aggiornato al 29/11/2026 (rc3). **Ultimo aggiornamento: 4/12/2026, dopo la 1.3.3-local (950c5c404)** (1.3.0: build collaudo run 47169155004).
+Stato aggiornato al 29/11/2026 (rc3). **Ultimo aggiornamento: 4/12/2026, dopo la 1.3.4-local (6897c0f48)** (1.3.0: build collaudo run 47169155004).
 
 ## COMMIT PENDENTI — vista aggiornata post-1.3.0 (3/12)
 Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolte da questa vista (restano negli elenchi storici più sotto, per memoria). Qui solo ciò che è **pendente in codifica** (A) e ciò che è **finito in codifica ma da collaudare in radio** (B). «% cod.» = quanta parte è scritta e compilata (prove in simulazione/CI). Percentuali segnate «~» = da confermare con IC8TEM.
@@ -20,7 +20,7 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 | C16 | «lavorati» per gruppo di bande | 95% | prova col tuo log | — |
 | D11 | riduzione candidati FT8 (PC lenti) | 95% | prova su PC lento | — |
 | C13 | Notifiche: 4 voci (Other std msg, RR73/73, invertiti, Markers); Show DX tolta, non identificata (4/12) | 98% | prova a vista | — |
-| M1/M2/M4 | Multi Answer (slot simultanei, SMSG) | 90% | prova in aria delle correzioni MA/MAP (a2a8799, 715145a, a3799420d, e5e9df9c2); 51652b43c e 70857978c (4/12) non ancora in nessun installatore | 1.3.3-local (950c5c404) / 1.3.3-collaudo (9a747f68b) |
+| M1/M2/M4 | Multi Answer (slot simultanei, SMSG) | 90% | prova in aria delle correzioni MA/MAP (a2a8799, 715145a, a3799420d, e5e9df9c2); 51652b43c e 70857978c (4/12) | 1.3.4-local (6897c0f48) / 1.3.3-collaudo (9a747f68b) |
 | T1 | meno RAM/CPU | 80% | misura sul PC vecchio | 1.3.1 (3ff27d4) |
 | T2 | ascolto HF a banda larga | 90% | segnalazione | — |
 | C15 | rete dei locatori cambiati | 90% | addestramento su dati veri | — |
@@ -30,7 +30,7 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 | R12 | rotore rotctld (clic→azimut, «fuori lobo») | 90% | prova col rotore | 1.3.0 (cdbf37b) |
 | L7 | log a QRZ Logbook + Club Log | 90% | prova con credenziali | 1.3.0 (cdbf37b) |
 | D10 | Decodium (Qt6) fase tardiva | 90% | prova in aria (non parte su Win7) | — |
-| L2a | lingue da WSJT-X/JTDX/MSHV: 14 WSJT-X + 8 nuove da JTDX (fr, pt, pt_BR, sv, tr, et, hr, lv; parziali) in 9047d929d | 70% | mancano le lingue di MSHV e lupdate (stringhe NBMODES nei .ts non italiani) | — |
+| L2a | lingue da WSJT-X/JTDX/MSHV: 14 WSJT-X + 8 nuove da JTDX (fr, pt, pt_BR, sv, tr, et, hr, lv; parziali) in 9047d929d | 70% | mancano le lingue di MSHV e lupdate (stringhe NBMODES nei .ts non italiani) | 1.3.4-local (6897c0f48) |
 | N5 | falsi nei modi MS | 15% | WAV MS reali con false decodifiche | — |
 | B2 | crossband RX/TX (QO-100/RS-44) | 10% | meccanismo split/transverter | — |
 | #12 | riconoscitore MS a-priori | 5% | WAV veri (piano approvato) | — |
@@ -64,7 +64,7 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 > Nota: l'all-ping sui **modi veloci** (fast9) del 3/12 è stato **annullato** nella build 1.3.0 — non serve: in NBMODES FSK441/JTMS/JT6M/ISCAT passano già dal decoder MSHV, che mostra tutti i ping nativamente. Resta l'all-ping **MSK144** (mskrtd). Chiusi e tolti da questa vista anche (ora 100%): #17 import logbook, #18 wizard re-init, layout (striscia pillole + card comprimibili), colori finestra Locatori, #15/#16 installatore/crediti.
 
 ### C. Commit del 4/12 dopo la 1.3.0 (installatori locali)
-Installatori locali: 1.3.0-local 46f048a, 1.3.1 a2a8799, 1.3.2-local e0965bb, 1.3.2-collaudo f4ad1f6, 1.3.3-collaudo 9a747f68b, 1.3.3-local 950c5c404. Dettaglio nel tracker Excel.
+Installatori locali: 1.3.0-local 46f048a, 1.3.1 a2a8799, 1.3.2-local e0965bb, 1.3.2-collaudo f4ad1f6, 1.3.3-collaudo 9a747f68b, 1.3.3-local 950c5c404, 1.3.4-local 6897c0f48. Dettaglio nel tracker Excel.
 
 | Commit | Descrizione | Hash | Build | Cosa manca |
 |---|---|---|---|---|
@@ -83,12 +83,15 @@ Installatori locali: 1.3.0-local 46f048a, 1.3.1 a2a8799, 1.3.2-local e0965bb, 1.
 | MAP slot | MAP: chi aspetta solo la chiusura non occupa uno slot | e5e9df9c2 | 1.3.3-collaudo (9a747f68b) e 1.3.3-local | prova in aria |
 | Ripara Edge | voce «Ripara Edge / WebView2…» (Accessori ▸ EME) | 46f048a + 9a747f68b | 1.3.3-collaudo (9a747f68b) e 1.3.3-local | prova |
 | KST Low Band | chat KST: stanza Low Band su 160/80 m, numerazione vera delle stanze | 950c5c404 | 1.3.3-local (950c5c404) | prova |
-| Rig avvio | la lettura di frequenza all'avvio non fa più chiudere il CAT | 73fa2a53d | nessun installatore | compilare + prova |
+| Rig avvio | la lettura di frequenza all'avvio non fa più chiudere il CAT | 73fa2a53d | 1.3.4-local (6897c0f48) | prova |
 | Decodium stack | tools/pe-stack-reserve.py applicato a mano all'exe installato (stack 64 MB) | 4e387d2b4 | nessun installatore (tool) | prova in aria |
-| C16 etichetta | etichetta «Lavorato = gruppo di bande» accorciata | 24f365947 | nessun installatore | compilare |
-| MA rFirst + CQ | R+rapporto a chi risponde al CQ col rapporto; in seriale a coda vuota si torna in CQ | 51652b43c | nessun installatore | compilare + prova in aria |
-| MA rispondi subito | «Rispondi subito» dal tasto destro non cancella più la stazione | 70857978c | nessun installatore | compilare + prova in aria |
-| C13 Notifiche | 4 voci come JTDX (Show DX tolta) | ea5d42fa8 | nessun installatore | compilare + prova a vista |
+| C16 etichetta | etichetta «Lavorato = gruppo di bande» accorciata | 24f365947 | 1.3.4-local (6897c0f48) | prova a vista |
+| MA rFirst + CQ | R+rapporto a chi risponde al CQ col rapporto; in seriale a coda vuota si torna in CQ | 51652b43c | 1.3.4-local (6897c0f48) | prova in aria |
+| MA rispondi subito | «Rispondi subito» dal tasto destro non cancella più la stazione | 70857978c | 1.3.4-local (6897c0f48) | prova in aria |
+| C13 Notifiche | 4 voci come JTDX (Show DX tolta) | ea5d42fa8 | 1.3.4-local (6897c0f48) | prova a vista |
+| cty.dat | paesi DXCC VER20250613 (da JTDX) | de515ddae | 1.3.4-local (6897c0f48) | — |
+| L2a lingue | 8 lingue nuove da JTDX + voci mancanti in 7 | 9047d929d | 1.3.4-local (6897c0f48) | prova a vista |
+| Opzioni JTDX | distanza nel commento del QSO, doppio clic copia il nominativo, DX Call/Grid vuoti all'uscita (spente di default) | 6897c0f48 | 1.3.4-local (6897c0f48) | prova a vista |
 
 ---
 
@@ -176,7 +179,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | **Media delle 67 righe** | **70%** | **69%** | 1.0.3 consegnata il 2/12 alle 01:06 |
 
 ## Tabella commit 3/12 (richiesta IC8TEM: codice, descrizione, % build attuale, % totale, collaudo RX/TX)
-«Build attuale» = **1.3.3-local** (950c5c404; 1.3.3-collaudo da 9a747f68b); i commit dopo 950c5c404 (73fa2a53d, 4e387d2b4, 24f365947, 51652b43c, 70857978c, ea5d42fa8) non sono ancora in nessun installatore. Al 3/12 era la **1.2.3 collaudo** (commit a1c51f3, run 47105856069) — conteneva TUTTI i commit del 3/12 + la correzione del fallimento della 1.2.2 (test_displaytext). Non ancora dentro: Layout (card comprimibili/pillole, in corso), R6, L2a, barra. RX = serve collaudo in ricezione; TX = serve collaudo in trasmissione. [aggiornata 3/12 14:30; 4/12: #17, #18, DGRD, Layout, AGC −60 e barra segnati come fatti, vedi colonne]
+«Build attuale» = **1.3.4-local** (6897c0f48; 1.3.3-collaudo da 9a747f68b): contiene tutti i commit di codice del ramo; 4e387d2b4 è uno strumento applicato a mano. Al 3/12 era la **1.2.3 collaudo** (commit a1c51f3, run 47105856069) — conteneva TUTTI i commit del 3/12 + la correzione del fallimento della 1.2.2 (test_displaytext). Non ancora dentro: Layout (card comprimibili/pillole, in corso), R6, L2a, barra. RX = serve collaudo in ricezione; TX = serve collaudo in trasmissione. [aggiornata 3/12 14:30; 4/12: #17, #18, DGRD, Layout, AGC −60 e barra segnati come fatti, vedi colonne]
 
 | Codice | Descrizione | % build attuale | % totale | Coll. RX | Coll. TX |
 |---|---|---|---|---|---|
@@ -196,7 +199,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | R6 | elenco radio (WSJT-X + JTDX + MSHV, driver nativi) | 0% | 0% | no | no |
 | R8 | QMAP/MAP65 | 0% | 0% | sì³ | no |
 | R9 | IC-7610 Main+Sub insieme | 0% | 0% | sì³ | no |
-| L2a | lingue dai sorgenti WSJT-X + JTDX + MSHV (attuale): JTDX importato il 4/12 (9047d929d), non ancora compilato | 40% | 70% | no | no |
+| L2a | lingue dai sorgenti WSJT-X + JTDX + MSHV (attuale): JTDX importato il 4/12 (9047d929d), compilato nella 1.3.4-local | 70% | 70% | no | no |
 | L2b | ulteriori lingue (set YA-NEC/YAEC, fino a 37) | 0% | 0% | no | no |
 | L4 | manuale riscritto in tutte le lingue | 0% | 0% | no | no |
 
