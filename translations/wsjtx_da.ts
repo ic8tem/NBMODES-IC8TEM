@@ -2344,7 +2344,7 @@ eller kontakt DXLab support på DXLab@groups.io.</translation>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="414"/>
         <source>DX Lab Suite Commander send command failed &quot;%1&quot;: %2
 </source>
-        <translation>Fejl i DX Lab Suite Commander send kommando&quot;%1&quot;: %2
+        <translation>DX Lab Suite Commander kunne ikke sende kommandoen &quot;%1&quot;: %2
 </translation>
     </message>
     <message>
@@ -2357,7 +2357,7 @@ eller kontakt DXLab support på DXLab@groups.io.</translation>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="431"/>
         <source>DX Lab Suite Commander send command &quot;%1&quot; read reply failed: %2
 </source>
-        <translation>DX Lab Suite Commander sendte kommandoen  &quot;%1&quot; fejl i læsning af svar: %2
+        <translation>DX Lab Suite Commander kunne ikke læse svaret på kommandoen &quot;%1&quot;: %2
 </translation>
     </message>
     <message>
@@ -2646,7 +2646,7 @@ eller kontakt DXLab support på DXLab@groups.io.</translation>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="114"/>
         <source>URL Error</source>
-        <translation>URL Fejl</translation>
+        <translation>URL-fejl</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="115"/>
@@ -2660,7 +2660,7 @@ eller kontakt DXLab support på DXLab@groups.io.</translation>
         <location filename="../SampleDownloader/Directory.cpp" line="140"/>
         <location filename="../SampleDownloader/Directory.cpp" line="151"/>
         <source>JSON Error</source>
-        <translation>JSON Fejl</translation>
+        <translation>JSON-fejl</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="134"/>
@@ -2754,7 +2754,7 @@ Fejl: %2 - %3</translation>
     <message>
         <location filename="../widgets/echograph.ui" line="101"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Compression factor for frequency scale&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kompressions faktor for frekvens skala&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kompressionsfaktor for frekvensskala&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="104"/>
@@ -2769,7 +2769,7 @@ Fejl: %2 - %3</translation>
     <message>
         <location filename="../widgets/echograph.ui" line="124"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Echo spectrum gain&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ekko spektrum forstærkning&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Forstærkning af ekkospektrum&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="156"/>
@@ -2779,7 +2779,7 @@ Fejl: %2 - %3</translation>
     <message>
         <location filename="../widgets/echograph.ui" line="163"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Echo spectrum zero&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ekko spektrum nul&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nulpunkt for ekkospektrum&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="195"/>
@@ -3381,7 +3381,7 @@ Fejl: %2 - %3</translation>
     <message>
         <location filename="../MultiSettings.cpp" line="127"/>
         <source>&amp;Source Configuration Name:</source>
-        <translation>&amp;Kildekonfigurations navn:</translation>
+        <translation>&amp;Kildekonfigurationsnavn:</translation>
     </message>
 </context>
 <context>
@@ -3479,7 +3479,7 @@ Fejl: %2 - %3</translation>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="214"/>
         <source>Club:</source>
-        <translation>Club:</translation>
+        <translation>Klub:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="231"/>
@@ -3987,7 +3987,7 @@ Fejl: %2 - %3</translation>
     <message>
         <location filename="../Configuration.cpp" line="547"/>
         <source>Start date must be before end date</source>
-        <translation>Start dato skal være før slut dato</translation>
+        <translation>Startdato skal være før slutdato</translation>
     </message>
 </context>
 <context>
@@ -4069,7 +4069,7 @@ Fejl: %2 - %3</translation>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1016"/>
         <source>End Time</source>
-        <translation>Slut tid</translation>
+        <translation>Sluttid</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1039"/>
@@ -4329,12 +4329,12 @@ Fejl: %2 - %3</translation>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="586"/>
         <source>Hamlib settings file error: top level must be a JSON object</source>
-        <translation>Hamlib indstillings fil fejl: Top niveau skal være et JSON objekt</translation>
+        <translation>Fejl i Hamlib-indstillingsfil: øverste niveau skal være et JSON-objekt</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="598"/>
         <source>Hamlib settings file error: config must be a JSON object</source>
-        <translation>Hamlib indstillings fil fejl: konfiguration skal være et JSON objekt</translation>
+        <translation>Fejl i Hamlib-indstillingsfil: konfiguration skal være et JSON-objekt</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="501"/>
@@ -4491,7 +4491,7 @@ Fejl: %2 - %3</translation>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="362"/>
         <source>setting a configuration item</source>
-        <translation>Indstilling af konfigurations element</translation>
+        <translation>Indstiller konfigurationselement</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="373"/>
@@ -5091,7 +5091,7 @@ Fejl: %2 - %3</translation>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="422"/>
         <source>Timed out awaiting FT8 rollover: generation=%1 previous_epoch=%2.</source>
-        <translation>Timeout ved ventning på FT8-rollover: generation=%1 forrige_epoch=%2.</translation>
+        <translation>Timeout under venten på FT8-rollover: generation=%1 forrige_epoch=%2.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="447"/>
@@ -5166,7 +5166,7 @@ Fejl: %2 - %3</translation>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="784"/>
         <source>Unable to configure the %1-%2 Hz waterfall decode range.</source>
-        <translation>Kan ikke indstille waterfall-dekodningsområdet %1-%2 Hz.</translation>
+        <translation>Kan ikke indstille vandfaldets dekodningsområde %1-%2 Hz.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="791"/>
@@ -5236,7 +5236,7 @@ Fejl: %2 - %3</translation>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="938"/>
         <source>Timed out waiting for JTTY frequency checks to complete.</source>
-        <translation>Timeout ved ventning på, at JTTY-frekvenskontrollerne blev færdige.</translation>
+        <translation>Timeout under venten på, at JTTY-frekvenskontrollerne blev færdige.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="954"/>
@@ -5907,7 +5907,7 @@ Fejl(%2): %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="980"/>
         <source>Erase right window. Double-click to erase both windows.</source>
-        <translation>Slet højre vindue. Dobbelt klik for at slette begge vinduer.</translation>
+        <translation>Slet højre vindue. Dobbeltklik for at slette begge vinduer.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="983"/>
@@ -6034,7 +6034,7 @@ Fejl(%2): %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6037"/>
         <source>Quick-Start Guide to Q65</source>
-        <translation>Quick Start Guide for Q65</translation>
+        <translation>Hurtigstartguide til Q65</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6045"/>
@@ -6044,7 +6044,7 @@ Fejl(%2): %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6050"/>
         <source>Quick-Start Guide to WSJT-X 2.5.0 and MAP65 3.0</source>
-        <translation>Quick-Start Guide til WSJT-X 2.5.0 og MAP65 3.0</translation>
+        <translation>Hurtigstartguide til WSJT-X 2.5.0 og MAP65 3.0</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4856"/>
@@ -6181,7 +6181,7 @@ Gul, når niveauet er for lavt</translation>
         <location filename="../widgets/mainwindow.ui" line="1894"/>
         <location filename="../widgets/mainwindow.ui" line="3880"/>
         <source>Audio Rx frequency</source>
-        <translation>Audio Rx frekvens</translation>
+        <translation>Lyd-Rx-frekvens</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1781"/>
@@ -6474,12 +6474,12 @@ Ikke tilgængelig for indehavere af ikke-standard kaldesignaler.</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1623"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to monitor Sh messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Marker for at monitere Sh meddelser.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Marker for at overvåge Sh-meddelelser.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1626"/>
         <source>Check to monitor Sh messages.</source>
-        <translation>Marker for monitering af Sh meddelser.</translation>
+        <translation>Marker for at overvåge Sh-meddelelser.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1629"/>
@@ -6588,7 +6588,7 @@ Når den ikke er markeret, kan du se kalibreringsresultaterne.</translation>
         <location filename="../widgets/mainwindow.ui" line="1775"/>
         <location filename="../widgets/mainwindow.ui" line="3790"/>
         <source>Audio Tx frequency</source>
-        <translation>Audio Tx frekvens</translation>
+        <translation>Lyd-Tx-frekvens</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1784"/>
@@ -6637,7 +6637,7 @@ Når den ikke er markeret, kan du se kalibreringsresultaterne.</translation>
         <location filename="../widgets/mainwindow.ui" line="2468"/>
         <location filename="../widgets/mainwindow.ui" line="2578"/>
         <source>Send this message in next Tx interval</source>
-        <translation>Send denne meddelse i næste Tx periode</translation>
+        <translation>Send denne meddelelse i næste Tx-periode</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2477"/>
@@ -6667,7 +6667,7 @@ Dobbeltklik for at slå brug af Tx1-meddelelsen til at starte en QSO med en stat
         <location filename="../widgets/mainwindow.ui" line="2514"/>
         <location filename="../widgets/mainwindow.ui" line="2565"/>
         <source>Switch to this Tx message NOW</source>
-        <translation>Skift til denne Tx meddelse nu</translation>
+        <translation>Skift til denne Tx-meddelelse NU</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2435"/>
@@ -6688,8 +6688,8 @@ Dobbeltklik for at slå brug af Tx1-meddelelsen til at starte en QSO med en stat
         <location filename="../widgets/mainwindow.ui" line="2548"/>
         <source>Switch to this Tx message NOW
 Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)</source>
-        <translation>Skift til denne Tx meddelse NU
-Dobbelt klik for at skifte brug af Tx1 meddelse for at starte QSO med en station (ikke tilladt for type 1 sammensatte kaldesignaler)</translation>
+        <translation>Skift til denne Tx-meddelelse NU
+Dobbeltklik for at slå brug af Tx1-meddelelsen til at starte en QSO med en station til/fra (ikke tilladt for indehavere af type 1 sammensatte kaldesignaler)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2555"/>
@@ -6805,7 +6805,7 @@ Dobbelt klik for at vende tilbage til standard 73 meddelse</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2504"/>
         <source>Generate standard messages for minimal QSO</source>
-        <translation>Generer standard meddelse til minimal QSO</translation>
+        <translation>Generer standardmeddelelser til minimal QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2507"/>
@@ -7035,7 +7035,7 @@ liste. Listen kan vedligeholdes i Indstillinger (F2).</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1978"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5160"/>
         <source>Reset</source>
-        <translation>Reset</translation>
+        <translation>Nulstil</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2824"/>
@@ -7093,12 +7093,12 @@ liste. Listen kan vedligeholdes i Indstillinger (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4499"/>
         <source>Band Hopping</source>
-        <translation>Bånd hopping</translation>
+        <translation>Båndhop</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4508"/>
         <source>Choose bands and times of day for band-hopping.</source>
-        <translation>Vælg bånd og tid på dagen for Bånd-Hopping.</translation>
+        <translation>Vælg bånd og tidspunkter på dagen for båndhop.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4511"/>
@@ -7233,7 +7233,7 @@ liste. Listen kan vedligeholdes i Indstillinger (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5134"/>
         <source>CQ messages only.</source>
-        <translation>Kun CQ msg.</translation>
+        <translation>Kun CQ-meddelelser.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5144"/>
@@ -7258,12 +7258,12 @@ liste. Listen kan vedligeholdes i Indstillinger (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1125"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle a pure Tx tone On/Off &lt;br&gt;Right-click to tune rig&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Slå en ren Tx-tone til/fra &lt;br&gt;Højreklik for at Tune Radioen&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Slå en ren Tx-tone til/fra &lt;br&gt;Højreklik for at afstemme radioen&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1210"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Wait &amp;amp; Call On/Off. Right-click to clear the DX Call box.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Slå Vent og Call til/fra. Højreklik for at rydde feltet DX-Call.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Slå Wait &amp;amp; Call til/fra. Højreklik for at rydde feltet DX Call.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1312"/>
@@ -7402,7 +7402,7 @@ RR73-meddelelser bør kun bruges, når du er rimeligt sikker på, at der ikke bl
     <message>
         <location filename="../widgets/mainwindow.ui" line="2665"/>
         <source>Send msg</source>
-        <translation>Send msg</translation>
+        <translation>Send medd.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2672"/>
@@ -7417,7 +7417,7 @@ RR73-meddelelser bør kun bruges, når du er rimeligt sikker på, at der ikke bl
     <message>
         <location filename="../widgets/mainwindow.ui" line="2682"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select a specific CQ message.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vælg en specifik CQ-msg.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vælg en specifik CQ-meddelelse.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2782"/>
@@ -7462,7 +7462,7 @@ RR73-meddelelser bør kun bruges, når du er rimeligt sikker på, at der ikke bl
     <message>
         <location filename="../widgets/mainwindow.ui" line="2905"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Include a CQ message along with other messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Medtag  CQ-beskeder sammen med andre beskeder.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Medtag en CQ-meddelelse sammen med andre meddelelser.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2915"/>
@@ -8238,7 +8238,7 @@ RR73-meddelelser bør kun bruges, når du er rimeligt sikker på, at der ikke bl
         <location filename="../widgets/mainwindow.ui" line="6191"/>
         <location filename="../widgets/mainwindow.cpp" line="17342"/>
         <source>Hide stations worked today or yesterday</source>
-        <translation>Skjul stationer kørt i dag eller igår</translation>
+        <translation>Skjul stationer kørt i dag eller i går</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6199"/>
@@ -8920,7 +8920,7 @@ RR73-meddelelser bør kun bruges, når du er rimeligt sikker på, at der ikke bl
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1788"/>
         <source>#  Freq  Call    Loc   El  Age</source>
-        <translation>#  Frekv Call    Loc   El  Alder</translation>
+        <translation>#  Frekv Kald    Loc   El  Alder</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1801"/>
@@ -9123,7 +9123,7 @@ RR73-meddelelser bør kun bruges, når du er rimeligt sikker på, at der ikke bl
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3833"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3880"/>
         <source>Wednesday FT8 Activity</source>
-        <translation>Onsdags FT8 Activity</translation>
+        <translation>Wednesday FT8 Activity</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2150"/>
@@ -12273,7 +12273,7 @@ Logudtræk: onsdagens QSO&apos;er i din ADIF-log og i ALL.TXT.</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4136"/>
         <source>Enter sends, as chosen for the macro set in Edit macros. Run: CQ, then call + exchange, then TU and log. S&amp;P: my call, then exchange, then TU and log. Chat: like Send message, sending the Tx box with PTT off or ending the over with PTT on.</source>
-        <translation>Enter sender som valgt for makrosættet i Rediger makroer. Run: CQ, derefter kaldesignal + udveksling, derefter TU og log. S&amp;P: mit kaldesignal, derefter udveksling, derefter TU og log. Chat: som Send meddelelse; sender Tx-feltet med PTT slået fra eller afslutter overgangen med PTT slået til.</translation>
+        <translation>Enter sender som valgt for makrosættet i Rediger makroer. Run: CQ, derefter kaldesignal + udveksling, derefter TU og log. S&amp;P: mit kaldesignal, derefter udveksling, derefter TU og log. Chat: som Send meddelelse; sender Tx-feltet med PTT slået fra eller afslutter udsendelsen med PTT slået til.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4139"/>
@@ -12530,7 +12530,7 @@ Logudtræk: onsdagens QSO&apos;er i din ADIF-log og i ALL.TXT.</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5820"/>
         <source>Fast Graph</source>
-        <translation>Fast Graph</translation>
+        <translation>Hurtig graf</translation>
     </message>
     <message>
         <source>F9</source>
@@ -13447,7 +13447,7 @@ Skift CQ: Ingen til en anden indstilling.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="738"/>
         <source>Ctrl+K sends now (one-shot). Alt+J starts a live session that keeps sending as you type, until Alt+K signs off. Ctrl+Shift+K clears the box. Ctrl+H inserts a chat opener. Ctrl+Up and Ctrl+Down recall earlier overs. Ctrl+= and Ctrl+- change the JTTY font size; Ctrl+0 restores it.</source>
-        <translation>Ctrl+K sender nu (én gang). Alt+J starter en live-session, der sender løbende, mens du skriver, indtil Alt+K afslutter. Ctrl+Shift+K rydder feltet. Ctrl+H indsætter en indledende hilsen. Ctrl+Up og Ctrl+Down henter tidligere overgange frem. Ctrl+= og Ctrl+- ændrer JTTY-skriftstørrelsen; Ctrl+0 nulstiller den.</translation>
+        <translation>Ctrl+K sender nu (én gang). Alt+J starter en live-session, der sender løbende, mens du skriver, indtil Alt+K afslutter. Ctrl+Shift+K rydder feltet. Ctrl+H indsætter en indledende hilsen. Ctrl+Up og Ctrl+Down henter tidligere sendinger frem. Ctrl+= og Ctrl+- ændrer JTTY-skriftstørrelsen; Ctrl+0 nulstiller den.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="742"/>
@@ -14470,7 +14470,7 @@ Tjek din antenne</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17890"/>
         <source>Are you sure you want to erase the Tx Log?</source>
-        <translation>Er du sikker på du vil slette Tx Loggen?</translation>
+        <translation>Er du sikker på, at du vil slette Tx-loggen?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17916"/>
@@ -14500,7 +14500,7 @@ Tjek din antenne</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6021"/>
         <source>No data read from disk. Wrong file format?</source>
-        <translation>Ingen data indlæst. Forkert fil format?</translation>
+        <translation>Ingen data læst fra disken. Forkert filformat?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6028"/>
@@ -15043,7 +15043,7 @@ For at gøre det skal du markere &apos;Speciel driftsaktivitet&apos; og
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="446"/>
         <source>Cannot open &quot;%1&quot; for read/write: %2</source>
-        <translation>Kan ikke åbne &quot;%1&quot; for Læse/Skrive: %2</translation>
+        <translation>Kan ikke åbne &quot;%1&quot; for læsning/skrivning: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="488"/>
@@ -15055,7 +15055,7 @@ er allerede i CALL3.TXT. Vil du erstatte den?</translation>
     <message>
         <location filename="../widgets/mainwindow_qso.cpp" line="237"/>
         <source>Warning:  DX Call field is empty.</source>
-        <translation>Advarsel:  DX Call feltet er tomt.</translation>
+        <translation>Advarsel:  Feltet DX-kaldesignal er tomt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="833"/>
@@ -15129,7 +15129,7 @@ er allerede i CALL3.TXT. Vil du erstatte den?</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12827"/>
         <source>Are you sure you want to erase the list of Q65 callers?</source>
-        <translation>Er du sikker på du vil slette Q65 listen?</translation>
+        <translation>Er du sikker på, at du vil slette listen over Q65-kaldere?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12836"/>
@@ -15159,7 +15159,7 @@ er allerede i CALL3.TXT. Vil du erstatte den?</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12906"/>
         <source>Are you sure you want to erase the WSPR hashtable?</source>
-        <translation>Er du sikker på du vil slette WSPR Hash tabellen?</translation>
+        <translation>Er du sikker på, at du vil slette WSPR-hashtabellen?</translation>
     </message>
     <message>
         <source>VHF features warning</source>
@@ -17407,7 +17407,7 @@ meddelelse</translation>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2100"/>
         <source>Please check your PC Clock</source>
-        <translation>Kontroller dit PC ur</translation>
+        <translation>Kontrollér venligst dit pc-ur</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2107"/>
@@ -17670,7 +17670,7 @@ Fejl(%2): %3</translation>
     <message>
         <location filename="../SampleDownloader.cpp" line="109"/>
         <source>Base URL for samples:</source>
-        <translation>Basis URL til eksempler:</translation>
+        <translation>Basis-URL til eksempler:</translation>
     </message>
     <message>
         <source>Only use HTTP:</source>
@@ -17714,7 +17714,7 @@ Fejl(%2): %3</translation>
     <message>
         <location filename="../Audio/soundin.cpp" line="59"/>
         <source>Non-recoverable error, audio input device not usable at this time.</source>
-        <translation>Fejl, der ikke kan gendannes, lydindgangs enhed kan ikke bruges på dette tidspunkt.</translation>
+        <translation>Fejl, der ikke kan gendannes: lydindgangsenheden kan ikke bruges på dette tidspunkt.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="123"/>
@@ -17782,7 +17782,7 @@ Fejl(%2): %3</translation>
     <message>
         <location filename="../Audio/soundout.cpp" line="118"/>
         <source>Non-recoverable error, audio output device not usable at this time.</source>
-        <translation>Fejl, der ikke kan gendannes, lydudgangs enhed kan ikke bruges på dette tidspunkt.</translation>
+        <translation>Fejl, der ikke kan gendannes: lydudgangsenheden kan ikke bruges på dette tidspunkt.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="164"/>
@@ -17881,7 +17881,7 @@ Fejl(%2): %3</translation>
     <message>
         <location filename="../models/StationList.cpp" line="363"/>
         <source>Frequency offset</source>
-        <translation>Frekvens Offset</translation>
+        <translation>Frekvensoffset</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="385"/>
@@ -17896,7 +17896,7 @@ Fejl(%2): %3</translation>
     <message>
         <location filename="../models/StationList.cpp" line="413"/>
         <source>Antenna description</source>
-        <translation>Antenne beskrivelse</translation>
+        <translation>Antennebeskrivelse</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="435"/>
@@ -17911,7 +17911,7 @@ Fejl(%2): %3</translation>
     <message>
         <location filename="../models/StationList.cpp" line="437"/>
         <source>Antenna Description</source>
-        <translation>Antenne Beskrivelse</translation>
+        <translation>Antennebeskrivelse</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="438"/>
@@ -18292,7 +18292,7 @@ Fejl(%2): %3</translation>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1855"/>
         <source>TCI source commitment; playout evidence is protocol-send dead reckoning, not DAC confirmation</source>
-        <translation>TCI-kildebekræftelse; afspilningsbeviset er dead reckoning ud fra protokolafsendelse, ikke bekræftelse fra DAC&apos;en</translation>
+        <translation>TCI-kildebekræftelse; afspilningsbeviset er dødregning ud fra protokolafsendelse, ikke bekræftelse fra DAC&apos;en</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1925"/>
@@ -18494,7 +18494,7 @@ Fejl(%2): %3</translation>
     <message>
         <location filename="../widgets/widegraph.ui" line="324"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enter definition for a new color palette.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; Indtast definition for en ny farvepalet. &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Indtast definition for en ny farvepalet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="327"/>
@@ -18698,7 +18698,7 @@ Fejl(%2): %3</translation>
     <message>
         <location filename="../widgets/widegraph.ui" line="162"/>
         <source>N Avg </source>
-        <translation>N Avg </translation>
+        <translation>N gns. </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="569"/>
@@ -19505,12 +19505,12 @@ den stille periode, når dekodningen udføres.</translation>
     <message>
         <location filename="../Configuration.ui" line="841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use only VFO A for split operation (the program temporarily changes the QRG of your rig during transmission).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brug kun VFO A til split-operation (programmet ændrer midlertidigt QRG på din Radio under transmission).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brug kun VFO A til split-operation (programmet ændrer midlertidigt QRG på din radio under transmission).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="857"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use VFO A+B for split operation (works with many rigs, but requires the use of both VFOs).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brug VFO A+B til split-operation (fungerer med mange Radioer, men kræver brug af begge VFO&apos;er).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brug VFO A+B til split-operation (fungerer med mange radioer, men kræver brug af begge VFO&apos;er).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="870"/>
@@ -19602,7 +19602,7 @@ den stille periode, når dekodningen udføres.</translation>
     <message>
         <location filename="../Configuration.ui" line="1123"/>
         <source>Data Bits</source>
-        <translation>Data Bits</translation>
+        <translation>Databits</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1129"/>
@@ -19681,9 +19681,9 @@ den stille periode, når dekodningen udføres.</translation>
         <source>Flow control using the RTS and CTS RS-232 control lines
 not often used but some radios have it as an option and 
 a few, particularly some Kenwood rigs, require it).</source>
-        <translation>Flow kontrol ved hjælp af RTS og CTS RS-232 kontrol linjer
-ikke ofte brugt, men nogle radioer har det som en mulighed og
-et par, især nogle Kenwood radioer, kræver det).</translation>
+        <translation>Flowkontrol ved hjælp af RS-232-kontrollinjerne RTS og CTS
+bruges ikke ofte, men nogle radioer har det som en mulighed, og
+et par, især nogle Kenwood-radioer, kræver det).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1278"/>
@@ -19888,10 +19888,10 @@ output since there is no audio being generated at this time.
 Check that any Tx indication on your radio and/or your
 radio interface behave as expected.</source>
         <translation>Forsøger at aktivere senderen.
-Klik igen for at deaktivere. Normalt skal der ikke være power
-output, da der ikke genereres nogen audio på dette tidspunkt.
-Kontroller, at Tx-indikation på din radio og / eller dit
-radio interface opfører sig som forventet.</translation>
+Klik igen for at deaktivere. Normalt skal der ikke være nogen
+udgangseffekt, da der ikke genereres nogen lyd på dette tidspunkt.
+Kontroller, at Tx-indikation på din radio og/eller dit
+radiointerface opfører sig som forventet.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1436"/>
@@ -19978,12 +19978,12 @@ sendeperioderne.</translation>
     <message>
         <location filename="../Configuration.ui" line="2030"/>
         <source>Select the audio CODEC to use for receiving.</source>
-        <translation>Vælg Audio CODEC for modtagelse.</translation>
+        <translation>Vælg den lyd-CODEC, der skal bruges til modtagelse.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1941"/>
         <source>&amp;Input:</source>
-        <translation>&amp;Input:</translation>
+        <translation>&amp;Indgang:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1994"/>
@@ -20088,7 +20088,7 @@ begge her.</translation>
     <message>
         <location filename="../Configuration.ui" line="1859"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Read and display transmit PWR and SWR of your rig.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Læs og vis transmitteret PWR og SWR fra din Radio.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Læs og vis transmitteret PWR og SWR fra din radio.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1862"/>
@@ -20098,7 +20098,7 @@ begge her.</translation>
     <message>
         <location filename="../Configuration.ui" line="1951"/>
         <source>Ou&amp;tput:</source>
-        <translation>Ou&amp;tput:</translation>
+        <translation>&amp;Udgang:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1967"/>
@@ -20342,12 +20342,12 @@ Klik, SHIFT + Klik og, CRTL + Klik for at vælge emner</translation>
     <message>
         <location filename="../Configuration.ui" line="2526"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log &apos;ZZ00&apos; as grid if the other station doesn&apos;t send you a grid.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log &apos;ZZ00&apos; som grid, hvis den anden station ikke sender dig en grid.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log &apos;ZZ00&apos; som lokator, hvis den anden station ikke sender dig en lokator.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2529"/>
         <source>Fill missing grids with &apos;ZZ00&apos;</source>
-        <translation>Udfyld manglende grids med &apos;ZZ00&apos;</translation>
+        <translation>Udfyld manglende lokatorer med &apos;ZZ00&apos;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2536"/>
@@ -20393,7 +20393,7 @@ og DX Grid-felter, når der sendes en 73 eller fri tekstbesked.</translation>
     <message>
         <location filename="../Configuration.ui" line="2519"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The callsign of the operator, if different from the station callsign.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kaldesignal på Operatør, hvis det er forskelligt fra stations kaldesignal.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Operatørens kaldesignal, hvis det er forskelligt fra stationens kaldesignal.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2572"/>
@@ -20669,7 +20669,7 @@ Højreklik for at indsætte eller slette.</translation>
     <message>
         <location filename="../Configuration.ui" line="3587"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls for Logbook of the World user lookup.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kontrol for Logbook of the World bruger lookup.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Indstillinger for opslag af Logbook of the World-brugere.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3590"/>
@@ -21674,7 +21674,7 @@ Klik, SHIFT+klik og CTRL+klik for at vælge elementer</translation>
     <message>
         <location filename="../Configuration.ui" line="4102"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Generate Tx audio with twice the normal tone spacing.  Intended for special LF/MF transmitters that use a divide-by-2 before generating RF.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Generer Tx audio med dobbelt af den normale tone afstand.  Beregnet til special LF/MF transmittere som bruger divideret med-2 før generering af RF.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Generér Tx-audio med dobbelt så stor toneafstand som normalt.  Beregnet til specielle LF/MF-sendere, der deler med 2, før RF genereres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4105"/>
@@ -21689,7 +21689,7 @@ Klik, SHIFT+klik og CTRL+klik for at vælge elementer</translation>
     <message>
         <location filename="../Configuration.ui" line="4118"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Generate Tx audio with four times the normal tone spacing. Intended for special LF/MF transmitters that use a divide-by-4 before generating RF.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Generer Tx audio med 4 gange den normale tone afstand.  Beregnet til special LF/MF transmittere som bruger divideret med-4 før generering af RF.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Generér Tx-audio med fire gange så stor toneafstand som normalt. Beregnet til specielle LF/MF-sendere, der deler med 4, før RF genereres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4121"/>
@@ -21710,7 +21710,7 @@ Klik, SHIFT+klik og CTRL+klik for at vælge elementer</translation>
     <message>
         <location filename="../Configuration.ui" line="4149"/>
         <source>Low sidelobes</source>
-        <translation>Lave sidelobes</translation>
+        <translation>Lave sidesløjfer</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4159"/>
@@ -21875,7 +21875,7 @@ Klik, SHIFT+klik og CTRL+klik for at vælge elementer</translation>
     <message>
         <location filename="../Configuration.ui" line="5013"/>
         <source>Ensure that your rig is NOT connected via &quot;Default Device&quot;.</source>
-        <translation>Sørg for, at din Radio IKKE er tilsluttet via &quot;Standardenhed&quot;.</translation>
+        <translation>Sørg for, at din radio IKKE er tilsluttet via &quot;Standardenhed&quot;.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5079"/>
@@ -21886,7 +21886,7 @@ Klik, SHIFT+klik og CTRL+klik for at vælge elementer</translation>
         <location filename="../Configuration.ui" line="5224"/>
         <location filename="../Configuration.ui" line="5227"/>
         <source>New ITU Zone on Band</source>
-        <translation>Ny ITU Zone på bånd</translation>
+        <translation>Ny ITU-zone på bånd</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5100"/>
@@ -21921,13 +21921,13 @@ Klik, SHIFT+klik og CTRL+klik for at vælge elementer</translation>
         <location filename="../Configuration.ui" line="5207"/>
         <location filename="../Configuration.ui" line="5210"/>
         <source>New ITU Zone</source>
-        <translation>Ny ITU Zone</translation>
+        <translation>Ny ITU-zone</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5120"/>
         <location filename="../Configuration.ui" line="5123"/>
         <source>New CQ Zone</source>
-        <translation>Ny CQ Zone</translation>
+        <translation>Ny CQ-zone</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5157"/>
@@ -21949,7 +21949,7 @@ Klik, SHIFT+klik og CTRL+klik for at vælge elementer</translation>
         <location filename="../Configuration.ui" line="5234"/>
         <location filename="../Configuration.ui" line="5237"/>
         <source>New CQ Zone on Band</source>
-        <translation>Ny CQ Zone på bånd</translation>
+        <translation>Ny CQ-zone på bånd</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5197"/>
@@ -21967,7 +21967,7 @@ Klik, SHIFT+klik og CTRL+klik for at vælge elementer</translation>
         <location filename="../Configuration.ui" line="5244"/>
         <location filename="../Configuration.ui" line="5247"/>
         <source>CQ in message</source>
-        <translation>CQ i meddelse</translation>
+        <translation>CQ i besked</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5370"/>
@@ -21987,7 +21987,7 @@ Klik, SHIFT+klik og CTRL+klik for at vælge elementer</translation>
     <message>
         <location filename="../Configuration.ui" line="5020"/>
         <source>Audio Alerts will be played on the default audio device (usually the loudspeaker of your PC).</source>
-        <translation>Audio alarmer afspilles på standardlydenheden (normalt højttaleren på din pc).</translation>
+        <translation>Lydalarmer afspilles på standardlydenheden (normalt højttaleren på din pc).</translation>
     </message>
     <message>
         <source>IMPORTANT NOTES</source>
@@ -22081,7 +22081,7 @@ Klik, SHIFT+klik og CTRL+klik for at vælge elementer</translation>
     <message>
         <location filename="../Configuration.ui" line="3777"/>
         <source>Best S+P</source>
-        <translation>Bedste S+P</translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3783"/>
@@ -22117,7 +22117,7 @@ Klik, SHIFT+klik og CTRL+klik for at vælge elementer</translation>
     <message>
         <location filename="../main.cpp" line="250"/>
         <source>Another instance may be running</source>
-        <translation>En anden udgave af programmet kører måske</translation>
+        <translation>En anden instans af programmet kører måske</translation>
     </message>
     <message>
         <source>try to remove stale lock file?</source>
