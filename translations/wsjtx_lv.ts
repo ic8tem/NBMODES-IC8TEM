@@ -463,22 +463,22 @@
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="135"/>
         <source>handshake None</source>
-        <translation>handshake nav</translation>
+        <translation>plūsmas vadība: nav</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="136"/>
         <source>handshake XON/XOFF</source>
-        <translation>handshake XON/XOFF</translation>
+        <translation>plūsmas vadība XON/XOFF</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="137"/>
         <source>handshake Hardware</source>
-        <translation>handshake aparatūras</translation>
+        <translation>aparatūras plūsmas vadība</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="138"/>
         <source>handshake Default</source>
-        <translation>handshake noklusējuma</translation>
+        <translation>noklusējuma plūsmas vadība</translation>
     </message>
     <message>
         <location filename="../Transceiver/CatAutoDetect.cpp" line="141"/>
@@ -992,22 +992,22 @@
     <message>
         <location filename="../Configuration.cpp" line="2802"/>
         <source>Default CAT handshake</source>
-        <translation>Noklusējuma CAT handshake</translation>
+        <translation>Noklusējuma CAT plūsmas vadība</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2803"/>
         <source>No CAT handshake</source>
-        <translation>Bez CAT handshake</translation>
+        <translation>Bez CAT plūsmas vadības</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2804"/>
         <source>XON/XOFF CAT handshake</source>
-        <translation>XON/XOFF CAT handshake</translation>
+        <translation>XON/XOFF CAT plūsmas vadība</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2805"/>
         <source>Hardware CAT handshake</source>
-        <translation>Aparatūras CAT handshake</translation>
+        <translation>Aparatūras CAT plūsmas vadība</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2806"/>
@@ -1647,7 +1647,7 @@ TCI-client1 un TCI-client2 katrs atceras savu adresi.</translation>
     <message>
         <location filename="../Configuration.cpp" line="2643"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tries the serial ports, speeds, handshake and RTS line until the radio answers, then proposes the settings that work.&lt;/p&gt;&lt;p&gt;The radio must be on and connected. It never transmits.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Izmēģina seriālos portus, ātrumus, handshake un RTS līniju, līdz radio atbild, tad piedāvā strādājošos iestatījumus.&lt;/p&gt;&lt;p&gt;Radio jābūt ieslēgtam un pievienotam. Tas nekad neraida.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Izmēģina seriālos portus, ātrumus, plūsmas vadību un RTS līniju, līdz radio atbild, tad piedāvā strādājošos iestatījumus.&lt;/p&gt;&lt;p&gt;Radio jābūt ieslēgtam un pievienotam. Tas nekad neraida.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2670"/>
@@ -1795,7 +1795,7 @@ Atverot seriālo portu, uz mirkli var mainīties tā RTS un DTR līnijas: ja kā
     <message>
         <location filename="../Configuration.cpp" line="5322"/>
         <source>Up to %1 combinations of speed, handshake and RTS will be tried on %2 (at most a few minutes; you can stop at any time). The radio must be on and connected, and no other program may use its port. Radio control stays closed during the search. Nothing is transmitted.%3</source>
-        <translation>Uz %2 tiks izmēģinātas līdz %1 ātruma, handshake un RTS kombinācijām (ne vairāk kā dažas minūtes; varat apturēt jebkurā brīdī). Radio jābūt ieslēgtam un pievienotam, un neviena cita programma nedrīkst izmantot tā portu. Meklēšanas laikā radio vadība paliek aizvērta. Nekas netiek raidīts.%3</translation>
+        <translation>Uz %2 tiks izmēģinātas līdz %1 ātruma, plūsmas vadības un RTS kombinācijām (ne vairāk kā dažas minūtes; varat apturēt jebkurā brīdī). Radio jābūt ieslēgtam un pievienotam, un neviena cita programma nedrīkst izmantot tā portu. Meklēšanas laikā radio vadība paliek aizvērta. Nekas netiek raidīts.%3</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5351"/>
@@ -6252,7 +6252,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="928"/>
         <source>&amp;Stop</source>
-        <translation>&amp;Stop</translation>
+        <translation>&amp;Apturēt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="955"/>
@@ -6343,7 +6343,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1142"/>
         <source>&amp;Tune</source>
-        <translation>&amp;Tune</translation>
+        <translation>&amp;Skaņot</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1152"/>
@@ -7041,7 +7041,7 @@ Nav pieejams nestandarta izsaukuma signālu īpašniekiem.</translation>
         <location filename="../widgets/mainwindow.ui" line="1639"/>
         <location filename="../widgets/mainwindow.ui" line="1645"/>
         <source>Best S+P</source>
-        <translation>Labākais S+P</translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1655"/>
@@ -9127,9 +9127,9 @@ checkbox, or choose another station.</source>
         <translation>Šī stacija raida tajā pašā laika intervālā, kurā raidāt jūs.
 
 Jūs nedrīkstat sākt QSO, ja abas stacijas raida pāra/1.
-vai nepāra/2. periodā, kamēr izvēles rūtiņa Tx even/1st ir atspējota.
+vai nepāra/2. periodā, kamēr izvēles rūtiņa Tx pāra/1. ir atspējota.
 
-Noklikšķiniet uz MSK144 režīma pogas, lai atkal iespējotu Tx even/1st
+Noklikšķiniet uz MSK144 režīma pogas, lai atkal iespējotu Tx pāra/1.
 izvēles rūtiņu, vai izvēlieties citu staciju.</translation>
     </message>
     <message>
@@ -9140,8 +9140,8 @@ To do so, check &apos;Special operating activity&apos; and
 &apos;EU VHF Contest&apos; on the Settings | Advanced tab.</source>
         <translation>Vai pārslēgties uz EU VHF Contest režīmu?
 
-Lai to izdarītu, atzīmējiet &apos;Special operating activity&apos; un
-&apos;EU VHF Contest&apos; cilnē Iestatījumi | Advanced.</translation>
+Lai to izdarītu, atzīmējiet &apos;Īpašā darbības aktivitāte&apos; un
+&apos;EU VHF Contest&apos; cilnē Iestatījumi | Papildu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10827"/>
@@ -10344,7 +10344,7 @@ UDP serveris %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Apturēt Tx&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Pievienot Dx Call ignorēto sarakstam&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Meklēt izsaukuma signālu datubāzē, ģenerēt standarta ziņojumus&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitors&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sākt uztveršanu&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Pārslēgt &quot;Iespējot Tx&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Atvērt .wav failu&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Mainīt operatoru&lt;/td&gt;&lt;/tr&gt;
@@ -11067,7 +11067,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3833"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3880"/>
         <source>Wednesday FT8 Activity</source>
-        <translation>Trešdienas FT8 Activity</translation>
+        <translation>Wednesday FT8 Activity</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2150"/>
@@ -11436,7 +11436,7 @@ Avots tika atvērts tikai lasīšanai.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1788"/>
         <source>#  Freq  Call    Loc   El  Age</source>
-        <translation>#  Freq  Call    Loc   El  Vecums</translation>
+        <translation>#  Frek  Izsauk  Lok   El  Vecums</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2258"/>
@@ -11943,7 +11943,7 @@ Ja šo žurnālu koplieto citas WSJT-X instances, arī tās zaudēs šos sakarus
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1004"/>
         <source>Monitor</source>
-        <translation>Monitors</translation>
+        <translation>Uztveršana</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1321"/>
@@ -13082,7 +13082,7 @@ Pārbaudiet antenu</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9581"/>
         <source> Receiving, Filters bypassed </source>
-        <translation> Uztver, filtri apiet </translation>
+        <translation> Uztver, filtri apieti </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1936"/>
@@ -13857,12 +13857,12 @@ Pārbaudiet antenu</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6101"/>
         <source>Client ID</source>
-        <translation>Client ID</translation>
+        <translation>Klienta ID</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6103"/>
         <source>Client secret</source>
-        <translation>Client secret</translation>
+        <translation>Klienta noslēpums</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6268"/>
@@ -13892,7 +13892,7 @@ Pārbaudiet antenu</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6081"/>
         <source>I continue with OpenSky anonymously (reduced limits). With OAuth2 credentials (client ID and secret) the limits go up.</source>
-        <translation>Turpinu ar OpenSky anonīmi (samazināti limiti). Ar OAuth2 akreditācijas datiem (client ID un secret) limiti ir lielāki.</translation>
+        <translation>Turpinu ar OpenSky anonīmi (samazināti limiti). Ar OAuth2 akreditācijas datiem (klienta ID un noslēpums) limiti ir lielāki.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6322"/>
@@ -15372,7 +15372,7 @@ Pārbaudiet antenu</translation>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="177"/>
         <source>SDRangel not answering on API %1 (start it, or set the program/script in File or DLL)</source>
-        <translation>SDRangel neatbild uz API %1 (palaidiet to vai norādiet programmu/skriptu sadaļā File or DLL)</translation>
+        <translation>SDRangel neatbild uz API %1 (palaidiet to vai norādiet programmu/skriptu laukā Fails vai DLL)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="178"/>
@@ -17265,7 +17265,7 @@ Kļūda(%2): %3</translation>
     <message>
         <location filename="../widgets/widegraph.ui" line="213"/>
         <source>Bins/Pixel  </source>
-        <translation>Bins/Pixel  </translation>
+        <translation>Bini/pikselis  </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="262"/>
@@ -18023,12 +18023,12 @@ klusuma periodā, kad notiek dekodēšana.</translation>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Izejot nesaglabāt DX Call un DX Grid: nākamajā startā tie būs tukši. Konfigurācijas maiņa restartē programmu, tāpēc arī tad tie tiek notīrīti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Izejot nesaglabāt DX izsaukumu un DX lokatoru: nākamajā startā tie būs tukši. Konfigurācijas maiņa restartē programmu, tāpēc arī tad tie tiek notīrīti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation>Notīrīt DX Call un DX Grid, izejot no programmas</translation>
+        <translation>Notīrīt DX izsaukumu un DX lokatoru, izejot no programmas</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="756"/>
@@ -18254,7 +18254,7 @@ dažiem, īpaši dažiem Kenwood, tā ir obligāta).</translation>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Izmantojiet normāli atvērtu kājas slēdzi, kas pievienots seriālā porta statusa līnijai, lai pārslēgtos starp uztveršanu un raidīšanu, it kā nospiežot Tune, bet bez toņa sūtīšanas. Nospiediet, lai raidītu, atlaidiet, lai uztvertu. Raidīšana ar kājas slēdzi apstājas pēc 3 minūtēm.&lt;/p&gt;&lt;p&gt;Paredzēts manuālam CW EME ar Doplera sekošanu: iestatiet Mode uz None, ieslēdziet iekārtā CW un izslēdziet tās break-in.&lt;/p&gt;&lt;p&gt;WSJT-X šajā portā aktivizē DTR, tāpēc kājas slēdzis var savienot DTR ar ieejas kontaktu, ar apmēram 10k pull-down rezistoru pret zemi. Izmantojiet portu, kas netiek izmantots arī CAT vai PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Izmantojiet normāli atvērtu kājas slēdzi, kas pievienots seriālā porta statusa līnijai, lai pārslēgtos starp uztveršanu un raidīšanu, it kā nospiežot Tune, bet bez toņa sūtīšanas. Nospiediet, lai raidītu, atlaidiet, lai uztvertu. Raidīšana ar kājas slēdzi apstājas pēc 3 minūtēm.&lt;/p&gt;&lt;p&gt;Paredzēts manuālam CW EME ar Doplera sekošanu: iestatiet &amp;quot;Režīms&amp;quot; uz &amp;quot;Nav&amp;quot;, ieslēdziet iekārtā CW un izslēdziet tās break-in.&lt;/p&gt;&lt;p&gt;WSJT-X šajā portā aktivizē DTR, tāpēc kājas slēdzis var savienot DTR ar ieejas kontaktu, ar apmēram 10k pull-down rezistoru pret zemi. Izmantojiet portu, kas netiek izmantots arī CAT vai PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
@@ -18389,7 +18389,7 @@ this setting allows you to select which audio input will be used
 (if it is available then generally the Rear/Data option is best).</source>
         <translation>Daži radio var izvēlēties audio ieeju ar CAT komandu;
 šis iestatījums ļauj izvēlēties, kura audio ieeja tiks izmantota
-(ja pieejama, parasti labākā ir opcija Aizmugure/Data).</translation>
+(ja pieejama, parasti labākā ir opcija Aizmugure/Dati).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1890"/>
@@ -18399,7 +18399,7 @@ this setting allows you to select which audio input will be used
     <message>
         <location filename="../Configuration.ui" line="1896"/>
         <source>Rear&amp;/Data</source>
-        <translation>&amp;Aizmugure/Data</translation>
+        <translation>&amp;Aizmugure/Dati</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1906"/>
@@ -20472,7 +20472,7 @@ Ar labo klikšķi – ievietošanas un dzēšanas opcijas.</translation>
     <message>
         <location filename="../Configuration.ui" line="5607"/>
         <source>Always pass messages with the following keywords:</source>
-        <translation>Vienmēr izlaist ziņojumus ar šādiem atslēgvārdiem:</translation>
+        <translation>Vienmēr laist cauri ziņojumus ar šādiem atslēgvārdiem:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5632"/>
@@ -20492,7 +20492,7 @@ Ar labo klikšķi – ievietošanas un dzēšanas opcijas.</translation>
     <message>
         <location filename="../Configuration.ui" line="5667"/>
         <source>Always Pass</source>
-        <translation>Vienmēr izlaist</translation>
+        <translation>Vienmēr laist cauri</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5683"/>
@@ -20507,12 +20507,12 @@ Ar labo klikšķi – ievietošanas un dzēšanas opcijas.</translation>
     <message>
         <location filename="../Configuration.ui" line="5699"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Atmest (Cancel) vai lietot (OK) konfigurācijas izmaiņas, ieskaitot&lt;/p&gt;&lt;p&gt;radio saskarnes atiestatīšanu un skaņas kartes izmaiņu piemērošanu&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Atmest (Atcelt) vai lietot (Labi) konfigurācijas izmaiņas, ieskaitot&lt;/p&gt;&lt;p&gt;radio saskarnes atiestatīšanu un skaņas kartes izmaiņu piemērošanu&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3777"/>
         <source>Best S+P</source>
-        <translation>Labākais S+P</translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3783"/>
@@ -20973,7 +20973,7 @@ Izvēlieties Mēģināt vēlreiz pēc otras instances aizvēršanas.</translatio
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="283"/>
         <source>Stop if the operator touches nothing for</source>
-        <translation>Apturēt, ja operators neko neaiztiek</translation>
+        <translation>Apturēt, ja operators neko neaiztiek ilgāk par</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="284"/>
@@ -21531,7 +21531,7 @@ Izvēlieties Mēģināt vēlreiz pēc otras instances aizvēršanas.</translatio
         <location filename="../widgets/NbmPingDisplay.cpp" line="221"/>
         <location filename="../widgets/NbmPingDisplay.cpp" line="226"/>
         <source>Meteor scatter display</source>
-        <translation>Meteor scatter displejs</translation>
+        <translation>Meteoru izkliedes displejs</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="254"/>
@@ -22161,7 +22161,7 @@ Fails › Iestatījumi › Frekvences (noklikšķiniet šeit, lai to atvērtu).<
         <location filename="../widgets/NbmStrips.cpp" line="202"/>
         <source>Choose which mode buttons appear here (like the Mode Switcher Buttons of MSHV).
 Click, or View › Mode buttons.</source>
-        <translation>Izvēlieties, kuras režīmu pogas šeit redzamas (kā MSHV Mode Switcher Buttons).
+        <translation>Izvēlieties, kuras režīmu pogas šeit redzamas (kā MSHV režīmu pārslēgšanas pogas).
 Noklikšķiniet vai Skats › Režīmu pogas.</translation>
     </message>
     <message>
@@ -22225,7 +22225,7 @@ no Costantino IC8TEM</translation>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="97"/>
         <source>Open the meteor scatter display (pings and their decodes)</source>
-        <translation>Atvērt meteor scatter displeju (pingi un to dekodējumi)</translation>
+        <translation>Atvērt meteoru izkliedes displeju (pingi un to dekodējumi)</translation>
     </message>
 </context>
 <context>
