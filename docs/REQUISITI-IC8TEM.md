@@ -115,7 +115,7 @@ Installatori locali: 1.3.0-local 46f048a, 1.3.1 a2a8799, 1.3.2-local e0965bb, 1.
 | #14 Impostazioni | finestra Impostazioni sempre dentro lo schermo, pagine scorrevoli | b0d41ddd6 | 1.3.11-local (0bcf36cc2) | prova a vista a 1366x768 / 150% |
 | T2 segnalazione | ascolto a banda larga: scheda DX sentiti, spot al cluster/DXSummit con conferma, PSK Reporter facoltativo (spento) | b026758d9 + 298f8b1e7 | 1.3.11-local (0bcf36cc2) | prova con SDR |
 | Import impostazioni | primo avvio e menu File: importa da WSJT-X / JTDX / MSHV (solo lettura e copia, anteprima, valgono con OK) | 6c0c3a32d + 7183113d8 | 1.3.11-local (0bcf36cc2) | prova con i propri ini |
-| Impostazioni e decodifiche | aprire le Impostazioni non fa piu' perdere il periodo (porte lette una volta, misura cache, apertura rinviata a fine periodo), righe nel verboso | 943779402 + 0bcf36cc2 | 1.3.11-local (0bcf36cc2) | aprire le Impostazioni a fine periodo + verboso |
+| Impostazioni e decodifiche | aprire le Impostazioni non fa piu' perdere il periodo (porte lette una volta, misura cache, apertura rinviata a fine periodo), righe nel verboso | 943779402 + 0bcf36cc2 | 1.3.11-local (0bcf36cc2) | PROVATO 4/12: funziona |
 | Layout banda | Attivita' di banda a tutta altezza, Frequenza RX e comandi a destra, Tx1-Tx6 in colonna; ripiego automatico sulle finestre strette | 044bc5aaf + 504e0236d | 1.3.12-local (504e0236d) | prova a vista a 1920 e 1366 + riga «Disposizione finestra» nel verboso |
 | Prove simulate | banco QtTest senza radio: C16, risorse, ricercati, bande programmate (104 controlli, tutti passati) | e1f5057e2 | non serve installatore | NBMODES-build/build-tests.sh |
 
