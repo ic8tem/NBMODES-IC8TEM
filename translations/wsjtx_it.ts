@@ -10788,6 +10788,30 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <translation>Best S+P annullato: Wait &amp; Pounce è attivo.</translation>
     </message>
     <message>
+        <source>Hide free-text messages</source>
+        <translation>Nascondi i messaggi liberi</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: hides free-text messages (not CQ). Messages with your callsign always stay visible.</source>
+        <translation>FT8/FT4: nasconde i messaggi liberi (non i CQ). I messaggi con il tuo nominativo restano sempre visibili.</translation>
+    </message>
+    <message>
+        <source>Hide contest messages</source>
+        <translation>Nascondi i messaggi di contest</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: hides CQ FD/RU/TEST and contest exchanges (RST 5x9, Field Day class). Messages with your callsign always stay visible.</source>
+        <translation>FT8/FT4: nasconde CQ FD/RU/TEST e gli scambi di contest (RST 5x9, classe del Field Day). I messaggi con il tuo nominativo restano sempre visibili.</translation>
+    </message>
+    <message>
+        <source>Hide telemetry messages</source>
+        <translation>Nascondi i messaggi di telemetria</translation>
+    </message>
+    <message>
+        <source>FT8: hides telemetry messages (a single hexadecimal word).</source>
+        <translation>FT8: nasconde i messaggi di telemetria (una sola parola esadecimale).</translation>
+    </message>
+    <message>
         <source>Hide stations that do not use LoTW</source>
         <translation>Nascondi chi non usa LoTW</translation>
     </message>
@@ -12040,6 +12064,22 @@ Manda a Claude il file:
     <message>
         <source>Worked and ignored stations</source>
         <translation>Stazioni lavorate e ignorate</translation>
+    </message>
+    <message>
+        <source>Hide messages</source>
+        <translation>Nascondi messaggi</translation>
+    </message>
+    <message>
+        <source>free text</source>
+        <translation>liberi</translation>
+    </message>
+    <message>
+        <source>contest</source>
+        <translation>contest</translation>
+    </message>
+    <message>
+        <source>telemetry</source>
+        <translation>telemetria</translation>
     </message>
     <message>
         <source>not on LoTW</source>

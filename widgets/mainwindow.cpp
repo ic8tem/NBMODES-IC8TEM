@@ -1988,6 +1988,33 @@ MainWindow::MainWindow(QDir const& temp_directory,
     m_nbmHideNonLotw->setChecked (m_settings->value ("NBM/HideNonLotw", false).toBool ());
     connect (m_nbmHideNonLotw, &QAction::toggled, this, [this] (bool on) { m_settings->setValue ("NBM/HideNonLotw", on); });
     if (auto * m = menu_of (ui->actionHideIgnored)) insert_after (m, ui->actionHideIgnored, m_nbmHideNonLotw);
+    {
+      // IC8TEM-Claude (4/12, da JTDX): filtri per tipo di messaggio, solo FT8/FT4; i messaggi che
+      // contengono il mio nominativo restano visibili, «Scavalca» (Bypass) li mostra tutti
+      auto make = [this] (QString const& text, QString const& tip, QString const& key) {
+          auto * a = new QAction {text, this};
+          a->setCheckable (true);
+          a->setToolTip (tip);
+          a->setChecked (m_settings->value (key, false).toBool ());
+          connect (a, &QAction::toggled, this, [this, key] (bool on) { m_settings->setValue (key, on); });
+          return a;
+        };
+      m_nbmHideFreeText = make (tr ("Hide free-text messages"),
+                                tr ("FT8/FT4: hides free-text messages (not CQ). Messages with your callsign always stay visible."),
+                                "NBM/HideFreeText");
+      m_nbmHideContest = make (tr ("Hide contest messages"),
+                               tr ("FT8/FT4: hides CQ FD/RU/TEST and contest exchanges (RST 5x9, Field Day class). Messages with your callsign always stay visible."),
+                               "NBM/HideContest");
+      m_nbmHideTelemetry = make (tr ("Hide telemetry messages"),
+                                 tr ("FT8: hides telemetry messages (a single hexadecimal word)."),
+                                 "NBM/HideTelemetry");
+      if (auto * m = menu_of (m_nbmHideNonLotw))
+        {
+          insert_after (m, m_nbmHideNonLotw, m_nbmHideTelemetry);
+          insert_after (m, m_nbmHideNonLotw, m_nbmHideContest);
+          insert_after (m, m_nbmHideNonLotw, m_nbmHideFreeText);
+        }
+    }
 
     auto edit = new QAction {tr ("Edit ignore list..."), this};
     connect (edit, &QAction::triggered, this, &MainWindow::nbmEditIgnoreList);
@@ -17959,6 +17986,12 @@ DecodeOutputPlan::KeywordFilterDecision MainWindow::decodeFilterDecision (
   visibilityContext.hideIgnored = ui->actionHideIgnored->isChecked();
   visibilityContext.ignoreList = ignoreList;
   visibilityContext.hideNonLotw = m_nbmHideNonLotw && m_nbmHideNonLotw->isChecked ();
+  if (m_mode == "FT8" || m_mode == "FT4")
+    {
+      visibilityContext.hideFreeText = m_nbmHideFreeText && m_nbmHideFreeText->isChecked ();
+      visibilityContext.hideContest = m_nbmHideContest && m_nbmHideContest->isChecked ();
+      visibilityContext.hideTelemetry = m_nbmHideTelemetry && m_nbmHideTelemetry->isChecked ();
+    }
   visibilityContext.myCall = m_config.my_callsign ();
   visibilityContext.isLotwUser = [this] (QString const& call) { return nbmIsLotwUser (call); };
   visibilityContext.hideWorkedToday = ui->actionHideToday->isChecked();

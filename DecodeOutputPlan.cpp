@@ -352,6 +352,33 @@ namespace DecodeOutputPlan
     return decision;
   }
 
+  MessageKind classifyMessageKind(DecodedText const& message)
+  {
+    auto const words = message.message ().split (' ', SkipEmptyParts);
+    if (words.isEmpty ()) return MessageKind::Normal;
+    if (!message.isStandardMessage ())
+      {
+        // i CQ e i QRZ non standard (es. «CQ K1ABC/QRP») restano visibili: sono chiamate a cui si risponde
+        return words.front ().startsWith ("CQ") || words.front () == "QRZ" ? MessageKind::Normal
+                                                                          : MessageKind::FreeText;
+      }
+    // telemetria FT8 (i3=0 n3=5): una sola parola di cifre esadecimali
+    static QRegularExpression const hex {"^[0-9A-F]{1,18}$"};
+    if (words.size () == 1 && hex.match (words.front ()).hasMatch ()) return MessageKind::Telemetry;
+    // CQ di contest: CQ FD, CQ RU, CQ TEST
+    if (words.size () >= 2 && words[0] == "CQ"
+        && (words[1] == "FD" || words[1] == "RU" || words[1] == "TEST"))
+      return MessageKind::Contest;
+    // scambi di contest: RST 5x9 (RTTY Roundup), rapporto RS + numero progressivo a 4 cifre (VHF
+    // europeo, es. 590003) o classe del Field Day (1A..32F); i rapporti normali sono -10, R+05 e simili
+    static QRegularExpression const rst {"^5[1-9]9$|^5[1-9][0-9]{4}$"};
+    static QRegularExpression const fdClass {"^[0-9]{1,2}[A-F]$"};
+    for (int i = 1; i < words.size (); ++i)
+      if (rst.match (words[i]).hasMatch () || fdClass.match (words[i]).hasMatch ())
+        return MessageKind::Contest;
+    return MessageKind::Normal;
+  }
+
   VisibilityFilterDecision decideVisibilityFilter(DecodedText const& message,
                                                   VisibilityFilterContext const& context)
   {
@@ -377,6 +404,19 @@ namespace DecodeOutputPlan
       decision.filtered = true;
       if (decision.reason.isEmpty()) decision.reason = "non-LoTW filter";
     }
+    if (!context.bypass && (context.hideFreeText || context.hideContest || context.hideTelemetry)
+        && !(context.myCall.size ()
+             && (' ' + message.message () + ' ').contains (' ' + context.myCall + ' ')))
+      {
+        auto const kind = classifyMessageKind (message);
+        if ((kind == MessageKind::FreeText && context.hideFreeText)
+            || (kind == MessageKind::Contest && context.hideContest)
+            || (kind == MessageKind::Telemetry && context.hideTelemetry))
+          {
+            decision.filtered = true;
+            if (decision.reason.isEmpty()) decision.reason = "message-kind filter";
+          }
+      }
     if (!context.bypass && context.hideWorkedToday) {
       QRegularExpression const today {context.today + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + deCall + ","};
       QRegularExpression const yesterday {context.yesterday + ",[0-9][0-9]:[0-9][0-9]:[0-9][0-9]," + deCall + ","};

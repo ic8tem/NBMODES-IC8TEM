@@ -4608,6 +4608,14 @@ void MainWindow::nbmFilterDialog ()
           if (rows[r].acts[c]) wg->addWidget (pill (rows[r].acts[c], cell[c], who), r + 1, c + 1);
         if (rows[r].extra) wg->addWidget (pill (rows[r].extra, rows[r].extraText, who), r + 1, 4);
       }
+    {
+      // IC8TEM-Claude (4/12, da JTDX): nascondi per tipo di messaggio (FT8/FT4)
+      int const r = rows.size () + 1;
+      wg->addWidget (rowLabel (tr ("Hide messages"), who), r, 0);
+      if (m_nbmHideFreeText) wg->addWidget (pill (m_nbmHideFreeText, tr ("free text"), who), r, 1);
+      if (m_nbmHideContest) wg->addWidget (pill (m_nbmHideContest, tr ("contest"), who), r, 2);
+      if (m_nbmHideTelemetry) wg->addWidget (pill (m_nbmHideTelemetry, tr ("telemetry"), who), r, 3);
+    }
     wg->setColumnStretch (5, 1);
     cards->addWidget (who, 1);
 
@@ -6449,6 +6457,8 @@ void MainWindow::nbmActivityReset ()
 void MainWindow::nbmActivityFiltersOff ()   // #2
 {
   if (m_nbmHideNonLotw && m_nbmHideNonLotw->isChecked ()) m_nbmHideNonLotw->setChecked (false);
+  // IC8TEM-Claude (4/12): durante l'attivita' gli scambi di contest devono vedersi
+  if (m_nbmHideContest && m_nbmHideContest->isChecked ()) m_nbmHideContest->setChecked (false);
   if (ui->actionHideB4->isChecked ()) ui->actionHideB4->trigger ();
   m_nbmFilter.enabled = false;
   m_settings->setValue ("NBM/Filter/On", false);

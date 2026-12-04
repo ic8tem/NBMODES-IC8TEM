@@ -807,6 +807,46 @@ private slots:
     QCOMPARE(continentLookups, 0);
   }
 
+  void messageKindFiltersHideOnlyTheirKind()   // NBMODES-IC8TEM (4/12, filtri come JTDX)
+  {
+    using Kind = DecodeOutputPlan::MessageKind;
+    auto kind = [] (char const * line) {
+      return DecodeOutputPlan::classifyMessageKind (DecodedText {line});
+    };
+    QCOMPARE(kind("060500 -10  0.3 1500 ~  CQ W1AW FN31"), Kind::Normal);
+    QCOMPARE(kind("060500 -10  0.3 1500 ~  W1AW K1ABC -10"), Kind::Normal);
+    QCOMPARE(kind("060500 -10  0.3 1500 ~  W1AW K1ABC RR73"), Kind::Normal);
+    QCOMPARE(kind("060500 -10  0.3 1500 ~  TNX QSO 73 GL"), Kind::FreeText);
+    QCOMPARE(kind("060500 -10  0.3 1500 ~  123456789ABCDEF012"), Kind::Telemetry);
+    QCOMPARE(kind("060500 -10  0.3 1500 ~  CQ TEST K1ABC FN42"), Kind::Contest);
+    QCOMPARE(kind("060500 -10  0.3 1500 ~  W9XYZ K1ABC 579 WI"), Kind::Contest);
+    QCOMPARE(kind("060500 -10  0.3 1500 ~  W9XYZ K1ABC 6A WI"), Kind::Contest);
+    QCOMPARE(kind("060500 -10  0.3 1500 ~  <PA3XYZ> <G4ABC/P> R 590003 IO91NP"), Kind::Contest);
+    QCOMPARE(kind("060500 -10  0.3 1500 ~  W1AW K1ABC R+05"), Kind::Normal);
+    QCOMPARE(kind("060500 -10  0.3 1500 ~  K1ABC RR73; W9XYZ <KH1/KH7Z> -08"), Kind::Normal);
+
+    DecodeOutputPlan::VisibilityFilterContext context;
+    context.myCall = "IC8TEM";
+    DecodedText const freeText {"060500 -10  0.3 1500 ~  TNX QSO 73 GL"};
+    DecodedText const toMe {"060500 -10  0.3 1500 ~  IC8TEM TNX 73 GL"};
+    DecodedText const cq {"060500 -10  0.3 1500 ~  CQ W1AW FN31"};
+    QVERIFY(!DecodeOutputPlan::decideVisibilityFilter(freeText, context).filtered);
+    context.hideFreeText = true;
+    auto decision = DecodeOutputPlan::decideVisibilityFilter(freeText, context);
+    QVERIFY(decision.filtered);
+    QCOMPARE(decision.reason, QString {"message-kind filter"});
+    QVERIFY(!DecodeOutputPlan::decideVisibilityFilter(toMe, context).filtered);
+    QVERIFY(!DecodeOutputPlan::decideVisibilityFilter(cq, context).filtered);
+    context.bypass = true;
+    QVERIFY(!DecodeOutputPlan::decideVisibilityFilter(freeText, context).filtered);
+    context.bypass = false;
+    context.hideFreeText = false;
+    context.hideContest = true;
+    QVERIFY(!DecodeOutputPlan::decideVisibilityFilter(freeText, context).filtered);
+    QVERIFY(DecodeOutputPlan::decideVisibilityFilter(
+              DecodedText {"060500 -10  0.3 1500 ~  W9XYZ K1ABC 579 WI"}, context).filtered);
+  }
+
   void geographyAndRecentLogFiltersAreCharacterized()
   {
     DecodedText const message {"060500 -10  0.3 1500 ~  CQ W1AW FN31"};

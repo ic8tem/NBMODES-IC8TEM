@@ -133,6 +133,11 @@ namespace DecodeOutputPlan
     bool hideNonLotw {false};
     QString myCall;
     std::function<bool (QString const& deCall)> isLotwUser;
+    // NBMODES-IC8TEM (4/12, filtri come JTDX; solo FT8/FT4, li accende chi chiama): messaggi liberi,
+    // messaggi di contest e telemetria. I messaggi che contengono il proprio nominativo restano visibili.
+    bool hideFreeText {false};
+    bool hideContest {false};
+    bool hideTelemetry {false};
     bool hideWorkedToday {false};
     bool includeYesterday {false};
     QString txLog;
@@ -197,6 +202,9 @@ namespace DecodeOutputPlan
                                             KeywordFilterContext const& context);
   VisibilityFilterDecision decideVisibilityFilter(DecodedText const& message,
                                                   VisibilityFilterContext const& context);
+  // NBMODES-IC8TEM (4/12): tipo di messaggio per i filtri come JTDX
+  enum class MessageKind {Normal, FreeText, Contest, Telemetry};
+  MessageKind classifyMessageKind(DecodedText const& message);
   bool shouldDisplayLeft(bool averaged, QString const& mode, SpecialOperatingActivity specOp,
                          bool filtered, bool filtersForWaitAndPounceOnly);
   RoutingDecision decideRouting(DecodedText const& originalMessage, DecodedText const& displayMessage,

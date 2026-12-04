@@ -1318,6 +1318,10 @@ private:
   bool    m_decoderCompletedSinceStart=false;
   bool    m_closing=false;
   QAction * m_nbmHideNonLotw {nullptr};   // NBMODES-IC8TEM: nascondi chi non usa LoTW
+  // IC8TEM-Claude (4/12, da JTDX): nascondi messaggi liberi, di contest, di telemetria (FT8/FT4)
+  QAction * m_nbmHideFreeText {nullptr};
+  QAction * m_nbmHideContest {nullptr};
+  QAction * m_nbmHideTelemetry {nullptr};
   // NBMODES: rapporto delle decodifiche nella testata «Attivita' di banda»
   QPointer<QLabel> m_nbmStatLabel;
   QPointer<QSpinBox> m_nbmWatchdogSpin;
