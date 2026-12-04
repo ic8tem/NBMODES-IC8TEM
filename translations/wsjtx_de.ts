@@ -1546,7 +1546,7 @@ TCI-client1 und TCI-client2 merken sich jeweils ihre eigene Adresse.</translatio
     <message>
         <location filename="../Configuration.cpp" line="7106"/>
         <source>Centre of the My Grid locator; enter precise coordinates for more accurate astronomical calculations.</source>
-        <translation>Mitte des eigenen Locators (My Grid); geben Sie genaue Koordinaten für präzisere astronomische Berechnungen ein.</translation>
+        <translation>Mitte des Locators aus „Mein Locator“; geben Sie genaue Koordinaten für präzisere astronomische Berechnungen ein.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7107"/>
@@ -1613,7 +1613,7 @@ TCI-client1 und TCI-client2 merken sich jeweils ihre eigene Adresse.</translatio
     <message>
         <location filename="../Configuration.cpp" line="3533"/>
         <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
-        <translation>Worked before zählt nur die mit dem eigenen Rufzeichen (My Call) gemachten Kontakte (ADIF STATION_CALLSIGN oder OPERATOR); Kontakte ohne diese Felder zählen trotzdem</translation>
+        <translation>„Bereits gearbeitet“ zählt nur die mit „Mein Rufzeichen“ gemachten Kontakte (ADIF STATION_CALLSIGN oder OPERATOR); Kontakte ohne diese Felder zählen trotzdem</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3536"/>
@@ -1812,7 +1812,7 @@ Format:
     <message>
         <location filename="../Configuration.cpp" line="5113"/>
         <source>Latitude and longitude must lie within the My Grid locator.</source>
-        <translation>Breiten- und Längengrad müssen innerhalb des eigenen Locators (My Grid) liegen.</translation>
+        <translation>Breiten- und Längengrad müssen innerhalb des Locators aus „Mein Locator“ liegen.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5122"/>
@@ -5945,7 +5945,7 @@ Fehler: %2 - %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; wählen, um Anrufer manuell auszuwählen.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; wählen, um automatisch auf die erste dekodierte Antwort auf Ihren CQ-Ruf zu antworten.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; wählen, um automatisch auf die Antwort zu antworten, die im ARRL International Digital Contest die meisten Punkte bringt, bzw. allgemein auf die am weitesten entfernte Station, sofern ihre Nachricht einen gültigen Locator enthält.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; wählen, um automatisch auf die stärkste Antwort auf Ihren CQ-Ruf zu antworten.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; wählen, um automatisch auf die schwächste Antwort auf Ihren CQ-Ruf zu antworten.&lt;/p&gt;&lt;p&gt;Wenn ein CQ oder QRZ ansteht, kann „Tx aktivieren“ vor oder während einer Empfangsperiode aktiviert werden. Nur geeignete direkte Anrufer, die in dieser Periode nach der Aktivierung dekodiert wurden, können die anstehende Aussendung ersetzen; frühere Anrufer werden nicht gespeichert.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Keine&lt;/span&gt; wählen, um Anrufer manuell auszuwählen.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Erste&lt;/span&gt; wählen, um automatisch auf die erste dekodierte Antwort auf Ihren CQ-Ruf zu antworten.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max. Entf.&lt;/span&gt; wählen, um automatisch auf die Antwort zu antworten, die im ARRL International Digital Contest die meisten Punkte bringt, bzw. allgemein auf die am weitesten entfernte Station, sofern ihre Nachricht einen gültigen Locator enthält.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max. dB&lt;/span&gt; wählen, um automatisch auf die stärkste Antwort auf Ihren CQ-Ruf zu antworten.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min. dB&lt;/span&gt; wählen, um automatisch auf die schwächste Antwort auf Ihren CQ-Ruf zu antworten.&lt;/p&gt;&lt;p&gt;Wenn ein CQ oder QRZ ansteht, kann „Tx aktivieren“ vor oder während einer Empfangsperiode aktiviert werden. Nur geeignete direkte Anrufer, die in dieser Periode nach der Aktivierung dekodiert wurden, können die anstehende Aussendung ersetzen; frühere Anrufer werden nicht gespeichert.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1762"/>
@@ -9699,7 +9699,7 @@ WSJT-X arbeitet im Fox-Modus nicht
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5234"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation>Der Betriebsmodus des Funkgeräts wurde geändert oder konnte nicht gesetzt werden. Enable Tx oder Tune aktivieren, um den Digitalbetrieb auf der aktuellen Dial-Frequenz fortzusetzen.</translation>
+        <translation>Der Betriebsmodus des Funkgeräts wurde geändert oder konnte nicht gesetzt werden. „Tx aktivieren“ oder „Abstimmen“ einschalten, um den Digitalbetrieb auf der aktuellen Dial-Frequenz fortzusetzen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5236"/>
@@ -9709,7 +9709,7 @@ WSJT-X arbeitet im Fox-Modus nicht
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
         <source>Radio mode not ready; Enable Tx is off</source>
-        <translation>Funkgerätemodus nicht bereit; Enable Tx ist aus</translation>
+        <translation>Funkgerätemodus nicht bereit; „Tx aktivieren“ ist aus</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
@@ -9719,12 +9719,12 @@ WSJT-X arbeitet im Fox-Modus nicht
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5279"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation>Die gewählte Sendenachricht kann nicht kodiert werden. Enable Tx wurde ausgeschaltet. Bearbeiten Sie die gewählte Nachricht oder prüfen Sie die Stationseinstellungen, bevor Sie es erneut versuchen.</translation>
+        <translation>Die gewählte Sendenachricht kann nicht kodiert werden. „Tx aktivieren“ wurde ausgeschaltet. Bearbeiten Sie die gewählte Nachricht oder prüfen Sie die Stationseinstellungen, bevor Sie es erneut versuchen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5284"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation>Tx-Nachricht kann nicht kodiert werden; Enable Tx ist aus</translation>
+        <translation>Tx-Nachricht kann nicht kodiert werden; „Tx aktivieren“ ist aus</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6042"/>
@@ -10101,7 +10101,7 @@ ist bereits in CALL3.TXT vorhanden. Möchten Sie den Eintrag ersetzen?</translat
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12134"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation>Wählt automatisch eine Station aus den Antworten auf Ihren laufenden CQ, nachdem Enable Tx in der aktuellen Empfangsperiode aktiviert wurde, oder aus CQ-Nachrichten für Wait &amp; Pounce.</translation>
+        <translation>Wählt automatisch eine Station aus den Antworten auf Ihren laufenden CQ, nachdem „Tx aktivieren“ in der aktuellen Empfangsperiode aktiviert wurde, oder aus CQ-Nachrichten für Wait &amp; Pounce.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12135"/>
@@ -13892,7 +13892,7 @@ Log-Auszug: die Mittwochs-QSOs in Ihrem ADIF-Log und in ALL.TXT.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7830"/>
         <source>Update by itself and restart (only when not transmitting and Enable Tx is off)</source>
-        <translation>Selbst aktualisieren und neu starten (nur wenn nicht gesendet wird und Enable Tx aus ist)</translation>
+        <translation>Selbst aktualisieren und neu starten (nur wenn nicht gesendet wird und „Tx aktivieren“ aus ist)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7835"/>
@@ -14314,12 +14314,12 @@ UDP-Server %2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15045"/>
         <source>Reference spectrum measurement stopped; Ref Spec is available</source>
-        <translation>Messung des Referenzspektrums gestoppt; Ref Spec ist verfügbar</translation>
+        <translation>Messung des Referenzspektrums gestoppt; „Ref.-Spektrum“ ist verfügbar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15046"/>
         <source>Reference spectrum saved; Ref Spec is available</source>
-        <translation>Referenzspektrum gespeichert; Ref Spec ist verfügbar</translation>
+        <translation>Referenzspektrum gespeichert; „Ref.-Spektrum“ ist verfügbar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15047"/>
@@ -14645,10 +14645,10 @@ UDP-Server %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;DX-Call zur Ignorierliste hinzufügen&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Rufzeichen in Datenbank suchen, Standardnachrichten erzeugen&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitor&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;&quot;Enable Tx&quot; umschalten&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;&quot;Tx aktivieren&quot; umschalten&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Eine .wav-Datei öffnen&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Operator wechseln&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Fenster &quot;Log QSO&quot; öffnen&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Fenster &quot;QSO loggen&quot; öffnen&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+R   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx4-Nachricht auf RRR setzen (nicht in FT4)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx4-Nachricht auf RR73 setzen&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Fenster Aktive Stationen aktualisieren&lt;/td&gt;&lt;/tr&gt;
@@ -14791,7 +14791,7 @@ UDP-Server %2:%3</translation>
     &lt;td&gt;&lt;b&gt;Doppelklick&lt;/b&gt; kopiert das zweite Rufzeichen nach DX-Call, den Locator nach DX-Locator, setzt Rx-&lt;br/&gt;
         und Tx-Frequenz auf die Frequenz des decodierten Signals und erzeugt die Standardnachrichten.&lt;br/&gt;
         &lt;b&gt;Alt&lt;/b&gt; gedrückt halten, damit Tx beim &lt;b&gt;Doppelklick&lt;/b&gt; nicht aktiviert wird.&lt;br/&gt;
-        Ist &lt;b&gt;Hold Tx Freq&lt;/b&gt; angekreuzt oder ist das erste Rufzeichen der Nachricht Ihr&lt;br/&gt;
+        Ist &lt;b&gt;Tx-Frequenz halten&lt;/b&gt; angekreuzt oder ist das erste Rufzeichen der Nachricht Ihr&lt;br/&gt;
         eigenes, wird die Tx-Frequenz nur geändert, wenn &lt;b&gt;Ctrl&lt;/b&gt; gedrückt ist.
     &lt;/td&gt;
   &lt;/tr&gt;
@@ -14833,48 +14833,48 @@ UDP-Server %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Tx Even/1st:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Tx gerade/1.:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Rechtsklick&lt;/b&gt; aktiviert/deaktiviert das Kontrollkästchen.&lt;br/&gt;
         Die Modi Fox und Hound sperren die erforderliche Sequenz.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Taste Enable Tx:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Taste „Tx aktivieren“:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klick&lt;/b&gt; schaltet den Auto-Tx-Modus ein/aus.&lt;br/&gt;
         &lt;b&gt;Rechtsklick&lt;/b&gt; schaltet Wait &amp; Pounce ein/aus, nachdem ein&lt;br/&gt;
-        CQ-Antwortmodus außer CQ: None gewählt wurde.
+        CQ-Antwortmodus außer CQ: Keine gewählt wurde.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Taste Erase:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Taste Löschen:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klick&lt;/b&gt; löscht das Fenster Rx-Frequenz.&lt;br/&gt;
         &lt;b&gt;Doppelklick&lt;/b&gt; löscht die Fenster Rx-Frequenz und Bandaktivität.&lt;br/&gt;
-        Ist &lt;b&gt;Alternate Erase button behavior&lt;/b&gt; angekreuzt:&lt;br/&gt;
+        Ist &lt;b&gt;Alternatives Verhalten der Löschen-Schaltfläche&lt;/b&gt; angekreuzt:&lt;br/&gt;
         &lt;b&gt;Klick&lt;/b&gt; löscht das Fenster Bandaktivität.&lt;br/&gt;
         &lt;b&gt;Rechtsklick&lt;/b&gt; löscht das Fenster Rx-Frequenz.&lt;br/&gt;
         &lt;b&gt;Doppelklick&lt;/b&gt; löscht die Fenster Rx-Frequenz und Bandaktivität.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Taste DX Call:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Taste DX-Rufzeichen:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klick&lt;/b&gt; schaltet Wait &amp; Call ein/aus.&lt;br/&gt;
         &lt;b&gt;Rechtsklick&lt;/b&gt; löscht DX-Call, DX-Locator und Standardnachrichten.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Taste Lookup:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Taste Nachschlagen:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klick&lt;/b&gt; sucht das Rufzeichen in der Datenbank.&lt;br/&gt;
         &lt;b&gt;Rechtsklick&lt;/b&gt; sucht den DX-Call auf qrz.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Taste Add:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Taste Hinzufügen:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klick&lt;/b&gt; fügt Rufzeichen und Locator zur Datenbank hinzu.&lt;br/&gt;
         &lt;b&gt;Rechtsklick&lt;/b&gt; sucht den DX-Call auf hamqth.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Taste Ignore:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Taste Ignorieren:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klick&lt;/b&gt; fügt das Rufzeichen zur Ignorierliste hinzu.&lt;br/&gt;
        &lt;b&gt;Rechtsklick&lt;/b&gt; sucht den DX-Call auf qrzcq.com.
     &lt;/td&gt;
@@ -15133,7 +15133,7 @@ Prüfen Sie Ihre Antenne</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation>Nach Ende der Decodierung wird zuerst ein neues DXCC-Gebiet gewählt, dann ein auf diesem Band nicht gearbeitetes Rufzeichen. Vor dem Start eines QSOs scharfschalten, mit Wait &amp; Call und Wait &amp; Pounce inaktiv. Das Aktivieren eines der beiden bricht Best S+P ab; direkte Antworten laufen normal weiter. Anpassungen der Rx- und Tx-Audiofrequenz erhalten die Scharfschaltung. Die Auswahl wird unter Einstellungen &gt; Erweitert &gt; Best S+P konfiguriert. Hervorhebungsfarben, aktivierte Regeln und Regelreihenfolge beeinflussen die Auswahl nicht. Der Abgleich mit bereits gearbeiteten folgt &apos;Highlight by Mode&apos; und &apos;Include extra WAE entities&apos; unter Farben. Die Scharfschaltung läuft nach zwei Minuten ab.</translation>
+        <translation>Nach Ende der Decodierung wird zuerst ein neues DXCC-Gebiet gewählt, dann ein auf diesem Band nicht gearbeitetes Rufzeichen. Vor dem Start eines QSOs scharfschalten, mit Wait &amp; Call und Wait &amp; Pounce inaktiv. Das Aktivieren eines der beiden bricht Best S+P ab; direkte Antworten laufen normal weiter. Anpassungen der Rx- und Tx-Audiofrequenz erhalten die Scharfschaltung. Die Auswahl wird unter Einstellungen &gt; Erweitert &gt; Best S+P konfiguriert. Hervorhebungsfarben, aktivierte Regeln und Regelreihenfolge beeinflussen die Auswahl nicht. Der Abgleich mit bereits gearbeiteten folgt &apos;Nach Modus hervorheben&apos; und &apos;Zusätzliche WAE-Gebiete einbeziehen&apos; unter Farben. Die Scharfschaltung läuft nach zwei Minuten ab.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="914"/>
@@ -15624,7 +15624,7 @@ Klick: auswählen · Rechtsklick: sofort antworten, entfernen</translation>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="625"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation>TX gestoppt (Halt, Watchdog oder Fehler): Enable TX drücken, um mit CQ neu zu beginnen</translation>
+        <translation>TX gestoppt (Halt, Watchdog oder Fehler): „TX aktivieren“ drücken, um mit CQ neu zu beginnen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1102"/>
@@ -17147,7 +17147,7 @@ Fehler(%2): %3</translation>
     <message>
         <location filename="../models/StationList.cpp" line="390"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation>Transverter-Offset beim Senden, wenn er sich vom Empfang unterscheidet (verwendet mit Split Operation Rig oder Fake It). Gleich dem RX-Offset = wie RX.</translation>
+        <translation>Transverter-Offset beim Senden, wenn er sich vom Empfang unterscheidet (verwendet mit Split-Betrieb „Funkgerät“ oder „Fake It“). Gleich dem RX-Offset = wie RX.</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="413"/>
@@ -21115,12 +21115,12 @@ Rechtsklick für Einfüge- und Löschoptionen.</translation>
     <message>
         <location filename="../Configuration.ui" line="5539"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Filter nur für Wait and Pounce, CQ: First usw. verwenden; alle Nachrichten werden weiterhin angezeigt.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Filter nur für Wait and Pounce, CQ: Erste usw. verwenden; alle Nachrichten werden weiterhin angezeigt.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5542"/>
         <source>Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed)</source>
-        <translation>Filter nur für Wait and Pounce, CQ: First usw. verwenden (alle Nachrichten werden weiterhin angezeigt)</translation>
+        <translation>Filter nur für Wait and Pounce, CQ: Erste usw. verwenden (alle Nachrichten werden weiterhin angezeigt)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5607"/>
