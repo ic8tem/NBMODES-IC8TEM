@@ -6028,19 +6028,23 @@ void MainWindow::nbmLogResources ()
       auto const& u = list[i];
       // IC8TEM-Claude (4/12, T1 misura): anche i picchi dall'avvio, per misurare T1
       // IC8TEM-Claude (4/12, risorse in percentuale): RAM e CPU anche in % del PC
-      parts << QString {"%1 RAM %2 MB (%3% del PC) impegnata %4 MB picco RAM %5 MB picco impegnata %6 MB CPU %7% di un nucleo (%8% del PC) thread %9"}
+      // IC8TEM-Claude (4/12, risorse): i decoder nel Job Object sono gia' nel «di cui decoder» del totale: lo si scrive,
+      // cosi' nessuno li somma una seconda volta
+      bool const inJobTotal = st.jobOneCore >= 0 && u.inJob;
+      parts << QString {"%1 RAM %2 MB (%3% del PC) impegnata %4 MB picco RAM %5 MB picco impegnata %6 MB CPU %7% di un nucleo (%8% del PC%10) thread %9"}
                .arg (u.name).arg (u.ramMB, 0, 'f', 0).arg (nbmPct (totalRam > 0 ? 100. * u.ramMB / totalRam : -1))
                .arg (u.commitMB, 0, 'f', 0).arg (u.peakRamMB, 0, 'f', 0).arg (u.peakCommitMB, 0, 'f', 0)
-               .arg (nbmPct (cpu[i])).arg (nbmPct (cpu[i] < 0 ? -1 : cpu[i] / cores)).arg (u.threads);
+               .arg (nbmPct (cpu[i])).arg (nbmPct (cpu[i] < 0 ? -1 : cpu[i] / cores)).arg (u.threads)
+               .arg (inJobTotal ? QString {", gia' compresa nei decoder del totale"} : QString {});
       ram += u.ramMB;
       commit += u.commitMB;
     }
   auto const share = nbmShare (list, cpu, totalRam, st.jobOneCore);
   // IC8TEM-Claude (4/12, risorse): con il Job Object anche la CPU di tutti i decoder dall'ultima riga RISORSE,
-  // compresi quelli nati e finiti fra due righe (la fotografia li perde)
+  // compresi quelli nati e finiti fra due righe (la fotografia li perde); «di cui»: e' gia' dentro la CPU del totale
   QString job;
   if (st.jobOneCore >= 0 && st.dtSeconds > 0)
-    job = QString {", decoder (tutti, anche finiti) CPU %1% del PC negli ultimi %2 min"}
+    job = QString {", di cui decoder (tutti, anche finiti) CPU %1% del PC negli ultimi %2 min"}
             .arg (nbmPct (st.jobOneCore / cores)).arg (std::max (1, qRound (st.dtSeconds / 60.)));
   LOG_INFO ("RISORSE modo " << m_mode << ", totale RAM " << qRound (ram) << " MB su " << qRound (totalRam) << " MB del PC ("
             << nbmPct (share.ramPct).toStdString () << "%), CPU " << nbmPct (share.cpuPct).toStdString () << "% del PC"
@@ -6060,6 +6064,7 @@ void MainWindow::nbmResourcesWindow ()
   title->setObjectName ("nbmCardTitle");
   v->addWidget (title);
   // IC8TEM-Claude (4/12, risorse in percentuale): colonne in % del PC e riga del totale; in rosso dal 30%
+  // IC8TEM-Claude (4/12, risorse): il rosso usa la misura di 2 s, l'allarme la media di 60 s: la nota lo dice
   auto * table = new QTableWidget {0, 8, dlg};
   table->setHorizontalHeaderLabels ({tr ("Process"), tr ("RAM in use"), tr ("RAM % of PC"), tr ("Committed"),
                                      tr ("CPU now (1 core)"), tr ("CPU % of PC"), tr ("CPU total"), tr ("Threads")});
@@ -6069,8 +6074,10 @@ void MainWindow::nbmResourcesWindow ()
   v->addWidget (table, 1);
   double const totalRam = nbm::totalRamMB ();
   auto * note = new QLabel {tr ("RAM % of PC = share of the %1 MB of RAM of this PC; CPU % of PC = share of all %2 cores together "
-                                "(CPU now = percentage of one core in the last 2 s). From %3% the value turns red and the verbose "
-                                "log gets a RISORSE ALLARME line. Every 5 minutes the same values go into the verbose log as "
+                                "(CPU now = percentage of one core in the last 2 s). From %3% the value turns red: here it is the "
+                                "value of the last 2 s, so a short decoder burst is enough. The RISORSE ALLARME line in the verbose "
+                                "log (and the warning in the status bar) uses instead the average of the last 60 s, so it appears "
+                                "only when the load lasts. Every 5 minutes the same values go into the verbose log as "
                                 "RISORSE lines, for before/after comparisons.")
                                 .arg (qRound (totalRam)).arg (nbm::cpuCount ()).arg (int (nbm::ResourceAlarm::kOn)), dlg};
   note->setWordWrap (true);

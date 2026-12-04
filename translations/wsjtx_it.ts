@@ -13546,8 +13546,8 @@ Controlla l&apos;antenna</translation>
         <translation>Totale</translation>
     </message>
     <message>
-        <source>RAM % of PC = share of the %1 MB of RAM of this PC; CPU % of PC = share of all %2 cores together (CPU now = percentage of one core in the last 2 s). From %3% the value turns red and the verbose log gets a RISORSE ALLARME line. Every 5 minutes the same values go into the verbose log as RISORSE lines, for before/after comparisons.</source>
-        <translation>RAM % del PC = quota dei %1 MB di RAM di questo PC; CPU % del PC = quota di tutti i %2 nuclei insieme (CPU ora = percentuale di un nucleo negli ultimi 2 s). Dal %3% il valore diventa rosso e nel log verboso compare una riga RISORSE ALLARME. Ogni 5 minuti gli stessi valori vanno nel log verboso come righe RISORSE, per i confronti prima/dopo.</translation>
+        <source>RAM % of PC = share of the %1 MB of RAM of this PC; CPU % of PC = share of all %2 cores together (CPU now = percentage of one core in the last 2 s). From %3% the value turns red: here it is the value of the last 2 s, so a short decoder burst is enough. The RISORSE ALLARME line in the verbose log (and the warning in the status bar) uses instead the average of the last 60 s, so it appears only when the load lasts. Every 5 minutes the same values go into the verbose log as RISORSE lines, for before/after comparisons.</source>
+        <translation>RAM % del PC = quota dei %1 MB di RAM di questo PC; CPU % del PC = quota di tutti i %2 nuclei insieme (CPU ora = percentuale di un nucleo negli ultimi 2 s). Dal %3% il valore diventa rosso: qui conta il valore degli ultimi 2 s, quindi basta un breve picco dei decoder. La riga RISORSE ALLARME nel log verboso (e l&apos;avviso nella barra di stato) usa invece la media degli ultimi 60 s, quindi compare solo se il carico dura. Ogni 5 minuti gli stessi valori vanno nel log verboso come righe RISORSE, per i confronti prima/dopo.</translation>
     </message>
     <message>
         <source>Warning: NBMODES is using %1% of the RAM and %2% of the CPU of this PC (alarm at %3%, see Help › Resources)</source>
