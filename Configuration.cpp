@@ -706,7 +706,7 @@ public:
   bool request_frequency (RigFrequency::Request const&, RigFrequencyChangePolicy::ChangeKind);
   void dispatch_frequencies ();
   void handle_frequency_result (RigFrequency::Result const&);
-  void handle_frequency_observation (RigFrequency::Evidence const&);
+  void handle_frequency_observation (RigFrequency::Evidence const&, bool discovery = false);
   void reproject_frequencies ();
   void transceiver_mode (MODE);
   void transceiver_ptt (bool);
@@ -7863,8 +7863,9 @@ bool Configuration::impl::open_rig (bool force)
           rig_connections_ << connect (rig.get (), &Transceiver::frequency_observation, this,
             [this, frequency_generation] (RigFrequency::Evidence evidence) {
               if (frequency_generation != frequency_adapter_.generation ()) return;
-              if (!evidence.generation && !evidence.operation) evidence.generation = frequency_generation;
-              handle_frequency_observation (evidence);
+              bool const discovery = !evidence.generation && !evidence.operation;
+              if (discovery) evidence.generation = frequency_generation;
+              handle_frequency_observation (evidence, discovery);
             });
           rig_connections_ << connect (rig.get (), &Transceiver::failure, this,
             [this, frequency_generation] (QString const& reason) {
@@ -8138,12 +8139,12 @@ void Configuration::impl::handle_frequency_result (RigFrequency::Result const& r
   dispatch_frequencies ();
 }
 
-void Configuration::impl::handle_frequency_observation (RigFrequency::Evidence const& evidence)
+void Configuration::impl::handle_frequency_observation (RigFrequency::Evidence const& evidence, bool discovery)
 {
   if (evidence.path == RigFrequency::Path::Rx
       && evidence.basis == RigFrequency::Basis::Readback && evidence.value)
     observed_rx_frequency_ = evidence.value;
-  auto translated = frequency_adapter_.observe (evidence);
+  auto translated = frequency_adapter_.observe (evidence, discovery);
   if (!translated) return;
   if (!translated->operation)
     {

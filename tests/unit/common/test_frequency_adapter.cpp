@@ -89,6 +89,23 @@ private:
     QCOMPARE (result->applied, Radio::Frequency {7074000});
   }
 
+  Q_SLOT void startupDiscoveryDuringPendingCommandIsNotDialTuning ()
+  {
+    FrequencyAdapter adapter;
+    auto const command = submit (adapter, 1, Path::Rx, 14074000);
+    QVERIFY (!adapter.observe ({0, 1, Path::Rx, 7074000, Basis::Readback, {}}, true));
+    auto const result = adapter.complete ({command, Outcome::Established, Basis::Readback, command.target});
+    QVERIFY (result);
+    QCOMPARE (result->outcome, Outcome::Established);
+
+    FrequencyAdapter tuned;
+    auto const other = submit (tuned, 1, Path::Rx, 14074000);
+    QVERIFY (!tuned.observe ({0, 1, Path::Rx, 7074000, Basis::Readback, {}}));
+    auto const failed = tuned.complete ({other, Outcome::Established, Basis::Readback, other.target});
+    QVERIFY (failed);
+    QCOMPARE (failed->outcome, Outcome::Failed);
+  }
+
   Q_SLOT void projectionRoundTrips ()
   {
     FrequencyAdapter adapter;

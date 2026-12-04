@@ -168,7 +168,10 @@ public:
     return cancelled;
   }
 
-  std::optional<RigFrequency::Evidence> observe (RigFrequency::Evidence const& evidence)
+  // discovery: the transceiver's own start-up read (no session, no operation).  It
+  // reports what the rig was on before our first command, so it is not dial tuning.
+  std::optional<RigFrequency::Evidence> observe (RigFrequency::Evidence const& evidence,
+                                                 bool discovery = false)
   {
     if (evidence.generation != generation_ || evidence.basis == RigFrequency::Basis::Retained) return {};
     auto& path = slot (evidence.path);
@@ -194,7 +197,8 @@ public:
         // A report during an operation cannot distinguish its echo from dial tuning.
         if (path.state.pending)
           {
-            if (evidence.value != path.state.pending->command.target
+            if (!discovery
+                && evidence.value != path.state.pending->command.target
                 && (!path.state.established || evidence.value != path.state.established->command.target))
               path.ambiguous = true;
             return {};
