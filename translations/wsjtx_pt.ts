@@ -366,7 +366,7 @@
     <message>
         <location filename="../widgets/about.ui" line="9"/>
         <source>About WSJT-X™</source>
-        <translation>Acerca do WSJT-X…</translation>
+        <translation>Acerca do WSJT-X™</translation>
     </message>
     <message>
         <location filename="../widgets/about.ui" line="60"/>
@@ -1285,13 +1285,13 @@
         <location filename="../Configuration.cpp" line="4827"/>
         <source>Serial Port:</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Porta Serie:</translation>
+        <translation>Porta série:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4828"/>
         <source>Serial port used for CAT control</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Porta serie usada para o controlo CAT</translation>
+        <translation>Porta série usada para o controlo CAT</translation>
     </message>
     <message>
         <source>TCI Server:</source>
@@ -2242,14 +2242,14 @@ Aplicá-las?</translation>
         <source>Failed to connect to DX Lab Suite Commander
 </source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Falha na ligação ao Dx Lab Suite Commander
+        <translation>Falha na ligação ao DX Lab Suite Commander
 </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="131"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly reading frequency: </source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>O DX Lab Suite Commander não respondeu correctamente ao ler a frequência: </translation>
+        <translation>O DX Lab Suite Commander não respondeu corretamente ao ler a frequência: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="178"/>
@@ -2261,7 +2261,7 @@ Aplicá-las?</translation>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="184"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling TX status: </source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>O DX Lab Suite Commander não respondeu correctamente ao estado de condição do TX: </translation>
+        <translation>O DX Lab Suite Commander não respondeu corretamente ao consultar o estado do TX: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="192"/>
@@ -2282,7 +2282,7 @@ ou contacte o suporte DXLab em DXLab@groups.io.</translation>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="300"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling TX frequency: </source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>O DX Lab Suite Commander não respondeu correctamente ao pedido de frequência de TX: </translation>
+        <translation>O DX Lab Suite Commander não respondeu corretamente ao consultar a frequência de TX: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="319"/>
@@ -2294,7 +2294,7 @@ ou contacte o suporte DXLab em DXLab@groups.io.</translation>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="325"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling split status: </source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>O DX Lab Suite Commander não respondeu correctamente ao estado do split: </translation>
+        <translation>O DX Lab Suite Commander não respondeu corretamente ao consultar o estado do split: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="381"/>
@@ -3668,7 +3668,7 @@ Erro: %2 - %3</translation>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="325"/>
         <source>Receive handoff sink is not a Detector.</source>
-        <translation>O recetor da transferência de receção não é um Detector.</translation>
+        <translation>O recetor da transferência de receção não é um detetor.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="338"/>
@@ -4885,7 +4885,7 @@ Erro: %2 - %3</translation>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="566"/>
         <source>%1 left cancelled text in the QSO Frequency pane as if it had been sent.</source>
-        <translation>%1 deixou texto cancelado no painel QSO Frequency como se tivesse sido enviado.</translation>
+        <translation>%1 deixou texto cancelado no painel Frequência do QSO como se tivesse sido enviado.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="580"/>
@@ -6264,7 +6264,7 @@ Extrato do registo: os QSO de quarta-feira no seu registo ADIF e no ALL.TXT.</tr
         <location filename="../widgets/mainwindow_modes.cpp" line="909"/>
         <source>Band Activity</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Actividade da Banda</translation>
+        <translation>Atividade da banda</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="147"/>
@@ -6646,7 +6646,7 @@ Extrato do registo: os QSO de quarta-feira no seu registo ADIF e no ALL.TXT.</tr
     <message>
         <location filename="../widgets/mainwindow.ui" line="3111"/>
         <source>  Band Hopping  </source>
-        <translation>  Band Hopping  </translation>
+        <translation>  Saltos de banda  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4455"/>
@@ -7105,7 +7105,7 @@ Não disponível para titulares de indicativos não padrão.</translation>
         <location filename="../widgets/mainwindow.ui" line="1639"/>
         <location filename="../widgets/mainwindow.ui" line="1645"/>
         <source>Best S+P</source>
-        <translation>Melhor S+P</translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1655"/>
@@ -7340,7 +7340,7 @@ Duplo clique para repor a mensagem 73 padrão</translation>
         <location filename="../widgets/mainwindow.ui" line="2504"/>
         <source>Generate standard messages for minimal QSO</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Gera mensagens standard para QSO mínimo</translation>
+        <translation>Gera mensagens padrão para um QSO mínimo</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2507"/>
@@ -7415,7 +7415,7 @@ predefinida. A lista pode ser gerida nas Definições (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2824"/>
         <source>N List     </source>
-        <translation>N List     </translation>
+        <translation>N Lista     </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2943"/>
@@ -11190,7 +11190,7 @@ Sufixos tipo 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3833"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3880"/>
         <source>Wednesday FT8 Activity</source>
-        <translation>FT8 Activity de quarta-feira</translation>
+        <translation>Wednesday FT8 Activity</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2150"/>
@@ -16642,7 +16642,7 @@ Erro(%2): %3</translation>
         <location filename="../Audio/soundout.cpp" line="110"/>
         <source>An error occurred during write to the audio output device.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Ocorreu um erro durante a gravação no dispositivo de saída de áudio.</translation>
+        <translation>Ocorreu um erro durante a escrita no dispositivo de saída de áudio.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="114"/>
@@ -17541,7 +17541,7 @@ Erro(%2): %3</translation>
         <location filename="../widgets/widegraph.ui" line="430"/>
         <source>Current</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Actual</translation>
+        <translation>Atual</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="435"/>
@@ -18014,7 +18014,7 @@ Erro(%2): %3</translation>
         <location filename="../Configuration.ui" line="335"/>
         <source>Show outgoing transmitted messages in the Rx frequency window.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Ver as mensagens transmitidas na janela de Rx.</translation>
+        <translation>Mostrar as mensagens transmitidas na janela de frequência Rx.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="338"/>
@@ -18105,7 +18105,7 @@ Erro(%2): %3</translation>
         <location filename="../Configuration.ui" line="561"/>
         <source>Disabled</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Desactivado</translation>
+        <translation>Desativado</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="564"/>
@@ -18279,12 +18279,12 @@ período de silêncio em que é feita a descodificação.</translation>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ao sair, não guarda o DX Call nem o DX Grid: ficam vazios no arranque seguinte. Mudar de configuração reinicia o programa, pelo que também são esvaziados nesse caso.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ao sair, não guarda o indicativo DX nem o locator DX: ficam vazios no arranque seguinte. Mudar de configuração reinicia o programa, pelo que também são esvaziados nesse caso.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation>Limpar DX Call e DX Grid ao sair</translation>
+        <translation>Limpar o indicativo DX e o locator DX ao sair</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="756"/>
@@ -18389,7 +18389,7 @@ período de silêncio em que é feita a descodificação.</translation>
         <location filename="../Configuration.ui" line="1123"/>
         <source>Data Bits</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Bit de dados</translation>
+        <translation>Bits de dados</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1129"/>
@@ -18622,7 +18622,7 @@ outra interface de hardware para PTT.</translation>
         <location filename="../Configuration.ui" line="914"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;USB is usually the correct modulation mode,&lt;/p&gt;&lt;p&gt;unless the radio has a special data or packet mode setting&lt;/p&gt;&lt;p&gt;for AFSK operation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; USB é normalmente o modo de modulação correcto,&lt;/p&gt;&lt;p&gt;a menos que o rádio tenha uma configuração especial de dados ou modo packet&lt;/p&gt;&lt;p&gt; para operação AFSK. &lt;/p&gt;&lt;/body&gt; &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; USB é normalmente o modo de modulação correto,&lt;/p&gt;&lt;p&gt;a menos que o rádio tenha uma configuração especial de dados ou modo packet&lt;/p&gt;&lt;p&gt; para operação AFSK. &lt;/p&gt;&lt;/body&gt; &lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="917"/>
@@ -18662,9 +18662,9 @@ ou a largura de banda errados).</translation>
 this setting allows you to select which audio input will be used
 (if it is available then generally the Rear/Data option is best).</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Alguns rádios podem selecionar a entrada de áudio usando um comando CAT,
-essa configuração permite selecionar qual entrada de áudio será usada
-(se estiver disponível, geralmente a opção  Dados/Traseira é a melhor).</translation>
+        <translation>Alguns rádios podem selecionar a entrada de áudio através de um comando CAT;
+esta configuração permite escolher a entrada de áudio a usar
+(se estiver disponível, geralmente a opção Dados/Traseira é a melhor).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1890"/>
@@ -18898,7 +18898,7 @@ Use Clique, SHIFT+Clique e CTRL+Clique para selecionar itens</translation>
         <location filename="../Configuration.ui" line="3638"/>
         <source>Days since last upload</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Dias desde o último upload</translation>
+        <translation>Dias desde o último envio</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2030"/>
@@ -19014,7 +19014,7 @@ ambos aqui.</translation>
     <message>
         <location filename="../Configuration.ui" line="474"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow automatic Doppler tracking and split/Fake It/XIT to correct the transmit frequency while transmitting, including corrections of tens of kHz on microwave bands.&lt;/p&gt;&lt;p&gt;This option does not allow nominal dial or band changes while transmitting or tuning. Leave it unchecked if your rig cannot accept frequency-setting CAT commands while transmitting; WSJT-X will then make one midpoint Doppler correction before transmission starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Permitir que o seguimento Doppler automático e o split/Fake It/XIT corrijam a frequência de transmissão durante a transmissão, incluindo correções de dezenas de kHz nas bandas de micro-ondas.&lt;/p&gt;&lt;p&gt;Esta opção não permite mudanças da frequência nominal ou de banda durante a transmissão ou a sintonia. Deixe-a desmarcada se o rádio não aceitar comandos CAT de definição de frequência durante a transmissão; o WSJT-X fará então uma única correção Doppler a meio antes de iniciar a transmissão.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Permitir que o seguimento Doppler automático e o split/Simular/XIT corrijam a frequência de transmissão durante a transmissão, incluindo correções de dezenas de kHz nas bandas de micro-ondas.&lt;/p&gt;&lt;p&gt;Esta opção não permite mudanças da frequência nominal ou de banda durante a transmissão ou a sintonia. Deixe-a desmarcada se o rádio não aceitar comandos CAT de definição de frequência durante a transmissão; o WSJT-X fará então uma única correção Doppler a meio antes de iniciar a transmissão.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="477"/>
@@ -19138,7 +19138,7 @@ ambos aqui.</translation>
         <location filename="../Configuration.ui" line="1678"/>
         <source>Revert Update</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Reverter actualização</translation>
+        <translation>Reverter atualização</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1703"/>
@@ -19150,7 +19150,7 @@ ambos aqui.</translation>
         <location filename="../Configuration.ui" line="1723"/>
         <source>Backed up:</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Backup:</translation>
+        <translation>Cópia de segurança:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1739"/>
@@ -19271,7 +19271,7 @@ ambos aqui.</translation>
         <location filename="../Configuration.ui" line="2197"/>
         <source>Click to select a different save directory for .WAV files.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Clique para escolher um directório diferente para os ficheiros .WAV.</translation>
+        <translation>Clique para escolher uma pasta diferente para os ficheiros .WAV.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2200"/>
@@ -19388,13 +19388,13 @@ ambos aqui.</translation>
         <location filename="../Configuration.ui" line="2471"/>
         <source>Reportin&amp;g</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Reporta&amp;gem</translation>
+        <translation>Relatórios e re&amp;gisto</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2474"/>
         <source>Reporting and logging settings</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Parâmetros de log e reportagem</translation>
+        <translation>Parâmetros de registo e relatórios</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2480"/>
@@ -19582,7 +19582,7 @@ campo de comentários.</translation>
         <location filename="../Configuration.ui" line="3035"/>
         <source>Intercept:</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Intercepção:</translation>
+        <translation>Interceção:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3048"/>
@@ -20852,7 +20852,7 @@ Clique com o botão direito do rato para opções de inserir e eliminar.</transl
     <message>
         <location filename="../Configuration.ui" line="3777"/>
         <source>Best S+P</source>
-        <translation>Melhor S+P</translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3783"/>
@@ -20926,7 +20926,7 @@ Choose Retry after closing the other instance.</source>
 Se outra janela do WSJT-X ainda estiver aberta, escolha Não. 
 Use um nome de rádio único para executar mais do que uma instância. 
 
-Se o WSJT-X bloqueou ou não reinicia, escolha Remover ficheiro de bloqueio. 
+Se o WSJT-X terminou inesperadamente ou não reinicia, escolha Remover ficheiro de bloqueio. 
 Escolha Repetir depois de fechar a outra instância.</translation>
     </message>
     <message>
