@@ -212,6 +212,7 @@
 #include <QJsonDocument>
 #include <QJsonArray>
 #include <QSerialPortInfo>
+#include <QElapsedTimer>
 #include <QProgressDialog>
 #include <QFutureWatcher>
 #include <QtConcurrent>
@@ -810,6 +811,17 @@ private:
   RadioValidationError validate_radio_settings ();
   bool validate ();
   void fill_port_combo_box (QComboBox *);
+  // IC8TEM-Claude (4/12, impostazioni e decodifiche): elenco delle porte seriali letto una volta per
+  // apertura delle Impostazioni (availablePorts su Windows 7 con porte virtuali o Bluetooth costa
+  // anche secondi, e si chiamava due volte a ogni apertura: piede + CAT in normalize_rig_selections)
+  void refresh_serial_ports ();
+  QList<QSerialPortInfo> serial_ports_;
+  bool serial_ports_known_ {false};
+  // IC8TEM-Claude (4/12, impostazioni e decodifiche): dimensione sul contenuto calcolata una volta
+  // (preferredWindowSize passa e impagina tutte le schede); si ricalcola se cambiano carattere,
+  // DPI o numero di schede
+  QSize preferred_size_cache_;
+  QString preferred_size_key_;
 
   void delete_frequencies ();
   void load_frequencies ();
@@ -2406,7 +2418,19 @@ void Configuration::impl::showEvent (QShowEvent * event)
   // altezza della seconda piu' alta cosi' solo la piu' alta scorre) si usava solo al
   // primo avvio; dopo riapriva alla geometria salvata, che lasciava spazi vuoti o
   // costringeva allo scroll su tab diversi. La posizione salvata resta (restoreGeometry).
-  auto const requested_size = SettingsDialogLayout::preferredWindowSize (*this, *ui_);
+  // IC8TEM-Claude (4/12, impostazioni e decodifiche): il calcolo impagina tutte le schede nel thread
+  // dell'interfaccia (secondi al primo giro su un PC lento); si rifa' solo se cambia cio' da cui dipende
+  QElapsedTimer layout_timer;
+  layout_timer.start ();
+  auto const size_key = QString {"%1|%2|%3"}.arg (font ().toString ())
+    .arg (screen->logicalDotsPerInch ()).arg (ui_->configuration_tabs->count ());
+  if (!preferred_size_cache_.isValid () || size_key != preferred_size_key_)
+    {
+      preferred_size_cache_ = SettingsDialogLayout::preferredWindowSize (*this, *ui_);
+      preferred_size_key_ = size_key;
+    }
+  auto const requested_size = preferred_size_cache_;
+  auto const layout_ms = layout_timer.elapsed ();
   use_default_geometry_ = false;
   // IC8TEM-Claude (4/12, #14): al primo showEvent su alcuni Windows 7 la cornice non esiste
   // ancora e frameMargins() e' zero: si stima con l'altezza della barra del titolo dello stile,
@@ -2439,11 +2463,11 @@ void Configuration::impl::showEvent (QShowEvent * event)
       auto const target_client = frame_top_left + QPoint {frame_margins.left (), frame_margins.top ()};
       move (target_client - (geometry ().topLeft () - pos ()));
     }
-  LOG_INFO (QString {"Impostazioni: schermo utile %1x%2 in %3,%4, finestra %5x%6 (richiesta %7x%8) in %9,%10"}
+  LOG_INFO (QString {"Impostazioni: schermo utile %1x%2 in %3,%4, finestra %5x%6 (richiesta %7x%8) in %9,%10, impaginazione %11 ms"}
             .arg (available.width ()).arg (available.height ()).arg (available.x ()).arg (available.y ())
             .arg (bounded_size.width ()).arg (bounded_size.height ())
             .arg (requested_size.width ()).arg (requested_size.height ())
-            .arg (geometry ().x ()).arg (geometry ().y ()));
+            .arg (geometry ().x ()).arg (geometry ().y ()).arg (layout_ms));
 }
 
 QList<QWidget *> Configuration::impl::current_settings_focus_path () const
@@ -5177,11 +5201,21 @@ int Configuration::impl::exec ()
                                    // re-opened
   rig_changed_ = false;
 
+  // IC8TEM-Claude (4/12, impostazioni e decodifiche): tutto quello che segue gira nel thread
+  // dell'interfaccia prima che la finestra compaia; si misura, perche' su un PC lento questo blocco
+  // ferma cascata e decodifiche (vedi MainWindow::on_actionSettings_triggered)
+  QElapsedTimer prepare_timer;
+  prepare_timer.start ();
   // pick up USB serial adapters plugged in since the dialog was last shown
+  refresh_serial_ports ();   // una sola lettura, usata da piede, CAT e PTT
+  auto const ports_ms = prepare_timer.elapsed ();
   fill_port_combo_box (ui_->footswitch_port_combo_box);
 
   initialize_models ();
+  auto const models_ms = prepare_timer.elapsed () - ports_ms;
   nbm_apply_prefill ();
+  LOG_INFO (QString {"Impostazioni: preparazione %1 ms (porte seriali %2 ms, %3 porte; valori %4 ms)"}
+            .arg (prepare_timer.elapsed ()).arg (ports_ms).arg (serial_ports_.size ()).arg (models_ms));
 
   if (cat_auto_detect_on_show_)
     {
@@ -9181,11 +9215,10 @@ void Configuration::impl::enumerate_rigs ()
   ui_->rig_combo_box->setCurrentText (rig_params_.rig_name);
 }
 
-void Configuration::impl::fill_port_combo_box(QComboBox* cb)
+// IC8TEM-Claude (4/12, impostazioni e decodifiche): lettura unica delle porte (filtrate e ordinate),
+// rifatta a ogni apertura delle Impostazioni; le caselle si riempiono da qui
+void Configuration::impl::refresh_serial_ports ()
 {
-    auto current_text = cb->currentText();
-    cb->clear();
-
     // Retrieve available ports and filter out ones with "NULL"
     QList<QSerialPortInfo> ports;
     foreach (const QSerialPortInfo &p, QSerialPortInfo::availablePorts())
@@ -9199,6 +9232,17 @@ void Configuration::impl::fill_port_combo_box(QComboBox* cb)
     std::sort(ports.begin(), ports.end(), [](const QSerialPortInfo& a, const QSerialPortInfo& b) {
         return serial_port_name_less(a.portName(), b.portName());
     });
+    serial_ports_ = ports;
+    serial_ports_known_ = true;
+}
+
+void Configuration::impl::fill_port_combo_box(QComboBox* cb)
+{
+    auto current_text = cb->currentText();
+    cb->clear();
+
+    if (!serial_ports_known_) refresh_serial_ports ();
+    auto const ports = serial_ports_;
 
     // Add sorted ports to the combo box
     for (const auto& p : ports)

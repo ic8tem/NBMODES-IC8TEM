@@ -4824,6 +4824,10 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Settings open in a moment: the decode of this period starts first</source>
+        <translation>Impostazioni tra un istante: prima parte la decodifica di questo periodo</translation>
+    </message>
+    <message>
         <source>Find CAT settings...</source>
         <translation>Cerca impostazioni CAT...</translation>
     </message>

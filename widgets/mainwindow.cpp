@@ -976,6 +976,25 @@ MainWindow::MainWindow(QDir const& temp_directory,
         auto const previousEpoch = m_receiveConsumer.epoch ();
         if (!m_receiveConsumer.accept (block, dec_data))
           {
+            // IC8TEM-Claude (4/12, impostazioni e decodifiche): blocco del periodo che si stava
+            // ricevendo, arrivato quando il Detector era gia' al periodo nuovo (interfaccia ferma
+            // a cavallo del cambio periodo): il resto del periodo si perde. Una riga per periodo.
+            {
+              static quint64 lateEpochLogged = 0;
+              bool late = false;
+              {
+                QMutexLocker lock {&dec_data_mutex ()};
+                late = block && block->source && block->epoch == m_receiveConsumer.epoch ()
+                  && block->epoch != block->source->epoch;
+              }
+              if (late && block->epoch != lateEpochLogged)
+                {
+                  lateEpochLogged = block->epoch;
+                  LOG_WARN (QString {"Periodo perso: audio arrivato in ritardo dopo il cambio di periodo "
+                                     "(interfaccia ferma), campioni da %1, la decodifica finale non parte"}
+                            .arg (block->start));
+                }
+            }
 #if defined (WSJT_ENABLE_LIVE_AUDIO_TEST)
             if (m_automated_test)
               {
@@ -3978,6 +3997,36 @@ void MainWindow::showQSYMessage(QString message)
 
 void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settings dialog)
 {
+  // IC8TEM-Claude (4/12, impostazioni e decodifiche, IC8TEM: «se apro le impostazioni sembra che il
+  // programma si blocchi e non stampi le decodifiche di quel periodo»): prima che la finestra compaia
+  // il thread dell'interfaccia lavora (porte seriali, valori, impaginazione di tutte le schede): su un
+  // PC lento anche qualche secondo. In quel tempo i blocchi audio restano in coda; se il blocco scavalca
+  // il cambio di periodo prima della decodifica finale, il Detector e' gia' passato al periodo nuovo e i
+  // blocchi in coda del vecchio vengono scartati (ReceiveAudioConsumer::accept): quel periodo non si
+  // decodifica piu'. Nella parte finale del periodo l'apertura aspetta l'inizio del periodo successivo
+  // (decodifica finale gia' partita); a finestra aperta le decodifiche si stampano come sempre.
+  static bool settings_deferred = false;
+  if (settings_deferred) return;   // gia' in attesa: un secondo clic non apre due volte
+  if (m_monitoring && !m_transmitting && !m_diskData && !m_automated_test && m_TRperiod > 0.0)
+    {
+      auto const periodMs = qMax<qint64> (1, qRound64 (m_TRperiod * 1000.0));
+      auto const intoPeriod = QDateTime::currentMSecsSinceEpoch () % periodMs;
+      auto const guardMs = qMin<qint64> (4500, periodMs / 2);
+      if (intoPeriod >= periodMs - guardMs)
+        {
+          auto const waitMs = periodMs - intoPeriod + 600;
+          settings_deferred = true;
+          LOG_INFO (QString {"Impostazioni: apertura rimandata di %1 ms (secondo %2 del periodo di %3 s), "
+                             "prima parte la decodifica di questo periodo"}
+                    .arg (waitMs).arg (intoPeriod / 1000.0, 0, 'f', 1).arg (m_TRperiod));
+          showStatusMessage (tr ("Settings open in a moment: the decode of this period starts first"));
+          QTimer::singleShot (int (waitMs), this, [this] {
+            settings_deferred = false;
+            on_actionSettings_triggered ();
+          });
+          return;
+        }
+    }
   inSettings = true;
 
   m_config.read_CALL3_version();
@@ -3987,7 +4036,21 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
   SpecOp nContest0=m_specOp;
   auto psk_on = m_config.spot_to_psk_reporter ();
   auto const superFox0 = m_config.superFox ();
-  if (QDialog::Accepted == m_config.exec ()) {
+  // IC8TEM-Claude (4/12, impostazioni e decodifiche): apertura e chiusura nel log, con il secondo del
+  // periodo, per legare un periodo senza decodifiche a un'apertura delle Impostazioni
+  QElapsedTimer settings_timer;
+  settings_timer.start ();
+  {
+    auto const periodMs = qMax<qint64> (1, qRound64 (qMax (m_TRperiod, 0.001) * 1000.0));
+    LOG_INFO (QString {"Impostazioni: aperte (secondo %1 del periodo, monitor %2, %3)"}
+              .arg ((QDateTime::currentMSecsSinceEpoch () % periodMs) / 1000.0, 0, 'f', 1)
+              .arg (m_monitoring ? "acceso" : "spento").arg (m_mode));
+  }
+  bool const settings_accepted = QDialog::Accepted == m_config.exec ();
+  LOG_INFO (QString {"Impostazioni: chiuse (%1) dopo %2 ms"}
+            .arg (settings_accepted ? "accettate" : "annullate").arg (settings_timer.elapsed ()));
+  settings_timer.restart ();
+  if (settings_accepted) {
     nbmApplyWorkedStyle ();   // scheda Notifiche: gia' lavorato (sfondo, barrato, nascondi)
     nbmApplyWorkedStyle ();   // NBMODES: nominativo per PSKReporter (sottolineato giallo)
     nbmApplyLogFilter ();     // filtro del log come JTDX (nominativo attuale, da data/ora)
@@ -4161,6 +4224,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
     rigFailed = false;
 
     inSettings = false;
+    LOG_INFO (QString {"Impostazioni: applicate in %1 ms"}.arg (settings_timer.elapsed ()));
   } else {
 
     inSettings = false;
