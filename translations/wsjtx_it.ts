@@ -13530,6 +13530,30 @@ Controlla l&apos;antenna</translation>
         <translation>CPU ora = percentuale di un nucleo negli ultimi 2 s (%1 nuclei). Ogni 5 minuti gli stessi valori vanno nel log verboso come righe RISORSE, per i confronti prima/dopo.</translation>
     </message>
     <message>
+        <source>RAM % of PC</source>
+        <translation>RAM % del PC</translation>
+    </message>
+    <message>
+        <source>CPU now (1 core)</source>
+        <translation>CPU ora (1 nucleo)</translation>
+    </message>
+    <message>
+        <source>CPU % of PC</source>
+        <translation>CPU % del PC</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>Totale</translation>
+    </message>
+    <message>
+        <source>RAM % of PC = share of the %1 MB of RAM of this PC; CPU % of PC = share of all %2 cores together (CPU now = percentage of one core in the last 2 s). From %3% the value turns red and the verbose log gets a RISORSE ALLARME line. Every 5 minutes the same values go into the verbose log as RISORSE lines, for before/after comparisons.</source>
+        <translation>RAM % del PC = quota dei %1 MB di RAM di questo PC; CPU % del PC = quota di tutti i %2 nuclei insieme (CPU ora = percentuale di un nucleo negli ultimi 2 s). Dal %3% il valore diventa rosso e nel log verboso compare una riga RISORSE ALLARME. Ogni 5 minuti gli stessi valori vanno nel log verboso come righe RISORSE, per i confronti prima/dopo.</translation>
+    </message>
+    <message>
+        <source>Warning: NBMODES is using %1% of the RAM and %2% of the CPU of this PC (alarm at %3%, see Help › Resources)</source>
+        <translation>Attenzione: NBMODES usa il %1% della RAM e il %2% della CPU di questo PC (allarme al %3%, vedi Aiuto › Risorse)</translation>
+    </message>
+    <message>
         <source>SDR receive source…</source>
         <translation>Sorgente SDR in ricezione…</translation>
     </message>

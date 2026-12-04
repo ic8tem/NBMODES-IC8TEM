@@ -159,6 +159,46 @@
 #include "WSPR/WSPRBandHopping.hpp"
 #include "logbook/AD1CCty.hpp"
 #include "models/DecodeHighlightingModel.hpp"
+
+namespace
+{
+  // IC8TEM-Claude (4/12, risorse in percentuale): CPU di ogni processo in % di UN nucleo rispetto alla lettura
+  // precedente dello stesso chiamante (-1 = prima lettura); 'last' resta del chiamante (verboso, finestra, allarme)
+  QList<double> nbmCpuOneCore (QHash<qint64, QPair<double, qint64>> & last, QList<nbm::ProcessUsage> const& list, qint64 now)
+  {
+    QList<double> cpu;
+    QHash<qint64, QPair<double, qint64>> next;
+    for (auto const& u : list)
+      {
+        double v = -1;
+        if (last.contains (u.pid) && now > last[u.pid].second)
+          v = std::max (0., 100.0 * (u.cpuSeconds - last[u.pid].first) / ((now - last[u.pid].second) / 1000.0));
+        next[u.pid] = {u.cpuSeconds, now};
+        cpu << v;
+      }
+    last = next;   // i processi finiti escono dalla tabella
+    return cpu;
+  }
+
+  // quota del PC: RAM sulla RAM fisica, CPU su tutti i nuclei; CPU non nota se manca il programma stesso
+  nbm::ResourceShare nbmShare (QList<nbm::ProcessUsage> const& list, QList<double> const& cpu, double totalRam)
+  {
+    nbm::ResourceShare s;
+    double ram = 0, c = 0;
+    bool known = !cpu.isEmpty () && cpu.first () >= 0;
+    for (int i = 0; i < list.size (); ++i)
+      {
+        ram += list[i].ramMB;
+        if (i < cpu.size () && cpu[i] >= 0) c += cpu[i];
+      }
+    s.ramPct = totalRam > 0 ? 100. * ram / totalRam : 0;
+    s.cpuPct = known ? c / std::max (1, nbm::cpuCount ()) : -1;
+    return s;
+  }
+
+  QString nbmPct (double v) {return v < 0 ? QStringLiteral ("?") : QString::number (v, 'f', 1);}
+}
+
 extern qint32 g_iptt;
 
 namespace
@@ -2136,6 +2176,35 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     connect (t, &QTimer::timeout, this, [this] {nbmLogResources ();});
     t->start ();
     QTimer::singleShot (90 * 1000, this, [this] {nbmLogResources ();});
+    // IC8TEM-Claude (4/12, richiesta IC8TEM): allarme quando NBMODES e i suoi decoder arrivano al 30% della RAM
+    // o della CPU del PC. Misura ogni 10 s (leggera: una fotografia dei processi), riga nel verboso a ogni
+    // cambio di stato e avviso nella barra di stato; si riarma sotto il 25%
+    {
+      struct AlarmState
+      {
+        QHash<qint64, QPair<double, qint64>> last;
+        nbm::ResourceAlarm alarm;
+      };
+      auto state = std::make_shared<AlarmState> ();
+      auto * a = new QTimer {this};
+      a->setInterval (10 * 1000);
+      connect (a, &QTimer::timeout, this, [this, state] {
+          auto const list = nbm::measureProcesses ();
+          auto const cpu = nbmCpuOneCore (state->last, list, QDateTime::currentMSecsSinceEpoch ());
+          auto const share = nbmShare (list, cpu, nbm::totalRamMB ());
+          bool const wasRam = state->alarm.ramOn (), wasCpu = state->alarm.cpuOn ();
+          auto const lines = state->alarm.update (share);
+          if (lines.isEmpty ()) return;
+          for (auto const& l : lines)
+            LOG_INFO (l.toStdString () << " (RAM " << nbmPct (share.ramPct).toStdString () << "%, CPU "
+                      << nbmPct (share.cpuPct).toStdString () << "%, modo " << m_mode << ")");
+          if ((state->alarm.ramOn () && !wasRam) || (state->alarm.cpuOn () && !wasCpu))
+            statusBar ()->showMessage (tr ("Warning: NBMODES is using %1% of the RAM and %2% of the CPU of this PC "
+                                           "(alarm at %3%, see Help › Resources)")
+                                       .arg (nbmPct (share.ramPct)).arg (nbmPct (share.cpuPct)).arg (int (nbm::ResourceAlarm::kOn)), 60000);
+        });
+      a->start ();
+    }
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_RES_DEMO"))
       QTimer::singleShot (4000, this, [this] {nbmResourcesWindow ();});
   }
@@ -2416,7 +2485,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         auto * h = new QHBoxLayout;
         auto * wl = new QVBoxLayout;
         wl->addWidget (new QLabel {tr ("Wanted (W&P)"), &dlg});
-        auto * wanted = new QPlainTextEdit {nbm::wantedList ().entries.join ('\n'), &dlg};
+        auto const wantedAtOpen = nbm::wantedList ().entries;   // copia per il confronto al Salva
+        auto * wanted = new QPlainTextEdit {wantedAtOpen.join ('\n'), &dlg};
         wl->addWidget (wanted);
         auto * dl = new QVBoxLayout;
         dl->addWidget (new QLabel {tr ("DXpedition"), &dlg});
@@ -2437,7 +2507,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         dlg.resize (520, 380);
         if (dlg.exec () != QDialog::Accepted) return;
         m_settings->setValue ("NBM/WantedClearAtLog", clearAtLog->isChecked ());
+        // IC8TEM-Claude (4/12, JTDX-2): un QSO loggato mentre la finestra era aperta (AutoLog, exec
+        // annidato) puo' aver gia' tolto delle voci: non rimetterle con la copia vecchia del riquadro
+        QStringList goneMeanwhile;
+        for (auto const& e : wantedAtOpen)
+          if (!nbm::wantedList ().entries.contains (e)) goneMeanwhile << e.trimmed ();
         nbm::wantedList ().entries = nbm::CallList::parse (wanted->toPlainText ());
+        for (auto const& e : goneMeanwhile)
+          nbm::wantedList ().entries.removeAll (e);
         nbm::dxpeditionList ().entries = nbm::CallList::parse (dxp->toPlainText ());
         m_settings->setValue ("NBM/Wanted", nbm::wantedList ().entries);
         m_settings->setValue ("NBM/DXpeditions", nbm::dxpeditionList ().entries);
@@ -5901,23 +5978,29 @@ void MainWindow::nbmLogResources ()
 {
   static QHash<qint64, QPair<double, qint64>> last;   // pid -> (CPU s, ms del momento)
   auto const now = QDateTime::currentMSecsSinceEpoch ();
+  auto const list = nbm::measureProcesses ();
+  auto const cpu = nbmCpuOneCore (last, list, now);
+  double const totalRam = nbm::totalRamMB ();
+  int const cores = std::max (1, nbm::cpuCount ());
   QStringList parts;
   double ram = 0, commit = 0;
-  for (auto const& u : nbm::measureProcesses ())
+  for (int i = 0; i < list.size (); ++i)
     {
-      QString cpu {"?"};
-      if (last.contains (u.pid) && now > last[u.pid].second)
-        cpu = QString::number (100.0 * (u.cpuSeconds - last[u.pid].first) / ((now - last[u.pid].second) / 1000.0), 'f', 1);
-      last[u.pid] = {u.cpuSeconds, now};
+      auto const& u = list[i];
       // IC8TEM-Claude (4/12, T1 misura): anche i picchi dall'avvio, per misurare T1
-      parts << QString {"%1 RAM %2 MB impegnata %3 MB picco RAM %4 MB picco impegnata %5 MB CPU %6% thread %7"}
-               .arg (u.name).arg (u.ramMB, 0, 'f', 0).arg (u.commitMB, 0, 'f', 0)
-               .arg (u.peakRamMB, 0, 'f', 0).arg (u.peakCommitMB, 0, 'f', 0).arg (cpu).arg (u.threads);
+      // IC8TEM-Claude (4/12, risorse in percentuale): RAM e CPU anche in % del PC
+      parts << QString {"%1 RAM %2 MB (%3% del PC) impegnata %4 MB picco RAM %5 MB picco impegnata %6 MB CPU %7% di un nucleo (%8% del PC) thread %9"}
+               .arg (u.name).arg (u.ramMB, 0, 'f', 0).arg (nbmPct (totalRam > 0 ? 100. * u.ramMB / totalRam : -1))
+               .arg (u.commitMB, 0, 'f', 0).arg (u.peakRamMB, 0, 'f', 0).arg (u.peakCommitMB, 0, 'f', 0)
+               .arg (nbmPct (cpu[i])).arg (nbmPct (cpu[i] < 0 ? -1 : cpu[i] / cores)).arg (u.threads);
       ram += u.ramMB;
       commit += u.commitMB;
     }
-  LOG_INFO ("RISORSE modo " << m_mode << ", totale RAM " << qRound (ram) << " MB, impegnata " << qRound (commit) << " MB; "
-            << parts.join ("; ") << " (CPU % su un nucleo, " << nbm::cpuCount () << " nuclei)");
+  auto const share = nbmShare (list, cpu, totalRam);
+  LOG_INFO ("RISORSE modo " << m_mode << ", totale RAM " << qRound (ram) << " MB su " << qRound (totalRam) << " MB del PC ("
+            << nbmPct (share.ramPct).toStdString () << "%), CPU " << nbmPct (share.cpuPct).toStdString () << "% del PC, impegnata "
+            << qRound (commit) << " MB; " << parts.join ("; ") << " (" << cores << " nuclei; allarme al "
+            << int (nbm::ResourceAlarm::kOn) << "% del PC)");
 }
 
 void MainWindow::nbmResourcesWindow ()
@@ -5925,40 +6008,68 @@ void MainWindow::nbmResourcesWindow ()
   auto * dlg = new QDialog {this, Qt::Window};
   dlg->setAttribute (Qt::WA_DeleteOnClose);
   dlg->setWindowTitle (tr ("Resources (RAM and CPU)"));
-  dlg->resize (720, 300);
+  dlg->resize (900, 320);
   auto * v = new QVBoxLayout {dlg};
   auto * title = new QLabel {tr ("Resources (RAM and CPU)"), dlg};
   title->setObjectName ("nbmCardTitle");
   v->addWidget (title);
-  auto * table = new QTableWidget {0, 6, dlg};
-  table->setHorizontalHeaderLabels ({tr ("Process"), tr ("RAM in use"), tr ("Committed"), tr ("CPU now"), tr ("CPU total"), tr ("Threads")});
+  // IC8TEM-Claude (4/12, risorse in percentuale): colonne in % del PC e riga del totale; in rosso dal 30%
+  auto * table = new QTableWidget {0, 8, dlg};
+  table->setHorizontalHeaderLabels ({tr ("Process"), tr ("RAM in use"), tr ("RAM % of PC"), tr ("Committed"),
+                                     tr ("CPU now (1 core)"), tr ("CPU % of PC"), tr ("CPU total"), tr ("Threads")});
   table->verticalHeader ()->hide ();
   table->setEditTriggers (QAbstractItemView::NoEditTriggers);
   table->horizontalHeader ()->setSectionResizeMode (0, QHeaderView::Stretch);
   v->addWidget (table, 1);
-  auto * note = new QLabel {tr ("CPU now = percentage of one core in the last 2 s (%1 cores). Every 5 minutes the same values "
-                                "go into the verbose log as RISORSE lines, for before/after comparisons.").arg (nbm::cpuCount ()), dlg};
+  double const totalRam = nbm::totalRamMB ();
+  auto * note = new QLabel {tr ("RAM % of PC = share of the %1 MB of RAM of this PC; CPU % of PC = share of all %2 cores together "
+                                "(CPU now = percentage of one core in the last 2 s). From %3% the value turns red and the verbose "
+                                "log gets a RISORSE ALLARME line. Every 5 minutes the same values go into the verbose log as "
+                                "RISORSE lines, for before/after comparisons.")
+                                .arg (qRound (totalRam)).arg (nbm::cpuCount ()).arg (int (nbm::ResourceAlarm::kOn)), dlg};
   note->setWordWrap (true);
   note->setObjectName ("nbmMuted");
   v->addWidget (note);
   auto * timer = new QTimer {dlg};
-  auto * prev = new QHash<qint64, QPair<double, qint64>>;
-  connect (dlg, &QObject::destroyed, [prev] {delete prev;});
-  auto refresh = [table, prev] {
+  auto prev = std::make_shared<QHash<qint64, QPair<double, qint64>>> ();
+  auto refresh = [table, prev, totalRam] {
       auto const now = QDateTime::currentMSecsSinceEpoch ();
       auto const list = nbm::measureProcesses ();
-      table->setRowCount (list.size ());
+      auto const cpu = nbmCpuOneCore (*prev, list, now);
+      int const cores = std::max (1, nbm::cpuCount ());
+      auto const share = nbmShare (list, cpu, totalRam);
+      table->setRowCount (list.size () + 1);
+      auto put = [table] (int r, QStringList const& cells, QList<double> const& pct, bool bold) {
+          for (int c = 0; c < cells.size (); ++c)
+            {
+              auto * it = new QTableWidgetItem {cells[c]};
+              double const p = c == 2 ? pct.value (0, -1) : c == 5 ? pct.value (1, -1) : -1;
+              if (p >= nbm::ResourceAlarm::kOn) it->setForeground (QColor {"#ff5a5f"});
+              if (bold || p >= nbm::ResourceAlarm::kOn)
+                {
+                  auto f = it->font ();
+                  f.setBold (true);
+                  it->setFont (f);
+                }
+              table->setItem (r, c, it);
+            }
+        };
+      double ram = 0, commit = 0, cpuSec = 0;
+      int threads = 0;
       for (int r = 0; r < list.size (); ++r)
         {
           auto const& u = list[r];
-          QString cpu {"…"};
-          if (prev->contains (u.pid) && now > (*prev)[u.pid].second)
-            cpu = QString::number (100.0 * (u.cpuSeconds - (*prev)[u.pid].first) / ((now - (*prev)[u.pid].second) / 1000.0), 'f', 1) + " %";
-          (*prev)[u.pid] = {u.cpuSeconds, now};
-          QStringList const cells {u.name, QString::number (u.ramMB, 'f', 0) + " MB", QString::number (u.commitMB, 'f', 0) + " MB",
-                                   cpu, QString::number (u.cpuSeconds, 'f', 1) + " s", QString::number (u.threads)};
-          for (int c = 0; c < cells.size (); ++c) table->setItem (r, c, new QTableWidgetItem {cells[c]});
+          double const ramPct = totalRam > 0 ? 100. * u.ramMB / totalRam : -1;
+          double const pcPct = cpu[r] < 0 ? -1 : cpu[r] / cores;
+          put (r, {u.name, QString::number (u.ramMB, 'f', 0) + " MB", ramPct < 0 ? "?" : nbmPct (ramPct) + " %",
+                   QString::number (u.commitMB, 'f', 0) + " MB", cpu[r] < 0 ? QString {"…"} : nbmPct (cpu[r]) + " %",
+                   pcPct < 0 ? QString {"…"} : nbmPct (pcPct) + " %", QString::number (u.cpuSeconds, 'f', 1) + " s",
+                   QString::number (u.threads)}, {ramPct, pcPct}, false);
+          ram += u.ramMB; commit += u.commitMB; cpuSec += u.cpuSeconds; threads += u.threads;
         }
+      put (list.size (), {tr ("Total"), QString::number (ram, 'f', 0) + " MB", nbmPct (share.ramPct) + " %",
+                          QString::number (commit, 'f', 0) + " MB", QString {}, share.cpuPct < 0 ? QString {"…"} : nbmPct (share.cpuPct) + " %",
+                          QString::number (cpuSec, 'f', 1) + " s", QString::number (threads)}, {share.ramPct, share.cpuPct}, true);
     };
   connect (timer, &QTimer::timeout, dlg, refresh);
   refresh ();

@@ -18,6 +18,41 @@ namespace nbm
 {
   int cpuCount () {return QThread::idealThreadCount ();}
 
+  double totalRamMB ()
+  {
+#ifdef Q_OS_WIN
+    MEMORYSTATUSEX m {};
+    m.dwLength = sizeof m;
+    if (GlobalMemoryStatusEx (&m)) return m.ullTotalPhys / 1048576.0;
+    return 0;
+#else
+    long const pages = sysconf (_SC_PHYS_PAGES);
+    long const size = sysconf (_SC_PAGE_SIZE);
+    return pages > 0 && size > 0 ? double (pages) * size / 1048576.0 : 0;
+#endif
+  }
+
+  QStringList ResourceAlarm::update (ResourceShare const& s)
+  {
+    QStringList out;
+    auto step = [&out] (bool & on, double v, char const * what) {
+        if (v < 0) return;
+        if (!on && v >= kOn)
+          {
+            on = true;
+            out << QString::asprintf ("RISORSE ALLARME: %s al %.0f%% del PC (soglia %.0f%%)", what, v, kOn);
+          }
+        else if (on && v < kOff)
+          {
+            on = false;
+            out << QString::asprintf ("RISORSE rientrato: %s al %.0f%% del PC (sotto il %.0f%%)", what, v, kOff);
+          }
+      };
+    step (ram_, s.ramPct, "RAM");
+    step (cpu_, s.cpuPct, "CPU");
+    return out;
+  }
+
 #ifdef Q_OS_WIN
   namespace
   {
