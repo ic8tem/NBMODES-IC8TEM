@@ -135,6 +135,7 @@ namespace nbm
   std::unique_ptr<IqBackend> makeTciIqBackend ();
   std::unique_ptr<IqBackend> makeIcomD3xxBackend ();
   std::unique_ptr<IqBackend> makeSoundIqBackend ();
+  std::unique_ptr<IqBackend> makeRtlTcpBackend ();      // IC8TEM-Claude (5/12, S4)
 
   QStringList iqBackendNames ()
   {
@@ -142,7 +143,7 @@ namespace nbm
 #if defined (Q_OS_WIN)
     names << "extio";
 #endif
-    names << "sdrplay" << "tci" << "ic7610" << "soundiq" << "sdrangel";
+    names << "sdrplay" << "tci" << "ic7610" << "soundiq" << "sdrangel" << "rtl_tcp";
     return names;
   }
 
@@ -157,6 +158,7 @@ namespace nbm
     if (name == "ic7610") return makeIcomD3xxBackend ();
     if (name == "soundiq") return makeSoundIqBackend ();
     if (name == "sdrangel") return makeSdrAngelBackend ();
+    if (name == "rtl_tcp") return makeRtlTcpBackend ();
     return {};
   }
 

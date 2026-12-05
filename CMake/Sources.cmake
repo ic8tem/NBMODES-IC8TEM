@@ -180,6 +180,8 @@ set (wsjtx_CXXSRCS
   Audio/NbmSdrAngel.cpp
   Audio/NbmSdrIcomD3xx.cpp
   Audio/NbmSdrSoundIq.cpp
+  Audio/NbmSdrRtlTcp.cpp
+  Audio/NbmRtlTcp.cpp
   widgets/meterwidget.cpp
   widgets/signalmeter.cpp
   widgets/TxDriveSlider.cpp

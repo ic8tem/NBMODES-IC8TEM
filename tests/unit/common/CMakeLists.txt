@@ -631,6 +631,14 @@ target_link_libraries (test_nbm_multianswer_sim Qt5::Test)
 add_test (NAME test_nbm_multianswer_sim COMMAND test_nbm_multianswer_sim)
 set_tests_properties (test_nbm_multianswer_sim PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (5/12, S4): sorgente SDR rtl_tcp con un finto server rtl_tcp su 127.0.0.1 (niente chiavetta)
+add_executable (test_nbm_rtltcp test_nbm_rtltcp.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmRtlTcp.cpp ${CMAKE_SOURCE_DIR}/lib/nbm_iqchan.cpp)
+target_include_directories (test_nbm_rtltcp PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_rtltcp Qt5::Network Qt5::Test)
+add_test (NAME test_nbm_rtltcp COMMAND test_nbm_rtltcp)
+set_tests_properties (test_nbm_rtltcp PROPERTIES TIMEOUT 60)
+
 # IC8TEM-Claude (5/12, T4): ruolo della stazione CQ/TEST/UP/QSO dai messaggi FT8/FT4 (idea VKVSkimmer)
 add_executable (test_nbm_station_role test_nbm_station_role.cpp)
 target_include_directories (test_nbm_station_role PRIVATE ${CMAKE_SOURCE_DIR})

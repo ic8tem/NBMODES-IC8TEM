@@ -43,7 +43,8 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 | L4 | manuale in tutte le lingue | 0% | — | — |
 | T3 | misura RAM/CPU dei 3 modi banda larga | 0% | — | — |
 | T4 | idee VKVSkimmer | 100% (chiusa) | colonna «Ruolo» (CQ/TEST/UP/QSO) nei DX sentiti da vedere con l'SDR; le altre idee in «T4 – idee VKVSkimmer rimaste» | commit T4 del 5/12, non ancora in build |
-| S3/S4/S6 | sorgenti SDR aggiuntive (SoapySDR, rtl_tcp…) | 0% | dopo il 4/12 | — |
+| S4 rtl_tcp | sorgente SDR rtl_tcp (chiavette RTL-SDR via rete) | 90% | prova con una chiavetta RTL-SDR e rtl_tcp; nome leggibile nell'elenco Sorgente (oggi «rtl_tcp») | commit S4 del 5/12, non ancora in build |
+| S3/S6 | sorgenti SDR aggiuntive (SoapySDR, OpenHPSDR, SpyServer, KiwiSDR…) | 0% | dopo il 4/12 | — |
 
 ### B. Finiti in codifica (100%), da collaudare in radio
 | Commit | Descrizione | Build | RX | TX |
@@ -191,7 +192,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | N6 canali dell'ascolto a banda larga | 90% | 90% | 1.0.4: un neurone sullo spettro di ogni canale (occupazione, picco, persistenza), impara da solo dalle decodifiche; decodifica prima i canali con segnale e salta quelli vuoti quando il PC non sta al passo (1 su 5 lo prova lo stesso); sui WAV: segnale 0,99, rumore 0,01, scariche 0,25; 10% = prova con l'SDR |
 | T3 segnalazione DX multimodo HF | 0% | 0% | — |
 | T4 idee VKVSkimmer | 100% | 100% | 5/12: resoconto letto; fatta l'idea del ruolo della stazione (colonna «Ruolo» CQ/TEST/UP/QSO nei DX sentiti, chi chiama resta tale per 10 minuti, test_nbm_station_role); le altre idee assegnate a T3, N2, T1, T2, V4 nella sezione «T4 – idee VKVSkimmer rimaste» |
-| S3, S4, S6 SoapySDR, librerie dirette, OpenHPSDR; rtl_tcp/SpyServer/KiwiSDR | 0% | 0% | dopo il 4/12 |
+| S3, S4, S6 SoapySDR, librerie dirette, OpenHPSDR; rtl_tcp/SpyServer/KiwiSDR | 15% | 15% | 5/12: rtl_tcp fatto (Audio/NbmRtlTcp.*, test_nbm_rtltcp con un finto server rtl_tcp); il resto dopo il 4/12 |
 | U7 avviso «mi chiama» nel riquadro TX (bozzetto MiChiama, da approvare) | 0% | 0% | |
 | D10 Decodium (Qt6) nella fase tardiva | 90% | 90% | 1.0.7: jt9 di Decodium 94c6f44 compilato a parte con Qt6 dalla CI (cartella decodium, Hamlib 4.6.5 compilato apposta), terza fonte della fase tardiva FT8/FT4, regolatore proprio; Windows 7: non parte (Qt6), la fase tardiva va avanti con beta8 e MSHV; 10% = prova in aria |
 | C16 Gia' lavorati per gruppi di bande (HF 1,8-28 MHz / VHF-up da 50 MHz), richiesta 2/12 08:39 | 100% | 100% | 1.1.0: casella nel riquadro Filtri «Lavorato = tutto il gruppo di bande»: un nominativo lavorato su una banda del gruppo vale come lavorato su tutte (Nascondi/Ignora gia' lavorati, colori nuovo nominativo); da 50 MHz in su non si sovrappone a DXCC e quadrati (2/12 09:56: DXCC o quadrato nuovo sulla banda = resta da lavorare); 8 m resta banda per banda; 5/12 provato col log vero (test_nbm_worked_group_reallog, log da NBM_C16_REAL_ADIF, mai nel repository): 55.623 QSO / 26.927 nominativi, 1.831.036 casi (tutto l'HF, 8 m, 6/4/2 m, 70/23 cm, 630 m; con e senza locatore; opzione spenta e accesa) tutti uguali all'oracolo; 447.330 diventano «lavorato» per gruppo, 256 restano nuovi per la guardia VHF-up; minuscole, banda vuota, /P /M /QRP EA8/ (221.272 casi) e righe verbose (307) tutti corretti. Nel verboso vero l'opzione risulta sempre spenta (7 avvii): nessuna decisione in aria da controllare |
@@ -267,7 +268,7 @@ WAV tutte le configurazioni una dopo l'altra, ripetuta se nel frattempo partiva 
 
 | T3 | misura RAM/CPU dei tre modi a banda larga insieme | 0% | 0% | no | no |
 | T4 | idee VKVSkimmer: ruolo CQ/TEST/UP/QSO nei DX sentiti (5/12) | 100% | 100% | sì | no |
-| S3/S4/S6 | sorgenti SDR aggiuntive | 0% | 0% | sì³ | no |
+| S3/S4/S6 | sorgenti SDR aggiuntive (rtl_tcp fatto il 5/12) | 15% | 15% | sì³ | no |
 | U7 | «Mi chiama» (già fatto in area U1-U7? da riverificare) | 0% | 0% | no | no |
 | Layout | layout della finestra principale (bozzetto 3/12): striscia pillole + card comprimibili — FATTO (1.3.0; due layout alternativi nella 1.3.1) | 100% | 100% | no | no |
 | AGC−60 | ripiego AGC −60 dB quando non si cambia via CAT — FATTO (a1c51f3; slider per banda nella 1.3.0) | 100% | 100% | no⁴ | no |
@@ -332,7 +333,7 @@ Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno
 | Prestazioni (P1-P2, T1) | T1 primo giro fatto (GUI -40 MB); secondo giro sul PC vero | 80% |
 | Reti neurali (N1, N2, N5, N6) | N1 100% (due reti, 48/60 come il periodo intero con il 4% della CPU); N2 FT8/FT4 90% (manca la prova sul campo con JTDX); N5 MS 15% (in simulazione FSK441 quasi senza false: servono disturbi o registrazioni vere); N6 0% | 50% |
 | Ascolto a banda larga e DX (T2, T3, T4) | T2 80% (manca la segnalazione); T3 0% (misura RAM/CPU dei tre modi insieme); T4 0% | 30% |
-| Sorgenti SDR (S1-S8) | S1, S2, S5 fatte; S3, S4, S6, S7 dopo il 4/12 | 45% |
+| Sorgenti SDR (S1-S8) | S1, S2, S5 fatte; rtl_tcp fatto il 5/12; S3, S6 e il resto di S4/S7 dopo il 4/12 | 50% |
 | Richieste del 30/11 (W, U, A, R10, X7, X8, G19) | A2-A5, U1, R10, X7 fatte; W1 Caccia fatta (da provare sul campo); W2, G19 da decidere; X8 in attesa | 80% |
 | **Totale (media delle aree)** | | **circa 65%** |
 
@@ -620,7 +621,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | S4 | Librerie dirette dove servono: librtlsdr, libairspy / libairspyhf (Airspy HF+), libhackrf, LimeSuite, libiio (PlutoSDR), UHD (USRP) | NON ANCORA – dopo 4/12 |
 | S5 | ExtIO (Windows, DLL di HDSDR), compresa l'uscita I/Q dell'IC-7610 con la DLL Icom (non inclusa nell'installer); anticipata su richiesta del 29/11. Valutare anche la lettura diretta della porta [USB 2] dell'IC-7610 con il driver FTDI D3XX del pacchetto Icom (senza ExtIO, anche su Linux) e l'IC-7760, come fa VKVSkimmer di F5VKV | FATTO rc4b (ExtIO Windows, formati 16/24/32 bit e float, SetHWLO per risintonizzare); da provare con la DLL Icom dell'IC-7610; D3XX diretto e IC-7760 dopo |
 | S6 | Protocollo OpenHPSDR 1 e 2 (ANAN, Hermes-Lite 2) senza passare da Thetis | NON ANCORA – dopo 4/12 |
-| S7 | Sorgenti di rete: rtl_tcp, SpyServer (Airspy), KiwiSDR (websocket, anche per l'ascolto remoto delle spedizioni), API REST di SDRangel (popup 9) | NON ANCORA – dopo 4/12 |
+| S7 | Sorgenti di rete: rtl_tcp, SpyServer (Airspy), KiwiSDR (websocket, anche per l'ascolto remoto delle spedizioni), API REST di SDRangel (popup 9) | rtl_tcp FATTO 5/12: sorgente «rtl_tcp» in File › Sorgente SDR, indirizzo e opzioni nel campo «File o DLL» (vuoto = 127.0.0.1:1234 con guadagno automatico; es. «192.168.1.20:1234 gain=30 ppm=-2 agc=0 direct=2»); frequenza di campionamento portata a un valore accettato dalla chiavetta (240000 per 48-192 kHz, 960000 per 384-768 kHz, 0,9-2,4 MS/s cosi' com'e'); connessione in un thread proprio, riconnessione da sola, dati oltre 0,5 s di ritardo scartati (l'FT8 vuole l'orario giusto); provato senza chiavetta con un finto server (test_nbm_rtltcp: comandi, tono, nuova frequenza, riconnessione); da provare con una chiavetta vera. Nell'elenco Sorgente compare come «rtl_tcp»: la descrizione si aggiunge in nbmSdrDialog (mainwindow_nbmlayout.cpp). SpyServer e KiwiSDR NON ANCORA |
 | S8 | Decisione 29/11: gli SDR comandabili direttamente li serve NBMODES, gli altri si comandano con SDRangel; scritto in README, Informazioni su, dialogo Sorgente SDR e note delle versioni. Censimento degli apparecchi (soprattutto solo ricezione) che possono fare da canale secondario (richiesta del 29/11): docs/CENSIMENTO-RICEVITORI.md; S8b ponte a 32 bit per le ExtIO (NBMODES e' a 64 bit, le ExtIO per HDSDR quasi tutte a 32 bit); SDRangel via API come ponte per i dispositivi che supporta (non carica le ExtIO) | IN CORSO: censimento scritto il 29/11; IC-7610 diretto (D3XX) fatto in nbm-base |
 | T4 | Idee da VKVSkimmer di F5VKV (29/11): controllo dei nominativi con cty.dat e Super Check Partial oltre a CALL3 (per T3 e N2); decoder neurale con un secondo parere classico (come DeepCW + Viterbi, per N1/N2); cluster telnet locale con le segnalazioni di T3 per N1MM, DXLog, QLog. Niente invio alla RBN | CHIUSA 5/12: fatta la colonna «Ruolo» (CQ/TEST/UP/QSO) nei DX sentiti; le altre idee, anche quelle di questa riga, nella sezione «T4 – idee VKVSkimmer rimaste» (con T3, N1, N2) |
 

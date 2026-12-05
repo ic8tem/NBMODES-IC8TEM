@@ -17778,6 +17778,11 @@ Controlla l&apos;antenna</translation>
         <translation>SDRangel: porta UDP %1 occupata (%2)</translation>
     </message>
     <message>
+        <location filename="../Audio/NbmRtlTcp.cpp" line="101"/>
+        <source>rtl_tcp: cannot read «%1» (example: 127.0.0.1:1234 gain=30 ppm=0 agc=0 direct=0)</source>
+        <translation>rtl_tcp: non riesco a leggere «%1» (esempio: 127.0.0.1:1234 gain=30 ppm=0 agc=0 direct=0)</translation>
+    </message>
+    <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="154"/>
         <source>SDRangel running (API %1%2)</source>
         <translation>SDRangel avviato (API %1%2)</translation>
