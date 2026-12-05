@@ -27,6 +27,10 @@ struct QsoLogData
   QString contestName;
   bool individualContestName {false};
   bool superFox {false};
+  // IC8TEM-Claude (5/12, V9): coppia crossband attiva: dialFreq e' la salita (TX), freqRx la
+  // discesa (RX) e satName il satellite (vuoto per lo split 160 m); 0 = QSO normale
+  Radio::Frequency freqRx {0};
+  QString satName;
 };
 
 #endif

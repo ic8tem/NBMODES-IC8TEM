@@ -64,6 +64,14 @@ private:
   QString m_comments_temp = "";
   QsoLogData m_data;
   QString m_freqRx;
+  // IC8TEM-Claude (5/12, V9): valori di propagazione, satellite e frequenza RX prima del
+  // riempimento automatico di un QSO crossband: rimessi alla chiusura, cosi' i QSO normali
+  // successivi (e le impostazioni salvate) non ereditano SAT/QO-100/FREQ_RX
+  bool m_xbFilled {false};
+  int m_xbProp {-1};
+  int m_xbSat {-1};
+  QString m_xbFreqRxText;
+  QString m_xbFreqRx;
 };
 
 #endif // LogQSO_H

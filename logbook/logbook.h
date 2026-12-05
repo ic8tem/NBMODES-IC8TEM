@@ -44,12 +44,24 @@ public:
   // QSOs made on one of days (UTC) when the set is not empty.
   bool call_worked_on_band (QString const& call, QString const& band, QSet<QDate> const& days) const
   {
-    return worked_before_.call_worked_on_days (call, QString {}, band, days);
+    return worked_before_.call_worked_on_days (call, QString {}, alert_band (band), days);
   }
   // Number of different calls worked on band (any mode), as above.
   int calls_worked_on_band (QString const& band, QSet<QDate> const& days) const
   {
-    return worked_before_.calls_worked_on_days (band, days);
+    return worked_before_.calls_worked_on_days (alert_band (band), days);
+  }
+  // IC8TEM-Claude (5/12, V9): con una coppia crossband attiva i QSO si registrano sulla banda di
+  // salita (13cm per QO-100): gia' lavorato, nuova banda e colori si cercano li', non sulla banda
+  // di ricezione (3cm). from vuoto = nessuna sostituzione (sempre, senza crossband).
+  void set_band_alias (QString const& from, QString const& to)
+  {
+    alias_from_ = to.isEmpty () ? QString {} : from;
+    alias_to_ = to;
+  }
+  QString const& alert_band (QString const& band) const
+  {
+    return !alias_from_.isEmpty () && band == alias_from_ ? alias_to_ : band;
   }
   void rescan ();
   // 1.1.0: «gia' lavorato» per gruppi di bande (HF 1,8-28 MHz, VHF-up da 50 MHz): un nominativo lavorato su una
@@ -81,7 +93,8 @@ public:
                         QString const& m_myGrid, QString const& m_txPower, QString const& operator_call,
                         QString const& xSent, QString const& xRcvd, QString const& propmode,
                         QString const& satellite, QString const& satmode, QString const& freqRx,
-                        SpecialOperatingActivity activity);
+                        SpecialOperatingActivity activity,
+                        QString const& bandRx = QString {});   // IC8TEM-Claude (5/12, V9): BAND_RX
 
   QString const cty_version() const;
 
@@ -98,6 +111,8 @@ private:
   QScopedPointer<CabrilloLog> contest_log_;
   QScopedPointer<Multiplier> mutable multiplier_;
   QScopedPointer<FoxLog> fox_log_;
+  QString alias_from_;   // V9: banda di ricezione della coppia crossband
+  QString alias_to_;     // V9: banda di salita
 };
 
 #endif

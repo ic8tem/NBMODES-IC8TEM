@@ -206,6 +206,19 @@ QsoLogData MainWindow::captureLogQso ()
   data.dateTimeOn = m_dateTimeQSOOn;
   data.dateTimeOff = qMax (data.dateTimeOn, QDateTime::currentDateTimeUtc ());
   data.dialFreq = m_operatingFrequency.rx () + ui->TxFreqSpinBox->value ();
+  // IC8TEM-Claude (5/12, V9): coppia crossband attiva: FREQ/BAND = salita (come vuole LoTW per
+  // QO-100: 2400 MHz, 13cm), FREQ_RX/BAND_RX = discesa, SAT_NAME/PROP_MODE SAT per i satelliti
+  if (nbmCrossbandEngaged ())
+    {
+      auto const up = nbm::crossband::uplink (m_nbmXband, qint64 (m_operatingFrequency.rx ()),
+                                              ui->TxFreqSpinBox->value ());
+      if (up > 0)
+        {
+          data.freqRx = data.dialFreq;
+          data.dialFreq = Frequency (up);
+          data.satName = m_nbmXband.satName;
+        }
+    }
   data.noSuffix = m_noSuffix;
   data.xSent = m_xSent;
   data.xRcvd = m_xRcvd;

@@ -1153,6 +1153,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   ui->labDialFreq->setCursor (Qt::PointingHandCursor);
   ui->labDialFreq->setToolTip (tr ("Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Left click on a digit lowers it by one, right click raises it."));
   info->addWidget (ui->labDialFreq);
+  // IC8TEM-Claude (5/12, B2): con una coppia crossband, sotto la frequenza (RX) la frequenza di TX
+  if (!m_nbmXbandLabel)
+    {
+      m_nbmXbandLabel = new QLabel {qso};
+      m_nbmXbandLabel->setObjectName ("nbmCrossbandLabel");
+      m_nbmXbandLabel->hide ();
+      info->addWidget (m_nbmXbandLabel);
+    }
   // orario UTC e periodo come JTDX: barra del periodo con pari/dispari e secondi che restano;
   // verde se e' il periodo in cui trasmetto, grigia se ascolto
   {
@@ -2740,6 +2748,15 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     alc->setChecked (m_settings->value ("NBM/AlcAuto", true).toBool ());
     connect (alc, &QAction::toggled, this, [this] (bool on) {m_settings->setValue ("NBM/AlcAuto", on);});
     ui->menuTools->addAction (alc);
+  }
+
+  // IC8TEM-Claude (5/12, B2): coppie RX/TX crossband (QO-100, RS-44, 160 m Asia), spente di serie
+  {
+    auto * act = new QAction {tr ("Crossband RX/TX (satellites, split)..."), this};
+    act->setToolTip (tr ("Receive and transmit on different bands: QO-100, RS-44, 160 m Asia split or a custom pair."));
+    connect (act, &QAction::triggered, this, &MainWindow::nbmCrossbandOpenDialog);
+    ui->menuTools->addAction (act);
+    QTimer::singleShot (0, this, [this] {nbmCrossbandReload (false, false);});
   }
 
   // G2: finestra Spettro come nel bozzetto; i comandi di WSJT-X si riaprono da Vista
@@ -5863,8 +5880,15 @@ void MainWindow::nbmShowPileup (QStringList const& rows)
 bool MainWindow::nbmTxLimitsOk ()
 {
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && !qEnvironmentVariableIsSet ("NBM_TXLIMIT_DEMO")) return true;
-  qint64 const nominal = qint64 (m_operatingFrequency.rx ());
-  qint64 const real = nominal + ui->TxFreqSpinBox->value ();
+  // IC8TEM-Claude (5/12, B2): con la coppia crossband i limiti sono quelli della banda di salita
+  bool const xband = nbmCrossbandEngaged ();
+  qint64 const rxDial = qint64 (m_operatingFrequency.rx ());
+  qint64 const nominal = xband
+    ? nbm::crossband::txDial (m_nbmXband, rxDial, qint64 (m_operatingFrequency.audioOffset ())) : rxDial;
+  qint64 const real = xband
+    ? nbm::crossband::uplink (m_nbmXband, rxDial, ui->TxFreqSpinBox->value ())
+    : nominal + ui->TxFreqSpinBox->value ();
+  if (xband && (nominal <= 0 || real <= 0)) return true;   // rifiutata poi da nbmCrossbandTxOk
   auto * bands = m_config.bands ();
   auto const band = bands->find (Frequency (nominal));
   if (band.isEmpty () || band == Bands::oob ()) return true;

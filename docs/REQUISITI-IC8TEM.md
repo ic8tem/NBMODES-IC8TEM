@@ -32,7 +32,7 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 | D10 | Decodium (Qt6) fase tardiva | 90% | prova in aria (non parte su Win7) | — |
 | L2a | lingue da WSJT-X/JTDX/MSHV: 14 WSJT-X + 8 nuove da JTDX (fr, pt, pt_BR, sv, tr, et, hr, lv; parziali) in 9047d929d; lupdate protetto su tutte le 22 in 5b49ed13b (revisione: testi di T()/TR::tr ora in tutte le lingue, voci morte lasciate vanished, 33 voci italiane ancora fuori da lupdate); MSHV verificato (nulla di compatibile) | 90% | manca solo qtbase: serve il pacchetto MSYS2 mingw-w64-ucrt-x86_64-qt5-translations (lo installa IC8TEM), poi una build | 1.3.4-local (6897c0f48); 5b49ed13b non ancora in build |
 | N5 | falsi nei modi MS | 15% | WAV MS reali con false decodifiche | — |
-| B2 | crossband RX/TX (QO-100/RS-44) | 10% | meccanismo split/transverter | — |
+| B2 | crossband RX/TX (QO-100/RS-44/160m Asia) + V9 log LoTW | 90% | prova in aria (QO-100 con transverter/LNB; RS-44 in LSB) | commit B2/V9 del 5/12, non ancora in build |
 | #12 | riconoscitore MS a-priori | 5% | WAV veri (piano approvato) | — |
 | G5 | Impostazioni in stile bozzetto | 0% | bozzetto da disegnare | — |
 | U7 | «Mi chiama» nel riquadro TX | 0% | bozzetto da approvare | — |
@@ -180,7 +180,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | S8 IC-7610 diretto (D3XX) e censimento | 70% | 70% | rc4c |
 | X8 collaboratori l-papadopol e IZ0JNY | 50% | — | IN CODA (3/12): i collaboratori non rispondono; ripreso quando confermano su GitHub |
 | B1 bande nuove (dial singolo) | 95% | 95% | 60/40/70 MHz in elenco; 4m FT4 70194 aggiunto 3/12 (compilato dalla 1.2.2, 6b795ed4b) |
-| B2 coppie RX/TX crossband | 10% | 0% | frequenze note (QO-100, RS-44, 160m Asia); serve meccanismo split/transverter |
+| B2 coppie RX/TX crossband | 90% | 0% | FATTO 5/12: Strumenti › Crossband RX/TX (QO-100 FT8/FT4, RS-44 invertente, 160m Asia, personale), TX = f(RX) sul percorso split; manca la prova in aria |
 | N5 decodifiche false nei modi MS | 15% | 0% | servono registrazioni vere dei modi MS con false decodifiche; in 1.0.1 se arrivano i WAV |
 | G5 Impostazioni nello stile dei bozzetti | 0% | 0% | il bozzetto non esiste: va disegnato |
 | R6 elenco radio WSJT-X+JTDX+MSHV, driver nativi | 0% | 0% | — |
@@ -303,7 +303,7 @@ Fusione dei commit a lettera e a numero, dal più completo al meno. «Coll.» = 
 | 90% | #14 audit formattazione Impostazioni (46f048a + audit 4/12) | no | render verificato (NBM_DUMP_TABS) + prova a vista |
 | 50% | X8 collaboratori | no | serve conferma GitHub |
 | 15% | N5 falsi modi MS | sì | servono WAV MS veri |
-| 10% | B2 coppie RX/TX crossband | sì | serve meccanismo split/transverter |
+| 90% | B2 coppie RX/TX crossband (+V9) | sì | prova in aria con split su bande diverse |
 | 5% | #12 riconoscitore MS a-priori | sì | piano approvato |
 | 100% | **#9 validazione PSKReporter** (su richiesta, throttle 10 min, ✓PSK) | sì | FATTO, compilato (1.2.3 a1c51f3, 1.3.0 e tutte le 1.3.x); resta la prova in aria |
 | 100% | **#8 chat KST** (client telnet + finestra 3 pannelli + indicatori) | sì | FATTO, compilato (1.2.3 a1c51f3, 1.3.0 e tutte le 1.3.x); resta la prova in aria |
@@ -537,7 +537,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | # | Requisito | Stato |
 |---|-----------|-------|
 | B1 | Bande a dial singolo (voci semplici in FrequencyList.cpp). **60m (5 MHz)**: 5357 FT8/FT4 default — GIA' PRESENTE (riga 112). **8m (40 MHz)**: 40680 FT8 default, 40662 WSPR, 40680 FT4 — GIA' PRESENTE (commit 1/12, righe 320-323); IC8TEM: «solo quando attivata dal ministero, quindi inseriscila» → inserita come default. **4m (70 MHz)**: 70154 FT8 R1 default GIA' PRESENTE; MSK144 70230 R1 GIA' PRESENTE; **70194 FT4 R1 AGGIUNTO 3/12** (non-default, da EUROPEAN_SUGGESTED_FREQUENCIES). | FATTO (compilato dalla 1.2.2, 6b795ed4b; resta solo la prova in aria) |
-| B2 | Coppie RX/TX crossband (RX e TX su bande diverse → serve meccanismo split/transverter separato, NON una voce di lista). **QO-100** (non-invertente, offset +8089,500 MHz): FT8 TX 2400,040 / RX 10489,540; FT4 TX 2400,044 / RX 10489,544. **RS-44** (invertente): up 145,935-995 / down 435,610-670. **160m Asia/Corea** (split): TX 1840 / RX 1908. Logging QO-100 → vedi V9. | NON ANCORA (serve meccanismo split) |
+| B2 | Coppie RX/TX crossband (RX e TX su bande diverse → serve meccanismo split/transverter separato, NON una voce di lista). **QO-100** (non-invertente, offset +8089,500 MHz): FT8 TX 2400,040 / RX 10489,540; FT4 TX 2400,044 / RX 10489,544. **RS-44** (invertente): up 145,935-995 / down 435,610-670. **160m Asia/Corea** (split): TX 1840 / RX 1908. Logging QO-100 → vedi V9. | FATTO 5/12 (da provare in aria): Strumenti › «Crossband RX/TX (satelliti, split)...» sceglie la coppia (spenta di serie). La coppia vale solo con il dial RX nella sua finestra (QO-100 10489,500-10490,000; RS-44 435,610-670; 160m 1905-1912 kHz): allora il dial TX = f(dial RX + XIT) va alla radio sul percorso TX dello split (Rig o Fake It), f = +valore (QO-100 -8089,5 MHz, 160m -68 kHz) o somma - x (RS-44, 581,605 MHz, salita in LSB: serve Modo «Nessuno»). Offset di transverter/upconverter/LNB = quelli per banda di Impostazioni › Frequenze (RX sulla banda di discesa, TX su quella di salita, R5); correzione RX per coppia (deriva LNB) col meccanismo del Doppler. Sotto la frequenza «⇄ TX ... MHz» (arancione se la TX sarebbe rifiutata). TX solo dal solito Abilita TX/Tune; rifiutata (registro + riquadro rosso) senza split, con la radio non sul dial TX calcolato o in attesa di recupero, salita fuori trasponder, RS-44 col modo via CAT; anche a PTT gia' premuto. Doppler della Luna (Astro) e «CQ su frequenza di chiamata» spenti finche' la coppia e' attiva. Test: test_nbm_crossband. |
 
 ## Errori, log, avvio
 | # | Requisito | Stato |
@@ -685,7 +685,7 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
 | # | Requisito | Stato |
 |---|-----------|-------|
 | V8 | Club Log: scarico dello stato DXCC (tutti i log dell'utente su Club Log) e avvisi per ATNO, nuova banda, nuova banda+modo, con notifica sul desktop e su Telegram (bot e chat dell'utente; chiave API di Club Log e token Telegram nel portachiavi del sistema) | NON ANCORA |
-| V9 | QO-100 nel log come lo vuole LoTW: FREQ e BAND = salita (2400 MHz, 13cm), FREQ_RX e BAND_RX = discesa (10489 MHz, 3cm), PROP_MODE SAT, SAT_NAME QO-100; nuova banda, avvisi e colori calcolati sulla salita (13cm), non sulla discesa | NON ANCORA (oggi PROP_MODE e SAT_NAME si leggono solo nell'EME Cabrillo) |
+| V9 | QO-100 nel log come lo vuole LoTW: FREQ e BAND = salita (2400 MHz, 13cm), FREQ_RX e BAND_RX = discesa (10489 MHz, 3cm), PROP_MODE SAT, SAT_NAME QO-100; nuova banda, avvisi e colori calcolati sulla salita (13cm), non sulla discesa | FATTO 5/12 con B2 (da provare in aria): con la coppia crossband attiva il QSO va nel log con FREQ/BAND della salita, FREQ_RX/BAND_RX della discesa, PROP_MODE SAT e SAT_NAME (finestra Log QSO gia' compilata, modificabile; dopo il QSO tornano i valori di prima); gia' lavorati, nuova banda, stato/prefisso per banda e colori per banda calcolati sulla banda di salita (LogBook::alert_band). Senza crossband nessun cambiamento (niente BAND_RX). |
 | V10 | Zone «*» di cty.dat (solo WAE: IT9, IG9, IH9, GM/s, 4U1V...) contate come il loro DXCC (Italia ecc.) per «nuovo DXCC», avvisi e colori | PROBABILMENTE GIA' COSI' (AD1CCty separa le viste DXCC e WAE): aggiungere un test con IT9, IG9 e IH9 |
 | V11 | Niente doppio log automatico: lo stesso nominativo, banda e modo entro 10 minuti si registra una volta sola (chi non ha sentito l'RR73 e ripete R+rapporto); il pulsante Log QSO registra sempre | PARZIALE (solo nella Caccia W1) |
 

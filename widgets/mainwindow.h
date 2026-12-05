@@ -201,6 +201,7 @@ class Cloudlog;
 #include "QsoCompletion.hpp"
 #include <deque>
 #include "logbook/NbmFilters.hpp"
+#include "NbmCrossband.hpp"   // IC8TEM-Claude (5/12, B2)
 
 #ifdef WIN32
 class MMTTYIF;
@@ -1724,6 +1725,22 @@ private:
   void nbmWriteDriftConfig ();   // D2
   void nbmShowPileup (QStringList const& rows);   // D3
   bool nbmTxLimitsOk ();   // G4 popup 8: true = trasmetti
+  // IC8TEM-Claude (5/12, B2): coppia crossband RX/TX (QO-100, RS-44, 160 m Asia), vedi NbmCrossband.hpp
+  bool m_nbmXbandOn {false};                 // coppia scelta in Strumenti › Crossband RX/TX
+  nbm::crossband::Profile m_nbmXband;
+  qint64 m_nbmXbandRxCorr {0};               // correzione RX (deriva LNB), Hz
+  QLabel * m_nbmXbandLabel {nullptr};        // «TX ... MHz» sotto la frequenza
+  QString m_nbmXbandLastRefusal;             // per non ripetere lo stesso avviso...
+  qint64 m_nbmXbandLastRefusalMs {0};        // ...entro pochi secondi
+  bool m_nbmXbandWasEngaged {false};         // per riapplicare correzione e TX quando si entra/esce
+  qint64 m_nbmDopplerRx {0}, m_nbmDopplerTx {0};   // correzioni Doppler (Astro) senza quella della coppia
+  void nbmCrossbandReload (bool fromDialog, bool goToRx = false);   // rilegge NBM/Crossband/... e riapplica
+  bool nbmCrossbandEngaged () const;         // coppia scelta e dial RX nella sua finestra
+  QString nbmCrossbandRefusal (qint64 tolerance = 0) const;   // "" = la TX puo' partire
+  bool nbmCrossbandTxOk (bool starting);     // false = TX rifiutata (registro + avviso)
+  void nbmCrossbandUpdateLabel ();
+  void nbmSetDesiredCorrection (qint64 rx, qint64 tx);   // Doppler + correzione RX della coppia
+  void nbmCrossbandOpenDialog ();            // Strumenti › Crossband RX/TX
   void nbmAlc (Transceiver::TransceiverState const&);   // R4: ALC letto, Vol TX abbassato se l'ALC lavora
   unsigned m_nbmAlc {0};
   int m_nbmPowerW {0};

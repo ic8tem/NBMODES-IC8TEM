@@ -113,8 +113,10 @@ void LogBook::match_exact (QString const& call, QString const& mode_to_check, QS
                            AD1CCty::Record const& looked_up,
                            bool& callB4, bool& countryB4, bool& gridB4,
                            bool& continentB4, bool& CQZoneB4, bool& ITUZoneB4,
-                           QString const& band) const
+                           QString const& requestedBand) const
 {
+  // IC8TEM-Claude (5/12, V9): banda di salita se c'e' una coppia crossband attiva (alias vuoto: la stessa)
+  auto const& band = alert_band (requestedBand);
   callB4 = false;
   gridB4 = false;
   countryB4 = true;
@@ -215,7 +217,7 @@ QByteArray LogBook::QSOToADIF (QString const& hisCall, QString const& hisGrid, Q
                                QString const& myGrid, QString const& txPower, QString const& operator_call,
                                QString const& xSent, QString const& xRcvd, QString const& propmode,
                                QString const& satellite, QString const& satmode, QString const& freqRx,
-                               SpecialOperatingActivity activity)
+                               SpecialOperatingActivity activity, QString const& bandRx)
 {
   auto contest = AdifQso::Contest::None;
   switch (activity)
@@ -231,7 +233,7 @@ QByteArray LogBook::QSOToADIF (QString const& hisCall, QString const& hisGrid, Q
     }
   return AdifQso::to_adif (hisCall, hisGrid, mode, rptSent, rptRcvd, dateTimeOn, dateTimeOff,
                            band, comments, name, strDialFreq, myCall, myGrid, txPower, operator_call,
-                           xSent, xRcvd, propmode, satellite, satmode, freqRx, contest);
+                           xSent, xRcvd, propmode, satellite, satmode, freqRx, contest, bandRx);
 }
 
 CabrilloLog * LogBook::contest_log ()

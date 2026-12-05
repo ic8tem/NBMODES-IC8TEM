@@ -26,7 +26,8 @@ namespace AdifQso
                       QString const& myGrid, QString const& txPower, QString const& operator_call,
                       QString const& xSent, QString const& xRcvd, QString const& propmode,
                       QString const& satellite, QString const& satmode, QString const& freqRx,
-                      Contest contest);
+                      Contest contest,
+                      QString const& bandRx = QString {});   // IC8TEM-Claude (5/12, V9): BAND_RX (solo se non vuota)
 }
 
 #endif // WSJTX_LOGBOOK_ADIFQSO_HPP

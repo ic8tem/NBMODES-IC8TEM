@@ -142,6 +142,14 @@ bool MainWindow::prepareAutoTxEnable (TxControlOrigin origin, TxEnableIntent int
   if (!canEnableAutoTx (origin, intent)) return false;
   // NBMODES (G4 popup 8): avviso se la TX cade fuori dai limiti impostati per la banda
   if (origin == TxControlOrigin::Local && !nbmTxLimitsOk ()) return false;
+  // IC8TEM-Claude (5/12, B2): coppia crossband attiva senza split: Abilita TX non si accende
+  if (nbmCrossbandEngaged () && !m_config.split_mode ())
+    {
+      LOG_WARN ("Crossband " << m_nbmXband.name.toStdString () << ": Abilita TX rifiutato, manca lo Split operation");
+      nbmShowError (tr ("Crossband: transmission refused"),
+                    tr ("Split operation is off (Settings › Radio): with a crossband pair RX and TX must be sent to the rig separately."));
+      return false;
+    }
   cancelRigTune ();
   if (m_config.prepare_radio_mode ()) return true;
   updateRadioModeStatus ();

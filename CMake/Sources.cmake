@@ -223,6 +223,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmTheme.cpp
   widgets/NbmStrips.cpp
   widgets/NbmCall3.cpp
+  widgets/NbmCrossbandDialog.cpp
   widgets/NbmG7.cpp
   widgets/NbmPskHeard.cpp
   widgets/NbmPskValidate.cpp
@@ -256,6 +257,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmBandSchedule.cpp
   widgets/NbmCollaudo.cpp
   widgets/mainwindow_band.cpp
+  widgets/mainwindow_crossband.cpp
   widgets/mainwindow_modes.cpp
   widgets/mainwindow_jtty.cpp
   widgets/mainwindow_jtty_receive.cpp

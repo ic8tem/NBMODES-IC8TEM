@@ -16,7 +16,7 @@ QByteArray AdifQso::to_adif (QString const& hisCall, QString const& hisGrid, QSt
                              QString const& myGrid, QString const& txPower, QString const& operator_call,
                              QString const& xSent, QString const& xRcvd, QString const& propmode,
                              QString const& satellite, QString const& satmode, QString const& freqRx,
-                             Contest contest)
+                             Contest contest, QString const& bandRx)
 {
   QString t;
 
@@ -73,6 +73,7 @@ QByteArray AdifQso::to_adif (QString const& hisCall, QString const& hisGrid, QSt
   append_optional ("sat_name", satellite);
   append_optional ("sat_mode", satmode);
   append_optional ("freq_rx", freqRx);
+  append_optional ("band_rx", bandRx);   // IC8TEM-Claude (5/12, V9): LoTW, es. 3cm per QO-100
   if (xSent.size ())
     {
       auto words = xSent.split (' '

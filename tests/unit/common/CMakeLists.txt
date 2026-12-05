@@ -613,3 +613,10 @@ target_include_directories (test_nbm_decode_load PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_decode_load Qt5::Test)
 add_test (NAME test_nbm_decode_load COMMAND test_nbm_decode_load)
 set_tests_properties (test_nbm_decode_load PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (5/12, B2/V9): coppie RX/TX crossband (QO-100, RS-44, 160 m Asia) e campi ADIF per LoTW
+add_executable (test_nbm_crossband test_nbm_crossband.cpp ${CMAKE_SOURCE_DIR}/logbook/AdifQso.cpp)
+target_include_directories (test_nbm_crossband PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_crossband Qt5::Test)
+add_test (NAME test_nbm_crossband COMMAND test_nbm_crossband)
+set_tests_properties (test_nbm_crossband PROPERTIES TIMEOUT 30)

@@ -721,7 +721,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
                                      int points, QString distance, bool alertsMuted,
                                      DecodeClassification const * classification)
 {
-  nbm::colourBand () = currentBand;   // C5
+  nbm::colourBand () = logBook.alert_band (currentBand);   // C5; IC8TEM-Claude (5/12, V9): banda di salita col crossband
   auto const ownClassification = classification ? DecodeClassification {}
     : classifyDecode (decodedText, mode, currentBand, logBook, &m_config->lotw_users ());
   auto const& facts = classification ? *classification : ownClassification;

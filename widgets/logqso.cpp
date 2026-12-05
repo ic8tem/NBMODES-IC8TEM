@@ -298,6 +298,37 @@ void LogQSO::initLogQSO(QsoLogData const& data)
       ui->comboBoxSatellite->setCurrentIndex (-1);
       ui->comboBoxSatMode->setCurrentIndex (-1);
     }
+  // IC8TEM-Claude (5/12, V9): QSO con la coppia crossband: frequenza di ricezione (discesa) e,
+  // per i satelliti, propagazione SAT e nome del satellite gia' compilati (si possono cambiare)
+  if (data.freqRx)
+    {
+      if (!m_xbFilled)   // valori da rimettere alla chiusura (hideEvent)
+        {
+          m_xbFilled = true;
+          m_xbProp = ui->comboBoxPropMode->currentIndex ();
+          m_xbSat = ui->comboBoxSatellite->currentIndex ();
+          m_xbFreqRxText = ui->freqRx->text ();
+          m_xbFreqRx = m_freqRx;
+        }
+      ui->freqRx->setText (QString::number (data.freqRx / 1.e6, 'f', 6));
+      if (data.satName.isEmpty ())   // split 160 m: non e' un satellite
+        {
+          ui->comboBoxPropMode->setCurrentIndex (-1);
+          ui->comboBoxSatellite->setCurrentIndex (-1);
+        }
+      else
+        {
+          auto const prop = ui->comboBoxPropMode->findData (QStringLiteral ("SAT"));
+          if (prop >= 0) ui->comboBoxPropMode->setCurrentIndex (prop);
+          auto sat = ui->comboBoxSatellite->findData (data.satName);
+          if (sat < 0)   // satellite della coppia personale che non e' in sat.dat
+            {
+              ui->comboBoxSatellite->addItem (data.satName, data.satName);
+              sat = ui->comboBoxSatellite->count () - 1;
+            }
+          ui->comboBoxSatellite->setCurrentIndex (sat);
+        }
+    }
 
   using SpOp = Configuration::SpecialOperatingActivity;
   auto special_op = data.specOp;
@@ -461,6 +492,19 @@ void LogQSO::accept()
     sat_mode = "";
   }
   m_freqRx = ui->freqRx->text ();
+  // IC8TEM-Claude (5/12, V9): QSO con la coppia crossband: BAND_RX dalla frequenza di ricezione
+  // (LoTW: QO-100 BAND 13cm, BAND_RX 3cm). Senza crossband niente BAND_RX, come prima.
+  QString bandRx;
+  if (m_data.freqRx)
+    {
+      bool ok {false};
+      auto const mhz = m_freqRx.trimmed ().toDouble (&ok);
+      if (ok && mhz > 0)
+        {
+          bandRx = m_config->bands ()->find (Radio::Frequency (qRound64 (mhz * 1e6)));
+          if (bandRx == Bands::oob ()) bandRx.clear ();
+        }
+    }
   //Log this QSO to file "wsjtx.log"
   QFile f {writable_file_path (m_config->writeable_data_dir (), "wsjtx.log")};
   ensure_parent_directory (f.fileName ());
@@ -530,7 +574,8 @@ void LogQSO::accept()
                                         , satellite
                                         , sat_mode
                                         , m_freqRx
-                                        , m_data.specOp));
+                                        , m_data.specOp
+                                        , bandRx));
   QDialog::accept();
 }
 
@@ -621,6 +666,15 @@ void LogQSO::on_addButton_clicked()
 // window settings
 void LogQSO::hideEvent (QHideEvent * e)
 {
+  // IC8TEM-Claude (5/12, V9): dopo un QSO crossband tornano i valori di prima (vedi initLogQSO)
+  if (m_xbFilled)
+    {
+      m_xbFilled = false;
+      ui->comboBoxPropMode->setCurrentIndex (m_xbProp);
+      ui->comboBoxSatellite->setCurrentIndex (m_xbSat);
+      ui->freqRx->setText (m_xbFreqRxText);
+      m_freqRx = m_xbFreqRx;
+    }
   storeSettings ();
   QDialog::hideEvent (e);
 }

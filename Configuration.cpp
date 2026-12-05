@@ -1746,6 +1746,11 @@ bool Configuration::radio_mode_ready () const
     || m_->radio_mode_policy_.ready ();
 }
 
+bool Configuration::rig_mode_controlled () const
+{
+  return m_->configured_mode () != Transceiver::UNK;
+}
+
 bool Configuration::radio_mode_yielded () const
 {
   return m_->configured_mode () != Transceiver::UNK && m_->radio_mode_policy_.yielded ();

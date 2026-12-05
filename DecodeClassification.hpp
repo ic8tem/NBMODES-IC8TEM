@@ -122,7 +122,8 @@ inline DecodeClassification classifyDecode (DecodedText const& decoded, QString 
           auto const& wb = logbook.worked_before ();
           QString const m = rules.perMode[nbm::NotifyState] ? mode : QString {};
           add (wb.state_worked (state, m, {}), Highlight::State);
-          if (!band.isEmpty ()) add (wb.state_worked (state, m, band), Highlight::StateBand);
+          // IC8TEM-Claude (5/12, V9): banda di salita se c'e' una coppia crossband attiva
+          if (!band.isEmpty ()) add (wb.state_worked (state, m, QString {logbook.alert_band (band)}), Highlight::StateBand);
         }
     }
   result.prefix = nbm::wpxPrefix (result.sender);
@@ -135,7 +136,7 @@ inline DecodeClassification classifyDecode (DecodedText const& decoded, QString 
           result.newPrefix = true;
           result.highlights.push_back (Highlight::NewPrefix);
         }
-      if (!band.isEmpty () && !wb.prefix_worked (result.prefix, m, {band})) result.highlights.push_back (Highlight::PrefixBand);
+      if (!band.isEmpty () && !wb.prefix_worked (result.prefix, m, {QString {logbook.alert_band (band)}})) result.highlights.push_back (Highlight::PrefixBand);   // V9: salita
     }
   // NBMODES (C7): Ricercato, DXpedition, decodifica incerta
   {

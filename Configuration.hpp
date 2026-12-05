@@ -469,6 +469,9 @@ public:
   bool prepare_radio_mode ();
   bool radio_mode_ready () const;
   bool radio_mode_yielded () const;
+  // IC8TEM-Claude (5/12, B2): Impostazioni › Radio › Modo diverso da «Nessuno» (la radio riceve il modo via CAT,
+  // anche sul VFO di TX dello split: per la salita in LSB del trasponder invertente serve «Nessuno»)
+  bool rig_mode_controlled () const;
   Q_SIGNAL void radio_mode_control_changed (bool yielded, bool ready) const;
 
   // Set transceiver mode.

@@ -4655,6 +4655,7 @@ void MainWindow::displayDialFrequency ()
 
   update_dynamic_property (ui->labDialFreq, "OOB", !valid);
   ui->labDialFreq->setText (Radio::pretty_frequency_MHz_string (dial_frequency));
+  if (m_nbmXbandOn) nbmCrossbandUpdateLabel ();   // IC8TEM-Claude (5/12, B2)
 }
 
 void MainWindow::cancelWaitRetry(bool reply)
@@ -5683,7 +5684,7 @@ void MainWindow::on_actionAstronomical_data_toggled (bool checked)
       // hook up termination signal
       connect (this, &MainWindow::finished, m_astroWidget.data (), &Astro::close);
       connect (m_astroWidget.data (), &Astro::tracking_update, [this] {
-          m_operatingFrequency.setDesiredCorrection (0, 0);
+          nbmSetDesiredCorrection (0, 0);
           reapplyCurrentRigFrequencyCorrection ();
           setXIT (ui->TxFreqSpinBox->value ());
           displayDialFrequency ();
@@ -8797,7 +8798,8 @@ void MainWindow::guiUpdate()
           }
       }
     if(g_iptt==0 && !nbmLateStart && m_config.radio_mode_ready ()
-       && can_start_transmit (m_mode, m_bTxTime, fTR, msgLength, m_tune)) {
+       && can_start_transmit (m_mode, m_bTxTime, fTR, msgLength, m_tune)
+       && nbmCrossbandTxOk (true)) {   // IC8TEM-Claude (5/12, B2): crossband, mai TX sulla frequenza sbagliata
       setBestSPArmed (false);
       //### Allow late starts
       icw[0]=m_ncw;
@@ -9675,6 +9677,9 @@ bool MainWindow::startTx2()
       LOG_WARN ("TX: bloccata durante il collaudo automatico");
       return false;
     }
+  // IC8TEM-Claude (5/12, B2): avvio diretto senza guiUpdate (JTTY da MMTTY/N1MM, PTT a VOX):
+  // anche qui niente TX con la coppia crossband se la radio non e' sul dial TX calcolato
+  if (g_iptt == 0 && m_nbmXbandOn && !nbmCrossbandTxOk (true)) return false;
   if (!m_config.radio_mode_ready () && (g_iptt != 1 || m_config.radio_mode_yielded ()))
     {
       LOG_WARN ("TX: audio non avviato, la radio non e' pronta (controllo del modo in corso o ceduto)");
@@ -13392,7 +13397,7 @@ void MainWindow::setXIT(int n, Frequency base)
     m_config.frequency_generation (), m_config.is_transceiver_online ());
   // If "CQ nnn ..." feature is active, set the proper Tx frequency
   if(m_config.split_mode () && ui->cbCQTx->isEnabled () && nbm::shown (ui->cbCQTx) &&
-     ui->cbCQTx->isChecked())
+     ui->cbCQTx->isChecked() && !nbmCrossbandEngaged ())   // IC8TEM-Claude (5/12, B2): non con la coppia crossband
     {
       if (6 == m_ntx || (7 == m_ntx && m_gen_message_is_cq))
         {
@@ -13420,6 +13425,15 @@ void MainWindow::setXIT(int n, Frequency base)
         // frequency
         requested_tx_nominal = base + requested_xit;
         update_tx_nominal = true;
+        // IC8TEM-Claude (5/12, B2): coppia crossband attiva: il dial TX passa per f()
+        // (QO-100 -8089,5 MHz, 160 m Asia -68 kHz, RS-44 somma - x). L'offset del transverter
+        // e' poi quello della banda di salita (Configuration::request_frequency, R5).
+        if (nbmCrossbandEngaged ())
+          {
+            auto const tx = nbm::crossband::txDial (m_nbmXband, qint64 (base), requested_xit);
+            if (tx > 0) requested_tx_nominal = Frequency (tx);
+            else update_tx_nominal = false;   // TX poi rifiutata da nbmCrossbandTxOk
+          }
       }
   }
   if (SpecOp::FOX==m_specOp && m_config.superFox()
@@ -13445,6 +13459,7 @@ void MainWindow::setXIT(int n, Frequency base)
   //Now set the audio Tx freq
   if (m_tci_tx_audio) Q_EMIT m_config.transceiver_trfrequency(ui->TxFreqSpinBox->value () - m_operatingFrequency.audioOffset ());
   else Q_EMIT transmitFrequency (ui->TxFreqSpinBox->value () - m_operatingFrequency.audioOffset ());
+  if (m_nbmXbandOn) nbmCrossbandUpdateLabel ();   // IC8TEM-Claude (5/12, B2): TX mostrata sotto la frequenza
 }
 
 void MainWindow::setFreq4(int rxFreq, int txFreq)
@@ -13572,7 +13587,10 @@ void MainWindow::handle_transceiver_update (Transceiver::TransceiverState const&
     }
   Transceiver::TransceiverState old_state {m_rigState};
   bool const high_swr = stopForHighSWR (s);
-  if (s.ptt () && !high_swr)
+  // IC8TEM-Claude (5/12, B2): crossband, PTT premuto da qualunque percorso (anche JTTY, beacon)
+  // con la radio non sul dial TX della coppia: TX fermata subito, prima di far partire l'audio
+  bool const xband_refused = s.ptt () && !high_swr && m_nbmXbandOn && !nbmCrossbandTxOk (false);
+  if (s.ptt () && !high_swr && !xband_refused)
     {
       startTxAudioAfterPttDelay ();
     }
@@ -14975,7 +14993,7 @@ void MainWindow::astroUpdate ()
     if (!m_astroWidget->doppler_tracking() or m_astroWidget->DopplerMethod()==0) {
       // We are not using RF Doppler correction
       if (audioCorrectionAllowed) m_fAudioShift=m_fDop;
-      m_operatingFrequency.setDesiredCorrection (0, 0);
+      nbmSetDesiredCorrection (0, 0);
       reapplyCurrentRigFrequencyCorrection ();
       return;
     } else if (m_astroWidget->DopplerMethod()==10) {  // else if added for enableShift fx
@@ -15020,9 +15038,9 @@ void MainWindow::astroUpdate ()
           }
         auto desired = correction;
         if (m_reverse_Doppler) desired.reverse ();
-        m_operatingFrequency.setDesiredCorrection (desired.rx, desired.tx);
+        nbmSetDesiredCorrection (desired.rx, desired.tx);
       } else {
-        m_operatingFrequency.setDesiredCorrection (0, 0);
+        nbmSetDesiredCorrection (0, 0);
       }
     if(!(m_tci && inSettings)) reapplyCurrentRigFrequencyCorrection ();
     if (audioCorrectionAllowed) m_fAudioShift=m_fDop - correction.rx;
@@ -15116,10 +15134,21 @@ bool MainWindow::tryRequestNominalFrequencyChange (Frequency frequency,
       && !m_config.prepare_radio_mode ()) return false;
   auto const dispatch = (monitoring || m_transmitting) && m_config.transceiver_online ();
   m_operatingFrequency.setConnectionGeneration (m_config.frequency_generation (), dispatch);
+  // IC8TEM-Claude (5/12, B2): correzione RX della coppia crossband (deriva LNB) gia' giusta per la
+  // frequenza nuova, cosi' entrando o uscendo dalla finestra della coppia non parte un comando sbagliato
+  if (m_nbmXbandOn)
+    {
+      bool const xb = nbm::crossband::engaged (m_nbmXband, qint64 (frequency));
+      m_operatingFrequency.setDesiredCorrection (xb ? m_nbmXbandRxCorr : m_nbmDopplerRx, xb ? 0 : m_nbmDopplerTx);
+    }
   if (!m_operatingFrequency.requestNominal (frequency,
         [this, origin, monitoring] (RigFrequency::Request const& request) {
           return dispatchNominalFrequency (request, origin, monitoring);
-        }, dispatch)) return false;
+        }, dispatch))
+    {
+      if (m_nbmXbandOn) nbmSetDesiredCorrection (m_nbmDopplerRx, m_nbmDopplerTx);   // B2: come prima
+      return false;
+    }
 
   genCQMsg ();
   return true;
