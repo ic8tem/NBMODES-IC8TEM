@@ -91,7 +91,8 @@ namespace nbm
     int gen_ {0};   // IC8TEM-Claude (5/12, T3): richiesta in attesa del thread di MSHV
     QString reqMode_;   // IC8TEM-Claude (5/12, T3): modo con cui e' stato preparato buf_
     int modeSerial_ {0};   // IC8TEM-Claude (5/12, T3 multimodo): cresce a ogni setMode/release da fuori
-    int reqSerial_ {0};    // modeSerial_ al momento della richiesta: se cambia durante l'attesa, la richiesta e' vecchia
+    int reqSerial_ {0};
+    int runGen_ {-1};      // IC8TEM-Claude (5/12, T3 multimodo): gen_ della decodifica partita davvero in MSHV    // modeSerial_ al momento della richiesta: se cambia durante l'attesa, la richiesta e' vecchia
     std::vector<int> buf_;
   };
 }

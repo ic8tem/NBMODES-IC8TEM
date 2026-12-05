@@ -77,10 +77,21 @@ namespace nbm
           }
         Q_EMIT decoded (at (0), at (1).toDouble (), mode_ == "JT6M" ? 0 : at (2).toInt (), at (3).toInt (), df, msg, picking_, QString {});
       }, Qt::QueuedConnection);
+    // IC8TEM-Claude (5/12, T3 multimodo): le righe FT8/FT4/FT2 fanno due passi in coda (sotto-decoder -> DecoderMs
+    // nel thread principale -> qui), la fine del periodo uno solo. Con il thread principale occupato la fine
+    // arrivava prima delle ultime righe (Qt consegna nel giro dopo gli eventi messi durante un giro) e queste
+    // finivano sul periodo dopo in coda: dial e modo sbagliati nell'ascolto a banda larga (visto col file misto
+    // FT8/FT4, 20 canali). Ora la fine si segnala un passo dopo, quando le righe gia' in viaggio sono arrivate.
+    // La fine vale solo se e' quella della richiesta in corso: una decodifica vecchia che finisce dopo il
+    // timeout di 2 s (o dopo una richiesta piu' nuova) non chiude la richiesta dopo e non da' un secondo finished.
     connect (dec_, &DecoderMs::EmitDecode, this, [this] (bool on, int) {
         if (on) return;
-        busy_ = false;
-        Q_EMIT finished ();
+        int const run = runGen_;
+        QMetaObject::invokeMethod (this, [this, run] {
+            if (run != gen_) return;
+            busy_ = false;
+            Q_EMIT finished ();
+          }, Qt::QueuedConnection);
       }, Qt::QueuedConnection);
     LOG_INFO ("Modi MS di MSHV: decoder creato");
   }
@@ -192,6 +203,7 @@ namespace nbm
         dec_->setMode (id);   // niente log: in multimodo cambia a ogni periodo
         mode_ = reqMode_;
       }
+    runGen_ = gen;   // la fine che arrivera' e' di questa richiesta
     dec_->SetDecode (buf_.data (), int (buf_.size ()), utc, istart, side, false, false, false);
   }
 
