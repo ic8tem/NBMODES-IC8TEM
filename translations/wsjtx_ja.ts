@@ -147,7 +147,7 @@
     <message>
         <location filename="../widgets/activeStations.cpp" line="133"/>
         <source>My call only</source>
-        <translation>マイコールのみ</translation>
+        <translation>自局コールのみ</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="273"/>
@@ -186,7 +186,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="58"/>
         <source>Full Doppler to DX Grid</source>
-        <translation>DXのグリッドに対するフルドップラー補正</translation>
+        <translation>DXグリッドに対するフルドップラー補正</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="68"/>
@@ -850,7 +850,7 @@
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="63"/>
         <source>My Call in message</source>
-        <translation>メッセージの中の自分のコール</translation>
+        <translation>自局コールを含むメッセージ</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="70"/>
@@ -1120,7 +1120,7 @@
     <message>
         <location filename="../Configuration.cpp" line="2820"/>
         <source>Fake It split operation</source>
-        <translation>Fake Itスプリット運用</translation>
+        <translation>擬似スプリット運用</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2821"/>
@@ -5836,7 +5836,7 @@ Error(%2): %3</source>
         <location filename="../widgets/mainwindow_modes.cpp" line="676"/>
         <location filename="../widgets/mainwindow_modes.cpp" line="909"/>
         <source>Band Activity</source>
-        <translation>バンド状況</translation>
+        <translation>バンドアクティビティ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="147"/>
@@ -7089,7 +7089,7 @@ ENTERを押してテキストを登録リストに追加.
     <message>
         <location filename="../widgets/mainwindow.ui" line="941"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle monitoring On/Off. &lt;br&gt;Yellow when saving .wav files.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;モニタのオン/オフ切り替え. &lt;br&gt;wavファイルに保存中は黄色.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;モニターのオン/オフ切り替え. &lt;br&gt;wavファイルに保存中は黄色.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1012"/>
@@ -8234,7 +8234,7 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="768"/>
         <source>Clear the RX frequency window (the decodes stay in ALL.TXT)</source>
-        <translation>RX周波数画面をクリア(デコードはALL.TXTに残ります)</translation>
+        <translation>受信周波数画面をクリア(デコードはALL.TXTに残ります)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="781"/>
@@ -8267,7 +8267,7 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="874"/>
         <source>Seconds of the minute at which I transmit (Tx even/1st sets them)</source>
-        <translation>自分が送信する分内の秒(Tx 偶数/1番目で決まります)</translation>
+        <translation>自分が送信する分内の秒(「偶数/先に送信」で決まります)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="875"/>
@@ -8314,12 +8314,12 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1002"/>
         <source>Enable TX</source>
-        <translation>TX有効</translation>
+        <translation>送信許可</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1003"/>
         <source>Halt TX</source>
-        <translation>TX停止</translation>
+        <translation>送信停止</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1004"/>
@@ -8329,22 +8329,22 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1037"/>
         <source>Tune duration</source>
-        <translation>Tune時間</translation>
+        <translation>チューン時間</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune for %1 s</source>
-        <translation>%1 秒間Tune</translation>
+        <translation>%1 秒間チューン</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune until stopped</source>
-        <translation>停止するまでTune</translation>
+        <translation>停止するまでチューン</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1056"/>
         <source>Tune power: use the Vol TX slider</source>
-        <translation>Tune出力: Vol TXスライダーを使用</translation>
+        <translation>チューン出力: Vol TXスライダーを使用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
@@ -8779,7 +8779,7 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2064"/>
         <source>End-of-line marker: red = the message is addressed to you, blue = it comes from the station of the QSO in progress. Turn it off in Settings › Notifications › Markers.</source>
-        <translation>行末のマーク: 赤 = あなた宛てのメッセージ、青 = 交信中の局からのメッセージ。設定 › 通知 › マーク でオフにできます。</translation>
+        <translation>行末のマーカー: 赤 = あなた宛てのメッセージ、青 = 交信中の局からのメッセージ。設定 › 通知 › マーカー でオフにできます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2068"/>
@@ -8936,7 +8936,7 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2326"/>
         <source>The test runs alone for some minutes and never transmits. Enable Tx is switched off. Start?</source>
-        <translation>テストは数分間自動で実行され、送信は一切しません。TX有効はオフになります。開始しますか?</translation>
+        <translation>テストは数分間自動で実行され、送信は一切しません。「送信許可」はオフになります。開始しますか?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2331"/>
@@ -9218,12 +9218,12 @@ NBMODESがCATでオフにするか(Hamlib: IC-7300、IC-9700、IC-7610などAGC�
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3002"/>
         <source>RX frequency</source>
-        <translation>RX周波数</translation>
+        <translation>受信周波数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3003"/>
         <source>RX frequency · %1 Hz</source>
-        <translation>RX周波数 · %1 Hz</translation>
+        <translation>受信周波数 · %1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3042"/>
@@ -9348,7 +9348,7 @@ NBMODESがCATでオフにするか(Hamlib: IC-7300、IC-9700、IC-7610などAGC�
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3145"/>
         <source>No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.</source>
-        <translation>%2 から %1 秒間音声が届いていません。設定 › 音声 で入力を確認し、無線機または仮想ケーブルが音声を送っているか確認してください。</translation>
+        <translation>%2 から %1 秒間音声が届いていません。設定 › オーディオ で入力を確認し、無線機または仮想ケーブルが音声を送っているか確認してください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3289"/>
@@ -9814,7 +9814,7 @@ NBMODESのログに取り込み: %3
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4180"/>
         <source>⚠ No input sound card has been chosen: without audio nothing is decoded. Choose it in Settings › Audio (or use the radio&apos;s TCI audio).</source>
-        <translation>⚠ 入力サウンドカードが選択されていません: 音声がないと何もデコードできません。設定 › 音声 で選択してください(または無線機のTCI音声を使用)。</translation>
+        <translation>⚠ 入力サウンドカードが選択されていません: 音声がないと何もデコードできません。設定 › オーディオ で選択してください(または無線機のTCI音声を使用)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4185"/>
@@ -10313,7 +10313,7 @@ NBMODESのログに取り込み: %3
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5367"/>
         <source>Click = QSY and DX call · double click = QSY and call · row colours as the decodes (JTDX)</source>
-        <translation>クリック = QSY して DX コールに設定 · ダブルクリック = QSY して呼び出し · 行の色はデコードと同じ (JTDX)</translation>
+        <translation>クリック = QSY して DXコールに設定 · ダブルクリック = QSY して呼び出し · 行の色はデコードと同じ (JTDX)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5371"/>
@@ -14864,10 +14864,10 @@ Click the MSK144 mode button to re-enable the Tx even/1st
 checkbox, or choose another station.</source>
         <translation>この局は、あなたと同じタイムスロットで送信しています.
 
-Tx even/1stチェックボックスがオフになっている状態で、両局が
-even/1st または odd/2nd で送信する場合、QSO を開始してはいけません.
+「偶数/先に送信」チェックボックスがオフになっている状態で、両局が
+偶数/1番目 または 奇数/2番目 で送信する場合、QSO を開始してはいけません.
 
-MSK144 モードボタンをクリックすると Tx even/1stチェックボックスが再びオンになります。
+MSK144 モードボタンをクリックすると「偶数/先に送信」チェックボックスが再びオンになります。
 もしくは、別の局を選んでください。</translation>
     </message>
     <message>
@@ -14878,8 +14878,8 @@ To do so, check &apos;Special operating activity&apos; and
 &apos;EU VHF Contest&apos; on the Settings | Advanced tab.</source>
         <translation>EU VHF コンテストモードに切り替えますか?
 
-切り替えるには、設定 | 詳細 タブで「特別な運用」と
-「EU VHF コンテスト」をオンにしてください。</translation>
+切り替えるには、設定 | 詳細 タブで「スペシャル運用」と
+「EU VHFコンテスト」をオンにしてください。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10827"/>
@@ -15207,7 +15207,7 @@ UDPサーバー %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;消去&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;フリーテキストのメッセージ欄を編集&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;標準メッセージを生成&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;送信中止&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;送信停止&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;DXコールを無視リストに追加&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;データベースでコールサインを検索し、標準メッセージを生成&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;モニター&lt;/td&gt;&lt;/tr&gt;
@@ -15378,7 +15378,7 @@ UDPサーバー %2:%3</translation>
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;FT8ボタン:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;クリック&lt;/b&gt;でFT8 Houndモードに切り替え。&lt;br/&gt;
-        &lt;b&gt;右クリック&lt;/b&gt;で最後に使った特別な運用をオン/オフ。
+        &lt;b&gt;右クリック&lt;/b&gt;で最後に使ったスペシャル運用をオン/オフ。
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
@@ -15415,7 +15415,7 @@ UDPサーバー %2:%3</translation>
     &lt;td align=&quot;right&quot;&gt;消去ボタン:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;クリック&lt;/b&gt;で受信周波数ウィンドウを消去。&lt;br/&gt;
         &lt;b&gt;ダブルクリック&lt;/b&gt;で受信周波数とバンドアクティビティの両ウィンドウを消去。&lt;br/&gt;
-        &lt;b&gt;Eraseボタンの働きを変更&lt;/b&gt;がオンの場合:&lt;br/&gt;
+        &lt;b&gt;消去ボタンの働きを変更&lt;/b&gt;がオンの場合:&lt;br/&gt;
         &lt;b&gt;クリック&lt;/b&gt;でバンドアクティビティウィンドウを消去。&lt;br/&gt;
         &lt;b&gt;右クリック&lt;/b&gt;で受信周波数ウィンドウを消去。&lt;br/&gt;
         &lt;b&gt;ダブルクリック&lt;/b&gt;で受信周波数とバンドアクティビティの両ウィンドウを消去。
@@ -16217,12 +16217,12 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="620"/>
         <source>Queue empty: CQ follows after the RR73 (Halt to stop)</source>
-        <translation>キューが空です: RR73の後にCQを出します (停止はHalt)</translation>
+        <translation>キューが空です: RR73の後にCQを出します (止めるには「送信停止」)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="625"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation>TX停止 (送信停止、ウォッチドッグ、またはエラー): 送信許可を押すとCQから再開します</translation>
+        <translation>送信が止まりました (「送信停止」、ウォッチドッグ、またはエラー): 「送信許可」を押すとCQから再開します</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1102"/>
@@ -18951,7 +18951,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="308"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to have decodes for a new period start at the top of the Band Activity window and not scroll off the top when the window is full.&lt;/p&gt;&lt;p&gt;This is to aid selecting decodes to double-click while decoding is still in progress. Use the Band Activity vertical scroll bar to reveal decodes past the bottom of the window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;チェックすると新しい期間のデコードがバンド状況ウィンドウの一番上から表示され、ウィンドウがいっぱいになっても上へスクロールアウトしません.&lt;/p&gt;&lt;p&gt;デコード中でもダブルクリックで選択しやすくなります. ウィンドウ下に隠れたデコードは縦スクロールバーで表示してください.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;チェックすると新しい期間のデコードがバンドアクティビティウィンドウの一番上から表示され、ウィンドウがいっぱいになっても上へスクロールアウトしません.&lt;/p&gt;&lt;p&gt;デコード中でもダブルクリックで選択しやすくなります. ウィンドウ下に隠れたデコードは縦スクロールバーで表示してください.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="311"/>
@@ -18975,7 +18975,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="298"/>
         <source>Set the font characteristics for the Band Activity and Rx Frequency areas.</source>
-        <translation>バンド状況と受信周波数エリアのフォント設定.</translation>
+        <translation>バンドアクティビティと受信周波数エリアのフォント設定.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="301"/>
@@ -18985,7 +18985,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="254"/>
         <source>Include a separator line between periods in the band activity window.</source>
-        <translation>バンド状況ウィンドウでデコードシーケンスの間に区切り線を表示.</translation>
+        <translation>バンドアクティビティウィンドウでデコードシーケンスの間に区切り線を表示.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="257"/>
@@ -19148,7 +19148,7 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="345"/>
         <source>Highlight DX Call in message</source>
-        <translation>メッセージ内のDXコールサインをハイライト</translation>
+        <translation>メッセージ内のDXコールをハイライト</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="419"/>
@@ -19313,12 +19313,12 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="712"/>
         <source>Alternate Erase button behavior</source>
-        <translation>Eraseボタンの働きを変更</translation>
+        <translation>消去ボタンの働きを変更</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="730"/>
         <source>Clear DX Call after QSO</source>
-        <translation>QSO完了後DXコールサインをクリア</translation>
+        <translation>QSO完了後DXコールをクリア</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="737"/>
@@ -21098,7 +21098,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="409"/>
         <source>Double-click copies DX call to clipboard</source>
-        <translation>ダブルクリックで DX コールをクリップボードにコピー</translation>
+        <translation>ダブルクリックで DXコールをクリップボードにコピー</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
@@ -21113,7 +21113,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;シリアルポートのステータス線に接続したノーマルオープンのフットスイッチで送受信を切り替えます。Tune をクリックしたときと同様ですが、トーンは送出しません。踏むと送信、離すと受信です。フットスイッチによる送信は3分で停止します。&lt;/p&gt;&lt;p&gt;ドップラー追尾付きの手動 CW EME 用です。モードを「なし」にし、無線機を CW にしてブレークインをオフにしてください。&lt;/p&gt;&lt;p&gt;WSJT-X はこのポートの DTR をオンにするので、フットスイッチで DTR を入力ピンにつなぎ、入力ピンは約10kΩでグランドにプルダウンします。CAT や PTT に使っていないポートを使用してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;シリアルポートのステータス線に接続したノーマルオープンのフットスイッチで送受信を切り替えます。「チューン」をクリックしたときと同様ですが、トーンは送出しません。踏むと送信、離すと受信です。フットスイッチによる送信は3分で停止します。&lt;/p&gt;&lt;p&gt;ドップラー追尾付きの手動 CW EME 用です。モードを「なし」にし、無線機を CW にしてブレークインをオフにしてください。&lt;/p&gt;&lt;p&gt;WSJT-X はこのポートの DTR をオンにするので、フットスイッチで DTR を入力ピンにつなぎ、入力ピンは約10kΩでグランドにプルダウンします。CAT や PTT に使っていないポートを使用してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
@@ -21593,7 +21593,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
         <location filename="../Configuration.ui" line="4350"/>
         <location filename="../Configuration.ui" line="4353"/>
         <source>Enable special operating activity</source>
-        <translation>特別運用アクティビティを有効にする</translation>
+        <translation>スペシャル運用を有効にする</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4433"/>
@@ -21683,7 +21683,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="5336"/>
         <source>Alert categories above the line require to have the box &quot;Show DXCC, grid, and worked-before status&quot; on the General tab checked.</source>
-        <translation>ラインより上のアラートカテゴリを使用するには、[一般] タブの「DXCC、グリッド、および交信済みステータスを表示」チェックボックスをオンにする必要があります。</translation>
+        <translation>ラインより上のアラートカテゴリを使用するには、[一般] タブの「DXCC、グリッド、交信済み状況を表示」チェックボックスをオンにする必要があります。</translation>
     </message>
     <message>
         <source>THIS FEATURE IS FOR EXPERIENCED USERS ONLY</source>
@@ -21760,12 +21760,12 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="5110"/>
         <source>My Call in message</source>
-        <translation>メッセージ中のマイコール</translation>
+        <translation>自局コールを含むメッセージ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5113"/>
         <source>My Call</source>
-        <translation>マイコール</translation>
+        <translation>自局コール</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5234"/>
@@ -21853,12 +21853,12 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="5539"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;フィルタを『ウェイト＆パウンス』や『CQ: 最初の局』などにのみ使用（すべてのメッセージは引き続き表示されます）.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;フィルタを「Wait and Pounce」や「CQ: 最初の局」などにのみ使用（すべてのメッセージは引き続き表示されます）.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5542"/>
         <source>Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed)</source>
-        <translation>フィルタを『ウェイト＆パウンス』や『CQ: 最初の局』などにのみ使用（すべてのメッセージは引き続き表示されます）</translation>
+        <translation>フィルタを「Wait and Pounce」や「CQ: 最初の局」などにのみ使用（すべてのメッセージは引き続き表示されます）</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5607"/>
@@ -21923,7 +21923,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="3807"/>
         <source>Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors.</source>
-        <translation>交信済みの照合は [色] タブの「モード別に強調表示」と「追加の WAE エンティティを含める」に従います。</translation>
+        <translation>交信済みの照合は [色] タブの「モードハイライト」と「WAEの特別エンティティを含む」に従います。</translation>
     </message>
 </context>
 <context>
@@ -22915,7 +22915,7 @@ WSJT-X がクラッシュした、または再起動できない場合は「ロ�
         <location filename="../widgets/NbmNotifyPage.cpp" line="200"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="204"/>
         <source>Transmitted message</source>
-        <translation>送信したメッセージ</translation>
+        <translation>送信メッセージ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="209"/>
@@ -22926,13 +22926,13 @@ WSJT-X がクラッシュした、または再起動できない場合は「ロ�
         <location filename="../widgets/NbmNotifyPage.cpp" line="213"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="221"/>
         <source>CQ/73 in message</source>
-        <translation>メッセージ中の CQ/73</translation>
+        <translation>CQ/73を含むメッセージ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="214"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="220"/>
         <source>My Call in message</source>
-        <translation>メッセージ中の自局コール</translation>
+        <translation>自局コールを含むメッセージ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="215"/>
@@ -22943,7 +22943,7 @@ WSJT-X がクラッシュした、または再起動できない場合は「ロ�
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="221"/>
         <source>CQ in message</source>
-        <translation>メッセージ中の CQ</translation>
+        <translation>CQを含むメッセージ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="252"/>
@@ -23240,7 +23240,7 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Fake It</source>
-        <translation>疑似 (Fake It)</translation>
+        <translation>擬似スプリット</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
