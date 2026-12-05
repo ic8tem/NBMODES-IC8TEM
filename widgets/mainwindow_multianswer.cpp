@@ -36,6 +36,7 @@ extern "C" {
 #include "Decoder/decodedtext.h"
 #include "logbook/AD1CCty.hpp"
 #include "widgets/NbmHunt.hpp"
+#include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude (5/12, prove simulate): decisioni pure della coda e degli slot
 
 namespace
 {
@@ -102,26 +103,19 @@ void MainWindow::nbmMaCollect (DecodedText const& d)
   // subito: al periodo dopo parte l'RR73. La TX gia' in aria non si tocca (ripartire a 5 s e' indecodificabile).
   if (inSlot && m_nbmLateLine && !d.isLowConfidence () && m_nbmMaOn)
     {
-      static QRegularExpression const lateRpt {R"(^R?[+-][0-9][0-9]$)"};
       auto const w2 = w.value (2);
       for (auto& sl : m_nbmMaSlots)
         {
           if (sl.call != sender) continue;
-          bool const roger = (w2.startsWith ('R') && (lateRpt.match (w2).hasMatch () || w2 == QLatin1String ("RRR")))
-            || (sl.rFirst && sl.state == 0 && (w2 == QLatin1String ("RR73") || w2 == QLatin1String ("73")));
-          if (roger && (sl.state == 0 || (sl.state == 2 && sl.rr73At != m_nbmMaPeriod)))
+          // IC8TEM-Claude (5/12, prove simulate): decisione in nbm::ma::lateLine (NbmMaLogic.hpp), invariata
+          auto const step = nbm::ma::lateLine (sl, w2, m_nbmMaPeriod, nbmMaRecentlyLogged (sl.call));
+          if (step != nbm::ma::LateStep::None)
             {
-              if (w2.startsWith ('R') && lateRpt.match (w2).hasMatch ()) sl.rcvd = w2.mid (1);
-              bool const repeat = sl.state == 2;   // non ha copiato il mio RR73: si ripete senza registrare
-              sl.state = 1;
-              sl.tries = 0;
-              sl.logged = sl.logged || repeat || nbmMaRecentlyLogged (sl.call);
+              bool const repeat = step == nbm::ma::LateStep::RepeatRr73;
               LOG_INFO ("MULTI ANSWER fase tardiva: " << sender.toStdString () << " " << w2.toStdString ()
                         << (repeat ? ", ripeto l'RR73" : ", al prossimo periodo RR73"));
               nbmMaRefresh ();
             }
-          else if (sl.state == 0 && lateRpt.match (w2).hasMatch () && !w2.startsWith ('R'))
-            sl.rcvd = w2;
         }
     }
   if (inSlot) return;
@@ -160,14 +154,12 @@ void MainWindow::nbmMaCollect (DecodedText const& d)
     case 1: e.score = e.snr; break;
     default: e.score = 0; break;
     }
-  for (auto& q : m_nbmMaQueue)
-    if (q.call == e.call)
-      {
-        q.line = e.line; q.snr = e.snr; q.hz = e.hz; q.ms = e.ms; q.first = e.first;   // ripete la chiamata: resta al suo posto
-        q.sent.clear (); q.rcvd.clear (); q.grid.clear (); q.rFirst = false;   // vale il messaggio nuovo (revisione 4/12)
-        nbmMaRefresh ();
-        return;
-      }
+  // ripete la chiamata: resta al suo posto e vale il messaggio nuovo (revisione 4/12; nbm::ma::queueRefresh)
+  if (nbm::ma::queueRefresh (m_nbmMaQueue, e))
+    {
+      nbmMaRefresh ();
+      return;
+    }
   m_nbmMaQueue << e;
   LOG_INFO ("MULTI ANSWER in coda " << sender.toStdString () << " " << e.snr << " dB " << e.hz << " Hz "
             << e.km << " km " << e.tag.toStdString () << " (" << m_nbmMaQueue.size () << ")");
@@ -229,15 +221,12 @@ bool MainWindow::nbmMaEnqueueClicked (DecodedText const& d)
     default: e.score = 0; break;
     }
   // gia' in coda: aggiorno i dati volatili e lo lascio al suo posto (come nbmMaCollect)
-  for (auto& q : m_nbmMaQueue)
-    if (q.call == e.call)
-      {
-        q.line = e.line; q.snr = e.snr; q.hz = e.hz; q.ms = e.ms; q.first = e.first;
-        q.sent.clear (); q.rcvd.clear (); q.grid.clear (); q.rFirst = false;
-        LOG_INFO ("MULTI ANSWER clic: " << call.toStdString () << " gia' in coda, aggiornato");
-        nbmMaRefresh ();
-        return true;
-      }
+  if (nbm::ma::queueRefresh (m_nbmMaQueue, e))
+    {
+      LOG_INFO ("MULTI ANSWER clic: " << call.toStdString () << " gia' in coda, aggiornato");
+      nbmMaRefresh ();
+      return true;
+    }
   m_nbmMaQueue << e;
   LOG_INFO ("MULTI ANSWER clic: in coda " << call.toStdString () << " " << e.snr << " dB "
             << e.km << " km " << e.tag.toStdString () << " (" << m_nbmMaQueue.size () << ")");
@@ -269,18 +258,14 @@ bool MainWindow::nbmMaRecentlyLogged (QString const& call) const
 {
   // IC8TEM-Claude (4/12, log 13:00-13:01 G4NSO: «rispondi subito» 56 s dopo la registrazione = doppione nella
   // 1.3.5; con 4 periodi la 1.3.7 lo evitava per 4 s): 10 minuti, come la pulizia dell'elenco
-  auto const it = m_nbmMaLogged.constFind (Radio::base_callsign (call));
-  return it != m_nbmMaLogged.cend () && QDateTime::currentMSecsSinceEpoch () - it.value () < 600000;
+  return nbm::ma::recentlyLogged (m_nbmMaLogged, call, QDateTime::currentMSecsSinceEpoch ());
 }
 
 void MainWindow::nbmMaQsoLogged (QString const& loggedCall)
 {
   // revisione 4/12: si ricorda il nominativo davvero registrato (m_hisCall puo' essere gia' lo slot dopo),
   // uno per stazione, per non registrare due volte lo stesso QSO
-  auto const now = QDateTime::currentMSecsSinceEpoch ();
-  for (auto it = m_nbmMaLogged.begin (); it != m_nbmMaLogged.end ();)
-    it = now - it.value () > 600000 ? m_nbmMaLogged.erase (it) : std::next (it);
-  if (!loggedCall.isEmpty ()) m_nbmMaLogged.insert (Radio::base_callsign (loggedCall), now);
+  nbm::ma::noteLogged (m_nbmMaLogged, loggedCall, QDateTime::currentMSecsSinceEpoch ());
   if (!m_nbmMaOn) return;
   if (nbmMaSlotsEffective () > 1)   // slot simultanei: li gestisce nbmMaMultiStep
     {
@@ -436,14 +421,9 @@ bool MainWindow::nbmMaComplete ()
       return false;
     }
   // il prossimo della coda
-  int best = -1;
-  for (int i = 0; i < m_nbmMaQueue.size (); ++i)
-    {
-      if (m_nbmMaQueue[i].call == m_hisCall && !m_nbmMaTarget.isEmpty ()) continue;
-      if (best < 0 || m_nbmMaQueue[i].score > m_nbmMaQueue[best].score
-          || (m_nbmMaQueue[i].score == m_nbmMaQueue[best].score && m_nbmMaQueue[i].ms < m_nbmMaQueue[best].ms))
-        best = i;
-    }
+  int const best = nbm::ma::pickBest (m_nbmMaQueue, [this] (NbmMaEntry const& q) {
+      return !(q.call == m_hisCall && !m_nbmMaTarget.isEmpty ());
+    });
   if (best >= 0)
     {
       auto const e = m_nbmMaQueue.takeAt (best);
@@ -683,74 +663,29 @@ bool MainWindow::nbmMaMultiStep ()
     }
   int const nmax = nbmMaSlotsEffective ();
   auto const my = m_config.my_callsign ();
-  static QRegularExpression const rptRe {R"(^R?[+-]\d\d$)"};
   // 1) avanzamento degli slot con quello che e' arrivato nel periodo
+  // IC8TEM-Claude (5/12, prove simulate): la decisione per ogni slot e' in nbm::ma::slotStep (NbmMaLogic.hpp),
+  // spostata senza cambiarla: passata successiva o prima passata, RR73 da ripetere, R+rapporto (anche dopo il
+  // rapporto mandato per primo, 20 m 075715 RN6MA), prove finite solo alla passata finale (revisione 4/12)
   for (int i = m_nbmMaSlots.size () - 1; i >= 0; --i)
     {
       auto& sl = m_nbmMaSlots[i];
       auto const it = m_nbmMaSlotRx.constFind (sl.call);
       QString const w = it == m_nbmMaSlotRx.cend () ? QString {} : it.value ();
-      // IC8TEM-Claude (4/12, 20 m 075715 RN6MA): a chi mi ha mandato per primo il rapporto ho risposto R+rapporto;
-      // il suo RR73 (o 73) chiude il QSO come un R-xx: si registra e si manda l'RR73
-      bool const roger = (w.startsWith ('R') && (rptRe.match (w).hasMatch () || w == QLatin1String ("RRR")))
-        || (sl.rFirst && sl.state == 0 && (w == QLatin1String ("RR73") || w == QLatin1String ("73")));
-      bool const rogerHasReport = w.startsWith ('R') && rptRe.match (w).hasMatch ();
-      if (!firstRun)
+      switch (nbm::ma::slotStep (sl, w, firstRun, m_nbmDecodeFinalPass, m_nbmMaPeriod, m_nbmMa.tries, nbmMaRecentlyLogged (sl.call)))
         {
-          // passata successiva: l'RR73 gia' deciso in questo periodo resta; si guarda chi aspetta il rapporto
-          // e chi aveva gia' avuto l'RR73 in un periodo prima (si chiude solo alla passata finale, revisione 4/12)
-          if (sl.state == 2 && sl.rr73At != m_nbmMaPeriod)
-            {
-              if (roger) {sl.state = 1; sl.tries = 0; continue;}   // non ha copiato l'RR73: si ripete
-              if (m_nbmDecodeFinalPass)
-                {
-                  LOG_INFO ("MULTI ANSWER chiuso " << sl.call.toStdString ());
-                  m_nbmMaSlots.removeAt (i);
-                }
-              continue;
-            }
-          if (sl.state != 0) continue;
-          if (roger)
-            {
-              if (rogerHasReport) sl.rcvd = w.mid (1);
-              sl.state = 1;
-              sl.tries = 0;
-              sl.logged = sl.logged || nbmMaRecentlyLogged (sl.call);   // revisione 4/12: niente doppioni
-              LOG_INFO ("MULTI ANSWER " << sl.call.toStdString () << " " << w.toStdString () << " in una passata successiva: RR73");
-              continue;
-            }
-          if (rptRe.match (w).hasMatch ()) sl.rcvd = w;
-          if (sl.tries >= m_nbmMa.tries && m_nbmDecodeFinalPass)
-            {
-              LOG_INFO ("MULTI ANSWER " << sl.call.toStdString () << " non risponde dopo " << sl.tries << " prove: slot libero");
-              m_nbmMaSlots.removeAt (i);
-            }
-          continue;
-        }
-      if (sl.state == 2)
-        {
-          if (roger) {sl.state = 1; sl.tries = 0; continue;}   // non ha copiato l'RR73: si ripete (senza registrare di nuovo)
-          // revisione 4/12: l'R-xx ripetuto e debole arriva spesso solo nella finale: si chiude solo li'
-          if (m_nbmDecodeFinalPass)
-            {
-              LOG_INFO ("MULTI ANSWER chiuso " << sl.call.toStdString ());
-              m_nbmMaSlots.removeAt (i);
-            }
-          continue;
-        }
-      if (sl.state == 0 && roger)
-        {
-          if (rogerHasReport) sl.rcvd = w.mid (1);
-          sl.state = 1;
-          sl.tries = 0;
-          sl.logged = sl.logged || nbmMaRecentlyLogged (sl.call);   // revisione 4/12: niente doppioni
-          continue;
-        }
-      if (sl.state == 0 && rptRe.match (w).hasMatch ()) sl.rcvd = w;   // ha mandato il rapporto: il prossimo resta il mio
-      if (++sl.tries >= m_nbmMa.tries && m_nbmDecodeFinalPass)   // 4/12: se no lo decide la passata finale
-        {
+        case nbm::ma::SlotStep::Keep: break;
+        case nbm::ma::SlotStep::RogerLaterPass:
+          LOG_INFO ("MULTI ANSWER " << sl.call.toStdString () << " " << w.toStdString () << " in una passata successiva: RR73");
+          break;
+        case nbm::ma::SlotStep::Closed:
+          LOG_INFO ("MULTI ANSWER chiuso " << sl.call.toStdString ());
+          m_nbmMaSlots.removeAt (i);
+          break;
+        case nbm::ma::SlotStep::NoAnswer:
           LOG_INFO ("MULTI ANSWER " << sl.call.toStdString () << " non risponde dopo " << sl.tries << " prove: slot libero");
           m_nbmMaSlots.removeAt (i);
+          break;
         }
     }
   // 2) slot liberi: i primi della coda
@@ -760,17 +695,12 @@ bool MainWindow::nbmMaMultiStep ()
   // resta in coda; se non c'e' nessun QSO in corso e in coda c'e' solo gente del mio periodo (tipico:
   // doppio clic su un CQ dello stesso periodo), si passa all'altro periodo come fa il doppio clic normale.
   auto const answerable = [this] (NbmMaEntry const& q) {
-      return q.first < 0 || (q.first == 1) != ui->txFirstCheckBox->isChecked ();
-    };
-  auto const better = [this] (int i, int best) {
-      return best < 0 || m_nbmMaQueue[i].score > m_nbmMaQueue[best].score
-        || (m_nbmMaQueue[i].score == m_nbmMaQueue[best].score && m_nbmMaQueue[i].ms < m_nbmMaQueue[best].ms);
+      return nbm::ma::answerable (q.first, ui->txFirstCheckBox->isChecked ());
     };
   if (m_nbmMaSlots.isEmpty () && !m_nbmMaQueue.isEmpty ()
       && std::none_of (m_nbmMaQueue.cbegin (), m_nbmMaQueue.cend (), answerable))
     {
-      int best = -1;
-      for (int i = 0; i < m_nbmMaQueue.size (); ++i) if (better (i, best)) best = i;
+      int const best = nbm::ma::pickBest (m_nbmMaQueue, [] (NbmMaEntry const&) {return true;});
       bool const txFirst = m_nbmMaQueue[best].first != 1;
       LOG_INFO ("MULTI ANSWER " << m_nbmMaQueue[best].call.toStdString () << " trasmette nel mio stesso periodo: passo a TX "
                 << (txFirst ? "1o (pari)" : "2o (dispari)") << " periodo");
@@ -779,16 +709,9 @@ bool MainWindow::nbmMaMultiStep ()
     }
   // revisione 4/12: chi ha gia' avuto l'RR73 e aspetta solo la chiusura (alla passata finale) non trasmette
   // piu' nulla: non occupa posto, cosi' il prossimo della coda parte gia' dalla prima passata
-  auto const busySlots = [this] {
-      return int (std::count_if (m_nbmMaSlots.cbegin (), m_nbmMaSlots.cend (), [this] (NbmMaSlot const& s) {
-          return !(s.state == 2 && s.rr73At != m_nbmMaPeriod);
-        }));
-    };
-  while (busySlots () < nmax && !m_nbmMaQueue.isEmpty ())
+  while (nbm::ma::busySlots (m_nbmMaSlots, m_nbmMaPeriod) < nmax && !m_nbmMaQueue.isEmpty ())
     {
-      int best = -1;
-      for (int i = 0; i < m_nbmMaQueue.size (); ++i)
-        if (answerable (m_nbmMaQueue[i]) && better (i, best)) best = i;
+      int const best = nbm::ma::pickBest (m_nbmMaQueue, answerable);
       if (best < 0) break;   // in coda resta solo chi trasmette nel mio periodo
       auto const e = m_nbmMaQueue.takeAt (best);
       NbmMaSlot sl;
@@ -802,7 +725,7 @@ bool MainWindow::nbmMaMultiStep ()
         // ha saltato il locatore: il passo giusto e' R+rapporto (come l'auto-sequenza normale, che era gia'
         // partita con «R-06» ed era stata sovrascritta con «-06»)
         auto const dw = d.message ().trimmed ().split (' ', Qt::SkipEmptyParts);
-        if (dw.size () >= 3 && !dw[2].startsWith ('R') && rptRe.match (dw[2]).hasMatch ()
+        if (dw.size () >= 3 && !dw[2].startsWith ('R') && nbm::ma::isReport (dw[2])
             && (stripBrackets (dw[0]) == my || stripBrackets (dw[0]) == Radio::base_callsign (my)))
           {
             sl.rcvd = dw[2];
@@ -828,31 +751,20 @@ bool MainWindow::nbmMaMultiStep ()
         // revisione 4/12: m_rptSent e' il rapporto del QSO in corso solo se il rapporto e' gia' partito
         if (isDx && e.sent.isEmpty () && m_QSOProgress >= REPORT && sentRe.match (m_rptSent).hasMatch ())
           sl.sent = m_rptSent;   // il rapporto gia' mandato nel QSO in corso
-        bool const closed = rx == QLatin1String ("RR73") || rx == QLatin1String ("73");
-        if (closed && nbmMaRecentlyLogged (sl.call))
+        // IC8TEM-Claude (5/12, prove simulate): stato iniziale in nbm::ma::slotStart (NbmMaLogic.hpp), invariato
+        switch (nbm::ma::slotStart (sl, rx, nbmMaRecentlyLogged (sl.call)))
           {
+          case nbm::ma::SlotStart::SkipClosedLogged:
             LOG_INFO ("MULTI ANSWER " << sl.call.toStdString () << " ha gia' chiuso (" << rx.toStdString () << ") ed e' registrato: non entra in uno slot");
             continue;
-          }
-        if (closed)   // revisione 4/12: ha chiuso ma il QSO non e' registrato: un RR73 e lo si registra
-          {
-            sl.state = 1;
-            sl.rFirst = false;
+          case nbm::ma::SlotStart::ClosedNotLogged:   // revisione 4/12: ha chiuso ma il QSO non e' registrato: un RR73 e lo si registra
             LOG_INFO ("MULTI ANSWER " << sl.call.toStdString () << " ha chiuso (" << rx.toStdString () << ") senza registrazione: RR73 e registro");
-          }
-        else if (rx == QLatin1String ("RRR") || (rx.startsWith ('R') && rptRe.match (rx).hasMatch ()))
-          {
-            if (rx != QLatin1String ("RRR")) sl.rcvd = rx.mid (1);
-            sl.state = 1;
-            sl.rFirst = false;
-            sl.logged = nbmMaRecentlyLogged (sl.call);
+            break;
+          case nbm::ma::SlotStart::FromRoger:
             LOG_INFO ("MULTI ANSWER " << sl.call.toStdString () << " mi ha gia' mandato " << rx.toStdString ()
                       << ": lo slot parte dall'RR73" << (sl.logged ? " (QSO gia' registrato)" : ""));
-          }
-        else if (!sl.rFirst && rptRe.match (rx).hasMatch ())
-          {
-            sl.rcvd = rx;
-            sl.rFirst = true;
+            break;
+          case nbm::ma::SlotStart::Normal: break;
           }
       }
       m_nbmMaSlots << sl;
@@ -867,51 +779,14 @@ bool MainWindow::nbmMaMultiStep ()
   bool const wasDriving = m_nbmMaPrevDriving || !before.isEmpty ();
   m_nbmMaTxMsgs.clear ();
   int const base = ui->TxFreqSpinBox->value () - m_operatingFrequency.audioOffset ();
-  QList<int> reportIdx, rr73Idx;
-  for (int i = 0; i < m_nbmMaSlots.size (); ++i)
-    {
-      auto const& sl = m_nbmMaSlots[i];
-      bool const rr73 = sl.state == 1 || (sl.state == 2 && sl.rr73At == m_nbmMaPeriod);   // 2: deciso in una passata prima
-      if (sl.state == 2 && !rr73) continue;   // RR73 gia' in aria il periodo prima: aspetto (si chiude alla finale)
-      (rr73 ? rr73Idx : reportIdx) << i;
-    }
-  QStringList msgs;
-  auto baseCall = [] (QString const& c) {return Radio::base_callsign (c);};
-  for (int k : rr73Idx)
-    {
-      auto& sl = m_nbmMaSlots[k];
-      // il messaggio composto porta solo un rapporto senza R: chi aspetta R+rapporto resta da solo
-      auto const pair = std::find_if (reportIdx.begin (), reportIdx.end (), [this] (int j) {return !m_nbmMaSlots[j].rFirst;});
-      if (m_nbmMa.smsg && pair != reportIdx.end ())
-        {
-          auto& nx = m_nbmMaSlots[*pair];
-          reportIdx.erase (pair);
-          // IC8TEM-Claude (4/12, collaudo 15 m 071130: «JF4GRK RR73; IQ4JO <IC8TEM> -15» = *** bad message ***):
-          // nel messaggio DXpedition (tipo 0.1) il rapporto e' di 5 bit, solo PARI da -30 a +32. Un rapporto
-          // dispari non si codifica e andava in aria un'onda vuota: si arrotonda al pari sotto (e si registra quello)
-          {
-            int r = qBound (-30, nx.sent.toInt (), 32);
-            if (r % 2) r -= 1;
-            auto const even = QStringLiteral ("%1%2").arg (r < 0 ? '-' : '+').arg (qAbs (r), 2, 10, QChar ('0'));
-            if (even != nx.sent)
-              {
-                LOG_INFO ("MULTI ANSWER SMSG: rapporto per " << nx.call.toStdString () << " " << nx.sent.toStdString ()
-                          << " -> " << even.toStdString () << " (nel messaggio composto solo valori pari)");
-                nx.sent = even;
-              }
-          }
-          msgs << QStringLiteral ("%1 RR73; %2 <%3> %4").arg (baseCall (sl.call), baseCall (nx.call), my, nx.sent);
-        }
-      else msgs << QStringLiteral ("%1 %2 RR73").arg (sl.call, my);
-      if (!sl.logged) {nbmMaLogSlot (sl); sl.logged = true;}
-      sl.state = 2;
-      sl.rr73At = m_nbmMaPeriod;
-    }
-  for (int k : reportIdx)
-    {
-      auto const& sl = m_nbmMaSlots[k];
-      msgs << QStringLiteral ("%1 %2 %3%4").arg (sl.call, my, sl.rFirst ? QStringLiteral ("R") : QString {}, sl.sent);
-    }
+  // IC8TEM-Claude (5/12, prove simulate): composizione in nbm::ma::composeTx (NbmMaLogic.hpp), invariata: SMSG
+  // con il rapporto pari (collaudo 15 m 071130), registrazione una volta sola quando parte l'RR73 (come il Fox)
+  QStringList const msgs = nbm::ma::composeTx (m_nbmMaSlots, m_nbmMa.smsg, my, m_nbmMaPeriod,
+      [this] (NbmMaSlot const& sl) {nbmMaLogSlot (sl);},
+      [] (NbmMaSlot const& nx, QString const& even) {
+        LOG_INFO ("MULTI ANSWER SMSG: rapporto per " << nx.call.toStdString () << " " << nx.sent.toStdString ()
+                  << " -> " << even.toStdString () << " (nel messaggio composto solo valori pari)");
+      });
   for (int i = 0; i < msgs.size () && i < nmax; ++i) m_nbmMaTxMsgs << qMakePair (msgs[i], base + 60 * i);
   if (!firstRun && m_nbmMaTxMsgs == before)   // passata successiva senza novita': niente da rifare
     {
@@ -1163,15 +1038,11 @@ void MainWindow::nbmMaMarkClicked (QString const& key, bool right, QPoint const&
       // (rimessa in coda dalla tacca) anche in seriale va in cima alla coda.
       if (got == now && (nbmMaSlotsEffective () > 1 || m_nbmMaQueue[row].line.isEmpty ()))
         {
-          auto e = m_nbmMaQueue.takeAt (row);
-          e.score = std::numeric_limits<int>::max ();
-          e.ms = QDateTime::currentMSecsSinceEpoch ();   // revisione: con 0 la pulizia della coda (>16 periodi) la cancellava
-          m_nbmMaQueue.prepend (e);
+          // revisione: ora attuale, con 0 la pulizia della coda (>16 periodi) la cancellava (nbm::ma::promoteToTop)
+          nbm::ma::promoteToTop (m_nbmMaQueue, row, QDateTime::currentMSecsSinceEpoch ());
           LOG_INFO ("MULTI ANSWER rispondo subito a " << call.toStdString ()
                     << ": in cima alla coda (se trasmette nel mio stesso periodo aspetta che si liberino gli slot)");
-          int const busy = int (std::count_if (m_nbmMaSlots.cbegin (), m_nbmMaSlots.cend (), [this] (NbmMaSlot const& s) {
-              return !(s.state == 2 && s.rr73At != m_nbmMaPeriod);
-            }));
+          int const busy = nbm::ma::busySlots (m_nbmMaSlots, m_nbmMaPeriod);
           // slot libero e niente TX in corso: entra subito nei messaggi del prossimo periodo (a TX in corso lo
           // prende la prossima passata del decoder, senza ricominciare la trasmissione a meta'). Solo se il
           // periodo in decodifica e' gia' stato elaborato: a meta' della prima passata di un periodo nuovo

@@ -1,0 +1,276 @@
+// NBMODES-IC8TEM - Multi Answer: decisioni pure (GPLv3)
+// IC8TEM-Claude (5/12, prove simulate): le decisioni della coda e degli slot di MainWindow
+// (mainwindow_multianswer.cpp) spostate qui SENZA cambiarle, per provarle con decodifiche finte
+// (tests/unit/common/test_nbm_multianswer_sim.cpp). Template sui tipi NbmMaSlot / NbmMaEntry della
+// finestra principale: servono solo i campi usati qui. Niente registro, niente orologio: il chiamante
+// passa l'ora e scrive le righe del log verboso come prima.
+#ifndef NBM_MA_LOGIC_HPP
+#define NBM_MA_LOGIC_HPP
+
+#include <QHash>
+#include <QList>
+#include <QRegularExpression>
+#include <QString>
+#include <QStringList>
+#include <algorithm>
+#include <iterator>
+#include <limits>
+
+#include "Radio.hpp"
+
+namespace nbm
+{
+  namespace ma
+  {
+    // 10 minuti: un QSO registrato non si registra di nuovo (log 13:00-13:01 G4NSO)
+    constexpr qint64 kRelogGuardMs = 600000;
+
+    // rapporto «-12», «+05» o con la R davanti («R-12»)
+    inline bool isReport (QString const& w)
+    {
+      static QRegularExpression const re {R"(^R?[+-]\d\d$)"};
+      return re.match (w).hasMatch ();
+    }
+
+    // conferma che fa passare lo slot all'RR73: R+rapporto o RRR; a chi mi ha chiamato col rapporto (rFirst)
+    // ho mandato R+rapporto, quindi anche il suo RR73 (o 73) chiude il QSO (20 m 075715 RN6MA)
+    inline bool isRoger (QString const& w, bool rFirst, int state)
+    {
+      return (w.startsWith ('R') && (isReport (w) || w == QLatin1String ("RRR")))
+        || (rFirst && state == 0 && (w == QLatin1String ("RR73") || w == QLatin1String ("73")));
+    }
+
+    inline bool rogerHasReport (QString const& w) {return w.startsWith ('R') && isReport (w);}
+
+    // QSO registrato negli ultimi 10 minuti (nominativo base: «/P» e simili contano come lo stesso)
+    inline bool recentlyLogged (QHash<QString, qint64> const& logged, QString const& call, qint64 nowMs)
+    {
+      auto const it = logged.constFind (Radio::base_callsign (call));
+      return it != logged.cend () && nowMs - it.value () < kRelogGuardMs;
+    }
+
+    // registrazione di un QSO: si tolgono le voci piu' vecchie di 10 minuti e si ricorda questa
+    inline void noteLogged (QHash<QString, qint64>& logged, QString const& call, qint64 nowMs)
+    {
+      for (auto it = logged.begin (); it != logged.end ();)
+        it = nowMs - it.value () > kRelogGuardMs ? logged.erase (it) : std::next (it);
+      if (!call.isEmpty ()) logged.insert (Radio::base_callsign (call), nowMs);
+    }
+
+    // ordine della coda: punteggio piu' alto, a pari punteggio chi chiama da piu' tempo
+    template <class Entry>
+    bool better (QList<Entry> const& q, int i, int best)
+    {
+      return best < 0 || q[i].score > q[best].score || (q[i].score == q[best].score && q[i].ms < q[best].ms);
+    }
+
+    // il migliore della coda tra quelli ammessi (-1 se nessuno)
+    template <class Entry, class Pred>
+    int pickBest (QList<Entry> const& q, Pred allowed)
+    {
+      int best = -1;
+      for (int i = 0; i < q.size (); ++i)
+        if (allowed (q[i]) && better (q, i, best)) best = i;
+      return best;
+    }
+
+    // chi richiama ed e' gia' in coda resta al suo posto: si aggiornano solo i dati volatili e vale il
+    // messaggio nuovo (rapporti e R+rapporto dimenticati). true = era gia' in coda
+    template <class Entry>
+    bool queueRefresh (QList<Entry>& q, Entry const& e)
+    {
+      for (auto& x : q)
+        if (x.call == e.call)
+          {
+            x.line = e.line; x.snr = e.snr; x.hz = e.hz; x.ms = e.ms; x.first = e.first;
+            x.sent.clear (); x.rcvd.clear (); x.grid.clear (); x.rFirst = false;
+            return true;
+          }
+      return false;
+    }
+
+    // si serve solo chi trasmette nel periodo opposto al mio (first: 1 pari, 0 dispari, -1 non noto)
+    inline bool answerable (int first, bool txFirst) {return first < 0 || (first == 1) != txFirst;}
+
+    // slot che occupano posto: chi ha gia' avuto l'RR73 in un periodo prima e aspetta la chiusura no
+    template <class Slot>
+    int busySlots (QList<Slot> const& slotList, QString const& period)
+    {
+      return int (std::count_if (slotList.cbegin (), slotList.cend (), [&period] (Slot const& s) {
+          return !(s.state == 2 && s.rr73At != period);
+        }));
+    }
+
+    // «rispondi subito» con gli slot: la stazione va in cima alla coda (e la pulizia dei 16 periodi non la tocca)
+    template <class Entry>
+    void promoteToTop (QList<Entry>& q, int row, qint64 nowMs)
+    {
+      auto e = q.takeAt (row);
+      e.score = std::numeric_limits<int>::max ();
+      e.ms = nowMs;
+      q.prepend (e);
+    }
+
+    // passo di uno slot con la terza parola che la stazione mi ha mandato nel periodo (w, vuota se niente)
+    enum class SlotStep
+    {
+      Keep,              // resta (rapporto ripetuto, RR73 da mandare o da ripetere, prove non finite)
+      RogerLaterPass,    // R+rapporto trovato in una passata successiva: al prossimo periodo RR73
+      Closed,            // RR73 mandato e niente R ripetuto alla passata finale: slot chiuso
+      NoAnswer           // prove finite alla passata finale: slot libero
+    };
+
+    template <class Slot>
+    SlotStep slotStep (Slot& sl, QString const& w, bool firstRun, bool finalPass, QString const& period, int maxTries,
+                       bool recentlyLoggedCall)
+    {
+      bool const roger = isRoger (w, sl.rFirst, sl.state);
+      bool const hasReport = rogerHasReport (w);
+      if (!firstRun)
+        {
+          // passata successiva: l'RR73 gia' deciso in questo periodo resta; si guarda chi aspetta il rapporto
+          // e chi aveva gia' avuto l'RR73 in un periodo prima (si chiude solo alla passata finale)
+          if (sl.state == 2 && sl.rr73At != period)
+            {
+              if (roger) {sl.state = 1; sl.tries = 0; return SlotStep::Keep;}   // non ha copiato l'RR73: si ripete
+              return finalPass ? SlotStep::Closed : SlotStep::Keep;
+            }
+          if (sl.state != 0) return SlotStep::Keep;
+          if (roger)
+            {
+              if (hasReport) sl.rcvd = w.mid (1);
+              sl.state = 1;
+              sl.tries = 0;
+              sl.logged = sl.logged || recentlyLoggedCall;   // niente doppioni
+              return SlotStep::RogerLaterPass;
+            }
+          if (isReport (w)) sl.rcvd = w;
+          return sl.tries >= maxTries && finalPass ? SlotStep::NoAnswer : SlotStep::Keep;
+        }
+      if (sl.state == 2)
+        {
+          if (roger) {sl.state = 1; sl.tries = 0; return SlotStep::Keep;}   // non ha copiato l'RR73: si ripete (senza registrare)
+          return finalPass ? SlotStep::Closed : SlotStep::Keep;   // l'R ripetuto e debole arriva spesso solo nella finale
+        }
+      if (sl.state == 0 && roger)
+        {
+          if (hasReport) sl.rcvd = w.mid (1);
+          sl.state = 1;
+          sl.tries = 0;
+          sl.logged = sl.logged || recentlyLoggedCall;   // niente doppioni
+          return SlotStep::Keep;
+        }
+      if (sl.state == 0 && isReport (w)) sl.rcvd = w;   // ha mandato il rapporto: il prossimo resta il mio
+      return ++sl.tries >= maxTries && finalPass ? SlotStep::NoAnswer : SlotStep::Keep;
+    }
+
+    // riga della fase tardiva (trovata dopo l'inizio della mia TX) per una stazione in uno slot
+    enum class LateStep {None, Rr73Next, RepeatRr73};
+
+    template <class Slot>
+    LateStep lateLine (Slot& sl, QString const& w2, QString const& period, bool recentlyLoggedCall)
+    {
+      bool const roger = isRoger (w2, sl.rFirst, sl.state);
+      if (roger && (sl.state == 0 || (sl.state == 2 && sl.rr73At != period)))
+        {
+          if (rogerHasReport (w2)) sl.rcvd = w2.mid (1);
+          bool const repeat = sl.state == 2;   // non ha copiato il mio RR73: si ripete senza registrare
+          sl.state = 1;
+          sl.tries = 0;
+          sl.logged = sl.logged || repeat || recentlyLoggedCall;
+          return repeat ? LateStep::RepeatRr73 : LateStep::Rr73Next;
+        }
+      if (sl.state == 0 && isReport (w2) && !w2.startsWith ('R')) sl.rcvd = w2;
+      return LateStep::None;
+    }
+
+    // slot nuovo dalla coda: si parte da quello che la stazione mi ha mandato in questo periodo (rx)
+    enum class SlotStart
+    {
+      Normal,             // rapporto (o R+rapporto se mi aveva chiamato col rapporto)
+      SkipClosedLogged,   // ha gia' chiuso (RR73/73) ed e' registrato: non entra in uno slot
+      ClosedNotLogged,    // ha chiuso ma il QSO non e' registrato: un RR73 e lo si registra
+      FromRoger           // mi ha gia' mandato R+rapporto o RRR: si parte dall'RR73
+    };
+
+    template <class Slot>
+    SlotStart slotStart (Slot& sl, QString const& rx, bool recentlyLoggedCall)
+    {
+      bool const closed = rx == QLatin1String ("RR73") || rx == QLatin1String ("73");
+      if (closed && recentlyLoggedCall) return SlotStart::SkipClosedLogged;
+      if (closed)
+        {
+          sl.state = 1;
+          sl.rFirst = false;
+          return SlotStart::ClosedNotLogged;
+        }
+      if (rx == QLatin1String ("RRR") || (rx.startsWith ('R') && isReport (rx)))
+        {
+          if (rx != QLatin1String ("RRR")) sl.rcvd = rx.mid (1);
+          sl.state = 1;
+          sl.rFirst = false;
+          sl.logged = recentlyLoggedCall;
+          return SlotStart::FromRoger;
+        }
+      if (!sl.rFirst && isReport (rx))
+        {
+          sl.rcvd = rx;
+          sl.rFirst = true;
+        }
+      return SlotStart::Normal;
+    }
+
+    // messaggi del prossimo periodo. SMSG: un RR73 e un rapporto nuovo nello stesso messaggio (come il Fox):
+    // il messaggio composto porta solo un rapporto senza R, pari da -30 a +32 (5 bit, collaudo 15 m 071130).
+    // Si registra quando parte l'RR73, una volta sola per slot: logSlot (slot) prima di segnare logged.
+    // evenReport (slot, nuovo) prima di cambiare un rapporto dispari.
+    template <class Slot, class LogSlot, class EvenReport>
+    QStringList composeTx (QList<Slot>& slotList, bool smsg, QString const& my, QString const& period,
+                           LogSlot logSlot, EvenReport evenReport)
+    {
+      QList<int> reportIdx, rr73Idx;
+      for (int i = 0; i < slotList.size (); ++i)
+        {
+          auto const& sl = slotList[i];
+          bool const rr73 = sl.state == 1 || (sl.state == 2 && sl.rr73At == period);   // 2: deciso in una passata prima
+          if (sl.state == 2 && !rr73) continue;   // RR73 gia' in aria il periodo prima: aspetto (si chiude alla finale)
+          (rr73 ? rr73Idx : reportIdx) << i;
+        }
+      QStringList msgs;
+      auto baseCall = [] (QString const& c) {return Radio::base_callsign (c);};
+      for (int k : rr73Idx)
+        {
+          auto& sl = slotList[k];
+          auto const pair = std::find_if (reportIdx.begin (), reportIdx.end (), [&slotList] (int j) {return !slotList[j].rFirst;});
+          if (smsg && pair != reportIdx.end ())
+            {
+              auto& nx = slotList[*pair];
+              reportIdx.erase (pair);
+              {
+                int r = qBound (-30, nx.sent.toInt (), 32);
+                if (r % 2) r -= 1;
+                auto const even = QStringLiteral ("%1%2").arg (r < 0 ? '-' : '+').arg (qAbs (r), 2, 10, QChar ('0'));
+                if (even != nx.sent)
+                  {
+                    evenReport (nx, even);
+                    nx.sent = even;
+                  }
+              }
+              msgs << QStringLiteral ("%1 RR73; %2 <%3> %4").arg (baseCall (sl.call), baseCall (nx.call), my, nx.sent);
+            }
+          else msgs << QStringLiteral ("%1 %2 RR73").arg (sl.call, my);
+          if (!sl.logged) {logSlot (sl); sl.logged = true;}
+          sl.state = 2;
+          sl.rr73At = period;
+        }
+      for (int k : reportIdx)
+        {
+          auto const& sl = slotList[k];
+          msgs << QStringLiteral ("%1 %2 %3%4").arg (sl.call, my, sl.rFirst ? QStringLiteral ("R") : QString {}, sl.sent);
+        }
+      return msgs;
+    }
+  }
+}
+
+#endif

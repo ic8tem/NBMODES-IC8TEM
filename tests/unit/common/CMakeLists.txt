@@ -620,3 +620,13 @@ target_include_directories (test_nbm_crossband PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_crossband Qt5::Test)
 add_test (NAME test_nbm_crossband COMMAND test_nbm_crossband)
 set_tests_properties (test_nbm_crossband PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (5/12, prove simulate): Multi Answer (coda, slot, SMSG, niente doppioni entro 10 minuti,
+# «rispondi subito») e RR73 tardivo con decodifiche finte; decisioni pure in widgets/NbmMaLogic.hpp.
+# Radio.cpp compilato qui (solo base_callsign): niente dipendenza da wsjt_qt, che si ricompila con il programma
+add_executable (test_nbm_multianswer_sim test_nbm_multianswer_sim.cpp ${CMAKE_SOURCE_DIR}/Radio.cpp)
+target_include_directories (test_nbm_multianswer_sim PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_BINARY_DIR})
+target_compile_definitions (test_nbm_multianswer_sim PRIVATE UDP_STATIC_DEFINE)
+target_link_libraries (test_nbm_multianswer_sim Qt5::Test)
+add_test (NAME test_nbm_multianswer_sim COMMAND test_nbm_multianswer_sim)
+set_tests_properties (test_nbm_multianswer_sim PROPERTIES TIMEOUT 30)

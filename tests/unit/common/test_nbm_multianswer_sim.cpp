@@ -1,0 +1,467 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (5/12, prove simulate): Multi Answer e RR73 tardivo con decodifiche finte, senza radio ne' TX.
+// Le decisioni sono quelle di MainWindow spostate senza cambiarle in widgets/NbmMaLogic.hpp. Qui un piccolo
+// simulatore rifa' il passo multi-slot di nbmMaMultiStep (1 avanzamento degli slot, 2 slot liberi dalla coda,
+// 3 messaggi del prossimo periodo, al massimo uno per slot) e conta le registrazioni.
+#include <QTest>
+#include <QHash>
+#include <QList>
+#include <QStringList>
+
+#include "widgets/NbmMaLogic.hpp"
+
+namespace
+{
+  // stessi campi di MainWindow::NbmMaEntry / NbmMaSlot usati dalle decisioni
+  struct Entry
+  {
+    QString call;
+    QString line;
+    int snr {-99};
+    int hz {0};
+    int km {-1};
+    QString tag;
+    int score {0};
+    qint64 ms {0};
+    int first {-1};
+    QString sent, rcvd, grid;
+    bool rFirst {false};
+  };
+
+  struct Slot
+  {
+    QString call;
+    QString grid;
+    QString sent;
+    QString rcvd;
+    int state {0};
+    int tries {0};
+    bool logged {false};
+    QString rr73At;
+    bool rFirst {false};
+  };
+
+  Entry entry (QString const& call, int score, qint64 ms, int first = -1)
+  {
+    Entry e;
+    e.call = call;
+    e.line = QStringLiteral ("000000 -10  0.1 1500 ~  IC8TEM %1 JN70").arg (call);
+    e.score = score;
+    e.ms = ms;
+    e.first = first;
+    return e;
+  }
+
+  QList<Slot> slotList (int n)
+  {
+    QList<Slot> l;
+    for (int i = 0; i < n; ++i) l << Slot {};
+    return l;
+  }
+
+  qint64 const kT0 = 1764936000000;   // 5/12 12:00:00 UTC
+
+  // simulatore del MAP (Multi Answer, slot simultanei): stessa sequenza di nbmMaMultiStep
+  struct MapSim
+  {
+    QString my {QStringLiteral ("IC8TEM")};
+    int nmax {2};
+    int tries {4};
+    bool smsg {true};
+    bool txFirst {false};
+    QList<Entry> queue;
+    QList<Slot> slots_;
+    QHash<QString, qint64> logged;     // m_nbmMaLogged
+    QStringList logBook;               // QSO registrati, in ordine
+    QStringList closed, noAnswer, skipped;
+    qint64 now {kT0};
+
+    // un periodo decodificato: rx = terza parola di chi mi ha chiamato, firstRun/finalPass come le passate del decoder
+    QStringList step (QString const& period, QHash<QString, QString> const& rx, bool firstRun = true, bool finalPass = true)
+    {
+      for (int i = slots_.size () - 1; i >= 0; --i)
+        {
+          auto& sl = slots_[i];
+          switch (nbm::ma::slotStep (sl, rx.value (sl.call), firstRun, finalPass, period, tries,
+                                     nbm::ma::recentlyLogged (logged, sl.call, now)))
+            {
+            case nbm::ma::SlotStep::Keep:
+            case nbm::ma::SlotStep::RogerLaterPass: break;
+            case nbm::ma::SlotStep::Closed: closed << sl.call; slots_.removeAt (i); break;
+            case nbm::ma::SlotStep::NoAnswer: noAnswer << sl.call; slots_.removeAt (i); break;
+            }
+        }
+      auto const answerable = [this] (Entry const& q) {return nbm::ma::answerable (q.first, txFirst);};
+      while (nbm::ma::busySlots (slots_, period) < nmax && !queue.isEmpty ())
+        {
+          int const best = nbm::ma::pickBest (queue, answerable);
+          if (best < 0) break;
+          auto const e = queue.takeAt (best);
+          Slot sl;
+          sl.call = e.call;
+          sl.sent = e.sent.isEmpty () ? QStringLiteral ("-10") : e.sent;
+          sl.rFirst = e.rFirst;
+          sl.rcvd = e.rcvd;
+          if (nbm::ma::slotStart (sl, rx.value (sl.call), nbm::ma::recentlyLogged (logged, sl.call, now))
+              == nbm::ma::SlotStart::SkipClosedLogged)
+            {
+              skipped << sl.call;
+              continue;
+            }
+          slots_ << sl;
+        }
+      auto msgs = nbm::ma::composeTx (slots_, smsg, my, period,
+          [this] (Slot const& sl) {logBook << sl.call; nbm::ma::noteLogged (logged, sl.call, now);},
+          [] (Slot const&, QString const&) {});
+      while (msgs.size () > nmax) msgs.removeLast ();   // m_nbmMaTxMsgs: i < nmax
+      return msgs;
+    }
+  };
+}
+
+class TestNbmMultiAnswerSim : public QObject
+{
+  Q_OBJECT
+
+private slots:
+  // --- coda -------------------------------------------------------------------------------------
+
+  void queueOrderScoreThenOldest ()
+  {
+    QList<Entry> q {entry ("K1AAA", 100, kT0 + 2000), entry ("JA1BBB", 3000, kT0 + 5000), entry ("VK2CCC", 3000, kT0 + 1000)};
+    auto const all = [] (Entry const&) {return true;};
+    QCOMPARE (nbm::ma::pickBest (q, all), 2);              // novita' 3000 a pari punteggio: chi chiama da piu' tempo
+    q[2].score = 100;
+    QCOMPARE (nbm::ma::pickBest (q, all), 1);
+    QCOMPARE (nbm::ma::pickBest (QList<Entry> {}, all), -1);
+  }
+
+  void queueOnlyOppositePeriod ()
+  {
+    // io trasmetto nel 1o periodo (pari): si serve solo chi trasmette nel 2o; chi non si sa (-1) si serve sempre
+    QVERIFY (!nbm::ma::answerable (1, true));
+    QVERIFY (nbm::ma::answerable (0, true));
+    QVERIFY (nbm::ma::answerable (1, false));
+    QVERIFY (!nbm::ma::answerable (0, false));
+    QVERIFY (nbm::ma::answerable (-1, true));
+    QList<Entry> q {entry ("DL1AAA", 3000, kT0, 1), entry ("F5BBB", 10, kT0 + 9000, 0)};
+    auto const ok = [] (Entry const& e) {return nbm::ma::answerable (e.first, true);};
+    QCOMPARE (nbm::ma::pickBest (q, ok), 1);               // il DXCC nuovo e' nel mio stesso periodo: non mi sente
+  }
+
+  void queueRepeatedCallKeepsPlace ()
+  {
+    QList<Entry> q {entry ("K1AAA", 10, kT0), entry ("G4NSO", 20, kT0 + 1000), entry ("EA1CCC", 30, kT0 + 2000)};
+    q[1].sent = "-07"; q[1].rcvd = "-12"; q[1].grid = "IO91"; q[1].rFirst = true;   // rimesso in coda dalla tacca
+    auto again = entry ("G4NSO", 20, kT0 + 30000);
+    again.snr = -3;
+    QVERIFY (nbm::ma::queueRefresh (q, again));
+    QCOMPARE (q.size (), 3);
+    QCOMPARE (q[1].call, QString {"G4NSO"});                // resta al suo posto
+    QCOMPARE (q[1].ms, kT0 + 30000);
+    QCOMPARE (q[1].snr, -3);
+    QVERIFY (q[1].sent.isEmpty () && q[1].rcvd.isEmpty () && q[1].grid.isEmpty () && !q[1].rFirst);   // vale il messaggio nuovo
+    QVERIFY (!nbm::ma::queueRefresh (q, entry ("ZL1DDD", 5, kT0)));   // nuovo: lo aggiunge il chiamante
+    QCOMPARE (q.size (), 3);
+  }
+
+  void answerNowGoesToTop ()
+  {
+    // «rispondi subito» con gli slot: in cima alla coda, con l'ora attuale (con 0 la pulizia dei 16 periodi la cancellava)
+    QList<Entry> q {entry ("JA1BBB", 3000, kT0), entry ("K1AAA", 0, kT0 + 1000), entry ("G4NSO", 50, kT0 + 2000)};
+    qint64 const now = kT0 + 20 * 60000;
+    nbm::ma::promoteToTop (q, 1, now);
+    QCOMPARE (q[0].call, QString {"K1AAA"});
+    QCOMPARE (q[0].ms, now);
+    QCOMPARE (nbm::ma::pickBest (q, [] (Entry const&) {return true;}), 0);   // davanti anche al DXCC nuovo
+    QVERIFY (!(now - q[0].ms > 16 * 15000));                                   // la pulizia della coda non lo tocca
+  }
+
+  void busySlotsIgnoreWaitingRr73 ()
+  {
+    QList<Slot> s = slotList (3);
+    s[0].state = 2; s[0].rr73At = "120000";   // RR73 in aria il periodo prima: aspetta solo la chiusura
+    s[1].state = 2; s[1].rr73At = "120030";   // RR73 deciso in questa passata: occupa ancora il posto
+    s[2].state = 0;
+    QCOMPARE (nbm::ma::busySlots (s, QString {"120030"}), 2);
+  }
+
+  // --- niente doppia registrazione entro 10 minuti -------------------------------------------------
+
+  void relogGuardTenMinutes ()
+  {
+    QHash<QString, qint64> logged;
+    nbm::ma::noteLogged (logged, "G4NSO", kT0);
+    QVERIFY (nbm::ma::recentlyLogged (logged, "G4NSO", kT0 + 56000));          // log 13:00-13:01: 56 s dopo
+    QVERIFY (nbm::ma::recentlyLogged (logged, "G4NSO/P", kT0 + 56000));        // stesso nominativo base
+    QVERIFY (nbm::ma::recentlyLogged (logged, "G4NSO", kT0 + 599999));
+    QVERIFY (!nbm::ma::recentlyLogged (logged, "G4NSO", kT0 + 600000));
+    QVERIFY (!nbm::ma::recentlyLogged (logged, "K1AAA", kT0 + 1000));
+    nbm::ma::noteLogged (logged, "K1AAA", kT0 + 600001);                       // registrandone un altro si pulisce
+    QCOMPARE (logged.size (), 1);
+    nbm::ma::noteLogged (logged, QString {}, kT0 + 600002);                    // nominativo vuoto: solo pulizia
+    QCOMPARE (logged.size (), 1);
+  }
+
+  void answerNowAfterLogNoDuplicate ()
+  {
+    // G4NSO registrato, 56 s dopo l'operatore lo rimette in uno slot («rispondi subito») e lui manda R-10:
+    // lo slot parte dall'RR73 ma il QSO non si registra di nuovo
+    MapSim m;
+    nbm::ma::noteLogged (m.logged, "G4NSO", kT0);
+    m.now = kT0 + 56000;
+    m.queue << entry ("G4NSO", std::numeric_limits<int>::max (), m.now);
+    auto const msgs = m.step ("130030", {{"G4NSO", "R-10"}});
+    QCOMPARE (msgs, QStringList {"G4NSO IC8TEM RR73"});
+    QVERIFY (m.logBook.isEmpty ());
+    // e se manda gia' l'RR73 ed e' registrato non entra nemmeno in uno slot
+    MapSim m2;
+    nbm::ma::noteLogged (m2.logged, "G4NSO", kT0);
+    m2.now = kT0 + 56000;
+    m2.queue << entry ("G4NSO", 1, m2.now);
+    QVERIFY (m2.step ("130030", {{"G4NSO", "RR73"}}).isEmpty ());
+    QCOMPARE (m2.skipped, QStringList {"G4NSO"});
+    QVERIFY (m2.logBook.isEmpty ());
+  }
+
+  // --- slot simultanei: QSO interi con decodifiche finte -------------------------------------------
+
+  void twoSlotsFullQso ()
+  {
+    MapSim m;
+    auto a = entry ("JA1AAA", 3000, kT0);
+    auto b = entry ("RN6MA", 100, kT0 + 1000);
+    b.rFirst = true; b.rcvd = "-18"; b.sent = "-08";   // mi ha chiamato col rapporto (20 m 075715): R+rapporto
+    m.queue << a << b;
+    QCOMPARE (m.step ("120000", {}), (QStringList {"JA1AAA IC8TEM -10", "RN6MA IC8TEM R-08"}));
+    // JA1AAA manda R-07, RN6MA il suo RR73: entrambi al RR73, registrati una volta sola
+    QCOMPARE (m.step ("120030", {{"JA1AAA", "R-07"}, {"RN6MA", "RR73"}}),
+              (QStringList {"JA1AAA IC8TEM RR73", "RN6MA IC8TEM RR73"}));
+    QCOMPARE (m.logBook, (QStringList {"JA1AAA", "RN6MA"}));
+    QCOMPARE (m.slots_[0].rcvd, QString {"-07"});
+    // periodo dopo: niente R ripetuto; alla prima passata (non finale) gli slot aspettano, alla finale si chiudono
+    QVERIFY (m.step ("120100", {}, true, false).isEmpty ());
+    QCOMPARE (m.slots_.size (), 2);
+    QVERIFY (m.step ("120100", {}, false, true).isEmpty ());
+    QVERIFY (m.slots_.isEmpty ());
+    QCOMPARE (m.closed.size (), 2);
+    QCOMPARE (m.logBook.size (), 2);
+  }
+
+  void smsgCompositeEvenReport ()
+  {
+    // un RR73 e un rapporto nuovo nello stesso messaggio; il rapporto dispari diventa pari (5 bit, 15 m 071130)
+    QList<Slot> s = slotList (2);
+    s[0].call = "JF4GRK"; s[0].state = 1;
+    s[1].call = "IQ4JO"; s[1].sent = "-15";
+    QStringList logged, even;
+    auto const msgs = nbm::ma::composeTx (s, true, QString {"IC8TEM"}, QString {"071130"},
+        [&logged] (Slot const& sl) {logged << sl.call;},
+        [&even] (Slot const& sl, QString const& e) {even << sl.sent + ">" + e;});
+    QCOMPARE (msgs, QStringList {"JF4GRK RR73; IQ4JO <IC8TEM> -16"});
+    QCOMPARE (even, QStringList {"-15>-16"});
+    QCOMPARE (s[1].sent, QString {"-16"});                 // si registra il rapporto davvero mandato
+    QCOMPARE (logged, QStringList {"JF4GRK"});
+    QCOMPARE (s[0].state, 2);
+    QCOMPARE (s[0].rr73At, QString {"071130"});
+    // chi aspetta R+rapporto non va nel messaggio composto (porta solo un rapporto senza R)
+    QList<Slot> t = slotList (2);
+    t[0].call = "JF4GRK"; t[0].state = 1;
+    t[1].call = "RN6MA"; t[1].sent = "-08"; t[1].rFirst = true;
+    QCOMPARE (nbm::ma::composeTx (t, true, QString {"IC8TEM"}, QString {"071200"}, [] (Slot const&) {}, [] (Slot const&, QString const&) {}),
+              (QStringList {"JF4GRK IC8TEM RR73", "RN6MA IC8TEM R-08"}));
+    // limiti del messaggio composto: da -30 a +32
+    QList<Slot> u = slotList (2);
+    u[0].call = "AA1A"; u[0].state = 1;
+    u[1].call = "BB2B"; u[1].sent = "+35";
+    QCOMPARE (nbm::ma::composeTx (u, true, QString {"IC8TEM"}, QString {"071230"}, [] (Slot const&) {}, [] (Slot const&, QString const&) {}),
+              QStringList {"AA1A RR73; BB2B <IC8TEM> +32"});
+  }
+
+  void rr73NotCopiedRepeatedWithoutRelog ()
+  {
+    MapSim m;
+    m.queue << entry ("W3FAY", 10, kT0);
+    m.step ("120000", {});
+    QCOMPARE (m.step ("120030", {{"W3FAY", "R-01"}}), QStringList {"W3FAY IC8TEM RR73"});
+    QCOMPARE (m.logBook, QStringList {"W3FAY"});
+    // non ha copiato l'RR73 e ripete R-01: si ripete l'RR73 senza registrare di nuovo
+    QCOMPARE (m.step ("120100", {{"W3FAY", "R-01"}}), QStringList {"W3FAY IC8TEM RR73"});
+    QCOMPARE (m.logBook, QStringList {"W3FAY"});
+    // poi il suo RR73 (o niente) alla passata finale: chiuso, sempre un QSO solo
+    QVERIFY (m.step ("120130", {{"W3FAY", "RR73"}}).isEmpty ());
+    QCOMPARE (m.closed, QStringList {"W3FAY"});
+    QCOMPARE (m.logBook, QStringList {"W3FAY"});
+  }
+
+  void noAnswerOnlyAtFinalPass ()
+  {
+    MapSim m;
+    m.tries = 2;
+    m.queue << entry ("3A2LF", 10, kT0);
+    m.step ("120000", {}, true, false);                    // slot nuovo: rapporto, nessuna prova contata
+    QCOMPARE (m.slots_.size (), 1);
+    QCOMPARE (m.slots_[0].tries, 0);
+    m.step ("120030", {}, true, false);                    // prova 1
+    m.step ("120100", {}, true, false);                    // prova 2, ma non e' la passata finale: resta
+    QCOMPARE (m.slots_.size (), 1);
+    QCOMPARE (m.slots_[0].tries, 2);
+    m.step ("120100", {}, false, true);                    // passata finale dello stesso periodo: slot libero
+    QVERIFY (m.slots_.isEmpty ());
+    QCOMPARE (m.noAnswer, QStringList {"3A2LF"});
+    QVERIFY (m.logBook.isEmpty ());
+  }
+
+  void weakRogerInLaterPass ()
+  {
+    // collaudo 15 m: R-16 di JF4GRK solo nella passata dopo la prima: si passa all'RR73 senza contare prove
+    Slot sl;
+    sl.call = "JF4GRK"; sl.tries = 3;
+    QCOMPARE (nbm::ma::slotStep (sl, QString {}, true, false, QString {"071100"}, 4, false), nbm::ma::SlotStep::Keep);
+    QCOMPARE (sl.tries, 4);
+    QCOMPARE (nbm::ma::slotStep (sl, QString {"R-16"}, false, false, QString {"071100"}, 4, false), nbm::ma::SlotStep::RogerLaterPass);
+    QCOMPARE (sl.state, 1);
+    QCOMPARE (sl.tries, 0);
+    QCOMPARE (sl.rcvd, QString {"-16"});
+    QVERIFY (!sl.logged);
+    // una passata successiva con il solo rapporto aggiorna il ricevuto, non chiude lo slot prima della finale
+    Slot s2;
+    s2.call = "IQ4JO"; s2.tries = 4;
+    QCOMPARE (nbm::ma::slotStep (s2, QString {"-13"}, false, false, QString {"071100"}, 4, false), nbm::ma::SlotStep::Keep);
+    QCOMPARE (s2.rcvd, QString {"-13"});
+    QCOMPARE (nbm::ma::slotStep (s2, QString {"-13"}, false, true, QString {"071100"}, 4, false), nbm::ma::SlotStep::NoAnswer);
+  }
+
+  void slotStartFromWhatWasSent ()
+  {
+    // G3TKT: QSO avviato a mano, poi in uno slot: si parte da quello che mi ha mandato nel periodo
+    Slot r; r.call = "G3TKT";
+    QCOMPARE (nbm::ma::slotStart (r, QString {"R+10"}, false), nbm::ma::SlotStart::FromRoger);
+    QCOMPARE (r.state, 1); QCOMPARE (r.rcvd, QString {"+10"}); QVERIFY (!r.logged);
+    Slot rrr; rrr.call = "G3TKT";
+    QCOMPARE (nbm::ma::slotStart (rrr, QString {"RRR"}, true), nbm::ma::SlotStart::FromRoger);
+    QVERIFY (rrr.logged);                                  // gia' registrato: RR73 senza registrare
+    Slot p; p.call = "RN6MA";
+    QCOMPARE (nbm::ma::slotStart (p, QString {"-18"}, false), nbm::ma::SlotStart::Normal);
+    QVERIFY (p.rFirst); QCOMPARE (p.rcvd, QString {"-18"});
+    Slot n; n.call = "K1AAA";
+    QCOMPARE (nbm::ma::slotStart (n, QString {}, false), nbm::ma::SlotStart::Normal);
+    QCOMPARE (n.state, 0); QVERIFY (!n.rFirst);
+  }
+
+  // --- RR73 tardivo -----------------------------------------------------------------------------------
+
+  void lateRogerAdvancesSlot ()
+  {
+    // log 12:48:49: «IC8TEM WB3BBG R-04» trovato solo dalla fase tardiva, 4,9 s dopo l'inizio della mia TX
+    Slot sl; sl.call = "WB3BBG"; sl.sent = "-08"; sl.tries = 1;
+    QCOMPARE (nbm::ma::lateLine (sl, QString {"R-04"}, QString {"124830"}, false), nbm::ma::LateStep::Rr73Next);
+    QCOMPARE (sl.state, 1); QCOMPARE (sl.tries, 0); QCOMPARE (sl.rcvd, QString {"-04"}); QVERIFY (!sl.logged);
+    // al periodo dopo parte l'RR73 (non il -08 ripetuto) e il QSO si registra una volta
+    QList<Slot> s {sl};
+    QStringList logged;
+    auto const msgs = nbm::ma::composeTx (s, true, QString {"IC8TEM"}, QString {"124900"},
+                                          [&logged] (Slot const& x) {logged << x.call;}, [] (Slot const&, QString const&) {});
+    QCOMPARE (msgs, QStringList {"WB3BBG IC8TEM RR73"});
+    QCOMPARE (logged, QStringList {"WB3BBG"});
+  }
+
+  void lateRogerAfterRr73RepeatsWithoutRelog ()
+  {
+    // RR73 gia' mandato (e registrato) il periodo prima; la fase tardiva trova il suo R-04 ripetuto: si ripete
+    // l'RR73 senza registrare di nuovo
+    Slot sl; sl.call = "WB3BBG"; sl.state = 2; sl.rr73At = "124900"; sl.logged = true; sl.rcvd = "-04";
+    QCOMPARE (nbm::ma::lateLine (sl, QString {"R-04"}, QString {"124930"}, false), nbm::ma::LateStep::RepeatRr73);
+    QCOMPARE (sl.state, 1);
+    QVERIFY (sl.logged);
+    QList<Slot> s {sl};
+    int logs = 0;
+    QCOMPARE (nbm::ma::composeTx (s, true, QString {"IC8TEM"}, QString {"125000"}, [&logs] (Slot const&) {++logs;},
+                                  [] (Slot const&, QString const&) {}),
+              QStringList {"WB3BBG IC8TEM RR73"});
+    QCOMPARE (logs, 0);
+    // RR73 deciso proprio per questo periodo: la riga tardiva non cambia niente
+    Slot same; same.call = "WB3BBG"; same.state = 2; same.rr73At = "124930"; same.logged = true;
+    QCOMPARE (nbm::ma::lateLine (same, QString {"R-04"}, QString {"124930"}, false), nbm::ma::LateStep::None);
+    QCOMPARE (same.state, 2);
+  }
+
+  void lateRr73AfterQsoClosedIsIgnored ()
+  {
+    // il suo RR73 arriva tardi, dopo che ho mandato l'RR73 e registrato: nessun passo, nessuna nuova registrazione
+    Slot sl; sl.call = "IK0NHT"; sl.state = 2; sl.rr73At = "130000"; sl.logged = true;
+    QCOMPARE (nbm::ma::lateLine (sl, QString {"RR73"}, QString {"130030"}, true), nbm::ma::LateStep::None);
+    QCOMPARE (sl.state, 2);
+    // alla passata finale del periodo lo slot si chiude
+    QCOMPARE (nbm::ma::slotStep (sl, QString {"RR73"}, true, true, QString {"130030"}, 4, true), nbm::ma::SlotStep::Closed);
+    // e se poi richiama con l'RR73 entro 10 minuti non rientra in uno slot (ne' si registra)
+    Slot again; again.call = "IK0NHT";
+    QCOMPARE (nbm::ma::slotStart (again, QString {"RR73"}, true), nbm::ma::SlotStart::SkipClosedLogged);
+    // se invece il QSO NON era registrato: un RR73 e lo si registra
+    Slot notLogged; notLogged.call = "IK0NHT";
+    QCOMPARE (nbm::ma::slotStart (notLogged, QString {"73"}, false), nbm::ma::SlotStart::ClosedNotLogged);
+    QCOMPARE (notLogged.state, 1);
+    QVERIFY (!notLogged.logged);
+  }
+
+  void lateRr73ClosesReportFirstQso ()
+  {
+    // RN6MA mi aveva chiamato col rapporto (R+rapporto mio): il suo RR73 tardivo chiude il QSO come un R-xx
+    Slot sl; sl.call = "RN6MA"; sl.rFirst = true; sl.rcvd = "-18";
+    QCOMPARE (nbm::ma::lateLine (sl, QString {"RR73"}, QString {"075730"}, false), nbm::ma::LateStep::Rr73Next);
+    QCOMPARE (sl.state, 1);
+    QCOMPARE (sl.rcvd, QString {"-18"});                   // il rapporto ricevuto resta quello di prima
+    // senza R+rapporto mandato, un RR73 tardivo non fa avanzare (non e' una conferma del mio rapporto)
+    Slot plain; plain.call = "K1AAA";
+    QCOMPARE (nbm::ma::lateLine (plain, QString {"RR73"}, QString {"075730"}, false), nbm::ma::LateStep::None);
+    QCOMPARE (plain.state, 0);
+    // rapporto semplice nella fase tardiva: si ricorda, lo slot resta al rapporto
+    QCOMPARE (nbm::ma::lateLine (plain, QString {"-12"}, QString {"075730"}, false), nbm::ma::LateStep::None);
+    QCOMPARE (plain.rcvd, QString {"-12"});
+  }
+
+  void lateRogerForAlreadyLoggedStation ()
+  {
+    // fase tardiva per una stazione registrata da meno di 10 minuti (ad esempio dall'auto-sequenza normale):
+    // RR73 si', registrazione no
+    Slot sl; sl.call = "G4NSO"; sl.sent = "-05";
+    QCOMPARE (nbm::ma::lateLine (sl, QString {"R-09"}, QString {"130100"}, true), nbm::ma::LateStep::Rr73Next);
+    QVERIFY (sl.logged);
+  }
+
+  // --- caso limite trovato dal banco ------------------------------------------------------------------
+
+  void rr73BeyondSlotsLoggedWithoutTx ()
+  {
+    // 2 slot, SMSG acceso. A ha avuto l'RR73 il periodo prima e aspetta la chiusura (non occupa posto), B e' al
+    // rapporto; nel periodo B manda R-xx e dalla coda entra C che mi ha gia' mandato R-xx; in una passata
+    // successiva arriva anche l'R-xx ripetuto (debole) di A, che non ha copiato l'RR73. Tre RR73 e nessun
+    // rapporto da abbinare: tre messaggi per due slot.
+    MapSim m;
+    Slot a; a.call = "JA1AAA"; a.state = 2; a.rr73At = "120000"; a.logged = true; a.sent = "-10";
+    Slot b; b.call = "K1BBB"; b.sent = "-10";
+    m.slots_ << a << b;
+    m.queue << entry ("VK2CCC", 10, kT0);
+    auto msgs = m.step ("120030", {{"K1BBB", "R-11"}, {"VK2CCC", "R-05"}}, true, false);
+    QCOMPARE (msgs, (QStringList {"K1BBB IC8TEM RR73", "VK2CCC IC8TEM RR73"}));
+    msgs = m.step ("120030", {{"K1BBB", "R-11"}, {"VK2CCC", "R-05"}, {"JA1AAA", "R-09"}}, false, true);
+    QCOMPARE (msgs.size (), 2);   // in aria solo i primi due messaggi (uno per slot)
+    // ogni QSO registrato dovrebbe avere il suo RR73 in aria in questo periodo
+    QStringList inAir;
+    for (auto const& x : msgs) inAir << x.section (' ', 0, 0);
+    QStringList loggedNotInAir;
+    for (auto const& c : m.logBook) if (!inAir.contains (c)) loggedNotInAir << c;
+    QCOMPARE (m.logBook, (QStringList {"K1BBB", "VK2CCC"}));
+    QEXPECT_FAIL ("", "DIFETTO (5/12, prove simulate): composeTx registra ogni slot all'RR73, ma la finestra principale "
+                  "trasmette solo i primi messaggi, uno per slot (m_nbmMaTxMsgs, i < nmax). Alla passata successiva l'RR73 "
+                  "ripetuto di JA1AAA passa davanti e l'RR73 di VK2CCC, gia' registrato, esce dall'onda (la TX riparte "
+                  "a meta' periodo con i messaggi nuovi). Se VK2CCC ripete l'R-xx lo riceve al periodo dopo, se no resta "
+                  "un QSO registrato senza RR73. Caso raro: non corretto, da decidere con IC8TEM.",
+                  Continue);
+    QVERIFY2 (loggedNotInAir.isEmpty (), qPrintable ("registrati senza RR73 in aria: " + loggedNotInAir.join (' ')));
+  }
+};
+
+QTEST_GUILESS_MAIN (TestNbmMultiAnswerSim)
+
+#include "test_nbm_multianswer_sim.moc"
