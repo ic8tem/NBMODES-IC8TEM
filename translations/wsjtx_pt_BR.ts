@@ -183,7 +183,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="58"/>
         <source>Full Doppler to DX Grid</source>
-        <translation>Doppler total para a grade DX</translation>
+        <translation>Doppler total para o Grid DX</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="68"/>
@@ -1285,7 +1285,7 @@
         <location filename="../Configuration.cpp" line="4827"/>
         <source>Serial Port:</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Porta Serial:</translation>
+        <translation>Porta serial:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4828"/>
@@ -2072,7 +2072,7 @@ Aplicá-las?</translation>
     <message>
         <location filename="../Configuration.cpp" line="6426"/>
         <source>The previous log is no longer read for worked-before status unless you add it as a history source.</source>
-        <translation>O log anterior não é mais lido para o status de já trabalhado, a menos que você o adicione como fonte do histórico.</translation>
+        <translation>O log anterior não é mais lido para o estado de já trabalhado, a menos que você o adicione como fonte do histórico.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6951"/>
@@ -3056,7 +3056,7 @@ Erro: %2 - %3</translation>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="471"/>
         <source>My Grid is empty or not a grid (Settings, General).</source>
-        <translation>Meu locator está vazio ou não é válido (Configurações, Geral).</translation>
+        <translation>Meu Grid está vazio ou não é um grid válido (Configurações, Geral).</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="472"/>
@@ -3101,7 +3101,7 @@ Erro: %2 - %3</translation>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="520"/>
         <source>Logged from %1, not My Grid %2 - check.</source>
-        <translation>Registrado de %1, não de Meu locator %2 - confira.</translation>
+        <translation>Registrado de %1, não de Meu Grid %2 - confira.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="523"/>
@@ -6270,7 +6270,7 @@ Extrato do log: os QSOs de quarta-feira no seu log ADIF e no ALL.TXT.</translati
         <location filename="../widgets/mainwindow_modes.cpp" line="909"/>
         <source>Band Activity</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Atividade da Banda</translation>
+        <translation>Atividade da banda</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="147"/>
@@ -6289,7 +6289,7 @@ Extrato do log: os QSOs de quarta-feira no seu log ADIF e no ALL.TXT.</translati
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3002"/>
         <source>Rx Frequency</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Frequência Rx</translation>
+        <translation>Frequência de RX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5137"/>
@@ -7519,27 +7519,27 @@ predefinida. A lista pode ser mantida em Configurações (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="201"/>
         <source>Rx Frequency decode pane title</source>
-        <translation>Título do painel de decodificação Frequência de Rx</translation>
+        <translation>Título do painel de decodificação Frequência de RX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="204"/>
         <source>Title for the Rx Frequency decoded messages pane.</source>
-        <translation>Título do painel de mensagens decodificadas da Frequência de Rx.</translation>
+        <translation>Título do painel de mensagens decodificadas da Frequência de RX.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="293"/>
         <source>Rx Frequency decoded messages headings</source>
-        <translation>Cabeçalhos das mensagens decodificadas da Frequência de Rx</translation>
+        <translation>Cabeçalhos das mensagens decodificadas da Frequência de RX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="318"/>
         <source>Rx Frequency decoded messages</source>
-        <translation>Mensagens decodificadas da Frequência de Rx</translation>
+        <translation>Mensagens decodificadas da Frequência de RX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="321"/>
         <source>Decoded messages in the Rx Frequency pane. Columns: UTC dB DT Freq Message.</source>
-        <translation>Mensagens decodificadas no painel Frequência de Rx. Colunas: UTC dB DT Freq Mensagem.</translation>
+        <translation>Mensagens decodificadas no painel Frequência de RX. Colunas: UTC dB DT Freq Mensagem.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="343"/>
@@ -7554,7 +7554,7 @@ predefinida. A lista pode ser mantida em Configurações (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selecione &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; para escolher as estações chamadoras manualmente.&lt;/p&gt;&lt;p&gt;Selecione &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; para responder automaticamente à primeira resposta decodificada ao seu CQ.&lt;/p&gt;&lt;p&gt;Selecione &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; para responder automaticamente à resposta que dá mais pontos no ARRL International Digital Contest ou, em geral, à estação mais distante, se a mensagem dela tiver um locator válido.&lt;/p&gt;&lt;p&gt;Selecione &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; para responder automaticamente à resposta mais forte ao seu CQ.&lt;/p&gt;&lt;p&gt;Selecione &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; para responder automaticamente à resposta mais fraca ao seu CQ.&lt;/p&gt;&lt;p&gt;Quando um CQ ou QRZ estiver pendente, Habilitar Tx pode ser armado antes ou durante um período de recepção. Somente as estações chamadoras diretas elegíveis decodificadas depois do armamento nesse período podem substituir a transmissão pendente; as chamadas anteriores não são guardadas.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selecione &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; para escolher as estações chamadoras manualmente.&lt;/p&gt;&lt;p&gt;Selecione &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; para responder automaticamente à primeira resposta decodificada ao seu CQ.&lt;/p&gt;&lt;p&gt;Selecione &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; para responder automaticamente à resposta que dá mais pontos no ARRL International Digital Contest ou, em geral, à estação mais distante, se a mensagem dela tiver um locator válido.&lt;/p&gt;&lt;p&gt;Selecione &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; para responder automaticamente à resposta mais forte ao seu CQ.&lt;/p&gt;&lt;p&gt;Selecione &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; para responder automaticamente à resposta mais fraca ao seu CQ.&lt;/p&gt;&lt;p&gt;Quando um CQ ou QRZ estiver pendente, Ativar TX pode ser armado antes ou durante um período de recepção. Somente as estações chamadoras diretas elegíveis decodificadas depois do armamento nesse período podem substituir a transmissão pendente; as chamadas anteriores não são guardadas.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4529"/>
@@ -9498,12 +9498,12 @@ já está em CALL3.TXT, deseja substituí-lo?</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5279"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation>A mensagem de transmissão selecionada não pode ser codificada. Habilitar Tx foi desligado. Edite a mensagem selecionada ou verifique as configurações da estação antes de tentar novamente.</translation>
+        <translation>A mensagem de transmissão selecionada não pode ser codificada. Ativar TX foi desligado. Edite a mensagem selecionada ou verifique as configurações da estação antes de tentar novamente.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5284"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation>A mensagem de Tx não pode ser codificada; Habilitar Tx está desligado</translation>
+        <translation>A mensagem de Tx não pode ser codificada; Ativar TX está desligado</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6042"/>
@@ -9581,7 +9581,7 @@ Mude CQ: None para outra opção.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12125"/>
         <source>DX grid</source>
-        <translation>Locator DX</translation>
+        <translation>Grid DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12126"/>
@@ -9596,7 +9596,7 @@ Mude CQ: None para outra opção.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12129"/>
         <source>Lookup DX call</source>
-        <translation>Procurar Indicativo DX</translation>
+        <translation>Pesquisar Indicativo DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12130"/>
@@ -9616,7 +9616,7 @@ Mude CQ: None para outra opção.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12134"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation>Seleciona automaticamente uma estação entre as respostas ao seu CQ pendente depois que Habilitar Tx for armado no período de recepção atual, ou entre as mensagens CQ no Wait &amp; Pounce.</translation>
+        <translation>Seleciona automaticamente uma estação entre as respostas ao seu CQ pendente depois que Ativar TX for armado no período de recepção atual, ou entre as mensagens CQ no Wait &amp; Pounce.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12135"/>
@@ -10465,8 +10465,8 @@ Servidor UDP %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+C    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Alterna o modo de resposta ao CQ&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+D    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Decodifica de novo na frequência do QSO&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Decodificação completa (ambas as janelas)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Liga o TX par/1º (even/1st)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Desliga o TX par/1º (even/1st)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Liga o Tx par/1º&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Desliga o Tx par/1º&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Apagar&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Edita a caixa de mensagem de texto livre&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Gera as mensagens padrão&lt;/td&gt;&lt;/tr&gt;
@@ -10474,7 +10474,7 @@ Servidor UDP %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Adiciona o Indicativo DX à lista de ignorados&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Procura o indicativo no banco de dados, gera as mensagens padrão&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitorar&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Liga/desliga &quot;Ativar Tx&quot;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Liga/desliga &quot;Ativar TX&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abre um arquivo .wav&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Troca o operador&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abre a janela &quot;Log QSO&quot;&lt;/td&gt;&lt;/tr&gt;
@@ -10482,7 +10482,7 @@ Servidor UDP %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Define a mensagem Tx4 como RR73&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Atualiza a janela de estações ativas&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Para a monitoração&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Liga/desliga o Tune&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Liga/desliga &quot;Sintonizar&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abre o próximo arquivo da pasta&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Decodifica todos os arquivos restantes da pasta&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Limpa o estado de decodificador travado&lt;/td&gt;&lt;/tr&gt;
@@ -10668,7 +10668,7 @@ Servidor UDP %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Botão Ativar Tx:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Botão Ativar TX:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Clique&lt;/b&gt; para ligar/desligar o modo Auto-Tx.&lt;br/&gt;
         &lt;b&gt;Clique direito&lt;/b&gt; para ligar/desligar o Wait &amp; Pounce depois de escolher&lt;br/&gt;
         qualquer modo de resposta ao CQ diferente de CQ: None.
@@ -10676,12 +10676,12 @@ Servidor UDP %2:%3</translation>
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Botão Apagar:&lt;/td&gt;
-    &lt;td&gt;&lt;b&gt;Clique&lt;/b&gt; para apagar a janela Frequência de Rx.&lt;br/&gt;
-        &lt;b&gt;Duplo clique&lt;/b&gt; para apagar as janelas Frequência de Rx e Atividade da banda.&lt;br/&gt;
+    &lt;td&gt;&lt;b&gt;Clique&lt;/b&gt; para apagar a janela Frequência de RX.&lt;br/&gt;
+        &lt;b&gt;Duplo clique&lt;/b&gt; para apagar as janelas Frequência de RX e Atividade da banda.&lt;br/&gt;
         Se &lt;b&gt;Comportamento alternativo do botão Apagar&lt;/b&gt; estiver marcado:&lt;br/&gt;
         &lt;b&gt;Clique&lt;/b&gt; para apagar a janela Atividade da banda.&lt;br/&gt;
-        &lt;b&gt;Clique direito&lt;/b&gt; para apagar a janela Frequência de Rx.&lt;br/&gt;
-        &lt;b&gt;Duplo clique&lt;/b&gt; para apagar as janelas Frequência de Rx e Atividade da banda.
+        &lt;b&gt;Clique direito&lt;/b&gt; para apagar a janela Frequência de RX.&lt;br/&gt;
+        &lt;b&gt;Duplo clique&lt;/b&gt; para apagar as janelas Frequência de RX e Atividade da banda.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
@@ -11141,7 +11141,7 @@ Sufixos tipo 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1502"/>
         <source>Drift recovery ±2 Hz/s (from 144 MHz)</source>
-        <translation>Recuperação de drift ±2 Hz/s (a partir de 144 MHz)</translation>
+        <translation>Recuperação de deriva ±2 Hz/s (a partir de 144 MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1517"/>
@@ -11179,7 +11179,7 @@ Sufixos tipo 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2068"/>
         <source>d recovered with drift</source>
-        <translation>d recuperado com drift</translation>
+        <translation>d recuperado com deriva</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2070"/>
@@ -11840,7 +11840,7 @@ O NBMODES pode desligá-lo via CAT (Hamlib: IC-7300, IC-9700, IC-7610 e outros r
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5201"/>
         <source>Tune</source>
-        <translation>Sintonia</translation>
+        <translation>Sintonizar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5222"/>
@@ -11850,7 +11850,7 @@ O NBMODES pode desligá-lo via CAT (Hamlib: IC-7300, IC-9700, IC-7610 e outros r
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
         <source>Radio mode not ready; Enable Tx is off</source>
-        <translation>Modo do rádio não pronto; Ativar Tx está desligado</translation>
+        <translation>Modo do rádio não pronto; Ativar TX está desligado</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6170"/>
@@ -12103,7 +12103,7 @@ Se outras instâncias do WSJT-X compartilham este log, elas também perdem esses
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7830"/>
         <source>Update by itself and restart (only when not transmitting and Enable Tx is off)</source>
-        <translation>Atualizar sozinho e reiniciar (só quando não estiver transmitindo e Ativar Tx estiver desligado)</translation>
+        <translation>Atualizar sozinho e reiniciar (só quando não estiver transmitindo e Ativar TX estiver desligado)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7835"/>
@@ -12291,7 +12291,7 @@ Se outras instâncias do WSJT-X compartilham este log, elas também perdem esses
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2326"/>
         <source>The test runs alone for some minutes and never transmits. Enable Tx is switched off. Start?</source>
-        <translation>O teste roda sozinho por alguns minutos e nunca transmite. Ativar Tx é desligado. Iniciar?</translation>
+        <translation>O teste roda sozinho por alguns minutos e nunca transmite. Ativar TX é desligado. Iniciar?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="430"/>
@@ -12406,7 +12406,7 @@ Envie ao Claude o arquivo:
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4259"/>
         <source>UTC · Receiver · Locator · SNR · km · Az · Drift</source>
-        <translation>UTC · Receptor · Locator · SNR · km · Az · Drift</translation>
+        <translation>UTC · Receptor · Locator · SNR · km · Az · Deriva</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4268"/>
@@ -13844,7 +13844,7 @@ Verifique sua antena</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5831"/>
         <source>Settings › Frequencies › Station information</source>
-        <translation>Configurações › Frequências › Informações da estação</translation>
+        <translation>Configurações › Frequências › Informação da estação</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5878"/>
@@ -13864,7 +13864,7 @@ Verifique sua antena</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5831"/>
         <source>Transverter offsets</source>
-        <translation>Offsets do transverter</translation>
+        <translation>Desvios do transverter</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5757"/>
@@ -13919,7 +13919,7 @@ Verifique sua antena</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5833"/>
         <source>to be entered by hand (with the TX offset column)</source>
-        <translation>a ser inserido manualmente (com a coluna de offset de TX)</translation>
+        <translation>a ser inserido manualmente (com a coluna Desvio TX)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5757"/>
@@ -14454,7 +14454,7 @@ Verifique sua antena</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6659"/>
         <source>Transverter offset (RF − IF)</source>
-        <translation>Offset do transverter (RF − FI)</translation>
+        <translation>Desvio do transverter (RF − FI)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6664"/>
@@ -14796,7 +14796,7 @@ Verifique sua antena</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="768"/>
         <source>Clear the RX frequency window (the decodes stay in ALL.TXT)</source>
-        <translation>Limpar a janela Frequência RX (as decodificações ficam no ALL.TXT)</translation>
+        <translation>Limpar a janela Frequência de RX (as decodificações ficam no ALL.TXT)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2906"/>
@@ -18006,13 +18006,13 @@ Erro (%2): %3</translation>
         <location filename="../Configuration.ui" line="335"/>
         <source>Show outgoing transmitted messages in the Rx frequency window.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Mostrar as mensagens transmitidas enviadas na janela de frequência Rx.</translation>
+        <translation>Mostrar as mensagens transmitidas enviadas na janela Frequência de RX.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="338"/>
         <source>&amp;Tx messages to Rx frequency window</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Mensagens &amp;Tx na janela de frequência Rx</translation>
+        <translation>Mensagens &amp;Tx na janela Frequência de RX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="241"/>
@@ -18044,7 +18044,7 @@ Erro (%2): %3</translation>
         <location filename="../Configuration.ui" line="298"/>
         <source>Set the font characteristics for the Band Activity and Rx Frequency areas.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Define as características da fonte para as áreas da Atividade da banda e Frequência Rx.</translation>
+        <translation>Define as características da fonte para as áreas da Atividade da banda e Frequência de RX.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="301"/>
@@ -18114,7 +18114,7 @@ Erro (%2): %3</translation>
         <location filename="../Configuration.ui" line="368"/>
         <source>Don&apos;t start decoding until the monitor button is clicked.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Não começar a decodificar até clicar no botão do monitor.</translation>
+        <translation>Não começar a decodificar até clicar no botão &quot;Monitorar&quot;.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="371"/>
@@ -18216,7 +18216,7 @@ período de silêncio, quando é feita a decodificação.</translation>
     <message>
         <location filename="../Configuration.ui" line="730"/>
         <source>Clear DX Call after QSO</source>
-        <translation>Limpar o indicativo DX após o QSO</translation>
+        <translation>Limpar o Indicativo DX após o QSO</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="328"/>
@@ -18266,7 +18266,7 @@ período de silêncio, quando é feita a decodificação.</translation>
     <message>
         <location filename="../Configuration.ui" line="681"/>
         <source>Clear DX Grid after QSO</source>
-        <translation>Limpar o grid DX após o QSO</translation>
+        <translation>Limpar o Grid DX após o QSO</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
@@ -18956,7 +18956,7 @@ ambos aqui.</translation>
     <message>
         <location filename="../Configuration.ui" line="274"/>
         <source>Highlight DX Grid in message</source>
-        <translation>Destacar o grid DX na mensagem</translation>
+        <translation>Destacar o Grid DX na mensagem</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="281"/>
@@ -18976,7 +18976,7 @@ ambos aqui.</translation>
     <message>
         <location filename="../Configuration.ui" line="345"/>
         <source>Highlight DX Call in message</source>
-        <translation>Destacar o indicativo DX na mensagem</translation>
+        <translation>Destacar o Indicativo DX na mensagem</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="437"/>
@@ -19077,7 +19077,7 @@ ambos aqui.</translation>
     <message>
         <location filename="../Configuration.ui" line="671"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase Band Activity and Rx frequency windows after band change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Apaga as janelas Atividade da banda e Frequência Rx após a troca de banda.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Apaga as janelas Atividade da banda e Frequência de RX após a troca de banda.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="674"/>
@@ -20173,7 +20173,7 @@ Clique com o botão direito do mouse para ver as opções de inserir e excluir.<
     <message>
         <location filename="../Configuration.ui" line="4559"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show OTP messages in the Band Activity window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mostra as mensagens OTP na janela Atividade na Banda.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mostra as mensagens OTP na janela Atividade da banda.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4562"/>
@@ -20595,7 +20595,7 @@ Clique com o botão direito do mouse para ver as opções de inserir e excluir.<
         <location filename="../Configuration.ui" line="5110"/>
         <source>My Call in message</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Meu Indicativo na mensagem</translation>
+        <translation>Meu indicativo na mensagem</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5113"/>
@@ -20701,7 +20701,7 @@ Clique com o botão direito do mouse para ver as opções de inserir e excluir.<
         <location filename="../Configuration.ui" line="5137"/>
         <location filename="../Configuration.ui" line="5140"/>
         <source>DX Call or DX Grid in message</source>
-        <translation>Indicativo DX ou grid DX na mensagem</translation>
+        <translation>Indicativo DX ou Grid DX na mensagem</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5257"/>
@@ -20773,7 +20773,7 @@ Clique com o botão direito do mouse para ver as opções de inserir e excluir.<
     <message>
         <location filename="../Configuration.ui" line="5466"/>
         <source>Filters for the Band Activity window</source>
-        <translation>Filtros da janela Atividade na Banda</translation>
+        <translation>Filtros da janela Atividade da banda</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5066"/>
@@ -21561,7 +21561,7 @@ Escolha Tentar novamente depois de fechar a outra instância.</translation>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
-        <translation>Sem desbloqueio valem os limites do LZ2HV: apenas 1 slot nas subbandas de HF, em Q65 e em VHF Europa, e somente protocolo padrão. Com «Wednesday FT8 Activity» ligado: 1 slot e sem SMSG. Com mais slots (FT8) a potência é dividida entre eles, como no Fox.</translation>
+        <translation>Sem desbloqueio valem os limites do LZ2HV: apenas 1 slot nas subbandas de HF, em Q65 e em VHF Europa, e somente protocolo padrão. Com «FT8 Activity de quarta-feira» ligado: 1 slot e sem SMSG. Com mais slots (FT8) a potência é dividida entre eles, como no Fox.</translation>
     </message>
 </context>
 <context>
@@ -22121,7 +22121,7 @@ Os valores são lidos do arquivo como o %3 o salvou pela última vez: se o %3 es
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Fake It</source>
-        <translation>Simulado</translation>
+        <translation>Simular</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
@@ -22277,7 +22277,7 @@ Os valores são lidos do arquivo como o %3 o salvou pela última vez: se o %3 es
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="565"/>
         <source>Split operation</source>
-        <translation>Operação split</translation>
+        <translation>Operação Split</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="579"/>
