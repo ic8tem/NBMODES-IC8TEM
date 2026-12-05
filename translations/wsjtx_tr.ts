@@ -808,7 +808,7 @@
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="63"/>
         <source>My Call in message</source>
-        <translation>Mesajda benim çağrım</translation>
+        <translation>Mesajda Çağrı İşaretim</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="70"/>
@@ -1068,17 +1068,17 @@
     <message>
         <location filename="../Configuration.cpp" line="2818"/>
         <source>No split operation</source>
-        <translation>Split işlemi yok</translation>
+        <translation>Split çalışma yok</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2819"/>
         <source>Rig split operation</source>
-        <translation>Telsiz split işlemi</translation>
+        <translation>Telsiz ile split çalışma</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2820"/>
         <source>Fake It split operation</source>
-        <translation>Taklit split işlemi</translation>
+        <translation>Taklit ile split çalışma</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2821"/>
@@ -2414,7 +2414,7 @@ veya DXLab@groups.io adresinden DXLab desteğine başvurun.</translation>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="433"/>
         <source>My Call in message</source>
-        <translation>Mesajda benim çağrım</translation>
+        <translation>Mesajda Çağrı İşaretim</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="434"/>
@@ -3046,12 +3046,12 @@ Hata: %2 - %3</translation>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="470"/>
         <source>My Call is empty (Settings, General).</source>
-        <translation>Çağrı işaretim boş (Ayarlar, Genel).</translation>
+        <translation>Çağrı İşaretim boş (Ayarlar, Genel).</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="471"/>
         <source>My Grid is empty or not a grid (Settings, General).</source>
-        <translation>Gridim boş veya geçerli bir grid değil (Ayarlar, Genel).</translation>
+        <translation>Lokatörüm boş veya geçerli bir lokatör değil (Ayarlar, Genel).</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="472"/>
@@ -3091,12 +3091,12 @@ Hata: %2 - %3</translation>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="517"/>
         <source>Logged as %1, not My Call %2 - check.</source>
-        <translation>Çağrı işaretim %2 değil, %1 olarak loglanmış - kontrol edin.</translation>
+        <translation>Çağrı İşaretim %2 değil, %1 olarak loglanmış - kontrol edin.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="520"/>
         <source>Logged from %1, not My Grid %2 - check.</source>
-        <translation>Gridim %2 değil, %1 gridinden loglanmış - kontrol edin.</translation>
+        <translation>Lokatörüm %2 değil, %1 lokatöründen loglanmış - kontrol edin.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="523"/>
@@ -7511,27 +7511,27 @@ basın. Liste Ayarlar&apos;da (F2) düzenlenebilir.</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="201"/>
         <source>Rx Frequency decode pane title</source>
-        <translation>Rx Frekansı çözme bölmesi başlığı</translation>
+        <translation>RX Frekansı çözme bölmesi başlığı</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="204"/>
         <source>Title for the Rx Frequency decoded messages pane.</source>
-        <translation>Rx Frekansı çözülen mesajlar bölmesinin başlığı.</translation>
+        <translation>RX Frekansı çözülen mesajlar bölmesinin başlığı.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="293"/>
         <source>Rx Frequency decoded messages headings</source>
-        <translation>Rx Frekansı çözülen mesaj başlıkları</translation>
+        <translation>RX Frekansı çözülen mesaj başlıkları</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="318"/>
         <source>Rx Frequency decoded messages</source>
-        <translation>Rx Frekansı çözülen mesajlar</translation>
+        <translation>RX Frekansı çözülen mesajlar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="321"/>
         <source>Decoded messages in the Rx Frequency pane. Columns: UTC dB DT Freq Message.</source>
-        <translation>Rx Frekansı bölmesinde çözülen mesajlar. Sütunlar: UTC dB DT Frek Mesaj.</translation>
+        <translation>RX Frekansı bölmesinde çözülen mesajlar. Sütunlar: UTC dB DT Frek Mesaj.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="343"/>
@@ -8187,7 +8187,7 @@ RR73 mesajları yalnızca mesaj tekrarı gerekmeyeceğinden makul ölçüde emin
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1479"/>
         <source>Decode</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Kodu Çöz</translation>
+        <translation>Kod Çöz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5366"/>
@@ -8640,7 +8640,7 @@ RR73 mesajları yalnızca mesaj tekrarı gerekmeyeceğinden makul ölçüde emin
     <message>
         <location filename="../widgets/mainwindow.ui" line="6633"/>
         <source>Wideband DX Call search</source>
-        <translation>Geniş bantta DX çağrısı arama</translation>
+        <translation>Geniş bantta DX Çağrı İşareti arama</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6641"/>
@@ -8802,7 +8802,7 @@ RR73 mesajları yalnızca mesaj tekrarı gerekmeyeceğinden makul ölçüde emin
     <message>
         <location filename="../widgets/mainwindow.ui" line="5857"/>
         <source>Enable AP for DX Call</source>
-        <translation>DX Çağrısı için AP&apos;yi etkinleştir</translation>
+        <translation>DX Çağrı İşareti için AP&apos;yi etkinleştir</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5865"/>
@@ -9090,7 +9090,7 @@ RR73 mesajları yalnızca mesaj tekrarı gerekmeyeceğinden makul ölçüde emin
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4820"/>
         <source>Decodes containing My Call</source>
-        <translation>Benim çağrımı içeren çözümler</translation>
+        <translation>Çağrı İşaretimi içeren çözümler</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="88"/>
@@ -9158,7 +9158,7 @@ RR73 mesajları yalnızca mesaj tekrarı gerekmeyeceğinden makul ölçüde emin
 Must be 3Khz away from %1.
 WSJT-X will not operate in Fox mode
 overlapping the standard FT8 sub-bands.</source>
-        <translation>Lütfen başka bir dial frekansı seçin.
+        <translation>Lütfen başka bir VFO frekansı seçin.
 %1 frekansından 3 kHz uzakta olmalı.
 WSJT-X, standart FT8 alt bantlarıyla
 çakışan Fox modunda çalışmaz.</translation>
@@ -9224,7 +9224,7 @@ WSJT-X, standart FT8 alt bantlarıyla
         <source>Please choose another dial frequency.
 WSJT-X will not operate in Fox mode
 overlapping the WSPR sub-bands.</source>
-        <translation>Lütfen başka bir dial frekansı seçin.
+        <translation>Lütfen başka bir VFO frekansı seçin.
 WSJT-X, WSPR alt bantlarıyla
 çakışan Fox modunda çalışmaz.</translation>
     </message>
@@ -9565,7 +9565,7 @@ CQ: None ayarını başka bir seçenekle değiştirin.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12123"/>
         <source>DX call</source>
-        <translation>DX çağrısı</translation>
+        <translation>DX Çağrı İşareti</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12124"/>
@@ -9575,7 +9575,7 @@ CQ: None ayarını başka bir seçenekle değiştirin.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12125"/>
         <source>DX grid</source>
-        <translation>DX lokatörü</translation>
+        <translation>DX Lokatör</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12126"/>
@@ -10464,7 +10464,7 @@ UDP sunucusu %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sil&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Serbest metin mesaj kutusunu düzenle&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Standart mesajları oluştur&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx&apos;i durdur&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;TX&apos;i Durdur&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;DX Çağrı İşareti&apos;ni Yoksayılanlar listesine ekle&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Çağrı işaretini veritabanında ara, standart mesajları oluştur&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitör&lt;/td&gt;&lt;/tr&gt;
@@ -10670,12 +10670,12 @@ UDP sunucusu %2:%3</translation>
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Sil düğmesi:&lt;/td&gt;
-    &lt;td&gt;&lt;b&gt;Tık&lt;/b&gt;: Rx Frekansı penceresini siler.&lt;br/&gt;
-        &lt;b&gt;Çift tık&lt;/b&gt;: Rx Frekansı ve Bant Etkinliği pencerelerini siler.&lt;br/&gt;
+    &lt;td&gt;&lt;b&gt;Tık&lt;/b&gt;: RX Frekansı penceresini siler.&lt;br/&gt;
+        &lt;b&gt;Çift tık&lt;/b&gt;: RX Frekansı ve Bant Aktivitesi pencerelerini siler.&lt;br/&gt;
         &lt;b&gt;Alternatif Sil düğmesi davranışı&lt;/b&gt; işaretliyse:&lt;br/&gt;
-        &lt;b&gt;Tık&lt;/b&gt;: Bant Etkinliği penceresini siler.&lt;br/&gt;
-        &lt;b&gt;Sağ tık&lt;/b&gt;: Rx Frekansı penceresini siler.&lt;br/&gt;
-        &lt;b&gt;Çift tık&lt;/b&gt;: Rx Frekansı ve Bant Etkinliği pencerelerini siler.
+        &lt;b&gt;Tık&lt;/b&gt;: Bant Aktivitesi penceresini siler.&lt;br/&gt;
+        &lt;b&gt;Sağ tık&lt;/b&gt;: RX Frekansı penceresini siler.&lt;br/&gt;
+        &lt;b&gt;Çift tık&lt;/b&gt;: RX Frekansı ve Bant Aktivitesi pencerelerini siler.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
@@ -11098,7 +11098,7 @@ Tip 1 son ekler:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="781"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4563"/>
         <source>Band activity</source>
-        <translation>Bant etkinliği</translation>
+        <translation>Bant Aktivitesi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="936"/>
@@ -11120,12 +11120,12 @@ Tip 1 son ekler:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1002"/>
         <source>Enable TX</source>
-        <translation>TX&apos;i etkinleştir</translation>
+        <translation>TX Etkinleştir</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1003"/>
         <source>Halt TX</source>
-        <translation>TX&apos;i durdur</translation>
+        <translation>TX&apos;i Durdur</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1488"/>
@@ -13075,7 +13075,7 @@ Send Claude the file:
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5234"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation>Telsiz modu değişti veya uygulanamadı. Geçerli frekansta dijital çalışmaya devam etmek için Tx&apos;i Etkinleştir veya Tune&apos;a basın.</translation>
+        <translation>Telsiz modu değişti veya uygulanamadı. Geçerli VFO frekansında dijital çalışmaya devam etmek için &quot;TX Etkinleştir&quot; veya &quot;Tune&quot; düğmesine basın.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5236"/>
@@ -13242,7 +13242,7 @@ Antenninizi kontrol edin</translation>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="625"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation>TX durdu (&quot;TX&apos;i durdur&quot;, watchdog veya hata): CQ&apos;dan yeniden başlamak için &quot;TX&apos;i etkinleştir&quot; düğmesine basın</translation>
+        <translation>TX durdu (&quot;TX&apos;i Durdur&quot;, watchdog veya hata): CQ&apos;dan yeniden başlamak için &quot;TX Etkinleştir&quot; düğmesine basın</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3660"/>
@@ -13343,7 +13343,7 @@ Antenninizi kontrol edin</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1551"/>
         <source>DXCC, grid and continent filters on Band activity (filtered lines stay in ALL.TXT)</source>
-        <translation>Bant etkinliğinde DXCC, grid ve kıta filtreleri (filtrelenen satırlar ALL.TXT&apos;de kalır)</translation>
+        <translation>Bant Aktivitesi penceresinde DXCC, grid ve kıta filtreleri (filtrelenen satırlar ALL.TXT&apos;de kalır)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1652"/>
@@ -14784,7 +14784,7 @@ Antenninizi kontrol edin</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="767"/>
         <source>Clear the Band activity window (the decodes stay in ALL.TXT)</source>
-        <translation>Bant etkinliği penceresini temizle (kod çözümler ALL.TXT&apos;de kalır)</translation>
+        <translation>Bant Aktivitesi penceresini temizle (kod çözümler ALL.TXT&apos;de kalır)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="768"/>
@@ -14849,7 +14849,7 @@ Antenninizi kontrol edin</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2917"/>
         <source>Do not show the decodes containing my call in Band activity</source>
-        <translation>Çağrımı içeren kod çözümleri Bant etkinliğinde gösterme</translation>
+        <translation>Çağrı İşaretimi içeren kod çözümleri Bant Aktivitesi penceresinde gösterme</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2918"/>
@@ -14879,7 +14879,7 @@ Antenninizi kontrol edin</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="874"/>
         <source>Seconds of the minute at which I transmit (Tx even/1st sets them)</source>
-        <translation>Dakikanın gönderim yaptığım saniyeleri (Tx çift/1. ayarlar)</translation>
+        <translation>Dakikanın gönderim yaptığım saniyeleri (TX çift/1. ayarlar)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="897"/>
@@ -14925,7 +14925,7 @@ Antenninizi kontrol edin</translation>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="620"/>
         <source>Queue empty: CQ follows after the RR73 (Halt to stop)</source>
-        <translation>Kuyruk boş: RR73&apos;ten sonra CQ gelir (durdurmak için &quot;TX&apos;i durdur&quot; düğmesine basın)</translation>
+        <translation>Kuyruk boş: RR73&apos;ten sonra CQ gelir (durdurmak için &quot;TX&apos;i Durdur&quot; düğmesine basın)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="156"/>
@@ -17975,13 +17975,13 @@ Hata(%2): %3</translation>
         <location filename="../Configuration.ui" line="335"/>
         <source>Show outgoing transmitted messages in the Rx frequency window.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Rx frekans penceresinde gönderilen mesajları göster.</translation>
+        <translation>RX Frekansı penceresinde gönderilen mesajları göster.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="338"/>
         <source>&amp;Tx messages to Rx frequency window</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Rx frekans penceresinde &amp;Tx mesajları</translation>
+        <translation>RX Frekansı penceresinde &amp;Tx mesajları</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="241"/>
@@ -17991,7 +17991,7 @@ Hata(%2): %3</translation>
     <message>
         <location filename="../Configuration.ui" line="308"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to have decodes for a new period start at the top of the Band Activity window and not scroll off the top when the window is full.&lt;/p&gt;&lt;p&gt;This is to aid selecting decodes to double-click while decoding is still in progress. Use the Band Activity vertical scroll bar to reveal decodes past the bottom of the window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Yeni bir periyodun çözümlerinin Bant Etkinliği penceresinin en üstünden başlaması ve pencere dolduğunda yukarı kaymaması için işaretleyin.&lt;/p&gt;&lt;p&gt;Bu, kod çözme sürerken çift tıklanacak çözümleri seçmeyi kolaylaştırır. Pencerenin altına taşan çözümleri görmek için Bant Etkinliği dikey kaydırma çubuğunu kullanın.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Yeni bir periyodun çözümlerinin Bant Aktivitesi penceresinin en üstünden başlaması ve pencere dolduğunda yukarı kaymaması için işaretleyin.&lt;/p&gt;&lt;p&gt;Bu, kod çözme sürerken çift tıklanacak çözümleri seçmeyi kolaylaştırır. Pencerenin altına taşan çözümleri görmek için Bant Aktivitesi dikey kaydırma çubuğunu kullanın.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="311"/>
@@ -18013,7 +18013,7 @@ Hata(%2): %3</translation>
         <location filename="../Configuration.ui" line="298"/>
         <source>Set the font characteristics for the Band Activity and Rx Frequency areas.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Bant Etkinliği ve Rx Frekansı alanları için yazı tipi özelliklerini ayarlayın.</translation>
+        <translation>Bant Aktivitesi ve RX Frekansı alanları için yazı tipi özelliklerini ayarlayın.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="301"/>
@@ -18025,7 +18025,7 @@ Hata(%2): %3</translation>
         <location filename="../Configuration.ui" line="254"/>
         <source>Include a separator line between periods in the band activity window.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Bant etkinliği penceresindeki döngüler arasına bir ayırıcı çizgi ekleyin.</translation>
+        <translation>Bant Aktivitesi penceresindeki döngüler arasına bir ayırıcı çizgi ekleyin.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="257"/>
@@ -18253,7 +18253,7 @@ diğer kullanıcıları etkilemez.</translation>
     <message>
         <location filename="../Configuration.ui" line="763"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If a station sends a valid Maidenhead locator, calculate and show the great-circle azimuth in Band Activity pane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bir istasyon geçerli bir Maidenhead lokatörü gönderirse, büyük daire azimutunu hesapla ve Bant Etkinliği bölmesinde göster.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bir istasyon geçerli bir Maidenhead lokatörü gönderirse, büyük daire azimutunu hesapla ve Bant Aktivitesi bölmesinde göster.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="766"/>
@@ -19027,7 +19027,7 @@ seçmelisiniz.</translation>
     <message>
         <location filename="../Configuration.ui" line="661"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If a station sends locator, calculate and show the distance in Band Activity pane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bir istasyon lokatör gönderirse, mesafeyi hesapla ve Bant Etkinliği bölmesinde göster.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bir istasyon lokatör gönderirse, mesafeyi hesapla ve Bant Aktivitesi bölmesinde göster.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="664"/>
@@ -19037,7 +19037,7 @@ seçmelisiniz.</translation>
     <message>
         <location filename="../Configuration.ui" line="671"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase Band Activity and Rx frequency windows after band change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bant değişikliğinden sonra Bant Etkinliği ve Rx Frekansı pencerelerini temizle.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bant değişikliğinden sonra Bant Aktivitesi ve RX Frekansı pencerelerini temizle.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="674"/>
@@ -19118,7 +19118,7 @@ seçmelisiniz.</translation>
     <message>
         <location filename="../Configuration.ui" line="1839"/>
         <source>Halt Tx when SWR &gt; 2.5</source>
-        <translation>SWR &gt; 2.5 olduğunda Tx&apos;i durdur</translation>
+        <translation>SWR &gt; 2.5 olduğunda TX&apos;i durdur</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1859"/>
@@ -19364,7 +19364,7 @@ seçmelisiniz.</translation>
         <location filename="../Configuration.ui" line="2509"/>
         <source>The program will pop up a partially completed Log QSO dialog when you send a 73 or free text message.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>73 veya serbest mesaj gönderdiğinizde, program kısmen tamamlanmış bir Log QSO iletişim kutusu açacaktır.</translation>
+        <translation>73 veya serbest mesaj gönderdiğinizde, program kısmen tamamlanmış bir &quot;QSO&apos;yu Logla&quot; iletişim kutusu açacaktır.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2512"/>
@@ -19824,12 +19824,12 @@ Ekleme ve silme seçenekleri için sağ tıklayın.</translation>
     <message>
         <location filename="../Configuration.ui" line="3445"/>
         <source>Select additional ADIF files and folders to read for worked-before history. Source changes take effect when Settings is accepted with OK.</source>
-        <translation>Daha önce çalışılmış geçmişi için okunacak ek ADIF dosyalarını ve klasörlerini seçin. Kaynak değişiklikleri Ayarlar OK ile onaylandığında geçerli olur.</translation>
+        <translation>Daha önce çalışılmış geçmişi için okunacak ek ADIF dosyalarını ve klasörlerini seçin. Kaynak değişiklikleri Ayarlar&apos;da Tamam ile onaylandığında geçerli olur.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3458"/>
         <source>Reload the writable ADIF log and saved supplemental history sources. Pending source changes take effect after Settings OK.</source>
-        <translation>Yazılabilir ADIF logunu ve kayıtlı ek geçmiş kaynaklarını yeniden yükle. Bekleyen kaynak değişiklikleri Ayarlar OK ile onaylandıktan sonra geçerli olur.</translation>
+        <translation>Yazılabilir ADIF logunu ve kayıtlı ek geçmiş kaynaklarını yeniden yükle. Bekleyen kaynak değişiklikleri Ayarlar&apos;da Tamam ile onaylandıktan sonra geçerli olur.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3486"/>
@@ -20125,7 +20125,7 @@ Ekleme ve silme seçenekleri için sağ tıklayın.</translation>
     <message>
         <location filename="../Configuration.ui" line="4559"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show OTP messages in the Band Activity window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;OTP mesajlarını Bant Etkinliği penceresinde gösterir.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;OTP mesajlarını Bant Aktivitesi penceresinde gösterir.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4562"/>
@@ -20725,7 +20725,7 @@ Ekleme ve silme seçenekleri için sağ tıklayın.</translation>
     <message>
         <location filename="../Configuration.ui" line="5466"/>
         <source>Filters for the Band Activity window</source>
-        <translation>Bant Etkinliği penceresi için filtreler</translation>
+        <translation>Bant Aktivitesi penceresi için filtreler</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5066"/>
@@ -21690,7 +21690,7 @@ Diğer örneği kapattıktan sonra Yeniden Dene&apos;yi seçin.</translation>
         <location filename="../widgets/NbmNotifyPage.cpp" line="214"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="220"/>
         <source>My Call in message</source>
-        <translation>Mesajda çağrı işaretim</translation>
+        <translation>Mesajda Çağrı İşaretim</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="209"/>
@@ -22271,7 +22271,7 @@ Değerler dosyadan %3 tarafından en son kaydedildiği haliyle okunur: %3 şu an
         <location filename="../widgets/NbmSettingsImport.cpp" line="625"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="843"/>
         <source>Prompt me to log QSO</source>
-        <translation>QSO&apos;yu loga kaydetmemi sor</translation>
+        <translation>QSO&apos;yu loglamamı sor</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="638"/>
@@ -22286,7 +22286,7 @@ Değerler dosyadan %3 tarafından en son kaydedildiği haliyle okunur: %3 şu an
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="641"/>
         <source>Log QSO automatically</source>
-        <translation>QSO&apos;yu otomatik olarak loga kaydet</translation>
+        <translation>QSO&apos;yu otomatik logla</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="654"/>
