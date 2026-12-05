@@ -183,7 +183,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="58"/>
         <source>Full Doppler to DX Grid</source>
-        <translation>Doppler total para a quadrícula DX</translation>
+        <translation>Doppler total para o locator DX</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="68"/>
@@ -1081,7 +1081,7 @@
     <message>
         <location filename="../Configuration.cpp" line="2820"/>
         <source>Fake It split operation</source>
-        <translation>Operação em split &quot;Fake It&quot;</translation>
+        <translation>Operação em split &quot;Simular&quot;</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2821"/>
@@ -1732,7 +1732,7 @@ O TCI-client1 e o TCI-client2 guardam cada um o seu próprio endereço.</transla
     <message>
         <location filename="../Configuration.cpp" line="5113"/>
         <source>Latitude and longitude must lie within the My Grid locator.</source>
-        <translation>A latitude e a longitude têm de estar dentro do locator da Minha quadrícula.</translation>
+        <translation>A latitude e a longitude têm de estar dentro do quadrado indicado em O meu locator.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5159"/>
@@ -2110,7 +2110,7 @@ Aplicá-las?</translation>
     <message>
         <location filename="../Configuration.cpp" line="7106"/>
         <source>Centre of the My Grid locator; enter precise coordinates for more accurate astronomical calculations.</source>
-        <translation>Centro do locator da Minha quadrícula; introduza coordenadas precisas para cálculos astronómicos mais exatos.</translation>
+        <translation>Centro do quadrado indicado em O meu locator; introduza coordenadas precisas para cálculos astronómicos mais exatos.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7107"/>
@@ -3053,7 +3053,7 @@ Erro: %2 - %3</translation>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="471"/>
         <source>My Grid is empty or not a grid (Settings, General).</source>
-        <translation>O meu localizador está vazio ou não é um localizador (Definições, Geral).</translation>
+        <translation>O meu locator está vazio ou não é um locator (Definições, Geral).</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="472"/>
@@ -3098,7 +3098,7 @@ Erro: %2 - %3</translation>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="520"/>
         <source>Logged from %1, not My Grid %2 - check.</source>
-        <translation>Registado a partir de %1, não do meu localizador %2 - verifique.</translation>
+        <translation>Registado a partir de %1, não de O meu locator %2 - verifique.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="523"/>
@@ -4617,7 +4617,7 @@ Erro: %2 - %3</translation>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="58"/>
         <source>%M my call · %H DX call · %Q call next · %N serial number · %E exchange · %G grid · %R report · %[ PTT on · %] PTT off · %L log QSO</source>
-        <translation>%M o meu indicativo · %H indicativo DX · %Q próximo indicativo · %N número de série · %E troca · %G localizador · %R relatório · %[ PTT ligado · %] PTT desligado · %L registar o QSO</translation>
+        <translation>%M o meu indicativo · %H indicativo DX · %Q próximo indicativo · %N número de série · %E troca · %G locator · %R relatório · %[ PTT ligado · %] PTT desligado · %L registar o QSO</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="143"/>
@@ -5153,7 +5153,7 @@ Erro: %2 - %3</translation>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="784"/>
         <source>Unable to configure the %1-%2 Hz waterfall decode range.</source>
-        <translation>Não é possível configurar o intervalo de descodificação do waterfall de %1 a %2 Hz.</translation>
+        <translation>Não é possível configurar o intervalo de descodificação da cascata de %1 a %2 Hz.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="791"/>
@@ -7739,7 +7739,7 @@ predefinida. A lista pode ser gerida nas Definições (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5144"/>
         <source>Bypass Filters toggled via Settings or the Filters menu.</source>
-        <translation>Ignorar filtros, ligado/desligado nas Configurações ou no menu Filtros.</translation>
+        <translation>Ignorar filtros, ligado/desligado nas Definições ou no menu Filtros.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5147"/>
@@ -8704,7 +8704,7 @@ As mensagens RR73 só devem ser usadas quando tiver razoável certeza de que nã
         <location filename="../widgets/mainwindow.ui" line="5733"/>
         <source>Settings...</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Configurações...</translation>
+        <translation>Definições...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5741"/>
@@ -8813,7 +8813,7 @@ As mensagens RR73 só devem ser usadas quando tiver razoável certeza de que nã
     <message>
         <location filename="../widgets/mainwindow.ui" line="5870"/>
         <source>Measure reference spectrum</source>
-        <translation>Medir o espectro de referência</translation>
+        <translation>Medir o espetro de referência</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5875"/>
@@ -8823,7 +8823,7 @@ As mensagens RR73 só devem ser usadas quando tiver razoável certeza de que nã
     <message>
         <location filename="../widgets/mainwindow.ui" line="5880"/>
         <source>Erase reference spectrum</source>
-        <translation>Apagar o espectro de referência</translation>
+        <translation>Apagar o espetro de referência</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5888"/>
@@ -9255,7 +9255,7 @@ To do so, check &apos;Special operating activity&apos; and
         <translation>Deve mudar para o modo Concurso EU VHF?
 
 Para isso, marque &apos;Atividade operacional especial&apos; e
-&apos;Concurso EU VHF&apos; no separador Configurações | Avançado.</translation>
+&apos;Concurso EU VHF&apos; no separador Definições | Avançado.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10827"/>
@@ -9590,7 +9590,7 @@ Mude CQ: Nenhum para outra opção.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12129"/>
         <source>Lookup DX call</source>
-        <translation>Procurar indicativo DX</translation>
+        <translation>Consultar indicativo DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12130"/>
@@ -9650,7 +9650,7 @@ Mude CQ: Nenhum para outra opção.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1586"/>
         <source>Find CAT settings...</source>
-        <translation>Procurar configurações CAT...</translation>
+        <translation>Procurar definições CAT...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2046"/>
@@ -9690,7 +9690,7 @@ Mude CQ: Nenhum para outra opção.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4033"/>
         <source>Settings open in a moment: the decode of this period starts first</source>
-        <translation>As configurações abrem dentro de momentos: primeiro arranca a descodificação deste período</translation>
+        <translation>As Definições abrem dentro de momentos: primeiro arranca a descodificação deste período</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6632"/>
@@ -11120,7 +11120,7 @@ Sufixos tipo 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1002"/>
         <source>Enable TX</source>
-        <translation>Ativar TX</translation>
+        <translation>Ligar TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1003"/>
@@ -11834,7 +11834,7 @@ O NBMODES pode desligá-lo via CAT (Hamlib: IC-7300, IC-9700, IC-7610 e outros r
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5201"/>
         <source>Tune</source>
-        <translation>Sintonia</translation>
+        <translation>Sintonizar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5222"/>
@@ -11844,7 +11844,7 @@ O NBMODES pode desligá-lo via CAT (Hamlib: IC-7300, IC-9700, IC-7610 e outros r
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
         <source>Radio mode not ready; Enable Tx is off</source>
-        <translation>Modo do rádio não pronto; Ativar Tx está desligado</translation>
+        <translation>Modo do rádio não pronto; Ligar Tx está desligado</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6170"/>
@@ -12066,7 +12066,7 @@ Se outras instâncias do WSJT-X partilharem este log, também perdem estes conta
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1004"/>
         <source>Monitor</source>
-        <translation>Monitor</translation>
+        <translation>Monitorizar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1321"/>
@@ -12097,7 +12097,7 @@ Se outras instâncias do WSJT-X partilharem este log, também perdem estes conta
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7830"/>
         <source>Update by itself and restart (only when not transmitting and Enable Tx is off)</source>
-        <translation>Atualizar sozinho e reiniciar (só quando não está a transmitir e Ativar Tx está desligado)</translation>
+        <translation>Atualizar sozinho e reiniciar (só quando não está a transmitir e Ligar Tx está desligado)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7835"/>
@@ -12285,7 +12285,7 @@ Se outras instâncias do WSJT-X partilharem este log, também perdem estes conta
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2326"/>
         <source>The test runs alone for some minutes and never transmits. Enable Tx is switched off. Start?</source>
-        <translation>O teste corre sozinho durante alguns minutos e nunca transmite. Ativar Tx é desligado. Iniciar?</translation>
+        <translation>O teste corre sozinho durante alguns minutos e nunca transmite. Ligar Tx é desligado. Iniciar?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="430"/>
@@ -12530,7 +12530,7 @@ Envie ao Claude o ficheiro:
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2064"/>
         <source>End-of-line marker: red = the message is addressed to you, blue = it comes from the station of the QSO in progress. Turn it off in Settings › Notifications › Markers.</source>
-        <translation>Marca de fim de linha: vermelho = a mensagem é dirigida a si, azul = vem da estação do QSO em curso. Desligue-a em Definições › Notificações › Marcas.</translation>
+        <translation>Marca de fim de linha: vermelho = a mensagem é dirigida a si, azul = vem da estação do QSO em curso. Desligue-a em Definições › Notificações › Marcadores.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2383"/>
@@ -12701,7 +12701,7 @@ Envie ao Claude o ficheiro:
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4086"/>
         <source>Optional: advanced options — special operating activities, decoding and waterfall.</source>
-        <translation>Opcional: opções avançadas — atividades operacionais especiais, descodificação e waterfall.</translation>
+        <translation>Opcional: opções avançadas — atividades operacionais especiais, descodificação e cascata.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4087"/>
@@ -13061,7 +13061,7 @@ Envie ao Claude o ficheiro:
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2133"/>
         <source>Waterfall and spectrum drawing</source>
-        <translation>Desenho do waterfall e do espectro</translation>
+        <translation>Desenho da cascata e do espetro</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2135"/>
@@ -13076,7 +13076,7 @@ Envie ao Claude o ficheiro:
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5234"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation>O modo do rádio mudou ou não pôde ser aplicado. Ative TX ou Tune para retomar a operação digital na frequência atual do dial.</translation>
+        <translation>O modo do rádio mudou ou não pôde ser aplicado. Use Ligar Tx ou Sintonizar para retomar a operação digital na frequência atual do dial.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5236"/>
@@ -13165,7 +13165,7 @@ Verifique a antena</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2194"/>
         <source>Spectrum controls</source>
-        <translation>Controlos do espectro</translation>
+        <translation>Controlos do espetro</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3095"/>
@@ -13243,7 +13243,7 @@ Verifique a antena</translation>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="625"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation>TX parada (Halt, watchdog ou erro): prima Ativar TX para recomeçar a partir do CQ</translation>
+        <translation>TX parada (Parar Tx, watchdog ou erro): prima Ligar TX para recomeçar a partir do CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3660"/>
@@ -13838,7 +13838,7 @@ Verifique a antena</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5831"/>
         <source>Settings › Frequencies › Station information</source>
-        <translation>Definições › Frequências › Informação das estações</translation>
+        <translation>Definições › Frequências › Informação da estação</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5878"/>
@@ -14589,22 +14589,22 @@ Verifique a antena</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1037"/>
         <source>Tune duration</source>
-        <translation>Duração do Tune</translation>
+        <translation>Duração de Sintonizar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune for %1 s</source>
-        <translation>Tune durante %1 s</translation>
+        <translation>Sintonizar durante %1 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune until stopped</source>
-        <translation>Tune até ser parado</translation>
+        <translation>Sintonizar até ser parado</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1056"/>
         <source>Tune power: use the Vol TX slider</source>
-        <translation>Potência do Tune: use o cursor Vol TX</translation>
+        <translation>Potência de Sintonizar: use o cursor Vol TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="949"/>
@@ -14926,7 +14926,7 @@ Verifique a antena</translation>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="620"/>
         <source>Queue empty: CQ follows after the RR73 (Halt to stop)</source>
-        <translation>Fila vazia: após o RR73 segue-se o CQ (Halt para parar)</translation>
+        <translation>Fila vazia: após o RR73 segue-se o CQ (prima Parar Tx para parar)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="156"/>
@@ -15588,25 +15588,25 @@ Verifique a antena</translation>
         <location filename="../WFPalette.cpp" line="79"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; too many colors.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Erro ao ler o ficheiro de paleta do waterfall &quot;%1:%2&quot;: demasiadas cores.</translation>
+        <translation>Erro ao ler o ficheiro de paleta da cascata &quot;%1:%2&quot;: demasiadas cores.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="85"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; invalid triplet.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Erro ao ler o ficheiro de paleta do waterfall &quot;%1:%2&quot;: tripleto inválido.</translation>
+        <translation>Erro ao ler o ficheiro de paleta da cascata &quot;%1:%2&quot;: tripleto inválido.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="97"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; invalid color.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Erro ao ler o ficheiro de paleta do waterfall &quot;%1:%2&quot;: cor inválida.</translation>
+        <translation>Erro ao ler o ficheiro de paleta da cascata &quot;%1:%2&quot;: cor inválida.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="105"/>
         <source>Error opening waterfall palette file &quot;%1&quot;: %2.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Erro ao abrir o ficheiro de paleta do waterfall &quot;%1&quot;: %2.</translation>
+        <translation>Erro ao abrir o ficheiro de paleta da cascata &quot;%1&quot;: %2.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="257"/>
@@ -15736,12 +15736,12 @@ Verifique a antena</translation>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="229"/>
         <source>Waterfall and spectrum: %1</source>
-        <translation>Cascata e espectro: %1</translation>
+        <translation>Cascata e espetro: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="230"/>
         <source>If free RAM drops below 500 MB: first the waterfall goes back to the CPU, then fewer FT8 threads, then G7VRD pauses</source>
-        <translation>Se a RAM livre descer abaixo de 500 MB: primeiro o waterfall volta à CPU, depois menos threads FT8, depois pausa do G7VRD</translation>
+        <translation>Se a RAM livre descer abaixo de 500 MB: primeiro a cascata volta à CPU, depois menos threads FT8, depois pausa do G7VRD</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="233"/>
@@ -17407,7 +17407,7 @@ Erro(%2): %3</translation>
         <location filename="../widgets/widegraph.ui" line="525"/>
         <source>Spectrum gain</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Ganho do espectro</translation>
+        <translation>Ganho do espetro</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="324"/>
@@ -17431,7 +17431,7 @@ Erro(%2): %3</translation>
         <location filename="../widgets/widegraph.ui" line="638"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set fractional size of spectrum in this window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Defina o tamanho fracionário do espectro nesta janela.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Defina o tamanho fracionário do espetro nesta janela.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="644"/>
@@ -17463,7 +17463,7 @@ Erro(%2): %3</translation>
     <message>
         <location filename="../widgets/widegraph.ui" line="666"/>
         <source>Smoothing of Linear Average spectrum</source>
-        <translation>Suavização do espectro de média linear</translation>
+        <translation>Suavização do espetro de média linear</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="675"/>
@@ -17634,7 +17634,7 @@ Erro(%2): %3</translation>
         <location filename="../widgets/widegraph.ui" line="606"/>
         <source>Spectrum zero</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Espectro zero</translation>
+        <translation>Zero do espetro</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="36"/>
@@ -17911,7 +17911,7 @@ Erro(%2): %3</translation>
         <location filename="../Configuration.ui" line="20"/>
         <source>Settings</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Configurações</translation>
+        <translation>Definições</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="30"/>
@@ -17935,7 +17935,7 @@ Erro(%2): %3</translation>
         <location filename="../Configuration.ui" line="49"/>
         <source>My C&amp;all:</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Meu Indi&amp;cativo:</translation>
+        <translation>O meu indi&amp;cativo:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="59"/>
@@ -18014,13 +18014,13 @@ Erro(%2): %3</translation>
         <location filename="../Configuration.ui" line="335"/>
         <source>Show outgoing transmitted messages in the Rx frequency window.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Mostrar as mensagens transmitidas na janela de frequência Rx.</translation>
+        <translation>Mostrar as mensagens transmitidas na janela Frequência Rx.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="338"/>
         <source>&amp;Tx messages to Rx frequency window</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Mensagens &amp;Tx na janela de frequência Rx</translation>
+        <translation>Mensagens &amp;Tx na janela Frequência Rx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="241"/>
@@ -18064,7 +18064,7 @@ Erro(%2): %3</translation>
         <location filename="../Configuration.ui" line="254"/>
         <source>Include a separator line between periods in the band activity window.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Incluir uma linha separadora entre períodos na janela de atividade da banda.</translation>
+        <translation>Incluir uma linha separadora entre períodos na janela Atividade da banda.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="257"/>
@@ -18122,7 +18122,7 @@ Erro(%2): %3</translation>
         <location filename="../Configuration.ui" line="368"/>
         <source>Don&apos;t start decoding until the monitor button is clicked.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Não começar a descodificar até clicar no botão Monitor.</translation>
+        <translation>Não começar a descodificar até clicar no botão Monitorizar.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="371"/>
@@ -18199,7 +18199,7 @@ período de silêncio em que é feita a descodificação.</translation>
     <message>
         <location filename="../Configuration.ui" line="500"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Disable the Tune watchdog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Desativar o watchdog do Tune.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Desativar o watchdog de Sintonizar.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="712"/>
@@ -18521,7 +18521,7 @@ alguns, em particular certos equipamentos Kenwood, exigem-no).</translation>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use um pedal normalmente aberto ligado a uma linha de estado da porta série para comutar entre receção e transmissão, como se clicasse em Tune mas sem enviar tom. Prima para transmitir, solte para receber. As transmissões por pedal param após 3 minutos.&lt;/p&gt;&lt;p&gt;Destinado a CW EME manual com seguimento de Doppler: defina Modo como Nenhum, ponha o rádio em CW e desligue o break-in.&lt;/p&gt;&lt;p&gt;O WSJT-X ativa o DTR nesta porta, pelo que o pedal pode ligar o DTR ao pino de entrada, com uma resistência pull-down de cerca de 10k à massa. Use uma porta que não seja também usada para CAT ou PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use um pedal normalmente aberto ligado a uma linha de estado da porta série para comutar entre receção e transmissão, como se clicasse em Sintonizar mas sem enviar tom. Prima para transmitir, solte para receber. As transmissões por pedal param após 3 minutos.&lt;/p&gt;&lt;p&gt;Destinado a CW EME manual com seguimento de Doppler: defina Modo como Nenhum, ponha o rádio em CW e desligue o break-in.&lt;/p&gt;&lt;p&gt;O WSJT-X ativa o DTR nesta porta, pelo que o pedal pode ligar o DTR ao pino de entrada, com uma resistência pull-down de cerca de 10k à massa. Use uma porta que não seja também usada para CAT ou PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
@@ -19024,17 +19024,17 @@ ambos aqui.</translation>
     <message>
         <location filename="../Configuration.ui" line="503"/>
         <source>Tune watchdog   </source>
-        <translation>Watchdog do Tune   </translation>
+        <translation>Watchdog de Sintonizar   </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="510"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of seconds before Tune is aborted&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Número de segundos até o Tune ser interrompido&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Número de segundos até Sintonizar ser interrompido&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="513"/>
         <source>Tune watchdog timeout</source>
-        <translation>Tempo limite do watchdog do Tune</translation>
+        <translation>Tempo limite do watchdog de Sintonizar</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="516"/>
@@ -19880,12 +19880,12 @@ Clique com o botão direito do rato para opções de inserir e eliminar.</transl
     <message>
         <location filename="../Configuration.ui" line="3445"/>
         <source>Select additional ADIF files and folders to read for worked-before history. Source changes take effect when Settings is accepted with OK.</source>
-        <translation>Selecione ficheiros e pastas ADIF adicionais a ler para o histórico de já trabalhados. As alterações das fontes têm efeito quando as Configurações são aceites com OK.</translation>
+        <translation>Selecione ficheiros e pastas ADIF adicionais a ler para o histórico de já trabalhados. As alterações das fontes têm efeito quando as Definições são aceites com OK.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3458"/>
         <source>Reload the writable ADIF log and saved supplemental history sources. Pending source changes take effect after Settings OK.</source>
-        <translation>Recarregar o log ADIF gravável e as fontes de histórico suplementares guardadas. As alterações pendentes das fontes têm efeito após OK nas Configurações.</translation>
+        <translation>Recarregar o log ADIF gravável e as fontes de histórico suplementares guardadas. As alterações pendentes das fontes têm efeito após OK nas Definições.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3486"/>
@@ -20510,7 +20510,7 @@ Clique com o botão direito do rato para opções de inserir e eliminar.</transl
         <location filename="../Configuration.ui" line="4140"/>
         <location filename="../Configuration.ui" line="4143"/>
         <source>Waterfall spectra</source>
-        <translation>Espectro da cascata</translation>
+        <translation>Espetro da cascata</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4149"/>
@@ -20620,7 +20620,7 @@ Clique com o botão direito do rato para opções de inserir e eliminar.</transl
     <message>
         <location filename="../Configuration.ui" line="5336"/>
         <source>Alert categories above the line require to have the box &quot;Show DXCC, grid, and worked-before status&quot; on the General tab checked.</source>
-        <translation>As categorias de alerta acima da linha exigem que a caixa &quot;Mostrar DXCC, quadrícula e estado de já trabalhado&quot; no separador Geral esteja marcada.</translation>
+        <translation>As categorias de alerta acima da linha exigem que a caixa &quot;Mostrar DXCC, locator e estado de já trabalhado&quot; no separador Geral esteja marcada.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4983"/>
@@ -20710,7 +20710,7 @@ Clique com o botão direito do rato para opções de inserir e eliminar.</transl
         <location filename="../Configuration.ui" line="5137"/>
         <location filename="../Configuration.ui" line="5140"/>
         <source>DX Call or DX Grid in message</source>
-        <translation>Indicativo DX ou quadrícula DX na mensagem</translation>
+        <translation>Indicativo DX ou Locator DX na mensagem</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5257"/>
@@ -21937,7 +21937,7 @@ Escolha Repetir depois de fechar a outra instância.</translation>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="522"/>
         <source>the Dec number matches the red line on the spectrum; the ms column is the ping length</source>
-        <translation>o número Dec corresponde à linha vermelha no espectro; a coluna ms é a duração do ping</translation>
+        <translation>o número Dec corresponde à linha vermelha no espetro; a coluna ms é a duração do ping</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="293"/>
@@ -21952,7 +21952,7 @@ Escolha Repetir depois de fechar a outra instância.</translation>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="252"/>
         <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
-        <translation>As portadoras fixas (birdies, espúrias) dentro da banda de áudio são detetadas a partir do espectro médio e removidas com notches estreitos antes do descodificador (MSK144).</translation>
+        <translation>As portadoras fixas (birdies, espúrias) dentro da banda de áudio são detetadas a partir do espetro médio e removidas com notches estreitos antes do descodificador (MSK144).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="255"/>
@@ -22130,7 +22130,7 @@ Os valores são lidos do ficheiro tal como o %3 o guardou da última vez: se o %
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Fake It</source>
-        <translation>Simulado</translation>
+        <translation>Simular</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
@@ -22286,7 +22286,7 @@ Os valores são lidos do ficheiro tal como o %3 o guardou da última vez: se o %
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="565"/>
         <source>Split operation</source>
-        <translation>Operação split</translation>
+        <translation>Operação Split</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="579"/>
@@ -22328,7 +22328,7 @@ Os valores são lidos do ficheiro tal como o %3 o guardou da última vez: se o %
         <location filename="../widgets/NbmSettingsImport.cpp" line="625"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="843"/>
         <source>Prompt me to log QSO</source>
-        <translation>Perguntar para registar o QSO</translation>
+        <translation>Solicitar o registo do QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="638"/>
@@ -22519,7 +22519,7 @@ por Costantino IC8TEM</translation>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="94"/>
         <source>Open spectrum</source>
-        <translation>Abrir espectro</translation>
+        <translation>Abrir espetro</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="95"/>
@@ -22560,7 +22560,7 @@ por Costantino IC8TEM</translation>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="96"/>
         <source>Open the wide spectrum and waterfall window</source>
-        <translation>Abrir a janela do espectro largo e da cascata (waterfall)</translation>
+        <translation>Abrir a janela do espetro largo e da cascata</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="97"/>
@@ -22648,7 +22648,7 @@ por Costantino IC8TEM</translation>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="119"/>
         <source>Sends the decodes with a locator or a CQ to PSK Reporter, on their real frequency. It also needs &quot;Enable PSK Reporter Spotting&quot; in Settings › Reporting. Leave it off if the SDR frequency is not exact: the spots would be public and wrong.</source>
-        <translation>Envia para o PSK Reporter as descodificações com um locator ou um CQ, na sua frequência real. Também é preciso &quot;Ativar spotting no PSK Reporter&quot; em Definições › Relatórios. Deixe desligado se a frequência do SDR não for exata: os spots seriam públicos e errados.</translation>
+        <translation>Envia para o PSK Reporter as descodificações com um locator ou um CQ, na sua frequência real. Também é preciso &quot;Ativar spotting do PSK Reporter&quot; em Definições › Relatórios e registo. Deixe desligado se a frequência do SDR não for exata: os spots seriam públicos e errados.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="210"/>
