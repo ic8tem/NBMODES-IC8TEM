@@ -4166,7 +4166,17 @@ void Configuration::impl::read_settings ()
   ui_->cbOTP->setChecked(OTPEnabled_);
   ui_->cbShowOTP->setChecked(ShowOTP_);
 
-  if (next_font_.fromString (settings_->value ("Font", QGuiApplication::font ().toString ()).toString ())
+  // IC8TEM-Claude (5/12, schermi piccoli): sotto 1600x900, se l'operatore non ha scelto un carattere,
+  // quello di serie e' MS Shell Dlg 2 a 8 punti (NBM_SMALL_SCREEN=1/0 per le prove)
+  QString defaultFont = QGuiApplication::font ().toString ();
+  {
+    auto const env = qgetenv ("NBM_SMALL_SCREEN");
+    auto * scr = QGuiApplication::primaryScreen ();
+    bool const small = !env.isEmpty () ? env != "0"
+                     : (scr && (scr->geometry ().width () < 1600 || scr->geometry ().height () < 900));
+    if (small) defaultFont = QFont {QStringLiteral ("MS Shell Dlg 2"), 8}.toString ();
+  }
+  if (next_font_.fromString (settings_->value ("Font", defaultFont).toString ())
       && next_font_ != font_)
     {
       font_ = next_font_;

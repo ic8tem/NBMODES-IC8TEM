@@ -6,6 +6,8 @@
 #include <QHash>
 #include <QRegularExpression>
 #include <QStyle>
+#include <QGuiApplication>
+#include <QScreen>
 
 namespace
 {
@@ -223,6 +225,24 @@ namespace nbm
     return QColor {vars (name).value ("back")}.lightness () < 128;
   }
 
+  // IC8TEM-Claude (5/12, schermi piccoli): sotto 1600x900 pulsanti piu' piccoli del 25% (NBM_SMALL_SCREEN=1/0 per le prove)
+  static char const * const kSmallTemplate = R"QSS(
+QPushButton { padding: 2px 7px; }
+QPushButton[nbmPill="true"] { padding: 2px 8px; min-height: 13px; }
+QPushButton[nbmBig="true"] { min-height: 22px; padding: 4px 9px; font-size: 8pt; }
+QPushButton[nbmBig="true"][nbmLow="true"] { min-height: 16px; padding: 2px 7px; }
+QWidget#nbmHeader QPushButton { padding: 3px 9px; }
+)QSS";
+  static bool smallScreen ()
+  {
+    auto const env = qgetenv ("NBM_SMALL_SCREEN");
+    if (!env.isEmpty ()) return env != "0";
+    auto * s = QGuiApplication::primaryScreen ();
+    if (!s) return false;
+    auto const g = s->geometry ();
+    return g.width () < 1600 || g.height () < 900;
+  }
+
   QString themeStyleSheet (QString const& name)
   {
     if (!themes ().contains (name)) return {};
@@ -241,6 +261,7 @@ namespace nbm
       }
     QString qss = QString::fromLatin1 (kTemplate);
     if (dark) qss += QString::fromLatin1 (kDarkTemplate);   // IC8TEM-Claude (5/12, tema scuro): solo temi scuri
+    if (smallScreen ()) qss += QString::fromLatin1 (kSmallTemplate);   // IC8TEM-Claude (5/12, schermi piccoli)
     static QRegularExpression const re {"@([a-z0-9]+)@"};
     QString out;
     int last = 0;
