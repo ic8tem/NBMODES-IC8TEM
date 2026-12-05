@@ -1086,17 +1086,17 @@
     <message>
         <location filename="../Configuration.cpp" line="2818"/>
         <source>No split operation</source>
-        <translation>Nincs split üzem</translation>
+        <translation>Nincs osztott (Split) működés</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2819"/>
         <source>Rig split operation</source>
-        <translation>Rig split üzem</translation>
+        <translation>Osztott (Split) működés: Rádió</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2820"/>
         <source>Fake It split operation</source>
-        <translation>Fake It split üzem</translation>
+        <translation>Osztott (Split) működés: Szimulál</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2821"/>
@@ -5763,7 +5763,7 @@ Hiba(%2): %3</translation>
         <location filename="../widgets/mainwindow_modes.cpp" line="676"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3002"/>
         <source>Rx Frequency</source>
-        <translation>Rx-frekvencia</translation>
+        <translation>RX frekvencia</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5137"/>
@@ -5797,7 +5797,7 @@ Hiba(%2): %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="955"/>
         <source>&amp;Monitor</source>
-        <translation>&amp;Vétel</translation>
+        <translation>&amp;Monitor</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="977"/>
@@ -5859,7 +5859,7 @@ Hiba(%2): %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1090"/>
         <source>E&amp;nable Tx</source>
-        <translation>Tx e&amp;nged</translation>
+        <translation>TX e&amp;ngedélyezése</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1106"/>
@@ -5869,7 +5869,7 @@ Hiba(%2): %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1109"/>
         <source>&amp;Halt Tx</source>
-        <translation>Tx &amp;leállítása</translation>
+        <translation>TX &amp;leállítása</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle a pure Tx tone On/Off&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -5945,27 +5945,27 @@ Hiba(%2): %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="201"/>
         <source>Rx Frequency decode pane title</source>
-        <translation>Az Rx-frekvencia dekódolási panel címe</translation>
+        <translation>Az RX frekvencia dekódolási panel címe</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="204"/>
         <source>Title for the Rx Frequency decoded messages pane.</source>
-        <translation>Az Rx-frekvencia dekódolt üzenetek panel címe.</translation>
+        <translation>Az RX frekvencia dekódolt üzenetek panel címe.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="293"/>
         <source>Rx Frequency decoded messages headings</source>
-        <translation>Az Rx-frekvencia dekódolt üzeneteinek oszlopfejlécei</translation>
+        <translation>Az RX frekvencia dekódolt üzeneteinek oszlopfejlécei</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="318"/>
         <source>Rx Frequency decoded messages</source>
-        <translation>Rx-frekvencia dekódolt üzenetei</translation>
+        <translation>RX frekvencia dekódolt üzenetei</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="321"/>
         <source>Decoded messages in the Rx Frequency pane. Columns: UTC dB DT Freq Message.</source>
-        <translation>Dekódolt üzenetek az Rx-frekvencia panelen. Oszlopok: UTC dB DT Frek Üzenet.</translation>
+        <translation>Dekódolt üzenetek az RX frekvencia panelen. Oszlopok: UTC dB DT Frek Üzenet.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="343"/>
@@ -6299,7 +6299,7 @@ Hiba(%2): %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Válassza a &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: nincs&lt;/span&gt; lehetőséget a hívók kézi kiválasztásához.&lt;/p&gt;&lt;p&gt;Válassza a &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: az első&lt;/span&gt; lehetőséget, hogy automatikusan az első dekódolt válaszra feleljen a CQ-jára.&lt;/p&gt;&lt;p&gt;Válassza a &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: max. távolság&lt;/span&gt; lehetőséget, hogy automatikusan arra a válaszra feleljen, amely a legtöbb pontot adja az ARRL International Digital Contest versenyen, vagy általában a legtávolabbi állomásra, ha üzenete érvényes lokátort tartalmaz.&lt;/p&gt;&lt;p&gt;Válassza a &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: max. dB&lt;/span&gt; lehetőséget, hogy automatikusan a legerősebb állomás válaszára feleljen a CQ-jára.&lt;/p&gt;&lt;p&gt;Válassza a &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: min. dB&lt;/span&gt; lehetőséget, hogy automatikusan a leggyengébb állomás válaszára feleljen a CQ-jára.&lt;/p&gt;&lt;p&gt;Ha CQ vagy QRZ adás vár, a Tx engedélyezése egy vételi periódus előtt vagy alatt is élesíthető. Csak az élesítés után abban a periódusban dekódolt, jogosult közvetlen hívók válthatják fel a várakozó adást; a korábbi hívókat nem őrzi meg.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Válassza a &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: nincs&lt;/span&gt; lehetőséget a hívók kézi kiválasztásához.&lt;/p&gt;&lt;p&gt;Válassza a &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: az első&lt;/span&gt; lehetőséget, hogy automatikusan az első dekódolt válaszra feleljen a CQ-jára.&lt;/p&gt;&lt;p&gt;Válassza a &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: max. távolság&lt;/span&gt; lehetőséget, hogy automatikusan arra a válaszra feleljen, amely a legtöbb pontot adja az ARRL International Digital Contest versenyen, vagy általában a legtávolabbi állomásra, ha üzenete érvényes lokátort tartalmaz.&lt;/p&gt;&lt;p&gt;Válassza a &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: max. dB&lt;/span&gt; lehetőséget, hogy automatikusan a legerősebb állomás válaszára feleljen a CQ-jára.&lt;/p&gt;&lt;p&gt;Válassza a &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: min. dB&lt;/span&gt; lehetőséget, hogy automatikusan a leggyengébb állomás válaszára feleljen a CQ-jára.&lt;/p&gt;&lt;p&gt;Ha CQ vagy QRZ adás vár, a „TX engedélyezése” egy vételi periódus előtt vagy alatt is élesíthető. Csak az élesítés után abban a periódusban dekódolt, jogosult közvetlen hívók válthatják fel a várakozó adást; a korábbi hívókat nem őrzi meg.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2000"/>
@@ -7442,7 +7442,7 @@ Sárga, ha túl alacsony</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1242"/>
         <source>DX Grid</source>
-        <translation>DX QRA</translation>
+        <translation>DX lokátor</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1261"/>
@@ -8034,7 +8034,7 @@ Kattintson duplán rá a szabványos 73-as üzenet visszaállításához</transl
     <message>
         <location filename="../widgets/mainwindow.ui" line="2507"/>
         <source>Generate Std Msgs</source>
-        <translation>Std Üzenet létrehozása</translation>
+        <translation>Szabványos üzenetek generálása</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2568"/>
@@ -9366,12 +9366,12 @@ már szerepel a CALL3.TXT-ben, szeretné lecserélni?</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5279"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation>A kiválasztott adási üzenet nem kódolható. A „Tx enged” gomb ki lett kapcsolva. Javítsa a kiválasztott üzenetet, vagy ellenőrizze az állomás beállításait, mielőtt újra próbálkozik.</translation>
+        <translation>A kiválasztott adási üzenet nem kódolható. A „TX engedélyezése” gomb ki lett kapcsolva. Javítsa a kiválasztott üzenetet, vagy ellenőrizze az állomás beállításait, mielőtt újra próbálkozik.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5284"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation>A Tx üzenet nem kódolható; a „Tx enged” ki van kapcsolva</translation>
+        <translation>A Tx üzenet nem kódolható; a „TX engedélyezése” ki van kapcsolva</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6042"/>
@@ -9521,7 +9521,7 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12134"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation>Automatikusan kiválaszt egy állomást a függőben lévő CQ-jára érkezett válaszok közül, miután a „Tx enged” élesítve lett az aktuális vételi periódusban, vagy Wait &amp; Pounce módban a CQ üzenetek közül.</translation>
+        <translation>Automatikusan kiválaszt egy állomást a függőben lévő CQ-jára érkezett válaszok közül, miután a „TX engedélyezése” élesítve lett az aktuális vételi periódusban, vagy Wait &amp; Pounce módban a CQ üzenetek közül.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12135"/>
@@ -9827,7 +9827,7 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5234"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation>A rádió üzemmódja megváltozott vagy nem alkalmazható. A „Tx enged” vagy a „Hangolás” bekapcsolásával folytathatja a digitális üzemet az aktuális rádiófrekvencián.</translation>
+        <translation>A rádió üzemmódja megváltozott vagy nem alkalmazható. A „TX engedélyezése” vagy a „Hangolás” bekapcsolásával folytathatja a digitális üzemet az aktuális rádiófrekvencián.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5236"/>
@@ -9837,7 +9837,7 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
         <source>Radio mode not ready; Enable Tx is off</source>
-        <translation>A rádió üzemmódja nem kész; a „Tx enged” ki van kapcsolva</translation>
+        <translation>A rádió üzemmódja nem kész; a „TX engedélyezése” ki van kapcsolva</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
@@ -11047,7 +11047,7 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2064"/>
         <source>End-of-line marker: red = the message is addressed to you, blue = it comes from the station of the QSO in progress. Turn it off in Settings › Notifications › Markers.</source>
-        <translation>Sorvégi jelölés: piros = az üzenet Önnek szól, kék = a folyamatban lévő QSO állomásától jön. Kikapcsolható: Beállítások › Értesítések › Jelölések.</translation>
+        <translation>Sorvégi jelölés: piros = az üzenet Önnek szól, kék = a folyamatban lévő QSO állomásától jön. Kikapcsolható: Beállítások › Értesítések › Jelölők.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2068"/>
@@ -11204,7 +11204,7 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2326"/>
         <source>The test runs alone for some minutes and never transmits. Enable Tx is switched off. Start?</source>
-        <translation>A teszt néhány percig önállóan fut, és sosem ad. A TX engedélyezése kikapcsol. Indítja?</translation>
+        <translation>A teszt néhány percig önállóan fut, és sosem ad. A „TX engedélyezése” kikapcsol. Indítja?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2331"/>
@@ -11616,7 +11616,7 @@ Az NBMODES kikapcsolhatja CAT-on keresztül (Hamlib: IC-7300, IC-9700, IC-7610 �
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3145"/>
         <source>No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.</source>
-        <translation>%1 s óta nem érkezik hang innen: %2. Ellenőrizze a bemenetet a Beállítások › Hang menüben, és hogy a rádió vagy a virtuális kábel küld-e hangot.</translation>
+        <translation>%1 s óta nem érkezik hang innen: %2. Ellenőrizze a bemenetet a Beállítások › Audio lapon, és hogy a rádió vagy a virtuális kábel küld-e hangot.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3289"/>
@@ -12082,7 +12082,7 @@ A forrás csak olvasásra lett megnyitva.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4180"/>
         <source>⚠ No input sound card has been chosen: without audio nothing is decoded. Choose it in Settings › Audio (or use the radio&apos;s TCI audio).</source>
-        <translation>⚠ Nincs kiválasztva bemeneti hangkártya: hang nélkül semmi sem dekódolható. Válassza ki a Beállítások › Hang menüben (vagy használja a rádió TCI hangját).</translation>
+        <translation>⚠ Nincs kiválasztva bemeneti hangkártya: hang nélkül semmi sem dekódolható. Válassza ki a Beállítások › Audio lapon (vagy használja a rádió TCI hangját).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4185"/>
@@ -12920,7 +12920,7 @@ A forrás csak olvasásra lett megnyitva.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5831"/>
         <source>Settings › Frequencies › Station information</source>
-        <translation>Beállítások › Frekvenciák › Állomásadatok</translation>
+        <translation>Beállítások › Frekvenciák › Állomás információk</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5833"/>
@@ -13707,7 +13707,7 @@ Naplókivonat: a szerdai QSO-k az ADIF naplóban és az ALL.TXT-ben.</translatio
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7830"/>
         <source>Update by itself and restart (only when not transmitting and Enable Tx is off)</source>
-        <translation>Magától frissít és újraindul (csak ha nincs adás, és a Tx engedélyezés ki van kapcsolva)</translation>
+        <translation>Magától frissít és újraindul (csak ha nincs adás, és a „TX engedélyezése” ki van kapcsolva)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7835"/>
@@ -14404,15 +14404,15 @@ UDP szerver %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;TX páros/1. kikapcsolása&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Törlés&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;A szabad szöveges üzenet mező szerkesztése&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Szabványos üzenetek előállítása&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx állj&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Szabványos üzenetek generálása&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;TX leállítása&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;A DX hívójel felvétele a mellőzési listára&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Hívójel keresése az adatbázisban, szabványos üzenetek előállítása&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Vétel&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;&quot;Tx enged&quot; be/ki&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Hívójel keresése az adatbázisban, szabványos üzenetek generálása&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitor&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;&quot;TX engedélyezése&quot; be/ki&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Egy .wav fájl megnyitása&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Operátor váltása&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;&quot;Log QSO&quot; ablak megnyitása&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;&quot;QSO naplózása&quot; ablak megnyitása&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+R   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;A Tx4 üzenet legyen RRR (FT4-ben nem)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;A Tx4 üzenet legyen RR73&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Aktív állomások ablak frissítése&lt;/td&gt;&lt;/tr&gt;
@@ -14603,20 +14603,20 @@ UDP szerver %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Tx enged gomb:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;TX engedélyezése gomb:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Kattintás&lt;/b&gt;: Auto-Tx mód be/ki.&lt;br/&gt;
         &lt;b&gt;Jobb kattintás&lt;/b&gt;: Wait &amp; Pounce be/ki, miután&lt;br/&gt;
-        a CQ: None-tól eltérő CQ-válasz módot választott.
+        a „CQ: nincs”-től eltérő CQ-válasz módot választott.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Törlés gomb:&lt;/td&gt;
-    &lt;td&gt;&lt;b&gt;Kattintás&lt;/b&gt;: az Rx-frekvencia ablak törlése.&lt;br/&gt;
-        &lt;b&gt;Dupla kattintás&lt;/b&gt;: az Rx-frekvencia és a Sáv-aktivitás ablak törlése.&lt;br/&gt;
+    &lt;td&gt;&lt;b&gt;Kattintás&lt;/b&gt;: az RX frekvencia ablak törlése.&lt;br/&gt;
+        &lt;b&gt;Dupla kattintás&lt;/b&gt;: az RX frekvencia és a Sávaktivitás ablak törlése.&lt;br/&gt;
         Ha az &lt;b&gt;Alternatív Törlés gomb működés&lt;/b&gt; be van jelölve:&lt;br/&gt;
-        &lt;b&gt;Kattintás&lt;/b&gt;: a Sáv-aktivitás ablak törlése.&lt;br/&gt;
-        &lt;b&gt;Jobb kattintás&lt;/b&gt;: az Rx-frekvencia ablak törlése.&lt;br/&gt;
-        &lt;b&gt;Dupla kattintás&lt;/b&gt;: az Rx-frekvencia és a Sáv-aktivitás ablak törlése.
+        &lt;b&gt;Kattintás&lt;/b&gt;: a Sávaktivitás ablak törlése.&lt;br/&gt;
+        &lt;b&gt;Jobb kattintás&lt;/b&gt;: az RX frekvencia ablak törlése.&lt;br/&gt;
+        &lt;b&gt;Dupla kattintás&lt;/b&gt;: az RX frekvencia és a Sávaktivitás ablak törlése.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
@@ -18071,12 +18071,12 @@ Hiba(%2): %3</translation>
     <message>
         <location filename="../Configuration.ui" line="335"/>
         <source>Show outgoing transmitted messages in the Rx frequency window.</source>
-        <translation>A kimenő továbbított üzenetek megjelenítése az Rx-frekvencia ablakban.</translation>
+        <translation>A kimenő továbbított üzenetek megjelenítése az RX frekvencia ablakban.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="338"/>
         <source>&amp;Tx messages to Rx frequency window</source>
-        <translation>&amp;Tx üzenetek az Rx-frekvencia ablakban</translation>
+        <translation>&amp;Tx üzenetek az RX frekvencia ablakban</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="241"/>
@@ -18090,7 +18090,7 @@ Hiba(%2): %3</translation>
     <message>
         <location filename="../Configuration.ui" line="308"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to have decodes for a new period start at the top of the Band Activity window and not scroll off the top when the window is full.&lt;/p&gt;&lt;p&gt;This is to aid selecting decodes to double-click while decoding is still in progress. Use the Band Activity vertical scroll bar to reveal decodes past the bottom of the window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Jelölje be, hogy az új periódus dekódolásai a Sáv-aktivitás ablak tetején kezdődjenek, és ne gördüljön le felülről, amikor az ablak megtelt.&lt;/p&gt;&lt;p&gt;Ez megkönnyíti a dekódolás kiválasztását a dupla kattintáshoz, miközben a dekódolás még folyamatban van. A Sáv-aktivitás függőleges görgetősávjának segítségével az ablak alján túlfutó dekódolásokat is megjelenítheti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Jelölje be, hogy az új periódus dekódolásai a Sávaktivitás ablak tetején kezdődjenek, és ne gördüljön le felülről, amikor az ablak megtelt.&lt;/p&gt;&lt;p&gt;Ez megkönnyíti a dekódolás kiválasztását a dupla kattintáshoz, miközben a dekódolás még folyamatban van. A Sávaktivitás függőleges görgetősávjának segítségével az ablak alján túlfutó dekódolásokat is megjelenítheti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="311"/>
@@ -18114,7 +18114,7 @@ Hiba(%2): %3</translation>
     <message>
         <location filename="../Configuration.ui" line="298"/>
         <source>Set the font characteristics for the Band Activity and Rx Frequency areas.</source>
-        <translation>A Sáv-aktivitás és az Rx-frekvencia területek betűjének beállítása.</translation>
+        <translation>A Sávaktivitás és az RX frekvencia területek betűjének beállítása.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="301"/>
@@ -18124,7 +18124,7 @@ Hiba(%2): %3</translation>
     <message>
         <location filename="../Configuration.ui" line="254"/>
         <source>Include a separator line between periods in the band activity window.</source>
-        <translation>Helyezzen elválasztó sort a periódusok közé a Sáv-aktivitás ablakban.</translation>
+        <translation>Helyezzen elválasztó sort a periódusok közé a Sávaktivitás ablakban.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="257"/>
@@ -18186,22 +18186,22 @@ Hiba(%2): %3</translation>
     <message>
         <location filename="../Configuration.ui" line="368"/>
         <source>Don&apos;t start decoding until the monitor button is clicked.</source>
-        <translation>Nem kezdi el a dekódolást, amíg a Vétel gombra nem kattint.</translation>
+        <translation>Nem kezdi el a dekódolást, amíg a Monitor gombra nem kattint.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="371"/>
         <source>Mon&amp;itor off at startup</source>
-        <translation>Induláskor a &amp;Vétel ki van kapcsolva</translation>
+        <translation>Induláskor a &amp;Monitor ki van kapcsolva</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="381"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this if you wish to automatically return to the last monitored frequency when monitor is enabled, leave it unchecked if you wish to have the current rig frequency maintained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Jelölje be ezt, ha automatikusan vissza kíván térni az utoljára használt vételi frekvenciára amikor a Vétel engedélyezve van; ne jelölje ezt be, ha azt szeretné, hogy a rádió aktuális frekvenciája maradjon meg.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Jelölje be ezt, ha automatikusan vissza kíván térni az utoljára használt vételi frekvenciára amikor a Monitor engedélyezve van; ne jelölje ezt be, ha azt szeretné, hogy a rádió aktuális frekvenciája maradjon meg.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="384"/>
         <source>Monitor returns to last used frequency</source>
-        <translation>A Vétel visszatér a legutóbbi frekvenciára</translation>
+        <translation>A Monitor visszatér a legutóbbi frekvenciára</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="398"/>
@@ -18404,7 +18404,7 @@ időszakban kerül elküldésre, amikor a dekódolás megtörtént.</translation
     <message>
         <location filename="../Configuration.ui" line="661"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If a station sends locator, calculate and show the distance in Band Activity pane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ha egy állomás lokátort küld, a távolság kiszámítása és megjelenítése a Sáv-aktivitás ablakban.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ha egy állomás lokátort küld, a távolság kiszámítása és megjelenítése a Sávaktivitás ablakban.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="664"/>
@@ -18414,7 +18414,7 @@ időszakban kerül elküldésre, amikor a dekódolás megtörtént.</translation
     <message>
         <location filename="../Configuration.ui" line="671"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase Band Activity and Rx frequency windows after band change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A Sáv-aktivitás és az Rx-frekvencia ablak törlése sávváltás után.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A Sávaktivitás és az RX frekvencia ablak törlése sávváltás után.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="674"/>
@@ -18474,7 +18474,7 @@ időszakban kerül elküldésre, amikor a dekódolás megtörtént.</translation
     <message>
         <location filename="../Configuration.ui" line="763"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If a station sends a valid Maidenhead locator, calculate and show the great-circle azimuth in Band Activity pane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ha egy állomás érvényes Maidenhead lokátort küld, a főköri azimut kiszámítása és megjelenítése a Sáv-aktivitás ablakban.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ha egy állomás érvényes Maidenhead lokátort küld, a főköri azimut kiszámítása és megjelenítése a Sávaktivitás ablakban.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="766"/>
@@ -20589,7 +20589,7 @@ Kattintás, SHIFT+kattintás és CTRL+kattintás az elemek kijelöléséhez</tra
     <message>
         <location filename="../Configuration.ui" line="4559"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show OTP messages in the Band Activity window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Az OTP üzenetek megjelenítése a Sáv-aktivitás ablakban.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Az OTP üzenetek megjelenítése a Sávaktivitás ablakban.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4562"/>
@@ -20899,7 +20899,7 @@ Kattintás, SHIFT+kattintás és CTRL+kattintás az elemek kijelöléséhez</tra
     <message>
         <location filename="../Configuration.ui" line="5466"/>
         <source>Filters for the Band Activity window</source>
-        <translation>Szűrők a Sáv-aktivitás ablakhoz</translation>
+        <translation>Szűrők a Sávaktivitás ablakhoz</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5504"/>
@@ -22249,7 +22249,7 @@ Az értékek a fájlból olvasódnak úgy, ahogy a(z) %3 utoljára mentette: ha 
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Fake It</source>
-        <translation>Szimulált</translation>
+        <translation>Szimulál</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
@@ -22405,7 +22405,7 @@ Az értékek a fájlból olvasódnak úgy, ahogy a(z) %3 utoljára mentette: ha 
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="565"/>
         <source>Split operation</source>
-        <translation>Split üzem</translation>
+        <translation>Osztott (Split) működés</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="579"/>
@@ -22812,7 +22812,7 @@ Fájl › Beállítások › Frekvenciák lapról jön (kattintson ide a megnyit
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="119"/>
         <source>Sends the decodes with a locator or a CQ to PSK Reporter, on their real frequency. It also needs &quot;Enable PSK Reporter Spotting&quot; in Settings › Reporting. Leave it off if the SDR frequency is not exact: the spots would be public and wrong.</source>
-        <translation>A lokátort vagy CQ-t tartalmazó dekódolásokat a valódi frekvenciájukon elküldi a PSK Reporternek. Ehhez a Beállítások › Jelentés lapon a &quot;PSK Reporter-hez spot küldés engedélyezése&quot; is kell. Hagyja kikapcsolva, ha az SDR frekvenciája nem pontos: a spotok nyilvánosak és hibásak lennének.</translation>
+        <translation>A lokátort vagy CQ-t tartalmazó dekódolásokat a valódi frekvenciájukon elküldi a PSK Reporternek. Ehhez a Beállítások › Riport lapon a &quot;PSK Reporter spotolás engedélyezése&quot; is kell. Hagyja kikapcsolva, ha az SDR frekvenciája nem pontos: a spotok nyilvánosak és hibásak lennének.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="208"/>
