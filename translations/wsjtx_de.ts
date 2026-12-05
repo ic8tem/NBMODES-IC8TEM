@@ -913,7 +913,7 @@
     <message>
         <location filename="../Configuration.cpp" line="1580"/>
         <source>Open History sources for the full scan report and diagnostic details.</source>
-        <translation>Öffnen Sie „Verlaufsquellen“ für den vollständigen Scanbericht und Diagnosedetails.</translation>
+        <translation>Öffnen Sie „Historienquellen“ für den vollständigen Scanbericht und Diagnosedetails.</translation>
     </message>
 </context>
 <context>
@@ -965,7 +965,7 @@
     <message>
         <location filename="../Configuration.cpp" line="2778"/>
         <source>Whitelist keyword %1</source>
-        <translation>Whitelist-Stichwort %1</translation>
+        <translation>Stichwort %1 der Weißen Liste</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2792"/>
@@ -1235,17 +1235,17 @@
     <message>
         <location filename="../Configuration.cpp" line="2861"/>
         <source>Manage worked-before history sources</source>
-        <translation>Quellen für den Worked-before-Verlauf verwalten</translation>
+        <translation>Quellen für die Bereits-gearbeitet-Historie verwalten</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2862"/>
         <source>Worked-before history loading status</source>
-        <translation>Ladestatus des Worked-before-Verlaufs</translation>
+        <translation>Ladestatus der Bereits-gearbeitet-Historie</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2863"/>
         <source>Last scan result. Open History sources for source paths and error details.</source>
-        <translation>Ergebnis des letzten Scans. Öffnen Sie „Verlaufsquellen“ für Quellpfade und Fehlerdetails.</translation>
+        <translation>Ergebnis des letzten Scans. Öffnen Sie „Historienquellen“ für Quellpfade und Fehlerdetails.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3196"/>
@@ -1293,12 +1293,12 @@ TCI-client1 und TCI-client2 merken sich jeweils ihre eigene Adresse.</translatio
     <message>
         <location filename="../Configuration.cpp" line="6154"/>
         <source>Worked-before history sources</source>
-        <translation>Quellen für den Worked-before-Verlauf</translation>
+        <translation>Quellen für die Bereits-gearbeitet-Historie</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6163"/>
         <source>The WSJT-X log receives new QSOs. Additional ADIF sources supply read-only worked-before history; contacts are not copied into the WSJT-X log. Aliases of the primary log refer to the same writable file. Source and log file changes take effect after Settings OK.</source>
-        <translation>Das WSJT-X-Log nimmt neue QSOs auf. Zusätzliche ADIF-Quellen liefern einen schreibgeschützten Worked-before-Verlauf; die Kontakte werden nicht in das WSJT-X-Log kopiert. Aliase des Hauptlogs verweisen auf dieselbe beschreibbare Datei. Änderungen an Quellen und Logdatei werden nach OK in den Einstellungen wirksam.</translation>
+        <translation>Das WSJT-X-Log nimmt neue QSOs auf. Zusätzliche ADIF-Quellen liefern eine schreibgeschützte Bereits-gearbeitet-Historie; die Kontakte werden nicht in das WSJT-X-Log kopiert. Aliase des Hauptlogs verweisen auf dieselbe beschreibbare Datei. Änderungen an Quellen und Logdatei werden nach OK in den Einstellungen wirksam.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6170"/>
@@ -1354,12 +1354,12 @@ TCI-client1 und TCI-client2 merken sich jeweils ihre eigene Adresse.</translatio
     <message>
         <location filename="../Configuration.cpp" line="6211"/>
         <source>Additional ADIF &amp;history sources (read-only):</source>
-        <translation>Zusätzliche ADIF-&amp;Verlaufsquellen (schreibgeschützt):</translation>
+        <translation>Zusätzliche ADIF-&amp;Historienquellen (schreibgeschützt):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6216"/>
         <source>Additional read-only ADIF history sources</source>
-        <translation>Zusätzliche schreibgeschützte ADIF-Verlaufsquellen</translation>
+        <translation>Zusätzliche schreibgeschützte ADIF-Historienquellen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6217"/>
@@ -1409,7 +1409,7 @@ TCI-client1 und TCI-client2 merken sich jeweils ihre eigene Adresse.</translatio
     <message>
         <location filename="../Configuration.cpp" line="6283"/>
         <source>All .adi and .adif files in added folders are used for worked-before history. New files in added folders are included at startup, when you rescan, or when another change triggers a reload.</source>
-        <translation>Alle .adi- und .adif-Dateien in hinzugefügten Ordnern werden für den Worked-before-Verlauf verwendet. Neue Dateien in diesen Ordnern werden beim Start, beim erneuten Scannen oder bei einem durch eine andere Änderung ausgelösten Neuladen einbezogen.</translation>
+        <translation>Alle .adi- und .adif-Dateien in hinzugefügten Ordnern werden für die Bereits-gearbeitet-Historie verwendet. Neue Dateien in diesen Ordnern werden beim Start, beim erneuten Scannen oder bei einem durch eine andere Änderung ausgelösten Neuladen einbezogen.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6287"/>
@@ -1445,12 +1445,12 @@ TCI-client1 und TCI-client2 merken sich jeweils ihre eigene Adresse.</translatio
     <message>
         <location filename="../Configuration.cpp" line="6297"/>
         <source>Remove selected history sources</source>
-        <translation>Gewählte Verlaufsquellen entfernen</translation>
+        <translation>Gewählte Historienquellen entfernen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6298"/>
         <source>Open selected history source folder</source>
-        <translation>Ordner der gewählten Verlaufsquelle öffnen</translation>
+        <translation>Ordner der gewählten Historienquelle öffnen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6337"/>
@@ -1486,12 +1486,12 @@ TCI-client1 und TCI-client2 merken sich jeweils ihre eigene Adresse.</translatio
     <message>
         <location filename="../Configuration.cpp" line="6406"/>
         <source>Worked-before scan result and source errors</source>
-        <translation>Worked-before-Scanergebnis und Quellfehler</translation>
+        <translation>Bereits-gearbeitet-Scanergebnis und Quellfehler</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6409"/>
         <source>Worked-before history has not been scanned.</source>
-        <translation>Der Worked-before-Verlauf wurde noch nicht gescannt.</translation>
+        <translation>Die Bereits-gearbeitet-Historie wurde noch nicht eingelesen.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6415"/>
@@ -1506,7 +1506,7 @@ TCI-client1 und TCI-client2 merken sich jeweils ihre eigene Adresse.</translatio
     <message>
         <location filename="../Configuration.cpp" line="6426"/>
         <source>The previous log is no longer read for worked-before status unless you add it as a history source.</source>
-        <translation>Das vorherige Log wird für den Worked-before-Status nicht mehr gelesen, es sei denn, Sie fügen es als Verlaufsquelle hinzu.</translation>
+        <translation>Das vorherige Log wird für den Bereits-gearbeitet-Status nicht mehr gelesen, es sei denn, Sie fügen es als Historienquelle hinzu.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6951"/>
@@ -3027,12 +3027,12 @@ Fehler: %2 - %3</translation>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="470"/>
         <source>My Call is empty (Settings, General).</source>
-        <translation>Eigenes Rufzeichen ist leer (Einstellungen, Allgemein).</translation>
+        <translation>Mein Rufzeichen ist leer (Einstellungen, Allgemein).</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="471"/>
         <source>My Grid is empty or not a grid (Settings, General).</source>
-        <translation>Eigener Locator ist leer oder ungültig (Einstellungen, Allgemein).</translation>
+        <translation>Mein Locator ist leer oder ungültig (Einstellungen, Allgemein).</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="472"/>
@@ -3072,12 +3072,12 @@ Fehler: %2 - %3</translation>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="517"/>
         <source>Logged as %1, not My Call %2 - check.</source>
-        <translation>Geloggt als %1, nicht als eigenes Rufzeichen %2 - prüfen.</translation>
+        <translation>Geloggt als %1, nicht als „Mein Rufzeichen“ %2 - prüfen.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="520"/>
         <source>Logged from %1, not My Grid %2 - check.</source>
-        <translation>Geloggt von %1, nicht vom eigenen Locator %2 - prüfen.</translation>
+        <translation>Geloggt von %1, nicht von „Mein Locator“ %2 - prüfen.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="523"/>
@@ -5910,7 +5910,7 @@ Fehler: %2 - %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1109"/>
         <source>&amp;Halt Tx</source>
-        <translation>Tx &amp;abbrechen</translation>
+        <translation>TX sto&amp;ppen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1128"/>
@@ -9689,7 +9689,7 @@ WSJT-X arbeitet im Fox-Modus nicht
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5201"/>
         <source>Tune</source>
-        <translation>Tune</translation>
+        <translation>Abstimmen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5222"/>
@@ -9954,7 +9954,7 @@ To do so, check &apos;Special operating activity&apos; and
         <translation>Möchten Sie in den EU-VHF-Contest-Modus wechseln?
 
 Aktivieren Sie dazu „Besondere Betriebsaktivität“ und
-„EU VHF Contest“ auf Einstellungen | Erweitert.</translation>
+„EU-VHF-Contest“ auf Einstellungen | Erweitert.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10827"/>
@@ -10581,7 +10581,7 @@ ist bereits in CALL3.TXT vorhanden. Möchten Sie den Eintrag ersetzen?</translat
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13906"/>
         <source>Tune drive </source>
-        <translation>Tune-Pegel </translation>
+        <translation>Abstimmpegel </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13908"/>
@@ -10782,22 +10782,22 @@ ist bereits in CALL3.TXT vorhanden. Möchten Sie den Eintrag ersetzen?</translat
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1037"/>
         <source>Tune duration</source>
-        <translation>Tune-Dauer</translation>
+        <translation>Abstimmdauer</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune for %1 s</source>
-        <translation>Tune für %1 s</translation>
+        <translation>%1 s abstimmen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune until stopped</source>
-        <translation>Tune bis zum Stoppen</translation>
+        <translation>Abstimmen bis zum Stoppen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1056"/>
         <source>Tune power: use the Vol TX slider</source>
-        <translation>Tune-Leistung: Regler Vol TX verwenden</translation>
+        <translation>Abstimmleistung: Regler Vol TX verwenden</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
@@ -11319,7 +11319,7 @@ ist bereits in CALL3.TXT vorhanden. Möchten Sie den Eintrag ersetzen?</translat
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2177"/>
         <source>(off on bands with a transverter; needs Settings › Radio › check SWR)</source>
-        <translation>(aus auf Bändern mit Transverter; erfordert Einstellungen › Funkgerät › SWR prüfen)</translation>
+        <translation>(aus auf Bändern mit Transverter; erfordert Einstellungen › Radio › SWR prüfen)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2179"/>
@@ -12649,12 +12649,12 @@ Die Quelle wurde schreibgeschützt geöffnet.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5106"/>
         <source>whitelist</source>
-        <translation>Whitelist</translation>
+        <translation>Weiße Liste</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5107"/>
         <source>worked before</source>
-        <translation>vorher gearbeitet</translation>
+        <translation>bereits gearbeitet</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5107"/>
@@ -12766,7 +12766,7 @@ Die Quelle wurde schreibgeschützt geöffnet.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5367"/>
         <source>Click = QSY and DX call · double click = QSY and call · row colours as the decodes (JTDX)</source>
-        <translation>Klick = QSY und DX-Call · Doppelklick = QSY und Anruf · Zeilenfarben wie bei den Decodes (JTDX)</translation>
+        <translation>Klick = QSY und DX-Rufzeichen · Doppelklick = QSY und Anruf · Zeilenfarben wie bei den Decodes (JTDX)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5371"/>
@@ -12973,7 +12973,7 @@ Die Quelle wurde schreibgeschützt geöffnet.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5676"/>
         <source>Choose the cluster in Tools › DX cluster…</source>
-        <translation>Wählen Sie den Cluster unter Werkzeuge › DX-Cluster…</translation>
+        <translation>Wählen Sie den Cluster unter Extras › DX-Cluster…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5677"/>
@@ -13030,7 +13030,7 @@ Die Quelle wurde schreibgeschützt geöffnet.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5775"/>
         <source>check the model in Settings › Radio before OK</source>
-        <translation>prüfen Sie das Modell unter Einstellungen › Funkgerät vor OK</translation>
+        <translation>prüfen Sie das Modell unter Einstellungen › Radio vor OK</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5775"/>
@@ -13323,7 +13323,7 @@ Die Quelle wurde schreibgeschützt geöffnet.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6311"/>
         <source>No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, Tools › Aircraft scatter switched on).</source>
-        <translation>Kein Aircraft-Scatter-Fenster zum DX in den nächsten 15 Minuten (Rufzeichen und Locator des DX nötig, Werkzeuge › Aircraft Scatter eingeschaltet).</translation>
+        <translation>Kein Aircraft-Scatter-Fenster zum DX in den nächsten 15 Minuten (Rufzeichen und Locator des DX nötig, Extras › Aircraft Scatter eingeschaltet).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6316"/>
@@ -14468,7 +14468,7 @@ UDP-Server %2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6713"/>
         <source>Highlight Whitelist entries</source>
-        <translation>Einträge der Positivliste hervorheben</translation>
+        <translation>Einträge der Weißen Liste hervorheben</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="117"/>
@@ -14615,7 +14615,7 @@ UDP-Server %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Über WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Einstellungsfenster öffnen (Alt: Tx2 senden)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tastenkürzel anzeigen (Alt: Tx3 senden)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;DX-Call, DX-Locator, Tx-Nachrichten 1-4 löschen (Alt: Tx4 senden)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;DX-Rufzeichen, DX-Locator, Tx-Nachrichten 1-4 löschen (Alt: Tx4 senden)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+F4   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Programm beenden&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F5       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Spezielle Mausbefehle anzeigen (Alt: Tx5 senden)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Nächste Datei im Verzeichnis öffnen (Alt: CQ-Antwortmodus wechseln)&lt;/td&gt;&lt;/tr&gt;
@@ -14636,13 +14636,13 @@ UDP-Server %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+C    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;CQ-Antwortmodus wechseln&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+D    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Auf QSO-Frequenz erneut decodieren&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Vollständige Decodierung (beide Fenster)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;TX gerade/1. einschalten&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;TX gerade/1. ausschalten&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx gerade/1. einschalten&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx gerade/1. ausschalten&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Löschen&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Freitextfeld bearbeiten&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Standardnachrichten erzeugen&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx anhalten&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;DX-Call zur Ignorierliste hinzufügen&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx stoppen&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;DX-Rufzeichen zur Ignorierliste hinzufügen&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Rufzeichen in Datenbank suchen, Standardnachrichten erzeugen&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitor&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;&quot;Tx aktivieren&quot; umschalten&lt;/td&gt;&lt;/tr&gt;
@@ -14653,7 +14653,7 @@ UDP-Server %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx4-Nachricht auf RR73 setzen&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Fenster Aktive Stationen aktualisieren&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitor stoppen&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tune-Status umschalten&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Status &quot;Abstimmen&quot; umschalten&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Nächste Datei im Verzeichnis öffnen&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Alle restlichen Dateien im Verzeichnis decodieren&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Status eines hängenden Decoders zurücksetzen&lt;/td&gt;&lt;/tr&gt;
@@ -14788,7 +14788,7 @@ UDP-Server %2:%3</translation>
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Decodierter Text:&lt;/td&gt;
-    &lt;td&gt;&lt;b&gt;Doppelklick&lt;/b&gt; kopiert das zweite Rufzeichen nach DX-Call, den Locator nach DX-Locator, setzt Rx-&lt;br/&gt;
+    &lt;td&gt;&lt;b&gt;Doppelklick&lt;/b&gt; kopiert das zweite Rufzeichen nach DX-Rufzeichen, den Locator nach DX-Locator, setzt Rx-&lt;br/&gt;
         und Tx-Frequenz auf die Frequenz des decodierten Signals und erzeugt die Standardnachrichten.&lt;br/&gt;
         &lt;b&gt;Alt&lt;/b&gt; gedrückt halten, damit Tx beim &lt;b&gt;Doppelklick&lt;/b&gt; nicht aktiviert wird.&lt;br/&gt;
         Ist &lt;b&gt;Tx-Frequenz halten&lt;/b&gt; angekreuzt oder ist das erste Rufzeichen der Nachricht Ihr&lt;br/&gt;
@@ -14858,25 +14858,25 @@ UDP-Server %2:%3</translation>
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Taste DX-Rufzeichen:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klick&lt;/b&gt; schaltet Wait &amp; Call ein/aus.&lt;br/&gt;
-        &lt;b&gt;Rechtsklick&lt;/b&gt; löscht DX-Call, DX-Locator und Standardnachrichten.
+        &lt;b&gt;Rechtsklick&lt;/b&gt; löscht DX-Rufzeichen, DX-Locator und Standardnachrichten.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Taste Nachschlagen:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klick&lt;/b&gt; sucht das Rufzeichen in der Datenbank.&lt;br/&gt;
-        &lt;b&gt;Rechtsklick&lt;/b&gt; sucht den DX-Call auf qrz.com.
+        &lt;b&gt;Rechtsklick&lt;/b&gt; sucht das DX-Rufzeichen auf qrz.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Taste Hinzufügen:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klick&lt;/b&gt; fügt Rufzeichen und Locator zur Datenbank hinzu.&lt;br/&gt;
-        &lt;b&gt;Rechtsklick&lt;/b&gt; sucht den DX-Call auf hamqth.com.
+        &lt;b&gt;Rechtsklick&lt;/b&gt; sucht das DX-Rufzeichen auf hamqth.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Taste Ignorieren:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klick&lt;/b&gt; fügt das Rufzeichen zur Ignorierliste hinzu.&lt;br/&gt;
-       &lt;b&gt;Rechtsklick&lt;/b&gt; sucht den DX-Call auf qrzcq.com.
+       &lt;b&gt;Rechtsklick&lt;/b&gt; sucht das DX-Rufzeichen auf qrzcq.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
@@ -18609,22 +18609,22 @@ Ruhephase während der Dekodierung gesendet wird.</translation>
     <message>
         <location filename="../Configuration.ui" line="500"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Disable the Tune watchdog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tune-Watchdog deaktivieren.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Abstimm-Watchdog deaktivieren.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="503"/>
         <source>Tune watchdog   </source>
-        <translation>Tune-Watchdog   </translation>
+        <translation>Abstimm-Watchdog   </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="510"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of seconds before Tune is aborted&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Anzahl Sekunden, bevor Tune abgebrochen wird&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Anzahl Sekunden, bevor das Abstimmen abgebrochen wird&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="513"/>
         <source>Tune watchdog timeout</source>
-        <translation>Tune-Watchdog-Zeitlimit</translation>
+        <translation>Abstimm-Watchdog-Zeitlimit</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="516"/>
@@ -20496,7 +20496,7 @@ Rechtsklick für Einfüge- und Löschoptionen.</translation>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Einen Fußschalter (Schließer) an einer Statusleitung einer seriellen Schnittstelle verwenden, um zwischen Empfang und Senden umzuschalten – wie mit Tune, aber ohne Ton. Drücken zum Senden, loslassen zum Empfangen. Sendungen per Fußschalter enden nach 3 Minuten.&lt;/p&gt;&lt;p&gt;Gedacht für manuelles CW-EME mit Doppler-Nachführung: Modus auf Keine stellen, das Funkgerät auf CW schalten und dessen Break-in ausschalten.&lt;/p&gt;&lt;p&gt;WSJT-X setzt DTR an dieser Schnittstelle, daher kann der Fußschalter DTR mit dem Eingangspin verbinden, mit einem Pull-down von etwa 10k gegen Masse. Eine Schnittstelle verwenden, die nicht auch für CAT oder PTT benutzt wird.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Einen Fußschalter (Schließer) an einer Statusleitung einer seriellen Schnittstelle verwenden, um zwischen Empfang und Senden umzuschalten – wie mit „Abstimmen“, aber ohne Ton. Drücken zum Senden, loslassen zum Empfangen. Sendungen per Fußschalter enden nach 3 Minuten.&lt;/p&gt;&lt;p&gt;Gedacht für manuelles CW-EME mit Doppler-Nachführung: Modus auf Keine stellen, das Funkgerät auf CW schalten und dessen Break-in ausschalten.&lt;/p&gt;&lt;p&gt;WSJT-X setzt DTR an dieser Schnittstelle, daher kann der Fußschalter DTR mit dem Eingangspin verbinden, mit einem Pull-down von etwa 10k gegen Masse. Eine Schnittstelle verwenden, die nicht auch für CAT oder PTT benutzt wird.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
@@ -22549,7 +22549,7 @@ Die Werte werden aus der Datei so gelesen, wie %3 sie zuletzt gespeichert hat: I
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Fake It</source>
-        <translation>Simuliert</translation>
+        <translation>Fake It</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
@@ -22639,7 +22639,7 @@ Die Werte werden aus der Datei so gelesen, wie %3 sie zuletzt gespeichert hat: I
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="456"/>
         <source>this model is not in the NBMODES radio list: choose it by hand in Settings › Radio</source>
-        <translation>dieses Modell ist nicht in der Funkgeräteliste von NBMODES: in Einstellungen › Funkgerät von Hand auswählen</translation>
+        <translation>dieses Modell ist nicht in der Funkgeräteliste von NBMODES: in Einstellungen › Radio von Hand auswählen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="462"/>
@@ -22747,7 +22747,7 @@ Die Werte werden aus der Datei so gelesen, wie %3 sie zuletzt gespeichert hat: I
         <location filename="../widgets/NbmSettingsImport.cpp" line="625"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="843"/>
         <source>Prompt me to log QSO</source>
-        <translation>Zum Loggen des QSOs auffordern</translation>
+        <translation>Zum Loggen des QSO auffordern</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="638"/>
@@ -22813,7 +22813,7 @@ Die Werte werden aus der Datei so gelesen, wie %3 sie zuletzt gespeichert hat: I
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="776"/>
         <source>MSHV has its own radio list: choose the model by hand in Settings › Radio</source>
-        <translation>MSHV hat eine eigene Funkgeräteliste: das Modell in Einstellungen › Funkgerät von Hand wählen</translation>
+        <translation>MSHV hat eine eigene Funkgeräteliste: das Modell in Einstellungen › Radio von Hand wählen</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="781"/>
@@ -23112,7 +23112,7 @@ Datei › Einstellungen › Frequenzen (hier klicken zum Öffnen).</translation>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="119"/>
         <source>Sends the decodes with a locator or a CQ to PSK Reporter, on their real frequency. It also needs &quot;Enable PSK Reporter Spotting&quot; in Settings › Reporting. Leave it off if the SDR frequency is not exact: the spots would be public and wrong.</source>
-        <translation>Sendet die Dekodierungen mit Locator oder CQ an PSK Reporter, auf ihrer tatsächlichen Frequenz. Zusätzlich muss &quot;PSK-Reporter-Spotting aktivieren&quot; unter Einstellungen › Berichte eingeschaltet sein. Ausgeschaltet lassen, wenn die SDR-Frequenz nicht genau ist: die Spots wären öffentlich und falsch.</translation>
+        <translation>Sendet die Dekodierungen mit Locator oder CQ an PSK Reporter, auf ihrer tatsächlichen Frequenz. Zusätzlich muss &quot;PSK-Reporter-Spotting aktivieren&quot; unter Einstellungen › Berichterstattung eingeschaltet sein. Ausgeschaltet lassen, wenn die SDR-Frequenz nicht genau ist: die Spots wären öffentlich und falsch.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="208"/>
