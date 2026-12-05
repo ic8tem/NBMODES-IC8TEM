@@ -183,6 +183,16 @@ namespace nbm
         }
       return o;
     }
+
+    // IC8TEM-Claude (5/12, S4 etichetta): nome leggibile della sorgente con l'indirizzo del server
+    QString sourceLabel (QString const& deviceText)
+    {
+      auto const name = QObject::tr ("RTL-SDR via network (rtl_tcp)");
+      auto const o = parseDevice (deviceText);
+      if (!o.ok) return name;
+      auto const host = o.host.contains (':') ? '[' + o.host + ']' : o.host;   // IPv6 tra parentesi quadre
+      return QString {"%1 %2:%3"}.arg (name, host).arg (o.port);
+    }
   }
 
   using namespace rtltcp;

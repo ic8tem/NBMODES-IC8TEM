@@ -14330,6 +14330,11 @@ Se altre istanze condividono questo log, perdono anche loro questi contatti.</tr
         <translation>SDRangel (tutti gli altri SDR; il programma o lo script di avvio in File o DLL, API 127.0.0.1:8091, I/Q su UDP 9998)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8254"/>
+        <source>RTL-SDR via network (rtl_tcp; address in File or DLL, e.g. 192.168.1.20:1234 gain=30, empty = 127.0.0.1:1234)</source>
+        <translation>RTL-SDR via rete (rtl_tcp; indirizzo in File o DLL, es. 192.168.1.20:1234 gain=30, vuoto = 127.0.0.1:1234)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1724"/>
         <source>FT8, in the QSO with the DX · always on</source>
         <translation>FT8, nel QSO col DX · sempre attivo</translation>
@@ -17873,6 +17878,11 @@ Controlla l&apos;antenna</translation>
         <location filename="../Audio/NbmRtlTcp.cpp" line="101"/>
         <source>rtl_tcp: cannot read «%1» (example: 127.0.0.1:1234 gain=30 ppm=0 agc=0 direct=0)</source>
         <translation>rtl_tcp: non riesco a leggere «%1» (esempio: 127.0.0.1:1234 gain=30 ppm=0 agc=0 direct=0)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmRtlTcp.cpp" line="190"/>
+        <source>RTL-SDR via network (rtl_tcp)</source>
+        <translation>RTL-SDR via rete (rtl_tcp)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="154"/>

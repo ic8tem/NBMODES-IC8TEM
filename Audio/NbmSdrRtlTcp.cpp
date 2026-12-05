@@ -19,6 +19,7 @@ namespace nbm
     public:
       ~RtlTcpBackend () override {close ();}
       QString name () const override {return "rtl_tcp";}
+      QString label () const override {return label_;}   // IC8TEM-Claude (5/12, S4 etichetta)
       double sampleRate () const override {return rate_;}
       double centerHz () const override {return center_;}
 
@@ -37,6 +38,8 @@ namespace nbm
             if (error) *error = opt.error;
             return false;
           }
+        label_ = rtltcp::sourceLabel (opt.ignoredPath ? QString {} : config.value ("device").toString ());
+        LOG_INFO ("rtl_tcp: sorgente " << label_);
         if (opt.ignoredPath)
           LOG_INFO ("rtl_tcp: nel campo «File o DLL» c'e' un percorso di file, uso 127.0.0.1:" << rtltcp::DefaultPort);
         double const asked = config.value ("rate", 240000).toDouble ();
@@ -58,6 +61,7 @@ namespace nbm
     private:
       RtlTcpClient client_;
       double rate_ {240000}, center_ {0};
+      QString label_ {"rtl_tcp"};
     };
   }
 

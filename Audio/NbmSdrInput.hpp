@@ -30,6 +30,7 @@ namespace nbm
   public:
     virtual ~IqBackend () = default;
     virtual QString name () const = 0;
+    virtual QString label () const {return name ();}                     // IC8TEM-Claude (5/12, S4 etichetta): nome leggibile (dopo open)
     virtual bool open (QVariantMap const& config, QString * error) = 0;   // avvia il flusso
     virtual void close () = 0;
     virtual double sampleRate () const = 0;

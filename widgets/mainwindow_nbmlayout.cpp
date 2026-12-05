@@ -29,6 +29,7 @@
 #include "NbmUpdater.hpp"
 #include "NbmLiveTropo.hpp"
 #include "Audio/NbmSdrAngel.hpp"
+#include "Audio/NbmRtlTcp.hpp"                       // IC8TEM-Claude (5/12, S4 etichetta): rtltcp::sourceLabel
 #include "logbook/NbmNotify.hpp"
 #include <QPainter>
 #include <QScopedValueRollback>
@@ -8309,7 +8310,9 @@ void MainWindow::nbmSdrDialog ()
                                  {"soundiq", tr ("I/Q from a stereo sound card (FUNcube, Softrock, FiFi-SDR; sound card name in File or DLL)")},
                                  {"sdrplay", tr ("SDRplay RSP (SDRplay API 3.x)")},
                                  {"tci", tr ("TCI I/Q (ExpertSDR, SunSDR; address in File or DLL, e.g. localhost:40001)")},
-                                 {"sdrangel", tr ("SDRangel (all other SDRs; its program or start script in File or DLL, API 127.0.0.1:8091, I/Q on UDP 9998)")}};
+                                 {"sdrangel", tr ("SDRangel (all other SDRs; its program or start script in File or DLL, API 127.0.0.1:8091, I/Q on UDP 9998)")},
+                                 // IC8TEM-Claude (5/12, S4 etichetta): nome leggibile al posto di «rtl_tcp»
+                                 {"rtl_tcp", tr ("RTL-SDR via network (rtl_tcp; address in File or DLL, e.g. 192.168.1.20:1234 gain=30, empty = 127.0.0.1:1234)")}};
   for (auto const& n : nbm::iqBackendNames ()) backend->addItem (labels.value (n, n), n);
   backend->setCurrentIndex (qMax (0, backend->findData (m_settings->value ("NBM/Sdr/Backend", "file"))));
   form->addRow (tr ("Source"), backend);
@@ -8562,7 +8565,8 @@ void MainWindow::nbmDualSameFreqPopup ()
   auto * head = new QLabel {tr ("🎧 Dual listening available")};
   head->setObjectName ("nbmCardTitle");
   v->addWidget (head);
-  QMap<QString, QString> names {{"sdrplay", "SDRplay RSP"}, {"extio", "ExtIO"}, {"tci", "TCI I/Q"}, {"file", tr ("I/Q file")}, {"sdrangel", "SDRangel"}};
+  QMap<QString, QString> names {{"sdrplay", "SDRplay RSP"}, {"extio", "ExtIO"}, {"tci", "TCI I/Q"}, {"file", tr ("I/Q file")}, {"sdrangel", "SDRangel"},
+                                {"rtl_tcp", nbm::rtltcp::sourceLabel (m_settings->value ("NBM/Sdr/Device").toString ())}};   // IC8TEM-Claude (5/12, S4 etichetta)
   auto const backend = m_settings->value ("NBM/Sdr/Backend", "file").toString ();
   QString const rig = (m_config.rig_name ().isEmpty () || m_config.rig_name () == "None") ? tr ("the radio") : m_config.rig_name ();
   v->addWidget (new QLabel {tr ("The profile uses <b>%1</b> and there is also the radio <b>%2</b>.").arg (names.value (backend, backend), rig)});

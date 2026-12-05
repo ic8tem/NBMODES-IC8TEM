@@ -241,6 +241,15 @@ private slots:
     QCOMPARE (o.direct, direct);
   }
 
+  // IC8TEM-Claude (5/12, S4 etichetta): nome leggibile con l'indirizzo, IPv6 tra parentesi, campo errato senza indirizzo
+  void sourceLabel ()
+  {
+    QCOMPARE (rtltcp::sourceLabel (""), QString {"RTL-SDR via network (rtl_tcp) 127.0.0.1:1234"});
+    QCOMPARE (rtltcp::sourceLabel ("192.168.1.20:7373 gain=30"), QString {"RTL-SDR via network (rtl_tcp) 192.168.1.20:7373"});
+    QCOMPARE (rtltcp::sourceLabel ("[::1]:1235"), QString {"RTL-SDR via network (rtl_tcp) [::1]:1235"});
+    QCOMPARE (rtltcp::sourceLabel ("gain=99"), QString {"RTL-SDR via network (rtl_tcp)"});
+  }
+
   // comandi all'avvio, tono al posto giusto, nuova frequenza, riconnessione dopo la caduta del server
   void fakeServerToneAndCommands ()
   {

@@ -65,6 +65,8 @@ namespace nbm
     };
     // campo «File o DLL»: "host:porta gain=30 ppm=-2 agc=1 direct=2" (separatori: spazio , ; & ?)
     Options parseDevice (QString const& text);
+    // IC8TEM-Claude (5/12, S4 etichetta): "RTL-SDR via network (rtl_tcp) host:porta" per tendine, finestre e registro
+    QString sourceLabel (QString const& deviceText);
 
     int constexpr MaxBacklogMs = 500;
 

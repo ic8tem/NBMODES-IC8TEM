@@ -377,7 +377,7 @@ namespace nbm
     if (main) setStreamDescriptor (d);
     timer_->start ();
     auto const text = QString {"SDR %1: %2 kS/s, centro %3 MHz"}
-      .arg (name).arg (backend_->sampleRate () / 1000.0, 0, 'f', 1).arg (backend_->centerHz () / 1e6, 0, 'f', 4);
+      .arg (backend_->label ()).arg (backend_->sampleRate () / 1000.0, 0, 'f', 1).arg (backend_->centerHz () / 1e6, 0, 'f', 4);
     LOG_INFO (text);
     Q_EMIT sdrStatus (text);
     Q_EMIT status (text);
