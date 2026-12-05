@@ -13267,6 +13267,21 @@ Il comando CAT automatico arriva nella rc4 completa.</translation>
         <translation>Nessun audio in ricezione</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4190"/>
+        <source>CAT: missing replies</source>
+        <translation>CAT: risposte mancanti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4190"/>
+        <source>The radio has not answered the power/SWR readings for %1 times in a row, and %2 replies meant for another program arrived on the same CAT port (port splitter). Frequency and PTT keep working. To fix it, connect the other programs to the NBMODES rigctld server (Tools) instead of the splitter.</source>
+        <translation>La radio non ha risposto alle letture di potenza/ROS per %1 volte di fila, e sulla stessa porta CAT sono arrivate %2 risposte destinate a un altro programma (ripartitore di porte). Frequenza e PTT continuano a funzionare. Per risolvere collega gli altri programmi al server rigctld di NBMODES (Strumenti) invece che al ripartitore.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4190"/>
+        <source>The radio has not answered the power/SWR readings for %1 times in a row. Check the CAT cable and the CAT settings of the radio.</source>
+        <translation>La radio non ha risposto alle letture di potenza/ROS per %1 volte di fila. Controlla il cavo CAT e le impostazioni CAT della radio.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3145"/>
         <source>No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.</source>
         <translation>Da %1 s non arriva audio dalla %2. Controlla in Impostazioni › Audio l&apos;ingresso e che la radio o il cavo virtuale stiano inviando audio.</translation>

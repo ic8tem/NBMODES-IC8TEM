@@ -22,6 +22,7 @@
 #include <hamlib/rig_state.h>
 #endif
 #include "HamlibVfoRoleState.hpp"
+#include "NbmCatHealth.hpp"
 #include "pimpl_impl.hpp"
 #include "moc_HamlibTransceiver.cpp"
 
@@ -274,6 +275,19 @@ int HamlibTransceiver::impl::debug_callback (enum rig_debug_level_e level, rig_p
     case RIG_DEBUG_TRACE: severity = boost::log::trivial::trace; break;
     default: break;
     };
+  // IC8TEM-Claude (5/12, IC8TEM: «risposte di cat che non interessano, semplicemente ignorare»): con la porta
+  // CAT condivisa (ripartitore com0com) arrivano le risposte alle domande di un altro programma. Hamlib le
+  // scarta e ripete la domanda: non sono errori. Si contano e restano solo nel registro dettagliato.
+  // revisione: solo il messaggio delle Yaesu (newcat_get_cmd, che scarta e ripete la domanda); in kenwood.c la
+  // stessa frase segnala anche una verifica di impostazione fallita, che resta un errore vero
+  if (message.contains (QLatin1String ("newcat_get_cmd: wrong reply")))
+    {
+      int const n = ++nbm::cat::foreignReplies ();
+      severity = boost::log::trivial::debug;
+      if (n == 1 || n % 1000 == 0)
+        BOOST_LOG_SEV (*logger, boost::log::trivial::info)
+          << "CAT: risposte di un altro programma ignorate (" << n << " finora; la domanda viene ripetuta)";
+    }
   if (level != RIG_DEBUG_NONE) // no idea what level NONE means so
     // ignore it
     {
@@ -1294,8 +1308,14 @@ void HamlibTransceiver::do_poll ()
     // update PWR and SWR
     value_t strength;
     int rc;
+    // IC8TEM-Claude (5/12): potenza mancata = si tiene l'ultima buona (prima tornava a 0 W); il ROS mancato
+    // torna a 0 (sicurezza del blocco ROS alto). Si contano le mancate: la finestra principale avvisa dopo
+    // kMeterFailWarn di fila
+    bool meterOk = false, meterTried = false;
     if (do_swr_) {
         rc = rig_get_level (m_->rig_.data (), RIG_VFO_CURR, RIG_LEVEL_SWR, &strength);
+        meterTried = true;
+        if (RIG_OK == rc) meterOk = true;
         if (RIG_OK == rc && ptt_on_) {
           // printf ("SWR %.3f\n",strength.f);
           if (strength.f >= 1.000)
@@ -1308,6 +1328,8 @@ void HamlibTransceiver::do_poll ()
           }
         } else {
           CAT_TRACE ("rig_get_level RIG_LEVEL_SWR failed with rc:" << rc << "ignoring");
+          // revisione: il ROS torna a 0 come prima (il blocco per ROS alto vuole due letture alte vere di fila:
+          // tenendo l'ultimo valore un solo ROS alto passeggero contava due volte)
           update_swr (0);
         }
         // NBMODES (R4): ALC letto insieme al ROS (radio che lo espongono in Hamlib, es. Icom)
@@ -1320,17 +1342,21 @@ void HamlibTransceiver::do_poll ()
     }
     if (do_pwr_) {
       rc = rig_get_level (m_->rig_.data (), RIG_VFO_CURR, RIG_LEVEL_RFPOWER_METER_WATTS, &strength);
+      meterTried = true;
       if (RIG_OK == rc) {
+          meterOk = true;
           update_power (strength.f*1000);
       } else {
           CAT_TRACE ("rig_get_level RFPOWER_METER_WATTS failed with rc:" << rc << "ignoring");
-          update_power (0);
       }
     } else  update_power (0);
+    if (meterOk || !meterTried) nbm::cat::meterFailStreak () = 0;
+    else ++nbm::cat::meterFailStreak ();
   } else {
     update_power (0);
     update_swr (0);
     update_alc (0);
+    // la serie di mancate NON si azzera a TX spenta: con un polling lento si somma sulle trasmissioni
   }
 }
 

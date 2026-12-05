@@ -174,6 +174,7 @@
 #include "WSPR/WSPRBandHopping.hpp"
 #include "logbook/AD1CCty.hpp"
 #include "models/DecodeHighlightingModel.hpp"
+#include "Transceiver/NbmCatHealth.hpp"
 
 namespace
 {
@@ -409,6 +410,7 @@ struct MainWindow::NbmMockup
   QPointer<QSlider> rxGain;
   QPointer<QSpinBox> rxGainValue;   // opzione 1 (3/12): valore dB editabile, non più etichetta
   bool noAudioWarned {false};
+  bool catMeterWarned {false};   // IC8TEM-Claude (5/12): avviso letture CAT mancanti, una volta per sessione
   qint64 monitorSince {0};
   QTimer * timer {nullptr};
   // ---- bozzetto WSPR (G12)
@@ -4177,6 +4179,25 @@ void MainWindow::nbmRefreshMockup ()
       mk.statusDoppler->setVisible (astro);
       if (mk.statusDopplerKey) mk.statusDopplerKey->setVisible (astro);
       if (astro) mk.statusDoppler->setText (tr ("Astro window open"));
+    }
+
+  // IC8TEM-Claude (5/12, IC8TEM: «avvisare se invece le risposte necessarie mancano!»): in trasmissione la
+  // radio non risponde alle letture di potenza/ROS per kMeterFailWarn volte di fila -> riquadro rosso e log,
+  // una volta per sessione. Le risposte estranee (altro programma sulla stessa porta CAT) si ignorano e basta.
+  if (m_transmitting && !mk.catMeterWarned
+      && nbm::cat::meterFailStreak ().load () >= nbm::cat::kMeterFailWarn)
+    {
+      mk.catMeterWarned = true;
+      int const foreign = nbm::cat::foreignReplies ().load ();
+      LOG_WARN ("CAT: la radio non risponde alle letture di potenza/ROS da " << nbm::cat::meterFailStreak ().load ()
+                << " letture di fila; risposte di un altro programma ignorate finora: " << foreign);
+      nbmShowError (tr ("CAT: missing replies"),
+                    foreign > 0
+                    ? tr ("The radio has not answered the power/SWR readings for %1 times in a row, and %2 replies meant for another program "
+                          "arrived on the same CAT port (port splitter). Frequency and PTT keep working. To fix it, connect the other "
+                          "programs to the NBMODES rigctld server (Tools) instead of the splitter.").arg (nbm::cat::kMeterFailWarn).arg (foreign)
+                    : tr ("The radio has not answered the power/SWR readings for %1 times in a row. Check the CAT cable and the CAT "
+                          "settings of the radio.").arg (nbm::cat::kMeterFailWarn));
     }
 
   // controllo "nessun audio": in ricezione da piu' di 10 s senza blocchi audio -> riquadro rosso e log
