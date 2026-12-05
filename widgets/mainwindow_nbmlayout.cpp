@@ -4845,7 +4845,7 @@ void MainWindow::nbmFitMainArrangement ()
   // IC8TEM-Claude (5/12, scelta disposizione, dopo la revisione): subito dopo la scelta dal menu un avviso
   // che si vede davvero (la barra di stato di WSJT-X e' nascosta per sempre: showMessage non arrivava a
   // nessuno). Riquadro sopra la colonna sinistra, fuori dal layout (le misure non cambiano, niente nuova
-  // scelta), si chiude da solo dopo 15 s o con «chiudi»; sparisce se la scelta poi entra o cambia.
+  // scelta), si chiude da solo dopo 6 s (5/12 sera: prima 15 s, copriva troppo a lungo le decodifiche) o con «chiudi»; sparisce se la scelta poi entra o cambia.
   if (fresh && !tip.isEmpty ())
     {
       if (!mk.arrToast)
@@ -4864,17 +4864,17 @@ void MainWindow::nbmFitMainArrangement ()
       auto * t = mk.arrToast.data ();
       t->setText (QStringLiteral ("<b>%1</b>: %2 &nbsp;&nbsp;<a href=\"close\" style=\"color:#7a5500\">%3</a>")
                   .arg (tr ("Main window arrangement").toHtmlEscaped (), tip.toHtmlEscaped (), tr ("close")));
-      // sopra i pannelli delle decodifiche, sotto le loro testate (il riquadro rosso degli errori resta leggibile)
+      // IC8TEM-Claude (5/12, avviso disposizione): sopra le testate dei pannelli, non sulle righe delle decodifiche
       int const tw = std::max (200, std::min (W - 24, 560));
       t->setFixedWidth (tw);
       t->setFixedHeight (std::max (t->heightForWidth (tw), t->sizeHint ().height ()) + 4);
-      t->move (12, (sp->parentWidget () == left ? sp->y () : 0) + 44);
+      t->move (12, (sp->parentWidget () == left ? sp->y () : 0) + 2);
       t->raise ();
       t->show ();
       int const serial = t->property ("nbmSerial").toInt () + 1;
       t->setProperty ("nbmSerial", serial);
       QPointer<QLabel> guard {t};
-      QTimer::singleShot (15000, t, [guard, serial] {
+      QTimer::singleShot (6000, t, [guard, serial] {
           if (guard && guard->property ("nbmSerial").toInt () == serial) guard->hide ();
         });
       LOG_INFO ("Disposizione finestra: avviso mostrato sopra la colonna sinistra: «" << tip.toStdString () << "»");
