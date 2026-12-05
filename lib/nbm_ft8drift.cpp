@@ -4,6 +4,8 @@
 #include "nbm_ftdrift.hpp"
 
 #include <vector>
+#include <chrono>
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 
@@ -20,13 +22,25 @@ extern "C"
   int nbm_ft8_drift_search (short const * iwave, int npts, float marker, float maxrate, float * hyp)
   {
     if (!iwave || npts <= 0) return 0;
+    // IC8TEM-Claude (5/12, D2 drift ampio): il drift massimo arriva dalla GUI (nbm_drift.cfg, NBM/DriftMax);
+    // valori fuori misura (file vecchio o rovinato) tornano nei limiti provati in simulazione.
+    if (!(maxrate >= 0.5f)) maxrate = 2.0f;
+    if (maxrate > 6.0f) maxrate = 6.0f;
+    // La griglia cresce con la finestra di frequenza (inizio-fine trasmissione = drift x 12,64 s):
+    // il tempo massimo di MadModem (280 ms a +-2 Hz/s) cresce nella stessa proporzione, cosi' anche
+    // un PC lento prova gli stessi istanti di inizio. A +-2 Hz/s tutto resta come prima.
+    auto const bins = [] (double r) {return std::ceil ((70.0 + r * 12.64) / 1.5625) + 1.0;};
+    double const budget = maxrate > 2.0f ? 280.0 * bins (maxrate) / bins (2.0) : 280.0;
     std::vector<double> x (static_cast<size_t> (npts));
     for (int i = 0; i < npts; ++i) x[static_cast<size_t> (i)] = iwave[i];
-    g_hyps = HvFtDrift::Search (x.data (), npts, false, marker, maxrate, 280.0);
+    auto const t0 = std::chrono::steady_clock::now ();
+    g_hyps = HvFtDrift::Search (x.data (), npts, false, marker, maxrate, budget);
     g_n = npts;
     if (std::getenv ("NBM_DRIFT_DEBUG"))
       {
-        std::fprintf (stderr, "drift search marker %.0f rate %.2f: %zu ipotesi\n", marker, maxrate, g_hyps.size ());
+        double const ms = std::chrono::duration<double, std::milli> (std::chrono::steady_clock::now () - t0).count ();
+        std::fprintf (stderr, "drift search marker %.0f rate %.2f: %zu ipotesi in %.1f ms (limite %.0f ms)\n",
+                      marker, maxrate, g_hyps.size (), ms, budget);
         for (auto const& h : g_hyps)
           std::fprintf (stderr, "  start %.3f f %.2f drift %.2f score %.3f\n", h.start, h.frequency, h.drift, h.score);
       }

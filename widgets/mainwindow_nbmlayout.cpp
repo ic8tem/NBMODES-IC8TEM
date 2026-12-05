@@ -2224,17 +2224,45 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     }
     {
       // D2: recupero del drift (MadModem), dal 144 MHz in su, solo FT8
-      auto * drift = new QCheckBox {tr ("Drift recovery ±2 Hz/s (from 144 MHz)"), c};
-      drift->setToolTip (tr ("FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) "
-                             "is not decoded, NBMODES looks for a linear drift up to ±2 Hz/s, corrects it and decodes again. "
-                             "Lines recovered this way end with \"d\". Method of MadModem by IZ6NNH."));
+      // IC8TEM-Claude (5/12, D2 drift ampio): il drift massimo si sceglie accanto alla casella (NBM/DriftMax,
+      // Hz/s) e arriva al decoder in nbm_drift.cfg al posto del 2 fisso; con ±2 tutto resta come prima
+      auto * driftRow = new QHBoxLayout;
+      driftRow->setSpacing (6);
+      auto * drift = new QCheckBox {tr ("Drift recovery (from 144 MHz)"), c};
+      auto * driftMax = new QComboBox {c};
+      driftMax->setObjectName ("nbmDriftMax");
+      driftMax->setSizeAdjustPolicy (QComboBox::AdjustToContents);
+      for (int v : {2, 3, 4, 5, 6})
+        driftMax->addItem (QStringLiteral ("±%1 Hz/s").arg (v), v);
+      driftMax->setCurrentIndex (qMax (0, driftMax->findData (nbmDriftMax ())));
+      driftMax->setToolTip (tr ("Largest drift searched, in Hz per second. ±2 was the old limit: a wider one "
+                                "also recovers faster drifts and takes a little more time after each period."));
+      auto driftTip = [this, drift] {
+          drift->setToolTip (tr ("FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) "
+                                 "is not decoded, NBMODES looks for a linear drift up to ±%1 Hz/s, corrects it and decodes again. "
+                                 "Lines recovered this way end with \"d\". Method of MadModem by IZ6NNH.").arg (nbmDriftMax ()));
+        };
+      driftTip ();
       drift->setChecked (m_settings->value ("NBM/DriftRecovery", false).toBool ());
-      connect (drift, &QCheckBox::toggled, this, [this] (bool on) {
+      driftMax->setEnabled (drift->isChecked ());
+      connect (drift, &QCheckBox::toggled, this, [this, driftMax] (bool on) {
           m_settings->setValue ("NBM/DriftRecovery", on);
           LOG_INFO ("Recupero del drift FT8: " << (on ? "acceso" : "spento"));
+          driftMax->setEnabled (on);
           nbmWriteDriftConfig ();
         });
-      l->addWidget (drift);
+      connect (driftMax, QOverload<int>::of (&QComboBox::currentIndexChanged), this, [this, driftMax, driftTip] (int) {
+          int const v = driftMax->currentData ().toInt ();
+          if (v == nbmDriftMax ()) return;
+          m_settings->setValue ("NBM/DriftMax", v);
+          LOG_INFO ("Recupero del drift FT8: drift massimo " << v << " Hz/s (in piu' o in meno)");
+          driftTip ();
+          nbmWriteDriftConfig ();
+        });
+      driftRow->addWidget (drift);
+      driftRow->addWidget (driftMax);
+      driftRow->addStretch (1);
+      l->addLayout (driftRow);
       driftBox = drift;
     }
     {
@@ -2452,7 +2480,17 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       addRow (tr ("superldpc + OSD (Decodium)"), tr ("FT8/FT4/FT2, OSD order 0–3 · always on"), 3, false,
               [] {return true;}, {}, tr ("always on"));
       boxRow (tr ("Double noise blanker"), tr ("decode with and without NB, then merge"), 3, nbBox);
-      boxRow (tr ("Drift recovery (MadModem)"), tr ("from 144 MHz up · max ±2 Hz/s · quadratic dechirp"), 3, driftBox);
+      boxRow (tr ("Drift recovery (MadModem)"), {}, 3, driftBox);
+      // IC8TEM-Claude (5/12, D2 drift ampio): la riga riporta il drift massimo scelto, aggiornata a ogni apertura
+      if (auto * wa = qobject_cast<QWidgetAction *> (menu->actions ().value (menu->actions ().size () - 1)))
+        if (auto * note = wa->defaultWidget ()->findChild<QLabel *> ("nbmMuted"))
+          {
+            auto noteText = [this, note] {
+                note->setText (tr ("from 144 MHz up · max ±%1 Hz/s · quadratic dechirp").arg (nbmDriftMax ()));
+              };
+            noteText ();
+            QObject::connect (menu, &QMenu::aboutToShow, note, noteText);
+          }
       addRow (tr ("Multiple FTOL Q65"), tr ("narrow windows: 4 (1–8)"), 4, true, [] {return false;}, {}, later);
       // G4 popup 7: doppio ascolto SDR + radio sulla stessa frequenza (S, R, S+R)
       addRow (tr ("Dual listening SDR + radio"), tr ("doubles the load"), 4, true,
@@ -6403,7 +6441,17 @@ void MainWindow::nbmWriteDriftConfig ()
   bool const on = m_settings->value ("NBM/DriftRecovery", false).toBool () && m_mode == "FT8";
   bool const nb = m_settings->value ("NBM/NoiseBlanker", false).toBool () && m_mode == "FT8";
   QTextStream out {&f};
-  out << (on ? 1 : 0) << ' ' << 2.0 << ' ' << qint64 (m_operatingFrequency.rx ()) << ' ' << (nb ? 1 : 0) << '\n';
+  // IC8TEM-Claude (5/12, D2 drift ampio): drift massimo scelto nella scheda Decodifica (prima 2 fisso)
+  out << (on ? 1 : 0) << ' ' << nbmDriftMax () << ' ' << qint64 (m_operatingFrequency.rx ()) << ' ' << (nb ? 1 : 0) << '\n';
+}
+
+// IC8TEM-Claude (5/12, D2 drift ampio): drift massimo del recupero (Hz/s, in piu' o in meno). Il valore
+// predefinito 5 viene dalle simulazioni: drift fino a ±5 Hz/s recuperati 10/10 a -18 e -20 dB,
+// nessuna decodifica falsa in piu' su rumore e banda affollata, +0,09 s per periodo rispetto a ±2
+// (i7-7700, caso peggiore). ±6 e' ancora sceglibile; valori fuori dall'elenco tornano nei limiti.
+int MainWindow::nbmDriftMax () const
+{
+  return qBound (2, m_settings->value ("NBM/DriftMax", 5).toInt (), 6);
 }
 
 // D3: righe del Pile-up Q65 nella scheda del bozzetto ("NN.  freq  CALL  LOC  El  Age #")

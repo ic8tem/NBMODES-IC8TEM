@@ -12993,8 +12993,13 @@ Doppio clic: di nuovo la larghezza automatica.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1502"/>
-        <source>Drift recovery ±2 Hz/s (from 144 MHz)</source>
-        <translation>Recupero drift ±2 Hz/s (da 144 MHz)</translation>
+        <source>Drift recovery (from 144 MHz)</source>
+        <translation>Recupero drift (da 144 MHz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1502"/>
+        <source>Largest drift searched, in Hz per second. ±2 was the old limit: a wider one also recovers faster drifts and takes a little more time after each period.</source>
+        <translation>Drift massimo cercato, in Hz al secondo. ±2 era il limite di prima: uno più ampio recupera anche i drift più veloci e richiede un po&apos; più di tempo dopo ogni periodo.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1517"/>
@@ -15472,8 +15477,8 @@ Controlla l&apos;antenna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1503"/>
-        <source>FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) is not decoded, NBMODES looks for a linear drift up to ±2 Hz/s, corrects it and decodes again. Lines recovered this way end with &quot;d&quot;. Method of MadModem by IZ6NNH.</source>
-        <translation>FT8, dal 144 MHz in su: quando il DX (o, senza nominativo DX, un segnale vicino alla frequenza RX) non viene decodificato, NBMODES cerca un drift lineare fino a ±2 Hz/s, lo corregge e decodifica di nuovo. Le righe recuperate così finiscono con &quot;d&quot;. Metodo di MadModem di IZ6NNH.</translation>
+        <source>FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) is not decoded, NBMODES looks for a linear drift up to ±%1 Hz/s, corrects it and decodes again. Lines recovered this way end with &quot;d&quot;. Method of MadModem by IZ6NNH.</source>
+        <translation>FT8, dal 144 MHz in su: quando il DX (o, senza nominativo DX, un segnale vicino alla frequenza RX) non viene decodificato, NBMODES cerca un drift lineare fino a ±%1 Hz/s, lo corregge e decodifica di nuovo. Le righe recuperate così finiscono con &quot;d&quot;. Metodo di MadModem di IZ6NNH.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1870"/>
@@ -15734,8 +15739,8 @@ Controlla l&apos;antenna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1729"/>
-        <source>from 144 MHz up · max ±2 Hz/s · quadratic dechirp</source>
-        <translation>da 144 MHz in su · max ±2 Hz/s · dechirp quadratico</translation>
+        <source>from 144 MHz up · max ±%1 Hz/s · quadratic dechirp</source>
+        <translation>da 144 MHz in su · max ±%1 Hz/s · dechirp quadratico</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1712"/>
