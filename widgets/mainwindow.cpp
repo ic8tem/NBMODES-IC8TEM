@@ -2747,6 +2747,10 @@ void MainWindow::applyApplicationStyle (QFont const& font, bool dark)
         g_nbmIdleDark = g_nbmIdle;
         g_nbmSel = QString {"QPushButton {background-color: %1; color: %2; border: 1px solid %1; border-radius: 10px; padding: 3px 11px; min-height: 18px; outline: none; font-weight: 600;}"}
           .arg (c ("accent"), c ("accentfore"));
+        // IC8TEM-Claude (5/12, schermi piccoli): pulsanti delle bande sottili come le pillole dei modi
+        if (nbm::isSmallScreen ())
+          for (auto * s : {&g_nbmIdle, &g_nbmSel})
+            s->replace (QStringLiteral ("padding: 3px 11px; min-height: 18px;"), QStringLiteral ("padding: 0px 7px; min-height: 0px; max-height: 16px; font-size: 8pt;"));
       }
     else
       {

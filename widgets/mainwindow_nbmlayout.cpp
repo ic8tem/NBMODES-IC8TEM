@@ -333,7 +333,7 @@ namespace
   // IC8TEM-Claude (5/12, tema scuro): pulsante «Caccia W&P+». Sui temi chiari e su WSJT-X classico gli
   // stessi colori di prima (spento bianco con scritta blu, acceso blu pieno); sui temi scuri spento nel
   // colore delle pillole del tema, acceso nel colore d'accento: i due stati restano ben distinti.
-  QString nbmHuntButtonCss (bool on, QString const& theme)
+  QString nbmHuntButtonCssBase (bool on, QString const& theme)
   {
     if (!nbm::isDarkTheme (theme))
       return on
@@ -346,6 +346,16 @@ namespace
       : QStringLiteral ("QPushButton#nbmHuntButton {background: %1; color: %2; border: 1px solid %3; border-radius: 6px; padding: 6px 14px; font-weight: 600;}"
                         " QPushButton#nbmHuntButton:hover {border-color: %4;}")
           .arg (c ("pill"), c ("pillfore"), c ("muted"), c ("accent"));
+  }
+
+  // IC8TEM-Claude (5/12, schermi piccoli): sotto 1600x900 il pulsante della Caccia sottile come gli altri
+  // (con 6 px di imbottitura la scritta veniva tagliata a meta')
+  QString nbmHuntButtonCss (bool on, QString const& theme)
+  {
+    auto css = nbmHuntButtonCssBase (on, theme);
+    if (nbm::isSmallScreen ())
+      css.replace (QStringLiteral ("padding: 6px 14px;"), QStringLiteral ("padding: 0px 8px; font-size: 8pt;"));
+    return css;
   }
 
   // IC8TEM-Claude (5/12, tema scuro): riquadro di stato della Caccia, azzurro chiaro sui temi chiari
@@ -1636,9 +1646,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         b->setProperty ("nbmBig", true);
         // larghezza dal testo (11 pt grassetto + margini del bozzetto), non fissa: niente sovrapposizioni
         QFont f = b->font ();
-        f.setPointSizeF (11);
+        f.setPointSizeF (nbm::isSmallScreen () ? 8 : 11);
         f.setBold (true);
-        b->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (b->text ()) + 28);
+        b->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (b->text ()) + (nbm::isSmallScreen () ? 18 : 28));
         b->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
         big->addWidget (b);
       }

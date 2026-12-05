@@ -227,13 +227,16 @@ namespace nbm
 
   // IC8TEM-Claude (5/12, schermi piccoli): sotto 1600x900 pulsanti piu' piccoli del 25% (NBM_SMALL_SCREEN=1/0 per le prove)
   static char const * const kSmallTemplate = R"QSS(
-QPushButton { padding: 2px 7px; }
-QPushButton[nbmPill="true"] { padding: 2px 8px; min-height: 13px; }
-QPushButton[nbmBig="true"] { min-height: 22px; padding: 4px 9px; font-size: 8pt; }
-QPushButton[nbmBig="true"][nbmLow="true"] { min-height: 16px; padding: 2px 7px; }
-QWidget#nbmHeader QPushButton { padding: 3px 9px; }
+QMainWindow QPushButton, QDialog QPushButton { min-height: 0px; max-height: 17px; padding: 0px 7px; font-size: 8pt; }
+QMainWindow QToolButton, QDialog QToolButton { min-height: 0px; max-height: 17px; padding: 0px 16px 0px 7px; font-size: 8pt; }
+QMainWindow QPushButton[nbmPill="true"] { padding: 1px 7px; min-height: 0px; max-height: 16px; padding-top: 0px; padding-bottom: 0px; }
+QMainWindow QPushButton[nbmBig="true"], QMainWindow QToolButton#nbmTuneMenu { min-height: 0px; max-height: 20px; padding: 0px 8px; font-size: 8pt; }
+QMainWindow QPushButton[nbmBig="true"][nbmLow="true"], QMainWindow QToolButton#nbmTuneMenu[nbmLow="true"] { max-height: 17px; padding: 0px 7px; }
+QMainWindow QLineEdit, QDialog QLineEdit, QMainWindow QComboBox, QDialog QComboBox, QMainWindow QAbstractSpinBox, QDialog QAbstractSpinBox { min-height: 0px; max-height: 18px; padding-top: 0px; padding-bottom: 0px; font-size: 8pt; }
+QMainWindow QCheckBox, QDialog QCheckBox, QMainWindow QRadioButton, QDialog QRadioButton { min-height: 0px; font-size: 8pt; }
+QWidget#nbmHeader QPushButton { padding: 1px 8px; max-height: 19px; }
 )QSS";
-  static bool smallScreen ()
+  bool isSmallScreen ()
   {
     auto const env = qgetenv ("NBM_SMALL_SCREEN");
     if (!env.isEmpty ()) return env != "0";
@@ -261,7 +264,7 @@ QWidget#nbmHeader QPushButton { padding: 3px 9px; }
       }
     QString qss = QString::fromLatin1 (kTemplate);
     if (dark) qss += QString::fromLatin1 (kDarkTemplate);   // IC8TEM-Claude (5/12, tema scuro): solo temi scuri
-    if (smallScreen ()) qss += QString::fromLatin1 (kSmallTemplate);   // IC8TEM-Claude (5/12, schermi piccoli)
+    if (isSmallScreen ()) qss += QString::fromLatin1 (kSmallTemplate);   // IC8TEM-Claude (5/12, schermi piccoli)
     static QRegularExpression const re {"@([a-z0-9]+)@"};
     QString out;
     int last = 0;
