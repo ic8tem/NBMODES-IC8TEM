@@ -1081,7 +1081,7 @@
     <message>
         <location filename="../Configuration.cpp" line="2820"/>
         <source>Fake It split operation</source>
-        <translation>Split simulé (Fake It)</translation>
+        <translation>Split simulé</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2821"/>
@@ -1861,7 +1861,7 @@ Les appliquer ?</translation>
     <message>
         <location filename="../Configuration.cpp" line="6163"/>
         <source>The WSJT-X log receives new QSOs. Additional ADIF sources supply read-only worked-before history; contacts are not copied into the WSJT-X log. Aliases of the primary log refer to the same writable file. Source and log file changes take effect after Settings OK.</source>
-        <translation>Le journal WSJT-X reçoit les nouveaux QSO. Les sources ADIF supplémentaires fournissent l&apos;historique des déjà contactés en lecture seule ; les contacts ne sont pas copiés dans le journal WSJT-X. Les alias du journal principal désignent le même fichier modifiable. Les changements de sources et de fichier journal prennent effet après OK dans les Réglages.</translation>
+        <translation>Le journal WSJT-X reçoit les nouveaux QSO. Les sources ADIF supplémentaires fournissent l&apos;historique des déjà contactés en lecture seule ; les contacts ne sont pas copiés dans le journal WSJT-X. Les alias du journal principal désignent le même fichier modifiable. Les changements de sources et de fichier journal prennent effet après OK dans les Paramètres.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6170"/>
@@ -2064,7 +2064,7 @@ Les appliquer ?</translation>
     <message>
         <location filename="../Configuration.cpp" line="6419"/>
         <source>Scan the currently saved sources. This dialog&apos;s source changes take effect after Settings OK.</source>
-        <translation>Lit les sources actuellement enregistrées. Les changements de sources faits dans cette fenêtre prennent effet après OK dans les Réglages.</translation>
+        <translation>Lit les sources actuellement enregistrées. Les changements de sources faits dans cette fenêtre prennent effet après OK dans les Paramètres.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6426"/>
@@ -5179,7 +5179,7 @@ Erreur : %2 - %3</translation>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="832"/>
         <source>Monitor did not enter the active state.</source>
-        <translation>Le moniteur n&apos;est pas passé à l&apos;état actif.</translation>
+        <translation>L&apos;écoute n&apos;est pas passée à l&apos;état actif.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="837"/>
@@ -5204,7 +5204,7 @@ Erreur : %2 - %3</translation>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="896"/>
         <source>Monitor did not enter the active state for JTTY.</source>
-        <translation>Le moniteur n&apos;est pas passé à l&apos;état actif pour JTTY.</translation>
+        <translation>L&apos;écoute n&apos;est pas passée à l&apos;état actif pour JTTY.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="901"/>
@@ -6306,7 +6306,7 @@ Extrait du log : les QSO du mercredi de votre log ADIF et de ALL.TXT.</translati
     <message>
         <location filename="../widgets/mainwindow.ui" line="925"/>
         <source>Stop monitoring</source>
-        <translation>Arrêter la surveillance</translation>
+        <translation>Arrêter l&apos;écoute</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="928"/>
@@ -6368,7 +6368,7 @@ Extrait du log : les QSO du mercredi de votre log ADIF et de ALL.TXT.</translati
         <location filename="../widgets/mainwindow.ui" line="1054"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3569"/>
         <source>&amp;Decode</source>
-        <translation>&amp;Décoder</translation>
+        <translation>&amp;Décodage</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1073"/>
@@ -6415,7 +6415,7 @@ Extrait du log : les QSO du mercredi de votre log ADIF et de ALL.TXT.</translati
     <message>
         <location filename="../widgets/mainwindow.ui" line="1210"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Wait &amp;amp; Call On/Off. Right-click to clear the DX Call box.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Activer/désactiver Attendre &amp;amp; Appeler. Clic droit pour vider la case Indicatif DX.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Activer/désactiver Wait &amp;amp; Call. Clic droit pour vider la case Indicatif DX.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1587"/>
@@ -7109,7 +7109,7 @@ Non disponible pour les indicatifs non standard.</translation>
         <location filename="../widgets/mainwindow.ui" line="1639"/>
         <location filename="../widgets/mainwindow.ui" line="1645"/>
         <source>Best S+P</source>
-        <translation>Meilleur S+P</translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1655"/>
@@ -7740,7 +7740,7 @@ prédéfinie. La liste peut être gérée dans Paramètres (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5144"/>
         <source>Bypass Filters toggled via Settings or the Filters menu.</source>
-        <translation>Contournement des filtres, activable via les Réglages ou le menu Filtres.</translation>
+        <translation>Contournement des filtres, activable via les Paramètres ou le menu Filtres.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5147"/>
@@ -8704,7 +8704,7 @@ N&apos;utilisez les messages RR73 que si vous êtes raisonnablement sûr qu&apos
         <location filename="../widgets/mainwindow.ui" line="5733"/>
         <source>Settings...</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Réglages...</translation>
+        <translation>Paramètres...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5741"/>
@@ -9240,9 +9240,9 @@ checkbox, or choose another station.</source>
         <translation>Cette station émet dans la même séquence que vous.
 
 Vous ne devez pas commencer un QSO si les deux stations émettent en paire/1re
-ou en impaire/2e, alors que la case Tx paire/1re est désactivée.
+ou en impaire/2e, alors que la case Tx pair/1re est désactivée.
 
-Cliquez sur le bouton du mode MSK144 pour réactiver la case Tx paire/1re,
+Cliquez sur le bouton du mode MSK144 pour réactiver la case Tx pair/1re,
 ou choisissez une autre station.</translation>
     </message>
     <message>
@@ -9254,7 +9254,7 @@ To do so, check &apos;Special operating activity&apos; and
         <translation>Voulez-vous passer en mode EU VHF Contest ?
 
 Pour cela, cochez « Activité spéciale » et
-« EU VHF Contest » dans l&apos;onglet Réglages | Avancé.</translation>
+« EU VHF Contest » dans l&apos;onglet Paramètres | Avancé.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10827"/>
@@ -9583,7 +9583,7 @@ Remplacez « CQ: Aucun » par une autre option.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12127"/>
         <source>Wait and Call</source>
-        <translation>Attendre et appeler</translation>
+        <translation>Wait and Call</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12129"/>
@@ -9688,7 +9688,7 @@ Remplacez « CQ: Aucun » par une autre option.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4033"/>
         <source>Settings open in a moment: the decode of this period starts first</source>
-        <translation>Les Réglages s&apos;ouvriront dans un instant : le décodage de cette période démarre d&apos;abord</translation>
+        <translation>Les Paramètres s&apos;ouvriront dans un instant : le décodage de cette période démarre d&apos;abord</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6632"/>
@@ -10472,7 +10472,7 @@ Serveur UDP %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Mettre le message Tx4 sur RR73&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Rafraîchir la fenêtre des stations actives&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Arrêter l&apos;écoute&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Activer/désactiver l&apos;accord (Tune)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Activer/désactiver l&apos;accord&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ouvrir le fichier suivant du dossier&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Décoder tous les fichiers restants du dossier&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Réinitialiser l&apos;état du décodeur bloqué&lt;/td&gt;&lt;/tr&gt;
@@ -12526,7 +12526,7 @@ Envoyez à Claude le fichier :
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2064"/>
         <source>End-of-line marker: red = the message is addressed to you, blue = it comes from the station of the QSO in progress. Turn it off in Settings › Notifications › Markers.</source>
-        <translation>Marque en fin de ligne : rouge = le message vous est adressé, bleu = il vient de la station du QSO en cours. Désactivez-la dans Paramètres › Notifications › Marques.</translation>
+        <translation>Marque en fin de ligne : rouge = le message vous est adressé, bleu = il vient de la station du QSO en cours. Désactivez-la dans Paramètres › Notifications › Marqueurs.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2383"/>
@@ -13072,7 +13072,7 @@ Envoyez à Claude le fichier :
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5234"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation>Le mode de la radio a changé ou n&apos;a pas pu être appliqué. Activez Tx ou Tune pour reprendre le trafic numérique sur la fréquence actuelle.</translation>
+        <translation>Le mode de la radio a changé ou n&apos;a pas pu être appliqué. Utilisez « Activer TX » ou « Accord » pour reprendre le trafic numérique sur la fréquence actuelle.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5236"/>
@@ -13240,7 +13240,7 @@ Vérifiez votre antenne</translation>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="625"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation>TX arrêtée (Halt, watchdog ou erreur) : appuyez sur Activer TX pour repartir du CQ</translation>
+        <translation>TX arrêtée (bouton Arrêter TX, chien de garde ou erreur) : appuyez sur Activer TX pour repartir du CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3660"/>
@@ -13341,7 +13341,7 @@ Vérifiez votre antenne</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1551"/>
         <source>DXCC, grid and continent filters on Band activity (filtered lines stay in ALL.TXT)</source>
-        <translation>Filtres DXCC, carrés et continents sur Activité de bande (les lignes filtrées restent dans ALL.TXT)</translation>
+        <translation>Filtres DXCC, carrés et continents sur Activité de la bande (les lignes filtrées restent dans ALL.TXT)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1652"/>
@@ -13835,7 +13835,7 @@ Vérifiez votre antenne</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5831"/>
         <source>Settings › Frequencies › Station information</source>
-        <translation>Paramètres › Fréquences › Informations station</translation>
+        <translation>Paramètres › Fréquences › Informations de la station</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5878"/>
@@ -14586,22 +14586,22 @@ Vérifiez votre antenne</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1037"/>
         <source>Tune duration</source>
-        <translation>Durée du Tune</translation>
+        <translation>Durée de l&apos;accord</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune for %1 s</source>
-        <translation>Tune pendant %1 s</translation>
+        <translation>Accord pendant %1 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune until stopped</source>
-        <translation>Tune jusqu&apos;à l&apos;arrêt</translation>
+        <translation>Accord jusqu&apos;à l&apos;arrêt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1056"/>
         <source>Tune power: use the Vol TX slider</source>
-        <translation>Puissance du Tune : utilisez le curseur Vol TX</translation>
+        <translation>Puissance de l&apos;accord : utilisez le curseur Vol TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="949"/>
@@ -14782,7 +14782,7 @@ Vérifiez votre antenne</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="767"/>
         <source>Clear the Band activity window (the decodes stay in ALL.TXT)</source>
-        <translation>Effacer la fenêtre Activité de bande (les décodages restent dans ALL.TXT)</translation>
+        <translation>Effacer la fenêtre Activité de la bande (les décodages restent dans ALL.TXT)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="768"/>
@@ -14847,7 +14847,7 @@ Vérifiez votre antenne</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2917"/>
         <source>Do not show the decodes containing my call in Band activity</source>
-        <translation>Ne pas afficher dans Activité de bande les décodages contenant mon indicatif</translation>
+        <translation>Ne pas afficher dans Activité de la bande les décodages contenant mon indicatif</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2918"/>
@@ -14877,7 +14877,7 @@ Vérifiez votre antenne</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="874"/>
         <source>Seconds of the minute at which I transmit (Tx even/1st sets them)</source>
-        <translation>Secondes de la minute où j&apos;émets (définies par Tx paire/1re)</translation>
+        <translation>Secondes de la minute où j&apos;émets (définies par Tx pair/1re)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="897"/>
@@ -15801,7 +15801,7 @@ Vérifiez votre antenne</translation>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="194"/>
         <source>waiting for audio (MSK144, monitor on)</source>
-        <translation>en attente de l&apos;audio (MSK144, monitor actif)</translation>
+        <translation>en attente de l&apos;audio (MSK144, écoute active)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="181"/>
@@ -16278,7 +16278,7 @@ message</translation>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="78"/>
         <source>Required FT8 or monitoring control was not found.</source>
-        <translation>Contrôle FT8 ou de monitoring requis introuvable.</translation>
+        <translation>Contrôle FT8 ou d&apos;écoute requis introuvable.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="96"/>
@@ -17320,17 +17320,17 @@ Erreur(%2) : %3</translation>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="285"/>
         <source>%1 monitoring was not ready to resume after WAV loading.</source>
-        <translation>Le monitoring %1 n&apos;était pas prêt à reprendre après le chargement du WAV.</translation>
+        <translation>L&apos;écoute %1 n&apos;était pas prêt à reprendre après le chargement du WAV.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="292"/>
         <source>%1 monitoring did not restore live decode controls.</source>
-        <translation>Le monitoring %1 n&apos;a pas rétabli les contrôles de décodage en direct.</translation>
+        <translation>L&apos;écoute %1 n&apos;a pas rétabli les contrôles de décodage en direct.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="305"/>
         <source>%1 accepted a stale manual repeat after resuming live monitoring.</source>
-        <translation>%1 a accepté une répétition manuelle périmée après la reprise du monitoring en direct.</translation>
+        <translation>%1 a accepté une répétition manuelle périmée après la reprise de l&apos;écoute en direct.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="318"/>
@@ -17994,7 +17994,7 @@ Erreur(%2) : %3</translation>
     <message>
         <location filename="../Configuration.ui" line="308"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to have decodes for a new period start at the top of the Band Activity window and not scroll off the top when the window is full.&lt;/p&gt;&lt;p&gt;This is to aid selecting decodes to double-click while decoding is still in progress. Use the Band Activity vertical scroll bar to reveal decodes past the bottom of the window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cocher pour que les décodages d&apos;une nouvelle période commencent en haut de la fenêtre Activité de bande et ne défilent pas hors du haut quand la fenêtre est pleine.&lt;/p&gt;&lt;p&gt;Cela aide à sélectionner les décodages à double-cliquer pendant que le décodage est encore en cours. Utilisez la barre de défilement verticale de la fenêtre Activité de bande pour voir les décodages au-delà du bas de la fenêtre.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cocher pour que les décodages d&apos;une nouvelle période commencent en haut de la fenêtre Activité de la bande et ne défilent pas hors du haut quand la fenêtre est pleine.&lt;/p&gt;&lt;p&gt;Cela aide à sélectionner les décodages à double-cliquer pendant que le décodage est encore en cours. Utilisez la barre de défilement verticale de la fenêtre Activité de la bande pour voir les décodages au-delà du bas de la fenêtre.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="311"/>
@@ -18016,7 +18016,7 @@ Erreur(%2) : %3</translation>
         <location filename="../Configuration.ui" line="298"/>
         <source>Set the font characteristics for the Band Activity and Rx Frequency areas.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Définir les caractéristiques de la police pour les zones Activité de bande et Fréquence Rx.</translation>
+        <translation>Définir les caractéristiques de la police pour les zones Activité de la bande et Fréquence Rx.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="301"/>
@@ -18084,7 +18084,7 @@ Erreur(%2) : %3</translation>
         <location filename="../Configuration.ui" line="368"/>
         <source>Don&apos;t start decoding until the monitor button is clicked.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Ne pas lancer le décodage avant un clic sur le bouton Monitor.</translation>
+        <translation>Ne pas lancer le décodage avant un clic sur le bouton Écoute.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="371"/>
@@ -18095,12 +18095,12 @@ Erreur(%2) : %3</translation>
     <message>
         <location filename="../Configuration.ui" line="381"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this if you wish to automatically return to the last monitored frequency when monitor is enabled, leave it unchecked if you wish to have the current rig frequency maintained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cochez cette case pour revenir automatiquement à la dernière fréquence surveillée quand le monitor est activé ; laissez-la décochée pour conserver la fréquence actuelle du transceiver.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cochez cette case pour revenir automatiquement à la dernière fréquence surveillée quand l&apos;écoute est activée ; laissez-la décochée pour conserver la fréquence actuelle du transceiver.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="384"/>
         <source>Monitor returns to last used frequency</source>
-        <translation>Le monitor revient à la dernière fréquence utilisée</translation>
+        <translation>L&apos;écoute revient à la dernière fréquence utilisée</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="398"/>
@@ -18160,7 +18160,7 @@ période de silence, une fois le décodage terminé.</translation>
     <message>
         <location filename="../Configuration.ui" line="500"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Disable the Tune watchdog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Désactiver le chien de garde de Tune.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Désactiver le chien de garde de l&apos;accord.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="712"/>
@@ -18255,7 +18255,7 @@ période de silence, une fois le décodage terminé.</translation>
     <message>
         <location filename="../Configuration.ui" line="763"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If a station sends a valid Maidenhead locator, calculate and show the great-circle azimuth in Band Activity pane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Si une station envoie un locator Maidenhead valide, calculer et afficher l&apos;azimut orthodromique dans le volet Activité de bande.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Si une station envoie un locator Maidenhead valide, calculer et afficher l&apos;azimut orthodromique dans le volet Activité de la bande.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="766"/>
@@ -18480,7 +18480,7 @@ quelques-unes, notamment certains transceivers Kenwood, l&apos;exigent).</transl
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Utiliser une pédale normalement ouverte reliée à une ligne d&apos;état du port série pour basculer entre réception et émission, comme un clic sur Tune mais sans envoyer de tonalité. Appuyer pour émettre, relâcher pour recevoir. Les émissions par pédale s&apos;arrêtent après 3 minutes.&lt;/p&gt;&lt;p&gt;Prévu pour l&apos;EME en CW manuelle avec suivi Doppler : réglez Mode sur Aucun, mettez le transceiver en CW et désactivez son break-in.&lt;/p&gt;&lt;p&gt;WSJT-X active DTR sur ce port, la pédale peut donc relier DTR à la broche d&apos;entrée, avec une résistance de rappel d&apos;environ 10k vers la masse. Utilisez un port qui ne sert pas aussi au CAT ou au PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Utiliser une pédale normalement ouverte reliée à une ligne d&apos;état du port série pour basculer entre réception et émission, comme un clic sur Accord mais sans envoyer de tonalité. Appuyer pour émettre, relâcher pour recevoir. Les émissions par pédale s&apos;arrêtent après 3 minutes.&lt;/p&gt;&lt;p&gt;Prévu pour l&apos;EME en CW manuelle avec suivi Doppler : réglez Mode sur Aucun, mettez le transceiver en CW et désactivez son break-in.&lt;/p&gt;&lt;p&gt;WSJT-X active DTR sur ce port, la pédale peut donc relier DTR à la broche d&apos;entrée, avec une résistance de rappel d&apos;environ 10k vers la masse. Utilisez un port qui ne sert pas aussi au CAT ou au PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
@@ -18980,17 +18980,17 @@ les deux ici.</translation>
     <message>
         <location filename="../Configuration.ui" line="503"/>
         <source>Tune watchdog   </source>
-        <translation>Chien de garde Tune   </translation>
+        <translation>Chien de garde de l&apos;accord   </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="510"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of seconds before Tune is aborted&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nombre de secondes avant l&apos;interruption de Tune&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nombre de secondes avant l&apos;interruption de l&apos;accord&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="513"/>
         <source>Tune watchdog timeout</source>
-        <translation>Délai du chien de garde Tune</translation>
+        <translation>Délai du chien de garde de l&apos;accord</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="516"/>
@@ -19031,7 +19031,7 @@ les deux ici.</translation>
     <message>
         <location filename="../Configuration.ui" line="661"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If a station sends locator, calculate and show the distance in Band Activity pane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Si une station envoie son locator, calculer et afficher la distance dans le volet Activité de bande.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Si une station envoie son locator, calculer et afficher la distance dans le volet Activité de la bande.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="664"/>
@@ -19041,7 +19041,7 @@ les deux ici.</translation>
     <message>
         <location filename="../Configuration.ui" line="671"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase Band Activity and Rx frequency windows after band change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Effacer les fenêtres Activité de bande et Fréquence Rx après un changement de bande.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Effacer les fenêtres Activité de la bande et Fréquence Rx après un changement de bande.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="674"/>
@@ -19289,7 +19289,7 @@ les deux ici.</translation>
     <message>
         <location filename="../Configuration.ui" line="2295"/>
         <source>Tune</source>
-        <translation>Tune</translation>
+        <translation>Accord</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2319"/>
@@ -22084,12 +22084,12 @@ Les valeurs sont lues dans le fichier tel que %3 l&apos;a enregistré en dernier
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Rig</source>
-        <translation>Radio</translation>
+        <translation>Transceiver</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Fake It</source>
-        <translation>Simulé</translation>
+        <translation>Simuler</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
@@ -22245,7 +22245,7 @@ Les valeurs sont lues dans le fichier tel que %3 l&apos;a enregistré en dernier
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="565"/>
         <source>Split operation</source>
-        <translation>Fonctionnement split</translation>
+        <translation>Fonctionnement en split</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="579"/>
