@@ -195,6 +195,7 @@ bool MainWindow::installAutoTxEnabled (bool checked)
   // fanno eccezione solo le pause della Caccia stessa e la fine normale del QSO (che ripristinano il valore).
   // Conta solo il passaggio accesa -> spenta: un «spegni» a TX gia' spenta non blocca una pausa della Caccia.
   if (!checked && m_auto) m_nbmHuntTxBlocked = true;
+  if (!checked) nbmRepeatReset ();   // IC8TEM-Claude (5/12 notte): Enable TX spento, le ripetizioni ripartono da capo
   m_config.transceiver_tune (false);  // reset rig tuning
   if (checked) cancelWaitRetry (true);
   else invalidateWaitRetries ();
@@ -679,6 +680,7 @@ void MainWindow::on_stopTxButton_clicked()                    // Stop Tx
 
 void MainWindow::requestTxStop (TxEvidence::TxStopReason reason)
 {
+  nbmRepeatReset ();   // IC8TEM-Claude (5/12 notte): dopo uno stop le ripetizioni ripartono da capo
   if (reason == TxEvidence::TxStopReason::UserHalt)
     endQsoRepeat (QsoRepeatEnd::OperatorStop);
   else endQsoRepeat (QsoRepeatEnd::Fault);

@@ -457,6 +457,23 @@ FATTO e compilato (entra nel prossimo build della cadenza 12 h ~05:00 e ~17:00):
 
 T1 memoria (dati reali dal PC: nbmodes.exe 429 MB in uso / 1066 MB impegnata / 24 thread; decoder tardivi ~177 MB + CPU): il buffer audio `d2` da 43 MB è già lazy (non residente per i modi corti), l'airscatter è leggero e già gated; l'impegnata alta è committata non residente. Snellimenti ulteriori (regolatore decoder tardivi più aggressivo, split airscatter/KST in processo esterno) da fare con profilo sul PC, non alla cieca su build live. La strumentazione Aiuto › Risorse / righe RISORSE È il deliverable di misura di T1.
 
+### IN TESTA AI COMMIT DEI PROSSIMI GIORNI (decisione di IC8TEM 5/12 notte: «le parti brevi del commit le sviluppi adesso. le parti lunghe le metti in testa ai commit che produrrai nei prossimi giorni»)
+Brevi, FATTE il 5/12 notte (1.3.28): avvisi sonori mai; F Tol MSK144 di serie al massimo (500 Hz); ripetizioni senza risposta poi CQ regolabili (4 di serie, Impostazioni > Generale accanto al watchdog). Gia' presenti nel codice, nessuna modifica: fase tardiva automatica (accesa di serie, regolatore che la salta se la finale arriva tardi o il PC e' al limite); periodo MSK144 per banda (2 m 30 s, 6/4 m 15 s); Sh MSK144 spenti di serie.
+Lunghe, in quest'ordine (dettagli nelle voci «risposte di IC8TEM» qui sotto):
+1. FT8 piu' decodifiche deboli insieme a piu' leggerezza sui PC vecchi (misure su Win7 / 4 GB).
+2. Orologio/DT: popup di avviso e correzione se il mio DT e' alto senza NTP; popup se spostare solo RX o anche TX per il DT del DX cercato.
+3. Frequenza TX automatica (cerca un buco a ogni CQ).
+4. Piu' risposte al CQ senza MA: prima nuovi DXCC/banda, poi il piu' lontano.
+5. Registrazione del QSO quando parte il mio RR73.
+6. Wanted: chiamata automatica quando fanno CQ.
+7. Hound automatico con coda del Fox e ritorno all'FT8 normale.
+8. Attivita' di banda: evidenza di nuovi DXCC/banda, chi chiama me sempre visibile, locatori nuovi, utenti LoTW.
+9. MSK144: ping WAV solo decodificati; rinuncia QSO random regolabile (10 min); decoder WSJT-X+MSHV automatici per velocita' del PC; display MS con elenco ping, statistica e ridecodifica piu' comoda; mai medie.
+10. FSK441: periodo regolabile, auto-sequenza IARU guidata dalla rete neurale (messaggi persi nei ping), soglia ping bassa, testo parziale.
+11. Reti neurali: addestramento su registrazioni vere, apprendimento locale azzerabile, segnare e non togliere, massimo 5% di CPU.
+12. PSK Reporter come conferma delle decodifiche, allargato.
+13. (gia' in testa dal 5/12 sera) Banda larga + TCI sullo stesso canale con rete che osserva e corregge.
+
 IN CODA (confermati da IC8TEM il 3/12, da fare nei prossimi build):
 - **[IN CODA, risposte di IC8TEM alle 4 domande sull'FT8, 5/12 notte] Migliorie FT8**:
   1. Priorita': piu' decodifiche deboli E piu' leggero sui PC vecchi (Win7 / 4 GB / pochi core) - le due cose insieme: ogni passata in piu' va pagata con risparmi altrove e misurata sul PC vecchio.

@@ -199,6 +199,7 @@
 #include <QFont>
 #include <QFontDialog>
 #include <QComboBox>
+#include <QSpinBox>
 #include <QScopedValueRollback>
 #include <QScopedPointer>
 #include <QSignalBlocker>
@@ -1079,6 +1080,7 @@ private:
   QComboBox * group_combo_ {nullptr};
   nbm::NotifyPage * notify_page_ {nullptr};
   QCheckBox * log_current_call_ {nullptr};   // 1/12: filtro del log come JTDX
+  QSpinBox * nbm_autoseq_repeats_ {nullptr};   // IC8TEM-Claude (5/12 notte): ripetizioni senza risposta, poi CQ (NBM/AutoSeqRepeats)
   QComboBox * nbm_screen_size_ {nullptr};   // IC8TEM-Claude (5/12): Schermo automatico / piccolo / normale (NBM/ScreenSize)
   QCheckBox * lotw_since_on_ {nullptr};      // 1/12: utenti LoTW solo se l'ultimo caricamento e' da una data in poi
   QDateEdit * lotw_since_date_ {nullptr};
@@ -3520,6 +3522,18 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     ui_->gridLayout_4->addWidget (lbl, row, 0);
     ui_->gridLayout_4->addWidget (nbm_screen_size_, row, 1);
   }
+  // IC8TEM-Claude (5/12 notte, IC8TEM: «ripetizioni regolabili, 4 di serie»): accanto al watchdog, quante volte
+  // l'auto-sequenza FT8/FT4/FT2 ripete lo stesso messaggio senza risposta prima di tornare al CQ (0 = mai)
+  {
+    nbm_autoseq_repeats_ = new QSpinBox;
+    nbm_autoseq_repeats_->setRange (0, 20);
+    nbm_autoseq_repeats_->setSpecialValueText (tr ("never"));
+    nbm_autoseq_repeats_->setToolTip (tr ("FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, go back to CQ (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests)."));
+    auto * lbl = new QLabel {tr ("Repeats, then CQ:")};
+    lbl->setBuddy (nbm_autoseq_repeats_);
+    ui_->TxWatchdog_Layout->addWidget (lbl);
+    ui_->TxWatchdog_Layout->addWidget (nbm_autoseq_repeats_);
+  }
 
   //
   // colours and highlighting setup
@@ -4003,6 +4017,7 @@ void Configuration::impl::initialize_models ()
   ui_->highlight_blue_check_box->setChecked (highlight_blue_);
   ui_->alternate_erase_button_check_box->setChecked (alternate_erase_button_);
   ui_->LotW_days_since_upload_spin_box->setValue (LotW_days_since_upload_);
+  if (nbm_autoseq_repeats_) nbm_autoseq_repeats_->setValue (qBound (0, settings_->value ("NBM/AutoSeqRepeats", 4).toInt (), 20));
   if (nbm_screen_size_) nbm_screen_size_->setCurrentIndex (qBound (0, settings_->value ("NBM/ScreenSize", 0).toInt (), 2));
   if (lotw_since_on_)
     {
@@ -6025,6 +6040,7 @@ void Configuration::impl::accept ()
   alternate_erase_button_ = ui_->alternate_erase_button_check_box->isChecked ();
   show_country_names_ = ui_->show_country_names_check_box->isChecked ();
   LotW_days_since_upload_ = ui_->LotW_days_since_upload_spin_box->value ();
+  if (nbm_autoseq_repeats_) settings_->setValue ("NBM/AutoSeqRepeats", nbm_autoseq_repeats_->value ());
   if (nbm_screen_size_) settings_->setValue ("NBM/ScreenSize", nbm_screen_size_->currentIndex ());
   if (lotw_since_on_)
     {

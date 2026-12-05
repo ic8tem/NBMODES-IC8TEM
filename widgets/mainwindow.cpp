@@ -3979,6 +3979,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
         && Radio::base_callsign (w.value (0)) == Radio::base_callsign (m_config.my_callsign ())
         && Radio::base_callsign (w.value (1).remove ('<').remove ('>')) == dx;
       if (lateForMyQso) LOG_INFO ("FASE TARDIVA: riga per il QSO in corso, guida la sequenza: " << decodedtext.message ().toStdString ());
+      if (lateForMyQso) nbmRepeatNoteDecode (decodedtext.message ());   // risposta del DX: ripetizioni da capo
       // IC8TEM-Claude (4/12, IC8TEM: «ok», passare alla MA quello che trova la fase tardiva): solo se la riga e'
       // del periodo che la MA ha appena elaborato (se e' gia' arrivato il periodo dopo, cambierebbe il periodo sbagliato)
       if (m_nbmMaOn && (m_mode == "FT8" || m_mode == "FT4")
@@ -4361,8 +4362,23 @@ void MainWindow::on_sbTxPercent_valueChanged (int n)
   update_dynamic_property (ui->sbTxPercent, "notx", !n);
 }
 
+// IC8TEM-Claude (5/12 notte, revisione): il DX che sto lavorando mi ha risposto (anche con lo stesso messaggio,
+// perche' non ha copiato il mio): il QSO e' vivo, le ripetizioni «senza risposta» ripartono da capo. Chiamata sia
+// dalle decodifiche normali sia dalla fase tardiva (le risposte deboli spesso arrivano solo da li').
+void MainWindow::nbmRepeatNoteDecode (QString const& message)
+{
+  if (m_nbmRepeatCount <= 0) return;
+  auto const dx = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ().toUpper ());
+  if (dx.isEmpty ()) return;
+  auto const w = message.simplified ().split (' ');
+  if (w.size () > 1 && Radio::base_callsign (QString {w.value (0)}.remove ('<').remove ('>')) == Radio::base_callsign (m_config.my_callsign ())
+      && Radio::base_callsign (QString {w.value (1)}.remove ('<').remove ('>')) == dx)
+    nbmRepeatReset ();
+}
+
 void MainWindow::auto_tx_mode (bool state)
 {
+  if (!state) nbmRepeatReset ();   // IC8TEM-Claude (5/12 notte): le ripetizioni ripartono da capo
   if (!state) endQsoRepeat (QsoRepeatEnd::AutoDisabled);
   setAutoTxEnabled (state, TxControlOrigin::Automatic);
 }
@@ -8364,6 +8380,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
         DecodeOutputPlan::decideRouting(decodedtext0, decodedtext, bAvgMsg, routingContext);
       bool const bDisplayRight = routingDecision.displayRight;
       bool const for_us = routingDecision.forUs;
+      nbmRepeatNoteDecode (decodedtext.message ());   // il DX mi ha risposto: le ripetizioni ripartono da capo
 
       // Reply also to averaged messages that are only displayed in the right window
       if(m_bCallingCQ && !m_bAutoReply && for_us && m_specOp!=SpecOp::FOX && m_specOp!=SpecOp::HOUND
@@ -9306,11 +9323,47 @@ void MainWindow::guiUpdate()
 
   if (g_iptt == 1 && m_iptt0 == 0) {
     auto const& current_message = QString::fromLatin1 (msgsent);
+    // IC8TEM-Claude (5/12 notte, IC8TEM: «ripetizioni regolabili, 4 di serie»): l'auto-sequenza FT8/FT4/FT2 che
+    // ripete lo stesso messaggio senza risposta per N volte torna al CQ (NBM/AutoSeqRepeats, 0 = mai). Solo con
+    // Auto Seq acceso; non con Multi Answer (ha le sue prove), attivita' speciali (Fox/Hound, contest), CQ (Tx6),
+    // RR73/RRR (Tx4: il QSO e' gia' fatto da parte mia) e testo libero (Tx5). Il watchdog resta com'e'.
+    // Si contano solo ripetizioni di fila (una TX ogni due periodi): una pausa, Halt, Enable TX spento
+    // o un nuovo doppio clic ripartono da 1, e cosi' ogni risposta del DX a me (decodifica, sopra).
+    bool nbmBackToCq = false;
+    {
+      auto const bare = current_message.simplified ();
+      int const maxRep = m_settings->value ("NBM/AutoSeqRepeats", 4).toInt ();
+      bool const autoSeq = nbm::shown (ui->cbAutoSeq) && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ();
+      bool const applies = maxRep > 0 && m_auto && autoSeq && !m_tune && !m_nbmMaOn && SpecOp::NONE == m_specOp
+        && (m_mode == "FT8" || m_mode == "FT4" || m_mode == "FT2") && m_ntx != 4 && m_ntx != 5 && m_ntx != 6
+        && !bare.startsWith (QLatin1String ("CQ "));
+      qint64 const nowMs = QDateTime::currentMSecsSinceEpoch ();
+      bool const consecutive = m_nbmRepeatLastMs > 0 && nowMs - m_nbmRepeatLastMs < qint64 (2500.0 * m_TRperiod);
+      if (!applies) nbmRepeatReset ();
+      else
+        {
+          if (bare == m_nbmRepeatMsg && consecutive) ++m_nbmRepeatCount;
+          else {m_nbmRepeatMsg = bare; m_nbmRepeatCount = 1;}
+          m_nbmRepeatLastMs = nowMs;
+          if (m_nbmRepeatCount > maxRep)
+            {
+              LOG_INFO ("TX: \"" << bare.toStdString () << "\" ripetuto " << maxRep << " volte senza risposta: torno al CQ");
+              nbmRepeatReset ();
+              ui->dxCallEntry->clear ();
+              ui->dxGridEntry->clear ();
+              genStdMsgs (m_rpt);
+              selectTx6Message ();
+              m_restart = true;   // la TX appena partita riparte subito col CQ (registrato dal passaggio di m_restart)
+              nbmBackToCq = true;
+            }
+        }
+    }
     // NBMODES: il testo trasmesso resta nel log verboso, con il contatore del watchdog
-    nbmMaTxStarted ();   // W2: chi ho chiamato e quando
+    if (!nbmBackToCq) nbmMaTxStarted ();   // W2: chi ho chiamato e quando
     LOG_INFO ("TX: messaggio \"" << current_message.trimmed ().toStdString () << "\" a " << ui->TxFreqSpinBox->value ()
               << " Hz, watchdog " << m_idleMinutes << "/" << m_config.watchdog () << " min"
-              << (current_message != m_msgSent0 ? " (messaggio nuovo: watchdog azzerato)" : ""));
+              << (current_message != m_msgSent0 ? " (messaggio nuovo: watchdog azzerato)" : "")
+              << (nbmBackToCq ? " (sostituito subito dal CQ, non registrato)" : ""));
     if(m_config.watchdog () && m_mode!="WSPR" && m_mode!="FST4W"
        && current_message != m_msgSent0) {
       tx_watchdog (false);  // in case we are auto sequencing
@@ -9321,10 +9374,10 @@ void MainWindow::guiUpdate()
       {
         bool const superFoxFoxTx = m_mode=="FT8" && m_config.superFox() && m_specOp==SpecOp::FOX;
         bool const maEcho = SpecOp::FOX!=m_specOp && nbmMaEchoTx ();   // MA a piu' slot: una riga per slot (4/12)
-        if(!maEcho && !m_tune && !superFoxFoxTx && m_mode!="JTTY") {
+        if(!nbmBackToCq && !maEcho && !m_tune && !superFoxFoxTx && m_mode!="JTTY") {
           write_all("Tx",m_currentMessage);
         }
-          if (!maEcho && m_config.TX_messages () && !m_tune && SpecOp::FOX!=m_specOp && m_mode != "JTTY") {
+          if (!nbmBackToCq && !maEcho && m_config.TX_messages () && !m_tune && SpecOp::FOX!=m_specOp && m_mode != "JTTY") {
               ui->decodedTextBrowser2->displayTransmittedText(current_message.trimmed(),
               m_mode,ui->TxFreqSpinBox->value(),m_bFastMode,m_TRperiod,m_config.superFox());
           }
@@ -10408,6 +10461,7 @@ void MainWindow::doubleClickOnCall2(QString const& line, QString const& word,
                                     QString const& clicked_token)
 {
   Q_UNUSED (word);
+  nbmRepeatReset ();   // IC8TEM-Claude (5/12 notte): nuovo doppio clic, le ripetizioni ripartono da capo
   handleDecodeSelection(line, modifiers,
                         DecodedMessageReaction::SelectionOrigin::ManualLeftPane,
                         clicked_token);
@@ -10418,6 +10472,7 @@ void MainWindow::doubleClickOnCall(QString const& line, QString const& word,
                                    QString const& clicked_token)
 {
   Q_UNUSED (word);
+  nbmRepeatReset ();
   handleDecodeSelection(line, modifiers,
                         DecodedMessageReaction::SelectionOrigin::ManualRightPane,
                         clicked_token);
@@ -18201,6 +18256,9 @@ void MainWindow::remove_old_files(const QString &directoryPath, int daysOld)
 
 void MainWindow::alertQSYmessage ()
 {
+  // IC8TEM-Claude (5/12 notte, IC8TEM: «avvisi sonori mai»): nessun suono, qualunque impostazione ereditata
+  LOG_DEBUG ("avviso sonoro QSY non suonato (avvisi sonori mai)");
+  if ((true)) return;
 #ifdef WIN32
   QAudioOutput info(QAudioDeviceInfo::defaultOutputDevice());
   QAudioFormat format;
@@ -18652,6 +18710,10 @@ void MainWindow::playDecodeAlertSound(bool play_Wanted, bool play_DXcall)
 void MainWindow::playDecodeAlertSound(DecodeAlertSound sound)
 {
   if (sound == DecodeAlertSound::None) return;
+  // IC8TEM-Claude (5/12 notte, IC8TEM: «avvisi sonori mai»): DXcall.wav/Wanted.wav non suonano piu',
+  // qualunque impostazione ereditata (JTDX)
+  LOG_DEBUG ("avviso sonoro DX/Wanted non suonato (avvisi sonori mai)");
+  if ((true)) return;
 
 #ifdef WIN32
   QAudioOutput info(QAudioDeviceInfo::defaultOutputDevice());

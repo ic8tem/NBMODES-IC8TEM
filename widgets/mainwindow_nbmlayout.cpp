@@ -9655,8 +9655,8 @@ void MainWindow::nbmNotifyBeep (DecodedText const& d, std::vector<DecodeHighligh
   qint64 const now = QDateTime::currentMSecsSinceEpoch ();
   if (now - m_nbmLastBeepMs < 2000) return;   // un bip ogni 2 s al massimo
   m_nbmLastBeepMs = now;
-  QApplication::beep ();
-  LOG_INFO ("BIP (" << why.toStdString () << "): " << d.message ().simplified ().toStdString ());
+  // IC8TEM-Claude (5/12 notte, IC8TEM: «avvisi sonori mai»): niente bip, resta solo la riga nel registro
+  LOG_INFO ("BIP (senza suono, avvisi sonori mai) (" << why.toStdString () << "): " << d.message ().simplified ().toStdString ());
 }
 
 // ------------------------------------------------------------------ G4 popup 3: dati di LIVETROPOVHF

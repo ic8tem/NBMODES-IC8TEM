@@ -890,7 +890,9 @@ bool MainWindow::setupMSK144()
   m_TRperiod=ui->sbTR->value();
   setTxFirstModeEnabled (true);
   scheduleModeRefresh (50, QStringLiteral ("MSK144"), [=] {on_sbTR_valueChanged (ui->sbTR->value());});
-  ui->sbFtol->setValue (m_settings->value ("Ftol_MSK144", 50).toInt());   // restore last used parameter
+  // IC8TEM-Claude (5/12 notte, IC8TEM: «F Tol: il massimo possibile dal modo»): di serie il massimo della casella
+  // in MSK144 (500 Hz, come la lista dei valori di MSK144); il valore scelto dall'operatore resta suo
+  ui->sbFtol->setValue (m_settings->value ("Ftol_MSK144", 500).toInt());   // restore last used parameter
   m_bShMsgs=m_settings->value("ShMsgs_MSK144",false).toBool();
   ui->cbShMsgs->setChecked(m_bShMsgs);
   m_wideGraph->hide();

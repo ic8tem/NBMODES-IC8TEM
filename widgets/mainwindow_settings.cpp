@@ -383,7 +383,7 @@ void MainWindow::readSettings()
     ui->sbTR->setValue (m_settings->value ("TRPeriod_FST4", 60).toInt());
   }
   if (m_mode=="MSK144") {
-    ui->sbFtol->setValue (m_settings->value("Ftol_MSK144",50).toInt());
+    ui->sbFtol->setValue (m_settings->value("Ftol_MSK144",500).toInt());   // IC8TEM-Claude (5/12 notte): di serie il massimo di MSK144 (500 Hz)
     m_msk144_tr2=m_settings->value ("TRPeriod_MSK144_2m", 30).toInt();
     m_msk144_tr6=m_settings->value ("TRPeriod_MSK144_6m", 15).toInt();
     m_msk144_tr=m_settings->value ("TRPeriod_MSK144", 30).toInt();

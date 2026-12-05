@@ -1435,6 +1435,9 @@ void DisplayText::highlight_callsign (QString const& callsign, QColor const& bg,
 
 void DisplayText::AudioAlerts()
 {
+  // IC8TEM-Claude (5/12 notte, IC8TEM: «avvisi sonori mai»): nessun avviso sonoro, qualunque sia l'impostazione
+  // ereditata da JTDX; le evidenze restano solo a schermo
+  return;
 #ifdef WIN32
   if(m_config->alert_Enabled()) {
         QAudioOutput info(QAudioDeviceInfo::defaultOutputDevice());

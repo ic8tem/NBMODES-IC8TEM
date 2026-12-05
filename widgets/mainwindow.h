@@ -1865,6 +1865,11 @@ private:
   bool    m_houndVerified=false;
 
   SpecOp  m_specOp;
+  QString m_nbmRepeatMsg;      // IC8TEM-Claude (5/12 notte): ultimo messaggio trasmesso e quante volte di fila
+  int m_nbmRepeatCount {0};
+  qint64 m_nbmRepeatLastMs {0};  // ora dell'ultima TX contata (solo ripetizioni di fila)
+  void nbmRepeatReset () {m_nbmRepeatMsg.clear (); m_nbmRepeatCount = 0; m_nbmRepeatLastMs = 0;}
+  void nbmRepeatNoteDecode (QString const& message);
 
   static constexpr QsoProgress CALLING {QsoProgress::Calling};
   static constexpr QsoProgress REPLYING {QsoProgress::Replying};

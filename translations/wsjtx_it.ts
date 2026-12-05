@@ -2415,6 +2415,21 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <translation>Schermo (dal prossimo avvio):</translation>
     </message>
     <message>
+        <location filename="../Configuration.cpp" line="3530"/>
+        <source>never</source>
+        <translation>mai</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3530"/>
+        <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, go back to CQ (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
+        <translation>Auto-sequenza FT8/FT4/FT2: dopo questo numero di trasmissioni dello stesso messaggio senza risposta si torna al CQ (0 = mai; il watchdog resta). Solo con Auto Seq acceso; non vale con Multi Answer e le attività speciali (Fox/Hound, contest).</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3530"/>
+        <source>Repeats, then CQ:</source>
+        <translation>Ripetizioni, poi CQ:</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="3590"/>
         <source>Alert sounds</source>
         <translation>Avvisi sonori</translation>
