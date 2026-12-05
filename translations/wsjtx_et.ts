@@ -183,7 +183,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="58"/>
         <source>Full Doppler to DX Grid</source>
-        <translation>Täielik Doppler DX-i ruudule</translation>
+        <translation>Täielik Doppler DX Ruudule</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="68"/>
@@ -1075,7 +1075,7 @@
     <message>
         <location filename="../Configuration.cpp" line="2819"/>
         <source>Rig split operation</source>
-        <translation>Raadio split</translation>
+        <translation>Rig split</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2820"/>
@@ -3094,12 +3094,12 @@ Viga: %2 - %3</translation>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="517"/>
         <source>Logged as %1, not My Call %2 - check.</source>
-        <translation>Logitud kui %1, mitte minu kutsung %2 - kontrolli.</translation>
+        <translation>Logitud kui %1, mitte Minu kutsung %2 - kontrolli.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="520"/>
         <source>Logged from %1, not My Grid %2 - check.</source>
-        <translation>Logitud asukohast %1, mitte minu lokaator %2 - kontrolli.</translation>
+        <translation>Logitud asukohast %1, mitte Minu lokaator %2 - kontrolli.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="523"/>
@@ -6265,7 +6265,7 @@ Logiväljavõte: kolmapäevased QSO-d sinu ADIF-logis ja ALL.TXT-s.</translation
         <location filename="../widgets/mainwindow_modes.cpp" line="909"/>
         <source>Band Activity</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Laineala aktiivsus</translation>
+        <translation>Sagedusala tegevus</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="147"/>
@@ -6316,7 +6316,7 @@ Logiväljavõte: kolmapäevased QSO-d sinu ADIF-logis ja ALL.TXT-s.</translation
     <message>
         <location filename="../widgets/mainwindow.ui" line="955"/>
         <source>&amp;Monitor</source>
-        <translation>&amp;Jälgi</translation>
+        <translation>&amp;Monitor</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="977"/>
@@ -6414,7 +6414,7 @@ Logiväljavõte: kolmapäevased QSO-d sinu ADIF-logis ja ALL.TXT-s.</translation
     <message>
         <location filename="../widgets/mainwindow.ui" line="1210"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Wait &amp;amp; Call On/Off. Right-click to clear the DX Call box.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lülita Wait &amp;amp; Call sisse/välja. Paremklõps tühjendab DX kutsungi kasti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lülita Wait &amp;amp; Call sisse/välja. Paremklõps tühjendab välja DX Kutsung.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1587"/>
@@ -7343,12 +7343,12 @@ Topeltklõps taastab standardse 73 teate</translation>
         <location filename="../widgets/mainwindow.ui" line="2504"/>
         <source>Generate standard messages for minimal QSO</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Koosta minimaalse QSO jaoks standardsõnumid</translation>
+        <translation>Loo minimaalse QSO jaoks standardteated</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2507"/>
         <source>Generate Std Msgs</source>
-        <translation>Koosta std teated</translation>
+        <translation>Loo standardteated</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2568"/>
@@ -7486,17 +7486,17 @@ vajutage sisestusklahvi (ENTER). Loendit saab hallata Seadetes (F2).</translatio
     <message>
         <location filename="../widgets/mainwindow.ui" line="46"/>
         <source>Band Activity decode pane title</source>
-        <translation>Laineala tegevuse dekodeeringute paani pealkiri</translation>
+        <translation>Sagedusala tegevuse dekodeeringute paani pealkiri</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="49"/>
         <source>Title for the Band Activity decoded messages pane.</source>
-        <translation>Laineala tegevuse dekodeeritud sõnumite paani pealkiri.</translation>
+        <translation>Sagedusala tegevuse dekodeeritud sõnumite paani pealkiri.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="138"/>
         <source>Band Activity decoded messages headings</source>
-        <translation>Laineala tegevuse dekodeeritud sõnumite veerupäised</translation>
+        <translation>Sagedusala tegevuse dekodeeritud sõnumite veerupäised</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="141"/>
@@ -7507,12 +7507,12 @@ vajutage sisestusklahvi (ENTER). Loendit saab hallata Seadetes (F2).</translatio
     <message>
         <location filename="../widgets/mainwindow.ui" line="160"/>
         <source>Band Activity decoded messages</source>
-        <translation>Laineala tegevuse dekodeeritud sõnumid</translation>
+        <translation>Sagedusala tegevuse dekodeeritud sõnumid</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="163"/>
         <source>Decoded messages in the Band Activity pane. Columns: UTC dB DT Freq Message.</source>
-        <translation>Laineala tegevuse paani dekodeeritud sõnumid. Veerud: UTC dB DT Sagedus Sõnum.</translation>
+        <translation>Sagedusala tegevuse paani dekodeeritud sõnumid. Veerud: UTC dB DT Sagedus Sõnum.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="201"/>
@@ -8645,7 +8645,7 @@ RR73 sõnumeid tuleks kasutada ainult siis, kui oled üsna kindel, et sõnumi ko
     <message>
         <location filename="../widgets/mainwindow.ui" line="6633"/>
         <source>Wideband DX Call search</source>
-        <translation>Lairiba DX-kutsungi otsing</translation>
+        <translation>Lairiba DX Kutsungi otsing</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6641"/>
@@ -8807,7 +8807,7 @@ RR73 sõnumeid tuleks kasutada ainult siis, kui oled üsna kindel, et sõnumi ko
     <message>
         <location filename="../widgets/mainwindow.ui" line="5857"/>
         <source>Enable AP for DX Call</source>
-        <translation>Luba AP DX-kutsungi jaoks</translation>
+        <translation>Luba AP DX Kutsungi jaoks</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5865"/>
@@ -10464,11 +10464,11 @@ UDP server %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Täielik dekodeerimine (mõlemad aknad)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Lülita sisse Tx paaris/1.&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Lülita välja Tx paaris/1.&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Kustuta&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tühjenda&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Muuda vaba teksti teate kasti&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Loo standardteated&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Peata Tx&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Lisa DX kutsung eiramise loendisse&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Lisa DX Kutsung eiramise loendisse&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Otsi kutsungit andmebaasist, loo standardteated&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitor&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Lülita &quot;Luba Tx&quot;&lt;/td&gt;&lt;/tr&gt;
@@ -10672,13 +10672,13 @@ UDP server %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Kustutamise nupp:&lt;/td&gt;
-    &lt;td&gt;&lt;b&gt;Klõps&lt;/b&gt; kustutab Rx sageduse akna.&lt;br/&gt;
-        &lt;b&gt;Topeltklõps&lt;/b&gt; kustutab Rx sageduse ja sagedusala tegevuse aknad.&lt;br/&gt;
-        Kui &lt;b&gt;Alternatiivne Kustuta-nupu käitumine&lt;/b&gt; on märgitud:&lt;br/&gt;
-        &lt;b&gt;Klõps&lt;/b&gt; kustutab sagedusala tegevuse akna.&lt;br/&gt;
-        &lt;b&gt;Paremklõps&lt;/b&gt; kustutab Rx sageduse akna.&lt;br/&gt;
-        &lt;b&gt;Topeltklõps&lt;/b&gt; kustutab Rx sageduse ja sagedusala tegevuse aknad.
+    &lt;td align=&quot;right&quot;&gt;Tühjenda nupp:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Klõps&lt;/b&gt; tühjendab Rx sageduse akna.&lt;br/&gt;
+        &lt;b&gt;Topeltklõps&lt;/b&gt; tühjendab Rx sageduse ja sagedusala tegevuse aknad.&lt;br/&gt;
+        Kui &lt;b&gt;Alternatiivne Tühjenda-nupu käitumine&lt;/b&gt; on märgitud:&lt;br/&gt;
+        &lt;b&gt;Klõps&lt;/b&gt; tühjendab sagedusala tegevuse akna.&lt;br/&gt;
+        &lt;b&gt;Paremklõps&lt;/b&gt; tühjendab Rx sageduse akna.&lt;br/&gt;
+        &lt;b&gt;Topeltklõps&lt;/b&gt; tühjendab Rx sageduse ja sagedusala tegevuse aknad.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
@@ -10690,19 +10690,19 @@ UDP server %2:%3</translation>
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Otsi nupp:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klõps&lt;/b&gt; otsib kutsungit andmebaasist.&lt;br/&gt;
-        &lt;b&gt;Paremklõps&lt;/b&gt; otsib Dx kutsungit saidilt qrz.com.
+        &lt;b&gt;Paremklõps&lt;/b&gt; otsib DX Kutsungit saidilt qrz.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Lisa nupp:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klõps&lt;/b&gt; lisab kutsungi ja lokaatori andmebaasi.&lt;br/&gt;
-        &lt;b&gt;Paremklõps&lt;/b&gt; otsib Dx kutsungit saidilt hamqth.com.
+        &lt;b&gt;Paremklõps&lt;/b&gt; otsib DX Kutsungit saidilt hamqth.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Ignoreeri nupp:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klõps&lt;/b&gt; lisab kutsungi eiramise loendisse.&lt;br/&gt;
-       &lt;b&gt;Paremklõps&lt;/b&gt; otsib Dx kutsungit saidilt qrzcq.com.
+       &lt;b&gt;Paremklõps&lt;/b&gt; otsib DX Kutsungit saidilt qrzcq.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
@@ -11837,7 +11837,7 @@ NBMODES saab selle CAT kaudu välja lülitada (Hamlib: IC-7300, IC-9700, IC-7610
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5201"/>
         <source>Tune</source>
-        <translation>Häälestus</translation>
+        <translation>Häälesta</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5222"/>
@@ -12029,12 +12029,12 @@ Kui teised WSJT-X eksemplarid jagavad seda logi, kaotavad ka need need sidemed.<
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="956"/>
         <source>QSO already logged. Enter a new DX Call.</source>
-        <translation>QSO on juba logitud. Sisesta uus DX kutsung.</translation>
+        <translation>QSO on juba logitud. Sisesta uus DX Kutsung.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="957"/>
         <source>Enter a DX Call first.</source>
-        <translation>Sisesta esmalt DX kutsung.</translation>
+        <translation>Sisesta esmalt DX Kutsung.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1078"/>
@@ -12054,7 +12054,7 @@ Kui teised WSJT-X eksemplarid jagavad seda logi, kaotavad ka need need sidemed.<
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1392"/>
         <source>Enter a DX Call before sending this macro.</source>
-        <translation>Sisesta DX kutsung enne selle makro saatmist.</translation>
+        <translation>Sisesta DX Kutsung enne selle makro saatmist.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="1397"/>
@@ -12533,7 +12533,7 @@ Saada Claude&apos;ile fail:
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2064"/>
         <source>End-of-line marker: red = the message is addressed to you, blue = it comes from the station of the QSO in progress. Turn it off in Settings › Notifications › Markers.</source>
-        <translation>Rea lõpu märk: punane = teade on adresseeritud sulle, sinine = see tuleb käimasoleva QSO jaamalt. Lülita see välja: Seaded › Teavitused › Märgid.</translation>
+        <translation>Rea lõpu märk: punane = teade on adresseeritud sulle, sinine = see tuleb käimasoleva QSO jaamalt. Lülita see välja: Seaded › Teavitused › Markerid.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2383"/>
@@ -13079,7 +13079,7 @@ Saada Claude&apos;ile fail:
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5234"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation>Raadiojaama režiim muutus või seda ei õnnestunud rakendada. Digitaalse töö jätkamiseks praegusel skaala sagedusel lülita sisse Tx või Tune.</translation>
+        <translation>Raadiojaama režiim muutus või seda ei õnnestunud rakendada. Digitaalse töö jätkamiseks praegusel skaala sagedusel vajuta Luba TX või Häälesta.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5236"/>
@@ -13247,7 +13247,7 @@ Kontrolli antenni</translation>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="625"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation>TX peatatud (Halt, valvetaimer või viga): CQ-st uuesti alustamiseks vajuta Luba TX</translation>
+        <translation>TX peatatud (Peata TX, valvetaimer või viga): CQ-st uuesti alustamiseks vajuta Luba TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3660"/>
@@ -13348,7 +13348,7 @@ Kontrolli antenni</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1551"/>
         <source>DXCC, grid and continent filters on Band activity (filtered lines stay in ALL.TXT)</source>
-        <translation>DXCC, ruutude ja kontinentide filtrid aknas Sagedusala aktiivsus (filtreeritud read jäävad faili ALL.TXT)</translation>
+        <translation>DXCC, ruutude ja kontinentide filtrid aknas Sagedusala tegevus (filtreeritud read jäävad faili ALL.TXT)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1652"/>
@@ -13842,7 +13842,7 @@ Kontrolli antenni</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5831"/>
         <source>Settings › Frequencies › Station information</source>
-        <translation>Seaded › Sagedused › Jaama teave</translation>
+        <translation>Seaded › Sagedused › Jaama Info</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5878"/>
@@ -14593,22 +14593,22 @@ Kontrolli antenni</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1037"/>
         <source>Tune duration</source>
-        <translation>Tune kestus</translation>
+        <translation>Häälestuse kestus</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune for %1 s</source>
-        <translation>Tune %1 s</translation>
+        <translation>Häälesta %1 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune until stopped</source>
-        <translation>Tune kuni peatamiseni</translation>
+        <translation>Häälesta kuni peatamiseni</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1056"/>
         <source>Tune power: use the Vol TX slider</source>
-        <translation>Tune võimsus: kasuta liugurit Vol TX</translation>
+        <translation>Häälestuse võimsus: kasuta liugurit Vol TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="949"/>
@@ -14789,7 +14789,7 @@ Kontrolli antenni</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="767"/>
         <source>Clear the Band activity window (the decodes stay in ALL.TXT)</source>
-        <translation>Tühjenda aken Sagedusala aktiivsus (dekodeeringud jäävad faili ALL.TXT)</translation>
+        <translation>Tühjenda aken Sagedusala tegevus (dekodeeringud jäävad faili ALL.TXT)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="768"/>
@@ -14854,7 +14854,7 @@ Kontrolli antenni</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2917"/>
         <source>Do not show the decodes containing my call in Band activity</source>
-        <translation>Ära näita aknas Sagedusala aktiivsus minu kutsungit sisaldavaid dekodeeringuid</translation>
+        <translation>Ära näita aknas Sagedusala tegevus minu kutsungit sisaldavaid dekodeeringuid</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2918"/>
@@ -15310,7 +15310,7 @@ Kontrolli antenni</translation>
     <message>
         <location filename="../widgets/mainwindow_qso.cpp" line="237"/>
         <source>Warning:  DX Call field is empty.</source>
-        <translation>Hoiatus:  DX kutsungi väli on tühi.</translation>
+        <translation>Hoiatus:  väli DX Kutsung on tühi.</translation>
     </message>
 </context>
 <context>
@@ -18024,7 +18024,7 @@ Viga(%2): %3</translation>
     <message>
         <location filename="../Configuration.ui" line="308"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to have decodes for a new period start at the top of the Band Activity window and not scroll off the top when the window is full.&lt;/p&gt;&lt;p&gt;This is to aid selecting decodes to double-click while decoding is still in progress. Use the Band Activity vertical scroll bar to reveal decodes past the bottom of the window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Märgi, et uue perioodi dekodeeringud algaksid Laineala aktiivsuse akna ülaosast ega keriks akna täitumisel ülevalt välja.&lt;/p&gt;&lt;p&gt;See aitab topeltklõpsuga dekodeeringuid valida, kui dekodeerimine veel käib. Akna alaservast allapoole jäävate dekodeeringute nägemiseks kasuta Laineala aktiivsuse vertikaalset kerimisriba.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Märgi, et uue perioodi dekodeeringud algaksid Sagedusala tegevuse akna ülaosast ega keriks akna täitumisel ülevalt välja.&lt;/p&gt;&lt;p&gt;See aitab topeltklõpsuga dekodeeringuid valida, kui dekodeerimine veel käib. Akna alaservast allapoole jäävate dekodeeringute nägemiseks kasuta Sagedusala tegevuse vertikaalset kerimisriba.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="311"/>
@@ -18046,7 +18046,7 @@ Viga(%2): %3</translation>
         <location filename="../Configuration.ui" line="298"/>
         <source>Set the font characteristics for the Band Activity and Rx Frequency areas.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Määra Laineala aktiivsuse ja Rx sageduse alade fondi omadused.</translation>
+        <translation>Määra Sagedusala tegevuse ja Rx sageduse alade fondi omadused.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="301"/>
@@ -18058,7 +18058,7 @@ Viga(%2): %3</translation>
         <location filename="../Configuration.ui" line="254"/>
         <source>Include a separator line between periods in the band activity window.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Vaherida perioodide vahel laineala aktiivsuse aknas.</translation>
+        <translation>Vaherida perioodide vahel Sagedusala tegevuse aknas.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="257"/>
@@ -18196,7 +18196,7 @@ vaiksel perioodil peale dekodeerimise lõppu.</translation>
     <message>
         <location filename="../Configuration.ui" line="712"/>
         <source>Alternate Erase button behavior</source>
-        <translation>Alternatiivne Kustuta-nupu käitumine</translation>
+        <translation>Alternatiivne Tühjenda-nupu käitumine</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="648"/>
@@ -18216,7 +18216,7 @@ vaiksel perioodil peale dekodeerimise lõppu.</translation>
     <message>
         <location filename="../Configuration.ui" line="730"/>
         <source>Clear DX Call after QSO</source>
-        <translation>Kustuta DX kutsung pärast QSO-d</translation>
+        <translation>Kustuta DX Kutsung pärast QSO-d</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="328"/>
@@ -18266,17 +18266,17 @@ vaiksel perioodil peale dekodeerimise lõppu.</translation>
     <message>
         <location filename="../Configuration.ui" line="681"/>
         <source>Clear DX Grid after QSO</source>
-        <translation>Kustuta DX lokaator pärast QSO-d</translation>
+        <translation>Kustuta DX Ruut pärast QSO-d</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Programmist väljumisel ei säilitata DX kutsungi ja DX lokaatori välju: järgmisel käivitamisel on need tühjad. Konfiguratsiooni vahetamine taaskäivitab programmi, seega tühjendatakse need ka siis.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Programmist väljumisel ei säilitata välju DX Kutsung ja DX Ruut: järgmisel käivitamisel on need tühjad. Konfiguratsiooni vahetamine taaskäivitab programmi, seega tühjendatakse need ka siis.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation>Tühjenda DX kutsung ja DX lokaator väljumisel</translation>
+        <translation>Tühjenda DX Kutsung ja DX Ruut väljumisel</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="756"/>
@@ -18286,7 +18286,7 @@ vaiksel perioodil peale dekodeerimise lõppu.</translation>
     <message>
         <location filename="../Configuration.ui" line="763"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If a station sends a valid Maidenhead locator, calculate and show the great-circle azimuth in Band Activity pane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kui jaam saadab kehtiva Maidenheadi lokaatori, arvuta ja näita suurringi asimuuti Laineala aktiivsuse paanil.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kui jaam saadab kehtiva Maidenheadi lokaatori, arvuta ja näita suurringi asimuuti Sagedusala tegevuse paanil.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="766"/>
@@ -18513,7 +18513,7 @@ mõned, eriti osa Kenwoodi rigisid, vajavad seda).</translation>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kasuta tavaliselt avatud jalglülitit, mis on ühendatud jadapordi olekuliiniga, et lülituda vastuvõtu ja saate vahel nagu Tune klõpsamisel, kuid ilma tooni saatmata. Vajuta saatmiseks, vabasta vastuvõtuks. Jalglülitiga saatmine peatub 3 minuti pärast.&lt;/p&gt;&lt;p&gt;Mõeldud käsitsi CW EME jaoks Doppleri jälgimisega: sea režiimiks Puudub, pane rig CW peale ja lülita selle break-in välja.&lt;/p&gt;&lt;p&gt;WSJT-X aktiveerib selle pordi DTR-i, nii et jalglüliti saab ühendada DTR-i sisendviiguga, umbes 10k maandusse tõmbetakistiga. Kasuta porti, mida ei kasutata ka CAT-i ega PTT jaoks.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kasuta tavaliselt avatud jalglülitit, mis on ühendatud jadapordi olekuliiniga, et lülituda vastuvõtu ja saate vahel nagu nupu Häälesta klõpsamisel, kuid ilma tooni saatmata. Vajuta saatmiseks, vabasta vastuvõtuks. Jalglülitiga saatmine peatub 3 minuti pärast.&lt;/p&gt;&lt;p&gt;Mõeldud käsitsi CW EME jaoks Doppleri jälgimisega: sea režiimiks Puudub, pane rig CW peale ja lülita selle break-in välja.&lt;/p&gt;&lt;p&gt;WSJT-X aktiveerib selle pordi DTR-i, nii et jalglüliti saab ühendada DTR-i sisendviiguga, umbes 10k maandusse tõmbetakistiga. Kasuta porti, mida ei kasutata ka CAT-i ega PTT jaoks.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
@@ -18946,7 +18946,7 @@ või mõlemad.</translation>
     <message>
         <location filename="../Configuration.ui" line="274"/>
         <source>Highlight DX Grid in message</source>
-        <translation>Tõsta sõnumis esile DX lokaator</translation>
+        <translation>Tõsta sõnumis esile DX Ruut</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="281"/>
@@ -18966,7 +18966,7 @@ või mõlemad.</translation>
     <message>
         <location filename="../Configuration.ui" line="345"/>
         <source>Highlight DX Call in message</source>
-        <translation>Tõsta sõnumis esile DX kutsung</translation>
+        <translation>Tõsta sõnumis esile DX Kutsung</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="437"/>
@@ -19006,17 +19006,17 @@ või mõlemad.</translation>
     <message>
         <location filename="../Configuration.ui" line="503"/>
         <source>Tune watchdog   </source>
-        <translation>Tune valvetaimer   </translation>
+        <translation>Häälestuse valvetaimer   </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="510"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of seconds before Tune is aborted&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sekundite arv, mille järel Tune katkestatakse&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sekundite arv, mille järel häälestus katkestatakse&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="513"/>
         <source>Tune watchdog timeout</source>
-        <translation>Tune valvetaimeri aeg</translation>
+        <translation>Häälestuse valvetaimeri aeg</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="516"/>
@@ -19057,7 +19057,7 @@ või mõlemad.</translation>
     <message>
         <location filename="../Configuration.ui" line="661"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If a station sends locator, calculate and show the distance in Band Activity pane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kui jaam saadab lokaatori, arvuta ja näita kaugust Laineala aktiivsuse paanil.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kui jaam saadab lokaatori, arvuta ja näita kaugust Sagedusala tegevuse paanil.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="664"/>
@@ -19067,7 +19067,7 @@ või mõlemad.</translation>
     <message>
         <location filename="../Configuration.ui" line="671"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase Band Activity and Rx frequency windows after band change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tühjenda Laineala aktiivsuse ja Rx sageduse aknad pärast bändi vahetust.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tühjenda Sagedusala tegevuse ja Rx sageduse aknad pärast bändi vahetust.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="674"/>
@@ -20155,7 +20155,7 @@ Lisamise ja kustutamise valikute jaoks tee paremklõps.</translation>
     <message>
         <location filename="../Configuration.ui" line="4559"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show OTP messages in the Band Activity window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Näita OTP sõnumeid ribategevuse aknas.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Näita OTP sõnumeid Sagedusala tegevuse aknas.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4562"/>
@@ -20683,7 +20683,7 @@ Lisamise ja kustutamise valikute jaoks tee paremklõps.</translation>
         <location filename="../Configuration.ui" line="5137"/>
         <location filename="../Configuration.ui" line="5140"/>
         <source>DX Call or DX Grid in message</source>
-        <translation>DX kutsung või DX ruut sõnumis</translation>
+        <translation>DX Kutsung või DX Ruut sõnumis</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5257"/>
@@ -20755,7 +20755,7 @@ Lisamise ja kustutamise valikute jaoks tee paremklõps.</translation>
     <message>
         <location filename="../Configuration.ui" line="5466"/>
         <source>Filters for the Band Activity window</source>
-        <translation>Ribategevuse akna filtrid</translation>
+        <translation>Sagedusala tegevuse akna filtrid</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5066"/>
@@ -22093,17 +22093,17 @@ Väärtused loetakse failist nii, nagu %3 need viimati salvestas: kui %3 on prae
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="287"/>
         <source>Hardware</source>
-        <translation>Riistvara</translation>
+        <translation>Riistvaraline</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Rig</source>
-        <translation>Raadio</translation>
+        <translation>Rig</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Fake It</source>
-        <translation>Simuleeritud</translation>
+        <translation>Fake It</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
@@ -22259,7 +22259,7 @@ Väärtused loetakse failist nii, nagu %3 need viimati salvestas: kui %3 on prae
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="565"/>
         <source>Split operation</source>
-        <translation>Split-töö</translation>
+        <translation>Splitis töötamine</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="579"/>
