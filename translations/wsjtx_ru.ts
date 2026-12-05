@@ -5770,7 +5770,7 @@ Error(%2): %3</source>
         <location filename="../widgets/mainwindow_modes.cpp" line="676"/>
         <location filename="../widgets/mainwindow_modes.cpp" line="909"/>
         <source>Band Activity</source>
-        <translation>Декодирование в полосе обзора</translation>
+        <translation>Активность диапазона</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="147"/>
@@ -5788,7 +5788,7 @@ Error(%2): %3</source>
         <location filename="../widgets/mainwindow_modes.cpp" line="676"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3002"/>
         <source>Rx Frequency</source>
-        <translation>Декодирование на частоте RX</translation>
+        <translation>Частота RX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5137"/>
@@ -5940,17 +5940,17 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="46"/>
         <source>Band Activity decode pane title</source>
-        <translation>Заголовок панели декодирования «Декодирование в полосе обзора»</translation>
+        <translation>Заголовок панели декодирования «Активность диапазона»</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="49"/>
         <source>Title for the Band Activity decoded messages pane.</source>
-        <translation>Заголовок панели декодированных сообщений «Декодирование в полосе обзора».</translation>
+        <translation>Заголовок панели декодированных сообщений «Активность диапазона».</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="138"/>
         <source>Band Activity decoded messages headings</source>
-        <translation>Заголовки столбцов декодированных сообщений «Декодирование в полосе обзора»</translation>
+        <translation>Заголовки столбцов декодированных сообщений «Активность диапазона»</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="141"/>
@@ -5961,37 +5961,37 @@ Error(%2): %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="160"/>
         <source>Band Activity decoded messages</source>
-        <translation>Декодированные сообщения «Декодирование в полосе обзора»</translation>
+        <translation>Декодированные сообщения «Активность диапазона»</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="163"/>
         <source>Decoded messages in the Band Activity pane. Columns: UTC dB DT Freq Message.</source>
-        <translation>Декодированные сообщения в панели «Декодирование в полосе обзора». Столбцы: UTC dB DT Freq Сообщение.</translation>
+        <translation>Декодированные сообщения в панели «Активность диапазона». Столбцы: UTC dB DT Freq Сообщение.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="201"/>
         <source>Rx Frequency decode pane title</source>
-        <translation>Заголовок панели декодирования «Декодирование на частоте RX»</translation>
+        <translation>Заголовок панели декодирования «Частота RX»</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="204"/>
         <source>Title for the Rx Frequency decoded messages pane.</source>
-        <translation>Заголовок панели декодированных сообщений «Декодирование на частоте RX».</translation>
+        <translation>Заголовок панели декодированных сообщений «Частота RX».</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="293"/>
         <source>Rx Frequency decoded messages headings</source>
-        <translation>Заголовки столбцов декодированных сообщений «Декодирование на частоте RX»</translation>
+        <translation>Заголовки столбцов декодированных сообщений «Частота RX»</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="318"/>
         <source>Rx Frequency decoded messages</source>
-        <translation>Декодированные сообщения «Декодирование на частоте RX»</translation>
+        <translation>Декодированные сообщения «Частота RX»</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="321"/>
         <source>Decoded messages in the Rx Frequency pane. Columns: UTC dB DT Freq Message.</source>
-        <translation>Декодированные сообщения в панели «Декодирование на частоте RX». Столбцы: UTC dB DT Freq Сообщение.</translation>
+        <translation>Декодированные сообщения в панели «Частота RX». Столбцы: UTC dB DT Freq Сообщение.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="343"/>
@@ -6084,7 +6084,7 @@ Yellow when too low</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1242"/>
         <source>DX Grid</source>
-        <translation>QTH Локатор</translation>
+        <translation>Локатор</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1261"/>
@@ -9434,7 +9434,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12123"/>
         <source>DX call</source>
-        <translation>DX-позывной</translation>
+        <translation>Позывной DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12124"/>
@@ -10596,12 +10596,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1002"/>
         <source>Enable TX</source>
-        <translation>Включить TX</translation>
+        <translation>Разреш. TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1003"/>
         <source>Halt TX</source>
-        <translation>Остановить TX</translation>
+        <translation>Стоп TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1004"/>
@@ -10651,7 +10651,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1239"/>
         <source>Watchdog TX</source>
-        <translation>Watchdog TX</translation>
+        <translation>Сторожевой таймер TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1243"/>
@@ -10668,7 +10668,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1246"/>
         <source>TX watchdog: stops transmitting after this many minutes without operator activity (0 = off)</source>
-        <translation>Watchdog TX: прекращает передачу после стольких минут без действий оператора (0 = выкл.)</translation>
+        <translation>Сторожевой таймер TX: прекращает передачу после стольких минут без действий оператора (0 = выкл.)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1321"/>
@@ -11218,7 +11218,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2326"/>
         <source>The test runs alone for some minutes and never transmits. Enable Tx is switched off. Start?</source>
-        <translation>Тест работает сам несколько минут и никогда не передаёт. Включить TX будет выключено. Начать?</translation>
+        <translation>Тест работает сам несколько минут и никогда не передаёт. Кнопка «Разреш. TX» будет выключена. Начать?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2331"/>
@@ -12990,7 +12990,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5977"/>
         <source>Aircraft scatter (ADS-B windows to the DX)</source>
-        <translation>Aircraft scatter (окна ADS-B в сторону DX)</translation>
+        <translation>Отражение от самолётов (окна ADS-B в сторону DX)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5981"/>
@@ -13000,12 +13000,12 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5990"/>
         <source>Aircraft scatter: send the windows to the DX (KST)…</source>
-        <translation>Aircraft scatter: отправить окна DX (KST)…</translation>
+        <translation>Отражение от самолётов: отправить окна DX (KST)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5993"/>
         <source>Aircraft scatter options…</source>
-        <translation>Параметры aircraft scatter…</translation>
+        <translation>Параметры отражения от самолётов…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5997"/>
@@ -13087,7 +13087,7 @@ The source was opened read-only.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6252"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6254"/>
         <source>Aircraft scatter: window coming</source>
-        <translation>Aircraft scatter: приближается окно</translation>
+        <translation>Отражение от самолётов: приближается окно</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6257"/>
@@ -13152,13 +13152,13 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6311"/>
         <source>No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, Tools › Aircraft scatter switched on).</source>
-        <translation>В ближайшие 15 минут нет окон aircraft scatter в сторону DX (нужны позывной и локатор DX и включённый пункт «Aircraft scatter» в меню Дополнения › Отражение от самолётов).</translation>
+        <translation>В ближайшие 15 минут нет окон отражения от самолётов в сторону DX (нужны позывной и локатор DX и включённый пункт «Отражение от самолётов (окна ADS-B в сторону DX)» в меню Дополнения › Отражение от самолётов).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6316"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6319"/>
         <source>Aircraft scatter: send windows to the DX</source>
-        <translation>Aircraft scatter: отправить окна DX</translation>
+        <translation>Отражение от самолётов: отправить окна DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6322"/>
@@ -13510,7 +13510,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7220"/>
         <source>Aircraft scatter options</source>
-        <translation>Параметры aircraft scatter</translation>
+        <translation>Параметры отражения от самолётов</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7237"/>
@@ -13823,7 +13823,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7974"/>
         <source>May I read them for aircraft scatter? &lt;b&gt;Read only&lt;/b&gt;, nothing is changed.</source>
-        <translation>Можно прочитать их для aircraft scatter? &lt;b&gt;Только чтение&lt;/b&gt;, ничего не изменяется.</translation>
+        <translation>Можно прочитать их для расчёта отражения от самолётов? &lt;b&gt;Только чтение&lt;/b&gt;, ничего не изменяется.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7979"/>
@@ -13843,7 +13843,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7982"/>
         <source>Do not use LIVETROPOVHF data: aircraft scatter keeps the smooth 4/3 earth (NBMODES&apos; own download of terrain and GFS is coming in the next versions).</source>
-        <translation>Не использовать данные LIVETROPOVHF: aircraft scatter остаётся на гладкой Земле 4/3 (собственная загрузка рельефа и GFS в NBMODES появится в следующих версиях).</translation>
+        <translation>Не использовать данные LIVETROPOVHF: расчёт отражения от самолётов остаётся на гладкой Земле 4/3 (собственная загрузка рельефа и GFS в NBMODES появится в следующих версиях).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7993"/>
@@ -14362,7 +14362,7 @@ UDP-сервер %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;О программе WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Открыть окно настроек (Alt: передать Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Показать сочетания клавиш (Alt: передать Tx3)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Очистить «Позывной DX», «QTH Локатор», сообщения Tx 1-4 (Alt: передать Tx4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Очистить «Позывной DX», «Локатор», сообщения Tx 1-4 (Alt: передать Tx4)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+F4   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Выйти из программы&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F5       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Показать специальные команды мыши (Alt: передать Tx5)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Открыть следующий файл в папке (Alt: переключить режим ответа на CQ)&lt;/td&gt;&lt;/tr&gt;
@@ -14385,10 +14385,10 @@ UDP-сервер %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Полное декодирование (оба окна)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Включить «Tx четный/1-й»&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Выключить «Tx четный/1-й»&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Стереть&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;«Очистить»&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Редактировать поле свободного текста&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Сформировать стандартные сообщения&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Остановить TX&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;«Стоп TX»&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Добавить позывной DX в список игнорируемых&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Найти позывной в базе, сформировать стандартные сообщения&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Монитор&lt;/td&gt;&lt;/tr&gt;
@@ -14535,7 +14535,7 @@ UDP-сервер %2:%3</translation>
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Декодированный текст:&lt;/td&gt;
-    &lt;td&gt;&lt;b&gt;Двойной клик&lt;/b&gt; — скопировать второй позывной в «Позывной DX», локатор в «QTH Локатор», сменить частоты Rx&lt;br/&gt;
+    &lt;td&gt;&lt;b&gt;Двойной клик&lt;/b&gt; — скопировать второй позывной в «Позывной DX», локатор в поле «Локатор», сменить частоты Rx&lt;br/&gt;
         и Tx на частоту декодированного сигнала и сформировать стандартные сообщения.&lt;br/&gt;
         Удерживайте &lt;b&gt;Alt&lt;/b&gt;, чтобы &lt;b&gt;двойной клик&lt;/b&gt; не включал Tx.&lt;br/&gt;
         Если отмечено &lt;b&gt;Удерживать частоту передачи&lt;/b&gt; или первый позывной в сообщении —&lt;br/&gt;
@@ -14594,18 +14594,18 @@ UDP-сервер %2:%3</translation>
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Кнопка «Очистить»:&lt;/td&gt;
-    &lt;td&gt;&lt;b&gt;Клик&lt;/b&gt; — очистить окно «Декодирование на частоте RX».&lt;br/&gt;
-        &lt;b&gt;Двойной клик&lt;/b&gt; — очистить окна «Декодирование на частоте RX» и «Декодирование в полосе обзора».&lt;br/&gt;
-        Если отмечено &lt;b&gt;Альтернативное поведение кнопки «Стереть»&lt;/b&gt;:&lt;br/&gt;
-        &lt;b&gt;Клик&lt;/b&gt; — очистить окно «Декодирование в полосе обзора».&lt;br/&gt;
-        &lt;b&gt;Правый клик&lt;/b&gt; — очистить окно «Декодирование на частоте RX».&lt;br/&gt;
-        &lt;b&gt;Двойной клик&lt;/b&gt; — очистить окна «Декодирование на частоте RX» и «Декодирование в полосе обзора».
+    &lt;td&gt;&lt;b&gt;Клик&lt;/b&gt; — очистить окно «Частота RX».&lt;br/&gt;
+        &lt;b&gt;Двойной клик&lt;/b&gt; — очистить окна «Частота RX» и «Активность диапазона».&lt;br/&gt;
+        Если отмечено &lt;b&gt;Альтернативное поведение кнопки «Очистить»&lt;/b&gt;:&lt;br/&gt;
+        &lt;b&gt;Клик&lt;/b&gt; — очистить окно «Активность диапазона».&lt;br/&gt;
+        &lt;b&gt;Правый клик&lt;/b&gt; — очистить окно «Частота RX».&lt;br/&gt;
+        &lt;b&gt;Двойной клик&lt;/b&gt; — очистить окна «Частота RX» и «Активность диапазона».
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Кнопка «Позывной DX»:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Клик&lt;/b&gt; — включить/выключить Wait &amp; Call.&lt;br/&gt;
-        &lt;b&gt;Правый клик&lt;/b&gt; — очистить «Позывной DX», «QTH Локатор» и стандартные сообщения.
+        &lt;b&gt;Правый клик&lt;/b&gt; — очистить «Позывной DX», «Локатор» и стандартные сообщения.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
@@ -18497,7 +18497,7 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="712"/>
         <source>Alternate Erase button behavior</source>
-        <translation>Альтернативное поведение кнопки «Стереть»</translation>
+        <translation>Альтернативное поведение кнопки «Очистить»</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="730"/>
@@ -20204,12 +20204,12 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;При выходе не сохранять «Позывной DX» и «QTH Локатор»: при следующем запуске они будут пустыми. Смена конфигурации перезапускает программу, поэтому они очищаются и в этом случае.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;При выходе не сохранять «Позывной DX» и «Локатор»: при следующем запуске они будут пустыми. Смена конфигурации перезапускает программу, поэтому они очищаются и в этом случае.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation>Очищать «Позывной DX» и «QTH Локатор» при выходе</translation>
+        <translation>Очищать «Позывной DX» и «Локатор» при выходе</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
@@ -20817,7 +20817,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
         <location filename="../Configuration.ui" line="5137"/>
         <location filename="../Configuration.ui" line="5140"/>
         <source>DX Call or DX Grid in message</source>
-        <translation>«Позывной DX» или «QTH Локатор» в сообщении</translation>
+        <translation>«Позывной DX» или «Локатор» в сообщении</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5187"/>
@@ -20932,7 +20932,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="5466"/>
         <source>Filters for the Band Activity window</source>
-        <translation>Фильтры окна «Активность на диапазоне»</translation>
+        <translation>Фильтры окна «Активность диапазона»</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5504"/>
@@ -22282,7 +22282,7 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Fake It</source>
-        <translation>Имитация</translation>
+        <translation>Fake It</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
@@ -22372,7 +22372,7 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="456"/>
         <source>this model is not in the NBMODES radio list: choose it by hand in Settings › Radio</source>
-        <translation>этой модели нет в списке трансиверов NBMODES: выберите её вручную в Настройки › Трансивер</translation>
+        <translation>этой модели нет в списке трансиверов NBMODES: выберите её вручную в Настройки › Радио</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="462"/>
@@ -22416,7 +22416,7 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="528"/>
         <source>Handshake</source>
-        <translation>Квитирование</translation>
+        <translation>Управление потоком</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="536"/>
@@ -22438,7 +22438,7 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="565"/>
         <source>Split operation</source>
-        <translation>Работа в режиме Split</translation>
+        <translation>Разнос частот VFO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="579"/>
@@ -22546,7 +22546,7 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="776"/>
         <source>MSHV has its own radio list: choose the model by hand in Settings › Radio</source>
-        <translation>У MSHV свой список трансиверов: выберите модель вручную в Настройки › Трансивер</translation>
+        <translation>У MSHV свой список трансиверов: выберите модель вручную в Настройки › Радио</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="781"/>
@@ -22795,7 +22795,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation>Двойной щелчок: перестроить трансивер туда и вписать позывной в поле «Позывной DX» · правый щелчок: спот в DX cluster</translation>
+        <translation>Двойной щелчок: перестроить трансивер туда и вписать позывной в поле «Позывной DX» · правый щелчок: спот в DX-кластер</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
@@ -22850,7 +22850,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="208"/>
         <source>Spot %1 to the DX cluster…</source>
-        <translation>Спот %1 в DX cluster…</translation>
+        <translation>Спот %1 в DX-кластер…</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="210"/>
