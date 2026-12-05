@@ -12683,6 +12683,13 @@ Suffissi di tipo 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
         <translation>Dove stanno le pillole di bande e modi: in alto oppure in colonna sul bordo destro (non tutte e due)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1130"/>
+        <source>Drag to make the Status / Queues / Decode column narrower or wider.
+Double-click: back to the automatic width.</source>
+        <translation>Trascina per stringere o allargare la colonna Stato / Code e liste / Decodifica.
+Doppio clic: di nuovo la larghezza automatica.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2119"/>
         <source>Main window arrangement</source>
         <translation>Disposizione finestra</translation>

@@ -57,6 +57,9 @@ namespace nbm
     QList<QList<QPushButton *>> bandGroups () const {return bandGroups_;}
     // larghezze della colonna rifatte (dopo che il programma ha rimisurato le pillole delle bande)
     void refreshSideWidths () {if (side_) applySideWidths ();}   // in alto le misura nbmFitBandPill
+    // IC8TEM-Claude (5/12, colonna destra): colore dei collegamenti «Scegli modi e bande» / «Modi: Vista ›»
+    // dal tema (il grigio fisso #5f6b7a non si leggeva sui temi scuri); vuoto = grigio di sempre
+    void setLinkColor (QString const& color);
   protected:
     bool eventFilter (QObject *, QEvent *) override;
   private:
@@ -73,7 +76,8 @@ namespace nbm
     QPushButton * msButton_ {nullptr};
     QLabel * bandHint_ {nullptr};
     QLabel * modeHint_ {nullptr};
-    QString modeHintText_;
+    QString linkColor_ {"#5f6b7a"};   // IC8TEM-Claude (5/12, colonna destra)
+    QString modeHintHtml (bool side) const;
     QList<QWidget *> separators_;
     QList<QLabel *> stripLabels_;
     bool side_ {false};

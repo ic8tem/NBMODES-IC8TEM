@@ -2180,6 +2180,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
         bars->addModeGroup (QList<MI> {{"PI4", nullptr}, {"WSPR", ui->actionWSPR}, {"Echo", ui->actionEcho}});
         // pulsanti dei modi scelti dall'utente, come i Mode Switcher Buttons di MSHV (1/12)
         bars->addModeHint ();
+        bars->setLinkColor (nbm::themeColor (m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString (), "muted"));   // IC8TEM-Claude (5/12, colonna destra)
         bars->setHiddenModes (m_settings->value ("NBM/HiddenModes").toStringList ());
         bars->setHiddenBands (m_settings->value ("NBM/HiddenBands").toStringList ());   // IC8TEM-Claude (4/12)
         connect (bars, &nbm::TopBars::openModeSettings, this, [this] {nbmModeButtonsDialog ();});
@@ -2745,6 +2746,8 @@ void MainWindow::applyApplicationStyle (QFont const& font, bool dark)
   ui->outAttenuation->setProperty ("wsjtxDarkStyle", dark);
   if (qApp->styleSheet () != styleSheet) qApp->setStyleSheet (styleSheet);
   m_useDarkStyle = dark;
+  // IC8TEM-Claude (5/12, colonna destra): collegamenti delle fasce Modo/Banda col colore del tema
+  if (auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ())) bars->setLinkColor (nbm::themeColor (nbmTheme, "muted"));
   m_wideGraph->setDarkStyle (dark);
   ui->tabWidget->setTabShape (dark ? QTabWidget::Rounded : QTabWidget::Triangular);
   check_button_color ();

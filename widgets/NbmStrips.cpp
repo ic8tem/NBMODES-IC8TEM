@@ -201,8 +201,7 @@ namespace nbm
     hint->setCursor (Qt::PointingHandCursor);
     hint->setToolTip (tr ("Choose which mode buttons appear here (like the Mode Switcher Buttons of MSHV).\n"
                           "Click, or View › Mode buttons."));
-    modeHintText_ = QString {"<a href='modes' style='color:#5f6b7a'>⚙ %1</a>"}.arg (tr ("Modes: View › Mode buttons").toHtmlEscaped ());
-    hint->setText (modeHintText_);
+    hint->setText (modeHintHtml (side_));
     connect (hint, &QLabel::linkActivated, this, [this] (QString const&) {Q_EMIT openModeSettings ();});
     modes_->insertWidget (modes_->count () - 1, hint);
     modeHint_ = hint;
@@ -300,8 +299,25 @@ namespace nbm
 
   QString TopBars::bandHintText () const
   {
-    return QString {"<a href='bands' style='color:#5f6b7a'>⚙ %1</a>"}
-      .arg (tr ("Bands: View › VHF / UHF Buttons · frequencies: File › Settings › Frequencies").toHtmlEscaped ());
+    return QString {"<a href='bands' style='color:%1'>⚙ %2</a>"}
+      .arg (linkColor_, tr ("Bands: View › VHF / UHF Buttons · frequencies: File › Settings › Frequencies").toHtmlEscaped ());
+  }
+
+  // IC8TEM-Claude (5/12, colonna destra): in alto «Modi: Vista › Pulsanti dei modi», in colonna il testo
+  // corto «Scegli modi e bande»; colore dal tema (setLinkColor)
+  QString TopBars::modeHintHtml (bool side) const
+  {
+    return QString {"<a href='modes' style='color:%1'>⚙ %2</a>"}
+      .arg (linkColor_, (side ? tr ("Choose modes and bands") : tr ("Modes: View › Mode buttons")).toHtmlEscaped ());
+  }
+
+  void TopBars::setLinkColor (QString const& color)
+  {
+    QString const c = color.isEmpty () ? QStringLiteral ("#5f6b7a") : color;
+    if (c == linkColor_) return;
+    linkColor_ = c;
+    if (modeHint_) modeHint_->setText (modeHintHtml (side_));
+    if (bandHint_ && !wspr_) bandHint_->setText (bandHintText ());
   }
 
   void TopBars::setHiddenBands (QStringList const& objectNames)
@@ -332,8 +348,7 @@ namespace nbm
         // IC8TEM-Claude (4/12, layout 1.3.13): sugli schermi bassi (fascia compatta) niente riga del collegamento
         modeHint_->setVisible (side || !property ("nbmCompact").toBool ());
         modeHint_->setWordWrap (side);
-        modeHint_->setText (side ? QString {"<a href='modes' style='color:#5f6b7a'>⚙ %1</a>"}.arg (tr ("Choose modes and bands").toHtmlEscaped ())
-                                 : modeHintText_);
+        modeHint_->setText (modeHintHtml (side));
       }
     if (bandHint_) bandHint_->setVisible (!side && !property ("nbmCompact").toBool ());
     for (auto * l : {modes_, bands_})
@@ -364,10 +379,22 @@ namespace nbm
         for (auto * b : pills) b->setFixedWidth (col);
         // «Modo» e «Banda» su una riga da soli, sopra le loro pillole
         for (auto * lab : stripLabels_) lab->setMinimumWidth (col);
+        // IC8TEM-Claude (5/12, colonna destra): «Scegli modi e bande» va a capo dentro la colonna (prima
+        // usciva a destra e «e» restava tagliata): larga quanto le pillole, alta quanto serve
+        if (modeHint_)
+          {
+            modeHint_->setFixedWidth (col);
+            modeHint_->setFixedHeight (modeHint_->heightForWidth (col));
+          }
         setFixedWidth (col + 16);
       }
     else
       {
+        if (modeHint_)
+          {
+            modeHint_->setMinimumSize (0, 0);
+            modeHint_->setMaximumSize (QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
+          }
         for (auto * lab : stripLabels_) lab->setMinimumWidth (48);
         setMinimumWidth (0);
         setMaximumWidth (QWIDGETSIZE_MAX);

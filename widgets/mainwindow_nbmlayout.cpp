@@ -368,6 +368,8 @@ struct MainWindow::NbmMockup
   QPointer<QWidget> qsoTop;
   QPointer<QScrollArea> qsoScroll;          // IC8TEM-Claude (4/12, layout 1.3.13): parte alta della scheda, scorre in verticale
   QPointer<QScrollArea> asideScroll;        // colonna Stato/Code/Decodifica, scorre in verticale
+  QPointer<QSplitter> bodySplit;            // IC8TEM-Claude (5/12, colonna destra): parte principale | colonna delle schede
+  QPointer<QWidget> body;                   // corpo della finestra (margini compatti)
   QPointer<QListWidget> pileupList;
   QPointer<QLabel> pileupNote;
   QPointer<QWidget> listsCard;
@@ -672,6 +674,126 @@ namespace
     }
     int minH_;
     bool pending_ {false};
+  };
+
+  // IC8TEM-Claude (5/12, colonna destra): maniglia fra la parte principale e la colonna delle schede.
+  // Una barretta di 4 px al centro dello spazio di 16 px fra le colonne, stessi colori della maniglia fra
+  // i pannelli delle decodifiche (si vede sui temi chiari e scuri), blu sotto il mouse; doppio clic =
+  // larghezza automatica.
+  class NbmBodyHandle final : public QSplitterHandle
+  {
+  public:
+    NbmBodyHandle (Qt::Orientation o, QSplitter * parent, std::function<void ()> onDouble)
+      : QSplitterHandle {o, parent}, onDouble_ {std::move (onDouble)}
+    {
+      setAttribute (Qt::WA_Hover);
+    }
+  protected:
+    void paintEvent (QPaintEvent *) override
+    {
+      QPainter p {this};
+      p.setRenderHint (QPainter::Antialiasing);
+      p.setPen (Qt::NoPen);
+      p.setBrush (hot_ || pressed_ ? QColor {0x1F, 0x6F, 0xD1} : QColor {0x9A, 0xA8, 0xC0});
+      qreal const bw = 4;
+      p.drawRoundedRect (QRectF {(width () - bw) / 2., 0., bw, qreal (height ())}, 2., 2.);
+    }
+    bool event (QEvent * e) override
+    {
+      if (e->type () == QEvent::HoverEnter || e->type () == QEvent::HoverLeave)
+        {
+          hot_ = e->type () == QEvent::HoverEnter;
+          update ();
+        }
+      return QSplitterHandle::event (e);
+    }
+    void mousePressEvent (QMouseEvent * e) override {pressed_ = true; update (); QSplitterHandle::mousePressEvent (e);}
+    void mouseReleaseEvent (QMouseEvent * e) override {pressed_ = false; update (); QSplitterHandle::mouseReleaseEvent (e);}
+    void mouseDoubleClickEvent (QMouseEvent *) override {if (onDouble_) onDouble_ ();}
+  private:
+    std::function<void ()> onDouble_;
+    bool hot_ {false};
+    bool pressed_ {false};
+  };
+
+  // IC8TEM-Claude (5/12, colonna destra, richiesta IC8TEM): divisore del corpo della finestra, a sinistra
+  // la parte principale (pannelli delle decodifiche e scheda dei comandi), a destra la colonna Stato / Code
+  // e liste / Decodifica. Trascinando la maniglia la colonna si stringe o si allarga; la larghezza scelta
+  // resta (NBM/Layout/AsideWidth, 0 = automatica). Automatica = come prima: un quarto del corpo, fra 310 e
+  // 400 px di contenuto. Limiti: mai sotto il minimo del contenuto (schede
+  // leggibili, tendine intere), mai oltre il massimo della colonna (640 px) ne' oltre quanto lascia alla
+  // parte principale la sua disposizione piu' stretta. La disposizione (nbmFitMainArrangement) guarda la
+  // larghezza che resta alla parte principale e non sposta mai questa maniglia: niente tira e molla.
+  // Il trascinamento mostra solo la linea (opaqueResize false): la finestra si ridispone una volta sola,
+  // al rilascio, anche sui PC vecchi.
+  class NbmBodySplitter final : public QSplitter
+  {
+  public:
+    explicit NbmBodySplitter (QWidget * parent) : QSplitter {Qt::Horizontal, parent}
+    {
+      setObjectName ("nbmBodySplit");
+      setChildrenCollapsible (false);
+      setOpaqueResize (false);
+      setHandleWidth (16);
+      connect (this, &QSplitter::splitterMoved, this, [this] (int, int) {
+          if (count () < 2) return;
+          // un clic senza trascinare (anche il primo del doppio clic) rilascia la maniglia dov'era: non e'
+          // una scelta, la larghezza automatica resta automatica
+          int const w = sizes ().value (1);
+          if (w <= 0 || w == last_) return;
+          user_ = w;
+          apply ();
+          if (onUser) onUser (user_, last_);
+        });
+    }
+    std::function<void (int user, int applied)> onUser;   // l'operatore ha scelto (0 = automatica)
+    QString handleTip;
+    int userWidth () const {return user_;}
+    int appliedWidth () const {return last_;}
+    void setUserWidth (int w) {user_ = std::max (0, w); apply ();}
+    // limiti della colonna destra (per il registro): minimo del contenuto e massimo
+    int asideMin () const {auto * a = widget (1); return a ? std::max (a->minimumWidth (), a->minimumSizeHint ().width ()) : 0;}
+    int asideMax () const {auto * a = widget (1); return a ? std::max (asideMin (), a->maximumWidth ()) : 0;}
+    void apply ()
+    {
+      if (count () < 2) return;
+      auto * left = widget (0);
+      auto * aside = widget (1);
+      if (!left || !aside || aside->isHidden ()) return;
+      int const total = contentsRect ().width () - handleWidth ();
+      if (total <= 0) return;
+      int const lo = asideMin ();
+      int const hi = asideMax ();
+      int const leftMin = std::max (left->minimumWidth (), left->minimumSizeHint ().width ());
+      int want = user_ > 0 ? user_ : std::min (std::max (total / 4, autoMin_), autoMax_);
+      want = std::max (lo, std::min (want, hi));
+      want = std::max (lo, std::min (want, total - leftMin));   // la parte principale tiene il suo minimo
+      auto const s = sizes ();
+      if (s.value (1) != want || s.value (0) != total - want) setSizes ({total - want, want});
+      last_ = want;
+    }
+    void setAutoRange (int lo, int hi) {autoMin_ = lo; autoMax_ = hi;}
+  protected:
+    void resizeEvent (QResizeEvent * e) override
+    {
+      QSplitter::resizeEvent (e);
+      apply ();
+    }
+    QSplitterHandle * createHandle () override
+    {
+      auto * h = new NbmBodyHandle {orientation (), this, [this] {
+          user_ = 0;
+          apply ();
+          if (onUser) onUser (0, last_);
+        }};
+      h->setToolTip (handleTip);
+      return h;
+    }
+  private:
+    int user_ {0};
+    int last_ {0};
+    int autoMin_ {310};
+    int autoMax_ {400};
   };
 
   // IC8TEM-Claude (4/12, layout 1.3.13): riquadro che scorre SOLO in orizzontale, per la riga dei pulsanti
@@ -1001,6 +1123,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   auto * bodyLayout = new QHBoxLayout {body};
   bodyLayout->setContentsMargins (16, 12, 16, 12);
   bodyLayout->setSpacing (16);
+  mk.body = body;
+  // IC8TEM-Claude (5/12, colonna destra): parte principale e colonna delle schede in un divisore con la
+  // maniglia da trascinare (lo spazio di 16 px fra le due colonne e' la maniglia)
+  auto * bodySplit = new NbmBodySplitter {body};
+  bodySplit->handleTip = tr ("Drag to make the Status / Queues / Decode column narrower or wider.\n"
+                             "Double-click: back to the automatic width.");
+  mk.bodySplit = bodySplit;
   auto * left = new NbmLeftColumn {body};   // IC8TEM-Claude (4/12, layout 1.3.12 corretto): minimo solo suggerito
   auto * leftLayout = new QVBoxLayout {left};
   mk.leftLayout = leftLayout;
@@ -1983,13 +2112,19 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // IC8TEM-Claude (4/12, layout banda a tutta altezza): la scheda nasce qui (disposizione classica);
   // alla prima misura della finestra nbmFitMainArrangement la porta sotto la Frequenza RX se c'e' posto
   leftLayout->addWidget (qso, 0);
-  bodyLayout->addWidget (left, 3);
+  bodySplit->addWidget (left);   // IC8TEM-Claude (5/12, colonna destra): prima bodyLayout->addWidget (left, 3)
+  bodySplit->setStretchFactor (0, 1);   // la parte principale prende le variazioni della finestra
+  bodyLayout->addWidget (bodySplit, 1);
 
   // ---------------------------------------------------------------- colonna destra
   auto * aside = new QWidget {body};
   mk.aside = aside;
-  aside->setMinimumWidth (310);
-  aside->setMaximumWidth (400);
+  // IC8TEM-Claude (5/12, colonna destra): 260 come dopo un passaggio da WSPR (nbmRefreshWspr), non 310: il
+  // minimo vero lo da' il contenuto (caselle di Decodifica, ~290 px), cosi' la maniglia stringe fin li'
+  aside->setMinimumWidth (260);
+  // IC8TEM-Claude (5/12, colonna destra): fino a 640 px se l'operatore la allarga con la maniglia
+  // (in automatico resta al massimo 400 px, NbmBodySplitter)
+  aside->setMaximumWidth (640);
   auto * asideLayout = new QVBoxLayout {aside};
   mk.asideLayout = asideLayout;
   asideLayout->setContentsMargins (0, 0, 0, 0);
@@ -2536,7 +2671,22 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     asideScroll->setContent (aside);
     asideScroll->setMaximumWidth (aside->maximumWidth () + asideScroll->barWidth ());
     mk.asideScroll = asideScroll;
-    bodyLayout->addWidget (asideScroll, 1);
+    // IC8TEM-Claude (5/12, colonna destra): secondo pannello del divisore del corpo; larghezza automatica
+    // come prima (400 px di contenuto al massimo), oppure quella scelta trascinando la maniglia
+    bodySplit->addWidget (asideScroll);
+    bodySplit->setStretchFactor (1, 0);
+    bodySplit->setAutoRange (310 + asideScroll->barWidth (), 400 + asideScroll->barWidth ());
+    bodySplit->setUserWidth (m_settings->value ("NBM/Layout/AsideWidth", 0).toInt ());
+    if (bodySplit->userWidth () > 0)
+      LOG_INFO ("Disposizione finestra: colonna Stato/Code/Decodifica scelta dall'operatore, " << bodySplit->userWidth () << " px");
+    bodySplit->onUser = [this, bodySplit] (int user, int applied) {
+        if (user > 0) m_settings->setValue ("NBM/Layout/AsideWidth", user);
+        else m_settings->remove ("NBM/Layout/AsideWidth");
+        LOG_INFO ("Disposizione finestra: colonna Stato/Code/Decodifica "
+                  << (user > 0 ? "scelta trascinando la maniglia" : "di nuovo automatica (doppio clic)")
+                  << ", larga " << applied << " px (minimo " << bodySplit->asideMin () << ", massimo "
+                  << bodySplit->asideMax () << "), parte principale " << bodySplit->sizes ().value (0) << " px");
+      };
   }
 
   // ---------------------------------------------------------------- layout B: bande e modi a destra
@@ -2563,6 +2713,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     sl->setSpacing (0);
     sl->addStretch (1);              // le fasce entrano in cima (indice 0), sotto resta lo spazio
     pillScroll->setWidget (m_nbmPillStrip);
+    // IC8TEM-Claude (5/12, colonna destra): setWidget accende il riempimento dello sfondo col colore della
+    // finestra di Qt (chiaro): sui temi scuri la colonna delle pillole restava bianca. Senza riempimento
+    // si vede il fondo del tema, come sotto le fasce in alto.
+    m_nbmPillStrip->setAutoFillBackground (false);
     bodyLayout->addWidget (pillScroll, 0);
 
     m_nbmLayoutSideAct = new QAction {tr ("Bands and modes on the right"), this};
@@ -3432,6 +3586,12 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                     << m_nbmMock->qsoCard->width () << " (min " << m_nbmMock->needs[0] << "/" << m_nbmMock->needs[1] << "/"
                     << m_nbmMock->needs[2] << "/" << m_nbmMock->needs[3] << "), disposizione " << m_nbmMock->tier << " compattazione " << m_nbmMock->compact
                     << " variante " << m_nbmMock->tall << (m_nbmMock->overflow ? " (scorre anche in orizzontale)" : ""));
+        // IC8TEM-Claude (5/12, colonna destra): larghezza della colonna Stato/Code/Decodifica
+        if (auto * bs = dynamic_cast<NbmBodySplitter *> (m_nbmMock->bodySplit.data ()))
+          LOG_INFO ("LAYOUTDBG colonna destra " << bs->sizes ().value (1) << " px (scelta " << bs->userWidth () << ", minimo "
+                    << bs->asideMin () << ", massimo " << bs->asideMax () << ", contenuto min "
+                    << (m_nbmMock->aside ? m_nbmMock->aside->minimumSizeHint ().width () : 0) << "), parte principale "
+                    << bs->sizes ().value (0) << " px");
         // IC8TEM-Claude (5/12, scelta disposizione): voci del menu e minimo vero del pannello Attivita' di banda
         if (auto * band = ui->decodes_splitter->widget (0))
           LOG_INFO ("LAYOUTDBG menu disposizione: «" << (m_nbmMock->arrBandAct ? m_nbmMock->arrBandAct->text () : QString {})
@@ -4068,6 +4228,9 @@ void MainWindow::nbmFitMainArrangementSoon ()
       if (!m_nbmMock) return;
       m_nbmMock->fitPending = false;
       nbmFitMainArrangement ();
+      // IC8TEM-Claude (5/12, colonna destra): il minimo della parte principale puo' essere cambiato (modo,
+      // carattere): la colonna destra torna alla larghezza scelta o automatica, se ora c'e' posto
+      if (auto * bs = dynamic_cast<NbmBodySplitter *> (m_nbmMock->bodySplit.data ())) bs->apply ();
     });
 }
 
@@ -4107,7 +4270,8 @@ void MainWindow::nbmFitMainArrangement ()
   bool const compactBars = lowScreen || height () < 820;
   if (mk.bars && mk.bars->property ("nbmCompact").toBool () != compactBars) mk.bars->setCompact (compactBars);
   // ... e margini/spaziature del corpo piu' stretti (circa 20 px)
-  if (auto * bl = left->parentWidget () ? qobject_cast<QBoxLayout *> (left->parentWidget ()->layout ()) : nullptr)
+  // IC8TEM-Claude (5/12, colonna destra): la colonna sinistra ora sta nel divisore del corpo (mk.body)
+  if (auto * bl = mk.body ? qobject_cast<QBoxLayout *> (mk.body->layout ()) : nullptr)
     {
       QMargins const bm = compactBars ? QMargins {12, 6, 12, 6} : QMargins {16, 12, 16, 12};
       if (bl->contentsMargins () != bm) bl->setContentsMargins (bm);
@@ -5820,6 +5984,9 @@ void MainWindow::nbmRefreshWspr ()
       if (mk.infoRowW) mk.infoRowW->setVisible (!wspr);   // IC8TEM-Claude (4/12, layout 1.3.13): info e Tx1-Tx6 sempre nella riga in alto
       if (mk.aside) mk.aside->setMinimumWidth (wspr ? 340 : 260);
       if (mk.asideScroll) mk.asideScroll->updateGeometry ();   // IC8TEM-Claude (4/12, layout 1.3.13)
+      // IC8TEM-Claude (5/12, colonna destra): nuovo minimo della colonna, larghezza ricontrollata
+      if (auto * bs = dynamic_cast<NbmBodySplitter *> (mk.bodySplit.data ()))
+        QTimer::singleShot (0, bs, [bs] {bs->apply ();});
       if (mk.qsoScroll) mk.qsoScroll->setVisible (!wspr);   // in WSPR la parte alta della scheda (info, Tx, comandi) non c'e'
       if (mk.rxGain) mk.rxGain->setMinimumWidth (wspr ? 80 : 90);   // opzione 3: larghezza minima, non fissa; IC8TEM-Claude (4/12, layout 1.3.12 corretto): 90 come all'avvio, non 110
       ui->pbTxNext->setMinimumWidth (ui->pbTxNext->fontMetrics ().horizontalAdvance (ui->pbTxNext->text ()) + 48);
