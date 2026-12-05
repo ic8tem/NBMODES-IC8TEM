@@ -7,8 +7,6 @@
 #ifndef NBM_WIDE_WATCH_HPP
 #define NBM_WIDE_WATCH_HPP
 
-#include "widgets/NbmStationRole.hpp"
-
 #include <QPointer>
 #include <QQueue>
 #include <QVector>
@@ -64,8 +62,7 @@ namespace nbm
     bool rowInfo (QTableWidget * t, int r, RowInfo& out) const;
     void contextMenu (QTableWidget * t, QPoint const& p);
     void updateHeard (QString const& call, QString const& grid, QString const& band, QString const& country,
-                      bool newDxcc, bool newBand, QString const& utc, double dialHz, int audio, int db, QString const& mode,
-                      StationRole role);
+                      bool newDxcc, bool newBand, QString const& utc, double dialHz, int audio, int db, QString const& mode);
     // IC8TEM-Claude (4/12, T2): la dial e il modo del canale si fissano quando il periodo entra in coda; un Apply
     // durante la decodifica cambia dials_ e mode_, ma le decodifiche in corso restano del canale e del modo veri
     struct Job {int index; QString utc; QVector<short> samples; float x[4] {1, 0, 0, 0}; double p {0.5}; double dialHz {0}; QString mode;};
@@ -93,7 +90,6 @@ namespace nbm
     QComboBox * modeBox_;
     QLabel * status_;
     int decodes_ {0};
-    StationRoleTracker roles_;   // IC8TEM-Claude (5/12, T4): CQ/TEST/UP/QSO per nominativo e banda, 10 minuti
   };
 }
 

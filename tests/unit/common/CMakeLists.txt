@@ -639,13 +639,6 @@ target_link_libraries (test_nbm_rtltcp Qt5::Network Qt5::Test)
 add_test (NAME test_nbm_rtltcp COMMAND test_nbm_rtltcp)
 set_tests_properties (test_nbm_rtltcp PROPERTIES TIMEOUT 60)
 
-# IC8TEM-Claude (5/12, T4): ruolo della stazione CQ/TEST/UP/QSO dai messaggi FT8/FT4 (idea VKVSkimmer)
-add_executable (test_nbm_station_role test_nbm_station_role.cpp)
-target_include_directories (test_nbm_station_role PRIVATE ${CMAKE_SOURCE_DIR})
-target_link_libraries (test_nbm_station_role Qt5::Test)
-add_test (NAME test_nbm_station_role COMMAND test_nbm_station_role)
-set_tests_properties (test_nbm_station_role PROPERTIES TIMEOUT 30)
-
 # IC8TEM-Claude (5/12, filtro a priori): marca AP, mittente, risposta PSKReporter in scatola e stati
 # trattenuta/confermata/dubbia con orologio finto (niente rete ne' decoder)
 add_executable (test_nbm_ap_filter test_nbm_ap_filter.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmApFilter.cpp)
