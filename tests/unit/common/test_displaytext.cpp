@@ -444,7 +444,14 @@ private slots:
     display.set_configuration (configuration_.get ());
     QVERIFY (display.displayDecodedText (DecodedText {"060522 -10  0.3  815 ~  K1ABC VK2XYZ -12 a1"},
                                          "W1AAA", "FT4", true, logbook, "20m"));
-    QVERIFY (lastBlockOf (display).block ().text ().contains (" a1"));
+    // IC8TEM-Claude (5/12, test_displaytext): la sigla AP sta nella parte aggiunta della riga, che
+    // leftJustifyAppendage apre con uno spazio non separabile (QChar::Nbsp, segnaposto usato dal
+    // doppio clic per riconoscere l'inizio delle aggiunte; anche WSJT-X originale fa cosi'): nel
+    // testo del blocco prima di «a1» c'e' U+00A0, non uno spazio normale. A video e' uno spazio.
+    // La prova cercava " a1" con lo spazio normale e falliva da quando e' nata (ea5d42fa8), con la
+    // sigla correttamente visibile: si controlla che «a1» ci sia come parola a se', dopo lo spazio
+    // non separabile.
+    QVERIFY (lastBlockOf (display).block ().text ().contains (QString {QChar::Nbsp} + QStringLiteral ("a1")));
     style.hideHint = true;
     QVERIFY (display.displayDecodedText (DecodedText {"060537 -10  0.3  815 ~  K1ABC VK2XYZ -12 a1"},
                                          "W1AAA", "FT4", true, logbook, "20m"));
