@@ -50,6 +50,7 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 |---|---|---|---|---|
 | MSK144 «tutti i ping» | mskrtd: ogni ping con SNR diverso, come MSHV | 1.3.0 | sì | — |
 | MSK144 doppia passata | (W)/(M)/(WM) WSJT-X+MSHV, fusione a tolleranza | 1.3.0-local (46f048a) e successive | sì | — |
+| MS-dB | doppia passata: dB di MSHV riportati sulla scala WSJT-X (tabella misurata con il banco offline nbm_msk144_dbcal su 244 ping: scarto rms 3,4 dB invece di 8,7); le righe (WM) tengono dB, T e DF di WSJT-X; doppia passata spenta = nessun cambiamento | build dopo il 5/12 | sì | — |
 | Modi MS via MSHV | FSK441/JTMS/JT6M/ISCAT (decoder unico MSHV, tutti i ping nativi) | runtime | sì | — |
 | AGC −60 / attenuazione RX per banda | slider per banda | 1.3.0 | sì | — |
 | EME Trx per banda | temp. rumore regolabile nel Dgrd nativo | 1.3.0 | sì (EME) | — |

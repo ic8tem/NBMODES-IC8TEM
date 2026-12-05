@@ -32,6 +32,35 @@ namespace nbm
     void release ();                          // libera il decoder (cambio a un modo non MSHV)
     static std::vector<int> resample12kTo11025 (short const * x, int n);
 
+    // IC8TEM-Claude (5/12, MS-dB): dB MSK144 di MSHV -> scala di WSJT-X, per la doppia passata.
+    // MSHV (detectmsk144, decoder del periodo) da' il dB a passi di 2 tra -4 e +24: 6*log10(metrica)-9,
+    // con la metrica di rivelazione divisa per il suo 25-esimo percentile sul periodo (il quarto piu'
+    // quieto), oppure, se i candidati sono pochi, il rapporto picco/media dei toni nella finestra di 72 ms.
+    // mskrtd di WSJT-X lo misura rispetto al rumore dei blocchi senza decodifica (-8..+24).
+    // Tabella dalla misura offline nbm_msk144_dbcal (tools/mshv_ms/msk144_dbcal.cpp) su 244 ping in
+    // comune: 242 periodi simulati con un solo ping (msk144sim, larghezze 0,02-0,15 s, SNR -8..+24 dB,
+    // 3-13 posizioni nel periodo) e 2 periodi reali (samples/MSK144). Mediana del dB WSJT-X per ogni
+    // dB MSHV, resa monotona: scarto rms 3,4 dB (8,7 dB senza correzione), 89% entro +-4 dB.
+    // -4 (il minimo di MSHV) va a 0 e non alla mediana 2: una riga solo MSHV e' quasi sempre un ping al
+    // limite per WSJT-X (sui ping singoli WSJT-X decodifica segnali 2-4 dB piu' deboli di MSHV).
+    // Limite noto: se il segnale occupa quasi tutto il periodo (14 ping sovrapposti di msk144sim, cioe'
+    // un segnale quasi continuo) MSHV sta solo 3-5 dB sotto WSJT-X e la tabella corregge ~2 dB di troppo
+    // (scarto rms 4,8 dB contro 7,5 senza correzione): anche li' resta meglio che non correggere.
+    static int msk144DbToWsjtx (int dbMshv)
+    {
+      static int const tab[] {0, 4, 9, 12, 15, 16, 17, 19, 20, 21, 22, 24, 24, 24, 24};   // MSHV -4, -2, ..., +24
+      int const n = int (sizeof tab / sizeof tab[0]);
+      if (dbMshv <= -4) return tab[0];
+      if (dbMshv >= 24) return tab[n - 1];
+      // il decoder del periodo da' solo valori pari; un dispari (non previsto) va a meta' tra i due gradini
+      int const i = (dbMshv + 4) / 2;
+      return (dbMshv % 2) ? (tab[i] + tab[i + 1] + 1) / 2 : tab[i];
+    }
+    static char const * msk144DbCalibrationText ()
+    {
+      return "tabella MSHV -4/-2/0/2/4/6/8/10/12/14/16/18/20+ -> 0/4/9/12/15/16/17/19/20/21/22/24/24 dB";
+    }
+
     // utc, t (s), durata (ms), dB, DF (Hz), messaggio
     Q_SIGNAL void decoded (QString const& utc, double t, int ms, int db, int df, QString const& message, bool picked);
     Q_SIGNAL void finished ();               // fine di una decodifica (per mettere in fila piu' periodi o canali)

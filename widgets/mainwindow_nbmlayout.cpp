@@ -3319,7 +3319,22 @@ void MainWindow::nbmShowMsDisplaySoon ()
             m_nbmMshv->decodePeriod (p.samples.constData (), p.samples.size (), p.utc);
         });
       connect (m_nbmMshv, &nbm::MshvEngine::decoded, this,
-               [this] (QString const& utc, double t, int ms, int db, int df, QString const& msg, bool picked) {
+               [this] (QString const& utc, double t, int ms, int dbIn, int df, QString const& msg, bool picked) {
+          // IC8TEM-Claude (5/12, MS-dB): con la doppia passata MSK144 il dB di MSHV si riporta sulla scala di
+          // WSJT-X (misura offline nbm_msk144_dbcal), cosi' Band activity, display MS, PSK Reporter e i rapporti
+          // inviati usano una sola scala. Doppia passata spenta o altri modi MSHV: dB invariato.
+          int db = dbIn;
+          if (m_nbmMsk144Dual && m_mode == "MSK144" && m_nbmMshv->mode () == "MSK144")
+            {
+              db = nbm::MshvEngine::msk144DbToWsjtx (dbIn);
+              static bool logged = false;
+              if (!logged)
+                {
+                  logged = true;
+                  LOG_INFO ("Doppia passata MSK144: i dB di MSHV si riportano sulla scala di WSJT-X ("
+                            << nbm::MshvEngine::msk144DbCalibrationText () << "); le righe (WM) tengono il dB di WSJT-X");
+                }
+            }
           nbm::PingDecode d;
           d.utc = utc;
           d.t = t;
@@ -3339,7 +3354,8 @@ void MainWindow::nbmShowMsDisplaySoon ()
               nbmFastDecodeLine (line, 'M');   // provenienza MSHV (doppia passata MSK144)
               m_nbmFastModeLabel.clear ();
             }
-          LOG_INFO ("Display MS, " << m_nbmMshv->mode () << ": " << utc << ' ' << t << " s " << db << " dB " << ms << " ms " << msg);
+          LOG_INFO ("Display MS, " << m_nbmMshv->mode () << ": " << utc << ' ' << t << " s " << db << " dB "
+                    << (db != dbIn ? QStringLiteral ("(MSHV %1) ").arg (dbIn) : QString {}) << ms << " ms " << msg);
         });
       m_nbmPing->setAuto (m_settings->value ("NBM/MsAutoNet", false).toBool ());
       connect (m_nbmPing.data (), &nbm::PingDisplay::autoChanged, this, [this] (bool on) {

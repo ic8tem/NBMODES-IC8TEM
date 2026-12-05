@@ -43,3 +43,13 @@ target_include_directories (nbm_ms_ndecode PRIVATE ${CMAKE_SOURCE_DIR}/mshv)
 target_link_libraries (nbm_ms_ndecode mshvms Qt5::Core)
 set_target_properties (nbm_ms_ndecode PROPERTIES CXX_EXTENSIONS ON)
 endif ()
+
+# IC8TEM-Claude (5/12, MS-dB): banco offline dei dB MSK144 WSJT-X (mskrtd) <-> MSHV (DecoderMs) sugli
+# stessi WAV, per la doppia passata. Solo nell'albero dei test e solo su richiesta (fuori da «all»).
+if (WSJT_ENABLE_TESTS)
+  add_executable (nbm_msk144_dbcal EXCLUDE_FROM_ALL ${CMAKE_SOURCE_DIR}/tools/mshv_ms/msk144_dbcal.cpp)
+  target_include_directories (nbm_msk144_dbcal PRIVATE ${CMAKE_SOURCE_DIR}/mshv)
+  target_link_libraries (nbm_msk144_dbcal PUBLIC mshvms Qt5::Core)
+  wsjt_link_common_fortran (nbm_msk144_dbcal)
+  set_target_properties (nbm_msk144_dbcal PROPERTIES CXX_EXTENSIONS ON)
+endif ()

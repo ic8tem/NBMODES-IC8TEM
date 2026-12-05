@@ -3564,6 +3564,15 @@ void MainWindow::nbmDualFlush ()
           if (buf[j].dB > buf[best].dB) best = j;
         }
       char const mark = (src.contains ('W') && src.contains ('M')) ? 'B' : buf[best].src;
+      // IC8TEM-Claude (5/12, MS-dB): nella riga (WM) restano dB, T e DF di WSJT-X (il migliore delle righe W
+      // del ping): la scala di riferimento e' quella di WSJT-X, anche per PSK Reporter e i rapporti inviati.
+      // Le righe solo MSHV arrivano qui gia' riportate sulla scala WSJT-X (nbm::MshvEngine::msk144DbToWsjtx).
+      if (mark == 'B')
+        {
+          best = -1;
+          for (int q = i; q <= j; ++q)
+            if (buf[q].src == 'W' && (best < 0 || buf[q].dB > buf[best].dB)) best = q;
+        }
       auto const& r = buf[best];
       int const hms = utc.left (6).toInt ();
       auto const line = QString::asprintf ("%06d%4d%5.1f%5d &  ", hms, qBound (-99, r.dB, 999), r.T, r.col4)
