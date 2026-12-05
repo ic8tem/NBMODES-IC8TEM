@@ -41,7 +41,7 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 | R9 | IC-7610 Main+Sub insieme | 0% | — | — |
 | L2b | lingue extra (set YA-NEC/YAEC, fino a 37) | 0% | dopo L2a | — |
 | L4 | manuale in tutte le lingue | 0% | — | — |
-| T3 | misura RAM/CPU dei 3 modi banda larga | 0% | — | — |
+| T3 | misura RAM/CPU dei 3 modi banda larga | 100% (misura 5/12) | resta l'ascolto multimodo (FT8+FT4 insieme, richiesta IC8TEM 5/12) e una prova su un PC vecchio vero; vedi «T3 – misura» | correzione del blocco 19090bba2 non ancora in un installatore |
 | T4 | idee VKVSkimmer | chiusa | chiusa 5/12: nessuna innovazione da VKVSkimmer per NBMODES (decisione IC8TEM), niente codice | — |
 | S4 rtl_tcp | sorgente SDR rtl_tcp (chiavette RTL-SDR via rete) | 90% | prova con una chiavetta RTL-SDR e rtl_tcp; nome leggibile nell'elenco Sorgente (oggi «rtl_tcp») | commit S4 del 5/12, non ancora in build |
 | S3/S6 | sorgenti SDR aggiuntive (SoapySDR, OpenHPSDR, SpyServer, KiwiSDR…) | 0% | dopo il 4/12 | — |
@@ -240,6 +240,54 @@ WAV tutte le configurazioni una dopo l'altra, ripetuta se nel frattempo partiva 
 - Lo scenario "1 core + un programma che tiene occupato lo stesso core" ha dato tempi irregolari (carico di fondo del PC) e non e'
   in tabella. Resta la prova su un PC lento vero (Windows 7, 4 GB): guardare nel registro le righe «NBM decode load level».
 
+### T3 – misura RAM/CPU dei tre modi a banda larga (5/12) — misurato in simulazione (2 core logici)
+Programma della 1.3.18-local con la correzione 19090bba2 (copia a parte, `--test-mode`, configurazione di prova), ascolto
+a banda larga dall'SDR finto «file»: I/Q a 192 kS/s ripetuto ogni 15 s, centro 14,100 MHz, canali ogni 2,8 kHz da 14,040 MHz,
+in ogni canale 8 segnali FT8, FT4 o FT2 generati (SNR da -20 a -4 dB). Processo legato a **2 core logici dell'i7-7700, cioe'
+un solo core fisico con Hyper-Threading**; 300 s per prova, ogni 2 s RAM (working set e impegnata) e CPU di nbmodes.exe e
+nbmodes-decoder.exe, piu' le righe RISORSE del log verboso. La CPU e' contata solo sui tratti senza compilazioni delle altre
+sessioni (le prove con meno di 150 s puliti sono state rifatte). Canale-periodi decodificati = righe «N6 canale» del log;
+offerti = canali × durata / periodo (15 s, 7,5 s, 3,75 s).
+
+| Modo | Canali | RAM nbmodes media / picco | Impegnata picco | CPU media (% dei 2 core logici) | Picco su 10 s | Canale-periodi decodificati / offerti | Saltati |
+|---|---|---|---|---|---|---|---|
+| — (programma senza ascolto) | 0 | 109 / 110 MB | 620 MB | 1,0% | 2% | — | — |
+| FT8 | 5 | 163 / 174 MB | 719 MB | 8,5% | 13% | 85 / 86 | 0 |
+| FT8 | 10 | 165 / 177 MB | 723 MB | 17,4% | 25% | 174 / 178 | 0 |
+| FT8 | 20 | 177 / 186 MB | 732 MB | 39,0% | 53% | 353 / 350 | 0 |
+| FT4 | 5 | 149 / 151 MB | 688 MB | 6,2% | 10% | 180 / 185 | 0 |
+| FT4 | 10 | 151 / 153 MB | 691 MB | 16,8% | 24% | 375 / 375 | 0 |
+| FT4 | 20 | 158 / 164 MB | 702 MB | 38,4% | 52% | 730 / 735 | 0 |
+| FT2 | 5 | 147 / 148 MB | 687 MB | 17,8% | 22% | 384 / 385 | 0 |
+| FT2 | 10 | 151 / 152 MB | 691 MB | 43,9% | 50% | 763 / 772 | 0 |
+| FT2 | 20 | 158 / 159 MB | 698 MB | 50,3% | 55% | 952 / 1538 | circa 590 (38%) |
+
+(nbmodes-decoder.exe resta a 18 MB e 0% in tutte le prove: i modi a banda larga li decodifica MSHV dentro nbmodes.exe.
+Le piccole differenze decodificati/offerti sono i bordi della prova, non periodi persi.)
+
+- **La RAM non e' un limite**: +40-70 MB rispetto al programma fermo e quasi indipendente dai canali (meno di 1 MB per canale);
+  circa 23 MB sono il file I/Q tenuto in memoria dall'SDR finto, che con un SDR vero non c'e'. Su 4 GB nessun problema.
+- **La CPU cresce con i canali**: circa 2% dei 2 core logici per canale FT8 o FT4, circa 4,4% per canale FT2 (periodi quattro
+  volte piu' frequenti di FT8).
+- **Il tetto e' un solo thread**: MSHV decodifica la coda un periodo alla volta, quindi oltre il 50% dei 2 core logici (un thread
+  pieno) non si va. FT2 a 20 canali ci sbatte: decodificato il 62% dei canale-periodi, gli altri li salta la rete N6 (quelli con
+  meno probabilita' di segnale). FT2 a 10 canali e' al limite (44%, picchi al 50%).
+- **Raccomandazione per un PC vecchio (2 core, 4 GB, Windows 7)**: un core di un Core 2 / Pentium dual core vale circa meta' di un
+  thread dell'i7-7700 (stima, non misura), e l'altro core serve alla decodifica principale, alla cascata e a Windows. Quindi al
+  massimo **8 canali FT8, 8 canali FT4, 4 canali FT2**; con modi misti contare 1 per canale FT8 o FT4 e 2 per canale FT2, fino a 8.
+  Su un PC recente (classe i5/i7 dal 2017): fino a 20 canali FT8 o FT4, 8 canali FT2.
+- **Difetto trovato e corretto (19090bba2)**: con il binario 1.3.18 l'ascolto a banda larga si fermava per sempre (5 canali FT8
+  dopo 148 s, 10 canali dopo 37 s): MSHV segnala la fine della decodifica prima di liberare il suo thread, il periodo dopo chiesto
+  subito veniva ignorato in silenzio e la coda restava ferma, con la scritta «N periodi saltati: troppi canali per questo PC» e la
+  CPU a zero. Ora MshvEngine aspetta il thread (al massimo 2 s); nelle prove e' servito 2-40 volte per prova, senza perdite.
+  Riguarda anche la fase tardiva (stesso motore). Revisione indipendente fatta.
+- Da sistemare (non corretti): la scelta del modo (NBM/Wide/Mode) si salva ma all'avvio la finestra riparte sempre in FT8; la riga
+  di stato mostra «N periodi saltati» solo fino alla decodifica dopo, poi la sovrascrive (con FT2 a 20 canali i saltati non si
+  vedono); una volta su 11 prove «Applica» ha preso 4 frequenze invece di 5 (FT2, non ripetuto, forse il clic simulato).
+- Ascolto multimodo (FT8 e FT4 insieme, richiesta IC8TEM del 5/12): oggi un solo modo per finestra. Ogni periodo in coda porta gia'
+  il suo modo e MSHV cambia modo periodo per periodo; mancano il modo e la durata del periodo per canale. Il carico e' la somma
+  dei canali (tabella sopra): per esempio 10 FT8 + 10 FT4 ≈ 35% dei 2 core logici sull'i7-7700.
+
 ## Tabella commit 3/12 (richiesta IC8TEM: codice, descrizione, % build attuale, % totale, collaudo RX/TX)
 «Build attuale» = **1.3.12-local** (504e0236d; 1.3.3-collaudo da 9a747f68b): contiene tutti i commit di codice del ramo; 4e387d2b4 è uno strumento applicato a mano. Al 3/12 era la **1.2.3 collaudo** (commit a1c51f3, run 47105856069) — conteneva TUTTI i commit del 3/12 + la correzione del fallimento della 1.2.2 (test_displaytext). Non ancora dentro: Layout (card comprimibili/pillole, in corso), R6, L2a, barra. RX = serve collaudo in ricezione; TX = serve collaudo in trasmissione. [aggiornata 3/12 14:30; 4/12: #17, #18, DGRD, Layout, AGC −60 e barra segnati come fatti, vedi colonne]
 
@@ -266,7 +314,7 @@ WAV tutte le configurazioni una dopo l'altra, ripetuta se nel frattempo partiva 
 | L4 | manuale riscritto in tutte le lingue | 0% | 0% | no | no |
 | JTDX-2 | altre funzioni da JTDX 2.2.160-rc9 (4/12): filtri sui messaggi (nascondi messaggi liberi, solo CQ, nascondi contest e telemetria, nascondi il proprio continente); liste di paesi, prefissi e locatori cercati che si svuotano al log; filtri sui messaggi UDP verso gli altri programmi; bande programmate per FT8; spot su DXSummit — filtri sui messaggi FATTI (20dcb7e9e, 1.3.5-local), il resto da codificare | 20% | 20% | no⁵ | no |
 
-| T3 | misura RAM/CPU dei tre modi a banda larga insieme | 0% | 0% | no | no |
+| T3 | misura RAM/CPU dei tre modi a banda larga (5/12, vedi «T3 – misura»; trovato e corretto il blocco dell'ascolto a banda larga, 19090bba2, da mettere in build); ascolto multimodo insieme ancora da fare | 100% | 50% | no | no |
 | T4 | idee VKVSkimmer: chiusa 5/12: nessuna innovazione da VKVSkimmer per NBMODES (decisione IC8TEM), niente codice | — | — | no | no |
 | S3/S4/S6 | sorgenti SDR aggiuntive (rtl_tcp fatto il 5/12) | 15% | 15% | sì³ | no |
 | U7 | «Mi chiama» (già fatto in area U1-U7? da riverificare) | 0% | 0% | no | no |
@@ -332,7 +380,7 @@ Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno
 | Decoder e modi (D1-D6) | manca D4: decoder SD di MSHV e superldpc da portare | 85% |
 | Prestazioni (P1-P2, T1) | T1 primo giro fatto (GUI -40 MB); secondo giro sul PC vero | 80% |
 | Reti neurali (N1, N2, N5, N6) | N1 100% (due reti, 48/60 come il periodo intero con il 4% della CPU); N2 FT8/FT4 90% (manca la prova sul campo con JTDX); N5 MS 15% (in simulazione FSK441 quasi senza false: servono disturbi o registrazioni vere); N6 0% | 50% |
-| Ascolto a banda larga e DX (T2, T3, T4) | T2 80% (manca la segnalazione); T3 0% (misura RAM/CPU dei tre modi insieme); T4 0% | 30% |
+| Ascolto a banda larga e DX (T2, T3, T4) | T2 80% (manca la segnalazione); T3 misura RAM/CPU fatta il 5/12, ascolto multimodo insieme da fare; T4 0% | 30% |
 | Sorgenti SDR (S1-S8) | S1, S2, S5 fatte; rtl_tcp fatto il 5/12; S3, S6 e il resto di S4/S7 dopo il 4/12 | 50% |
 | Richieste del 30/11 (W, U, A, R10, X7, X8, G19) | A2-A5, U1, R10, X7 fatte; W1 Caccia fatta (da provare sul campo); W2, G19 da decidere; X8 in attesa | 80% |
 | **Totale (media delle aree)** | | **circa 65%** |
@@ -600,7 +648,7 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 |---|-----------|-------|
 | T1 | IN CIMA: ulteriore snellimento dell'uso delle risorse (RAM, CPU), preservando la qualita' delle decodifiche (misure prima/dopo sugli stessi WAV) | 30/11 pomeriggio (rc4k): trovato e tolto lo spreco piu' grosso della GUI: il Detector nasceva con il periodo massimo (1800 s) e il primo azzeramento rendeva residenti tutti i 43 MB del buffer audio; ora si azzera solo fin dove l'audio e' arrivato. Misura sullo stesso profilo (Linux, Xvfb, 25 s dall'avvio): GUI 203 -> 163 MB, CPU a riposo invariata 1,2%; decoder invariato (FT8 Deep sul WAV 210703_133430: 21 decodifiche, 1,9 s CPU, prima e dopo). Il resto del decoder (~50 MB) e' la memoria condivisa e i buffer temporanei di sync8. Precedente: IN CORSO per il 30/11: Aiuto › Risorse (RAM in uso, impegnata, CPU per processo) e righe RISORSE nel log verboso ogni 5 minuti per misurare sul PC vero; misure di partenza: GUI ~1% CPU a riposo, 135-185 MB; decoder FT8 ~65 MB, ~1 s CPU in Deep con 40 stazioni; 29/11 sera: canalizzatore I/Q 12 volte piu' veloce (2 canali a 192 kS/s ~1% di un core); decoder MSHV con sotto-decoder solo per il modo usato (FSK441: 14 MB invece di 104 MB) |
 | T2 | Ascolto FT8 a banda larga (wideband) con SunSDR, SDRplay, Thetis e simili, per scoprire dove lavorano le spedizioni in FT8, FT4, FT2 in HF | PARZIALE (29/11 sera, nbm-base 3f9345d): Strumenti > Ascolto a banda larga HF: elenco di frequenze (FT8 standard e F/H), un canale I/Q per frequenza, decoder FT8/FT4 di MSHV in fila, tabella con DXCC nuovo evidenziato, doppio clic = QSY. FT2 c'e' gia' (MSHV, periodo 3,75 s). 30/11 sera: «Segmento intero» riempie l'elenco con un canale ogni 2,8 kHz su tutto il segmento digitale della banda (40-10 m), per scoprire le spedizioni fuori frequenza; la riga di stato dice quanti periodi il PC non riesce a decodificare in tempo. Manca la segnalazione al cluster/mappa (lo spot al cluster solo a mano, con conferma) |
-| T3 | Per l'HF, super sistema di segnalazione DX con l'ascolto contemporaneo di modi diversi (FT8, FT4, FT2); prima valutare quanta RAM e risorse chiedono i tre modi a intervalli diversi, dopo gli snellimenti di T1 | NON ANCORA – dopo T1 |
+| T3 | Per l'HF, super sistema di segnalazione DX con l'ascolto contemporaneo di modi diversi (FT8, FT4, FT2); prima valutare quanta RAM e risorse chiedono i tre modi a intervalli diversi, dopo gli snellimenti di T1 | MISURA FATTA 5/12 (sezione «T3 – misura»): la RAM non e' un limite (+40-70 MB), la CPU cresce di circa 2% dei 2 core logici per canale FT8 o FT4 e 4,4% per canale FT2, e la decodifica va su un solo thread; su un PC vecchio al massimo circa 8 canali FT8, 8 FT4, 4 FT2 (o un misto equivalente). Trovato e corretto il blocco per sempre dell'ascolto a banda larga (19090bba2). L'ascolto contemporaneo di modi diversi NON ANCORA: oggi un modo per finestra |
 
 ## Scaletta delle consegne (proposta del 29/11)
 | Consegna | Contenuto |
