@@ -3049,12 +3049,12 @@ Pogreška: %2 - %3</translation>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="470"/>
         <source>My Call is empty (Settings, General).</source>
-        <translation>Moj pozivni znak je prazan (Postavke, Općenito).</translation>
+        <translation>Polje Moj Znak je prazno (Postavke, Općenito).</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="471"/>
         <source>My Grid is empty or not a grid (Settings, General).</source>
-        <translation>Moj lokator je prazan ili nije ispravan lokator (Postavke, Općenito).</translation>
+        <translation>Polje Moj Lokator je prazno ili nije ispravan lokator (Postavke, Općenito).</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="472"/>
@@ -3094,12 +3094,12 @@ Pogreška: %2 - %3</translation>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="517"/>
         <source>Logged as %1, not My Call %2 - check.</source>
-        <translation>Upisano kao %1, a ne Moj pozivni znak %2 - provjerite.</translation>
+        <translation>Upisano kao %1, a ne Moj Znak %2 - provjerite.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="520"/>
         <source>Logged from %1, not My Grid %2 - check.</source>
-        <translation>Upisano s lokatora %1, a ne Moj lokator %2 - provjerite.</translation>
+        <translation>Upisano s lokatora %1, a ne Moj Lokator %2 - provjerite.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="523"/>
@@ -4879,7 +4879,7 @@ Pogreška: %2 - %3</translation>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="540"/>
         <source>Unable to invoke Stop Tx for pending JTTY text.</source>
-        <translation>Nije moguće pozvati Stop Tx za JTTY tekst na čekanju.</translation>
+        <translation>Nije moguće pozvati Zaustavi TX za JTTY tekst na čekanju.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="555"/>
@@ -6288,7 +6288,7 @@ Izvadak dnevnika: veze od srijede u vašem ADIF dnevniku i u ALL.TXT.</translati
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3002"/>
         <source>Rx Frequency</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>RX Frekvencija</translation>
+        <translation>RX frekvencija</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5137"/>
@@ -6319,7 +6319,7 @@ Izvadak dnevnika: veze od srijede u vašem ADIF dnevniku i u ALL.TXT.</translati
         <location filename="../widgets/mainwindow.ui" line="955"/>
         <source>&amp;Monitor</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&amp;Monitoriraj</translation>
+        <translation>&amp;Monitor</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="977"/>
@@ -6371,7 +6371,7 @@ Izvadak dnevnika: veze od srijede u vašem ADIF dnevniku i u ALL.TXT.</translati
         <location filename="../widgets/mainwindow.ui" line="1054"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3569"/>
         <source>&amp;Decode</source>
-        <translation>&amp;Dekodiraj</translation>
+        <translation>&amp;Dekodiranje</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1073"/>
@@ -6387,7 +6387,7 @@ Izvadak dnevnika: veze od srijede u vašem ADIF dnevniku i u ALL.TXT.</translati
         <location filename="../widgets/mainwindow.ui" line="1090"/>
         <source>E&amp;nable Tx</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Po&amp;kreni Tx</translation>
+        <translation>Omo&amp;gući TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1106"/>
@@ -7112,7 +7112,7 @@ Nije dostupno vlasnicima nestandardnih pozivnih znakova.</translation>
         <location filename="../widgets/mainwindow.ui" line="1639"/>
         <location filename="../widgets/mainwindow.ui" line="1645"/>
         <source>Best S+P</source>
-        <translation>Najbolji S+P</translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1655"/>
@@ -7352,7 +7352,7 @@ Dvostruki klik vraća standardnu poruku 73</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2507"/>
         <source>Generate Std Msgs</source>
-        <translation>Generiraj std. poruke</translation>
+        <translation>Generiraj standardne poruke</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2568"/>
@@ -7554,7 +7554,7 @@ definirani popis. Popis se uređuje u Postavkama (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Odaberite &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Nitko&lt;/span&gt; za ručni odabir pozivatelja.&lt;/p&gt;&lt;p&gt;Odaberite &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Prvi&lt;/span&gt; za automatski odgovor na prvi dekodirani odgovor na vaš CQ.&lt;/p&gt;&lt;p&gt;Odaberite &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Najveća udaljenost&lt;/span&gt; za automatski odgovor na odgovor koji donosi najviše bodova u ARRL International Digital Contestu, odnosno općenito najudaljenijoj stanici, ako njezina poruka sadrži valjani lokator.&lt;/p&gt;&lt;p&gt;Odaberite &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Najviše dB&lt;/span&gt; za automatski odgovor najjačoj stanici koja odgovara na vaš CQ.&lt;/p&gt;&lt;p&gt;Odaberite &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Najmanje dB&lt;/span&gt; za automatski odgovor najslabijoj stanici koja odgovara na vaš CQ.&lt;/p&gt;&lt;p&gt;Kad je CQ ili QRZ na čekanju, Pokreni Tx se može uključiti prije ili tijekom razdoblja prijema. Samo prikladni izravni pozivatelji dekodirani nakon uključivanja u tom razdoblju mogu zamijeniti odašiljanje na čekanju; raniji pozivatelji se ne pamte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Odaberite &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Nitko&lt;/span&gt; za ručni odabir pozivatelja.&lt;/p&gt;&lt;p&gt;Odaberite &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Prvi&lt;/span&gt; za automatski odgovor na prvi dekodirani odgovor na vaš CQ.&lt;/p&gt;&lt;p&gt;Odaberite &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Najveća udaljenost&lt;/span&gt; za automatski odgovor na odgovor koji donosi najviše bodova u ARRL International Digital Contestu, odnosno općenito najudaljenijoj stanici, ako njezina poruka sadrži valjani lokator.&lt;/p&gt;&lt;p&gt;Odaberite &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Najviše dB&lt;/span&gt; za automatski odgovor najjačoj stanici koja odgovara na vaš CQ.&lt;/p&gt;&lt;p&gt;Odaberite &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Najmanje dB&lt;/span&gt; za automatski odgovor najslabijoj stanici koja odgovara na vaš CQ.&lt;/p&gt;&lt;p&gt;Kad je CQ ili QRZ na čekanju, Omogući TX se može uključiti prije ili tijekom razdoblja prijema. Samo prikladni izravni pozivatelji dekodirani nakon uključivanja u tom razdoblju mogu zamijeniti odašiljanje na čekanju; raniji pozivatelji se ne pamte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4529"/>
@@ -9496,12 +9496,12 @@ već je u CALL3.TXT, želite li ga zamijeniti?</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5279"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation>Odabranu poruku za odašiljanje nije moguće kodirati. Pokreni Tx je isključen. Uredite odabranu poruku ili provjerite postavke stanice prije ponovnog pokušaja.</translation>
+        <translation>Odabranu poruku za odašiljanje nije moguće kodirati. Omogući TX je isključen. Uredite odabranu poruku ili provjerite postavke stanice prije ponovnog pokušaja.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5284"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation>Tx poruku nije moguće kodirati; Pokreni Tx je isključen</translation>
+        <translation>Tx poruku nije moguće kodirati; Omogući TX je isključen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6042"/>
@@ -9614,7 +9614,7 @@ Promijenite CQ: Nitko u neku drugu opciju.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12134"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation>Automatski bira stanicu iz odgovora na vaš CQ na čekanju nakon što je Pokreni Tx uključen u trenutnom razdoblju prijema, ili iz CQ poruka za Wait &amp; Pounce.</translation>
+        <translation>Automatski bira stanicu iz odgovora na vaš CQ na čekanju nakon što je Omogući TX uključen u trenutnom razdoblju prijema, ili iz CQ poruka za Wait &amp; Pounce.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12135"/>
@@ -10463,16 +10463,16 @@ UDP server %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+C    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Promijeni način odgovora na CQ&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+D    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ponovno dekodiraj na QSO frekvenciji&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Potpuno dekodiranje (oba prozora)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Uključi TX parni/1.&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Isključi TX parni/1.&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Uključi Tx parni/1.&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Isključi Tx parni/1.&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Obriši&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Uredi okvir poruke slobodnog teksta&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Generiraj standardne poruke&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Zaustavi Tx&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Zaustavi TX&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Dodaj DX Znak na popis ignoriranih&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Potraži pozivni znak u bazi, generiraj standardne poruke&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitoriraj&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Uključi/isključi &quot;Pokreni Tx&quot;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitor&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Uključi/isključi &quot;Omogući TX&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Otvori .wav datoteku&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Promijeni operatora&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Otvori prozor &quot;Upiši QSO&quot;&lt;/td&gt;&lt;/tr&gt;
@@ -10480,7 +10480,7 @@ UDP server %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Postavi Tx4 poruku na RR73&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Osvježi prozor aktivnih stanica&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Zaustavi praćenje&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Uključi/isključi Tune&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Uključi/isključi Ugađanje&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Otvori sljedeću datoteku u mapi&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Dekodiraj sve preostale datoteke u mapi&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Poništi stanje zaglavljenog dekodera&lt;/td&gt;&lt;/tr&gt;
@@ -10666,7 +10666,7 @@ UDP server %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Tipka Pokreni Tx:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Tipka Omogući TX:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klik&lt;/b&gt; uključuje/isključuje Auto-Tx način.&lt;br/&gt;
         &lt;b&gt;Desni klik&lt;/b&gt; uključuje/isključuje Wait &amp; Pounce nakon odabira&lt;br/&gt;
         bilo kojeg načina odgovora na CQ osim CQ: Nitko.
@@ -11291,7 +11291,7 @@ Sufiksi tipa 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3145"/>
         <source>No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.</source>
-        <translation>Već %1 s ne stiže zvuk s %2. Provjerite ulaz u Postavke › Audio te šalje li radio ili virtualni kabel zvuk.</translation>
+        <translation>Već %1 s ne stiže zvuk s %2. Provjerite ulaz u Postavke › Zvuk te šalje li radio ili virtualni kabel zvuk.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3289"/>
@@ -11543,7 +11543,7 @@ Izvor je otvoren samo za čitanje.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4180"/>
         <source>⚠ No input sound card has been chosen: without audio nothing is decoded. Choose it in Settings › Audio (or use the radio&apos;s TCI audio).</source>
-        <translation>⚠ Nije odabrana ulazna zvučna kartica: bez zvuka se ništa ne dekodira. Odaberite je u Postavke › Audio (ili koristite TCI zvuk radija).</translation>
+        <translation>⚠ Nije odabrana ulazna zvučna kartica: bez zvuka se ništa ne dekodira. Odaberite je u Postavke › Zvuk (ili koristite TCI zvuk radija).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4185"/>
@@ -11848,7 +11848,7 @@ NBMODES ga može isključiti preko CAT-a (Hamlib: IC-7300, IC-9700, IC-7610 i dr
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
         <source>Radio mode not ready; Enable Tx is off</source>
-        <translation>Način rada radija nije spreman; Omogući Tx je isključen</translation>
+        <translation>Način rada radija nije spreman; Omogući TX je isključen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6170"/>
@@ -12101,7 +12101,7 @@ Ako druge instance WSJT-X dijele ovaj dnevnik, i one će izgubiti ove veze.</tra
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7830"/>
         <source>Update by itself and restart (only when not transmitting and Enable Tx is off)</source>
-        <translation>Ažuriraj samostalno i ponovno pokreni (samo kada se ne odašilje i Omogući Tx je isključen)</translation>
+        <translation>Ažuriraj samostalno i ponovno pokreni (samo kada se ne odašilje i Omogući TX je isključen)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7835"/>
@@ -12290,7 +12290,7 @@ Ako druge instance WSJT-X dijele ovaj dnevnik, i one će izgubiti ove veze.</tra
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2326"/>
         <source>The test runs alone for some minutes and never transmits. Enable Tx is switched off. Start?</source>
-        <translation>Test radi samostalno nekoliko minuta i nikada ne odašilje. Omogući Tx se isključuje. Pokrenuti?</translation>
+        <translation>Test radi samostalno nekoliko minuta i nikada ne odašilje. Omogući TX se isključuje. Pokrenuti?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="430"/>
@@ -13081,7 +13081,7 @@ Pošaljite Claudeu datoteku:
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5234"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation>Način rada radija se promijenio ili nije mogao biti primijenjen. Uključite Tx ili Tune za nastavak digitalnog rada na trenutnoj frekvenciji.</translation>
+        <translation>Način rada radija se promijenio ili nije mogao biti primijenjen. Uključite Omogući TX ili Ugađanje za nastavak digitalnog rada na trenutnoj frekvenciji.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5236"/>
@@ -13249,7 +13249,7 @@ Provjerite antenu</translation>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="625"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation>TX zaustavljen (Halt, watchdog ili greška): pritisnite Uključi TX za ponovni početak od CQ</translation>
+        <translation>TX zaustavljen (Halt, watchdog ili greška): pritisnite Omogući TX za ponovni početak od CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3660"/>
@@ -13844,7 +13844,7 @@ Provjerite antenu</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5831"/>
         <source>Settings › Frequencies › Station information</source>
-        <translation>Postavke › Frekvencije › Podaci o stanici</translation>
+        <translation>Postavke › Frekvencije › Informacije o postaji</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5878"/>
@@ -14595,22 +14595,22 @@ Provjerite antenu</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1037"/>
         <source>Tune duration</source>
-        <translation>Trajanje Tune</translation>
+        <translation>Trajanje ugađanja</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune for %1 s</source>
-        <translation>Tune %1 s</translation>
+        <translation>Ugađanje %1 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune until stopped</source>
-        <translation>Tune dok se ne zaustavi</translation>
+        <translation>Ugađanje dok se ne zaustavi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1056"/>
         <source>Tune power: use the Vol TX slider</source>
-        <translation>Snaga za Tune: koristite klizač Vol TX</translation>
+        <translation>Snaga za ugađanje: koristite klizač Vol TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="949"/>
@@ -15312,7 +15312,7 @@ Provjerite antenu</translation>
     <message>
         <location filename="../widgets/mainwindow_qso.cpp" line="237"/>
         <source>Warning:  DX Call field is empty.</source>
-        <translation>Upozorenje: polje DX pozivni znak je prazno.</translation>
+        <translation>Upozorenje: polje DX Znak je prazno.</translation>
     </message>
 </context>
 <context>
@@ -18026,7 +18026,7 @@ Greška(%2): %3</translation>
         <location filename="../Configuration.ui" line="298"/>
         <source>Set the font characteristics for the Band Activity and Rx Frequency areas.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Postavite karakteristike fonta za područja Aktivnost na opsegu i Rx frekvencija.</translation>
+        <translation>Postavite karakteristike fonta za područja Aktivnost na opsegu i RX frekvencija.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="301"/>
@@ -18095,7 +18095,7 @@ Greška(%2): %3</translation>
         <location filename="../Configuration.ui" line="368"/>
         <source>Don&apos;t start decoding until the monitor button is clicked.</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Ne započinjte s dekodiranjem dok ne pritisnete gumb za monitor.</translation>
+        <translation>Ne započinjte s dekodiranjem dok ne pritisnete gumb Monitor.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="371"/>
@@ -18171,7 +18171,7 @@ mirnom periodu kada se vrši dekodiranje.</translation>
     <message>
         <location filename="../Configuration.ui" line="500"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Disable the Tune watchdog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Onemogući nadzor (watchdog) za Tune.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Onemogući nadzor (watchdog) za Ugađanje.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="712"/>
@@ -18196,7 +18196,7 @@ mirnom periodu kada se vrši dekodiranje.</translation>
     <message>
         <location filename="../Configuration.ui" line="730"/>
         <source>Clear DX Call after QSO</source>
-        <translation>Obriši DX pozivni znak nakon QSO-a</translation>
+        <translation>Obriši DX Znak nakon QSO-a</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="328"/>
@@ -18246,17 +18246,17 @@ mirnom periodu kada se vrši dekodiranje.</translation>
     <message>
         <location filename="../Configuration.ui" line="681"/>
         <source>Clear DX Grid after QSO</source>
-        <translation>Obriši DX lokator nakon QSO-a</translation>
+        <translation>Obriši DX Lokator nakon QSO-a</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pri izlazu ne čuvaj DX pozivni znak i DX lokator: pri sljedećem pokretanju bit će prazni. Promjena konfiguracije ponovno pokreće program, pa se i tada prazne.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pri izlazu ne čuvaj DX Znak i DX Lokator: pri sljedećem pokretanju bit će prazni. Promjena konfiguracije ponovno pokreće program, pa se i tada prazne.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation>Isprazni DX pozivni znak i DX lokator pri izlazu</translation>
+        <translation>Isprazni DX Znak i DX Lokator pri izlazu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="756"/>
@@ -18490,7 +18490,7 @@ neki, osobito neki Kenwood uređaji, je zahtijevaju).</translation>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Koristite nožnu sklopku (normalno otvorenu) spojenu na statusnu liniju serijskog porta za prebacivanje između prijema i predaje, kao da kliknete Tune, ali bez slanja tona. Pritisnite za predaju, otpustite za prijem. Predaja nožnom sklopkom prestaje nakon 3 minute.&lt;/p&gt;&lt;p&gt;Namijenjeno ručnom CW EME radu s praćenjem Dopplera: postavite Mod na Ništa, stavite uređaj u CW i isključite mu break-in.&lt;/p&gt;&lt;p&gt;WSJT-X aktivira DTR na ovom portu, pa nožna sklopka može spojiti DTR na ulazni pin, uz pull-down otpornik od oko 10k prema masi. Koristite port koji se ne koristi i za CAT ili PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Koristite nožnu sklopku (normalno otvorenu) spojenu na statusnu liniju serijskog porta za prebacivanje između prijema i predaje, kao da kliknete Ugađanje, ali bez slanja tona. Pritisnite za predaju, otpustite za prijem. Predaja nožnom sklopkom prestaje nakon 3 minute.&lt;/p&gt;&lt;p&gt;Namijenjeno ručnom CW EME radu s praćenjem Dopplera: postavite Mod na Ništa, stavite uređaj u CW i isključite mu break-in.&lt;/p&gt;&lt;p&gt;WSJT-X aktivira DTR na ovom portu, pa nožna sklopka može spojiti DTR na ulazni pin, uz pull-down otpornik od oko 10k prema masi. Koristite port koji se ne koristi i za CAT ili PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
@@ -18932,7 +18932,7 @@ oboje ovdje.</translation>
     <message>
         <location filename="../Configuration.ui" line="274"/>
         <source>Highlight DX Grid in message</source>
-        <translation>Istakni DX lokator u poruci</translation>
+        <translation>Istakni DX Lokator u poruci</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="281"/>
@@ -18952,7 +18952,7 @@ oboje ovdje.</translation>
     <message>
         <location filename="../Configuration.ui" line="345"/>
         <source>Highlight DX Call in message</source>
-        <translation>Istakni DX pozivni znak u poruci</translation>
+        <translation>Istakni DX Znak u poruci</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="437"/>
@@ -18992,17 +18992,17 @@ oboje ovdje.</translation>
     <message>
         <location filename="../Configuration.ui" line="503"/>
         <source>Tune watchdog   </source>
-        <translation>Tune watchdog   </translation>
+        <translation>Nadzor ugađanja   </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="510"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of seconds before Tune is aborted&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Broj sekundi prije prekida Tune&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Broj sekundi prije prekida Ugađanja&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="513"/>
         <source>Tune watchdog timeout</source>
-        <translation>Vremensko ograničenje Tune watchdoga</translation>
+        <translation>Vremensko ograničenje nadzora ugađanja</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="516"/>
@@ -19053,7 +19053,7 @@ oboje ovdje.</translation>
     <message>
         <location filename="../Configuration.ui" line="671"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase Band Activity and Rx frequency windows after band change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Obriši prozore Aktivnost na opsegu i Rx frekvencija nakon promjene opsega.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Obriši prozore Aktivnost na opsegu i RX frekvencija nakon promjene opsega.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="674"/>
@@ -20673,7 +20673,7 @@ Kliknite desnom tipkom miša za opcije umetanja i brisanja.</translation>
         <location filename="../Configuration.ui" line="5137"/>
         <location filename="../Configuration.ui" line="5140"/>
         <source>DX Call or DX Grid in message</source>
-        <translation>DX znak ili DX lokator u poruci</translation>
+        <translation>DX Znak ili DX Lokator u poruci</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5257"/>
@@ -22088,12 +22088,12 @@ Vrijednosti se čitaju iz datoteke kako ih je %3 zadnji put spremio: ako je %3 s
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Rig</source>
-        <translation>Radio</translation>
+        <translation>Uređaj</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Fake It</source>
-        <translation>Simulirano</translation>
+        <translation>Fake It</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
@@ -22249,7 +22249,7 @@ Vrijednosti se čitaju iz datoteke kako ih je %3 zadnji put spremio: ako je %3 s
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="565"/>
         <source>Split operation</source>
-        <translation>Split rad</translation>
+        <translation>Split operacija</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="579"/>
