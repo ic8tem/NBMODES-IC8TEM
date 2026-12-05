@@ -195,6 +195,10 @@
 static QString g_nbmIdle {"QPushButton {background-color: #e1e1e1; border: 1px solid #adadad; border-radius: 0px; padding: 3px; outline: none;}"};
 static QString g_nbmIdleDark {"QPushButton {background-color: #505F69; border: 1px solid #32414B; color: #F0F0F0; border-radius: 4px; padding: 3px; outline: none;}"};
 static QString g_nbmSel {"QPushButton {background-color: #00ff00; color: #000000; border: 1px solid #32414B; border-radius: 5px; padding: 3px; outline: none;}"};
+// IC8TEM-Claude (5/12, tema scuro): stato «a riposo» del pulsante Nominativo DX (Wait & Call); grigio chiaro
+// di WSJT-X sui temi chiari e su WSJT-X classico, colori del tema sui temi scuri (vedi applyApplicationStyle)
+static QString g_nbmDxCallIdle {"background-color: #e1e1e1; color: #000000; border-color: #adadad;"};
+static bool g_nbmDarkTheme {false};   // IC8TEM-Claude (5/12, tema scuro): tema NBMODES scuro attivo
 
 extern "C" {
   void sfox_pack_(char* line, char* ckey, bool* more_cqs, bool* send_msg,
@@ -2750,6 +2754,12 @@ void MainWindow::applyApplicationStyle (QFont const& font, bool dark)
         g_nbmIdleDark = QStringLiteral ("QPushButton {background-color: #505F69; border: 1px solid #32414B; color: #F0F0F0; border-radius: 4px; padding: 3px; outline: none;}");
         g_nbmSel = QStringLiteral ("QPushButton {background-color: #00ff00; color: #000000; border: 1px solid #32414B; border-radius: 5px; padding: 3px; outline: none;}");
       }
+    // IC8TEM-Claude (5/12, tema scuro): Nominativo DX a riposo nei colori del tema scuro (era un riquadro
+    // grigio chiaro); acceso (Wait & Call, rosso) e avviso (giallo) restano come in WSJT-X
+    g_nbmDarkTheme = nbm::isDarkTheme (nbmTheme);
+    g_nbmDxCallIdle = g_nbmDarkTheme
+      ? QString {"background-color: %1; color: %2; border-color: %3;"}.arg (c ("pill"), c ("fore2"), c ("pillborder"))
+      : QStringLiteral ("background-color: #e1e1e1; color: #000000; border-color: #adadad;");
   }
   auto const styleSheet = nbm::applyThemeTo (main_window_style_sheet (
     m_base_style_sheet, nbm::themeStyleSheet (nbmTheme).isEmpty () ? darkStyleSheet : QString {},
@@ -17420,16 +17430,17 @@ void MainWindow::check_button_color()
       "outline: none;}"
       "QPushButton[wsjtxState=\"active\"] {background-color: #ff0000; color: #ffffff;}"
       "QPushButton[wsjtxState=\"warning\"] {background-color: #ffff00; color: #000000;}"
-      "QPushButton[wsjtxState=\"dark\"] {background-color: #505F69; color: #F0F0F0;}"
-      "QPushButton[wsjtxState=\"idle\"] {background-color: #e1e1e1; color: #000000; "
-      "border-color: #adadad;}"};
-    set_style_sheet_if_changed(ui->DX_Call_Button, dx_call_button_style);
+      "QPushButton[wsjtxState=\"dark\"] {background-color: #505F69; color: #F0F0F0;}"};
+    // IC8TEM-Claude (5/12, tema scuro): lo stato «a riposo» prende i colori dal tema (g_nbmDxCallIdle):
+    // grigio chiaro come prima sui temi chiari, colori del tema sui temi scuri NBMODES
+    set_style_sheet_if_changed(ui->DX_Call_Button, dx_call_button_style
+                               + QStringLiteral ("QPushButton[wsjtxState=\"idle\"] {") + g_nbmDxCallIdle + QLatin1Char ('}'));
 
     if (wait_and_call) {
       set_button_style_state_if_changed(ui->DX_Call_Button, "active");
     } else if (wait_and_call_warning_eligible (waitContext)) {
       set_button_style_state_if_changed(ui->DX_Call_Button, "warning");
-    } else if (m_useDarkStyle) {
+    } else if (m_useDarkStyle && !g_nbmDarkTheme) {
       set_button_style_state_if_changed(ui->DX_Call_Button, "dark");
     } else {
       set_button_style_state_if_changed(ui->DX_Call_Button, "idle");

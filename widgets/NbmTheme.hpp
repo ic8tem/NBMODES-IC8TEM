@@ -12,6 +12,9 @@ namespace nbm
   QString defaultThemeName ();               // "Chiaro"
   QString themeStyleSheet (QString const& name);   // vuoto per "WSJT-X classico"
   QString themeColor (QString const& name, QString const& var);   // es. "accent"
+  // IC8TEM-Claude (5/12, tema scuro): vero per i temi NBMODES scuri (Notte, Nero, Scia meteorica),
+  // falso per i temi chiari e per "WSJT-X classico"
+  bool isDarkTheme (QString const& name);
   bool loadInterFont ();                     // registra Inter dalle risorse; true se disponibile
   QFont defaultUiFont (QFont const& systemFont);   // Inter al 90% del carattere di sistema
   QString applyThemeTo (QString const& baseStyleSheet, QString const& name);   // base + blocco tema

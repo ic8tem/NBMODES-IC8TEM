@@ -180,6 +180,22 @@ QMenuBar QToolButton#qt_menubar_ext_button::menu-indicator { image: none; width:
 QPushButton[nbmBig="true"][nbmLow="true"] { min-height: 22px; padding: 3px 10px; }
 QToolButton#nbmTuneMenu[nbmLow="true"] { min-height: 22px; padding: 3px 10px 3px 4px; }
 )QSS";
+
+  // IC8TEM-Claude (5/12, tema scuro): regole aggiunte SOLO ai temi scuri, cosi' i temi chiari restano come
+  // prima. Barre di scorrimento: col solo colore di fondo Windows disegnava ancora la pista a scacchi
+  // (puntini bianchi e neri) e la maniglia chiara; qui sono disegnate per intero nei colori del tema
+  // (pista del colore di fondo, maniglia piena, niente frecce).
+  char const * const kDarkTemplate = R"QSS(
+QScrollBar:vertical { background: @back@; width: 12px; margin: 0; border: 0; }
+QScrollBar:horizontal { background: @back@; height: 12px; margin: 0; border: 0; }
+QScrollBar::handle:vertical { background: @barbtn@; min-height: 24px; margin: 2px; border-radius: 4px; }
+QScrollBar::handle:horizontal { background: @barbtn@; min-width: 24px; margin: 2px; border-radius: 4px; }
+QScrollBar::handle:hover, QScrollBar::handle:pressed { background: @muted@; }
+QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; border: 0; background: none; }
+QScrollBar::up-arrow, QScrollBar::down-arrow, QScrollBar::left-arrow, QScrollBar::right-arrow { width: 0; height: 0; background: none; }
+QScrollBar::add-page, QScrollBar::sub-page { background: none; }
+QAbstractScrollArea::corner { background: @back@; border: 0; }
+)QSS";
 }
 
 namespace nbm
@@ -196,13 +212,21 @@ namespace nbm
     return vars (name).value (var);
   }
 
+  bool isDarkTheme (QString const& name)
+  {
+    if (!themes ().contains (name)) return false;
+    return QColor {vars (name).value ("back")}.lightness () < 128;
+  }
+
   QString themeStyleSheet (QString const& name)
   {
     if (!themes ().contains (name)) return {};
     auto v = vars (name);
     // tendine e frecce: segno scuro sui temi chiari, chiaro sui temi scuri
-    v.insert ("chev", QColor {v.value ("back")}.lightness () < 128 ? "chevron-light" : "chevron");
+    bool const dark = QColor {v.value ("back")}.lightness () < 128;
+    v.insert ("chev", dark ? "chevron-light" : "chevron");
     QString qss = QString::fromLatin1 (kTemplate);
+    if (dark) qss += QString::fromLatin1 (kDarkTemplate);   // IC8TEM-Claude (5/12, tema scuro): solo temi scuri
     static QRegularExpression const re {"@([a-z0-9]+)@"};
     QString out;
     int last = 0;

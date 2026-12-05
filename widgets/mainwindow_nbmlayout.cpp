@@ -315,7 +315,10 @@ namespace
     void paintEvent (QPaintEvent *) override
     {
       QPainter p {this};
-      p.fillRect (rect (), QColor {0xe0, 0xe0, 0xe0});
+      // IC8TEM-Claude (5/12, tema scuro): pista nel colore del tema scuro (proprieta' nbmTrack, messa da
+      // nbmRefreshMockup); senza, il grigio chiaro di sempre (temi chiari e WSJT-X classico)
+      auto const track = property ("nbmTrack").value<QColor> ();
+      p.fillRect (rect (), track.isValid () ? track : QColor {0xe0, 0xe0, 0xe0});
       float const v = std::max (0.f, std::min (90.f, *db_));
       int const w = int (width () * v / 90.f);
       int const green = int (width () * 0.72);
@@ -325,6 +328,33 @@ namespace
   private:
     float const * db_;
   };
+
+  // IC8TEM-Claude (5/12, tema scuro): pulsante «Caccia W&P+». Sui temi chiari e su WSJT-X classico gli
+  // stessi colori di prima (spento bianco con scritta blu, acceso blu pieno); sui temi scuri spento nel
+  // colore delle pillole del tema, acceso nel colore d'accento: i due stati restano ben distinti.
+  QString nbmHuntButtonCss (bool on, QString const& theme)
+  {
+    if (!nbm::isDarkTheme (theme))
+      return on
+        ? QStringLiteral ("QPushButton#nbmHuntButton {background: #1F6FD1; color: #fff; border: 1px solid #1F6FD1; border-radius: 6px; padding: 6px 14px; font-weight: 600;}")
+        : QStringLiteral ("QPushButton#nbmHuntButton {background: #fff; color: #2554A0; border: 1px solid #D5DCEA; border-radius: 6px; padding: 6px 14px; font-weight: 600;}");
+    auto const c = [&theme] (char const * v) {return nbm::themeColor (theme, QString::fromLatin1 (v));};
+    return on
+      ? QStringLiteral ("QPushButton#nbmHuntButton {background: %1; color: %2; border: 1px solid %1; border-radius: 6px; padding: 6px 14px; font-weight: 600;}")
+          .arg (c ("accent"), c ("accentfore"))
+      : QStringLiteral ("QPushButton#nbmHuntButton {background: %1; color: %2; border: 1px solid %3; border-radius: 6px; padding: 6px 14px; font-weight: 600;}"
+                        " QPushButton#nbmHuntButton:hover {border-color: %4;}")
+          .arg (c ("pill"), c ("pillfore"), c ("muted"), c ("accent"));
+  }
+
+  // IC8TEM-Claude (5/12, tema scuro): riquadro di stato della Caccia, azzurro chiaro sui temi chiari
+  QString nbmHuntStatusCss (QString const& theme)
+  {
+    if (!nbm::isDarkTheme (theme))
+      return QStringLiteral ("QLabel {background: #EBF5FF; border: 1px solid #cfe3fb; border-radius: 6px; padding: 6px 10px; color: #1B2430;}");
+    return QStringLiteral ("QLabel {background: %1; border: 1px solid %2; border-radius: 6px; padding: 6px 10px; color: %3;}")
+      .arg (nbm::themeColor (theme, "accentsoft"), nbm::themeColor (theme, "pillborder"), nbm::themeColor (theme, "fore"));
+  }
 }
 
 struct MainWindow::NbmMockup
@@ -1453,12 +1483,23 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                         .arg (even ? tr ("1st even") : tr ("2nd odd")).arg (left));
         // rosso mentre trasmetto (come JTDX), verde nel mio periodo di TX, grigio in ascolto
         bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
-        QString const color = txNow ? "#d93025" : mine ? "#2e9e48" : "#9aa0a6";
-        if (per->property ("nbmColor").toString () != color)
+        // IC8TEM-Claude (5/12, tema scuro): sui temi scuri pista, bordo e scritta nei colori del tema (prima
+        // pista bianca con scritta nera); il grigio dell'ascolto piu' scuro, cosi' la scritta chiara si legge.
+        // Temi chiari e WSJT-X classico come prima.
+        auto const theme = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
+        bool const dark = nbm::isDarkTheme (theme);
+        QString const color = txNow ? "#d93025" : mine ? "#2e9e48" : dark ? "#56607a" : "#9aa0a6";
+        QString const key = dark ? color + QLatin1Char ('|') + theme : color;
+        if (per->property ("nbmColor").toString () != key)
           {
-            per->setProperty ("nbmColor", color);
-            per->setStyleSheet (QString {"QProgressBar#nbmPeriodBar {border: 1px solid #c6cbd2; border-radius: 4px; text-align: center; font-weight: 600;}"
-                                         "QProgressBar#nbmPeriodBar::chunk {background: %1; border-radius: 3px;}"}.arg (color));
+            per->setProperty ("nbmColor", key);
+            if (dark)
+              per->setStyleSheet (QString {"QProgressBar#nbmPeriodBar {background: %2; color: %3; border: 1px solid %4; border-radius: 4px; text-align: center; font-weight: 600;}"
+                                           "QProgressBar#nbmPeriodBar::chunk {background: %1; border-radius: 3px;}"}
+                                  .arg (color, nbm::themeColor (theme, "pill"), nbm::themeColor (theme, "fore"), nbm::themeColor (theme, "pillborder")));
+            else
+              per->setStyleSheet (QString {"QProgressBar#nbmPeriodBar {border: 1px solid #c6cbd2; border-radius: 4px; text-align: center; font-weight: 600;}"
+                                           "QProgressBar#nbmPeriodBar::chunk {background: %1; border-radius: 3px;}"}.arg (color));
           }
       });
     tick->start ();
@@ -1796,9 +1837,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         };
       auto restyle = [this, led] (bool on) {
           m_nbmHuntBtn->setIcon (led (on ? QColor {0x7C, 0xFC, 0x9A} : QColor {0xBB, 0xBB, 0xBB}));
-          m_nbmHuntBtn->setStyleSheet (on
-              ? "QPushButton#nbmHuntButton {background: #1F6FD1; color: #fff; border: 1px solid #1F6FD1; border-radius: 6px; padding: 6px 14px; font-weight: 600;}"
-              : "QPushButton#nbmHuntButton {background: #fff; color: #2554A0; border: 1px solid #D5DCEA; border-radius: 6px; padding: 6px 14px; font-weight: 600;}");
+          // IC8TEM-Claude (5/12, tema scuro): colori secondo il tema (bianco solo sui temi chiari)
+          m_nbmHuntBtn->setStyleSheet (nbmHuntButtonCss (on, m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ()));
         };
       restyle (false);
       connect (m_nbmHuntBtn, &QPushButton::toggled, this, [this, restyle] (bool on) {
@@ -1876,7 +1916,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     m_nbmHuntStatus = new QLabel {more};
     m_nbmHuntStatus->setWordWrap (true);
     m_nbmHuntStatus->setTextFormat (Qt::RichText);
-    m_nbmHuntStatus->setStyleSheet ("QLabel {background: #EBF5FF; border: 1px solid #cfe3fb; border-radius: 6px; padding: 6px 10px; color: #1B2430;}");
+    m_nbmHuntStatus->setStyleSheet (nbmHuntStatusCss (m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ()));   // IC8TEM-Claude (5/12, tema scuro)
     m_nbmHuntStatus->hide ();
     moreV->addWidget (m_nbmHuntStatus);
     moreV->addLayout (row3);
@@ -3986,6 +4026,27 @@ void MainWindow::nbmRefreshMockup ()
         if (ui->labDialFreq->styleSheet () != css) ui->labDialFreq->setStyleSheet (css);
         auto const muted = QStringLiteral ("QLabel {background: transparent; color: %1; font-size: 10pt; font-weight: 400;}").arg (nbm::themeColor (theme, "muted"));
         if (ui->labUTC->styleSheet () != muted) ui->labUTC->setStyleSheet (muted);
+      }
+    // IC8TEM-Claude (5/12, tema scuro): Caccia W&P+, il suo riquadro di stato e la pista della barretta
+    // «livello» seguono il tema anche quando lo si cambia dal menu (entro 2 s, col giro di questa funzione)
+    if (m_nbmHuntBtn)
+      {
+        auto const css = nbmHuntButtonCss (m_nbmHuntBtn->isChecked (), theme);
+        if (m_nbmHuntBtn->styleSheet () != css) m_nbmHuntBtn->setStyleSheet (css);
+      }
+    if (m_nbmHuntStatus)
+      {
+        auto const css = nbmHuntStatusCss (theme);
+        if (m_nbmHuntStatus->styleSheet () != css) m_nbmHuntStatus->setStyleSheet (css);
+      }
+    if (mk.wsprLevel)
+      {
+        QColor const track = nbm::isDarkTheme (theme) ? QColor {nbm::themeColor (theme, "pill")} : QColor {};
+        if (mk.wsprLevel->property ("nbmTrack").value<QColor> () != track)
+          {
+            mk.wsprLevel->setProperty ("nbmTrack", track);
+            mk.wsprLevel->update ();
+          }
       }
   }
 
@@ -9036,9 +9097,8 @@ void MainWindow::nbmHuntSet (bool on, QString const& why)
       QSignalBlocker b {m_nbmHuntBtn};
       m_nbmHuntBtn->setChecked (on);
       // il pulsante bloccato non si ricolora da solo: si ricolora con il prossimo toggled
-      m_nbmHuntBtn->setStyleSheet (on
-          ? "QPushButton#nbmHuntButton {background: #1F6FD1; color: #fff; border: 1px solid #1F6FD1; border-radius: 6px; padding: 6px 14px; font-weight: 600;}"
-          : "QPushButton#nbmHuntButton {background: #fff; color: #2554A0; border: 1px solid #D5DCEA; border-radius: 6px; padding: 6px 14px; font-weight: 600;}");
+      // IC8TEM-Claude (5/12, tema scuro): colori secondo il tema (bianco solo sui temi chiari)
+      m_nbmHuntBtn->setStyleSheet (nbmHuntButtonCss (on, m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ()));
     }
   m_nbmHuntCands.clear ();
   m_nbmHuntTarget.clear ();
