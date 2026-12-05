@@ -188,7 +188,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="68"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit takes place on sked frequency and receive frequency is  corrected for own echoes. &lt;/p&gt;&lt;p&gt;This mode can be used for calling CQ, or when using Echo mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sändning sker på skedfrekvensen och mottagningsfrekvensen korrigeras för egna ekon. &lt;/p&gt;&lt;p&gt;Detta läge kan användas för att ropa CQ eller i Echo-läge.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sändning sker på skedfrekvensen och mottagningsfrekvensen korrigeras för egna ekon. &lt;/p&gt;&lt;p&gt;Detta läge kan användas för att ropa CQ eller i ekomod.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="71"/>
@@ -198,7 +198,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="78"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Both stations correct for Doppler shift such that they would be heard on the moon at the sked frequency.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;p&gt;Use this option also for Echo mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Båda stationerna korrigerar för dopplerförskjutning så att de skulle höras på månen på skedfrekvensen.&lt;/p&gt;&lt;p&gt;Om riggen inte accepterar CAT QSY-kommandon under sändning används en enda korrektion för hela sändningsperioden.&lt;/p&gt;&lt;p&gt;Använd detta alternativ även för Echo-läge.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Båda stationerna korrigerar för dopplerförskjutning så att de skulle höras på månen på skedfrekvensen.&lt;/p&gt;&lt;p&gt;Om riggen inte accepterar CAT QSY-kommandon under sändning används en enda korrektion för hela sändningsperioden.&lt;/p&gt;&lt;p&gt;Använd detta alternativ även för ekomod.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="81"/>
@@ -284,7 +284,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="331"/>
         <source>Echo Mode</source>
-        <translation>Echo-läge</translation>
+        <translation>Ekomod</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="354"/>
@@ -3041,12 +3041,12 @@ Fel: %2 - %3</translation>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="470"/>
         <source>My Call is empty (Settings, General).</source>
-        <translation>Min anropssignal är tom (Inställningar, Allmänt).</translation>
+        <translation>Min anropssignal är tom (Inställningar, Allmän).</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="471"/>
         <source>My Grid is empty or not a grid (Settings, General).</source>
-        <translation>Min lokator är tom eller ogiltig (Inställningar, Allmänt).</translation>
+        <translation>Min lokator är tom eller ogiltig (Inställningar, Allmän).</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="472"/>
@@ -6025,7 +6025,7 @@ Loggutdrag: onsdagens QSO:n i din ADIF-logg och i ALL.TXT.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7220"/>
         <source>Aircraft scatter options</source>
-        <translation>Alternativ för flygplansscatter</translation>
+        <translation>Alternativ för aircraft scatter</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7237"/>
@@ -8716,7 +8716,7 @@ RR73-meddelanden bör endast användas när du är någorlunda säker på att in
     <message>
         <location filename="../widgets/mainwindow.ui" line="5767"/>
         <source>Message averaging</source>
-        <translation>Medelvärdesbildning av meddelanden</translation>
+        <translation>Meddelandemedelvärde</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5775"/>
@@ -9081,7 +9081,7 @@ RR73-meddelanden bör endast användas när du är någorlunda säker på att in
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4820"/>
         <source>Decodes containing My Call</source>
-        <translation>Avkodningar som innehåller min signal</translation>
+        <translation>Avkodningar som innehåller min anropssignal</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="88"/>
@@ -10449,8 +10449,8 @@ UDP-server %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+C    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Växla CQ-svarsläge&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+D    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Avkoda igen på QSO-frekvensen&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Fullständig avkodning (båda fönstren)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Slå på TX jämn/1:a&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Slå av TX jämn/1:a&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Slå på Tx jämn/1:a&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Slå av Tx jämn/1:a&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Radera&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Redigera fritextrutan&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Generera standardmeddelanden&lt;/td&gt;&lt;/tr&gt;
@@ -10465,7 +10465,7 @@ UDP-server %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+R   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sätt Tx4-meddelandet till RRR (ej i FT4)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sätt Tx4-meddelandet till RR73&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Uppdatera fönstret Aktiva stationer&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stoppa avlyssning&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stoppa övervakning&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Växla status för Justera&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Öppna nästa fil i katalogen&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Avkoda alla återstående filer i katalogen&lt;/td&gt;&lt;/tr&gt;
@@ -10802,7 +10802,7 @@ Typ 1-suffix:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="896"/>
         <source>Enable a selection category in Settings &gt; Advanced &gt; Best S+P.</source>
-        <translation>Aktivera en urvalskategori i Inställningar &gt; Avancerat &gt; Best S+P.</translation>
+        <translation>Aktivera en urvalskategori i Inställningar &gt; Avancerad &gt; Best S+P.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="902"/>
@@ -10855,7 +10855,7 @@ Typ 1-suffix:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation>När avkodningen är klar väljs först en ny DXCC-entitet, sedan en anropssignal som inte körts på detta band. Aktivera innan ett QSO startas, med Wait &amp; Call och Wait &amp; Pounce avslagna. Att slå på någon av dem avbryter Best S+P; riktade svar fortsätter som vanligt. Justeringar av Rx- och Tx-ljudfrekvens behåller aktiveringen. Urvalet ställs in i Inställningar &gt; Avancerat &gt; Best S+P. Markeringsfärger, aktiva regler och regelordning påverkar inte urvalet. Jämförelsen med tidigare körda följer &apos;Markera per mod&apos; och &apos;Inkludera extra WAE-entiteter&apos; under Färger. Aktiveringen upphör efter två minuter.</translation>
+        <translation>När avkodningen är klar väljs först en ny DXCC-entitet, sedan en anropssignal som inte körts på detta band. Aktivera innan ett QSO startas, med Wait &amp; Call och Wait &amp; Pounce avslagna. Att slå på någon av dem avbryter Best S+P; riktade svar fortsätter som vanligt. Justeringar av Rx- och Tx-ljudfrekvens behåller aktiveringen. Urvalet ställs in i Inställningar &gt; Avancerad &gt; Best S+P. Markeringsfärger, aktiva regler och regelordning påverkar inte urvalet. Jämförelsen med tidigare körda följer &apos;Markera per mod&apos; och &apos;Inkludera extra WAE-entiteter&apos; under Färger. Aktiveringen upphör efter två minuter.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="914"/>
@@ -11703,7 +11703,7 @@ NBMODES kan slå av den via CAT (Hamlib: IC-7300, IC-9700, IC-7610 och andra rad
     <message>
         <location filename="../widgets/mainwindow.ui" line="4136"/>
         <source>Enter sends, as chosen for the macro set in Edit macros. Run: CQ, then call + exchange, then TU and log. S&amp;P: my call, then exchange, then TU and log. Chat: like Send message, sending the Tx box with PTT off or ending the over with PTT on.</source>
-        <translation>Enter skickar enligt valet för makrouppsättningen i Redigera makron. Run: CQ, sedan anrop + utväxling, sedan TU och loggning. S&amp;P: min anropssignal, sedan utväxling, sedan TU och loggning. Chatt: som Skicka meddelande, skickar Tx-rutan med PTT av eller avslutar sändningen med PTT på.</translation>
+        <translation>Enter skickar enligt valet för makrouppsättningen i Redigera makron. Run: CQ, sedan anrop + utväxling, sedan TU och loggning. S&amp;P: min anropssignal, sedan utväxling, sedan TU och loggning. Chatt: som Sänd meddelande, skickar Tx-rutan med PTT av eller avslutar sändningen med PTT på.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4139"/>
@@ -11824,7 +11824,7 @@ NBMODES kan slå av den via CAT (Hamlib: IC-7300, IC-9700, IC-7610 och andra rad
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5201"/>
         <source>Tune</source>
-        <translation>Avstämning</translation>
+        <translation>Justera</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5222"/>
@@ -12056,7 +12056,7 @@ Om andra WSJT-X-instanser delar denna logg förlorar de också dessa kontakter.<
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1004"/>
         <source>Monitor</source>
-        <translation>Monitor</translation>
+        <translation>Övervaka</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1321"/>
@@ -12651,7 +12651,7 @@ Skicka filen till Claude:
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4082"/>
         <source>Check your callsign and Maidenhead locator in the General tab.</source>
-        <translation>Kontrollera din anropssignal och Maidenhead-lokator på fliken Allmänt.</translation>
+        <translation>Kontrollera din anropssignal och Maidenhead-lokator på fliken Allmän.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4083"/>
@@ -14014,12 +14014,12 @@ Kontrollera antennen</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8074"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8077"/>
         <source>Mode and band buttons</source>
-        <translation>Knappar för trafiksätt och band</translation>
+        <translation>Mod- och bandknappar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8080"/>
         <source>Lit buttons appear in the Mode and Band strips; switched off ones disappear (the mode stays in the Mode menu, the band in the frequency list). Band buttons come in two sets, HF or VHF/UHF, switched in View › VHF / UHF Buttons; the frequency of each band and mode is in File › Settings › Frequencies.</source>
-        <translation>Tända knappar visas i raderna Trafiksätt och Band; avstängda försvinner (trafiksättet finns kvar i menyn Trafiksätt, bandet i frekvenslistan). Bandknapparna finns i två uppsättningar, HF eller VHF/UHF, som växlas i Visa › VHF/UHF-knappar; frekvensen för varje band och trafiksätt finns i Arkiv › Inställningar › Frekvenser.</translation>
+        <translation>Tända knappar visas i raderna Trafiksätt och Band; avstängda försvinner (trafiksättet finns kvar i menyn Mod, bandet i frekvenslistan). Bandknapparna finns i två uppsättningar, HF eller VHF/UHF, som växlas i Visa › VHF/UHF-knappar; frekvensen för varje band och trafiksätt finns i Arkiv › Inställningar › Frekvenser.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8130"/>
@@ -14322,7 +14322,7 @@ Kontrollera antennen</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5670"/>
         <source>Set your callsign in Settings › General</source>
-        <translation>Ange din anropssignal i Inställningar › Allmänt</translation>
+        <translation>Ange din anropssignal i Inställningar › Allmän</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5694"/>
@@ -17480,7 +17480,7 @@ Fel(%2): %3</translation>
         <location filename="../widgets/widegraph.ui" line="423"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select data for spectral display&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; Välj data för spektralvisning &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Välj data för spektralvisning&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="430"/>
@@ -17518,7 +17518,7 @@ Fel(%2): %3</translation>
         <location filename="../widgets/widegraph.ui" line="140"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frequency at left edge of waterfall&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; Frekvens vid vattenfallets vänstra kant &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frekvens vid vattenfallets vänstra kant&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="143"/>
@@ -17546,7 +17546,7 @@ Fel(%2): %3</translation>
         <location filename="../widgets/widegraph.ui" line="238"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Decode JT9 only above this frequency&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; Avkoda JT9 endast ovanför denna frekvens &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Avkoda JT9 endast ovanför denna frekvens&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="241"/>
@@ -17917,7 +17917,7 @@ Fel(%2): %3</translation>
         <location filename="../Configuration.ui" line="115"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select your IARU region.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; Välj din IARU-region. &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Välj din IARU-region.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="137"/>
@@ -18318,7 +18318,7 @@ under den tysta perioden när avkodningen görs.</translation>
         <location filename="../Configuration.ui" line="1117"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of data bits used to communicate with your radio&apos;s CAT interface (usually eight).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; Antal databitar som används för att kommunicera med din radios CAT-gränssnitt (vanligtvis åtta). &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Antal databitar som används för att kommunicera med din radios CAT-gränssnitt (vanligtvis åtta).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1120"/>
@@ -18351,7 +18351,7 @@ under den tysta perioden när avkodningen görs.</translation>
         <location filename="../Configuration.ui" line="1171"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of stop bits used when communicating with your radio&apos;s CAT interface&lt;/p&gt;&lt;p&gt;(consult you radio&apos;s manual for details).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; Antal stoppbitar som används vid kommunikation med radions CAT-gränssnitt &lt;/p&gt; &lt;p&gt; (se din radiohandbok för detaljer). &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Antal stoppbitar som används vid kommunikation med radions CAT-gränssnitt&lt;/p&gt;&lt;p&gt;(se din radiohandbok för detaljer).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1174"/>
@@ -18545,7 +18545,7 @@ annat hårdvarugränssnitt för PTT.</translation>
         <location filename="../Configuration.ui" line="1638"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select the RS-232 serial port utilised for PTT control, this option is available when DTR or RTS is selected above as a transmit method.&lt;/p&gt;&lt;p&gt;This port can be the same one as the one used for CAT control.&lt;/p&gt;&lt;p&gt;For some interface types the special value CAT may be chosen, this is used for non-serial CAT interfaces that can control serial port control lines remotely (OmniRig for example).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; Välj den seriella porten RS-232 som används för PTT-kontroll, detta alternativ är tillgängligt när DTR eller RTS väljs ovan som en sändningsmetod. &lt;/p&gt; &lt;p&gt; Denna port kan vara samma som den som används för CAT-kontroll. &lt;/p&gt; &lt;p&gt; För vissa gränssnittstyper kan specialvärdet CAT väljas, detta används för icke-seriella CAT-gränssnitt som kan kontrollera seriella portkontrolllinjer på distans ( OmniRig till exempel). &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Välj den seriella porten RS-232 som används för PTT-kontroll, detta alternativ är tillgängligt när DTR eller RTS väljs ovan som en sändningsmetod.&lt;/p&gt;&lt;p&gt;Denna port kan vara samma som den som används för CAT-kontroll.&lt;/p&gt;&lt;p&gt;För vissa gränssnittstyper kan specialvärdet CAT väljas, detta används för icke-seriella CAT-gränssnitt som kan kontrollera seriella portkontrolllinjer på distans (OmniRig till exempel).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="905"/>
@@ -18563,7 +18563,7 @@ annat hårdvarugränssnitt för PTT.</translation>
         <location filename="../Configuration.ui" line="914"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;USB is usually the correct modulation mode,&lt;/p&gt;&lt;p&gt;unless the radio has a special data or packet mode setting&lt;/p&gt;&lt;p&gt;for AFSK operation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; USB är vanligtvis rätt moduleringsläge, &lt;/p&gt; &lt;p&gt; såvida inte radion har en speciell data- eller paketlägesinställning &lt;/p&gt; &lt;p&gt; för AFSK-drift. &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;USB är vanligtvis rätt moduleringsläge,&lt;/p&gt;&lt;p&gt;såvida inte radion har en speciell data- eller paketlägesinställning&lt;/p&gt;&lt;p&gt;för AFSK-drift.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="917"/>
@@ -18650,7 +18650,7 @@ den här inställningen låter dig välja vilken ljudingång som ska användas
         <location filename="../Configuration.ui" line="1392"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Attempt to connect to the radio with these settings.&lt;/p&gt;&lt;p&gt;The button will turn green if the connection is successful or red if there is a problem.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; Försök att ansluta till radion med dessa inställningar. &lt;/p&gt; &lt;p&gt; Knappen blir grön om anslutningen är framgångsrik eller röd om det finns ett problem. &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Försök att ansluta till radion med dessa inställningar.&lt;/p&gt;&lt;p&gt;Knappen blir grön om anslutningen är framgångsrik eller röd om det finns ett problem.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1395"/>
@@ -19457,7 +19457,7 @@ kommentarsfältet.</translation>
         <location filename="../Configuration.ui" line="2814"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Indicate acceptance of an incoming UDP request. The effect of this option varies depending on the operating system and window manager, its intent is to notify the acceptance of an incoming UDP request even if this application is minimized or hidden.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; Ange godkännande av en inkommande UDP-begäran. Effekten av detta alternativ varierar beroende på operativsystem och fönsterhanterare. Dess avsikt är att meddela godkännandet av en inkommande UDP-begäran även om den här applikationen är minimerad eller dold. &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ange godkännande av en inkommande UDP-begäran. Effekten av detta alternativ varierar beroende på operativsystem och fönsterhanterare. Dess avsikt är att meddela godkännandet av en inkommande UDP-begäran även om den här applikationen är minimerad eller dold.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2817"/>
@@ -20527,12 +20527,12 @@ Högerklicka för att infoga och ta bort.</translation>
         <location filename="../Configuration.ui" line="5110"/>
         <source>My Call in message</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
-        <translation>Min signal i meddelande</translation>
+        <translation>Min anropssignal i meddelandet</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5113"/>
         <source>My Call</source>
-        <translation>Min signal</translation>
+        <translation>Min anropssignal</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5100"/>
@@ -20543,7 +20543,7 @@ Högerklicka för att infoga och ta bort.</translation>
     <message>
         <location filename="../Configuration.ui" line="5336"/>
         <source>Alert categories above the line require to have the box &quot;Show DXCC, grid, and worked-before status&quot; on the General tab checked.</source>
-        <translation>Larmkategorierna ovanför linjen kräver att rutan &quot;Visa DXCC, lokator och tidigare körd-status&quot; på fliken Allmänt är markerad.</translation>
+        <translation>Larmkategorierna ovanför linjen kräver att rutan &quot;Visa DXCC, lokator och tidigare körd-status&quot; på fliken Allmän är markerad.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4983"/>
@@ -20633,7 +20633,7 @@ Högerklicka för att infoga och ta bort.</translation>
         <location filename="../Configuration.ui" line="5137"/>
         <location filename="../Configuration.ui" line="5140"/>
         <source>DX Call or DX Grid in message</source>
-        <translation>DX-signal eller DX-lokator i meddelandet</translation>
+        <translation>DX-anrop eller DX-lokator i meddelandet</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5257"/>
@@ -21670,7 +21670,7 @@ Välj Försök igen efter att ha stängt den andra instansen.</translation>
         <location filename="../widgets/NbmNotifyPage.cpp" line="214"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="220"/>
         <source>My Call in message</source>
-        <translation>Min signal i meddelandet</translation>
+        <translation>Min anropssignal i meddelandet</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="209"/>
@@ -22412,25 +22412,25 @@ Radion ansluts på nytt när du trycker på OK: kontrollera PTT innan du sänder
 switched in View › VHF / UHF Buttons. The frequency used on each band comes from
 File › Settings › Frequencies (click here to open it).</source>
         <translation>Två uppsättningar bandknappar: HF (160 m - 70 cm, med 8 m och 4 m) eller VHF/UHF (8 m - 1,25 cm),
-växlas i Visa › VHF / UHF-knappar. Frekvensen som används på varje band hämtas från
+växlas i Visa › VHF/UHF-knappar. Frekvensen som används på varje band hämtas från
 Arkiv › Inställningar › Frekvenser (klicka här för att öppna den).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="304"/>
         <source>Bands: View › VHF / UHF Buttons · frequencies: File › Settings › Frequencies</source>
-        <translation>Band: Visa › VHF / UHF-knappar · frekvenser: Arkiv › Inställningar › Frekvenser</translation>
+        <translation>Band: Visa › VHF/UHF-knappar · frekvenser: Arkiv › Inställningar › Frekvenser</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="202"/>
         <source>Choose which mode buttons appear here (like the Mode Switcher Buttons of MSHV).
 Click, or View › Mode buttons.</source>
         <translation>Välj vilka trafiksättsknappar som visas här (som Mode Switcher Buttons i MSHV).
-Klicka, eller Visa › Trafiksättsknappar.</translation>
+Klicka, eller Visa › Mod- och bandknappar.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="204"/>
         <source>Modes: View › Mode buttons</source>
-        <translation>Trafiksätt: Visa › Trafiksättsknappar</translation>
+        <translation>Trafiksätt: Visa › Mod- och bandknappar</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="82"/>
@@ -22496,7 +22496,7 @@ av Costantino IC8TEM</translation>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation>Dubbelklick: ställ radion där och lägg anropssignalen i DX Anrop · högerklick: spotta till DX cluster</translation>
+        <translation>Dubbelklick: ställ radion där och lägg anropssignalen i DX-anrop · högerklick: spotta till DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="208"/>
