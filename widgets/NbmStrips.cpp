@@ -329,12 +329,13 @@ namespace nbm
     // in colonna resta un collegamento corto per scegliere modi e bande
     if (modeHint_)
       {
-        modeHint_->setVisible (true);
+        // IC8TEM-Claude (4/12, layout 1.3.13): sugli schermi bassi (fascia compatta) niente riga del collegamento
+        modeHint_->setVisible (side || !property ("nbmCompact").toBool ());
         modeHint_->setWordWrap (side);
         modeHint_->setText (side ? QString {"<a href='modes' style='color:#5f6b7a'>⚙ %1</a>"}.arg (tr ("Choose modes and bands").toHtmlEscaped ())
                                  : modeHintText_);
       }
-    if (bandHint_) bandHint_->setVisible (!side);
+    if (bandHint_) bandHint_->setVisible (!side && !property ("nbmCompact").toBool ());
     for (auto * l : {modes_, bands_})
       l->setContentsMargins (side ? 8 : 20, 7, side ? 8 : 20, 7);
     applySideWidths ();
@@ -377,6 +378,12 @@ namespace nbm
   void TopBars::setCompact (bool compact)
   {
     subtitle_->setVisible (!compact);
+    // IC8TEM-Claude (4/12, layout 1.3.13): sugli schermi bassi (768 righe) i due collegamenti «Modi: Vista ›»
+    // e «Bande: Vista ›» occupano due righe intere (circa 50 px tolti alle decodifiche): si nascondono,
+    // le stesse voci restano nel menu Vista
+    setProperty ("nbmCompact", compact);
+    if (modeHint_) modeHint_->setVisible (side_ || !compact);
+    if (bandHint_) bandHint_->setVisible (!side_ && !compact);
     headerLeft_->layout ()->setContentsMargins (20, compact ? 2 : 8, 24, compact ? 2 : 8);
     headerRight_->layout ()->setContentsMargins (8, compact ? 2 : 8, 20, compact ? 2 : 8);
   }
