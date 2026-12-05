@@ -1082,7 +1082,7 @@
     <message>
         <location filename="../Configuration.cpp" line="2820"/>
         <source>Fake It split operation</source>
-        <translation>Fake It split darbība</translation>
+        <translation>&quot;Imitēt&quot; split darbība</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2821"/>
@@ -2699,7 +2699,7 @@ Kļūda: %2 - %3</translation>
     <message>
         <location filename="../widgets/displaytext.cpp" line="76"/>
         <source>&amp;Erase</source>
-        <translation>&amp;Dzēst</translation>
+        <translation>&amp;Notīrīt</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="111"/>
@@ -5124,7 +5124,7 @@ Kļūda: %2 - %3</translation>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="832"/>
         <source>Monitor did not enter the active state.</source>
-        <translation>Monitorings nepārgāja aktīvā stāvoklī.</translation>
+        <translation>Uztveršana nepārgāja aktīvā stāvoklī.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="837"/>
@@ -5149,7 +5149,7 @@ Kļūda: %2 - %3</translation>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="896"/>
         <source>Monitor did not enter the active state for JTTY.</source>
-        <translation>Monitorings nepārgāja aktīvā stāvoklī JTTY režīmam.</translation>
+        <translation>Uztveršana nepārgāja aktīvā stāvoklī JTTY režīmam.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="901"/>
@@ -6247,7 +6247,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="925"/>
         <source>Stop monitoring</source>
-        <translation>Apturēt monitoringu</translation>
+        <translation>Apturēt uztveršanu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="928"/>
@@ -6257,7 +6257,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="955"/>
         <source>&amp;Monitor</source>
-        <translation>&amp;Monitorings</translation>
+        <translation>&amp;Uztveršana</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="977"/>
@@ -6308,7 +6308,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
         <location filename="../widgets/mainwindow.ui" line="1054"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3569"/>
         <source>&amp;Decode</source>
-        <translation>&amp;Dekodēt</translation>
+        <translation>&amp;Dekodēšana</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1073"/>
@@ -6323,7 +6323,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1090"/>
         <source>E&amp;nable Tx</source>
-        <translation>&amp;Ieslēgt Tx</translation>
+        <translation>&amp;Iespējot Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1106"/>
@@ -7477,7 +7477,7 @@ definētajam sarakstam. Sarakstu var pārvaldīt iestatījumos (F2).</translatio
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Izvēlieties &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt;, lai izsaucējus izvēlētos manuāli.&lt;/p&gt;&lt;p&gt;Izvēlieties &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt;, lai automātiski atbildētu pirmajam dekodētajam atbildētājam uz jūsu CQ.&lt;/p&gt;&lt;p&gt;Izvēlieties &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt;, lai automātiski atbildētu tai atbildei, kas dod visvairāk punktu ARRL International Digital Contest, vai kopumā vistālākajai stacijai, ja tās ziņojumā ir derīgs lokators.&lt;/p&gt;&lt;p&gt;Izvēlieties &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt;, lai automātiski atbildētu stiprākajai stacijai, kas atbildējusi uz jūsu CQ.&lt;/p&gt;&lt;p&gt;Izvēlieties &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt;, lai automātiski atbildētu vājākajai stacijai, kas atbildējusi uz jūsu CQ.&lt;/p&gt;&lt;p&gt;Kad gaida CQ vai QRZ, Ieslēgt Tx var aktivizēt pirms uztveršanas perioda vai tā laikā. Gaidošo raidījumu var aizstāt tikai piemēroti tiešie izsaucēji, kas dekodēti pēc aktivizēšanas šajā periodā; agrākie izsaucēji netiek saglabāti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Izvēlieties &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt;, lai izsaucējus izvēlētos manuāli.&lt;/p&gt;&lt;p&gt;Izvēlieties &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt;, lai automātiski atbildētu pirmajam dekodētajam atbildētājam uz jūsu CQ.&lt;/p&gt;&lt;p&gt;Izvēlieties &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt;, lai automātiski atbildētu tai atbildei, kas dod visvairāk punktu ARRL International Digital Contest, vai kopumā vistālākajai stacijai, ja tās ziņojumā ir derīgs lokators.&lt;/p&gt;&lt;p&gt;Izvēlieties &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt;, lai automātiski atbildētu stiprākajai stacijai, kas atbildējusi uz jūsu CQ.&lt;/p&gt;&lt;p&gt;Izvēlieties &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt;, lai automātiski atbildētu vājākajai stacijai, kas atbildējusi uz jūsu CQ.&lt;/p&gt;&lt;p&gt;Kad gaida CQ vai QRZ, Iespējot Tx var aktivizēt pirms uztveršanas perioda vai tā laikā. Gaidošo raidījumu var aizstāt tikai piemēroti tiešie izsaucēji, kas dekodēti pēc aktivizēšanas šajā periodā; agrākie izsaucēji netiek saglabāti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4529"/>
@@ -8986,7 +8986,7 @@ RR73 ziņojumus vajadzētu lietot tikai tad, ja esat diezgan pārliecināts, ka 
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4820"/>
         <source>Decodes containing My Call</source>
-        <translation>Dekodējumi ar manu izsaukuma signālu</translation>
+        <translation>Dekodējumi ar manu izsaukumu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="88"/>
@@ -9372,12 +9372,12 @@ jau ir CALL3.TXT, vai vēlaties to aizstāt?</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5279"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation>Izvēlēto raidāmo ziņojumu nevar kodēt. Ieslēgt Tx ir izslēgts. Pirms mēģināt vēlreiz, labojiet izvēlēto ziņojumu vai pārbaudiet stacijas iestatījumus.</translation>
+        <translation>Izvēlēto raidāmo ziņojumu nevar kodēt. Iespējot Tx ir izslēgts. Pirms mēģināt vēlreiz, labojiet izvēlēto ziņojumu vai pārbaudiet stacijas iestatījumus.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5284"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation>Tx ziņojumu nevar kodēt; Ieslēgt Tx ir izslēgts</translation>
+        <translation>Tx ziņojumu nevar kodēt; Iespējot Tx ir izslēgts</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6042"/>
@@ -9490,7 +9490,7 @@ Nomainiet CQ: None uz citu opciju.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12134"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation>Automātiski izvēlas staciju no atbildēm uz jūsu gaidošo CQ pēc tam, kad Ieslēgt Tx aktivizēts pašreizējā uztveršanas periodā, vai no CQ ziņojumiem režīmā Wait &amp; Pounce.</translation>
+        <translation>Automātiski izvēlas staciju no atbildēm uz jūsu gaidošo CQ pēc tam, kad Iespējot Tx ir aktivizēts pašreizējā uztveršanas periodā, vai no CQ ziņojumiem režīmā Wait &amp; Pounce.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12135"/>
@@ -10345,7 +10345,7 @@ UDP serveris %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Pievienot DX izsaukuma signālu ignorēto sarakstam&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Meklēt izsaukuma signālu datubāzē, ģenerēt standarta ziņojumus&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sākt uztveršanu&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Pārslēgt &quot;Ieslēgt Tx&quot;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Pārslēgt &quot;Iespējot Tx&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Atvērt .wav failu&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Mainīt operatoru&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Atvērt logu &quot;Žurnālā QSO&quot;&lt;/td&gt;&lt;/tr&gt;
@@ -10539,7 +10539,7 @@ UDP serveris %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Poga Ieslēgt Tx:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Poga Iespējot Tx:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klikšķis&lt;/b&gt; ieslēdz/izslēdz Auto-Tx režīmu.&lt;br/&gt;
         &lt;b&gt;Labais klikšķis&lt;/b&gt; ieslēdz/izslēdz Wait &amp; Pounce, ja ir izvēlēts&lt;br/&gt;
         jebkurš CQ atbildes režīms, izņemot CQ: None.
@@ -10549,7 +10549,7 @@ UDP serveris %2:%3</translation>
     &lt;td align=&quot;right&quot;&gt;Poga Notīrīt:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klikšķis&lt;/b&gt; notīra Rx frekvences logu.&lt;br/&gt;
         &lt;b&gt;Dubultklikšķis&lt;/b&gt; notīra Rx frekvences un joslas aktivitātes logus.&lt;br/&gt;
-        Ja &lt;b&gt;Alternatīva pogas Dzēst darbība&lt;/b&gt; ir atzīmēts:&lt;br/&gt;
+        Ja &lt;b&gt;Alternatīva pogas Notīrīt darbība&lt;/b&gt; ir atzīmēts:&lt;br/&gt;
         &lt;b&gt;Klikšķis&lt;/b&gt; notīra joslas aktivitātes logu.&lt;br/&gt;
         &lt;b&gt;Labais klikšķis&lt;/b&gt; notīra Rx frekvences logu.&lt;br/&gt;
         &lt;b&gt;Dubultklikšķis&lt;/b&gt; notīra Rx frekvences un joslas aktivitātes logus.
@@ -12408,7 +12408,7 @@ Nosūtiet Claude failu:
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2064"/>
         <source>End-of-line marker: red = the message is addressed to you, blue = it comes from the station of the QSO in progress. Turn it off in Settings › Notifications › Markers.</source>
-        <translation>Rindas beigu zīme: sarkana = ziņojums adresēts jums, zila = tas nāk no notiekošā QSO stacijas. Izslēdz sadaļā Iestatījumi › Paziņojumi › Zīmes.</translation>
+        <translation>Rindas beigu zīme: sarkana = ziņojums adresēts jums, zila = tas nāk no notiekošā QSO stacijas. Izslēdz sadaļā Iestatījumi › Paziņojumi › Marķieri.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2383"/>
@@ -12954,7 +12954,7 @@ Nosūtiet Claude failu:
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5234"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation>Radio režīms mainījās vai to neizdevās piemērot. Ieslēdziet Tx vai Tune, lai atsāktu digitālo darbu pašreizējā skalas frekvencē.</translation>
+        <translation>Radio režīms mainījās vai to neizdevās piemērot. Nospiediet Iespējot Tx vai Skaņot, lai atsāktu digitālo darbu pašreizējā skalas frekvencē.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5236"/>
@@ -13122,7 +13122,7 @@ Pārbaudiet antenu</translation>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="625"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation>TX apturēts (Halt, watchdog vai kļūda): nospiediet Iespējot TX, lai sāktu no jauna ar CQ</translation>
+        <translation>TX apturēts (Apturēt TX, sargtaimeris vai kļūda): nospiediet Iespējot TX, lai sāktu no jauna ar CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3660"/>
@@ -13223,7 +13223,7 @@ Pārbaudiet antenu</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1551"/>
         <source>DXCC, grid and continent filters on Band activity (filtered lines stay in ALL.TXT)</source>
-        <translation>DXCC, kvadrātu un kontinentu filtri Diapazona aktivitātē (filtrētās rindas paliek ALL.TXT)</translation>
+        <translation>DXCC, kvadrātu un kontinentu filtri Joslas aktivitātē (filtrētās rindas paliek ALL.TXT)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1652"/>
@@ -13717,7 +13717,7 @@ Pārbaudiet antenu</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5831"/>
         <source>Settings › Frequencies › Station information</source>
-        <translation>Iestatījumi › Frekvences › Staciju informācija</translation>
+        <translation>Iestatījumi › Frekvences › Stacijas informācija</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5878"/>
@@ -14467,22 +14467,22 @@ Pārbaudiet antenu</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1037"/>
         <source>Tune duration</source>
-        <translation>Tune ilgums</translation>
+        <translation>Skaņošanas ilgums</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune for %1 s</source>
-        <translation>Tune %1 s</translation>
+        <translation>Skaņot %1 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune until stopped</source>
-        <translation>Tune, līdz apturēts</translation>
+        <translation>Skaņot, līdz apturēts</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1056"/>
         <source>Tune power: use the Vol TX slider</source>
-        <translation>Tune jauda: izmantojiet Vol TX slīdni</translation>
+        <translation>Skaņošanas jauda: izmantojiet Vol TX slīdni</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="949"/>
@@ -14663,7 +14663,7 @@ Pārbaudiet antenu</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="767"/>
         <source>Clear the Band activity window (the decodes stay in ALL.TXT)</source>
-        <translation>Notīrīt logu Diapazona aktivitāte (dekodējumi paliek ALL.TXT)</translation>
+        <translation>Notīrīt logu Joslas aktivitāte (dekodējumi paliek ALL.TXT)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="768"/>
@@ -14728,7 +14728,7 @@ Pārbaudiet antenu</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2917"/>
         <source>Do not show the decodes containing my call in Band activity</source>
-        <translation>Nerādīt Diapazona aktivitātē dekodējumus, kuros ir mans izsaukuma signāls</translation>
+        <translation>Nerādīt Joslas aktivitātē dekodējumus, kuros ir mans izsaukums</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2918"/>
@@ -14804,7 +14804,7 @@ Pārbaudiet antenu</translation>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="620"/>
         <source>Queue empty: CQ follows after the RR73 (Halt to stop)</source>
-        <translation>Rinda tukša: pēc RR73 seko CQ (Halt, lai apturētu)</translation>
+        <translation>Rinda tukša: pēc RR73 seko CQ (lai apturētu, nospiediet Apturēt TX)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="156"/>
@@ -15677,7 +15677,7 @@ Pārbaudiet antenu</translation>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="194"/>
         <source>waiting for audio (MSK144, monitor on)</source>
-        <translation>gaida audio (MSK144, monitorings ieslēgts)</translation>
+        <translation>gaida audio (MSK144, uztveršana ieslēgta)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="181"/>
@@ -17788,7 +17788,7 @@ Kļūda(%2): %3</translation>
     <message>
         <location filename="../Configuration.ui" line="308"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to have decodes for a new period start at the top of the Band Activity window and not scroll off the top when the window is full.&lt;/p&gt;&lt;p&gt;This is to aid selecting decodes to double-click while decoding is still in progress. Use the Band Activity vertical scroll bar to reveal decodes past the bottom of the window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Atzīmējiet, lai jauna perioda dekodējumi sāktos diapazona aktivitātes loga augšā un neaizritinātos ārpus tā, kad logs ir pilns.&lt;/p&gt;&lt;p&gt;Tas atvieglo dekodējumu izvēli ar dubultklikšķi, kamēr dekodēšana vēl notiek. Lai redzētu dekodējumus zem loga apakšējās malas, izmantojiet diapazona aktivitātes vertikālo ritjoslu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Atzīmējiet, lai jauna perioda dekodējumi sāktos joslas aktivitātes loga augšā un neaizritinātos ārpus tā, kad logs ir pilns.&lt;/p&gt;&lt;p&gt;Tas atvieglo dekodējumu izvēli ar dubultklikšķi, kamēr dekodēšana vēl notiek. Lai redzētu dekodējumus zem loga apakšējās malas, izmantojiet joslas aktivitātes vertikālo ritjoslu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="311"/>
@@ -17808,7 +17808,7 @@ Kļūda(%2): %3</translation>
     <message>
         <location filename="../Configuration.ui" line="298"/>
         <source>Set the font characteristics for the Band Activity and Rx Frequency areas.</source>
-        <translation>Iestatīt fonta parametrus diapazona aktivitātes un Rx frekvences laukiem.</translation>
+        <translation>Iestatīt fonta parametrus joslas aktivitātes un Rx frekvences laukiem.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="301"/>
@@ -17818,7 +17818,7 @@ Kļūda(%2): %3</translation>
     <message>
         <location filename="../Configuration.ui" line="254"/>
         <source>Include a separator line between periods in the band activity window.</source>
-        <translation>Ievietot atdalītājlīniju starp periodiem diapazona aktivitātes logā.</translation>
+        <translation>Ievietot atdalītājlīniju starp periodiem joslas aktivitātes logā.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="257"/>
@@ -17870,7 +17870,7 @@ Kļūda(%2): %3</translation>
     <message>
         <location filename="../Configuration.ui" line="368"/>
         <source>Don&apos;t start decoding until the monitor button is clicked.</source>
-        <translation>Nesākt dekodēšanu, kamēr nav nospiesta poga Monitor.</translation>
+        <translation>Nesākt dekodēšanu, kamēr nav nospiesta poga Uztveršana.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="371"/>
@@ -17880,12 +17880,12 @@ Kļūda(%2): %3</translation>
     <message>
         <location filename="../Configuration.ui" line="381"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this if you wish to automatically return to the last monitored frequency when monitor is enabled, leave it unchecked if you wish to have the current rig frequency maintained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Atzīmējiet, ja, ieslēdzot Monitor, vēlaties automātiski atgriezties uz pēdējo uztverto frekvenci; atstājiet neatzīmētu, ja vēlaties saglabāt pašreizējo iekārtas frekvenci.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Atzīmējiet, ja, ieslēdzot Uztveršanu, vēlaties automātiski atgriezties uz pēdējo uztverto frekvenci; atstājiet neatzīmētu, ja vēlaties saglabāt pašreizējo iekārtas frekvenci.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="384"/>
         <source>Monitor returns to last used frequency</source>
-        <translation>Monitorings atgriežas uz pēdējo izmantoto frekvenci</translation>
+        <translation>Uztveršana atgriežas uz pēdējo izmantoto frekvenci</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="398"/>
@@ -17948,7 +17948,7 @@ klusuma periodā, kad notiek dekodēšana.</translation>
     <message>
         <location filename="../Configuration.ui" line="712"/>
         <source>Alternate Erase button behavior</source>
-        <translation>Alternatīva pogas Dzēst darbība</translation>
+        <translation>Alternatīva pogas Notīrīt darbība</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="648"/>
@@ -18038,7 +18038,7 @@ klusuma periodā, kad notiek dekodēšana.</translation>
     <message>
         <location filename="../Configuration.ui" line="763"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If a station sends a valid Maidenhead locator, calculate and show the great-circle azimuth in Band Activity pane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ja stacija sūta derīgu Maidenhead lokatoru, aprēķināt un rādīt lielā loka azimutu diapazona aktivitātes panelī.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ja stacija sūta derīgu Maidenhead lokatoru, aprēķināt un rādīt lielā loka azimutu joslas aktivitātes panelī.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="766"/>
@@ -18254,7 +18254,7 @@ dažiem, īpaši dažiem Kenwood, tā ir obligāta).</translation>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Izmantojiet normāli atvērtu kājas slēdzi, kas pievienots seriālā porta statusa līnijai, lai pārslēgtos starp uztveršanu un raidīšanu, it kā nospiežot Tune, bet bez toņa sūtīšanas. Nospiediet, lai raidītu, atlaidiet, lai uztvertu. Raidīšana ar kājas slēdzi apstājas pēc 3 minūtēm.&lt;/p&gt;&lt;p&gt;Paredzēts manuālam CW EME ar Doplera sekošanu: iestatiet &amp;quot;Režīms&amp;quot; uz &amp;quot;Nav&amp;quot;, ieslēdziet iekārtā CW un izslēdziet tās break-in.&lt;/p&gt;&lt;p&gt;WSJT-X šajā portā aktivizē DTR, tāpēc kājas slēdzis var savienot DTR ar ieejas kontaktu, ar apmēram 10k pull-down rezistoru pret zemi. Izmantojiet portu, kas netiek izmantots arī CAT vai PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Izmantojiet normāli atvērtu kājas slēdzi, kas pievienots seriālā porta statusa līnijai, lai pārslēgtos starp uztveršanu un raidīšanu, it kā nospiežot Skaņot, bet bez toņa sūtīšanas. Nospiediet, lai raidītu, atlaidiet, lai uztvertu. Raidīšana ar kājas slēdzi apstājas pēc 3 minūtēm.&lt;/p&gt;&lt;p&gt;Paredzēts manuālam CW EME ar Doplera sekošanu: iestatiet &amp;quot;Režīms&amp;quot; uz &amp;quot;Nav&amp;quot;, ieslēdziet iekārtā CW un izslēdziet tās break-in.&lt;/p&gt;&lt;p&gt;WSJT-X šajā portā aktivizē DTR, tāpēc kājas slēdzis var savienot DTR ar ieejas kontaktu, ar apmēram 10k pull-down rezistoru pret zemi. Izmantojiet portu, kas netiek izmantots arī CAT vai PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
@@ -18785,7 +18785,7 @@ abi.</translation>
     <message>
         <location filename="../Configuration.ui" line="661"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If a station sends locator, calculate and show the distance in Band Activity pane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ja stacija sūta lokatoru, aprēķināt un rādīt attālumu diapazona aktivitātes panelī.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ja stacija sūta lokatoru, aprēķināt un rādīt attālumu joslas aktivitātes panelī.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="664"/>
@@ -18795,7 +18795,7 @@ abi.</translation>
     <message>
         <location filename="../Configuration.ui" line="671"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase Band Activity and Rx frequency windows after band change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pēc diapazona maiņas notīrīt diapazona aktivitātes un Rx frekvences logus.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pēc diapazona maiņas notīrīt joslas aktivitātes un Rx frekvences logus.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="674"/>
@@ -19845,7 +19845,7 @@ Ar labo klikšķi – ievietošanas un dzēšanas opcijas.</translation>
     <message>
         <location filename="../Configuration.ui" line="4559"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show OTP messages in the Band Activity window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rādīt OTP ziņojumus logā Diapazona aktivitāte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rādīt OTP ziņojumus logā Joslas aktivitāte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4562"/>
@@ -20264,12 +20264,12 @@ Ar labo klikšķi – ievietošanas un dzēšanas opcijas.</translation>
     <message>
         <location filename="../Configuration.ui" line="5110"/>
         <source>My Call in message</source>
-        <translation>Mans izsaukuma signāls ziņojumā</translation>
+        <translation>Mans izsaukums ziņojumā</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5113"/>
         <source>My Call</source>
-        <translation>Mans izsaukuma signāls</translation>
+        <translation>Mans izsaukums</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5100"/>
@@ -20280,7 +20280,7 @@ Ar labo klikšķi – ievietošanas un dzēšanas opcijas.</translation>
     <message>
         <location filename="../Configuration.ui" line="5336"/>
         <source>Alert categories above the line require to have the box &quot;Show DXCC, grid, and worked-before status&quot; on the General tab checked.</source>
-        <translation>Brīdinājumu kategorijām virs līnijas cilnē Vispārīgi jābūt atzīmētai rūtiņai &quot;Rādīt DXCC, lokatora un iepriekš strādāto statusu&quot;.</translation>
+        <translation>Brīdinājumu kategorijām virs līnijas cilnē Vispārīgi jābūt atzīmētai rūtiņai &quot;Rādīt DXCC, lokatoru un jau strādāto statusu&quot;.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4983"/>
@@ -20442,7 +20442,7 @@ Ar labo klikšķi – ievietošanas un dzēšanas opcijas.</translation>
     <message>
         <location filename="../Configuration.ui" line="5466"/>
         <source>Filters for the Band Activity window</source>
-        <translation>Filtri logam Diapazona aktivitāte</translation>
+        <translation>Filtri logam Joslas aktivitāte</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5066"/>
@@ -21785,12 +21785,12 @@ Vērtības tiek nolasītas no faila tā, kā %3 to pēdējo reizi saglabāja: ja
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Rig</source>
-        <translation>Raidītājs</translation>
+        <translation>Iekārta</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Fake It</source>
-        <translation>Imitācija</translation>
+        <translation>Imitēt</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
@@ -22079,7 +22079,7 @@ Vērtības tiek nolasītas no faila tā, kā %3 to pēdējo reizi saglabāja: ja
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="898"/>
         <source>Network rig server port</source>
-        <translation>Tīkla rācijas servera ports</translation>
+        <translation>Tīkla radio servera ports</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="905"/>
@@ -22308,7 +22308,7 @@ no Costantino IC8TEM</translation>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="119"/>
         <source>Sends the decodes with a locator or a CQ to PSK Reporter, on their real frequency. It also needs &quot;Enable PSK Reporter Spotting&quot; in Settings › Reporting. Leave it off if the SDR frequency is not exact: the spots would be public and wrong.</source>
-        <translation>Sūta uz PSK Reporter dekodējumus ar lokatoru vai CQ, ar to īsto frekvenci. Nepieciešams arī &quot;Iespējot PSK Reporter spotus&quot; sadaļā Iestatījumi › Ziņošana. Atstājiet izslēgtu, ja SDR frekvence nav precīza: spoti būtu publiski un nepareizi.</translation>
+        <translation>Sūta uz PSK Reporter dekodējumus ar lokatoru vai CQ, ar to īsto frekvenci. Nepieciešams arī &quot;Ieslēgt PSK Reporter ziņošanu&quot; sadaļā Iestatījumi › Ziņošana. Atstājiet izslēgtu, ja SDR frekvence nav precīza: spoti būtu publiski un nepareizi.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="210"/>
