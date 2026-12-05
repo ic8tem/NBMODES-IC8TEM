@@ -606,3 +606,10 @@ add_test (NAME test_nbm_band_schedule_sim COMMAND test_nbm_band_schedule_sim)
 set_tests_properties (test_nbm_band_schedule_sim PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   TIMEOUT 30)
+
+# IC8TEM-Claude (5/12, D11): regolatore del carico di decodifica e riduzione dei candidati FT8 (solo logica)
+add_executable (test_nbm_decode_load test_nbm_decode_load.cpp)
+target_include_directories (test_nbm_decode_load PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_decode_load Qt5::Test)
+add_test (NAME test_nbm_decode_load COMMAND test_nbm_decode_load)
+set_tests_properties (test_nbm_decode_load PROPERTIES TIMEOUT 30)

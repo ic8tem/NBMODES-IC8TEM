@@ -2106,6 +2106,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
             int const val = v.first;
             connect (a, &QAction::triggered, this, [this, val, a] {
                 m_settings->setValue ("NBM/CandThin", val);
+                // IC8TEM-Claude (5/12, D11): cambiano i gradini del regolatore, si riparte da livello 0 (come gli altri menu del decoder)
+                cancelPendingFt8Decode ("decoder setting changed");
+                m_nbmLoad.reset ();
                 LOG_INFO ("OPZIONE riduzione dei candidati FT8: " << a->text ().toStdString ());
               });
           }
@@ -6360,14 +6363,14 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
       dec_data.params.nft8cycles=m_nFT8Cycles;
     }
     // NBMODES-IC8TEM: cicli e sensibilità effettivi secondo il carico del PC
-    auto const nbmWork = nbmAdaptActive () ? nbm::ft8_work_at (m_nFT8Cycles, m_ft8Sensitivity, m_nbmLoad.level ())
+    // IC8TEM-Claude (5/12, D11): con la riduzione dei candidati fissata il regolatore salta i suoi gradini dei candidati
+    int const fixedThin = m_settings->value ("NBM/CandThin", 0).toInt ();   // 0 = automatico
+    auto const nbmWork = nbmAdaptActive () ? nbm::ft8_work_at (m_nFT8Cycles, m_ft8Sensitivity, m_nbmLoad.level (),
+                                                               nbm::ft8_thin_steps (fixedThin))
                                            : nbm::Ft8Work {m_nFT8Cycles, m_ft8Sensitivity};
     dec_data.params.nft8cycles = std::min<int> (dec_data.params.nft8cycles, nbmWork.cycles);
     // 1.1.0: candidate list thinning (JTDX): Automatico = gradini del regolatore; oppure valore fisso scelto
-    {
-      int const fixedThin = m_settings->value ("NBM/CandThin", 0).toInt ();   // 0 = automatico
-      dec_data.params.ncandthin = fixedThin >= 10 && fixedThin <= 100 ? fixedThin : nbmWork.candthin;
-    }
+    dec_data.params.ncandthin = nbm::ft8_thin_steps (fixedThin) ? nbmWork.candthin : fixedThin;
     if(m_houndMode) { dec_data.params.nft8rxfsens=1; } else { dec_data.params.nft8rxfsens=m_nFT8RXfSens; }
     dec_data.params.nft4depth=m_nFT4depth;
     if(nbmWork.sensitivity==1) dec_data.params.lft8lowth=false;
@@ -18964,16 +18967,18 @@ void MainWindow::nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, do
   if (!m_nbmAdaptLoad || !m_nbmAdaptLoad->isChecked ()) return;
   if (mode != m_mode || ("FT8" != mode && "FT4" != mode)) return;
   bool const mtd = nbmUsesFt8Mtd ();
-  int const maxLevel = mtd ? nbm::ft8_max_level (m_nFT8Cycles, m_ft8Sensitivity)
+  // IC8TEM-Claude (5/12, D11): gradini dei candidati solo con la riduzione Automatica
+  int const thinSteps = nbm::ft8_thin_steps (m_settings->value ("NBM/CandThin", 0).toInt ());
+  int const maxLevel = mtd ? nbm::ft8_max_level (m_nFT8Cycles, m_ft8Sensitivity, thinSteps)
                            : nbm::depth_max_level (m_ndepth & 7);
   auto const budget = nbm::decode_budget_ms (trPeriod);
   int const before = m_nbmLoad.level ();
-  if (!m_nbmLoad.observe (elapsedMs, budget, maxLevel)) return;
+  if (!m_nbmLoad.observe (elapsedMs, budget, maxLevel, mtd ? thinSteps : 0)) return;
   int const level = m_nbmLoad.level ();
   QString what;
   if (mtd)
     {
-      auto const w = nbm::ft8_work_at (m_nFT8Cycles, m_ft8Sensitivity, level);
+      auto const w = nbm::ft8_work_at (m_nFT8Cycles, m_ft8Sensitivity, level, thinSteps);
       what = tr ("cycles %1, sensitivity %2").arg (w.cycles).arg (w.sensitivity);
       if (w.candthin < 100) what += tr (", candidates %1%").arg (w.candthin);
     }

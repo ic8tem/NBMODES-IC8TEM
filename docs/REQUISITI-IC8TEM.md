@@ -18,7 +18,7 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 | D9 | FT8/FT4 in tre tempi (fase tardiva) | 95% | prova in aria (già +3,9%/+2,1%) | 1.3.0 |
 | B1 | bande nuove (4m FT4 70194) | 95% | usare davvero in aria | 1.3.0 (dalla 1.2.2, 6b795ed4b) |
 | C16 | «lavorati» per gruppo di bande | 100% | provato col log vero (5/12): 55.623 QSO, 26.927 nominativi, 1.831.036 casi su 17 bande con opzione spenta/accesa, tutti corretti; resta solo l'uso in aria | — |
-| D11 | riduzione candidati FT8 (PC lenti) | 95% | prova su PC lento | — |
+| D11 | riduzione candidati FT8 (PC lenti) | 98% | provato in simulazione (1 core, 5/12, tabella «D11 – prova su PC lento simulato»); resta la prova su un PC lento vero | — |
 | C13 | Notifiche: 4 voci (Other std msg, RR73/73, invertiti, Markers); Show DX tolta, non identificata (4/12) | 98% | prova a vista | — |
 | M1/M2/M4 | Multi Answer (slot simultanei, SMSG) | 90% | prova in aria delle correzioni MA/MAP (a2a8799, 715145a, a3799420d, e5e9df9c2); 51652b43c e 70857978c (4/12) | 1.3.4-local (6897c0f48) / 1.3.3-collaudo (9a747f68b) |
 | T1 | meno RAM/CPU | 80% | misura sul PC vecchio | 1.3.1 (3ff27d4) |
@@ -195,7 +195,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | U7 avviso «mi chiama» nel riquadro TX (bozzetto MiChiama, da approvare) | 0% | 0% | |
 | D10 Decodium (Qt6) nella fase tardiva | 90% | 90% | 1.0.7: jt9 di Decodium 94c6f44 compilato a parte con Qt6 dalla CI (cartella decodium, Hamlib 4.6.5 compilato apposta), terza fonte della fase tardiva FT8/FT4, regolatore proprio; Windows 7: non parte (Qt6), la fase tardiva va avanti con beta8 e MSHV; 10% = prova in aria |
 | C16 Gia' lavorati per gruppi di bande (HF 1,8-28 MHz / VHF-up da 50 MHz), richiesta 2/12 08:39 | 100% | 100% | 1.1.0: casella nel riquadro Filtri «Lavorato = tutto il gruppo di bande»: un nominativo lavorato su una banda del gruppo vale come lavorato su tutte (Nascondi/Ignora gia' lavorati, colori nuovo nominativo); da 50 MHz in su non si sovrappone a DXCC e quadrati (2/12 09:56: DXCC o quadrato nuovo sulla banda = resta da lavorare); 8 m resta banda per banda; 5/12 provato col log vero (test_nbm_worked_group_reallog, log da NBM_C16_REAL_ADIF, mai nel repository): 55.623 QSO / 26.927 nominativi, 1.831.036 casi (tutto l'HF, 8 m, 6/4/2 m, 70/23 cm, 630 m; con e senza locatore; opzione spenta e accesa) tutti uguali all'oracolo; 447.330 diventano «lavorato» per gruppo, 256 restano nuovi per la guardia VHF-up; minuscole, banda vuota, /P /M /QRP EA8/ (221.272 casi) e righe verbose (307) tutti corretti. Nel verboso vero l'opzione risulta sempre spenta (7 avvii): nessuna decisione in aria da controllare |
-| D11 Candidate list thinning (JTDX) per PC lenti, richiesta 2/12 08:39 | 95% | 95% | 1.1.0: primi tre gradini del regolatore (60/40/25% dei candidati) prima di togliere sensibilita' e cicli; menu Decodifica › Riduzione dei candidati FT8: Automatica, Spenta o fissa; misura 40 WAV: 40% -13% tempo -0,2% righe, 25% -26% tempo -0,9% righe; 5% = prova su un PC lento |
+| D11 Candidate list thinning (JTDX) per PC lenti, richiesta 2/12 08:39 | 98% | 98% | 1.1.0: primi tre gradini del regolatore (60/40/25% dei candidati) prima di togliere sensibilita' e cicli; menu Decodifica › Riduzione dei candidati FT8: Automatica, Spenta o fissa; misura 40 WAV: 40% -13% tempo -0,2% righe, 25% -26% tempo -0,9% righe; 5/12: provato in simulazione (1 core, tabella «D11 – prova su PC lento simulato»), corretti due difetti trovati dalla prova (reazione lenta all'avvio, gradini a vuoto con riduzione fissata); 2% = prova su un PC lento vero |
 | R12 rotore: clic su un nominativo = antenna verso il suo azimut (rotctld di Hamlib); avviso quando il DX e' fuori dal lobo (2/12 07:04) | 90% | 90% | richiesta originale; doppione della riga «R12 rotore (rotctld)» 1.1.1 |
 | N7 chi mi sente (PSK Reporter) | 90% | 90% | 1.1.1: finestra Vista, paese/stazioni/distanza/SNR/azimut ultima mezz'ora, interroga PSK Reporter ogni 5 min; 10% = prova in aria |
 | N8 avviso tropo/Es dalle decodifiche | 90% | 90% | 1.1.1: soglie 2 m >800 km, 6 m >1500 km; avviso con direzione e stazioni, solo decodifiche ricevute, niente rete; 10% = prova in aria |
@@ -206,6 +206,38 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | L7 caricamento automatico del log su QRZ Logbook e Club Log (oltre a LoTW) a fine QSO, credenziali nel portachiavi (2/12 07:04) | 90% | 90% | richiesta originale; doppione della riga «L7 invio log» 1.1.1 |
 | N8 avviso di apertura tropo/Es: grafico delle distanze dell'ultima ora per banda, avviso con direzione (2 m oltre 800-1000 km, 6 m oltre 1500 km); meno di 3 MB, niente rete (2/12 07:05) | 90% | 90% | richiesta originale; doppione della riga «N8 avviso tropo/Es» 1.1.1 |
 | **Media delle 67 righe** | **70%** | **69%** | 1.0.3 consegnata il 2/12 alle 01:06 |
+
+### D11 – prova su PC lento simulato (5/12) — provato in simulazione (1 core)
+Decoder FT8 multithread della 1.3.13/1.3.14 (stesso codice di decodifica), 2 thread come sceglie NBMODES con 4 GB di RAM,
+30 WAV FT8 affollati del 1/12 (circa 53 righe a periodo), processo legato a **un solo core logico** dell'i7-7700 con priorita'
+sotto il normale (≈ un dual core vecchio con l'altro core occupato da audio, cascata e Windows). Misura intercalata: per ogni
+WAV tutte le configurazioni una dopo l'altra, ripetuta se nel frattempo partiva un compilatore. Tempo disponibile FT8 = 4 s.
+
+| Gradino | Candidati / cicli / sensibilita' | Tempo medio | % dei 4 s | Periodi oltre 4 s | Righe (perse rispetto al 100%) | Stesso gradino SENZA riduzione dei candidati |
+|---|---|---|---|---|---|---|
+| 0 | 100% / 3 / 3 (impostazioni utente) | 5,36 s | 134% | 28 su 30 | 1588 (riferimento) | — |
+| 1 | 60% / 3 / 3 | 5,00 s | 125% | 28 su 30 | 1589 (nessuna) | — |
+| 2 | 40% / 3 / 3 | 4,73 s | 118% | 25 su 30 | 1589 (nessuna) | — |
+| 3 | 25% / 3 / 3 | 4,20 s | 105% | 18 su 30 | 1592 (nessuna) | — |
+| 4 | 25% / 3 / 2 | 2,71 s | 68% | 0 | 1575 (-0,8%) | 3,33 s (83%), 1573 righe (-0,9%) |
+| 5 | 25% / 2 / 2 | 1,81 s | 45% | 0 | 1546 (-2,6%) | 2,26 s, 1555 righe (-2,1%) |
+| 6 | 25% / 1 / 2 | 0,94 s | 23% | 0 | 1445 (-9,0%) | 1,21 s, 1478 righe (-6,9%) |
+| 7 | 25% / 1 / 1 | 0,72 s | 18% | 0 | 1412 (-11,1%) | 0,97 s, 1451 righe (-8,6%) |
+
+- I tre gradini dei candidati non perdono righe (anzi +0,3%) e tolgono fino al 22% del tempo; al gradino 4 la riduzione
+  fa risparmiare un altro 19% a parita' di righe. Su un core fisico intero (2 core logici) il 25% basta da solo:
+  4,15 s → 3,31 s (83%, 1 periodo su 30 oltre), 1576 righe contro 1579 (-0,2%).
+- Regolatore vero (NbmDecodeLoad.hpp) rigiocato sui tempi misurati: 90 periodi a 1 core, poi il carico cala (4 core, 240 periodi).
+  Automatica: si ferma al gradino 4 (68% del tempo) con il 99,2% delle righe, niente oscillazioni; quando il carico cala torna
+  al gradino 3 (25% dei candidati, cicli e sensibilita' dell'utente) con il 99,7% delle righe. Non scende sotto il 3 finche'
+  la decodifica resta sopra 1,8 s (45%): e' la soglia voluta contro le oscillazioni, e al gradino 3 non si perde nulla.
+- Difetti trovati e corretti (IC8TEM-Claude 5/12, D11): **reazione lenta all'avvio** — i gradini 60% e 40% tolgono solo il
+  7-12% l'uno, salirli uno per periodo dava 4 periodi in ritardo; ora se due decodifiche di fila superano il tempo di oltre il 25%
+  si salta al 25%: 3 periodi. Una sola decodifica lenta (antivirus, primo avvio) alza di un gradino solo, come prima: col salto
+  immediato un PC che di solito sta nel tempo sarebbe rimasto al 25% per tutta la sessione (trovato dalla revisione). **Riduzione fissata o Spenta** — il regolatore saliva lo stesso i tre gradini dei candidati, che non
+  toglievano nulla: 5 periodi in ritardo; ora li salta (2 periodi) e il cambio di voce riparte dal livello 0.
+- Lo scenario "1 core + un programma che tiene occupato lo stesso core" ha dato tempi irregolari (carico di fondo del PC) e non e'
+  in tabella. Resta la prova su un PC lento vero (Windows 7, 4 GB): guardare nel registro le righe «NBM decode load level».
 
 ## Tabella commit 3/12 (richiesta IC8TEM: codice, descrizione, % build attuale, % totale, collaudo RX/TX)
 «Build attuale» = **1.3.12-local** (504e0236d; 1.3.3-collaudo da 9a747f68b): contiene tutti i commit di codice del ramo; 4e387d2b4 è uno strumento applicato a mano. Al 3/12 era la **1.2.3 collaudo** (commit a1c51f3, run 47105856069) — conteneva TUTTI i commit del 3/12 + la correzione del fallimento della 1.2.2 (test_displaytext). Non ancora dentro: Layout (card comprimibili/pillole, in corso), R6, L2a, barra. RX = serve collaudo in ricezione; TX = serve collaudo in trasmissione. [aggiornata 3/12 14:30; 4/12: #17, #18, DGRD, Layout, AGC −60 e barra segnati come fatti, vedi colonne]
@@ -263,7 +295,7 @@ Fusione dei commit a lettera e a numero, dal più completo al meno. «Coll.» = 
 | 100% | U8 profili stazione | no | FATTO (1.2.0) |
 | 98% | W1 Caccia W&P+ | sì | codice completo (6b795ed4b, 1.2.2); 2% prova in aria |
 | 98% | C13 Notifiche (4 voci; Show DX tolta) | no | codice in ea5d42fa8, non ancora in nessun installatore (dopo 950c5c404): restano compilazione, 7 test nuovi e prova a vista |
-| 95% | D9 tre tempi · D11 riduzione candidati · B1 4m FT4 (in build dalla 1.2.2) | sì | 5% prova (aria/log/PC lento) |
+| 95% | D9 tre tempi · D11 riduzione candidati (provata in simulazione 1 core il 5/12, 98%) · B1 4m FT4 (in build dalla 1.2.2) | sì | 5% prova (aria/log/PC lento) |
 | 90% | M1/M2/M4 Multi Answer · C15 locatori · D10 Decodium · N6 canali banda larga · N7 chi mi sente · N8 tropo/Es · R12 rotore rotctld · L7 log QRZ/ClubLog · U4 spia audio · G4 popup | sì | 10% prova (aria/SDR/rotore/credenziali) |
 | 90% | T2 segnalazione banda larga | no | serve codice/scelta (non prova in aria) |
 | 80% | S7 SDRangel · T1 RAM/CPU (secondo giro 3ff27d4, 1.3.1) | sì | con SDRangel vero / misura sul PC vecchio |
