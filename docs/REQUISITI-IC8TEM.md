@@ -472,6 +472,22 @@ IN CODA (confermati da IC8TEM il 3/12, da fare nei prossimi build):
   6. Stazioni cercate (wanted): quando una fa CQ NBMODES la chiama da sola (TX abilitata e nessun QSO in corso), come l'autocall di JTDX.
   7. Hound: passaggio automatico in Hound quando c'e' un Fox/SuperFox (sopra i 1000 Hz), coda del Fox visibile con la mia posizione stimata, ritorno da solo all'FT8 normale finito il QSO col Fox.
   8. PSK Reporter: solo come conferma delle decodifiche (filtro a priori), da allargare; niente mappa ne' suggerimenti di propagazione.
+- **[IN CODA, risposte di IC8TEM su MSK144 e FSK441, 5/12 notte] Migliorie meteor scatter**:
+  MSK144:
+  1. Periodo T/R per banda (es. 15 s su 144/432, 30 s su 50), regolabile.
+  2. Messaggi corti Sh: di serie spenti, l'operatore puo' accenderli.
+  3. Ping in WAV: solo i ping decodificati, uno spezzone corto per decodifica (come MSHV).
+  4. QSO random: si rinuncia dopo un tempo regolabile senza ping del corrispondente, 10 minuti di serie.
+  5. F Tol di serie: il massimo consentito dal modo.
+  6. Decodificatori WSJT-X + MSHV (fusione WM): automatico - tutti e due sui PC veloci, solo MSHV su quelli lenti.
+  7. MEDIA DEI PING MAI, ne' in MSK144 ne' in FSK441 (parole di IC8TEM: «mai una media in msk144 o fsk441»).
+  8. Display MS: elenco dei ping del periodo (ora, durata ms, dB, DF, anche non decodificati), statistica della sessione (ping al minuto, durata media), clic per ridecodificare piu' comodo.
+  FSK441:
+  9. Periodo T/R regolabile.
+  10. Auto-sequenza con la procedura classica IARU (rapporti 26/27, R26, RRR, 73 come MSHV); in FSK441 non era prevista.
+  11. Soglia di rilevamento dei ping bassa (piu' ping).
+  12. Riga del ping: anche il testo parziale (pezzi di messaggio).
+  13. Rete neurale (parole di IC8TEM: «ti ho committato la rete neurale per comprendere se nel ping mi posso aspettare un messaggio che sto perdendo e per effettuare l'auto sequence, che nel fsk441 non era stata prevista»): la rete guarda i ping (vicina a N1/N5) e dice se in un ping c'e' probabilmente un messaggio per me che il decoder non ha tirato fuori (lo si ridecodifica / si segnala), e guida l'auto-sequenza FSK441 sui pezzi ricevuti. Nel registro non c'era una voce scritta per questo: aggiunta qui.
 - **[IN CODA, richiesta 5/12 sera] Schermi piccoli**: se lo schermo e' piu' piccolo di 1600x900, come valori di serie tutti i pulsanti il 25% piu' piccoli e carattere dell'interfaccia MS Shell Dlg 2 a 8 punti (scelte dell'operatore gia' salvate restano sue). Dal registro della 1.3.22 dell'operatore (5/12 18:02): parte centrale 950x477 px, la disposizione «banda a tutta altezza» scelta non entra (mancano 188 px di larghezza e 3 di altezza) e ripiega sulla classica. Verifica con schermate a 1366x768, 1280x720 e 1600x900. Foto dell'operatore 5/12 sera (1.3.22, tema chiaro, FT-991, schermo piccolo): disposizione classica, Attivita' di banda con 7 righe visibili e Frequenza RX con 2, mentre la scheda dei comandi occupa circa due terzi dell'altezza (pulsanti grandi Abilita TX/Monitor ecc. alti ~45 px): l'obiettivo e' ridare righe alle decodifiche.
 - **[IN TESTA, richiesta 5/12 sera, non ancora analizzata ne' compilata] Banda larga + TCI sullo stesso canale**: quando si attiva l'ascolto a banda larga e il TCI e' gia' aperto per lo stesso canale (stessa radio/SDR), verificare che all'ascolto a banda larga arrivi comunque il flusso I/Q dall'SDR; se il flusso non arriva, analizzare la causa con una rete neurale (da definire con IC8TEM: quali segnali osservare - contatori dei campioni, stato TCI, errori - e cosa deve proporre). Scelta di IC8TEM (5/12 sera): la rete OSSERVA (campioni in arrivo, stato del TCI, errori) e CORREGGE DA SOLA; limiti da rispettare: solo azioni di ricezione (riavvio del flusso SDR, riconnessione TCI, cambio sorgente), mai trasmissione ne' impostazioni TX della radio, ogni correzione scritta nel registro verboso.
 - **Dialogo Impostazioni (vuoto + scroll)**: nasce perché il dialogo si ridimensiona a una dimensione salvata (default 1000×760, `Configuration.cpp:2552` per il dump, geometria salvata in `window/geometry`) e non si adatta al contenuto del tab. Fix approvato: adattare al contenuto. Fatto nel commit 46f048a (cloud 1bc16de, nella 1.3.0-local e successive); restano la verifica del render (NBM_DUMP_TABS) e il resto dell'audit.
