@@ -66,13 +66,16 @@ namespace nbm
     void setEnabled (bool on);
     // ogni decodifica del percorso normale o della fase tardiva; true = trattenuta (solo ALL.TXT)
     bool check (ApDecode const& d, qint64 dialHz, bool late);
+    // IC8TEM-Claude (5/12, filtro a priori, revisione): l'ultima riga trattenuta era un doppione dello stesso periodo
+    // (la fase tardiva non la riscrive in ALL.TXT)
+    bool lastHoldDuplicate () const {return lastDuplicate_;}
     void openWindow ();
     // prova (NBM_TEST_APBENCH): dati finti nel filtro e nella finestra, niente rete
     void fillTestData (qint64 nowMs);
     bool grabWindow (QString const& png);
     ApFilterCore const& core () const {return core_;}
 
-    // riga da mostrare in Attivita' di banda con la marca della conferma ("[PSK]", "[RIP]", "[MAN]", "[FID]")
+    // riga da mostrare in Attivita' di banda con la marca della conferma ("[PSK]", "[RIP]", "[MAN]", "[FID]", "[OFF]")
     Q_SIGNAL void released (nbm::ApEntry e, QString mark);
 
   private:
@@ -80,12 +83,17 @@ namespace nbm
     void maybeQuery (qint64 nowMs);
     void tick ();
     void refreshWindow ();
+    // IC8TEM-Claude (5/12, filtro a priori, revisione): dal percorso delle decodifiche la finestra si aggiorna una
+    // volta sola dopo la raffica di fine periodo (non una ricostruzione della tabella per ogni riga trattenuta)
+    void refreshSoon ();
     ApFilterCore core_;
     ApPskQuery * query_;
     QSettings * settings_;
     QWidget * windowParent_;
     QPointer<ApBenchmark> window_;
     QTimer * tick_;
+    QTimer * refresh_;
+    bool lastDuplicate_ {false};
     qint64 dialHz_ {0};
     QString mode_;
     QString band_;

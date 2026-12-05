@@ -28,6 +28,12 @@ namespace
     return w;
   }
 
+  // IC8TEM-Claude (5/12, filtro a priori, revisione): "a7" = ipotesi dai messaggi del periodo prima
+  bool isA7 (QString const& tag)
+  {
+    return tag.startsWith (QLatin1String ("a7"));
+  }
+
   int& bucket (nbm::ApCounts& c, nbm::ApOutcome o)
   {
     switch (o)
@@ -129,7 +135,7 @@ namespace nbm
     r_.clear ();
     senders_.clear ();
     reports_ = 0;
-    oldest_ = newest_ = 0;
+    oldest_ = newest_ = maxFlow_ = 0;
     root_ = error_ = false;
     errorText_.clear ();
   }
@@ -167,6 +173,11 @@ namespace nbm
                 return;
               }
             root_ = true;
+            continue;
+          }
+        if (r_.name () == QLatin1String ("maxFlowStartSeconds"))
+          {
+            maxFlow_ = r_.attributes ().value (QLatin1String ("value")).toLongLong ();
             continue;
           }
         if (r_.name () != QLatin1String ("receptionReport")) continue;
@@ -309,6 +320,9 @@ namespace nbm
             if (it == entries_.end ()) continue;
             auto& e = it.value ();
             if (e.d.mode != d.mode || qAbs (e.d.freq - d.freq) > kRepeatHz) continue;
+            // IC8TEM-Claude (5/12, filtro a priori, revisione): una "a7" e' costruita dai messaggi del periodo
+            // prima (anche dalle "a7" stesse): una "a7" che ne segue un'altra non conferma niente
+            if (e.d.utc != d.utc && isA7 (e.d.tag) && isA7 (d.tag)) continue;
             if (e.d.utc == d.utc)
               {
                 // IC8TEM-Claude (5/12, filtro a priori): la passata finale dello stesso periodo la decodifica senza
@@ -370,16 +384,27 @@ namespace nbm
     auto const dx = apBaseCall (ctx.dxCall);
     bool toMe = false;
     for (auto const& t : parties.to) if (!my.isEmpty () && apBaseCall (t) == my) toMe = true;
-    if (toMe && !dx.isEmpty () && parties.verifiable () && apBaseCall (parties.sender) == dx)
-      return shown (ApOutcome::QsoExempt, QStringLiteral ("QSO in corso con %1").arg (ctx.dxCall));
+    if (toMe && parties.verifiable ())
+      {
+        auto const s = apBaseCall (parties.sender);
+        if (!dx.isEmpty () && s == dx)
+          return shown (ApOutcome::QsoExempt, QStringLiteral ("QSO in corso con %1").arg (ctx.dxCall));
+        // IC8TEM-Claude (5/12, filtro a priori, revisione): anche gli slot di Multi Answer e il suo bersaglio
+        for (auto const& q : ctx.qsoCalls)
+          if (!q.isEmpty () && apBaseCall (q) == s)
+            return shown (ApOutcome::QsoExempt, QStringLiteral ("QSO in corso con %1 (Multi Answer)").arg (q));
+      }
     if (parties.verifiable () && trusted (parties.sender))
       return shown (ApOutcome::Trusted, QStringLiteral ("%1 fidato per questa sessione").arg (parties.sender));
     if (!r.released.isEmpty ())
       return shown (ApOutcome::ConfirmedRepeat, QStringLiteral ("stesso messaggio trattenuto alle %1").arg (r.released.first ().d.utc));
     {
       auto const it = recent_.constFind (key);
-      // anche nello stesso periodo: gia' mostrata (decodifica normale o a priori confermata), come senza filtro
-      if (it != recent_.constEnd () && qAbs (it->freq - d.freq) <= kRepeatHz && nowMs - it->ms <= repeatWindowMs (d.periodS))
+      // anche nello stesso periodo: gia' mostrata (decodifica normale o a priori confermata), come senza filtro.
+      // IC8TEM-Claude (5/12, filtro a priori, revisione): non per le "a7" di un altro periodo: la decodifica di
+      // prima e' proprio l'ipotesi da cui nasce la "a7" (fantasma di una stazione che ha cambiato frequenza)
+      if (it != recent_.constEnd () && qAbs (it->freq - d.freq) <= kRepeatHz && nowMs - it->ms <= repeatWindowMs (d.periodS)
+          && (it->utc == d.utc || !isA7 (d.tag)))
         return shown (ApOutcome::ConfirmedRepeat, it->utc == d.utc ? QStringLiteral ("gia' mostrata in questo periodo")
                       : QStringLiteral ("gia' decodificata alle %1").arg (it->utc));
     }
@@ -397,7 +422,9 @@ namespace nbm
     e.outcome = ApOutcome::Waiting;
     if (parties.hashed) e.reason = QStringLiteral ("mittente <...> non verificabile, si aspetta la ripetizione");
     else if (parties.sender.isEmpty ()) e.reason = QStringLiteral ("mittente non indicato, si aspetta la ripetizione");
-    else if (fresh) e.reason = QStringLiteral ("%1 non attivo su PSKReporter negli ultimi 5 minuti").arg (parties.sender);
+    else if (fresh && activeComplete_) e.reason = QStringLiteral ("%1 non attivo su PSKReporter negli ultimi 5 minuti").arg (parties.sender);
+    else if (fresh) e.reason = QStringLiteral ("%1 non nell'elenco PSKReporter, che copre solo gli ultimi %2 s (banda affollata)")
+                      .arg (parties.sender).arg (activeCoverS_);
     else e.reason = QStringLiteral ("elenco PSKReporter da aggiornare");
     ++totals_.total;
     ++totals_.waiting;
@@ -416,11 +443,14 @@ namespace nbm
     return r;
   }
 
-  QList<ApEntry> ApFilterCore::onPskAnswer (QSet<QString> const& active, QString const& band, qint64 queryMs, qint64 nowMs)
+  QList<ApEntry> ApFilterCore::onPskAnswer (QSet<QString> const& active, QString const& band, qint64 queryMs, qint64 nowMs,
+                                            bool complete, int coverS)
   {
     active_ = active;
     activeBand_ = band;
     activeMs_ = queryMs;
+    activeComplete_ = complete;
+    activeCoverS_ = coverS;
     QList<ApEntry> out;
     auto const ids = waitingIds_.values ();
     for (auto const id : ids)
@@ -438,10 +468,75 @@ namespace nbm
             decide (e, ApOutcome::ConfirmedPsk, QStringLiteral ("%1 attivo su PSKReporter").arg (e.parties.sender), nowMs);
             out << e;
           }
-        else if (queryMs >= e.heldMs)
+        else if (queryMs >= e.heldMs && complete)
           e.pskChecked = true;
+        else if (queryMs >= e.heldMs && e.parties.verifiable ())
+          {
+            // IC8TEM-Claude (5/12, filtro a priori, revisione): elenco troncato: assenza non e' una prova, la riga
+            // aspetta ancora (ripetizione o richiesta successiva, al massimo kMaxPskWaitMs)
+            e.reason = QStringLiteral ("%1 non nell'elenco PSKReporter, che copre solo gli ultimi %2 s (banda affollata)")
+              .arg (e.parties.sender).arg (coverS);
+            ++rev_;
+          }
       }
     return out;
+  }
+
+  QList<ApEntry> ApFilterCore::releaseAll (ApOutcome to, QString const& reason, qint64 nowMs)
+  {
+    QList<ApEntry> out;
+    // in ordine di arrivo (la tabella order_ e' cronologica)
+    for (auto const id : order_)
+      {
+        if (!waitingIds_.contains (id)) continue;
+        auto it = entries_.find (id);
+        if (it == entries_.end ()) continue;
+        decide (it.value (), to, reason, nowMs);
+        out << it.value ();
+      }
+    return out;
+  }
+
+  // ---------------------------------------------------------------- MSHV (banda larga, secondo canale)
+
+  namespace {bool apFilterOn = true;}
+  bool apFilterEnabled () {return apFilterOn;}
+  void setApFilterEnabled (bool on) {apFilterOn = on;}
+
+  bool apPskAnswerPartial (bool tooBig, int reports, int coverS)
+  {
+    return tooBig || (reports >= 1000 && coverS < 240);
+  }
+
+  QString apTagFromMshv (QString const& column)
+  {
+    static QRegularExpression const re {R"(AP\s*(\d+))"};
+    auto const m = re.match (column);
+    if (!m.hasMatch ()) return {};
+    int const n = m.captured (1).toInt ();
+    return n > 0 ? QStringLiteral ("a%1").arg (qMin (n, 9)) : QString {};
+  }
+
+  bool ApRepeatGate::pass (QString const& scope, QString const& message, QString const& tag, QString const& utc, int periodS, qint64 nowMs)
+  {
+    qint64 const window = ApFilterCore::repeatWindowMs (qMax (1, periodS));
+    if (nowMs - pruneMs_ > 60 * 1000 || seen_.size () > 4000)
+      {
+        pruneMs_ = nowMs;
+        for (auto it = seen_.begin (); it != seen_.end ();)
+          if (nowMs - it->ms > qMax (window, qint64 (60 * 1000))) it = seen_.erase (it); else ++it;
+      }
+    auto const key = scope + '|' + apMessageKey (message);
+    if (tag.isEmpty ())
+      {
+        seen_[key] = {utc, nowMs};
+        return true;
+      }
+    if (isA7 (tag)) return false;
+    auto const it = seen_.constFind (key);
+    bool const ok = it != seen_.constEnd () && it->utc != utc && nowMs - it->ms <= window;
+    if (it == seen_.constEnd () || it->utc != utc) seen_[key] = {utc, nowMs};
+    return ok;
   }
 
   void ApFilterCore::onPskFailed (qint64 queryMs)

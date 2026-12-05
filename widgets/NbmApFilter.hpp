@@ -58,6 +58,8 @@ namespace nbm
     int reports () const {return reports_;}
     qint64 oldestFlowS () const {return oldest_;}
     qint64 newestFlowS () const {return newest_;}
+    // IC8TEM-Claude (5/12, filtro a priori, revisione): <maxFlowStartSeconds> del server (il suo "adesso"); 0 se manca
+    qint64 maxFlowS () const {return maxFlow_;}
   private:
     void pump ();
     QXmlStreamReader r_;
@@ -65,6 +67,7 @@ namespace nbm
     int reports_ {0};
     qint64 oldest_ {0};
     qint64 newest_ {0};
+    qint64 maxFlow_ {0};
     bool root_ {false};
     bool error_ {false};
     QString errorText_;
@@ -101,6 +104,9 @@ namespace nbm
   {
     QString myCall;
     QString dxCall;         // corrispondente del QSO in corso (vuoto se nessun QSO)
+    // IC8TEM-Claude (5/12, filtro a priori, revisione): altri QSO in corso (stazioni negli slot di Multi Answer,
+    // bersaglio della MA): anche le loro risposte indirizzate a me non si trattengono
+    QStringList qsoCalls;
     bool filterOn {true};
   };
 
@@ -143,8 +149,12 @@ namespace nbm
 
     // ogni decodifica (anche non AP: serve per la ripetizione). Costo O(1) a parte le trattenute confermate.
     ApResult onDecode (ApDecode const&, ApContext const&, qint64 nowMs);
-    // risposta PSKReporter per la banda "band" chiesta a queryMs: conferma le trattenute il cui mittente c'e'
-    QList<ApEntry> onPskAnswer (QSet<QString> const& active, QString const& band, qint64 queryMs, qint64 nowMs);
+    // risposta PSKReporter per la banda "band" chiesta a queryMs: conferma le trattenute il cui mittente c'e'.
+    // IC8TEM-Claude (5/12, filtro a priori, revisione): complete=false quando il server ha troncato l'elenco (bande
+    // affollate: ~1500 rapporti coprono solo gli ultimi coverS secondi) o l'ha tagliato il nostro tetto: chi c'e' e'
+    // confermato, ma chi manca NON e' una prova che non sia attivo (si aspetta la ripetizione o la richiesta dopo)
+    QList<ApEntry> onPskAnswer (QSet<QString> const& active, QString const& band, qint64 queryMs, qint64 nowMs,
+                                bool complete = true, int coverS = 300);
     // richiesta fallita (rete, limite, risposta non valida): le trattenute non aspettano oltre PSKReporter
     void onPskFailed (qint64 queryMs);
     // trattenute che diventano dubbie (finestra della ripetizione chiusa e PSKReporter gia' sentito o scaduto)
@@ -159,6 +169,8 @@ namespace nbm
     QList<ApEntry> trust (QString const& call, qint64 nowMs);
     bool trusted (QString const& call) const;
     QStringList trustedCalls () const;
+    // IC8TEM-Claude (5/12, filtro a priori, revisione): filtro spento dalla finestra: tutte le trattenute si mostrano
+    QList<ApEntry> releaseAll (ApOutcome to, QString const& reason, qint64 nowMs);
     void clearStats ();
 
     ApCounts totals () const {return totals_;}
@@ -183,12 +195,42 @@ namespace nbm
     QSet<QString> active_;
     QString activeBand_;
     qint64 activeMs_ {0};
+    bool activeComplete_ {true};
+    int activeCoverS_ {300};
     QSet<QString> trusted_;
     ApCounts totals_;
     QMap<QString, ApCounts> perTag_;
     quint64 nextId_ {1};
     quint64 rev_ {0};
   };
+
+  // IC8TEM-Claude (5/12, filtro a priori, revisione): righe a priori del decoder FT8/FT4 di MSHV dove non c'e' una
+  // riga da trattenere e mostrare dopo (ascolto a banda larga, secondo canale SDR): una a priori passa solo se lo
+  // stesso messaggio, nello stesso "ambito" (canale), e' gia' stato decodificato in un altro periodo entro due
+  // periodi e mezzo; la prima volta si scarta e si ricorda. Le "a7" (ipotesi costruite proprio dai messaggi del
+  // periodo prima) non passano mai: una decodifica precedente non le conferma, e la conferma vera (la decodifica
+  // dopo) arriva da sola. Solo logica, orologio passato dal chiamante.
+  class ApRepeatGate
+  {
+  public:
+    bool pass (QString const& scope, QString const& message, QString const& tag, QString const& utc, int periodS, qint64 nowMs);
+  private:
+    struct Seen {QString utc; qint64 ms;};
+    QHash<QString, Seen> seen_;
+    qint64 pruneMs_ {0};
+  };
+
+  // IC8TEM-Claude (5/12, filtro a priori, revisione): stato dell'interruttore (NBM/ApFilter/Enabled) per chi non
+  // passa dal servizio del filtro (decoder MSHV); thread della GUI
+  bool apFilterEnabled ();
+  void setApFilterEnabled (bool on);
+
+  // IC8TEM-Claude (5/12, filtro a priori, revisione): risposta PSKReporter da considerare parziale (tagliata dal
+  // nostro tetto, o tanti rapporti che coprono meno di 240 s dei 300 chiesti: il server tronca le bande affollate)
+  bool apPskAnswerPartial (bool tooBig, int reports, int coverS);
+
+  // marca a priori della colonna di MSHV ("AP7", "? AP1", "AP3s") nella forma di jt9 ("a7"); vuota se non e' a priori
+  QString apTagFromMshv (QString const& column);
 }
 
 #endif

@@ -28,9 +28,31 @@ namespace nbm
   }
 
   // IC8TEM-Claude (5/12, filtro a priori): limite condiviso fra le richieste PSKReporter
-  namespace {qint64 lastPskRequestMs = 0;}
+  namespace {qint64 lastPskRequestMs = 0; qint64 pskBackoffUntil = 0; qint64 pskBackoffStep = 0;}
   qint64 pskLastRequestMs () {return lastPskRequestMs;}
   void pskNoteRequest (qint64 nowMs) {lastPskRequestMs = nowMs;}
+  qint64 pskBackoffUntilMs () {return pskBackoffUntil;}
+
+  bool pskMayRequest (qint64 nowMs, qint64 gapMs, qint64 * retryAtMs)
+  {
+    qint64 at = 0;
+    if (lastPskRequestMs) at = lastPskRequestMs + gapMs;
+    at = qMax (at, pskBackoffUntil);
+    if (retryAtMs) *retryAtMs = at;
+    return nowMs >= at;
+  }
+
+  void pskNoteRateLimited (qint64 nowMs)
+  {
+    pskBackoffStep = qBound (qint64 (5 * 60 * 1000), pskBackoffStep * 2, qint64 (40 * 60 * 1000));
+    pskBackoffUntil = nowMs + pskBackoffStep;
+    LOG_INFO ("PSKReporter: troppe richieste, tutte le funzioni PSKReporter aspettano " << pskBackoffStep / 60000 << " minuti");
+  }
+
+  void pskNoteAnswerOk ()
+  {
+    pskBackoffStep = 0;
+  }
 
   QSet<QString> parsePskReceivers (QByteArray const& xml)
   {
@@ -51,9 +73,12 @@ namespace nbm
     : QObject {parent}
     , nam_ {nam}
     , timer_ {new QTimer {this}}
+    , retry_ {new QTimer {this}}
   {
     timer_->setInterval (10 * 60 * 1000);   // (30/11) ogni 5 min PSKReporter rispondeva «Too Many Requests»
     connect (timer_, &QTimer::timeout, this, &PskHeard::fetch);
+    retry_->setSingleShot (true);
+    connect (retry_, &QTimer::timeout, this, &PskHeard::fetch);
   }
 
   void PskHeard::setMyCall (QString const& call)
@@ -75,6 +100,7 @@ namespace nbm
     else
       {
         timer_->stop ();
+        retry_->stop ();
         pskHeardMe ().clear ();
         Q_EMIT updated (0);
       }
@@ -82,7 +108,17 @@ namespace nbm
 
   void PskHeard::fetch ()
   {
-    if (busy_ || call_.isEmpty () || !nam_) return;
+    if (busy_ || call_.isEmpty () || !nam_ || !timer_->isActive ()) return;
+    // IC8TEM-Claude (5/12, filtro a priori, revisione): mai a ridosso di un'altra richiesta PSKReporter del programma
+    {
+      qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+      qint64 at = 0;
+      if (!pskMayRequest (now, kPskMinGapMs, &at))
+        {
+          retry_->start (int (qMin (at - now + 1000, qint64 (40 * 60 * 1000))));
+          return;
+        }
+    }
     QUrl url {"https://retrieve.pskreporter.info/query"};
     QUrlQuery q;
     q.addQueryItem ("senderCallsign", call_);
@@ -105,12 +141,14 @@ namespace nbm
           // troppe richieste (anche da altri programmi sullo stesso collegamento): si rallenta fino a 40 minuti
           if (reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt () == 429)
             {
+              pskNoteRateLimited (QDateTime::currentMSecsSinceEpoch ());   // IC8TEM-Claude (5/12, revisione)
               timer_->setInterval (qMin (timer_->interval () * 2, 40 * 60 * 1000));
               LOG_INFO ("PSKReporter: prossima richiesta fra " << timer_->interval () / 60000 << " minuti");
             }
           return;
         }
       timer_->setInterval (10 * 60 * 1000);
+      pskNoteAnswerOk ();
       auto const heard = parsePskReceivers (reply->readAll ());
       pskHeardMe () = heard;
       LOG_INFO (QString {"PSKReporter: %1 stazioni mi hanno ricevuto negli ultimi 30 minuti"}.arg (heard.size ()));

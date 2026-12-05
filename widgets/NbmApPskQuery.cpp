@@ -33,11 +33,18 @@ namespace nbm
     return mode + ' ' + QString::number (dialHz / 1000);   // al kHz: un ritocco della dial non cambia elenco
   }
 
+  bool ApPskQuery::isPartial (bool tooBig, int reports, int coverS)
+  {
+    return apPskAnswerPartial (tooBig, reports, coverS);
+  }
+
   qint64 ApPskQuery::nextAllowedMs () const
   {
     qint64 next = st_.lastQueryMs ? st_.lastQueryMs + intervalMs_ : 0;
-    // IC8TEM-Claude (5/12, filtro a priori): limite condiviso con C8 (chi mi riceve) e #9 (validazione)
+    // IC8TEM-Claude (5/12, filtro a priori): limite condiviso con C8 (chi mi riceve), #9 (validazione) e «Chi mi
+    // sente»; revisione: 5 minuti di silenzio di tutto il programma e il rallentamento comune dopo un 429/503
     if (auto const other = pskLastRequestMs ()) next = qMax (next, other + kSharedGapMs);
+    next = qMax (next, pskBackoffUntilMs ());
     return next;
   }
 
@@ -106,20 +113,28 @@ namespace nbm
     if (tooBig_ || (r->error () == QNetworkReply::NoError && parser_.ok ()))
       {
         intervalMs_ = kMinIntervalMs;
+        pskNoteAnswerOk ();
         st_.lastOkMs = queryMs;
         st_.setSize = parser_.senders ().size ();
         st_.reports = parser_.reports ();
-        st_.coverageS = parser_.newestFlowS () > parser_.oldestFlowS () ? int (parser_.newestFlowS () - parser_.oldestFlowS ()) : 0;
+        // IC8TEM-Claude (5/12, filtro a priori, revisione): copertura misurata dall'"adesso" del server
+        // (maxFlowStartSeconds) al rapporto piu' vecchio: sulle bande affollate il server da' ~1500 rapporti che
+        // coprono solo 1-2 minuti, e allora chi manca non e' "non attivo"
+        qint64 const top = parser_.maxFlowS () > 0 ? parser_.maxFlowS () : parser_.newestFlowS ();
+        st_.coverageS = top > parser_.oldestFlowS () && parser_.oldestFlowS () > 0 ? int (top - parser_.oldestFlowS ()) : 0;
         st_.truncated = tooBig_;
+        st_.partial = isPartial (tooBig_, st_.reports, st_.coverageS);
         st_.band = pendingBand_;
         LOG_INFO ("AP-filtro: PSKReporter ha risposto per " << pendingBand_ << ": " << st_.reports << " rapporti, "
-                  << st_.setSize << " nominativi, " << st_.coverageS << " s coperti" << (tooBig_ ? " (risposta tagliata a 4 MB)" : ""));
-        Q_EMIT answered (parser_.senders (), pendingBand_, queryMs);
+                  << st_.setSize << " nominativi, " << st_.coverageS << " s coperti" << (tooBig_ ? " (risposta tagliata a 4 MB)" : "")
+                  << (st_.partial ? ", elenco PARZIALE: chi manca non si considera inattivo" : ""));
+        Q_EMIT answered (parser_.senders (), pendingBand_, queryMs, !st_.partial, st_.partial ? st_.coverageS : 300);
         return;
       }
     ++st_.errors;
     if (http == 429 || http == 503)
       {
+        pskNoteRateLimited (QDateTime::currentMSecsSinceEpoch ());
         intervalMs_ = qMin (intervalMs_ * 2, kMaxIntervalMs);
         st_.lastError = QStringLiteral ("troppe richieste (HTTP %1), prossima fra %2 minuti").arg (http).arg (intervalMs_ / 60000);
       }

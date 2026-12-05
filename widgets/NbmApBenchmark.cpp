@@ -81,6 +81,8 @@ namespace nbm
     perTag_->setEditTriggers (QAbstractItemView::NoEditTriggers);
     perTag_->setSelectionMode (QAbstractItemView::NoSelection);
     perTag_->horizontalHeader ()->setSectionResizeMode (QHeaderView::ResizeToContents);
+    // IC8TEM-Claude (5/12, filtro a priori, revisione): senza, nei temi scuri restava un blocco bianco a destra dell'intestazione
+    perTag_->horizontalHeader ()->setStretchLastSection (true);
     perTag_->setMaximumHeight (115);
     sv->addWidget (perTag_);
     psk_->setWordWrap (true);
@@ -182,13 +184,21 @@ namespace nbm
     if (!psk.lastQueryMs)
       p = tr ("PSKReporter: not queried yet (a query starts only when an a-priori decode is waiting).");
     else
-      p = tr ("PSKReporter: last query %1 UTC (%2), %3 calls from %4 reports covering %5 s%6 · queries %7, errors %8%9 · next query allowed from %10 UTC")
-        .arg (hms (psk.lastQueryMs), psk.band.isEmpty () ? QStringLiteral ("-") : psk.band)
-        .arg (psk.setSize).arg (psk.reports).arg (psk.coverageS)
-        .arg (psk.truncated ? tr (" (answer cut at 4 MB)") : QString {})
-        .arg (psk.queries).arg (psk.errors)
-        .arg (psk.lastError.isEmpty () ? QString {} : QStringLiteral (" (") + psk.lastError + ')')
-        .arg (psk.nextAllowedMs > nowMs ? hms (psk.nextAllowedMs) : tr ("now"));
+      {
+        // IC8TEM-Claude (5/12, filtro a priori, revisione): "prossima richiesta" in due frasi intere (prima in italiano
+        // usciva «dalle adesso UTC»); elenco parziale (server che tronca) detto chiaramente
+        QString note;
+        if (psk.truncated) note = tr (" (answer cut at 4 MB)");
+        else if (psk.partial) note = tr (" (partial list: a missing call is not taken as inactive)");
+        p = tr ("PSKReporter: last query %1 UTC (%2), %3 calls from %4 reports covering %5 s%6 · queries %7, errors %8%9")
+          .arg (hms (psk.lastQueryMs), psk.band.isEmpty () ? QStringLiteral ("-") : psk.band)
+          .arg (psk.setSize).arg (psk.reports).arg (psk.coverageS)
+          .arg (note)
+          .arg (psk.queries).arg (psk.errors)
+          .arg (psk.lastError.isEmpty () ? QString {} : QStringLiteral (" (") + psk.lastError + ')');
+        p += psk.nextAllowedMs > nowMs ? tr (" · next query allowed from %1 UTC").arg (hms (psk.nextAllowedMs))
+          : tr (" · next query allowed now");
+      }
     if (psk.busy) p += tr (" · query in progress");
     psk_->setText (p);
 
@@ -237,14 +247,20 @@ namespace nbm
     , settings_ {settings}
     , windowParent_ {windowParent}
     , tick_ {new QTimer {this}}
+    , refresh_ {new QTimer {this}}
   {
     enabled_ = !settings_ || settings_->value (QStringLiteral ("NBM/ApFilter/Enabled"), true).toBool ();
+    setApFilterEnabled (enabled_);
+    refresh_->setSingleShot (true);
+    refresh_->setInterval (400);
+    connect (refresh_, &QTimer::timeout, this, &ApFilterService::refreshWindow);
     // il controllo periodico (scadenze, nuova richiesta quando il limite lo permette) gira solo con righe in attesa
     tick_->setInterval (2000);
     connect (tick_, &QTimer::timeout, this, &ApFilterService::tick);
-    connect (query_, &ApPskQuery::answered, this, [this] (QSet<QString> senders, QString band, qint64 queryMs) {
+    connect (query_, &ApPskQuery::answered, this, [this] (QSet<QString> senders, QString band, qint64 queryMs, bool complete, int coverS) {
         auto const now = QDateTime::currentMSecsSinceEpoch ();
-        emitReleased (core_.onPskAnswer (senders, band, queryMs, now), QStringLiteral ("[PSK]"), QStringLiteral ("confermata da PSKReporter"));
+        emitReleased (core_.onPskAnswer (senders, band, queryMs, now, complete, coverS), QStringLiteral ("[PSK]"),
+                      QStringLiteral ("confermata da PSKReporter"));
         tick ();
       });
     connect (query_, &ApPskQuery::failed, this, [this] (QString, qint64 queryMs) {
@@ -258,8 +274,18 @@ namespace nbm
   {
     if (on == enabled_) return;
     enabled_ = on;
+    setApFilterEnabled (on);
     if (settings_) settings_->setValue (QStringLiteral ("NBM/ApFilter/Enabled"), on);
     LOG_INFO ("AP-filtro: filtro " << (on ? "acceso" : "spento") << " dalla finestra Benchmark a priori");
+    if (!on)
+      {
+        // IC8TEM-Claude (5/12, filtro a priori, revisione): spento = come senza filtro anche per le righe gia'
+        // trattenute (si mostrano subito, marca [OFF]) e nessuna altra richiesta a PSKReporter
+        emitReleased (core_.releaseAll (ApOutcome::FilterOff, QStringLiteral ("filtro spento mentre era trattenuta"),
+                                        QDateTime::currentMSecsSinceEpoch ()),
+                      QStringLiteral ("[OFF]"), QStringLiteral ("filtro spento"));
+        tick_->stop ();
+      }
     refreshWindow ();
   }
 
@@ -271,7 +297,7 @@ namespace nbm
                   << " · " << e.reason);
         Q_EMIT released (e, mark);
       }
-    if (!list.isEmpty ()) refreshWindow ();
+    if (!list.isEmpty ()) refreshSoon ();
   }
 
   bool ApFilterService::check (ApDecode const& d, qint64 dialHz, bool late)
@@ -283,31 +309,33 @@ namespace nbm
     mode_ = d.mode;
     band_ = d.band;
     auto const r = core_.onDecode (d, ctx, now);
+    lastDuplicate_ = false;
     emitReleased (r.released, QStringLiteral ("[RIP]"), QStringLiteral ("confermata dalla ripetizione"));
     for (auto const& e : r.closed)
       LOG_INFO ("AP-filtro: confermata, gia' mostrata come decodifica normale dello stesso periodo: " << e.d.line.simplified ());
-    if (!r.closed.isEmpty ()) refreshWindow ();
+    if (!r.closed.isEmpty ()) refreshSoon ();
     if (d.tag.isEmpty ()) return false;
     QString const where = late ? QStringLiteral (" (fase tardiva)") : QString {};
     if (r.action == ApResult::Action::Show)
       {
         LOG_INFO ("AP-filtro: " << d.tag << " " << apOutcomeName (r.outcome) << where << ": " << d.line.simplified ()
                   << " · " << r.reason);
-        refreshWindow ();
+        refreshSoon ();
         return false;
       }
     if (r.action != ApResult::Action::Hold) return false;
-    if (r.reason != QLatin1String ("doppione dello stesso periodo"))
+    lastDuplicate_ = r.reason == QLatin1String ("doppione dello stesso periodo");
+    if (!lastDuplicate_)
       LOG_INFO ("AP-filtro: " << d.tag << " trattenuta" << where << ": " << d.line.simplified () << " · " << r.reason);
     maybeQuery (now);
     if (!tick_->isActive ()) tick_->start ();
-    refreshWindow ();
+    refreshSoon ();
     return true;
   }
 
   void ApFilterService::maybeQuery (qint64 nowMs)
   {
-    if (band_.isEmpty () || !core_.wantsQuery (band_)) return;
+    if (!enabled_ || band_.isEmpty () || !core_.wantsQuery (band_)) return;
     query_->requestIfAllowed (dialHz_, mode_, band_, nowMs);
   }
 
@@ -317,8 +345,13 @@ namespace nbm
     for (auto const& e : core_.expire (now))
       LOG_INFO ("AP-filtro: dubbia, non mostrata: " << e.d.line.simplified () << " · " << e.reason);
     maybeQuery (now);
-    if (!core_.waitingCount ()) tick_->stop ();
-    refreshWindow ();
+    if (!core_.waitingCount () || !enabled_) tick_->stop ();
+    refreshSoon ();
+  }
+
+  void ApFilterService::refreshSoon ()
+  {
+    if (window_ && window_->isVisible () && !refresh_->isActive ()) refresh_->start ();
   }
 
   void ApFilterService::refreshWindow ()
@@ -399,7 +432,7 @@ namespace nbm
     dec ("120030", -20, 1201, "CQ DL1ABC JO62", "a1");         // ripetizione di una normale
     dec ("120030", -23, 1530, "CQ 3Y0Z JD15", "a1");           // trattenuta, poi dubbia
     t += 2000;
-    core_.onPskAnswer ({QStringLiteral ("EA8ZZ"), QStringLiteral ("K1ABC")}, band, t, t);
+    core_.onPskAnswer ({QStringLiteral ("EA8ZZ"), QStringLiteral ("K1ABC")}, band, t, t, false, 91);   // elenco troncato
     dec ("120045", -19, 880, "CQ EA8ZZ IL18", "a1");           // attivo su PSKReporter
     dec ("120045", -22, 1990, "W1AW <...> -12", "a2");         // non verificabile
     dec ("120100", -24, 300, "CQ P5ABC PM38", "a1");           // poi a mano
@@ -419,6 +452,7 @@ namespace nbm
     fake_.setSize = 225;
     fake_.reports = 1505;
     fake_.coverageS = 91;
+    fake_.partial = ApPskQuery::isPartial (false, fake_.reports, fake_.coverageS);
     fake_.queries = 3;
     fake_.errors = 0;
     fake_.band = band;

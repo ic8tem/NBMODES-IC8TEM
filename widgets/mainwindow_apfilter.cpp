@@ -24,6 +24,11 @@ void MainWindow::nbmApFilterSetup ()
       nbm::ApContext c;
       c.myCall = m_config.my_callsign ();
       c.dxCall = m_hisCall;
+      // IC8TEM-Claude (5/12, filtro a priori, revisione): con Multi Answer i QSO in corso sono gli slot (e il
+      // bersaglio): la risposta di uno slot decodificata a priori non si trattiene, altrimenti lo slot non avanza
+      if (!m_nbmMaTarget.isEmpty ()) c.qsoCalls << m_nbmMaTarget;
+      for (auto const& sl : m_nbmMaSlots)
+        if (!sl.call.isEmpty ()) c.qsoCalls << sl.call;
       return c;
     };
   connect (m_nbmApf, &nbm::ApFilterService::released, this, [this] (nbm::ApEntry e, QString mark) {nbmApShowReleased (e, mark);});
@@ -91,6 +96,8 @@ void MainWindow::nbmApShowReleased (nbm::ApEntry const& e, QString const& mark)
       LOG_INFO ("AP-filtro: confermata ma nascosta dai filtri: " << e.d.line.simplified ());
       return;
     }
+  // IC8TEM-Claude (5/12, filtro a priori, revisione): ora e' mostrata: la fase tardiva non la ripresenta come nuova
+  nbmLateNoteDecode (e.d.message);
   ui->decodedTextBrowser->displayDecodedText (dt, m_config.my_callsign (), m_mode, m_config.DXCC (),
                                               m_logBook, m_currentBandPeriod, m_config.ppfx ());
   if (nbmLateShowRight (dt))

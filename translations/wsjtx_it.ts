@@ -23679,8 +23679,8 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="178"/>
-        <source>PSKReporter: last query %1 UTC (%2), %3 calls from %4 reports covering %5 s%6 · queries %7, errors %8%9 · next query allowed from %10 UTC</source>
-        <translation>PSKReporter: ultima richiesta %1 UTC (%2), %3 nominativi da %4 rapporti su %5 s%6 · richieste %7, errori %8%9 · prossima richiesta possibile dalle %10 UTC</translation>
+        <source>PSKReporter: last query %1 UTC (%2), %3 calls from %4 reports covering %5 s%6 · queries %7, errors %8%9</source>
+        <translation>PSKReporter: ultima richiesta %1 UTC (%2), %3 nominativi da %4 rapporti su %5 s%6 · richieste %7, errori %8%9</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="181"/>
@@ -23688,9 +23688,19 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
         <translation> (risposta tagliata a 4 MB)</translation>
     </message>
     <message>
-        <location filename="../widgets/NbmApBenchmark.cpp" line="184"/>
-        <source>now</source>
-        <translation>adesso</translation>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="182"/>
+        <source> (partial list: a missing call is not taken as inactive)</source>
+        <translation> (elenco parziale: chi manca non si considera inattivo)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="189"/>
+        <source> · next query allowed from %1 UTC</source>
+        <translation> · prossima richiesta possibile dalle %1 UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="190"/>
+        <source> · next query allowed now</source>
+        <translation> · prossima richiesta possibile adesso</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="185"/>

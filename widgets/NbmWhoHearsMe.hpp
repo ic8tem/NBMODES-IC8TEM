@@ -35,6 +35,8 @@ namespace nbm
     QNetworkAccessManager * nam_;
     QVector<Report> reports_;
     QDateTime updated_, asked_;
+    QString retryCall_;   // IC8TEM-Claude (5/12, revisione): richiesta rimandata dal limite comune PSKReporter
+    bool retryArmed_ {false};
   };
 }
 

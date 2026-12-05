@@ -90,6 +90,13 @@ namespace nbm
             return;
           }
       }
+    // IC8TEM-Claude (5/12, filtro a priori, revisione): limite comune a tutte le richieste PSKReporter del programma
+    qint64 at = 0;
+    if (!pskMayRequest (now, kPskMinGapMs, &at))
+      {
+        if (!timer_->isActive ()) timer_->start (int (qMin (at - now + 1000, qint64 (40 * 60 * 1000))));
+        return;
+      }
     query (queue_.takeFirst ());
   }
 
@@ -118,6 +125,7 @@ namespace nbm
           LOG_WARN (QString {"PSK #9 (%1): %2"}.arg (call, reply->errorString ()));
           if (reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt () == 429)
             {
+              pskNoteRateLimited (QDateTime::currentMSecsSinceEpoch ());   // IC8TEM-Claude (5/12, revisione)
               throttleMs_ = qMin (throttleMs_ * 2, THROTTLE_MAX);
               LOG_INFO ("PSK #9: troppe richieste, prossima fra " << throttleMs_ / 60000 << " minuti");
               // rimetti il call in coda: verra' ritentato quando il throttle si libera
@@ -127,6 +135,7 @@ namespace nbm
           return;
         }
       throttleMs_ = THROTTLE_MIN;
+      pskNoteAnswerOk ();
       auto const n = countReports (reply->readAll ());
       bool const active = n > 0;
       cacheAt_[call] = QDateTime::currentMSecsSinceEpoch ();

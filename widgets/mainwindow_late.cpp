@@ -11,6 +11,7 @@
 #include "ui_mainwindow.h"
 #include "Logger.hpp"
 #include "widgets/NbmMshvEngine.hpp"
+#include "widgets/NbmApBenchmark.hpp"   // IC8TEM-Claude (5/12, filtro a priori, revisione)
 #include "widgets/NbmPskValidate.hpp"
 #include "widegraph.h"
 #include <QCoreApplication>
@@ -147,11 +148,14 @@ void MainWindow::nbmLateMaybeStart ()
       if (!m_nbmLateMshv)
         {
           m_nbmLateMshv = new nbm::MshvEngine {this};
+          // IC8TEM-Claude (5/12, filtro a priori, revisione): la marca a priori di MSHV ("AP7" -> "a7") resta sulla
+          // riga come per jt9, cosi' il filtro a priori la trattiene; qui il filtro e' nbmLateIngest, non il motore
+          m_nbmLateMshv->setApGated (false);
           connect (m_nbmLateMshv.data (), &nbm::MshvEngine::decoded, this,
-                   [this] (QString const& u, double t, int, int db, int df, QString const& msg, bool) {
+                   [this] (QString const& u, double t, int, int db, int df, QString const& msg, bool, QString const& ap) {
               if (msg.trimmed ().isEmpty ()) return;
               m_nbmLateMshvLines << QString::asprintf (m_nbmLateMode == "FT4" ? "%06d%4d%5.1f%5d +  " : "%06d%4d%5.1f%5d ~  ", u.left (6).toInt (), qBound (-99, db, 99), t, df)
-                + msg.trimmed ();
+                + (ap.isEmpty () ? msg.trimmed () : msg.trimmed ().leftJustified (37) + ' ' + ap);
             });
           connect (m_nbmLateMshv.data (), &nbm::MshvEngine::finished, this, [this] {
               if (m_mode == m_nbmLateMode)
@@ -374,10 +378,13 @@ void MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines,
             LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): per me, nascosta dai filtri solo in Attivita' di banda: " << l.toStdString ());
           }
       }
-      // IC8TEM-Claude (5/12, filtro a priori): riga tardiva a priori non ancora confermata: solo ALL.TXT
+      // IC8TEM-Claude (5/12, filtro a priori): riga tardiva a priori non ancora confermata: solo ALL.TXT.
+      // Revisione: non resta "gia' vista", cosi' una copia dopo (altra fonte tardiva, periodo N+2) puo' confermarla;
+      // un doppione dello stesso periodo non si riscrive in ALL.TXT
       if (nbmApFilterHold (l + " L", DecodedText {l}, currentDecodeOperatingContext (), true))
         {
-          write_all ("Rx", l + " L");
+          m_nbmLateSeen.remove (msg);
+          if (!m_nbmApf->lastHoldDuplicate ()) write_all ("Rx", l + " L");
           continue;
         }
       ++added;

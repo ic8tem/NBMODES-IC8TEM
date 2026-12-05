@@ -2,6 +2,7 @@
 #include "NbmMshvEngine.hpp"
 
 #include <cmath>
+#include <QDateTime>
 #include <QTimer>
 #include "Logger.hpp"
 #include "qt_helpers.hpp"
@@ -44,7 +45,22 @@ namespace nbm
         if (mode_ == "FT8" || mode_ == "FT4" || mode_ == "FT2")
           {
             if (l.size () < 5 || at (4).isEmpty ()) return;
-            Q_EMIT decoded (at (0), at (2).toDouble (), 0, at (1).toInt (), at (l.size () - 1).toInt (), at (4), picking_);
+            // IC8TEM-Claude (5/12, filtro a priori, revisione): colonna 5 = marca a priori di MSHV ("AP7", "? AP1")
+            auto const ap = l.size () > 6 ? apTagFromMshv (at (5)) : QString {};
+            if (!ap.isEmpty () && apGated_ && apFilterEnabled ())
+              {
+                int const periodS = mode_ == "FT8" ? 15 : mode_ == "FT4" ? 8 : 4;
+                if (!apGate_.pass (apScope_ + '|' + mode_, at (4), ap, at (0), periodS, QDateTime::currentMSecsSinceEpoch ()))
+                  {
+                    LOG_INFO ("AP-filtro: MSHV " << mode_ << (apScope_.isEmpty () ? QString {} : QStringLiteral (" ") + apScope_)
+                              << ", " << ap << " non mostrata (non ripetuta da un periodo precedente"
+                              << (ap.startsWith (QLatin1String ("a7")) ? ", le a7 mai" : "") << "): " << at (0) << ' ' << at (4));
+                    return;
+                  }
+              }
+            else if (ap.isEmpty () && apGated_)
+              apGate_.pass (apScope_ + '|' + mode_, at (4), {}, at (0), 15, QDateTime::currentMSecsSinceEpoch ());
+            Q_EMIT decoded (at (0), at (2).toDouble (), 0, at (1).toInt (), at (l.size () - 1).toInt (), at (4), picking_, ap);
             return;
           }
         int const mi = mode_ == "JT6M" ? 5 : 6;
@@ -59,7 +75,7 @@ namespace nbm
             df = d.trimmed ().toInt ();
             if (mode_ != "JT6M" && mode_ != "MSK144") df = at (mi + 1).remove ('*').trimmed ().toInt ();
           }
-        Q_EMIT decoded (at (0), at (1).toDouble (), mode_ == "JT6M" ? 0 : at (2).toInt (), at (3).toInt (), df, msg, picking_);
+        Q_EMIT decoded (at (0), at (1).toDouble (), mode_ == "JT6M" ? 0 : at (2).toInt (), at (3).toInt (), df, msg, picking_, QString {});
       }, Qt::QueuedConnection);
     connect (dec_, &DecoderMs::EmitDecode, this, [this] (bool on, int) {
         if (on) return;

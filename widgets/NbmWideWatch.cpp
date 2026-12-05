@@ -339,6 +339,7 @@ namespace nbm
     curDecodes_ = 0;
     current_ = cur_.index;
     if (engine_->mode () != cur_.mode) engine_->setMode (cur_.mode);   // IC8TEM-Claude (4/12, T2): il modo del periodo, non quello attuale
+    engine_->setApScope (QString::number (cur_.dialHz, 'f', 0));        // IC8TEM-Claude (5/12, filtro a priori, revisione): a priori per canale
     engine_->decodePeriod (cur_.samples.constData (), cur_.samples.size (), cur_.utc);
   }
 

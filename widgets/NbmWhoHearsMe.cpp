@@ -4,12 +4,14 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QSet>
+#include <QTimer>
 #include <QUrl>
 #include <QUrlQuery>
 #include <QXmlStreamReader>
 #include <algorithm>
 #include <cmath>
 #include "Logger.hpp"
+#include "widgets/NbmPskHeard.hpp"
 #include "moc_NbmWhoHearsMe.cpp"
 
 namespace nbm
@@ -40,6 +42,26 @@ namespace nbm
   {
     auto const now = QDateTime::currentDateTimeUtc ();
     if (myCall.isEmpty () || (asked_.isValid () && asked_.secsTo (now) < 300)) return;
+    // IC8TEM-Claude (5/12, filtro a priori, revisione): limite comune a tutte le richieste PSKReporter del programma
+    // (prima «Chi mi sente» non lo segnava ne' lo guardava): se e' troppo presto si riprova appena si puo'
+    {
+      qint64 const nowMs = QDateTime::currentMSecsSinceEpoch ();
+      qint64 at = 0;
+      if (!pskMayRequest (nowMs, kPskMinGapMs, &at))
+        {
+          retryCall_ = myCall;
+          if (!retryArmed_)
+            {
+              retryArmed_ = true;
+              QTimer::singleShot (int (qMin (at - nowMs + 1000, qint64 (40 * 60 * 1000))), this, [this] {
+                  retryArmed_ = false;
+                  fetch (retryCall_);
+                });
+            }
+          return;
+        }
+      pskNoteRequest (nowMs);
+    }
     asked_ = now;
     QUrl url {"https://retrieve.pskreporter.info/query"};
     QUrlQuery q;
@@ -56,8 +78,11 @@ namespace nbm
         if (reply->error () != QNetworkReply::NoError)
           {
             LOG_INFO ("CHI MI SENTE: PSK Reporter non risponde: " << reply->errorString ().toStdString ());
+            if (reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt () == 429)
+              pskNoteRateLimited (QDateTime::currentMSecsSinceEpoch ());   // IC8TEM-Claude (5/12, revisione)
             return;
           }
+        pskNoteAnswerOk ();
         reports_ = parse (reply->readAll ());
         for (auto& x : reports_) if (bandOf) x.band = bandOf (x.freq);
         updated_ = QDateTime::currentDateTimeUtc ();

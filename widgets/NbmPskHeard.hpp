@@ -26,6 +26,15 @@ namespace nbm
   // funzione del programma (C8, #9, filtro a priori), per non mandarne due a ridosso
   qint64 pskLastRequestMs ();
   void pskNoteRequest (qint64 nowMs);
+  // IC8TEM-Claude (5/12, filtro a priori, revisione): limite in tutte e due le direzioni. Ogni funzione chiede
+  // pskMayRequest prima di partire (almeno gapMs dall'ultima richiesta di chiunque e niente richieste durante il
+  // rallentamento comune); retryAtMs = quando riprovare. Un 429/503 visto da una funzione rallenta tutte
+  // (5, 10, 20, 40 minuti), una risposta buona azzera il rallentamento.
+  constexpr qint64 kPskMinGapMs = 60 * 1000;
+  bool pskMayRequest (qint64 nowMs, qint64 gapMs, qint64 * retryAtMs = nullptr);
+  qint64 pskBackoffUntilMs ();
+  void pskNoteRateLimited (qint64 nowMs);
+  void pskNoteAnswerOk ();
 
   // estrae i receiverCallsign dalla risposta XML di retrieve.pskreporter.info
   QSet<QString> parsePskReceivers (QByteArray const& xml);
@@ -42,6 +51,7 @@ namespace nbm
     void fetch ();
     QNetworkAccessManager * nam_;
     QTimer * timer_;
+    QTimer * retry_;   // IC8TEM-Claude (5/12, revisione): riprova quando il limite comune lo permette
     QString call_;
     bool busy_ {false};
   };

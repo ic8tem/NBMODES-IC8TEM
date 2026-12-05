@@ -10,6 +10,7 @@
 #include <QStringList>
 #include <QVector>
 #include <vector>
+#include "NbmApFilter.hpp"
 
 class DecoderMs;
 
@@ -29,6 +30,13 @@ namespace nbm
     void decodePeriod (short const * samples12k, int n, QString const& utc);
     void decodePick (short const * samples12k, int n, double t0, double t1, bool wide, QString const& utc);
     void setAllowMsk144 (bool on) {allowMsk144_ = on;}   // secondo canale SDR: anche MSK144 col decoder di MSHV
+    // IC8TEM-Claude (5/12, filtro a priori, revisione): FT8/FT4/FT2 di MSHV stampano la marca a priori ("AP7") in una
+    // colonna a parte che prima si perdeva. Ora va in "decoded" come "a7" e, con il filtro a priori acceso, un motore
+    // "filtrato" (di serie: banda larga, secondo canale SDR) lascia passare una riga a priori solo se lo stesso
+    // messaggio dello stesso ambito e' gia' stato decodificato in un altro periodo (ApRepeatGate; le "a7" mai).
+    // La fase tardiva non e' filtrata qui: trattiene e mostra dopo con il filtro a priori completo.
+    void setApGated (bool on) {apGated_ = on;}
+    void setApScope (QString const& scope) {apScope_ = scope;}   // canale (banda larga: dial e modo del periodo)
     void release ();                          // libera il decoder (cambio a un modo non MSHV)
     static std::vector<int> resample12kTo11025 (short const * x, int n);
 
@@ -61,8 +69,9 @@ namespace nbm
       return "tabella MSHV -4/-2/0/2/4/6/8/10/12/14/16/18/20+ -> 0/4/9/12/15/16/17/19/20/21/22/24/24 dB";
     }
 
-    // utc, t (s), durata (ms), dB, DF (Hz), messaggio
-    Q_SIGNAL void decoded (QString const& utc, double t, int ms, int db, int df, QString const& message, bool picked);
+    // utc, t (s), durata (ms), dB, DF (Hz), messaggio, marca a priori ("a7", vuota se non a priori; solo FT8/FT4/FT2)
+    Q_SIGNAL void decoded (QString const& utc, double t, int ms, int db, int df, QString const& message, bool picked,
+                           QString const& apTag);
     Q_SIGNAL void finished ();               // fine di una decodifica (per mettere in fila piu' periodi o canali)
     bool busy () const {return busy_;}
 
@@ -74,6 +83,9 @@ namespace nbm
     bool picking_ {false};
     bool allowMsk144_ {false};
     bool busy_ {false};
+    bool apGated_ {true};
+    QString apScope_;
+    ApRepeatGate apGate_;
     int gen_ {0};   // IC8TEM-Claude (5/12, T3): richiesta in attesa del thread di MSHV
     QString reqMode_;   // IC8TEM-Claude (5/12, T3): modo con cui e' stato preparato buf_
     std::vector<int> buf_;

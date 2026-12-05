@@ -467,6 +467,137 @@ private slots:
       }
     QVERIFY (c.listed ().size () <= ApFilterCore::kMaxListed);
   }
+
+  // ---------------------------------------------------------------- IC8TEM-Claude (5/12, filtro a priori, revisione)
+
+  void parserMaxFlow ()
+  {
+    ApPskParser p;
+    p.feed (kXml);
+    p.finish ();
+    QCOMPARE (p.maxFlowS (), qint64 {1796462277});
+    QCOMPARE (p.maxFlowS () - p.oldestFlowS (), qint64 {96});
+  }
+
+  void partialAnswerIsNotNegative ()
+  {
+    // elenco troncato dal server (1505 rapporti in 91 s): chi manca resta in attesa, non diventa "non attivo"
+    ApFilterCore c;
+    qint64 t = 1000000;
+    QCOMPARE (c.onDecode (ft8 ("120015", 640, "CQ VK9ZZZ QH70", "a1"), ctx (), t).action, ApResult::Action::Hold);
+    QCOMPARE (c.onPskAnswer ({"K1ABC"}, kBand, t + 1000, t + 1500, false, 91).size (), 0);
+    auto const* e = c.entry (c.listed ().first ().id);
+    QVERIFY (e && !e->pskChecked);
+    QVERIFY2 (e->reason.contains ("91 s"), qPrintable (e->reason));
+    QVERIFY (!e->reason.contains ("5 minuti"));
+    QCOMPARE (c.expire (t + 40000).size (), 0);                      // finestra della ripetizione chiusa: aspetta ancora
+    QVERIFY (c.wantsQuery (kBand));                                   // la richiesta dopo puo' ancora confermarlo
+    // nuova decodifica con l'elenco parziale ancora "fresco": la ragione non dice "5 minuti"
+    auto const r = c.onDecode (ft8 ("120100", 900, "CQ 3Y0Z JD15", "a1"), ctx (), t + 50000);
+    QCOMPARE (r.action, ApResult::Action::Hold);
+    QVERIFY2 (!r.reason.contains ("5 minuti"), qPrintable (r.reason));
+    // la richiesta successiva (parziale anch'essa) lo trova: confermato
+    auto const rel = c.onPskAnswer ({"VK9ZZZ"}, kBand, t + 300000, t + 300500, false, 80);
+    QCOMPARE (rel.size (), 1);
+    QCOMPARE (rel.first ().outcome, ApOutcome::ConfirmedPsk);
+    // senza conferme, scaduto il tempo massimo diventa dubbia
+    auto const gone = c.expire (t + 50000 + ApFilterCore::kMaxPskWaitMs + 1000);
+    QCOMPARE (gone.size (), 1);
+    QCOMPARE (gone.first ().outcome, ApOutcome::Doubtful);
+    // quando una risposta e' parziale
+    QVERIFY (apPskAnswerPartial (false, 1505, 91));                    // il caso vero del 5/12 (20 m FT8)
+    QVERIFY (apPskAnswerPartial (true, 200, 300));                     // tagliata dal nostro tetto
+    QVERIFY (!apPskAnswerPartial (false, 1505, 290));
+    QVERIFY (!apPskAnswerPartial (false, 40, 91));                     // banda tranquilla: pochi rapporti, completo
+  }
+
+  void a7NotConfirmedByEarlierOrA7 ()
+  {
+    qint64 t = 1000000;
+    // decodifica normale a N-2, "a7" a N (fantasma dopo il QSY): trattenuta, non confermata dalla decodifica prima
+    ApFilterCore c;
+    c.onDecode (ft8 ("120000", 1200, "CQ K1ABC FN42", {}), ctx (), t);
+    auto const r = c.onDecode (ft8 ("120030", 1200, "CQ K1ABC FN42", "a7"), ctx (), t + 30000);
+    QCOMPARE (r.action, ApResult::Action::Hold);
+    // un'altra "a7" a N+2 non conferma (le a7 nascono dalle decodifiche del periodo prima, anche a7)
+    auto const r2 = c.onDecode (ft8 ("120100", 1201, "CQ K1ABC FN42", "a7"), ctx (), t + 60000);
+    QCOMPARE (r2.released.size (), 0);
+    QCOMPARE (r2.action, ApResult::Action::Hold);
+    // una decodifica normale dopo conferma entrambe
+    auto const r3 = c.onDecode (ft8 ("120130", 1199, "CQ K1ABC FN42", {}), ctx (), t + 75000);
+    QCOMPARE (r3.released.size (), 1);
+    QCOMPARE (r3.released.first ().d.utc, QString {"120100"});
+    QCOMPARE (c.waitingCount (), 1);                                    // quella di 120030 e' ormai fuori finestra
+    // stesso periodo: normale e a7 insieme = vera
+    ApFilterCore c2;
+    c2.onDecode (ft8 ("120000", 1200, "CQ K1ABC FN42", {}), ctx (), t);
+    QCOMPARE (c2.onDecode (ft8 ("120000", 1200, "CQ K1ABC FN42", "a7"), ctx (), t + 500).action, ApResult::Action::Show);
+    // a1 dopo una normale di prima: confermata come prima
+    ApFilterCore c3;
+    c3.onDecode (ft8 ("120000", 1200, "CQ K1ABC FN42", {}), ctx (), t);
+    QCOMPARE (c3.onDecode (ft8 ("120030", 1200, "CQ K1ABC FN42", "a1"), ctx (), t + 30000).action, ApResult::Action::Show);
+  }
+
+  void multiAnswerSlotsExempt ()
+  {
+    ApFilterCore c;
+    auto x = ctx ("K1ABC");
+    x.qsoCalls << "W9XYZ" << "JA1AAA";
+    auto const r = c.onDecode (ft8 ("120015", 900, "IC8TEM W9XYZ R-15", "a2"), x, 1000);
+    QCOMPARE (r.action, ApResult::Action::Show);
+    QCOMPARE (r.outcome, ApOutcome::QsoExempt);
+    // slot che scrive a un altro: trattenuta
+    QCOMPARE (c.onDecode (ft8 ("120015", 950, "DL1ABC W9XYZ R-15", "a1"), x, 1000).action, ApResult::Action::Hold);
+    // non in uno slot: trattenuta
+    QCOMPARE (c.onDecode (ft8 ("120015", 1300, "IC8TEM VK2ABC -12", "a2"), x, 1000).action, ApResult::Action::Hold);
+    QCOMPARE (c.totals ().qsoExempt, 1);
+  }
+
+  void releaseAllWhenFilterOff ()
+  {
+    ApFilterCore c;
+    qint64 t = 1000000;
+    c.onDecode (ft8 ("120015", 640, "CQ VK9ZZZ QH70", "a1"), ctx (), t);
+    c.onDecode (ft8 ("120015", 1530, "CQ 3Y0Z JD15", "a1"), ctx (), t + 100);
+    auto const rel = c.releaseAll (ApOutcome::FilterOff, "filtro spento", t + 5000);
+    QCOMPARE (rel.size (), 2);
+    QCOMPARE (rel.first ().d.message, QString {"CQ VK9ZZZ QH70"});         // in ordine di arrivo
+    QCOMPARE (c.waitingCount (), 0);
+    QVERIFY (!c.wantsQuery (kBand));
+    QCOMPARE (c.totals ().filterOff, 2);
+    QCOMPARE (c.totals ().waiting, 0);
+    QCOMPARE (c.expire (t + 10 * 60 * 1000).size (), 0);
+  }
+
+  void mshvTag ()
+  {
+    QCOMPARE (apTagFromMshv ("AP7"), QString {"a7"});
+    QCOMPARE (apTagFromMshv ("? AP1"), QString {"a1"});
+    QCOMPARE (apTagFromMshv ("AP3s"), QString {"a3"});
+    QCOMPARE (apTagFromMshv ("0"), QString {});
+    QCOMPARE (apTagFromMshv ("? 0"), QString {});
+    QCOMPARE (apTagFromMshv ("Avg"), QString {});
+  }
+
+  void repeatGate ()
+  {
+    ApRepeatGate g;
+    qint64 t = 1000000;
+    // a1 la prima volta: no; ripetuta nel periodo dopo (stessa parita'): si'
+    QVERIFY (!g.pass ("14074000|FT8", "CQ K1ABC FN42", "a1", "120000", 15, t));
+    QVERIFY (g.pass ("14074000|FT8", "CQ K1ABC FN42", "a1", "120030", 15, t + 30000));
+    // dopo una normale di un altro periodo: si'; nello stesso periodo (doppione): no
+    QVERIFY (g.pass ("14074000|FT8", "CQ DL1ABC JO62", {}, "120000", 15, t));
+    QVERIFY (!g.pass ("14074000|FT8", "CQ DL1ABC JO62", "a2", "120000", 15, t + 500));
+    QVERIFY (g.pass ("14074000|FT8", "CQ DL1ABC JO62", "a2", "120030", 15, t + 30000));
+    // altro canale: non vale
+    QVERIFY (!g.pass ("7074000|FT8", "CQ DL1ABC JO62", "a2", "120030", 15, t + 30000));
+    // troppo tardi: no
+    QVERIFY (!g.pass ("14074000|FT8", "CQ K1ABC FN42", "a1", "121000", 15, t + 10 * 60 * 1000));
+    // a7: mai, nemmeno dopo una normale
+    QVERIFY (g.pass ("14074000|FT8", "CQ W1AW FN31", {}, "120000", 15, t));
+    QVERIFY (!g.pass ("14074000|FT8", "CQ W1AW FN31", "a7", "120030", 15, t + 30000));
+  }
 };
 
 QTEST_MAIN (TestNbmApFilter)

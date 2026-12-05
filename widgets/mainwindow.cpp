@@ -101,6 +101,7 @@
 #include "nbm_build_info.h"   // V3: marca della build nel titolo (ufficiale/di prova/modificata + CI)
 #include "widgets/NbmRotator.hpp"
 #include "widgets/NbmLogUpload.hpp"
+#include "widgets/NbmApFilter.hpp"   // IC8TEM-Claude (5/12, filtro a priori, revisione)
 #include "qt_helpers.hpp"
 #include "CompactButtonSize.hpp"
 #include "FormColumnAlignment.hpp"
@@ -8110,18 +8111,35 @@ void MainWindow::readFromStdout()                             //readFromStdout
     auto const raw_line = output.text;
     // D9: ogni riga del decoder (anche quelle che i filtri poi nascondono) vale come "gia' vista" per la fase
     // tardiva, che altrimenti la ripresenterebbe come nuova (registro del 1/12 sera: 657 "nuove" in 72 periodi)
+    // IC8TEM-Claude (5/12, filtro a priori, revisione): una riga a priori si segna solo se non viene trattenuta
+    // (sotto): una trattenuta deve restare "nuova" per la fase tardiva, che cosi' puo' confermarla ridecodificandola
+    QString lateNote;
     if (decodeContext.mode == "FT8" || decodeContext.mode == "FT4")
       {
         auto const t = QString::fromUtf8 (raw_line);
         int const p = t.indexOf (decodeContext.mode == "FT4" ? QStringLiteral (" + ") : QStringLiteral (" ~ "));
-        if (p > 0) nbmLateNoteDecode (t.mid (p + 3));
+        if (p > 0) lateNote = t.mid (p + 3);
       }
+    bool const lateNoteAfterAp = !lateNote.isEmpty () && m_nbmApf && !decodeContext.diskData
+      && !nbm::apTagOf (lateNote).isEmpty ();
+    if (!lateNote.isEmpty () && !lateNoteAfterAp) nbmLateNoteDecode (lateNote);
 #if defined (WSJT_ENABLE_LIVE_AUDIO_TEST)
     Q_EMIT decoderOutputLine (raw_line);
 #endif
     // earlyDecodes grows as lines are displayed within this batch
     preparationContext.earlyDecodes = earlyDecodes;
     auto const prepared = DecodeOutputPlan::prepareLine (raw_line, preparationContext);
+    // IC8TEM-Claude (5/12, filtro a priori): decodifica a priori non ancora confermata (PSKReporter o ripetizione):
+    // solo ALL.TXT; niente Attivita' di banda, Frequenza Rx, auto-sequenza, Auto CQ, Multi Answer, liste e spot.
+    // Revisione: prima delle azioni sulla riga grezza, cosi' non arriva nemmeno a Stazioni attive (Fox) ne' al popup QSY
+    if (prepared.disposition == DecodeOutputPlan::LineDisposition::Decode
+        && nbmApFilterHold (QString::fromUtf8 (raw_line), DecodedText {prepared.decodedOriginal}, decodeContext, false))
+      {
+        for (auto const& action : prepared.actions)
+          if (action.kind == DecodeOutputPlan::ActionKind::WriteAll) write_all ("Rx", action.text, &decodeContext);
+        return;
+      }
+    if (lateNoteAfterAp) nbmLateNoteDecode (lateNote);
 
     bool updateArrlActivity = false;
     // Apply raw-line actions before terminal dispositions; accepted-line
@@ -8144,14 +8162,6 @@ void MainWindow::readFromStdout()                             //readFromStdout
     QString const message0 = prepared.decodedOriginal;
     DecodedText decodedtext0 {prepared.decodedOriginal};
     DecodedText const& decodedtext {prepared.logicMessage};
-    // IC8TEM-Claude (5/12, filtro a priori): decodifica a priori non ancora confermata (PSKReporter o ripetizione):
-    // solo ALL.TXT; niente Attivita' di banda, Frequenza Rx, auto-sequenza, Auto CQ, Multi Answer, liste e spot
-    if (nbmApFilterHold (QString::fromUtf8 (raw_line), decodedtext0, decodeContext, false))
-      {
-        for (auto const& action : prepared.actions)
-          if (action.kind == DecodeOutputPlan::ActionKind::WriteAll) write_all ("Rx", action.text, &decodeContext);
-        return;
-      }
     auto const classification = classifyDecode (decodedtext, decodeContext.mode, decodeContext.band,
                                                  m_logBook, &m_config.lotw_users ());
     m_bestSP.observe ({m_decodeCycleGeneration, static_cast<quint64> (output.request), decodeContext},
