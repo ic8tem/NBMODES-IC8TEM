@@ -997,6 +997,8 @@ int main(int argc, char *argv[])
       auto const original_style_sheet = a.styleSheet ();
       // NBMODES-IC8TEM: carattere Inter al 90% come nei bozzetti (non nelle prove automatiche)
       auto const original_font = (QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")) ? a.font () : nbm::defaultUiFont (a.font ());
+      // IC8TEM-Claude (5/12): Schermo automatico / piccolo / normale (Impostazioni), prima del tema e della finestra
+      nbm::setScreenSizeMode (multi_settings.settings ()->value ("NBM/ScreenSize", 0).toInt ());
       auto const apply_application_appearance = [&] {
         auto font = original_font;
         if (!font.fromString (multi_settings.settings ()->value (

@@ -16,6 +16,7 @@ namespace nbm
   // falso per i temi chiari e per "WSJT-X classico"
   bool isDarkTheme (QString const& name);
   bool isSmallScreen ();   // IC8TEM-Claude (5/12): schermo sotto 1600x900 (NBM_SMALL_SCREEN=1/0 per le prove)
+  void setScreenSizeMode (int mode);   // IC8TEM-Claude (5/12): 0 automatico, 1 schermo piccolo, 2 schermo normale (NBM/ScreenSize)
   bool loadInterFont ();                     // registra Inter dalle risorse; true se disponibile
   QFont defaultUiFont (QFont const& systemFont);   // Inter al 90% del carattere di sistema
   QString applyThemeTo (QString const& baseStyleSheet, QString const& name);   // base + blocco tema

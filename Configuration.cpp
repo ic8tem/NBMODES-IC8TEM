@@ -268,6 +268,7 @@
 #include "widgets/LazyFillComboBox.hpp"
 #include "Network/FileDownload.hpp"
 
+#include "widgets/NbmTheme.hpp"
 #include "ui_Configuration.h"
 #include "moc_Configuration.cpp"
 
@@ -1078,6 +1079,7 @@ private:
   QComboBox * group_combo_ {nullptr};
   nbm::NotifyPage * notify_page_ {nullptr};
   QCheckBox * log_current_call_ {nullptr};   // 1/12: filtro del log come JTDX
+  QComboBox * nbm_screen_size_ {nullptr};   // IC8TEM-Claude (5/12): Schermo automatico / piccolo / normale (NBM/ScreenSize)
   QCheckBox * lotw_since_on_ {nullptr};      // 1/12: utenti LoTW solo se l'ultimo caricamento e' da una data in poi
   QDateEdit * lotw_since_date_ {nullptr};
   int nbm_lotw_days (int spinDays) const
@@ -3504,6 +3506,21 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   stations_actions_menu->addAction (&station_delete_action_);
   ui_->stations_actions_tool_button->setMenu (stations_actions_menu);
 
+  // IC8TEM-Claude (5/12, schermi piccoli): scelta dello schermo nel riquadro Visualizzazione. Piccolo = pulsanti
+  // sottili e carattere di serie a 8 (come la scelta automatica sotto 1600x900); vale dal prossimo avvio.
+  {
+    nbm_screen_size_ = new QComboBox;
+    nbm_screen_size_->addItem (tr ("Automatic (small below 1600x900)"));
+    nbm_screen_size_->addItem (tr ("Small screen (e.g. 1440x900, 1366x768)"));
+    nbm_screen_size_->addItem (tr ("Normal screen"));
+    nbm_screen_size_->setToolTip (tr ("Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 8 pt. Takes effect at the next start."));
+    auto * lbl = new QLabel {tr ("Screen (at next start):")};
+    lbl->setBuddy (nbm_screen_size_);
+    int const row = ui_->gridLayout_4->rowCount ();
+    ui_->gridLayout_4->addWidget (lbl, row, 0);
+    ui_->gridLayout_4->addWidget (nbm_screen_size_, row, 1);
+  }
+
   //
   // colours and highlighting setup
   //
@@ -3986,6 +4003,7 @@ void Configuration::impl::initialize_models ()
   ui_->highlight_blue_check_box->setChecked (highlight_blue_);
   ui_->alternate_erase_button_check_box->setChecked (alternate_erase_button_);
   ui_->LotW_days_since_upload_spin_box->setValue (LotW_days_since_upload_);
+  if (nbm_screen_size_) nbm_screen_size_->setCurrentIndex (qBound (0, settings_->value ("NBM/ScreenSize", 0).toInt (), 2));
   if (lotw_since_on_)
     {
       auto const d = settings_->value ("NBM/LotwSince").toDate ();
@@ -4170,11 +4188,7 @@ void Configuration::impl::read_settings ()
   // quello di serie e' MS Shell Dlg 2 a 8 punti (NBM_SMALL_SCREEN=1/0 per le prove)
   QString defaultFont = QGuiApplication::font ().toString ();
   {
-    auto const env = qgetenv ("NBM_SMALL_SCREEN");
-    auto * scr = QGuiApplication::primaryScreen ();
-    bool const small = !env.isEmpty () ? env != "0"
-                     : (scr && (scr->geometry ().width () < 1600 || scr->geometry ().height () < 900));
-    if (small) defaultFont = QFont {QStringLiteral ("MS Shell Dlg 2"), 8}.toString ();
+    if (nbm::isSmallScreen ()) defaultFont = QFont {QStringLiteral ("MS Shell Dlg 2"), 8}.toString ();
   }
   if (next_font_.fromString (settings_->value ("Font", defaultFont).toString ())
       && next_font_ != font_)
@@ -6011,6 +6025,7 @@ void Configuration::impl::accept ()
   alternate_erase_button_ = ui_->alternate_erase_button_check_box->isChecked ();
   show_country_names_ = ui_->show_country_names_check_box->isChecked ();
   LotW_days_since_upload_ = ui_->LotW_days_since_upload_spin_box->value ();
+  if (nbm_screen_size_) settings_->setValue ("NBM/ScreenSize", nbm_screen_size_->currentIndex ());
   if (lotw_since_on_)
     {
       settings_->setValue ("NBM/LotwSinceOn", lotw_since_on_->isChecked ());
