@@ -183,7 +183,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="58"/>
         <source>Full Doppler to DX Grid</source>
-        <translation>Doppler complet a graella de DX</translation>
+        <translation>Doppler complet al Locator DX</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="68"/>
@@ -1097,7 +1097,7 @@
     <message>
         <location filename="../Configuration.cpp" line="2820"/>
         <source>Fake It split operation</source>
-        <translation>Operació split simulada (Fake It)</translation>
+        <translation>Operació split amb Falseja-ho</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2821"/>
@@ -5770,13 +5770,13 @@ Error(%2): %3</translation>
         <location filename="../widgets/mainwindow_modes.cpp" line="676"/>
         <location filename="../widgets/mainwindow_modes.cpp" line="909"/>
         <source>Band Activity</source>
-        <translation>Activitat a la banda</translation>
+        <translation>Activitat de banda</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="147"/>
         <location filename="../widgets/mainwindow.ui" line="302"/>
         <source>UTC           dB            DT           Freq          Dr </source>
-        <translation>UTC           dB            DH           Freq          Dr </translation>
+        <translation>UTC           dB            DT           Freq          Dr </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="207"/>
@@ -5788,7 +5788,7 @@ Error(%2): %3</translation>
         <location filename="../widgets/mainwindow_modes.cpp" line="676"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3002"/>
         <source>Rx Frequency</source>
-        <translation>Freqüència de RX</translation>
+        <translation>Freqüència RX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5137"/>
@@ -5883,7 +5883,7 @@ Error(%2): %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1090"/>
         <source>E&amp;nable Tx</source>
-        <translation>A&amp;ctivar TX</translation>
+        <translation>A&amp;ctiva TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1106"/>
@@ -5893,7 +5893,7 @@ Error(%2): %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1109"/>
         <source>&amp;Halt Tx</source>
-        <translation>Aturar &amp;TX</translation>
+        <translation>Atura &amp;TX</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle a pure Tx tone On/Off&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -6602,7 +6602,7 @@ Fes doble clic per restablir el missatge estàndard 73</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2507"/>
         <source>Generate Std Msgs</source>
-        <translation>Genera msgs estàndard</translation>
+        <translation>Genera missatges estàndard</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2568"/>
@@ -6827,17 +6827,17 @@ La llista es pot mantenir a la configuració (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="46"/>
         <source>Band Activity decode pane title</source>
-        <translation>Títol del panell de descodificació Activitat a la banda</translation>
+        <translation>Títol del panell de descodificació Activitat de banda</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="49"/>
         <source>Title for the Band Activity decoded messages pane.</source>
-        <translation>Títol del panell de missatges descodificats d&apos;Activitat a la banda.</translation>
+        <translation>Títol del panell de missatges descodificats d&apos;Activitat de banda.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="138"/>
         <source>Band Activity decoded messages headings</source>
-        <translation>Capçaleres dels missatges descodificats d&apos;Activitat a la banda</translation>
+        <translation>Capçaleres dels missatges descodificats d&apos;Activitat de banda</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="141"/>
@@ -6848,37 +6848,37 @@ La llista es pot mantenir a la configuració (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="160"/>
         <source>Band Activity decoded messages</source>
-        <translation>Missatges descodificats d&apos;Activitat a la banda</translation>
+        <translation>Missatges descodificats d&apos;Activitat de banda</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="163"/>
         <source>Decoded messages in the Band Activity pane. Columns: UTC dB DT Freq Message.</source>
-        <translation>Missatges descodificats al panell Activitat a la banda. Columnes: UTC dB DT Freq Missatge.</translation>
+        <translation>Missatges descodificats al panell Activitat de banda. Columnes: UTC dB DT Freq Missatge.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="201"/>
         <source>Rx Frequency decode pane title</source>
-        <translation>Títol del panell de descodificació Freqüència de RX</translation>
+        <translation>Títol del panell de descodificació Freqüència RX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="204"/>
         <source>Title for the Rx Frequency decoded messages pane.</source>
-        <translation>Títol del panell de missatges descodificats de Freqüència de RX.</translation>
+        <translation>Títol del panell de missatges descodificats de Freqüència RX.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="293"/>
         <source>Rx Frequency decoded messages headings</source>
-        <translation>Capçaleres dels missatges descodificats de Freqüència de RX</translation>
+        <translation>Capçaleres dels missatges descodificats de Freqüència RX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="318"/>
         <source>Rx Frequency decoded messages</source>
-        <translation>Missatges descodificats de Freqüència de RX</translation>
+        <translation>Missatges descodificats de Freqüència RX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="321"/>
         <source>Decoded messages in the Rx Frequency pane. Columns: UTC dB DT Freq Message.</source>
-        <translation>Missatges descodificats al panell Freqüència de RX. Columnes: UTC dB DT Freq Missatge.</translation>
+        <translation>Missatges descodificats al panell Freqüència RX. Columnes: UTC dB DT Freq Missatge.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="343"/>
@@ -9421,12 +9421,12 @@ sobre les subbandes de WSPR.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5279"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation>El missatge de transmissió seleccionat no es pot codificar. S&apos;ha desactivat Activa Tx. Edita el missatge seleccionat o comprova la configuració de l&apos;estació abans de tornar-ho a provar.</translation>
+        <translation>El missatge de transmissió seleccionat no es pot codificar. S&apos;ha desactivat Activa TX. Edita el missatge seleccionat o comprova la configuració de l&apos;estació abans de tornar-ho a provar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5284"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation>El missatge Tx no es pot codificar; Activa Tx està desactivat</translation>
+        <translation>El missatge Tx no es pot codificar; Activa TX està desactivat</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6042"/>
@@ -9492,10 +9492,10 @@ checkbox, or choose another station.</source>
         <translation>Aquesta estació transmet en el mateix interval de temps que tu.
 
 No has de començar un QSO si totes dues estacions transmeten parell/1r
-o senar/2n, mentre la casella Tx parell/1r està desactivada.
+o senar/2n, mentre la casella TX parell/1r està desactivada.
 
 Fes clic al botó del mode MSK144 per tornar a activar la casella
-Tx parell/1r, o tria una altra estació.</translation>
+TX parell/1r, o tria una altra estació.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10822"/>
@@ -9643,7 +9643,7 @@ ja és a CALL3.TXT, vols substituir-lo?</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12134"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation>Selecciona automàticament una estació entre les respostes al teu CQ pendent després d&apos;armar Activa Tx en el període de recepció actual, o entre els missatges CQ per a Wait &amp; Pounce.</translation>
+        <translation>Selecciona automàticament una estació entre les respostes al teu CQ pendent després d&apos;armar Activa TX en el període de recepció actual, o entre els missatges CQ per a Wait &amp; Pounce.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12135"/>
@@ -9939,7 +9939,7 @@ ja és a CALL3.TXT, vols substituir-lo?</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5201"/>
         <source>Tune</source>
-        <translation>Sintonia</translation>
+        <translation>Sintonitzar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5222"/>
@@ -9949,7 +9949,7 @@ ja és a CALL3.TXT, vols substituir-lo?</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5234"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation>El mode de l&apos;equip ha canviat o no s&apos;ha pogut aplicar. Activa Tx o Sintonia per reprendre l&apos;operació digital a la freqüència de dial actual.</translation>
+        <translation>El mode de l&apos;equip ha canviat o no s&apos;ha pogut aplicar. Prem Activa TX o Sintonitzar per reprendre l&apos;operació digital a la freqüència de dial actual.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5236"/>
@@ -9959,7 +9959,7 @@ ja és a CALL3.TXT, vols substituir-lo?</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
         <source>Radio mode not ready; Enable Tx is off</source>
-        <translation>Mode de l&apos;equip no preparat; Activa Tx està desactivat</translation>
+        <translation>Mode de l&apos;equip no preparat; Activa TX està desactivat</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5240"/>
@@ -10713,7 +10713,7 @@ ja és a CALL3.TXT, vols substituir-lo?</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="874"/>
         <source>Seconds of the minute at which I transmit (Tx even/1st sets them)</source>
-        <translation>Segons del minut en què transmeto (els fixa Tx parell/1r)</translation>
+        <translation>Segons del minut en què transmeto (els fixa TX parell/1r)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="875"/>
@@ -10775,22 +10775,22 @@ ja és a CALL3.TXT, vols substituir-lo?</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1037"/>
         <source>Tune duration</source>
-        <translation>Durada del Tune</translation>
+        <translation>Durada de Sintonitzar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune for %1 s</source>
-        <translation>Tune durant %1 s</translation>
+        <translation>Sintonitza durant %1 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune until stopped</source>
-        <translation>Tune fins que l&apos;aturi</translation>
+        <translation>Sintonitza fins que l&apos;aturi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1056"/>
         <source>Tune power: use the Vol TX slider</source>
-        <translation>Potència del Tune: fes servir el control Vol TX</translation>
+        <translation>Potència de Sintonitzar: fes servir el control Vol TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
@@ -12354,7 +12354,7 @@ L&apos;origen s&apos;ha obert només en lectura.</translation>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="155"/>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="223"/>
         <source>new grid</source>
-        <translation>quadrícula nova</translation>
+        <translation>locator nou</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4477"/>
@@ -12749,7 +12749,7 @@ L&apos;origen s&apos;ha obert només en lectura.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5333"/>
         <source>only new grids/DXCC</source>
-        <translation>només quadrícules/DXCC nous</translation>
+        <translation>només locators/DXCC nous</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5341"/>
@@ -13809,7 +13809,7 @@ Extracte del registre: els QSO del dimecres del teu registre ADIF i d&apos;ALL.T
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7736"/>
         <source>new grid/band</source>
-        <translation>nova quadrícula/banda</translation>
+        <translation>nou locator/banda</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7737"/>
@@ -13885,7 +13885,7 @@ Extracte del registre: els QSO del dimecres del teu registre ADIF i d&apos;ALL.T
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7830"/>
         <source>Update by itself and restart (only when not transmitting and Enable Tx is off)</source>
-        <translation>Actualitza sol i reinicia (només quan no s&apos;està transmetent i Activa Tx està desactivat)</translation>
+        <translation>Actualitza sol i reinicia (només quan no s&apos;està transmetent i Activa TX està desactivat)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7835"/>
@@ -14383,7 +14383,7 @@ Servidor UDP %2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17004"/>
         <source>SuperFox Tx stopped: invalid CQ call or grid.</source>
-        <translation>Tx de SuperFox aturada: crida CQ o quadrícula no vàlida.</translation>
+        <translation>Tx de SuperFox aturada: crida CQ o locator no vàlid.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17007"/>
@@ -14525,7 +14525,7 @@ Servidor UDP %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Quant a WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Obre la finestra de configuració (Alt: transmet Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Mostra les dreceres de teclat (Alt: transmet Tx3)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Esborra l&apos;indicatiu DX, la quadrícula DX i els missatges Tx 1-4 (Alt: transmet Tx4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Esborra Indicatiu DX, Locator DX i els missatges Tx 1-4 (Alt: transmet Tx4)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+F4   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Surt del programa&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F5       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Mostra les ordres especials del ratolí (Alt: transmet Tx5)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Obre el fitxer següent del directori (Alt: canvia cíclicament el mode de resposta a CQ)&lt;/td&gt;&lt;/tr&gt;
@@ -14551,11 +14551,11 @@ Servidor UDP %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Esborra&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Edita el quadre de missatge de text lliure&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Genera missatges estàndard&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Atura Tx&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Atura TX&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Afegeix l&apos;indicatiu DX a la llista d&apos;ignorats&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Cerca l&apos;indicatiu a la base de dades, genera missatges estàndard&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitor&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Commuta &quot;Activa Tx&quot;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Commuta &quot;Activa TX&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Obre un fitxer .wav&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Canvia d&apos;operador&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Obre la finestra &quot;Registra el QSO&quot;&lt;/td&gt;&lt;/tr&gt;
@@ -14563,7 +14563,7 @@ Servidor UDP %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Posa el missatge Tx4 a RR73&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Actualitza la finestra d&apos;estacions actives&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Atura el monitoratge&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Commuta l&apos;estat de sintonia (Tune)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Commuta l&apos;estat de Sintonitzar&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Obre el fitxer següent del directori&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Descodifica tots els fitxers restants del directori&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Restableix l&apos;estat del descodificador bloquejat&lt;/td&gt;&lt;/tr&gt;
@@ -14698,7 +14698,7 @@ Servidor UDP %2:%3</translation>
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Text descodificat:&lt;/td&gt;
-    &lt;td&gt;&lt;b&gt;Doble clic&lt;/b&gt; per copiar el segon indicatiu a Indicatiu DX, el locator a Quadrícula DX, canviar les&lt;br/&gt;
+    &lt;td&gt;&lt;b&gt;Doble clic&lt;/b&gt; per copiar el segon indicatiu a Indicatiu DX, el locator a Locator DX, canviar les&lt;br/&gt;
         freqüències Rx i Tx a la del senyal descodificat i generar missatges estàndard.&lt;br/&gt;
         Mantén premut &lt;b&gt;Alt&lt;/b&gt; per evitar que s&apos;activi Tx amb el &lt;b&gt;doble clic&lt;/b&gt;.&lt;br/&gt;
         Si &lt;b&gt;Mantén freq. TX&lt;/b&gt; està marcat o el primer indicatiu del missatge és el teu&lt;br/&gt;
@@ -14743,7 +14743,7 @@ Servidor UDP %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Tx parell/1r:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;TX parell/1r:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Clic dret&lt;/b&gt; per activar/desactivar la casella.&lt;br/&gt;
         Els modes Fox i Hound bloquegen la seqüència necessària.
     &lt;/td&gt;
@@ -14756,29 +14756,29 @@ Servidor UDP %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Botó Esborra:&lt;/td&gt;
-    &lt;td&gt;&lt;b&gt;Clic&lt;/b&gt; per esborrar la finestra Freqüència Rx.&lt;br/&gt;
-        &lt;b&gt;Doble clic&lt;/b&gt; per esborrar les finestres Freqüència Rx i Activitat de banda.&lt;br/&gt;
-        Si &lt;b&gt;Comportament alternatiu del botó Esborra&lt;/b&gt; està marcat:&lt;br/&gt;
+    &lt;td align=&quot;right&quot;&gt;Botó Esborrar:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Clic&lt;/b&gt; per esborrar la finestra Freqüència RX.&lt;br/&gt;
+        &lt;b&gt;Doble clic&lt;/b&gt; per esborrar les finestres Freqüència RX i Activitat de banda.&lt;br/&gt;
+        Si &lt;b&gt;Comportament alternatiu del botó Esborrar&lt;/b&gt; està marcat:&lt;br/&gt;
         &lt;b&gt;Clic&lt;/b&gt; per esborrar la finestra Activitat de banda.&lt;br/&gt;
-        &lt;b&gt;Clic dret&lt;/b&gt; per esborrar la finestra Freqüència Rx.&lt;br/&gt;
-        &lt;b&gt;Doble clic&lt;/b&gt; per esborrar les finestres Freqüència Rx i Activitat de banda.
+        &lt;b&gt;Clic dret&lt;/b&gt; per esborrar la finestra Freqüència RX.&lt;br/&gt;
+        &lt;b&gt;Doble clic&lt;/b&gt; per esborrar les finestres Freqüència RX i Activitat de banda.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Botó Indicatiu DX:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Clic&lt;/b&gt; per activar/desactivar Wait &amp; Call.&lt;br/&gt;
-        &lt;b&gt;Clic dret&lt;/b&gt; per esborrar l&apos;indicatiu DX, la quadrícula DX i els missatges estàndard.
+        &lt;b&gt;Clic dret&lt;/b&gt; per esborrar Indicatiu DX, Locator DX i els missatges estàndard.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Botó Cerca:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Botó Cercar:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Clic&lt;/b&gt; per cercar l&apos;indicatiu a la base de dades.&lt;br/&gt;
         &lt;b&gt;Clic dret&lt;/b&gt; per cercar l&apos;indicatiu DX a qrz.com.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Botó Afegeix:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Botó Afegir:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Clic&lt;/b&gt; per afegir l&apos;indicatiu i el locator a la base de dades.&lt;br/&gt;
         &lt;b&gt;Clic dret&lt;/b&gt; per cercar l&apos;indicatiu DX a hamqth.com.
     &lt;/td&gt;
@@ -15561,12 +15561,12 @@ Clic: selecciona · clic dret: respon ara, treu</translation>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="620"/>
         <source>Queue empty: CQ follows after the RR73 (Halt to stop)</source>
-        <translation>Cua buida: després de l&apos;RR73 ve el CQ (Halt per aturar)</translation>
+        <translation>Cua buida: després de l&apos;RR73 ve el CQ (Atura TX per aturar)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="625"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation>TX aturada (Halt, watchdog o error): prem Habilita TX per tornar a començar des del CQ</translation>
+        <translation>TX aturada (Atura TX, watchdog o error): prem Activa TX per tornar a començar des del CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1102"/>
@@ -16211,7 +16211,7 @@ Clic: selecciona · clic dret: respon ara, treu</translation>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="130"/>
         <source>new grid on the band</source>
-        <translation>nou quadrat a la banda</translation>
+        <translation>nou locator a la banda</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="130"/>
@@ -18306,12 +18306,12 @@ Error (%2): %3</translation>
     <message>
         <location filename="../Configuration.ui" line="335"/>
         <source>Show outgoing transmitted messages in the Rx frequency window.</source>
-        <translation>Mostra els missatges transmesos sortints a la finestra de freqüència de RX.</translation>
+        <translation>Mostra els missatges transmesos sortints a la finestra Freqüència RX.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="338"/>
         <source>&amp;Tx messages to Rx frequency window</source>
-        <translation>Missatges de &amp;TX a la finestra de la freqüència de RX</translation>
+        <translation>Missatges de &amp;TX a la finestra Freqüència RX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="241"/>
@@ -18349,7 +18349,7 @@ Error (%2): %3</translation>
     <message>
         <location filename="../Configuration.ui" line="298"/>
         <source>Set the font characteristics for the Band Activity and Rx Frequency areas.</source>
-        <translation>Defineix les característiques del tipus de lletra per a les àrees de freqüència i activitat de la banda.</translation>
+        <translation>Defineix les característiques del tipus de lletra per a les àrees Activitat de banda i Freqüència RX.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="301"/>
@@ -18359,7 +18359,7 @@ Error (%2): %3</translation>
     <message>
         <location filename="../Configuration.ui" line="254"/>
         <source>Include a separator line between periods in the band activity window.</source>
-        <translation>Inclou una línia separadora entre períodes a la finestra d&apos;activitat de la banda.</translation>
+        <translation>Inclou una línia separadora entre períodes a la finestra Activitat de banda.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="257"/>
@@ -18628,22 +18628,22 @@ període tranquil quan es fa la descodificació.</translation>
     <message>
         <location filename="../Configuration.ui" line="500"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Disable the Tune watchdog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Desactiva el temporitzador de seguretat de Tune.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Desactiva el temporitzador de seguretat de Sintonitzar.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="503"/>
         <source>Tune watchdog   </source>
-        <translation>Temporitzador de Tune   </translation>
+        <translation>Temporitzador de Sintonitzar   </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="510"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of seconds before Tune is aborted&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nombre de segons abans que s&apos;aturi Tune&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nombre de segons abans que s&apos;aturi Sintonitzar&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="513"/>
         <source>Tune watchdog timeout</source>
-        <translation>Temps límit de Tune</translation>
+        <translation>Temps límit de Sintonitzar</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="516"/>
@@ -18704,7 +18704,7 @@ període tranquil quan es fa la descodificació.</translation>
     <message>
         <location filename="../Configuration.ui" line="671"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase Band Activity and Rx frequency windows after band change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Esborra les finestres d&apos;Activitat de banda i de freqüència RX després de canviar de banda.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Esborra les finestres Activitat de banda i Freqüència RX després de canviar de banda.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="674"/>
@@ -18739,7 +18739,7 @@ període tranquil quan es fa la descodificació.</translation>
     <message>
         <location filename="../Configuration.ui" line="712"/>
         <source>Alternate Erase button behavior</source>
-        <translation>Comportament alternatiu del botó Esborra</translation>
+        <translation>Comportament alternatiu del botó Esborrar</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
@@ -20422,7 +20422,7 @@ Fes clic amb el botó dret per a les opcions d&apos;inserció i eliminació.</tr
     <message>
         <location filename="../Configuration.ui" line="4559"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show OTP messages in the Band Activity window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mostra els missatges OTP a la finestra d&apos;activitat de la banda.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mostra els missatges OTP a la finestra Activitat de banda.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4562"/>
@@ -20519,7 +20519,7 @@ Fes clic amb el botó dret per a les opcions d&apos;inserció i eliminació.</tr
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Utilitzeu un pedal normalment obert connectat a una línia d&apos;estat d&apos;un port sèrie per commutar entre recepció i transmissió, com si féssiu clic a Tune però sense enviar cap to. Premeu per transmetre, deixeu anar per rebre. Les transmissions amb el pedal s&apos;aturen al cap de 3 minuts.&lt;/p&gt;&lt;p&gt;Pensat per a EME manual en CW amb seguiment Doppler: poseu Mode a Cap, poseu l&apos;equip en CW i desactiveu-ne el break-in.&lt;/p&gt;&lt;p&gt;WSJT-X activa el DTR en aquest port, de manera que el pedal pot connectar el DTR al pin d&apos;entrada, amb una resistència de pull-down d&apos;uns 10k a massa. Utilitzeu un port que no s&apos;utilitzi també per a CAT o PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Utilitzeu un pedal normalment obert connectat a una línia d&apos;estat d&apos;un port sèrie per commutar entre recepció i transmissió, com si féssiu clic a Sintonitzar però sense enviar cap to. Premeu per transmetre, deixeu anar per rebre. Les transmissions amb el pedal s&apos;aturen al cap de 3 minuts.&lt;/p&gt;&lt;p&gt;Pensat per a EME manual en CW amb seguiment Doppler: poseu Mode a Cap, poseu l&apos;equip en CW i desactiveu-ne el break-in.&lt;/p&gt;&lt;p&gt;WSJT-X activa el DTR en aquest port, de manera que el pedal pot connectar el DTR al pin d&apos;entrada, amb una resistència de pull-down d&apos;uns 10k a massa. Utilitzeu un port que no s&apos;utilitzi també per a CAT o PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
@@ -20569,7 +20569,7 @@ Fes clic amb el botó dret per a les opcions d&apos;inserció i eliminació.</tr
     <message>
         <location filename="../Configuration.ui" line="2547"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add the distance between your grid and the DX grid (km or miles, as set in Display) to the comments field of the logged QSO. Nothing is added if a grid is missing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Afegeix al camp de comentaris del QSO registrat la distància entre el vostre locator i el del DX (km o milles, segons el que s&apos;hagi definit a Pantalla). No s&apos;afegeix res si falta un locator.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Afegeix al camp de comentaris del QSO registrat la distància entre el vostre locator i el del DX (km o milles, segons el que s&apos;hagi definit a Visualització). No s&apos;afegeix res si falta un locator.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2550"/>
@@ -21178,7 +21178,7 @@ Fes clic amb el botó dret per a les opcions d&apos;inserció i eliminació.</tr
     <message>
         <location filename="../Configuration.ui" line="5466"/>
         <source>Filters for the Band Activity window</source>
-        <translation>Filtres per a la finestra d&apos;activitat de la banda</translation>
+        <translation>Filtres per a la finestra Activitat de banda</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5504"/>
@@ -22528,7 +22528,7 @@ Els valors es llegeixen del fitxer tal com %3 el va desar per última vegada: si
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Fake It</source>
-        <translation>Simulat</translation>
+        <translation>Falseja-ho</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
@@ -22684,7 +22684,7 @@ Els valors es llegeixen del fitxer tal com %3 el va desar per última vegada: si
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="565"/>
         <source>Split operation</source>
-        <translation>Operació split</translation>
+        <translation>Operació Split</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="579"/>
