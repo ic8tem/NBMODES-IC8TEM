@@ -1863,8 +1863,15 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                 }
               if (!isTwo) m.infoV->insertLayout (0, m.infoH);
               int const last = m.infoParts.size () - 1;   // Nominativo DX/Locatore/Ricerca/Aggiungi
+              // IC8TEM-Claude (5/12, B2): la colonna A finisce con la barra del periodo (frequenza, riga TX
+              // crossband se c'e', orologio, barra): prima era «i primi 3 pezzi» e la riga crossband
+              // spostava la barra nella colonna del DX
+              int colAEnd = 2;
               for (int i = 0; i < m.infoParts.size (); ++i)
-                put (i < 3 ? static_cast<QBoxLayout *> (m.infoColA) : (h == 2 && i < last) ? static_cast<QBoxLayout *> (m.infoLabRow)
+                if (m.infoParts[i].first && m.infoParts[i].first->objectName () == QLatin1String {"nbmPeriodBar"})
+                  colAEnd = i;
+              for (int i = 0; i < m.infoParts.size (); ++i)
+                put (i <= colAEnd ?static_cast<QBoxLayout *> (m.infoColA) : (h == 2 && i < last) ? static_cast<QBoxLayout *> (m.infoLabRow)
                      : static_cast<QBoxLayout *> (m.infoColB), m.infoParts[i]);
             }
           else
