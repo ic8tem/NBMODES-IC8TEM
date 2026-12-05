@@ -1547,7 +1547,7 @@ TCI-client1 i TCI-client2 pamiętają każdy swój adres.</translation>
     <message>
         <location filename="../Configuration.cpp" line="7106"/>
         <source>Centre of the My Grid locator; enter precise coordinates for more accurate astronomical calculations.</source>
-        <translation>Środek lokatora stacji; wprowadź dokładne współrzędne, aby uzyskać dokładniejsze obliczenia astronomiczne.</translation>
+        <translation>Środek lokatora z pola Mój lokator; wprowadź dokładne współrzędne, aby uzyskać dokładniejsze obliczenia astronomiczne.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7107"/>
@@ -1813,7 +1813,7 @@ Format:
     <message>
         <location filename="../Configuration.cpp" line="5113"/>
         <source>Latitude and longitude must lie within the My Grid locator.</source>
-        <translation>Szerokość i długość geograficzna muszą leżeć w obrębie lokatora stacji.</translation>
+        <translation>Szerokość i długość geograficzna muszą leżeć w obrębie lokatora z pola Mój lokator.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5122"/>
@@ -5840,7 +5840,7 @@ Błąd: %2 - %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="955"/>
         <source>&amp;Monitor</source>
-        <translation>&amp;Monitoruj</translation>
+        <translation>&amp;Monitor</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="977"/>
@@ -7117,7 +7117,7 @@ wiadomości. Listę można edytować w Ustawieniach (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1210"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Wait &amp;amp; Call On/Off. Right-click to clear the DX Call box.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Włącz/wyłącz funkcję Oczekuj i wywołaj. Kliknij prawym przyciskiem, aby wyczyścić pole Znak DX.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Włącz/wyłącz Wait &amp;amp; Call. Kliknij prawym przyciskiem, aby wyczyścić pole Znak DX.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1312"/>
@@ -10170,7 +10170,7 @@ znajduje się już w CALL3.TXT. Czy chcesz go zastąpić?</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12127"/>
         <source>Wait and Call</source>
-        <translation>Czekaj i wołaj</translation>
+        <translation>Wait and Call</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12129"/>
@@ -10814,7 +10814,7 @@ znajduje się już w CALL3.TXT. Czy chcesz go zastąpić?</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="874"/>
         <source>Seconds of the minute at which I transmit (Tx even/1st sets them)</source>
-        <translation>Sekundy minuty, w których nadaję (ustawia je Tx parzysty/1.)</translation>
+        <translation>Sekundy minuty, w których nadaję (ustawia je TX parzyste/1.)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="875"/>
@@ -11579,7 +11579,7 @@ znajduje się już w CALL3.TXT. Czy chcesz go zastąpić?</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2669"/>
         <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Jeden wpis w wierszu: znak wywoławczy (K1ABC), prefiks z gwiazdką (3Y*), podmiot DXCC w cudzysłowie (&quot;Bouvet&quot;) lub 4-znakowy lokator (JN70). Ich dekodowania dostają kolor Poszukiwane lub DXpedycja (Ustawienia › Kolory).</translation>
+        <translation>Jeden wpis w wierszu: znak wywoławczy (K1ABC), prefiks z gwiazdką (3Y*), podmiot DXCC w cudzysłowie (&quot;Bouvet&quot;) lub 4-znakowy lokator (JN70). Ich dekodowania dostają kolor Poszukiwane lub DXpedition (Ustawienia › Kolory).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2676"/>
@@ -14739,16 +14739,16 @@ Serwer UDP %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Zatrzymaj TX&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Dodaj znak DX do listy ignorowanych&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Wyszukaj znak w bazie danych, generuj standardowe wiadomości&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Nasłuch&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitor&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Przełącz &quot;Włącz TX&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Otwórz plik .wav&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Zmień operatora&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Otwórz okno &quot;Log QSO&quot;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Otwórz okno &quot;Zapisz QSO&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+R   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ustaw wiadomość Tx4 na RRR (nie w FT4)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ustaw wiadomość Tx4 na RR73&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Odśwież okno Aktywne stacje&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Zatrzymaj nasłuch&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Przełącz stan strojenia (Tune)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Przełącz stan &quot;Strojenie&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Otwórz następny plik w katalogu&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Dekoduj wszystkie pozostałe pliki w katalogu&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Wyczyść stan zawieszonego dekodera&lt;/td&gt;&lt;/tr&gt;
@@ -15065,14 +15065,14 @@ Sufiksy typu 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
         <location filename="../widgets/mainwindow_slots.cpp" line="933"/>
         <location filename="../BestSPApplicationTestController.cpp" line="913"/>
         <source>Best S+P canceled.</source>
-        <translation>Best S+P anulowane.</translation>
+        <translation>Najlepszy S+P anulowany.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9615"/>
         <location filename="../widgets/mainwindow.cpp" line="18253"/>
         <location filename="../BestSPApplicationTestController.cpp" line="914"/>
         <source>Best S+P timed out.</source>
-        <translation>Best S+P: upłynął limit czasu.</translation>
+        <translation>Najlepszy S+P: upłynął limit czasu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11876"/>
@@ -18501,7 +18501,7 @@ Błąd(%2): %3</translation>
     <message>
         <location filename="../Configuration.ui" line="368"/>
         <source>Don&apos;t start decoding until the monitor button is clicked.</source>
-        <translation>Nie rozpoczynaj dekodowania, dopóki nie zostanie kliknięty przycisk Monitoruj.</translation>
+        <translation>Nie rozpoczynaj dekodowania, dopóki nie zostanie kliknięty przycisk Monitor.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="371"/>
@@ -20590,7 +20590,7 @@ Kliknij prawym przyciskiem, aby uzyskać opcje wstawiania i usuwania.</translati
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Użyj normalnie otwartego przełącznika nożnego podłączonego do linii stanu portu szeregowego, aby przełączać między odbiorem a nadawaniem, jak po kliknięciu Tune, ale bez wysyłania tonu. Naciśnij, aby nadawać, zwolnij, aby odbierać. Nadawanie przełącznikiem nożnym kończy się po 3 minutach.&lt;/p&gt;&lt;p&gt;Przeznaczone do ręcznego CW EME ze śledzeniem Dopplera: ustaw Tryb na Brak, przełącz radio na CW i wyłącz w nim break-in.&lt;/p&gt;&lt;p&gt;WSJT-X ustawia DTR na tym porcie, więc przełącznik nożny może łączyć DTR z pinem wejściowym, z rezystorem ściągającym do masy około 10k. Użyj portu, który nie jest używany także do CAT lub PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Użyj normalnie otwartego przełącznika nożnego podłączonego do linii stanu portu szeregowego, aby przełączać między odbiorem a nadawaniem, jak po kliknięciu Strojenie, ale bez wysyłania tonu. Naciśnij, aby nadawać, zwolnij, aby odbierać. Nadawanie przełącznikiem nożnym kończy się po 3 minutach.&lt;/p&gt;&lt;p&gt;Przeznaczone do ręcznego CW EME ze śledzeniem Dopplera: ustaw Tryb na Brak, przełącz radio na CW i wyłącz w nim break-in.&lt;/p&gt;&lt;p&gt;WSJT-X ustawia DTR na tym porcie, więc przełącznik nożny może łączyć DTR z pinem wejściowym, z rezystorem ściągającym do masy około 10k. Użyj portu, który nie jest używany także do CAT lub PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
@@ -21209,12 +21209,12 @@ Kliknij prawym przyciskiem, aby uzyskać opcje wstawiania i usuwania.</translati
     <message>
         <location filename="../Configuration.ui" line="5539"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Używaj filtrów tylko dla funkcji Oczekuj i przechwytuj, CQ: Pierwsza itd. (wszystkie wiadomości nadal będą wyświetlane).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Używaj filtrów tylko dla funkcji Wait and Pounce, CQ: pierwszy itd. (wszystkie wiadomości nadal będą wyświetlane).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5542"/>
         <source>Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed)</source>
-        <translation>Używaj filtrów tylko dla funkcji Oczekuj i przechwytuj, CQ: Pierwsza itd. (wszystkie wiadomości nadal będą wyświetlane)</translation>
+        <translation>Używaj filtrów tylko dla funkcji Wait and Pounce, CQ: pierwszy itd. (wszystkie wiadomości nadal będą wyświetlane)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5607"/>
@@ -22643,7 +22643,7 @@ Wartości są odczytywane z pliku w stanie, w jakim %3 ostatnio go zapisał: je�
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Fake It</source>
-        <translation>Symulowany</translation>
+        <translation>Fake It</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
