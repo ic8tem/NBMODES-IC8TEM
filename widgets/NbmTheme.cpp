@@ -170,6 +170,15 @@ QDialog QTabBar::tab:hover { color: @fore@; }
 QDialog QTabBar::tab:selected { color: @fore@; border-bottom: 2px solid @accent@; font-weight: 600; }
 QDialog QListView, QMainWindow QListView, QDialog QListWidget, QMainWindow QListWidget, QDialog QTreeView, QMainWindow QTreeView, QDialog QTableView, QMainWindow QTableView { border: 1px solid @border@; border-radius: 6px; }
 QDialog QListView::item, QMainWindow QListView::item, QDialog QListWidget::item, QMainWindow QListWidget::item { min-height: 22px; padding: 1px 4px; }
+/* IC8TEM-Claude (4/12, layout 1.3.13): pulsante dei menu che non entrano nella barra (finestre strette).
+   Prendeva lo stile dei QToolButton della finestra (fondo bianco, 22 px di spazio a destra per la freccia)
+   e restava un rettangolo bianco vuoto: ora e' trasparente sulla barra scura, con il segno chiaro. */
+QMenuBar QToolButton#qt_menubar_ext_button { min-height: 0; min-width: 0; padding: 0; margin: 0; border: 0; border-radius: 3px; background: transparent; color: @barfore@; font-size: 12pt; font-weight: 700; }
+QMenuBar QToolButton#qt_menubar_ext_button:hover { background: @barbtn@; }
+QMenuBar QToolButton#qt_menubar_ext_button::menu-indicator { image: none; width: 0px; }
+/* IC8TEM-Claude (4/12, layout 1.3.13): scheda dei comandi nella variante piu' bassa (finestre poco alte) */
+QPushButton[nbmBig="true"][nbmLow="true"] { min-height: 22px; padding: 3px 10px; }
+QToolButton#nbmTuneMenu[nbmLow="true"] { min-height: 22px; padding: 3px 10px 3px 4px; }
 )QSS";
 }
 
