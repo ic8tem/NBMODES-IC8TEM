@@ -2,7 +2,7 @@
 
 Lista di controllo obbligatoria: prima di ogni versione di collaudo (RC) ogni voce va segnata
 come FATTO, PARZIALE o NON ANCORA, e l'elenco va riportato a IC8TEM con la versione.
-Stato aggiornato al 29/11/2026 (rc3). **Ultimo aggiornamento: 5/12/2026, dopo la 1.3.14-local (fc4bfc8d3)** (1.3.0: build collaudo run 47169155004).
+Stato aggiornato al 29/11/2026 (rc3). **Ultimo aggiornamento: 5/12/2026, dopo la 1.3.15-local (9ea8f4ced)** (1.3.0: build collaudo run 47169155004).
 
 ## COMMIT PENDENTI — vista aggiornata post-1.3.0 (3/12)
 Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolte da questa vista (restano negli elenchi storici più sotto, per memoria). Qui solo ciò che è **pendente in codifica** (A) e ciò che è **finito in codifica ma da collaudare in radio** (B). «% cod.» = quanta parte è scritta e compilata (prove in simulazione/CI). Percentuali segnate «~» = da confermare con IC8TEM.
@@ -65,7 +65,7 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 > Nota: l'all-ping sui **modi veloci** (fast9) del 3/12 è stato **annullato** nella build 1.3.0 — non serve: in NBMODES FSK441/JTMS/JT6M/ISCAT passano già dal decoder MSHV, che mostra tutti i ping nativamente. Resta l'all-ping **MSK144** (mskrtd). Chiusi e tolti da questa vista anche (ora 100%): #17 import logbook, #18 wizard re-init, layout (striscia pillole + card comprimibili), colori finestra Locatori, #15/#16 installatore/crediti.
 
 ### C. Commit del 4/12 dopo la 1.3.0 (installatori locali)
-Installatori locali: 1.3.0-local 46f048a, 1.3.1 a2a8799, 1.3.2-local e0965bb, 1.3.2-collaudo f4ad1f6, 1.3.3-collaudo 9a747f68b, 1.3.3-local 950c5c404, 1.3.4-local 6897c0f48, 1.3.5-local 20dcb7e9e, 1.3.7-local da0828854 (la 1.3.6 non e' uscita: confluita nella 1.3.7), 1.3.8-local 356e3c55c, 1.3.9-local 71a1a6ac2, 1.3.10-local 2936b3347, 1.3.11-local 0bcf36cc2, 1.3.12-local 504e0236d, 1.3.13-local 7675088f5 (non distribuita: layout ancora errato alla prova a video), 1.3.14-local fc4bfc8d3. Dettaglio nel tracker Excel.
+Installatori locali: 1.3.0-local 46f048a, 1.3.1 a2a8799, 1.3.2-local e0965bb, 1.3.2-collaudo f4ad1f6, 1.3.3-collaudo 9a747f68b, 1.3.3-local 950c5c404, 1.3.4-local 6897c0f48, 1.3.5-local 20dcb7e9e, 1.3.7-local da0828854 (la 1.3.6 non e' uscita: confluita nella 1.3.7), 1.3.8-local 356e3c55c, 1.3.9-local 71a1a6ac2, 1.3.10-local 2936b3347, 1.3.11-local 0bcf36cc2, 1.3.12-local 504e0236d, 1.3.13-local 7675088f5 (non distribuita: layout ancora errato alla prova a video), 1.3.14-local fc4bfc8d3, 1.3.15-local 9ea8f4ced (+ D11 PC lento, italiano ripassato). Dettaglio nel tracker Excel.
 
 | Commit | Descrizione | Hash | Build | Cosa manca |
 |---|---|---|---|---|
