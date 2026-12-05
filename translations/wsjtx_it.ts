@@ -12719,13 +12719,18 @@ Suffissi di tipo 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4348"/>
-        <source>This choice does not fit in the window now (%1): the closest arrangement that fits is used. Widen the window or use a smaller decode font.</source>
-        <translation>Questa scelta ora non entra nella finestra (%1): si usa la disposizione più vicina che entra. Allarga la finestra o usa un carattere delle decodifiche più piccolo.</translation>
+        <source>%1 %2. The closest arrangement that fits is used. Widen the window or use a smaller decode font.</source>
+        <translation>%1 %2. Si usa la disposizione più vicina che entra. Allarga la finestra o usa un carattere delle decodifiche più piccolo.</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4355"/>
-        <source>Main window arrangement: the chosen arrangement does not fit (%1), the closest one that fits is used</source>
-        <translation>Disposizione finestra: la disposizione scelta non entra (%1), si usa la più vicina che entra</translation>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4396"/>
+        <source>not available in WSPR</source>
+        <translation>non disponibile in WSPR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4397"/>
+        <source>In WSPR the command card has no Tx messages: the classic arrangement is used.</source>
+        <translation>In WSPR la scheda dei comandi non ha i messaggi Tx: si usa la disposizione classica.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2029"/>

@@ -475,6 +475,14 @@ struct MainWindow::NbmMockup
   QPointer<QAction> arrBandAct;
   QPointer<QAction> arrClassicAct;
   QString arrNote;                         // «non entra: mancano ...» mostrato nel menu (vuoto se entra)
+  // IC8TEM-Claude (5/12, scelta disposizione): la barra di stato di WSJT-X e' nascosta per sempre, quindi
+  // l'avviso subito dopo la scelta dal menu e' un riquadro sopra la colonna sinistra (fuori dal layout:
+  // non cambia le misure) che si chiude da solo o col clic
+  QPointer<QLabel> arrToast;
+  // la scelta precedente era fatta a una misura vera (non il primo passaggio a ~470 px in cui non entra
+  // nulla): solo allora vale il margine di 24 px per cambiare
+  bool settled {false};
+  int narrowPushW {-1};                    // larghezza a cui il pannello stretto ha preso lo spazio libero
 };
 
 namespace
@@ -3587,6 +3595,18 @@ void MainWindow::nbmApplyTooltips ()
           }
         LOG_INFO ("Prova NBM_GRAB: finestra " << (maxi ? QStringLiteral ("massimizzata")
                                                  : QStringLiteral ("%1x%2").arg (w).arg (h)));
+        // IC8TEM-Claude (5/12, scelta disposizione): solo per le prove (NBM_TEST_GUI), NBM_GRAB_ARR=band o
+        // classic sceglie la disposizione dal menu 3 s dopo il cambio di misura, come farebbe l'operatore
+        // (cosi' si vede l'avviso «non entra» che compare solo subito dopo la scelta)
+        if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_GRAB_ARR"))
+          QTimer::singleShot (3000, this, [this] {
+              if (!m_nbmMock) return;
+              auto const id = qEnvironmentVariable ("NBM_GRAB_ARR");
+              QAction * a = id == QLatin1String ("band") ? m_nbmMock->arrBandAct.data ()
+                  : id == QLatin1String ("classic") ? m_nbmMock->arrClassicAct.data () : nullptr;
+              LOG_INFO ("Prova NBM_GRAB: scelta dal menu " << id.toStdString () << (a ? "" : " (voce non trovata)"));
+              if (a && !a->isChecked ()) a->trigger ();
+            });
         QTimer::singleShot (8000, this, [this] {
             auto const file = qEnvironmentVariable ("NBM_GRAB");
             auto const ok = grab ().save (file);
@@ -4202,7 +4222,10 @@ void MainWindow::nbmFitMainArrangement ()
   // schiacciata sotto il suo minimo. Minimo = l'altezza vera alla larghezza della colonna.
   if (auto * err = mk.errorBanner.data ())
     {
-      int const hb = err->isHidden () ? 0 : err->heightForWidth (err->width () > 0 ? err->width () : W);
+      // IC8TEM-Claude (5/12, scelta disposizione): alla larghezza della colonna, non a quella del riquadro
+      // (resta quella di quando era nascosto, anche ~470 px all'avvio: 2 righe di troppo, ~44 px rubati)
+      int const ew = std::abs (err->width () - W) <= 40 ? err->width () : W;
+      int const hb = err->isHidden () ? 0 : err->heightForWidth (ew);
       if (hb > 0 && err->minimumHeight () != hb) err->setMinimumHeight (hb);
     }
   // altezza: quanto resta nella colonna sinistra tolte le altre righe (riquadro degli errori, opzioni)
@@ -4255,8 +4278,12 @@ void MainWindow::nbmFitMainArrangement ()
   bool const curFits = cur >= 0 && nW (cur) <= W && nH (cur) <= aH (cur);
   // per tornare a una combinazione migliore servono 24 px di margine (in larghezza e in altezza), ma solo
   // se quella attuale entra
+  // IC8TEM-Claude (5/12, scelta disposizione): ... e solo se quella attuale era stata scelta a una misura
+  // vera (mk.settled): all'avvio la prima scelta si fa a ~470 px, non entra nulla e resta la classica; col
+  // margine applicato a quella, a 1511x1138 l'Automatica restava classica e a 1511x998 no
+  bool const useMargin = !fresh && mk.settled;
   auto fits = [&] (int i) {
-      int const margin = (!fresh && curFits && i < cur) ? 24 : 0;
+      int const margin = (useMargin && curFits && i < cur) ? 24 : 0;
       return nW (i) + margin <= W && nH (i) + margin <= aH (i);
     };
   auto inFamily = [&] (int i) {
@@ -4265,6 +4292,7 @@ void MainWindow::nbmFitMainArrangement ()
       return true;
     };
   bool const chosenBand = mk.arrangement == QLatin1String ("band");
+  bool const chosenAuto = mk.arrangement == QLatin1String ("auto");
   // IC8TEM-Claude (5/12, scelta disposizione): quanto puo' mancare in altezza a una banda a tutta altezza
   // scelta dal menu: Frequenza RX cede da 5 a 3 righe e la parte alta della scheda scorre per qualche
   // decina di px (48). Oltre, la scelta non entra davvero.
@@ -4281,46 +4309,82 @@ void MainWindow::nbmFitMainArrangement ()
   bool const curNarrow = cur >= 0 && all[cur].r == 1;
   bool const autoNarrowOk = classicPanes < 0 || avail (0) >= 2 * classicPanes + (curNarrow ? 0 : 24);
   auto allowed = [&] (int i) {
-      return all[i].r == 0 || chosenBand || (mk.arrangement == QLatin1String ("auto") && autoNarrowOk);
+      return all[i].r == 0 || chosenBand || (chosenAuto && autoNarrowOk);
     };
-  int pick = -1;
-  bool heightShort = false;
-  if (chosenBand)
+  // IC8TEM-Claude (5/12, scelta disposizione, dopo la revisione): graduatoria delle combinazioni della
+  // famiglia scelta; vince la prima che entra. tol = puo' mancare fino a heightTol px di altezza.
+  //  1. banda a tutta altezza con righe intere che entra tutta (nell'ordine: prima il bozzetto);
+  //  2. righe intere a cui manca un po' d'altezza (la meno alta prima). Scelta dal menu: tutte. Automatica:
+  //     solo quella attuale, per restarci (il riquadro rosso degli errori, ~45 px, non deve far passare
+  //     tutta la finestra alla classica e poi indietro quando si chiude);
+  //  3. pannello stretto che entra tutto: prima la scheda piu' compatta (compattazione 3, la banda prende
+  //     tutta la larghezza che resta e si legge di piu' della riga), poi le varianti basse (1, 2) se l'altezza
+  //     lo chiede, poi le compattazioni meno strette;
+  //  4. pannello stretto a cui manca un po' d'altezza (come il 2);
+  //  5. classica (Automatica e Classica).
+  // Per passare a una voce piu' in alto di quella attuale servono 24 px di margine (anche se l'attuale e' un
+  // ripiego che entra: allora tutta la famiglia scelta chiede il margine), mai per scendere.
+  struct Entry {int i; bool tol;};
+  QVector<Entry> order;
+  auto collect = [&] (int t, int r) {
+      QVector<int> v;
+      for (int i = 0; i < all.size (); ++i)
+        if (all[i].t == t && all[i].r == r) v.push_back (i);
+      return v;
+    };
+  auto lowerFirst = [&] (int a, int b) {return nH (a) < nH (b);};
+  if (chosenBand || chosenAuto)
     {
-      // IC8TEM-Claude (5/12, scelta disposizione): banda a tutta altezza scelta dal menu. Prima le righe
-      // intere, poi il pannello stretto; per ciascuno prima quella che entra tutta, poi quella che entra in
-      // larghezza e a cui mancano al massimo heightTol px di altezza (quella a cui manca meno)
-      for (int r = 0; r < 2 && pick < 0; ++r)
+      auto v = collect (0, 0);
+      for (int i : v) order.push_back ({i, false});
+      std::stable_sort (v.begin (), v.end (), lowerFirst);
+      for (int i : v)
+        if (chosenBand || i == cur) order.push_back ({i, true});
+      if (chosenBand || autoNarrowOk)
         {
-          for (int i = 0; i < all.size () && pick < 0; ++i)
-            if (all[i].t == 0 && all[i].r == r && fits (i)) pick = i;
-          if (pick >= 0) break;
-          for (int i = 0; i < all.size (); ++i)
-            if (all[i].t == 0 && all[i].r == r && nW (i) <= W && nH (i) - aH (i) <= heightTol
-                && (pick < 0 || nH (i) - aH (i) < nH (pick) - aH (pick))) pick = i;
-          heightShort = pick >= 0;
+          auto n = collect (0, 1);
+          std::stable_sort (n.begin (), n.end (), [&] (int a, int b) {
+              return all[a].c != all[b].c ? all[a].c > all[b].c : all[a].h < all[b].h;
+            });
+          for (int i : n) order.push_back ({i, false});
+          std::stable_sort (n.begin (), n.end (), lowerFirst);
+          for (int i : n)
+            if (chosenBand || i == cur) order.push_back ({i, true});
         }
     }
-  for (int i = 0; i < all.size () && pick < 0; ++i)
-    if (inFamily (i) && allowed (i) && fits (i)) pick = i;
+  if (!chosenBand)
+    for (int i : collect (1, 0)) order.push_back ({i, false});
+  auto okE = [&] (Entry const& e, int m) {
+      return nW (e.i) + m <= W && nH (e.i) + m <= aH (e.i) + (e.tol ? heightTol : 0);
+    };
+  int curRank = -1;   // voci prima di questa: 24 px di margine
+  if (useMargin && cur >= 0)
+    {
+      for (int k = 0; k < order.size () && curRank < 0; ++k)
+        if (order[k].i == cur && okE (order[k], 0)) curRank = k;
+      if (curRank < 0 && curFits) curRank = order.size ();
+    }
+  int pick = -1, pickRank = order.size ();
+  for (int k = 0; k < order.size () && pick < 0; ++k)
+    if (okE (order[k], k < curRank ? 24 : 0)) {pick = order[k].i; pickRank = k;}
   // scelta manuale che non entra: la disposizione piu' vicina che entra (dalla lista, nell'ordine)
   for (int i = 0; i < all.size () && pick < 0; ++i)
     if (allowed (i) && fits (i)) pick = i;
   // non entra nulla in altezza: fra quelle che entrano in larghezza, quella a cui manca meno altezza
   if (pick < 0)
-    {
-      for (int pass = 0; pass < 2 && pick < 0; ++pass)
-        for (int i = 0; i < all.size (); ++i)
-          if ((pass == 1 || inFamily (i)) && allowed (i) && nW (i) <= W
-              && (pick < 0 || nH (i) - aH (i) < nH (pick) - aH (pick))) pick = i;
-      heightShort = pick >= 0;
-    }
+    for (int pass = 0; pass < 2 && pick < 0; ++pass)
+      for (int i = 0; i < all.size (); ++i)
+        if ((pass == 1 || inFamily (i)) && allowed (i) && nW (i) <= W
+            && (pick < 0 || nH (i) - aH (i) < nH (pick) - aH (pick))) pick = i;
   // non entra niente nemmeno in larghezza: la piu' stretta (a pari larghezza la piu' bassa)
   if (pick < 0)
     for (int i = 0; i < all.size (); ++i)
       if (allowed (i) && (pick < 0 || nW (i) < nW (pick) || (nW (i) == nW (pick) && nH (i) < nH (pick)))) pick = i;
   if (pick < 0) pick = 0;
   bool const overflow = nW (pick) > W;
+  // il registro dice «non entra in altezza» solo se e' vero (prima lo diceva anche quando la combinazione
+  // entrava ed era stata scartata soltanto per il margine)
+  bool const heightShort = !overflow && nH (pick) > aH (pick);
   bool const fallback = !inFamily (pick);
   int const tier = all[pick].t;
   int const compact = all[pick].c;
@@ -4329,8 +4393,17 @@ void MainWindow::nbmFitMainArrangement ()
   // IC8TEM-Claude (5/12, scelta disposizione): la scelta dal menu che non entra lo dice nella voce del
   // menu (e nel suggerimento), con quello che manca alla combinazione della famiglia piu' vicina
   QString note;
+  QString tip;
   int noteW = 0, noteH = 0;
-  if (fallback || (mk.arrangement != QLatin1String ("auto") && overflow))
+  // IC8TEM-Claude (5/12, scelta disposizione, dopo la revisione): in WSPR la banda a tutta altezza non c'e'
+  // (nessun Tx/QSO nella scheda): la voce del menu lo dice invece di restare spuntata senza spiegazione
+  bool const wsprNoBand = chosenBand && mk.wspr;
+  if (wsprNoBand)
+    {
+      note = tr ("not available in WSPR");
+      tip = tr ("In WSPR the command card has no Tx messages: the classic arrangement is used.");
+    }
+  else if (fallback || (mk.arrangement != QLatin1String ("auto") && overflow))
     {
       int best = -1, bestShort = huge;
       for (int i = 0; i < all.size (); ++i)
@@ -4348,6 +4421,12 @@ void MainWindow::nbmFitMainArrangement ()
           else if (noteW > 0) note = tr ("does not fit: %1 px of width missing").arg (noteW);
           else if (noteH > 0) note = tr ("does not fit: %1 px of height missing").arg (noteH);
         }
+      // IC8TEM-Claude (5/12, scelta disposizione, dopo la revisione): «Attivita' di banda a tutta altezza non
+      // entra: mancano ...», senza ripetere «non entra» due volte
+      QAction const * const chosenAct = chosenBand ? mk.arrBandAct.data () : mk.arrClassicAct.data ();
+      if (!note.isEmpty () && chosenAct)
+        tip = tr ("%1 %2. The closest arrangement that fits is used. Widen the window or use a smaller decode font.")
+                  .arg (chosenAct->property ("nbmBaseText").toString (), note);
     }
   if (note != mk.arrNote || mk.arrangement != mk.loggedArrangement)
     {
@@ -4358,15 +4437,48 @@ void MainWindow::nbmFitMainArrangement ()
           QString const base = a->property ("nbmBaseText").toString ();
           bool const mine = a->isChecked () && !note.isEmpty ();
           a->setText (mine ? base + QStringLiteral (" — ") + note : base);
-          a->setToolTip (mine ? tr ("This choice does not fit in the window now (%1): the closest arrangement"
-                                    " that fits is used. Widen the window or use a smaller decode font.").arg (note)
-                              : base);
+          a->setToolTip (mine ? tip : base);
         }
     }
-  // subito dopo la scelta dal menu anche nella riga di stato (all'avvio basta la voce del menu)
-  if (fresh && !note.isEmpty ())
-    statusBar ()->showMessage (tr ("Main window arrangement: the chosen arrangement does not fit (%1),"
-                                   " the closest one that fits is used").arg (note), 10000);
+  // IC8TEM-Claude (5/12, scelta disposizione, dopo la revisione): subito dopo la scelta dal menu un avviso
+  // che si vede davvero (la barra di stato di WSJT-X e' nascosta per sempre: showMessage non arrivava a
+  // nessuno). Riquadro sopra la colonna sinistra, fuori dal layout (le misure non cambiano, niente nuova
+  // scelta), si chiude da solo dopo 15 s o con «chiudi»; sparisce se la scelta poi entra o cambia.
+  if (fresh && !tip.isEmpty ())
+    {
+      if (!mk.arrToast)
+        {
+          auto * t = new QLabel {left};
+          t->setObjectName (QStringLiteral ("nbmArrangementNotice"));
+          t->setWordWrap (true);
+          t->setTextFormat (Qt::RichText);
+          // margini come contentsMargins (contano in heightForWidth; il padding del foglio di stile no)
+          t->setStyleSheet (QStringLiteral ("QLabel#nbmArrangementNotice {background: #fff4ce; color: #3d2e00;"
+                                            " border: 1px solid #c9a227; border-radius: 6px;}"));
+          t->setContentsMargins (10, 8, 10, 8);
+          connect (t, &QLabel::linkActivated, t, &QWidget::hide);
+          mk.arrToast = t;
+        }
+      auto * t = mk.arrToast.data ();
+      t->setText (QStringLiteral ("<b>%1</b>: %2 &nbsp;&nbsp;<a href=\"close\" style=\"color:#7a5500\">%3</a>")
+                  .arg (tr ("Main window arrangement").toHtmlEscaped (), tip.toHtmlEscaped (), tr ("close")));
+      // sopra i pannelli delle decodifiche, sotto le loro testate (il riquadro rosso degli errori resta leggibile)
+      int const tw = std::max (200, std::min (W - 24, 560));
+      t->setFixedWidth (tw);
+      t->setFixedHeight (std::max (t->heightForWidth (tw), t->sizeHint ().height ()) + 4);
+      t->move (12, (sp->parentWidget () == left ? sp->y () : 0) + 44);
+      t->raise ();
+      t->show ();
+      int const serial = t->property ("nbmSerial").toInt () + 1;
+      t->setProperty ("nbmSerial", serial);
+      QPointer<QLabel> guard {t};
+      QTimer::singleShot (15000, t, [guard, serial] {
+          if (guard && guard->property ("nbmSerial").toInt () == serial) guard->hide ();
+        });
+      LOG_INFO ("Disposizione finestra: avviso mostrato sopra la colonna sinistra: «" << tip.toStdString () << "»");
+    }
+  else if (mk.arrToast && mk.arrToast->isVisible () && (tip.isEmpty () || mk.arrangement != mk.loggedArrangement))
+    mk.arrToast->hide ();
   // minimo suggerito della colonna sinistra = la disposizione piu' stretta, piu' le altre righe
   // (IC8TEM-Claude 5/12, scelta disposizione: senza il pannello stretto, che e' solo un ripiego)
   int minNeed = huge;
@@ -4430,6 +4542,29 @@ void MainWindow::nbmFitMainArrangement ()
             }
         }
     }
+  // IC8TEM-Claude (5/12, scelta disposizione, dopo la revisione): col pannello stretto l'Attivita' di banda
+  // prende tutta la larghezza che la colonna destra (Frequenza RX e scheda) non usa, fino a una riga intera:
+  // con le misure salvate (42% o quelle dell'operatore) restava al minimo anche con spazio libero a destra.
+  // Solo quando la disposizione o la larghezza cambiano (la finestra che cresce da' il di piu' alla colonna
+  // destra, fattore 1): fra un cambio e l'altro il divisore resta dove lo mette l'operatore.
+  if (right && narrow && (changed || W != mk.narrowPushW) && sp->count () == 2)
+    {
+      mk.narrowPushW = W;
+      auto s = sp->sizes ();
+      QWidget * const rc = sp->widget (1);
+      if (s.size () == 2 && rc)
+        {
+          int const tot = s[0] + s[1];
+          int const rightMin = std::max (rc->minimumSizeHint ().width (), rc->minimumWidth ());
+          int const target = std::max (bandNarrowMin, std::min (bandMin, tot - rightMin));
+          if (s[0] < target)
+            {
+              s[1] = tot - target;
+              s[0] = target;
+              sp->setSizes (s);
+            }
+        }
+    }
   // IC8TEM-Claude (4/12, layout 1.3.13): una riga anche quando la scelta non cambia ma la misura si'
   // (finestra ridimensionata o massimizzata), al massimo una ogni 3 s. Quando non entra nulla nemmeno in
   // larghezza la riga aspetta 3 s: all'avvio la colonna e' larga ~460 px per un attimo, prima che la
@@ -4443,6 +4578,7 @@ void MainWindow::nbmFitMainArrangement ()
   bool const first = mk.loggedW < 0;
   mk.tier = tier;
   mk.fallback = fallback;
+  mk.settled = !overflow;   // IC8TEM-Claude (5/12, scelta disposizione): vedi useMargin
   mk.loggedArrangement = mk.arrangement;
   bool const want = changed || recheck || first || mk.logPending;
   if (want && tooEarly)
@@ -4468,24 +4604,29 @@ void MainWindow::nbmFitMainArrangement ()
       int const nh = needH (tier, compact, tall);
       int const ah = avail (tier);
       // la combinazione migliore scartata piu' vicina a entrare, con quello che manca
+      // IC8TEM-Claude (5/12, scelta disposizione, dopo la revisione): fra quelle che vengono prima nella
+      // graduatoria (non piu' nell'ordine della lista), con la tolleranza d'altezza della loro voce
       std::string better;
-      int closest = -1, closestShort = huge;
-      for (int i = 0; i < pick; ++i)
-        if (inFamily (i))
+      int closest = -1, closestShort = huge, closestTol = 0;
+      for (int k = 0; k < pickRank; ++k)
+        if (order[k].i != pick)
           {
-            int const s = std::max (0, nW (i) - W) + std::max (0, nH (i) - aH (i));
-            if (closest < 0 || s < closestShort) {closest = i; closestShort = s;}
+            int const i = order[k].i;
+            int const tol = order[k].tol ? heightTol : 0;
+            int const s = std::max (0, nW (i) - W) + std::max (0, nH (i) - aH (i) - tol);
+            if (closest < 0 || s < closestShort) {closest = i; closestShort = s; closestTol = tol;}
           }
       if (closest >= 0)
         {
           auto const& cd = all[closest];
           int const sw = std::max (0, nW (closest) - W);
-          int const sh = std::max (0, nH (closest) - aH (closest));
+          int const sh = std::max (0, nH (closest) - aH (closest) - closestTol);
           better = std::string {"; scartata "} + (cd.t == 0 ? (cd.r ? "banda a tutta altezza col pannello stretto" : "banda a tutta altezza") : "classica") + " con "
               + how[cd.c] + " e " + tallHow[cd.h] + " (servono " + num (nW (closest)) + "x" + num (nH (closest)) + " px: ";
           if (sw > 0) better += "mancano " + num (sw) + " px di larghezza";
           if (sw > 0 && sh > 0) better += " e ";
-          if (sh > 0) better += "mancano " + num (sh) + " px di altezza";
+          if (sh > 0) better += "mancano " + num (sh) + " px di altezza"
+                                + (closestTol > 0 ? " anche con Frequenza RX a 3 righe e la scheda che scorre" : "");
           if (sw == 0 && sh == 0) better += "entra di poco, per cambiare serve un margine di 24 px";
           better += ")";
         }
@@ -4494,7 +4635,8 @@ void MainWindow::nbmFitMainArrangement ()
                 << " a destra di frequenza/orologio, " << how[compact] << ", " << tallHow[tall]
                 << " (scelta " << (mk.arrangement == QLatin1String ("band") ? "Attivita' di banda a tutta altezza"
                                    : mk.arrangement == QLatin1String ("classic") ? "classica" : "automatica")
-                << (fallback ? ", che non entra: ripiego sulla disposizione piu' vicina che entra" : "")
+                << (wsprNoBand ? ", che in WSPR non c'e' (nessun Tx nella scheda): disposizione classica"
+                    : fallback ? ", che non entra: ripiego sulla disposizione piu' vicina che entra" : "")
                 << (narrow ? ", Attivita' di banda piu' stretta di una riga intera (fino all'inizio del messaggio, il resto con la barra orizzontale)" : "")
                 << (fallback && (noteW > 0 || noteH > 0) ? " (nel menu: non entra, mancano " + num (noteW) + " px di larghezza e " + num (noteH) + " px di altezza)" : std::string {})
                 << (heightShort ? ", non entra in altezza: i pannelli delle decodifiche scendono fino a 4 e 3 righe e"
