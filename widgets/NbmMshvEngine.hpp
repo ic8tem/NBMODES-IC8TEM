@@ -68,11 +68,14 @@ namespace nbm
 
   private:
     void ensure ();
+    void startDecode (QString const& utc, int istart, int side, int attempt, int gen);   // IC8TEM-Claude (5/12, T3): riprova se il thread non ha finito
     DecoderMs * dec_ {nullptr};
     QString mode_;
     bool picking_ {false};
     bool allowMsk144_ {false};
     bool busy_ {false};
+    int gen_ {0};   // IC8TEM-Claude (5/12, T3): richiesta in attesa del thread di MSHV
+    QString reqMode_;   // IC8TEM-Claude (5/12, T3): modo con cui e' stato preparato buf_
     std::vector<int> buf_;
   };
 }

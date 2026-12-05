@@ -2,6 +2,7 @@
 #include "NbmMshvEngine.hpp"
 
 #include <cmath>
+#include <QTimer>
 #include "Logger.hpp"
 #include "qt_helpers.hpp"
 // per ultimo: l'intestazione di MSHV porta la macro I dei complessi C99
@@ -120,7 +121,44 @@ namespace nbm
     else buf_ = resample12kTo11025 (x, n);
     picking_ = false;
     busy_ = true;
-    dec_->SetDecode (buf_.data (), int (buf_.size ()), utc, 0, 0, false, false, false);
+    ++gen_;   // una richiesta nuova sostituisce quella che aspettava ancora il thread
+    reqMode_ = mode_;
+    startDecode (utc, 0, 0, 0, gen_);
+  }
+
+  // IC8TEM-Claude (5/12, T3): misura dell'ascolto a banda larga su 2 core, la decodifica si fermava per sempre
+  // («N periodi saltati» in aumento, CPU a zero). MSHV emette EmitDecode(false) e solo dopo azzera thred_busy:
+  // chi mette in fila i periodi (WideWatch, fase tardiva) chiede il successivo appena arriva finished, e se il
+  // thread non ha ancora azzerato thred_busy SetDecode torna senza fare nulla e senza segnalare la fine.
+  // Ora si aspetta (20 ms alla volta, al massimo 2 s) che il thread abbia finito; se non finisce si segnala
+  // comunque la fine, cosi' chi aspetta non resta bloccato. La scelta col mouse (decodePick) passa di qui
+  // anche lei: se sostituisce un periodo in attesa, la fine arriva comunque dalla sua decodifica.
+  // Limite noto: SetDecode torna in silenzio anche sotto le lunghezze minime di MSHV (FT8 6 s, FT4 4 s, FT2 2 s);
+  // oggi i periodi passati sono piu' lunghi (WideWatch almeno l'80% del periodo, fase tardiva periodi interi).
+  void MshvEngine::startDecode (QString const& utc, int istart, int side, int attempt, int gen)
+  {
+    if (gen != gen_) return;   // sostituita da una richiesta piu' nuova
+    if (!dec_ || mode_ != reqMode_)   // decoder liberato o modo cambiato durante l'attesa: buf_ non vale piu'
+      {
+        busy_ = false;
+        Q_EMIT finished ();
+        return;
+      }
+    if (dec_->nbmThreadBusy ())
+      {
+        if (attempt < 100)
+          {
+            QTimer::singleShot (20, this, [this, utc, istart, side, attempt, gen] {startDecode (utc, istart, side, attempt + 1, gen);});
+            return;
+          }
+        LOG_WARN ("Modi MS di MSHV: decoder ancora occupato dopo 2 s, periodo " << utc.toStdString () << " saltato");
+        busy_ = false;
+        Q_EMIT finished ();
+        return;
+      }
+    if (attempt > 0)
+      LOG_INFO ("Modi MS di MSHV: thread del periodo prima ancora occupato, decodifica partita dopo " << 20 * attempt << " ms");
+    dec_->SetDecode (buf_.data (), int (buf_.size ()), utc, istart, side, false, false, false);
   }
 
   void MshvEngine::decodePick (short const * x, int n, double t0, double t1, bool wide, QString const& utc)
@@ -131,6 +169,9 @@ namespace nbm
     buf_ = resample12kTo11025 (x + a, b - a);
     picking_ = true;
     // Left=1 Right=3, t_istart = inizio della zona in campioni a 11025 Hz
-    dec_->SetDecode (buf_.data (), int (buf_.size ()), utc, int (a * 11025.0 / 12000.0), wide ? 3 : 1, false, false, false);
+    // IC8TEM-Claude (5/12, T3): buf_ cambia, una decodifica del periodo in attesa viene sostituita da questa
+    ++gen_;
+    reqMode_ = mode_;
+    startDecode (utc, int (a * 11025.0 / 12000.0), wide ? 3 : 1, 0, gen_);
   }
 }

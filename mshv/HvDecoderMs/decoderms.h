@@ -747,6 +747,10 @@ class DecoderMs : public QObject
 {
     Q_OBJECT
 public:
+    // IC8TEM-Claude (5/12, T3): lettura di thred_busy per MshvEngine. EmitDecode(false) parte prima che il thread
+    // azzeri thred_busy: un SetDecode chiesto subito dopo (segnale accodato) poteva tornare senza decodificare
+    // e senza piu' segnalare la fine, e l'ascolto a banda larga restava fermo per sempre
+    bool nbmThreadBusy () const {return thred_busy;}
     static bool nbm_lazy_subdecoders;           // NBMODES-IC8TEM (T1): sotto-decoder solo per i modi usati
     // IC8TEM-Claude T1 (4/12): extra=true (solo da SetDecode, a decoder fermo) crea anche i sotto-decoder
     // dei thread 1-5 (se SetThrLevel>1) e SuperFox (se SetMsh>0); setMode crea solo il decoder 0 del modo.
