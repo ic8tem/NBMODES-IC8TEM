@@ -24394,6 +24394,11 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="92"/>
+        <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
+        <translation>CQ in uno slot libero (come MSHV): con meno QSO che slot, uno slot libero chiama CQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="92"/>
         <source>standard</source>
         <translation>standard</translation>
     </message>

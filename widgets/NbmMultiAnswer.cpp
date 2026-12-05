@@ -30,6 +30,7 @@ namespace nbm
     skipWorked = s->value ("SkipWorked", skipWorked).toBool ();
     unlock = s->value ("Unlock", unlock).toBool ();
     followAnswer = s->value ("FollowAnswer", followAnswer).toBool ();
+    cqFreeSlot = s->value ("CqFreeSlot", cqFreeSlot).toBool ();
     s->endGroup ();
   }
 
@@ -44,6 +45,7 @@ namespace nbm
     s->setValue ("SkipWorked", skipWorked);
     s->setValue ("Unlock", unlock);
     s->setValue ("FollowAnswer", followAnswer);
+    s->setValue ("CqFreeSlot", cqFreeSlot);
     s->endGroup ();
   }
 
@@ -88,6 +90,8 @@ namespace nbm
     connect (slotSpin, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int x) {s_->maxSlots = x; Q_EMIT changed ();});
     row (tr ("TX slots at most"), slotSpin, tr ("(1-5)"));
     check (tr ("Compound message SMSG (RR73 + report, like the Fox)"), &s_->smsg);
+    // IC8TEM-Claude (5/12): come MSHV, con piu' slot che QSO uno slot libero chiama CQ
+    check (tr ("CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ"), &s_->cqFreeSlot);
     auto * proto = new QComboBox {this};
     proto->addItem (tr ("standard"));
     proto->addItem (tr ("non-standard"));

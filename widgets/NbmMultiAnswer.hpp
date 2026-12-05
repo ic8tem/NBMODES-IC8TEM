@@ -22,6 +22,7 @@ namespace nbm
     bool skipWorked {true};        // salta chi e' gia' lavorato sulla banda
     bool unlock {false};           // sblocco degli slot TX (MSHV-IC8TEM)
     bool followAnswer {true};      // W2: l'auto-sequenza segue chi risponde dopo un cambio di chiamata (come JTDX)
+    bool cqFreeSlot {false};       // IC8TEM-Claude (5/12): CQ in uno slot libero mentre gli altri fanno QSO (come MSHV)
 
     void load (QSettings *);
     void save (QSettings *) const;

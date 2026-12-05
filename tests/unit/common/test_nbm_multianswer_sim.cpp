@@ -431,6 +431,35 @@ private slots:
 
   // --- caso limite trovato dal banco ------------------------------------------------------------------
 
+  // IC8TEM-Claude (5/12): CQ nello slot libero (come MSHV)
+  void cqFreeSlot ()
+  {
+    using L = QList<QPair<QString, int>>;
+    QString const cq {"CQ IC8TEM JN70"};
+    L one {{"K1ABC IC8TEM -10", 1500}};
+    QVERIFY (nbm::ma::addCqFreeSlot (one, true, 3, 1, cq, 1500));
+    QCOMPARE (one.size (), 2);
+    QCOMPARE (one[1].first, cq);
+    QCOMPARE (one[1].second, 1560);
+    L off {{"K1ABC IC8TEM -10", 1500}};
+    QVERIFY (!nbm::ma::addCqFreeSlot (off, false, 3, 1, cq, 1500));   // opzione spenta
+    L empty;
+    QVERIFY (!nbm::ma::addCqFreeSlot (empty, true, 3, 0, cq, 1500));  // nessun QSO: resta il CQ normale
+    L full {{"K1ABC IC8TEM -10", 1500}, {"W2XYZ IC8TEM -12", 1560}};
+    QVERIFY (!nbm::ma::addCqFreeSlot (full, true, 2, 2, cq, 1500));   // slot tutti occupati
+    L single {{"K1ABC IC8TEM -10", 1500}};
+    QVERIFY (!nbm::ma::addCqFreeSlot (single, true, 1, 1, cq, 1500)); // un solo slot
+    L bad {{"K1ABC IC8TEM -10", 1500}};
+    QVERIFY (!nbm::ma::addCqFreeSlot (bad, true, 3, 1, QStringLiteral ("K1ABC IC8TEM 73"), 1500));
+    // revisione: SMSG, un messaggio solo ma due slot occupati su due: niente CQ
+    L smsg {{"K1ABC RR73; W2XYZ <IC8TEM> -10", 1500}};
+    QVERIFY (!nbm::ma::addCqFreeSlot (smsg, true, 2, 2, cq, 1500));
+    // il CQ non conta come QSO
+    QCOMPARE (nbm::ma::qsoMessages (one), 1);
+    L onlyCq {{cq, 1560}};
+    QCOMPARE (nbm::ma::qsoMessages (onlyCq), 0);   // non e' un CQ
+  }
+
   void rr73BeyondSlotsLoggedWithoutTx ()
   {
     // 2 slot, SMSG acceso. A ha avuto l'RR73 il periodo prima e aspetta la chiusura (non occupa posto), B e' al

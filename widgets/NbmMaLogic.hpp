@@ -270,6 +270,28 @@ namespace nbm
         }
       return msgs;
     }
+
+    // IC8TEM-Claude (5/12, IC8TEM: «CQ sul free slot, come avviene per MSHV»): con almeno un QSO in corso e
+    // meno messaggi che slot, un CQ in coda agli altri sulla frequenza dello slot libero (base + 60 Hz per slot).
+    // Uno solo; senza QSO in corso niente (resta il CQ normale). Restituisce true se l'ha aggiunto.
+    // Revisione: conta gli slot occupati (usedSlots), non i messaggi: con SMSG due QSO stanno in un messaggio solo.
+    template <typename PairList>
+    bool addCqFreeSlot (PairList& txMsgs, bool on, int nmax, int usedSlots, QString const& cq, int base)
+    {
+      if (!on || nmax <= 1 || txMsgs.isEmpty () || usedSlots >= nmax || int (txMsgs.size ()) >= nmax
+          || !cq.startsWith (QLatin1String ("CQ ")))
+        return false;
+      txMsgs << qMakePair (cq, base + 60 * int (txMsgs.size ()));
+      return true;
+    }
+
+    // il CQ dello slot libero non nomina nessuno: conta come QSO solo cio' che non e' un CQ
+    template <typename PairList>
+    int qsoMessages (PairList const& txMsgs)
+    {
+      return int (std::count_if (txMsgs.cbegin (), txMsgs.cend (),
+                                 [] (auto const& m) {return !m.first.startsWith (QLatin1String ("CQ "));}));
+    }
   }
 }
 

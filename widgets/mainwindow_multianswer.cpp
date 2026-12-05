@@ -591,7 +591,7 @@ void MainWindow::nbmMaRefresh ()
       m_nbmMaStatus->setText (eff > 1
           ? tr ("<b style='color:#1F6FD1'>Multi Answer active</b> · %1 slots of %2 in use · in queue <b>%3</b> · QSOs in this session %4 · power per slot %5 dB")
               .arg (m_nbmMaSlots.size ()).arg (eff).arg (m_nbmMaQueue.size ()).arg (m_nbmMaQsos)
-              .arg (QString::number (20.0 * std::log10 (1.0 / qMax (1, int (m_nbmMaSlots.size ()))), 'f', 1))
+              .arg (QString::number (20.0 * std::log10 (1.0 / qMax (1, int (qMax (m_nbmMaSlots.size (), m_nbmMaTxMsgs.size ())))), 'f', 1))
           : tr ("<b style='color:#1F6FD1'>Multi Answer active</b> · in queue <b>%1</b> · QSOs in this session %2 · 1 slot (LZ2HV limits, FT8 Activity or 1 chosen)")
               .arg (m_nbmMaQueue.size ()).arg (m_nbmMaQsos));
       // IC8TEM-Claude (4/12, revisione): durante l'RR73 il pulsante TX e' gia' spento, ma a coda vuota si torna in CQ:
@@ -788,6 +788,18 @@ bool MainWindow::nbmMaMultiStep ()
                   << " -> " << even.toStdString () << " (nel messaggio composto solo valori pari)");
       });
   for (int i = 0; i < msgs.size () && i < nmax; ++i) m_nbmMaTxMsgs << qMakePair (msgs[i], base + 60 * i);
+  // IC8TEM-Claude (5/12, IC8TEM: «nel multi answer l'opzione del CQ sul free slot, come avviene per MSHV»):
+  // con almeno un QSO in corso e uno slot libero, un CQ va nell'onda sulla frequenza dello slot libero
+  // (uno solo, in coda agli altri). Senza QSO in corso resta il CQ normale qui sotto.
+  // revisione: si contano gli slot (con SMSG due QSO stanno in un messaggio solo)
+  if (m_nbmMa.cqFreeSlot && nmax > 1 && !m_nbmMaTxMsgs.isEmpty () && m_nbmMaSlots.size () < nmax)
+    {
+      auto cq = ui->tx6->text ().simplified ();
+      if (!cq.startsWith (QLatin1String ("CQ ")))
+        cq = QStringLiteral ("CQ %1 %2").arg (my, m_config.my_grid ().left (4)).simplified ();
+      if (nbm::ma::addCqFreeSlot (m_nbmMaTxMsgs, true, nmax, int (m_nbmMaSlots.size ()), cq, base))
+        LOG_INFO ("MULTI ANSWER slot libero: «" << cq.toStdString () << "» a " << m_nbmMaTxMsgs.last ().second << " Hz");
+    }
   if (!firstRun && m_nbmMaTxMsgs == before)   // passata successiva senza novita': niente da rifare
     {
       nbmMaRefresh ();
@@ -836,7 +848,8 @@ bool MainWindow::nbmMaMultiStep ()
   // normale (un solo slot, stessa frequenza), non si ricomincia la trasmissione a meta'
   // (revisione: i nominativi composti tornano da genft8 tra < >, si confrontano senza)
   auto const bare = [] (QString s) {return s.remove ('<').remove ('>').simplified ();};
-  bool const sameAsNormal = m_nbmMaWaveMsgs.isEmpty () && m_nbmMaTxMsgs.size () == 1
+  // revisione (CQ nello slot libero): il CQ aggiunto non fa ripartire a meta' un QSO gia' in aria; entra dal periodo dopo
+  bool const sameAsNormal = m_nbmMaWaveMsgs.isEmpty () && nbm::ma::qsoMessages (m_nbmMaTxMsgs) == 1
     && bare (m_nbmMaTxMsgs[0].first) == bare (m_currentMessage);
   if (m_transmitting && m_nbmMaTxMsgs != m_nbmMaWaveMsgs && !sameAsNormal) m_restart = true;
   else if (m_transmitting && sameAsNormal)
@@ -941,6 +954,8 @@ void MainWindow::nbmMaDropFromTx (QString const& call)
   for (int i = m_nbmMaTxMsgs.size () - 1; i >= 0; --i)
     if (mentions (m_nbmMaTxMsgs[i].first)) m_nbmMaTxMsgs.removeAt (i);
   bool const dropped = m_nbmMaTxMsgs.size () != before;
+  // revisione (CQ nello slot libero): se resta solo il CQ dello slot libero, non c'e' piu' nessun QSO: si torna al CQ normale
+  if (dropped && nbm::ma::qsoMessages (m_nbmMaTxMsgs) == 0) m_nbmMaTxMsgs.clear ();
   bool const isDx = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ()) == base;
   bool onAir = mentions (m_currentMessage);   // onda normale o onda MA gia' in aria con lui
   for (auto const& m : m_nbmMaWaveMsgs)
