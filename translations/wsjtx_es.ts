@@ -1128,7 +1128,7 @@
     <message>
         <location filename="../Configuration.cpp" line="2820"/>
         <source>Fake It split operation</source>
-        <translation>Operación split &quot;Fake It&quot;</translation>
+        <translation>Operación en &quot;Split&quot;: Fingir &quot;Split&quot;</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2821"/>
@@ -3068,12 +3068,12 @@ Error: %2 - %3</translation>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="470"/>
         <source>My Call is empty (Settings, General).</source>
-        <translation>Mi indicativo está vacío (Configuración, General).</translation>
+        <translation>Mi indicativo está vacío (Ajustes, General).</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="471"/>
         <source>My Grid is empty or not a grid (Settings, General).</source>
-        <translation>Mi locator está vacío o no es válido (Configuración, General).</translation>
+        <translation>Mi locator está vacío o no es válido (Ajustes, General).</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="472"/>
@@ -6171,7 +6171,7 @@ Error(%2): %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5144"/>
         <source>Bypass Filters toggled via Settings or the Filters menu.</source>
-        <translation>Omite los filtros activados desde Configuración o el menú Filtros.</translation>
+        <translation>Omite los filtros activados desde Ajustes o el menú Filtros.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5147"/>
@@ -7819,27 +7819,27 @@ No está disponible para los titulares de indicativo no estándar.</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="201"/>
         <source>Rx Frequency decode pane title</source>
-        <translation>Título del panel de decodificaciones de Frecuencia RX</translation>
+        <translation>Título del panel de decodificaciones de Frecuencia de RX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="204"/>
         <source>Title for the Rx Frequency decoded messages pane.</source>
-        <translation>Título del panel de mensajes decodificados de Frecuencia RX.</translation>
+        <translation>Título del panel de mensajes decodificados de Frecuencia de RX.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="293"/>
         <source>Rx Frequency decoded messages headings</source>
-        <translation>Encabezados de los mensajes decodificados de Frecuencia RX</translation>
+        <translation>Encabezados de los mensajes decodificados de Frecuencia de RX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="318"/>
         <source>Rx Frequency decoded messages</source>
-        <translation>Mensajes decodificados de Frecuencia RX</translation>
+        <translation>Mensajes decodificados de Frecuencia de RX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="321"/>
         <source>Decoded messages in the Rx Frequency pane. Columns: UTC dB DT Freq Message.</source>
-        <translation>Mensajes decodificados en el panel Frecuencia RX. Columnas: UTC dB DT Frec Mensaje.</translation>
+        <translation>Mensajes decodificados en el panel Frecuencia de RX. Columnas: UTC dB DT Frec Mensaje.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="343"/>
@@ -8615,22 +8615,22 @@ predefinida. La lista se puede modificar en &quot;Ajustes&quot; (F2).</translati
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1037"/>
         <source>Tune duration</source>
-        <translation>Duración del Tune</translation>
+        <translation>Duración de TX Tono</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune for %1 s</source>
-        <translation>Tune durante %1 s</translation>
+        <translation>TX Tono durante %1 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune until stopped</source>
-        <translation>Tune hasta detenerlo</translation>
+        <translation>TX Tono hasta detenerlo</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1056"/>
         <source>Tune power: use the Vol TX slider</source>
-        <translation>Potencia del Tune: usa el deslizador Vol TX</translation>
+        <translation>Potencia de TX Tono: usa el deslizador Vol TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
@@ -13718,7 +13718,7 @@ Cambie «CQ: ninguno» por otra opción.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5201"/>
         <source>Tune</source>
-        <translation>Sintonizar</translation>
+        <translation>TX Tono</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5222"/>
@@ -13728,7 +13728,7 @@ Cambie «CQ: ninguno» por otra opción.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5234"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation>El modo de la radio cambió o no se pudo aplicar. Pulse Activar TX o Sintonizar para reanudar la operación digital en la frecuencia actual del dial.</translation>
+        <translation>El modo de la radio cambió o no se pudo aplicar. Pulse Activar TX o TX Tono para reanudar la operación digital en la frecuencia actual del dial.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5236"/>
@@ -15014,10 +15014,10 @@ TX par/1.º, o elija otra estación.</translation>
 
 To do so, check &apos;Special operating activity&apos; and
 &apos;EU VHF Contest&apos; on the Settings | Advanced tab.</source>
-        <translation>¿Cambiar al modo Concurso VHF EU?
+        <translation>¿Cambiar al modo Concurso EU VHF?
 
 Para hacerlo, marca &quot;Actividad operativa especial&quot; y luego
-&quot;Concurso VHF EU&quot; en &quot;Archivo&quot; -  &quot;Ajustes&quot; - &quot;Avanzado&quot;.</translation>
+&quot;Concurso EU VHF&quot; en &quot;Archivo&quot; -  &quot;Ajustes&quot; - &quot;Avanzado&quot;.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10827"/>
@@ -15348,7 +15348,7 @@ Servidor UDP %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Detener TX&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Añadir el indicativo DX a la lista de ignorados&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Buscar indicativo en la base de datos, generar mensajes estándar&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitorizar&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitor&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Activar/desactivar &quot;Activar TX&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abrir un archivo .wav&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Cambiar operador&lt;/td&gt;&lt;/tr&gt;
@@ -15357,7 +15357,7 @@ Servidor UDP %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Poner el mensaje Tx4 en RR73&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Actualizar la ventana de estaciones activas&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Detener la monitorización&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Activar/desactivar Sintonizar&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Activar/desactivar TX Tono&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abrir siguiente archivo del directorio&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Decodificar todos los archivos restantes del directorio&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Restablecer el estado de decodificador bloqueado&lt;/td&gt;&lt;/tr&gt;
@@ -19205,7 +19205,7 @@ Error(%2): %3</translation>
     <message>
         <location filename="../Configuration.ui" line="384"/>
         <source>Monitor returns to last used frequency</source>
-        <translation>La escucha vuelve a la última frecuencia utilizada</translation>
+        <translation>Monitor vuelve a la última frecuencia utilizada</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="398"/>
@@ -19397,12 +19397,12 @@ período de silencio cuando se ha realizado la decodificación.</translation>
     <message>
         <location filename="../Configuration.ui" line="500"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Disable the Tune watchdog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Desactivar el temporizador de seguridad de Tono TX.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Desactivar el temporizador de seguridad de TX Tono.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="503"/>
         <source>Tune watchdog   </source>
-        <translation>Temporizador de seguridad de Tono TX   </translation>
+        <translation>Temporizador de seguridad de TX Tono   </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="510"/>
@@ -19412,7 +19412,7 @@ período de silencio cuando se ha realizado la decodificación.</translation>
     <message>
         <location filename="../Configuration.ui" line="513"/>
         <source>Tune watchdog timeout</source>
-        <translation>Tiempo límite del temporizador de seguridad de Tono TX</translation>
+        <translation>Tiempo límite del temporizador de seguridad de TX Tono</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="516"/>
@@ -19542,7 +19542,7 @@ período de silencio cuando se ha realizado la decodificación.</translation>
     <message>
         <location filename="../Configuration.ui" line="763"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If a station sends a valid Maidenhead locator, calculate and show the great-circle azimuth in Band Activity pane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Si una estación envía un locator Maidenhead válido, calcular y mostrar el azimut de círculo máximo en el panel Actividad de banda.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Si una estación envía un locator Maidenhead válido, calcular y mostrar el azimut de círculo máximo en el panel Actividad en la banda.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="766"/>
@@ -20379,7 +20379,7 @@ Clic, Mayús+Clic y CTRL+Clic para seleccionar elementos</translation>
     <message>
         <location filename="../Configuration.ui" line="2509"/>
         <source>The program will pop up a partially completed Log QSO dialog when you send a 73 or free text message.</source>
-        <translation>El programa mostrará un cuadro de diálogo con datos del QSO parcialmente completados cuando envíe un 73 o mensaje de texto libre.</translation>
+        <translation>El programa mostrará el cuadro de diálogo &quot;Guardar QSO&quot; parcialmente completado cuando envíe un 73 o mensaje de texto libre.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2512"/>
@@ -21274,7 +21274,7 @@ Clic derecho para opciones de insertar y borrar.</translation>
     <message>
         <location filename="../Configuration.ui" line="4559"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show OTP messages in the Band Activity window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mostrar los mensajes OTP en la ventana Actividad de banda.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mostrar los mensajes OTP en la ventana Actividad en la banda.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4562"/>
@@ -21371,7 +21371,7 @@ Clic derecho para opciones de insertar y borrar.</translation>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use un pedal normalmente abierto conectado a una línea de estado de un puerto serie para conmutar entre recepción y transmisión, como si pulsara Tune pero sin enviar ningún tono. Pise para transmitir, suelte para recibir. Las transmisiones con pedal se detienen tras 3 minutos.&lt;/p&gt;&lt;p&gt;Pensado para CW EME manual con seguimiento Doppler: ponga Modo en Ninguno, ponga el equipo en CW y desactive su break-in.&lt;/p&gt;&lt;p&gt;WSJT-X activa DTR en este puerto, así que el pedal puede conectar DTR al pin de entrada, con una resistencia pull-down de unos 10k a masa. Use un puerto que no se utilice también para CAT o PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use un pedal normalmente abierto conectado a una línea de estado de un puerto serie para conmutar entre recepción y transmisión, como si pulsara TX Tono pero sin enviar ningún tono. Pise para transmitir, suelte para recibir. Las transmisiones con pedal se detienen tras 3 minutos.&lt;/p&gt;&lt;p&gt;Pensado para CW EME manual con seguimiento Doppler: ponga Modo en Ninguno, ponga el equipo en CW y desactive su break-in.&lt;/p&gt;&lt;p&gt;WSJT-X activa DTR en este puerto, así que el pedal puede conectar DTR al pin de entrada, con una resistencia pull-down de unos 10k a masa. Use un puerto que no se utilice también para CAT o PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
@@ -22032,7 +22032,7 @@ Clic derecho para opciones de insertar y borrar.</translation>
     <message>
         <location filename="../Configuration.ui" line="5466"/>
         <source>Filters for the Band Activity window</source>
-        <translation>Filtros para la ventana Actividad de banda</translation>
+        <translation>Filtros para la ventana Actividad en la banda</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5504"/>
@@ -23434,7 +23434,7 @@ Los valores se leen del archivo tal como %3 lo guardó por última vez: si %3 es
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Fake It</source>
-        <translation>Simulado</translation>
+        <translation>Fingir &quot;Split&quot;</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
@@ -23590,7 +23590,7 @@ Los valores se leen del archivo tal como %3 lo guardó por última vez: si %3 es
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="565"/>
         <source>Split operation</source>
-        <translation>Operación split</translation>
+        <translation>Operación en &quot;Split&quot;</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="579"/>
@@ -23997,7 +23997,7 @@ Archivo › Ajustes › Frecuencias (haz clic aquí para abrirlo).</translation>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="119"/>
         <source>Sends the decodes with a locator or a CQ to PSK Reporter, on their real frequency. It also needs &quot;Enable PSK Reporter Spotting&quot; in Settings › Reporting. Leave it off if the SDR frequency is not exact: the spots would be public and wrong.</source>
-        <translation>Envía a PSK Reporter las decodificaciones con un locator o un CQ, en su frecuencia real. También requiere &quot;Activar spotting en PSK Reporter&quot; en Ajustes › Informes. Déjalo desactivado si la frecuencia del SDR no es exacta: los spots serían públicos y erróneos.</translation>
+        <translation>Envía a PSK Reporter las decodificaciones con un locator o un CQ, en su frecuencia real. También requiere &quot;Activar spotting en PSK Reporter&quot; en Ajustes › Reportes. Déjalo desactivado si la frecuencia del SDR no es exacta: los spots serían públicos y erróneos.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="208"/>
