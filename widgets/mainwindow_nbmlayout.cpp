@@ -1376,7 +1376,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       QFont f = ui->tuneButton->font ();
       f.setPointSizeF (11);
       f.setBold (true);
-      ui->tuneButton->setMinimumWidth (QFontMetrics {f}.horizontalAdvance ("Tune") + 28);
+      ui->tuneButton->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (tr ("Tune")) + 28);  // IC8TEM-Claude (5/12, Tune tr): larghezza sulla parola tradotta
       ui->tuneButton->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
       ui->tuneButton->setParent (qso);
       auto * tuneBox = new QHBoxLayout;

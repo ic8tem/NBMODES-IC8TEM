@@ -1660,7 +1660,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
       m_pendingRigTune = false;
       m_config.transceiver_tune (false);
       ui->tuneButton->setChecked (false);
-      ui->tuneButton->setText ("Tune");
+      ui->tuneButton->setText (tr ("Tune")); // IC8TEM-Claude (5/12, Tune tr): testo traducibile
     });
 
   tuneATU_Timer.setSingleShot(true);
@@ -13358,7 +13358,7 @@ void MainWindow::stopTuneATU()
   tuneATU_Timer.stop ();        // stop tune watchdog when stopping Tune manually
   on_tuneButton_clicked(false);
   m_bTxTime=false;
-  ui->tuneButton->setText("Tune");
+  ui->tuneButton->setText(tr ("Tune")); // IC8TEM-Claude (5/12, Tune tr): testo traducibile
 }
 
 
@@ -13768,7 +13768,7 @@ void MainWindow::dispatchTxRequest (TxEvidence::TxRequest const& request)
           rigTuneTimer.stop ();
           m_config.transceiver_tune (false);
           ui->tuneButton->setChecked (false);
-          ui->tuneButton->setText ("Tune");
+          ui->tuneButton->setText (tr ("Tune")); // IC8TEM-Claude (5/12, Tune tr): testo traducibile
         }
       Q_EMIT m_config.transceiver_modulator_start (request);
     }

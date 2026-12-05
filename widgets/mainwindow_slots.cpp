@@ -603,7 +603,7 @@ void MainWindow::setTuneEnabled (bool checked, TxControlOrigin origin)
   }
   if (!checked) {
       tuneATU_Timer.stop ();    // stop tune watchdog when stopping Tune manually
-      ui->tuneButton->setText("Tune");
+      ui->tuneButton->setText(tr ("Tune")); // IC8TEM-Claude (5/12, Tune tr): testo traducibile
   }
   static bool lastChecked = false;
   if (lastChecked == checked) return;
@@ -654,7 +654,7 @@ void MainWindow::reset_transmit_controls_after_stop ()
   cancelAutomaticCQSelection ();
   ui->autoButton->setChecked(false);  // ensure autoButton is unchecked
   ui->tuneButton->setChecked (false);
-  ui->tuneButton->setText("Tune");
+  ui->tuneButton->setText(tr ("Tune")); // IC8TEM-Claude (5/12, Tune tr): testo traducibile
   m_tune=false;
   m_footswitchTune=false;
   m_bTxTime=false;
