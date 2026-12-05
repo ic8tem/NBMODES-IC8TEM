@@ -2290,6 +2290,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
       add (tr ("LoTW mark at the end of the line"), "NBM/LotwMark", true);
       m_nbmPsk = new nbm::PskHeard {&m_network_manager, this};
       m_nbmPskVal = new nbm::PskValidate {&m_network_manager, this};   // #9
+      nbmApFilterSetup ();   // IC8TEM-Claude (5/12, filtro a priori): voce Vista «Benchmark a priori»
       nbmApplyWorkedStyle ();
       nbmApplyLogFilter ();
     }
@@ -8143,6 +8144,14 @@ void MainWindow::readFromStdout()                             //readFromStdout
     QString const message0 = prepared.decodedOriginal;
     DecodedText decodedtext0 {prepared.decodedOriginal};
     DecodedText const& decodedtext {prepared.logicMessage};
+    // IC8TEM-Claude (5/12, filtro a priori): decodifica a priori non ancora confermata (PSKReporter o ripetizione):
+    // solo ALL.TXT; niente Attivita' di banda, Frequenza Rx, auto-sequenza, Auto CQ, Multi Answer, liste e spot
+    if (nbmApFilterHold (QString::fromUtf8 (raw_line), decodedtext0, decodeContext, false))
+      {
+        for (auto const& action : prepared.actions)
+          if (action.kind == DecodeOutputPlan::ActionKind::WriteAll) write_all ("Rx", action.text, &decodeContext);
+        return;
+      }
     auto const classification = classifyDecode (decodedtext, decodeContext.mode, decodeContext.band,
                                                  m_logBook, &m_config.lotw_users ());
     m_bestSP.observe ({m_decodeCycleGeneration, static_cast<quint64> (output.request), decodeContext},

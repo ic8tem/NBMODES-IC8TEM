@@ -645,3 +645,11 @@ target_include_directories (test_nbm_station_role PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_station_role Qt5::Test)
 add_test (NAME test_nbm_station_role COMMAND test_nbm_station_role)
 set_tests_properties (test_nbm_station_role PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (5/12, filtro a priori): marca AP, mittente, risposta PSKReporter in scatola e stati
+# trattenuta/confermata/dubbia con orologio finto (niente rete ne' decoder)
+add_executable (test_nbm_ap_filter test_nbm_ap_filter.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmApFilter.cpp)
+target_include_directories (test_nbm_ap_filter PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_ap_filter Qt5::Test)
+add_test (NAME test_nbm_ap_filter COMMAND test_nbm_ap_filter)
+set_tests_properties (test_nbm_ap_filter PROPERTIES TIMEOUT 30)

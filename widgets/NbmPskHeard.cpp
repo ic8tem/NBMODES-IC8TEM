@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmPskHeard.hpp"
 
+#include <QDateTime>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
@@ -25,6 +26,11 @@ namespace nbm
     static char mark = 0;   // 0 = nessuna, 'W' = WSJT-X, 'M' = MSHV (doppia passata MSK144)
     return mark;
   }
+
+  // IC8TEM-Claude (5/12, filtro a priori): limite condiviso fra le richieste PSKReporter
+  namespace {qint64 lastPskRequestMs = 0;}
+  qint64 pskLastRequestMs () {return lastPskRequestMs;}
+  void pskNoteRequest (qint64 nowMs) {lastPskRequestMs = nowMs;}
 
   QSet<QString> parsePskReceivers (QByteArray const& xml)
   {
@@ -86,6 +92,7 @@ namespace nbm
     q.addQueryItem ("appcontact", "ic8tem@gmail.com");
     url.setQuery (q);
     QNetworkRequest req {url};
+    pskNoteRequest (QDateTime::currentMSecsSinceEpoch ());   // IC8TEM-Claude (5/12, filtro a priori)
     req.setHeader (QNetworkRequest::UserAgentHeader, "NBMODES-IC8TEM");
     busy_ = true;
     auto * reply = nam_->get (req);

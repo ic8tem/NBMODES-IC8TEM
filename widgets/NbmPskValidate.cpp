@@ -12,6 +12,7 @@
 
 #include "Logger.hpp"
 #include "qt_helpers.hpp"
+#include "NbmPskHeard.hpp"
 
 namespace
 {
@@ -106,6 +107,7 @@ namespace nbm
     req.setHeader (QNetworkRequest::UserAgentHeader, "NBMODES-IC8TEM");
     busy_ = true;
     lastFetch_ = QDateTime::currentMSecsSinceEpoch ();
+    pskNoteRequest (lastFetch_);   // IC8TEM-Claude (5/12, filtro a priori): limite condiviso
     auto * reply = nam_->get (req);
     connect (reply, &QNetworkReply::finished, this, [this, reply, call] {
       busy_ = false;

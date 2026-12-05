@@ -1,0 +1,194 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (5/12, filtro a priori): richiesta IC8TEM. Una decodifica a priori (FT8/FT4/FST4/JT65 "a1".."a9",
+// Q65 "q1".."q3") prima di essere mostrata deve essere confermata: il mittente e' attivo su PSKReporter negli
+// ultimi 5 minuti (una sola richiesta per tutta la banda, non una per nominativo), oppure lo stesso messaggio torna
+// in un altro periodo entro i due successivi (anche decodificato normalmente). Fino ad allora la riga resta
+// "in attesa" (solo ALL.TXT); poi viene mostrata con la marca della conferma oppure resta "dubbia".
+// Esenti: i messaggi del corrispondente del QSO in corso indirizzati a me (l'auto-sequenza non si ritarda).
+// Questo file e' solo logica (QtCore, orologio passato dal chiamante): niente rete ne' finestre, si prova a parte.
+#ifndef NBM_AP_FILTER_HPP
+#define NBM_AP_FILTER_HPP
+
+#include <QByteArray>
+#include <QHash>
+#include <QList>
+#include <QMap>
+#include <QMultiHash>
+#include <QSet>
+#include <QString>
+#include <QStringList>
+#include <QXmlStreamReader>
+
+namespace nbm
+{
+  // IC8TEM-Claude (5/12, filtro a priori): marca AP della riga del decoder ("a1".."a9", "a13" JT65 con media,
+  // "q1".."q3" Q65 anche con media e '#'); vuota se la decodifica non e' a priori ("q0", "d", nessuna marca)
+  QString apTagOf (QString const& rawLine);
+  // chiave della statistica: "a1".."a9", "q1".."q3" (senza cifra della media ne' '#')
+  QString apTagKey (QString const& tag);
+
+  // nominativo base (senza prefisso/suffisso con la barra): EA8/DL1ABC -> DL1ABC, K1ABC/P -> K1ABC
+  QString apBaseCall (QString const& call);
+
+  struct ApParties
+  {
+    QString sender;          // chi trasmette (vuoto se il messaggio non lo dice)
+    QStringList to;          // a chi e' indirizzato (1 o 2 nominativi; "CQ"/"QRZ"/"DE" non contano)
+    bool cq {false};
+    bool hashed {false};     // mittente "<...>" non risolto: non si puo' verificare su PSKReporter
+    bool verifiable () const {return !sender.isEmpty () && !hashed;}
+  };
+  // mittente e destinatari dal testo del messaggio (senza marca AP)
+  ApParties apPartiesOf (QString const& message);
+
+  // messaggio normalizzato per riconoscere la ripetizione (senza marca AP, '?', parentesi angolari, spazi doppi)
+  QString apMessageKey (QString const& message);
+
+  // IC8TEM-Claude (5/12, filtro a priori): lettura a pezzi della risposta XML di retrieve.pskreporter.info
+  // (la risposta puo' essere grande: si legge mentre arriva e si tiene solo l'insieme dei mittenti)
+  class ApPskParser
+  {
+  public:
+    void reset ();                           // nuova risposta (QXmlStreamReader non si copia)
+    void feed (QByteArray const& chunk);
+    void finish ();                          // fine dei dati: errori veri restano, "documento incompleto" no
+    bool ok () const {return !error_ && root_;}
+    QString errorText () const {return errorText_;}
+    QSet<QString> const& senders () const {return senders_;}   // nominativi completi e base, maiuscoli
+    int reports () const {return reports_;}
+    qint64 oldestFlowS () const {return oldest_;}
+    qint64 newestFlowS () const {return newest_;}
+  private:
+    void pump ();
+    QXmlStreamReader r_;
+    QSet<QString> senders_;
+    int reports_ {0};
+    qint64 oldest_ {0};
+    qint64 newest_ {0};
+    bool root_ {false};
+    bool error_ {false};
+    QString errorText_;
+  };
+
+  enum class ApOutcome
+  {
+    Waiting,          // trattenuta, aspetta PSKReporter o la ripetizione
+    ShownActive,      // mostrata subito: mittente gia' nell'elenco PSKReporter fresco
+    ConfirmedPsk,     // mostrata dopo: confermata da una risposta PSKReporter arrivata dopo
+    ConfirmedRepeat,  // mostrata: stesso messaggio in un altro periodo
+    QsoExempt,        // mostrata subito: corrispondente del QSO in corso che scrive a me
+    Trusted,          // mostrata subito: nominativo fidato per questa sessione
+    FilterOff,        // mostrata: filtro spento
+    Doubtful,         // mai confermata: non mostrata
+    ReleasedByHand    // mostrata a mano dalla finestra Benchmark
+  };
+  QString apOutcomeName (ApOutcome);         // nome italiano per il registro
+
+  struct ApDecode
+  {
+    QString line;           // riga del decoder com'e' (con la marca AP)
+    QString utc;            // periodo (hhmmss o hhmm)
+    QString mode;
+    QString tag;            // da apTagOf
+    QString message;        // testo del messaggio senza marca
+    QString band;           // banda e modo correnti, per sapere se l'elenco PSKReporter vale ancora
+    int freq {0};
+    int snr {0};
+    int periodS {15};
+  };
+
+  struct ApContext
+  {
+    QString myCall;
+    QString dxCall;         // corrispondente del QSO in corso (vuoto se nessun QSO)
+    bool filterOn {true};
+  };
+
+  struct ApEntry
+  {
+    quint64 id {0};
+    qint64 heldMs {0};
+    qint64 decidedMs {0};
+    ApDecode d;
+    QString key;
+    ApParties parties;
+    ApOutcome outcome {ApOutcome::Waiting};
+    QString reason;
+    bool pskChecked {false};   // una risposta (o un errore) di PSKReporter posteriore alla decodifica e' gia' arrivata
+  };
+
+  struct ApCounts
+  {
+    int total {0}, shownActive {0}, confirmedPsk {0}, confirmedRepeat {0}, qsoExempt {0}, trusted {0},
+      filterOff {0}, waiting {0}, doubtful {0}, releasedByHand {0};
+  };
+
+  struct ApResult
+  {
+    enum class Action {Pass, Show, Hold} action {Action::Pass};
+    ApOutcome outcome {ApOutcome::Waiting};
+    QString reason;
+    quint64 id {0};
+    QList<ApEntry> released;   // trattenute che questa decodifica conferma (ripetizione): da mostrare
+    QList<ApEntry> closed;     // trattenute chiuse senza ristamparle (decodificate normalmente nello stesso periodo)
+  };
+
+  class ApFilterCore
+  {
+  public:
+    static constexpr qint64 kFreshMs = 5 * 60 * 1000;        // elenco PSKReporter valido 5 minuti
+    static constexpr qint64 kMaxPskWaitMs = 330 * 1000;      // al massimo 5,5 minuti di attesa della risposta
+    static constexpr int kRepeatHz = 100;                     // ripetizione: stessa frequenza entro 100 Hz
+    static constexpr int kMaxListed = 300;                    // righe tenute per la tabella
+
+    // ogni decodifica (anche non AP: serve per la ripetizione). Costo O(1) a parte le trattenute confermate.
+    ApResult onDecode (ApDecode const&, ApContext const&, qint64 nowMs);
+    // risposta PSKReporter per la banda "band" chiesta a queryMs: conferma le trattenute il cui mittente c'e'
+    QList<ApEntry> onPskAnswer (QSet<QString> const& active, QString const& band, qint64 queryMs, qint64 nowMs);
+    // richiesta fallita (rete, limite, risposta non valida): le trattenute non aspettano oltre PSKReporter
+    void onPskFailed (qint64 queryMs);
+    // trattenute che diventano dubbie (finestra della ripetizione chiusa e PSKReporter gia' sentito o scaduto)
+    QList<ApEntry> expire (qint64 nowMs);
+    bool wantsQuery (QString const& band) const;               // c'e' una trattenuta da verificare su questa banda
+    int waitingCount () const {return waitingIds_.size ();}
+    bool activeFresh (QString const& band, qint64 nowMs) const;
+    bool isActive (QString const& call) const;
+    // a mano dalla finestra: mostra le righe scelte (dubbie o in attesa)
+    QList<ApEntry> releaseByHand (QList<quint64> const& ids, qint64 nowMs);
+    // nominativo fidato per la sessione: le sue trattenute in attesa si mostrano subito
+    QList<ApEntry> trust (QString const& call, qint64 nowMs);
+    bool trusted (QString const& call) const;
+    QStringList trustedCalls () const;
+    void clearStats ();
+
+    ApCounts totals () const {return totals_;}
+    QMap<QString, ApCounts> perTag () const {return perTag_;}   // "FT8 a1" -> conteggi
+    QList<ApEntry> listed () const;                               // in attesa, dubbie e mostrate a mano (recenti prima)
+    ApEntry const * entry (quint64 id) const;
+    quint64 revision () const {return rev_;}                    // cambia a ogni riga trattenuta o decisa
+    static qint64 repeatWindowMs (int periodS) {return qint64 (periodS) * 2500;}   // due periodi e mezzo
+
+  private:
+    void count (ApEntry const&, ApOutcome from, ApOutcome to);
+    void decide (ApEntry& e, ApOutcome to, QString const& reason, qint64 nowMs);
+    void remember (QString const& key, QString const& utc, int freq, qint64 nowMs);
+    void list (quint64 id);
+    QHash<quint64, ApEntry> entries_;
+    QList<quint64> order_;                    // per la tabella, il piu' recente in fondo
+    QSet<quint64> waitingIds_;
+    QMultiHash<QString, quint64> waitingByKey_;
+    struct Seen {QString utc; int freq; qint64 ms;};
+    QHash<QString, Seen> recent_;             // messaggi mostrati di recente (anche non AP), per la ripetizione
+    qint64 recentPruneMs_ {0};
+    QSet<QString> active_;
+    QString activeBand_;
+    qint64 activeMs_ {0};
+    QSet<QString> trusted_;
+    ApCounts totals_;
+    QMap<QString, ApCounts> perTag_;
+    quint64 nextId_ {1};
+    quint64 rev_ {0};
+  };
+}
+
+#endif

@@ -1,0 +1,473 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (5/12, filtro a priori): marca AP, mittente, risposta PSKReporter (esempi in scatola) e macchina
+// a stati trattenuta/confermata/dubbia con un orologio finto. Niente decoder, rete o finestre.
+#include "widgets/NbmApFilter.hpp"
+
+#include <QtTest>
+
+using namespace nbm;
+
+namespace
+{
+  QString const kBand = QStringLiteral ("FT8 14074");
+
+  ApDecode ft8 (QString const& utc, int freq, QString const& msg, QString const& tag, QString const& band = kBand)
+  {
+    ApDecode d;
+    d.utc = utc;
+    d.mode = QStringLiteral ("FT8");
+    d.tag = tag;
+    d.message = msg;
+    d.band = band;
+    d.freq = freq;
+    d.snr = -20;
+    d.periodS = 15;
+    d.line = utc + QStringLiteral (" -20  0.2 ") + QString::number (freq) + QStringLiteral (" ~  ") + msg.leftJustified (37) + ' ' + tag;
+    return d;
+  }
+
+  ApContext ctx (QString const& dx = {}, bool on = true)
+  {
+    ApContext c;
+    c.myCall = QStringLiteral ("IC8TEM");
+    c.dxCall = dx;
+    c.filterOn = on;
+    return c;
+  }
+
+  // risposta vera di retrieve.pskreporter.info (accorciata), 5/12/2026
+  QByteArray const kXml {
+    "<?xml version=\"1.0\"?>\n<receptionReports >\n"
+    "  <lastSequenceNumber value=\"75588685307\"/>\n  <maxFlowStartSeconds value=\"1796462277\"/>\n"
+    "  <receptionReport receiverCallsign=\"K5TR-1\" receiverLocator=\"EM00UF\" senderCallsign=\"II2ZME/9\" senderLocator=\"JN62ks\" "
+    "frequency=\"14075248\" flowStartSeconds=\"1796462272\" mode=\"FT8\" senderDXCC=\"Italy\" senderDXCCCode=\"I\" senderDXCCLocator=\"JN62\" sNR=\"-22\" />\n"
+    "  <receptionReport receiverCallsign=\"SP3DOF\" receiverLocator=\"JO72or66\" senderCallsign=\"F4MAK\" senderLocator=\"JN18TV\" "
+    "frequency=\"14076247\" flowStartSeconds=\"1796462266\" mode=\"FT8\" senderDXCC=\"France\" sNR=\"0\" />\n"
+    "  <receptionReport receiverCallsign=\"M0CRT\" receiverLocator=\"IO93JJ\" senderCallsign=\"5B4ATR\" senderLocator=\"KM64ft55\" "
+    "frequency=\"14074552\" flowStartSeconds=\"1796462190\" mode=\"FT8\" senderDXCC=\"Cyprus\" sNR=\"-15\" />\n"
+    "  <receptionReport receiverCallsign=\"GM0UDL\" receiverLocator=\"IO77vo\" senderCallsign=\"F4MAK\" senderLocator=\"JN18TV\" "
+    "frequency=\"14076247\" flowStartSeconds=\"1796462181\" mode=\"FT8\" sNR=\"-10\" />\n"
+    "</receptionReports>\n"};
+}
+
+class TestNbmApFilter : public QObject
+{
+  Q_OBJECT
+
+private slots:
+  void tags_data ()
+  {
+    QTest::addColumn<QString> ("line");
+    QTest::addColumn<QString> ("tag");
+    QTest::newRow ("ft8 a1") << "120015 -21  0.2  640 ~  CQ VK9ZZZ QH70                        a1" << "a1";
+    QTest::newRow ("ft8 normale") << "120015 -11  0.2  640 ~  CQ VK9ZZZ QH70" << "";
+    QTest::newRow ("ft8 a3 con ?") << "120015 -24  0.1 1500 ~  IC8TEM JA1XYZ R-15                  ? a3" << "a3";
+    QTest::newRow ("ft4 a2") << "120007 -15  0.1 1500 +  IC8TEM K1ABC FN42                     a2" << "a2";
+    QTest::newRow ("drift d") << "120015 -21  0.2  640 ~  CQ VK9ZZZ QH70                        d" << "";
+    QTest::newRow ("tardiva L") << "120015 -21  0.2  640 ~  CQ VK9ZZZ QH70                        a1 L" << "a1";
+    QTest::newRow ("q65 q0") << "120000 -21  0.2  640 :  CQ VK9ZZZ QH70                        q0" << "";
+    QTest::newRow ("q65 q3") << "120000 -21  0.2  640 :  IC8TEM VK9ZZZ -15                     q3" << "q3";
+    QTest::newRow ("q65 q32#") << "1200 -21  0.2  640 :  IC8TEM VK9ZZZ -15                     q32#" << "q32#";
+    QTest::newRow ("jt65 a13") << "1200 -21  0.2  640 #  IC8TEM VK9ZZZ -15      a13" << "a13";
+    QTest::newRow ("jt65 f") << "1200 -21  0.2  640 #  IC8TEM VK9ZZZ -15      f" << "";
+    QTest::newRow ("fst4 a1 e spread") << "1200 -21  0.2  640 `  CQ VK9ZZZ QH70                        a1  0.123  0.456" << "a1";
+    QTest::newRow ("marca di conferma") << "120015 -21  0.2  640 ~  CQ VK9ZZZ QH70                        a1  [PSK]" << "a1";
+  }
+
+  void tags ()
+  {
+    QFETCH (QString, line);
+    QFETCH (QString, tag);
+    QCOMPARE (apTagOf (line), tag);
+  }
+
+  void tagKey ()
+  {
+    QCOMPARE (apTagKey ("q32#"), QString {"q3"});
+    QCOMPARE (apTagKey ("a13"), QString {"a1"});
+    QCOMPARE (apTagKey ("a7"), QString {"a7"});
+  }
+
+  void parties_data ()
+  {
+    QTest::addColumn<QString> ("message");
+    QTest::addColumn<QString> ("sender");
+    QTest::addColumn<QStringList> ("to");
+    QTest::addColumn<bool> ("hashed");
+    QTest::addColumn<bool> ("cq");
+    QTest::newRow ("cq") << "CQ K1ABC FN42" << "K1ABC" << QStringList {} << false << true;
+    QTest::newRow ("cq dx") << "CQ DX K1ABC FN42" << "K1ABC" << QStringList {} << false << true;
+    QTest::newRow ("cq 290") << "CQ 290 K1ABC FN42" << "K1ABC" << QStringList {} << false << true;
+    QTest::newRow ("cq pota") << "CQ POTA K1ABC" << "K1ABC" << QStringList {} << false << true;
+    QTest::newRow ("risposta") << "K1ABC W9XYZ R-12" << "W9XYZ" << QStringList {"K1ABC"} << false << false;
+    QTest::newRow ("a me") << "IC8TEM JA1XYZ R-15" << "JA1XYZ" << QStringList {"IC8TEM"} << false << false;
+    QTest::newRow ("hash mittente") << "K1ABC <...> -10" << "<...>" << QStringList {"K1ABC"} << true << false;
+    QTest::newRow ("hash senza parentesi") << "K1ABC ... -10" << "<...>" << QStringList {"K1ABC"} << true << false;
+    QTest::newRow ("hash destinatario") << "<...> W9XYZ RR73" << "W9XYZ" << QStringList {} << false << false;
+    QTest::newRow ("risolto") << "<K1ABC> W9XYZ -10" << "W9XYZ" << QStringList {"K1ABC"} << false << false;
+    QTest::newRow ("fox") << "K1ABC RR73; IC8TEM <KH7Z> -08" << "KH7Z" << QStringList {"K1ABC", "IC8TEM"} << false << false;
+    QTest::newRow ("barra") << "EA8/DL1ABC IC8TEM/P JN70" << "IC8TEM/P" << QStringList {"EA8/DL1ABC"} << false << false;
+    QTest::newRow ("testo libero") << "TNX BOB 73 GL" << "" << QStringList {} << false << false;
+    QTest::newRow ("tu") << "TU; K1ABC W9XYZ R 579 0001" << "W9XYZ" << QStringList {"K1ABC"} << false << false;
+    QTest::newRow ("con marca") << "CQ K1ABC FN42 a1" << "K1ABC" << QStringList {} << false << true;
+  }
+
+  void parties ()
+  {
+    QFETCH (QString, message);
+    QFETCH (QString, sender);
+    QFETCH (QStringList, to);
+    QFETCH (bool, hashed);
+    QFETCH (bool, cq);
+    auto const p = apPartiesOf (message);
+    QCOMPARE (p.sender, sender);
+    QCOMPARE (p.to, to);
+    QCOMPARE (p.hashed, hashed);
+    QCOMPARE (p.cq, cq);
+  }
+
+  void baseCallAndKey ()
+  {
+    QCOMPARE (apBaseCall ("EA8/DL1ABC"), QString {"DL1ABC"});
+    QCOMPARE (apBaseCall ("k1abc/p"), QString {"K1ABC"});
+    QCOMPARE (apBaseCall ("<II2ZME/9>"), QString {"II2ZME"});
+    QCOMPARE (apBaseCall ("K1ABC"), QString {"K1ABC"});
+    QCOMPARE (apMessageKey ("CQ  K1ABC   FN42 a1"), QString {"CQ K1ABC FN42"});
+    QCOMPARE (apMessageKey ("<K1ABC> W9XYZ -10"), QString {"K1ABC W9XYZ -10"});
+    QCOMPARE (apMessageKey ("IC8TEM JA1XYZ R-15 ? a3"), QString {"IC8TEM JA1XYZ R-15"});
+    QCOMPARE (apMessageKey ("CQ K1ABC FN42 q32#"), QString {"CQ K1ABC FN42"});
+  }
+
+  void pskParserChunks ()
+  {
+    ApPskParser p;
+    for (int i = 0; i < kXml.size (); i += 7) p.feed (kXml.mid (i, 7));   // a pezzi piccoli come dalla rete
+    p.finish ();
+    QVERIFY2 (p.ok (), qPrintable (p.errorText ()));
+    QCOMPARE (p.reports (), 4);
+    QVERIFY (p.senders ().contains ("II2ZME/9"));
+    QVERIFY (p.senders ().contains ("II2ZME"));
+    QVERIFY (p.senders ().contains ("F4MAK"));
+    QVERIFY (p.senders ().contains ("5B4ATR"));
+    QVERIFY (!p.senders ().contains ("K5TR-1"));                // i ricevitori non contano
+    QCOMPARE (p.newestFlowS () - p.oldestFlowS (), qint64 {91});
+  }
+
+  void pskParserTruncatedAndBad ()
+  {
+    ApPskParser cut;
+    cut.feed (kXml.left (kXml.indexOf ("M0CRT")));               // risposta tagliata dal nostro tetto
+    cut.finish ();
+    QVERIFY (cut.ok ());
+    QCOMPARE (cut.reports (), 2);
+
+    ApPskParser html;
+    html.feed ("<html><body>Too many requests</body></html>");
+    html.finish ();
+    QVERIFY (!html.ok ());
+
+    ApPskParser text;
+    text.feed ("Rate limited");
+    text.finish ();
+    QVERIFY (!text.ok ());
+
+    ApPskParser empty;
+    empty.feed ("<?xml version=\"1.0\"?>\n<receptionReports>\n</receptionReports>\n");
+    empty.finish ();
+    QVERIFY (empty.ok ());
+    QCOMPARE (empty.reports (), 0);
+
+    // riutilizzo dopo reset
+    html.reset ();
+    html.feed (kXml);
+    html.finish ();
+    QVERIFY (html.ok ());
+    QCOMPARE (html.reports (), 4);
+  }
+
+  void nonApPasses ()
+  {
+    ApFilterCore c;
+    auto const r = c.onDecode (ft8 ("120000", 1200, "CQ K1ABC FN42", {}), ctx (), 1000);
+    QCOMPARE (r.action, ApResult::Action::Pass);
+    QCOMPARE (c.totals ().total, 0);
+  }
+
+  void holdThenPskConfirms ()
+  {
+    ApFilterCore c;
+    qint64 t = 1000000;
+    auto const r = c.onDecode (ft8 ("120015", 640, "CQ VK9ZZZ QH70", "a1"), ctx (), t);
+    QCOMPARE (r.action, ApResult::Action::Hold);
+    QCOMPARE (c.waitingCount (), 1);
+    QVERIFY (c.wantsQuery (kBand));
+    QVERIFY (!c.wantsQuery ("FT8 7074"));
+    auto const rel = c.onPskAnswer ({"VK9ZZZ", "K1ABC"}, kBand, t + 800, t + 900);
+    QCOMPARE (rel.size (), 1);
+    QCOMPARE (rel.first ().outcome, ApOutcome::ConfirmedPsk);
+    QCOMPARE (rel.first ().d.utc, QString {"120015"});                  // mostrata con l'ora originale
+    QCOMPARE (c.waitingCount (), 0);
+    QCOMPARE (c.totals ().confirmedPsk, 1);
+    QCOMPARE (c.totals ().waiting, 0);
+    QCOMPARE (c.perTag ().value ("FT8 a1").confirmedPsk, 1);
+  }
+
+  void freshSetShowsAtOnce ()
+  {
+    ApFilterCore c;
+    qint64 t = 1000000;
+    c.onPskAnswer ({"VK9ZZZ"}, kBand, t, t);
+    auto r = c.onDecode (ft8 ("120015", 640, "CQ VK9ZZZ QH70", "a1"), ctx (), t + 4 * 60 * 1000);
+    QCOMPARE (r.action, ApResult::Action::Show);
+    QCOMPARE (r.outcome, ApOutcome::ShownActive);
+    // elenco vecchio di piu' di 5 minuti: si trattiene
+    r = c.onDecode (ft8 ("121015", 640, "CQ VK9ZZZ QH70", "a1"), ctx (), t + 6 * 60 * 1000);
+    QCOMPARE (r.action, ApResult::Action::Hold);
+    // elenco di un'altra banda: si trattiene
+    ApFilterCore c2;
+    c2.onPskAnswer ({"VK9ZZZ"}, "FT8 7074", t, t);
+    QCOMPARE (c2.onDecode (ft8 ("120015", 640, "CQ VK9ZZZ QH70", "a1"), ctx (), t + 1000).action, ApResult::Action::Hold);
+    // il nominativo base vale anche con il suffisso
+    ApFilterCore c3;
+    c3.onPskAnswer ({"II2ZME/9", "II2ZME"}, kBand, t, t);
+    QCOMPARE (c3.onDecode (ft8 ("120015", 640, "CQ II2ZME JN62", "a1"), ctx (), t + 1000).outcome, ApOutcome::ShownActive);
+  }
+
+  void repeatByApInNextPeriod ()
+  {
+    ApFilterCore c;
+    qint64 t = 1000000;
+    QCOMPARE (c.onDecode (ft8 ("120015", 640, "CQ VK9ZZZ QH70", "a1"), ctx (), t).action, ApResult::Action::Hold);
+    // stessa riga nella passata finale dello stesso periodo: doppione, niente conteggio doppio
+    auto dup = c.onDecode (ft8 ("120015", 641, "CQ VK9ZZZ QH70", "a1"), ctx (), t + 1500);
+    QCOMPARE (dup.action, ApResult::Action::Hold);
+    QCOMPARE (c.totals ().total, 1);
+    // periodo successivo della stessa parita' (30 s dopo), 20 Hz piu' in la'
+    auto const r = c.onDecode (ft8 ("120045", 660, "CQ VK9ZZZ QH70", "a1"), ctx (), t + 30000);
+    QCOMPARE (r.action, ApResult::Action::Show);
+    QCOMPARE (r.outcome, ApOutcome::ConfirmedRepeat);
+    QCOMPARE (r.released.size (), 1);
+    QCOMPARE (r.released.first ().d.utc, QString {"120015"});
+    QCOMPARE (c.totals ().total, 2);
+    QCOMPARE (c.totals ().confirmedRepeat, 2);
+    QCOMPARE (c.waitingCount (), 0);
+  }
+
+  void repeatByNormalDecode ()
+  {
+    ApFilterCore c;
+    qint64 t = 1000000;
+    c.onDecode (ft8 ("120015", 640, "CQ VK9ZZZ QH70", "a1"), ctx (), t);
+    auto const r = c.onDecode (ft8 ("120045", 645, "CQ VK9ZZZ QH70", {}), ctx (), t + 30000);
+    QCOMPARE (r.action, ApResult::Action::Pass);           // la normale passa come sempre
+    QCOMPARE (r.released.size (), 1);                       // e libera la trattenuta
+    QCOMPARE (c.totals ().confirmedRepeat, 1);
+  }
+
+  void repeatTooFarOrTooLate ()
+  {
+    ApFilterCore c;
+    qint64 t = 1000000;
+    c.onDecode (ft8 ("120015", 640, "CQ VK9ZZZ QH70", "a1"), ctx (), t);
+    // frequenza lontana: non e' una ripetizione
+    QCOMPARE (c.onDecode (ft8 ("120045", 1500, "CQ VK9ZZZ QH70", {}), ctx (), t + 30000).released.size (), 0);
+    // oltre due periodi e mezzo: troppo tardi
+    QCOMPARE (c.onDecode (ft8 ("120115", 640, "CQ VK9ZZZ QH70", {}), ctx (), t + 60000).released.size (), 0);
+    QCOMPARE (c.waitingCount (), 1);
+  }
+
+  void earlierNormalDecodeConfirms ()
+  {
+    ApFilterCore c;
+    qint64 t = 1000000;
+    c.onDecode (ft8 ("120000", 1200, "CQ DL1ABC JO62", {}), ctx (), t);
+    auto const r = c.onDecode (ft8 ("120030", 1201, "CQ DL1ABC JO62", "a1"), ctx (), t + 30000);
+    QCOMPARE (r.action, ApResult::Action::Show);
+    QCOMPARE (r.outcome, ApOutcome::ConfirmedRepeat);
+    // normale nello stesso periodo (gia' mostrata): la a priori si mostra come senza filtro
+    ApFilterCore c2;
+    c2.onDecode (ft8 ("120000", 1200, "CQ DL1ABC JO62", {}), ctx (), t);
+    auto const r2 = c2.onDecode (ft8 ("120000", 1200, "CQ DL1ABC JO62", "a1"), ctx (), t + 500);
+    QCOMPARE (r2.action, ApResult::Action::Show);
+    QCOMPARE (r2.outcome, ApOutcome::ConfirmedRepeat);
+  }
+
+  void samePeriodNormalClosesWithoutReprint ()
+  {
+    // passata anticipata a priori (trattenuta), finale dello stesso periodo senza a priori (mostrata normale)
+    ApFilterCore c;
+    qint64 t = 1000000;
+    QCOMPARE (c.onDecode (ft8 ("120015", 640, "CQ VK9ZZZ QH70", "a1"), ctx (), t).action, ApResult::Action::Hold);
+    auto const r = c.onDecode (ft8 ("120015", 641, "CQ VK9ZZZ QH70", {}), ctx (), t + 2000);
+    QCOMPARE (r.action, ApResult::Action::Pass);
+    QCOMPARE (r.released.size (), 0);                         // niente doppione in Attivita' di banda
+    QCOMPARE (r.closed.size (), 1);
+    QCOMPARE (c.waitingCount (), 0);
+    QCOMPARE (c.totals ().confirmedRepeat, 1);
+    // una risposta PSKReporter dopo non la ristampa
+    QCOMPARE (c.onPskAnswer ({"VK9ZZZ"}, kBand, t + 3000, t + 3000).size (), 0);
+  }
+
+  void qsoExempt ()
+  {
+    ApFilterCore c;
+    qint64 t = 1000000;
+    auto r = c.onDecode (ft8 ("120015", 2210, "IC8TEM JA1XYZ R-15", "a3"), ctx ("JA1XYZ"), t);
+    QCOMPARE (r.action, ApResult::Action::Show);
+    QCOMPARE (r.outcome, ApOutcome::QsoExempt);
+    // suffisso nel corrispondente
+    r = c.onDecode (ft8 ("120045", 2210, "IC8TEM JA1XYZ/P RR73", "a3"), ctx ("JA1XYZ/P"), t + 30000);
+    QCOMPARE (r.outcome, ApOutcome::QsoExempt);
+    // il corrispondente che scrive a un altro: non esente
+    QCOMPARE (c.onDecode (ft8 ("120115", 2210, "W1AW JA1XYZ -05", "a2"), ctx ("JA1XYZ"), t + 60000).action, ApResult::Action::Hold);
+    // un altro che scrive a me mentre sono in QSO: non esente
+    QCOMPARE (c.onDecode (ft8 ("120115", 900, "IC8TEM K1ABC FN42", "a2"), ctx ("JA1XYZ"), t + 60000).action, ApResult::Action::Hold);
+    // senza QSO in corso: non esente
+    QCOMPARE (c.onDecode (ft8 ("120145", 1900, "IC8TEM JA1XYZ R-15", "a3"), ctx (), t + 90000).action, ApResult::Action::Hold);
+    // Hound: la Fox che scrive a me nel messaggio composto
+    QCOMPARE (c.onDecode (ft8 ("120215", 300, "K1ABC RR73; IC8TEM <KH7Z> -08", "a3"), ctx ("KH7Z"), t + 120000).outcome, ApOutcome::QsoExempt);
+    QCOMPARE (c.totals ().qsoExempt, 3);
+  }
+
+  void filterOffShows ()
+  {
+    ApFilterCore c;
+    auto const r = c.onDecode (ft8 ("120015", 640, "CQ VK9ZZZ QH70", "a1"), ctx ({}, false), 1000);
+    QCOMPARE (r.action, ApResult::Action::Show);
+    QCOMPARE (r.outcome, ApOutcome::FilterOff);
+    QCOMPARE (c.totals ().filterOff, 1);
+  }
+
+  void expireToDoubtful ()
+  {
+    ApFilterCore c;
+    qint64 t = 1000000;
+    c.onDecode (ft8 ("120015", 640, "CQ VK9ZZZ QH70", "a1"), ctx (), t);
+    // finestra della ripetizione chiusa, ma PSKReporter non ha ancora risposto: si aspetta
+    QCOMPARE (c.expire (t + 40000).size (), 0);
+    // risposta posteriore senza il mittente: dubbia
+    QCOMPARE (c.onPskAnswer ({"K1ABC"}, kBand, t + 50000, t + 50500).size (), 0);
+    auto const d = c.expire (t + 51000);
+    QCOMPARE (d.size (), 1);
+    QCOMPARE (d.first ().outcome, ApOutcome::Doubtful);
+    QCOMPARE (c.totals ().doubtful, 1);
+    QCOMPARE (c.totals ().waiting, 0);
+    QVERIFY (!c.wantsQuery (kBand));
+  }
+
+  void expireWithoutAnswer ()
+  {
+    ApFilterCore c;
+    qint64 t = 1000000;
+    c.onDecode (ft8 ("120015", 640, "CQ VK9ZZZ QH70", "a1"), ctx (), t);
+    QCOMPARE (c.expire (t + ApFilterCore::kMaxPskWaitMs - 1000).size (), 0);
+    QCOMPARE (c.expire (t + ApFilterCore::kMaxPskWaitMs + 1000).size (), 1);   // PSKReporter mai arrivato
+    // errore di rete: si smette di aspettare PSKReporter, resta solo la finestra della ripetizione
+    ApFilterCore c2;
+    c2.onDecode (ft8 ("120015", 640, "CQ VK9ZZZ QH70", "a1"), ctx (), t);
+    c2.onPskFailed (t + 500);
+    QCOMPARE (c2.expire (t + 20000).size (), 0);
+    QCOMPARE (c2.expire (t + 40000).size (), 1);
+  }
+
+  void hashedOnlyRepeat ()
+  {
+    ApFilterCore c;
+    qint64 t = 1000000;
+    auto const r = c.onDecode (ft8 ("120015", 1990, "W1AW ... -12", "a2"), ctx (), t);
+    QCOMPARE (r.action, ApResult::Action::Hold);
+    QVERIFY (!c.wantsQuery (kBand));                         // niente richiesta: non verificabile
+    QCOMPARE (c.onPskAnswer ({"W1AW"}, kBand, t + 100, t + 200).size (), 0);
+    QCOMPARE (c.expire (t + 40000).size (), 1);
+  }
+
+  void bandChangeStopsPskWait ()
+  {
+    ApFilterCore c;
+    qint64 t = 1000000;
+    c.onDecode (ft8 ("120015", 640, "CQ VK9ZZZ QH70", "a1"), ctx (), t);
+    QCOMPARE (c.onPskAnswer ({"VK9ZZZ"}, "FT8 7074", t + 1000, t + 1000).size (), 0);   // altra banda: non conferma
+    QCOMPARE (c.expire (t + 40000).size (), 1);
+  }
+
+  void byHandAndTrust ()
+  {
+    ApFilterCore c;
+    qint64 t = 1000000;
+    auto const a = c.onDecode (ft8 ("120015", 640, "CQ VK9ZZZ QH70", "a1"), ctx (), t).id;
+    auto const b = c.onDecode (ft8 ("120015", 900, "CQ P5ABC PM38", "a1"), ctx (), t).id;
+    c.onDecode (ft8 ("120045", 1300, "IC8TEM P5ABC PM38", "a2"), ctx (), t + 30000);
+    c.expire (t + 10 * 60 * 1000);
+    QCOMPARE (c.totals ().doubtful, 3);
+    auto rel = c.releaseByHand ({a}, t + 11 * 60 * 1000);
+    QCOMPARE (rel.size (), 1);
+    QCOMPARE (rel.first ().outcome, ApOutcome::ReleasedByHand);
+    QCOMPARE (c.releaseByHand ({a}, t + 11 * 60 * 1000).size (), 0);     // gia' mostrata
+    QCOMPARE (c.totals ().releasedByHand, 1);
+    // fiducia: le prossime del nominativo passano subito
+    c.trust ("P5ABC", t + 12 * 60 * 1000);
+    QVERIFY (c.trusted ("P5ABC/P"));
+    auto const r = c.onDecode (ft8 ("121500", 900, "CQ P5ABC PM38", "a1"), ctx (), t + 13 * 60 * 1000);
+    QCOMPARE (r.outcome, ApOutcome::Trusted);
+    QVERIFY (c.entry (b));
+    QCOMPARE (c.entry (b)->outcome, ApOutcome::Doubtful);               // le dubbie restano tali
+    // fiducia con una trattenuta in attesa: si libera
+    c.onDecode (ft8 ("121515", 1500, "CQ 3Y0Z JD15", "a1"), ctx (), t + 14 * 60 * 1000);
+    QCOMPARE (c.trust ("3Y0Z", t + 14 * 60 * 1000 + 10).size (), 1);
+    QCOMPARE (c.totals ().waiting, 0);
+  }
+
+  void clearKeepsWaiting ()
+  {
+    ApFilterCore c;
+    qint64 t = 1000000;
+    c.onDecode (ft8 ("120015", 640, "CQ VK9ZZZ QH70", "a1"), ctx (), t);
+    c.expire (t + 10 * 60 * 1000);
+    c.onDecode (ft8 ("121015", 640, "CQ 3Y0Z JD15", "a2"), ctx (), t + 10 * 60 * 1000);
+    auto const rev = c.revision ();
+    c.clearStats ();
+    QVERIFY (c.revision () != rev);
+    QCOMPARE (c.totals ().total, 1);
+    QCOMPARE (c.totals ().waiting, 1);
+    QCOMPARE (c.totals ().doubtful, 0);
+    QCOMPARE (c.listed ().size (), 1);
+    QCOMPARE (c.perTag ().value ("FT8 a2").waiting, 1);
+  }
+
+  void countsAddUp ()
+  {
+    ApFilterCore c;
+    qint64 t = 1000000;
+    c.onPskAnswer ({"EA8ZZ"}, kBand, t, t);
+    for (int i = 0; i < 40; ++i)
+      {
+        auto const utc = QString::asprintf ("12%02d%02d", i / 4, (i % 4) * 15);
+        c.onDecode (ft8 (utc, 300 + 50 * i, QStringLiteral ("CQ ZL%1QQ RF80").arg (i % 7), i % 3 ? "a1" : "a2"), ctx (), t + i * 15000);
+        if (i % 5 == 0) c.onDecode (ft8 (utc, 100, "CQ EA8ZZ IL18", "a1"), ctx (), t + i * 15000);
+        c.expire (t + i * 15000);
+      }
+    auto const s = c.totals ();
+    QCOMPARE (s.total, s.shownActive + s.confirmedPsk + s.confirmedRepeat + s.qsoExempt + s.trusted + s.filterOff
+              + s.waiting + s.doubtful + s.releasedByHand);
+    int perTagTotal = 0;
+    for (auto const& v : c.perTag ()) perTagTotal += v.total;
+    QCOMPARE (perTagTotal, s.total);
+    QVERIFY (c.listed ().size () <= ApFilterCore::kMaxListed);
+  }
+
+  void listBounded ()
+  {
+    ApFilterCore c;
+    qint64 t = 1000000;
+    for (int i = 0; i < ApFilterCore::kMaxListed + 50; ++i)
+      {
+        c.onDecode (ft8 (QString::number (100000 + i), 300, QStringLiteral ("CQ K%1AA FN42").arg (i), "a1"), ctx (), t);
+        t += 15000;
+        c.expire (t + 10 * 60 * 1000);
+      }
+    QVERIFY (c.listed ().size () <= ApFilterCore::kMaxListed);
+  }
+};
+
+QTEST_MAIN (TestNbmApFilter)
+#include "test_nbm_ap_filter.moc"

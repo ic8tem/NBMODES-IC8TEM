@@ -1,0 +1,99 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (5/12, filtro a priori): richiesta IC8TEM. Le decodifiche a priori (a1..a9, q1..q3) prima di essere
+// mostrate devono essere confermate da PSKReporter (mittente attivo negli ultimi 5 minuti nella banda) o dalla
+// ripetizione dello stesso messaggio in un periodo successivo; fino ad allora vanno solo in ALL.TXT e non
+// arrivano ad Attivita' di banda, Frequenza Rx, auto-sequenza, Auto CQ, Multi Answer, elenchi dei DX sentiti e spot.
+// Esenti: i messaggi del corrispondente del QSO in corso indirizzati a me. Voce di menu Vista «Benchmark a priori».
+// Ogni decisione nel registro dettagliato (righe "AP-filtro").
+#include "mainwindow.h"
+#include "ui_mainwindow.h"
+#include "Logger.hpp"
+#include "widgets/NbmApBenchmark.hpp"
+#include "widgets/NbmApPskQuery.hpp"
+
+#include <QAction>
+#include <QDateTime>
+#include <QMenu>
+#include <QTimer>
+
+void MainWindow::nbmApFilterSetup ()
+{
+  if (m_nbmApf) return;
+  m_nbmApf = new nbm::ApFilterService {&m_network_manager, m_settings, this, this};
+  m_nbmApf->context = [this] {
+      nbm::ApContext c;
+      c.myCall = m_config.my_callsign ();
+      c.dxCall = m_hisCall;
+      return c;
+    };
+  connect (m_nbmApf, &nbm::ApFilterService::released, this, [this] (nbm::ApEntry e, QString mark) {nbmApShowReleased (e, mark);});
+  auto * act = new QAction {tr ("A-priori benchmark"), this};
+  act->setObjectName (QStringLiteral ("nbmApBenchmarkAction"));
+  act->setToolTip (tr ("Statistics of the a-priori decodes (a1…a9, q1…q3), doubtful decodes and the a-priori filter switch"));
+  connect (act, &QAction::triggered, this, [this] {m_nbmApf->openWindow ();});
+  ui->menuView->addSeparator ();
+  ui->menuView->addAction (act);
+
+  // prova (NBM_TEST_GUI + NBM_TEST_APBENCH=<png>): dati finti, finestra aperta e fotografata; alcune righe
+  // confermate finte vanno in Attivita' di banda per vedere le marche
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_TEST_APBENCH"))
+    {
+      QTimer::singleShot (6000, this, [this] {
+          m_nbmApf->fillTestData (QDateTime::currentMSecsSinceEpoch ());
+          for (auto const& e : m_nbmApf->core ().listed ())
+            {
+              if (e.outcome == nbm::ApOutcome::ConfirmedRepeat) nbmApShowReleased (e, QStringLiteral ("[RIP]"));
+              if (e.outcome == nbm::ApOutcome::ReleasedByHand) nbmApShowReleased (e, QStringLiteral ("[MAN]"));
+            }
+          m_nbmApf->openWindow ();
+          QTimer::singleShot (1500, this, [this] {
+              auto const png = qEnvironmentVariable ("NBM_TEST_APBENCH");
+              bool const ok = m_nbmApf->grabWindow (png);
+              LOG_INFO ("AP-filtro: prova NBM_TEST_APBENCH, finestra fotografata in " << png << (ok ? "" : " (ERRORE)"));
+              for (auto const& l : ui->decodedTextBrowser->toPlainText ().split ('\n').mid (0, 6))
+                LOG_INFO ("AP-filtro: prova NBM_TEST_APBENCH, Attivita' di banda: " << l);
+            });
+        });
+    }
+}
+
+bool MainWindow::nbmApFilterHold (QString const& line, DecodedText const& dt, DecodeOperatingContext const& ctx, bool late)
+{
+  if (!m_nbmApf || ctx.diskData) return false;   // i file .wav riletti non passano dal filtro
+  auto l = line;
+  while (l.endsWith ('\n') || l.endsWith ('\r') || l.endsWith (' ')) l.chop (1);
+  nbm::ApDecode d;
+  d.line = l;
+  d.tag = nbm::apTagOf (l);
+  d.utc = l.section (' ', 0, 0, QString::SectionSkipEmpty);
+  d.mode = ctx.mode;
+  d.message = dt.message ();
+  d.freq = dt.frequencyOffset ();
+  d.snr = dt.snr ();
+  d.periodS = qMax (1, int (ctx.trPeriod + 0.5));
+  d.band = nbm::ApPskQuery::bandKey (ctx.periodFrequency, ctx.mode);
+  return m_nbmApf->check (d, ctx.periodFrequency, late);
+}
+
+void MainWindow::nbmApShowReleased (nbm::ApEntry const& e, QString const& mark)
+{
+  if (e.d.mode != m_mode)
+    {
+      LOG_INFO ("AP-filtro: confermata ma non mostrata, il modo e' cambiato: " << e.d.line.simplified ());
+      return;
+    }
+  // la riga originale (ora del suo periodo, marca AP visibile) con la marca della conferma in fondo
+  DecodedText const dt {e.d.line + QStringLiteral ("  ") + mark};
+  // gli stessi filtri delle righe normali (lista nera/bianca, continenti, gia' lavorati, Filtri)
+  auto const f = decodeFilterDecision (dt, false, nullptr);
+  if (!f.continueProcessing || f.filtered || (m_nbmFilter.enabled && m_nbmFilter.forDecodes && !nbmFilterAccepts (dt)))
+    {
+      LOG_INFO ("AP-filtro: confermata ma nascosta dai filtri: " << e.d.line.simplified ());
+      return;
+    }
+  ui->decodedTextBrowser->displayDecodedText (dt, m_config.my_callsign (), m_mode, m_config.DXCC (),
+                                              m_logBook, m_currentBandPeriod, m_config.ppfx ());
+  if (nbmLateShowRight (dt))
+    ui->decodedTextBrowser2->displayDecodedText (dt, m_config.my_callsign (), m_mode, m_config.DXCC (),
+                                                 m_logBook, nominalRxBand (), m_config.ppfx ());
+}

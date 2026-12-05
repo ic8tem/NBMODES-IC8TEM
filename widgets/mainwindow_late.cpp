@@ -374,6 +374,12 @@ void MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines,
             LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): per me, nascosta dai filtri solo in Attivita' di banda: " << l.toStdString ());
           }
       }
+      // IC8TEM-Claude (5/12, filtro a priori): riga tardiva a priori non ancora confermata: solo ALL.TXT
+      if (nbmApFilterHold (l + " L", DecodedText {l}, currentDecodeOperatingContext (), true))
+        {
+          write_all ("Rx", l + " L");
+          continue;
+        }
       ++added;
       ++m_nbmLateAdded;
       // #9: validazione su richiesta (solo conferma, mai auto-sequenza): accoda il mittente della riga tardiva.

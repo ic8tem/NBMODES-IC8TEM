@@ -139,6 +139,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 //--------------------------------------------------------------- MainWindow
 namespace nbm {class PskHeard; class PskValidate; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch; class KstChat; class KstDialog; struct KstUser; struct KstStationRow;}
 namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class DxSummit;}
+namespace nbm {class ApFilterService; struct ApEntry;}   // IC8TEM-Claude (5/12, filtro a priori)
 namespace Ui {
 class MainWindow;
 }
@@ -1659,6 +1660,11 @@ private:
   void nbmLateNoteDecode (QString const& message);
   bool nbmLatePlausible (QString const& message, QString * why);
   void nbmLateIngest (QString const& utc, QStringList const& rawLines, QString const& src, qint64 ms);
+  // IC8TEM-Claude (5/12, filtro a priori): decodifiche a priori confermate da PSKReporter o dalla ripetizione
+  void nbmApFilterSetup ();
+  bool nbmApFilterHold (QString const& line, DecodedText const& dt, DecodeOperatingContext const& ctx, bool late);
+  void nbmApShowReleased (nbm::ApEntry const& e, QString const& mark);
+  nbm::ApFilterService * m_nbmApf {nullptr};
   void nbmSdrAngelFailed (QStringList const& lines, QString const& logPath);   // G4 popup 9
   QPointer<QDialog> m_nbmAngelDlg;
   std::unique_ptr<nbm::LiveTropoData> m_nbmLt;

@@ -22,6 +22,11 @@ namespace nbm
   // appende "(W)"/"(M)" vicino al pallino LoTW. Resta 0 se la doppia passata è spenta.
   char& decodeSourceMark ();
 
+  // IC8TEM-Claude (5/12, filtro a priori): ora dell'ultima richiesta a retrieve.pskreporter.info di qualunque
+  // funzione del programma (C8, #9, filtro a priori), per non mandarne due a ridosso
+  qint64 pskLastRequestMs ();
+  void pskNoteRequest (qint64 nowMs);
+
   // estrae i receiverCallsign dalla risposta XML di retrieve.pskreporter.info
   QSet<QString> parsePskReceivers (QByteArray const& xml);
 
