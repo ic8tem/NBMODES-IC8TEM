@@ -1103,7 +1103,7 @@
     <message>
         <location filename="../Configuration.cpp" line="2819"/>
         <source>Rig split operation</source>
-        <translation>电台异频操作</translation>
+        <translation>无线电设备 异频操作</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2820"/>
@@ -2508,7 +2508,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="452"/>
         <source>Wanted (W&amp;P)</source>
-        <translation>需要的 (W&amp;P)</translation>
+        <translation>需求 (W&amp;P)</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="453"/>
@@ -5898,7 +5898,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="977"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase right window. Double-click to erase both windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;擦除接收信息窗口. 双击可擦除波段活动窗口和接收信息窗口.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;擦除接收频率窗口. 双击可擦除波段活动窗口和接收频率窗口.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="980"/>
@@ -6432,7 +6432,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1210"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Wait &amp;amp; Call On/Off. Right-click to clear the DX Call box.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切换等待 &amp;amp; 呼叫 启用/停用. 右键单击清除DX呼叫框.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;切换 Wait &amp;amp; Call 启用/停用. 右键单击清除 DX 呼号框.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1365"/>
@@ -7394,12 +7394,12 @@ RR73 信息仅在您有理由相信不需要重复信息时才应使用</transla
     <message>
         <location filename="../widgets/mainwindow.ui" line="2504"/>
         <source>Generate standard messages for minimal QSO</source>
-        <translation>生成最简通联的标准信息</translation>
+        <translation>生成最简通联的标准消息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2507"/>
         <source>Generate Std Msgs</source>
-        <translation>生成标准信息</translation>
+        <translation>生成标准消息</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2568"/>
@@ -7793,7 +7793,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4499"/>
         <source>Band Hopping</source>
-        <translation>切换波段</translation>
+        <translation>波段跳跃</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4508"/>
@@ -8052,7 +8052,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5305"/>
         <source>View</source>
-        <translation>显示</translation>
+        <translation>视图</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5326"/>
@@ -9329,7 +9329,7 @@ Double-click to reset to the standard 73 message</source>
         <location filename="../widgets/mainwindow.cpp" line="1428"/>
         <location filename="../widgets/mainwindow.cpp" line="2604"/>
         <source>Error Writing WAV File</source>
-        <translation>写入 WAV 文件时错误</translation>
+        <translation>写入 WAV 文件时出错</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1551"/>
@@ -10725,12 +10725,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12127"/>
         <source>Wait and Call</source>
-        <translation>等待后呼叫</translation>
+        <translation>Wait and Call</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12129"/>
         <source>Lookup DX call</source>
-        <translation>查询 DX 呼号</translation>
+        <translation>查找 DX 呼号</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12130"/>
@@ -10825,7 +10825,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12151"/>
         <source>Toggle FT8 hound mode. Right-click to toggle SuperFox mode.</source>
-        <translation>切换 FT8 猎犬模式。右键单击切换超级狐狸模式。</translation>
+        <translation>切换 FT8 猎犬模式。右键单击切换 SuperFox 模式。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12153"/>
@@ -10835,7 +10835,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12154"/>
         <source>Switches between standard messages, Fox queue, and band hopping pages. Press 1, 2, or 3 while focused to select a page.</source>
-        <translation>在标准消息、狐狸队列和跳频段页面之间切换。获得焦点时按 1、2 或 3 选择页面。</translation>
+        <translation>在标准消息、狐狸队列和波段跳跃页面之间切换。获得焦点时按 1、2 或 3 选择页面。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12164"/>
@@ -10854,7 +10854,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3635"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4410"/>
         <source>Band hopping</source>
-        <translation>频段跳换</translation>
+        <translation>波段跳跃</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12167"/>
@@ -10869,7 +10869,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12169"/>
         <source>Band hopping page</source>
-        <translation>频段跳换页面</translation>
+        <translation>波段跳跃页面</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12170"/>
@@ -11331,7 +11331,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="767"/>
         <source>Clear the Band activity window (the decodes stay in ALL.TXT)</source>
-        <translation>清除频段活动窗口（解码仍保留在 ALL.TXT 中）</translation>
+        <translation>清除波段活动窗口（解码仍保留在 ALL.TXT 中）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="768"/>
@@ -11342,7 +11342,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="781"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4563"/>
         <source>Band activity</source>
-        <translation>频段活动</translation>
+        <translation>波段活动</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="846"/>
@@ -11567,7 +11567,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1551"/>
         <source>DXCC, grid and continent filters on Band activity (filtered lines stay in ALL.TXT)</source>
-        <translation>频段活动的 DXCC、网格和大洲过滤器（被过滤的行仍保留在 ALL.TXT 中）</translation>
+        <translation>波段活动的 DXCC、网格和大洲过滤器（被过滤的行仍保留在 ALL.TXT 中）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1558"/>
@@ -12271,7 +12271,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2917"/>
         <source>Do not show the decodes containing my call in Band activity</source>
-        <translation>不在频段活动中显示包含我的呼号的解码</translation>
+        <translation>不在波段活动中显示包含我的呼号的解码</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2918"/>
@@ -12992,7 +12992,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4419"/>
         <source>Band hopping active</source>
-        <translation>频段跳换已启用</translation>
+        <translation>波段跳跃已启用</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4441"/>
@@ -13679,7 +13679,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5775"/>
         <source>check the model in Settings › Radio before OK</source>
-        <translation>请在点击 OK 前于 设置 › 电台 中检查型号</translation>
+        <translation>请在点击“确定”前于 设置 › 电台 中检查型号</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5775"/>
@@ -13805,7 +13805,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5939"/>
         <source>Settings will now open with the imported values already filled in (%1). Check them and press OK to keep them, Cancel to discard them. MSHV-IC8TEM&apos;s files have not been changed.</source>
-        <translation>现在将打开设置，导入的值已预先填好 (%1)。请检查，按 OK 保留，按 取消 放弃。MSHV-IC8TEM 的文件未被修改。</translation>
+        <translation>现在将打开设置，导入的值已预先填好 (%1)。请检查，按“确定”保留，按“取消”放弃。MSHV-IC8TEM 的文件未被修改。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5977"/>
@@ -15105,7 +15105,7 @@ UDP 服务器 %2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="150"/>
         <source>Band hopping has no selected frequencies.</source>
-        <translation>跳频没有选择任何频率。</translation>
+        <translation>波段跳跃没有选择任何频率。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="209"/>
@@ -15213,9 +15213,9 @@ UDP 服务器 %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+C    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;循环切换 CQ 应答模式&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+D    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;在 QSO 频率上重新解码&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;完整解码（两个窗口）&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;开启 TX 偶数/第一时隙&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;关闭 TX 偶数/第一时隙&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;清除&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;开启 发射偶数/第一&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;关闭 发射偶数/第一&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;擦除&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;编辑自由文本消息框&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;生成标准消息&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;停止发射&lt;/td&gt;&lt;/tr&gt;
@@ -15225,7 +15225,7 @@ UDP 服务器 %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;切换 &quot;启用发射&quot;&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;打开 .wav 文件&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;更换操作员&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;打开 &quot;记录 QSO&quot; 窗口&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;打开 &quot;记录通联&quot; 窗口&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+R   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;将 Tx4 消息设为 RRR（FT4 中不可用）&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;将 Tx4 消息设为 RR73&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;刷新活动电台窗口&lt;/td&gt;&lt;/tr&gt;
@@ -15410,7 +15410,7 @@ UDP 服务器 %2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Tx 偶数/第一时隙：&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;发射偶数/第一：&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;右键单击&lt;/b&gt; 切换复选框的启用/禁用。&lt;br/&gt;
         Fox 和 Hound 模式会锁定所需的时序。
     &lt;/td&gt;
@@ -15419,17 +15419,17 @@ UDP 服务器 %2:%3</translation>
     &lt;td align=&quot;right&quot;&gt;启用发射按钮：&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;单击&lt;/b&gt; 开启/关闭自动发射模式。&lt;br/&gt;
         &lt;b&gt;右键单击&lt;/b&gt; 开启/关闭 Wait &amp; Pounce（需先选择&lt;br/&gt;
-        除 CQ: None 以外的任一 CQ 应答模式）。
+        除 CQ: 无 以外的任一 CQ 应答模式）。
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;清除按钮：&lt;/td&gt;
-    &lt;td&gt;&lt;b&gt;单击&lt;/b&gt; 清除 Rx 频率窗口。&lt;br/&gt;
-        &lt;b&gt;双击&lt;/b&gt; 清除 Rx 频率和频段活动窗口。&lt;br/&gt;
-        如果勾选了 &lt;b&gt;清除按钮替代行为&lt;/b&gt;：&lt;br/&gt;
-        &lt;b&gt;单击&lt;/b&gt; 清除频段活动窗口。&lt;br/&gt;
-        &lt;b&gt;右键单击&lt;/b&gt; 清除 Rx 频率窗口。&lt;br/&gt;
-        &lt;b&gt;双击&lt;/b&gt; 清除 Rx 频率和频段活动窗口。
+    &lt;td align=&quot;right&quot;&gt;擦除按钮：&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;单击&lt;/b&gt; 擦除接收频率窗口。&lt;br/&gt;
+        &lt;b&gt;双击&lt;/b&gt; 擦除接收频率和波段活动窗口。&lt;br/&gt;
+        如果勾选了 &lt;b&gt;备用擦除按钮行为&lt;/b&gt;：&lt;br/&gt;
+        &lt;b&gt;单击&lt;/b&gt; 擦除波段活动窗口。&lt;br/&gt;
+        &lt;b&gt;右键单击&lt;/b&gt; 擦除接收频率窗口。&lt;br/&gt;
+        &lt;b&gt;双击&lt;/b&gt; 擦除接收频率和波段活动窗口。
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
@@ -15566,7 +15566,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="896"/>
         <source>Enable a selection category in Settings &gt; Advanced &gt; Best S+P.</source>
-        <translation>请在 设置 &gt; 高级 &gt; Best S+P 中启用一个选择类别。</translation>
+        <translation>请在 设置 &gt; 高级设置 &gt; 最佳 S+P 中启用一个选择类别。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="902"/>
@@ -15747,7 +15747,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation>解码完成后，先选择新的 DXCC 实体，然后选择本频段未通联过的呼号。请在开始 QSO 之前启用，且 Wait &amp; Call 和 Wait &amp; Pounce 均未激活。激活其中任何一个都会取消 Best S+P；直接回复照常进行。调整 Rx 和 Tx 音频频率不会解除启用状态。在 设置 &gt; 高级 &gt; Best S+P 中配置选择方式。高亮颜色、已启用的规则和规则顺序不影响选择。已通联判断遵循 颜色 中的 &apos;按模式突出显示&apos; 和 &apos;包括额外的 WAE 实体&apos;。启用状态两分钟后超时。</translation>
+        <translation>解码完成后，先选择新的 DXCC 实体，然后选择本频段未通联过的呼号。请在开始 QSO 之前启用，且 Wait &amp; Call 和 Wait &amp; Pounce 均未激活。激活其中任何一个都会取消 Best S+P；直接回复照常进行。调整 Rx 和 Tx 音频频率不会解除启用状态。在 设置 &gt; 高级设置 &gt; 最佳 S+P 中配置选择方式。高亮颜色、已启用的规则和规则顺序不影响选择。已通联判断遵循 颜色 中的 &apos;按模式突出显示&apos; 和 &apos;包括额外的 WAE 实体&apos;。启用状态两分钟后超时。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="914"/>
@@ -16441,17 +16441,17 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../WFPalette.cpp" line="79"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; too many colors.</source>
-        <translation>读取瀑布调色板文件时错误 &quot;%1:%2&quot; 太多颜色.</translation>
+        <translation>读取瀑布调色板文件时出错 &quot;%1:%2&quot; 太多颜色.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="85"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; invalid triplet.</source>
-        <translation>读取瀑布调色板文件时错误 &quot;%1:%2&quot; 无效的三元组.</translation>
+        <translation>读取瀑布调色板文件时出错 &quot;%1:%2&quot; 无效的三元组.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="97"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; invalid color.</source>
-        <translation>读取瀑布调色板文件时错误 &quot;%1:%2&quot; 无效的颜色.</translation>
+        <translation>读取瀑布调色板文件时出错 &quot;%1:%2&quot; 无效的颜色.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="105"/>
@@ -18811,12 +18811,12 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="335"/>
         <source>Show outgoing transmitted messages in the Rx frequency window.</source>
-        <translation>在接收信息窗口中显示已发射的信息.</translation>
+        <translation>在接收频率窗口中显示已发射的信息.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="338"/>
         <source>&amp;Tx messages to Rx frequency window</source>
-        <translation>发出讯息在接收信息窗口显示(&amp;T)</translation>
+        <translation>发出讯息在接收频率窗口显示(&amp;T)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="241"/>
@@ -18846,7 +18846,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="298"/>
         <source>Set the font characteristics for the Band Activity and Rx Frequency areas.</source>
-        <translation>设置波段活动和接收信息窗口的字体.</translation>
+        <translation>设置波段活动和接收频率窗口的字体.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="301"/>
@@ -19805,7 +19805,7 @@ both here.</source>
     <message>
         <location filename="../Configuration.ui" line="671"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase Band Activity and Rx frequency windows after band change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;频段改变后擦除频段活动和接收频率窗口.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;频段改变后擦除波段活动和接收频率窗口.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="674"/>
@@ -20079,7 +20079,7 @@ Click, SHIFT+Click and, CRTL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="2509"/>
         <source>The program will pop up a partially completed Log QSO dialog when you send a 73 or free text message.</source>
-        <translation>当您发送73或自定义文字时,程序将弹出一个部分完成的日志通联对话框.</translation>
+        <translation>当您发送73或自定义文字时,程序将弹出一个部分完成的“记录通联”对话框.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2512"/>
@@ -20997,7 +20997,7 @@ Right click for insert and delete options.</source>
         <location filename="../Configuration.ui" line="2715"/>
         <location filename="../Configuration.ui" line="2934"/>
         <source>This address is for PSK Reporter. Enable PSK Reporter spotting above. Enter your receiving application&apos;s address here, or leave this field blank.</source>
-        <translation>此地址属于 PSK Reporter。请在上方启用 PSK Reporter 报告。在此输入你的接收应用程序地址，或将此栏留空。</translation>
+        <translation>此地址属于 PSK Reporter。请在上方勾选“启用 PSK Reporter 上报”。在此输入你的接收应用程序地址，或将此栏留空。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2750"/>
@@ -21764,12 +21764,12 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="5539"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;过滤器仅用于等待和突袭 (Wait and Pounce)、CQ: 第一个 等 (仍显示所有消息)。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;过滤器仅用于 Wait and Pounce、CQ: 第一个 等 (仍显示所有消息)。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5542"/>
         <source>Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed)</source>
-        <translation>过滤器仅用于等待和突袭 (Wait and Pounce)、CQ: 第一个 等 (仍显示所有消息)</translation>
+        <translation>过滤器仅用于 Wait and Pounce、CQ: 第一个 等 (仍显示所有消息)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5645"/>
@@ -22147,7 +22147,7 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmHunt.cpp" line="179"/>
         <location filename="../widgets/NbmHunt.cpp" line="183"/>
         <source>Hunt W&amp;P+</source>
-        <translation>追猎 W&amp;P+</translation>
+        <translation>猎取 W&amp;P+</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="186"/>
@@ -22464,7 +22464,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="61"/>
         <source>Multi Answer Auto Seq protocol of MSHV (LZ2HV) with the slot unlock of MSHV-IC8TEM</source>
-        <translation>MSHV (LZ2HV) 的 Multi Answer Auto Seq 协议，带 MSHV-IC8TEM 的时隙解锁</translation>
+        <translation>MSHV (LZ2HV) 的 Multi Answer 自动序列协议，带 MSHV-IC8TEM 的时隙解锁</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="89"/>
@@ -23094,12 +23094,12 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Rig</source>
-        <translation>电台</translation>
+        <translation>无线电设备</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Fake It</source>
-        <translation>模拟</translation>
+        <translation>软件虚拟</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
@@ -23419,15 +23419,15 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
         <location filename="../widgets/NbmSettingsImport.cpp" line="1196"/>
         <source>The chosen values will be filled in Settings: press &quot;Open settings&quot;, check them and press OK to keep them (Cancel or &quot;Later&quot; discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
-        <translation>所选的值将填入设置中：按“打开设置”，检查后按 OK 保留（取消或“稍后”则放弃）。
-按 OK 时电台会重新连接：发射前请检查 PTT。</translation>
+        <translation>所选的值将填入设置中：按“打开设置”，检查后按“确定”保留（取消或“稍后”则放弃）。
+按“确定”时电台会重新连接：发射前请检查 PTT。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1197"/>
         <source>Settings opens now with the chosen values filled in: check them and press OK to keep them (Cancel discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
-        <translation>设置窗口现在打开，所选的值已填入：检查后按 OK 保留（取消则放弃）。
-按 OK 时电台会重新连接：发射前请检查 PTT。</translation>
+        <translation>设置窗口现在打开，所选的值已填入：检查后按“确定”保留（取消则放弃）。
+按“确定”时电台会重新连接：发射前请检查 PTT。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1200"/>
@@ -23524,7 +23524,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="297"/>
         <source>underlined orange = in the band hopping rotation</source>
-        <translation>橙色下划线 = 在波段跳频轮换中</translation>
+        <translation>橙色下划线 = 在波段跳跃轮换中</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="304"/>
