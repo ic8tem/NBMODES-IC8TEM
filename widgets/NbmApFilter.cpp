@@ -379,6 +379,9 @@ namespace nbm
       };
 
     if (!ctx.filterOn) return shown (ApOutcome::FilterOff, QStringLiteral ("filtro spento"));
+    // IC8TEM-Claude (5/12, soglia a priori): sopra la soglia la a priori si mostra subito, come col filtro spento
+    if (d.snr >= ctx.holdBelowSnr)
+      return shown (ApOutcome::FilterOff, QStringLiteral ("%1 dB, non piu' debole della soglia di %2 dB").arg (d.snr).arg (ctx.holdBelowSnr));
 
     auto const my = apBaseCall (ctx.myCall);
     auto const dx = apBaseCall (ctx.dxCall);

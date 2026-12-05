@@ -108,6 +108,9 @@ namespace nbm
     // bersaglio della MA): anche le loro risposte indirizzate a me non si trattengono
     QStringList qsoCalls;
     bool filterOn {true};
+    // IC8TEM-Claude (5/12, soglia a priori): si trattengono solo le a priori piu' deboli di questa soglia (dB);
+    // 100 = tutte (prove automatiche). Il programma usa NBM/ApFilter/HoldBelowSnr, predefinito -22.
+    int holdBelowSnr {100};
   };
 
   struct ApEntry

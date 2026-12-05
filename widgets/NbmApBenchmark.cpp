@@ -69,6 +69,22 @@ namespace nbm
                               "active on PSKReporter or the same message is decoded again; it is then shown with a mark "
                               "([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once."));
     v->addWidget (enabled_);
+    {
+      // IC8TEM-Claude (5/12, soglia a priori): si trattengono solo le a priori piu' deboli della soglia (predefinita -22 dB)
+      auto * row = new QHBoxLayout;
+      auto * lab = new QLabel {tr ("Hold only a-priori decodes weaker than"), this};
+      holdBelow_ = new QSpinBox {this};
+      holdBelow_->setRange (-30, 30);
+      holdBelow_->setSuffix (QStringLiteral (" dB"));
+      holdBelow_->setValue (-22);
+      holdBelow_->setToolTip (tr ("A-priori decodes at this level or stronger are shown at once; weaker ones wait for "
+                                  "PSKReporter or the repeat. 30 dB = hold them all."));
+      row->addWidget (lab);
+      row->addWidget (holdBelow_);
+      row->addStretch (1);
+      v->addLayout (row);
+      connect (holdBelow_, QOverload<int>::of (&QSpinBox::valueChanged), this, &ApBenchmark::thresholdChanged);
+    }
 
     auto * statsBox = new QGroupBox {tr ("Statistics since start"), this};
     auto * sv = new QVBoxLayout {statsBox};
@@ -141,6 +157,12 @@ namespace nbm
     return out;
   }
 
+  void ApBenchmark::setThreshold (int db)
+  {
+    QSignalBlocker b {holdBelow_};
+    holdBelow_->setValue (db);
+  }
+
   void ApBenchmark::refresh (ApFilterCore const& core, ApPskStatus const& psk, bool filterOn, qint64 nowMs)
   {
     if (!timer_->isActive ()) timer_->start ();
@@ -164,7 +186,7 @@ namespace nbm
                  tr ("Doubtful (never confirmed)"), QStringLiteral ("<b>%1</b>").arg (pct (t.doubtful, t.total)));
     html += row (tr ("Shown by hand"), QString::number (t.releasedByHand),
                  tr ("Trusted calls"), pct (t.trusted, t.total));
-    html += row (tr ("Shown with the filter off"), QString::number (t.filterOff), QString {}, QString {});
+    html += row (tr ("Shown at once (filter off or above the level)"), QString::number (t.filterOff), QString {}, QString {});
     html += QStringLiteral ("</table>");
     totals_->setText (html);
 
@@ -250,6 +272,7 @@ namespace nbm
     , refresh_ {new QTimer {this}}
   {
     enabled_ = !settings_ || settings_->value (QStringLiteral ("NBM/ApFilter/Enabled"), true).toBool ();
+    holdBelow_ = settings_ ? settings_->value (QStringLiteral ("NBM/ApFilter/HoldBelowSnr"), -22).toInt () : -22;
     setApFilterEnabled (enabled_);
     refresh_->setSingleShot (true);
     refresh_->setInterval (400);
@@ -289,6 +312,15 @@ namespace nbm
     refreshWindow ();
   }
 
+  void ApFilterService::setHoldBelow (int db)
+  {
+    if (db == holdBelow_) return;
+    holdBelow_ = db;
+    if (settings_) settings_->setValue (QStringLiteral ("NBM/ApFilter/HoldBelowSnr"), db);
+    LOG_INFO ("AP-filtro: si trattengono solo le a priori sotto " << db << " dB");
+    refreshWindow ();
+  }
+
   void ApFilterService::emitReleased (QList<ApEntry> const& list, QString const& mark, QString const& why)
   {
     for (auto const& e : list)
@@ -304,6 +336,7 @@ namespace nbm
   {
     auto ctx = context ? context () : ApContext {};
     ctx.filterOn = enabled_;
+    ctx.holdBelowSnr = holdBelow_;
     qint64 const now = QDateTime::currentMSecsSinceEpoch ();
     dialHz_ = dialHz;
     mode_ = d.mode;
@@ -366,6 +399,8 @@ namespace nbm
       {
         window_ = new ApBenchmark {windowParent_};
         connect (window_.data (), &ApBenchmark::filterToggled, this, &ApFilterService::setEnabled);
+        connect (window_.data (), &ApBenchmark::thresholdChanged, this, &ApFilterService::setHoldBelow);
+        window_->setThreshold (holdBelow_);
         connect (window_.data (), &ApBenchmark::refreshRequested, this, &ApFilterService::refreshWindow);
         connect (window_.data (), &ApBenchmark::clearRequested, this, [this] {
             core_.clearStats ();

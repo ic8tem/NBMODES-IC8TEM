@@ -23754,8 +23754,16 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="159"/>
-        <source>Shown with the filter off</source>
-        <translation>Mostrate col filtro spento</translation>
+        <source>Shown at once (filter off or above the level)</source>
+        <translation>Mostrate subito (filtro spento o sopra la soglia)</translation>
+    </message>
+    <message>
+        <source>Hold only a-priori decodes weaker than</source>
+        <translation>Trattieni solo le decodifiche a priori più deboli di</translation>
+    </message>
+    <message>
+        <source>A-priori decodes at this level or stronger are shown at once; weaker ones wait for PSKReporter or the repeat. 30 dB = hold them all.</source>
+        <translation>Le decodifiche a priori a questo livello o più forti si mostrano subito; quelle più deboli aspettano PSKReporter o la ripetizione. 30 dB = trattienile tutte.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="176"/>

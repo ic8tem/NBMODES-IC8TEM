@@ -12,6 +12,7 @@
 #include <QString>
 #include <QStringList>
 #include <QDialog>
+#include <QSpinBox>
 #include <functional>
 
 #include "NbmApFilter.hpp"
@@ -35,6 +36,8 @@ namespace nbm
     void refresh (ApFilterCore const& core, ApPskStatus const& psk, bool filterOn, qint64 nowMs);
 
     Q_SIGNAL void filterToggled (bool on);
+    Q_SIGNAL void thresholdChanged (int db);   // IC8TEM-Claude (5/12, soglia a priori)
+    void setThreshold (int db);
     Q_SIGNAL void showRequested (QList<quint64> ids);
     Q_SIGNAL void trustRequested (QList<quint64> ids);
     Q_SIGNAL void clearRequested ();
@@ -44,6 +47,7 @@ namespace nbm
     QList<quint64> selectedIds () const;
     QCheckBox * enabled_;
     QCheckBox * onlyOpen_;
+    QSpinBox * holdBelow_ {nullptr};
     QLabel * totals_;
     QLabel * psk_;
     QLabel * trusted_;
@@ -97,6 +101,10 @@ namespace nbm
     qint64 dialHz_ {0};
     QString mode_;
     QString band_;
+    int holdBelow_ {-22};   // IC8TEM-Claude (5/12, soglia a priori): NBM/ApFilter/HoldBelowSnr
+  public:
+    void setHoldBelow (int db);
+  private:
     bool enabled_ {true};
     bool fakeStatus_ {false};
     ApPskStatus fake_;
