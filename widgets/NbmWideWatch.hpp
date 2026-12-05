@@ -4,11 +4,15 @@
 // canale I/Q a 12 kHz; a fine periodo i canali vanno in fila al decoder FT8 di MSHV (uno solo,
 // per non moltiplicare la RAM). Le stazioni nuove (DXCC) e chi chiama CQ con prefisso raro sono
 // in evidenza; doppio clic = porta la radio su quella frequenza.
+// IC8TEM-Claude (5/12, T3 multimodo): ogni canale puo' avere piu' modi (FT8+FT4, anche FT2); ogni coppia
+// canale/modo ha la sua corsia con il suo periodo, i periodi finiti vanno nella stessa coda e il motore
+// cambia modo in MSHV a ogni periodo. Costo = somma dei canali per modo (misura T3 in REQUISITI).
 #ifndef NBM_WIDE_WATCH_HPP
 #define NBM_WIDE_WATCH_HPP
 
 #include <QPointer>
 #include <QQueue>
+#include <QStringList>
 #include <QVector>
 #include <QWidget>
 #include <functional>
@@ -34,6 +38,9 @@ namespace nbm
     QList<double> dialsHz () const {return dials_;}
     void setDialsHz (QList<double> const&);
     QString mode () const {return mode_;}
+    // IC8TEM-Claude (5/12, T3 multimodo): modi di ogni canale (stesso ordine di dialsHz), es. {"FT8","FT4"}
+    QList<QStringList> channelModes () const {return chanModes_;}
+    // (lettura e scrittura dell'elenco, periodi per modo: NbmWideModes.hpp)
     // audio a 12 kHz del canale index (stesso ordine di dialsHz)
     void addSamples (int index, QVector<short> const& samples12k, qint64 utcMs);
     // DXCC e "nuovo" per un nominativo (dal logbook della finestra principale)
@@ -65,7 +72,13 @@ namespace nbm
                       bool newDxcc, bool newBand, QString const& utc, double dialHz, int audio, int db, QString const& mode);
     // IC8TEM-Claude (4/12, T2): la dial e il modo del canale si fissano quando il periodo entra in coda; un Apply
     // durante la decodifica cambia dials_ e mode_, ma le decodifiche in corso restano del canale e del modo veri
-    struct Job {int index; QString utc; QVector<short> samples; float x[4] {1, 0, 0, 0}; double p {0.5}; double dialHz {0}; QString mode;};
+    struct Job {int index; QString utc; QVector<short> samples; float x[4] {1, 0, 0, 0}; double p {0.5}; double dialHz {0}; QString mode;
+                qint64 queuedMs {0};};   // IC8TEM-Claude (5/12, T3 multimodo): quando e' entrato in coda
+    // IC8TEM-Claude (5/12, T3 multimodo): una corsia per canale e modo, ognuna con il suo periodo (15/7,5/3,75 s)
+    struct Lane {int ch {0}; QString mode; QVector<short> buf; qint64 period {-1};};
+    void setChannels (QList<double> const& dialsHz, QList<QStringList> const& explicitModes);
+    QString modesText () const;              // modi in uso su tutti i canali, es. "FT8+FT4"
+    void saveModes (QList<double> const& dialsHz, QList<QStringList> const& explicitModes) const;
     // N6: rete leggera (un neurone, apprendimento in linea) che guarda lo spettro del canale e da' la precedenza a quelli con segnale
     void n6Features (Job& job) const;
     double n6Score (float const * x) const;
@@ -77,8 +90,9 @@ namespace nbm
     int n6Explore_ {0};
     QList<double> dials_;
     QString mode_ {"FT8"};
-    QVector<QVector<short>> bufs_;
-    QVector<qint64> periods_;
+    QList<QStringList> chanModes_;          // IC8TEM-Claude (5/12, T3 multimodo): modi di ogni canale
+    QList<QStringList> explicit_;           // modi scritti nell'elenco (vuoti = modo della finestra)
+    QVector<Lane> lanes_;
     QQueue<Job> jobs_;
     int skipped_ {0};
     int current_ {-1};

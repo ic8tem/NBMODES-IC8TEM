@@ -92,6 +92,7 @@ namespace nbm
     ensure ();
     dec_->setMode (id);
     mode_ = name.toUpper ();
+    ++modeSerial_;   // IC8TEM-Claude (5/12, T3 multimodo): una richiesta in attesa del thread non vale piu'
     LOG_INFO ("Modi MS di MSHV: modo " << mode_);
     return true;
   }
@@ -102,6 +103,7 @@ namespace nbm
     delete dec_;
     dec_ = nullptr;
     mode_.clear ();
+    ++modeSerial_;
     LOG_INFO ("Modi MS di MSHV: decoder liberato");
   }
 
@@ -130,15 +132,17 @@ namespace nbm
     return y;
   }
 
-  void MshvEngine::decodePeriod (short const * x, int n, QString const& utc)
+  void MshvEngine::decodePeriod (short const * x, int n, QString const& utc, QString const& mode)
   {
-    if (!dec_ || mode_.isEmpty () || n < 12000) return;
-    if (mode_ == "MSK144" || mode_ == "MSKMS" || mode_ == "FT8" || mode_ == "FT4" || mode_ == "FT2") buf_.assign (x, x + n);   // MSHV: 12000 Hz
+    QString const m = mode.isEmpty () ? mode_ : mode.toUpper ();   // IC8TEM-Claude (5/12, T3 multimodo)
+    if (!dec_ || mode_.isEmpty () || m.isEmpty () || n < 12000) return;
+    if (m == "MSK144" || m == "MSKMS" || m == "FT8" || m == "FT4" || m == "FT2") buf_.assign (x, x + n);   // MSHV: 12000 Hz
     else buf_ = resample12kTo11025 (x, n);
     picking_ = false;
     busy_ = true;
     ++gen_;   // una richiesta nuova sostituisce quella che aspettava ancora il thread
-    reqMode_ = mode_;
+    reqMode_ = m;
+    reqSerial_ = modeSerial_;
     startDecode (utc, 0, 0, 0, gen_);
   }
 
@@ -151,10 +155,12 @@ namespace nbm
   // anche lei: se sostituisce un periodo in attesa, la fine arriva comunque dalla sua decodifica.
   // Limite noto: SetDecode torna in silenzio anche sotto le lunghezze minime di MSHV (FT8 6 s, FT4 4 s, FT2 2 s);
   // oggi i periodi passati sono piu' lunghi (WideWatch almeno l'80% del periodo, fase tardiva periodi interi).
+  // IC8TEM-Claude (5/12, T3 multimodo): il modo del periodo (banda larga FT8+FT4) si mette qui, a thread fermo;
+  // un setMode/release da fuori durante l'attesa chiude la richiesta (il modo l'ha scelto l'operatore).
   void MshvEngine::startDecode (QString const& utc, int istart, int side, int attempt, int gen)
   {
     if (gen != gen_) return;   // sostituita da una richiesta piu' nuova
-    if (!dec_ || mode_ != reqMode_)   // decoder liberato o modo cambiato durante l'attesa: buf_ non vale piu'
+    if (!dec_ || reqSerial_ != modeSerial_)   // decoder liberato o modo cambiato da fuori durante l'attesa
       {
         busy_ = false;
         Q_EMIT finished ();
@@ -174,6 +180,18 @@ namespace nbm
       }
     if (attempt > 0)
       LOG_INFO ("Modi MS di MSHV: thread del periodo prima ancora occupato, decodifica partita dopo " << 20 * attempt << " ms");
+    if (mode_ != reqMode_)
+      {
+        int const id = mshvModeId (reqMode_);
+        if (id < 0 || (id == 0 && !allowMsk144_))
+          {
+            busy_ = false;
+            Q_EMIT finished ();
+            return;
+          }
+        dec_->setMode (id);   // niente log: in multimodo cambia a ogni periodo
+        mode_ = reqMode_;
+      }
     dec_->SetDecode (buf_.data (), int (buf_.size ()), utc, istart, side, false, false, false);
   }
 
@@ -188,6 +206,7 @@ namespace nbm
     // IC8TEM-Claude (5/12, T3): buf_ cambia, una decodifica del periodo in attesa viene sostituita da questa
     ++gen_;
     reqMode_ = mode_;
+    reqSerial_ = modeSerial_;
     startDecode (utc, int (a * 11025.0 / 12000.0), wide ? 3 : 1, 0, gen_);
   }
 }

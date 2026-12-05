@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "widgets/NbmWideWatch.hpp"
 #include "widgets/NbmMshvEngine.hpp"
+#include "widgets/NbmWideModes.hpp"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -40,15 +41,24 @@ namespace nbm
     {
       auto const w = QSettings {}.value ("NBM/N6/w").toStringList ();
       if (w.size () == 4) for (int i = 0; i < 4; ++i) w6_[i] = w[i].toDouble ();
+      // IC8TEM-Claude (5/12, T3 multimodo): il modo della finestra si ritrova all'avvio (prima ripartiva sempre in FT8)
+      auto const m = wide::parseModes (QSettings {}.value ("NBM/Wide/DefaultMode").toString ());
+      if (!m.isEmpty ()) mode_ = m.join ('+');   // forma normale: "FT8+FT4"
     }
     auto * v = new QVBoxLayout {this};
     auto * row = new QHBoxLayout;
     row->addWidget (new QLabel {tr ("Frequencies (MHz)"), this});
     edit_ = new QLineEdit {this};
-    edit_->setToolTip (tr ("Comma separated dial frequencies in MHz; all must fall inside the SDR band"));
+    edit_->setToolTip (tr ("Comma separated dial frequencies in MHz; all must fall inside the SDR band. "
+                           "A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4; "
+                           "without a mode it uses the mode chosen on the right"));
     row->addWidget (edit_, 1);
     modeBox_ = new QComboBox {this};
-    modeBox_->addItems ({"FT8", "FT4", "FT2"});
+    modeBox_->addItems ({"FT8", "FT4", "FT2", "FT8+FT4", "FT8+FT4+FT2"});   // IC8TEM-Claude (5/12, T3 multimodo)
+    modeBox_->setToolTip (tr ("Mode of the channels without their own mode in the list. With two or three modes every "
+                              "channel is decoded in each of them: the CPU load adds up (FT2 costs about twice FT8 or FT4)"));
+    if (modeBox_->findText (mode_) < 0) modeBox_->addItem (mode_);   // es. "FT4+FT2" salvato a mano
+    modeBox_->setCurrentText (mode_);
     row->addWidget (modeBox_);
     auto * apply = new QPushButton {tr ("Apply"), this};
     row->addWidget (apply);
@@ -125,15 +135,14 @@ namespace nbm
     bottom->addWidget (psk_);
     v->addLayout (bottom);
     connect (apply, &QPushButton::clicked, this, [this] {
+        // IC8TEM-Claude (5/12, T3 multimodo): ogni frequenza puo' avere i suoi modi ("14.080 FT4")
         QList<double> d;
-        for (auto const& t : edit_->text ().split (QRegularExpression {"[,; ]+"}, SkipEmptyParts))
-          {
-            bool ok = false;
-            double const mhz = QString {t}.replace (',', '.').toDouble (&ok);
-            if (ok && mhz > 0.1) d << mhz * 1e6;
-          }
+        QList<QStringList> m;
+        wide::parseDials (edit_->text (), d, m);
         mode_ = modeBox_->currentText ();
-        setDialsHz (d);
+        QSettings {}.setValue ("NBM/Wide/DefaultMode", mode_);
+        saveModes (d, m);
+        setChannels (d, m);
         Q_EMIT dialsChanged (dials_, mode_);
       });
   }
@@ -193,7 +202,7 @@ namespace nbm
         out.audio = at (3)->text ().toInt ();
         out.db = at (2)->text ().toInt ();
         out.mode = at (0)->data (Qt::UserRole).toString ();
-        if (out.mode.isEmpty ()) out.mode = mode_;
+        if (out.mode.isEmpty ()) out.mode = wide::parseModes (mode_).value (0, "FT8");   // IC8TEM-Claude (5/12, T3 multimodo): mai "FT8+FT4"
         callGridOf (at (4)->text (), out.call, out.grid);
       }
     return !out.call.isEmpty ();
@@ -256,57 +265,104 @@ namespace nbm
     while (heard_->rowCount () > 300) heard_->removeRow (heard_->rowCount () - 1);
   }
 
+  // i modi scritti a mano si ricordano per frequenza (la finestra principale salva solo le frequenze)
+  void WideWatch::saveModes (QList<double> const& d, QList<QStringList> const& explicitModes) const
+  {
+    QStringList out;
+    for (int i = 0; i < d.size () && i < explicitModes.size (); ++i)
+      if (!explicitModes[i].isEmpty ()) out << QString::number (d[i] / 1e6, 'f', 4) + '=' + explicitModes[i].join ('+');
+    QSettings {}.setValue ("NBM/Wide/ChannelModes", out);
+  }
+
   void WideWatch::setDialsHz (QList<double> const& d)
   {
+    // IC8TEM-Claude (5/12, T3 multimodo): i modi delle frequenze vengono da quelli salvati all'ultimo Applica
+    QStringList const saved = QSettings {}.value ("NBM/Wide/ChannelModes").toStringList ();
+    QList<QStringList> m;
+    for (double hz : d)
+      {
+        QString const key = QString::number (hz / 1e6, 'f', 4) + '=';
+        QStringList modes;
+        for (auto const& e : saved) if (e.startsWith (key)) modes = wide::parseModes (e.mid (key.size ()));
+        m << modes;
+      }
+    setChannels (d, m);
+  }
+
+  void WideWatch::setChannels (QList<double> const& d, QList<QStringList> const& explicitModes)
+  {
     dials_ = d;
-    QStringList t;
-    for (double hz : d) t << QString::number (hz / 1e6, 'f', 3);
-    edit_->setText (t.join (", "));
+    explicit_ = explicitModes;
+    while (explicit_.size () < d.size ()) explicit_ << QStringList {};
+    QStringList const def = wide::parseModes (mode_).isEmpty () ? QStringList {"FT8"} : wide::parseModes (mode_);
+    chanModes_.clear ();
+    lanes_.clear ();
+    for (int i = 0; i < d.size (); ++i)
+      {
+        chanModes_ << (explicit_[i].isEmpty () ? def : explicit_[i]);
+        for (auto const& m : chanModes_.last ())
+          {
+            Lane l;
+            l.ch = i;
+            l.mode = m;
+            lanes_ << l;
+          }
+      }
+    edit_->setText (wide::formatDials (d, explicit_));
     modeBox_->setCurrentText (mode_);
-    bufs_.fill ({}, d.size ());
-    periods_.fill (-1, d.size ());
     jobs_.clear ();
     skipped_ = 0;
-    status_->setText (tr ("%1 channels, %2").arg (d.size ()).arg (mode_));
+    status_->setText (tr ("%1 channels, %2").arg (d.size ()).arg (modesText ()));
+  }
+
+  QString WideWatch::modesText () const
+  {
+    QStringList all;
+    for (auto const& m : chanModes_) all << m;
+    QStringList const u = wide::parseModes (all.join ('+'));
+    return u.isEmpty () ? mode_ : u.join ('+');
   }
 
   void WideWatch::addSamples (int index, QVector<short> const& x, qint64 utcMs)
   {
-    if (index < 0 || index >= bufs_.size ()) return;
-    qint64 const per = mode_ == "FT4" ? 7500 : mode_ == "FT2" ? 3750 : 15000;
-    qint64 const idx = utcMs / per;
-    auto& b = bufs_[index];
-    if (periods_[index] >= 0 && idx != periods_[index])
+    if (index < 0 || index >= dials_.size ()) return;
+    // IC8TEM-Claude (5/12, T3 multimodo): lo stesso audio va in ogni corsia del canale, ognuna con il suo periodo
+    for (auto& l : lanes_)
       {
-        if (b.size () > int (per * 12 * 0.8))   // 80% del periodo a 12 kHz
-          {
+        if (l.ch != index) continue;
+        wide::laneAdd (l.buf, l.period, l.mode, x, utcMs, [this, index, &l] (qint64 startMs, QVector<short> const& samples) {
             Job job;
             job.index = index;
             job.dialHz = dials_.value (index);
-            job.mode = mode_;
-            job.utc = QDateTime::fromMSecsSinceEpoch (periods_[index] * per, Qt::UTC).toString ("hhmmss");
-            job.samples = b;
+            job.mode = l.mode;
+            job.utc = QDateTime::fromMSecsSinceEpoch (startMs, Qt::UTC).toString ("hhmmss");
+            job.samples = samples;
+            job.queuedMs = QDateTime::currentMSecsSinceEpoch ();
             n6Features (job);
             job.p = n6Score (job.x);
             jobs_.enqueue (job);
-            if (jobs_.size () > 2 * bufs_.size ())   // il decoder non sta al passo: si salta quello con meno probabilita' di segnale (N6)
+            if (jobs_.size () > 2 * lanes_.size ())   // il decoder non sta al passo: si salta quello con meno probabilita' di segnale (N6)
               {
                 int worst = 0;
                 for (int i = 1; i < jobs_.size (); ++i) if (jobs_[i].p < jobs_[worst].p) worst = i;
                 jobs_.removeAt (worst);
                 ++skipped_;
-                status_->setText (tr ("%1 channels, %2 - %3 periods skipped: too many channels for this PC").arg (dials_.size ()).arg (mode_).arg (skipped_));
+                status_->setText (tr ("%1 channels, %2 - %3 periods skipped: too many channels for this PC").arg (dials_.size ()).arg (modesText ()).arg (skipped_));
               }
-          }
-        b.clear ();
+          });
       }
-    periods_[index] = idx;
-    b += x;
     if (current_ < 0) decodeNext ();
   }
 
   void WideWatch::decodeNext ()
   {
+    // IC8TEM-Claude (5/12, T3 multimodo, revisione): un periodo rimasto in coda piu' di due dei suoi periodi non si
+    // decodifica piu' (PC sovraccarico, specie con FT2 che riempie la coda quattro volte piu' di FT8): niente spot vecchi
+    {
+      qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+      for (int i = jobs_.size () - 1; i >= 0; --i)
+        if (now - jobs_[i].queuedMs > 2 * wide::periodMs (jobs_[i].mode)) {jobs_.removeAt (i); ++skipped_;}
+    }
     if (jobs_.isEmpty ()) {current_ = -1; return;}
     if (!engine_)
       {
@@ -319,7 +375,7 @@ namespace nbm
     // ma uno ogni cinque si decodifica lo stesso perche' la rete continui a imparare
     int best = 0;
     for (int i = 1; i < jobs_.size (); ++i) if (jobs_[i].p > jobs_[best].p) best = i;
-    for (int i = jobs_.size () - 1; i >= 0 && jobs_.size () > bufs_.size (); --i)
+    for (int i = jobs_.size () - 1; i >= 0 && jobs_.size () > lanes_.size (); --i)
       if (i != best && jobs_[i].p < 0.1 && (++n6Explore_ % 5) != 0)
         {
           jobs_.removeAt (i);
@@ -329,9 +385,11 @@ namespace nbm
     cur_ = jobs_.takeAt (best);
     curDecodes_ = 0;
     current_ = cur_.index;
-    if (engine_->mode () != cur_.mode) engine_->setMode (cur_.mode);   // IC8TEM-Claude (4/12, T2): il modo del periodo, non quello attuale
+    // IC8TEM-Claude (4/12, T2): il modo del periodo, non quello attuale. (5/12, T3 multimodo): setMode solo la prima
+    // volta (thread fermo); poi il modo lo cambia il motore quando il thread del periodo prima ha finito
+    if (engine_->mode ().isEmpty ()) engine_->setMode (cur_.mode);
     engine_->setApScope (QString::number (cur_.dialHz, 'f', 0));        // IC8TEM-Claude (5/12, filtro a priori, revisione): a priori per canale
-    engine_->decodePeriod (cur_.samples.constData (), cur_.samples.size (), cur_.utc);
+    engine_->decodePeriod (cur_.samples.constData (), cur_.samples.size (), cur_.utc, cur_.mode);
   }
 
   void WideWatch::n6Features (Job& job) const
@@ -420,7 +478,7 @@ namespace nbm
     for (int i = 0; i < 4; ++i) w6_[i] += lr * (t - p) * job.x[i];
     QSettings st;
     st.setValue ("NBM/N6/w", QStringList {QString::number (w6_[0]), QString::number (w6_[1]), QString::number (w6_[2]), QString::number (w6_[3])});
-    LOG_INFO ("N6 canale " << job.index << " p=" << p << " decodifiche=" << decodes << " occ=" << job.x[1] << " picco=" << job.x[2] << "dB pers=" << job.x[3]
+    LOG_INFO ("N6 canale " << job.index << " " << job.mode << " p=" << p << " decodifiche=" << decodes << " occ=" << job.x[1] << " picco=" << job.x[2] << "dB pers=" << job.x[3]
                << " saltati=" << n6Dropped_);
   }
 
@@ -453,8 +511,10 @@ namespace nbm
     if (!call.isEmpty ()) updateHeard (call, grid, band, country, newDxcc, newBand, utc, rf, df, db, mode);
     ++decodes_;
     ++curDecodes_;
-    status_->setText (tr ("%1 channels, %2 · %3 decodes · last %4 on %5 MHz").arg (dials_.size ()).arg (mode_).arg (decodes_)
-                      .arg (call).arg (rf / 1e6, 0, 'f', 3));
+    // IC8TEM-Claude (5/12, T3): i periodi saltati restano scritti (prima la decodifica dopo li cancellava)
+    status_->setText (tr ("%1 channels, %2 · %3 decodes · last %4 on %5 MHz").arg (dials_.size ()).arg (modesText ()).arg (decodes_)
+                      .arg (call).arg (rf / 1e6, 0, 'f', 3)
+                      + (skipped_ > 0 ? tr (" · %1 periods skipped").arg (skipped_) : QString {}));
     Q_EMIT spotted (utc, rf + df, db, words, mode);
   }
 }

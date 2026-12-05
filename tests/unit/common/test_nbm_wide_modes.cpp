@@ -1,0 +1,122 @@
+// IC8TEM-Claude (5/12, T3 multimodo): prove delle parti pure dell'ascolto a banda larga con piu' modi
+// (widgets/NbmWideModes.hpp): modi e frequenze dal campo Frequenze, testo di ritorno, periodi per corsia.
+#include <QtTest>
+#include "widgets/NbmWideModes.hpp"
+
+using namespace nbm::wide;
+
+class TestNbmWideModes : public QObject
+{
+  Q_OBJECT
+
+private:
+  // audio continuo a blocchi di 50 ms (600 campioni a 12 kHz) da t0 a t1, in una corsia del modo dato
+  static QList<QPair<qint64, int>> feed (QString const& mode, qint64 t0, qint64 t1)
+  {
+    QList<QPair<qint64, int>> out;
+    QVector<short> buf;
+    qint64 period = -1;
+    QVector<short> const block (600, 1);
+    for (qint64 t = t0; t < t1; t += 50)
+      laneAdd (buf, period, mode, block, t, [&out] (qint64 start, QVector<short> const& s) {out << qMakePair (start, s.size ());});
+    return out;
+  }
+
+private Q_SLOTS:
+  void modesFromText ()
+  {
+    QCOMPARE (parseModes ("FT8+FT4"), (QStringList {"FT8", "FT4"}));
+    QCOMPARE (parseModes ("ft4 ft8"), (QStringList {"FT8", "FT4"}));     // ordine fisso FT8, FT4, FT2
+    QCOMPARE (parseModes ("FT2"), QStringList {"FT2"});
+    QCOMPARE (parseModes ("FT8+FT4+FT2"), (QStringList {"FT8", "FT4", "FT2"}));
+    QCOMPARE (parseModes ("FT4+FT4"), QStringList {"FT4"});
+    QVERIFY (parseModes ("FT8FT4").isEmpty ());                          // parole intere
+    QVERIFY (parseModes ("JT65").isEmpty ());
+    QVERIFY (parseModes ("").isEmpty ());
+  }
+
+  void dialsOldFormat ()
+  {
+    // come prima: solo numeri, con virgole o solo spazi; niente modi propri
+    QList<double> d;
+    QList<QStringList> m;
+    parseDials ("14.074, 14.090", d, m);
+    QCOMPARE (d.size (), 2);
+    QCOMPARE (d[0], 14.074e6);
+    QCOMPARE (d[1], 14.090e6);
+    QVERIFY (m[0].isEmpty () && m[1].isEmpty ());
+    parseDials ("7.074 10.136;18.100", d, m);
+    QCOMPARE (d.size (), 3);
+    QCOMPARE (m.size (), 3);
+    parseDials ("0.05, 14.074", d, m);                                  // sotto 0,1 MHz si scarta, come prima
+    QCOMPARE (d.size (), 1);
+  }
+
+  void dialsWithModes ()
+  {
+    QList<double> d;
+    QList<QStringList> m;
+    parseDials ("14.074, 14.080 FT4, 14.090 FT8+FT4, 14.095 ft2 ft4", d, m);
+    QCOMPARE (d.size (), 4);
+    QVERIFY (m[0].isEmpty ());
+    QCOMPARE (m[1], QStringList {"FT4"});
+    QCOMPARE (m[2], (QStringList {"FT8", "FT4"}));
+    QCOMPARE (m[3], (QStringList {"FT4", "FT2"}));
+    parseDials ("FT4 14.074, 14.080 JT65", d, m);                       // modo prima di ogni frequenza o sconosciuto: ignorato
+    QCOMPARE (d.size (), 2);
+    QVERIFY (m[0].isEmpty () && m[1].isEmpty ());
+    parseDials ("14.074, 0 FT4, 14.080", d, m);                         // modo dopo una frequenza scartata: non va alla precedente
+    QCOMPARE (d.size (), 2);
+    QVERIFY (m[0].isEmpty () && m[1].isEmpty ());
+    parseDials ("14.04283", d, m);                                      // a passi di 100 Hz
+    QCOMPARE (d[0], 14042800.0);
+  }
+
+  void textRoundTrip ()
+  {
+    // il testo rimesso nel campo dopo Applica rilegge gli stessi canali (anche i 4 decimali del segmento)
+    QList<double> const d {14.074e6, 14.0428e6, 14.070e6, 21.091e6};
+    QList<QStringList> const m {{}, {"FT4"}, {"FT8", "FT4"}, {}};
+    QString const t = formatDials (d, m);
+    QCOMPARE (t, QString {"14.074, 14.0428 FT4, 14.070 FT8+FT4, 21.091"});
+    QList<double> d2;
+    QList<QStringList> m2;
+    parseDials (t, d2, m2);
+    QCOMPARE (d2.size (), d.size ());
+    for (int i = 0; i < d.size (); ++i) QVERIFY (qAbs (d2[i] - d[i]) < 0.5);
+    QCOMPARE (m2, m);
+  }
+
+  void lanePeriodsPerMode ()
+  {
+    // stesso audio da 5 s dentro un periodo FT8 fino a 65 s: ogni modo taglia i suoi periodi interi
+    struct C {char const * mode; qint64 per;};
+    for (auto const& c : {C {"FT8", 15000}, C {"FT4", 7500}, C {"FT2", 3750}})
+      {
+        auto const got = feed (c.mode, 5000, 65000);
+        // primo periodo preso a meta' (meno dell'80%): scartato; poi tutti quelli finiti prima di 65 s
+        qint64 const first = (5000 / c.per + 1) * c.per;
+        int expected = 0;
+        for (qint64 s = first; s + c.per < 65000; s += c.per) ++expected;   // l'ultimo esce al primo blocco dopo la fine
+        QCOMPARE (got.size (), expected);
+        for (int i = 0; i < got.size (); ++i)
+          {
+            QCOMPARE (got[i].first, first + i * c.per);
+            QCOMPARE (got[i].second, int (c.per * 12));
+          }
+      }
+  }
+
+  void partialFirstPeriodKeptAbove80 ()
+  {
+    // partenza a 2 s dentro un periodo FT8: 13 s su 15 (87%) bastano, il primo periodo si decodifica
+    auto const got = feed ("FT8", 2000, 31000);
+    QCOMPARE (got.size (), 2);
+    QCOMPARE (got[0].first, qint64 (0));
+    QCOMPARE (got[0].second, 13 * 12000);
+    QCOMPARE (got[1].first, qint64 (15000));
+  }
+};
+
+QTEST_GUILESS_MAIN (TestNbmWideModes)
+#include "test_nbm_wide_modes.moc"

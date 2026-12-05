@@ -662,3 +662,11 @@ add_test (NAME test_nbm_rtltcp_collaudo
 # in serie (tempo reale) e fuori dai giri lenti e di rilascio come le altre prove lunghe (decode-thread-long)
 set_tests_properties (test_nbm_rtltcp_collaudo PROPERTIES TIMEOUT 600 RUN_SERIAL TRUE
   LABELS "collaudo;decode-thread-long")
+
+# IC8TEM-Claude (5/12, T3 multimodo): ascolto a banda larga con piu' modi insieme (FT8+FT4, FT2): modi e frequenze
+# dal campo Frequenze e periodi per corsia; parti pure in widgets/NbmWideModes.hpp (niente MSHV)
+add_executable (test_nbm_wide_modes test_nbm_wide_modes.cpp)
+target_include_directories (test_nbm_wide_modes PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_wide_modes Qt5::Test)
+add_test (NAME test_nbm_wide_modes COMMAND test_nbm_wide_modes)
+set_tests_properties (test_nbm_wide_modes PROPERTIES TIMEOUT 30)

@@ -27,7 +27,9 @@ namespace nbm
     bool setMode (QString const& name);
     QString mode () const {return mode_;}
     // un periodo intero (fine periodo) o una zona cliccata (sinistro = stretta, destro = doppia)
-    void decodePeriod (short const * samples12k, int n, QString const& utc);
+    // IC8TEM-Claude (5/12, T3 multimodo): mode = modo di questo periodo (vuoto = quello attuale). Il motore cambia
+    // modo in MSHV solo a thread fermo (DecoderMs::setMode distrugge i piani FFT che il thread potrebbe usare ancora)
+    void decodePeriod (short const * samples12k, int n, QString const& utc, QString const& mode = {});
     void decodePick (short const * samples12k, int n, double t0, double t1, bool wide, QString const& utc);
     void setAllowMsk144 (bool on) {allowMsk144_ = on;}   // secondo canale SDR: anche MSK144 col decoder di MSHV
     // IC8TEM-Claude (5/12, filtro a priori, revisione): FT8/FT4/FT2 di MSHV stampano la marca a priori ("AP7") in una
@@ -88,6 +90,8 @@ namespace nbm
     ApRepeatGate apGate_;
     int gen_ {0};   // IC8TEM-Claude (5/12, T3): richiesta in attesa del thread di MSHV
     QString reqMode_;   // IC8TEM-Claude (5/12, T3): modo con cui e' stato preparato buf_
+    int modeSerial_ {0};   // IC8TEM-Claude (5/12, T3 multimodo): cresce a ogni setMode/release da fuori
+    int reqSerial_ {0};    // modeSerial_ al momento della richiesta: se cambia durante l'attesa, la richiesta e' vecchia
     std::vector<int> buf_;
   };
 }
