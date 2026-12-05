@@ -13352,8 +13352,8 @@ Il log non viene modificato.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3932"/>
-        <source>CALL3.TXT missing (download it with Tools › updates)</source>
-        <translation>CALL3.TXT assente (si scarica con Strumenti › aggiornamenti)</translation>
+        <source>CALL3.TXT missing (download it with File › Lists and databases)</source>
+        <translation>CALL3.TXT assente (si scarica da File › Liste e database)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3943"/>
@@ -16388,8 +16388,8 @@ Controlla l&apos;antenna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6311"/>
-        <source>No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, Tools › Aircraft scatter switched on).</source>
-        <translation>Nessuna finestra di aircraft scatter verso il DX nei prossimi 15 minuti (servono nominativo e locatore del DX, Strumenti › Aircraft scatter acceso).</translation>
+        <source>No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, Accessories › Aircraft scatter switched on).</source>
+        <translation>Nessuna finestra di aircraft scatter verso il DX nei prossimi 15 minuti (servono nominativo e locatore del DX, Accessori › Aircraft scatter acceso).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6106"/>
@@ -16958,8 +16958,8 @@ Controlla l&apos;antenna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5676"/>
-        <source>Choose the cluster in Tools › DX cluster…</source>
-        <translation>Scegli il cluster in Strumenti › DX cluster…</translation>
+        <source>Choose the cluster in Accessories › Chat &amp; Cluster › DX cluster settings…</source>
+        <translation>Scegli il cluster in Accessori › Chat &amp; Cluster › Impostazioni DX cluster…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1239"/>
@@ -17270,8 +17270,8 @@ Controlla l&apos;antenna</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1878"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3086"/>
-        <source>Lists: Q65 Pile-up and Multi Answer (Decode menu) · Hound queue when you are Fox</source>
-        <translation>Liste: Q65 Pile-up e Multi Answer (menu Decodifica) · coda degli Hound quando sei Fox</translation>
+        <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (Accessories › FT8/FT4) · Hound queue when you are Fox</source>
+        <translation>Liste: Q65 Pile-up (menu Decodifica), Multi Answer (Accessori › FT8/FT4) · coda degli Hound quando sei Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="573"/>
@@ -17478,6 +17478,76 @@ Controlla l&apos;antenna</translation>
         <location filename="../widgets/mainwindow_apfilter.cpp" line="31"/>
         <source>Statistics of the a-priori decodes (a1…a9, q1…q3), doubtful decodes and the a-priori filter switch</source>
         <translation>Statistiche delle decodifiche a priori (a1…a9, q1…q3), decodifiche dubbie e interruttore del filtro a priori</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="153"/>
+        <source>ALL.TXT</source>
+        <translation>ALL.TXT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="156"/>
+        <source>Event log</source>
+        <translation>Registro eventi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="161"/>
+        <source>Log</source>
+        <translation>Log</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="166"/>
+        <source>Lists and databases</source>
+        <translation>Liste e database</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="182"/>
+        <source>QSY</source>
+        <translation>QSY</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="184"/>
+        <source>Appearance</source>
+        <translation>Aspetto</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="198"/>
+        <source>AP and averaging</source>
+        <translation>AP e media</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="201"/>
+        <source>PC power</source>
+        <translation>Potenza del PC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="214"/>
+        <source>TX power and SWR</source>
+        <translation>Potenza TX e ROS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="216"/>
+        <source>Servers for other programs</source>
+        <translation>Server per altri programmi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="218"/>
+        <source>Calibration</source>
+        <translation>Calibrazione</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="222"/>
+        <source>Tests and comparisons</source>
+        <translation>Prove e confronti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="228"/>
+        <source>Quick start guides</source>
+        <translation>Guide rapide</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="231"/>
+        <source>Downloads</source>
+        <translation>Download</translation>
     </message>
 </context>
 <context>

@@ -2012,6 +2012,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   // e voce di menu per rivederlo.
   {
     auto adapt = new QAction {tr ("Adapt to this computer..."), this};
+    adapt->setObjectName (QStringLiteral ("nbmActAdaptComputer"));   // IC8TEM-Claude (5/12, menu ad albero)
     connect (adapt, &QAction::triggered, this, [this] { nbm::showHostAdaptation (this, m_settings, true); });
     ui->menuHelp->addSeparator ();
     ui->menuHelp->addAction (adapt);
@@ -2064,8 +2065,10 @@ MainWindow::MainWindow(QDir const& temp_directory,
     }
 
     auto edit = new QAction {tr ("Edit ignore list..."), this};
+    edit->setObjectName (QStringLiteral ("nbmActEditIgnore"));   // IC8TEM-Claude (5/12, menu ad albero)
     connect (edit, &QAction::triggered, this, &MainWindow::nbmEditIgnoreList);
     auto call3_now = new QAction {tr ("Update CALL3.TXT now"), this};
+    call3_now->setObjectName (QStringLiteral ("nbmActCall3Now"));   // IC8TEM-Claude (5/12, menu ad albero)
     connect (call3_now, &QAction::triggered, this, [this] { nbmUpdateCall3 (true); });
     m_nbmCall3Auto = new QAction {tr ("Update CALL3.TXT and LoTW every day"), this};
     m_nbmCall3Auto->setCheckable (true);
@@ -2093,6 +2096,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     if (auto * m = menu_of (ui->actionDeepestDecode))
       {
         auto * sub = m->addMenu (tr ("FT8 candidate thinning (slow PCs)"));
+        sub->setObjectName (QStringLiteral ("nbmMenuThinning"));   // IC8TEM-Claude (5/12, menu ad albero)
         sub->setToolTip (tr ("Fewer FT8 candidates per pass, chosen by sync strength and distance from DT 0. On 40 test periods: 40% = 13% less time for 0.2% fewer decodes; 25% = 26% less time for 0.9% fewer."));
         sub->setToolTipsVisible (true);
         auto * grp = new QActionGroup {sub};
@@ -2126,6 +2130,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
           return g;
         };
       auto g7 = new QAction {tr ("Fill in missing locators from G7VRD"), this};
+      g7->setObjectName (QStringLiteral ("nbmActG7vrd"));   // IC8TEM-Claude (5/12, menu ad albero)
       g7->setCheckable (true);
       g7->setToolTip (tr ("For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT."));
       g7->setChecked (m_settings->value ("NBM/G7VRD", true).toBool ());
@@ -2137,6 +2142,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     // Waterfall: GPU automatico / sempre GPU / sempre CPU (menu Visualizza)
     {
       auto * sub = ui->menuView->addMenu (tr ("Waterfall and spectrum drawing"));
+      sub->setObjectName (QStringLiteral ("nbmMenuWfDraw"));   // IC8TEM-Claude (5/12, menu ad albero)
       auto * grp = new QActionGroup {sub};
       QStringList const names {tr ("Automatic (GPU if suitable)"), tr ("Always with the GPU"), tr ("Always with the CPU")};
       int const cur = int (nbm::gpuWaterfallSetting (m_settings));
@@ -2187,6 +2193,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
         connect (bars, &nbm::TopBars::openModeSettings, this, [this] {nbmModeButtonsDialog ();});
         {
           auto * act = new QAction {tr ("Mode and band buttons…"), this};
+          act->setObjectName (QStringLiteral ("nbmActModeBandButtons"));   // IC8TEM-Claude (5/12, menu ad albero)
           connect (act, &QAction::triggered, this, [this] {nbmModeButtonsDialog ();});
           ui->menuView->addAction (act);
         }
@@ -2209,6 +2216,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     nbmBandScheduleSetup ();   // IC8TEM-Claude (4/12, JTDX-2): voci «Bande programmate FT8» (menù FT8/FT4)
     {
       auto * sub = ui->menuView->addMenu (tr ("Theme"));
+      sub->setObjectName (QStringLiteral ("nbmMenuTheme"));   // IC8TEM-Claude (5/12, menu ad albero)
       auto * grp = new QActionGroup {sub};
       auto const cur = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
       for (auto const& name : nbm::themeNames ())
@@ -2234,6 +2242,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     {
       // NBMODES-IC8TEM: stile delle righe "gia' lavorato" (JTDX): sfondo verde e/o barrato o sottolineato
       auto * sub = ui->menuView->addMenu (tr ("Worked before"));
+      sub->setObjectName (QStringLiteral ("nbmMenuWorkedBefore"));   // IC8TEM-Claude (5/12, menu ad albero)
       auto add = [this, sub] (QString const& text, char const * key, bool def) {
           auto * a = sub->addAction (text);
           a->setCheckable (true);
@@ -2295,6 +2304,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
       nbmApplyWorkedStyle ();
       nbmApplyLogFilter ();
     }
+    nbmMenuTree ();   // IC8TEM-Claude (5/12, menu ad albero): dopo tutte le voci aggiunte da codice
 
     m_nbmDaily = new QTimer {this};
     connect (m_nbmDaily, &QTimer::timeout, this, &MainWindow::nbmDailyUpdates);

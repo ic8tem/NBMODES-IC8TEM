@@ -2344,6 +2344,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           h->addSpacing (16);
           h->addWidget (bar);
           auto * act = new QWidgetAction {menu};
+      act->setObjectName (QStringLiteral ("nbmActFilters"));   // IC8TEM-Claude (5/12, menu ad albero)
           act->setDefaultWidget (w);
           menu->addAction (act);
           auto refresh = [box, state, checkable] {box->setText (state () ? QString {QChar (0x2713)} : (checkable ? QString {QChar (0x2610)} : QString {}));};
@@ -2535,7 +2536,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       });
     mk.pileupList->hide ();
     l->addWidget (mk.pileupList);
-    mk.pileupNote = label (tr ("Lists: Q65 Pile-up and Multi Answer (Decode menu) · Hound queue when you are Fox"), "nbmSoonNote", c);
+    mk.pileupNote = label (tr ("Lists: Q65 Pile-up (Decode menu), Multi Answer (Accessories › FT8/FT4) · Hound queue when you are Fox"), "nbmSoonNote", c);
     mk.pileupNote->setWordWrap (true);
     l->addWidget (mk.pileupNote);
     makeCardCollapsible (l, mk.listsTitle, m_settings, "lists");
@@ -2807,6 +2808,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       QStringList all;
       for (auto * lab : items) all << QString {lab->text ()}.remove (QRegularExpression {QStringLiteral ("<[^>]*>")});
       if (auto * head = qobject_cast<QLabel *> (l->itemAt (0)->widget ())) head->setToolTip (all.join (QLatin1Char (10)));   // una voce per riga
+      arrMenu->setObjectName (QStringLiteral ("nbmMenuArrangement"));   // IC8TEM-Claude (5/12, menu ad albero)
       auto fitLegend = [legend, l, items] {
           for (auto * lab : items) lab->setVisible (true);
           int used = l->contentsMargins ().left () + l->contentsMargins ().right ();
@@ -2988,6 +2990,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             nbmShowError (tr ("rigctld server"), tr ("Port %1 is already in use (is another rigctld running?)").arg (port));
           }
       });
+    sub->setObjectName (QStringLiteral ("nbmMenuSwr"));   // IC8TEM-Claude (5/12, menu ad albero)
     ui->menuTools->addAction (act);
     if (act->isChecked ()) m_nbmRigctl->start (port);
   }
@@ -3005,6 +3008,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     view.ptt = [this] {return m_transmitting || m_tune;};
     m_nbmTciServer = new nbm::TciServer {view, this};
     auto const port = quint16 (m_settings->value ("NBM/TciServerPort", 41001).toUInt ());
+    alc->setObjectName (QStringLiteral ("nbmActAlc"));   // IC8TEM-Claude (5/12, menu ad albero)
     auto * act = new QAction {tr ("TCI server for other programs (ws://127.0.0.1:%1)").arg (port), this};
     act->setCheckable (true);
     act->setChecked (m_settings->value ("NBM/TciServer", false).toBool ());
@@ -3014,6 +3018,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         m_settings->setValue ("NBM/TciServer", on);
         if (!on) {m_nbmTciServer->stop (); return;}
         if (!m_nbmTciServer->start (port))
+    act->setObjectName (QStringLiteral ("nbmActCrossband"));   // IC8TEM-Claude (5/12, menu ad albero)
           {
             act->setChecked (false);
             nbmShowError (tr ("TCI server"), tr ("Port %1 is already in use").arg (port));
@@ -3029,6 +3034,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // G4 popup 1, 2, 4: aircraft scatter
   nbmSetupAircraft ();
 
+      act->setObjectName (QStringLiteral ("nbmActSpectrumControls"));   // IC8TEM-Claude (5/12, menu ad albero)
   // #8: chat KST (ON4KST)
   nbmSetupKst ();
 
@@ -3049,6 +3055,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // 1/12 23:25 (IC8TEM: «scrivi anche le opzioni che cambi?»): all'avvio il registro dettagliato elenca gia'
   // tutte le opzioni; da qui ogni cambio (Impostazioni, menu, pulsanti, adattamenti automatici) finisce nel
   // registro come "OPZIONE nome: prima -> dopo", controllato ogni 10 s
+    act->setObjectName (QStringLiteral ("nbmActRigctld"));   // IC8TEM-Claude (5/12, menu ad albero)
   {
     auto snap = [this] {
         QHash<QString, QString> h;
@@ -3080,6 +3087,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     t->start ();
   }
   // rc5: collaudo automatico completo (Aiuto, oppure avvio con --collaudo-auto)
+    act->setObjectName (QStringLiteral ("nbmActTci"));   // IC8TEM-Claude (5/12, menu ad albero)
   {
     auto * act = new QAction {tr ("Complete automatic test…"), this};
     act->setToolTip (tr ("Runs alone, without the radio and never transmitting: decoders (also against JTDX), "
@@ -3156,6 +3164,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_PING_DEMO"))
     QTimer::singleShot (4000, this, [this] {
         QFile f {qEnvironmentVariable ("NBM_PING_DEMO")};
+    act->setObjectName (QStringLiteral ("nbmActAutoTest"));   // IC8TEM-Claude (5/12, menu ad albero)
         if (!f.open (QIODevice::ReadOnly)) return;
         auto const raw = f.readAll ().mid (44);
         QVector<short> s (raw.size () / 2);
@@ -3166,6 +3175,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         for (int k = 3584; k <= s.size (); k += 3584) m_nbmPing->feed (s.constData (), k, "094000", 30.0);
         if (qEnvironmentVariableIsSet ("NBM_PING_MODE"))
           {
+    rep->setObjectName (QStringLiteral ("nbmActReport"));   // IC8TEM-Claude (5/12, menu ad albero)
             m_nbmPing->feed (s.constData (), 3584, "094030", 30.0);   // fine periodo: decodifica MSHV
             for (auto * b : m_nbmPing->findChildren<QPushButton *> ())
               if (b->isCheckable () && !b->objectName ().startsWith ("nbmPingMode")) b->setChecked (true);
@@ -3178,6 +3188,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             m_nbmPing->findChild<QPushButton *> ()->parentWidget ();
             for (auto * b : m_nbmPing->findChildren<QPushButton *> ())
               if (b->isCheckable () && !b->objectName ().startsWith ("nbmPingMode")) b->setChecked (true);   // periodo precedente
+    act->setObjectName (QStringLiteral ("nbmActResources"));   // IC8TEM-Claude (5/12, menu ad albero)
           }
         else
           nbmPingPick (0.0, 30.0, true);      // tutte le decodifiche del periodo (linee rosse)
@@ -3263,6 +3274,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         if (rf > 0 && rf != m_nbmSdrDial)
           {
             m_nbmSdrDial = rf;
+    sub->setObjectName (QStringLiteral ("nbmMenuKeepWav"));   // IC8TEM-Claude (5/12, menu ad albero)
             if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
               QMetaObject::invokeMethod (sdr, "setDial", Qt::QueuedConnection, Q_ARG (double, rf));
           }
@@ -3295,6 +3307,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     m_nbmMsk144Dual = m_settings->value ("NBM/Msk144Dual", false).toBool ();
     auto * act = new QAction {tr ("MSK144 double decode (WSJT-X + MSHV) — experimental"), this};
     act->setCheckable (true);
+    act->setObjectName (QStringLiteral ("nbmActSdrSource"));   // IC8TEM-Claude (5/12, menu ad albero)
     act->setChecked (m_nbmMsk144Dual);
     connect (act, &QAction::toggled, this, [this] (bool on) {
         m_nbmMsk144Dual = on;
@@ -3356,6 +3369,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         auto * d = new nbm::MultiAnswerDialog {&m_nbmMa, this};
         d->setAttribute (Qt::WA_DeleteOnClose);
         connect (d, &nbm::MultiAnswerDialog::changed, this, [this] {m_nbmMa.save (m_settings); nbmMaRefresh ();});
+    act->setObjectName (QStringLiteral ("nbmActHfWide"));   // IC8TEM-Claude (5/12, menu ad albero)
         d->show ();
       });
     m_nbmFt8Menu->addAction (maOpts);   // menù FT8/FT4 (prima in Decodifica)
@@ -3368,6 +3382,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                                   "and never start the auto-sequence. Skipped automatically when the PC has no spare time."));
     m_nbmLateAct->setChecked (m_settings->value ("NBM/Late/On", true).toBool ());
     connect (m_nbmLateAct, &QAction::toggled, this, [this] (bool on) {
+    act->setObjectName (QStringLiteral ("nbmActMskDouble"));   // IC8TEM-Claude (5/12, menu ad albero)
         m_settings->setValue ("NBM/Late/On", on);
         LOG_INFO ("FASE TARDIVA " << (on ? "accesa" : "spenta") << " dal menu Decodifica");
       });
@@ -3389,6 +3404,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         });
     if (m_settings->value ("NBM/MultiAnswer/On", false).toBool ()) m_nbmMaAct->setChecked (true);
     // solo per le schermate di prova: NBM_MA_DEMO=<png> riempie slot e coda e salva il waterfall
+    act->setObjectName (QStringLiteral ("nbmActImportSettings"));   // IC8TEM-Claude (5/12, menu ad albero)
     if (qEnvironmentVariableIsSet ("NBM_MA_DEMO"))
       QTimer::singleShot (2500, this, [this] {
           m_nbmMaOn = true;
@@ -3405,6 +3421,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           m_nbmMaQueue = {e1, e2, e3};
           m_wideGraph->show ();
           nbmMaRefresh ();
+    act->setObjectName (QStringLiteral ("nbmActQ65Pileup"));   // IC8TEM-Claude (5/12, menu ad albero)
           QTimer::singleShot (2500, this, [this] {m_wideGraph->grab ().save (qEnvironmentVariable ("NBM_MA_DEMO"));});
         });
     // solo per le schermate di prova (NBM_TEST_GUI + NBM_PILEUP_DEMO): Q65 Pile-up con chiamanti finti
@@ -3552,6 +3569,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         dump ("vol", m_nbmMock->volW);
         dump ("scroll", m_nbmMock->qsoScroll);
         dump ("bottomScroll", m_nbmMock->bottomScroll);   // IC8TEM-Claude (4/12, layout 1.3.13)
+    sub->setObjectName (QStringLiteral ("nbmMenuImportQso"));   // IC8TEM-Claude (5/12, menu ad albero)
         dump ("bottom", m_nbmMock->bottomW);
         dump ("window", this);
         // IC8TEM-Claude (4/12, layout 1.3.13): larghezze minime delle righe dei comandi e dei volumi,
@@ -3562,6 +3580,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               {
                 auto * it = l->itemAt (i);
                 if (!it || it->isEmpty () || it->spacerItem ()) continue;
+    wiz->setObjectName (QStringLiteral ("nbmActGuidedReconfig"));   // IC8TEM-Claude (5/12, menu ad albero)
                 QString const name = it->widget () ? it->widget ()->objectName () + "/" + it->widget ()->metaObject ()->className ()
                                                    : it->layout () ? "L:" + it->layout ()->objectName () : QString {"?"};
                 LOG_INFO ("LAYOUTDBG riga " << path << "." << i << " " << name << " minW=" << it->minimumSize ().width ()
@@ -3572,6 +3591,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               }
           };
         if (auto * more = m_nbmMock->qsoCard ? m_nbmMock->qsoCard->findChild<QWidget *> ("nbmMoreBar") : nullptr)
+    act->setObjectName (QStringLiteral ("nbmActAcceptance"));   // IC8TEM-Claude (5/12, menu ad albero)
           rows (more->layout (), "comandi", 0);
         if (m_nbmMock->volW) rows (m_nbmMock->volW->layout (), "volumi", 0);
         if (m_nbmMock->qsoV) rows (m_nbmMock->qsoV, "scheda", 2);
@@ -3930,7 +3950,7 @@ void MainWindow::nbmRefreshMockup ()
       {
         mk.pileupNote->setVisible (!ma && (fox ? !mk.foxList || !mk.foxList->count () : (!pileup || !mk.pileupList || !mk.pileupList->count ())));
         mk.pileupNote->setText (fox ? tr ("Fox: no Hound in the queue yet") : pileup ? tr ("Q65 Pile-up: callers appear here")
-                                    : tr ("Lists: Q65 Pile-up and Multi Answer (Decode menu) · Hound queue when you are Fox"));
+                                    : tr ("Lists: Q65 Pile-up (Decode menu), Multi Answer (Accessories › FT8/FT4) · Hound queue when you are Fox"));
       }
     if (mk.pileupList) mk.pileupList->setVisible (!fox && pileup && mk.pileupList->count ());
   }
@@ -5367,7 +5387,7 @@ void MainWindow::nbmRunSelfTest (bool interactive)
   {
     QDir data {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
     if (QFile::exists (data.absoluteFilePath ("CALL3.TXT"))) ok (nbmVerifyCall3 ());
-    else warn (tr ("CALL3.TXT missing (download it with Tools › updates)"));
+    else warn (tr ("CALL3.TXT missing (download it with File › Lists and databases)"));
   }
 
   // decoder
@@ -7124,7 +7144,7 @@ void MainWindow::nbmSpotDialog (QString const& call, QString const& grid, QStrin
     {
       // sempre attivo: se il cluster non e' collegato, si collega e manda lo spot dopo il login
       send->setEnabled (!srv.isEmpty () || qEnvironmentVariableIsSet ("NBM_CLUSTER_DEMO"));
-      if (srv.isEmpty ()) send->setToolTip (tr ("Choose the cluster in Tools › DX cluster…"));
+      if (srv.isEmpty ()) send->setToolTip (tr ("Choose the cluster in Accessories › Chat & Cluster › DX cluster settings…"));
       else if (!m_nbmCluster->isConnected ()) send->setToolTip (tr ("Not connected now: it connects and sends the spot after the login"));
     }
   buttons->addWidget (send);
@@ -7760,7 +7780,7 @@ void MainWindow::nbmAircraftKst ()
     {
       MessageBox::information_message (this, tr ("Aircraft scatter"),
         tr ("No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, "
-            "Tools › Aircraft scatter switched on)."));
+            "Accessories › Aircraft scatter switched on)."));
       return;
     }
   QDialog dlg {this};
@@ -9381,6 +9401,7 @@ void MainWindow::nbmLiveTropoOffer ()
         m_nbmLt.reset (new nbm::LiveTropoData {chosen});
       return;
     }
+    act->setObjectName (QStringLiteral ("nbmActUpdates"));   // IC8TEM-Claude (5/12, menu ad albero)
   auto dir = nbm::LiveTropoData::findDir ();
   if (dir.isEmpty ()) {LOG_INFO ("LIVETROPOVHF: cartella Dati non trovata (" << nbm::LiveTropoData::candidateDirs ().join (", ").toStdString () << ")"); return;}
   auto describe = [] (QString const& d) {

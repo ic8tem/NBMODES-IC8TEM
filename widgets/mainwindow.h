@@ -1535,6 +1535,8 @@ private:
   void nbmSyncLowerPanel ();
   void nbmShowError (QString const& title, QString const& text);   // riquadro rosso degli errori
   void nbmArrangeMenus ();
+  void nbmMenuTree ();          // IC8TEM-Claude (5/12, menu ad albero): menu corti con sottomenu per argomento
+  void nbmMenuTestHooks ();     // IC8TEM-Claude (5/12, menu ad albero): NBM_MENU_DUMP / NBM_MENU_GRAB (solo prove)
   void nbmArrangeTxGrid ();
   // IC8TEM-Claude (4/12, layout banda a tutta altezza): Attivita' di banda a tutta altezza, Tx1-Tx6 in colonna
   void nbmPlaceTxRows (bool column);                    // Tx1-Tx6 in colonna (true) o in griglia 2x3

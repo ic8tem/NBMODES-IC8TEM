@@ -70,6 +70,7 @@ void MainWindow::nbmSetupNewFeatures ()
   m_nbmWho->bandOf = [this] (qint64 hz) {return m_config.bands ()->find (hz);};
   {
     auto * a = new QAction {tr ("Who hears me (PSK Reporter)…"), this};
+    a->setObjectName (QStringLiteral ("nbmActWhoHearsMe"));   // IC8TEM-Claude (5/12, menu ad albero)
     a->setToolTip (tr ("Countries that received me in the last 30 minutes, by band: stations, max distance, mean SNR, direction. Reads PSK Reporter."));
     connect (a, &QAction::triggered, this, [this] {nbmWhoHearsMeWindow ();});
     if (auto * m = menu_of (ui->actionAstronomical_data)) {m->addSeparator (); m->addAction (a);}
@@ -92,6 +93,7 @@ void MainWindow::nbmSetupNewFeatures ()
   connect (m_nbmRotator.data (), &nbm::Rotator::position, this, [this] (int az) {m_nbmRotorAz = az;});
   {
     auto * a = new QAction {tr ("Rotator (rotctld)…"), this};
+    a->setObjectName (QStringLiteral ("nbmActRotator"));   // IC8TEM-Claude (5/12, menu ad albero)
     a->setToolTip (tr ("Click a decode to turn the antenna to its azimuth (Hamlib rotctld). Set the server here."));
     connect (a, &QAction::triggered, this, [this] {
         bool ok = false;
@@ -133,6 +135,7 @@ void MainWindow::nbmSetupNewFeatures ()
           }
       };
     auto * sub = new QMenu {tr ("Log upload (QRZ, Club Log)"), this};
+    sub->setObjectName (QStringLiteral ("nbmMenuLogUpload"));   // IC8TEM-Claude (5/12, menu ad albero)
     auto * qrz = new QAction {tr ("Upload each QSO to QRZ Logbook"), this};
     qrz->setCheckable (true);
     qrz->setChecked (m_settings->value ("NBM/Upload/Qrz", false).toBool ());
@@ -169,6 +172,7 @@ void MainWindow::nbmSetupNewFeatures ()
   // "Configurazioni": qui non tocchiamo mai radio o audio, cambiamo solo profilo con un clic.
   {
     auto * menu = menuBar ()->addMenu (tr ("&Profiles"));
+    menu->setObjectName (QStringLiteral ("nbmMenuProfiles"));   // IC8TEM-Claude (5/12, menu ad albero)
     menu->setToolTipsVisible (true);
     connect (menu, &QMenu::aboutToShow, this, [this, menu] {
         menu->clear ();
