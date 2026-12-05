@@ -12703,6 +12703,31 @@ Suffissi di tipo 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
         <translation>Classica</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4335"/>
+        <source>does not fit: %1 px of width and %2 px of height missing</source>
+        <translation>non entra: mancano %1 px di larghezza e %2 px di altezza</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
+        <source>does not fit: %1 px of width missing</source>
+        <translation>non entra: mancano %1 px di larghezza</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4337"/>
+        <source>does not fit: %1 px of height missing</source>
+        <translation>non entra: mancano %1 px di altezza</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4348"/>
+        <source>This choice does not fit in the window now (%1): the closest arrangement that fits is used. Widen the window or use a smaller decode font.</source>
+        <translation>Questa scelta ora non entra nella finestra (%1): si usa la disposizione più vicina che entra. Allarga la finestra o usa un carattere delle decodifiche più piccolo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4355"/>
+        <source>Main window arrangement: the chosen arrangement does not fit (%1), the closest one that fits is used</source>
+        <translation>Disposizione finestra: la disposizione scelta non entra (%1), si usa la più vicina che entra</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="2029"/>
         <source>Hide stations that do not use LoTW</source>
         <translation>Nascondi chi non usa LoTW</translation>
