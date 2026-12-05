@@ -1094,17 +1094,17 @@
     <message>
         <location filename="../Configuration.cpp" line="2818"/>
         <source>No split operation</source>
-        <translation>Без роботи split</translation>
+        <translation>Рознесення частот: немає</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2819"/>
         <source>Rig split operation</source>
-        <translation>Split засобами трансивера</translation>
+        <translation>Рознесення частот: трансивер</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2820"/>
         <source>Fake It split operation</source>
-        <translation>Split «Fake It»</translation>
+        <translation>Рознесення частот: імітувати</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2821"/>
@@ -1159,7 +1159,7 @@
     <message>
         <location filename="../Configuration.cpp" line="2845"/>
         <source>Station information table</source>
-        <translation>Таблиця відомостей про станцію</translation>
+        <translation>Таблиця даних станції</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2846"/>
@@ -9256,7 +9256,7 @@ WSJT-X не працюватиме в режимі експедиції
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5201"/>
         <source>Tune</source>
-        <translation>Tune</translation>
+        <translation>Налаштування тоном</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5222"/>
@@ -9266,7 +9266,7 @@ WSJT-X не працюватиме в режимі експедиції
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5234"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation>Режим трансивера змінився або не застосувався. Увімкніть «Дозволити передачу» або Tune, щоб відновити цифрову роботу на поточній частоті шкали.</translation>
+        <translation>Режим трансивера змінився або не застосувався. Увімкніть «Дозволити передачу» або «Налаштування тоном», щоб відновити цифрову роботу на поточній частоті шкали.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5236"/>
@@ -9633,7 +9633,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12127"/>
         <source>Wait and Call</source>
-        <translation>Чекати й викликати</translation>
+        <translation>Wait and Call</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12129"/>
@@ -10244,7 +10244,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="768"/>
         <source>Clear the RX frequency window (the decodes stay in ALL.TXT)</source>
-        <translation>Очистити вікно «Частота RX» (декодування залишаються в ALL.TXT)</translation>
+        <translation>Очистити вікно «Частота прийому» (декодування залишаються в ALL.TXT)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="781"/>
@@ -10324,37 +10324,37 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1002"/>
         <source>Enable TX</source>
-        <translation>Увімкнути TX</translation>
+        <translation>Дозволити передачу</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1003"/>
         <source>Halt TX</source>
-        <translation>Зупинити TX</translation>
+        <translation>Припинити передачу</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1004"/>
         <source>Monitor</source>
-        <translation>Моніторинг</translation>
+        <translation>Прослуховування</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1037"/>
         <source>Tune duration</source>
-        <translation>Тривалість Tune</translation>
+        <translation>Тривалість налаштування тоном</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune for %1 s</source>
-        <translation>Tune %1 с</translation>
+        <translation>Налаштування тоном %1 с</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune until stopped</source>
-        <translation>Tune до зупинки</translation>
+        <translation>Налаштування тоном до зупинки</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1056"/>
         <source>Tune power: use the Vol TX slider</source>
-        <translation>Потужність Tune: повзунок «Гучн. TX»</translation>
+        <translation>Потужність налаштування тоном: повзунок «Гучн. TX»</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1174"/>
@@ -10876,7 +10876,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2177"/>
         <source>(off on bands with a transverter; needs Settings › Radio › check SWR)</source>
-        <translation>(вимкнено на діапазонах із трансвертером; потрібно Налаштування › Радіо › контроль КСХ)</translation>
+        <translation>(вимкнено на діапазонах із трансвертером; потрібно Налаштування › Трансивер › контроль КСХ)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2179"/>
@@ -10946,7 +10946,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2326"/>
         <source>The test runs alone for some minutes and never transmits. Enable Tx is switched off. Start?</source>
-        <translation>Тест працює сам кілька хвилин і ніколи не передає. «Увімкнути TX» буде вимкнено. Почати?</translation>
+        <translation>Тест працює сам кілька хвилин і ніколи не передає. «Дозволити передачу» буде вимкнено. Почати?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2331"/>
@@ -11228,12 +11228,12 @@ NBMODES може вимкнути його через CAT (Hamlib: IC-7300, IC-9
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3002"/>
         <source>RX frequency</source>
-        <translation>Частота RX</translation>
+        <translation>Частота прийому</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3003"/>
         <source>RX frequency · %1 Hz</source>
-        <translation>Частота RX · %1 Hz</translation>
+        <translation>Частота прийому · %1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3042"/>
@@ -11358,7 +11358,7 @@ NBMODES може вимкнути його через CAT (Hamlib: IC-7300, IC-9
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3145"/>
         <source>No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.</source>
-        <translation>Уже %1 с не надходить аудіо від %2. Перевірте вхід у Налаштування › Аудіо і чи надсилає аудіо радіо або віртуальний кабель.</translation>
+        <translation>Уже %1 с не надходить аудіо від %2. Перевірте вхід у Налаштування › Звук і чи надсилає аудіо радіо або віртуальний кабель.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3289"/>
@@ -11824,7 +11824,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4180"/>
         <source>⚠ No input sound card has been chosen: without audio nothing is decoded. Choose it in Settings › Audio (or use the radio&apos;s TCI audio).</source>
-        <translation>⚠ Не вибрано вхідну звукову карту: без аудіо нічого не декодується. Виберіть її в Налаштування › Аудіо (або використайте аудіо TCI радіо).</translation>
+        <translation>⚠ Не вибрано вхідну звукову карту: без аудіо нічого не декодується. Виберіть її в Налаштування › Звук (або використайте аудіо TCI радіо).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4185"/>
@@ -12323,7 +12323,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5367"/>
         <source>Click = QSY and DX call · double click = QSY and call · row colours as the decodes (JTDX)</source>
-        <translation>Клік = QSY і DX-позивний · подвійний клік = QSY і виклик · кольори рядків як у декодуваннях (JTDX)</translation>
+        <translation>Клік = QSY і позивний DX · подвійний клік = QSY і виклик · кольори рядків як у декодуваннях (JTDX)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5371"/>
@@ -12587,7 +12587,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5775"/>
         <source>check the model in Settings › Radio before OK</source>
-        <translation>перевірте модель у Налаштування › Радіо перед OK</translation>
+        <translation>перевірте модель у Налаштування › Трансивер перед OK</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5775"/>
@@ -12662,7 +12662,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5831"/>
         <source>Settings › Frequencies › Station information</source>
-        <translation>Налаштування › Частоти › Інформація про станцію</translation>
+        <translation>Налаштування › Частоти › Дані станції</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5833"/>
@@ -14765,7 +14765,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="156"/>
         <source>Club Log e-mail:</source>
-        <translation>E-mail Club Log:</translation>
+        <translation>Ел. пошта Club Log:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="158"/>
@@ -15747,7 +15747,7 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="194"/>
         <source>waiting for audio (MSK144, monitor on)</source>
-        <translation>очікування аудіо (MSK144, монітор увімкнено)</translation>
+        <translation>очікування аудіо (MSK144, прослуховування увімкнено)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="105"/>
@@ -15787,7 +15787,7 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="257"/>
         <source>Receive level in MS modes: adjust Vol RX (or the radio&apos;s volume) until the noise sits at 0 dB, with the radio&apos;s AGC off</source>
-        <translation>Рівень прийому в режимах MS: регулюйте Vol RX (або гучність радіо), доки шум не буде на 0 dB, з вимкненим AGC радіо</translation>
+        <translation>Рівень прийому в режимах MS: регулюйте «Гучн. RX» (або гучність радіо), доки шум не буде на 0 dB, з вимкненим AGC радіо</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1681"/>
@@ -17198,7 +17198,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="188"/>
         <source>The noise blanker control was not found.</source>
-        <translation>Не знайдено елемента керування noise blanker.</translation>
+        <translation>Не знайдено елемента керування подавлювача імпульсних завад.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="195"/>
@@ -17919,7 +17919,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="254"/>
         <source>Include a separator line between periods in the band activity window.</source>
-        <translation>Додавати рядок-роздільник між періодами у вікні активності діапазону.</translation>
+        <translation>Додавати рядок-роздільник між періодами у вікні «Активність на діапазоні».</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="257"/>
@@ -17959,7 +17959,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="298"/>
         <source>Set the font characteristics for the Band Activity and Rx Frequency areas.</source>
-        <translation>Обрати шрифт для вікон активності діапазону та частоти прийому.</translation>
+        <translation>Обрати шрифт для вікон «Активність на діапазоні» та «Частота прийому».</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="301"/>
@@ -17969,7 +17969,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.ui" line="308"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to have decodes for a new period start at the top of the Band Activity window and not scroll off the top when the window is full.&lt;/p&gt;&lt;p&gt;This is to aid selecting decodes to double-click while decoding is still in progress. Use the Band Activity vertical scroll bar to reveal decodes past the bottom of the window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Позначте, щоб декоди нового періоду починалися вгорі вікна активності діапазону й не зникали за верхнім краєм, коли вікно заповнене.&lt;/p&gt;&lt;p&gt;Це полегшує вибір декодів подвійним кліком, поки декодування ще триває. Щоб побачити декоди нижче краю вікна, скористайтеся смугою прокрутки.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Позначте, щоб декоди нового періоду починалися вгорі вікна «Активність на діапазоні» й не зникали за верхнім краєм, коли вікно заповнене.&lt;/p&gt;&lt;p&gt;Це полегшує вибір декодів подвійним кліком, поки декодування ще триває. Щоб побачити декоди нижче краю вікна, скористайтеся смугою прокрутки.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="311"/>
@@ -18222,7 +18222,7 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="661"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If a station sends locator, calculate and show the distance in Band Activity pane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Якщо станція надсилає локатор, обчислювати й показувати відстань у вікні активності діапазону.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Якщо станція надсилає локатор, обчислювати й показувати відстань у вікні «Активність на діапазоні».&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="664"/>
@@ -18232,7 +18232,7 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="671"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase Band Activity and Rx frequency windows after band change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Очищати вікна активності діапазону та частоти прийому після зміни діапазону.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Очищати вікна «Активність на діапазоні» та «Частота прийому» після зміни діапазону.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="674"/>
@@ -18302,7 +18302,7 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="763"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If a station sends a valid Maidenhead locator, calculate and show the great-circle azimuth in Band Activity pane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Якщо станція надсилає дійсний локатор Maidenhead, обчислювати й показувати азимут за великим колом у вікні активності діапазону.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Якщо станція надсилає дійсний локатор Maidenhead, обчислювати й показувати азимут за великим колом у вікні «Активність на діапазоні».&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="766"/>
@@ -19902,7 +19902,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4559"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show OTP messages in the Band Activity window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Показувати повідомлення OTP у вікні активності діапазону.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Показувати повідомлення OTP у вікні «Активність на діапазоні».&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4562"/>
@@ -20430,7 +20430,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="4983"/>
         <source>Ensure that you have made meaningful settings on the Colors tab, so that you see which message triggered the alert.</source>
-        <translation>Переконайтеся, що на вкладці кольорів зроблено осмислені налаштування — тоді буде видно, яке саме повідомлення викликало звукове сповіщення.</translation>
+        <translation>Переконайтеся, що на вкладці «Кольори» зроблено осмислені налаштування — тоді буде видно, яке саме повідомлення викликало звукове сповіщення.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5006"/>
@@ -20592,7 +20592,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="5336"/>
         <source>Alert categories above the line require to have the box &quot;Show DXCC, grid, and worked-before status&quot; on the General tab checked.</source>
-        <translation>Категорії сповіщень вище лінії потребують увімкненого параметра «Показувати країну, локатор і чи був зв&apos;язок раніше» на вкладці загальних налаштувань.</translation>
+        <translation>Категорії сповіщень вище лінії потребують увімкненого параметра «Показувати країну, локатор і чи був зв&apos;язок раніше» на вкладці «Загальні».</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5370"/>
@@ -20622,7 +20622,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="5466"/>
         <source>Filters for the Band Activity window</source>
-        <translation>Фільтри для вікна активності діапазону</translation>
+        <translation>Фільтри для вікна «Активність на діапазоні»</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5504"/>
@@ -21962,7 +21962,7 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="287"/>
         <source>Hardware</source>
-        <translation>Апаратно</translation>
+        <translation>Апаратне</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
@@ -21982,7 +21982,7 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
         <source>Region %1</source>
-        <translation>Район %1</translation>
+        <translation>Регіон %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="301"/>
@@ -22022,7 +22022,7 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
         <location filename="../widgets/NbmSettingsImport.cpp" line="407"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="736"/>
         <source>IARU region</source>
-        <translation>Район IARU</translation>
+        <translation>Регіон IARU</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="422"/>
@@ -22112,7 +22112,7 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
         <location filename="../widgets/NbmSettingsImport.cpp" line="536"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="830"/>
         <source>PTT method</source>
-        <translation>Спосіб PTT</translation>
+        <translation>Спосіб керування передачею</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="541"/>
@@ -22128,7 +22128,7 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="565"/>
         <source>Split operation</source>
-        <translation>Режим split</translation>
+        <translation>Рознесення частот</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="579"/>
@@ -22170,7 +22170,7 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
         <location filename="../widgets/NbmSettingsImport.cpp" line="625"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="843"/>
         <source>Prompt me to log QSO</source>
-        <translation>Пропонувати записати QSO</translation>
+        <translation>Питати перед записом QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="638"/>
@@ -22226,7 +22226,7 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="739"/>
         <source>MSHV numbers the regions its own way: set it by hand</source>
-        <translation>MSHV нумерує райони по-своєму: задайте вручну</translation>
+        <translation>MSHV нумерує регіони по-своєму: задайте вручну</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="761"/>
@@ -22351,7 +22351,7 @@ by Costantino IC8TEM</source>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="97"/>
         <source>Open the meteor scatter display (pings and their decodes)</source>
-        <translation>Відкрити дисплей meteor scatter (пінги та їх декодування)</translation>
+        <translation>Відкрити дисплей метеорного розсіяння (пінги та їх декодування)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="121"/>
