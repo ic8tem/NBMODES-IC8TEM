@@ -356,6 +356,17 @@ namespace
     return QStringLiteral ("QLabel {background: %1; border: 1px solid %2; border-radius: 6px; padding: 6px 10px; color: %3;}")
       .arg (nbm::themeColor (theme, "accentsoft"), nbm::themeColor (theme, "pillborder"), nbm::themeColor (theme, "fore"));
   }
+
+  // IC8TEM-Claude (5/12, tema scuro): le parole evidenziate nel riquadro della Caccia (blu #1F6FD1, rosso
+  // #c0392b, anche dentro le traduzioni) sul fondo scuro avevano contrasto 3:1 o meno; nei temi scuri
+  // diventano il colore d'accento del tema e un rosso chiaro (oltre 5:1). Temi chiari invariati.
+  QString nbmHuntStatusText (QString text, QString const& theme)
+  {
+    if (!nbm::isDarkTheme (theme)) return text;
+    text.replace (QStringLiteral ("#1F6FD1"), nbm::themeColor (theme, "accent"), Qt::CaseInsensitive);
+    text.replace (QStringLiteral ("#c0392b"), QStringLiteral ("#FF7A6E"), Qt::CaseInsensitive);
+    return text;
+  }
 }
 
 struct MainWindow::NbmMockup
@@ -4038,7 +4049,11 @@ void MainWindow::nbmRefreshMockup ()
     if (m_nbmHuntStatus)
       {
         auto const css = nbmHuntStatusCss (theme);
-        if (m_nbmHuntStatus->styleSheet () != css) m_nbmHuntStatus->setStyleSheet (css);
+        if (m_nbmHuntStatus->styleSheet () != css)
+          {
+            m_nbmHuntStatus->setStyleSheet (css);
+            nbmHuntUpdate ();   // IC8TEM-Claude (5/12, tema scuro): rifa' anche i colori delle parole evidenziate
+          }
       }
     if (mk.wsprLevel)
       {
@@ -9427,7 +9442,8 @@ void MainWindow::nbmHuntUpdate ()
   if (m_nbmHunt.autoCq) parts << tr ("Auto CQ %1/%2").arg (m_nbmHuntCq).arg (m_nbmHunt.autoCqTimes);
   parts << tr ("listening: %1 cycles").arg (m_nbmHuntListen);
   if (m_nbmHunt.idleStop) parts << QStringLiteral ("<span style='color:#c0392b'>%1</span>").arg (tr ("stops by itself if you press nothing for %1 minutes").arg (m_nbmHunt.idleMinutes));
-  m_nbmHuntStatus->setText (parts.join (QStringLiteral (" · ")));
+  m_nbmHuntStatus->setText (nbmHuntStatusText (parts.join (QStringLiteral (" · ")),
+                                               m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ()));   // IC8TEM-Claude (5/12, tema scuro)
 }
 
 void MainWindow::nbmRefreshStatusCard ()

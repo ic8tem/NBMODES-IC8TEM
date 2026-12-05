@@ -1,9 +1,11 @@
 #include "NbmTheme.hpp"
 
+#include <QApplication>
 #include <QColor>
 #include <QFontDatabase>
 #include <QHash>
 #include <QRegularExpression>
+#include <QStyle>
 
 namespace
 {
@@ -185,9 +187,12 @@ QToolButton#nbmTuneMenu[nbmLow="true"] { min-height: 22px; padding: 3px 10px 3px
   // prima. Barre di scorrimento: col solo colore di fondo Windows disegnava ancora la pista a scacchi
   // (puntini bianchi e neri) e la maniglia chiara; qui sono disegnate per intero nei colori del tema
   // (pista del colore di fondo, maniglia piena, niente frecce).
+  // IC8TEM-Claude (5/12, tema scuro): spessore @sbw@ = quello nativo delle barre (17 px a 96 dpi), non
+  // 12 px: la scelta della disposizione misura la barra, e con 5 px in meno a 1511x965 i temi scuri
+  // tenevano la banda a tutta altezza (scheda comandi tagliata) dove i chiari ripiegano sulla classica.
   char const * const kDarkTemplate = R"QSS(
-QScrollBar:vertical { background: @back@; width: 12px; margin: 0; border: 0; }
-QScrollBar:horizontal { background: @back@; height: 12px; margin: 0; border: 0; }
+QScrollBar:vertical { background: @back@; width: @sbw@px; margin: 0; border: 0; }
+QScrollBar:horizontal { background: @back@; height: @sbw@px; margin: 0; border: 0; }
 QScrollBar::handle:vertical { background: @barbtn@; min-height: 24px; margin: 2px; border-radius: 4px; }
 QScrollBar::handle:horizontal { background: @barbtn@; min-width: 24px; margin: 2px; border-radius: 4px; }
 QScrollBar::handle:hover, QScrollBar::handle:pressed { background: @muted@; }
@@ -225,6 +230,15 @@ namespace nbm
     // tendine e frecce: segno scuro sui temi chiari, chiaro sui temi scuri
     bool const dark = QColor {v.value ("back")}.lightness () < 128;
     v.insert ("chev", dark ? "chevron-light" : "chevron");
+    if (dark)
+      {
+        // IC8TEM-Claude (5/12, tema scuro): spessore delle barre nativo (senza widget il foglio di stile
+        // non si applica e risponde lo stile di base), cosi' tutti i temi misurano gli stessi spazi
+        int sb = 0;
+        if (qobject_cast<QApplication *> (QCoreApplication::instance ()))
+          sb = QApplication::style ()->pixelMetric (QStyle::PM_ScrollBarExtent);
+        v.insert ("sbw", QString::number (sb > 0 ? sb : 17));
+      }
     QString qss = QString::fromLatin1 (kTemplate);
     if (dark) qss += QString::fromLatin1 (kDarkTemplate);   // IC8TEM-Claude (5/12, tema scuro): solo temi scuri
     static QRegularExpression const re {"@([a-z0-9]+)@"};
