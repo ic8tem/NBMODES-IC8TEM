@@ -14,7 +14,7 @@
     <message>
         <location filename="../widgets/AbstractLogWindow.cpp" line="66"/>
         <source>Confirm Delete</source>
-        <translation>Confermi Elimina</translation>
+        <translation>Conferma eliminazione</translation>
     </message>
     <message numerus="yes">
         <location filename="../widgets/AbstractLogWindow.cpp" line="67"/>
@@ -58,7 +58,7 @@
         <location filename="../widgets/activeStations.ui" line="85"/>
         <location filename="../widgets/activeStations.cpp" line="123"/>
         <source># Wanted only</source>
-        <translation>#Solo ricercato</translation>
+        <translation># Solo ricercati</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="130"/>
@@ -73,7 +73,7 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="231"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click on a line to call that station. &lt;/p&gt;&lt;p&gt;When using QMAP, single click to transfer QSO data and sked frequency to WSJT-X, and double click to call that station.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clicca su una riga per chiamare la stazione corrispondente. &lt;/p&gt;&lt;p&gt;Quando si utilizza QMAP, fare clic una volta per trasferire i dati QSO e la frequenza sked al WSJT-X e fare doppio clic per chiamare quella stazione.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clicca su una riga per chiamare la stazione corrispondente. &lt;/p&gt;&lt;p&gt;Quando usi QMAP, clicca una volta per trasferire i dati QSO e la frequenza di sked a WSJT-X e fai doppio clic per chiamare quella stazione.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="92"/>
@@ -98,7 +98,7 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="75"/>
         <source>Ready only</source>
-        <translation>Solo lettura</translation>
+        <translation>Solo pronte</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="24"/>
@@ -135,7 +135,7 @@
     <message>
         <location filename="../widgets/activeStations.cpp" line="133"/>
         <source>My call only</source>
-        <translation>Solo.il.mio.call</translation>
+        <translation>Solo il mio nominativo</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="201"/>
@@ -190,7 +190,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="55"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;One station does all Doppler shift correction, their QSO partner receives and transmits on the sked frequency.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Una stazione fa tutta tutta la correzione Doppler shift, il loro partner di QSO riceve e trasmette sulla frequenza di sked.&lt;/p&gt;&lt;p&gt;Se il rig not accetta i comandi CAT QSY mentre è in trasmissione viene applicata una singola correzione per l&apos;intero periodo transmesso.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Una stazione fa tutta la correzione dello shift Doppler, il suo partner di QSO riceve e trasmette sulla frequenza di sked.&lt;/p&gt;&lt;p&gt;Se il rig non accetta i comandi CAT QSY durante la trasmissione, viene applicata una singola correzione per l&apos;intero periodo di trasmissione.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="58"/>
@@ -220,7 +220,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="91"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DX station announces their TX Freq, which is entered as the Sked Freq. Correction applied to RX and TX so you appear on the DX&apos;s station&apos;s own echo Freq.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La stazione DX annuncia la sua TX Freq, la quale è inserita come frequenza di Sked La correzione à applicata a RX e TX così appari sulla propria frequenza di Eco della stazione DX&lt;/p&gt;&lt;p&gt;Se il rig non accetta i comandi CAT QSY durante la trasmissione una correzione singola viene applicata per l&apos;intero periodo di trasmissione.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La stazione DX annuncia la sua frequenza TX, che viene inserita come frequenza di Sked. La correzione è applicata a RX e TX così appari sulla frequenza dell&apos;eco della stazione DX.&lt;/p&gt;&lt;p&gt;Se il rig non accetta i comandi CAT QSY durante la trasmissione una correzione singola viene applicata per l&apos;intero periodo di trasmissione.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="94"/>
@@ -230,7 +230,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="104"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tune radio manually and select this mode to put your echo on the same frequency.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sintonizza la radio manualmente e seleziona questo modoper mettere il tuo ecosulla stessa frequenza.&lt;/p&gt;&lt;p&gt;Se il rig non accetta i comandi CAT QSY durante la trasmissione una correzione singola viene applicata per l&apos;intero periodo di trasmissione.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sintonizza la radio manualmente e seleziona questo modo per mettere il tuo eco sulla stessa frequenza.&lt;/p&gt;&lt;p&gt;Se il rig non accetta i comandi CAT QSY durante la trasmissione una correzione singola viene applicata per l&apos;intero periodo di trasmissione.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="107"/>
@@ -240,7 +240,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="117"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;No Doppler shift correction is applied. This may be used when the QSO partner does full Doppler correction to your grid square.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Non è applicata correzione Doppler shift Questo può essere usato quando il partner in QSO esegue una correzione completa Doppler per il tuo quadrato di griglia.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Non viene applicata alcuna correzione dello shift Doppler. Questo può essere usato quando il partner in QSO esegue una correzione Doppler completa per il tuo quadrato di griglia.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="120"/>
@@ -271,7 +271,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="276"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx shift relative to Rx sked frequency&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx shift relative to Rx sked frequency&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Shift Tx rispetto alla frequenza di sked Rx&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="282"/>
@@ -345,7 +345,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="402"/>
         <source>Ctl-Lock Sked Freq</source>
-        <translation>Ctl-Lock Sked Freq</translation>
+        <translation>Ctl-Blocca Freq Sked</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="432"/>
@@ -583,28 +583,28 @@
         <location filename="../Network/Cloudlog.cpp" line="532"/>
         <location filename="../Network/Cloudlog.cpp" line="570"/>
         <source>HTTP status %1.</source>
-        <translation>HTTP status %1.</translation>
+        <translation>Stato HTTP %1.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="548"/>
         <source>QSO could not be sent to Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il QSO non è stato inviato a Wavelog.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="558"/>
         <location filename="../Network/Cloudlog.cpp" line="583"/>
         <source>Wavelog returned an unexpected API v2 upload response.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog ha restituito una risposta di caricamento API v2 imprevista.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="569"/>
         <source>QSO upload was rejected by Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il caricamento del QSO è stato rifiutato da Wavelog.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="584"/>
         <source>HTTP status %1 did not include a valid ADIF import summary.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lo stato HTTP %1 non conteneva un riepilogo valido dell&apos;importazione ADIF.</translation>
     </message>
 </context>
 <context>
@@ -695,96 +695,96 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="772"/>
         <source>Live radio status could not be sent to Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>Non è stato possibile inviare a Wavelog lo stato della radio in tempo reale.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="774"/>
         <source>HTTP status %1 did not include a valid radio status response.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lo stato HTTP %1 non conteneva una risposta valida sullo stato della radio.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="828"/>
         <source>Wavelog API v2 was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>API v2 di Wavelog non trovata.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="829"/>
         <source>A wl2_ token requires Wavelog 3.1.0 or later.</source>
-        <translation type="unfinished"></translation>
+        <translation>Un token wl2_ richiede Wavelog 3.1.0 o successivo.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="869"/>
         <location filename="../Network/Cloudlog.cpp" line="954"/>
         <location filename="../Network/Cloudlog.cpp" line="1021"/>
         <source>Wavelog API v2 token is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il token API v2 di Wavelog non è valido.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="870"/>
         <location filename="../Network/Cloudlog.cpp" line="955"/>
         <source>The token was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il token è stato rifiutato.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="877"/>
         <source>Wavelog API v2 token response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>La risposta sul token API v2 di Wavelog non era utilizzabile.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="903"/>
         <location filename="../Network/Cloudlog.cpp" line="1026"/>
         <source>Wavelog API v2 token is missing required scopes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Al token API v2 di Wavelog mancano i permessi (scope) richiesti.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="904"/>
         <source>Required scopes: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Permessi (scope) richiesti: %1</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="917"/>
         <source>Wavelog API v2 token has the required live radio reporting scope.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il token API v2 di Wavelog ha il permesso (scope) richiesto per lo stato della radio in tempo reale.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="963"/>
         <source>Wavelog API v2 station response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>La risposta sulla stazione dell&apos;API v2 di Wavelog non era utilizzabile.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1011"/>
         <source>Wavelog API v2 token, station profile, and dry-run QSO upload were validated.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sono stati convalidati il token API v2 di Wavelog, il profilo della stazione e il caricamento di prova del QSO.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1017"/>
         <source>The API v2 QSO dry run was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il caricamento di prova del QSO tramite API v2 è stato rifiutato.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1031"/>
         <source>Configured station profile was not available to the API token.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il profilo della stazione configurato non era disponibile per il token API.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1037"/>
         <source>Wavelog API v2 dry-run upload was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il caricamento di prova tramite API v2 di Wavelog è stato rifiutato.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1042"/>
         <source>Wavelog API v2 dry-run response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>La risposta del caricamento di prova tramite API v2 di Wavelog non era utilizzabile.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1133"/>
         <source>API key is writable for live radio reporting.</source>
-        <translation type="unfinished"></translation>
+        <translation>La chiave API ha i permessi di scrittura per lo stato della radio in tempo reale.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1140"/>
         <source>Generate a read/write API key before enabling uploads.</source>
-        <translation type="unfinished"></translation>
+        <translation>Genera una chiave API di lettura/scrittura prima di attivare i caricamenti.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1311"/>
@@ -820,7 +820,7 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1377"/>
         <source> HTTPS was unavailable; connected over HTTP.</source>
-        <translation type="unfinished"></translation>
+        <translation> HTTPS non disponibile; connesso tramite HTTP.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1395"/>
@@ -898,12 +898,12 @@
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="203"/>
         <source>New Call on Band</source>
-        <translation>Nuovo Indicativo sulla Banda</translation>
+        <translation>Nuovo Nominativo sulla Banda</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="210"/>
         <source>Uploads to LotW</source>
-        <translation>Carica su LotW</translation>
+        <translation>Utente LotW</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="295"/>
@@ -923,7 +923,7 @@
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="316"/>
         <source>New CQ Zone on Band</source>
-        <translation>Nuovo Zona CQ sulla Banda</translation>
+        <translation>Nuova Zona CQ sulla Banda</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="323"/>
@@ -933,7 +933,7 @@
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="330"/>
         <source>New ITU Zone on Band</source>
-        <translation>Nuovo Zona ITU sulla Banda</translation>
+        <translation>Nuova Zona ITU sulla Banda</translation>
     </message>
 </context>
 <context>
@@ -1185,7 +1185,7 @@ Le applico?</translation>
     <message>
         <location filename="../Configuration.cpp" line="2778"/>
         <source>Whitelist keyword %1</source>
-        <translation>Aggiungi la parola chiave %1 alla whitelist</translation>
+        <translation>Parola chiave nella lista bianca %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2792"/>
@@ -1255,12 +1255,12 @@ Le applico?</translation>
     <message>
         <location filename="../Configuration.cpp" line="2806"/>
         <source>Force DTR control line</source>
-        <translation>Linea di controllo Force DTR</translation>
+        <translation>Forza la linea di controllo DTR</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2807"/>
         <source>Force RTS control line</source>
-        <translation>Linea di controllo Force RTS</translation>
+        <translation>Forza la linea di controllo RTS</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2808"/>
@@ -1300,7 +1300,7 @@ Le applico?</translation>
     <message>
         <location filename="../Configuration.cpp" line="2815"/>
         <source>No radio mode control</source>
-        <translation>Nessun.controllo modalità radio</translation>
+        <translation>Nessun controllo modalità radio</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2816"/>
@@ -1355,17 +1355,17 @@ Le applico?</translation>
     <message>
         <location filename="../Configuration.cpp" line="2846"/>
         <source>Decode highlighting rules</source>
-        <translation>Decodifica le regole di evidenziazione</translation>
+        <translation>Regole di evidenziazione delle decodifiche</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2847"/>
         <source>Highlighting rules and priorities for decoded messages.</source>
-        <translation>Evidenziazione di regole e priorità per i messaggi decodificati.</translation>
+        <translation>Regole e priorità di evidenziazione per i messaggi decodificati.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2848"/>
         <source>Decode highlighting actions</source>
-        <translation>Decodifica le azioni di evidenziazione</translation>
+        <translation>Azioni di evidenziazione delle decodifiche</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2850"/>
@@ -1449,12 +1449,12 @@ Le applico?</translation>
     <message>
         <location filename="../Configuration.cpp" line="3690"/>
         <source>Reset all decode highlighting and priorities to Default 1 values</source>
-        <translation>Ripristina tutte le evidenziazioni e le priorità di decodifica ai valori predefiniti Default 1</translation>
+        <translation>Ripristina tutte le evidenziazioni e le priorità di decodifica ai valori Predefiniti 1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3695"/>
         <source>Reset all decode highlighting and priorities to Default 2 values</source>
-        <translation>Ripristina tutte le evidenziazioni e le priorità di decodifica ai valori predefiniti Default 2</translation>
+        <translation>Ripristina tutte le evidenziazioni e le priorità di decodifica ai valori Predefiniti 2</translation>
     </message>
     <message>
         <source>API key OK</source>
@@ -1582,9 +1582,9 @@ Formats:
         <translation>Nome host e porta del servizio di rete opzionali.
 Lascia vuoto per un&apos;impostazione predefinita ragionevole su questa macchina.
 Formati:
-	hostname:porta
-	IPv4-indirizzo:porta
-	[IPv6-address]:porta</translation>
+	nomehost:porta
+	indirizzo-IPv4:porta
+	[indirizzo-IPv6]:porta</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4857"/>
@@ -1632,7 +1632,7 @@ Formato:
     <message>
         <location filename="../Configuration.cpp" line="5170"/>
         <source>You must input a valid ARRL Field Day exchange</source>
-        <translation>È necessario inserire uno scambioField Day ARRL valido</translation>
+        <translation>È necessario inserire uno scambio Field Day ARRL valido</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5179"/>
@@ -1782,7 +1782,7 @@ Hamlib ripristinato verrà utilizzato dopo il riavvio</translation>
     <message>
         <location filename="../Configuration.cpp" line="7492"/>
         <source>Incorrect file magic</source>
-        <translation>Magic file errato</translation>
+        <translation>Identificatore del file errato</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7501"/>
@@ -1822,12 +1822,12 @@ Hamlib ripristinato verrà utilizzato dopo il riavvio</translation>
     <message>
         <location filename="../Configuration.cpp" line="7679"/>
         <source>Save Directory</source>
-        <translation>Salva il direttorio</translation>
+        <translation>Cartella di salvataggio</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7693"/>
         <source>AzEl Directory</source>
-        <translation>AzEl Direttorio</translation>
+        <translation>Cartella AzEl</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8179"/>
@@ -1852,7 +1852,7 @@ Hamlib ripristinato verrà utilizzato dopo il riavvio</translation>
     <message>
         <location filename="../Configuration.cpp" line="8900"/>
         <source>Rig failure</source>
-        <translation>Rig fallito</translation>
+        <translation>Errore del rig</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8975"/>
@@ -2435,7 +2435,7 @@ o contattare l&apos;assistenza DXLab all&apos;indirizzo DXLab@groups.io.</transl
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="279"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling frequency: </source>
-        <translation>DX Lab Suite Commander non ha risposto correttamente alla frequenza di polling: </translation>
+        <translation>DX Lab Suite Commander non ha risposto correttamente durante il polling della frequenza: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="300"/>
@@ -2460,7 +2460,7 @@ o contattare l&apos;assistenza DXLab all&apos;indirizzo DXLab@groups.io.</transl
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="388"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling mode: </source>
-        <translation>DX Lab Suite Commander non ha risposto correttamente alla modalità di polling: </translation>
+        <translation>DX Lab Suite Commander non ha risposto correttamente durante il polling della modalità: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="402"/>
@@ -2486,7 +2486,7 @@ o contattare l&apos;assistenza DXLab all&apos;indirizzo DXLab@groups.io.</transl
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="442"/>
         <source>DX Lab Suite Commander retries exhausted sending command &quot;%1&quot;</source>
-        <translation>DX Lab Suite Commander esautiti i tentativi di riprova dell&apos;invio del comando &quot;%1&quot;</translation>
+        <translation>DX Lab Suite Commander: esauriti i tentativi di invio del comando &quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="500"/>
@@ -2539,7 +2539,7 @@ o contattare l&apos;assistenza DXLab all&apos;indirizzo DXLab@groups.io.</transl
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="52"/>
         <source>Choose %1 Background Color</source>
         <translatorcomment>Scegli %1 colore di sfondo</translatorcomment>
-        <translation>Scegli.%1 colore di sfondo</translation>
+        <translation>Scegli %1 colore di sfondo</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="60"/>
@@ -2636,7 +2636,7 @@ o contattare l&apos;assistenza DXLab all&apos;indirizzo DXLab@groups.io.</transl
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="444"/>
         <source>New CQ Zone on Band</source>
-        <translation>Nuovo Zona CQ sulla Banda</translation>
+        <translation>Nuova Zona CQ sulla Banda</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="445"/>
@@ -2646,7 +2646,7 @@ o contattare l&apos;assistenza DXLab all&apos;indirizzo DXLab@groups.io.</transl
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="446"/>
         <source>New ITU Zone on Band</source>
-        <translation>Nuovo Zona ITU sulla Banda</translation>
+        <translation>Nuova Zona ITU sulla Banda</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="447"/>
@@ -2666,7 +2666,7 @@ o contattare l&apos;assistenza DXLab all&apos;indirizzo DXLab@groups.io.</transl
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="801"/>
         <source>Highlight Type</source>
-        <translation>Evidenzia Tipo</translation>
+        <translation>Tipo di evidenziazione</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="448"/>
@@ -2833,7 +2833,7 @@ o contattare l&apos;assistenza DXLab all&apos;indirizzo DXLab@groups.io.</transl
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="152"/>
         <source>Invalid contents entries ignored: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Voci non valide del file di contenuti ignorate: %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="157"/>
@@ -2844,8 +2844,7 @@ o contattare l&apos;assistenza DXLab all&apos;indirizzo DXLab@groups.io.</transl
         <location filename="../SampleDownloader/Directory.cpp" line="158"/>
         <source>Failed to open &quot;%1&quot;
 Error: %2 - %3</source>
-        <translation>Impossibile aprire il file:
-&quot;%1&quot;
+        <translation>Impossibile aprire &quot;%1&quot;
 Errore: %2 - %3</translation>
     </message>
     <message>
@@ -2884,7 +2883,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../widgets/displaytext.cpp" line="76"/>
         <source>&amp;Erase</source>
-        <translation>&amp;Cancellare</translation>
+        <translation>&amp;Cancella</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="111"/>
@@ -2954,7 +2953,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../widgets/echograph.ui" line="227"/>
         <source>Smooth  </source>
-        <translation>Liscio  </translation>
+        <translation>Livellamento  </translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="259"/>
@@ -3493,7 +3492,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="330"/>
         <source>Current</source>
-        <translation>Corrente</translation>
+        <translation>Attuale</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="333"/>
@@ -3523,7 +3522,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="364"/>
         <source>Refresh</source>
-        <translation>Ricaricare</translation>
+        <translation>Aggiorna</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="365"/>
@@ -3584,7 +3583,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="84"/>
         <source>SINGLE-OP</source>
-        <translation>Singolo OP</translation>
+        <translation>SINGLE-OP</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="94"/>
@@ -3594,7 +3593,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="104"/>
         <source>ONE</source>
-        <translation>UNO</translation>
+        <translation>ONE</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="114"/>
@@ -3604,7 +3603,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="124"/>
         <source>LOW</source>
-        <translation>BASSA</translation>
+        <translation>LOW</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="134"/>
@@ -3614,7 +3613,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="144"/>
         <source>NON-ASSISTED</source>
-        <translation>NON ASSISTITA</translation>
+        <translation>NON-ASSISTED</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="154"/>
@@ -3624,7 +3623,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="164"/>
         <source>ALL</source>
-        <translation>TUTTO</translation>
+        <translation>ALL</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="174"/>
@@ -3670,7 +3669,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="113"/>
         <source>Export Cabrillo File Error</source>
-        <translation>Esporta Errore File Cabrillo</translation>
+        <translation>Errore di esportazione del file Cabrillo</translation>
     </message>
 </context>
 <context>
@@ -3756,22 +3755,22 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="63"/>
         <source>Receive handoff fixture requires a downsample factor of 1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il file di test per il passaggio in ricezione richiede un fattore di sottocampionamento pari a 1.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="68"/>
         <source>Unable to initialize the detector for receive handoff input.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile inizializzare il rilevatore per l&apos;ingresso del passaggio in ricezione.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="92"/>
         <source>Synthetic receive handoff fixture ready</source>
-        <translation type="unfinished"></translation>
+        <translation>File sintetico di test per il passaggio in ricezione pronto</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="100"/>
         <source>Unable to open synthetic audio fixture %1: %2</source>
-        <translation>Impossibile aprire il dispositivo audio sintetico %1: %2</translation>
+        <translation>Impossibile aprire il file audio sintetico di test %1: %2</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="111"/>
@@ -3786,17 +3785,17 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="128"/>
         <source>Synthetic FT8 audio fixture must contain exactly %1 frames; found %2.</source>
-        <translation>Il fixture audio FT8 sintetico deve contenere esattamente %1 frame; ne sono stati trovati %2.</translation>
+        <translation>Il file audio FT8 sintetico di test deve contenere esattamente %1 frame; ne sono stati trovati %2.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="135"/>
         <source>Synthetic JTTY audio fixture must contain complete PCM frames.</source>
-        <translation>Il componente audio JTTY sintetico deve contenere frame PCM completi.</translation>
+        <translation>Il file audio JTTY sintetico di test deve contenere frame PCM completi.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="142"/>
         <source>Unable to read all PCM data from synthetic audio fixture.</source>
-        <translation>Impossibile leggere tutti i dati PCM dal fixture audio sintetico.</translation>
+        <translation>Impossibile leggere tutti i dati PCM dal file audio sintetico di test.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="147"/>
@@ -3811,7 +3810,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="177"/>
         <source>Synthetic audio fixture ready</source>
-        <translation>Elemento audio sintetico pronto</translation>
+        <translation>File audio sintetico di test pronto</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="186"/>
@@ -3826,32 +3825,32 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="283"/>
         <source>Invalid receive handoff checkpoint %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di controllo del passaggio in ricezione non valido: %1.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="301"/>
         <source>Receive handoff capture moved backwards: %1 to %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;acquisizione del passaggio in ricezione è tornata indietro: da %1 a %2.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="314"/>
         <source>Detector did not accept handoff audio at %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il rilevatore non ha accettato l&apos;audio del passaggio a %1.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="325"/>
         <source>Receive handoff sink is not a Detector.</source>
-        <translation type="unfinished"></translation>
+        <translation>La destinazione del passaggio in ricezione non è un rilevatore (Detector).</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="338"/>
         <source>FT8 rollover requires exhausted period A: frames=%1 emitting=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il cambio di periodo FT8 richiede il periodo A esaurito: frames=%1 emitting=%2.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="348"/>
         <source>FT8 rollover accepted %1 of %2 bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il cambio di periodo FT8 ha accettato %1 su %2 byte.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="474"/>
@@ -3861,7 +3860,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="492"/>
         <source>Synthetic audio fixture exhausted</source>
-        <translation>Dispositivo audio sintetico esaurito</translation>
+        <translation>File audio sintetico di test esaurito</translation>
     </message>
 </context>
 <context>
@@ -3869,12 +3868,12 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="56"/>
         <source>Invalid synthetic JTTY capture configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>Configurazione dell&apos;acquisizione JTTY sintetica non valida.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="74"/>
         <source>Accelerated JTTY capture requires its expected audio extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;acquisizione JTTY accelerata richiede la durata audio prevista.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="80"/>
@@ -3943,17 +3942,17 @@ Errore: %2 - %3</translation>
         <location filename="../FootswitchInput.cpp" line="33"/>
         <location filename="../FootswitchInput.cpp" line="131"/>
         <source>Footswitch: cannot open %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Pedale: impossibile aprire %1: %2</translation>
     </message>
     <message>
         <location filename="../FootswitchInput.cpp" line="154"/>
         <source>Footswitch: port error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Pedale: errore della porta: %1</translation>
     </message>
     <message>
         <location filename="../FootswitchInput.cpp" line="169"/>
         <source>Footswitch: %1 cannot read its input lines: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Pedale: %1 non riesce a leggere le linee di ingresso: %2</translation>
     </message>
 </context>
 <context>
@@ -4042,7 +4041,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="61"/>
         <source>ADIF Log (*.adi)</source>
-        <translation>ADIF Log (*.adi)</translation>
+        <translation>Log ADIF (*.adi)</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="73"/>
@@ -4057,7 +4056,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="80"/>
         <source>&amp;Reset ...</source>
-        <translation>&amp;Ricarica ...</translation>
+        <translation>&amp;Ripristina ...</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="84"/>
@@ -4075,7 +4074,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="49"/>
         <source>Offset in MHz</source>
-        <translation>Scotamento in MHz</translation>
+        <translation>Scostamento in MHz</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="79"/>
@@ -4143,7 +4142,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../Configuration.cpp" line="547"/>
         <source>Invalid Date Range</source>
-        <translation>Intervallo delle date non validp</translation>
+        <translation>Intervallo delle date non valido</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="547"/>
@@ -4327,7 +4326,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="188"/>
         <source>Unable to configure the requested FT8 transmission: Auto=%1 enabled=%2 frequency=%3 message=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile configurare la trasmissione FT8 richiesta: Auto=%1 enabled=%2 frequency=%3 message=%4.</translation>
     </message>
     <message>
         <source>Unable to configure the requested FT8 transmission.</source>
@@ -4397,7 +4396,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="165"/>
         <source>Failed to open file &quot;%1&quot;: %2.</source>
-        <translation>Impossibile aprire il file &quot;%1&quot;:%2.</translation>
+        <translation>Impossibile aprire il file &quot;%1&quot;: %2.</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="180"/>
@@ -4417,7 +4416,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="525"/>
         <source>Ham Radio Deluxe: item not found in %1 dropdown list</source>
-        <translation>Ham Radio Deluxe: elemento non trovato nell&apos;elenco a discesa%1</translation>
+        <translation>Ham Radio Deluxe: elemento non trovato nell&apos;elenco a discesa %1</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="569"/>
@@ -4442,7 +4441,7 @@ Errore: %2 - %3</translation>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1125"/>
         <source>Ham Radio Deluxe send command &quot;%1&quot; failed %2
 </source>
-        <translation>Ham Radio Deluxe comando di invio &quot;%1&quot; non riuscito%2
+        <translation>Ham Radio Deluxe: invio del comando &quot;%1&quot; non riuscito %2
 </translation>
     </message>
     <message>
@@ -4464,13 +4463,13 @@ Errore: %2 - %3</translation>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1226"/>
         <source>Ham Radio Deluxe failed to reply to command &quot;%1&quot; %2
 </source>
-        <translation>Ham Radio Deluxe non ha risposto al comando &quot;%1&quot;%2
+        <translation>Ham Radio Deluxe non ha risposto al comando &quot;%1&quot; %2
 </translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1236"/>
         <source>Ham Radio Deluxe retries exhausted sending command &quot;%1&quot;</source>
-        <translation>Ham Radio Deluxe ritenta esaurito il comando di invio &quot;%1&quot;</translation>
+        <translation>Ham Radio Deluxe: tentativi esauriti nell&apos;invio del comando &quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1249"/>
@@ -4489,7 +4488,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="580"/>
         <source>Hamlib settings file error: %1 at character offset %2</source>
-        <translation>Errore del file delle impostazioni di Hamlib:%1 all&apos;offset del carattere %2</translation>
+        <translation>Errore del file delle impostazioni di Hamlib: %1 all&apos;offset del carattere %2</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="586"/>
@@ -4509,7 +4508,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="313"/>
         <source>Hamlib error: %1 while %2</source>
-        <translation>Errore Hamlib: %1 mentre %2</translation>
+        <translation>Errore Hamlib: %1 durante l&apos;operazione: %2</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="622"/>
@@ -4620,7 +4619,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1066"/>
         <source>setting split TX frequency and mode</source>
-        <translation>impostazione della frequenza e della modalità TX divise</translation>
+        <translation>impostazione della frequenza e della modalità TX in split</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1071"/>
@@ -4685,7 +4684,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../models/IARURegions.cpp" line="15"/>
         <source>All</source>
-        <translation>Tutto</translation>
+        <translation>Tutte</translation>
     </message>
     <message>
         <location filename="../models/IARURegions.cpp" line="16"/>
@@ -4845,22 +4844,22 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../JttyRecording.cpp" line="83"/>
         <source>JTTY recording received invalid audio coordinates.</source>
-        <translation type="unfinished"></translation>
+        <translation>La registrazione JTTY ha ricevuto coordinate audio non valide.</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="92"/>
         <source>JTTY recording received discontinuous audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>La registrazione JTTY ha ricevuto audio discontinuo.</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="189"/>
         <source>JTTY recording stopped because the disk writer could not keep up.</source>
-        <translation type="unfinished"></translation>
+        <translation>Registrazione JTTY interrotta: la scrittura su disco non riusciva a tenere il passo.</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="203"/>
         <source>JTTY recording stopped because decoder finalization could not keep up.</source>
-        <translation type="unfinished"></translation>
+        <translation>Registrazione JTTY interrotta: la finalizzazione del decodificatore non riusciva a tenere il passo.</translation>
     </message>
 </context>
 <context>
@@ -4877,7 +4876,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="64"/>
         <source>The programmatic mode-change probe was accepted after abort.</source>
-        <translation type="unfinished"></translation>
+        <translation>La prova di cambio modalità da programma è stata accettata dopo l&apos;interruzione.</translation>
     </message>
     <message>
         <source>JTTY request %1 was rejected with reason %2.</source>
@@ -4931,17 +4930,17 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="303"/>
         <source>The FT8 mode action was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;azione della modalità FT8 non è stata trovata.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="311"/>
         <source>The programmatic mode change did not enter FT8.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il cambio di modalità da programma non ha attivato FT8.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="330"/>
         <source>The JTTY stream remained active after a programmatic mode change.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il flusso JTTY è rimasto attivo dopo un cambio di modalità da programma.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="337"/>
@@ -4956,7 +4955,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="387"/>
         <source>The first JTTY text request did not receive an identifier.</source>
-        <translation type="unfinished"></translation>
+        <translation>La prima richiesta di testo JTTY non ha ricevuto un identificativo.</translation>
     </message>
     <message>
         <source>The first JTTY text request was not accepted synchronously.</source>
@@ -4983,72 +4982,72 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="49"/>
         <source>Timed out after 180 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>Timeout dopo 180 secondi.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="69"/>
         <source>A request submitted during PTT release started before cancellation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Una richiesta inviata durante il rilascio del PTT è partita prima dell&apos;annullamento.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="113"/>
         <source>JTTY request %1 was rejected with reason %2 (probe=%3, probe_started=%4, decoder_busy=%5). %6</source>
-        <translation type="unfinished"></translation>
+        <translation>La richiesta JTTY %1 è stata rifiutata con motivo %2 (probe=%3, probe_started=%4, decoder_busy=%5). %6</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="123"/>
         <source>Cancelled JTTY work emitted a completion notification.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il lavoro JTTY annullato ha emesso una notifica di completamento.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="179"/>
         <source>Synthetic playback delivered a stale or invalid append checkpoint.</source>
-        <translation type="unfinished"></translation>
+        <translation>La riproduzione sintetica ha fornito un punto di controllo di accodamento obsoleto o non valido.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="348"/>
         <source>The long-message fixture exceeds the receive-side decode buffer width.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il messaggio lungo di test supera la larghezza del buffer di decodifica in ricezione.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="356"/>
         <source>A long-message fixture segment has an invalid length or waveform extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>Un segmento del messaggio lungo di test ha lunghezza o estensione della forma d&apos;onda non valida.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="373"/>
         <source>The JTTY transmit display was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il riquadro di trasmissione JTTY non è stato trovato.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="381"/>
         <source>Unable to configure the synthetic JTTY capture extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile configurare l&apos;estensione dell&apos;acquisizione JTTY sintetica.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="423"/>
         <source>The gapless append missed its playback interval within the first message.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;accodamento senza interruzioni ha mancato il suo intervallo di riproduzione entro il primo messaggio.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="432"/>
         <source>A required JTTY input, send button, or transmit display was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Non è stato trovato un campo di ingresso JTTY, il pulsante Invia o il riquadro di trasmissione necessario.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="440"/>
         <source>The validated long JTTY draft was altered by submission.</source>
-        <translation type="unfinished"></translation>
+        <translation>La bozza JTTY lunga già convalidata è stata alterata dall&apos;invio.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="446"/>
         <source>The Send button did not expose pending long-message text.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il pulsante Invia non ha mostrato il testo lungo in attesa.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="452"/>
         <source>Queued long-message text appeared as transmitted before its audio began.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il testo lungo in coda è apparso come trasmesso prima che iniziasse il suo audio.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="459"/>
@@ -5058,42 +5057,42 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="491"/>
         <source>JTTY transmit segment %1 appeared out of order or outside its echo window (frame %2, window %3-%4).</source>
-        <translation type="unfinished"></translation>
+        <translation>Il segmento di trasmissione JTTY %1 è apparso fuori ordine o fuori dalla sua finestra di eco (frame %2, finestra %3-%4).</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="507"/>
         <source>The newer unsent draft was lost before cancellation checks.</source>
-        <translation type="unfinished"></translation>
+        <translation>La bozza non inviata più recente è andata persa prima dei controlli di annullamento.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="523"/>
         <source>A new long draft was not retained while PTT release was pending.</source>
-        <translation type="unfinished"></translation>
+        <translation>Una nuova bozza lunga non è stata conservata mentre il rilascio del PTT era in attesa.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="540"/>
         <source>Unable to invoke Stop Tx for pending JTTY text.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile richiamare Arresta Tx per il testo JTTY in attesa.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="555"/>
         <source>%1 did not cancel pending text exactly once, leaving the expected Tx box.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 non ha annullato il testo in attesa esattamente una volta, lasciando la casella Tx come previsto.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="566"/>
         <source>%1 left cancelled text in the QSO Frequency pane as if it had been sent.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ha lasciato il testo annullato nel riquadro Frequenza QSO come se fosse stato inviato.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="580"/>
         <source>Cancelling deferred text restarted the captured audio stream.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;annullamento del testo differito ha riavviato il flusso audio acquisito.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="600"/>
         <source>The transmit display did not expose every segment during playback.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il riquadro di trasmissione non ha mostrato tutti i segmenti durante la riproduzione.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="607"/>
@@ -5128,37 +5127,37 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="642"/>
         <source>Finishing queued transmission changed the newer unsent draft.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il completamento della trasmissione in coda ha modificato la bozza più recente non ancora inviata.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="647"/>
         <source>The Send button still reports pending text after the session drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il pulsante Invia segnala ancora testo in sospeso dopo lo svuotamento della sessione.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="655"/>
         <source>The transmit display omitted completed segment: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>La visualizzazione di trasmissione ha omesso il segmento completato: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="697"/>
         <source>Mode control %1 was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Controllo di modo %1 non trovato.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="702"/>
         <source>Mode control %1 was unexpectedly %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il controllo di modo %1 era inaspettatamente %2.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="703"/>
         <source>enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>abilitato</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="703"/>
         <source>disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>disabilitato</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="715"/>
@@ -5200,17 +5199,17 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="127"/>
         <source>JTTY post-input checks did not advance for 20 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>I controlli JTTY successivi all&apos;input sono rimasti fermi per 20 secondi.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="135"/>
         <source>Decoder backend restarted after FT8 publication.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il backend del decoder è stato riavviato dopo la pubblicazione FT8.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="146"/>
         <source>Unexpected decoder cycle %1 after FT8 publication %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ciclo del decoder %1 inatteso dopo la pubblicazione FT8 %2.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="153"/>
@@ -5224,22 +5223,22 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="215"/>
         <source>Submitted FT8 completion mismatch: cycle=%1 expected=%2 count=%3 rollover=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>Discrepanza nel completamento FT8 inviato: cycle=%1 expected=%2 count=%3 rollover=%4.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="306"/>
         <source>Submitted FT8 rollover rejected epoch=%1 range=[%2,%3).</source>
-        <translation type="unfinished"></translation>
+        <translation>Rollover FT8 inviato rifiutato epoch=%1 range=[%2,%3).</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="316"/>
         <source>Submitted FT8 rollover mismatch: epoch=%1 expected_epoch=%2 range=[%3,%4) expected_start=%5 generation=%6.</source>
-        <translation type="unfinished"></translation>
+        <translation>Discrepanza nel rollover FT8 inviato: epoch=%1 expected_epoch=%2 range=[%3,%4) expected_start=%5 generation=%6.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="340"/>
         <source>JTTY fixture did not begin at its boundary-crossing capture offset.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il campione di test JTTY non è iniziato al suo offset di acquisizione che attraversa il confine.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="373"/>
@@ -5249,27 +5248,27 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="381"/>
         <source>FT8 rollover requires one final publication outside receive DSP.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il rollover FT8 richiede un&apos;ultima pubblicazione al di fuori del DSP di ricezione.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="390"/>
         <source>FT8 final invocation has no committed decoder publication.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;invocazione finale FT8 non ha alcuna pubblicazione del decoder confermata.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="413"/>
         <source>Unable to queue the FT8 rollover prefix.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile mettere in coda il prefisso del rollover FT8.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="422"/>
         <source>Timed out awaiting FT8 rollover: generation=%1 previous_epoch=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Timeout in attesa del rollover FT8: generation=%1 previous_epoch=%2.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="447"/>
         <source>FT8 rollover did not preserve active publication: epoch=%1 accepted=%2 end=%3 rejected=%4 generation=%5 active=%6.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il rollover FT8 non ha mantenuto la pubblicazione attiva: epoch=%1 accepted=%2 end=%3 rejected=%4 generation=%5 active=%6.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="661"/>
@@ -5304,7 +5303,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="791"/>
         <source>Unable to prepare the complete FT8 fixture decode.</source>
-        <translation>Impossibile preparare la decodifica completa del frame FT8.</translation>
+        <translation>Impossibile preparare la decodifica completa del campione di test FT8.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="805"/>
@@ -5349,93 +5348,93 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="910"/>
         <source>JTTY recording or logging controls were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Controlli di registrazione o di log JTTY non trovati.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="98"/>
         <source>Timed out waiting for JTTY audio or decoded text.</source>
-        <translation type="unfinished"></translation>
+        <translation>Timeout in attesa dell&apos;audio o del testo decodificato JTTY.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="142"/>
         <source>FT8 scheduling started an overlapping or unexpected cycle.</source>
-        <translation type="unfinished"></translation>
+        <translation>La pianificazione FT8 ha avviato un ciclo sovrapposto o inatteso.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="189"/>
         <source>FT8 scheduling completion identity/count mismatch.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pianificazione FT8: identità/conteggio dei completamenti non corrispondenti.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="298"/>
         <source>FT8 scheduling received a rejected, gapped, or wrong-period block.</source>
-        <translation type="unfinished"></translation>
+        <translation>La pianificazione FT8 ha ricevuto un blocco rifiutato, con buchi o del periodo sbagliato.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="472"/>
         <source>FT8 scheduling point %1 has an unexpected order or decoder owner.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il punto di pianificazione FT8 %1 ha un ordine o un decoder proprietario inatteso.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="492"/>
         <source>FT8 half-symbol %1 violated scheduling: available=%2 captured=%3 published=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il mezzo simbolo FT8 %1 ha violato la pianificazione: available=%2 captured=%3 published=%4.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="514"/>
         <source>FT8 request has no scheduled trigger at half-symbol %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>La richiesta FT8 non ha un trigger pianificato al mezzo simbolo %1.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="575"/>
         <source>FT8 half-symbol %1 request failed identity, configuration, scheduling, or audio validation.</source>
-        <translation type="unfinished"></translation>
+        <translation>La richiesta FT8 al mezzo simbolo %1 non ha superato la convalida di identità, configurazione, pianificazione o audio.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="597"/>
         <source>FT8 scheduling output arrived without an active invocation.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;output della pianificazione FT8 è arrivato senza un&apos;invocazione attiva.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="611"/>
         <source>FT8 half-symbol %1 cycle %2 reference %3 missing from %4.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 mezzo simbolo %1, ciclo %2: riferimento %3 assente da %4.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="626"/>
         <source>FT8 stage 41 delivered no reference message through raw output, GUI processing, and display.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lo stadio FT8 41 non ha consegnato alcun messaggio di riferimento tramite output grezzo, elaborazione GUI e visualizzazione.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="634"/>
         <source>FT8 half-symbol 41 unexpectedly recovered the later-stage reference %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il mezzo simbolo FT8 41 ha recuperato inaspettatamente il riferimento %1 di uno stadio successivo.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="815"/>
         <source>FT8 scheduling requires the 12 kHz reference fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>La pianificazione FT8 richiede il campione di riferimento a 12 kHz.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="822"/>
         <source>Cannot read the FT8 scheduling reference PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile leggere il PCM di riferimento della pianificazione FT8.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="919"/>
         <source>JTTY recording validation requires a save directory inside the isolated test data directory: save=%1 data=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>La convalida della registrazione JTTY richiede una cartella di salvataggio dentro la cartella dati di test isolata: save=%1 data=%2.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="938"/>
         <source>Timed out waiting for JTTY frequency checks to complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>Timeout in attesa del completamento dei controlli di frequenza JTTY.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="954"/>
         <location filename="../LiveAudioTestController.cpp" line="1350"/>
         <source>JTTY display options were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni di visualizzazione JTTY non trovate.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="965"/>
@@ -5445,7 +5444,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1008"/>
         <source>FT8 scheduling did not complete exactly one cycle per eligible invocation.</source>
-        <translation type="unfinished"></translation>
+        <translation>La pianificazione FT8 non ha completato esattamente un ciclo per ogni invocazione ammessa.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1015"/>
@@ -5460,7 +5459,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1047"/>
         <source>live MTD missing: %1</source>
-        <translation>Mancante dato MTD in tempo reale: %1</translation>
+        <translation>Dati MTD in tempo reale mancanti: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1052"/>
@@ -5495,133 +5494,133 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1173"/>
         <source>A JTTY message appeared more than once across the receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>Un messaggio JTTY è comparso più di una volta attraverso il confine di ricezione.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1178"/>
         <location filename="../LiveAudioTestController.cpp" line="1226"/>
         <source>The displayed JTTY message could not be located: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile trovare il messaggio JTTY visualizzato: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1183"/>
         <source>JTTY timestamps do not match the six-digit UTC column.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gli orari JTTY non corrispondono alla colonna UTC a sei cifre.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1194"/>
         <source>A growing JTTY message changed display lines across the receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>Un messaggio JTTY in crescita ha cambiato righe di visualizzazione attraverso il confine di ricezione.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1202"/>
         <source>The JTTY fixture did not cross the artificial receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il campione di test JTTY non ha attraversato il confine di ricezione artificiale.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1208"/>
         <source>JTTY still displays a cyclic progress indicator during reception.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY mostra ancora un indicatore di avanzamento ciclico durante la ricezione.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1213"/>
         <source>JTTY live reception did not create a readable ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>La ricezione JTTY in diretta non ha creato un ALL.TXT leggibile.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1220"/>
         <source>JTTY live reception did not log each expected message exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>La ricezione JTTY in diretta non ha registrato ogni messaggio previsto esattamente una volta.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1242"/>
         <source>JTTY ALL.TXT SNR, audio frequency, or message differs from the received decode.</source>
-        <translation type="unfinished"></translation>
+        <translation>SNR, frequenza audio o messaggio nell&apos;ALL.TXT JTTY diversi dalla decodifica ricevuta.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1252"/>
         <source>JTTY historical review is not available after live reception.</source>
-        <translation type="unfinished"></translation>
+        <translation>La revisione storica JTTY non è disponibile dopo la ricezione in diretta.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1267"/>
         <source>The status progress control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Controllo di avanzamento della barra di stato non trovato.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1280"/>
         <source>Historical JTTY review did not preserve live history in a separate review group.</source>
-        <translation type="unfinished"></translation>
+        <translation>La revisione storica JTTY non ha mantenuto la cronologia in diretta in un gruppo di revisione separato.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1288"/>
         <source>Historical JTTY review altered live message identity or produced duplicate review text.</source>
-        <translation type="unfinished"></translation>
+        <translation>La revisione storica JTTY ha alterato l&apos;identità dei messaggi in diretta o prodotto testo di revisione duplicato.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1294"/>
         <source>Historical JTTY review changed ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>La revisione storica JTTY ha modificato ALL.TXT.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1299"/>
         <source>JTTY monitoring cannot be stopped after historical review.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile fermare il monitoraggio JTTY dopo la revisione storica.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1317"/>
         <source>Stopped JTTY reception did not retain its stopped status and hidden progress indicator.</source>
-        <translation type="unfinished"></translation>
+        <translation>La ricezione JTTY fermata non ha mantenuto lo stato di arresto e l&apos;indicatore di avanzamento nascosto.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1333"/>
         <source>Unable to decode the isolated JTTY recording.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile decodificare la registrazione JTTY isolata.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1339"/>
         <source>Cannot read JTTY replay log.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile leggere il log di riproduzione JTTY.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1345"/>
         <source>Automatic JTTY WAV decoding did not log each message exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>La decodifica automatica dei WAV JTTY non ha registrato ogni messaggio esattamente una volta.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1359"/>
         <source>Lowercase did not immediately refresh live, reviewed, and WAV JTTY history.</source>
-        <translation type="unfinished"></translation>
+        <translation>Minuscolo non ha aggiornato subito la cronologia JTTY in diretta, rivista e da WAV.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1367"/>
         <source>Refreshing JTTY display options changed message history or ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;aggiornamento delle opzioni di visualizzazione JTTY ha modificato la cronologia dei messaggi o ALL.TXT.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1373"/>
         <source>Cannot prepare the isolated fixture for the timed-mode UI check.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile preparare il campione di test isolato per il controllo dell&apos;interfaccia del modo temporizzato.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1383"/>
         <source>JTTY review is unavailable for cancellation validation.</source>
-        <translation type="unfinished"></translation>
+        <translation>La revisione JTTY non è disponibile per la verifica dell&apos;annullamento.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1388"/>
         <source>JTTY review did not start before mode-switch cancellation.</source>
-        <translation type="unfinished"></translation>
+        <translation>La revisione JTTY non è partita prima dell&apos;annullamento per cambio di modo.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1397"/>
         <source>Switching modes did not cancel JTTY review and clear its Decode state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il cambio di modo non ha annullato la revisione JTTY né azzerato il suo stato di Decodifica.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1403"/>
         <source>Switching from JTTY to FT8 did not restore timed-mode progress.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il passaggio da JTTY a FT8 non ha ripristinato l&apos;avanzamento del modo temporizzato.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1505"/>
@@ -5675,7 +5674,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../widgets/logqso.ui" line="245"/>
         <source>Rpt Rcvd</source>
-        <translation>Rpt Rcvt</translation>
+        <translation>Rpt Ricevuto</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="277"/>
@@ -5715,7 +5714,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../widgets/logqso.ui" line="357"/>
         <source>Add</source>
-        <translation>Aggoingere</translation>
+        <translation>Aggiungi</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="404"/>
@@ -5725,12 +5724,12 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../widgets/logqso.ui" line="414"/>
         <source>Exch sent</source>
-        <translation>Exch inviato</translation>
+        <translation>Scambio inviato</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="452"/>
         <source>Rcvd</source>
-        <translation>Rcvt</translation>
+        <translation>Ricevuto</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="504"/>
@@ -5814,7 +5813,7 @@ Errore: %2 - %3</translation>
     <message>
         <location filename="../widgets/logqso.cpp" line="48"/>
         <source>IRLP</source>
-        <translation>Collegamento Internet Project Radio</translation>
+        <translation>IRLP</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="49"/>
@@ -6197,7 +6196,7 @@ Clic: seleziona · tasto destro: rispondi subito, togli</translation>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="50"/>
         <source>Multi Answer on</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer acceso</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="516"/>
@@ -6248,12 +6247,12 @@ Clic: seleziona · tasto destro: rispondi subito, togli</translation>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="371"/>
         <source>SDRangel running (API %1%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel in esecuzione (API %1%2)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="372"/>
         <source>UDP: no packets for 5 s</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP: nessun pacchetto da 5 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="450"/>
@@ -6306,159 +6305,162 @@ Clic: seleziona · tasto destro: rispondi subito, togli</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7089"/>
         <source>%1 · avg DT %4 s
 delivered %2 s (avg %3 s)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 · DT medio %4 s
+consegna %2 s (media %3 s)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7101"/>
         <source>QSO %1 · Mult %2 · Score %3</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1 · Mult %2 · Punteggio %3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7106"/>
         <source>Multipliers: —</source>
-        <translation type="unfinished"></translation>
+        <translation>Moltiplicatori: —</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7106"/>
         <source>Multipliers: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Moltiplicatori: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7154"/>
         <source>Filters off: every station shows</source>
-        <translation type="unfinished"></translation>
+        <translation>Filtri spenti: si vedono tutte le stazioni</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7161"/>
         <source>FT8 Activity options</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni FT8 Activity</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7163"/>
         <source>Confine to a start/end time window</source>
-        <translation type="unfinished"></translation>
+        <translation>Limita a una finestra oraria di inizio/fine</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7170"/>
         <source>Start (local)</source>
-        <translation type="unfinished"></translation>
+        <translation>Inizio (locale)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7171"/>
         <source>End (local)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fine (locale)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7172"/>
         <source>Band rules: FT8/FT4 on 144 and 432 MHz; free mode on 1296 MHz.
 At the end time FT8 Activity stops by itself and shows the session summary; the log extract is the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Regole di banda: FT8/FT4 su 144 e 432 MHz; modo libero su 1296 MHz.
+All&apos;ora di fine FT8 Activity si ferma da sola e mostra il riepilogo della sessione; l&apos;estratto del log comprende i QSO del mercoledì nel tuo log ADIF e in ALL.TXT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7203"/>
         <source>FT8 Activity ended (%1–%2). Session: QSO %3 · Mult %4 · Score %5.
 Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity terminata (%1–%2). Sessione: QSO %3 · Mult %4 · Punteggio %5.
+Estratto del log: i QSO del mercoledì nel tuo log ADIF e in ALL.TXT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7213"/>
         <source>FT8 Activity ended</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity terminata</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7220"/>
         <source>Aircraft scatter options</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni Aircraft scatter</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7237"/>
         <source>discard below the horizon (profile, or ≤ 0° if absent)</source>
-        <translation type="unfinished"></translation>
+        <translation>scarta sotto l&apos;orizzonte (profilo, o ≤ 0° se assente)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7240"/>
         <source>no limit</source>
-        <translation type="unfinished"></translation>
+        <translation>nessun limite</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7245"/>
         <source>Optimal arrival angle (best scatter)</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo di arrivo ottimale (miglior scatter)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7246"/>
         <source>Discard if arrival angle &gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Scarta se l&apos;angolo di arrivo è &gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7247"/>
         <source>Horizon mask</source>
-        <translation type="unfinished"></translation>
+        <translation>Maschera dell&apos;orizzonte</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7248"/>
         <source>Maximum aircraft altitude</source>
-        <translation type="unfinished"></translation>
+        <translation>Altitudine massima degli aerei</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7249"/>
         <source>Fresnel corridor (from the IC8TEM–DX axis)</source>
-        <translation type="unfinished"></translation>
+        <translation>Corridoio di Fresnel (dall&apos;asse IC8TEM–DX)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7250"/>
         <source>Window lead time</source>
-        <translation type="unfinished"></translation>
+        <translation>Anticipo della finestra</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7256"/>
         <source>rotctld (Hamlib, TCP)</source>
-        <translation type="unfinished"></translation>
+        <translation>rotctld (Hamlib, TCP)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7257"/>
         <source>PstRotator (UDP)</source>
-        <translation type="unfinished"></translation>
+        <translation>PstRotator (UDP)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7263"/>
         <source>Test (bearing to DX)</source>
-        <translation type="unfinished"></translation>
+        <translation>Test (azimut verso il DX)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7264"/>
         <source>Protocol</source>
-        <translation type="unfinished"></translation>
+        <translation>Protocollo</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7266"/>
         <source>Host</source>
-        <translation type="unfinished"></translation>
+        <translation>Host</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7267"/>
         <source>Port</source>
-        <translation type="unfinished"></translation>
+        <translation>Porta</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7269"/>
         <source>PstRotator: enable Setup → UDP control. Sent: &lt;PST&gt;&lt;TRACK&gt;0&lt;/TRACK&gt;&lt;AZIMUTH&gt;az&lt;/AZIMUTH&gt;&lt;ELEVATION&gt;el&lt;/ELEVATION&gt;&lt;/PST&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>PstRotator: abilita Setup → UDP control. Inviato: &lt;PST&gt;&lt;TRACK&gt;0&lt;/TRACK&gt;&lt;AZIMUTH&gt;az&lt;/AZIMUTH&gt;&lt;ELEVATION&gt;el&lt;/ELEVATION&gt;&lt;/PST&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7273"/>
         <source>Rotator</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotore</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7283"/>
         <source>Rotator test: az %1°</source>
-        <translation type="unfinished"></translation>
+        <translation>Test del rotore: az %1°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7365"/>
         <source>JTDX (jtdx.exe jtdx)</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX (jtdx.exe jtdx)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7498"/>
@@ -6551,7 +6553,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1585"/>
         <source>A station worked on any HF band (1.8-28 MHz) counts as worked on all HF bands; the same for 50 MHz and up. Used by Hide/Ignore worked before and by the new-call colours. From 50 MHz up a station that is a new DXCC or a new locator on this band is never counted as worked. 8 m (40 MHz) stays band by band.</source>
-        <translation>Una stazione lavorata su una qualsiasi banda HF (1,8-28 MHz) vale come lavorata su tutte le HF; lo stesso da 50 MHz in su. Vale per Nascondi/Ignora gia&apos; lavorati e per i colori dei nominativi nuovi. Da 50 MHz in su una stazione che e&apos; un DXCC nuovo o un quadrato nuovo su questa banda non conta mai come lavorata. Gli 8 m (40 MHz) restano banda per banda.</translation>
+        <translation>Una stazione lavorata su una qualsiasi banda HF (1,8-28 MHz) vale come lavorata su tutte le HF; lo stesso da 50 MHz in su. Vale per Nascondi/Ignora già lavorati e per i colori dei nominativi nuovi. Da 50 MHz in su una stazione che è un DXCC nuovo o un quadrato nuovo su questa banda non conta mai come lavorata. Gli 8 m (40 MHz) restano banda per banda.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1576"/>
@@ -6723,7 +6725,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1073"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Auto-Tx On/Off&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; Attiva / Disattiva Auto-Tx &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Attiva / Disattiva Auto-Tx&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1076"/>
@@ -6774,7 +6776,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
         <location filename="../widgets/mainwindow.ui" line="1587"/>
         <source>Decode other Hounds calling above 1000 Hz audio offset</source>
         <translatorcomment>Nota che in modo Hound, WSJT-X è normalmente configurato per ignorare i segnali sopra 1000 Hz. Se vuoi decodificare i segnali oltre la gamma totale del waterfall, per mantenere un tracciamento più vicino del pileup, spunta la casella Rx All Freqs</translatorcomment>
-        <translation>Decodifica altri Hounds che chiamano con offset audio superiore a 1000 Hz Nota che in modo Hound, WSJT-X è normalmente configurato per ignorare i segnali sopra 1000 Hz. Se vuoi decodificare i segnali oltre la gamma totale del waterfall, per mantenereun tracciamento più vicino del pileup, spunta la casella Rx All Freqs</translation>
+        <translation>Decodifica altri Hound che chiamano sopra 1000 Hz di offset audio</translation>
     </message>
     <message>
         <source>Enable auto response to the first decode from a new DXCC or new call on the current band.</source>
@@ -7076,7 +7078,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4455"/>
         <source>Percentage of minute sequences devoted to transmitting.</source>
-        <translation>Percentuale di sequenze minuti dedicate alla trasmissione.</translation>
+        <translation>Percentuale delle sequenze di un minuto dedicate alla trasmissione.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4553"/>
@@ -7218,7 +7220,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
         <location filename="../widgets/mainwindow.ui" line="4856"/>
         <location filename="../widgets/mainwindow.cpp" line="12149"/>
         <source>USB dial frequency</source>
-        <translation>Frequenza di composizione USB</translation>
+        <translation>Frequenza di sintonia USB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4868"/>
@@ -7417,12 +7419,12 @@ Giallo quando troppo basso</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2229"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Synchronizing threshold.  Lower numbers accept weaker sync signals.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sincronizzazione della soglia. I numeri più bassi accettano segnali di sincronizzazione più deboli.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Soglia di sincronizzazione. I numeri più bassi accettano segnali di sincronizzazione più deboli.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2232"/>
         <source>Synchronizing threshold. Lower numbers accept weaker sync signals.</source>
-        <translation>Sincronizzazione della soglia. I numeri più bassi accettano segnali di sincronizzazione più deboli.</translation>
+        <translation>Soglia di sincronizzazione. I numeri più bassi accettano segnali di sincronizzazione più deboli.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2238"/>
@@ -7501,7 +7503,7 @@ Giallo quando troppo basso</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1548"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frequency to call CQ on in kHz above the current MHz&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; Frequenza di chiamata CQ in kHz sopra l&apos;attuale MHz &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frequenza di chiamata CQ in kHz sopra l&apos;attuale MHz&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1551"/>
@@ -7516,7 +7518,7 @@ Giallo quando troppo basso</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1573"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this to call CQ on the &amp;quot;Tx CQ&amp;quot; frequency. Rx will be on the current frequency and the CQ message wiill include the current Rx frequency so callers know which frequency to reply on.&lt;/p&gt;&lt;p&gt;Not available to nonstandard callsign holders.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Spunta questo per chiamare CQ sulla frequenza &amp;quot;Tx CQ&amp;quot;.L&apos; Rx sarà sulla frequenza corrente e il messaggio CQ includerà la frequenza Rx corrente in modo che i chiamanti sappiano su quale frequenza rispondere. Non disponibile per i possessori di nominativi non standard.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Spunta questo per chiamare CQ sulla frequenza &amp;quot;Tx CQ&amp;quot;. L&apos;Rx sarà sulla frequenza corrente e il messaggio CQ includerà la frequenza Rx corrente in modo che i chiamanti sappiano su quale frequenza rispondere.&lt;/p&gt;&lt;p&gt;Non disponibile per i possessori di nominativi non standard.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1576"/>
@@ -7533,12 +7535,12 @@ Non disponibile per i possessori di nominativi non standard.</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2207"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Submode determines tone spacing; A is narrowest.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; La modalità secondaria determina la spaziatura dei toni; A è il più stretto. &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La modalità secondaria determina la spaziatura dei toni; A è la più stretta.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2210"/>
         <source>Submode determines tone spacing; A is narrowest.</source>
-        <translation>La modalità secondaria determina la spaziatura dei toni; A è il più stretto.</translation>
+        <translation>La modalità secondaria determina la spaziatura dei toni; A è la più stretta.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2216"/>
@@ -7576,12 +7578,12 @@ Non disponibile per i possessori di nominativi non standard.</translation>
         <location filename="../widgets/mainwindow.ui" line="1639"/>
         <location filename="../widgets/mainwindow.ui" line="1645"/>
         <source>Best S+P</source>
-        <translation>Migliore S+P</translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1655"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this to start recording calibration data.&lt;br/&gt;While measuring calibration correction is disabled.&lt;br/&gt;When not checked you can view the calibration results.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selezionare questo per iniziare a registrare i dati di calibrazione.&lt;br/&gt;Durante la misurazione la correzione della calibrazione è disabilitata.&lt;/br&gt;Se non selezionato è possibile visualizzare i risultati della calibrazione.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selezionare questo per iniziare a registrare i dati di calibrazione.&lt;br/&gt;Durante la misurazione la correzione della calibrazione è disabilitata.&lt;br/&gt;Se non selezionato è possibile visualizzare i risultati della calibrazione.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1658"/>
@@ -7622,12 +7624,12 @@ Se non selezionato, è possibile visualizzare i risultati della calibrazione.</t
     <message>
         <location filename="../widgets/mainwindow.ui" line="1944"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx/Rx or Frequency calibration sequence length&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;TX/RX o Lunghezza della sequenza di calibrazione della frequenza&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Durata della sequenza Tx/Rx o di calibrazione della frequenza&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1947"/>
         <source>Tx/Rx or Frequency calibration sequence length</source>
-        <translation>TX/RX o Lunghezza della sequenza di calibrazione della frequenza</translation>
+        <translation>Durata della sequenza Tx/Rx o di calibrazione della frequenza</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1953"/>
@@ -7683,14 +7685,14 @@ Se non selezionato, è possibile visualizzare i risultati della calibrazione.</t
     <message>
         <location filename="../widgets/mainwindow.ui" line="2383"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Invia questo messaggio nel prossimo intervallo Tx &lt;/p&gt;&lt;p&gt;Fare doppio clic per alternare l&apos;uso del messaggio Tx1 per avviare un QSO con una stazione (non consentito per i detentori di chiamate composte di tipo 1)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Invia questo messaggio nel prossimo intervallo Tx&lt;/p&gt;&lt;p&gt;Fare doppio clic per alternare l&apos;uso del messaggio Tx1 per avviare un QSO con una stazione (non consentito per chi ha un nominativo composto di tipo 1)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2386"/>
         <source>Send this message in next Tx interval
 Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)</source>
         <translation>Invia questo messaggio nel prossimo intervallo Tx
-Fare doppio clic per attivare / disattivare l&apos;uso del messaggio Tx1 per avviare un QSO con una stazione (non consentito per i detentori di chiamate composte di tipo 1)</translation>
+Fare doppio clic per attivare / disattivare l&apos;uso del messaggio Tx1 per avviare un QSO con una stazione (non consentito per chi ha un nominativo composto di tipo 1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2396"/>
@@ -7836,7 +7838,7 @@ Fare doppio clic per ripristinare il messaggio 73 standard</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2458"/>
         <source>Now</source>
-        <translation>Now</translation>
+        <translation>Ora</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2504"/>
@@ -7846,7 +7848,7 @@ Fare doppio clic per ripristinare il messaggio 73 standard</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2507"/>
         <source>Generate Std Msgs</source>
-        <translation>Genera Std Msgs</translation>
+        <translation>Genera msg std</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2568"/>
@@ -7866,8 +7868,8 @@ Press ENTER to add the current text to the predefined
 list. The list can be maintained in Settings (F2).</source>
         <translation>Inserisci un messaggio di testo libero (massimo 13 caratteri)
 oppure seleziona una macro predefinita dall&apos;elenco a discesa.
-Premere INVIO per aggiungere il testo corrente al predefinito
-elenco. L&apos;elenco può essere gestito in Impostazioni (F2).</translation>
+Premi INVIO per aggiungere il testo corrente all&apos;elenco
+predefinito. L&apos;elenco può essere gestito in Impostazioni (F2).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2339"/>
@@ -8021,7 +8023,7 @@ elenco. L&apos;elenco può essere gestito in Impostazioni (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2908"/>
         <source>More CQs</source>
-        <translation>Più CQs</translation>
+        <translation>Più CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1417"/>
@@ -8032,7 +8034,7 @@ elenco. L&apos;elenco può essere gestito in Impostazioni (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4470"/>
         <source>Tx Pct </source>
-        <translation>Tx Pct </translation>
+        <translation>Perc. Tx </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4499"/>
@@ -8071,7 +8073,7 @@ elenco. L&apos;elenco può essere gestito in Impostazioni (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="138"/>
         <source>Band Activity decoded messages headings</source>
-        <translation>Intestazioni dei messaggi decodificati di Band Activity</translation>
+        <translation>Intestazioni dei messaggi decodificati di Attività di Banda</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="141"/>
@@ -8131,7 +8133,7 @@ elenco. L&apos;elenco può essere gestito in Impostazioni (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Seleziona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; per scegliere manualmente le stazioni chiamanti.&lt;/p&gt;&lt;p&gt;Seleziona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; per rispondere automaticamente alla prima risposta decodificata alla tua chiamata CQ.&lt;/p&gt;&lt;p&gt;Seleziona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; per rispondere automaticamente alla risposta che offre il maggior punteggio nell&apos;ARRL International Digital Contest, o in generale alla stazione più distante, purché il suo messaggio contenga un locator valido.&lt;/p&gt;&lt;p&gt;Seleziona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; per rispondere automaticamente alla risposta più forte ricevuta in seguito alla tua chiamata CQ.&lt;/p&gt;&lt;p&gt;Seleziona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; per rispondere automaticamente alla risposta più debole ricevuta in seguito alla tua chiamata CQ.&lt;/p&gt;&lt;p&gt;Quando è in attesa una trasmissione CQ o QRZ, è possibile attivare &quot;Enable Tx&quot; prima o durante un periodo di ricezione. Solo le stazioni chiamanti idonee, decodificate dopo l&apos;attivazione in quel periodo, possono sostituire la trasmissione in attesa; le chiamate precedenti non vengono memorizzate.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Seleziona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: nessuno&lt;/span&gt; per scegliere manualmente le stazioni chiamanti.&lt;/p&gt;&lt;p&gt;Seleziona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: il primo&lt;/span&gt; per rispondere automaticamente alla prima risposta decodificata alla tua chiamata CQ.&lt;/p&gt;&lt;p&gt;Seleziona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: distanza massima&lt;/span&gt; per rispondere automaticamente alla risposta che offre il maggior punteggio nell&apos;ARRL International Digital Contest, o in generale alla stazione più distante, purché il suo messaggio contenga un locator valido.&lt;/p&gt;&lt;p&gt;Seleziona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: dB massimi&lt;/span&gt; per rispondere automaticamente alla risposta più forte ricevuta in seguito alla tua chiamata CQ.&lt;/p&gt;&lt;p&gt;Seleziona &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: dB minimi&lt;/span&gt; per rispondere automaticamente alla risposta più debole ricevuta in seguito alla tua chiamata CQ.&lt;/p&gt;&lt;p&gt;Quando è in attesa una trasmissione CQ o QRZ, è possibile attivare &quot;Abilita Tx&quot; prima o durante un periodo di ricezione. Solo le stazioni chiamanti idonee, decodificate dopo l&apos;attivazione in quel periodo, possono sostituire la trasmissione in attesa; le chiamate precedenti non vengono memorizzate.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>2/2</source>
@@ -8399,7 +8401,7 @@ elenco. L&apos;elenco può essere gestito in Impostazioni (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5144"/>
         <source>Bypass Filters toggled via Settings or the Filters menu.</source>
-        <translation>Ignora i filtri attivati ​​tramite Impostazioni o il menu Filtri.</translation>
+        <translation>Ignora filtri, attivabile da Impostazioni o dal menu Filtri.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5147"/>
@@ -8414,7 +8416,7 @@ elenco. L&apos;elenco può essere gestito in Impostazioni (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1125"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle a pure Tx tone On/Off &lt;br&gt;Right-click to tune rig&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Attiva/disattiva un tono Tx puro&lt;br&gt;Fare clic con il tasto destro del mouse per regolare il.rig&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Attiva/disattiva un tono Tx puro&lt;br&gt;Fai clic con il tasto destro per accordare il rig&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1312"/>
@@ -8484,7 +8486,7 @@ elenco. L&apos;elenco può essere gestito in Impostazioni (F2).</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2048"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Passa a T/R 60 s e modalità secondaria C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2051"/>
@@ -8521,7 +8523,9 @@ elenco. L&apos;elenco può essere gestito in Impostazioni (F2).</translation>
         <source>Send this message in next Tx interval
 Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode
 RR73 messages should only be used when you are reasonably confident that no message repetitions will be required</source>
-        <translation>Invia questo messaggio nel prossimo intervallo di trasmissione. Fai doppio clic per alternare tra i messaggi RRR e RR73 in Tx4, quando la modalità corrente lo consente. I messaggi RR73 vanno utilizzati solo se si è ragionevolmente certi che non saranno necessarie ripetizioni del messaggio</translation>
+        <translation>Invia questo messaggio nel prossimo intervallo di trasmissione
+Fai doppio clic per alternare tra i messaggi RRR e RR73 in Tx4, quando la modalità corrente lo consente
+I messaggi RR73 vanno utilizzati solo se si è ragionevolmente certi che non saranno necessarie ripetizioni del messaggio</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2416"/>
@@ -8539,7 +8543,9 @@ RR73 messages should only be used when you are reasonably confident that no mess
         <source>Switch to this Tx message NOW
 Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode
 RR73 messages should only be used when you are reasonably confident that no message repetitions will be required</source>
-        <translation>Passa subito a questo messaggio di trasmissione (Tx). Fai doppio clic per alternare tra i messaggi RRR e RR73 in Tx4, quando la modalità corrente lo consente. I messaggi RR73 vanno utilizzati solo se si è ragionevolmente certi che non saranno necessarie ripetizioni del messaggio</translation>
+        <translation>Passa a questo messaggio Tx ORA
+Fai doppio clic per alternare tra i messaggi RRR e RR73 in Tx4, quando la modalità corrente lo consente
+I messaggi RR73 vanno utilizzati solo se si è ragionevolmente certi che non saranno necessarie ripetizioni del messaggio</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2662"/>
@@ -8589,7 +8595,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="2887"/>
         <source>Age</source>
-        <translation>Durata</translation>
+        <translation>Età</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2892"/>
@@ -8747,7 +8753,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="4013"/>
         <source>HisCall Exchange</source>
-        <translation>Scambio.il.suo.nominativo</translation>
+        <translation>SuoNominativo Scambio</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4023"/>
@@ -8782,7 +8788,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="4053"/>
         <source>Now QueuedCall Exchange</source>
-        <translation>Adesso QueuedCall Exchange</translation>
+        <translation>Ora NominativoInCoda Scambio</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4056"/>
@@ -8792,7 +8798,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="4063"/>
         <source>HisCall AGN ?</source>
-        <translation>Suo.Nominativo.AGN.?</translation>
+        <translation>SuoNominativo AGN ?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4073"/>
@@ -8972,7 +8978,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="5545"/>
         <source>Exit</source>
-        <translation>Uscita</translation>
+        <translation>Esci</translation>
     </message>
     <message>
         <source>About WSJT-X</source>
@@ -9041,7 +9047,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="5590"/>
         <source>Delete all *.wav &amp;&amp; *.c2 files in SaveDir</source>
-        <translation>Elimina tutti i file * .wav &amp;&amp; * .c2 nel direttorio</translation>
+        <translation>Elimina tutti i file *.wav &amp;&amp; *.c2 in SaveDir</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5612"/>
@@ -9106,7 +9112,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="5702"/>
         <source>Erase wsjtx.log</source>
-        <translation>Cancella il.log.wsjtx</translation>
+        <translation>Cancella wsjtx.log</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5707"/>
@@ -9334,7 +9340,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="6582"/>
         <source>Use subpass</source>
-        <translation>Usa il sottopassaggio</translation>
+        <translation>Usa passata secondaria</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6590"/>
@@ -9359,7 +9365,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="6633"/>
         <source>Wideband DX Call search</source>
-        <translation>Ricerca di chiamate DX a banda larga</translation>
+        <translation>Ricerca a banda larga del nominativo DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6641"/>
@@ -9523,7 +9529,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow.ui" line="5857"/>
         <source>Enable AP for DX Call</source>
-        <translation>Abilita AP per DX Call</translation>
+        <translation>Abilita AP per Nominativo DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5865"/>
@@ -9656,7 +9662,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
         <location filename="../widgets/mainwindow.cpp" line="9564"/>
         <location filename="../widgets/mainwindow.cpp" line="14463"/>
         <source>Receiving</source>
-        <translation>Ricevendo</translation>
+        <translation>In ricezione</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="853"/>
@@ -9767,7 +9773,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
         <location filename="../widgets/mainwindow.cpp" line="16546"/>
         <location filename="../widgets/mainwindow.cpp" line="16754"/>
         <source>Cannot open &quot;%1&quot; for append: %2</source>
-        <translation>Impossibile aprire &quot;%1&quot; per aggiungere:%2</translation>
+        <translation>Impossibile aprire &quot;%1&quot; in aggiunta: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="3346"/>
@@ -9817,12 +9823,12 @@ RR73 messages should only be used when you are reasonably confident that no mess
         <location filename="../widgets/mainwindow.cpp" line="4792"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="464"/>
         <source>Cannot open &quot;%1&quot; for writing: %2</source>
-        <translation>Impossibile aprire &quot;%1&quot; per la scrittura:%2</translation>
+        <translation>Impossibile aprire &quot;%1&quot; per la scrittura: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4820"/>
         <source>Decodes containing My Call</source>
-        <translation>Decodifiche contenente la mia chiamata</translation>
+        <translation>Decodifiche contenenti il mio nominativo</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="88"/>
@@ -9832,7 +9838,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="89"/>
         <source>Subprocess failed with exit code %1</source>
-        <translation>Il sottoprocesso non è riuscito con il codice di uscita%1</translation>
+        <translation>Il sottoprocesso non è riuscito con il codice di uscita %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="91"/>
@@ -9905,7 +9911,7 @@ per assicurarti che il segnale sia pulito e non distorto.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5494"/>
         <source>Invalid data in fmt.all at line %1</source>
-        <translation>Dati non validi in fmt.all alla riga%1</translation>
+        <translation>Dati non validi in fmt.all alla riga %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5500"/>
@@ -10042,7 +10048,7 @@ per assicurarti che il segnale sia pulito e non distorto.</translation>
 Must be 3Khz away from %1.
 WSJT-X will not operate in Fox mode
 overlapping the standard FT8 sub-bands.</source>
-        <translation>Scegli un&apos;altra frequenza di composizione.
+        <translation>Scegli un&apos;altra frequenza di sintonia (dial).
 Deve essere distante 3Khz da %1.
 WSJT-X non opera in modalità Fox
 sulle sottobande standard di FT8.</translation>
@@ -10068,7 +10074,7 @@ sulle sottobande standard di FT8.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6029"/>
         <source>Are you sure you want to delete all *.wav and *.c2 files in &quot;%1&quot;?</source>
-        <translation>Sei sicuro di voler eliminare tutti i file * .wav e * .c2 in &quot;%1&quot;?</translation>
+        <translation>Sei sicuro di voler eliminare tutti i file *.wav e *.c2 in &quot;%1&quot;?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6081"/>
@@ -10279,7 +10285,7 @@ sulle sottobande standard di FT8.</translation>
         <location filename="../widgets/mainwindow.cpp" line="9996"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7784"/>
         <source>Last Tx: %1</source>
-        <translation>Ultimo Tx:%1</translation>
+        <translation>Ultimo Tx: %1</translation>
     </message>
     <message>
         <source>This station transmits in the same time slot as you do.
@@ -10525,8 +10531,8 @@ Se è selezionato &lt;b&gt;Comportamento alternativo del pulsante Cancella&lt;/b
         <source>Please choose another dial frequency.
 WSJT-X will not operate in Fox mode
 overlapping the WSPR sub-bands.</source>
-        <translation>Si prega di selezionare un&apos;altra frequenza di selezione.
-WSJT-X non funzionerà in modalità Fox
+        <translation>Scegli un&apos;altra frequenza di sintonia (dial).
+WSJT-X non opera in modalità Fox
 sovrapponendosi alle sottobande WSPR.</translation>
     </message>
     <message>
@@ -10554,8 +10560,8 @@ To do so, check &apos;Special operating activity&apos; and
 &apos;EU VHF Contest&apos; on the Settings | Advanced tab.</source>
         <translation>Dovresti passare alla modalità Contest VHF EU?
 
-Per fare ciò, selezionare &quot;Attività operativa speciale&quot; e
-&quot;Contest VHF EU&quot; sulle impostazioni | Scheda Avanzate.</translation>
+Per farlo, seleziona &apos;Attività operativa speciale&apos; e
+&apos;Contest VHF EU&apos; nella scheda Impostazioni | Avanzate.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10827"/>
@@ -10589,7 +10595,7 @@ Per fare ciò, selezionare &quot;Attività operativa speciale&quot; e
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="446"/>
         <source>Cannot open &quot;%1&quot; for read/write: %2</source>
-        <translation>Impossibile aprire &quot;%1&quot; per lettura / scrittura:%2</translation>
+        <translation>Impossibile aprire &quot;%1&quot; per lettura/scrittura: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="488"/>
@@ -10601,7 +10607,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_qso.cpp" line="237"/>
         <source>Warning:  DX Call field is empty.</source>
-        <translation>Avviso: il campo Chiamata DX è vuoto.</translation>
+        <translation>Avviso:  il campo Nominativo DX è vuoto.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="833"/>
@@ -10625,7 +10631,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11905"/>
         <source>Write returned &quot;%1&quot;</source>
-        <translation>Scrivi ha restituito &quot;%1&quot;</translation>
+        <translation>La scrittura ha restituito &quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="364"/>
@@ -10640,12 +10646,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="10"/>
         <source>Super Fox</source>
-        <translation>Super.Fox</translation>
+        <translation>Super Fox</translation>
     </message>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="14"/>
         <source>Super Hound</source>
-        <translation>Super.Hound</translation>
+        <translation>Super Hound</translation>
     </message>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="15"/>
@@ -10666,7 +10672,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/mainwindow.cpp" line="17889"/>
         <location filename="../widgets/mainwindow.cpp" line="17936"/>
         <source>Confirm Erase</source>
-        <translation>Conferma Cancella</translation>
+        <translation>Conferma cancellazione</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12811"/>
@@ -10682,7 +10688,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/mainwindow.cpp" line="12836"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="807"/>
         <source>Confirm Reset</source>
-        <translation>Conferma Ripristina</translation>
+        <translation>Conferma ripristino</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7003"/>
@@ -10737,7 +10743,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5109"/>
         <source>Application status</source>
-        <translation>Stato dell&apos; applicazione</translation>
+        <translation>Stato dell&apos;applicazione</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5110"/>
@@ -10754,7 +10760,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/mainwindow.cpp" line="5112"/>
         <location filename="../LiveAudioTestController.cpp" line="1313"/>
         <source>Transmit status</source>
-        <translation>Invia stato</translation>
+        <translation>Stato trasmissione</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9601"/>
@@ -10804,12 +10810,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5279"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation>Il messaggio di trasmissione selezionato non può essere codificato. L&apos;opzione &quot;Enable Tx&quot; è stata disattivata. Modifica il messaggio selezionato o controlla le impostazioni della stazione prima di riprovare.</translation>
+        <translation>Il messaggio di trasmissione selezionato non può essere codificato. &quot;Abilita Tx&quot; è stato disattivato. Modifica il messaggio selezionato o controlla le impostazioni della stazione prima di riprovare.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5284"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation>Impossibile codificare il messaggio di trasmissione; l&apos;abilitazione alla trasmissione è disattivata</translation>
+        <translation>Impossibile codificare il messaggio Tx; Abilita Tx è disattivato</translation>
     </message>
     <message>
         <source>If you make fair use of any part of WSJT-X under terms of the GNU General Public License, you must display the following copyright notice prominently in your derivative work:
@@ -10863,7 +10869,9 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <source>A QSO between two stations with nonstandard callsigns won&apos;t work.
 
 Auto Seq would get stuck in an endless loop.</source>
-        <translation>Un QSO tra due stazioni con nominativi non standard non funzionerà. La funzione Auto Seq si bloccherebbe in un ciclo infinito.</translation>
+        <translation>Un QSO tra due stazioni con nominativi non standard non funzionerà.
+
+Auto Seq si bloccherebbe in un ciclo infinito.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11001"/>
@@ -10879,12 +10887,13 @@ Auto Seq would get stuck in an endless loop.</source>
         <location filename="../widgets/mainwindow.cpp" line="11567"/>
         <source>Wait &amp; Pounce requires a CQ response mode.
 Change CQ: None to another option.</source>
-        <translation>&quot;Wait and Pounce&quot; richiede una modalità di risposta CQ. Cambia l&apos;impostazione &quot;CQ: None&quot; in un&apos;altra opzione.</translation>
+        <translation>Wait &amp; Pounce richiede una modalità di risposta CQ.
+Cambia &quot;CQ: nessuno&quot; in un&apos;altra opzione.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12123"/>
         <source>DX call</source>
-        <translation>Collegamento DX</translation>
+        <translation>Nominativo DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12124"/>
@@ -10914,12 +10923,12 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12130"/>
         <source>Add DX call</source>
-        <translation>Aggiungi chiamata DX</translation>
+        <translation>Aggiungi nominativo DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12131"/>
         <source>Ignore DX call</source>
-        <translation>Ignora chiamata DX</translation>
+        <translation>Ignora nominativo DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12133"/>
@@ -10929,17 +10938,17 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12134"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation>Seleziona automaticamente una stazione tra le risposte alla tua chiamata CQ in attesa (dopo che &quot;Enable Tx&quot; è stato attivato nel periodo di ricezione corrente) oppure tra i messaggi CQ per la modalità &quot;Wait &amp; Pounce&quot;.</translation>
+        <translation>Seleziona automaticamente una stazione tra le risposte alla tua chiamata CQ in attesa (dopo che &quot;Abilita Tx&quot; è stato attivato nel periodo di ricezione corrente) oppure tra i messaggi CQ per la modalità &quot;Wait &amp; Pounce&quot;.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12135"/>
         <source>Transmit audio frequency</source>
-        <translation>Trasmettere frequenza audio</translation>
+        <translation>Frequenza audio di trasmissione</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12136"/>
         <source>Receive audio frequency</source>
-        <translation>Ricevere frequenza audio</translation>
+        <translation>Frequenza audio di ricezione</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12138"/>
@@ -10973,72 +10982,72 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6632"/>
         <source>Output fault checks require an idle synthetic output.</source>
-        <translation type="unfinished"></translation>
+        <translation>I controlli sugli errori di uscita richiedono un&apos;uscita sintetica inattiva.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6676"/>
         <source>A stale output fault opened a dialog.</source>
-        <translation type="unfinished"></translation>
+        <translation>Un errore di uscita obsoleto ha aperto una finestra di dialogo.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6681"/>
         <source>Output fault cleanup did not precede its dialog.</source>
-        <translation type="unfinished"></translation>
+        <translation>La pulizia dopo l&apos;errore di uscita non è avvenuta prima della relativa finestra di dialogo.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6683"/>
         <source>A timed output underrun stopped transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>Un underrun temporizzato dell&apos;uscita ha interrotto la trasmissione.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6689"/>
         <source>Timed out while delivering an output fault.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tempo scaduto durante la notifica di un errore di uscita.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6708"/>
         <source>Output fault notification did not follow its expected route.</source>
-        <translation type="unfinished"></translation>
+        <translation>La notifica dell&apos;errore di uscita non ha seguito il percorso previsto.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6736"/>
         <source>A terminal output fault did not request exactly one source stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>Un errore di uscita terminale non ha richiesto esattamente un solo arresto della sorgente.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6748"/>
         <source>A duplicate output fault repeated or prevented PTT release.</source>
-        <translation type="unfinished"></translation>
+        <translation>Un errore di uscita duplicato ha ripetuto o impedito il rilascio del PTT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6764"/>
         <source>A stale output fault affected the current transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>Un errore di uscita obsoleto ha influito sulla trasmissione corrente.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6770"/>
         <source>A timed underrun requested source cancellation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Un underrun temporizzato ha richiesto l&apos;annullamento della sorgente.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6792"/>
         <source>Unable to stage a pending beacon source commit.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile preparare il commit in sospeso della sorgente del beacon.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6800"/>
         <source>A stopped source commit marked a beacon transmission as started.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il commit di una sorgente arrestata ha segnato come avviata una trasmissione beacon.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6813"/>
         <source>Timed out draining synthetic output stop requests.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tempo scaduto durante lo svuotamento delle richieste di arresto dell&apos;uscita sintetica.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6820"/>
         <source>Timed out releasing synthetic PTT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tempo scaduto durante il rilascio del PTT sintetico.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9606"/>
@@ -11053,7 +11062,7 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10421"/>
         <source>%1 is outside the antenna lobe (antenna %2°, DX %3°)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 è fuori dal lobo dell&apos;antenna (antenna %2°, DX %3°)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12137"/>
@@ -11088,7 +11097,7 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12148"/>
         <source>Rig control status</source>
-        <translation>Stato del controllo del.Rig</translation>
+        <translation>Stato del controllo della radio</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12150"/>
@@ -11152,7 +11161,7 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12171"/>
         <source>Queued Hound callers available for Fox transmissions.</source>
-        <translation>Richiami per Hounds in coda disponibili per le trasmissioni &quot;Fox&quot;.</translation>
+        <translation>Hound in coda disponibili per le trasmissioni Fox.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12172"/>
@@ -11177,7 +11186,7 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12176"/>
         <source>Fox transmission slots</source>
-        <translation>Slots di trasmissione Fox</translation>
+        <translation>Slot di trasmissione Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12177"/>
@@ -11197,7 +11206,7 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12180"/>
         <source>Send Fox free text</source>
-        <translation>Invia un testo libero a Fox</translation>
+        <translation>Invia il testo libero Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12182"/>
@@ -11457,8 +11466,8 @@ Controlla l&apos;antenna</translation>
         <location filename="../widgets/mainwindow.cpp" line="14431"/>
         <source>Error: %1
 UDP server %2:%3</source>
-        <translation>Errore:%1
-Server UDP%2:%3</translation>
+        <translation>Errore: %1
+Server UDP %2:%3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14619"/>
@@ -11481,7 +11490,7 @@ Server UDP%2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15045"/>
         <source>Reference spectrum measurement stopped; Ref Spec is available</source>
-        <translation>La misurazione dello spettro di riferimento è stata interrotta; Le specifiche di riferimento sono disponibili</translation>
+        <translation>Misurazione dello spettro di riferimento interrotta; lo spettro di riferimento è disponibile</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15046"/>
@@ -11496,12 +11505,12 @@ Server UDP%2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15077"/>
         <source>Phase Training Disabled</source>
-        <translation>Fase di Allenamento Disabilitato</translation>
+        <translation>Addestramento della fase disattivato</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15080"/>
         <source>Phase Training Enabled</source>
-        <translation>Fase di allenamento abilitato</translation>
+        <translation>Addestramento della fase attivato</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15091"/>
@@ -11516,7 +11525,7 @@ Server UDP%2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15241"/>
         <source> Runaway Tx watchdog </source>
-        <translation> Tx.watchdog.Sfuggito </translation>
+        <translation> Watchdog contro TX incontrollata </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15262"/>
@@ -11569,7 +11578,7 @@ Server UDP%2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17004"/>
         <source>SuperFox Tx stopped: invalid CQ call or grid.</source>
-        <translation>SuperFox Tx interrotto: chiamata CQ o grid non valida.</translation>
+        <translation>SuperFox Tx arrestato: chiamata CQ o locatore non validi.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17007"/>
@@ -12002,7 +12011,7 @@ Server UDP%2:%3</translation>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="150"/>
         <source>Band hopping has no selected frequencies.</source>
-        <translation>Il &quot;band hopping&quot; non prevede frequenze selezionate.</translation>
+        <translation>Salti di banda: nessuna frequenza selezionata.</translation>
     </message>
     <message>
         <location filename="../HelpText.cpp" line="9"/>
@@ -12057,7 +12066,57 @@ Server UDP%2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Clear hung decoder status&lt;/td&gt;&lt;/tr&gt;
 
 &lt;/table&gt;</source>
-        <translation>&lt;table cellspacing=1&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Interrompi Tx, annulla QSO, svuota coda chiamate in attesa&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Guida utente online (Alt: trasmetti Tx6)&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Informazioni sul copyright&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Informazioni su WSJT-X&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Apri finestra impostazioni (Alt: trasmetti Tx2)&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Visualizza scorciatoie da tastiera (Alt: trasmetti Tx3)&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Cancella DX Call, DX Grid, messaggi Tx 1-4 (Alt: trasmetti Tx4)&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+F4 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Esci dal programma&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;F5 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Visualizza comandi speciali del mouse (Alt: trasmetti Tx5)&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Apri file successivo nella cartella (Alt: cambia modalità risposta CQ)&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F6 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Decodifica tutti i file rimanenti nella cartella&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;F7 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Visualizza finestra di media dei messaggi&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sposta frequenza Rx in basso di 1 Hz&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sposta frequenze Rx e Tx (se identiche) in basso di 1 Hz&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sposta frequenza Tx in basso di 60 Hz (FT8) o 90 Hz (FT4)&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sposta frequenza di sintonia (dial) in basso di 1000 Hz&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sposta frequenza Rx in alto di 1 Hz&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sposta frequenze Rx e Tx (se identiche) in alto di 1 Hz&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sposta frequenza Tx in alto di 60 Hz (FT8) o 90 Hz (FT4)&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Aumenta la frequenza di sintonia (dial) di 1000 Hz&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+1-6 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Imposta la trasmissione attuale su questo numero nella Scheda 1&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+1-6 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Imposta la prossima trasmissione su questo numero nella Scheda 1&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+A &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Cancella le stazioni attive per QMAP&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+B &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Attiva/Disattiva stato &quot;Best S+P&quot;&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+C &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Cambia modalità di risposta ai CQ&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+D &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Decodifica nuovamente alla frequenza del QSO&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Decodifica completa (entrambe le finestre)&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Attiva TX pari/primo (even/1st)&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Disattiva TX pari/primo (even/1st)&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Cancella&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Modifica la casella di testo libero&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Genera messaggi standard&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Interrompi TX&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Aggiungi il nominativo DX alla lista degli ignorati&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Cerca nominativo nel database, genera messaggi standard&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitor&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Attiva/Disattiva &quot;Abilita TX&quot;&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Apri un file .wav&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Cambia operatore&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Apri finestra &quot;Log QSO&quot;&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+R &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Imposta il messaggio Tx4 su RRR (non disponibile in FT4)&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Imposta il messaggio Tx4 su RR73&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Aggiorna la finestra delle stazioni attive&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Interrompi il monitoraggio&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Attiva/disattiva lo stato di sintonia (Tune)&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Apri il file successivo nella cartella&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Decodifica tutti i file rimanenti nella cartella&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ripristina lo stato del decoder bloccato&lt;/td&gt;&lt;/tr&gt; &lt;/table&gt;</translation>
+        <translation>&lt;table cellspacing=1&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Interrompi Tx, annulla QSO, svuota coda chiamate in attesa&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Guida utente online (Alt: trasmetti Tx6)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Informazioni sul copyright&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Informazioni su WSJT-X&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Apri finestra impostazioni (Alt: trasmetti Tx2)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Visualizza scorciatoie da tastiera (Alt: trasmetti Tx3)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Cancella Nominativo DX, Griglia DX, messaggi Tx 1-4 (Alt: trasmetti Tx4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+F4   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Esci dal programma&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F5       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Visualizza comandi speciali del mouse (Alt: trasmetti Tx5)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Apri file successivo nella cartella (Alt: cambia modalità risposta CQ)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F6 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Decodifica tutti i file rimanenti nella cartella&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F7       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Visualizza finestra di media dei messaggi&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F11      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sposta frequenza Rx in basso di 1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sposta frequenze Rx e Tx (se identiche) in basso di 1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sposta frequenza Tx in basso di 60 Hz (FT8) o 90 Hz (FT4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sposta frequenza di sintonia (dial) in basso di 1000 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F12      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sposta frequenza Rx in alto di 1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sposta frequenze Rx e Tx (se identiche) in alto di 1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sposta frequenza Tx in alto di 60 Hz (FT8) o 90 Hz (FT4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Aumenta la frequenza di sintonia (dial) di 1000 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Imposta la trasmissione attuale su questo numero nella Scheda 1&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctl+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Imposta la prossima trasmissione su questo numero nella Scheda 1&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+A    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Cancella le stazioni attive per QMAP&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+B    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Attiva/Disattiva stato &quot;Best S+P&quot;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+C    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Cambia modalità di risposta ai CQ&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+D    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Decodifica nuovamente alla frequenza del QSO&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Decodifica completa (entrambe le finestre)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Attiva TX pari/primo (even/1st)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Disattiva TX pari/primo (even/1st)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Cancella&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Modifica la casella di testo libero&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Genera messaggi standard&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Interrompi TX&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Aggiungi il nominativo DX alla lista degli ignorati&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Cerca nominativo nel database, genera messaggi standard&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitor&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Attiva/Disattiva &quot;Abilita TX&quot;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Apri un file .wav&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Cambia operatore&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Apri finestra &quot;Log QSO&quot;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+R   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Imposta il messaggio Tx4 su RRR (non disponibile in FT4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Imposta il messaggio Tx4 su RR73&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Aggiorna la finestra delle stazioni attive&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Interrompi il monitoraggio&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Attiva/disattiva lo stato di sintonia (Tune)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Apri il file successivo nella cartella&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Decodifica tutti i file rimanenti nella cartella&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ripristina lo stato del decoder bloccato&lt;/td&gt;&lt;/tr&gt;
+
+&lt;/table&gt;</translation>
     </message>
     <message>
         <location filename="../HelpText.cpp" line="69"/>
@@ -12173,7 +12232,118 @@ Server UDP%2:%3</translation>
     &lt;/td&gt;
   &lt;/tr&gt;
 &lt;/table&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;table cellpadding=5&gt;
+  &lt;tr&gt;
+    &lt;th align=&quot;right&quot;&gt;Clic su&lt;/th&gt;
+    &lt;th align=&quot;left&quot;&gt;Azione&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Waterfall:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Clic&lt;/b&gt; per impostare la frequenza Rx.&lt;br/&gt;
+        &lt;b&gt;Clic destro&lt;/b&gt; per impostare la frequenza Tx.&lt;br/&gt;
+        &lt;b&gt;Doppio clic destro&lt;/b&gt; per impostare le frequenze Rx e Tx.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Testo decodificato:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Doppio clic&lt;/b&gt; per copiare il secondo nominativo in Nominativo DX, il locatore in Griglia DX, portare le frequenze Rx&lt;br/&gt;
+        e Tx sulla frequenza del segnale decodificato e generare i messaggi standard.&lt;br/&gt;
+        Tieni premuto &lt;b&gt;Alt&lt;/b&gt; per non abilitare la TX con il &lt;b&gt;doppio clic&lt;/b&gt;.&lt;br/&gt;
+        Se &lt;b&gt;Blocca la Freq Tx&lt;/b&gt; è spuntato o il primo nominativo del messaggio è il tuo,&lt;br/&gt;
+        la frequenza Tx non cambia, a meno di tenere premuto &lt;b&gt;Ctrl&lt;/b&gt;.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Frequenza di dial:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Ruota la rotellina del mouse&lt;/b&gt; per cambiare i kHz, oppure:&lt;br/&gt;
+        &lt;b&gt;Clic destro&lt;/b&gt; per aumentare la frequenza di 1 kHz.&lt;br/&gt;
+        &lt;b&gt;Clic sinistro&lt;/b&gt; per diminuire la frequenza di 1 kHz.&lt;br/&gt;
+        Il puntatore del mouse deve stare sull&apos;indicatore della frequenza di dial.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Pulsante H:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Clic&lt;/b&gt; per attivare/disattivare la modalità FT8 Hound.&lt;br/&gt;
+        &lt;b&gt;Clic destro&lt;/b&gt; per attivare o disattivare la modalità SuperFox.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Pulsante FT8:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Clic&lt;/b&gt; per passare alla modalità FT8 Hound.&lt;br/&gt;
+        &lt;b&gt;Clic destro&lt;/b&gt; per attivare/disattivare l&apos;ultima attività operativa speciale usata.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Pulsante Q65:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Clic&lt;/b&gt; per passare al modo Q65.&lt;br/&gt;
+        &lt;b&gt;%1+clic destro&lt;/b&gt; per passare a Q65 Pile-up.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Pulsante JT65:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Clic&lt;/b&gt; per passare al modo JT65.&lt;br/&gt;
+        &lt;b&gt;Clic destro&lt;/b&gt; per passare al modo JT9.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Pulsante Tx5:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Clic destro&lt;/b&gt; per mantenere il testo libero di Tx5.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Tx pari/1º:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Clic destro&lt;/b&gt; per abilitare/disabilitare la casella.&lt;br/&gt;
+        Le modalità Fox e Hound bloccano la sequenza richiesta.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Pulsante Abilita Tx:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Clic&lt;/b&gt; per attivare/disattivare la modalità Auto-Tx.&lt;br/&gt;
+        &lt;b&gt;Clic destro&lt;/b&gt; per attivare/disattivare Wait &amp; Pounce dopo aver scelto&lt;br/&gt;
+        una modalità di risposta ai CQ diversa da CQ: nessuno.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Pulsante Cancella:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Clic&lt;/b&gt; per cancellare la finestra Frequenza Rx.&lt;br/&gt;
+        &lt;b&gt;Doppio clic&lt;/b&gt; per cancellare le finestre Frequenza Rx e Attività di Banda.&lt;br/&gt;
+        Se &lt;b&gt;Pulsante Cancella alternativo&lt;/b&gt; è spuntato:&lt;br/&gt;
+        &lt;b&gt;Clic&lt;/b&gt; per cancellare la finestra Attività di Banda.&lt;br/&gt;
+        &lt;b&gt;Clic destro&lt;/b&gt; per cancellare la finestra Frequenza Rx.&lt;br/&gt;
+        &lt;b&gt;Doppio clic&lt;/b&gt; per cancellare le finestre Frequenza Rx e Attività di Banda.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Pulsante Nominativo DX:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Clic&lt;/b&gt; per attivare/disattivare Wait &amp; Call.&lt;br/&gt;
+        &lt;b&gt;Clic destro&lt;/b&gt; per cancellare Nominativo DX, Griglia DX e messaggi standard.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Pulsante Ricerca:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Clic&lt;/b&gt; per cercare il nominativo nel database.&lt;br/&gt;
+        &lt;b&gt;Clic destro&lt;/b&gt; per cercare il Nominativo DX su qrz.com.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Pulsante Aggiungi:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Clic&lt;/b&gt; per aggiungere nominativo e locatore al database.&lt;br/&gt;
+        &lt;b&gt;Clic destro&lt;/b&gt; per cercare il Nominativo DX su hamqth.com.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;right&quot;&gt;Pulsante Ignora:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Clic&lt;/b&gt; per aggiungere il nominativo all&apos;elenco degli ignorati.&lt;br/&gt;
+       &lt;b&gt;Clic destro&lt;/b&gt; per cercare il Nominativo DX su qrzcq.com.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+  &lt;td align=&quot;right&quot;&gt;Pulsanti di banda:&lt;/td&gt;
+  &lt;td&gt;&lt;b&gt;Clic&lt;/b&gt; per alternare le frequenze predefinite di banda/modo.&lt;br/&gt;
+      &lt;b&gt;Clic destro&lt;/b&gt; per alternare le frequenze FT8 delle DXpedition.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</translation>
     </message>
     <message>
         <source>&lt;table cellpadding=5&gt;
@@ -12319,7 +12489,33 @@ Server UDP%2:%3</translation>
  ZL    ZL7   ZL8   ZL9   ZP    ZS    ZS8   KC4   E5   
 
 Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
-        <translation>Prefissi di tipo 1: 1A 1S 3A 3B6 3B8 3B9 3C 3C0 3D2 3D2C 3D2R 3DA 3V 3W 3X 3Y 3YB 3YP 4J 4L 4S 4U1I 4U1U 4W 4X 5A 5B 5H 5N 5R 5T 5U 5V 5W 5X 5Z 6W 6Y 7O 7P 7Q 7X 8P 8Q 8R 9A 9G 9H 9J 9K 9L 9M2 9M6 9N 9Q 9U 9V 9X 9Y A2 A3 A4 A5 A6 A7 A9 AP BS7 BV BV9 BY C2 C3 C5 C6 C9 CE CE0X CE0Y CE0Z CE9 CM CN CP CT CT3 CU CX CY0 CY9 D2 D4 D6 DL DU E3 E4 EA EA6 EA8 EA9 EI EK EL EP ER ES ET EU EX EY EZ F FG FH FJ FK FKC FM FO FOA FOC FOM FP FR FRG FRJ FRT FT5W FT5X FT5Z FW FY M MD MI MJ MM MU MW H4 H40 HA HB HB0 HC HC8 HH HI HK HK0A HK0M HL HM HP HR HS HV HZ I IS0 J2 J3 J5 J6 J7 J8 JA JDM JDO JT JW JX JY K KG4 KH0 KH1 KH2 KH3 KH4 KH5 KH5K KH6 KH7 KH8 KH9 KL KP1 KP2 KP4 KP5 LA LU LX LY LZ OA OD OE OH OH0 OJ0 OK OM ON OX OY OZ P2 P4 PA PJ2 PJ7 PY PY0F PT0S PY0T PZ R1F R1M S0 S2 S5 S7 S9 SM SP ST SU SV SVA SV5 SV9 T2 T30 T31 T32 T33 T5 T7 T8 T9 TA TF TG TI TI9 TJ TK TL TN TR TT TU TY TZ UA UA2 UA9 UK UN UR V2 V3 V4 V5 V6 V7 V8 VE VK VK0H VK0M VK9C VK9L VK9M VK9N VK9W VK9X VP2E VP2M VP2V VP5 VP6 VP6D VP8 VP8G VP8H VP8O VP8S VP9 VQ9 VR VU VU4 VU7 XE XF4 XT XU XW XX9 XZ YA YB YI YJ YK YL YN YO YS YU YV YV0 Z2 Z3 ZA ZB ZC4 ZD7 ZD8 ZD9 ZF ZK1N ZK1S ZK2 ZK3 ZL ZL7 ZL8 ZL9 ZP ZS ZS8 KC4 E5 Suffissi tipo 1: /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
+        <translation>Prefissi di tipo 1:
+
+ 1A    1S    3A    3B6   3B8   3B9   3C    3C0   3D2   3D2C  3D2R  3DA   3V    3W    3X   
+ 3Y    3YB   3YP   4J    4L    4S    4U1I  4U1U  4W    4X    5A    5B    5H    5N    5R   
+ 5T    5U    5V    5W    5X    5Z    6W    6Y    7O    7P    7Q    7X    8P    8Q    8R   
+ 9A    9G    9H    9J    9K    9L    9M2   9M6   9N    9Q    9U    9V    9X    9Y    A2   
+ A3    A4    A5    A6    A7    A9    AP    BS7   BV    BV9   BY    C2    C3    C5    C6   
+ C9    CE    CE0X  CE0Y  CE0Z  CE9   CM    CN    CP    CT    CT3   CU    CX    CY0   CY9  
+ D2    D4    D6    DL    DU    E3    E4    EA    EA6   EA8   EA9   EI    EK    EL    EP   
+ ER    ES    ET    EU    EX    EY    EZ    F     FG    FH    FJ    FK    FKC   FM    FO   
+ FOA   FOC   FOM   FP    FR    FRG   FRJ   FRT   FT5W  FT5X  FT5Z  FW    FY    M     MD   
+ MI    MJ    MM    MU    MW    H4    H40   HA    HB    HB0   HC    HC8   HH    HI    HK   
+ HK0A  HK0M  HL    HM    HP    HR    HS    HV    HZ    I     IS    IS0   J2    J3    J5   
+ J6    J7    J8    JA    JDM   JDO   JT    JW    JX    JY    K     KG4   KH0   KH1   KH2  
+ KH3   KH4   KH5   KH5K  KH6   KH7   KH8   KH9   KL    KP1   KP2   KP4   KP5   LA    LU   
+ LX    LY    LZ    OA    OD    OE    OH    OH0   OJ0   OK    OM    ON    OX    OY    OZ   
+ P2    P4    PA    PJ2   PJ7   PY    PY0F  PT0S  PY0T  PZ    R1F   R1M   S0    S2    S5   
+ S7    S9    SM    SP    ST    SU    SV    SVA   SV5   SV9   T2    T30   T31   T32   T33  
+ T5    T7    T8    T9    TA    TF    TG    TI    TI9   TJ    TK    TL    TN    TR    TT   
+ TU    TY    TZ    UA    UA2   UA9   UK    UN    UR    V2    V3    V4    V5    V6    V7   
+ V8    VE    VK    VK0H  VK0M  VK9C  VK9L  VK9M  VK9N  VK9W  VK9X  VP2E  VP2M  VP2V  VP5  
+ VP6   VP6D  VP8   VP8G  VP8H  VP8O  VP8S  VP9   VQ9   VR    VU    VU4   VU7   XE    XF4  
+ XT    XU    XW    XX9   XZ    YA    YB    YI    YJ    YK    YL    YN    YO    YS    YU   
+ YV    YV0   Z2    Z3    ZA    ZB    ZC4   ZD7   ZD8   ZD9   ZF    ZK1N  ZK1S  ZK2   ZK3  
+ ZL    ZL7   ZL8   ZL9   ZP    ZS    ZS8   KC4   E5   
+
+Suffissi di tipo 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="194"/>
@@ -12534,7 +12730,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2097"/>
         <source>Automatic (only when the PC is at its limit)</source>
-        <translation>Automatica (solo quando il PC e&apos; al limite)</translation>
+        <translation>Automatica (solo quando il PC è al limite)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2098"/>
@@ -12574,7 +12770,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2124"/>
         <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
-        <translation>Per i nominativi decodificati che in CALL3.TXT mancano o hanno solo 4 caratteri chiede il locatore a 6 caratteri all&apos;API pubblica di G7VRD (al massimo 40 al minuto, una volta al giorno per nominativo) e lo scrive in CALL3.TXT.</translation>
+        <translation>Per i nominativi decodificati che in CALL3.TXT mancano o hanno solo un locatore di 4 caratteri chiede il locatore a 6 caratteri all&apos;API pubblica di G7VRD (al massimo 40 al minuto, una volta al giorno per nominativo) e lo scrive in CALL3.TXT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2135"/>
@@ -12881,7 +13077,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3833"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3880"/>
         <source>Wednesday FT8 Activity</source>
-        <translation>FT8 Activity del mercoledì</translation>
+        <translation>Wednesday FT8 Activity</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2150"/>
@@ -13565,7 +13761,7 @@ NBMODES può spegnerlo via CAT (Hamlib: IC-7300, IC-9700, IC-7610 e le altre rad
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5201"/>
         <source>Tune</source>
-        <translation>Sintonia</translation>
+        <translation>Accorda</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5222"/>
@@ -14354,261 +14550,261 @@ Manda a Claude il file:
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="846"/>
         <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Left click on a digit lowers it by one, right click raises it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sinistro su una cifra la abbassa di uno, clic destro la alza.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1330"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1358"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1395"/>
         <source> dB</source>
-        <translation type="unfinished"></translation>
+        <translation> dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1332"/>
         <source>Receive volume in dB: type a value or use the slider</source>
-        <translation type="unfinished"></translation>
+        <translation>Volume di ricezione in dB: scrivi un valore o usa il cursore</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1355"/>
         <source>Software RX attenuation 0…−80 dB, stored per band: use it when the radio&apos;s AGC cannot be lowered over CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>Attenuazione RX software 0…−80 dB, salvata per banda: usala quando l&apos;AGC della radio non si può abbassare via CAT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1359"/>
         <source>RX attenuation in dB: type a value or use the slider</source>
-        <translation type="unfinished"></translation>
+        <translation>Attenuazione RX in dB: scrivi un valore o usa il cursore</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1397"/>
         <source>TX attenuation in dB: type a value or use the slider</source>
-        <translation type="unfinished"></translation>
+        <translation>Attenuazione TX in dB: scrivi un valore o usa il cursore</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1778"/>
         <source>Multi Answer options</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni Multi Answer</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1934"/>
         <source>TX</source>
-        <translation type="unfinished"></translation>
+        <translation>TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1938"/>
         <source>Doppler</source>
-        <translation type="unfinished"></translation>
+        <translation>Doppler</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1940"/>
         <source>Audio</source>
-        <translation type="unfinished"></translation>
+        <translation>Audio</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1975"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6004"/>
         <source>FT8 Activity</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1982"/>
         <source>Clear the Activity scoreboard (QSOs and multipliers)</source>
-        <translation type="unfinished"></translation>
+        <translation>Azzera il punteggio dell&apos;Activity (QSO e moltiplicatori)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1993"/>
         <source>Show all stations</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra tutte le stazioni</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1994"/>
         <source>Turn off the LoTW-only, Filters and Hide-worked filters so every station shows and counts.</source>
-        <translation type="unfinished"></translation>
+        <translation>Spegne i filtri Solo stazioni LoTW, Filtri e Nascondi già lavorati, così ogni stazione compare e conta.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2533"/>
         <source>MSK144 double decode (WSJT-X + MSHV) — experimental</source>
-        <translation type="unfinished"></translation>
+        <translation>Doppia decodifica MSK144 (WSJT-X + MSHV) — sperimentale</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2720"/>
         <source>From the KLog database…</source>
-        <translation type="unfinished"></translation>
+        <translation>Dal database di KLog…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2721"/>
         <source>From the PyQSO database…</source>
-        <translation type="unfinished"></translation>
+        <translation>Dal database di PyQSO…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2722"/>
         <source>From CQRLOG…</source>
-        <translation type="unfinished"></translation>
+        <translation>Da CQRLOG…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2723"/>
         <source>From another SQLite logbook…</source>
-        <translation type="unfinished"></translation>
+        <translation>Da un altro log SQLite…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2724"/>
         <source>From an ADIF file (any logbook)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Da un file ADIF (qualsiasi log)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2727"/>
         <source>Guided reconfiguration…</source>
-        <translation type="unfinished"></translation>
+        <translation>Riconfigurazione guidata…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3605"/>
         <source>FT8/FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3606"/>
         <source>&amp;Accessories</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Accessori</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3609"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8610"/>
         <source>EME</source>
-        <translation type="unfinished"></translation>
+        <translation>EME</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3611"/>
         <source>Chat &amp;&amp; Cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>Chat &amp;&amp; Cluster</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3612"/>
         <source>Windows</source>
-        <translation type="unfinished"></translation>
+        <translation>Finestre</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4026"/>
         <source>KLog database</source>
-        <translation type="unfinished"></translation>
+        <translation>Database KLog</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4027"/>
         <source>KLog database (*.dat *.db *.sqlite);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Database KLog (*.dat *.db *.sqlite);;Tutti i file (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4031"/>
         <source>PyQSO database</source>
-        <translation type="unfinished"></translation>
+        <translation>Database PyQSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4032"/>
         <source>SQLite database (*.db *.sqlite *.pyqso);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Database SQLite (*.db *.sqlite *.pyqso);;Tutti i file (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4036"/>
         <source>SQLite logbook</source>
-        <translation type="unfinished"></translation>
+        <translation>Log SQLite</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4037"/>
         <source>SQLite database (*.db *.sqlite *.dat);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Database SQLite (*.db *.sqlite *.dat);;Tutti i file (*)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4045"/>
         <source>CQRLOG</source>
-        <translation type="unfinished"></translation>
+        <translation>CQRLOG</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4046"/>
         <source>CQRLOG connection — leave empty for the default socket, or enter host:port (e.g. 127.0.0.1:3306) or a UNIX socket path. CQRLOG must be open.</source>
-        <translation type="unfinished"></translation>
+        <translation>Collegamento a CQRLOG — lascia vuoto per il socket predefinito, oppure inserisci host:porta (es. 127.0.0.1:3306) o il percorso di un socket UNIX. CQRLOG deve essere aperto.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4082"/>
         <source>Callsign and locator</source>
-        <translation type="unfinished"></translation>
+        <translation>Nominativo e locatore</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4082"/>
         <source>Check your callsign and Maidenhead locator in the General tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>Controlla il tuo nominativo e il locatore Maidenhead nella scheda Generale.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4083"/>
         <source>Sound cards</source>
-        <translation type="unfinished"></translation>
+        <translation>Schede audio</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4083"/>
         <source>Check the input and output sound cards and the sample rate.</source>
-        <translation type="unfinished"></translation>
+        <translation>Controlla le schede audio in ingresso e in uscita e la frequenza di campionamento.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4084"/>
         <source>Radio and CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>Radio e CAT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4084"/>
         <source>Check the radio model, the CAT port and the PTT method.</source>
-        <translation type="unfinished"></translation>
+        <translation>Controlla il modello della radio, la porta CAT e il metodo PTT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4085"/>
         <source>Bands and frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Bande e frequenze</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4085"/>
         <source>Check the working frequencies and the bands you use.</source>
-        <translation type="unfinished"></translation>
+        <translation>Controlla le frequenze di lavoro e le bande che usi.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4086"/>
         <source>Advanced (optional)</source>
-        <translation type="unfinished"></translation>
+        <translation>Avanzate (facoltativo)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4086"/>
         <source>Optional: advanced options — special operating activities, decoding and waterfall.</source>
-        <translation type="unfinished"></translation>
+        <translation>Facoltativo: opzioni avanzate — attività operative speciali, decodifica e display a cascata.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4087"/>
         <source>Import your log</source>
-        <translation type="unfinished"></translation>
+        <translation>Importa il tuo log</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4087"/>
         <source>Optional: import your QSOs from another logbook so &quot;worked before&quot; is right from the start. The source is only read, never changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Facoltativo: importa i tuoi QSO da un altro log perché &quot;già lavorati&quot; sia corretto fin dall&apos;inizio. La sorgente viene solo letta, mai modificata.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4095"/>
         <source>Guided reconfiguration — step %1 of %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Riconfigurazione guidata — passo %1 di %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4098"/>
         <source>Open settings…</source>
-        <translation type="unfinished"></translation>
+        <translation>Apri le impostazioni…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4098"/>
         <source>Import QSOs…</source>
-        <translation type="unfinished"></translation>
+        <translation>Importa QSO…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4099"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>Indietro</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4100"/>
         <source>Finish</source>
-        <translation type="unfinished"></translation>
+        <translation>Fine</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4390"/>
@@ -14781,124 +14977,124 @@ Manda a Claude il file:
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8369"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Nome</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8402"/>
         <source>EME window…</source>
-        <translation type="unfinished"></translation>
+        <translation>Finestra EME…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8405"/>
         <source>Open EME chat (emechat.com)</source>
-        <translation type="unfinished"></translation>
+        <translation>Apri la chat EME (emechat.com)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8408"/>
         <source>EME noise temperatures…</source>
-        <translation type="unfinished"></translation>
+        <translation>Temperature di rumore EME…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8414"/>
         <source>Repair Edge / WebView2…</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripara Edge / WebView2…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8415"/>
         <source>If the EME chat says it cannot find msedge: reinstall the Microsoft Edge WebView2 runtime and check the Edge browser (asks for administrator rights).</source>
-        <translation type="unfinished"></translation>
+        <translation>Se la chat EME dice che non trova msedge: reinstalla il runtime Microsoft Edge WebView2 e controlla il browser Edge (chiede i diritti di amministratore).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8480"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8491"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8497"/>
         <source>Repair Edge / WebView2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripara Edge / WebView2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8481"/>
         <source>Could not write the repair script to the temporary folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile scrivere lo script di riparazione nella cartella temporanea.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8492"/>
         <source>The repair is starting in a separate window and will ask for administrator rights. When it finishes, close and reopen NBMODES, then try the EME chat again.</source>
-        <translation type="unfinished"></translation>
+        <translation>La riparazione parte in una finestra separata e chiederà i diritti di amministratore. Quando finisce, chiudi e riapri NBMODES, poi riprova la chat EME.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8494"/>
         <source>Could not start the repair (PowerShell not available).</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile avviare la riparazione (PowerShell non disponibile).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8498"/>
         <source>This repair is for Windows (Microsoft Edge / WebView2).</source>
-        <translation type="unfinished"></translation>
+        <translation>Questa riparazione è per Windows (Microsoft Edge / WebView2).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8512"/>
         <source>EME system noise temperature</source>
-        <translation type="unfinished"></translation>
+        <translation>Temperatura di rumore del sistema EME</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8514"/>
         <source>System noise temperature Trx (K) per band. Default 80 K, as in WSJT-X and MSHV; raise it on the higher bands for a more accurate Dgrd in the Astronomical Data window.</source>
-        <translation type="unfinished"></translation>
+        <translation>Temperatura di rumore del sistema Trx (K) per banda. Predefinita 80 K, come in WSJT-X e MSHV; alzala sulle bande più alte per un Dgrd più preciso nella finestra Dati Astronomici.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8611"/>
         <source>EME is for 50 MHz and up.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;EME è per i 50 MHz e oltre.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8618"/>
         <source>EME – common Moon window</source>
-        <translation type="unfinished"></translation>
+        <translation>EME – finestra lunare comune</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8622"/>
         <source>Moon window and degradation on the stations seen on the band</source>
-        <translation type="unfinished"></translation>
+        <translation>Finestra lunare e degradazione per le stazioni ricevute in banda</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8630"/>
         <source>Loc</source>
-        <translation type="unfinished"></translation>
+        <translation>Loc</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8630"/>
         <source>Az°</source>
-        <translation type="unfinished"></translation>
+        <translation>Az°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8630"/>
         <source>El°</source>
-        <translation type="unfinished"></translation>
+        <translation>El°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8630"/>
         <source>DX El°</source>
-        <translation type="unfinished"></translation>
+        <translation>DX El°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8630"/>
         <source>Moon</source>
-        <translation type="unfinished"></translation>
+        <translation>Luna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8642"/>
         <source>Open EME chat (Edge)</source>
-        <translation type="unfinished"></translation>
+        <translation>Apri la chat EME (Edge)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8644"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiorna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8700"/>
         <source>both stations see the Moon now</source>
-        <translation type="unfinished"></translation>
+        <translation>entrambe le stazioni vedono ora la Luna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5553"/>
@@ -14938,7 +15134,7 @@ Manda a Claude il file:
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5234"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation>Il modo della radio è cambiato o non è stato applicato. Abilita TX o Sintonia per riprendere il digitale sulla frequenza attuale.</translation>
+        <translation>Il modo della radio è cambiato o non è stato applicato. Abilita TX o Accorda per riprendere il digitale sulla frequenza attuale.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5236"/>
@@ -15828,7 +16024,7 @@ Controlla l&apos;antenna</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5831"/>
         <source>Settings › Frequencies › Station information</source>
-        <translation>Impostazioni › Frequenze › Stazioni</translation>
+        <translation>Impostazioni › Frequenze › Informazioni Stazione</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5878"/>
@@ -16017,17 +16213,17 @@ Controlla l&apos;antenna</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8148"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>Tutti</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8198"/>
         <source>KST chat…</source>
-        <translation type="unfinished"></translation>
+        <translation>Chat KST…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8201"/>
         <source>KST chat settings…</source>
-        <translation type="unfinished"></translation>
+        <translation>Impostazioni chat KST…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8311"/>
@@ -16295,57 +16491,57 @@ Controlla l&apos;antenna</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5049"/>
         <source>DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5993"/>
         <source>Aircraft scatter options…</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni aircraft scatter…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5997"/>
         <source>FT8 Activity (Wednesday)</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity (mercoledì)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6007"/>
         <source>FT8 Activity on</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity attiva</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6007"/>
         <source>FT8 Activity off</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity spenta</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6009"/>
         <source>FT8 Activity options…</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni FT8 Activity…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6023"/>
         <source>FT8 Activity is a Wednesday event</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Activity è un evento del mercoledì</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6024"/>
         <source>Today is %1, not Wednesday, so FT8 Activity has been turned off — Multi Answer can use all its slots again. It will switch back on automatically next Wednesday.</source>
-        <translation type="unfinished"></translation>
+        <translation>Oggi è %1, non mercoledì, quindi FT8 Activity è stata spenta — Multi Answer può di nuovo usare tutti i suoi slot. Si riaccenderà da sola mercoledì prossimo.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6259"/>
         <source>In %1 s · %2 (%3, %4) · FL%5 (~%6 m)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tra %1 s · %2 (%3, %4) · FL%5 (~%6 m)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6276"/>
         <source>Turn the antenna to the aircraft (azimuth and elevation)</source>
-        <translation type="unfinished"></translation>
+        <translation>Punta l&apos;antenna verso l&apos;aereo (azimut ed elevazione)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6281"/>
         <source>Rotator: az %1° el %2°</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotore: az %1° el %2°</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6640"/>
@@ -16516,22 +16712,22 @@ Controlla l&apos;antenna</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1037"/>
         <source>Tune duration</source>
-        <translation>Durata del Tune</translation>
+        <translation>Durata di Accorda</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune for %1 s</source>
-        <translation>Tune per %1 s</translation>
+        <translation>Accorda per %1 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1046"/>
         <source>Tune until stopped</source>
-        <translation>Tune finché non lo fermo</translation>
+        <translation>Accorda finché non lo fermo</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1056"/>
         <source>Tune power: use the Vol TX slider</source>
-        <translation>Potenza del Tune: cursore Vol TX</translation>
+        <translation>Potenza di Accorda: cursore Vol TX</translation>
     </message>
     <message>
         <source>UTC time and T/R period: green = my transmit period, grey = receive</source>
@@ -16985,178 +17181,178 @@ Controlla l&apos;antenna</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="72"/>
         <source>Who hears me (PSK Reporter)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Chi mi ascolta (PSK Reporter)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="73"/>
         <source>Countries that received me in the last 30 minutes, by band: stations, max distance, mean SNR, direction. Reads PSK Reporter.</source>
-        <translation type="unfinished"></translation>
+        <translation>Paesi che mi hanno ricevuto negli ultimi 30 minuti, per banda: stazioni, distanza massima, SNR medio, direzione. Legge PSK Reporter.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="94"/>
         <source>Rotator (rotctld)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotore (rotctld)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="95"/>
         <source>Click a decode to turn the antenna to its azimuth (Hamlib rotctld). Set the server here.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fai clic su una decodifica per orientare l&apos;antenna verso il suo azimut (Hamlib rotctld). Qui si imposta il server.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="100"/>
         <source>Rotator (rotctld)</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotore (rotctld)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="101"/>
         <source>rotctld address (host:port), empty to turn the rotator off:</source>
-        <translation type="unfinished"></translation>
+        <translation>Indirizzo di rotctld (host:porta), vuoto per disattivare il rotore:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="103"/>
         <source>Rotator off</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotore disattivato</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="110"/>
         <source>Rotator: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotore: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="123"/>
         <source>Log upload %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Caricamento del log su %1: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="123"/>
         <source>ok</source>
-        <translation type="unfinished"></translation>
+        <translation>ok</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="123"/>
         <source>failed — %1</source>
-        <translation type="unfinished"></translation>
+        <translation>non riuscito — %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="127"/>
         <source>Credentials (system keychain)</source>
-        <translation type="unfinished"></translation>
+        <translation>Credenziali (portachiavi del sistema)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="132"/>
         <source>No system keychain: the credential lasts only for this session</source>
-        <translation type="unfinished"></translation>
+        <translation>Nessun portachiavi del sistema: la credenziale vale solo per questa sessione</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="135"/>
         <source>Log upload (QRZ, Club Log)</source>
-        <translation type="unfinished"></translation>
+        <translation>Caricamento del log (QRZ, Club Log)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="136"/>
         <source>Upload each QSO to QRZ Logbook</source>
-        <translation type="unfinished"></translation>
+        <translation>Carica ogni QSO su QRZ Logbook</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="143"/>
         <source>QRZ Logbook API key:</source>
-        <translation type="unfinished"></translation>
+        <translation>Chiave API di QRZ Logbook:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="146"/>
         <source>Upload each QSO to Club Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Carica ogni QSO su Club Log</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="156"/>
         <source>Club Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Club Log</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="156"/>
         <source>Club Log e-mail:</source>
-        <translation type="unfinished"></translation>
+        <translation>E-mail di Club Log:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="158"/>
         <source>Club Log password:</source>
-        <translation type="unfinished"></translation>
+        <translation>Password di Club Log:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="159"/>
         <source>Club Log application API key:</source>
-        <translation type="unfinished"></translation>
+        <translation>Chiave API dell&apos;applicazione Club Log:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="171"/>
         <source>&amp;Profiles</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Profili</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="182"/>
         <source>Default</source>
-        <translation type="unfinished"></translation>
+        <translation>Default</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="206"/>
         <source>Create more profiles from Configurations…</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea altri profili da Configurazioni…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="212"/>
         <source>Manage profiles (Configurations)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Gestisci i profili (Configurazioni)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="234"/>
         <source>%1 opening to %2° on %3: %4</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 apertura verso %2° su %3: %4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="247"/>
         <source>Who hears me (PSK Reporter)</source>
-        <translation type="unfinished"></translation>
+        <translation>Chi mi ascolta (PSK Reporter)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="256"/>
         <source>Country</source>
-        <translation type="unfinished"></translation>
+        <translation>Paese</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="256"/>
         <source>Stations</source>
-        <translation type="unfinished"></translation>
+        <translation>Stazioni</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="256"/>
         <source>Max distance</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanza massima</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="256"/>
         <source>Mean SNR</source>
-        <translation type="unfinished"></translation>
+        <translation>SNR medio</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="256"/>
         <source>Azimuth</source>
-        <translation type="unfinished"></translation>
+        <translation>Azimut</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="264"/>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="282"/>
         <source>all bands</source>
-        <translation type="unfinished"></translation>
+        <translation>tutte le bande</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="276"/>
         <source>Updated %1 UTC</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiornato alle %1 UTC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="276"/>
         <source>Waiting for PSK Reporter…</source>
-        <translation type="unfinished"></translation>
+        <translation>In attesa di PSK Reporter…</translation>
     </message>
 </context>
 <context>
@@ -17281,12 +17477,12 @@ Controlla l&apos;antenna</translation>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="183"/>
         <source>The Qt MySQL driver (QMYSQL) is not available, so CQRLOG&apos;s embedded database cannot be read here. In CQRLOG use File → Export → ADIF and import the .adi file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il driver MySQL di Qt (QMYSQL) non è disponibile, quindi qui non si può leggere il database interno di CQRLOG. In CQRLOG usa File → Export → ADIF e importa il file .adi.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="219"/>
         <source>(CQRLOG must be open, or export to ADIF and import the .adi instead.)</source>
-        <translation type="unfinished"></translation>
+        <translation>(CQRLOG deve essere aperto, oppure esporta in ADIF e importa il file .adi.)</translation>
     </message>
 </context>
 <context>
@@ -17294,7 +17490,7 @@ Controlla l&apos;antenna</translation>
     <message>
         <location filename="../Network/NetworkAccessManager.cpp" line="38"/>
         <source>Network SSL/TLS Errors</source>
-        <translation>Errori di rete SSL/TSL</translation>
+        <translation>Errori di rete SSL/TLS</translation>
     </message>
 </context>
 <context>
@@ -17422,12 +17618,12 @@ Controlla l&apos;antenna</translation>
     <message>
         <location filename="../Network/LotWUsers.cpp" line="84"/>
         <source>Failed to open LotW users CSV file: &apos;%1&apos;</source>
-        <translation>Impossibile aprire ilf file CSV LotW degli utenti: &apos;%1&apos;</translation>
+        <translation>Impossibile aprire il file CSV LotW degli utenti: &apos;%1&apos;</translation>
     </message>
     <message>
         <location filename="../Network/LotWUsers.cpp" line="101"/>
         <source>Failed to read LotW users CSV file: &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile leggere il file CSV LotW degli utenti: &apos;%1&apos;</translation>
     </message>
     <message>
         <source>OOB</source>
@@ -17456,7 +17652,7 @@ Controlla l&apos;antenna</translation>
     <message>
         <location filename="../WFPalette.cpp" line="105"/>
         <source>Error opening waterfall palette file &quot;%1&quot;: %2.</source>
-        <translation>Errore apertura del file della tavolozza del display a cascata &quot;%1: %2.</translation>
+        <translation>Errore apertura del file della tavolozza del display a cascata &quot;%1&quot;: %2.</translation>
     </message>
     <message>
         <source>Error writing waterfall palette file &quot;%1&quot;: %2.</source>
@@ -17493,7 +17689,7 @@ Controlla l&apos;antenna</translation>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="227"/>
         <source>drawn by the CPU: only a software graphics driver is present</source>
-        <translation>disegnato dalla CPU: c&apos;e&apos; solo un driver grafico software</translation>
+        <translation>disegnato dalla CPU: c&apos;è solo un driver grafico software</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
@@ -17503,7 +17699,7 @@ Controlla l&apos;antenna</translation>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="231"/>
         <source>drawn by the CPU: the GPU is already %1% busy</source>
-        <translation>disegnato dalla CPU: la GPU e&apos; gia&apos; occupata al %1%</translation>
+        <translation>disegnato dalla CPU: la GPU è già occupata al %1%</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="232"/>
@@ -17698,17 +17894,17 @@ Controlla l&apos;antenna</translation>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="32"/>
         <source>aircraft in the common volume now</source>
-        <translation type="unfinished"></translation>
+        <translation>aerei ora nel volume comune</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="33"/>
         <source>aircraft within 3 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>aerei entro 3 minuti</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="34"/>
         <source>aircraft aligned with the path but not high enough</source>
-        <translation type="unfinished"></translation>
+        <translation>aerei allineati col percorso ma non abbastanza alti</translation>
     </message>
 </context>
 <context>
@@ -18054,7 +18250,7 @@ Messaggio</translation>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2044"/>
         <source>You are transmitting in the wrong time slot</source>
-        <translation>Stai trasmettendo nella fascia oraria sbagliata</translation>
+        <translation>Stai trasmettendo nel periodo sbagliato</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2051"/>
@@ -18064,7 +18260,7 @@ Messaggio</translation>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2058"/>
         <source>Your audio is distorted</source>
-        <translation>Il.tuo.audio è distorto</translation>
+        <translation>Il tuo audio è distorto</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2065"/>
@@ -18109,7 +18305,7 @@ Messaggio</translation>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2198"/>
         <source>Send Message</source>
-        <translation>Invia.Messaggio</translation>
+        <translation>Invia messaggio</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.cpp" line="35"/>
@@ -18132,7 +18328,7 @@ Messaggio</translation>
     <message>
         <location filename="../widgets/qsymonitor.cpp" line="24"/>
         <source>QSY Monitor</source>
-        <translation>MonitorQSY</translation>
+        <translation>Monitor QSY</translation>
     </message>
 </context>
 <context>
@@ -18140,107 +18336,107 @@ Messaggio</translation>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="38"/>
         <source>Timed out waiting for the full receive handoff. </source>
-        <translation type="unfinished"></translation>
+        <translation>Tempo scaduto in attesa del passaggio di consegne completo della ricezione. </translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="78"/>
         <source>Required FT8 or monitoring control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Controllo FT8 o di monitoraggio richiesto non trovato.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="96"/>
         <source>Unable to configure ordinary FT8 final start.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile configurare l&apos;avvio finale FT8 ordinario.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="108"/>
         <source>GUI consumed audio during the withheld second.</source>
-        <translation type="unfinished"></translation>
+        <translation>La GUI ha consumato audio durante il secondo trattenuto.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="110"/>
         <source>Backlog did not commit losslessly with a partial tail.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il backlog non è stato registrato senza perdite con una coda parziale.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="114"/>
         <source>Partial tail was not delivered exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>La coda parziale non è stata consegnata esattamente una volta.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="117"/>
         <source>Repeated flush duplicated the partial tail.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lo svuotamento ripetuto ha duplicato la coda parziale.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="127"/>
         <source>A was rejected or a final was submitted by 14.05 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>A è stato rifiutato oppure un passaggio finale è stato inviato entro 14,05 secondi.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="134"/>
         <source>Obsolete A entered DSP or submitted a final pass.</source>
-        <translation type="unfinished"></translation>
+        <translation>A obsoleto è entrato nel DSP o ha inviato un passaggio finale.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="140"/>
         <source>B did not begin with its first complete block at zero.</source>
-        <translation type="unfinished"></translation>
+        <translation>B non è iniziato con il suo primo blocco completo a zero.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="144"/>
         <source>B stopped advancing after rollover.</source>
-        <translation type="unfinished"></translation>
+        <translation>B ha smesso di avanzare dopo il riavvolgimento.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="152"/>
         <source>Delayed A/B handoff did not reject A and commit B.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il passaggio di consegne A/B ritardato non ha rifiutato A e registrato B.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="156"/>
         <source>All three receive handoff stages passed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tutte e tre le fasi del passaggio di consegne della ricezione sono superate.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="172"/>
         <source>scenario=%1 capture=%2 epoch=%3 obsolete=%4 committed=%5 accepted=%6 rejected=%7 rejected-end=%8 final-submissions=%9 generation=%10</source>
-        <translation type="unfinished"></translation>
+        <translation>scenario=%1 capture=%2 epoch=%3 obsolete=%4 committed=%5 accepted=%6 rejected=%7 rejected-end=%8 final-submissions=%9 generation=%10</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="196"/>
         <source>Unable to command the audio fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile comandare la fixture audio.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="209"/>
         <source>Capture checkpoint failed: acknowledged=%1 error=%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Checkpoint di acquisizione non riuscito: acknowledged=%1 error=%2</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="223"/>
         <source>%1 range=[%2,%3) epoch=%4</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 range=[%2,%3) epoch=%4</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="230"/>
         <source>Current-period audio was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;audio del periodo attuale è stato rifiutato.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="232"/>
         <source>Rejected A ranges lost their epoch or continuity.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gli intervalli A rifiutati hanno perso l&apos;epoca o la continuità.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="240"/>
         <source>Accepted ranges changed epoch, duplicated, or skipped samples.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gli intervalli accettati hanno cambiato epoca, duplicato o saltato campioni.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="246"/>
         <source>Committed sample %1 was %2, expected %3.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il campione registrato %1 valeva %2, atteso %3.</translation>
     </message>
 </context>
 <context>
@@ -18285,7 +18481,8 @@ Errore(%3): %4</translation>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="136"/>
         <source>SSL/TLS support not installed, cannot fetch:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Supporto SSL/TLS non installato, impossibile scaricare:
+&quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="200"/>
@@ -18327,7 +18524,7 @@ Errore(%2): %3</translation>
 Error(%2): %3</source>
         <translation>Impossibile scrivere sul file:
 &quot;%1&quot;
-Errore (%2):%3</translation>
+Errore(%2): %3</translation>
     </message>
 </context>
 <context>
@@ -18341,7 +18538,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../SampleDownloader.cpp" line="101"/>
         <source>&amp;Abort</source>
-        <translation>&amp;Aborta</translation>
+        <translation>&amp;Interrompi</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="102"/>
@@ -18421,7 +18618,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../Audio/soundin.cpp" line="213"/>
         <source>Receiving</source>
-        <translation>Ricevente</translation>
+        <translation>In ricezione</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="217"/>
@@ -18805,17 +19002,17 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="187"/>
         <source>AddressInUse</source>
-        <translation>Indirizzo.In.Uso</translation>
+        <translation>Indirizzo in uso</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="188"/>
         <source>SocketAddressNotAvailable</source>
-        <translation>Indirizzo.Socket.Non.Disponibile</translation>
+        <translation>Indirizzo socket non disponibile</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="189"/>
         <source>UnsupportedSocketOperation</source>
-        <translation>Operazione.Socket.Non.Supportata</translation>
+        <translation>Operazione socket non supportata</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="190"/>
@@ -18845,7 +19042,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="195"/>
         <source>ProxyConnectionTimeout</source>
-        <translation>Timeout.Connessione.proxy</translation>
+        <translation>Timeout connessione proxy</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="196"/>
@@ -18855,7 +19052,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="197"/>
         <source>ProxyProtocol</source>
-        <translation>Protocollo.Proxy</translation>
+        <translation>Protocollo proxy</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="198"/>
@@ -18865,12 +19062,12 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="199"/>
         <source>SslInternal</source>
-        <translation>Ssl.Interno</translation>
+        <translation>SSL interno</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="200"/>
         <source>SslInvalidUserData</source>
-        <translation>Dati Utente Ssl.non validi</translation>
+        <translation>Dati utente SSL non validi</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="201"/>
@@ -18880,7 +19077,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="202"/>
         <source>UnknownSocket</source>
-        <translation>Socket.Sconosciuto</translation>
+        <translation>Socket sconosciuto</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="340"/>
@@ -18954,7 +19151,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1855"/>
         <source>TCI source commitment; playout evidence is protocol-send dead reckoning, not DAC confirmation</source>
-        <translation>Impegno della sorgente TCI; la conferma dell&apos;avvenuta trasmissione (playout) si basa sull&apos;invio del protocollo secondo la logica del *dead reckoning*, non sulla conferma del DAC</translation>
+        <translation>Impegno della sorgente TCI; la riproduzione è stimata dall&apos;invio del protocollo, non confermata dal DAC</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1925"/>
@@ -19010,162 +19207,162 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="37"/>
         <source>Timed out waiting for %1 WAV decoding.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tempo scaduto in attesa della decodifica WAV %1.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="47"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Finestra modale inattesa: %1</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="51"/>
         <source>Decoder backend failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Backend del decoder non riuscito: %1</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="62"/>
         <source>%1 decoding did not resume after the decoder restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>La decodifica %1 non è ripresa dopo il riavvio del decoder.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="69"/>
         <source>Manual decoding did not start after the decoder restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>La decodifica manuale non è partita dopo il riavvio del decoder.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="73"/>
         <source>Decoder backend restarted during the test.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il backend del decoder si è riavviato durante il test.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="83"/>
         <source>%1 decode cycle was aborted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il ciclo di decodifica %1 è stato interrotto.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="90"/>
         <source>Unexpected %1 decode cycle %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ciclo di decodifica %1 inatteso %2.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="101"/>
         <source>A short silent %1 WAV displayed a stale decode: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Un breve WAV %1 di silenzio ha mostrato una decodifica obsoleta: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="119"/>
         <source>Incorrect %1 UTC in displayed line: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC %1 errato nella riga visualizzata: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="126"/>
         <source>The %1 message was absent from the decode display.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il messaggio %1 non compare tra le decodifiche visualizzate.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="141"/>
         <source>A WAV file and an expected message are required.</source>
-        <translation type="unfinished"></translation>
+        <translation>Servono un file WAV e un messaggio atteso.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="165"/>
         <source>A required %1 GUI control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Non è stato trovato un controllo %1 necessario dell&apos;interfaccia.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="188"/>
         <source>The noise blanker control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il controllo del noise blanker non è stato trovato.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="195"/>
         <source>The FST4 search controls were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>I controlli di ricerca FST4 non sono stati trovati.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="202"/>
         <source>The FST4W frequency control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il controllo di frequenza FST4W non è stato trovato.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="214"/>
         <source>Unable to configure ordinary %1A decoding.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile impostare la normale decodifica %1A.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="226"/>
         <source>Unable to create the short WAV fixture directory.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile creare la cartella dei WAV brevi di prova.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="236"/>
         <source>Unable to load the short %1 WAV: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile caricare il WAV %1 breve: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="249"/>
         <source>The WAV load controls were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>I controlli di caricamento WAV non sono stati trovati.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="259"/>
         <source>The short %1 WAV did not become ready for manual decoding.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il WAV %1 breve non è diventato pronto per la decodifica manuale.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="276"/>
         <source>Manual decoding did not start for the short %1 WAV.</source>
-        <translation type="unfinished"></translation>
+        <translation>La decodifica manuale non è partita per il WAV %1 breve.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="285"/>
         <source>%1 monitoring was not ready to resume after WAV loading.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il monitoraggio %1 non era pronto a ripartire dopo il caricamento del WAV.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="292"/>
         <source>%1 monitoring did not restore live decode controls.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il monitoraggio %1 non ha ripristinato i controlli della decodifica dal vivo.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="305"/>
         <source>%1 accepted a stale manual repeat after resuming live monitoring.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ha accettato una ripetizione manuale obsoleta dopo la ripresa del monitoraggio dal vivo.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="318"/>
         <source>Cycle %1 did not display the expected message: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Il ciclo %1 non ha mostrato il messaggio atteso: %2</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="332"/>
         <source>%1 decoding did not return to an idle disk-data state.</source>
-        <translation type="unfinished"></translation>
+        <translation>La decodifica %1 non è tornata allo stato di riposo dei dati da disco.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="340"/>
         <source>Unable to start the %1 WAV load.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile avviare il caricamento del WAV %1.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="379"/>
         <source>%1 accepted a repeat with an incompatible reception period.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ha accettato una ripetizione con un periodo di ricezione incompatibile.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="402"/>
         <source>Manual decoding did not start before the decoder restart.</source>
-        <translation type="unfinished"></translation>
+        <translation>La decodifica manuale non è partita prima del riavvio del decoder.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="407"/>
         <source>The decoder restart was refused.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il riavvio del decoder è stato rifiutato.</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="412"/>
         <source>The decoder restart did not abort the active %1 cycle.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il riavvio del decoder non ha interrotto il ciclo %1 attivo.</translation>
     </message>
 </context>
 <context>
@@ -19245,7 +19442,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../widgets/widegraph.ui" line="675"/>
         <source>Smooth  </source>
-        <translation>Liscio  </translation>
+        <translation>Livellamento  </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="207"/>
@@ -19387,7 +19584,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../widgets/widegraph.ui" line="162"/>
         <source>N Avg </source>
-        <translation>N Avg </translation>
+        <translation>N medie </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="569"/>
@@ -19404,7 +19601,7 @@ Errore (%2):%3</translation>
         <location filename="../widgets/widegraph.cpp" line="185"/>
         <location filename="../widgets/widegraph.cpp" line="187"/>
         <source>User Defined</source>
-        <translation>Definito dall&apos; utente</translation>
+        <translation>Definito dall&apos;utente</translation>
     </message>
     <message>
         <source>Wide Graph</source>
@@ -19809,7 +20006,7 @@ Errore (%2):%3</translation>
     <message>
         <location filename="../Configuration.ui" line="308"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to have decodes for a new period start at the top of the Band Activity window and not scroll off the top when the window is full.&lt;/p&gt;&lt;p&gt;This is to aid selecting decodes to double-click while decoding is still in progress. Use the Band Activity vertical scroll bar to reveal decodes past the bottom of the window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Verifica che la decodifica di un nuovo periodo inizi nella parte superiore della finestra Attività di banda e non scorra verso l&apos;alto quando la finestra è piena.&lt;/p&gt;&lt;p&gt;Questo è di aiuto nella selezione di decodifiche da fare doppio clic mentre la decodifica è ancora in corso. Utilizza la barra di scorrimento verticale per rivelare decodifiche oltre la parte inferiore della finestra.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Seleziona per far iniziare le decodifiche di un nuovo periodo in cima alla finestra Attività di Banda, senza che scorrano fuori dall&apos;alto quando la finestra è piena.&lt;/p&gt;&lt;p&gt;Serve a facilitare la scelta delle decodifiche su cui fare doppio clic mentre la decodifica è ancora in corso. Usa la barra di scorrimento verticale di Attività di Banda per vedere le decodifiche oltre il fondo della finestra.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="311"/>
@@ -19960,8 +20157,8 @@ This might be required under your countries licence regulations.
 It will not interfere with other users as it is always sent in the
 quiet period when decoding is done.</source>
         <translation>Invia un ID CW periodicamente ogni pochi minuti.
-Questo potrebbe essere richiesto dalle normative di licenza dei tuoi paesi.
-Non interferirà con altri utenti in quanto viene sempre inviato in
+Potrebbe essere richiesto dalle norme della licenza del tuo paese.
+Non interferirà con altri utenti in quanto viene sempre inviato nel
 periodo di quiete al termine della decodifica.</translation>
     </message>
     <message>
@@ -20024,7 +20221,7 @@ periodo di quiete al termine della decodifica.</translation>
     <message>
         <location filename="../Configuration.ui" line="328"/>
         <source>Show principal prefix instead of country name        </source>
-        <translation>Prefisso principale al posto del nome del paese</translation>
+        <translation>Prefisso principale al posto del nome del paese        </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="244"/>
@@ -20251,7 +20448,7 @@ not often used but some radios have it as an option and
 a few, particularly some Kenwood rigs, require it).</source>
         <translation>Controllo del flusso mediante le linee di controllo RTS e CTS RS-232
 non usato spesso ma alcune radio lo hanno come opzione e
-alcuni, in particolare (alcuni rig Kenwood, lo richiedono).</translation>
+poche, in particolare alcuni rig Kenwood, lo richiedono).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1278"/>
@@ -20347,7 +20544,7 @@ altra interfaccia hardware per PTT.</translation>
     <message>
         <location filename="../Configuration.ui" line="1638"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select the RS-232 serial port utilised for PTT control, this option is available when DTR or RTS is selected above as a transmit method.&lt;/p&gt;&lt;p&gt;This port can be the same one as the one used for CAT control.&lt;/p&gt;&lt;p&gt;For some interface types the special value CAT may be chosen, this is used for non-serial CAT interfaces that can control serial port control lines remotely (OmniRig for example).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Seleziona la porta seriale RS-232 utilizzata per il controllo PTT, questa opzione è disponibile quando DTR o RTS è selezionato sopra come metodo di trasmissione.&lt;/p&gt;&lt;p&gt;Questa porta può essere uguale a quello utilizzato per il controllo CAT.&lt;/p&gt;&lt;p&gt;Per alcuni tipi di interfaccia è possibile scegliere il valore speciale CAT, utilizzato per interfacce CAT non seriali che possono controllare da remoto le linee di controllo della porta seriale ( OmniRig per esempio).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Seleziona la porta seriale RS-232 utilizzata per il controllo PTT, questa opzione è disponibile quando DTR o RTS è selezionato sopra come metodo di trasmissione.&lt;/p&gt;&lt;p&gt;Questa porta può essere la stessa usata per il controllo CAT.&lt;/p&gt;&lt;p&gt;Per alcuni tipi di interfaccia è possibile scegliere il valore speciale CAT, utilizzato per interfacce CAT non seriali che possono controllare da remoto le linee di controllo della porta seriale (OmniRig per esempio).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="905"/>
@@ -20374,9 +20571,9 @@ altra interfaccia hardware per PTT.</translation>
         <source>Don&apos;t allow the program to set the radio mode
 (not recommended but use if the wrong mode
 or bandwidth is selected).</source>
-        <translation>Non consentire al programma di impostare la modalità radio
-(sconsigliato ma utilizzare se la modalità sbagliata
-o la larghezza di banda è selezionata).</translation>
+        <translation>Non consentire al programma di impostare la modalità della radio
+(sconsigliato, ma usalo se viene selezionata la modalità
+o la larghezza di banda sbagliata).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="873"/>
@@ -20406,17 +20603,17 @@ questa impostazione consente di selezionare quale ingresso audio verrà utilizza
     <message>
         <location filename="../Configuration.ui" line="1890"/>
         <source>Transmit Audio Source</source>
-        <translation>Trasmettere la sorgente audio</translation>
+        <translation>Sorgente audio di trasmissione</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1896"/>
         <source>Rear&amp;/Data</source>
-        <translation>Rear&amp;/Data</translation>
+        <translation>Posteriore&amp;/Dati</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1906"/>
         <source>&amp;Front/Mic</source>
-        <translation>&amp;Front/Mic</translation>
+        <translation>&amp;Frontale/Mic</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1754"/>
@@ -20455,16 +20652,16 @@ Click again to deactivate. Normally no power should be
 output since there is no audio being generated at this time.
 Check that any Tx indication on your radio and/or your
 radio interface behave as expected.</source>
-        <translation>Tentare di attivare il trasmettitore.
-Fai di nuovo clic per disattivare. Normalmente non dovrebbe esserci nessuna
-potenza in uscita poiché al momento non viene generato audio.
-Verificare che qualsiasi indicazione Tx sulla radio e / o sulla propria
-interfaccia radio si comporti come previsto.</translation>
+        <translation>Tenta di attivare il trasmettitore.
+Fai di nuovo clic per disattivarlo. Normalmente non dovrebbe esserci
+potenza in uscita, poiché al momento non viene generato audio.
+Verifica che le indicazioni Tx sulla radio e/o sulla
+interfaccia radio si comportino come previsto.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1436"/>
         <source>Test PTT</source>
-        <translation>Prova-PTT</translation>
+        <translation>Test PTT</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="835"/>
@@ -20494,7 +20691,7 @@ interfaccia radio si comporti come previsto.</translation>
     <message>
         <location filename="../Configuration.ui" line="870"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Don&apos;t use split (not recommended).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Non usare lo split (non raccommandato).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Non usare lo split (sconsigliato).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1691"/>
@@ -20528,31 +20725,31 @@ If this is your default device for system sounds then
 ensure that all system sounds are disabled otherwise
 you will broadcast any systems sounds generated during
 transmitting periods.</source>
-        <translation>Seleziona l&apos;audio CODEC da utilizzare per la trasmissione.
-Se questo è il dispositivo predefinito per i suoni di sistema, allora
-assicurarsi che tutti i suoni di sistema siano disabilitati altrimenti
-trasmetterai qualsiasi suono di sistema generato durante
-periodi di trasmissione.</translation>
+        <translation>Seleziona il CODEC audio da usare per la trasmissione.
+Se è il dispositivo predefinito per i suoni di sistema,
+assicurati che tutti i suoni di sistema siano disattivati, altrimenti
+trasmetterai tutti i suoni di sistema generati durante
+i periodi di trasmissione.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2066"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Receive audio via TCI. Unchecked: receive audio comes from the selected sound card.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ricevi l&apos;audio tramite TCI. Se non selezionato, l&apos;audio ricevuto arriva dalla scheda audio scelta.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2069"/>
         <source>TCI audio RX</source>
-        <translation type="unfinished"></translation>
+        <translation>Audio RX via TCI</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2076"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit audio via TCI. Unchecked: transmit audio goes to the selected sound card (virtual audio cable) and the SDR transmits from its own audio source.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Trasmetti l&apos;audio tramite TCI. Se non selezionato, l&apos;audio da trasmettere va alla scheda audio scelta (cavo audio virtuale) e l&apos;SDR trasmette dalla propria sorgente audio.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2079"/>
         <source>TCI audio TX</source>
-        <translation type="unfinished"></translation>
+        <translation>Audio TX via TCI</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2364"/>
@@ -20599,7 +20796,9 @@ periodi di trasmissione.</translation>
         <source>Drag and drop items to rearrange order
 Right click for item specific actions
 Click, SHIFT+Click and, CTRL+Click to select items</source>
-        <translation>Trascina gli elementi per riordinarli. Fai clic con il tasto destro per azioni specifiche sull&apos;elemento. Usa clic, SHIFT+clic e CTRL+clic per selezionare gli elementi</translation>
+        <translation>Trascina gli elementi per riordinarli
+Clic destro per le azioni sull&apos;elemento
+Clic, SHIFT+clic e CTRL+clic per selezionare gli elementi</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2408"/>
@@ -20609,7 +20808,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="2411"/>
         <source>Saved free-text messages for the main window Tx5 dropdown. Use Move Up and Move Down or drag and drop to reorder messages.</source>
-        <translation>Messaggi di testo libero salvati per il menu a discesa Tx5 della finestra principale. Utilizza &quot;Sposta su&quot; e &quot;Sposta giù&quot; oppure trascina e rilascia per riordinare i messaggi.</translation>
+        <translation>Messaggi di testo libero salvati per il menu a discesa Tx5 della finestra principale. Usa &quot;Sposta in alto&quot; e &quot;Sposta in basso&quot; oppure trascina e rilascia per riordinare i messaggi.</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enter the service port number of the UDP server that WSJT-X should send updates to. If this is zero no updates will be sent.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -20628,12 +20827,12 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="2787"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sets the number or router hops that multicast datagrams are allowed to make. Almost everyone should set this to 1 to keep outgoing multicast traffic withn the local subnet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Imposta il numero o gli hop del router che i datagrammi multicast possono effettuare. Quasi tutti dovrebbero impostarlo su 1 per mantenere il traffico multicast in uscita nella sottorete locale.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Imposta il numero di hop di router che i datagrammi multicast possono attraversare. Quasi tutti dovrebbero impostarlo su 1 per mantenere il traffico multicast in uscita nella sottorete locale.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2777"/>
         <source>Multicast TTL:</source>
-        <translation>Multicast.TTL:</translation>
+        <translation>TTL multicast:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3531"/>
@@ -20652,7 +20851,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="2030"/>
         <source>Select the audio CODEC to use for receiving.</source>
-        <translation>Seleziona l&apos;audio CODEC da utilizzare per la ricezione.</translation>
+        <translation>Seleziona il CODEC audio da utilizzare per la ricezione.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1941"/>
@@ -20694,10 +20893,10 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
 Unless you have multiple radios connected on different
 channels; then you will usually want to select mono or
 both here.</source>
-        <translation>Seleziona il canale audio utilizzato per la trasmissione.
-A meno che tu non abbia più radio collegate su differenti
-canali; quindi di solito si desidera selezionare mono o
-entrambi qui.</translation>
+        <translation>Seleziona il canale audio usato per la trasmissione.
+Salvo che tu abbia più radio collegate su canali
+diversi, di solito qui conviene selezionare Mono o
+Entrambi.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="391"/>
@@ -20712,22 +20911,22 @@ entrambi qui.</translation>
     <message>
         <location filename="../Configuration.ui" line="126"/>
         <source>Home-station latitude in decimal degrees. North is positive; south is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>Latitudine della stazione in gradi decimali. Nord positivo, sud negativo.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="128"/>
         <source>Home-station longitude in decimal degrees. East is positive; west is negative.</source>
-        <translation type="unfinished"></translation>
+        <translation>Longitudine della stazione in gradi decimali. Est positivo, ovest negativo.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="212"/>
         <source>Select the interface language. The --language command-line option overrides this setting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Scegli la lingua dell&apos;interfaccia. L&apos;opzione --language della riga di comando ha la precedenza su questa impostazione.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="215"/>
         <source>Interface language</source>
-        <translation type="unfinished"></translation>
+        <translation>Lingua dell&apos;interfaccia</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="281"/>
@@ -20752,7 +20951,7 @@ entrambi qui.</translation>
     <message>
         <location filename="../Configuration.ui" line="437"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Open the Astronomical Data window automatically when switching to Q65 or JT65 mode and Decode after EME delay is enabled, and close it when no longer needed.&lt;/p&gt;&lt;p&gt;Open the QSYMessage Creator automatically if the VHF Features are enabled and such QSY messages are applicable.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Apri automaticamente la finestra Dati astronomici quando si passa alla modalità Q65 o JT65 e quando è abilitato il ritardo Decodifica dopo EME, e chiudila quando non è più necessaria.&lt;/p&gt;&lt;p&gt;Apri automaticamente il Creatore di messaggi QSY se le funzionalità VHF sono abilitate e tali messaggi QSY sono applicabili.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Apri automaticamente la finestra Dati Astronomici quando si passa alla modalità Q65 o JT65 ed è attiva l&apos;opzione Decodifica dopo il ritardo EME, e chiudila quando non è più necessaria.&lt;/p&gt;&lt;p&gt;Apri automaticamente il Creatore di messaggi QSY se le funzionalità VHF sono abilitate e tali messaggi QSY sono applicabili.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="440"/>
@@ -20777,7 +20976,7 @@ entrambi qui.</translation>
     <message>
         <location filename="../Configuration.ui" line="474"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow automatic Doppler tracking and split/Fake It/XIT to correct the transmit frequency while transmitting, including corrections of tens of kHz on microwave bands.&lt;/p&gt;&lt;p&gt;This option does not allow nominal dial or band changes while transmitting or tuning. Leave it unchecked if your rig cannot accept frequency-setting CAT commands while transmitting; WSJT-X will then make one midpoint Doppler correction before transmission starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>Consente il tracciamento Doppler automatico e l&apos;uso delle funzioni split, &quot;Fake It&quot; o XIT per correggere la frequenza di trasmissione durante l&apos;emissione, incluse correzioni dell&apos;ordine delle decine di kHz sulle bande a microonde. &lt;p&gt;Questa opzione non consente di modificare la frequenza nominale o la banda durante la trasmissione o la sintonia. Lasciare l&apos;opzione disattivata se l&apos;apparato non accetta comandi CAT di impostazione della frequenza durante la trasmissione; in tal caso, WSJT-X effettuerà una singola correzione Doppler intermedia prima dell&apos;inizio della trasmissione.&lt;/p&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Consente al tracciamento Doppler automatico e a split/Simula/XIT di correggere la frequenza di trasmissione durante la trasmissione, incluse correzioni di decine di kHz sulle bande a microonde.&lt;/p&gt;&lt;p&gt;Questa opzione non consente di cambiare la frequenza nominale o la banda durante la trasmissione o l&apos;accordo. Lascia l&apos;opzione disattivata se il rig non accetta comandi CAT di impostazione della frequenza durante la trasmissione; in tal caso WSJT-X farà una sola correzione Doppler, calcolata per il punto medio della trasmissione, prima che questa inizi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="477"/>
@@ -20787,17 +20986,17 @@ entrambi qui.</translation>
     <message>
         <location filename="../Configuration.ui" line="503"/>
         <source>Tune watchdog   </source>
-        <translation>Regola il watchdog   </translation>
+        <translation>Watchdog Accordo   </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="510"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of seconds before Tune is aborted&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Numero di secondi prima che Tune venga interrotto&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Numero di secondi prima che Accorda venga interrotto&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="513"/>
         <source>Tune watchdog timeout</source>
-        <translation>Regola il timeout del watchdog</translation>
+        <translation>Timeout del watchdog Accordo</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="516"/>
@@ -20882,32 +21081,32 @@ entrambi qui.</translation>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Usa un pedale normalmente aperto, collegato a una linea di stato di una porta seriale, per passare tra ricezione e trasmissione, come con un clic su Accorda ma senza inviare un tono. Premi per trasmettere, rilascia per ricevere. Le trasmissioni col pedale si fermano dopo 3 minuti.&lt;/p&gt;&lt;p&gt;Pensato per l&apos;EME manuale in CW con tracciamento Doppler: imposta Modo su Nessuno, metti il rig in CW e disattiva il break-in.&lt;/p&gt;&lt;p&gt;WSJT-X attiva il DTR su questa porta, quindi il pedale può collegare il DTR al pin di ingresso, con una resistenza di pull-down di circa 10k verso massa. Usa una porta che non sia usata anche per CAT o PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
         <source>Footswitch T/R</source>
-        <translation type="unfinished"></translation>
+        <translation>Pedale T/R</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1492"/>
         <source>Use footswitch</source>
-        <translation type="unfinished"></translation>
+        <translation>Usa il pedale</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1515"/>
         <source>Serial port the footswitch is connected to.</source>
-        <translation type="unfinished"></translation>
+        <translation>Porta seriale a cui è collegato il pedale.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1528"/>
         <source>Input:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingresso:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1538"/>
         <source>Serial port status line the footswitch drives.</source>
-        <translation type="unfinished"></translation>
+        <translation>Linea di stato della porta seriale pilotata dal pedale.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1662"/>
@@ -21046,7 +21245,7 @@ entrambi qui.</translation>
         <location filename="../Configuration.ui" line="2155"/>
         <location filename="../Configuration.ui" line="2158"/>
         <source>Save Directory</source>
-        <translation>Salva directory</translation>
+        <translation>Cartella di salvataggio</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2164"/>
@@ -21078,7 +21277,7 @@ entrambi qui.</translation>
         <location filename="../Configuration.ui" line="2210"/>
         <location filename="../Configuration.ui" line="2213"/>
         <source>AzEl Directory</source>
-        <translation>AzEl Directory</translation>
+        <translation>Cartella AzEl</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2224"/>
@@ -21273,12 +21472,12 @@ campo commenti.</translation>
     <message>
         <location filename="../Configuration.ui" line="723"/>
         <source>Clear DX Call and DX Grid on exit</source>
-        <translation>Svuota DX Call e DX Grid all&apos;uscita</translation>
+        <translation>Svuota Nominativo DX e Griglia DX all&apos;uscita</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;All&apos;uscita non conserva DX Call e DX Grid: al prossimo avvio sono vuoti. Il cambio di configurazione riavvia il programma, quindi li svuota anche allora.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;All&apos;uscita non conserva Nominativo DX e Griglia DX: al prossimo avvio sono vuoti. Il cambio di configurazione riavvia il programma, quindi li svuota anche allora.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Check this option to force the clearing of the DX Call
@@ -21324,7 +21523,7 @@ e i campi della Griglia DX quando viene inviato un messaggio di testo libero o 7
     <message>
         <location filename="../Configuration.ui" line="2643"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The program can send your station details and all decoded signals with grid squares as spots to the http://pskreporter.info web site.&lt;/p&gt;&lt;p&gt;This is used for reverse beacon analysis which is very useful for assessing propagation and system performance.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt; Il programma può inviare i dettagli della stazione e tutti i segnali decodificati con quadrati della griglia come punti al sito web http://pskreporter.info. &lt;/p&gt; &lt;p&gt; Questo è utilizzato per l&apos;analisi del beacon inverso che è molto utile per valutare la propagazione e le prestazioni del sistema. &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Il programma può inviare i dettagli della tua stazione e tutti i segnali decodificati con locatore come spot al sito web http://pskreporter.info.&lt;/p&gt;&lt;p&gt;Questo serve per l&apos;analisi reverse beacon, molto utile per valutare la propagazione e le prestazioni del sistema.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2646"/>
@@ -21442,12 +21641,12 @@ e i campi della Griglia DX quando viene inviato un messaggio di testo libero o 7
     <message>
         <location filename="../Configuration.ui" line="2979"/>
         <source>Default frequencies and band specific station details setup</source>
-        <translation>Frequenze predefinite e impostazione specifiche dei dettagli della stazione per banda</translation>
+        <translation>Frequenze predefinite e impostazione dei dettagli della stazione per banda</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2985"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;See &amp;quot;Frequency Calibration&amp;quot; in the WSJT-X User Guide for details of how to determine these parameters for your radio.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vedere &amp;quot;Calibrazione di Frequenza&amp;quot;nella Guida dell&apos;utente WSJT-X per i dettagli su come determinare questi parametri per la radio.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vedere &amp;quot;Calibrazione di Frequenza&amp;quot; nella Guida dell&apos;utente WSJT-X per i dettagli su come determinare questi parametri per la radio.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2988"/>
@@ -21522,8 +21721,8 @@ e i campi della Griglia DX quando viene inviato un messaggio di testo libero o 7
         <location filename="../Configuration.ui" line="3250"/>
         <source>Items may be edited.
 Right click for insert and delete options.</source>
-        <translation>Gli articoli possono essere modificati.
-Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation>
+        <translation>Gli elementi possono essere modificati.
+Fai clic con il tasto destro per le opzioni di inserimento ed eliminazione.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3298"/>
@@ -21603,7 +21802,7 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
     <message>
         <location filename="../Configuration.ui" line="3608"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;URL of the ARRL LotW user&apos;s last upload dates and times data file which is used to highlight decodes from stations that are known to upload their log file to LotW.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;URL del file di dati e date dell&apos;ultimo caricamento dell&apos;utente ARRL LotW utilizzato per evidenziare i decodificatori dalle stazioni note per caricare il loro file di registro su LotW.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;URL del file con le date e ore dell&apos;ultimo caricamento degli utenti ARRL LotW, usato per evidenziare le decodifiche delle stazioni note per caricare il loro log su LotW.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>URL</source>
@@ -21754,7 +21953,7 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
     <message>
         <location filename="../Configuration.ui" line="3841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upload logged QSOs to Cloudlog or Wavelog. Disable this if WaveLogGate already uploads these contacts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Carica i QSO registrati su Cloudlog o Wavelog. Disattivalo se WaveLogGate carica già questi contatti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3844"/>
@@ -21798,32 +21997,32 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
     <message>
         <location filename="../Configuration.ui" line="3953"/>
         <source>Send live frequency and mode changes to Cloudlog or Wavelog. Wavelog API v2 tokens also need the radio:write scope. Enable only one live-status publisher per radio. Disable this if WaveLogGate already reports this radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Invia a Cloudlog o Wavelog i cambi di frequenza e di modo in tempo reale. I token API v2 di Wavelog richiedono anche il permesso radio:write. Attiva un solo servizio di stato in tempo reale per ogni radio. Disattivalo se WaveLogGate segnala già questa radio.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3956"/>
         <source>Report live radio status to Cloudlog or Wavelog</source>
-        <translation type="unfinished"></translation>
+        <translation>Segnala lo stato della radio in tempo reale a Cloudlog o Wavelog</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3959"/>
         <source>Report live radio status</source>
-        <translation type="unfinished"></translation>
+        <translation>Segnala lo stato della radio in tempo reale</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3966"/>
         <source>Radio name: </source>
-        <translation type="unfinished"></translation>
+        <translation>Nome della radio: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3976"/>
         <source>Name identifying this WSJT-X radio in Cloudlog or Wavelog. Use a different name for each running instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nome che identifica questa radio WSJT-X in Cloudlog o Wavelog. Usa un nome diverso per ogni istanza in esecuzione.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3982"/>
         <source>WSJT-X</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4105"/>
@@ -21843,7 +22042,7 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
     <message>
         <location filename="../Configuration.ui" line="4175"/>
         <source>JT65 VHF/UHF/Microwave decoding parameters</source>
-        <translation>JT65 Parametri di decodifica VHF/UHF/Microonde</translation>
+        <translation>Parametri di decodifica JT65 VHF/UHF/Microonde</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4181"/>
@@ -21853,7 +22052,7 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
     <message>
         <location filename="../Configuration.ui" line="4191"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum number of erasure patterns for stochastic soft-decision Reed Solomon decoder is 10^(n/2).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Il numero massimo di schemi di cancellazione per il decodificatore stocastico Reed Solomon a decisione morbida è 10^(n/2)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Il numero massimo di schemi di cancellazione per il decodificatore stocastico Reed Solomon a decisione morbida è 10^(n/2).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4207"/>
@@ -21958,7 +22157,7 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
         <location filename="../Configuration.ui" line="4391"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT8 DXpedition mode:  Hound operator calling the DX.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>(Hound=Cane da caccia)</translatorcomment>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT8 DXpedition mode: l&apos; operatore Hound chiama la stazione DX (Fox)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Modalità FT8 DXpedition: l&apos;operatore Hound chiama il DX.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4394"/>
@@ -21974,7 +22173,7 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
     <message>
         <location filename="../Configuration.ui" line="4382"/>
         <source>SuperFox mode</source>
-        <translation>Modalità.Super.Fox</translation>
+        <translation>Modalità SuperFox</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4559"/>
@@ -22004,7 +22203,7 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
     <message>
         <location filename="../Configuration.ui" line="4644"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;North American VHF/UHF/Microwave contests and others in which a 4-character grid locator is the required exchange.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Contests Nordamericani VHF/UHF/Microonde e altri in cui un localizzatore di griglia a 4 caratteri è lo scambio richiesto.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Contest nordamericani VHF/UHF/Microonde e altri in cui un localizzatore di griglia a 4 caratteri è lo scambio richiesto.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4647"/>
@@ -22026,7 +22225,7 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
     <message>
         <location filename="../Configuration.ui" line="4748"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;European VHF+ contests requiring a signal report, serial number, and 6-character locator.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Contest VHF + Europei che richiedono un rapporto segnale, numero di serie e localizzatore a 6 caratteri.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Contest VHF+ europei che richiedono un rapporto segnale, numero di serie e localizzatore a 6 caratteri.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4751"/>
@@ -22052,7 +22251,7 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
         <location filename="../Configuration.ui" line="4672"/>
         <location filename="../Configuration.ui" line="4725"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL Field Day exchange: number of transmitters, Class, and ARRL/RAC section or &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scambio di Field Day ARRL: numero di trasmettitori, classe e sezione ARRL / RAC o&amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scambio di Field Day ARRL: numero di trasmettitori, classe e sezione ARRL / RAC o &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4344"/>
@@ -22068,7 +22267,7 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
         <location filename="../Configuration.ui" line="4769"/>
         <location filename="../Configuration.ui" line="4772"/>
         <source>FT Roundup messages</source>
-        <translation>Messaggi Riunione FT</translation>
+        <translation>Messaggi FT Roundup</translation>
     </message>
     <message>
         <source>A R R L Field Day</source>
@@ -22123,7 +22322,7 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
         <location filename="../Configuration.ui" line="4766"/>
         <location filename="../Configuration.ui" line="4819"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT Roundup and similar contests. Exchange is US state, Canadian province, or &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Riunione FT e concorsi simili. Lo scambio è lo stato degli Stati Uniti, la provincia Canadese o &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT Roundup e contest simili. Lo scambio è lo stato USA, la provincia canadese o &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>FT Roundup</source>
@@ -22173,79 +22372,79 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
     <message>
         <location filename="../Configuration.ui" line="2637"/>
         <source>PSK Reporter spotting</source>
-        <translation type="unfinished"></translation>
+        <translation>Rilevamento PSK Reporter</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2666"/>
         <source>Application connections (WSJT-X UDP)</source>
-        <translation type="unfinished"></translation>
+        <translation>Connessioni alle applicazioni (UDP WSJT-X)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2672"/>
         <source>Exchange decodes, status, and logged contacts with companion applications.</source>
-        <translation type="unfinished"></translation>
+        <translation>Scambia decodifiche, stato e contatti registrati con le applicazioni collegate.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2687"/>
         <location filename="../Configuration.ui" line="2886"/>
         <source>Application address:</source>
-        <translation type="unfinished"></translation>
+        <translation>Indirizzo dell&apos;applicazione:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2697"/>
         <source>Hostname or IPv4/IPv6 address of an application that receives WSJT-X UDP messages. Multicast group addresses are supported. Use the address from your companion application&apos;s setup instructions. Leave blank to disable this connection. PSK Reporter is configured separately above.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nome host o indirizzo IPv4/IPv6 di un&apos;applicazione che riceve i messaggi UDP di WSJT-X. Sono supportati gli indirizzi di gruppo multicast. Usa l&apos;indirizzo indicato nelle istruzioni di configurazione dell&apos;applicazione collegata. Lascia vuoto per disattivare questa connessione. PSK Reporter si configura a parte, qui sopra.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2715"/>
         <location filename="../Configuration.ui" line="2934"/>
         <source>This address is for PSK Reporter. Enable PSK Reporter spotting above. Enter your receiving application&apos;s address here, or leave this field blank.</source>
-        <translation type="unfinished"></translation>
+        <translation>Questo indirizzo è di PSK Reporter. Attiva il rilevamento PSK Reporter qui sopra. Inserisci qui l&apos;indirizzo della tua applicazione ricevente, oppure lascia vuoto questo campo.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2750"/>
         <source>Port on which the companion application receives WSJT-X UDP messages. A port of zero disables this connection.</source>
-        <translation type="unfinished"></translation>
+        <translation>Porta su cui l&apos;applicazione collegata riceve i messaggi UDP di WSJT-X. Una porta zero disattiva questa connessione.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2804"/>
         <source>Allow companion applications receiving WSJT-X UDP messages to send supported requests back to WSJT-X.</source>
-        <translation type="unfinished"></translation>
+        <translation>Permetti alle applicazioni collegate che ricevono i messaggi UDP di WSJT-X di rimandare a WSJT-X le richieste supportate.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2860"/>
         <source>ADIF output (UDP)</source>
-        <translation type="unfinished"></translation>
+        <translation>Uscita ADIF (UDP)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2866"/>
         <source>Send logged contacts to an application configured to receive plain ADIF records.</source>
-        <translation type="unfinished"></translation>
+        <translation>Invia i contatti registrati a un&apos;applicazione configurata per ricevere semplici record ADIF.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2876"/>
         <source>Send a plain ADIF record to the configured application whenever a contact is logged. This feed does not send decodes or status updates.</source>
-        <translation type="unfinished"></translation>
+        <translation>Invia un semplice record ADIF all&apos;applicazione configurata ogni volta che si registra un contatto. Questo flusso non invia decodifiche né aggiornamenti di stato.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2879"/>
         <source>Enable ADIF output</source>
-        <translation type="unfinished"></translation>
+        <translation>Abilita l&apos;uscita ADIF</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2896"/>
         <source>IPv4 or IPv6 address of a logging application that receives plain ADIF records over UDP. For an application on this computer, use 127.0.0.1. Leave blank to disable forwarding. PSK Reporter is configured separately above.</source>
-        <translation type="unfinished"></translation>
+        <translation>Indirizzo IPv4 o IPv6 di un programma di log che riceve semplici record ADIF via UDP. Per un&apos;applicazione su questo computer usa 127.0.0.1. Lascia vuoto per disattivare l&apos;inoltro. PSK Reporter si configura a parte, qui sopra.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2913"/>
         <source>Port on which the logging application receives plain ADIF records over UDP. A port of zero disables forwarding.</source>
-        <translation type="unfinished"></translation>
+        <translation>Porta su cui il programma di log riceve semplici record ADIF via UDP. Una porta zero disattiva l&apos;inoltro.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3312"/>
         <source>Change colors, or restore the selected highlighting rule to its Default 1 colors and enabled state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cambia i colori, o ripristina i colori Predefiniti 1 e lo stato di attivazione della regola di evidenziazione scelta.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3362"/>
@@ -22270,22 +22469,22 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
     <message>
         <location filename="../Configuration.ui" line="3418"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the check boxes to enable or disable rules. Right-click a rule to change or unset its foreground or background color, or restore its Default 1 colors and enabled state. Drag rules to change their priority; higher rules have higher priority.&lt;/p&gt;&lt;p&gt;Each foreground or background color can be set or unset. An unset color is not assigned by that rule, allowing a lower-priority rule to supply it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Usa le caselle per attivare o disattivare le regole. Clic destro su una regola per cambiare o togliere il colore del testo o dello sfondo, o per ripristinarne i colori Predefiniti 1 e lo stato di attivazione. Trascina le regole per cambiarne la priorità; le regole più in alto hanno priorità maggiore.&lt;/p&gt;&lt;p&gt;Ogni colore del testo o dello sfondo può essere impostato o tolto. Un colore tolto non viene assegnato da quella regola, così può fornirlo una regola con priorità più bassa.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3445"/>
         <source>Select additional ADIF files and folders to read for worked-before history. Source changes take effect when Settings is accepted with OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>Scegli altri file e cartelle ADIF da leggere per lo storico dei già lavorati. Le modifiche alle fonti valgono dopo OK nelle Impostazioni.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3458"/>
         <source>Reload the writable ADIF log and saved supplemental history sources. Pending source changes take effect after Settings OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ricarica il log ADIF scrivibile e le fonti aggiuntive salvate dello storico. Le modifiche alle fonti in sospeso valgono dopo OK nelle Impostazioni.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3486"/>
         <source>Worked-before history has not been scanned.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lo storico dei già lavorati non è stato ancora letto.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4430"/>
@@ -22300,7 +22499,7 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
     <message>
         <location filename="../Configuration.ui" line="4465"/>
         <source>Key:</source>
-        <translation>Key:</translation>
+        <translation>Chiave:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4484"/>
@@ -22349,7 +22548,7 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
     <message>
         <location filename="../Configuration.ui" line="3328"/>
         <source>Move Up</source>
-        <translation>Sposta.in.alto</translation>
+        <translation>Sposta in alto</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3335"/>
@@ -22373,13 +22572,13 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
         <location filename="../Configuration.ui" line="3548"/>
         <location filename="../Configuration.ui" line="3568"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Highlight callsigns, grids, prefixes, or directional CQ calls with orange background color. Separate callsigns, grids, and directional calls with commas; spaces after commas are allowed. Include a trailing comma after each callsign or grid, and end each prefix with a semicolon. A leading comma is not required, and a single directional call needs no comma. Wildcards (*) are allowed after single-character prefixes to match compound-prefix entities too (e.g. ;K*;); without the wildcard, a single-character prefix only matches calls whose 2nd character is a digit. To exclude a 2- or 3-character prefix even when a wildcard would otherwise match it, place an exclamation mark before and after it (e.g. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Evidenzia nominativi, locator (grid), prefissi o chiamate CQ direzionali con uno sfondo arancione. Separa nominativi, locator e chiamate direzionali con virgole; sono ammessi spazi dopo le virgole. Inserisci una virgola dopo ogni nominativo o locator e termina ogni prefisso con un punto e virgola. Non è necessaria una virgola iniziale, né una virgola per una singola chiamata direzionale. I caratteri jolly (*) sono ammessi dopo prefissi a un solo carattere per includere anche le entità con prefisso composto (es. ;K*;); senza il carattere jolly, un prefisso a un solo carattere corrisponde solo ai nominativi in ​​cui il secondo carattere è una cifra. Per escludere un prefisso di 2 o 3 caratteri che verrebbe altrimenti incluso dal carattere jolly, inserisci un punto esclamativo prima e dopo di esso (es. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Evidenzia nominativi, locator (grid), prefissi o chiamate CQ direzionali con uno sfondo arancione. Separa nominativi, locator e chiamate direzionali con virgole; sono ammessi spazi dopo le virgole. Inserisci una virgola dopo ogni nominativo o locator e termina ogni prefisso con un punto e virgola. Non è necessaria una virgola iniziale, né una virgola per una singola chiamata direzionale. I caratteri jolly (*) sono ammessi dopo prefissi a un solo carattere per includere anche le entità con prefisso composto (es. ;K*;); senza il carattere jolly, un prefisso a un solo carattere corrisponde solo ai nominativi in cui il secondo carattere è una cifra. Per escludere un prefisso di 2 o 3 caratteri che verrebbe altrimenti incluso dal carattere jolly, inserisci un punto esclamativo prima e dopo di esso (es. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3558"/>
         <location filename="../Configuration.ui" line="3575"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Highlight callsigns, grids, prefixes, or directional CQ calls with blue background color. Separate callsigns, grids, and directional calls with commas; spaces after commas are allowed. Include a trailing comma after each callsign or grid, and end each prefix with a semicolon. A leading comma is not required, and a single directional call needs no comma. Wildcards (*) are allowed after single-character prefixes to match compound-prefix entities too (e.g. ;K*;); without the wildcard, a single-character prefix only matches calls whose 2nd character is a digit. To exclude a 2- or 3-character prefix even when a wildcard would otherwise match it, place an exclamation mark before and after it (e.g. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Evidenzia nominativi, griglie, prefissi o chiamate CQ direzionali con il colore di sfondo blu. Separa nominativi, griglie e chiamate direzionali con virgole; sono consentiti spazi dopo le virgole. Includere una virgola finale dopo ogni nominativo o griglia e terminare ogni prefisso con un punto e virgola. Non è richiesta una virgola iniziale e una chiamata unidirezionale non necessita di virgola. I caratteri jolly (*) sono consentiti dopo i prefissi a carattere singolo per corrispondere anche a entità con prefisso composto (ad esempio ;K*;); senza il carattere jolly, un prefisso a carattere singolo corrisponde solo alle chiamate il cui 2° carattere è una cifra. Per escludere un prefisso di 2 o 3 caratteri anche quando un carattere jolly lo corrisponderebbe altrimenti, inserisci un punto esclamativo prima e dopo (ad esempio ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Evidenzia nominativi, locator (grid), prefissi o chiamate CQ direzionali con uno sfondo blu. Separa nominativi, locator e chiamate direzionali con virgole; sono ammessi spazi dopo le virgole. Inserisci una virgola dopo ogni nominativo o locator e termina ogni prefisso con un punto e virgola. Non è necessaria una virgola iniziale, né una virgola per una singola chiamata direzionale. I caratteri jolly (*) sono ammessi dopo prefissi a un solo carattere per includere anche le entità con prefisso composto (es. ;K*;); senza il carattere jolly, un prefisso a un solo carattere corrisponde solo ai nominativi in cui il secondo carattere è una cifra. Per escludere un prefisso di 2 o 3 caratteri che verrebbe altrimenti incluso dal carattere jolly, inserisci un punto esclamativo prima e dopo di esso (es. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4039"/>
@@ -22431,7 +22630,7 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
         <location filename="../Configuration.ui" line="4140"/>
         <location filename="../Configuration.ui" line="4143"/>
         <source>Waterfall spectra</source>
-        <translation>Spettro Display a cascata</translation>
+        <translation>Spettri del display a cascata</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4149"/>
@@ -22587,12 +22786,12 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
     <message>
         <location filename="../Configuration.ui" line="5059"/>
         <source>&quot;Wanted callsigns, grids, prefixes and directional calls&quot; uses the entries from &quot;Highlight orange&quot; and &quot;Highlight blue&quot;.</source>
-        <translation>&quot;Nominativi, grid, prefissi e chiamate direzionali ricercati&quot; utilizza le voci di &quot;Evidenzia in arancione&quot; ed &quot;Evidenzia in blu&quot;.</translation>
+        <translation>&quot;Nominativi, locator, prefissi e chiamate direzionali ricercati&quot; utilizza le voci di &quot;Evidenzia in arancione&quot; ed &quot;Evidenzia in blu&quot;.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5130"/>
         <source>Message received</source>
-        <translation>Messaggio.ricevuto</translation>
+        <translation>Messaggio ricevuto</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5147"/>
@@ -22602,7 +22801,7 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
     <message>
         <location filename="../Configuration.ui" line="5150"/>
         <source>Wanted callsigns, grids, prefixes and directional calls</source>
-        <translation>Richiesta di nominativi, locator, prefissi e chiamate direzionali</translation>
+        <translation>Nominativi, locator, prefissi e chiamate direzionali ricercati</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5207"/>
@@ -22632,7 +22831,7 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
         <location filename="../Configuration.ui" line="5224"/>
         <location filename="../Configuration.ui" line="5227"/>
         <source>New ITU Zone on Band</source>
-        <translation>Nuovo Zona ITU sulla Banda</translation>
+        <translation>Nuova Zona ITU sulla Banda</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5167"/>
@@ -22686,7 +22885,7 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
     <message>
         <location filename="../Configuration.ui" line="5370"/>
         <source>Toggle Audio Alerts on/off. Alerts will be played on &quot;DefaultAudioDevice&quot;. DON&apos;T ENABLE AUDIO ALERTS WHEN YOUR RIG IS CONNECTED VIA THIS SOUNDCARD !!!</source>
-        <translation>Abilita/disabilita le notifiche sonore. Le notifiche saranno riprodotte sul &quot;DefaultAudioDevice&quot;. NON ABILITARE LE NOTIFICHE SONORE QUANDO IL RIG È CONNESSO TRAMITE LA SCHEDA SONORA !!!</translation>
+        <translation>Abilita/disabilita le notifiche sonore. Le notifiche saranno riprodotte sul &quot;DefaultAudioDevice&quot;. NON ABILITARE LE NOTIFICHE SONORE QUANDO L&apos;APPARATO È COLLEGATO TRAMITE QUESTA SCHEDA AUDIO !!!</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5385"/>
@@ -22711,7 +22910,7 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
     <message>
         <location filename="../Configuration.ui" line="5020"/>
         <source>Audio Alerts will be played on the default audio device (usually the loudspeaker of your PC).</source>
-        <translation>Le notiiche sonore saranno riprodotte sul dispositivo audio predefinito (solitamente gli altoparlanti del PC).</translation>
+        <translation>Le notifiche sonore saranno riprodotte sul dispositivo audio predefinito (solitamente gli altoparlanti del PC).</translation>
     </message>
     <message>
         <source>WARNING: THIS FEATURE IS FOR EXPIRIENCED USERS ONLY !!!</source>
@@ -22773,7 +22972,7 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
     <message>
         <location filename="../Configuration.ui" line="5607"/>
         <source>Always pass messages with the following keywords:</source>
-        <translation>Trasmettere sempre messaggi con le seguenti parole chiave:</translation>
+        <translation>Lascia passare sempre i messaggi con le seguenti parole chiave:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5632"/>
@@ -22808,7 +23007,7 @@ Fare clic con il tasto destro per inserire ed eliminare le opzioni.</translation
     <message>
         <location filename="../Configuration.ui" line="5699"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Annulla (Annulla) o applica (OK) le modifiche alla configurazione incluso&lt;/p&gt;&lt;p&gt;ripristinando l&apos;interfaccia radio e applicando eventuali modifiche alla scheda audio&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Annulla (Annulla) o applica (OK) le modifiche alla configurazione, compresi&lt;/p&gt;&lt;p&gt;il ripristino dell&apos;interfaccia radio e l&apos;applicazione di eventuali modifiche alla scheda audio&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Enable VHF/UHF/Microwave features</source>
@@ -22847,7 +23046,7 @@ per valutare la propagazione e le prestazioni del sistema.</translation>
     <message>
         <location filename="../Configuration.ui" line="3777"/>
         <source>Best S+P</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3783"/>
@@ -22862,7 +23061,7 @@ per valutare la propagazione e le prestazioni del sistema.</translation>
     <message>
         <location filename="../Configuration.ui" line="3797"/>
         <source>New DXCC entities have priority. Highlight colors, enabled rules, and rule order do not affect selection.</source>
-        <translation type="unfinished"></translation>
+        <translation>Le nuove entità DXCC hanno la precedenza. Colori di evidenziazione, regole attive e ordine delle regole non influiscono sulla scelta.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3807"/>
@@ -22890,12 +23089,12 @@ per valutare la propagazione e le prestazioni del sistema.</translation>
     <message>
         <location filename="../main.cpp" line="157"/>
         <source>Owner application: %1</source>
-        <translation>Richiesta del proprietario: %1</translation>
+        <translation>Applicazione proprietaria: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="161"/>
         <source>Owner host: %1</source>
-        <translation>Proprietario/Host: %1</translation>
+        <translation>Host proprietario: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="166"/>
@@ -22905,7 +23104,7 @@ per valutare la propagazione e le prestazioni del sistema.</translation>
     <message>
         <location filename="../main.cpp" line="244"/>
         <source>Remove error: %1</source>
-        <translation>Rimuovi errore: %1</translation>
+        <translation>Errore di rimozione: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="252"/>
@@ -22916,7 +23115,13 @@ Use a unique rig name to run more than one instance.
 
 If WSJT-X crashed or will not restart, choose Remove Lock File. 
 Choose Retry after closing the other instance.</source>
-        <translation>WSJT-X non è riuscito a bloccare il proprio file di istanza temporaneo. Se è in esecuzione un&apos;altra finestra di WSJT-X, scegliere &quot;No&quot;. Per eseguire più istanze, utilizzare un nome univoco per l&apos;apparato. Se WSJT-X è andato in crash o non si riavvia, scegliere &quot;Rimuovi file di blocco&quot;. Scegliere &quot;Riprova&quot; dopo aver chiuso l&apos;altra istanza.</translation>
+        <translation>WSJT-X non è riuscito a bloccare il proprio file di istanza temporaneo. 
+
+Se è ancora in esecuzione un&apos;altra finestra di WSJT-X, scegli No. 
+Per eseguire più istanze usa un nome univoco per l&apos;apparato. 
+
+Se WSJT-X è andato in crash o non si riavvia, scegli Rimuovi file di blocco. 
+Scegli Riprova dopo aver chiuso l&apos;altra istanza.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="259"/>
@@ -23003,7 +23208,9 @@ Choose Retry after closing the other instance.</source>
         <source>If you make fair use of any part of WSJT-X, MAP65, QMAP, or our associated utility programs under terms of the GNU General Public License, you must display the following copyright notice prominently in your derivative work:
 
 &quot;The algorithms, source code, look-and-feel of WSJT-X, MAP65, QMAP, and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, ISCAT, JT4, JT6M, JT9, JT65, JTMS, JTTY, MSK144, QRA64, Q65, and WSPR are Copyright (C) 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; Uwe Risse, DG2YCB; Brian Moran, N9ADG; Roger Rehr, W3SZ; John Nelson, G4KLA; Charlie Suckling, DL3WDG; Terrell Deppe, KJ5HST; David Christle, KD0BTO; and other members of the WSJT™ Development Team.&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Se fai un uso legittimo di qualsiasi parte di WSJT-X, MAP65, QMAP o dei nostri programmi di utilità collegati secondo i termini della GNU General Public License, devi riportare in modo ben visibile nel tuo lavoro derivato la seguente nota di copyright:
+
+&quot;The algorithms, source code, look-and-feel of WSJT-X, MAP65, QMAP, and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, ISCAT, JT4, JT6M, JT9, JT65, JTMS, JTTY, MSK144, QRA64, Q65, and WSPR are Copyright (C) 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; Uwe Risse, DG2YCB; Brian Moran, N9ADG; Roger Rehr, W3SZ; John Nelson, G4KLA; Charlie Suckling, DL3WDG; Terrell Deppe, KJ5HST; David Christle, KD0BTO; and other members of the WSJT™ Development Team.&quot;</translation>
     </message>
     <message>
         <source>NBMODES-IC8TEM is already open.
@@ -23052,7 +23259,7 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="151"/>
         <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation type="unfinished"></translation>
+        <translation>chiuso dal server: un altro programma potrebbe usare %1 su questo cluster (usa un SSID, es. %1-2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="199"/>
@@ -23062,7 +23269,7 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="232"/>
         <source>the server blocks logins for %1 s: retrying later</source>
-        <translation type="unfinished"></translation>
+        <translation>il server blocca gli accessi per %1 s: nuovo tentativo più tardi</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="109"/>
@@ -23414,17 +23621,17 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
     <message>
         <location filename="../widgets/NbmJtdx.cpp" line="73"/>
         <source>cannot create %1</source>
-        <translation type="unfinished"></translation>
+        <translation>impossibile creare %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmJtdx.cpp" line="125"/>
         <source>cannot write %1</source>
-        <translation type="unfinished"></translation>
+        <translation>impossibile scrivere %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmJtdx.cpp" line="139"/>
         <source>JTDX not found</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX non trovato</translation>
     </message>
 </context>
 <context>
@@ -23432,38 +23639,38 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="68"/>
         <source>error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>errore: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="98"/>
         <source>no server</source>
-        <translation type="unfinished"></translation>
+        <translation>nessun server</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="100"/>
         <source>connecting to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>collegamento a %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="110"/>
         <location filename="../widgets/NbmKstChat.cpp" line="128"/>
         <source>disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>scollegato</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="117"/>
         <source>connected</source>
-        <translation type="unfinished"></translation>
+        <translation>collegato</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="181"/>
         <source>logging in as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>accesso come %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstChat.cpp" line="192"/>
         <source>in chat as %1</source>
-        <translation type="unfinished"></translation>
+        <translation>in chat come %1</translation>
     </message>
 </context>
 <context>
@@ -23471,67 +23678,67 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="45"/>
         <source>KST chat</source>
-        <translation type="unfinished"></translation>
+        <translation>Chat KST</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="52"/>
         <source>Chat messages appear here</source>
-        <translation type="unfinished"></translation>
+        <translation>Qui compaiono i messaggi della chat</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Nominativo</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>Loc</source>
-        <translation type="unfinished"></translation>
+        <translation>Loc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>km</source>
-        <translation type="unfinished"></translation>
+        <translation>km</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>Az°</source>
-        <translation type="unfinished"></translation>
+        <translation>Az°</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>Air</source>
-        <translation type="unfinished"></translation>
+        <translation>Aereo</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="55"/>
         <source>PSK</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="75"/>
         <source>Message, or a command starting with /</source>
-        <translation type="unfinished"></translation>
+        <translation>Messaggio, o comando che inizia con /</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="76"/>
         <source>Send</source>
-        <translation type="unfinished"></translation>
+        <translation>Invia</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="77"/>
         <source>Users</source>
-        <translation type="unfinished"></translation>
+        <translation>Utenti</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="87"/>
         <source>not connected</source>
-        <translation type="unfinished"></translation>
+        <translation>non collegato</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="131"/>
         <source>on PSKReporter</source>
-        <translation type="unfinished"></translation>
+        <translation>su PSKReporter</translation>
     </message>
 </context>
 <context>
@@ -23539,12 +23746,12 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
     <message>
         <location filename="../widgets/NbmLogUpload.cpp" line="66"/>
         <source>API key missing</source>
-        <translation type="unfinished"></translation>
+        <translation>chiave API mancante</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogUpload.cpp" line="79"/>
         <source>credentials missing</source>
-        <translation type="unfinished"></translation>
+        <translation>credenziali mancanti</translation>
     </message>
 </context>
 <context>
@@ -24021,7 +24228,7 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="293"/>
         <source>waterfall · power curve · red lines = decodes</source>
-        <translation>waterfall · curva di potenza · linee rosse = decodifiche</translation>
+        <translation>display a cascata · curva di potenza · linee rosse = decodifiche</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="512"/>
@@ -24068,12 +24275,12 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="303"/>
         <source>SDR source &quot;%1&quot; is not available on this computer.</source>
-        <translation>La sorgente SDR &quot;%1&quot; non e&apos; disponibile su questo computer.</translation>
+        <translation>La sorgente SDR &quot;%1&quot; non è disponibile su questo computer.</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="309"/>
         <source>Failed to initialize audio sink device</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile inizializzare il dispositivo di uscita audio</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="352"/>
@@ -24670,7 +24877,7 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="83"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation>Doppio clic: porta la radio lì e il nominativo in DX Call · tasto destro: spot al DX cluster</translation>
+        <translation>Doppio clic: porta la radio lì e il nominativo nel campo Nominativo DX · tasto destro: spot al DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="208"/>
@@ -24837,12 +25044,12 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <location filename="../wf_palette_design_dialog.ui" line="14"/>
         <source>Palette Designer</source>
-        <translation>Designer Tavolozza</translation>
+        <translation>Progettazione tavolozza</translation>
     </message>
     <message>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Doppio click su un colore per editarlo.&lt;/p&gt;&lt;p&gt;Click destro per inserire o cancellare colori.&lt;/p&gt;&lt;p&gt;I colori in alto rappresentano segnali deboli&lt;/p&gt;&lt;p&gt;e i colori in basso rappresentano segnali &lt;/p&gt;&lt;p&gt;forti. Puoi avere fino a 256 colori.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Doppio clic su un colore per modificarlo.&lt;/p&gt;&lt;p&gt;Clic destro per inserire o cancellare colori.&lt;/p&gt;&lt;p&gt;I colori in alto rappresentano segnali deboli&lt;/p&gt;&lt;p&gt;e i colori in basso rappresentano segnali&lt;/p&gt;&lt;p&gt;forti. Puoi avere fino a 256 colori.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 </TS>
