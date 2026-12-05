@@ -82,16 +82,22 @@ namespace nbm
     table_->horizontalHeader ()->setSectionResizeMode (4, QHeaderView::Stretch);
     table_->setToolTip (tr ("Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster"));
     // IC8TEM-Claude (4/12, T2): elenco dei DX sentiti, un rigo per nominativo e banda, il piu' recente in cima
-    heard_ = new QTableWidget {0, 9, this};
-    heard_->setHorizontalHeaderLabels ({tr ("Call"), tr ("Band"), tr ("Mode"), tr ("MHz"), tr ("dB"), tr ("UTC"), tr ("Count"), tr ("DXCC"), tr ("New")});
+    // IC8TEM-Claude (5/12, T4): colonna 9 «Role» (CQ/TEST/UP/QSO, idea VKVSkimmer), mostrata dopo «Mode»
+    heard_ = new QTableWidget {0, 10, this};
+    heard_->setHorizontalHeaderLabels ({tr ("Call"), tr ("Band"), tr ("Mode"), tr ("MHz"), tr ("dB"), tr ("UTC"), tr ("Count"), tr ("DXCC"), tr ("New"),
+                                        tr ("Role")});
     heard_->setToolTip (tr ("One row per call and band, the latest on top · double click: tune the radio there · right click: spot it (always with the confirmation window)"));
+    heard_->horizontalHeaderItem (9)->setToolTip (tr ("CQ, TEST (contest) or UP (CQ with a frequency): when last heard, the station had called in the previous 10 minutes, "
+                                                      "so it was running · QSO: only heard answering or in a QSO"));
     {
       // larghezze fisse dal font (niente ResizeToContents: costa a ogni decodifica sui PC lenti); la colonna DXCC si allarga
       auto const fm = fontMetrics ();
       auto const w = [&fm] (QString const& t) {return fm.horizontalAdvance (t) + 16;};
-      int const widths[] = {w ("WW9WWW/P"), w ("160m"), w ("FT8"), w ("28.0000"), w ("-24"), w ("000000"), w ("Count"), 0, w ("band")};
-      for (int c = 0; c < 9; ++c) if (widths[c] > 0) heard_->setColumnWidth (c, widths[c]);
+      int const widths[] = {w ("WW9WWW/P"), w ("160m"), w ("FT8"), w ("28.0000"), w ("-24"), w ("000000"), w ("Count"), 0, w ("band"), w ("TEST")};
+      for (int c = 0; c < 10; ++c) if (widths[c] > 0) heard_->setColumnWidth (c, widths[c]);
       heard_->horizontalHeader ()->setSectionResizeMode (7, QHeaderView::Stretch);
+      // solo l'ordine a video: gli indici logici delle colonne (rowInfo, updateHeard) restano quelli di prima
+      heard_->horizontalHeader ()->moveSection (9, 3);
     }
     for (auto * t : {table_, heard_})
       {
@@ -216,7 +222,8 @@ namespace nbm
   }
 
   void WideWatch::updateHeard (QString const& call, QString const& grid, QString const& band, QString const& country,
-                               bool newDxcc, bool newBand, QString const& utc, double dialHz, int audio, int db, QString const& mode)
+                               bool newDxcc, bool newBand, QString const& utc, double dialHz, int audio, int db, QString const& mode,
+                               StationRole role)
   {
     auto const key = call + '|' + band;
     int count = 1, best = db;
@@ -234,12 +241,14 @@ namespace nbm
     double const rf = dialHz + audio;
     heard_->insertRow (0);
     QStringList const cols {call, band, mode, QString::number (rf / 1e6, 'f', 4), QString::number (best), utc.left (6),
-                            QString::number (count), country, newDxcc ? tr ("DXCC") : newBand ? tr ("band") : QString {}};
+                            QString::number (count), country, newDxcc ? tr ("DXCC") : newBand ? tr ("band") : QString {},
+                            roleText (role)};
     for (int c = 0; c < cols.size (); ++c)
       {
         auto * it = new QTableWidgetItem {cols[c]};
         if (newDxcc) it->setBackground (QColor {0xc0, 0x00, 0xc0, 60});
         else if (newBand) it->setBackground (QColor {0xc0, 0x00, 0xc0, 25});
+        if (c == 9 && isCalling (role)) {QFont f = it->font (); f.setBold (true); it->setFont (f);}   // T4: chi chiama in grassetto
         if (c == 0)
           {
             it->setData (Qt::UserRole, key);
@@ -449,7 +458,12 @@ namespace nbm
         table_->setItem (0, c, it);
       }
     while (table_->rowCount () > 500) table_->removeRow (table_->rowCount () - 1);
-    if (!call.isEmpty ()) updateHeard (call, grid, band, country, newDxcc, newBand, utc, rf, df, db, mode);
+    if (!call.isEmpty ())
+      {
+        // IC8TEM-Claude (5/12, T4): ruolo dal messaggio, «chiama» valido 10 minuti per nominativo e banda
+        auto const role = roles_.heard (call + '|' + band, roleOfMessage (words), QDateTime::currentMSecsSinceEpoch ());
+        updateHeard (call, grid, band, country, newDxcc, newBand, utc, rf, df, db, mode, role);
+      }
     ++decodes_;
     ++curDecodes_;
     status_->setText (tr ("%1 channels, %2 · %3 decodes · last %4 on %5 MHz").arg (dials_.size ()).arg (mode_).arg (decodes_)

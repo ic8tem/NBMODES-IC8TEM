@@ -25275,6 +25275,16 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <source>Spot %1 to DXSummit…</source>
         <translation>Spot di %1 a DXSummit…</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="88"/>
+        <source>Role</source>
+        <translation>Ruolo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="90"/>
+        <source>CQ, TEST (contest) or UP (CQ with a frequency): when last heard, the station had called in the previous 10 minutes, so it was running · QSO: only heard answering or in a QSO</source>
+        <translation>CQ, TEST (contest) o UP (CQ con una frequenza): quando è stata sentita l&apos;ultima volta, la stazione aveva chiamato nei 10 minuti prima, quindi stava facendo il run · QSO: sentita solo mentre risponde o in un QSO</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>

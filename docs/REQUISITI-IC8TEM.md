@@ -42,7 +42,7 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 | L2b | lingue extra (set YA-NEC/YAEC, fino a 37) | 0% | dopo L2a | — |
 | L4 | manuale in tutte le lingue | 0% | — | — |
 | T3 | misura RAM/CPU dei 3 modi banda larga | 0% | — | — |
-| T4 | idee VKVSkimmer | 0% | — | — |
+| T4 | idee VKVSkimmer | 100% (chiusa) | colonna «Ruolo» (CQ/TEST/UP/QSO) nei DX sentiti da vedere con l'SDR; le altre idee in «T4 – idee VKVSkimmer rimaste» | commit T4 del 5/12, non ancora in build |
 | S3/S4/S6 | sorgenti SDR aggiuntive (SoapySDR, rtl_tcp…) | 0% | dopo il 4/12 | — |
 
 ### B. Finiti in codifica (100%), da collaudare in radio
@@ -190,7 +190,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | L4 riscrittura completa del manuale in tutte le lingue | 0% | 0% | da fare |
 | N6 canali dell'ascolto a banda larga | 90% | 90% | 1.0.4: un neurone sullo spettro di ogni canale (occupazione, picco, persistenza), impara da solo dalle decodifiche; decodifica prima i canali con segnale e salta quelli vuoti quando il PC non sta al passo (1 su 5 lo prova lo stesso); sui WAV: segnale 0,99, rumore 0,01, scariche 0,25; 10% = prova con l'SDR |
 | T3 segnalazione DX multimodo HF | 0% | 0% | — |
-| T4 idee VKVSkimmer | 0% | 0% | — |
+| T4 idee VKVSkimmer | 100% | 100% | 5/12: resoconto letto; fatta l'idea del ruolo della stazione (colonna «Ruolo» CQ/TEST/UP/QSO nei DX sentiti, chi chiama resta tale per 10 minuti, test_nbm_station_role); le altre idee assegnate a T3, N2, T1, T2, V4 nella sezione «T4 – idee VKVSkimmer rimaste» |
 | S3, S4, S6 SoapySDR, librerie dirette, OpenHPSDR; rtl_tcp/SpyServer/KiwiSDR | 0% | 0% | dopo il 4/12 |
 | U7 avviso «mi chiama» nel riquadro TX (bozzetto MiChiama, da approvare) | 0% | 0% | |
 | D10 Decodium (Qt6) nella fase tardiva | 90% | 90% | 1.0.7: jt9 di Decodium 94c6f44 compilato a parte con Qt6 dalla CI (cartella decodium, Hamlib 4.6.5 compilato apposta), terza fonte della fase tardiva FT8/FT4, regolatore proprio; Windows 7: non parte (Qt6), la fase tardiva va avanti con beta8 e MSHV; 10% = prova in aria |
@@ -266,7 +266,7 @@ WAV tutte le configurazioni una dopo l'altra, ripetuta se nel frattempo partiva 
 | JTDX-2 | altre funzioni da JTDX 2.2.160-rc9 (4/12): filtri sui messaggi (nascondi messaggi liberi, solo CQ, nascondi contest e telemetria, nascondi il proprio continente); liste di paesi, prefissi e locatori cercati che si svuotano al log; filtri sui messaggi UDP verso gli altri programmi; bande programmate per FT8; spot su DXSummit — filtri sui messaggi FATTI (20dcb7e9e, 1.3.5-local), il resto da codificare | 20% | 20% | no⁵ | no |
 
 | T3 | misura RAM/CPU dei tre modi a banda larga insieme | 0% | 0% | no | no |
-| T4 | (ascolto banda larga, da chiarire) | 0% | 0% | no | no |
+| T4 | idee VKVSkimmer: ruolo CQ/TEST/UP/QSO nei DX sentiti (5/12) | 100% | 100% | sì | no |
 | S3/S4/S6 | sorgenti SDR aggiuntive | 0% | 0% | sì³ | no |
 | U7 | «Mi chiama» (già fatto in area U1-U7? da riverificare) | 0% | 0% | no | no |
 | Layout | layout della finestra principale (bozzetto 3/12): striscia pillole + card comprimibili — FATTO (1.3.0; due layout alternativi nella 1.3.1) | 100% | 100% | no | no |
@@ -622,7 +622,26 @@ Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo
 | S6 | Protocollo OpenHPSDR 1 e 2 (ANAN, Hermes-Lite 2) senza passare da Thetis | NON ANCORA – dopo 4/12 |
 | S7 | Sorgenti di rete: rtl_tcp, SpyServer (Airspy), KiwiSDR (websocket, anche per l'ascolto remoto delle spedizioni), API REST di SDRangel (popup 9) | NON ANCORA – dopo 4/12 |
 | S8 | Decisione 29/11: gli SDR comandabili direttamente li serve NBMODES, gli altri si comandano con SDRangel; scritto in README, Informazioni su, dialogo Sorgente SDR e note delle versioni. Censimento degli apparecchi (soprattutto solo ricezione) che possono fare da canale secondario (richiesta del 29/11): docs/CENSIMENTO-RICEVITORI.md; S8b ponte a 32 bit per le ExtIO (NBMODES e' a 64 bit, le ExtIO per HDSDR quasi tutte a 32 bit); SDRangel via API come ponte per i dispositivi che supporta (non carica le ExtIO) | IN CORSO: censimento scritto il 29/11; IC-7610 diretto (D3XX) fatto in nbm-base |
-| T4 | Idee da VKVSkimmer di F5VKV (29/11): controllo dei nominativi con cty.dat e Super Check Partial oltre a CALL3 (per T3 e N2); decoder neurale con un secondo parere classico (come DeepCW + Viterbi, per N1/N2); cluster telnet locale con le segnalazioni di T3 per N1MM, DXLog, QLog. Niente invio alla RBN | NON ANCORA – con T3, N1, N2 |
+| T4 | Idee da VKVSkimmer di F5VKV (29/11): controllo dei nominativi con cty.dat e Super Check Partial oltre a CALL3 (per T3 e N2); decoder neurale con un secondo parere classico (come DeepCW + Viterbi, per N1/N2); cluster telnet locale con le segnalazioni di T3 per N1MM, DXLog, QLog. Niente invio alla RBN | CHIUSA 5/12: fatta la colonna «Ruolo» (CQ/TEST/UP/QSO) nei DX sentiti; le altre idee, anche quelle di questa riga, nella sezione «T4 – idee VKVSkimmer rimaste» (con T3, N1, N2) |
+
+### T4 – idee VKVSkimmer rimaste (5/12)
+Dal resoconto del 5/12 su VKVSkimmer di F5VKV (skimmer CW e RTTY, niente FT8/FT4). Fatta solo l'idea piu' utile ed economica: il **ruolo della stazione** nei DX sentiti dell'ascolto a banda larga (colonna «Ruolo»: CQ, TEST, UP = CQ con una frequenza, QSO; chi ha chiamato resta «chiama» per 10 minuti anche mentre fa i QSO; logica in widgets/NbmStationRole.hpp, test_nbm_station_role). Le altre restano idee, assegnate alla voce che le userebbe:
+
+| Idea VKVSkimmer | Dove | Note |
+|---|---|---|
+| Fonte esterna che conferma, trattiene o scarta uno spot ma non crea ne' corregge mai un nominativo (≥2 conferme = subito; troncato scartato se c'e' un simile confermato; attesa massima 5 s) | T3, N2 | con PSK Reporter, gia' nel programma in sola lettura (#9, C8); niente invio alla RBN |
+| Spot solo di chi chiama CQ come scelta predefinita | T3 | il ruolo c'e' ora (T4): basta usarlo quando gli spot diventeranno automatici |
+| Niente spot ripetuti: stessa stazione al massimo ogni 5 minuti sulla stessa frequenza, subito se cambia ruolo | T3 | oggi lo spot e' solo a mano; la finestra di conferma (nbmSpotDialog) potrebbe avvisare «gia' segnalato N minuti fa» |
+| Cluster telnet locale con flussi separati SPOT / HEARD / RUNNER, righe «DX de», prompt «login:» | T3 | per N1MM, DXLog, QLog (QLog e' un'idea nostra, non di F5VKV) |
+| Portatili: `XYZ/CALL` bloccato se il prefisso non esiste; cty.dat e MASTER.SCP aggiornati da soli ogni giorno (in silenzio, una riga nel log verboso) | N2 | controllo senza rete neurale |
+| Correzione di un nominativo solo con ripetizione + accordo dei due decoder + confidenza | N2 | criterio per far diventare «buona» una riga dubbia |
+| Profili di CPU AUTO / LIGHT / MAXIMUM in un solo comando | T1, D11 | AUTO dalle misure di Aiuto › Risorse; LIGHT per Windows 7 e 4 GB |
+| Rotazione delle bande a minuti o a fasce orarie che si ferma da sola se l'operatore tocca la radio o trasmette | T2 | per chi ha un solo ricevitore |
+| ZIP dei log con un clic (log verboso, INI, versione) | V4 | piccola, utile per ricevere il NBMODES-verbose.log dagli utenti |
+| Spettro verso N1MM via UDP 13064 | — | bassa priorita', solo contest |
+| Stazione lavorata dal DX in rosso nella finestra della banda | — | minore |
+
+Scartate: SNR come mediana di 45 s (in FT8 l'SNR del decoder e' gia' quello giusto), dupe marker dall'ADIF (gia' in WSJT-X), I/Q IC-7610 con D3XX, TCI e CAT con rigctld (gia' fatti: S5, S2, R1, R7), interfaccia nel browser (pesa sui PC vecchi e senza password e' un rischio).
 
 ## Note di lavoro per mercoledi' 2/12 (modi MS da MSHV)
 - Decoder in MSHV-IC8TEM 34 (`src/HvDecoderMs`): decoderfsk441.cpp, decoderjtms.cpp, decoderiscat.cpp, decoder6m.cpp, con l'aiuto comune di decoderms.cpp (classe DecoderMs, Qt, pthread; FFT propria, FFTW non usata).
