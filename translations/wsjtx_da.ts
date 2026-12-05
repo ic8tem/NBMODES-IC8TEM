@@ -187,7 +187,7 @@
     <message>
         <location filename="../widgets/astro.ui" line="58"/>
         <source>Full Doppler to DX Grid</source>
-        <translation>Fuld Doppler til DX-lokator</translation>
+        <translation>Fuld Doppler til DX Grid</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="68"/>
@@ -8591,7 +8591,7 @@ RR73-meddelelser bør kun bruges, når du er rimeligt sikker på, at der ikke bl
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1003"/>
         <source>Halt TX</source>
-        <translation>Stop TX</translation>
+        <translation>Afbryd TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1004"/>
@@ -9051,7 +9051,7 @@ RR73-meddelelser bør kun bruges, når du er rimeligt sikker på, at der ikke bl
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2064"/>
         <source>End-of-line marker: red = the message is addressed to you, blue = it comes from the station of the QSO in progress. Turn it off in Settings › Notifications › Markers.</source>
-        <translation>Markør ved linjens slutning: rød = meddelelsen er rettet til dig, blå = den kommer fra stationen i det igangværende QSO. Slås fra i Indstillinger › Notifikationer › Markører.</translation>
+        <translation>Markør ved linjens slutning: rød = meddelelsen er rettet til dig, blå = den kommer fra stationen i det igangværende QSO. Slås fra i Indstillinger › Meddelelser › Markører.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2068"/>
@@ -9620,7 +9620,7 @@ NBMODES kan slå den fra via CAT (Hamlib: IC-7300, IC-9700, IC-7610 og andre rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3145"/>
         <source>No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.</source>
-        <translation>Der er ikke kommet lyd fra %2 i %1 s. Kontroller indgangen i Indstillinger › Lyd, og at radioen eller det virtuelle kabel sender lyd.</translation>
+        <translation>Der er ikke kommet lyd fra %2 i %1 s. Kontroller indgangen i Indstillinger › Audio, og at radioen eller det virtuelle kabel sender lyd.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3289"/>
@@ -10086,7 +10086,7 @@ Kilden blev åbnet skrivebeskyttet.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4180"/>
         <source>⚠ No input sound card has been chosen: without audio nothing is decoded. Choose it in Settings › Audio (or use the radio&apos;s TCI audio).</source>
-        <translation>⚠ Der er ikke valgt noget indgangslydkort: uden lyd dekodes intet. Vælg det i Indstillinger › Lyd (eller brug radioens TCI-lyd).</translation>
+        <translation>⚠ Der er ikke valgt noget indgangslydkort: uden lyd dekodes intet. Vælg det i Indstillinger › Audio (eller brug radioens TCI-lyd).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4185"/>
@@ -10924,7 +10924,7 @@ Kilden blev åbnet skrivebeskyttet.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5831"/>
         <source>Settings › Frequencies › Station information</source>
-        <translation>Indstillinger › Frekvenser › Stationsinformation</translation>
+        <translation>Indstillinger › Frekvenser › Stationsoplysninger</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5833"/>
@@ -12198,7 +12198,7 @@ Logudtræk: onsdagens QSO&apos;er i din ADIF-log og i ALL.TXT.</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="412"/>
         <source>Callsign being worked (the same as DX Call). F10 jumps here; double-click a callsign in a decode pane to fill it.</source>
-        <translation>Kaldesignal, der køres (det samme som DX-kaldesignal). F10 springer hertil; dobbeltklik på et kaldesignal i et dekodningsfelt for at udfylde det.</translation>
+        <translation>Kaldesignal, der køres (det samme som DX kaldesignal). F10 springer hertil; dobbeltklik på et kaldesignal i et dekodningsfelt for at udfylde det.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="435"/>
@@ -13362,7 +13362,7 @@ Skift CQ: Ingen til en anden indstilling.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12123"/>
         <source>DX call</source>
-        <translation>DX-kaldesignal</translation>
+        <translation>DX kaldesignal</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12124"/>
@@ -13372,7 +13372,7 @@ Skift CQ: Ingen til en anden indstilling.</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12125"/>
         <source>DX grid</source>
-        <translation>DX-grid</translation>
+        <translation>DX Grid</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12126"/>
@@ -15008,7 +15008,7 @@ To do so, check &apos;Special operating activity&apos; and
 &apos;EU VHF Contest&apos; on the Settings | Advanced tab.</source>
         <translation>Skal du skifte til EU VHF Contest-mode?
 
-For at gøre det skal du markere &apos;Speciel driftsaktivitet&apos; og
+For at gøre det skal du markere &apos;Særlig operativ aktivitet&apos; og
 &apos;EU VHF Contest&apos; på fanen Indstillinger | Avanceret.</translation>
     </message>
     <message>
@@ -15055,7 +15055,7 @@ er allerede i CALL3.TXT. Vil du erstatte den?</translation>
     <message>
         <location filename="../widgets/mainwindow_qso.cpp" line="237"/>
         <source>Warning:  DX Call field is empty.</source>
-        <translation>Advarsel:  Feltet DX-kaldesignal er tomt.</translation>
+        <translation>Advarsel:  Feltet DX kaldesignal er tomt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="833"/>
@@ -15311,7 +15311,7 @@ UDP-server %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Om WSJT-X&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Åbn indstillingsvinduet (Alt: send Tx2)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Vis tastaturgenveje (Alt: send Tx3)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ryd DX-kaldesignal, DX-grid, Tx-beskeder 1-4 (Alt: send Tx4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ryd DX kaldesignal, DX Grid, Tx-beskeder 1-4 (Alt: send Tx4)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+F4   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Afslut programmet&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F5       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Vis specielle musekommandoer (Alt: send Tx5)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Åbn næste fil i mappen (Alt: skift CQ-svarmode)&lt;/td&gt;&lt;/tr&gt;
@@ -15332,13 +15332,13 @@ UDP-server %2:%3</translation>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+C    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Skift CQ-svarmode&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+D    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Dekod igen på QSO-frekvensen&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Fuld dekodning (begge vinduer)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Slå TX lige/1. til&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Slå TX lige/1. fra&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Slå Tx lige/1. til&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Slå Tx lige/1. fra&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Slet&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Rediger fritekstfeltet&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Generer standardbeskeder&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stop Tx&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tilføj DX-kaldesignal til ignoreringslisten&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Afbryd Tx&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tilføj DX kaldesignal til ignoreringslisten&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Slå kaldesignal op i databasen, generer standardbeskeder&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitor&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Slå &quot;Aktiver Tx&quot; til/fra&lt;/td&gt;&lt;/tr&gt;
@@ -15484,7 +15484,7 @@ UDP-server %2:%3</translation>
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td align=&quot;right&quot;&gt;Dekodet tekst:&lt;/td&gt;
-    &lt;td&gt;&lt;b&gt;Dobbeltklik&lt;/b&gt; for at kopiere andet kaldesignal til DX-kaldesignal, lokator til DX-grid, ændre Rx-&lt;br/&gt;
+    &lt;td&gt;&lt;b&gt;Dobbeltklik&lt;/b&gt; for at kopiere andet kaldesignal til DX kaldesignal, lokator til DX Grid, ændre Rx-&lt;br/&gt;
         og Tx-frekvens til det dekodede signals frekvens og generere standardbeskeder.&lt;br/&gt;
         Hold &lt;b&gt;Alt&lt;/b&gt; nede for at undgå, at Tx aktiveres ved &lt;b&gt;dobbeltklik&lt;/b&gt;.&lt;br/&gt;
         Hvis &lt;b&gt;Hold Tx Frekv&lt;/b&gt; er markeret, eller første kaldesignal i beskeden er dit&lt;br/&gt;
@@ -15545,20 +15545,20 @@ UDP-server %2:%3</translation>
     &lt;td align=&quot;right&quot;&gt;Slet-knap:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klik&lt;/b&gt; for at rydde Rx-frekvensvinduet.&lt;br/&gt;
         &lt;b&gt;Dobbeltklik&lt;/b&gt; for at rydde Rx-frekvens- og båndaktivitetsvinduerne.&lt;br/&gt;
-        Hvis &lt;b&gt;Alternativ opførsel af Slet-knappen&lt;/b&gt; er markeret:&lt;br/&gt;
+        Hvis &lt;b&gt;Alternativ funktion af Slet-knappen&lt;/b&gt; er markeret:&lt;br/&gt;
         &lt;b&gt;Klik&lt;/b&gt; for at rydde båndaktivitetsvinduet.&lt;br/&gt;
         &lt;b&gt;Højreklik&lt;/b&gt; for at rydde Rx-frekvensvinduet.&lt;br/&gt;
         &lt;b&gt;Dobbeltklik&lt;/b&gt; for at rydde Rx-frekvens- og båndaktivitetsvinduerne.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;DX-kaldesignal-knap:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;DX kaldesignal-knap:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klik&lt;/b&gt; for at slå Wait &amp; Call til/fra.&lt;br/&gt;
-        &lt;b&gt;Højreklik&lt;/b&gt; for at rydde DX-kaldesignal, DX-grid og standardbeskeder.
+        &lt;b&gt;Højreklik&lt;/b&gt; for at rydde DX kaldesignal, DX Grid og standardbeskeder.
     &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td align=&quot;right&quot;&gt;Opslag-knap:&lt;/td&gt;
+    &lt;td align=&quot;right&quot;&gt;Slå op-knap:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;Klik&lt;/b&gt; for at søge efter kaldesignalet i databasen.&lt;br/&gt;
         &lt;b&gt;Højreklik&lt;/b&gt; for at søge efter DX-kaldesignalet på qrz.com.
     &lt;/td&gt;
@@ -16347,12 +16347,12 @@ Klik: vælg · højreklik: svar nu, fjern</translation>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="620"/>
         <source>Queue empty: CQ follows after the RR73 (Halt to stop)</source>
-        <translation>Køen er tom: CQ følger efter RR73 (Halt for at stoppe)</translation>
+        <translation>Køen er tom: CQ følger efter RR73 (Afbryd Tx for at stoppe)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="625"/>
         <source>TX stopped (Halt, watchdog or error): press Enable TX to restart from CQ</source>
-        <translation>TX stoppet (Halt, watchdog eller fejl): tryk på Aktiver Tx for at starte igen fra CQ</translation>
+        <translation>TX stoppet (Afbryd Tx, watchdog eller fejl): tryk på Aktiver Tx for at starte igen fra CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="1102"/>
@@ -19255,7 +19255,7 @@ den stille periode, når dekodningen udføres.</translation>
     <message>
         <location filename="../Configuration.ui" line="274"/>
         <source>Highlight DX Grid in message</source>
-        <translation>Fremhæv DX-lokator i meddelelsen</translation>
+        <translation>Fremhæv DX Grid i meddelelsen</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="281"/>
@@ -19280,7 +19280,7 @@ den stille periode, når dekodningen udføres.</translation>
     <message>
         <location filename="../Configuration.ui" line="345"/>
         <source>Highlight DX Call in message</source>
-        <translation>Fremhæv DX-kaldesignal i meddelelsen</translation>
+        <translation>Fremhæv DX kaldesignal i meddelelsen</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="419"/>
@@ -19420,7 +19420,7 @@ den stille periode, når dekodningen udføres.</translation>
     <message>
         <location filename="../Configuration.ui" line="681"/>
         <source>Clear DX Grid after QSO</source>
-        <translation>Ryd DX-lokator efter QSO</translation>
+        <translation>Ryd DX Grid efter QSO</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="688"/>
@@ -19450,7 +19450,7 @@ den stille periode, når dekodningen udføres.</translation>
     <message>
         <location filename="../Configuration.ui" line="730"/>
         <source>Clear DX Call after QSO</source>
-        <translation>Ryd DX-kaldesignal efter QSO</translation>
+        <translation>Ryd DX kaldesignal efter QSO</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="737"/>
@@ -19505,12 +19505,12 @@ den stille periode, når dekodningen udføres.</translation>
     <message>
         <location filename="../Configuration.ui" line="841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use only VFO A for split operation (the program temporarily changes the QRG of your rig during transmission).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brug kun VFO A til split-operation (programmet ændrer midlertidigt QRG på din radio under transmission).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brug kun VFO A til split-drift (programmet ændrer midlertidigt QRG på din radio under transmission).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="857"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use VFO A+B for split operation (works with many rigs, but requires the use of both VFOs).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brug VFO A+B til split-operation (fungerer med mange radioer, men kræver brug af begge VFO&apos;er).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brug VFO A+B til split-drift (fungerer med mange radioer, men kræver brug af begge VFO&apos;er).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="870"/>
@@ -21271,7 +21271,7 @@ Højreklik for at indsætte eller slette.</translation>
     <message>
         <location filename="../Configuration.ui" line="406"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you double-click a decode, copy the clicked call to the clipboard, also when the double-click only puts it in the Multi Answer or Hunt queue. Automatic selections (Multi Answer, Hunt, auto-sequence) never copy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Når du dobbeltklikker på en dekodning, kopieres det klikkede kaldesignal til udklipsholderen, også når dobbeltklikket kun sætter det i køen til Multi Answer eller Hunt. Automatiske valg (Multi Answer, Hunt, auto-sekvens) kopierer aldrig.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Når du dobbeltklikker på en dekodning, kopieres det klikkede kaldesignal til udklipsholderen, også når dobbeltklikket kun sætter det i køen til Multi Answer eller Jagt. Automatiske valg (Multi Answer, Jagt, auto-sekvens) kopierer aldrig.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="409"/>
@@ -22426,7 +22426,7 @@ Vælg Prøv igen efter at have lukket den anden instans.</translation>
         <location filename="../widgets/NbmHunt.cpp" line="179"/>
         <location filename="../widgets/NbmHunt.cpp" line="183"/>
         <source>Hunt W&amp;P+</source>
-        <translation>Hunt W&amp;P+</translation>
+        <translation>Jagt W&amp;P+</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="186"/>
@@ -23378,7 +23378,7 @@ Værdierne læses fra filen, som %3 sidst gemte den: hvis %3 er åben nu, så lu
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <source>Fake It</source>
-        <translation>Simuleret</translation>
+        <translation>Fake It</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="299"/>
