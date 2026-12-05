@@ -646,3 +646,19 @@ target_include_directories (test_nbm_ap_filter PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_ap_filter Qt5::Test)
 add_test (NAME test_nbm_ap_filter COMMAND test_nbm_ap_filter)
 set_tests_properties (test_nbm_ap_filter PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (5/12, S4): collaudo automatico rtl_tcp dall'inizio alla fine: finto rtl_tcp in tempo reale con un
+# periodo FT8 vero in I/Q a 8 bit, client vero, IqChannel, decoder vero (nbmodes-decoder); circa 90 s.
+# jt9 si definisce dopo tests/: $<TARGET_FILE:jt9> si risolve lo stesso alla generazione, la dipendenza
+# (add_dependencies) si mette nel CMakeLists.txt principale dopo add_executable (jt9)
+add_executable (test_nbm_rtltcp_collaudo test_nbm_rtltcp_collaudo.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmRtlTcp.cpp ${CMAKE_SOURCE_DIR}/lib/nbm_iqchan.cpp)
+target_include_directories (test_nbm_rtltcp_collaudo PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_rtltcp_collaudo PRIVATE
+  NBM_SAMPLE_FT8_WAV="${CMAKE_SOURCE_DIR}/samples/FT8/210703_133430.wav")
+target_link_libraries (test_nbm_rtltcp_collaudo Qt5::Network Qt5::Test)
+add_test (NAME test_nbm_rtltcp_collaudo
+  COMMAND ${CMAKE_COMMAND} -E env NBM_DECODER=$<TARGET_FILE:jt9> $<TARGET_FILE:test_nbm_rtltcp_collaudo>)
+# in serie (tempo reale) e fuori dai giri lenti e di rilascio come le altre prove lunghe (decode-thread-long)
+set_tests_properties (test_nbm_rtltcp_collaudo PROPERTIES TIMEOUT 600 RUN_SERIAL TRUE
+  LABELS "collaudo;decode-thread-long")

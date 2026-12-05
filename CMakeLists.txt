@@ -808,6 +808,11 @@ if (TARGET test_streaming_consumers)
   add_dependencies (test_streaming_consumers wsjt-codec)
 endif ()
 
+# IC8TEM-Claude (5/12, S4): il collaudo rtl_tcp decodifica con jt9 (NBM_DECODER), che va costruito prima
+if (TARGET test_nbm_rtltcp_collaudo)
+  add_dependencies (test_nbm_rtltcp_collaudo jt9)
+endif ()
+
 if (WSJT_BUILD_UTILS)
   add_executable (ft8sim lib/ft8/ft8sim.f90 lib/print_version.c ${jt9_VERSION_RESOURCES})
   wsjt_link_common_fortran (ft8sim)

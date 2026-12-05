@@ -43,7 +43,7 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 | L4 | manuale in tutte le lingue | 0% | — | — |
 | T3 | misura RAM/CPU dei 3 modi banda larga | 100% (misura 5/12) | resta l'ascolto multimodo (FT8+FT4 insieme, richiesta IC8TEM 5/12) e una prova su un PC vecchio vero; vedi «T3 – misura» | correzione del blocco 19090bba2 non ancora in un installatore |
 | T4 | idee VKVSkimmer | chiusa | chiusa 5/12: nessuna innovazione da VKVSkimmer per NBMODES (decisione IC8TEM), niente codice | — |
-| S4 rtl_tcp | sorgente SDR rtl_tcp (chiavette RTL-SDR via rete) | 90% | prova con una chiavetta RTL-SDR e rtl_tcp; nome leggibile nell'elenco Sorgente (oggi «rtl_tcp») | commit S4 del 5/12, non ancora in build |
+| S4 rtl_tcp | sorgente SDR rtl_tcp (chiavette RTL-SDR via rete) | 92% | collaudo automatico senza chiavetta passato (test_nbm_rtltcp_collaudo: server rtl_tcp finto in tempo reale, periodo FT8 a 240k e 2,048 MS/s, riconnessione, PC fermo 3 s: 20-21 decodifiche su 21 come il WAV); manca la prova con una chiavetta RTL-SDR e rtl_tcp; nome leggibile nell'elenco Sorgente (oggi «rtl_tcp») | commit S4 del 5/12, non ancora in build |
 | S3/S6 | sorgenti SDR aggiuntive (SoapySDR, OpenHPSDR, SpyServer, KiwiSDR…) | 0% | dopo il 4/12 | — |
 
 ### B. Finiti in codifica (100%), da collaudare in radio
