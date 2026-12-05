@@ -25546,6 +25546,21 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <translation>%1 canali, %2 · %3 decodifiche · ultima %4 su %5 MHz</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="52"/>
+        <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band. A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4; without a mode it uses the mode chosen on the right</source>
+        <translation>Frequenze di sintonia in MHz separate da virgole; devono cadere tutte nella banda dell&apos;SDR. Dopo una frequenza puoi scrivere i suoi modi, per esempio 14.074, 14.080 FT4, 14.090 FT8+FT4; senza modo usa quello scelto a destra</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="58"/>
+        <source>Mode of the channels without their own mode in the list. With two or three modes every channel is decoded in each of them: the CPU load adds up (FT2 costs about twice FT8 or FT4)</source>
+        <translation>Modo dei canali che nell&apos;elenco non hanno un modo proprio. Con due o tre modi ogni canale viene decodificato in ciascuno: il carico della CPU si somma (FT2 costa circa il doppio di FT8 o FT4)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="456"/>
+        <source> · %1 periods skipped</source>
+        <translation> · %1 periodi saltati</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="86"/>
         <source>Call</source>
         <translation>Nominativo</translation>
