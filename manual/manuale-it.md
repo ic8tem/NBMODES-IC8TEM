@@ -187,7 +187,7 @@ Nella scheda Filtri, **«Lavorato = tutto il gruppo di bande»**: un nominativo 
 
 ## Filtri
 
-- **Strumenti › Filtri: DXCC, quadrati, continenti…**: continenti come pillole, DXCC e quadrati da mostrare o nascondere, «solo nuovi». Le righe filtrate restano in ALL.TXT; **le righe per te passano sempre**.
+- **Strumenti › Filtri: DXCC, quadrati, continenti…**: continenti come pillole, DXCC e quadrati da mostrare o nascondere, «solo nuovi» e la pillola **nascondi il mio continente** (preso dal tuo nominativo, come in JTDX). Le righe filtrate restano in ALL.TXT; **le righe per te passano sempre**.
 - **Filtri dei messaggi** (come JTDX): nascondi messaggi liberi, di contest e di telemetria.
 - **Solo stazioni LoTW** e **Nascondi chi non usa LoTW**.
 - **Filtri UDP**: verso JTAlert, GridTracker e simili vanno solo i CQ e i messaggi per te, mai le decodifiche incerte.

@@ -24,3 +24,18 @@ for L in $LANGS; do
     echo "Chrome non trovato: PDF non creato per $L" >&2
   fi
 done
+# elenco delle risorse dentro l'eseguibile: tutte le lingue che hanno HTML e PDF
+{
+  echo '<!DOCTYPE RCC><RCC version="1.0">'
+  echo '<!-- IC8TEM-Claude (6/12): manuale NBMODES dentro l'"'"'eseguibile (Aiuto › Manuale NBMODES).'
+  echo '     File generato da manual/build-manual.sh: non modificarlo a mano. -->'
+  echo '<qresource prefix="/manual">'
+  for H in manual_*.html; do
+    L=${H#manual_}; L=${L%.html}
+    [ -f NBMODES-manuale-$L.pdf ] || continue
+    echo "  <file>$H</file>"
+    echo "  <file>NBMODES-manuale-$L.pdf</file>"
+  done
+  echo '</qresource>'
+  echo '</RCC>'
+} > nbm_manual.qrc
