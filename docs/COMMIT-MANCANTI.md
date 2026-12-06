@@ -61,7 +61,7 @@ codice) e quelle già fatte, tolte dall'elenco.
 | 35 | ~~V10 prova WAE con IH9 e cty.dat vero~~ FATTA 6/12 (1cdaedc) | breve | `tests/unit/logbook/test_ad1c_cty.cpp` |
 | 36 | V12 TCI robusto come JTDX-VU | lunga | `Transceiver/TCITransceiver.cpp`, `widgets/mainwindow.cpp` `handle_transceiver_failure` |
 | 37 | ~~JTDX-2: filtro «nascondi il mio continente»~~ FATTA 6/12 (c9a9147, cloud-claude) | breve | `widgets/mainwindow_nbmlayout.cpp` `nbmFilterAccepts`, `logbook/NbmFilters.hpp` |
-| 38 | D4 verifica di decoder SD e superldpc | breve | `lib/ft8var/ft8bvar.f90`, `lib/superldpc/`, test nuovo |
+| 38 | ~~D4 verifica di decoder SD e superldpc~~ FATTA 6/12 (prova test_nbm_ft8_sd_sldpc, cloud-claude) | breve | `lib/ft8var/ft8bvar.f90`, `lib/superldpc/`, test nuovo |
 | 39 | G5 Impostazioni nello stile dei bozzetti | lunga | `Configuration.ui`, `Configuration.cpp` (manca il bozzetto) |
 | 40 | U7 «Mi chiama» nel riquadro TX | media | `widgets/mainwindow_nbmlayout.cpp`, `widgets/displaytext.cpp` (bozzetto da approvare) |
 | 41 | R6 elenco radio unificato e driver nativi | lunga | `Transceiver/TransceiverFactory.cpp` |
@@ -712,7 +712,11 @@ codice) e quelle già fatte, tolte dall'elenco.
 - **Situazione**: tutti e due presenti (`lib/ft8var/ft8bvar.f90`, `mshv/HvDecoderMs/decoderft8.cpp`; `lib/superldpc/`
   con `nbm_sldpc.cpp` e `decodium_bridge*.cpp`, compilati da `CMakeLists.txt`) e indicati «sempre accesi» in
   `widgets/mainwindow_nbmlayout.cpp`. Manca una prova dedicata.
-- **Cosa resta**: una prova sui WAV (righe con e senza) per chiudere la voce.
+- **Cosa resta**: una prova sui WAV (righe con e senza) per chiudere la voce. — FATTA 6/12 (cloud-claude):
+  `test_nbm_ft8_sd_sldpc` (`tests/unit/common/check_ft8_sd_sldpc.cmake`) decodifica `samples/FT8/210703_133430.wav`
+  tre volte (multithread con superldpc, multithread senza con NBM_SLDPC=0, beta8 a un thread) e legge le colonne del
+  benchmark dei decoder: colonne che tornano col totale, superldpc assente quando e' spento, mai meno righe con
+  superldpc, fonti non mescolate, SD/FT8S/superldpc al lavoro nel multithread. Da eseguire sul PC (jt9 compilato).
 - **Dimensione**: breve.
 
 ### 39. G5 Impostazioni nello stile dei bozzetti
@@ -817,8 +821,13 @@ Restano (da fare dopo la prova a vista):
   delle prove, coda con dB/Hz/km ed etichette «nuovo DXCC»/«nuovo quadrato», piè di pagina dei clic): oggi è la scheda
   «Code e liste» spostata;
 - colore dell'istanza anche sulla finestra dello spettro e sulla barra delle applicazioni, tacche degli slot nello spettro;
-- gestione delle istanze del primo bozzetto (A etichetta e pulsanti delle altre istanze, B File › Istanze… con avvisi di
-  conflitto CAT/audio/porta UDP, C finestra «Nuova istanza» con collegamento sul desktop `nbmodes.exe -r "IC-9700"`).
+- dal G19 in REQUISITI (bozzetto `docs/bozzetti/Istanze-compatte-approvato.*`, «alla lettera»): titolo «NBMODES ·
+  <istanza>» con banda · modo · «vista compatta» e striscia di 3 px; frequenza grande nella riga, «TX 15/45 · 1°/2°»,
+  barretta del livello, «● CAT <porta>»; colonna destra di circa 316 px; RX «slot Multi Answer» con MA accesa;
+  fascia in basso (barra del periodo, Ricezione, modo · profondita', numero di decodifiche, scheda audio); finestra
+  principale circa 950x640 e Spettro separato circa 950x350 con scala 500-3000 Hz e tacche degli slot; impostazioni
+  MA in ☰ › Decodifica › Multi Answer.
+- La gestione delle istanze (File › Istanze…, Istanze-proposta) NON e' approvata e non fa parte di G19.
 Prova: laytest con `-r` e due finestre affiancate a 1920x1080; Ctrl+Maiusc+P avanti e indietro, WSPR, Multi Answer
 acceso/spento, scorciatoie dei menu con la barra nascosta.
 

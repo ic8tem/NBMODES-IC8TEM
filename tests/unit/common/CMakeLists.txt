@@ -720,3 +720,9 @@ target_include_directories (test_nbm_msk_decoders PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_msk_decoders Qt5::Test)
 add_test (NAME test_nbm_msk_decoders COMMAND test_nbm_msk_decoders)
 set_tests_properties (test_nbm_msk_decoders PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (6/12, voce 38): decoder SD e superldpc verificati sul WAV FT8 di esempio col benchmark dei decoder
+add_test (NAME test_nbm_ft8_sd_sldpc
+  COMMAND ${CMAKE_COMMAND} -DJT9=$<TARGET_FILE:jt9> -DWAV=${CMAKE_SOURCE_DIR}/samples/FT8/210703_133430.wav
+          -DWORK=${CMAKE_CURRENT_BINARY_DIR}/ft8_sd_sldpc -P ${CMAKE_CURRENT_SOURCE_DIR}/check_ft8_sd_sldpc.cmake)
+set_tests_properties (test_nbm_ft8_sd_sldpc PROPERTIES TIMEOUT 300 RUN_SERIAL TRUE LABELS "collaudo;decode-thread-long")

@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — User manual"
-subtitle: "Version 1.3.32 · December 2026"
+subtitle: "Version 1.4.0 · December 2026"
 lang: en
 toc-title: "Contents"
 ---

@@ -24,7 +24,7 @@ jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
-      version: 1.3.0${{ inputs.suffix }}
+      version: 1.4.0${{ inputs.suffix }}
       hamlib_branch: ${{ inputs.hamlib_branch || '4.7.2' }}
       artifact_retention_days: 30
 
@@ -32,15 +32,15 @@ jobs:
     needs: windows
     runs-on: ubuntu-latest
     env:
-      NBM_VERSION: 1.3.0${{ inputs.suffix }}
+      NBM_VERSION: 1.4.0${{ inputs.suffix }}
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.3.0${{ inputs.suffix }}-windows-x86_64-installer
+          name: wsjtx-1.4.0${{ inputs.suffix }}-windows-x86_64-installer
           path: out
       - uses: actions/download-artifact@v8
         with:
-          name: wsjtx-1.3.0${{ inputs.suffix }}-windows-x86_64-update
+          name: wsjtx-1.4.0${{ inputs.suffix }}-windows-x86_64-update
           path: out
       - name: Draft release (owner only)
         env:
@@ -49,6 +49,19 @@ jobs:
           ls -la out
           cat > notes.md <<'NOTE'
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
+
+          1.4.0 (6/12 sera). Nuovo dalla 1.3.32:
+          - TRADUZIONI delle stringhe nuove in 19 lingue; MANUALE NBMODES dentro il programma (Aiuto > Manuale
+            NBMODES..., indice, ricerca, PDF) in italiano, inglese e tedesco.
+          - BENCHMARK DEI DECODER FT8 (Vista > Benchmark dei decoder FT8...): per periodo totale, passate beta8,
+            SD, superldpc, BP+OSD, FT8S; file NBMODES-decoder-benchmark.csv. Prova SD/superldpc sul WAV (voce 38).
+          - VISTA COMPATTA (Vista > Vista compatta, Ctrl+Maiusc+P) per due istanze affiancate, prima parte.
+          - MSK144: WAV solo dei ping decodificati; rinuncia al QSO random dopo 10 min senza ping (regolabile);
+            display MS con tutti i ping (anche non decodificati), statistica della sessione e doppio clic per
+            decodificare; decoder automatici (tutti e due sui PC veloci, solo MSHV sui lenti).
+          - Filtri: «nascondi il mio continente»; FT8 Activity senza doppione e solo il mercoledi'; rotella sui
+            campi delle Impostazioni solo dopo un clic; tema scuro anche sulla finestra dei ping e sulle altre
+            finestre separate; ringraziamenti ai beta tester IK0NHT, IZ7NLJ, IU2SLB.
 
           1.3.0 (3/12 pomeriggio). Nuovo dalla 1.2.x:
           - MODI MS, TUTTI I PING: MSK144 (mskrtd) e i modi veloci FSK441/JTMS/JT6M/ISCAT (fast9) ora

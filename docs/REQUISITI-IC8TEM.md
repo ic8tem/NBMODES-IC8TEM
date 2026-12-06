@@ -41,7 +41,7 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 | R9 | IC-7610 Main+Sub insieme | 0% | — | — |
 | L2b | lingue extra (set YA-NEC/YAEC, fino a 37) | 0% | dopo L2a | — |
 | L4 | manuale in tutte le lingue | 0% | — | — |
-| G19 | Vista compatta per istanze affiancate, alla lettera del bozzetto Istanze-compatte (approvato 6/12); va dopo le traduzioni (L2a, L2b, L4) | 0% | tutto: vedi G19 in «Finestra principale e bozzetti» | — |
+| G19 | Vista compatta per istanze affiancate, alla lettera del bozzetto Istanze-compatte (approvato 6/12); va dopo le traduzioni (L2a, L2b, L4) | 40% (prima parte b80a5c7 su cloud-claude) | tutto: vedi G19 in «Finestra principale e bozzetti» | — |
 | T3 | misura RAM/CPU dei 3 modi banda larga + ascolto multimodo | 100% (misura 5/12); multimodo FT8+FT4(+FT2) fatto 5/12 (8c5ed22f1, 2e34cf32e) | resta una prova su un PC vecchio vero e con un SDR vero; vedi «T3 – misura» | 19090bba2, 8c5ed22f1, 2e34cf32e non ancora in un installatore |
 | T4 | idee VKVSkimmer | chiusa | chiusa 5/12: nessuna innovazione da VKVSkimmer per NBMODES (decisione IC8TEM), niente codice | — |
 | S4 rtl_tcp | sorgente SDR rtl_tcp (chiavette RTL-SDR via rete) | 92% | collaudo automatico senza chiavetta passato (test_nbm_rtltcp_collaudo: server rtl_tcp finto in tempo reale, periodo FT8 a 240k e 2,048 MS/s, riconnessione, PC fermo 3 s: 20-21 decodifiche su 21 come il WAV); manca la prova con una chiavetta RTL-SDR e rtl_tcp; nome leggibile nell'elenco Sorgente (oggi «rtl_tcp») | commit S4 del 5/12, non ancora in build |
@@ -838,9 +838,13 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
   con RX, comandi e Multi Answer (spento = riquadro piccolo con l'interruttore). Pannelli Decodifica, Pile-up, Stato e
   pillole spariscono ma restano raggiungibili da ☰. Impostazioni MA in ☰ › Accessori › FT8/FT4.
 - Colore per istanza (titolo, bordo in alto, spettro, barra delle applicazioni) e tacche degli slot sullo spettro.
-- Resta valido il bozzetto precedente della gestione istanze (A etichetta colorata e pulsanti delle altre istanze,
-  B File › Istanze… con avvisi di conflitto, C Nuova istanza con collegamento sul desktop e ADIF condiviso).
+- La gestione istanze (Istanze-proposta: File › Istanze… con avvisi di conflitto) NON e' approvata (G19).
 - 6/12 (scelte di Claude, da confermare a vista): la vista è una scelta salvata (NBM/Layout/Compact) con scorciatoia
   Ctrl+Maiusc+P; il ☰ si apre anche con Ctrl+Maiusc+M; colore automatico dal nome dato con -r (Vista › Colore
   dell'istanza… per sceglierlo); la disposizione «banda» vale solo nella vista compatta e all'uscita torna quella
   salvata; in WSPR la colonna delle schede resta. Cosa manca: docs/COMMIT-MANCANTI.md, «Vista compatta: cosa manca».
+
+## Numero di versione (6/12 sera)
+
+- 6/12 20:53 IC8TEM: «potrai gia' chiamare 1.4.x». Le compilazioni da qui sono 1.4.0, 1.4.1... (workflow di collaudo
+  e manuale aggiornati; lo script di compilazione sul PC passa -DNBM_VERSION=1.4.x).
