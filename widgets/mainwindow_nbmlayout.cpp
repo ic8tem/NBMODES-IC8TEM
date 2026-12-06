@@ -3071,10 +3071,22 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     m_nbmFt8Activity->setToolTip (tr ("Worked before only since the start of the evening, no double slot or SMSG, CALL3.TXT check and all updates"));
     m_nbmFt8Menu->addAction (m_nbmFt8Activity);   // menù FT8/FT4 (prima in Strumenti)
     connect (m_nbmFt8Activity, &QAction::triggered, this, [this] (bool on) {nbmSetFt8Activity (on, true);});
+    // IC8TEM-Claude (6/12, audit 3/12 IC8TEM: «portare l'auto-mercoledi' anche sul toggle
+    // comportamentale»): fuori dal mercoledi' il comando vero (1 slot, gia' lavorato dalla serata)
+    // resta spento per oggi, senza salvare: il prossimo mercoledi' riparte da solo. Il popup lo da'
+    // gia' il tabellone (nbmSetupAircraft), qui solo il registro.
     if (m_settings->value ("NBM/Ft8Activity", false).toBool ())
       {
-        m_nbmFt8Activity->setChecked (true);
-        nbmSetFt8Activity (true, false);
+        if (QDate::currentDate ().dayOfWeek () != 3 && !qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
+          {
+            nbm::setWorkedCutoffUtc ({});
+            LOG_INFO ("FT8 Activity (comando): oggi non e' mercoledi', spenta per oggi senza salvare");
+          }
+        else
+          {
+            m_nbmFt8Activity->setChecked (true);
+            nbmSetFt8Activity (true, false);
+          }
       }
   }
 
@@ -5553,7 +5565,10 @@ void MainWindow::nbmSetFt8Activity (bool on, bool ask)
           l->addWidget (buttons);
           if (dlg.exec () != QDialog::Accepted)
             {
+              // IC8TEM-Claude (6/12): setChecked non manda «triggered», quindi prima restavano accesi
+              // NBM/Ft8Activity e il tabellone; ora si spegne tutto come dal menu
               m_nbmFt8Activity->setChecked (false);
+              nbmSetFt8Activity (false, false);
               return;
             }
           cutoff = edit->dateTime ().toUTC ();
@@ -5561,6 +5576,9 @@ void MainWindow::nbmSetFt8Activity (bool on, bool ask)
         }
       nbm::setWorkedCutoffUtc (cutoff);
       m_settings->setValue ("NBM/Ft8Activity", true);
+      // IC8TEM-Claude (6/12, audit 3/12 #4: «FT8 Activity ON spegne la Caccia»): prima lo faceva solo la
+      // voce doppia del tabellone, che qui e' bloccata con QSignalBlocker
+      if (m_nbmHuntOn) nbmHuntSet (false, tr ("FT8 Activity"));
       LOG_INFO ("FT8 Activity attiva: annullamento fittizio del log dalle " << cutoff.toString (Qt::ISODate).toStdString ());
       m_logBook.rescan ();
       if (ask)
@@ -7738,8 +7756,11 @@ void MainWindow::nbmSetupAircraft ()
     });
   auto * ftActivityOpt = new QAction {tr ("FT8 Activity options…"), this};
   connect (ftActivityOpt, &QAction::triggered, this, [this] {nbmActivityOptions ();});
-  if (m_nbmFt8Menu) {m_nbmFt8Menu->addSeparator (); m_nbmFt8Menu->addAction (ftActivityAction); m_nbmFt8Menu->addAction (ftActivityOpt);}
-  else {ui->menuTools->addAction (ftActivityAction); ui->menuTools->addAction (ftActivityOpt);}
+  // IC8TEM-Claude (6/12, audit 3/12 IC8TEM: «rimuovere il doppione di menu»): nel menu resta una sola
+  // FT8 Activity, «Wednesday FT8 Activity», che guida anche il tabellone; la voce del tabellone resta
+  // come oggetto (stato e auto-mercoledi') ma non compare piu'. Restano le Opzioni.
+  if (m_nbmFt8Menu) {m_nbmFt8Menu->addAction (ftActivityOpt);}
+  else {ui->menuTools->addAction (ftActivityOpt);}
   // FT8 Activity e' l'evento del mercoledi': se all'avvio e' accesa ma oggi non e' mercoledi',
   // la spengo per oggi (senza salvare, cosi' torna attiva il prossimo mercoledi') e avviso con un popup.
   // Evita di restare bloccati a 1 slot nel Multi Answer un giorno qualsiasi (richiesta IC8TEM 3/12).
@@ -8944,7 +8965,13 @@ void MainWindow::nbmActivityCheckWindow ()
   m_settings->setValue ("NBM/Activity/On", false);
   if (m_nbmActCard) m_nbmActCard->setVisible (false);
   if (m_nbmActAct && m_nbmActAct->isChecked ()) {QSignalBlocker b {m_nbmActAct}; m_nbmActAct->setChecked (false);}
-  if (m_nbmFt8Activity && m_nbmFt8Activity->isChecked ()) m_nbmFt8Activity->setChecked (false);
+  // IC8TEM-Claude (6/12, difetto trovato in COMMIT-MANCANTI voce 15): setChecked non manda «triggered»,
+  // quindi nbmSetFt8Activity non ripartiva e restavano accesi il gia' lavorato dalla serata e NBM/Ft8Activity
+  if (m_nbmFt8Activity && m_nbmFt8Activity->isChecked ())
+    {
+      m_nbmFt8Activity->setChecked (false);
+      nbmSetFt8Activity (false, false);
+    }
   LOG_INFO ("FT8 Activity: fine orario, attivita' fermata");
   QMessageBox::information (this, tr ("FT8 Activity ended"), summary);
 }
