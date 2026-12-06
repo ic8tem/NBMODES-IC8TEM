@@ -1,6 +1,6 @@
 # NBMODES-IC8TEM – commit mancanti
 
-Elenco di tutti i commit ancora da fare, ricavato da `docs/REQUISITI-IC8TEM.md`. Ogni voce è stata confrontata con
+Elenco di tutti i commit ancora da fare (aggiornato 6/12 sera: voci 14, 15, 32, 35 fatte e 29, 46 in parte sul ramo `cloud-claude`; voci 50-51 dal tracker Excel), ricavato da `docs/REQUISITI-IC8TEM.md`. Ogni voce è stata confrontata con
 `git log --oneline -300` e con il codice. Base: commit **a7f89c534** (installatore 1.3.28), 6/12/2026.
 
 Come leggere i riferimenti:
@@ -35,8 +35,8 @@ codice) e quelle già fatte, tolte dall'elenco.
 | 11 | Reti neurali: registrazioni vere, apprendimento locale, segnare e non togliere, max 5% CPU | lunga | `widgets/NbmFalseDecode.*`, `lib/nbm_pingfeatures.*`, `widgets/NbmWideWatch.cpp`, `widgets/NbmG7.cpp`, `widgets/NbmResources.hpp` |
 | 12 | PSK Reporter come conferma delle decodifiche, allargato | media | `widgets/NbmApFilter.*`, `widgets/NbmApBenchmark.cpp`, `widgets/mainwindow_apfilter.cpp` |
 | 13 | Banda larga + TCI sullo stesso canale, con rete che osserva e corregge | lunga | `Audio/NbmSdrTci.cpp`, `Audio/NbmSdrInput.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmApplySdrConfig` |
-| 14 | Traduzioni delle stringhe nuove nelle 19 lingue straniere | media | `translations/wsjtx_*.ts`, `tools/update-translations.py` |
-| 15 | FT8 Activity: togliere il doppione e auto-mercoledì sul comando vero | breve | `widgets/mainwindow_nbmlayout.cpp` `nbmSetFt8Activity`/`nbmSetupAircraft`/`nbmActivityCheckWindow` |
+| 14 | ~~Traduzioni delle stringhe nuove nelle 19 lingue straniere~~ FATTA 6/12 (2af220b, cloud-claude) | media | `translations/wsjtx_*.ts`, `tools/update-translations.py` |
+| 15 | ~~FT8 Activity: togliere il doppione e auto-mercoledì sul comando vero~~ FATTA 6/12 (13dbbd3 + 32d089f) | breve | `widgets/mainwindow_nbmlayout.cpp` `nbmSetFt8Activity`/`nbmSetupAircraft`/`nbmActivityCheckWindow` |
 | 16 | Modi per regolamento applicati davvero + estratto ADIF del mercoledì | media | `widgets/mainwindow_nbmlayout.cpp` `nbmFirstRun`, `widgets/mainwindow.cpp` `set_mode`, `widgets/mainwindow_band.cpp` |
 | 17 | Pillola EME nelle bande (solo Q65/JT65, airscatter spento) | breve | `widgets/NbmStrips.cpp`, `widgets/mainwindow.cpp` (pillole), `widgets/mainwindow_nbmlayout.cpp` `nbmSetupAircraft` |
 | 18 | Linguetta Frequenze: mostra/nascondi bande come MSHV | media | `Configuration.cpp`, `models/FrequencyList.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmModeButtonsDialog` |
@@ -50,13 +50,13 @@ codice) e quelle già fatte, tolte dall'elenco.
 | 26 | F3 Tx Shift fino a ±999,999 MHz | breve | `widgets/astro.ui` `sbibShift`, `widgets/astro.cpp` `nominal_frequency` |
 | 27 | F4 collaudo automatico Echo/CFOM e Q65-60D | media | `tests/unit/echo/`, `tests/unit/q65/`, `tests/unit/common/test_operating_frequency.cpp` |
 | 28 | V1 impostazioni che non perdono chiavi (verifica) | breve | `widgets/NbmJtdx.cpp`, file dati NBM |
-| 29 | V2 controllo aggiornamenti come VU2CPL | breve | `widgets/NbmUpdater.cpp` |
+| 29 | V2 controllo aggiornamenti come VU2CPL — FATTA in parte 6/12 (1cdaedc): resta «build di sviluppo», da decidere | breve | `widgets/NbmUpdater.cpp` |
 | 30 | V4 errori di rete nel riquadro Stato, niente popup | media | `widgets/mainwindow.cpp` `networkError`, `Network/PSKReporter.*`, `widgets/mainwindow_nbmlayout.cpp` |
 | 31 | V5 riconnessione ogni 5 s e controllo dell'audio della scheda | media | `widgets/mainwindow_nbmlayout.cpp` `nbmRefreshStatusCard`, `widgets/mainwindow.cpp` `startSoundcardInputStream` |
-| 32 | V6 rotella sui campi solo dopo un clic | breve | `widgets/SettingsDialogLayout.cpp`, `Configuration.cpp` `register_settings_focus_page` |
+| 32 | ~~V6 rotella sui campi solo dopo un clic~~ FATTA 6/12 (7fed7bf + 32d089f) | breve | `widgets/SettingsDialogLayout.cpp`, `Configuration.cpp` `register_settings_focus_page` |
 | 33 | V7 righe nuove di serie aggiunte una volta sola | media | `models/FrequencyList.cpp`, `models/FrequencySuggestions.hpp`, `Configuration.cpp` |
 | 34 | V8 Club Log: stato DXCC, avvisi ATNO, desktop e Telegram | lunga | `widgets/NbmLogUpload.*`, `widgets/NbmKeychain.*` |
-| 35 | V10 prova WAE con IH9 e cty.dat vero | breve | `tests/unit/logbook/test_ad1c_cty.cpp` |
+| 35 | ~~V10 prova WAE con IH9 e cty.dat vero~~ FATTA 6/12 (1cdaedc) | breve | `tests/unit/logbook/test_ad1c_cty.cpp` |
 | 36 | V12 TCI robusto come JTDX-VU | lunga | `Transceiver/TCITransceiver.cpp`, `widgets/mainwindow.cpp` `handle_transceiver_failure` |
 | 37 | JTDX-2: filtro «nascondi il mio continente» | breve | `widgets/mainwindow_nbmlayout.cpp` `nbmFilterAccepts`, `logbook/NbmFilters.hpp` |
 | 38 | D4 verifica di decoder SD e superldpc | breve | `lib/ft8var/ft8bvar.f90`, `lib/superldpc/`, test nuovo |
@@ -67,10 +67,12 @@ codice) e quelle già fatte, tolte dall'elenco.
 | 43 | R9 IC-7610 Main+Sub insieme | lunga | `Audio/NbmSdrIcomD3xx.cpp`, `widgets/mainwindow_nbmlayout.cpp` `nbmSecondChannel` |
 | 44 | S3/S4/S6 + SpyServer/KiwiSDR: altre sorgenti SDR | lunga | `Audio/NbmSdrInput.*`, `CMake/Sources.cmake` |
 | 45 | L2a resto + L2b lingue extra (fino a 37) | lunga | `translations/`, `CMakeLists.txt` (LANGUAGES), `L10nLoader` |
-| 46 | L4 manuale in tutte le lingue | lunga | `doc/user_guide/` |
+| 46 | L4 manuale in tutte le lingue — italiano FATTO 6/12 (fd2c141, PDF + finestra Aiuto › Manuale NBMODES…); restano le altre lingue | lunga | `doc/user_guide/` |
 | 47 | Slider di potenza via CAT (in fondo alla coda) | media | `Transceiver/HamlibTransceiver.cpp`, `Transceiver/Transceiver.hpp`, `Configuration.cpp` |
 | 48 | Benchmark WAV di fine progetto | media | `tools/mshv_ms/`, banco `nbm_msk144_bench` |
 | 49 | Difetto MA: RR73 a log oltre gli slot trasmessi (prova XFAIL) | breve | `widgets/mainwindow_multianswer.cpp`, `widgets/NbmMaLogic.hpp` (in mano all'altra sessione) |
+| 50 | NB-smart: noise blanker «smart» stile Linrad SM5BSZ sul percorso SDR (dal tracker Excel 5/12) | media | `Audio/NbmSdrInput.*` (calibrazione con RSP1) |
+| 51 | IC-7300 IF: uscita IF 12 kHz dell'IC-7300 come sorgente I/Q, versione dedicata (dal tracker Excel 5/12) | media | `Audio/NbmSdrInput.*` (prova con la radio) |
 
 ---
 
