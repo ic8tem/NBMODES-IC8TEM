@@ -176,6 +176,7 @@
 #include "models/DecodeHighlightingModel.hpp"
 #include "Transceiver/NbmCatHealth.hpp"
 #include "widgets/NbmManualWindow.hpp"
+#include "widgets/NbmDecoderBench.hpp"
 
 namespace
 {
@@ -3314,6 +3315,17 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         win->activateWindow ();
       });
     ui->menuHelp->addAction (act);
+  }
+
+  // IC8TEM-Claude (6/12): Vista › Benchmark dei decoder FT8… (una riga a periodo: totale, passate beta8, SD, LDPC)
+  {
+    auto * act = new QAction {tr ("FT8 decoder benchmark…"), this};
+    act->setObjectName (QStringLiteral ("nbmActDecoderBench"));
+    act->setToolTip (tr ("For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)"));
+    connect (act, &QAction::triggered, this, [this] {
+        nbm::decoderBench::showWindow (this, m_config.writeable_data_dir ().absolutePath ());
+      });
+    ui->menuView->addAction (act);
   }
 
   // T1: misura delle risorse (Aiuto › Risorse, righe RISORSE nel log verboso ogni 5 minuti)
@@ -8834,6 +8846,11 @@ void MainWindow::nbmDecodeStatsLine (DecodedText const& d)
 
 void MainWindow::nbmDecodeStatsDone ()
 {
+  // IC8TEM-Claude (6/12, IC8TEM: «benchmark ... data e ora del periodo, banda, modo, decodifiche totali, delle
+  // tre passate di wsjtx 3.3.0 b8, da sd decoder, da ldpc»): una riga a periodo FT8 nel CSV e nel registro
+  if (!m_diskData)
+    nbm::decoderBench::record (m_config.temp_dir ().absolutePath (), m_config.writeable_data_dir ().absolutePath (),
+                               m_mode, nominalRxBand (), double (m_operatingFrequency.rx ()) / 1.e6);
   if (!m_nbmStatLabel || m_diskData) return;
   {
     // registro dettagliato (30/11): decodifiche per sistema, CPU e RAM del programma e del decoder

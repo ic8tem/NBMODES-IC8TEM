@@ -678,3 +678,10 @@ target_include_directories (test_nbm_version_compare PRIVATE ${CMAKE_SOURCE_DIR}
 target_link_libraries (test_nbm_version_compare Qt5::Test)
 add_test (NAME test_nbm_version_compare COMMAND test_nbm_version_compare)
 set_tests_properties (test_nbm_version_compare PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (6/12): benchmark dei decoder FT8 (riepilogo del decoder e riga CSV)
+add_executable (test_nbm_decoder_bench test_nbm_decoder_bench.cpp)
+target_include_directories (test_nbm_decoder_bench PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_decoder_bench Qt5::Test)
+add_test (NAME test_nbm_decoder_bench COMMAND test_nbm_decoder_bench)
+set_tests_properties (test_nbm_decoder_bench PROPERTIES TIMEOUT 30)

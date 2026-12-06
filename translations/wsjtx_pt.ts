@@ -15784,6 +15784,16 @@ Operação split desligada: transmissão recusada</translation>
         <source>NBMODES manual…</source>
         <translation>Manual do NBMODES…</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>FT8 decoder benchmark…</source>
+        <translation>Benchmark dos descodificadores FT8…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
+        <translation>Para cada período FT8: descodificações totais e quantas vieram das três passagens do WSJT-X beta8, do descodificador SD e do LDPC (superldpc, BP+OSD)</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -21937,6 +21947,119 @@ Escolha Repetir depois de fechar a outra instância.</translation>
         <location filename="../widgets/NbmCluster.cpp" line="105"/>
         <source>no server</source>
         <translation>sem servidor</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DecoderBench</name>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>FT8 decoder benchmark</source>
+        <translation>Benchmark dos descodificadores FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>Uma linha por período FT8: de onde veio cada descodificação. As três passagens do WSJT-X 3.3.0-beta8 só existem com o descodificador de um thread; SD, superldpc, BP+OSD e FT8S só com o multithread. «Outras» = recuperação de deriva, NB2, a7, a8.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>Date UTC</source>
+        <translation>Data UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>Time UTC</source>
+        <translation>Hora UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>Band</source>
+        <translation>Banda</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>MHz</source>
+        <translation>MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>Mode</source>
+        <translation>Modo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>Decoder</source>
+        <translation>Descodificador</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>Total</source>
+        <translation>Total</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>b8 pass 1</source>
+        <translation>b8 passagem 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>b8 pass 2</source>
+        <translation>b8 passagem 2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>b8 pass 3</source>
+        <translation>b8 passagem 3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>b8 total</source>
+        <translation>b8 total</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>SD</source>
+        <translation>SD</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>superldpc</source>
+        <translation>superldpc</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>BP+OSD</source>
+        <translation>BP+OSD</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>FT8S</source>
+        <translation>FT8S</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>Other</source>
+        <translation>Outras</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>Refresh</source>
+        <translation>Atualizar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>Open CSV</source>
+        <translation>Abrir o CSV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>%1 periods · %2</source>
+        <translation>%1 períodos · %2</translation>
     </message>
 </context>
 <context>

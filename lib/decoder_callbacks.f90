@@ -10,6 +10,7 @@ module decoder_callbacks
   use q65_decode
   use streaming_emit, only: streaming_emit_enabled, streaming_emit_decode, streaming_emit_flush
   use decoder_engine_types
+  use nbm_srcstat, only: nbm_src_note_total   ! IC8TEM-Claude (6/12): benchmark dei decoder
   use jt65_host_support, only: write_jt65_averages
   use, intrinsic :: iso_c_binding, only: c_ptr,c_null_ptr,c_char,c_null_char
 
@@ -96,6 +97,7 @@ contains
     integer, intent(in) :: nutc
     character(len=37), intent(in) :: msg
     real, intent(in) :: freq
+    call nbm_src_note_total(nutc)   ! IC8TEM-Claude (6/12): ogni riga FT8 emessa conta nel totale del benchmark
     if(nutc.ne.nbm_period_utc) then
        nbm_period_utc=nutc
        nbm_period_n=0

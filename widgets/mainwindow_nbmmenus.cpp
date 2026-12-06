@@ -188,7 +188,7 @@ void MainWindow::nbmMenuTree ()
                         sub ("nbmMenuArrangement"), ui->actionBand_Buttons, ui->actionVHF_UHF_Buttons,
                         act ("nbmActModeBandButtons"), SEP,
                         viewLook->menuAction (), ui->actionSWL_Mode, SEP,
-                        act ("nbmApBenchmarkAction")});
+                        act ("nbmApBenchmarkAction"), act ("nbmActDecoderBench")});
 
   // ---- Decodifica ----
   place (ui->menuParameters, {ui->actionUse_multithreaded_FT8_decoder, ui->menuFT8_threads->menuAction (),

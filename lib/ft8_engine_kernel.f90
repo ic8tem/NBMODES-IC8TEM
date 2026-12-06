@@ -17,6 +17,7 @@ module ft8_engine_kernel
   use decode_completion_module, only: decode_completion_result,reset_decode_completion, &
        set_decode_completion,write_decode_progress
   use sfrx_engine, only: sfrx_decode
+  use nbm_srcstat, only: nbm_src_write   ! IC8TEM-Claude (6/12): benchmark dei decoder
   use ft8_mod1, only : mycall12_0,         &
        mycall12_00,hiscall12_0,nmsg,odd,even,prepare_ft8_hint_history,nlasttx,          &
        begin_ft8_qso_attempt,suppress_ft8_qso_hints,mycalllen1,msgroot,msgrootlen,lapmyc,sumxdtt,avexdt,          &
@@ -595,6 +596,8 @@ contains
 
 
 800 ndecoded=my_ft8%decoded+my_ft8var%decodedvar
+  ! IC8TEM-Claude (6/12, benchmark dei decoder): riepilogo del periodo per la GUI (sovrascritto a ogni passata)
+  if(params%nmode.eq.8) call nbm_src_write(trim(temp_dir),params%nutc,params%nzhsym)
   if(params%lmultift8 .and. params%nmode.eq.8) then
      if(params%nzhsym.eq.41) ndec41=0
      if(params%nzhsym.eq.46) ndec46=ndecoded

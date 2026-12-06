@@ -18,6 +18,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
   use decode_completion_module, only : write_decode_progress
   use ft8_symbol_spectrum, only : ft8_symbol_spectra
   use ft8_bit_metrics, only : ft8_bit_marginals
+  use nbm_srcstat, only : nbm_last_sldpc   ! IC8TEM-Claude (6/12): benchmark dei decoder
   use ft8_fft32, only : fft32_first_eight
   use ft8var_waveform_generator, only : gen_ft8wavevar_samples
   use ft8_mod1, only : ft8_message_seen,ft8_lookup_call_dt,apsym,mcq,m73,       &
@@ -2151,8 +2152,10 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
               endif
            endif
            cw=0
+           nbm_last_sldpc=.false.   ! IC8TEM-Claude (6/12): benchmark, chi ha trovato questa parola di codice
            if(nbm_sldpc_mode().eq.1) then
              call nbm_sldpc_decode(llrz,apmask,message77,cw,nharderrors,dmin)
+             if(nharderrors.ge.0) nbm_last_sldpc=.true.
            else
            call bpdecode174_91var(llrz,apmask,max_iterations,message77,cw,        &
                 nharderrors,niterations)
@@ -2178,6 +2181,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
              if(nharderrors.lt.0 .and. nbm_sldpc_mode().eq.2) then
                dmin=0.0
                call nbm_sldpc_decode(llrz,apmask,message77,cw,nharderrors,dmin)
+               if(nharderrors.ge.0) nbm_last_sldpc=.true.
              endif
            endif
            

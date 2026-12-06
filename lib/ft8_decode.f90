@@ -1,5 +1,6 @@
 module ft8_decode
   use packjt77, only: pack77_state
+  use nbm_srcstat, only: nbm_src_note   ! IC8TEM-Claude (6/12): benchmark dei decoder (passate 1-3)
   use decoder_engine_types, only: ft8_signal_evidence
 
   integer, parameter, private :: MAX_EARLY=200,NPTS=15*12000,NSAVED_TONES=79
@@ -328,6 +329,7 @@ contains
               qual=1.0-(nharderrors+dmin)/60.0 ! scale qual to [0.0,1.0]
               if(emedelay.ne.0) xdt=xdt+2.0
               call this%callback(sync,nsnr,xdt,f1,msg37,iaptype,qual,evidence)
+              call nbm_src_note(min(ipass,3))   ! IC8TEM-Claude (6/12): passata 1, 2 o 3 di WSJT-X beta8
               call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
            endif
         endif

@@ -1,0 +1,154 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (6/12): benchmark dei decoder FT8 (vedi NbmDecoderBench.hpp).
+// Testi con QCoreApplication::translate («nbm::DecoderBench») scritti per intero, cosi' lupdate li vede.
+#include "NbmDecoderBench.hpp"
+
+#include <QCoreApplication>
+#include <QDateTime>
+#include <QDesktopServices>
+#include <QDialog>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QHBoxLayout>
+#include <QHeaderView>
+#include <QLabel>
+#include <QPushButton>
+#include <QTableWidget>
+#include <QTextStream>
+#include <QUrl>
+#include <QVector>
+#include <QVBoxLayout>
+
+#include "Logger.hpp"
+
+namespace
+{
+  // colonne numeriche del CSV dalla 7 (indice 6) in poi
+  int const kFirstNumber = 6;
+}
+
+namespace nbm
+{
+  namespace decoderBench
+  {
+    QString csvPath (QString const& dataDir)
+    {
+      return QDir {dataDir}.absoluteFilePath (QStringLiteral ("NBMODES-decoder-benchmark.csv"));
+    }
+
+    void record (QString const& tempDir, QString const& dataDir, QString const& mode, QString const& band, double dialMHz)
+    {
+      if (mode != QLatin1String ("FT8")) return;   // il decoder scrive il file solo in FT8
+      QFileInfo const info {QDir {tempDir}.absoluteFilePath (QStringLiteral ("nbm_ft8_sources.txt"))};
+      if (!info.exists ()) return;
+      // file vecchio (decoder di un altro periodo o fermo): non si registra
+      if (info.lastModified ().secsTo (QDateTime::currentDateTime ()) > 20) return;
+      QFile in {info.absoluteFilePath ()};
+      if (!in.open (QIODevice::ReadOnly | QIODevice::Text)) return;
+      Sources s;
+      if (!parse (QString::fromLatin1 (in.readLine ()), &s)) return;
+      if (s.nzhsym < 50) return;   // decodifica anticipata: si aspetta la finale del periodo
+
+      // una riga per periodo (una seconda decodifica dello stesso periodo non si ripete)
+      auto const nowUtc = QDateTime::currentDateTimeUtc ();
+      auto date = nowUtc.date ();
+      int const secOfDay = s.nutc / 10000 * 3600 + s.nutc / 100 % 100 * 60 + s.nutc % 100;
+      if (secOfDay > nowUtc.time ().msecsSinceStartOfDay () / 1000 + 600) date = date.addDays (-1);   // a cavallo della mezzanotte
+      auto const key = date.toString (Qt::ISODate) + QString::number (s.nutc);
+      static QString lastKey;
+      if (key == lastKey) return;
+      lastKey = key;
+
+      auto const line = csvLine (date.toString (Qt::ISODate), band, dialMHz, mode, s);
+      QFile out {csvPath (dataDir)};
+      bool const fresh = !out.exists () || out.size () == 0;
+      if (out.open (QIODevice::WriteOnly | QIODevice::Append | QIODevice::Text))
+        {
+          QTextStream ts {&out};
+          if (fresh) ts << csvHeader ().join (';') << '\n';
+          ts << line << '\n';
+        }
+      LOG_INFO ("BENCHMARK DECODER " << line.toStdString ());
+    }
+
+    void showWindow (QWidget * parent, QString const& dataDir)
+    {
+      auto * dlg = new QDialog {parent};
+      dlg->setAttribute (Qt::WA_DeleteOnClose);
+      dlg->setWindowTitle (QCoreApplication::translate ("nbm::DecoderBench", "FT8 decoder benchmark"));
+      dlg->resize (1000, 560);
+      auto * v = new QVBoxLayout {dlg};
+      auto * note = new QLabel {QCoreApplication::translate ("nbm::DecoderBench", "One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes "
+                                    "exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the "
+                                    "multithreaded decoder. «Other» = drift recovery, NB2, a7, a8."), dlg};
+      note->setWordWrap (true);
+      v->addWidget (note);
+      auto * table = new QTableWidget {dlg};
+      table->setEditTriggers (QAbstractItemView::NoEditTriggers);
+      table->setSelectionBehavior (QAbstractItemView::SelectRows);
+      table->verticalHeader ()->setVisible (false);
+      QStringList const heads {QCoreApplication::translate ("nbm::DecoderBench", "Date UTC"), QCoreApplication::translate ("nbm::DecoderBench", "Time UTC"), QCoreApplication::translate ("nbm::DecoderBench", "Band"), QCoreApplication::translate ("nbm::DecoderBench", "MHz"), QCoreApplication::translate ("nbm::DecoderBench", "Mode"), QCoreApplication::translate ("nbm::DecoderBench", "Decoder"),
+                               QCoreApplication::translate ("nbm::DecoderBench", "Total"), QCoreApplication::translate ("nbm::DecoderBench", "b8 pass 1"), QCoreApplication::translate ("nbm::DecoderBench", "b8 pass 2"), QCoreApplication::translate ("nbm::DecoderBench", "b8 pass 3"), QCoreApplication::translate ("nbm::DecoderBench", "b8 total"),
+                               QCoreApplication::translate ("nbm::DecoderBench", "SD"), QCoreApplication::translate ("nbm::DecoderBench", "superldpc"), QCoreApplication::translate ("nbm::DecoderBench", "BP+OSD"), QCoreApplication::translate ("nbm::DecoderBench", "FT8S"), QCoreApplication::translate ("nbm::DecoderBench", "Other")};
+      table->setColumnCount (heads.size ());
+      table->setHorizontalHeaderLabels (heads);
+      v->addWidget (table, 1);
+      auto * summary = new QLabel {dlg};
+      v->addWidget (summary);
+      auto * buttons = new QHBoxLayout;
+      auto * refresh = new QPushButton {QCoreApplication::translate ("nbm::DecoderBench", "Refresh"), dlg};
+      auto * openCsv = new QPushButton {QCoreApplication::translate ("nbm::DecoderBench", "Open CSV"), dlg};
+      auto * close = new QPushButton {QCoreApplication::translate ("nbm::DecoderBench", "Close"), dlg};
+      buttons->addWidget (refresh);
+      buttons->addWidget (openCsv);
+      buttons->addStretch (1);
+      buttons->addWidget (close);
+      v->addLayout (buttons);
+
+      auto const path = csvPath (dataDir);
+      auto load = [table, summary, path, heads] {
+          table->setRowCount (0);
+          QFile f {path};
+          QStringList rows;
+          if (f.open (QIODevice::ReadOnly | QIODevice::Text))
+            {
+              QTextStream ts {&f};
+              while (!ts.atEnd ())
+                {
+                  auto const l = ts.readLine ().trimmed ();
+                  if (!l.isEmpty () && !l.startsWith (QLatin1String ("data_utc"))) rows << l;
+                }
+            }
+          int const keep = 500;   // ultime righe: il file puo' crescere molto
+          if (rows.size () > keep) rows = rows.mid (rows.size () - keep);
+          QVector<qint64> sums (heads.size (), 0);
+          table->setRowCount (rows.size ());
+          for (int r = 0; r < rows.size (); ++r)
+            {
+              int const row = rows.size () - 1 - r;   // il periodo piu' recente in alto
+              auto const cols = rows[r].split (';');
+              for (int c = 0; c < heads.size () && c < cols.size (); ++c)
+                {
+                  auto * item = new QTableWidgetItem {cols[c]};
+                  if (c >= kFirstNumber)
+                    {
+                      item->setTextAlignment (Qt::AlignRight | Qt::AlignVCenter);
+                      sums[c] += cols[c].toLongLong ();
+                    }
+                  table->setItem (row, c, item);
+                }
+            }
+          table->resizeColumnsToContents ();
+          QStringList parts;
+          for (int c = kFirstNumber; c < heads.size (); ++c) parts << QStringLiteral ("%1 %2").arg (heads[c]).arg (sums[c]);
+          summary->setText (QCoreApplication::translate ("nbm::DecoderBench", "%1 periods · %2").arg (rows.size ()).arg (parts.join (QStringLiteral (" · "))));
+        };
+      load ();
+      QObject::connect (refresh, &QPushButton::clicked, dlg, load);
+      QObject::connect (openCsv, &QPushButton::clicked, dlg, [path] {QDesktopServices::openUrl (QUrl::fromLocalFile (path));});
+      QObject::connect (close, &QPushButton::clicked, dlg, &QDialog::close);
+      dlg->show ();
+    }
+  }
+}

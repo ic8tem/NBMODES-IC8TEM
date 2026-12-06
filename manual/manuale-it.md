@@ -394,6 +394,24 @@ Ogni versione di collaudo scrive il registro dettagliato `NBMODES-verbose.log` n
 
 **Aiuto › Aggiornamenti automatici…**: NBMODES controlla GitHub ogni 30 minuti (dopo un errore di rete riprova dopo un'ora) e scarica in silenzio la versione nuova. Si installa da sola solo a stazione ferma: niente TX, Abilita TX spento e nessuna finestra aperta per almeno 2 minuti. Poi NBMODES si riavvia con la stessa radio.
 
+## Benchmark dei decoder FT8
+
+**Vista › Benchmark dei decoder FT8…** mostra, per ogni periodo FT8, da dove viene ogni decodifica:
+
+| Colonna | Significato |
+|---|---|
+| Data e ora UTC, banda, MHz, modo | il periodo |
+| Decoder | *beta8* (decoder a un thread) o *multithread* |
+| Totale | tutte le righe del periodo |
+| b8 passata 1, 2, 3 e b8 totale | le tre passate del decoder FT8 di WSJT-X 3.3.0-beta8 |
+| SD | il decoder SD del multithread |
+| superldpc | l'LDPC di Decodium, quando BP e OSD non bastano |
+| BP+OSD | l'LDPC normale del multithread |
+| FT8S | il decoder FT8S del multithread |
+| Altre | recupero del drift, NB2, a7, a8 |
+
+Le passate di beta8 esistono solo col decoder a un thread; SD, superldpc, BP+OSD e FT8S solo col multithread. In fondo alla finestra ci sono i totali. Gli stessi dati vanno nel file **NBMODES-decoder-benchmark.csv** (accanto ad ALL.TXT, si apre con Excel o LibreOffice) e nel registro dettagliato (righe `BENCHMARK DECODER`). Le decodifiche della fase tardiva non sono contate qui: hanno le loro righe `FASE TARDIVA`.
+
 ## JTDX in parallelo
 
 **Strumenti › Prove e confronti › JTDX in parallelo (confronto)**: apre JTDX senza CAT né PTT sullo stesso audio e confronta le decodifiche periodo per periodo. Alla chiusura tutto torna come prima.

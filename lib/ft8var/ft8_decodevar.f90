@@ -1,5 +1,6 @@
 module ft8_decodevar
   use packjt77, only: pack77_state
+  use nbm_srcstat, only: nbm_src_note,nbm_last_sldpc,NBM_SRC_LDPC,NBM_SRC_SLDPC,NBM_SRC_SD,NBM_SRC_S
   use decoder_engine_types, only: ft8_signal_evidence
   use ft8var_work_types
 
@@ -226,6 +227,7 @@ contains
           msg37=''
           i3=16
           n3=16
+          nbm_last_sldpc=.false.   ! IC8TEM-Claude (6/12): benchmark (ft8bvar lo accende se decide superldpc)
 
           call ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,      &
                napwid,lsubtract,tmpcqdec,tmpmyc,nagainfil,iaptype,f1,xdt,      &
@@ -297,6 +299,16 @@ contains
                       msg26=msg37(1:37) !ft8md was 1:26
                       if(associated(this%callback)) then
                          call this%callback(nsnr,xdt,f1,msg26,iaptype2,qual,evidence)
+                         ! IC8TEM-Claude (6/12, benchmark dei decoder): da quale decoder viene la riga
+                         if(lft8sd) then
+                            call nbm_src_note(NBM_SRC_SD)
+                         else if(lft8s) then
+                            call nbm_src_note(NBM_SRC_S)
+                         else if(nbm_last_sldpc) then
+                            call nbm_src_note(NBM_SRC_SLDPC)
+                         else
+                            call nbm_src_note(NBM_SRC_LDPC)
+                         endif
                       endif
                    endif
 

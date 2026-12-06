@@ -199,8 +199,12 @@ class="toc-section-number">17.3</span> Risorse</a></li>
 <li><a href="#aggiornamenti-automatici"
 id="toc-aggiornamenti-automatici"><span
 class="toc-section-number">17.4</span> Aggiornamenti automatici</a></li>
+<li><a href="#benchmark-dei-decoder-ft8"
+id="toc-benchmark-dei-decoder-ft8"><span
+class="toc-section-number">17.5</span> Benchmark dei decoder
+FT8</a></li>
 <li><a href="#jtdx-in-parallelo" id="toc-jtdx-in-parallelo"><span
-class="toc-section-number">17.5</span> JTDX in parallelo</a></li>
+class="toc-section-number">17.6</span> JTDX in parallelo</a></li>
 </ul></li>
 <li><a href="#problemi-frequenti" id="toc-problemi-frequenti"><span
 class="toc-section-number">18</span> Problemi frequenti</a></li>
@@ -908,8 +912,69 @@ GitHub ogni 30 minuti (dopo un errore di rete riprova dopo un’ora) e
 scarica in silenzio la versione nuova. Si installa da sola solo a
 stazione ferma: niente TX, Abilita TX spento e nessuna finestra aperta
 per almeno 2 minuti. Poi NBMODES si riavvia con la stessa radio.</p>
+<h2 id="benchmark-dei-decoder-ft8"><a name="benchmark-dei-decoder-ft8"></a><span
+class="header-section-number">17.5</span> Benchmark dei decoder FT8</h2>
+<p><strong>Vista › Benchmark dei decoder FT8…</strong> mostra, per ogni
+periodo FT8, da dove viene ogni decodifica:</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Colonna</th>
+<th>Significato</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data e ora UTC, banda, MHz, modo</td>
+<td>il periodo</td>
+</tr>
+<tr class="even">
+<td>Decoder</td>
+<td><em>beta8</em> (decoder a un thread) o <em>multithread</em></td>
+</tr>
+<tr class="odd">
+<td>Totale</td>
+<td>tutte le righe del periodo</td>
+</tr>
+<tr class="even">
+<td>b8 passata 1, 2, 3 e b8 totale</td>
+<td>le tre passate del decoder FT8 di WSJT-X 3.3.0-beta8</td>
+</tr>
+<tr class="odd">
+<td>SD</td>
+<td>il decoder SD del multithread</td>
+</tr>
+<tr class="even">
+<td>superldpc</td>
+<td>l’LDPC di Decodium, quando BP e OSD non bastano</td>
+</tr>
+<tr class="odd">
+<td>BP+OSD</td>
+<td>l’LDPC normale del multithread</td>
+</tr>
+<tr class="even">
+<td>FT8S</td>
+<td>il decoder FT8S del multithread</td>
+</tr>
+<tr class="odd">
+<td>Altre</td>
+<td>recupero del drift, NB2, a7, a8</td>
+</tr>
+</tbody>
+</table>
+<p>Le passate di beta8 esistono solo col decoder a un thread; SD,
+superldpc, BP+OSD e FT8S solo col multithread. In fondo alla finestra ci
+sono i totali. Gli stessi dati vanno nel file
+<strong>NBMODES-decoder-benchmark.csv</strong> (accanto ad ALL.TXT, si
+apre con Excel o LibreOffice) e nel registro dettagliato (righe
+<code>BENCHMARK DECODER</code>). Le decodifiche della fase tardiva non
+sono contate qui: hanno le loro righe <code>FASE TARDIVA</code>.</p>
 <h2 id="jtdx-in-parallelo"><a name="jtdx-in-parallelo"></a><span
-class="header-section-number">17.5</span> JTDX in parallelo</h2>
+class="header-section-number">17.6</span> JTDX in parallelo</h2>
 <p><strong>Strumenti › Prove e confronti › JTDX in parallelo
 (confronto)</strong>: apre JTDX senza CAT né PTT sullo stesso audio e
 confronta le decodifiche periodo per periodo. Alla chiusura tutto torna
