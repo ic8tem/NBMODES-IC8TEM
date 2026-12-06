@@ -23318,6 +23318,36 @@ Choose Retry after closing the other instance.</source>
         <source>waiting for audio (MSK144, monitor on)</source>
         <translation>ожидание звука (MSK144, монитор включён)</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Double click: decode this ping (narrow window) · right click: narrow or double window</source>
+        <translation>Двойной щелчок: декодировать этот пинг (узкое окно) · правый щелчок: узкое или двойное окно</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Decode this ping (narrow window)</source>
+        <translation>Декодировать этот пинг (узкое окно)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Decode this ping (double window)</source>
+        <translation>Декодировать этот пинг (двойное окно)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>(not decoded) · double click to decode</source>
+        <translation>(не декодирован) · двойной щелчок для декодирования</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length; — = ping not decoded</source>
+        <translation>номер Dec соответствует красной линии на спектре; столбец ms — длительность пинга; — = пинг не декодирован</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
+        <translation>Сеанс: периодов с пингами %1 · пингов %2, декодировано %3 (%4%) · строк %5 · в среднем %6 мс, самый длинный %7 мс · лучший +%8 дБ</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

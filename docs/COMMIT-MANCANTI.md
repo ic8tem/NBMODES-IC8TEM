@@ -277,7 +277,8 @@ codice) e quelle già fatte, tolte dall'elenco.
   - **(b)** in un QSO random, rinunciare dopo N minuti senza ping del corrispondente (10 di serie, regolabile) — FATTA 6/12 (cloud-claude: `NBM/MsGiveUpMin`, Impostazioni › Generale accanto a «Ripetizioni, poi CQ»; vale
     in tutti i modi MS con Auto acceso mentre si chiama il DX, non col CQ);
   - **(c)** doppia passata WSJT-X + MSHV scelta da sola in base alla velocità del PC;
-  - **(d)** nel display MS anche i ping non decodificati e la statistica della sessione;
+  - **(d)** nel display MS anche i ping non decodificati e la statistica della sessione — FATTA 6/12 (cloud-claude:
+    elenco con righe «—» per i ping non decodificati, doppio clic/tasto destro per decodificarli, `widgets/NbmPingStats.hpp`);
   - **(e)** garantire che nessuna media fra ping o fra periodi entri mai in gioco.
 - **Dove intervenire**:
   - (a) `widgets/mainwindow.cpp` `fastSink` (~3422, oggi `save_wave_file` dell'intero periodo); spezzoni da

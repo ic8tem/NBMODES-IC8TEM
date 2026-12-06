@@ -24276,6 +24276,36 @@ WSJT-X がクラッシュした、または再起動できない場合は「ロ�
         <source>waiting for audio (MSK144, monitor on)</source>
         <translation>オーディオ待ち(MSK144、モニターオン)</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Double click: decode this ping (narrow window) · right click: narrow or double window</source>
+        <translation>ダブルクリック: このピングをデコード (狭い窓) · 右クリック: 狭い窓または倍の窓</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Decode this ping (narrow window)</source>
+        <translation>このピングをデコード (狭い窓)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Decode this ping (double window)</source>
+        <translation>このピングをデコード (倍の窓)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>(not decoded) · double click to decode</source>
+        <translation>(未デコード) · ダブルクリックでデコード</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length; — = ping not decoded</source>
+        <translation>Dec 番号はスペクトル上の赤線に対応します。ms 列はピングの長さです。— = 未デコードのピング</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
+        <translation>セッション: ピングのある周期 %1 · ピング %2、デコード %3 (%4%) · %5 行 · 平均 %6 ms、最長 %7 ms · 最良 +%8 dB</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

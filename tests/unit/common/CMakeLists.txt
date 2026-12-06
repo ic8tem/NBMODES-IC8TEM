@@ -706,3 +706,10 @@ target_include_directories (test_nbm_ping_wav PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_ping_wav Qt5::Test)
 add_test (NAME test_nbm_ping_wav COMMAND test_nbm_ping_wav)
 set_tests_properties (test_nbm_ping_wav PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (6/12, voce 9d): ping del periodo MS e statistica della sessione
+add_executable (test_nbm_ping_stats test_nbm_ping_stats.cpp)
+target_include_directories (test_nbm_ping_stats PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_ping_stats Qt5::Test)
+add_test (NAME test_nbm_ping_stats COMMAND test_nbm_ping_stats)
+set_tests_properties (test_nbm_ping_stats PROPERTIES TIMEOUT 30)

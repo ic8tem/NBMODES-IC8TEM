@@ -24415,6 +24415,36 @@ Vælg Prøv igen efter at have lukket den anden instans.</translation>
         <source>waiting for audio (MSK144, monitor on)</source>
         <translation>venter på lyd (MSK144, monitor slået til)</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Double click: decode this ping (narrow window) · right click: narrow or double window</source>
+        <translation>Dobbeltklik: dekod dette ping (smalt vindue) · højreklik: smalt eller dobbelt vindue</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Decode this ping (narrow window)</source>
+        <translation>Dekod dette ping (smalt vindue)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Decode this ping (double window)</source>
+        <translation>Dekod dette ping (dobbelt vindue)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>(not decoded) · double click to decode</source>
+        <translation>(ikke dekodet) · dobbeltklik for at dekode</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length; — = ping not decoded</source>
+        <translation>Dec-nummeret svarer til den røde linje på spektret; kolonnen ms er pingets længde; — = ping ikke dekodet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
+        <translation>Session: %1 perioder med ping · %2 ping, %3 dekodet (%4%) · %5 linjer · gennemsnit %6 ms, længste %7 ms · bedste +%8 dB</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

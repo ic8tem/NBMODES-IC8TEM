@@ -25213,6 +25213,36 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
         <source>Reception and transmission with the MSHV decoder and generator (LZ2HV); the radio stays on the MSK144 frequency settings</source>
         <translation>Ricezione e trasmissione con decoder e generatore di MSHV (LZ2HV); la radio resta sulle impostazioni di frequenza di MSK144</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Double click: decode this ping (narrow window) · right click: narrow or double window</source>
+        <translation>Doppio clic: decodifica questo ping (finestra stretta) · tasto destro: finestra stretta o doppia</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Decode this ping (narrow window)</source>
+        <translation>Decodifica questo ping (finestra stretta)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Decode this ping (double window)</source>
+        <translation>Decodifica questo ping (finestra doppia)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>(not decoded) · double click to decode</source>
+        <translation>(non decodificato) · doppio clic per decodificare</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length; — = ping not decoded</source>
+        <translation>il numero Dec corrisponde alla linea rossa sullo spettro; la colonna ms è la durata del ping; — = ping non decodificato</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
+        <translation>Sessione: %1 periodi con ping · %2 ping, %3 decodificati (%4%) · %5 righe · media %6 ms, il più lungo %7 ms · migliore +%8 dB</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

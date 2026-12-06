@@ -23586,6 +23586,36 @@ Nach dem Schließen der anderen Instanz Wiederholen wählen.</translation>
         <source>waiting for audio (MSK144, monitor on)</source>
         <translation>warte auf Audio (MSK144, Monitor ein)</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Double click: decode this ping (narrow window) · right click: narrow or double window</source>
+        <translation>Doppelklick: diesen Ping dekodieren (schmales Fenster) · Rechtsklick: schmales oder doppeltes Fenster</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Decode this ping (narrow window)</source>
+        <translation>Diesen Ping dekodieren (schmales Fenster)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Decode this ping (double window)</source>
+        <translation>Diesen Ping dekodieren (doppeltes Fenster)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>(not decoded) · double click to decode</source>
+        <translation>(nicht dekodiert) · Doppelklick zum Dekodieren</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length; — = ping not decoded</source>
+        <translation>die Dec-Nummer entspricht der roten Linie im Spektrum; die Spalte ms ist die Pinglänge; — = Ping nicht dekodiert</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
+        <translation>Sitzung: %1 Perioden mit Pings · %2 Pings, %3 dekodiert (%4%) · %5 Zeilen · Mittel %6 ms, längster %7 ms · bester +%8 dB</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

@@ -11,9 +11,11 @@
 #include <QPointer>
 #include <QVector>
 #include <QWidget>
+#include "widgets/NbmPingStats.hpp"   // IC8TEM-Claude (6/12, voce 9d)
 
 class QLabel;
-class QPlainTextEdit;
+class QListWidget;
+class QListWidgetItem;
 class QPushButton;
 class QCheckBox;
 
@@ -43,6 +45,10 @@ namespace nbm
     struct Auto {double t0, t1; int cls; float p;};
     QList<Auto> autoZones;       // N1: zone riconosciute dalla rete
     float noiseDb {0.f};
+    // IC8TEM-Claude (6/12, voce 9d): tutti i ping del periodo sopra il rumore (anche non decodificati),
+    // ricalcolati al piu' una volta al secondo mentre il periodo cresce
+    QVector<PingSeg> segs;
+    int segColumns {-1};
     void clear ();
   };
 
@@ -91,7 +97,15 @@ namespace nbm
     PingPanel * full_;
     QLabel * fullTitle_;
     QLabel * zoomTitle_;
-    QPlainTextEdit * list_;
+    QListWidget * list_;
+    QLabel * stats_;
+    // IC8TEM-Claude (6/12, voce 9d): statistica della sessione (periodi gia' chiusi) e ping del periodo
+    PingSessionStats session_;
+    void updateSegs (PingPeriod & p) const;
+    void accountPeriod (PingPeriod & p);
+    void listPick (QListWidgetItem * it, bool wide, bool force);
+    QString listSig_;
+    void refreshStats ();
     QPushButton * periodBtn_;
     QCheckBox * zap_;
     QCheckBox * nb_;

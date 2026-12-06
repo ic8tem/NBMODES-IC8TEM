@@ -12,7 +12,11 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPainterPath>
-#include <QPlainTextEdit>
+#include <QListWidget>
+#include <QScrollBar>
+#include <QColor>
+#include <QPointF>
+#include <QMenu>
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QSignalBlocker>
@@ -70,6 +74,8 @@ namespace nbm
     columns = 0;
     decodes.clear ();
     noiseDb = 0.f;
+    segs.clear ();
+    segColumns = -1;
   }
 
   // ---------------------------------------------------------------- pannello (ingrandimento o periodo intero)
@@ -309,11 +315,30 @@ namespace nbm
     cols->setObjectName ("nbmMuted");
     lh->addWidget (cols);
     v->addLayout (lh);
-    list_ = new QPlainTextEdit {this};
-    list_->setReadOnly (true);
+    // IC8TEM-Claude (6/12, voce 9d): elenco di tutti i ping del periodo, decodificati e no. Doppio clic = decodifica
+    // la zona (finestra stretta), tasto destro = finestra stretta o doppia; sulle righe decodificate il doppio
+    // clic ingrandisce il ping
+    list_ = new QListWidget {this};
     list_->setFont (QFontDatabase::systemFont (QFontDatabase::FixedFont));
     list_->setMaximumHeight (150);
+    list_->setToolTip (tr ("Double click: decode this ping (narrow window) · right click: narrow or double window"));
+    list_->setContextMenuPolicy (Qt::CustomContextMenu);
+    connect (list_, &QListWidget::itemDoubleClicked, this, [this] (QListWidgetItem * it) {listPick (it, false, false);});
+    connect (list_, &QWidget::customContextMenuRequested, this, [this] (QPoint const& pos) {
+        auto * it = list_->itemAt (pos);
+        if (!it || it->data (Qt::UserRole).isNull ()) return;
+        QMenu m {this};
+        auto * narrow = m.addAction (tr ("Decode this ping (narrow window)"));
+        auto * wide = m.addAction (tr ("Decode this ping (double window)"));
+        auto * chosen = m.exec (list_->viewport ()->mapToGlobal (pos));
+        if (chosen == narrow) listPick (it, false, true);
+        else if (chosen == wide) listPick (it, true, true);
+      });
     v->addWidget (list_);
+    stats_ = new QLabel {this};
+    stats_->setObjectName ("nbmMuted");
+    stats_->setWordWrap (true);
+    v->addWidget (stats_);
     refreshList ();
   }
 
@@ -396,6 +421,9 @@ namespace nbm
           {
             if (auto_->isChecked ()) runAuto (current_);
             Q_EMIT periodCompleted (current_);
+            // IC8TEM-Claude (6/12, voce 9d): il periodo che esce del tutto (le righe della doppia passata e dei
+            // clic arrivano anche dopo la sua fine) entra nella statistica della sessione
+            accountPeriod (previous_);
             previous_ = current_;
             if (!showPrevious_) selT0_ = selT1_ = -1;
           }
@@ -414,6 +442,8 @@ namespace nbm
     lastK_ = k;
     compute (current_, n);
     if (!showPrevious_ && isVisible ()) {zoom_->update (); full_->update ();}
+    // IC8TEM-Claude (6/12, voce 9d): i ping nuovi del periodo compaiono nell'elenco (al piu' una volta al secondo)
+    if (isVisible () && current_.columns - current_.segColumns >= 100) refreshList ();
   }
 
   void PingDisplay::compute (PingPeriod & p, int upTo)
@@ -518,12 +548,108 @@ namespace nbm
       zoomTitle_->setText (QString {"<b>%1</b> · %2"}.arg (tr ("Selected ping"), tr ("click on a ping below")));
     fullTitle_->setText (QString {"<b>%1</b> · %2 · 0–%3 s%4"}.arg (tr ("Whole period"), per.utc.isEmpty () ? "—" : per.utc)
                          .arg (T, 0, 'f', 0).arg (showPrevious_ ? QString {" · "} + tr ("previous") : QString {}));
-    QStringList rows;
+    // IC8TEM-Claude (6/12, voce 9d): righe in ordine di tempo, decodifiche e ping non decodificati insieme
+    updateSegs (const_cast<PingPeriod &> (per));
+    struct Row {double t; QString text; double t0; double t1; bool decoded;};
+    QVector<Row> rows;
+    QVector<double> times;
+    for (auto const& d : per.decodes) times << d.t;
     for (auto const& d : per.decodes)
-      rows << QString {"%1  %2  %3  %4  %5  %6  %7%8"}.arg (d.number, -2).arg (d.utc).arg (d.t, 5, 'f', 1)
-                .arg (QString::asprintf ("%+d", d.snr), 4).arg (d.durationMs, 5).arg (d.df, 5).arg (d.message)
-                .arg (d.picked ? QString {"   ← "} + tr ("click") : QString {});
-    rows << QString {"<span>%1</span>"}.arg (tr ("the Dec number matches the red line on the spectrum; the ms column is the ping length"));
-    list_->setPlainText (rows.join ('\n').remove ("<span>").remove ("</span>"));
+      rows << Row {d.t, QString {"%1  %2  %3  %4  %5  %6  %7%8"}.arg (d.number, -2).arg (d.utc).arg (d.t, 5, 'f', 1)
+                         .arg (QString::asprintf ("%+d", d.snr), 4).arg (d.durationMs, 5).arg (d.df, 5).arg (d.message)
+                         .arg (d.picked ? QString {"   ← "} + tr ("click") : QString {}),
+                   std::max (0.0, d.t - 0.6), std::min (T, d.t + 1.2), true};
+    for (auto const& g : per.segs)
+      if (!pingDecoded (g, times))
+        rows << Row {g.t0, QString {"%1  %2  %3  %4  %5  %6  %7"}.arg (QStringLiteral ("—"), -2).arg (per.utc)
+                             .arg (g.t0, 5, 'f', 1).arg (QString::asprintf ("%+.0f", g.peakDb), 4)
+                             .arg (int ((g.t1 - g.t0) * 1000.0 + 0.5), 5).arg (int (g.freqHz + 0.5), 5)
+                             .arg (tr ("(not decoded) · double click to decode")),
+                     std::max (0.0, g.t0 - 0.1), std::min (T, g.t1 + 0.1), false};
+    std::stable_sort (rows.begin (), rows.end (), [] (Row const& a, Row const& b) {return a.t < b.t;});
+    // si rifa' l'elenco solo se cambia (si aggiorna ogni secondo: non deve perdere la riga scelta)
+    QString sig;
+    for (auto const& r : rows) sig += r.text + '\n';
+    if (sig == listSig_) {refreshStats (); return;}
+    listSig_ = sig;
+    int const keep = list_->verticalScrollBar () ? list_->verticalScrollBar ()->value () : 0;
+    list_->clear ();
+    for (auto const& r : rows)
+      {
+        auto * it = new QListWidgetItem {r.text, list_};
+        it->setData (Qt::UserRole, QPointF {r.t0, r.t1});
+        it->setData (Qt::UserRole + 1, r.decoded);
+        if (!r.decoded) it->setForeground (QColor {0x9a, 0xa4, 0xb4});
+      }
+    auto * hint = new QListWidgetItem {tr ("the Dec number matches the red line on the spectrum; the ms column is the ping length; — = ping not decoded"), list_};
+    hint->setForeground (QColor {0x9a, 0xa4, 0xb4});
+    if (list_->verticalScrollBar ()) list_->verticalScrollBar ()->setValue (keep);
+    refreshStats ();
+  }
+
+  // IC8TEM-Claude (6/12, voce 9d): ping del periodo sopra il rumore (stessa ricerca della rete N1, soglia 4 dB);
+  // mentre il periodo cresce si rifa' al piu' una volta al secondo (100 colonne da 10 ms)
+  void PingDisplay::updateSegs (PingPeriod & p) const
+  {
+    if (p.samples.isEmpty ()) {p.segs.clear (); return;}
+    if (p.segColumns >= 0 && p.columns - p.segColumns < 100) return;
+    p.segs.clear ();
+    for (auto const& g : pingSegments (p.samples.constData (), p.samples.size (), 4.0))
+      p.segs << PingSeg {g.t0, g.t1, g.peakDb, g.freqHz};
+    p.segColumns = p.columns;
+  }
+
+  void PingDisplay::accountPeriod (PingPeriod & p)
+  {
+    if (p.samples.isEmpty ()) return;
+    p.segColumns = -1;   // il periodo e' completo: ricerca definitiva
+    updateSegs (p);
+    QVector<double> times;
+    for (auto const& d : p.decodes) times << d.t;
+    session_.addPeriod (p.segs, times);
+  }
+
+  void PingDisplay::listPick (QListWidgetItem * it, bool wide, bool force)
+  {
+    if (!it) return;
+    auto const v = it->data (Qt::UserRole);
+    if (v.isNull ()) return;
+    QPointF const r = v.toPointF ();
+    // sulle righe gia' decodificate il doppio clic ingrandisce soltanto; il menu del tasto destro decodifica sempre
+    if (it->data (Qt::UserRole + 1).toBool () && !force)
+      {
+        selT0_ = r.x ();
+        selT1_ = r.y ();
+        selWide_ = false;
+        refreshList ();
+        zoom_->update ();
+        full_->update ();
+        return;
+      }
+    select (r.x (), r.y (), wide);
+  }
+
+  void PingDisplay::refreshStats ()
+  {
+    if (!stats_) return;
+    // la sessione chiusa piu' il periodo mostrato sotto (ancora aperto)
+    PingSessionStats st = session_;
+    {
+      auto & cur = const_cast<PingPeriod &> (current_);
+      updateSegs (cur);
+      QVector<double> times;
+      for (auto const& d : cur.decodes) times << d.t;
+      st.addPeriod (cur.segs, times);
+    }
+    {
+      auto & prev = const_cast<PingPeriod &> (previous_);
+      updateSegs (prev);
+      QVector<double> times;
+      for (auto const& d : prev.decodes) times << d.t;
+      st.addPeriod (prev.segs, times);
+    }
+    stats_->setText (tr ("Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB")
+                     .arg (st.periods).arg (st.pings).arg (st.decodedPings).arg (st.percentDecoded ())
+                     .arg (st.decodes).arg (st.averageMs ()).arg (st.longestMs).arg (st.bestDb, 0, 'f', 0));
   }
 }

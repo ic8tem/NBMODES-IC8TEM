@@ -23281,6 +23281,36 @@ A másik példány bezárása után válassza az Újra lehetőséget.</translati
         <source>waiting for audio (MSK144, monitor on)</source>
         <translation>várakozás hangra (MSK144, monitor bekapcsolva)</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Double click: decode this ping (narrow window) · right click: narrow or double window</source>
+        <translation>Dupla kattintás: ennek a pingnek a dekódolása (keskeny ablak) · jobb kattintás: keskeny vagy dupla ablak</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Decode this ping (narrow window)</source>
+        <translation>Ennek a pingnek a dekódolása (keskeny ablak)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Decode this ping (double window)</source>
+        <translation>Ennek a pingnek a dekódolása (dupla ablak)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>(not decoded) · double click to decode</source>
+        <translation>(nincs dekódolva) · dupla kattintás a dekódoláshoz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length; — = ping not decoded</source>
+        <translation>a Dec szám a spektrum piros vonalának felel meg; az ms oszlop a ping hossza; — = nem dekódolt ping</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
+        <translation>Munkamenet: %1 periódus pinggel · %2 ping, %3 dekódolva (%4%) · %5 sor · átlag %6 ms, leghosszabb %7 ms · legjobb +%8 dB</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

@@ -23565,6 +23565,36 @@ Trieu Torna-ho a provar després de tancar l&apos;altra instància.</translation
         <source>waiting for audio (MSK144, monitor on)</source>
         <translation>esperant àudio (MSK144, monitor activat)</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Double click: decode this ping (narrow window) · right click: narrow or double window</source>
+        <translation>Doble clic: descodifica aquest ping (finestra estreta) · botó dret: finestra estreta o doble</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Decode this ping (narrow window)</source>
+        <translation>Descodifica aquest ping (finestra estreta)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Decode this ping (double window)</source>
+        <translation>Descodifica aquest ping (finestra doble)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>(not decoded) · double click to decode</source>
+        <translation>(no descodificat) · doble clic per descodificar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length; — = ping not decoded</source>
+        <translation>el número Dec correspon a la línia vermella de l&apos;espectre; la columna ms és la durada del ping; — = ping no descodificat</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
+        <translation>Sessió: %1 períodes amb pings · %2 pings, %3 descodificats (%4%) · %5 línies · mitjana %6 ms, el més llarg %7 ms · millor +%8 dB</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

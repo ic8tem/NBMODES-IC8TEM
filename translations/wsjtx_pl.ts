@@ -23680,6 +23680,36 @@ Po zamknięciu drugiej instancji wybierz Ponów.</translation>
         <source>waiting for audio (MSK144, monitor on)</source>
         <translation>czekam na audio (MSK144, monitor włączony)</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Double click: decode this ping (narrow window) · right click: narrow or double window</source>
+        <translation>Dwuklik: dekoduj ten ping (wąskie okno) · prawy klik: wąskie lub podwójne okno</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Decode this ping (narrow window)</source>
+        <translation>Dekoduj ten ping (wąskie okno)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Decode this ping (double window)</source>
+        <translation>Dekoduj ten ping (podwójne okno)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>(not decoded) · double click to decode</source>
+        <translation>(niezdekodowany) · dwuklik, aby zdekodować</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length; — = ping not decoded</source>
+        <translation>numer Dec odpowiada czerwonej linii na widmie; kolumna ms to długość pingu; — = ping niezdekodowany</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
+        <translation>Sesja: %1 okresów z pingami · %2 pingów, %3 zdekodowanych (%4%) · %5 linii · średnio %6 ms, najdłuższy %7 ms · najlepszy +%8 dB</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

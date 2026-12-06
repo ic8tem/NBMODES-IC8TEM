@@ -288,7 +288,8 @@ For the **ft8activity.it** evening: **Accessories › FT8/FT4 › Wednesday FT8 
 In meteor scatter modes the **MS display** opens (instead of the WSJT-X Fast Graph):
 
 - zoom on the ping and the whole period with waterfall and power curve;
-- red lines on decodes and a list of pings with their duration;
+- red lines on decodes and a **list of all the pings of the period**, also those not decoded (grey line with «—»): **double-click** on an undecoded ping = decode it, right-click = narrow or double window;
+- under the list the **session statistics**: periods with pings, pings found and decoded (%), lines, average and longest duration, best signal;
 - **left-click** on a ping = narrow decode, **right-click** = wider decode, always at maximum depth;
 - **Auto (neural network)** box: a small network recognises meteors, aircraft, sparks and carriers and chooses by itself the zones to decode again, with a fraction of the CPU.
 

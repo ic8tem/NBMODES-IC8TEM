@@ -288,7 +288,8 @@ Per la serata di **ft8activity.it**: **Accessori › FT8/FT4 › Wednesday FT8 A
 Nei modi meteor scatter si apre il **display MS** (al posto del Grafico veloce di WSJT-X):
 
 - ingrandimento del ping e periodo intero con waterfall e curva di potenza;
-- linee rosse sulle decodifiche ed elenco dei ping con la durata;
+- linee rosse sulle decodifiche ed **elenco di tutti i ping del periodo**, anche quelli non decodificati (riga grigia con «—»): **doppio clic** su un ping non decodificato = lo decodifica, tasto destro = finestra stretta o doppia;
+- sotto l'elenco la **statistica della sessione**: periodi con ping, ping trovati e decodificati (%), righe, durata media e massima, miglior segnale;
 - **clic sinistro** su un ping = decodifica stretta, **clic destro** = decodifica più larga, sempre alla profondità massima;
 - casella **Auto (rete neurale)**: una piccola rete riconosce meteore, aerei, scintille e portanti e sceglie da sola le zone da ridecodificare, con una frazione della CPU.
 

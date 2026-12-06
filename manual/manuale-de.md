@@ -288,7 +288,8 @@ Für den Abend von **ft8activity.it**: **Zubehör › FT8/FT4 › Wednesday FT8 
 In den Meteorscatter-Modi öffnet sich die **MS-Anzeige** (statt des Fast Graph von WSJT-X):
 
 - Vergrößerung des Pings und die ganze Periode mit Wasserfall und Leistungskurve;
-- rote Linien auf den Dekodierungen und eine Pingliste mit Dauer;
+- rote Linien auf den Dekodierungen und eine **Liste aller Pings der Periode**, auch der nicht dekodierten (graue Zeile mit «—»): **Doppelklick** auf einen nicht dekodierten Ping = ihn dekodieren, Rechtsklick = schmales oder doppeltes Fenster;
+- unter der Liste die **Statistik der Sitzung**: Perioden mit Pings, gefundene und dekodierte Pings (%), Zeilen, mittlere und längste Dauer, bestes Signal;
 - **Linksklick** auf einen Ping = enge Dekodierung, **Rechtsklick** = breitere Dekodierung, immer mit maximaler Tiefe;
 - Kästchen **Auto (neuronales Netz)**: Ein kleines Netz erkennt Meteore, Flugzeuge, Funken und Träger und wählt selbst die erneut zu dekodierenden Bereiche, mit einem Bruchteil der CPU.
 

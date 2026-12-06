@@ -24135,6 +24135,36 @@ Choose Retry after closing the other instance.</source>
         <source>waiting for audio (MSK144, monitor on)</source>
         <translation>等待音频(MSK144,监听开启)</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Double click: decode this ping (narrow window) · right click: narrow or double window</source>
+        <translation>双击:解码此 ping (窄窗口) · 右键:窄窗口或双倍窗口</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Decode this ping (narrow window)</source>
+        <translation>解码此 ping (窄窗口)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Decode this ping (double window)</source>
+        <translation>解码此 ping (双倍窗口)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>(not decoded) · double click to decode</source>
+        <translation>(未解码) · 双击进行解码</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length; — = ping not decoded</source>
+        <translation>Dec 编号对应频谱上的红线;ms 列为 ping 的时长;— = 未解码的 ping</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
+        <translation>会话:有 ping 的周期 %1 个 · ping %2 个,已解码 %3 个 (%4%) · %5 行 · 平均 %6 ms,最长 %7 ms · 最佳 +%8 dB</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

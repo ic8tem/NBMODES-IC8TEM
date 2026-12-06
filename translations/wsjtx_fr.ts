@@ -23125,6 +23125,36 @@ Choisissez Réessayer après avoir fermé l&apos;autre instance.</translation>
         <source>waiting for audio (MSK144, monitor on)</source>
         <translation>en attente de l&apos;audio (MSK144, écoute activée)</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Double click: decode this ping (narrow window) · right click: narrow or double window</source>
+        <translation>Double-clic : décoder ce ping (fenêtre étroite) · clic droit : fenêtre étroite ou double</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Decode this ping (narrow window)</source>
+        <translation>Décoder ce ping (fenêtre étroite)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Decode this ping (double window)</source>
+        <translation>Décoder ce ping (fenêtre double)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>(not decoded) · double click to decode</source>
+        <translation>(non décodé) · double-clic pour décoder</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length; — = ping not decoded</source>
+        <translation>le numéro Dec correspond à la ligne rouge du spectre ; la colonne ms est la durée du ping ; — = ping non décodé</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="1"/>
+        <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
+        <translation>Session : %1 périodes avec pings · %2 pings, %3 décodés (%4%) · %5 lignes · moyenne %6 ms, le plus long %7 ms · meilleur +%8 dB</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>
