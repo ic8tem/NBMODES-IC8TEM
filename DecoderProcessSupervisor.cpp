@@ -50,6 +50,13 @@ DecoderProcessSupervisor::DecoderProcessSupervisor (Transport& transport,
   connect (&m_killTimer, &QTimer::timeout, this, [this] {
       if (Phase::Killing != m_phase
           || QProcess::NotRunning == m_process.state ()) return;
+      // IC8TEM-Claude (6/12, IC8TEM: «perche' accade questo?», log del 6/12 21:05 UTC): con l'interfaccia
+      // occupata (molti ricalcoli della disposizione) il segnale di fine del processo ucciso puo' arrivare dopo
+      // questo timer: «Non e' stato possibile arrestare il sottoprocesso» e chiusura del programma mentre il
+      // decoder nuovo partiva gia'. Prima di arrendersi si aspetta ancora fino a 5 s la fine vera; se arriva,
+      // processFinished avvia il sostituto come sempre.
+      if (m_process.waitForFinished (5000) || QProcess::NotRunning == m_process.state ()) return;
+      if (Phase::Killing != m_phase) return;
       Q_EMIT failed (failure (DecoderBackend::Failure::Kind::StopFailed));
     });
   m_startTimer.setSingleShot (true);
