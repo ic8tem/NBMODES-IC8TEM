@@ -88,7 +88,9 @@ void MainWindow::nbmMaCollect (DecodedText const& d)
   auto const to = stripBrackets (w[0]);
   if (to != my && to != Radio::base_callsign (my)) return;
   auto const sender = stripBrackets (w[1]);
-  if (sender.isEmpty () || sender == my) return;
+  // 6/12 (revisione): «<...>» = nominativo non ancora risolto (hash): non e' una stazione da mettere in coda (come
+  // l'auto-sequenza normale); quando arriva il nominativo vero la sua chiamata entra normalmente
+  if (sender.isEmpty () || sender == my || sender == QLatin1String ("...")) return;
   // IC8TEM-Claude (4/12, log 12:25 G3TKT): la risposta del periodo si tiene per chiunque mi chiami, non solo
   // per chi e' gia' in uno slot: chi entra in uno slot proprio in questo periodo (es. il DX di un QSO avviato
   // a mano prima di accendere la MA, che mi ha appena mandato R+10) deve ripartire dal punto giusto

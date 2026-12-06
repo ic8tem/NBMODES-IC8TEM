@@ -326,6 +326,70 @@ private slots:
               (QStringList {"<JA1AAA> IT9/IC8TEM"}));
   }
 
+  // IC8TEM-Claude (6/12, IC8TEM: «non va il multi answer con i call composti», log 10:25 OZ99X): rapporti e RR73
+  // con nominativi non standard fra < > come genStdMsgs (prima «OZ99X IC8TEM -09» non si codificava)
+  void reportAndRr73NonstandardCalls ()
+  {
+    auto none = [] (Slot const&) {};
+    auto noEven = [] (Slot const&, QString const&) {};
+    QList<Slot> s;
+    Slot a; a.call = "OZ99X"; a.sent = "-09";
+    s << a;
+    QCOMPARE (nbm::ma::composeTx (s, true, QString {"IC8TEM"}, QString {"102500"}, none, noEven),
+              QStringList {"<OZ99X> IC8TEM -09"});
+    s[0].rFirst = true;
+    QCOMPARE (nbm::ma::composeTx (s, true, QString {"IC8TEM"}, QString {"102500"}, none, noEven),
+              QStringList {"<OZ99X> IC8TEM R-09"});
+    s[0].rFirst = false;
+    s[0].state = 1;
+    QCOMPARE (nbm::ma::composeTx (s, true, QString {"IC8TEM"}, QString {"102530"}, none, noEven),
+              QStringList {"OZ99X <IC8TEM> RR73"});
+    // suo composto (EA8/OZ1ABC) e mio composto (IT9/IC8TEM)
+    QList<Slot> t;
+    Slot b; b.call = "EA8/OZ1ABC"; b.sent = "-12";
+    t << b;
+    QCOMPARE (nbm::ma::composeTx (t, true, QString {"IC8TEM"}, QString {"102500"}, none, noEven),
+              QStringList {"<EA8/OZ1ABC> IC8TEM -12"});
+    QList<Slot> u;
+    Slot c; c.call = "JA1AAA"; c.sent = "-12";
+    u << c;
+    QCOMPARE (nbm::ma::composeTx (u, true, QString {"IT9/IC8TEM"}, QString {"102500"}, none, noEven),
+              QStringList {"JA1AAA <IT9/IC8TEM> -12"});
+    u[0].state = 1;
+    QCOMPARE (nbm::ma::composeTx (u, true, QString {"IT9/IC8TEM"}, QString {"102530"}, none, noEven),
+              QStringList {"<JA1AAA> IT9/IC8TEM RR73"});
+    // revisione: accanto a un nominativo fra < > niente /P o /R nel rapporto (il packer lo rifiuta); l'RR73 li tiene
+    QList<Slot> p;
+    Slot d; d.call = "OZ99X"; d.sent = "-09";
+    p << d;
+    QCOMPARE (nbm::ma::composeTx (p, true, QString {"IC8TEM/P"}, QString {"102500"}, none, noEven),
+              QStringList {"<OZ99X> IC8TEM -09"});
+    p[0].state = 1;
+    QCOMPARE (nbm::ma::composeTx (p, true, QString {"IC8TEM/P"}, QString {"102530"}, none, noEven),
+              QStringList {"OZ99X <IC8TEM/P> RR73"});
+    QList<Slot> q;
+    Slot e; e.call = "DL1ABC/P"; e.sent = "-12";
+    q << e;
+    QCOMPARE (nbm::ma::composeTx (q, true, QString {"IT9/IC8TEM"}, QString {"102500"}, none, noEven),
+              QStringList {"DL1ABC <IT9/IC8TEM> -12"});
+    QList<Slot> r;
+    Slot f; f.call = "OZ99X"; f.tx1 = true;
+    r << f;
+    QCOMPARE (nbm::ma::composeTx (r, true, QString {"IC8TEM/P"}, QString {"102500"}, none, noEven, QString {"JN70FU"}),
+              QStringList {"<OZ99X> IC8TEM JN70"});
+    // SMSG: il messaggio composto porta solo nominativi standard, il non standard va da solo
+    QList<Slot> v = slotList (2);
+    v[0].call = "JF4GRK"; v[0].state = 1;
+    v[1].call = "OZ99X"; v[1].sent = "-16";
+    QCOMPARE (nbm::ma::composeTx (v, true, QString {"IC8TEM"}, QString {"102600"}, none, noEven),
+              (QStringList {"JF4GRK IC8TEM RR73", "<OZ99X> IC8TEM -16"}));
+    QList<Slot> w = slotList (2);
+    w[0].call = "OZ99X"; w[0].state = 1;
+    w[1].call = "JF4GRK"; w[1].sent = "-16";
+    QCOMPARE (nbm::ma::composeTx (w, true, QString {"IC8TEM"}, QString {"102600"}, none, noEven),
+              (QStringList {"OZ99X <IC8TEM> RR73", "JF4GRK IC8TEM -16"}));
+  }
+
   void lateReportAnswersTx1 ()
   {
     Slot sl; sl.call = "JA1AAA"; sl.tx1 = true; sl.sent = "-10";

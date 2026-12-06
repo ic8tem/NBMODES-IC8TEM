@@ -251,6 +251,32 @@ namespace nbm
     // 6/12: uno slot col Tx1 manda «suo mio locatore» (myGrid, 4 caratteri; senza locatore solo i due nominativi)
     // e non entra nel messaggio composto SMSG (porta solo rapporti). Nominativi non standard come genStdMsgs:
     // il mio non standard -> «<suo> mio» senza locatore; il suo non standard -> «<suo> mio locatore».
+    // IC8TEM-Claude (6/12, IC8TEM: «non va il multi answer con i call composti», log 10:25-10:40 OZ99X): in FT8/FT4
+    // (77 bit) un nominativo non standard (composto come EA8/OZ1ABC, o come OZ99X) si manda solo fra < > (hash), con
+    // le regole di genStdMsgs: rapporto «<suo> mio -09» o «suo <mio> -09», RR73 «suo <mio> RR73» o «<suo> mio RR73».
+    // Prima la MA componeva «OZ99X IC8TEM -09», che non si codifica: in aria andava «OZ99X IC8TEM» senza rapporto e
+    // OZ99X non poteva rispondere (slot lasciato dopo 2 prove).
+    // Revisione: accanto a un nominativo fra < > il packer (pack77_parse_type12_source) rifiuta un rapporto se l'altro
+    // nominativo ha /P o /R: li si toglie (il QSO resta riconoscibile dal nominativo base). L'RR73 (tipo 4) li accetta.
+    inline QString noPortableSuffix (QString c)
+    {
+      if (c.endsWith (QLatin1String ("/P"), Qt::CaseInsensitive) || c.endsWith (QLatin1String ("/R"), Qt::CaseInsensitive)) c.chop (2);
+      return c;
+    }
+
+    inline QString calls77 (QString const& his, QString const& my, bool rr73)
+    {
+      bool const hisStd = Radio::is_standard_callsign (his);
+      bool const myStd = Radio::is_standard_callsign (my);
+      if (hisStd && myStd) return his + QLatin1Char (' ') + my;
+      if (hisStd) return rr73 ? QStringLiteral ("<%1> %2").arg (his, my) : QStringLiteral ("%1 <%2>").arg (noPortableSuffix (his), my);
+      if (myStd) return rr73 ? QStringLiteral ("%1 <%2>").arg (his, my) : QStringLiteral ("<%1> %2").arg (his, noPortableSuffix (my));
+      return QStringLiteral ("<%1> %2").arg (his, my);   // tutti e due non standard: nessuna forma a 77 bit porta il rapporto
+    }
+
+    // il messaggio composto SMSG (come il Fox) porta due nominativi standard: un non standard va da solo
+    inline bool smsgCall (QString const& call) {return Radio::is_standard_callsign (Radio::base_callsign (call));}
+
     template <class Slot, class LogSlot, class EvenReport>
     QStringList composeTx (QList<Slot>& slotList, bool smsg, QString const& my, QString const& period,
                            LogSlot logSlot, EvenReport evenReport, QString const& myGrid = QString {})
@@ -269,9 +295,9 @@ namespace nbm
         {
           auto& sl = slotList[k];
           auto const pair = std::find_if (reportIdx.begin (), reportIdx.end (), [&slotList] (int j) {
-              return !slotList[j].rFirst && !slotList[j].tx1;
+              return !slotList[j].rFirst && !slotList[j].tx1 && smsgCall (slotList[j].call);
             });
-          if (smsg && pair != reportIdx.end ())
+          if (smsg && smsgCall (sl.call) && pair != reportIdx.end ())
             {
               auto& nx = slotList[*pair];
               reportIdx.erase (pair);
@@ -287,7 +313,7 @@ namespace nbm
               }
               msgs << QStringLiteral ("%1 RR73; %2 <%3> %4").arg (baseCall (sl.call), baseCall (nx.call), my, nx.sent);
             }
-          else msgs << QStringLiteral ("%1 %2 RR73").arg (sl.call, my);
+          else msgs << calls77 (sl.call, my, true) + QStringLiteral (" RR73");
           if (!sl.logged) {logSlot (sl); sl.logged = true;}
           sl.state = 2;
           sl.rr73At = period;
@@ -299,10 +325,10 @@ namespace nbm
             {
               if (!Radio::is_standard_callsign (my)) msgs << QStringLiteral ("<%1> %2").arg (sl.call, my);
               else if (!Radio::is_standard_callsign (sl.call))
-                msgs << QStringLiteral ("<%1> %2 %3").arg (sl.call, my, myGrid.left (4)).trimmed ();
+                msgs << QStringLiteral ("<%1> %2 %3").arg (sl.call, noPortableSuffix (my), myGrid.left (4)).trimmed ();
               else msgs << QStringLiteral ("%1 %2 %3").arg (sl.call, my, myGrid.left (4)).trimmed ();
             }
-          else msgs << QStringLiteral ("%1 %2 %3%4").arg (sl.call, my, sl.rFirst ? QStringLiteral ("R") : QString {}, sl.sent);
+          else msgs << calls77 (sl.call, my, false) + QLatin1Char (' ') + (sl.rFirst ? QStringLiteral ("R") : QString {}) + sl.sent;
         }
       return msgs;
     }
