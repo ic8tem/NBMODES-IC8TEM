@@ -1,0 +1,1179 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>NBMODES</title>
+<style type="text/css">
+body { font-family: "Segoe UI", "Inter", sans-serif; font-size: 10pt; }
+h1 { font-size: 16pt; color: #1f4e8c; margin-top: 18px; }
+h2 { font-size: 12.5pt; color: #1f4e8c; margin-top: 14px; }
+h3 { font-size: 11pt; color: #333333; }
+p.titolo { font-size: 20pt; font-weight: bold; color: #1f4e8c; margin-bottom: 0px; }
+p.sottotitolo { font-size: 11pt; color: #555555; margin-top: 2px; }
+code { font-family: Consolas, monospace; background-color: #eef2f7; }
+blockquote { background-color: #f3f6fa; margin-left: 10px; margin-right: 10px; }
+table { border-collapse: collapse; }
+th { background-color: #e3eaf3; text-align: left; padding: 3px 6px; }
+td { padding: 3px 6px; }
+div.indice { background-color: #f6f8fb; }
+</style>
+</head>
+<body>
+<a name="inizio"></a>
+<p class="titolo">NBMODES-IC8TEM — Manual de usuario</p>
+<p class="sottotitolo">Versión 1.4.0 · diciembre de 2026</p>
+<div class="indice">
+<ul>
+<li><a href="#que-es-nbmodes" id="toc-que-es-nbmodes"><span
+class="toc-section-number">1</span> Qué es NBMODES</a></li>
+<li><a href="#instalacion-y-primer-arranque"
+id="toc-instalacion-y-primer-arranque"><span
+class="toc-section-number">2</span> Instalación y primer arranque</a>
+<ul>
+<li><a href="#instalar" id="toc-instalar"><span
+class="toc-section-number">2.1</span> Instalar</a></li>
+<li><a href="#primer-arranque-guiado"
+id="toc-primer-arranque-guiado"><span
+class="toc-section-number">2.2</span> Primer arranque guiado</a></li>
+<li><a href="#perfiles-de-estacion" id="toc-perfiles-de-estacion"><span
+class="toc-section-number">2.3</span> Perfiles de estación</a></li>
+</ul></li>
+<li><a href="#la-ventana-principal" id="toc-la-ventana-principal"><span
+class="toc-section-number">3</span> La ventana principal</a>
+<ul>
+<li><a href="#las-zonas-de-la-ventana"
+id="toc-las-zonas-de-la-ventana"><span
+class="toc-section-number">3.1</span> Las zonas de la ventana</a></li>
+<li><a href="#disposicion-automatica-y-pantallas-pequenas"
+id="toc-disposicion-automatica-y-pantallas-pequenas"><span
+class="toc-section-number">3.2</span> Disposición automática y pantallas
+pequeñas</a></li>
+<li><a href="#tarjeta-estado" id="toc-tarjeta-estado"><span
+class="toc-section-number">3.3</span> Tarjeta Estado</a></li>
+<li><a href="#reloj-y-periodo" id="toc-reloj-y-periodo"><span
+class="toc-section-number">3.4</span> Reloj y periodo</a></li>
+<li><a href="#frecuencia-clics-y-rueda"
+id="toc-frecuencia-clics-y-rueda"><span
+class="toc-section-number">3.5</span> Frecuencia: clics y rueda</a></li>
+</ul></li>
+<li><a href="#ajustes" id="toc-ajustes"><span
+class="toc-section-number">4</span> Ajustes</a>
+<ul>
+<li><a href="#radio-cat" id="toc-radio-cat"><span
+class="toc-section-number">4.1</span> Radio (CAT)</a></li>
+<li><a href="#audio" id="toc-audio"><span
+class="toc-section-number">4.2</span> Audio</a></li>
+<li><a href="#general-secuencia-automatica"
+id="toc-general-secuencia-automatica"><span
+class="toc-section-number">4.3</span> General: secuencia
+automática</a></li>
+<li><a href="#log-y-lotw" id="toc-log-y-lotw"><span
+class="toc-section-number">4.4</span> Log y LoTW</a></li>
+</ul></li>
+<li><a href="#decodificacion" id="toc-decodificacion"><span
+class="toc-section-number">5</span> Decodificación</a>
+<ul>
+<li><a href="#ft8-y-ft4-en-tres-tiempos"
+id="toc-ft8-y-ft4-en-tres-tiempos"><span
+class="toc-section-number">5.1</span> FT8 y FT4 en tres tiempos</a></li>
+<li><a href="#pc-lentos-reduccion-de-candidatos"
+id="toc-pc-lentos-reduccion-de-candidatos"><span
+class="toc-section-number">5.2</span> PC lentos: reducción de
+candidatos</a></li>
+<li><a href="#deriva-desde-144-mhz" id="toc-deriva-desde-144-mhz"><span
+class="toc-section-number">5.3</span> Deriva (desde 144 MHz)</a></li>
+<li><a href="#decodificaciones-a-priori-ap-y-filtro-a-priori"
+id="toc-decodificaciones-a-priori-ap-y-filtro-a-priori"><span
+class="toc-section-number">5.4</span> Decodificaciones a priori (AP) y
+filtro a priori</a></li>
+<li><a href="#ruido-e-interferencias"
+id="toc-ruido-e-interferencias"><span
+class="toc-section-number">5.5</span> Ruido e interferencias</a></li>
+</ul></li>
+<li><a href="#colores-notificaciones-y-filtros"
+id="toc-colores-notificaciones-y-filtros"><span
+class="toc-section-number">6</span> Colores, notificaciones y
+filtros</a>
+<ul>
+<li><a href="#colores-de-las-lineas"
+id="toc-colores-de-las-lineas"><span
+class="toc-section-number">6.1</span> Colores de las líneas</a></li>
+<li><a href="#trabajado-por-grupo-de-bandas"
+id="toc-trabajado-por-grupo-de-bandas"><span
+class="toc-section-number">6.2</span> Trabajado por grupo de
+bandas</a></li>
+<li><a href="#notificaciones" id="toc-notificaciones"><span
+class="toc-section-number">6.3</span> Notificaciones</a></li>
+<li><a href="#filtros" id="toc-filtros"><span
+class="toc-section-number">6.4</span> Filtros</a></li>
+</ul></li>
+<li><a href="#hacer-un-qso" id="toc-hacer-un-qso"><span
+class="toc-section-number">7</span> Hacer un QSO</a>
+<ul>
+<li><a href="#doble-clic-y-primer-mensaje"
+id="toc-doble-clic-y-primer-mensaje"><span
+class="toc-section-number">7.1</span> Doble clic y primer
+mensaje</a></li>
+<li><a href="#secuencia-automatica" id="toc-secuencia-automatica"><span
+class="toc-section-number">7.2</span> Secuencia automática</a></li>
+<li><a href="#buscados-y-dxpediciones"
+id="toc-buscados-y-dxpediciones"><span
+class="toc-section-number">7.3</span> Buscados y DXpediciones</a></li>
+</ul></li>
+<li><a href="#multi-answer" id="toc-multi-answer"><span
+class="toc-section-number">8</span> Multi Answer</a>
+<ul>
+<li><a href="#la-cola" id="toc-la-cola"><span
+class="toc-section-number">8.1</span> La cola</a></li>
+<li><a href="#slots-simultaneos-y-mensajes-compuestos"
+id="toc-slots-simultaneos-y-mensajes-compuestos"><span
+class="toc-section-number">8.2</span> Slots simultáneos y mensajes
+compuestos</a></li>
+<li><a href="#limites-y-desbloqueo" id="toc-limites-y-desbloqueo"><span
+class="toc-section-number">8.3</span> Límites y desbloqueo</a></li>
+<li><a href="#fase-tardia-y-multi-answer"
+id="toc-fase-tardia-y-multi-answer"><span
+class="toc-section-number">8.4</span> Fase tardía y Multi
+Answer</a></li>
+</ul></li>
+<li><a href="#caza-wp" id="toc-caza-wp"><span
+class="toc-section-number">9</span> Caza WP+</a></li>
+<li><a href="#ft8-activity-de-los-miercoles"
+id="toc-ft8-activity-de-los-miercoles"><span
+class="toc-section-number">10</span> FT8 Activity de los
+miércoles</a></li>
+<li><a href="#meteor-scatter" id="toc-meteor-scatter"><span
+class="toc-section-number">11</span> Meteor scatter</a>
+<ul>
+<li><a href="#msk144" id="toc-msk144"><span
+class="toc-section-number">11.1</span> MSK144</a></li>
+<li><a href="#pantalla-ms" id="toc-pantalla-ms"><span
+class="toc-section-number">11.2</span> Pantalla MS</a></li>
+<li><a href="#fsk441-jtms-iscat-jt6m-fsk315-y-mskms"
+id="toc-fsk441-jtms-iscat-jt6m-fsk315-y-mskms"><span
+class="toc-section-number">11.3</span> FSK441, JTMS, ISCAT, JT6M, FSK315
+y MSKMS</a></li>
+<li><a href="#puntos-calientes" id="toc-puntos-calientes"><span
+class="toc-section-number">11.4</span> Puntos calientes</a></li>
+</ul></li>
+<li><a href="#eme" id="toc-eme"><span
+class="toc-section-number">12</span> EME</a></li>
+<li><a href="#vhf-tropo-aviones-chat-y-rotor"
+id="toc-vhf-tropo-aviones-chat-y-rotor"><span
+class="toc-section-number">13</span> VHF: tropo, aviones, chat y
+rotor</a>
+<ul>
+<li><a href="#aircraft-scatter" id="toc-aircraft-scatter"><span
+class="toc-section-number">13.1</span> Aircraft scatter</a></li>
+<li><a href="#chat-kst" id="toc-chat-kst"><span
+class="toc-section-number">13.2</span> Chat KST</a></li>
+<li><a href="#dx-cluster" id="toc-dx-cluster"><span
+class="toc-section-number">13.3</span> DX cluster</a></li>
+<li><a href="#quien-me-oye-y-aviso-tropoes"
+id="toc-quien-me-oye-y-aviso-tropoes"><span
+class="toc-section-number">13.4</span> Quién me oye y aviso
+tropo/Es</a></li>
+<li><a href="#rotor" id="toc-rotor"><span
+class="toc-section-number">13.5</span> Rotor</a></li>
+</ul></li>
+<li><a href="#satelites-y-crossband"
+id="toc-satelites-y-crossband"><span
+class="toc-section-number">14</span> Satélites y crossband</a></li>
+<li><a href="#sdr-y-escucha-de-banda-ancha"
+id="toc-sdr-y-escucha-de-banda-ancha"><span
+class="toc-section-number">15</span> SDR y escucha de banda ancha</a>
+<ul>
+<li><a href="#fuentes-sdr" id="toc-fuentes-sdr"><span
+class="toc-section-number">15.1</span> Fuentes SDR</a></li>
+<li><a href="#escucha-de-banda-ancha-en-hf"
+id="toc-escucha-de-banda-ancha-en-hf"><span
+class="toc-section-number">15.2</span> Escucha de banda ancha en
+HF</a></li>
+</ul></li>
+<li><a href="#log-y-servicios-de-red"
+id="toc-log-y-servicios-de-red"><span
+class="toc-section-number">16</span> Log y servicios de red</a></li>
+<li><a href="#herramientas-de-control"
+id="toc-herramientas-de-control"><span
+class="toc-section-number">17</span> Herramientas de control</a>
+<ul>
+<li><a href="#registro-detallado" id="toc-registro-detallado"><span
+class="toc-section-number">17.1</span> Registro detallado</a></li>
+<li><a href="#informar-de-un-problema"
+id="toc-informar-de-un-problema"><span
+class="toc-section-number">17.2</span> Informar de un problema</a></li>
+<li><a href="#recursos" id="toc-recursos"><span
+class="toc-section-number">17.3</span> Recursos</a></li>
+<li><a href="#actualizaciones-automaticas"
+id="toc-actualizaciones-automaticas"><span
+class="toc-section-number">17.4</span> Actualizaciones
+automáticas</a></li>
+<li><a href="#banco-de-pruebas-de-los-decodificadores-ft8"
+id="toc-banco-de-pruebas-de-los-decodificadores-ft8"><span
+class="toc-section-number">17.5</span> Banco de pruebas de los
+decodificadores FT8</a></li>
+<li><a href="#jtdx-en-paralelo" id="toc-jtdx-en-paralelo"><span
+class="toc-section-number">17.6</span> JTDX en paralelo</a></li>
+</ul></li>
+<li><a href="#problemas-frecuentes" id="toc-problemas-frecuentes"><span
+class="toc-section-number">18</span> Problemas frecuentes</a></li>
+<li><a href="#atajos-utiles" id="toc-atajos-utiles"><span
+class="toc-section-number">19</span> Atajos útiles</a></li>
+<li><a href="#agradecimientos" id="toc-agradecimientos"><span
+class="toc-section-number">20</span> Agradecimientos</a></li>
+</ul>
+</div>
+<h1 id="que-es-nbmodes"><a name="que-es-nbmodes"></a><span class="header-section-number">1</span> Qué
+es NBMODES</h1>
+<p>NBMODES-IC8TEM es un programa para los modos digitales de
+radioaficionado. Está basado en <strong>WSJT-X 3.3.0-beta8</strong>
+(K1JT y el equipo WSJT) y conserva todos sus modos y decodificadores.
+Añade funciones tomadas de <strong>JTDX</strong> y <strong>MSHV</strong>
+(LZ2HV) y otras escritas especialmente para VHF, meteor scatter, EME y
+DX en HF.</p>
+<p>El programa está pensado <strong>también para PC antiguos</strong>:
+bastan Windows 7, 4 GB de RAM y 2 núcleos. Cada función pesada se adapta
+a la potencia del PC, y el uso de RAM y CPU se ve en <strong>Ayuda ›
+Recursos (RAM y CPU)…</strong>.</p>
+<p>En resumen, respecto a WSJT-X tiene:</p>
+<ul>
+<li>una ventana principal rediseñada, con una columna de mandos a la
+derecha y disposiciones automáticas para pantallas pequeñas;</li>
+<li>la <strong>fase tardía</strong> FT8/FT4, que relee cada periodo con
+otros decodificadores y recupera las señales más débiles;</li>
+<li>el <strong>Multi Answer</strong> de MSHV (varios QSO a la vez,
+mensajes compuestos) y la <strong>Caza WP+</strong>;</li>
+<li>los modos meteor scatter de MSHV (FSK441, JTMS, ISCAT, JT6M) y una
+<strong>pantalla MS</strong> para los pings;</li>
+<li>chat KST, DX cluster, aircraft scatter, ventana EME, rotor, avisos
+de apertura tropo/Es;</li>
+<li>fuentes SDR (SDRplay, TCI I/Q, ExtIO, rtl_tcp, SDRangel) y
+<strong>escucha de banda ancha</strong> en HF;</li>
+<li>el <strong>filtro a priori</strong>, que retiene las
+decodificaciones AP dudosas hasta que se confirman;</li>
+<li>actualizaciones silenciosas, un registro detallado y un botón para
+informar de problemas.</li>
+</ul>
+<p>Este manual también se abre dentro del programa: <strong>Ayuda ›
+Manual de NBMODES…</strong> muestra una ventana con índice cliqueable,
+búsqueda (Ctrl+F) y el botón <strong>Abrir el PDF</strong> para
+imprimirlo.</p>
+<blockquote>
+<p><strong>Sobre los nombres.</strong> En este manual los mandos se
+escriben como aparecen en español: <em>Menú › Submenú › Elemento</em>.
+En otro idioma los nombres cambian, pero la posición es la misma.</p>
+</blockquote>
+<h1 id="instalacion-y-primer-arranque"><a name="instalacion-y-primer-arranque"></a><span
+class="header-section-number">2</span> Instalación y primer
+arranque</h1>
+<h2 id="instalar"><a name="instalar"></a><span class="header-section-number">2.1</span>
+Instalar</h2>
+<ol style="list-style-type: decimal">
+<li>Ejecute el instalador <code>NBMODES-IC8TEM-…-win64.exe</code> y siga
+los pasos. NBMODES se instala junto a WSJT-X y JTDX sin tocarlos:
+carpetas, ajustes y registros están separados.</li>
+<li>El instalador no contiene la API de SDRplay ni la DLL de Icom para
+ExtIO: si las necesita, descárguelas de las webs de los
+fabricantes.</li>
+<li>En el primer arranque se ejecuta la <strong>prueba de aceptación
+automática</strong>: comprueba audio, CAT, el decodificador con archivos
+WAV de prueba, carpetas y red, y escribe el resultado en el registro
+detallado (líneas <code>COLLAUDO</code>). Nunca transmite.</li>
+</ol>
+<h2 id="primer-arranque-guiado"><a name="primer-arranque-guiado"></a><span
+class="header-section-number">2.2</span> Primer arranque guiado</h2>
+<p>En el primer arranque una ventana propone, paso a paso:</p>
+<ul>
+<li><strong>importar los ajustes</strong> de WSJT-X, JTDX o MSHV
+(<strong>Archivo › Importar ajustes de WSJT-X / JTDX / MSHV…</strong>).
+Los archivos de los otros programas solo se leen: ve una vista previa y
+los ajustes se aplican al pulsar Aceptar;</li>
+<li><strong>importar el log</strong> de QLog, Log4OM, CQRLOG o de un
+archivo ADIF (<strong>Archivo › Log › Importar QSO</strong>). El log
+original nunca se toca;</li>
+<li>comprobar <strong>indicativo, locator y tarjeta de sonido</strong>.
+Si falta la tarjeta de sonido, un aviso lo dice enseguida.</li>
+</ul>
+<p>Para rehacerlo todo desde el principio use <strong>Archivo ›
+Reconfiguración guiada…</strong>, que recorre los mismos pasos.</p>
+<h2 id="perfiles-de-estacion"><a name="perfiles-de-estacion"></a><span
+class="header-section-number">2.3</span> Perfiles de estación</h2>
+<p>Si usa varias radios o estaciones, cada configuración de WSJT-X es un
+<strong>perfil</strong>. El menú <strong>Perfiles</strong> de la barra
+de menús los muestra: el activo está marcado y los demás se activan con
+un clic (radio, audio y todos los ajustes del perfil cambian
+juntos).</p>
+<h1 id="la-ventana-principal"><a name="la-ventana-principal"></a><span
+class="header-section-number">3</span> La ventana principal</h1>
+<h2 id="las-zonas-de-la-ventana"><a name="las-zonas-de-la-ventana"></a><span
+class="header-section-number">3.1</span> Las zonas de la ventana</h2>
+<ul>
+<li><strong>Actividad en la banda</strong> (a la izquierda): todas las
+decodificaciones del periodo.</li>
+<li><strong>Frecuencia de RX</strong>: las líneas de su frecuencia de
+recepción y del QSO en curso.</li>
+<li><strong>Tarjeta de mandos</strong>: mensajes Tx1–Tx6, frecuencia,
+reloj, botones grandes (Activar TX, Detener TX, Monitor, TX Tono),
+volúmenes RX y TX.</li>
+<li><strong>Columna derecha</strong>: las tarjetas plegables
+<strong>Estado</strong>, <strong>Colas y listas</strong>,
+<strong>Decodifica</strong>, FT8 Activity y Filtros. Arrastre la franja
+del borde para ensancharla o estrecharla; doble clic para volver al
+ancho automático.</li>
+<li><strong>Botones de modos y bandas</strong>: arriba o a la derecha en
+columna (<strong>Ver › Bandas y modos a la derecha</strong>). Con
+<strong>Ver › Botones de modos y bandas…</strong> elige qué botones
+mostrar.</li>
+</ul>
+<h2 id="disposicion-automatica-y-pantallas-pequenas"><a name="disposicion-automatica-y-pantallas-pequenas"></a><span
+class="header-section-number">3.2</span> Disposición automática y
+pantallas pequeñas</h2>
+<p><strong>Ver › Disposición de la ventana principal</strong> ofrece
+tres opciones:</p>
+<ul>
+<li><strong>Automática</strong>: NBMODES elige la disposición según el
+ancho y el alto de la ventana;</li>
+<li><strong>Actividad en la banda a toda altura</strong>:
+decodificaciones a la izquierda a toda altura, mandos a la derecha;</li>
+<li><strong>Clásica</strong>: la disposición de WSJT-X.</li>
+</ul>
+<p>Si la disposición elegida no cabe en la ventana, NBMODES usa la más
+cercana que cabe y lo escribe en el registro (línea «Disposizione
+finestra»).</p>
+<h3 id="vista-compacta-dos-nbmodes-lado-a-lado"><a name="vista-compacta-dos-nbmodes-lado-a-lado"></a><span
+class="header-section-number">3.2.1</span> Vista compacta (dos NBMODES
+lado a lado)</h3>
+<p><strong>Ver › Vista compacta</strong> (Ctrl+Mayús+P) sirve para tener
+dos NBMODES uno al lado del otro en una pantalla de 1920×1080, por
+ejemplo uno por radio. En lugar de la barra de menús y de los botones
+hay una sola fila:</p>
+<ul>
+<li><strong>☰</strong> abre todos los menús (también con
+Ctrl+Mayús+M);</li>
+<li>el <strong>nombre de la instancia</strong> (el dado con
+<code>-r</code>, por ejemplo <code>nbmodes.exe -r "IC-9700"</code>) en
+su color; el color es también el borde superior de la fila y se cambia
+con <strong>Ver › Color de la instancia…</strong>;</li>
+<li>las listas desplegables <strong>Banda</strong> y
+<strong>Modo</strong>, luego frecuencia, hora UTC, periodo TX, nivel de
+audio y estado del CAT.</li>
+</ul>
+<p>La Actividad en la banda ocupa toda la altura a la izquierda; a la
+derecha quedan Frecuencia de RX, la tarjeta de mandos y debajo
+<strong>Multi Answer</strong> (desactivado: una tarjeta pequeña con
+<strong>Activar</strong>). Las tarjetas Estado, Colas y listas y
+Decodifica, la leyenda y los botones desaparecen. En WSPR la columna de
+tarjetas se mantiene. Pulse de nuevo Ctrl+Mayús+P para volver a la
+ventana completa.</p>
+<p>En pantallas menores de 1600×900, <strong>Ajustes › General ›
+Pantalla</strong> tiene el elemento <strong>Pantalla pequeña</strong>:
+botones y campos más finos y la fuente MS Shell Dlg 2 a 8 puntos. Con
+<strong>Automática</strong> decide el programa al arrancar.</p>
+<h2 id="tarjeta-estado"><a name="tarjeta-estado"></a><span class="header-section-number">3.3</span>
+Tarjeta Estado</h2>
+<p>La tarjeta <strong>Estado</strong> muestra en una cuadrícula: radio y
+CAT, TX, potencia y ROE, actividad en curso, última transmisión,
+Doppler, red, audio, uso de RAM y CPU. Si la radio no responde, si falta
+el audio más de 10 segundos o si el CAT pierde respuestas, el aviso
+aparece aquí y no en una ventana emergente.</p>
+<h2 id="reloj-y-periodo"><a name="reloj-y-periodo"></a><span class="header-section-number">3.4</span>
+Reloj y periodo</h2>
+<ul>
+<li>El gran <strong>reloj UTC</strong> muestra también la diferencia con
+el servidor NTP (por defecto <code>pool.ntp.org</code>, se cambia con el
+botón derecho). Más allá de ±0,5 s se pone rojo.</li>
+<li>La <strong>barra del periodo</strong> es verde en su periodo, gris
+en recepción y roja en transmisión.</li>
+<li>La casilla <strong>TX 15/45</strong> (o 00/30) indica en qué mitad
+del minuto transmite.</li>
+</ul>
+<h2 id="frecuencia-clics-y-rueda"><a name="frecuencia-clics-y-rueda"></a><span
+class="header-section-number">3.5</span> Frecuencia: clics y rueda</h2>
+<p>Sobre la frecuencia (QRG) puede:</p>
+<ul>
+<li><strong>hacer clic izquierdo en una cifra</strong> para bajarla y
+<strong>derecho</strong> para subirla, como en JTDX;</li>
+<li>usar la <strong>rueda</strong> del ratón sin hacer clic: sobre una
+cifra cambia esa cifra, en otro sitio mueve ±1 kHz. La frecuencia va a
+la radio 150 ms después del último paso. En transmisión la rueda no hace
+nada.</li>
+</ul>
+<h1 id="ajustes"><a name="ajustes"></a><span class="header-section-number">4</span>
+Ajustes</h1>
+<p>Ábralos con <strong>Archivo › Ajustes…</strong> o
+<strong>F2</strong>. Si los abre en recepción, la apertura espera al
+final del periodo: no pierde decodificaciones. En pantallas pequeñas la
+ventana se queda dentro de la pantalla y cada página se desplaza.</p>
+<blockquote>
+<p><strong>La rueda sobre los campos.</strong> Una casilla numérica o
+una lista desplegable cambia de valor con la rueda <strong>solo después
+de un clic en el campo</strong>. Sin clic, la rueda desplaza la página:
+nada cambia por error.</p>
+</blockquote>
+<h2 id="radio-cat"><a name="radio-cat"></a><span class="header-section-number">4.1</span> Radio
+(CAT)</h2>
+<ul>
+<li>Elija radio, puerto y velocidad como en WSJT-X. Para las radios SDR
+está el <strong>TCI</strong> (ExpertSDR, SunSDR y compatibles), con
+audio RX y TX por TCI sin reiniciar.</li>
+<li><strong>Búsqueda del CAT</strong>: si no sabe qué ajustes usar, la
+búsqueda automática prueba puerto, velocidad, control de flujo y RTS.
+Nunca transmite. También arranca desde la ventana de error de la
+radio.</li>
+<li><strong>Split</strong>: «Equipo» o «Fingir “Split”» (Fake It). Si
+ExpertSDR vuelve a activar el split solo, NBMODES lo apaga de
+nuevo.</li>
+<li><strong>Desplazamientos de los transverters</strong>: en
+<strong>Ajustes › Frecuencias</strong>, para cada banda, con
+desplazamientos RX y TX separados (columna <em>Offset TX</em>; vacía =
+como RX).</li>
+<li>Si una banda es <strong>rechazada por la radio</strong> (por ejemplo
+144 MHz en un equipo solo HF), aparece un aviso enseguida y la
+frecuencia sigue editable.</li>
+<li><strong>Errores aislados del CI-V</strong> (IC-7300 y similares):
+Hamlib reintenta tres veces antes de cerrar el control. Consejo:
+<em>CI-V Transceive</em> apagado y ningún otro programa en el mismo
+puerto CI-V.</li>
+</ul>
+<h3 id="varios-programas-en-la-misma-radio"><a name="varios-programas-en-la-misma-radio"></a><span
+class="header-section-number">4.1.1</span> Varios programas en la misma
+radio</h3>
+<p>NBMODES ofrece un <strong>servidor rigctld</strong> (127.0.0.1:4532)
+y un <strong>servidor TCI</strong> (ws://127.0.0.1:41001) para otros
+programas: <strong>Herramientas › Servidores para otros
+programas</strong>. Es mejor que un repartidor de puertos: si NBMODES ve
+en su puerto CAT respuestas destinadas a otro programa, se lo indica en
+la tarjeta Estado («CAT: faltan respuestas»).</p>
+<h2 id="audio"><a name="audio"></a><span class="header-section-number">4.2</span> Audio</h2>
+<p>Como en WSJT-X. Además, la tarjeta Estado tiene un indicador del
+nivel de entrada y avisa si falta el audio. Los volúmenes <strong>Vol
+RX</strong> y <strong>Vol TX</strong> están en la fila de los botones
+grandes; el valor en dB se puede escribir a mano.</p>
+<h2 id="general-secuencia-automatica"><a name="general-secuencia-automatica"></a><span
+class="header-section-number">4.3</span> General: secuencia
+automática</h2>
+<ul>
+<li><strong>Vigilante de TX</strong>: minutos de transmisión sin
+intervención tras los cuales la TX se detiene. El mismo valor está
+también en la ventana principal.</li>
+<li><strong>Repeticiones, luego CQ</strong>: tras cuántas transmisiones
+del mismo mensaje sin respuesta el programa vuelve al CQ (4 por defecto,
+0 = nunca). Vale con <em>Secuencia Auto.</em> activada, no con Multi
+Answer, Fox/Hound y concursos.</li>
+<li><strong>MS: abandonar tras</strong>: en los QSO aleatorios por
+meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M), con Auto activado,
+tras cuántos minutos sin un ping de la estación llamada el programa
+vuelve al CQ (10 por defecto, 0 = nunca).</li>
+<li><strong>Filtrado del log</strong> (bajo los datos de la estación):
+«Usar el indicativo actual» y «Filtrar el log a partir de fecha/hora».
+Garantizan que solo cuenten como «ya trabajados» los QSO correctos.</li>
+</ul>
+<h2 id="log-y-lotw"><a name="log-y-lotw"></a><span class="header-section-number">4.4</span> Log y
+LoTW</h2>
+<p>Usuarios de LoTW: un indicativo cuenta como usuario de LoTW si subió
+hace menos de N días <strong>o</strong> después de una fecha elegida. La
+marca LoTW al final de la línea se activa en <strong>Ver ›
+Apariencia</strong>.</p>
+<h1 id="decodificacion"><a name="decodificacion"></a><span class="header-section-number">5</span>
+Decodificación</h1>
+<h2 id="ft8-y-ft4-en-tres-tiempos"><a name="ft8-y-ft4-en-tres-tiempos"></a><span
+class="header-section-number">5.1</span> FT8 y FT4 en tres tiempos</h2>
+<p>NBMODES decodifica cada periodo FT8 en tres momentos:</p>
+<ol style="list-style-type: decimal">
+<li><strong>decodificaciones tempranas</strong> hacia 11,8 y 13,5 s,
+para ver enseguida las señales fuertes;</li>
+<li><strong>decodificación final</strong> hacia 14,7 s, la que guía la
+secuencia automática;</li>
+<li><strong>fase tardía</strong> (<em>Decodifica › Fase tardía FT8/FT4
+(3.ª decodificación: beta8, MSHV, Decodium)</em>): durante el periodo
+siguiente, en un proceso aparte, el mismo audio lo vuelven a leer el
+decodificador beta8, MSHV y Decodium. Las líneas halladas así llevan
+<strong>(L)</strong> en la columna de anotaciones y pasan un filtro
+contra falsas decodificaciones (formato, ALLCALL7/CALL3, indicativos
+oídos en la última hora).</li>
+</ol>
+<p>La fase tardía es <strong>automática</strong>: se apaga si la
+decodificación final llega tarde o el PC está al límite, y se enciende
+de nuevo cuando vuelve a tiempo. Las líneas <code>FASE TARDIVA</code>
+del registro dicen qué hizo. En las pruebas dio cerca de un 4 % más de
+líneas en FT8.</p>
+<p>Las líneas tardías se pueden cliquear como las demás. Si una línea
+tardía es una respuesta para usted y llega <strong>dentro de 3
+segundos</strong> del inicio del periodo (1,8 s en FT4), Multi Answer
+responde enseguida en este periodo.</p>
+<blockquote>
+<p>En Windows 7 Decodium no arranca (necesita Qt6): la fase tardía sigue
+con beta8 y MSHV.</p>
+</blockquote>
+<h2 id="pc-lentos-reduccion-de-candidatos"><a name="pc-lentos-reduccion-de-candidatos"></a><span
+class="header-section-number">5.2</span> PC lentos: reducción de
+candidatos</h2>
+<p>Si la decodificación no da abasto, NBMODES la aligera por escalones
+(<strong>Decodifica › Potencia del PC</strong>):</p>
+<ol style="list-style-type: decimal">
+<li>primero reduce los candidatos FT8 al 60 %, 40 % y 25 %, sin perder
+líneas;</li>
+<li>luego baja sensibilidad y ciclos, solo si aún hace falta.</li>
+</ol>
+<p>Con <strong>Reducción de candidatos (FT8): Automática</strong> lo
+hace todo solo; también puede fijarla o apagarla. Las líneas
+<code>NBM decode load level</code> del registro dicen en qué escalón
+está.</p>
+<h2 id="deriva-desde-144-mhz"><a name="deriva-desde-144-mhz"></a><span
+class="header-section-number">5.3</span> Deriva (desde 144 MHz)</h2>
+<p>En VHF y bandas superiores, cuando el DX (o una señal cerca de su
+frecuencia RX) no se decodifica, NBMODES busca una <strong>deriva
+lineal</strong> de hasta ±5 Hz/s (ajustable de ±2 a ±6 en la pestaña
+Decodifica), la corrige y lo vuelve a intentar. Las líneas recuperadas
+así terminan en <strong>d</strong>. Método MadModem de IZ6NNH.</p>
+<h2 id="decodificaciones-a-priori-ap-y-filtro-a-priori"><a name="decodificaciones-a-priori-ap-y-filtro-a-priori"></a><span
+class="header-section-number">5.4</span> Decodificaciones a priori (AP)
+y filtro a priori</h2>
+<p>Las decodificaciones a priori (marcadas a1…a9, q1…q3) son las más
+débiles pero también las más expuestas a error. El <strong>filtro a
+priori</strong> (<strong>Ver › Banco de pruebas a priori</strong>):</p>
+<ul>
+<li>retiene las decodificaciones AP más débiles que el umbral (por
+defecto −22 dB) y las escribe solo en ALL.TXT;</li>
+<li>las muestra con la marca <strong>[PSK]</strong> cuando el emisor
+está activo en PSK Reporter en los últimos 5 minutos, o
+<strong>[RIP]</strong> cuando el mismo mensaje vuelve en un periodo
+posterior;</li>
+<li><strong>muestra siempre enseguida</strong> los mensajes para usted
+de la estación con la que está en QSO.</li>
+</ul>
+<p>Desde 50 MHz el filtro está apagado por defecto (casilla «También
+desde 50 MHz»). La ventana del banco de pruebas muestra estadísticas y
+permite mostrar a mano las líneas retenidas (marca
+<strong>[MAN]</strong>, nunca pasada a la secuencia automática) o fiarse
+de un emisor durante la sesión.</p>
+<h2 id="ruido-e-interferencias"><a name="ruido-e-interferencias"></a><span
+class="header-section-number">5.5</span> Ruido e interferencias</h2>
+<ul>
+<li><strong>NB2</strong> (FT8, «con y sin»): una pasada con el noise
+blanker y otra sin él.</li>
+<li><strong>AGC −60 dB</strong>: si la radio no permite cambiar el AGC
+por CAT, hay una atenuación RX por software ajustable por banda.</li>
+</ul>
+<h1 id="colores-notificaciones-y-filtros"><a name="colores-notificaciones-y-filtros"></a><span
+class="header-section-number">6</span> Colores, notificaciones y
+filtros</h1>
+<h2 id="colores-de-las-lineas"><a name="colores-de-las-lineas"></a><span
+class="header-section-number">6.1</span> Colores de las líneas</h2>
+<p>Los colores siguen a JTDX: <strong>el color siempre se aplica a toda
+la línea</strong>.</p>
+<ul>
+<li>El <strong>texto</strong> indica el tipo de mensaje: CQ en negro,
+mensajes para usted en rojo y negrita, líneas de su DX con otros en
+gris.</li>
+<li>El <strong>fondo</strong> indica qué es nuevo: DXCC, cuadrícula,
+prefijo, indicativo, también «en la banda» o «en el grupo de
+bandas».</li>
+<li><strong>Ya trabajados</strong>: tachados.</li>
+<li>Los colores solo se usan en las líneas por trabajar (CQ, 73, quién
+le llama), para evitar un efecto «arlequín».</li>
+</ul>
+<p>El orden de prioridad y los colores se cambian en <strong>Ajustes ›
+Colores</strong>, para todas las bandas o por grupos (HF, VHF, UHF,
+Up).</p>
+<h2 id="trabajado-por-grupo-de-bandas"><a name="trabajado-por-grupo-de-bandas"></a><span
+class="header-section-number">6.2</span> Trabajado por grupo de
+bandas</h2>
+<p>En la tarjeta Filtros, <strong>«Trabajado = todo el grupo de
+bandas»</strong>: un indicativo trabajado en una banda del grupo (HF
+1,8–28 MHz, o desde 50 MHz) cuenta como trabajado en todas. Desde 50 MHz
+un DXCC o cuadrícula nuevos en la banda siguen por trabajar.</p>
+<h2 id="notificaciones"><a name="notificaciones"></a><span class="header-section-number">6.3</span>
+Notificaciones</h2>
+<p><strong>Ajustes › Notificaciones</strong> tiene los cuatro elementos
+de JTDX: otros mensajes estándar, RR73/73, texto y fondo invertidos, y
+las <strong>marcas</strong> (rojo/azul, ocultar el carácter AP). Los
+<strong>avisos sonoros</strong> están apagados por decisión.</p>
+<h2 id="filtros"><a name="filtros"></a><span class="header-section-number">6.4</span>
+Filtros</h2>
+<ul>
+<li><strong>Herramientas › Filtros: DXCC, cuadrículas,
+continentes…</strong>: continentes como botones, DXCC y cuadrículas que
+mostrar u ocultar, «solo nuevos», y el botón <strong>ocultar mi
+continente</strong> (tomado de su indicativo, como en JTDX). Las líneas
+filtradas se quedan en ALL.TXT; <strong>las líneas para usted siempre
+pasan</strong>.</li>
+<li><strong>Filtros de mensajes</strong> (como en JTDX): ocultar texto
+libre, mensajes de concurso y de telemetría.</li>
+<li><strong>Solo estaciones LoTW</strong> y <strong>Ocultar estaciones
+que no usan LoTW</strong>.</li>
+<li><strong>Filtros UDP</strong>: solo los CQ y los mensajes para usted
+van a JTAlert, GridTracker y similares, nunca las decodificaciones
+dudosas.</li>
+</ul>
+<h1 id="hacer-un-qso"><a name="hacer-un-qso"></a><span class="header-section-number">7</span> Hacer
+un QSO</h1>
+<h2 id="doble-clic-y-primer-mensaje"><a name="doble-clic-y-primer-mensaje"></a><span
+class="header-section-number">7.1</span> Doble clic y primer
+mensaje</h2>
+<p>Un <strong>doble clic</strong> en una decodificación prepara el QSO.
+Puede elegir empezar con <strong>Tx1</strong> (indicativos y locator) o
+directamente con el <strong>reporte</strong> (Tx2). Con un <strong>clic
+derecho</strong> en una línea elige «Llamar con el locator (Tx1)» o
+«Llamar con el reporte (Tx2)» solo para ese QSO.</p>
+<p>Con indicativos compuestos o no estándar Tx1 es obligatorio. En
+Fox/Hound decide el doble clic; con Multi Answer activado, el doble clic
+pone la estación en cola.</p>
+<h2 id="secuencia-automatica"><a name="secuencia-automatica"></a><span
+class="header-section-number">7.2</span> Secuencia automática</h2>
+<ul>
+<li>Funciona como en WSJT-X, más la regla de JTDX: si la estación
+llamada no responde y responde una estación llamada en los últimos 2
+minutos, la secuencia automática <strong>la sigue</strong> (líneas
+<code>W2</code> en el registro). No vale bajo Multi Answer por
+slots.</li>
+<li>La TX no arranca si es demasiado tarde: en FT8 dentro de 4,5 s desde
+el inicio del periodo, en FT4 dentro de 1,8 s. Más allá, el mensaje
+truncado ya no podría decodificarse.</li>
+<li>El QSO se registra como en WSJT-X. Con Multi Answer el mismo
+indicativo no se registra dos veces en 10 minutos.</li>
+</ul>
+<h2 id="buscados-y-dxpediciones"><a name="buscados-y-dxpediciones"></a><span
+class="header-section-number">7.3</span> Buscados y DXpediciones</h2>
+<p><strong>Accesorios › FT8/FT4 › Listas de buscados (WP) y
+DXpediciones…</strong>: indicativos, prefijos (con <code>*</code>),
+entidades DXCC y locators. Las líneas coincidentes toman su color.
+Cuando registra un QSO con una estación buscada, sale sola de la
+lista.</p>
+<h1 id="multi-answer"><a name="multi-answer"></a><span class="header-section-number">8</span> Multi
+Answer</h1>
+<p><strong>Multi Answer</strong> (del MSHV de LZ2HV) responde a varias
+estaciones: una tras otra, o juntas en <strong>slots
+simultáneos</strong> como el Fox de WSJT-X. Actívelo con
+<strong>Accesorios › FT8/FT4 › Multi Answer</strong>; las opciones están
+en <strong>Opciones de Multi Answer…</strong>.</p>
+<h2 id="la-cola"><a name="la-cola"></a><span class="header-section-number">8.1</span> La
+cola</h2>
+<p>Las estaciones que le llaman entran en una cola, ordenada así:</p>
+<ol style="list-style-type: decimal">
+<li>las estaciones con <strong>«Responder ahora»</strong> (clic derecho
+en una línea);</li>
+<li>las estaciones <strong>a mitad de QSO</strong> (ya le han enviado
+R+reporte o RRR);</li>
+<li>luego según su elección: novedades (DXCC, cuadrícula), la más
+lejana, la más fuerte o el orden de llegada.</li>
+</ol>
+<p>Las estaciones ya trabajadas se saltan. Doble clic en una línea =
+ponerla en cola; Ctrl+clic = quitarla. Si cliquea una estación que no le
+llamaba, el QSO empieza desde Tx1.</p>
+<h2 id="slots-simultaneos-y-mensajes-compuestos"><a name="slots-simultaneos-y-mensajes-compuestos"></a><span
+class="header-section-number">8.2</span> Slots simultáneos y mensajes
+compuestos</h2>
+<ul>
+<li>Con varios slots, las señales se suman a 60 Hz de distancia, como el
+Fox. Dos estaciones reciben respuesta juntas con el mensaje compuesto
+<strong>SMSG</strong> («C1 RR73; C2 <YO> reporte»), solo con indicativos
+estándar.</li>
+<li>Los indicativos compuestos o no estándar se envían entre
+<strong>&lt; &gt;</strong> como hace WSJT-X.</li>
+<li>Con menos QSO que slots, un <strong>slot libre llama CQ</strong>
+(como en MSHV).</li>
+<li>Las marcas de slots y cola se ven en el espectro.</li>
+</ul>
+<h2 id="limites-y-desbloqueo"><a name="limites-y-desbloqueo"></a><span
+class="header-section-number">8.3</span> Límites y desbloqueo</h2>
+<p>Sin desbloqueo, varios slots solo se permiten en HF a más de 4 kHz de
+las frecuencias estándar. En VHF (≥ 50 MHz), cerca de las frecuencias
+estándar y con FT8 Activity hay <strong>1 slot</strong>. La casilla
+<strong>Desbloquear</strong> (como en MSHV-IC8TEM) quita estos límites:
+úsela con criterio.</p>
+<h2 id="fase-tardia-y-multi-answer"><a name="fase-tardia-y-multi-answer"></a><span
+class="header-section-number">8.4</span> Fase tardía y Multi Answer</h2>
+<ul>
+<li>Una llamada hallada por la fase tardía dentro de 3 s, con la cola
+vacía, recibe respuesta enseguida en el mismo periodo.</li>
+<li>Las decodificaciones lentas de periodos pasados <strong>van siempre
+a la cola</strong> para el periodo siguiente.</li>
+<li>Multi Answer solo se detiene con Detener TX, el vigilante o un
+error. Cada elección está en el registro (líneas
+<code>MULTI ANSWER</code>).</li>
+</ul>
+<h1 id="caza-wp"><a name="caza-wp"></a><span class="header-section-number">9</span> Caza
+WP+</h1>
+<p>La <strong>Caza WP+</strong> (de los derivados de WSJT-Z) busca
+estaciones interesantes y las llama sola. Actívela con el botón
+<strong>Caza WP+</strong> de la tarjeta QSO; el botón ⚙ abre las
+opciones.</p>
+<ul>
+<li><strong>Cola prioritaria</strong>: Ctrl+doble clic en una línea (▶ n
+al final de la línea).</li>
+<li><strong>Elección de la siguiente</strong>: DXCC, cuadrícula o banda
+nuevos, con SNR, LoTW, continente («fuera de mi continente») o «la más
+lejana»; primero las que le oyen en PSK Reporter (📶).</li>
+<li><strong>Pounce</strong>: hasta 8 llamadas a una estación, luego pasa
+a otra; nunca dos veces la misma estación en la banda.</li>
+<li><strong>Auto CQ</strong>, <strong>Auto Answer</strong> (quien
+responde a su CQ va justo después de la cola), alternancia, límite de
+QSO, escucha sin TX, RR73 rápido, parada por inactividad.</li>
+</ul>
+<p>La Caza y Multi Answer <strong>no funcionan juntos</strong>: al
+activar uno se apaga el otro. FT8 Activity también apaga la Caza. Cada
+elección está en el registro (líneas <code>CACCIA</code>).</p>
+<h1 id="ft8-activity-de-los-miercoles"><a name="ft8-activity-de-los-miercoles"></a><span
+class="header-section-number">10</span> FT8 Activity de los
+miércoles</h1>
+<p>Para la velada de <strong>ft8activity.it</strong>: <strong>Accesorios
+› FT8/FT4 › FT8 Activity de los miércoles</strong>.</p>
+<ul>
+<li>Al activarla, elija la <strong>hora de inicio de la velada</strong>:
+los QSO anteriores no cuentan como ya trabajados. El log no se
+modifica.</li>
+<li>Un solo slot, sin SMSG. El marcador cuenta QSO, multiplicadores
+(cuadrículas de 4 caracteres) y puntuación.</li>
+<li>Al activarla NBMODES comprueba <strong>CALL3.TXT</strong> y lanza
+todas las actualizaciones (LoTW, CALL3, locators que faltan desde G7VRD)
+con un resumen.</li>
+<li>Es una cita de los miércoles: si está activada al arrancar pero no
+es miércoles, queda apagada ese día y vuelve sola el miércoles
+siguiente.</li>
+<li>En <strong>Opciones de FT8 Activity…</strong> puede limitarla a una
+franja horaria: al final de la franja se detiene sola (por ese día) y
+muestra el resumen de la sesión.</li>
+</ul>
+<h1 id="meteor-scatter"><a name="meteor-scatter"></a><span class="header-section-number">11</span>
+Meteor scatter</h1>
+<h2 id="msk144"><a name="msk144"></a><span class="header-section-number">11.1</span>
+MSK144</h2>
+<ul>
+<li><strong>Periodo T/R por banda</strong>: 30 s en 2 m, 15 s en 6 y 4 m
+(ajustable). Los mensajes cortos <strong>Sh</strong> están apagados por
+defecto. <strong>F Tol</strong> está al máximo por defecto (500
+Hz).</li>
+<li><strong>Todos los pings</strong>: cada ping con su propio SNR, como
+en MSHV.</li>
+<li><strong>Decodificadores MSK144</strong> (<em>Decodifica ›
+Decodificadores MSK144</em>): <strong>Automático</strong> (por defecto)
+usa WSJT-X y MSHV juntos en los PC rápidos y solo MSHV en los lentos (2
+núcleos o menos, o el decodificador de WSJT-X por encima del 35 % del
+tiempo: línea «Decoder MSK144» en el registro); también puede elegir
+WSJT-X + MSHV, solo WSJT-X o solo MSHV. Con los dos, las líneas se
+marcan <strong>(W)</strong>, <strong>(M)</strong> o
+<strong>(WM)</strong> si ambos las encuentran. Los dB de MSHV se
+convierten a la escala de WSJT-X.</li>
+<li><strong>Archivos WAV</strong>: con «Guardar decodificados», un WAV
+corto por cada ping decodificado (0,5 s antes y 1,5 s después), no el
+periodo entero.</li>
+<li><strong>ZAP y NB2</strong>: quitan las portadoras fijas y los
+impulsos cortos sin tocar los pings.</li>
+<li>En los modos MS el <strong>AGC debe estar apagado</strong>: NBMODES
+lo pide con una ventana y lo apaga por CAT cuando puede.</li>
+</ul>
+<h2 id="pantalla-ms"><a name="pantalla-ms"></a><span class="header-section-number">11.2</span>
+Pantalla MS</h2>
+<p>En los modos meteor scatter se abre la <strong>pantalla MS</strong>
+(en lugar del Gráfico rápido de WSJT-X):</p>
+<ul>
+<li>ampliación del ping y periodo entero con cascada y curva de
+potencia;</li>
+<li>líneas rojas en las decodificaciones y <strong>lista de todos los
+pings del periodo</strong>, también los no decodificados (línea gris con
+«—»): <strong>doble clic</strong> en un ping no decodificado =
+decodificarlo, clic derecho = ventana estrecha o doble;</li>
+<li>bajo la lista la <strong>estadística de la sesión</strong>: periodos
+con pings, pings hallados y decodificados (%), líneas, duración media y
+máxima, mejor señal;</li>
+<li><strong>clic izquierdo</strong> en un ping = decodificación
+estrecha, <strong>clic derecho</strong> = decodificación más ancha,
+siempre a la profundidad máxima;</li>
+<li>casilla <strong>Auto (red neuronal)</strong>: una pequeña red
+reconoce meteoros, aviones, chispas y portadoras y elige sola las zonas
+que decodificar de nuevo, con una fracción de la CPU.</li>
+</ul>
+<h2 id="fsk441-jtms-iscat-jt6m-fsk315-y-mskms"><a name="fsk441-jtms-iscat-jt6m-fsk315-y-mskms"></a><span
+class="header-section-number">11.3</span> FSK441, JTMS, ISCAT, JT6M,
+FSK315 y MSKMS</h2>
+<p>Estos modos usan los <strong>decodificadores y generadores de
+MSHV</strong> dentro de NBMODES, en recepción y en transmisión. El modo
+se elige en la pantalla MS. Las líneas van a la Actividad en la banda y
+a ALL.TXT con el nombre del modo. El decodificador de MSHV ya muestra
+todos los pings.</p>
+<h2 id="puntos-calientes"><a name="puntos-calientes"></a><span
+class="header-section-number">11.4</span> Puntos calientes</h2>
+<p>En las líneas de los modos MS aparecen los <strong>ángulos de los
+puntos calientes</strong> A y B (acimut directo ± δ, tabla AMS), como en
+MSHV.</p>
+<h1 id="eme"><a name="eme"></a><span class="header-section-number">12</span> EME</h1>
+<ul>
+<li><strong>Q65 Pile-up</strong> (<em>Decodifica › Q65 Pile-up
+(DXpedición EME)</em>): lista de llamantes en la tarjeta Q65, clic =
+llamar, # = le ha copiado, FTOL múltiple.</li>
+<li><strong>Ventana EME…</strong> (<em>Accesorios › EME</em>): tabla de
+spots VHF+ con acimut y elevación de la Luna para usted y para el DX,
+Dgrd y la marca ✓ cuando la Luna es visible para ambos. Doble clic =
+indicativo DX.</li>
+<li><strong>Abrir chat EME (emechat.com)</strong>: se abre en el
+navegador externo (Edge). Si Edge o WebView2 dan problemas, use
+<strong>Reparar Edge / WebView2…</strong>.</li>
+<li><strong>Temperaturas de ruido EME…</strong>: la temperatura de ruido
+del receptor por banda, usada en el cálculo del Dgrd.</li>
+</ul>
+<h1 id="vhf-tropo-aviones-chat-y-rotor"><a name="vhf-tropo-aviones-chat-y-rotor"></a><span
+class="header-section-number">13</span> VHF: tropo, aviones, chat y
+rotor</h1>
+<h2 id="aircraft-scatter"><a name="aircraft-scatter"></a><span
+class="header-section-number">13.1</span> Aircraft scatter</h2>
+<p><strong>Accesorios › Aircraft scatter</strong>: desde 144 MHz, con el
+locator del DX, NBMODES lee las posiciones de los aviones
+(airplanes.live, OpenSky como respaldo) y le avisa cuando un avión cruza
+el volumen común. La ventana muestra avión, altitud (FL y metros),
+inicio y duración de la ventana y el Doppler. Las opciones excluyen los
+aviones bajo su horizonte y los de ángulo de llegada demasiado alto;
+puede enviar las ventanas al DX por KST.</p>
+<h2 id="chat-kst"><a name="chat-kst"></a><span class="header-section-number">13.2</span> Chat
+KST</h2>
+<p><strong>Accesorios › Chat &amp; Cluster › Chat KST…</strong>: cliente
+ON4KST en tres paneles (mensajes, estaciones, escritura), con distancia
+y acimut de cada estación, un punto de avión (morado = ahora, rojo =
+dentro de 3 minutos) y un cuadrado verde si la estación está confirmada
+en PSK Reporter. La contraseña queda solo en el almacén de credenciales
+de Windows. En 160/80 m usa la sala Low Band.</p>
+<h2 id="dx-cluster"><a name="dx-cluster"></a><span class="header-section-number">13.3</span> DX
+cluster</h2>
+<p><strong>Accesorios › Chat &amp; Cluster › DX cluster…</strong>:
+ventana con filtros de banda y modo; clic = QSY e indicativo DX, doble
+clic = llamar. Desde el clic derecho en una decodificación puede enviar
+un spot al cluster o a DXSummit (siempre con confirmación).</p>
+<h2 id="quien-me-oye-y-aviso-tropoes"><a name="quien-me-oye-y-aviso-tropoes"></a><span
+class="header-section-number">13.4</span> Quién me oye y aviso
+tropo/Es</h2>
+<ul>
+<li><strong>Accesorios › Ventanas › Quién me oye (PSK
+Reporter)…</strong>: país, estaciones, distancia, SNR y acimut de la
+última media hora.</li>
+<li><strong>Aviso tropo/Es</strong>: si sus decodificaciones muestran
+distancias de más de 800 km en 2 m o de más de 1500 km en 6 m, NBMODES
+le avisa con la dirección y las estaciones. Solo usa sus
+decodificaciones, sin red.</li>
+</ul>
+<h2 id="rotor"><a name="rotor"></a><span class="header-section-number">13.5</span>
+Rotor</h2>
+<p><strong>Herramientas › Rotor (rotctld)…</strong>: con el servidor
+rotctld de Hamlib, un doble clic en una decodificación gira la antena
+hacia el DX; un aviso indica cuando el DX está fuera del lóbulo. Para el
+aircraft scatter está también PstRotator por UDP (puerto 12040).</p>
+<h1 id="satelites-y-crossband"><a name="satelites-y-crossband"></a><span
+class="header-section-number">14</span> Satélites y crossband</h1>
+<p><strong>Herramientas › Crossband RX/TX (satélites, split)…</strong>
+sirve para recibir y transmitir en bandas distintas:</p>
+<ul>
+<li><strong>QO-100</strong> (FT8/FT4, no inversor);</li>
+<li><strong>RS-44</strong> (inversor: la subida va en LSB);</li>
+<li><strong>160 m Asia</strong> (split 1840/1908 kHz);</li>
+<li>un <strong>par personalizado</strong>.</li>
+</ul>
+<p>Cómo funciona:</p>
+<ol style="list-style-type: decimal">
+<li>Hace falta <strong>Operación en “Split” «Equipo» o «Fingir
+“Split”»</strong>: RX y TX van a la radio por separado.</li>
+<li>Los osciladores de transverters, conversores o LNB van en
+<strong>Ajustes › Frecuencias</strong>: desplazamiento RX en la banda de
+bajada, desplazamiento TX en la banda de subida.</li>
+<li>El par solo está activo cuando el dial RX está cerca de su
+frecuencia. Bajo la frecuencia aparece «⇄ TX … MHz» (naranja si la TX
+sería rechazada).</li>
+<li><strong>La transmisión nunca es automática</strong> y se rechaza si
+la radio no está en la frecuencia TX calculada o la subida está fuera
+del transpondedor.</li>
+<li>El QSO se registra como lo quiere LoTW: subida en FREQ/BAND, bajada
+en FREQ_RX/BAND_RX, PROP_MODE SAT y SAT_NAME.</li>
+</ol>
+<p>La <strong>corrección RX</strong> compensa la deriva del LNB de
+QO-100: ajústela hasta que la baliza caiga donde debe.</p>
+<h1 id="sdr-y-escucha-de-banda-ancha"><a name="sdr-y-escucha-de-banda-ancha"></a><span
+class="header-section-number">15</span> SDR y escucha de banda
+ancha</h1>
+<h2 id="fuentes-sdr"><a name="fuentes-sdr"></a><span class="header-section-number">15.1</span>
+Fuentes SDR</h2>
+<p><strong>Archivo › Fuente de recepción SDR…</strong> conecta un SDR en
+lugar (o junto) al audio de la radio:</p>
+<ul>
+<li><strong>SDRplay</strong> (RSP1 y familia) con la API de SDRplay
+instalada aparte;</li>
+<li><strong>TCI I/Q</strong> (ExpertSDR, SunSDR);</li>
+<li><strong>ExtIO</strong> para HDSDR, incluida la salida I/Q del
+IC-7610 con la DLL de Icom;</li>
+<li><strong>RTL-SDR por red (rtl_tcp)</strong>: dirección y opciones en
+el campo «Archivo o DLL», por ejemplo
+<code>192.168.1.20:1234 gain=30 ppm=-2</code>; vacío =
+127.0.0.1:1234;</li>
+<li><strong>SDRangel</strong> por la API REST.</li>
+</ul>
+<p>Los SDR que NBMODES no controla directamente se controlan con
+SDRangel.</p>
+<h3 id="escucha-doble"><a name="escucha-doble"></a><span class="header-section-number">15.1.1</span>
+Escucha doble</h3>
+<p>Desde el mismo flujo I/Q NBMODES puede escuchar <strong>dos
+frecuencias a la vez</strong> (por ejemplo MSK144 en 144,360 y FSK441 en
+144,370), con dos decodificadores y dos pantallas MS. Sigue habiendo una
+sola transmisión, desde la radio.</p>
+<h2 id="escucha-de-banda-ancha-en-hf"><a name="escucha-de-banda-ancha-en-hf"></a><span
+class="header-section-number">15.2</span> Escucha de banda ancha en
+HF</h2>
+<p><strong>Herramientas › Escucha de banda ancha en HF (SDR)…</strong>
+decodifica muchos canales a la vez para encontrar dónde trabajan las
+DXpediciones:</p>
+<ul>
+<li>escriba las frecuencias separadas por comas, también con el modo
+(<code>14.074, 14.080 FT4, 14.090 FT8+FT4</code>), o use
+<strong>Rellenar</strong> para un canal cada 2,8 kHz en todo el segmento
+digital;</li>
+<li>los modos pueden ser FT8, FT4, FT2 o mixtos (FT8+FT4,
+FT8+FT4+FT2);</li>
+<li>la pestaña <strong>DX oídos</strong> resalta los DXCC nuevos; los
+spots al cluster o a DXSummit siempre piden confirmación; PSK Reporter
+es opcional y está apagado;</li>
+<li>una pequeña red neuronal mira el espectro de cada canal y da
+prioridad a los que tienen señal.</li>
+</ul>
+<p><strong>¿Cuántos canales?</strong> En un PC antiguo (2 núcleos, 4
+GB): como mucho unos <strong>8 canales FT8 o FT4, o 4 FT2, o 4
+FT8+FT4</strong>. En un PC reciente: hasta 20 canales FT8 o FT4. Si el
+PC no da abasto, la línea de estado dice «N periodos saltados».</p>
+<h1 id="log-y-servicios-de-red"><a name="log-y-servicios-de-red"></a><span
+class="header-section-number">16</span> Log y servicios de red</h1>
+<ul>
+<li><strong>Log ADIF</strong>: como en WSJT-X. «Ya trabajado» se lee
+directamente del log ADIF.</li>
+<li><strong>QRZ Logbook y Club Log</strong>: <em>Archivo › Log › Subida
+del log (QRZ, Club Log)</em>. Al final del QSO se sube; las credenciales
+quedan en el almacén; si una subida falla, queda en cola.</li>
+<li><strong>Opciones de JTDX</strong> (apagadas por defecto): distancia
+en el comentario del QSO, doble clic que copia el indicativo, DX Call y
+Grid vacíos al salir.</li>
+<li><strong>Programa de bandas FT8</strong>: una tabla de 24 horas UTC
+con la banda de cada hora; el cambio nunca ocurre durante la TX o un
+QSO.</li>
+<li><strong>CALL3.TXT y LoTW</strong>: <em>Archivo › Listas y bases de
+datos</em> actualiza CALL3.TXT y la lista LoTW, también cada día, y
+rellena los locators que faltan desde G7VRD.</li>
+<li><strong>Locators cambiados</strong>: cuando una estación transmite
+un locator distinto del de CALL3 durante al menos 3 periodos en 2
+minutos distintos, NBMODES lo actualiza. Una pequeña red aprende de los
+resultados reales y solo puede volverse más estricta.</li>
+</ul>
+<h1 id="herramientas-de-control"><a name="herramientas-de-control"></a><span
+class="header-section-number">17</span> Herramientas de control</h1>
+<h2 id="registro-detallado"><a name="registro-detallado"></a><span
+class="header-section-number">17.1</span> Registro detallado</h2>
+<p>Cada versión de prueba escribe el registro detallado
+<code>NBMODES-verbose.log</code> en la carpeta de datos
+(<code>%LOCALAPPDATA%\NBMODES-IC8TEM</code>), con las horas en
+<strong>UTC</strong>. Contiene las características del PC, cada
+decodificación, cada elección de la secuencia automática, de Multi
+Answer, de la Caza y de la fase tardía, cada opción cambiada (antes →
+después) y las medidas de recursos. Es lo primero que hay que enviar
+cuando algo va mal.</p>
+<h2 id="informar-de-un-problema"><a name="informar-de-un-problema"></a><span
+class="header-section-number">17.2</span> Informar de un problema</h2>
+<p><strong>Ayuda › Informar de un problema…</strong> prepara un zip con
+el registro detallado, ALL.TXT y capturas de pantalla, para enviar a
+IC8TEM.</p>
+<h2 id="recursos"><a name="recursos"></a><span class="header-section-number">17.3</span>
+Recursos</h2>
+<p><strong>Ayuda › Recursos (RAM y CPU)…</strong> muestra RAM y CPU de
+cada proceso en porcentaje del PC. Por encima del 30 % (media de 60 s)
+salta un aviso. Las mismas medidas están en el registro (líneas
+<code>RISORSE</code>) cada 5 minutos.</p>
+<h2 id="actualizaciones-automaticas"><a name="actualizaciones-automaticas"></a><span
+class="header-section-number">17.4</span> Actualizaciones
+automáticas</h2>
+<p><strong>Ayuda › Actualizaciones automáticas…</strong>: NBMODES
+consulta GitHub cada 30 minutos (tras un error de red reintenta tras una
+hora) y descarga la versión nueva en silencio. Solo se instala cuando la
+estación está en reposo: sin TX, Activar TX apagado y ninguna ventana
+abierta durante al menos 2 minutos. Después NBMODES se reinicia con la
+misma radio.</p>
+<h2 id="banco-de-pruebas-de-los-decodificadores-ft8"><a name="banco-de-pruebas-de-los-decodificadores-ft8"></a><span
+class="header-section-number">17.5</span> Banco de pruebas de los
+decodificadores FT8</h2>
+<p><strong>Ver › Banco de pruebas de los decodificadores FT8…</strong>
+muestra, para cada periodo FT8, de dónde viene cada decodificación:</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Columna</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fecha y hora UTC, banda, MHz, modo</td>
+<td>el periodo</td>
+</tr>
+<tr class="even">
+<td>Decodificador</td>
+<td><em>beta8</em> (decodificador de un hilo) o <em>multihilo</em></td>
+</tr>
+<tr class="odd">
+<td>Total</td>
+<td>todas las líneas del periodo</td>
+</tr>
+<tr class="even">
+<td>b8 pasada 1, 2, 3 y total b8</td>
+<td>las tres pasadas del decodificador FT8 de WSJT-X 3.3.0-beta8</td>
+</tr>
+<tr class="odd">
+<td>SD</td>
+<td>el decodificador SD del decodificador multihilo</td>
+</tr>
+<tr class="even">
+<td>superldpc</td>
+<td>el LDPC de Decodium, cuando BP y OSD no bastan</td>
+</tr>
+<tr class="odd">
+<td>BP+OSD</td>
+<td>el LDPC normal del decodificador multihilo</td>
+</tr>
+<tr class="even">
+<td>FT8S</td>
+<td>el decodificador FT8S del decodificador multihilo</td>
+</tr>
+<tr class="odd">
+<td>Otras</td>
+<td>recuperación de deriva, NB2, a7, a8</td>
+</tr>
+</tbody>
+</table>
+<p>Las pasadas beta8 solo existen con el decodificador de un hilo; SD,
+superldpc, BP+OSD y FT8S solo con el multihilo. Los totales están al pie
+de la ventana. Los mismos datos van al archivo
+<strong>NBMODES-decoder-benchmark.csv</strong> (junto a ALL.TXT, se abre
+con Excel o LibreOffice) y al registro detallado (líneas
+<code>BENCHMARK DECODER</code>). Las decodificaciones de la fase tardía
+no se cuentan aquí: tienen sus propias líneas
+<code>FASE TARDIVA</code>.</p>
+<h2 id="jtdx-en-paralelo"><a name="jtdx-en-paralelo"></a><span
+class="header-section-number">17.6</span> JTDX en paralelo</h2>
+<p><strong>Herramientas › Pruebas y comparaciones › JTDX en paralelo
+(comparación)</strong>: abre JTDX sin CAT ni PTT sobre el mismo audio y
+compara las decodificaciones periodo a periodo. Al cerrar todo vuelve a
+como estaba.</p>
+<h1 id="problemas-frecuentes"><a name="problemas-frecuentes"></a><span
+class="header-section-number">18</span> Problemas frecuentes</h1>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Síntoma</th>
+<th>Qué comprobar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ninguna decodificación</td>
+<td>Tarjeta Estado: ¿hay audio? ¿Reloj rojo? (diferencia NTP de más de
+0,5 s)</td>
+</tr>
+<tr class="even">
+<td>Decodificaciones tardías, periodos perdidos</td>
+<td><em>Decodifica › Potencia del PC</em>: deje la reducción de
+candidatos en Automática; cierre otros programas; mire las líneas
+<code>NBM decode load level</code></td>
+</tr>
+<tr class="odd">
+<td>«CAT: faltan respuestas»</td>
+<td>Otro programa usa el mismo puerto CAT: conéctelo al servidor rigctld
+de NBMODES</td>
+</tr>
+<tr class="even">
+<td>La TX no arranca</td>
+<td>¿Vigilante vencido? ¿Demasiado tarde en el periodo (más de 4,5 s en
+FT8)? ¿Crossband activo sin split?</td>
+</tr>
+<tr class="odd">
+<td>Banda rechazada por la radio</td>
+<td>La radio no tiene esa banda: elija otra frecuencia o un
+transverter</td>
+</tr>
+<tr class="even">
+<td>Líneas AP que llegan tarde</td>
+<td>Es el filtro a priori: espere la confirmación o baje el umbral en el
+banco de pruebas</td>
+</tr>
+<tr class="odd">
+<td>La ventana no cabe en la pantalla</td>
+<td><em>Ver › Disposición de la ventana principal › Automática</em> y,
+por debajo de 1600×900, <em>Pantalla pequeña</em></td>
+</tr>
+<tr class="even">
+<td>El programa se cierra o se bloquea</td>
+<td><em>Ayuda › Informar de un problema…</em> y envíe el zip</td>
+</tr>
+</tbody>
+</table>
+<h1 id="atajos-utiles"><a name="atajos-utiles"></a><span class="header-section-number">19</span>
+Atajos útiles</h1>
+<table>
+<thead>
+<tr class="header">
+<th>Tecla</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F1</td>
+<td>Guía de usuario en línea de WSJT-X</td>
+</tr>
+<tr class="even">
+<td>F2</td>
+<td>Ajustes</td>
+</tr>
+<tr class="odd">
+<td>F3</td>
+<td>Atajos de teclado</td>
+</tr>
+<tr class="even">
+<td>Esc</td>
+<td>Detener TX</td>
+</tr>
+<tr class="odd">
+<td>Alt+F1…F6</td>
+<td>Activar TX y enviar Tx1…Tx6</td>
+</tr>
+<tr class="even">
+<td>Ctrl+Mayús+P</td>
+<td>Vista compacta</td>
+</tr>
+</tbody>
+</table>
+<p>La lista completa está en <strong>Ayuda › Atajos de teclado</strong>
+y <strong>Ayuda › Comandos especiales de ratón</strong>.</p>
+<h1 id="agradecimientos"><a name="agradecimientos"></a><span class="header-section-number">20</span>
+Agradecimientos</h1>
+<p>NBMODES-IC8TEM es software libre (GPL-3.0) de
+<strong>IC8TEM</strong>, basado en:</p>
+<ul>
+<li><strong>WSJT-X</strong> de K1JT, K9AN, G4WJS y el equipo WSJT;</li>
+<li><strong>JTDX</strong> (colores, filtros, secuencia automática,
+traducciones);</li>
+<li><strong>MSHV</strong> de LZ2HV (Multi Answer, modos meteor scatter,
+decodificadores FT8/FT4);</li>
+<li><strong>Decodium</strong> (tercer decodificador de la fase
+tardía);</li>
+<li><strong>WSJT-Z</strong> y sus derivados (Caza WP+);</li>
+<li><strong>VU2CPL</strong> (ideas para la base común);</li>
+<li><strong>MadModem</strong> de IZ6NNH (recuperación de la
+deriva).</li>
+</ul>
+<p>Un agradecimiento especial a los <strong>beta testers</strong>:</p>
+<ul>
+<li><strong>Pierluigi, IK0NHT</strong></li>
+<li><strong>Fabio, IZ7NLJ</strong></li>
+<li><strong>Davide, IU2SLB</strong></li>
+</ul>
+<p>y a todos los radioaficionados que prueban las versiones de prueba y
+envían sus registros.</p>
+</body>
+</html>
