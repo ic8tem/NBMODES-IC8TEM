@@ -16816,6 +16816,11 @@ Split operation is off: transmission refused</source>
         <source>Downloads</source>
         <translation>ダウンロード</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>NBMODES manual…</source>
+        <translation>NBMODES マニュアル…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -23475,6 +23480,59 @@ WSJT-X がクラッシュした、または再起動できない場合は「ロ�
         <location filename="../widgets/NbmLogUpload.cpp" line="79"/>
         <source>credentials missing</source>
         <translation>認証情報がありません</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ManualWindow</name>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>NBMODES manual</source>
+        <translation>NBMODES マニュアル</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Back</source>
+        <translation>戻る</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Contents</source>
+        <translation>目次</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Find in the manual…</source>
+        <translation>マニュアル内を検索…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Previous</source>
+        <translation>前へ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Next</source>
+        <translation>次へ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Open PDF</source>
+        <translation>PDF を開く</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Open the same manual as a PDF file, to print it or read it with your PDF reader</source>
+        <translation>同じマニュアルを PDF ファイルで開きます(印刷や PDF リーダーでの閲覧用)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Not found: %1</source>
+        <translation>見つかりません: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>The PDF manual could not be opened: %1</source>
+        <translation>PDF マニュアルを開けませんでした: %1</translation>
     </message>
 </context>
 <context>

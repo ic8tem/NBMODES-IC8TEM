@@ -1,0 +1,26 @@
+#!/bin/sh
+# IC8TEM-Claude (6/12, IC8TEM: «il manuale ... lo compili come un file PDF visionabile dentro il
+# programma»): dal sorgente manuale-<lingua>.md crea
+#   manual_<lingua>.html  -> dentro l'eseguibile (nbm_manual.qrc), mostrato nella finestra Manuale
+#   NBMODES-manuale-<lingua>.pdf -> dentro l'eseguibile, aperto col lettore PDF da quella finestra
+# Serve: pandoc e un Chrome/Chromium per la stampa in PDF. Uso: sh manual/build-manual.sh [it en ...]
+set -e
+cd "$(dirname "$0")"
+CHROME=${CHROME:-$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)}
+LANGS=${*:-$(ls manuale-*.md | sed 's/manuale-\(.*\)\.md/\1/')}
+for L in $LANGS; do
+  SRC=manuale-$L.md
+  # HTML semplice per QTextBrowser (sottoinsieme di HTML 4 e CSS che Qt sa mostrare)
+  pandoc "$SRC" -f markdown+ascii_identifiers -t html4 -s --toc --toc-depth=2 --number-sections \
+    --metadata pagetitle="NBMODES" --template=template-qt.html -o manual_$L.html
+  ${PYTHON:-python3} qt-anchors.py manual_$L.html
+  # HTML per la stampa (CSS completo) e PDF A4
+  pandoc "$SRC" -f markdown+ascii_identifiers -t html5 -s --toc --toc-depth=2 --number-sections \
+    --css=print.css --embed-resources --standalone -o /tmp/nbm_manual_print_$L.html
+  if [ -n "$CHROME" ]; then
+    "$CHROME" --headless --disable-gpu --no-sandbox --no-pdf-header-footer \
+      --print-to-pdf=NBMODES-manuale-$L.pdf /tmp/nbm_manual_print_$L.html 2>/dev/null
+  else
+    echo "Chrome non trovato: PDF non creato per $L" >&2
+  fi
+done

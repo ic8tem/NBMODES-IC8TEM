@@ -15776,6 +15776,11 @@ Fonctionnement en split désactivé : émission refusée</translation>
         <source>Downloads</source>
         <translation>Téléchargements</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>NBMODES manual…</source>
+        <translation>Manuel de NBMODES…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -22324,6 +22329,59 @@ Choisissez Réessayer après avoir fermé l&apos;autre instance.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="79"/>
         <source>credentials missing</source>
         <translation>identifiants manquants</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ManualWindow</name>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>NBMODES manual</source>
+        <translation>Manuel de NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Back</source>
+        <translation>Retour</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Contents</source>
+        <translation>Sommaire</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Find in the manual…</source>
+        <translation>Rechercher dans le manuel…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Previous</source>
+        <translation>Précédent</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Next</source>
+        <translation>Suivant</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Open PDF</source>
+        <translation>Ouvrir le PDF</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Open the same manual as a PDF file, to print it or read it with your PDF reader</source>
+        <translation>Ouvrir le même manuel en fichier PDF, pour l&apos;imprimer ou le lire avec votre lecteur PDF</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Not found: %1</source>
+        <translation>Introuvable : %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>The PDF manual could not be opened: %1</source>
+        <translation>Impossible d&apos;ouvrir le manuel PDF : %1</translation>
     </message>
 </context>
 <context>

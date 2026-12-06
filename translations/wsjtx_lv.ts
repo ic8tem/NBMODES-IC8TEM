@@ -15657,6 +15657,11 @@ Split darbība izslēgta: raidīšana atteikta</translation>
         <source>Downloads</source>
         <translation>Lejupielādes</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>NBMODES manual…</source>
+        <translation>NBMODES rokasgrāmata…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -22025,6 +22030,59 @@ Izvēlieties Mēģināt vēlreiz pēc otras instances aizvēršanas.</translatio
         <location filename="../widgets/NbmLogUpload.cpp" line="79"/>
         <source>credentials missing</source>
         <translation>trūkst pieteikšanās datu</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ManualWindow</name>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>NBMODES manual</source>
+        <translation>NBMODES rokasgrāmata</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Back</source>
+        <translation>Atpakaļ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Contents</source>
+        <translation>Saturs</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Find in the manual…</source>
+        <translation>Meklēt rokasgrāmatā…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Previous</source>
+        <translation>Iepriekšējais</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Next</source>
+        <translation>Nākamais</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Open PDF</source>
+        <translation>Atvērt PDF</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Open the same manual as a PDF file, to print it or read it with your PDF reader</source>
+        <translation>Atvērt to pašu rokasgrāmatu kā PDF failu, lai to izdrukātu vai lasītu ar PDF lasītāju</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Not found: %1</source>
+        <translation>Nav atrasts: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>The PDF manual could not be opened: %1</source>
+        <translation>PDF rokasgrāmatu neizdevās atvērt: %1</translation>
     </message>
 </context>
 <context>

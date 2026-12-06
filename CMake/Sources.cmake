@@ -240,6 +240,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmDxSummit.cpp
   widgets/NbmKeychain.cpp
   widgets/NbmUpdater.cpp
+  widgets/NbmManualWindow.cpp
   widgets/NbmLiveTropo.cpp
   widgets/NbmAircraft.cpp
   widgets/NbmPingDisplay.cpp

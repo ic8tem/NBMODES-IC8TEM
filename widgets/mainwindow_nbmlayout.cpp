@@ -175,6 +175,7 @@
 #include "logbook/AD1CCty.hpp"
 #include "models/DecodeHighlightingModel.hpp"
 #include "Transceiver/NbmCatHealth.hpp"
+#include "widgets/NbmManualWindow.hpp"
 
 namespace
 {
@@ -3295,6 +3296,25 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // G4 popup 9: SDRangel non avviato (i passi arrivano dal thread dell'audio)
   connect (&nbm::SdrAngelStatus::instance (), &nbm::SdrAngelStatus::failed, this,
            [this] (QStringList lines, QString logPath) {nbmSdrAngelFailed (lines, logPath);}, Qt::QueuedConnection);
+
+  // IC8TEM-Claude (6/12, IC8TEM: «il manuale ... visionabile dentro il programma ... come fa mshv, puoi aprire
+  // una finestra diversa»): Aiuto › Manuale NBMODES apre una finestra separata (una sola alla volta)
+  {
+    auto * act = new QAction {tr ("NBMODES manual…"), this};
+    act->setObjectName (QStringLiteral ("nbmActManual"));
+    connect (act, &QAction::triggered, this, [this] {
+        auto * win = findChild<nbm::ManualWindow *> ();
+        if (!win)
+          {
+            auto language = m_multi_settings->common_value ("UiLanguage").toString ();
+            win = new nbm::ManualWindow {language, this};
+          }
+        win->show ();
+        win->raise ();
+        win->activateWindow ();
+      });
+    ui->menuHelp->addAction (act);
+  }
 
   // T1: misura delle risorse (Aiuto › Risorse, righe RISORSE nel log verboso ogni 5 minuti)
   {

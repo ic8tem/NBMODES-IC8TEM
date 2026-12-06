@@ -230,7 +230,7 @@ void MainWindow::nbmMenuTree ()
                       ui->actionQSG_Q65, ui->actionQSG_X250_M3, ui->actionQuick_Start_Guide_to_WSJT_X_2_7_and_QMAP});
   auto * helpDl = newSub (ui->menuHelp, tr ("Downloads"));
   place (helpDl, {ui->download_samples_action, ui->actionDownload_EME_Ephemeris_Chart});
-  place (ui->menuHelp, {ui->actionOnline_User_Guide, ui->actionLocal_User_Guide, ui->actionRelease_Notes,
+  place (ui->menuHelp, {act ("nbmActManual"), SEP, ui->actionOnline_User_Guide, ui->actionLocal_User_Guide, ui->actionRelease_Notes,
                         helpGuides->menuAction (), helpDl->menuAction (), SEP,
                         ui->actionKeyboard_shortcuts, ui->actionSpecial_mouse_commands,
                         ui->actionShort_list_of_add_on_prefixes_and_suffixes, SEP,

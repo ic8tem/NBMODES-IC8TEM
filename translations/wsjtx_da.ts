@@ -16951,6 +16951,11 @@ Split-drift er slået fra: udsendelse afvist</translation>
         <source>Downloads</source>
         <translation>Downloads</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>NBMODES manual…</source>
+        <translation>NBMODES-manual…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -23614,6 +23619,59 @@ Vælg Prøv igen efter at have lukket den anden instans.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="79"/>
         <source>credentials missing</source>
         <translation>loginoplysninger mangler</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ManualWindow</name>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>NBMODES manual</source>
+        <translation>NBMODES-manual</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Back</source>
+        <translation>Tilbage</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Contents</source>
+        <translation>Indhold</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Find in the manual…</source>
+        <translation>Søg i manualen…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Previous</source>
+        <translation>Forrige</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Next</source>
+        <translation>Næste</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Open PDF</source>
+        <translation>Åbn PDF</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Open the same manual as a PDF file, to print it or read it with your PDF reader</source>
+        <translation>Åbn den samme manual som PDF-fil for at udskrive den eller læse den i din PDF-læser</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Not found: %1</source>
+        <translation>Ikke fundet: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>The PDF manual could not be opened: %1</source>
+        <translation>PDF-manualen kunne ikke åbnes: %1</translation>
     </message>
 </context>
 <context>

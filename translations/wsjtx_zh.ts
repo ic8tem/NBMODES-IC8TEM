@@ -16722,6 +16722,11 @@ Split operation is off: transmission refused</source>
         <source>Downloads</source>
         <translation>下载</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>NBMODES manual…</source>
+        <translation>NBMODES 手册…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -23334,6 +23339,59 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmLogUpload.cpp" line="79"/>
         <source>credentials missing</source>
         <translation>缺少登录凭据</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ManualWindow</name>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>NBMODES manual</source>
+        <translation>NBMODES 手册</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Back</source>
+        <translation>返回</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Contents</source>
+        <translation>目录</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Find in the manual…</source>
+        <translation>在手册中查找…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Previous</source>
+        <translation>上一个</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Next</source>
+        <translation>下一个</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Open PDF</source>
+        <translation>打开 PDF</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Open the same manual as a PDF file, to print it or read it with your PDF reader</source>
+        <translation>以 PDF 文件打开同一份手册,用于打印或用 PDF 阅读器阅读</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>Not found: %1</source>
+        <translation>未找到:%1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmManualWindow.cpp" line="1"/>
+        <source>The PDF manual could not be opened: %1</source>
+        <translation>无法打开 PDF 手册:%1</translation>
     </message>
 </context>
 <context>

@@ -1,0 +1,8 @@
+<!DOCTYPE RCC><RCC version="1.0">
+<!-- IC8TEM-Claude (6/12): manuale NBMODES dentro l'eseguibile (finestra Aiuto › Manuale NBMODES).
+     Rigenerare HTML e PDF con manual/build-manual.sh; una lingua nuova va aggiunta anche qui. -->
+<qresource prefix="/manual">
+  <file>manual_it.html</file>
+  <file>NBMODES-manuale-it.pdf</file>
+</qresource>
+</RCC>

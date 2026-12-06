@@ -1,0 +1,20 @@
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+body { font-family: "Inter", "Segoe UI", "DejaVu Sans", sans-serif; font-size: 10.5pt; line-height: 1.45; color: #222; max-width: none; }
+header#title-block-header { border-bottom: 2px solid #1f4e8c; margin-bottom: 14pt; padding-bottom: 6pt; }
+h1.title { font-size: 24pt; color: #1f4e8c; margin: 0; }
+p.subtitle { font-size: 12pt; color: #666; margin: 2pt 0 0 0; }
+nav#TOC { page-break-after: always; }
+nav#TOC ul { list-style: none; padding-left: 1.2em; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC a { color: #222; text-decoration: none; }
+h1 { font-size: 17pt; color: #1f4e8c; page-break-before: always; border-bottom: 1px solid #c8d4e3; padding-bottom: 3pt; }
+h2 { font-size: 13pt; color: #1f4e8c; margin-top: 16pt; page-break-after: avoid; }
+h3 { font-size: 11pt; page-break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+code { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 9.5pt; background: #eef2f7; padding: 0 2pt; border-radius: 2pt; }
+blockquote { background: #f3f6fa; border-left: 3pt solid #1f4e8c; margin: 8pt 0; padding: 6pt 10pt; }
+blockquote p { margin: 0; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0; page-break-inside: avoid; }
+th, td { border: 1px solid #c8d4e3; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+th { background: #e3eaf3; }
+span.header-section-number { color: #8aa0bd; margin-right: 6pt; }
