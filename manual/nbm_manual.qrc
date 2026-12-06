@@ -42,5 +42,7 @@
   <file>NBMODES-manuale-uk.pdf</file>
   <file>manual_zh.html</file>
   <file>NBMODES-manuale-zh.pdf</file>
+  <file>manual_zh_TW.html</file>
+  <file>NBMODES-manuale-zh_TW.pdf</file>
 </qresource>
 </RCC>
