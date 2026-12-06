@@ -906,6 +906,54 @@
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>A teljes beolvasási jelentésért és a hibarészletekért nyissa meg az Előzmény-források ablakot.</translation>
     </message>
+    <message>
+        <source>Latitude:</source>
+        <translation>Szélesség:</translation>
+    </message>
+    <message>
+        <source>Longitude:</source>
+        <translation>Hosszúság:</translation>
+    </message>
+    <message>
+        <source>Language (requires restart):</source>
+        <translation>Nyelv (újraindítás szükséges):</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X.</source>
+        <translation>A változások az NBMODES újraindítása után lépnek életbe.</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation>A változások az NBMODES újraindítása után lépnek életbe. Közös a példány összes állomáskonfigurációjában.</translation>
+    </message>
+    <message>
+        <source>YYYYMMDDHHMMSS</source>
+        <translation>ÉÉÉÉHHNNÓÓPPMM</translation>
+    </message>
+    <message>
+        <source>Logbook filtering</source>
+        <translation>A napló szűrése</translation>
+    </message>
+    <message>
+        <source>Use current callsign</source>
+        <translation>A jelenlegi hívójel használata</translation>
+    </message>
+    <message>
+        <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
+        <translation>A korábbi QSO-k közé csak a Saját hívójellel létesített összeköttetések számítanak (ADIF STATION_CALLSIGN vagy OPERATOR); az ezek nélküli összeköttetések ettől még számítanak</translation>
+    </message>
+    <message>
+        <source>Only the contacts from this UTC date/time count as worked before (empty = all the log)</source>
+        <translation>Csak az ettől az UTC dátumtól/időtől kezdődő összeköttetések számítanak korábbi QSO-nak (üres = az egész napló)</translation>
+    </message>
+    <message>
+        <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
+        <translation>A napló szűrése ettől a dátumtól/időtől (ÉÉÉÉHHNNÓÓPPMM)</translation>
+    </message>
+    <message>
+        <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
+        <translation>Azok a hívójelek, amelyek utolsó LoTW-feltöltése régebbi ennél a dátumnál, nem számítanak LoTW-felhasználónak (a napok mezőt figyelmen kívül hagyja)</translation>
+    </message>
 </context>
 <context>
     <name>Configuration::impl</name>
@@ -2206,6 +2254,74 @@ A visszaállított Hamlib újraindítás után lesz használatban</translation>
         <comment>audio device missing</comment>
         <translatorcomment>audio eszköz hiányzik</translatorcomment>
         <translation>Nem található</translation>
+    </message>
+    <message>
+        <source>Latitude:</source>
+        <translation>Szélesség:</translation>
+    </message>
+    <message>
+        <source>Longitude:</source>
+        <translation>Hosszúság:</translation>
+    </message>
+    <message>
+        <source>Language (requires restart):</source>
+        <translation>Nyelv (újraindítás szükséges):</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X.</source>
+        <translation>A változások az NBMODES újraindítása után lépnek életbe.</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation>A változások az NBMODES újraindítása után lépnek életbe. Közös a példány összes állomáskonfigurációjában.</translation>
+    </message>
+    <message>
+        <source>All bands</source>
+        <translation>Minden sáv</translation>
+    </message>
+    <message>
+        <source>Open History sources for the full scan report and diagnostic details.</source>
+        <translation>Nyisd meg az Előzmények forrásait a teljes beolvasási jelentésért és a diagnosztikai részletekért.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3510"/>
+        <source>Automatic (small below 1600x900)</source>
+        <translation>Automatikus (kicsi 1600x900 alatt)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3510"/>
+        <source>Small screen (e.g. 1440x900, 1366x768)</source>
+        <translation>Kis képernyő (pl. 1440x900, 1366x768)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3510"/>
+        <source>Normal screen</source>
+        <translation>Normál képernyő</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3510"/>
+        <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 8 pt. Takes effect at the next start.</source>
+        <translation>Kis képernyő: keskenyebb gombok és mezők, alapértelmezett betűtípus MS Shell Dlg 2, 8 pont. A következő indításkor lép életbe.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3510"/>
+        <source>Screen (at next start):</source>
+        <translation>Képernyő (a következő indítástól):</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3530"/>
+        <source>never</source>
+        <translation>soha</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3530"/>
+        <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, go back to CQ (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
+        <translation>FT8/FT4/FT2 automatikus sorrend: ennyi, válasz nélküli azonos üzenet adása után vissza CQ-ra (0 = soha; az időfigyelő továbbra is érvényes). Csak bekapcsolt Auto-Vál. mellett; Multi Answer és a különleges tevékenységek (Fox/Hound, versenyek) alatt nem használt.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3530"/>
+        <source>Repeats, then CQ:</source>
+        <translation>Ismétlések, majd CQ:</translation>
     </message>
 </context>
 <context>
@@ -4908,6 +5024,10 @@ Hiba: %2 - %3</translation>
         <location filename="../JttyTxLoopbackTestController.cpp" line="792"/>
         <source>Unexpected modal window: %1</source>
         <translation>Váratlan modális ablak: %1</translation>
+    </message>
+    <message>
+        <source>Timed out after 60 seconds.</source>
+        <translation>Időtúllépés 60 másodperc után.</translation>
     </message>
 </context>
 <context>
@@ -15507,6 +15627,357 @@ Kattintás: kijelölés · jobb klikk: válasz most, eltávolítás</translation
         <source>Update to %1 did not complete: retrying</source>
         <translation>A(z) %1 verzióra frissítés nem fejeződött be: újrapróbálás</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Double-click: start QSOs with Tx1 (his call, my call and my locator) or directly with the report (Tx2). Tx1 cannot be skipped with compound or nonstandard callsigns.</source>
+        <translation>Dupla kattintás: a QSO-k kezdése Tx1-gyel (az ő hívójele, a saját hívójelem és a lokátorom) vagy rögtön a riporttal (Tx2). Összetett vagy nem szabványos hívójelekkel a Tx1 nem hagyható ki.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Right-click a decode to choose Tx1 or the report for that QSO only.</source>
+        <translation>Kattints jobb gombbal egy dekódolásra, ha csak arra a QSO-ra akarod a Tx1-et vagy a riportot választani.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Now: QSOs start with Tx1 (locator).</source>
+        <translation>Most: a QSO-k Tx1-gyel kezdődnek (lokátor).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Now: QSOs start with the report (Tx2).</source>
+        <translation>Most: a QSO-k a riporttal kezdődnek (Tx2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Call with locator (Tx1)</source>
+        <translation>Hívás lokátorral (Tx1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Call with report (Tx2)</source>
+        <translation>Hívás riporttal (Tx2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Not available in Fox/Hound mode: the double-click decides the messages.</source>
+        <translation>Fox/Hound módban nem elérhető: az üzeneteket a dupla kattintás dönti el.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Multi Answer is on: the double-click queues the station.</source>
+        <translation>A Multi Answer be van kapcsolva: a dupla kattintás sorba állítja az állomást.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Not available in this contest mode: QSOs start with the report.</source>
+        <translation>Ebben a versenymódban nem elérhető: a QSO-k a riporttal kezdődnek.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Tx1 is required with your callsign (compound or nonstandard): it cannot be skipped.</source>
+        <translation>A te (összetett vagy nem szabványos) hívójeleddel a Tx1 kötelező: nem hagyható ki.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Not available in EU VHF contest mode: QSOs start with Tx1.</source>
+        <translation>EU VHF versenymódban nem elérhető: a QSO-k Tx1-gyel kezdődnek.</translation>
+    </message>
+    <message>
+        <source>Hunt W&amp;P+</source>
+        <translation>Vadászat W&amp;P+</translation>
+    </message>
+    <message>
+        <source>%H</source>
+        <translation>%H</translation>
+    </message>
+    <message>
+        <source>Contest</source>
+        <translation>Contest</translation>
+    </message>
+    <message>
+        <source>About WSJT-X™</source>
+        <translation>A WSJT-X™ névjegye</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1130"/>
+        <source>Drag to make the Status / Queues / Decode column narrower or wider.
+Double-click: back to the automatic width.</source>
+        <translation>Húzd az Állapot / Várólisták / Dekódolás oszlop szűkítéséhez vagy szélesítéséhez.
+Dupla kattintás: vissza az automatikus szélességre.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2119"/>
+        <source>Main window arrangement</source>
+        <translation>A főablak elrendezése</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2127"/>
+        <source>Automatic</source>
+        <translation>Automatikus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2128"/>
+        <source>Band activity full height</source>
+        <translation>Sávaktivitás teljes magasságban</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2129"/>
+        <source>Classic</source>
+        <translation>Klasszikus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4335"/>
+        <source>does not fit: %1 px of width and %2 px of height missing</source>
+        <translation>nem fér el: hiányzik %1 px szélesség és %2 px magasság</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
+        <source>does not fit: %1 px of width missing</source>
+        <translation>nem fér el: hiányzik %1 px szélesség</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4337"/>
+        <source>does not fit: %1 px of height missing</source>
+        <translation>nem fér el: hiányzik %1 px magasság</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4348"/>
+        <source>%1 %2. The closest arrangement that fits is used. Widen the window or use a smaller decode font.</source>
+        <translation>%1 %2. A legközelebbi elférő elrendezés lesz használva. Szélesítsd az ablakot, vagy használj kisebb betűt a dekódolásokhoz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4396"/>
+        <source>not available in WSPR</source>
+        <translation>WSPR-ben nem elérhető</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4397"/>
+        <source>In WSPR the command card has no Tx messages: the classic arrangement is used.</source>
+        <translation>WSPR-ben a parancskártyán nincsenek Tx-üzenetek: a klasszikus elrendezés lesz használva.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1502"/>
+        <source>Drift recovery (from 144 MHz)</source>
+        <translation>Drift-visszaállítás (144 MHz-től)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1502"/>
+        <source>Largest drift searched, in Hz per second. ±2 was the old limit: a wider one also recovers faster drifts and takes a little more time after each period.</source>
+        <translation>A keresett legnagyobb drift, Hz/másodpercben. ±2 volt a régi határ: a nagyobb a gyorsabb driftet is visszaállítja, és minden periódus után kicsit több időt vesz igénybe.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4190"/>
+        <source>CAT: missing replies</source>
+        <translation>CAT: hiányzó válaszok</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4190"/>
+        <source>The radio has not answered the power/SWR readings for %1 times in a row, and %2 replies meant for another program arrived on the same CAT port (port splitter). Frequency and PTT keep working. To fix it, connect the other programs to the NBMODES rigctld server (Tools) instead of the splitter.</source>
+        <translation>A rádió %1 alkalommal egymás után nem válaszolt a teljesítmény/SWR lekérdezésre, és %2 másik programnak szóló válasz érkezett ugyanazon a CAT-porton (portosztó). A frekvencia és a PTT továbbra is működik. Megoldás: a többi programot az NBMODES rigctld-szerveréhez (Eszközök) csatlakoztasd a portosztó helyett.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4190"/>
+        <source>The radio has not answered the power/SWR readings for %1 times in a row. Check the CAT cable and the CAT settings of the radio.</source>
+        <translation>A rádió %1 alkalommal egymás után nem válaszolt a teljesítmény/SWR lekérdezésre. Ellenőrizd a CAT-kábelt és a rádió CAT-beállításait.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3932"/>
+        <source>CALL3.TXT missing (download it with File › Lists and databases)</source>
+        <translation>Hiányzik a CALL3.TXT (letölthető: Fájl › Listák és adatbázisok)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8254"/>
+        <source>RTL-SDR via network (rtl_tcp; address in File or DLL, e.g. 192.168.1.20:1234 gain=30, empty = 127.0.0.1:1234)</source>
+        <translation>RTL-SDR hálózaton (rtl_tcp; cím a Fájl vagy DLL mezőben, pl. 192.168.1.20:1234 gain=30, üres = 127.0.0.1:1234)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="37"/>
+        <source>Crossband RX/TX</source>
+        <translation>Crossband RX/TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="38"/>
+        <source>Split operation is off (Settings › Radio): transmission will be refused while the crossband pair is active.</source>
+        <translation>Az osztott (Split) működés ki van kapcsolva (Beállítások › Rádió): amíg a crossband pár aktív, az adás tiltott.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="88"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="149"/>
+        <source>Crossband: transmission refused</source>
+        <translation>Crossband: adás elutasítva</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="57"/>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="125"/>
+        <source>Inverting transponder: set Settings › Radio › Mode to “None” and transmit the uplink in LSB, otherwise transmission is refused.</source>
+        <translation>Invertáló transzponder: állítsd a Beállítások › Rádió › Mód értékét „Nincs”-re, és az uplinket LSB-ben add, különben az adás tiltott.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="197"/>
+        <source>Custom pair</source>
+        <translation>Egyéni pár</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="90"/>
+        <source>The rig is not on the TX frequency of the pair (%1 MHz) or the uplink is outside the transponder. Check that the rig/CAT can transmit on a different band in split, the transverter offsets and Tools › Crossband RX/TX.</source>
+        <translation>A rádió nincs a pár TX-frekvenciáján (%1 MHz), vagy az uplink a transzponderen kívül esik. Ellenőrizd, hogy a rádió/CAT tud-e split módban más sávon adni, a transzverter-eltolásokat és az Eszközök › Crossband RX/TX menüt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="95"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="150"/>
+        <source>Split operation is off (Settings › Radio): with a crossband pair RX and TX must be sent to the rig separately.</source>
+        <translation>Az osztott (Split) működés ki van kapcsolva (Beállítások › Rádió): crossband pár esetén az RX-et és a TX-et külön kell a rádióhoz küldeni.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="153"/>
+        <source>TX %1 MHz  (%2)</source>
+        <translation>TX %1 MHz  (%2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="158"/>
+        <source>Crossband pair active.
+RX (downlink) at the audio offset: %1 MHz
+TX (uplink) at the audio offset: %2 MHz
+TX dial sent to the rig: %3 MHz%4%5</source>
+        <translation>Crossband pár aktív.
+RX (downlink) a hangeltolásnál: %1 MHz
+TX (uplink) a hangeltolásnál: %2 MHz
+A rádióhoz küldött TX-frekvencia: %3 MHz%4%5</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="162"/>
+        <source>
+RX correction: %1 Hz</source>
+        <translation>
+RX-korrekció: %1 Hz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="163"/>
+        <source>
+Split operation is off: transmission refused</source>
+        <translation>
+Az osztott működés ki van kapcsolva: adás elutasítva</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2755"/>
+        <source>Crossband RX/TX (satellites, split)...</source>
+        <translation>Crossband RX/TX (műholdak, split)...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2756"/>
+        <source>Receive and transmit on different bands: QO-100, RS-44, 160 m Asia split or a custom pair.</source>
+        <translation>Vétel és adás különböző sávokon: QO-100, RS-44, 160 m-es ázsiai split vagy egyéni pár.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1503"/>
+        <source>FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) is not decoded, NBMODES looks for a linear drift up to ±%1 Hz/s, corrects it and decodes again. Lines recovered this way end with &quot;d&quot;. Method of MadModem by IZ6NNH.</source>
+        <translation>FT8, 144 MHz-től: ha a DX (vagy DX-hívójel nélkül egy jel az RX-frekvencia közelében) nem dekódolható, az NBMODES legfeljebb ±%1 Hz/s lineáris driftet keres, korrigálja és újra dekódol. Az így visszaállított sorok &quot;d&quot;-vel végződnek. IZ6NNH MadModem-módszere.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1729"/>
+        <source>from 144 MHz up · max ±%1 Hz/s · quadratic dechirp</source>
+        <translation>144 MHz-től · max. ±%1 Hz/s · másodfokú dechirp</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6311"/>
+        <source>No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, Accessories › Aircraft scatter switched on).</source>
+        <translation>A következő 15 percben nincs aircraft scatter ablak a DX felé (DX-hívójel és lokátor kell, Kiegészítők › Aircraft scatter bekapcsolva).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5676"/>
+        <source>Choose the cluster in Accessories › Chat &amp; Cluster › DX cluster settings…</source>
+        <translation>Válaszd ki a clustert: Kiegészítők › Csevegés és cluster › DX cluster beállításai…</translation>
+    </message>
+    <message>
+        <source>Whitelist</source>
+        <translation>Engedélyezőlista</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1878"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3086"/>
+        <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (Accessories › FT8/FT4) · Hound queue when you are Fox</source>
+        <translation>Listák: Q65 Pile-up (Dekódolás menü), Multi Answer (Kiegészítők › FT8/FT4) · Hound-sor, ha te vagy a Fox</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_apfilter.cpp" line="29"/>
+        <source>A-priori benchmark</source>
+        <translation>A priori teljesítményteszt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_apfilter.cpp" line="31"/>
+        <source>Statistics of the a-priori decodes (a1…a9, q1…q3), doubtful decodes and the a-priori filter switch</source>
+        <translation>Az a priori dekódolások (a1…a9, q1…q3) és a kétes dekódolások statisztikája, valamint az a priori szűrő kapcsolója</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="153"/>
+        <source>ALL.TXT</source>
+        <translation>ALL.TXT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="156"/>
+        <source>Event log</source>
+        <translation>Eseménynapló</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="161"/>
+        <source>Log</source>
+        <translation>Napló</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="166"/>
+        <source>Lists and databases</source>
+        <translation>Listák és adatbázisok</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="182"/>
+        <source>QSY</source>
+        <translation>QSY</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="184"/>
+        <source>Appearance</source>
+        <translation>Megjelenés</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="198"/>
+        <source>AP and averaging</source>
+        <translation>AP és átlagolás</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="201"/>
+        <source>PC power</source>
+        <translation>A PC teljesítménye</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="214"/>
+        <source>TX power and SWR</source>
+        <translation>TX-teljesítmény és SWR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="216"/>
+        <source>Servers for other programs</source>
+        <translation>Kiszolgálók más programoknak</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="218"/>
+        <source>Calibration</source>
+        <translation>Kalibráció</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="222"/>
+        <source>Tests and comparisons</source>
+        <translation>Tesztek és összehasonlítások</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="228"/>
+        <source>Quick start guides</source>
+        <translation>Gyorsútmutatók</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="231"/>
+        <source>Downloads</source>
+        <translation>Letöltések</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -15618,6 +16089,140 @@ Kattintás: kijelölés · jobb klikk: válasz most, eltávolítás</translation
         <location filename="../MultiSettings.cpp" line="80"/>
         <source>&amp;New name:</source>
         <translation>Új &amp;név:</translation>
+    </message>
+</context>
+<context>
+    <name>NbmCrossbandDialog</name>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="65"/>
+        <source>Crossband RX/TX</source>
+        <translation>Crossband RX/TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="69"/>
+        <source>Off</source>
+        <translation>Ki</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="71"/>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="83"/>
+        <source>Custom pair</source>
+        <translation>Egyéni pár</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="72"/>
+        <source>RX/TX pair:</source>
+        <translation>RX/TX pár:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="77"/>
+        <source>Added to the receive frequency sent to the rig, e.g. to compensate the drift of a QO-100 LNB. The frequency shown does not change. Adjust it until the beacon or your own signal falls where it should.</source>
+        <translation>Hozzáadódik a rádióhoz küldött vételi frekvenciához, pl. a QO-100 LNB driftjének kiegyenlítésére. A megjelenített frekvencia nem változik. Addig állítsd, amíg a jeladó vagy a saját jeled a helyére nem kerül.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="79"/>
+        <source>RX correction (LNB drift):</source>
+        <translation>RX-korrekció (LNB drift):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="86"/>
+        <source>Non-inverting: TX = RX + offset</source>
+        <translation>Nem invertáló: TX = RX + eltolás</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="87"/>
+        <source>Inverting: TX = sum − RX (transmit in LSB)</source>
+        <translation>Invertáló: TX = összeg − RX (LSB-ben adj)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="88"/>
+        <source>Transponder:</source>
+        <translation>Transzponder:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="97"/>
+        <source>RX dial:</source>
+        <translation>RX-frekvencia:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="103"/>
+        <source>Transmission is refused outside this range; leave 0 to skip the check.</source>
+        <translation>Ezen a tartományon kívül az adás tiltott; hagyd 0-n az ellenőrzés kihagyásához.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="105"/>
+        <source>Uplink from:</source>
+        <translation>Uplink ettől:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="106"/>
+        <source>Uplink to:</source>
+        <translation>Uplink eddig:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="108"/>
+        <source>e.g. AO-7 (empty: not a satellite)</source>
+        <translation>pl. AO-7 (üres: nem műhold)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="109"/>
+        <source>Satellite (log SAT_NAME):</source>
+        <translation>Műhold (SAT_NAME a naplóban):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="118"/>
+        <source>OK and go to RX frequency</source>
+        <translation>OK, és ugrás az RX-frekvenciára</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="158"/>
+        <source>Sum uplink + downlink:</source>
+        <translation>Uplink + downlink összege:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="158"/>
+        <source>TX offset from RX:</source>
+        <translation>TX-eltolás az RX-hez képest:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="161"/>
+        <source>Off: RX and TX work as usual.</source>
+        <translation>Ki: az RX és a TX a szokásos módon működik.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="197"/>
+        <source>Custom pair: enter the RX dial and the TX offset (or the sum for an inverting transponder).</source>
+        <translation>Egyéni pár: add meg az RX-frekvenciát és a TX-eltolást (vagy invertáló transzpondernél az összeget).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="165"/>
+        <source>RX dial %1 MHz → TX on %2 MHz for a 1500 Hz audio offset (%3).</source>
+        <translation>RX-frekvencia %1 MHz → TX %2 MHz-en 1500 Hz-es hangeltolásnál (%3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="167"/>
+        <source>inverting: moving the audio up moves the uplink down</source>
+        <translation>invertáló: a hang emelése az uplinket lefelé tolja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="168"/>
+        <source>non-inverting</source>
+        <translation>nem invertáló</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="170"/>
+        <source>Warning: this TX frequency is invalid or outside the uplink range, transmission will be refused.</source>
+        <translation>Figyelem: ez a TX-frekvencia érvénytelen vagy az uplink tartományon kívül esik, az adás tiltott lesz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="172"/>
+        <source>Needs Settings › Radio › Split operation “Rig” or “Fake It”: RX and TX are sent to the rig separately, TX is never automatic and is refused if the rig is not on the computed TX frequency. With transverters, an upconverter or an LNB put the local oscillators in Settings › Frequencies › Station Information: the RX offset on the downlink band and the TX offset on the uplink band. The pair is active only while the RX dial is near its frequency; elsewhere everything works as usual. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; worked-before and new-band alerts use the uplink band.</source>
+        <translation>Szükséges: Beállítások › Rádió › Osztott (Split) működés „Rádió” vagy „Szimulál”: az RX és a TX külön megy a rádióhoz, a TX soha nem automatikus, és tiltott, ha a rádió nincs a kiszámított TX-frekvencián. Transzverterek, upkonverter vagy LNB esetén a helyi oszcillátorokat a Beállítások › Frekvenciák › Állomás információk alatt add meg: az RX-eltolást a downlink sávon, a TX-eltolást az uplink sávon. A pár csak akkor aktív, ha az RX-frekvencia a saját frekvenciája közelében van; máshol minden a szokásos módon működik. A QSO az uplinken kerül a naplóba (FREQ/BAND), a downlink a FREQ_RX/BAND_RX mezőbe; a korábbi QSO-k és az új sáv figyelmeztetések az uplink sávot használják.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="182"/>
+        <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
+        <translation>Invertáló transzponder: az uplinket LSB-ben kell adni (Beállítások › Rádió › Mód „Nincs”, a rádión a TX VFO LSB/LSB-D), különben az FT8 hangok fordítva érkeznek.</translation>
     </message>
 </context>
 <context>
@@ -16046,6 +16651,20 @@ Kattintás: kijelölés · jobb klikk: válasz most, eltávolítás</translation
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1681"/>
         <source>CPU load</source>
         <translation>CPU terhelés</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmRtlTcp.cpp" line="101"/>
+        <source>rtl_tcp: cannot read «%1» (example: 127.0.0.1:1234 gain=30 ppm=0 agc=0 direct=0)</source>
+        <translation>rtl_tcp: nem olvasható: «%1» (példa: 127.0.0.1:1234 gain=30 ppm=0 agc=0 direct=0)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmRtlTcp.cpp" line="190"/>
+        <source>RTL-SDR via network (rtl_tcp)</source>
+        <translation>RTL-SDR hálózaton (rtl_tcp)</translation>
+    </message>
+    <message>
+        <source>coming in the next versions</source>
+        <translation>a következő verziókban érkezik</translation>
     </message>
 </context>
 <context>
@@ -21115,6 +21734,250 @@ A másik példány bezárása után válassza az Újra lehetőséget.</translati
     </message>
 </context>
 <context>
+    <name>nbm::ApBenchmark</name>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="51"/>
+        <source>Hold a-priori decodes until confirmed (PSKReporter in the last 5 minutes or the same message in a later period)</source>
+        <translation>Az a priori dekódolások visszatartása a megerősítésig (PSKReporter az utolsó 5 percben, vagy ugyanaz az üzenet egy későbbi periódusban)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="52"/>
+        <source>Only waiting and doubtful</source>
+        <translation>Csak várakozók és kétesek</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="58"/>
+        <source>Show selected in Band Activity</source>
+        <translation>A kijelöltek megjelenítése a Sávaktivitásban</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="59"/>
+        <source>Always trust the sender (this session)</source>
+        <translation>Mindig megbízik a küldőben (ebben a munkamenetben)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="62"/>
+        <source>A-priori benchmark</source>
+        <translation>A priori teljesítményteszt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="65"/>
+        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
+        <translation>Bekapcsolva egy a priori dekódolás (a1…a9, q1…q3) csak az ALL.TXT-be kerül, amíg a küldője aktív nem lesz a PSKReporteren, vagy ugyanazt az üzenetet újra nem dekódolja; ezután jelöléssel ([PSK], [RIP]) jelenik meg. Annak az állomásnak a neked szóló üzenetei, akivel QSO-ban vagy, mindig azonnal megjelennek.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="70"/>
+        <source>Statistics since start</source>
+        <translation>Statisztika az indítás óta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="75"/>
+        <source>Mode / AP</source>
+        <translation>Mód / AP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="75"/>
+        <source>Total</source>
+        <translation>Összesen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="75"/>
+        <source>PSK at once</source>
+        <translation>PSK azonnal</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="75"/>
+        <source>PSK later</source>
+        <translation>PSK később</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="75"/>
+        <source>Repeated</source>
+        <translation>Ismételt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>
+        <source>QSO</source>
+        <translation>QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>
+        <source>Waiting</source>
+        <translation>Várakozik</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>
+        <source>Doubtful</source>
+        <translation>Kétes</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>
+        <source>By hand</source>
+        <translation>Kézzel</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="87"/>
+        <source>Held and doubtful decodes</source>
+        <translation>Visszatartott és kétes dekódolások</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
+        <source>UTC</source>
+        <translation>UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
+        <source>Freq</source>
+        <translation>Frek.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
+        <source>Mode</source>
+        <translation>Mód</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
+        <source>AP</source>
+        <translation>AP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
+        <source>Message</source>
+        <translation>Üzenet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
+        <source>Sender</source>
+        <translation>Küldő</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="91"/>
+        <source>State</source>
+        <translation>Állapot</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="91"/>
+        <source>Reason</source>
+        <translation>Ok</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="102"/>
+        <source>The selected lines are printed in Band Activity with the mark [MAN]; they are not passed to auto-sequence, Auto CQ or Multi Answer</source>
+        <translation>A kijelölt sorok [MAN] jelöléssel kerülnek a Sávaktivitásba; nem jutnak el az automatikus sorrendhez, az Auto CQ-hoz és a Multi Answerhez</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="103"/>
+        <source>The selected lines are shown and the a-priori decodes of their senders are shown at once until the program is closed</source>
+        <translation>A kijelölt sorok megjelennek, és küldőik a priori dekódolásai a program bezárásáig azonnal megjelennek</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="106"/>
+        <source>Clear statistics</source>
+        <translation>Statisztika törlése</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="150"/>
+        <source>A-priori decodes</source>
+        <translation>A priori dekódolások</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="151"/>
+        <source>Confirmed by PSKReporter (at once + later)</source>
+        <translation>PSKReporter által megerősítve (azonnal + később)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="153"/>
+        <source>Confirmed by repetition</source>
+        <translation>Ismétléssel megerősítve</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="154"/>
+        <source>QSO in progress (not held)</source>
+        <translation>Folyamatban lévő QSO (nincs visszatartva)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="155"/>
+        <source>Still waiting</source>
+        <translation>Még várakozik</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="156"/>
+        <source>Doubtful (never confirmed)</source>
+        <translation>Kétes (soha nem megerősítve)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="157"/>
+        <source>Shown by hand</source>
+        <translation>Kézzel megjelenítve</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="158"/>
+        <source>Trusted calls</source>
+        <translation>Megbízható hívójelek</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="159"/>
+        <source>Shown at once (filter off or above the level)</source>
+        <translation>Azonnal megjelenítve (szűrő ki vagy a küszöb felett)</translation>
+    </message>
+    <message>
+        <source>Hold only a-priori decodes weaker than</source>
+        <translation>Csak az ennél gyengébb a priori dekódolások visszatartása:</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>50 MHz-től felfelé is (6 m, 4 m, 2 m és felette)</translation>
+    </message>
+    <message>
+        <source>Off by default: from 50 MHz up a-priori decodes are shown at once, as without the filter.</source>
+        <translation>Alapból ki: 50 MHz-től az a priori dekódolások azonnal megjelennek, mint szűrő nélkül.</translation>
+    </message>
+    <message>
+        <source>A-priori decodes at this level or stronger are shown at once; weaker ones wait for PSKReporter or the repeat. 30 dB = hold them all.</source>
+        <translation>Az ezen a szinten vagy erősebb a priori dekódolások azonnal megjelennek; a gyengébbek a PSKReporterre vagy az ismétlésre várnak. 30 dB = mindet visszatartja.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="176"/>
+        <source>PSKReporter: not queried yet (a query starts only when an a-priori decode is waiting).</source>
+        <translation>PSKReporter: még nincs lekérdezve (lekérdezés csak akkor indul, ha egy a priori dekódolás várakozik).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="178"/>
+        <source>PSKReporter: last query %1 UTC (%2), %3 calls from %4 reports covering %5 s%6 · queries %7, errors %8%9</source>
+        <translation>PSKReporter: utolsó lekérdezés %1 UTC (%2), %3 hívójel %4 jelentésből, %5 s időtartamra%6 · lekérdezések %7, hibák %8%9</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="181"/>
+        <source> (answer cut at 4 MB)</source>
+        <translation> (a válasz 4 MB-nál levágva)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="182"/>
+        <source> (partial list: a missing call is not taken as inactive)</source>
+        <translation> (részleges lista: a hiányzó hívójel nem számít inaktívnak)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="189"/>
+        <source> · next query allowed from %1 UTC</source>
+        <translation> · következő lekérdezés %1 UTC-től lehetséges</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="190"/>
+        <source> · next query allowed now</source>
+        <translation> · következő lekérdezés most lehetséges</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="185"/>
+        <source> · query in progress</source>
+        <translation> · lekérdezés folyamatban</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="189"/>
+        <source>Trusted for this session: %1</source>
+        <translation>Megbízható ebben a munkamenetben: %1</translation>
+    </message>
+</context>
+<context>
     <name>nbm::BandScheduleDialog</name>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="109"/>
@@ -21464,6 +22327,22 @@ A másik példány bezárása után válassza az Újra lehetőséget.</translati
         <source>Click to remove %1 from the queue</source>
         <translation>Kattintson a(z) %1 eltávolításához a sorból</translation>
     </message>
+    <message>
+        <source>priority queue %1</source>
+        <translation>elsőbbségi sor %1</translation>
+    </message>
+    <message>
+        <source>new DXCC</source>
+        <translation>új DXCC</translation>
+    </message>
+    <message>
+        <source>new grid on the band</source>
+        <translation>új négyzet a sávon</translation>
+    </message>
+    <message>
+        <source>new on the band</source>
+        <translation>új a sávon</translation>
+    </message>
 </context>
 <context>
     <name>nbm::JtdxCompanion</name>
@@ -21690,6 +22569,11 @@ A másik példány bezárása után válassza az Újra lehetőséget.</translati
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
         <translation>Feloldás nélkül az LZ2HV korlátai érvényesek: csak 1 slot a HF alsávokban, Q65-ben és az európai VHF-en, és csak szabványos protokoll. «Szerdai FT8 Activity» bekapcsolva: 1 slot és nincs SMSG. Több slot esetén (FT8) a teljesítmény megoszlik közöttük, mint a Fox-nál.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="92"/>
+        <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
+        <translation>CQ szabad slotban (mint az MSHV): ha kevesebb a QSO, mint a slot, egy szabad slot CQ-t hív</translation>
     </message>
 </context>
 <context>
@@ -22092,6 +22976,14 @@ A másik példány bezárása után válassza az Újra lehetőséget.</translati
         <location filename="../widgets/NbmPingDisplay.cpp" line="522"/>
         <source>the Dec number matches the red line on the spectrum; the ms column is the ping length</source>
         <translation>a Dek szám a spektrum piros vonalának felel meg; az ms oszlop a ping hossza</translation>
+    </message>
+    <message>
+        <source>coming in the next versions</source>
+        <translation>a következő verziókban</translation>
+    </message>
+    <message>
+        <source>waiting for audio (MSK144, monitor on)</source>
+        <translation>várakozás hangra (MSK144, monitor bekapcsolva)</translation>
     </message>
 </context>
 <context>
@@ -22848,6 +23740,21 @@ Fájl › Beállítások › Frekvenciák lapról jön (kattintson ide a megnyit
         <location filename="../widgets/NbmWideWatch.cpp" line="455"/>
         <source>%1 channels, %2 · %3 decodes · last %4 on %5 MHz</source>
         <translation>%1 csatorna, %2 · %3 dekódolás · utolsó: %4, %5 MHz-en</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="52"/>
+        <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band. A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4; without a mode it uses the mode chosen on the right</source>
+        <translation>Vesszővel elválasztott frekvenciák MHz-ben; mindnek az SDR sávjába kell esnie. Egy frekvencia után megadhatók a módjai, pl. 14.074, 14.080 FT4, 14.090 FT8+FT4; mód nélkül a jobb oldalon választott módot használja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="58"/>
+        <source>Mode of the channels without their own mode in the list. With two or three modes every channel is decoded in each of them: the CPU load adds up (FT2 costs about twice FT8 or FT4)</source>
+        <translation>A listában saját mód nélküli csatornák módja. Két vagy három móddal minden csatorna mindegyikben dekódolódik: a CPU-terhelés összeadódik (az FT2 kb. kétszer annyiba kerül, mint az FT8 vagy az FT4)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="456"/>
+        <source> · %1 periods skipped</source>
+        <translation> · %1 periódus kihagyva</translation>
     </message>
 </context>
 <context>

@@ -915,6 +915,54 @@
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Öffnen Sie „Historienquellen“ für den vollständigen Scanbericht und Diagnosedetails.</translation>
     </message>
+    <message>
+        <source>Latitude:</source>
+        <translation>Breite:</translation>
+    </message>
+    <message>
+        <source>Longitude:</source>
+        <translation>Länge:</translation>
+    </message>
+    <message>
+        <source>Language (requires restart):</source>
+        <translation>Sprache (Neustart erforderlich):</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X.</source>
+        <translation>Änderungen werden nach einem Neustart von NBMODES wirksam.</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation>Änderungen werden nach einem Neustart von NBMODES wirksam. Gilt für alle Stationskonfigurationen dieser Instanz.</translation>
+    </message>
+    <message>
+        <source>YYYYMMDDHHMMSS</source>
+        <translation>JJJJMMTTHHMMSS</translation>
+    </message>
+    <message>
+        <source>Logbook filtering</source>
+        <translation>Log-Filter</translation>
+    </message>
+    <message>
+        <source>Use current callsign</source>
+        <translation>Aktuelles Rufzeichen verwenden</translation>
+    </message>
+    <message>
+        <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
+        <translation>Bereits gearbeitet zählt nur Verbindungen mit Mein Rufzeichen (ADIF STATION_CALLSIGN oder OPERATOR); Verbindungen ohne diese Felder zählen trotzdem</translation>
+    </message>
+    <message>
+        <source>Only the contacts from this UTC date/time count as worked before (empty = all the log)</source>
+        <translation>Nur Verbindungen ab diesem UTC-Datum/-Zeitpunkt zählen als bereits gearbeitet (leer = ganzes Log)</translation>
+    </message>
+    <message>
+        <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
+        <translation>Log ab Datum/Uhrzeit filtern (JJJJMMTTHHMMSS)</translation>
+    </message>
+    <message>
+        <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
+        <translation>Rufzeichen, deren letzter LoTW-Upload älter als dieses Datum ist, zählen nicht als LoTW-Nutzer (das Tage-Feld wird ignoriert)</translation>
+    </message>
 </context>
 <context>
     <name>Configuration::impl</name>
@@ -2244,6 +2292,74 @@ Die zurückgesetzte Hamlib-Version wird nach einem Neustart verwendet</translati
         <source>Not found</source>
         <comment>audio device missing</comment>
         <translation>Nicht gefunden</translation>
+    </message>
+    <message>
+        <source>Latitude:</source>
+        <translation>Breite:</translation>
+    </message>
+    <message>
+        <source>Longitude:</source>
+        <translation>Länge:</translation>
+    </message>
+    <message>
+        <source>Language (requires restart):</source>
+        <translation>Sprache (Neustart erforderlich):</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X.</source>
+        <translation>Änderungen werden nach einem Neustart von NBMODES wirksam.</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation>Änderungen werden nach einem Neustart von NBMODES wirksam. Gilt für alle Stationskonfigurationen dieser Instanz.</translation>
+    </message>
+    <message>
+        <source>All bands</source>
+        <translation>Alle Bänder</translation>
+    </message>
+    <message>
+        <source>Open History sources for the full scan report and diagnostic details.</source>
+        <translation>Öffne Verlaufsquellen für den vollständigen Einlesebericht und Diagnosedetails.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3510"/>
+        <source>Automatic (small below 1600x900)</source>
+        <translation>Automatisch (klein unter 1600x900)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3510"/>
+        <source>Small screen (e.g. 1440x900, 1366x768)</source>
+        <translation>Kleiner Bildschirm (z. B. 1440x900, 1366x768)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3510"/>
+        <source>Normal screen</source>
+        <translation>Normaler Bildschirm</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3510"/>
+        <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 8 pt. Takes effect at the next start.</source>
+        <translation>Kleiner Bildschirm: schmalere Schaltflächen und Felder, Standardschrift MS Shell Dlg 2 mit 8 pt. Wirksam ab dem nächsten Start.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3510"/>
+        <source>Screen (at next start):</source>
+        <translation>Bildschirm (ab nächstem Start):</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3530"/>
+        <source>never</source>
+        <translation>nie</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3530"/>
+        <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, go back to CQ (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
+        <translation>FT8/FT4/FT2-Auto-Sequenz: nach so vielen Aussendungen derselben Nachricht ohne Antwort zurück zu CQ (0 = nie; der Watchdog gilt weiterhin). Nur mit eingeschaltetem Auto Seq; nicht bei Multi Answer und den Sonderaktivitäten (Fox/Hound, Conteste).</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3530"/>
+        <source>Repeats, then CQ:</source>
+        <translation>Wiederholungen, dann CQ:</translation>
     </message>
 </context>
 <context>
@@ -4935,6 +5051,10 @@ Fehler: %2 - %3</translation>
         <location filename="../JttyTxLoopbackTestController.cpp" line="792"/>
         <source>Unexpected modal window: %1</source>
         <translation>Unerwartetes modales Fenster: %1</translation>
+    </message>
+    <message>
+        <source>Timed out after 60 seconds.</source>
+        <translation>Zeitüberschreitung nach 60 Sekunden.</translation>
     </message>
 </context>
 <context>
@@ -15747,6 +15867,362 @@ Klick: auswählen · Rechtsklick: sofort antworten, entfernen</translation>
         <source>Update to %1 did not complete: retrying</source>
         <translation>Update auf %1 nicht abgeschlossen: neuer Versuch</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Double-click: start QSOs with Tx1 (his call, my call and my locator) or directly with the report (Tx2). Tx1 cannot be skipped with compound or nonstandard callsigns.</source>
+        <translation>Doppelklick: QSOs mit Tx1 beginnen (sein Rufzeichen, mein Rufzeichen und mein Locator) oder direkt mit dem Rapport (Tx2). Bei zusammengesetzten oder nicht standardmäßigen Rufzeichen kann Tx1 nicht übersprungen werden.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Right-click a decode to choose Tx1 or the report for that QSO only.</source>
+        <translation>Rechtsklick auf eine Dekodierung, um Tx1 oder den Rapport nur für dieses QSO zu wählen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Now: QSOs start with Tx1 (locator).</source>
+        <translation>Jetzt: QSOs beginnen mit Tx1 (Locator).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Now: QSOs start with the report (Tx2).</source>
+        <translation>Jetzt: QSOs beginnen mit dem Rapport (Tx2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Call with locator (Tx1)</source>
+        <translation>Mit Locator anrufen (Tx1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Call with report (Tx2)</source>
+        <translation>Mit Rapport anrufen (Tx2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Not available in Fox/Hound mode: the double-click decides the messages.</source>
+        <translation>Im Fox/Hound-Modus nicht verfügbar: der Doppelklick bestimmt die Nachrichten.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Multi Answer is on: the double-click queues the station.</source>
+        <translation>Multi Answer ist eingeschaltet: der Doppelklick reiht die Station ein.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Not available in this contest mode: QSOs start with the report.</source>
+        <translation>In diesem Contest-Modus nicht verfügbar: QSOs beginnen mit dem Rapport.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Tx1 is required with your callsign (compound or nonstandard): it cannot be skipped.</source>
+        <translation>Mit deinem Rufzeichen (zusammengesetzt oder nicht standardmäßig) ist Tx1 erforderlich: es kann nicht übersprungen werden.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Not available in EU VHF contest mode: QSOs start with Tx1.</source>
+        <translation>Im EU-VHF-Contest-Modus nicht verfügbar: QSOs beginnen mit Tx1.</translation>
+    </message>
+    <message>
+        <source>Hunt W&amp;P+</source>
+        <translation>Jagd W&amp;P+</translation>
+    </message>
+    <message>
+        <source>%H</source>
+        <translation>%H</translation>
+    </message>
+    <message>
+        <source>Contest</source>
+        <translation>Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="3982"/>
+        <source>Shift+F6</source>
+        <translation>Shift+F6</translation>
+    </message>
+    <message>
+        <source>About WSJT-X™</source>
+        <translation>Über WSJT-X™</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1130"/>
+        <source>Drag to make the Status / Queues / Decode column narrower or wider.
+Double-click: back to the automatic width.</source>
+        <translation>Ziehen, um die Spalte Status / Warteschlangen / Dekodierung schmaler oder breiter zu machen.
+Doppelklick: zurück zur automatischen Breite.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2119"/>
+        <source>Main window arrangement</source>
+        <translation>Anordnung des Hauptfensters</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2127"/>
+        <source>Automatic</source>
+        <translation>Automatisch</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2128"/>
+        <source>Band activity full height</source>
+        <translation>Bandaktivität in voller Höhe</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2129"/>
+        <source>Classic</source>
+        <translation>Klassisch</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4335"/>
+        <source>does not fit: %1 px of width and %2 px of height missing</source>
+        <translation>passt nicht: es fehlen %1 px Breite und %2 px Höhe</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
+        <source>does not fit: %1 px of width missing</source>
+        <translation>passt nicht: es fehlen %1 px Breite</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4337"/>
+        <source>does not fit: %1 px of height missing</source>
+        <translation>passt nicht: es fehlen %1 px Höhe</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4348"/>
+        <source>%1 %2. The closest arrangement that fits is used. Widen the window or use a smaller decode font.</source>
+        <translation>%1 %2. Es wird die nächstliegende passende Anordnung verwendet. Vergrößere das Fenster oder verwende eine kleinere Schrift für die Dekodierungen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4396"/>
+        <source>not available in WSPR</source>
+        <translation>in WSPR nicht verfügbar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4397"/>
+        <source>In WSPR the command card has no Tx messages: the classic arrangement is used.</source>
+        <translation>In WSPR hat die Befehlskarte keine Tx-Nachrichten: es wird die klassische Anordnung verwendet.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1502"/>
+        <source>Drift recovery (from 144 MHz)</source>
+        <translation>Drift-Korrektur (ab 144 MHz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1502"/>
+        <source>Largest drift searched, in Hz per second. ±2 was the old limit: a wider one also recovers faster drifts and takes a little more time after each period.</source>
+        <translation>Größte gesuchte Drift in Hz pro Sekunde. ±2 war die alte Grenze: ein größerer Wert findet auch schnellere Drift und braucht nach jeder Periode etwas mehr Zeit.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4190"/>
+        <source>CAT: missing replies</source>
+        <translation>CAT: fehlende Antworten</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4190"/>
+        <source>The radio has not answered the power/SWR readings for %1 times in a row, and %2 replies meant for another program arrived on the same CAT port (port splitter). Frequency and PTT keep working. To fix it, connect the other programs to the NBMODES rigctld server (Tools) instead of the splitter.</source>
+        <translation>Das Funkgerät hat %1-mal hintereinander nicht auf die Leistungs-/SWR-Abfragen geantwortet, und %2 Antworten für ein anderes Programm kamen am selben CAT-Port an (Port-Splitter). Frequenz und PTT funktionieren weiter. Abhilfe: die anderen Programme mit dem rigctld-Server von NBMODES (Extras) statt mit dem Splitter verbinden.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4190"/>
+        <source>The radio has not answered the power/SWR readings for %1 times in a row. Check the CAT cable and the CAT settings of the radio.</source>
+        <translation>Das Funkgerät hat %1-mal hintereinander nicht auf die Leistungs-/SWR-Abfragen geantwortet. Prüfe das CAT-Kabel und die CAT-Einstellungen des Funkgeräts.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3932"/>
+        <source>CALL3.TXT missing (download it with File › Lists and databases)</source>
+        <translation>CALL3.TXT fehlt (herunterladen über Datei › Listen und Datenbanken)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8254"/>
+        <source>RTL-SDR via network (rtl_tcp; address in File or DLL, e.g. 192.168.1.20:1234 gain=30, empty = 127.0.0.1:1234)</source>
+        <translation>RTL-SDR über Netzwerk (rtl_tcp; Adresse in Datei oder DLL, z. B. 192.168.1.20:1234 gain=30, leer = 127.0.0.1:1234)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="37"/>
+        <source>Crossband RX/TX</source>
+        <translation>Crossband RX/TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="38"/>
+        <source>Split operation is off (Settings › Radio): transmission will be refused while the crossband pair is active.</source>
+        <translation>Split-Betrieb ist aus (Einstellungen › Funkgerät): solange das Crossband-Paar aktiv ist, wird das Senden verweigert.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="88"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="149"/>
+        <source>Crossband: transmission refused</source>
+        <translation>Crossband: Senden verweigert</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="57"/>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="125"/>
+        <source>Inverting transponder: set Settings › Radio › Mode to “None” and transmit the uplink in LSB, otherwise transmission is refused.</source>
+        <translation>Invertierender Transponder: stelle Einstellungen › Funkgerät › Modus auf „Keine“ und sende den Uplink in LSB, sonst wird das Senden verweigert.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="197"/>
+        <source>Custom pair</source>
+        <translation>Eigenes Paar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="90"/>
+        <source>The rig is not on the TX frequency of the pair (%1 MHz) or the uplink is outside the transponder. Check that the rig/CAT can transmit on a different band in split, the transverter offsets and Tools › Crossband RX/TX.</source>
+        <translation>Das Funkgerät ist nicht auf der TX-Frequenz des Paares (%1 MHz) oder der Uplink liegt außerhalb des Transponders. Prüfe, ob Funkgerät/CAT im Split auf einem anderen Band senden können, die Transverter-Offsets und Extras › Crossband RX/TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="95"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="150"/>
+        <source>Split operation is off (Settings › Radio): with a crossband pair RX and TX must be sent to the rig separately.</source>
+        <translation>Split-Betrieb ist aus (Einstellungen › Funkgerät): bei einem Crossband-Paar müssen RX und TX getrennt an das Funkgerät gesendet werden.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="153"/>
+        <source>TX %1 MHz  (%2)</source>
+        <translation>TX %1 MHz  (%2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="158"/>
+        <source>Crossband pair active.
+RX (downlink) at the audio offset: %1 MHz
+TX (uplink) at the audio offset: %2 MHz
+TX dial sent to the rig: %3 MHz%4%5</source>
+        <translation>Crossband-Paar aktiv.
+RX (Downlink) bei der Audio-Ablage: %1 MHz
+TX (Uplink) bei der Audio-Ablage: %2 MHz
+An das Funkgerät gesendete TX-Frequenz: %3 MHz%4%5</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="162"/>
+        <source>
+RX correction: %1 Hz</source>
+        <translation>
+RX-Korrektur: %1 Hz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="163"/>
+        <source>
+Split operation is off: transmission refused</source>
+        <translation>
+Split-Betrieb ist aus: Senden verweigert</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2755"/>
+        <source>Crossband RX/TX (satellites, split)...</source>
+        <translation>Crossband RX/TX (Satelliten, Split)...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2756"/>
+        <source>Receive and transmit on different bands: QO-100, RS-44, 160 m Asia split or a custom pair.</source>
+        <translation>Empfangen und Senden auf verschiedenen Bändern: QO-100, RS-44, 160-m-Asien-Split oder ein eigenes Paar.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1503"/>
+        <source>FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) is not decoded, NBMODES looks for a linear drift up to ±%1 Hz/s, corrects it and decodes again. Lines recovered this way end with &quot;d&quot;. Method of MadModem by IZ6NNH.</source>
+        <translation>FT8, ab 144 MHz: wenn der DX (oder, ohne DX-Rufzeichen, ein Signal nahe der RX-Frequenz) nicht dekodiert wird, sucht NBMODES eine lineare Drift bis ±%1 Hz/s, korrigiert sie und dekodiert erneut. So wiederhergestellte Zeilen enden mit &quot;d&quot;. Methode von MadModem von IZ6NNH.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1729"/>
+        <source>from 144 MHz up · max ±%1 Hz/s · quadratic dechirp</source>
+        <translation>ab 144 MHz · max. ±%1 Hz/s · quadratisches Dechirp</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6311"/>
+        <source>No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, Accessories › Aircraft scatter switched on).</source>
+        <translation>Kein Aircraft-Scatter-Fenster zum DX in den nächsten 15 Minuten (DX-Rufzeichen und Locator nötig, Zubehör › Aircraft Scatter eingeschaltet).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5676"/>
+        <source>Choose the cluster in Accessories › Chat &amp; Cluster › DX cluster settings…</source>
+        <translation>Wähle den Cluster unter Zubehör › Chat &amp; Cluster › DX-Cluster-Einstellungen…</translation>
+    </message>
+    <message>
+        <source>Whitelist</source>
+        <translation>Positivliste</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1878"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3086"/>
+        <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (Accessories › FT8/FT4) · Hound queue when you are Fox</source>
+        <translation>Listen: Q65 Pile-up (Menü Dekodieren), Multi Answer (Zubehör › FT8/FT4) · Hound-Warteschlange, wenn du Fox bist</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_apfilter.cpp" line="29"/>
+        <source>A-priori benchmark</source>
+        <translation>A-priori-Benchmark</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_apfilter.cpp" line="31"/>
+        <source>Statistics of the a-priori decodes (a1…a9, q1…q3), doubtful decodes and the a-priori filter switch</source>
+        <translation>Statistik der A-priori-Dekodierungen (a1…a9, q1…q3), zweifelhafte Dekodierungen und Schalter des A-priori-Filters</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="153"/>
+        <source>ALL.TXT</source>
+        <translation>ALL.TXT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="156"/>
+        <source>Event log</source>
+        <translation>Ereignisprotokoll</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="161"/>
+        <source>Log</source>
+        <translation>Log</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="166"/>
+        <source>Lists and databases</source>
+        <translation>Listen und Datenbanken</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="182"/>
+        <source>QSY</source>
+        <translation>QSY</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="184"/>
+        <source>Appearance</source>
+        <translation>Darstellung</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="198"/>
+        <source>AP and averaging</source>
+        <translation>AP und Mittelung</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="201"/>
+        <source>PC power</source>
+        <translation>PC-Leistung</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="214"/>
+        <source>TX power and SWR</source>
+        <translation>Sendeleistung und SWR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="216"/>
+        <source>Servers for other programs</source>
+        <translation>Server für andere Programme</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="218"/>
+        <source>Calibration</source>
+        <translation>Kalibrierung</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="222"/>
+        <source>Tests and comparisons</source>
+        <translation>Tests und Vergleiche</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="228"/>
+        <source>Quick start guides</source>
+        <translation>Kurzanleitungen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="231"/>
+        <source>Downloads</source>
+        <translation>Downloads</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -15858,6 +16334,140 @@ Klick: auswählen · Rechtsklick: sofort antworten, entfernen</translation>
         <location filename="../MultiSettings.cpp" line="80"/>
         <source>&amp;New name:</source>
         <translation>&amp;Neuer Name:</translation>
+    </message>
+</context>
+<context>
+    <name>NbmCrossbandDialog</name>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="65"/>
+        <source>Crossband RX/TX</source>
+        <translation>Crossband RX/TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="69"/>
+        <source>Off</source>
+        <translation>Aus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="71"/>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="83"/>
+        <source>Custom pair</source>
+        <translation>Eigenes Paar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="72"/>
+        <source>RX/TX pair:</source>
+        <translation>RX/TX-Paar:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="77"/>
+        <source>Added to the receive frequency sent to the rig, e.g. to compensate the drift of a QO-100 LNB. The frequency shown does not change. Adjust it until the beacon or your own signal falls where it should.</source>
+        <translation>Wird zur an das Funkgerät gesendeten Empfangsfrequenz addiert, z. B. um die Drift eines QO-100-LNB auszugleichen. Die angezeigte Frequenz ändert sich nicht. Stelle es so ein, dass die Bake oder dein eigenes Signal dort liegt, wo es hingehört.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="79"/>
+        <source>RX correction (LNB drift):</source>
+        <translation>RX-Korrektur (LNB-Drift):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="86"/>
+        <source>Non-inverting: TX = RX + offset</source>
+        <translation>Nicht invertierend: TX = RX + Ablage</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="87"/>
+        <source>Inverting: TX = sum − RX (transmit in LSB)</source>
+        <translation>Invertierend: TX = Summe − RX (in LSB senden)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="88"/>
+        <source>Transponder:</source>
+        <translation>Transponder:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="97"/>
+        <source>RX dial:</source>
+        <translation>RX-Frequenz:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="103"/>
+        <source>Transmission is refused outside this range; leave 0 to skip the check.</source>
+        <translation>Außerhalb dieses Bereichs wird das Senden verweigert; 0 lassen, um die Prüfung zu überspringen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="105"/>
+        <source>Uplink from:</source>
+        <translation>Uplink von:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="106"/>
+        <source>Uplink to:</source>
+        <translation>Uplink bis:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="108"/>
+        <source>e.g. AO-7 (empty: not a satellite)</source>
+        <translation>z. B. AO-7 (leer: kein Satellit)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="109"/>
+        <source>Satellite (log SAT_NAME):</source>
+        <translation>Satellit (SAT_NAME im Log):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="118"/>
+        <source>OK and go to RX frequency</source>
+        <translation>OK und zur RX-Frequenz wechseln</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="158"/>
+        <source>Sum uplink + downlink:</source>
+        <translation>Summe Uplink + Downlink:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="158"/>
+        <source>TX offset from RX:</source>
+        <translation>TX-Ablage zu RX:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="161"/>
+        <source>Off: RX and TX work as usual.</source>
+        <translation>Aus: RX und TX arbeiten wie gewohnt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="197"/>
+        <source>Custom pair: enter the RX dial and the TX offset (or the sum for an inverting transponder).</source>
+        <translation>Eigenes Paar: gib die RX-Frequenz und die TX-Ablage ein (oder die Summe bei einem invertierenden Transponder).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="165"/>
+        <source>RX dial %1 MHz → TX on %2 MHz for a 1500 Hz audio offset (%3).</source>
+        <translation>RX-Frequenz %1 MHz → TX auf %2 MHz bei 1500 Hz Audio-Ablage (%3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="167"/>
+        <source>inverting: moving the audio up moves the uplink down</source>
+        <translation>invertierend: Audio nach oben schiebt den Uplink nach unten</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="168"/>
+        <source>non-inverting</source>
+        <translation>nicht invertierend</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="170"/>
+        <source>Warning: this TX frequency is invalid or outside the uplink range, transmission will be refused.</source>
+        <translation>Achtung: diese TX-Frequenz ist ungültig oder liegt außerhalb des Uplink-Bereichs, das Senden wird verweigert.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="172"/>
+        <source>Needs Settings › Radio › Split operation “Rig” or “Fake It”: RX and TX are sent to the rig separately, TX is never automatic and is refused if the rig is not on the computed TX frequency. With transverters, an upconverter or an LNB put the local oscillators in Settings › Frequencies › Station Information: the RX offset on the downlink band and the TX offset on the uplink band. The pair is active only while the RX dial is near its frequency; elsewhere everything works as usual. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; worked-before and new-band alerts use the uplink band.</source>
+        <translation>Erfordert Einstellungen › Funkgerät › Split-Betrieb „Funkgerät“ oder „Fake It“: RX und TX werden getrennt an das Funkgerät gesendet, TX ist nie automatisch und wird verweigert, wenn das Funkgerät nicht auf der berechneten TX-Frequenz steht. Bei Transvertern, einem Upconverter oder einem LNB die Lokaloszillatoren unter Einstellungen › Frequenzen › Stationsinformationen eintragen: den RX-Offset auf dem Downlink-Band und den TX-Offset auf dem Uplink-Band. Das Paar ist nur aktiv, solange die RX-Frequenz nahe seiner Frequenz liegt; sonst funktioniert alles wie gewohnt. Das QSO wird auf dem Uplink (FREQ/BAND) mit dem Downlink in FREQ_RX/BAND_RX geloggt; bereits gearbeitet und Hinweise auf neue Bänder verwenden das Uplink-Band.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="182"/>
+        <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
+        <translation>Invertierender Transponder: der Uplink muss in LSB gesendet werden (Einstellungen › Funkgerät › Modus auf „Keine“ und den TX-VFO am Funkgerät auf LSB/LSB-D), sonst kommen die FT8-Töne verkehrt herum an.</translation>
     </message>
 </context>
 <context>
@@ -16286,6 +16896,20 @@ Klick: auswählen · Rechtsklick: sofort antworten, entfernen</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1681"/>
         <source>CPU load</source>
         <translation>CPU-Last</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmRtlTcp.cpp" line="101"/>
+        <source>rtl_tcp: cannot read «%1» (example: 127.0.0.1:1234 gain=30 ppm=0 agc=0 direct=0)</source>
+        <translation>rtl_tcp: «%1» kann nicht gelesen werden (Beispiel: 127.0.0.1:1234 gain=30 ppm=0 agc=0 direct=0)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmRtlTcp.cpp" line="190"/>
+        <source>RTL-SDR via network (rtl_tcp)</source>
+        <translation>RTL-SDR über Netzwerk (rtl_tcp)</translation>
+    </message>
+    <message>
+        <source>coming in the next versions</source>
+        <translation>kommt in den nächsten Versionen</translation>
     </message>
 </context>
 <context>
@@ -21415,6 +22039,250 @@ Nach dem Schließen der anderen Instanz Wiederholen wählen.</translation>
     </message>
 </context>
 <context>
+    <name>nbm::ApBenchmark</name>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="51"/>
+        <source>Hold a-priori decodes until confirmed (PSKReporter in the last 5 minutes or the same message in a later period)</source>
+        <translation>A-priori-Dekodierungen zurückhalten, bis sie bestätigt sind (PSKReporter in den letzten 5 Minuten oder dieselbe Nachricht in einer späteren Periode)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="52"/>
+        <source>Only waiting and doubtful</source>
+        <translation>Nur wartende und zweifelhafte</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="58"/>
+        <source>Show selected in Band Activity</source>
+        <translation>Ausgewählte in Bandaktivität anzeigen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="59"/>
+        <source>Always trust the sender (this session)</source>
+        <translation>Dem Absender immer vertrauen (diese Sitzung)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="62"/>
+        <source>A-priori benchmark</source>
+        <translation>A-priori-Benchmark</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="65"/>
+        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
+        <translation>Wenn eingeschaltet, wird eine A-priori-Dekodierung (a1…a9, q1…q3) nur in ALL.TXT geschrieben, bis ihr Absender auf PSKReporter aktiv ist oder dieselbe Nachricht erneut dekodiert wird; dann wird sie mit einer Markierung ([PSK], [RIP]) angezeigt. Nachrichten der Station, mit der du im QSO bist und die an dich gerichtet sind, werden immer sofort angezeigt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="70"/>
+        <source>Statistics since start</source>
+        <translation>Statistik seit dem Start</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="75"/>
+        <source>Mode / AP</source>
+        <translation>Modus / AP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="75"/>
+        <source>Total</source>
+        <translation>Gesamt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="75"/>
+        <source>PSK at once</source>
+        <translation>PSK sofort</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="75"/>
+        <source>PSK later</source>
+        <translation>PSK später</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="75"/>
+        <source>Repeated</source>
+        <translation>Wiederholt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>
+        <source>QSO</source>
+        <translation>QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>
+        <source>Waiting</source>
+        <translation>Wartend</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>
+        <source>Doubtful</source>
+        <translation>Zweifelhaft</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>
+        <source>By hand</source>
+        <translation>Von Hand</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="87"/>
+        <source>Held and doubtful decodes</source>
+        <translation>Zurückgehaltene und zweifelhafte Dekodierungen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
+        <source>UTC</source>
+        <translation>UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
+        <source>Freq</source>
+        <translation>Freq</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
+        <source>Mode</source>
+        <translation>Modus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
+        <source>AP</source>
+        <translation>AP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
+        <source>Message</source>
+        <translation>Nachricht</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
+        <source>Sender</source>
+        <translation>Absender</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="91"/>
+        <source>State</source>
+        <translation>Zustand</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="91"/>
+        <source>Reason</source>
+        <translation>Grund</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="102"/>
+        <source>The selected lines are printed in Band Activity with the mark [MAN]; they are not passed to auto-sequence, Auto CQ or Multi Answer</source>
+        <translation>Die ausgewählten Zeilen werden in der Bandaktivität mit der Markierung [MAN] ausgegeben; sie gehen nicht an Auto-Sequenz, Auto CQ oder Multi Answer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="103"/>
+        <source>The selected lines are shown and the a-priori decodes of their senders are shown at once until the program is closed</source>
+        <translation>Die ausgewählten Zeilen werden angezeigt, und die A-priori-Dekodierungen ihrer Absender werden bis zum Schließen des Programms sofort angezeigt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="106"/>
+        <source>Clear statistics</source>
+        <translation>Statistik zurücksetzen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="150"/>
+        <source>A-priori decodes</source>
+        <translation>A-priori-Dekodierungen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="151"/>
+        <source>Confirmed by PSKReporter (at once + later)</source>
+        <translation>Bestätigt durch PSKReporter (sofort + später)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="153"/>
+        <source>Confirmed by repetition</source>
+        <translation>Bestätigt durch Wiederholung</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="154"/>
+        <source>QSO in progress (not held)</source>
+        <translation>QSO läuft (nicht zurückgehalten)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="155"/>
+        <source>Still waiting</source>
+        <translation>Noch wartend</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="156"/>
+        <source>Doubtful (never confirmed)</source>
+        <translation>Zweifelhaft (nie bestätigt)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="157"/>
+        <source>Shown by hand</source>
+        <translation>Von Hand angezeigt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="158"/>
+        <source>Trusted calls</source>
+        <translation>Vertrauenswürdige Rufzeichen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="159"/>
+        <source>Shown at once (filter off or above the level)</source>
+        <translation>Sofort angezeigt (Filter aus oder über der Schwelle)</translation>
+    </message>
+    <message>
+        <source>Hold only a-priori decodes weaker than</source>
+        <translation>Nur A-priori-Dekodierungen zurückhalten, die schwächer sind als</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>Auch ab 50 MHz (6 m, 4 m, 2 m und höher)</translation>
+    </message>
+    <message>
+        <source>Off by default: from 50 MHz up a-priori decodes are shown at once, as without the filter.</source>
+        <translation>Standardmäßig aus: ab 50 MHz werden A-priori-Dekodierungen sofort angezeigt, wie ohne Filter.</translation>
+    </message>
+    <message>
+        <source>A-priori decodes at this level or stronger are shown at once; weaker ones wait for PSKReporter or the repeat. 30 dB = hold them all.</source>
+        <translation>A-priori-Dekodierungen auf diesem Pegel oder stärker werden sofort angezeigt; schwächere warten auf PSKReporter oder die Wiederholung. 30 dB = alle zurückhalten.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="176"/>
+        <source>PSKReporter: not queried yet (a query starts only when an a-priori decode is waiting).</source>
+        <translation>PSKReporter: noch nicht abgefragt (eine Abfrage startet nur, wenn eine A-priori-Dekodierung wartet).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="178"/>
+        <source>PSKReporter: last query %1 UTC (%2), %3 calls from %4 reports covering %5 s%6 · queries %7, errors %8%9</source>
+        <translation>PSKReporter: letzte Abfrage %1 UTC (%2), %3 Rufzeichen aus %4 Berichten über %5 s%6 · Abfragen %7, Fehler %8%9</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="181"/>
+        <source> (answer cut at 4 MB)</source>
+        <translation> (Antwort bei 4 MB abgeschnitten)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="182"/>
+        <source> (partial list: a missing call is not taken as inactive)</source>
+        <translation> (unvollständige Liste: ein fehlendes Rufzeichen gilt nicht als inaktiv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="189"/>
+        <source> · next query allowed from %1 UTC</source>
+        <translation> · nächste Abfrage ab %1 UTC möglich</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="190"/>
+        <source> · next query allowed now</source>
+        <translation> · nächste Abfrage jetzt möglich</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="185"/>
+        <source> · query in progress</source>
+        <translation> · Abfrage läuft</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="189"/>
+        <source>Trusted for this session: %1</source>
+        <translation>Vertrauenswürdig in dieser Sitzung: %1</translation>
+    </message>
+</context>
+<context>
     <name>nbm::BandScheduleDialog</name>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="109"/>
@@ -21764,6 +22632,22 @@ Nach dem Schließen der anderen Instanz Wiederholen wählen.</translation>
         <source>Click to remove %1 from the queue</source>
         <translation>Klicken, um %1 aus der Warteschlange zu entfernen</translation>
     </message>
+    <message>
+        <source>priority queue %1</source>
+        <translation>Prioritätswarteschlange %1</translation>
+    </message>
+    <message>
+        <source>new DXCC</source>
+        <translation>neues DXCC</translation>
+    </message>
+    <message>
+        <source>new grid on the band</source>
+        <translation>neues Feld auf dem Band</translation>
+    </message>
+    <message>
+        <source>new on the band</source>
+        <translation>neu auf dem Band</translation>
+    </message>
 </context>
 <context>
     <name>nbm::JtdxCompanion</name>
@@ -21990,6 +22874,11 @@ Nach dem Schließen der anderen Instanz Wiederholen wählen.</translation>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
         <translation>Ohne Freischaltung gelten die Grenzen von LZ2HV: nur 1 Slot in den KW-Teilbändern, in Q65 und auf VHF in Europa, und nur Standardprotokoll. Mit eingeschalteter «Wednesday FT8 Activity»: 1 Slot und kein SMSG. Mit mehreren Slots (FT8) wird die Leistung wie beim Fox auf die Slots aufgeteilt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="92"/>
+        <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
+        <translation>CQ in einem freien Slot (wie MSHV): mit weniger QSOs als Slots ruft ein freier Slot CQ</translation>
     </message>
 </context>
 <context>
@@ -22392,6 +23281,14 @@ Nach dem Schließen der anderen Instanz Wiederholen wählen.</translation>
         <location filename="../widgets/NbmPingDisplay.cpp" line="522"/>
         <source>the Dec number matches the red line on the spectrum; the ms column is the ping length</source>
         <translation>die Dec-Nummer entspricht der roten Linie im Spektrum; die Spalte ms ist die Ping-Dauer</translation>
+    </message>
+    <message>
+        <source>coming in the next versions</source>
+        <translation>in den nächsten Versionen</translation>
+    </message>
+    <message>
+        <source>waiting for audio (MSK144, monitor on)</source>
+        <translation>warte auf Audio (MSK144, Monitor ein)</translation>
     </message>
 </context>
 <context>
@@ -23148,6 +24045,21 @@ Datei › Einstellungen › Frequenzen (hier klicken zum Öffnen).</translation>
         <location filename="../widgets/NbmWideWatch.cpp" line="455"/>
         <source>%1 channels, %2 · %3 decodes · last %4 on %5 MHz</source>
         <translation>%1 Kanäle, %2 · %3 Dekodierungen · zuletzt %4 auf %5 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="52"/>
+        <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band. A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4; without a mode it uses the mode chosen on the right</source>
+        <translation>Durch Kommas getrennte Empfangsfrequenzen in MHz; alle müssen im SDR-Band liegen. Nach einer Frequenz können ihre Modi folgen, z. B. 14.074, 14.080 FT4, 14.090 FT8+FT4; ohne Modus wird der rechts gewählte Modus verwendet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="58"/>
+        <source>Mode of the channels without their own mode in the list. With two or three modes every channel is decoded in each of them: the CPU load adds up (FT2 costs about twice FT8 or FT4)</source>
+        <translation>Modus der Kanäle ohne eigenen Modus in der Liste. Mit zwei oder drei Modi wird jeder Kanal in jedem davon dekodiert: die CPU-Last addiert sich (FT2 kostet etwa doppelt so viel wie FT8 oder FT4)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="456"/>
+        <source> · %1 periods skipped</source>
+        <translation> · %1 Perioden übersprungen</translation>
     </message>
 </context>
 <context>

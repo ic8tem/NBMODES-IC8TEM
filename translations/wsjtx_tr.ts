@@ -888,6 +888,54 @@
         <source>Open History sources for the full scan report and diagnostic details.</source>
         <translation>Tam tarama raporu ve tanılama ayrıntıları için Geçmiş kaynakları&apos;nı açın.</translation>
     </message>
+    <message>
+        <source>Latitude:</source>
+        <translation>Enlem:</translation>
+    </message>
+    <message>
+        <source>Longitude:</source>
+        <translation>Boylam:</translation>
+    </message>
+    <message>
+        <source>Language (requires restart):</source>
+        <translation>Dil (yeniden başlatma gerekir):</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X.</source>
+        <translation>Değişiklikler NBMODES yeniden başlatıldıktan sonra geçerli olur.</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation>Değişiklikler NBMODES yeniden başlatıldıktan sonra geçerli olur. Bu örnekteki tüm istasyon yapılandırmalarında ortaktır.</translation>
+    </message>
+    <message>
+        <source>YYYYMMDDHHMMSS</source>
+        <translation>YYYYAAGGSSDDSS</translation>
+    </message>
+    <message>
+        <source>Logbook filtering</source>
+        <translation>Log filtreleme</translation>
+    </message>
+    <message>
+        <source>Use current callsign</source>
+        <translation>Mevcut çağrı işaretini kullan</translation>
+    </message>
+    <message>
+        <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
+        <translation>Daha önce çalışılanlar yalnızca Çağrı İşaretim ile yapılan bağlantıları sayar (ADIF STATION_CALLSIGN veya OPERATOR); bu alanları olmayan bağlantılar yine de sayılır</translation>
+    </message>
+    <message>
+        <source>Only the contacts from this UTC date/time count as worked before (empty = all the log)</source>
+        <translation>Yalnızca bu UTC tarih/saatten itibaren yapılan bağlantılar daha önce çalışılmış sayılır (boş = tüm log)</translation>
+    </message>
+    <message>
+        <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
+        <translation>Logu tarih/saatten itibaren filtrele (YYYYAAGGSSDDSS)</translation>
+    </message>
+    <message>
+        <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
+        <translation>Son LoTW yüklemesi bu tarihten eski olan çağrı işaretleri LoTW kullanıcısı sayılmaz (gün alanı yok sayılır)</translation>
+    </message>
 </context>
 <context>
     <name>Configuration::impl</name>
@@ -2228,6 +2276,74 @@ Uygulansın mı?</translation>
         <location filename="../Configuration.cpp" line="3590"/>
         <source>Alert sounds</source>
         <translation>Sesli uyarılar</translation>
+    </message>
+    <message>
+        <source>Latitude:</source>
+        <translation>Enlem:</translation>
+    </message>
+    <message>
+        <source>Longitude:</source>
+        <translation>Boylam:</translation>
+    </message>
+    <message>
+        <source>Language (requires restart):</source>
+        <translation>Dil (yeniden başlatma gerekir):</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X.</source>
+        <translation>Değişiklikler NBMODES yeniden başlatıldıktan sonra geçerli olur.</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation>Değişiklikler NBMODES yeniden başlatıldıktan sonra geçerli olur. Bu örnekteki tüm istasyon yapılandırmalarında ortaktır.</translation>
+    </message>
+    <message>
+        <source>All bands</source>
+        <translation>Tüm bantlar</translation>
+    </message>
+    <message>
+        <source>Open History sources for the full scan report and diagnostic details.</source>
+        <translation>Tam okuma raporu ve tanılama ayrıntıları için Geçmiş kaynaklarını açın.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3510"/>
+        <source>Automatic (small below 1600x900)</source>
+        <translation>Otomatik (1600x900 altında küçük)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3510"/>
+        <source>Small screen (e.g. 1440x900, 1366x768)</source>
+        <translation>Küçük ekran (ör. 1440x900, 1366x768)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3510"/>
+        <source>Normal screen</source>
+        <translation>Normal ekran</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3510"/>
+        <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 8 pt. Takes effect at the next start.</source>
+        <translation>Küçük ekran: daha ince düğmeler ve alanlar, varsayılan yazı tipi 8 punto MS Shell Dlg 2. Bir sonraki başlatmada geçerli olur.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3510"/>
+        <source>Screen (at next start):</source>
+        <translation>Ekran (bir sonraki başlatmada):</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3530"/>
+        <source>never</source>
+        <translation>asla</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3530"/>
+        <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, go back to CQ (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
+        <translation>FT8/FT4/FT2 otomatik sıra: aynı mesaj yanıtsız bu kadar kez gönderildikten sonra CQ&apos;ya dönülür (0 = asla; bekçi zamanlayıcı geçerli kalır). Yalnızca Oto Sıra açıkken; Multi Answer ve özel etkinliklerde (Fox/Hound, yarışmalar) kullanılmaz.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3530"/>
+        <source>Repeats, then CQ:</source>
+        <translation>Tekrar, sonra CQ:</translation>
     </message>
 </context>
 <context>
@@ -4984,6 +5100,10 @@ Hata: %2 - %3</translation>
         <location filename="../JttyTxLoopbackTestController.cpp" line="792"/>
         <source>Unexpected modal window: %1</source>
         <translation>Beklenmeyen kalıcı pencere: %1</translation>
+    </message>
+    <message>
+        <source>Timed out after 60 seconds.</source>
+        <translation>60 saniye sonra zaman aşımı.</translation>
     </message>
 </context>
 <context>
@@ -15307,6 +15427,357 @@ Antenninizi kontrol edin</translation>
         <source>Warning:  DX Call field is empty.</source>
         <translation>Uyarı: DX Çağrı İşareti alanı boş.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Double-click: start QSOs with Tx1 (his call, my call and my locator) or directly with the report (Tx2). Tx1 cannot be skipped with compound or nonstandard callsigns.</source>
+        <translation>Çift tıklama: QSO&apos;ları Tx1 ile (onun çağrı işareti, benim çağrı işaretim ve lokatörüm) ya da doğrudan raporla (Tx2) başlat. Bileşik veya standart dışı çağrı işaretlerinde Tx1 atlanamaz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Right-click a decode to choose Tx1 or the report for that QSO only.</source>
+        <translation>Tx1&apos;i veya raporu yalnızca o QSO için seçmek üzere bir kod çözümüne sağ tıklayın.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Now: QSOs start with Tx1 (locator).</source>
+        <translation>Şimdi: QSO&apos;lar Tx1 ile başlıyor (lokatör).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Now: QSOs start with the report (Tx2).</source>
+        <translation>Şimdi: QSO&apos;lar raporla başlıyor (Tx2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Call with locator (Tx1)</source>
+        <translation>Lokatörle çağır (Tx1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Call with report (Tx2)</source>
+        <translation>Raporla çağır (Tx2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Not available in Fox/Hound mode: the double-click decides the messages.</source>
+        <translation>Fox/Hound modunda kullanılamaz: mesajlara çift tıklama karar verir.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Multi Answer is on: the double-click queues the station.</source>
+        <translation>Multi Answer açık: çift tıklama istasyonu kuyruğa ekler.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Not available in this contest mode: QSOs start with the report.</source>
+        <translation>Bu yarışma modunda kullanılamaz: QSO&apos;lar raporla başlar.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Tx1 is required with your callsign (compound or nonstandard): it cannot be skipped.</source>
+        <translation>Çağrı işaretinizle (bileşik veya standart dışı) Tx1 zorunludur: atlanamaz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10150"/>
+        <source>Not available in EU VHF contest mode: QSOs start with Tx1.</source>
+        <translation>EU VHF yarışma modunda kullanılamaz: QSO&apos;lar Tx1 ile başlar.</translation>
+    </message>
+    <message>
+        <source>Hunt W&amp;P+</source>
+        <translation>Av W&amp;P+</translation>
+    </message>
+    <message>
+        <source>%H</source>
+        <translation>%H</translation>
+    </message>
+    <message>
+        <source>Contest</source>
+        <translation>Contest</translation>
+    </message>
+    <message>
+        <source>About WSJT-X™</source>
+        <translation>WSJT-X™ Hakkında</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1130"/>
+        <source>Drag to make the Status / Queues / Decode column narrower or wider.
+Double-click: back to the automatic width.</source>
+        <translation>Durum / Kuyruklar / Kod Çözme sütununu daraltmak veya genişletmek için sürükleyin.
+Çift tıklama: otomatik genişliğe dön.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2119"/>
+        <source>Main window arrangement</source>
+        <translation>Ana pencere düzeni</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2127"/>
+        <source>Automatic</source>
+        <translation>Otomatik</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2128"/>
+        <source>Band activity full height</source>
+        <translation>Tam yükseklikte Bant Aktivitesi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2129"/>
+        <source>Classic</source>
+        <translation>Klasik</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4335"/>
+        <source>does not fit: %1 px of width and %2 px of height missing</source>
+        <translation>sığmıyor: %1 px genişlik ve %2 px yükseklik eksik</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
+        <source>does not fit: %1 px of width missing</source>
+        <translation>sığmıyor: %1 px genişlik eksik</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4337"/>
+        <source>does not fit: %1 px of height missing</source>
+        <translation>sığmıyor: %1 px yükseklik eksik</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4348"/>
+        <source>%1 %2. The closest arrangement that fits is used. Widen the window or use a smaller decode font.</source>
+        <translation>%1 %2. Sığan en yakın düzen kullanılıyor. Pencereyi genişletin veya kod çözümleri için daha küçük bir yazı tipi kullanın.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4396"/>
+        <source>not available in WSPR</source>
+        <translation>WSPR&apos;de kullanılamaz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4397"/>
+        <source>In WSPR the command card has no Tx messages: the classic arrangement is used.</source>
+        <translation>WSPR&apos;de komut kartında Tx mesajı yok: klasik düzen kullanılıyor.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1502"/>
+        <source>Drift recovery (from 144 MHz)</source>
+        <translation>Kayma kurtarma (144 MHz&apos;den itibaren)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1502"/>
+        <source>Largest drift searched, in Hz per second. ±2 was the old limit: a wider one also recovers faster drifts and takes a little more time after each period.</source>
+        <translation>Aranan en büyük kayma, saniyede Hz olarak. ±2 eski sınırdı: daha geniş bir değer daha hızlı kaymaları da kurtarır ve her periyottan sonra biraz daha fazla zaman alır.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4190"/>
+        <source>CAT: missing replies</source>
+        <translation>CAT: eksik yanıtlar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4190"/>
+        <source>The radio has not answered the power/SWR readings for %1 times in a row, and %2 replies meant for another program arrived on the same CAT port (port splitter). Frequency and PTT keep working. To fix it, connect the other programs to the NBMODES rigctld server (Tools) instead of the splitter.</source>
+        <translation>Telsiz güç/SWR okumalarına art arda %1 kez yanıt vermedi ve aynı CAT portuna başka bir program için %2 yanıt geldi (port bölücü). Frekans ve PTT çalışmaya devam ediyor. Çözüm: diğer programları bölücü yerine NBMODES rigctld sunucusuna (Araçlar) bağlayın.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4190"/>
+        <source>The radio has not answered the power/SWR readings for %1 times in a row. Check the CAT cable and the CAT settings of the radio.</source>
+        <translation>Telsiz güç/SWR okumalarına art arda %1 kez yanıt vermedi. CAT kablosunu ve telsizin CAT ayarlarını kontrol edin.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3932"/>
+        <source>CALL3.TXT missing (download it with File › Lists and databases)</source>
+        <translation>CALL3.TXT yok (Dosya › Listeler ve veritabanları menüsünden indirin)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8254"/>
+        <source>RTL-SDR via network (rtl_tcp; address in File or DLL, e.g. 192.168.1.20:1234 gain=30, empty = 127.0.0.1:1234)</source>
+        <translation>Ağ üzerinden RTL-SDR (rtl_tcp; adres Dosya veya DLL alanında, ör. 192.168.1.20:1234 gain=30, boş = 127.0.0.1:1234)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="37"/>
+        <source>Crossband RX/TX</source>
+        <translation>Crossband RX/TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="38"/>
+        <source>Split operation is off (Settings › Radio): transmission will be refused while the crossband pair is active.</source>
+        <translation>Split çalışma kapalı (Ayarlar › Telsiz): crossband çifti etkin olduğu sürece gönderim reddedilecek.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="88"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="149"/>
+        <source>Crossband: transmission refused</source>
+        <translation>Crossband: gönderim reddedildi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="57"/>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="125"/>
+        <source>Inverting transponder: set Settings › Radio › Mode to “None” and transmit the uplink in LSB, otherwise transmission is refused.</source>
+        <translation>Ters çeviren transponder: Ayarlar › Telsiz › Mod&apos;u “Yok” yapın ve uplink&apos;i LSB&apos;de gönderin, aksi halde gönderim reddedilir.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="197"/>
+        <source>Custom pair</source>
+        <translation>Özel çift</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="90"/>
+        <source>The rig is not on the TX frequency of the pair (%1 MHz) or the uplink is outside the transponder. Check that the rig/CAT can transmit on a different band in split, the transverter offsets and Tools › Crossband RX/TX.</source>
+        <translation>Telsiz çiftin TX frekansında (%1 MHz) değil ya da uplink transponder dışında. Telsizin/CAT&apos;in başka bir bantta split gönderip gönderemediğini, transverter kaydırmalarını ve Araçlar › Crossband RX/TX&apos;i kontrol edin.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="95"/>
+        <location filename="../widgets/mainwindow_slots.cpp" line="150"/>
+        <source>Split operation is off (Settings › Radio): with a crossband pair RX and TX must be sent to the rig separately.</source>
+        <translation>Split çalışma kapalı (Ayarlar › Telsiz): crossband çiftiyle RX ve TX telsize ayrı ayrı gönderilmelidir.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="153"/>
+        <source>TX %1 MHz  (%2)</source>
+        <translation>TX %1 MHz  (%2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="158"/>
+        <source>Crossband pair active.
+RX (downlink) at the audio offset: %1 MHz
+TX (uplink) at the audio offset: %2 MHz
+TX dial sent to the rig: %3 MHz%4%5</source>
+        <translation>Crossband çifti etkin.
+Ses kaydırmasında RX (downlink): %1 MHz
+Ses kaydırmasında TX (uplink): %2 MHz
+Telsize gönderilen TX frekansı: %3 MHz%4%5</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="162"/>
+        <source>
+RX correction: %1 Hz</source>
+        <translation>
+RX düzeltmesi: %1 Hz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="163"/>
+        <source>
+Split operation is off: transmission refused</source>
+        <translation>
+Split çalışma kapalı: gönderim reddedildi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2755"/>
+        <source>Crossband RX/TX (satellites, split)...</source>
+        <translation>Crossband RX/TX (uydular, split)...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2756"/>
+        <source>Receive and transmit on different bands: QO-100, RS-44, 160 m Asia split or a custom pair.</source>
+        <translation>Farklı bantlarda alış ve gönderim: QO-100, RS-44, 160 m Asya split&apos;i veya özel bir çift.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1503"/>
+        <source>FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) is not decoded, NBMODES looks for a linear drift up to ±%1 Hz/s, corrects it and decodes again. Lines recovered this way end with &quot;d&quot;. Method of MadModem by IZ6NNH.</source>
+        <translation>FT8, 144 MHz&apos;den itibaren: DX (veya DX çağrı işareti yoksa RX frekansı yakınındaki bir sinyal) çözülemediğinde NBMODES ±%1 Hz/s&apos;ye kadar doğrusal bir kayma arar, düzeltir ve yeniden çözer. Bu şekilde kurtarılan satırlar &quot;d&quot; ile biter. IZ6NNH&apos;nin MadModem yöntemi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1729"/>
+        <source>from 144 MHz up · max ±%1 Hz/s · quadratic dechirp</source>
+        <translation>144 MHz&apos;den itibaren · en fazla ±%1 Hz/s · ikinci dereceden dechirp</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6311"/>
+        <source>No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, Accessories › Aircraft scatter switched on).</source>
+        <translation>Önümüzdeki 15 dakikada DX yönünde aircraft scatter penceresi yok (DX çağrı işareti ve lokatörü gerekli, Aksesuarlar › Aircraft scatter açık).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5676"/>
+        <source>Choose the cluster in Accessories › Chat &amp; Cluster › DX cluster settings…</source>
+        <translation>Kümeyi Aksesuarlar › Sohbet ve Küme › DX küme ayarları… bölümünden seçin</translation>
+    </message>
+    <message>
+        <source>Whitelist</source>
+        <translation>İzin listesi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1878"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3086"/>
+        <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (Accessories › FT8/FT4) · Hound queue when you are Fox</source>
+        <translation>Listeler: Q65 Pile-up (Kod Çöz menüsü), Multi Answer (Aksesuarlar › FT8/FT4) · Fox olduğunuzda Hound kuyruğu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_apfilter.cpp" line="29"/>
+        <source>A-priori benchmark</source>
+        <translation>A priori karşılaştırması</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_apfilter.cpp" line="31"/>
+        <source>Statistics of the a-priori decodes (a1…a9, q1…q3), doubtful decodes and the a-priori filter switch</source>
+        <translation>A priori kod çözümlerinin (a1…a9, q1…q3) ve şüpheli kod çözümlerinin istatistikleri ile a priori filtre anahtarı</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="153"/>
+        <source>ALL.TXT</source>
+        <translation>ALL.TXT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="156"/>
+        <source>Event log</source>
+        <translation>Olay günlüğü</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="161"/>
+        <source>Log</source>
+        <translation>Log</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="166"/>
+        <source>Lists and databases</source>
+        <translation>Listeler ve veritabanları</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="182"/>
+        <source>QSY</source>
+        <translation>QSY</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="184"/>
+        <source>Appearance</source>
+        <translation>Görünüm</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="198"/>
+        <source>AP and averaging</source>
+        <translation>AP ve ortalama</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="201"/>
+        <source>PC power</source>
+        <translation>PC gücü</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="214"/>
+        <source>TX power and SWR</source>
+        <translation>TX gücü ve SWR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="216"/>
+        <source>Servers for other programs</source>
+        <translation>Diğer programlar için sunucular</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="218"/>
+        <source>Calibration</source>
+        <translation>Kalibrasyon</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="222"/>
+        <source>Tests and comparisons</source>
+        <translation>Testler ve karşılaştırmalar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="228"/>
+        <source>Quick start guides</source>
+        <translation>Hızlı başlangıç kılavuzları</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmmenus.cpp" line="231"/>
+        <source>Downloads</source>
+        <translation>İndirmeler</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -15419,6 +15890,140 @@ Antenninizi kontrol edin</translation>
         <location filename="../MultiSettings.cpp" line="80"/>
         <source>&amp;New name:</source>
         <translation>&amp;Yeni ad:</translation>
+    </message>
+</context>
+<context>
+    <name>NbmCrossbandDialog</name>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="65"/>
+        <source>Crossband RX/TX</source>
+        <translation>Crossband RX/TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="69"/>
+        <source>Off</source>
+        <translation>Kapalı</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="71"/>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="83"/>
+        <source>Custom pair</source>
+        <translation>Özel çift</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="72"/>
+        <source>RX/TX pair:</source>
+        <translation>RX/TX çifti:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="77"/>
+        <source>Added to the receive frequency sent to the rig, e.g. to compensate the drift of a QO-100 LNB. The frequency shown does not change. Adjust it until the beacon or your own signal falls where it should.</source>
+        <translation>Telsize gönderilen alış frekansına eklenir, ör. bir QO-100 LNB&apos;sinin kaymasını dengelemek için. Gösterilen frekans değişmez. Bikın veya kendi sinyaliniz olması gereken yere düşene kadar ayarlayın.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="79"/>
+        <source>RX correction (LNB drift):</source>
+        <translation>RX düzeltmesi (LNB kayması):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="86"/>
+        <source>Non-inverting: TX = RX + offset</source>
+        <translation>Ters çevirmeyen: TX = RX + kaydırma</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="87"/>
+        <source>Inverting: TX = sum − RX (transmit in LSB)</source>
+        <translation>Ters çeviren: TX = toplam − RX (LSB&apos;de gönder)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="88"/>
+        <source>Transponder:</source>
+        <translation>Transponder:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="97"/>
+        <source>RX dial:</source>
+        <translation>RX frekansı:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="103"/>
+        <source>Transmission is refused outside this range; leave 0 to skip the check.</source>
+        <translation>Bu aralığın dışında gönderim reddedilir; denetimi atlamak için 0 bırakın.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="105"/>
+        <source>Uplink from:</source>
+        <translation>Uplink başlangıcı:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="106"/>
+        <source>Uplink to:</source>
+        <translation>Uplink bitişi:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="108"/>
+        <source>e.g. AO-7 (empty: not a satellite)</source>
+        <translation>ör. AO-7 (boş: uydu değil)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="109"/>
+        <source>Satellite (log SAT_NAME):</source>
+        <translation>Uydu (logda SAT_NAME):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="118"/>
+        <source>OK and go to RX frequency</source>
+        <translation>Tamam ve RX frekansına git</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="158"/>
+        <source>Sum uplink + downlink:</source>
+        <translation>Uplink + downlink toplamı:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="158"/>
+        <source>TX offset from RX:</source>
+        <translation>RX&apos;e göre TX kaydırması:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="161"/>
+        <source>Off: RX and TX work as usual.</source>
+        <translation>Kapalı: RX ve TX her zamanki gibi çalışır.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="197"/>
+        <source>Custom pair: enter the RX dial and the TX offset (or the sum for an inverting transponder).</source>
+        <translation>Özel çift: RX frekansını ve TX kaydırmasını girin (ters çeviren transponder için toplamı).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="165"/>
+        <source>RX dial %1 MHz → TX on %2 MHz for a 1500 Hz audio offset (%3).</source>
+        <translation>RX frekansı %1 MHz → 1500 Hz ses kaydırmasında TX %2 MHz (%3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="167"/>
+        <source>inverting: moving the audio up moves the uplink down</source>
+        <translation>ters çeviren: sesi yükseltmek uplink&apos;i düşürür</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="168"/>
+        <source>non-inverting</source>
+        <translation>ters çevirmeyen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="170"/>
+        <source>Warning: this TX frequency is invalid or outside the uplink range, transmission will be refused.</source>
+        <translation>Uyarı: bu TX frekansı geçersiz veya uplink aralığı dışında, gönderim reddedilecek.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="172"/>
+        <source>Needs Settings › Radio › Split operation “Rig” or “Fake It”: RX and TX are sent to the rig separately, TX is never automatic and is refused if the rig is not on the computed TX frequency. With transverters, an upconverter or an LNB put the local oscillators in Settings › Frequencies › Station Information: the RX offset on the downlink band and the TX offset on the uplink band. The pair is active only while the RX dial is near its frequency; elsewhere everything works as usual. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; worked-before and new-band alerts use the uplink band.</source>
+        <translation>Ayarlar › Telsiz › Split Çalışma “Telsiz” veya “Taklit” gerekir: RX ve TX telsize ayrı gönderilir, TX hiçbir zaman otomatik değildir ve telsiz hesaplanan TX frekansında değilse reddedilir. Transverter, upconverter veya LNB ile yerel osilatörleri Ayarlar › Frekanslar › İstasyon Bilgileri bölümüne girin: downlink bandında RX kaydırmasını, uplink bandında TX kaydırmasını. Çift yalnızca RX frekansı kendi frekansına yakınken etkindir; başka yerlerde her şey her zamanki gibi çalışır. QSO uplink&apos;te (FREQ/BAND), downlink FREQ_RX/BAND_RX alanlarında olacak şekilde loglanır; daha önce çalışılanlar ve yeni bant uyarıları uplink bandını kullanır.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="182"/>
+        <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
+        <translation>Ters çeviren transponder: uplink LSB&apos;de gönderilmelidir (Ayarlar › Telsiz › Mod “Yok” ve telsizde TX VFO LSB/LSB-D), aksi halde FT8 tonları ters gelir.</translation>
     </message>
 </context>
 <context>
@@ -15845,6 +16450,24 @@ Antenninizi kontrol edin</translation>
         <location filename="../widgets/NbmKstDialog.cpp" line="34"/>
         <source>aircraft aligned with the path but not high enough</source>
         <translation>uçak yolla hizalı ama yeterince yüksekte değil</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmRtlTcp.cpp" line="101"/>
+        <source>rtl_tcp: cannot read «%1» (example: 127.0.0.1:1234 gain=30 ppm=0 agc=0 direct=0)</source>
+        <translation>rtl_tcp: «%1» okunamıyor (örnek: 127.0.0.1:1234 gain=30 ppm=0 agc=0 direct=0)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmRtlTcp.cpp" line="190"/>
+        <source>RTL-SDR via network (rtl_tcp)</source>
+        <translation>Ağ üzerinden RTL-SDR (rtl_tcp)</translation>
+    </message>
+    <message>
+        <source>OOB</source>
+        <translation>OOB</translation>
+    </message>
+    <message>
+        <source>coming in the next versions</source>
+        <translation>sonraki sürümlerde gelecek</translation>
     </message>
 </context>
 <context>
@@ -20939,6 +21562,250 @@ Diğer örneği kapattıktan sonra Yeniden Dene&apos;yi seçin.</translation>
     </message>
 </context>
 <context>
+    <name>nbm::ApBenchmark</name>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="51"/>
+        <source>Hold a-priori decodes until confirmed (PSKReporter in the last 5 minutes or the same message in a later period)</source>
+        <translation>A priori kod çözümlerini onaylanana kadar beklet (son 5 dakikada PSKReporter veya sonraki bir periyotta aynı mesaj)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="52"/>
+        <source>Only waiting and doubtful</source>
+        <translation>Yalnızca bekleyenler ve şüpheliler</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="58"/>
+        <source>Show selected in Band Activity</source>
+        <translation>Seçilenleri Bant Aktivitesinde göster</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="59"/>
+        <source>Always trust the sender (this session)</source>
+        <translation>Gönderene her zaman güven (bu oturum)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="62"/>
+        <source>A-priori benchmark</source>
+        <translation>A priori karşılaştırması</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="65"/>
+        <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
+        <translation>Açıkken, bir a priori kod çözümü (a1…a9, q1…q3) göndereni PSKReporter&apos;da etkin olana veya aynı mesaj yeniden çözülene kadar yalnızca ALL.TXT&apos;ye yazılır; ardından bir işaretle ([PSK], [RIP]) gösterilir. QSO yaptığınız istasyonun size gönderdiği mesajlar her zaman hemen gösterilir.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="70"/>
+        <source>Statistics since start</source>
+        <translation>Başlangıçtan beri istatistikler</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="75"/>
+        <source>Mode / AP</source>
+        <translation>Mod / AP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="75"/>
+        <source>Total</source>
+        <translation>Toplam</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="75"/>
+        <source>PSK at once</source>
+        <translation>PSK hemen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="75"/>
+        <source>PSK later</source>
+        <translation>PSK sonra</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="75"/>
+        <source>Repeated</source>
+        <translation>Tekrarlanan</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>
+        <source>QSO</source>
+        <translation>QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>
+        <source>Waiting</source>
+        <translation>Bekliyor</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>
+        <source>Doubtful</source>
+        <translation>Şüpheli</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>
+        <source>By hand</source>
+        <translation>Elle</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="87"/>
+        <source>Held and doubtful decodes</source>
+        <translation>Bekletilen ve şüpheli kod çözümleri</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
+        <source>UTC</source>
+        <translation>UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
+        <source>Freq</source>
+        <translation>Frek</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
+        <source>Mode</source>
+        <translation>Mod</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
+        <source>AP</source>
+        <translation>AP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
+        <source>Message</source>
+        <translation>Mesaj</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
+        <source>Sender</source>
+        <translation>Gönderen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="91"/>
+        <source>State</source>
+        <translation>Durum</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="91"/>
+        <source>Reason</source>
+        <translation>Neden</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="102"/>
+        <source>The selected lines are printed in Band Activity with the mark [MAN]; they are not passed to auto-sequence, Auto CQ or Multi Answer</source>
+        <translation>Seçilen satırlar Bant Aktivitesine [MAN] işaretiyle yazılır; otomatik sıraya, Auto CQ&apos;ya veya Multi Answer&apos;a aktarılmaz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="103"/>
+        <source>The selected lines are shown and the a-priori decodes of their senders are shown at once until the program is closed</source>
+        <translation>Seçilen satırlar gösterilir ve göndericilerinin a priori kod çözümleri program kapanana kadar hemen gösterilir</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="106"/>
+        <source>Clear statistics</source>
+        <translation>İstatistikleri sıfırla</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="150"/>
+        <source>A-priori decodes</source>
+        <translation>A priori kod çözümleri</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="151"/>
+        <source>Confirmed by PSKReporter (at once + later)</source>
+        <translation>PSKReporter ile onaylanan (hemen + sonra)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="153"/>
+        <source>Confirmed by repetition</source>
+        <translation>Tekrarla onaylanan</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="154"/>
+        <source>QSO in progress (not held)</source>
+        <translation>Süren QSO (bekletilmez)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="155"/>
+        <source>Still waiting</source>
+        <translation>Hâlâ bekliyor</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="156"/>
+        <source>Doubtful (never confirmed)</source>
+        <translation>Şüpheli (hiç onaylanmadı)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="157"/>
+        <source>Shown by hand</source>
+        <translation>Elle gösterilen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="158"/>
+        <source>Trusted calls</source>
+        <translation>Güvenilen çağrı işaretleri</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="159"/>
+        <source>Shown at once (filter off or above the level)</source>
+        <translation>Hemen gösterilen (filtre kapalı veya eşiğin üstünde)</translation>
+    </message>
+    <message>
+        <source>Hold only a-priori decodes weaker than</source>
+        <translation>Yalnızca şundan zayıf a priori kod çözümlerini beklet</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>50 MHz ve üstünde de (6 m, 4 m, 2 m ve üstü)</translation>
+    </message>
+    <message>
+        <source>Off by default: from 50 MHz up a-priori decodes are shown at once, as without the filter.</source>
+        <translation>Varsayılan olarak kapalı: 50 MHz ve üstünde a priori kod çözümleri filtre yokmuş gibi hemen gösterilir.</translation>
+    </message>
+    <message>
+        <source>A-priori decodes at this level or stronger are shown at once; weaker ones wait for PSKReporter or the repeat. 30 dB = hold them all.</source>
+        <translation>Bu seviyede veya daha güçlü a priori kod çözümleri hemen gösterilir; daha zayıflar PSKReporter&apos;ı veya tekrarı bekler. 30 dB = hepsini beklet.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="176"/>
+        <source>PSKReporter: not queried yet (a query starts only when an a-priori decode is waiting).</source>
+        <translation>PSKReporter: henüz sorgulanmadı (sorgu yalnızca bir a priori kod çözümü beklerken başlar).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="178"/>
+        <source>PSKReporter: last query %1 UTC (%2), %3 calls from %4 reports covering %5 s%6 · queries %7, errors %8%9</source>
+        <translation>PSKReporter: son sorgu %1 UTC (%2), %5 s&apos;yi kapsayan %4 rapordan %3 çağrı işareti%6 · sorgular %7, hatalar %8%9</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="181"/>
+        <source> (answer cut at 4 MB)</source>
+        <translation> (yanıt 4 MB&apos;de kesildi)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="182"/>
+        <source> (partial list: a missing call is not taken as inactive)</source>
+        <translation> (kısmi liste: eksik bir çağrı işareti etkin değil sayılmaz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="189"/>
+        <source> · next query allowed from %1 UTC</source>
+        <translation> · sonraki sorgu %1 UTC&apos;den itibaren mümkün</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="190"/>
+        <source> · next query allowed now</source>
+        <translation> · sonraki sorgu şimdi mümkün</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="185"/>
+        <source> · query in progress</source>
+        <translation> · sorgu sürüyor</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmApBenchmark.cpp" line="189"/>
+        <source>Trusted for this session: %1</source>
+        <translation>Bu oturumda güvenilen: %1</translation>
+    </message>
+</context>
+<context>
     <name>nbm::BandScheduleDialog</name>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="109"/>
@@ -21288,6 +22155,22 @@ Diğer örneği kapattıktan sonra Yeniden Dene&apos;yi seçin.</translation>
         <source>Answer who calls me (replies to my CQ come first)</source>
         <translation>Beni çağırana cevap ver (CQ&apos;ma gelen cevaplar önce gelir)</translation>
     </message>
+    <message>
+        <source>priority queue %1</source>
+        <translation>öncelik kuyruğu %1</translation>
+    </message>
+    <message>
+        <source>new DXCC</source>
+        <translation>yeni DXCC</translation>
+    </message>
+    <message>
+        <source>new grid on the band</source>
+        <translation>bantta yeni kare</translation>
+    </message>
+    <message>
+        <source>new on the band</source>
+        <translation>bantta yeni</translation>
+    </message>
 </context>
 <context>
     <name>nbm::JtdxCompanion</name>
@@ -21514,6 +22397,11 @@ Diğer örneği kapattıktan sonra Yeniden Dene&apos;yi seçin.</translation>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="112"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «Wednesday FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
         <translation>Kilit açılmazsa LZ2HV&apos;nin sınırları geçerlidir: HF alt bantlarında, Q65&apos;te ve VHF Avrupa&apos;da yalnızca 1 slot ve yalnızca standart protokol. «Wednesday FT8 Activity» açıkken: 1 slot ve SMSG yok. Daha fazla slotla (FT8) güç, Fox&apos;ta olduğu gibi slotlar arasında paylaştırılır.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="92"/>
+        <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
+        <translation>Boş bir slotta CQ (MSHV gibi): QSO sayısı slot sayısından azsa boş bir slot CQ çağırır</translation>
     </message>
 </context>
 <context>
@@ -21916,6 +22804,14 @@ Diğer örneği kapattıktan sonra Yeniden Dene&apos;yi seçin.</translation>
         <location filename="../widgets/NbmPingDisplay.cpp" line="237"/>
         <source>Reception and transmission with the MSHV decoder and generator (LZ2HV); the radio stays on the MSK144 frequency settings</source>
         <translation>MSHV kod çözücüsü ve üretecisi (LZ2HV) ile alım ve gönderim; telsiz MSK144 frekans ayarlarında kalır</translation>
+    </message>
+    <message>
+        <source>coming in the next versions</source>
+        <translation>sonraki sürümlerde</translation>
+    </message>
+    <message>
+        <source>waiting for audio (MSK144, monitor on)</source>
+        <translation>ses bekleniyor (MSK144, monitör açık)</translation>
     </message>
 </context>
 <context>
@@ -22672,6 +23568,21 @@ Costantino IC8TEM tarafından</translation>
         <location filename="../widgets/NbmWideWatch.cpp" line="455"/>
         <source>%1 channels, %2 · %3 decodes · last %4 on %5 MHz</source>
         <translation>%1 kanal, %2 · %3 kod çözümü · son %4, %5 MHz&apos;de</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="52"/>
+        <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band. A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4; without a mode it uses the mode chosen on the right</source>
+        <translation>Virgülle ayrılmış MHz cinsinden frekanslar; hepsi SDR bandı içinde olmalıdır. Bir frekansın ardından modları gelebilir, ör. 14.074, 14.080 FT4, 14.090 FT8+FT4; modu olmayan frekans sağda seçilen modu kullanır</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="58"/>
+        <source>Mode of the channels without their own mode in the list. With two or three modes every channel is decoded in each of them: the CPU load adds up (FT2 costs about twice FT8 or FT4)</source>
+        <translation>Listede kendi modu olmayan kanalların modu. İki veya üç modla her kanal her birinde çözülür: CPU yükü toplanır (FT2, FT8 veya FT4&apos;ün yaklaşık iki katına mal olur)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="456"/>
+        <source> · %1 periods skipped</source>
+        <translation> · %1 periyot atlandı</translation>
     </message>
 </context>
 <context>
