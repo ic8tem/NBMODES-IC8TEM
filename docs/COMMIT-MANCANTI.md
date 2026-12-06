@@ -280,7 +280,13 @@ codice) e quelle già fatte, tolte dall'elenco.
     «Decoder MSK144», `NBM/Msk144Decoders`, `widgets/NbmMskDecoders.hpp`; lento = 2 core o mskrtd oltre il 35%);
   - **(d)** nel display MS anche i ping non decodificati e la statistica della sessione — FATTA 6/12 (cloud-claude:
     elenco con righe «—» per i ping non decodificati, doppio clic/tasto destro per decodificarli, `widgets/NbmPingStats.hpp`);
-  - **(e)** garantire che nessuna media fra ping o fra periodi entri mai in gioco.
+  - **(e)** garantire che nessuna media fra ping o fra periodi entri mai in gioco — VERIFICATA 6/12 (niente codice):
+    la media fra periodi («Includi la media», `m_msgAvgWidget`) e' visibile solo in JT4/Q65/JT65 e il bit 16 di
+    profondita' si toglie quando la voce e' nascosta (`mainwindow.cpp`, «depth &= ~16»); `mskrtd.f90` tiene fra un
+    blocco e l'altro solo la stima del rumore e i messaggi gia' visti (per non ripetere le righe), mai l'audio. Le
+    sole medie sono quelle delle trame **dentro un blocco di 0,6 s** (2-3 trame in `msk144spd`, 4/5/7 in Deep in
+    `mskrtd`; NAVG=7 in `decodermsk144.cpp` di MSHV), cioe' dentro lo stesso ping. Domanda a IC8TEM (6/12 sera):
+    togliere anche queste? Finche' non risponde restano.
 - **Dove intervenire**:
   - (a) `widgets/mainwindow.cpp` `fastSink` (~3422, oggi `save_wave_file` dell'intero periodo); spezzoni da
     `PingPeriod::samples` con `PingDecode.t`/`durationMs` (`widgets/NbmPingDisplay.hpp`); `Audio/WavFile.hpp`.
