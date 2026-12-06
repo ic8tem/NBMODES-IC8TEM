@@ -16986,6 +16986,21 @@ Split operation is off: transmission refused</source>
         <source>ADIF extract of the evening (%1 QSO): %2</source>
         <translation>今夜の ADIF 抜粋(%1 QSO): %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>last OK %1</source>
+        <translation>最後の成功 %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Reconnect</source>
+        <translation>再接続</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Network: %1: %2</source>
+        <translation>ネットワーク: %1: %2</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

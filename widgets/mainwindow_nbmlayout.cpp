@@ -2778,6 +2778,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                                     "or too high (overload, decodes lost for everybody)."));
     mk.statusRig->setTextFormat (Qt::RichText);
     mk.statusOp->setTextFormat (Qt::RichText);
+    mk.statusNet->setTextFormat (Qt::RichText);   // IC8TEM-Claude (7/12, voce 30): errori e «Riconnetti»
+    connect (mk.statusNet, &QLabel::linkActivated, this, [this] (QString const& l) {
+        if (l == QLatin1String ("reconnect")) nbmNetReconnect ();
+      });
     // 4/12 (richiesta IC8TEM «piu' ordine»): una riga per voce, etichetta grigia a sinistra e
     // valore a destra, sempre nello stesso ordine; le righe senza dato (potenza/ROS senza CAT,
     // Doppler senza finestra Astro, ultimo TX vuoto) si nascondono invece di lasciare «—».
@@ -4291,9 +4295,19 @@ void MainWindow::nbmRefreshMockup ()
   if (mk.statusNet)
     {
       auto const lotw = m_config.lotw_users ().size ();
-      QString const text = tr ("PSK %1 · LoTW %2")
+      QString text = tr ("PSK %1 · LoTW %2")
         .arg (m_config.spot_to_psk_reporter () ? tr ("on") : tr ("off"))
-        .arg (lotw ? tr ("%L1 users").arg (lotw) : tr ("not loaded"));
+        .arg (lotw ? tr ("%L1 users").arg (lotw) : tr ("not loaded")).toHtmlEscaped ();
+      // IC8TEM-Claude (7/12, voce 30): errori di rete qui, con l'ora, l'ultimo invio riuscito e «Riconnetti»
+      for (auto it = m_nbmNetIssues.cbegin (); it != m_nbmNetIssues.cend (); ++it)
+        {
+          QString line = QStringLiteral ("<br><span style='color:#d93025'>●</span> %1 %2: %3")
+            .arg (it.value ().when.toLocalTime ().toString ("HH:mm"), it.key ().toHtmlEscaped (), it.value ().error.toHtmlEscaped ());
+          auto const ok = m_nbmNetOkAt.value (it.key ());
+          if (ok.isValid ()) line += QStringLiteral (" (%1)").arg (tr ("last OK %1").arg (ok.toLocalTime ().toString ("HH:mm")).toHtmlEscaped ());
+          text += line;
+        }
+      if (!m_nbmNetIssues.isEmpty ()) text += QStringLiteral (" &nbsp;<a href=\"reconnect\">%1</a>").arg (tr ("Reconnect").toHtmlEscaped ());
       if (mk.statusNet->text () != text) mk.statusNet->setText (text);
       mk.statusNet->setToolTip (tr ("PSK Reporter %1 · LoTW %2")
                                 .arg (m_config.spot_to_psk_reporter () ? tr ("on") : tr ("off"))
@@ -4501,6 +4515,41 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
       LOG_INFO ("Display MS, decodifica dal clic: " << l.trimmed ());
       m_nbmPing->addDecodeLine (l, true);
     }
+}
+
+// IC8TEM-Claude (7/12, voce 30, IC8TEM: «nel riquadro Stato con l'ora dell'ultimo invio riuscito e un pulsante
+// Riconnetti, mai un popup a ogni invio»). Ogni sorgente tiene solo l'ultimo errore; nel registro va la prima
+// volta e quando l'errore cambia, non a ogni invio.
+void MainWindow::nbmNetProblem (QString const& source, QString const& error)
+{
+  auto const prev = m_nbmNetIssues.value (source).error;
+  m_nbmNetIssues[source] = NbmNetIssue {error, QDateTime::currentDateTimeUtc ()};
+  if (prev != error)
+    {
+      LOG_WARN ("Rete: " << source.toStdString () << ": " << error.toStdString () << " (riga Rete del riquadro Stato)");
+      showStatusMessage (tr ("Network: %1: %2").arg (source, error));
+    }
+  if (m_splash && m_splash->isVisible ()) m_splash->hide ();
+  nbmRefreshMockup ();
+}
+
+void MainWindow::nbmNetOk (QString const& source)
+{
+  m_nbmNetOkAt[source] = QDateTime::currentDateTimeUtc ();
+  if (m_nbmNetIssues.remove (source))
+    {
+      LOG_INFO ("Rete: " << source.toStdString () << " di nuovo a posto");
+      nbmRefreshMockup ();
+    }
+}
+
+void MainWindow::nbmNetReconnect ()
+{
+  LOG_INFO ("Rete: Riconnetti (" << QStringList {m_nbmNetIssues.keys ()}.join (", ").toStdString () << ")");
+  m_nbmNetIssues.clear ();
+  // stessa ricerca del server UDP del vecchio «Riprova»; PSK Reporter riapre la connessione al prossimo spot
+  m_messageClient->set_server (m_config.udp_server_name (), m_config.udp_interface_names ());
+  nbmRefreshMockup ();
 }
 
 void MainWindow::nbmShowError (QString const& title, QString const& text)

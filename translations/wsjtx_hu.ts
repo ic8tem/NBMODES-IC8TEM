@@ -16148,6 +16148,21 @@ Az osztott működés ki van kapcsolva: adás elutasítva</translation>
         <source>ADIF extract of the evening (%1 QSO): %2</source>
         <translation>Az este ADIF-kivonata (%1 QSO): %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>last OK %1</source>
+        <translation>utolsó sikeres %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Reconnect</source>
+        <translation>Újracsatlakozás</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Network: %1: %2</source>
+        <translation>Hálózat: %1: %2</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

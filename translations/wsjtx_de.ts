@@ -16393,6 +16393,21 @@ Split-Betrieb ist aus: Senden verweigert</translation>
         <source>ADIF extract of the evening (%1 QSO): %2</source>
         <translation>ADIF-Auszug des Abends (%1 QSO): %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>last OK %1</source>
+        <translation>zuletzt OK %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Reconnect</source>
+        <translation>Neu verbinden</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Network: %1: %2</source>
+        <translation>Netzwerk: %1: %2</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

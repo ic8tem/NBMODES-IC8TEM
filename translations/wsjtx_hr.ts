@@ -15955,6 +15955,21 @@ Split operacija isključena: odašiljanje odbijeno</translation>
         <source>ADIF extract of the evening (%1 QSO): %2</source>
         <translation>ADIF izvadak večeri (%1 QSO): %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>last OK %1</source>
+        <translation>zadnje uspješno %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Reconnect</source>
+        <translation>Ponovno spoji</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Network: %1: %2</source>
+        <translation>Mreža: %1: %2</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

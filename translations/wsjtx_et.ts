@@ -15953,6 +15953,21 @@ Splitis töötamine on välja lülitatud: saatmine keelatud</translation>
         <source>ADIF extract of the evening (%1 QSO): %2</source>
         <translation>Õhtu ADIF-väljavõte (%1 QSO): %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>last OK %1</source>
+        <translation>viimati korras %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Reconnect</source>
+        <translation>Ühenda uuesti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Network: %1: %2</source>
+        <translation>Võrk: %1: %2</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

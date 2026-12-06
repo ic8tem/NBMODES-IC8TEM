@@ -15900,6 +15900,21 @@ Split operation is off: transmission refused</source>
         <source>ADIF extract of the evening (%1 QSO): %2</source>
         <translation>ADIF-виписка вечора (%1 QSO): %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>last OK %1</source>
+        <translation>останній успішний %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Reconnect</source>
+        <translation>Перепід&apos;єднати</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Network: %1: %2</source>
+        <translation>Мережа: %1: %2</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

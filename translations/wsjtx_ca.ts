@@ -16335,6 +16335,21 @@ Operació split desactivada: transmissió rebutjada</translation>
         <source>ADIF extract of the evening (%1 QSO): %2</source>
         <translation>Extracte ADIF de la vetllada (%1 QSO): %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>last OK %1</source>
+        <translation>últim correcte %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Reconnect</source>
+        <translation>Reconnecta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Network: %1: %2</source>
+        <translation>Xarxa: %1: %2</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

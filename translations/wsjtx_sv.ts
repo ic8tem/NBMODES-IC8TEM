@@ -15939,6 +15939,21 @@ Split-drift är av: sändning nekad</translation>
         <source>ADIF extract of the evening (%1 QSO): %2</source>
         <translation>ADIF-utdrag för kvällen (%1 QSO): %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>last OK %1</source>
+        <translation>senast OK %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Reconnect</source>
+        <translation>Återanslut</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Network: %1: %2</source>
+        <translation>Nätverk: %1: %2</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

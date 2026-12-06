@@ -15827,6 +15827,21 @@ Split darbība izslēgta: raidīšana atteikta</translation>
         <source>ADIF extract of the evening (%1 QSO): %2</source>
         <translation>Vakara ADIF izraksts (%1 QSO): %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>last OK %1</source>
+        <translation>pēdējais veiksmīgais %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Reconnect</source>
+        <translation>Savienot no jauna</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Network: %1: %2</source>
+        <translation>Tīkls: %1: %2</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

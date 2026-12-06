@@ -15946,6 +15946,21 @@ Fonctionnement en split désactivé : émission refusée</translation>
         <source>ADIF extract of the evening (%1 QSO): %2</source>
         <translation>Extrait ADIF de la soirée (%1 QSO) : %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>last OK %1</source>
+        <translation>dernier OK %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Reconnect</source>
+        <translation>Reconnecter</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Network: %1: %2</source>
+        <translation>Réseau : %1 : %2</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

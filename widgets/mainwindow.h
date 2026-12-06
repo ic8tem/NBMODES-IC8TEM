@@ -1699,6 +1699,13 @@ private:
   bool m_nbmEmeStarting {false};
   QSet<QString> m_nbmRuleWarned;   // IC8TEM-Claude (7/12, voce 16): banda/modo gia' avvisati nella sessione
   QString nbmActivityWriteExtract ();
+  // IC8TEM-Claude (7/12, voce 30): errori di rete nella riga Rete del riquadro Stato, mai un popup
+  struct NbmNetIssue {QString error; QDateTime when;};
+  QMap<QString, NbmNetIssue> m_nbmNetIssues;     // sorgente (UDP host:porta, N1MM, PSK Reporter) -> ultimo errore
+  QMap<QString, QDateTime> m_nbmNetOkAt;         // sorgente -> ultimo invio riuscito
+  void nbmNetProblem (QString const& source, QString const& error);
+  void nbmNetOk (QString const& source);
+  void nbmNetReconnect ();
   void nbmSetEmeView (bool on, bool byOperator);
   // doppia passata: fusione a tolleranza. Le righe W/M del periodo si bufferizzano e si fondono per
   // (messaggio, |dT|<=0.6 s) in una riga per ping, marcata (W)/(M)/(WM). 'B' = entrambe.

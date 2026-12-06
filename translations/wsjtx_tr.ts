@@ -15948,6 +15948,21 @@ Split çalışma kapalı: gönderim reddedildi</translation>
         <source>ADIF extract of the evening (%1 QSO): %2</source>
         <translation>Akşamın ADIF özeti (%1 QSO): %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>last OK %1</source>
+        <translation>son başarılı %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Reconnect</source>
+        <translation>Yeniden bağlan</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Network: %1: %2</source>
+        <translation>Ağ: %1: %2</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

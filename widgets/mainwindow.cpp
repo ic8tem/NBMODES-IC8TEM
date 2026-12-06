@@ -1134,6 +1134,10 @@ MainWindow::MainWindow(QDir const& temp_directory,
       }
     });
   connect (m_messageClient, &MessageClient::error, this, &MainWindow::networkError);
+  // IC8TEM-Claude (7/12, voce 30): gli errori di PSK Reporter prima non arrivavano alla finestra principale
+  connect (&m_psk_Reporter, &PSKReporter::errorOccurred, this, [this] (QString const& r) {
+      nbmNetProblem (QStringLiteral ("PSK Reporter"), r);
+    });
   connect (m_messageClient, &MessageClient::free_text, [this] (QString const& text, bool send) {
       if (!MainWindow::message_alphabet.exactMatch (text)) {
         qWarning () << "Ignoring UDP FreeText request with invalid message characters";
@@ -12353,9 +12357,10 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
                                     , QHostAddress {m_config.n1mm_server_name ()}
                                     , m_config.n1mm_server_port ()))
         {
-          MessageBox::warning_message (this, tr ("Error sending log to N1MM"),
-                                       tr ("Write returned \"%1\"").arg (sock.errorString ()));
+          // IC8TEM-Claude (7/12, voce 30): niente popup a ogni QSO, riga Rete del riquadro Stato
+          nbmNetProblem (QStringLiteral ("N1MM"), sock.errorString ());
         }
+      else nbmNetOk (QStringLiteral ("N1MM"));
     }
 
   // Log to Cloudlog API if enabled
@@ -14891,19 +14896,10 @@ void MainWindow::postWSPRDecode (bool is_new, QStringList parts)
 
 void MainWindow::networkError (QString const& e)
 {
-  if (m_splash && m_splash->isVisible ()) m_splash->hide ();
-  if (MessageBox::Retry == MessageBox::warning_message (this, tr ("Network Error")
-                                                        , tr ("Error: %1\nUDP server %2:%3")
-                                                        .arg (e)
-                                                        .arg (m_config.udp_server_name ())
-                                                        .arg (m_config.udp_server_port ())
-                                                        , QString {}
-                                                        , MessageBox::Cancel | MessageBox::Retry
-                                                        , MessageBox::Cancel))
-    {
-      // retry server lookup
-      m_messageClient->set_server (m_config.udp_server_name (), m_config.udp_interface_names ());
-    }
+  // IC8TEM-Claude (7/12, voce 30, IC8TEM: «errori di rete nel riquadro Stato … mai un popup a ogni invio»):
+  // prima una finestra modale Riprova/Annulla a ogni errore UDP; ora la riga Rete del riquadro Stato, con
+  // «Riconnetti» (stessa ricerca del server di prima)
+  nbmNetProblem (QStringLiteral ("UDP %1:%2").arg (m_config.udp_server_name ()).arg (m_config.udp_server_port ()), e);
 }
 
 void MainWindow::on_syncSpinBox_valueChanged(int n)
