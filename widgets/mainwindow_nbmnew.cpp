@@ -248,6 +248,8 @@ void MainWindow::nbmWhoHearsMeWindow ()
   if (!m_nbmWhoWin)
     {
       m_nbmWhoWin = new QWidget {this, Qt::Window};
+      m_nbmWhoWin->setProperty ("nbmWindow", true);   // IC8TEM-Claude (6/12): sfondo del tema (vedi NbmTheme)
+      m_nbmWhoWin->setAttribute (Qt::WA_StyledBackground);
       m_nbmWhoWin->setWindowTitle (tr ("Who hears me (PSK Reporter)"));
       m_nbmWhoWin->resize (560, 420);
       auto * v = new QVBoxLayout {m_nbmWhoWin};

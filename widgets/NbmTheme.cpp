@@ -41,7 +41,8 @@ namespace
   // Il blocco agisce solo sulle superfici e sui controlli comuni; i pulsanti con colori di stato
   // (Abilita TX, Halt, Tune...) hanno un loro foglio di stile per widget e restano come in WSJT-X.
   char const * const kTemplate = R"QSS(
-QMainWindow, QDialog { background-color: @back@; }
+QMainWindow, QDialog, QWidget[nbmWindow="true"] { background-color: @back@; }
+QWidget[nbmWindow="true"] { color: @fore@; }
 QMainWindow#MainWindow { background-color: @barborder@; }
 QMainWindow#MainWindow > QWidget#centralWidget { background-color: @back@; }
 QMainWindow > QWidget, QDialog > QWidget { color: @fore@; }

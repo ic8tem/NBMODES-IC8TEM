@@ -47,6 +47,10 @@ namespace nbm
     , search_ {new QLineEdit {this}}
     , note_ {new QLabel {this}}
   {
+    // IC8TEM-Claude (6/12, IC8TEM: «la finestra dei ping, pure con la schermata scura, rimane a sfondo chiaro»):
+    // una QWidget finestra non e' QDialog/QMainWindow, il tema la riconosce da questa proprieta'
+    setProperty ("nbmWindow", true);
+    setAttribute (Qt::WA_StyledBackground);
     setAttribute (Qt::WA_DeleteOnClose);
     setObjectName (QStringLiteral ("nbmManualWindow"));
     setWindowTitle (tr ("NBMODES manual"));

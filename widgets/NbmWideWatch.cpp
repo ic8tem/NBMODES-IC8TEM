@@ -37,6 +37,10 @@ namespace nbm
     : QWidget {parent, Qt::Window}
   {
     setWindowTitle (tr ("HF wide listening (FT8/FT4 from the SDR)"));
+    // IC8TEM-Claude (6/12, IC8TEM: «la finestra dei ping, pure con la schermata scura, rimane a sfondo chiaro»):
+    // una QWidget finestra non e' QDialog/QMainWindow, il tema la riconosce da questa proprieta'
+    setProperty ("nbmWindow", true);
+    setAttribute (Qt::WA_StyledBackground);
     resize (900, 520);
     {
       auto const w = QSettings {}.value ("NBM/N6/w").toStringList ();

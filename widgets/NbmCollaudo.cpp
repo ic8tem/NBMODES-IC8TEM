@@ -217,6 +217,10 @@ namespace nbm
     , dataDir_ {dataDir}
     , allTxtDir_ {allTxtDir}
   {
+    // IC8TEM-Claude (6/12, IC8TEM: «la finestra dei ping, pure con la schermata scura, rimane a sfondo chiaro»):
+    // una QWidget finestra non e' QDialog/QMainWindow, il tema la riconosce da questa proprieta'
+    setProperty ("nbmWindow", true);
+    setAttribute (Qt::WA_StyledBackground);
     setWindowTitle (QStringLiteral ("Collaudo Multi Answer + MAP"));
     setAttribute (Qt::WA_DeleteOnClose, false);
     auto * top = new QVBoxLayout {this};
