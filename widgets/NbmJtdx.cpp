@@ -1,5 +1,6 @@
 // NBMODES-IC8TEM - JTDX in parallelo per i collaudi (GPLv3)
 #include "NbmJtdx.hpp"
+#include "NbmJtdxConfig.hpp"
 
 #include <QDir>
 #include <QFile>
@@ -87,38 +88,8 @@ namespace nbm
       }
     // nella sezione [Configuration]: niente CAT, PTT VOX (nessuna porta seriale aperta), niente UDP
     // verso altri programmi, niente PSKReporter (gli spot li manda gia' NBMODES), monitor acceso
-    static QStringList const drop {QStringLiteral ("Rig"), QStringLiteral ("PTTMethod"), QStringLiteral ("PTTport"),
-        QStringLiteral ("CATSerialPort"), QStringLiteral ("CATNetworkPort"), QStringLiteral ("UDPServerPort"),
-        QStringLiteral ("PSKReporter"), QStringLiteral ("MonitorOFF"), QStringLiteral ("SoundOutName")};
-    QStringList out;
-    bool inConf = false, written = false;
-    auto writeOverrides = [&] {
-      out << QStringLiteral ("Rig=None") << QStringLiteral ("UDPServerPort=0") << QStringLiteral ("PSKReporter=false")
-          << QStringLiteral ("MonitorOFF=false");
-      written = true;
-    };
-    for (auto const& l : lines)
-      {
-        if (l.startsWith ('['))
-          {
-            if (inConf && !written) writeOverrides ();
-            inConf = l.trimmed () == QStringLiteral ("[Configuration]");
-            out << l;
-            continue;
-          }
-        if (inConf)
-          {
-            auto const key = l.section ('=', 0, 0).trimmed ();
-            if (drop.contains (key)) continue;
-          }
-        out << l;
-      }
-    if (inConf && !written) writeOverrides ();
-    if (!written)
-      {
-        out << QStringLiteral ("[Configuration]");
-        writeOverrides ();
-      }
+    // IC8TEM-Claude (7/12, voce 28): parte pura in NbmJtdxConfig.hpp, provata da test_nbm_settings_keep_keys
+    QStringList const out = jtdxSafeConfig (lines);
     QFile f {dst};
     if (!f.open (QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate))
       {

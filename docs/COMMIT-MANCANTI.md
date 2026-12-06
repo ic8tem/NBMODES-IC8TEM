@@ -69,7 +69,7 @@ codice) e quelle già fatte, tolte dall'elenco.
 | 43 | R9 IC-7610 Main+Sub insieme | lunga | `Audio/NbmSdrIcomD3xx.cpp`, `widgets/mainwindow_nbmlayout.cpp` `nbmSecondChannel` |
 | 44 | S3/S4/S6 + SpyServer/KiwiSDR: altre sorgenti SDR | lunga | `Audio/NbmSdrInput.*`, `CMake/Sources.cmake` |
 | 45 | L2a resto + L2b lingue extra (fino a 37) | lunga | `translations/`, `CMakeLists.txt` (LANGUAGES), `L10nLoader` |
-| 46 | L4 manuale in tutte le lingue — italiano FATTO 6/12 (fd2c141, PDF + finestra Aiuto › Manuale NBMODES…); restano le altre lingue | lunga | `doc/user_guide/` |
+| 46 | ~~L4 manuale in tutte le lingue~~ FATTA 6-7/12: 20 lingue (cloud-claude, ultima 17d6c3f), PDF + finestra Aiuto › Manuale NBMODES… | lunga | `manual/` |
 | 47 | Slider di potenza via CAT (in fondo alla coda) | media | `Transceiver/HamlibTransceiver.cpp`, `Transceiver/Transceiver.hpp`, `Configuration.cpp` |
 | 48 | Benchmark WAV di fine progetto | media | `tools/mshv_ms/`, banco `nbm_msk144_bench` |
 | 49 | Difetto MA: RR73 a log oltre gli slot trasmessi (prova XFAIL) | breve | `widgets/mainwindow_multianswer.cpp`, `widgets/NbmMaLogic.hpp` (in mano all'altra sessione) |
@@ -598,7 +598,8 @@ codice) e quelle già fatte, tolte dall'elenco.
 - **Situazione**: nessuna riscrittura intera di un file di impostazioni trovata. Si riscrivono interi solo file dati
   (`widgets/NbmCall3.cpp`, `widgets/NbmG7.cpp` con QSaveFile). `JtdxCompanion::prepareConfig`
   (`widgets/NbmJtdx.cpp`) copia JTDX.ini riga per riga e tiene le righe sconosciute.
-- **Cosa resta**: una prova automatica che lo confermi, poi la voce si chiude.
+- **Cosa resta**: una prova automatica che lo confermi, poi la voce si chiude. — FATTA 7/12 (cloud-claude): `test_nbm_settings_keep_keys`
+  (QSettings tiene le chiavi sconosciute; la copia di JTDX.ini, ora `widgets/NbmJtdxConfig.hpp`, tiene ogni riga sconosciuta).
 - **Dimensione**: breve.
 
 ### 29. V2 controllo degli aggiornamenti come VU2CPL

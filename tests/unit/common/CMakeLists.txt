@@ -726,3 +726,10 @@ add_test (NAME test_nbm_ft8_sd_sldpc
   COMMAND ${CMAKE_COMMAND} -DJT9=$<TARGET_FILE:jt9> -DWAV=${CMAKE_SOURCE_DIR}/samples/FT8/210703_133430.wav
           -DWORK=${CMAKE_CURRENT_BINARY_DIR}/ft8_sd_sldpc -P ${CMAKE_CURRENT_SOURCE_DIR}/check_ft8_sd_sldpc.cmake)
 set_tests_properties (test_nbm_ft8_sd_sldpc PROPERTIES TIMEOUT 300 RUN_SERIAL TRUE LABELS "collaudo;decode-thread-long")
+
+# IC8TEM-Claude (7/12, voce 28): le impostazioni non perdono le chiavi sconosciute (QSettings e copia di JTDX.ini)
+add_executable (test_nbm_settings_keep_keys test_nbm_settings_keep_keys.cpp)
+target_include_directories (test_nbm_settings_keep_keys PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_settings_keep_keys Qt5::Test)
+add_test (NAME test_nbm_settings_keep_keys COMMAND test_nbm_settings_keep_keys)
+set_tests_properties (test_nbm_settings_keep_keys PROPERTIES TIMEOUT 30)
