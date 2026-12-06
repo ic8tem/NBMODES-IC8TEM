@@ -17769,6 +17769,11 @@ Controlla l&apos;antenna</translation>
         <source>MSHV only</source>
         <translation>Solo MSHV</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
+        <translation>EME: solo i pulsanti Q65 e JT65, aircraft scatter spento; un altro clic torna come prima</translation>
+    </message>
 </context>
 <context>
     <name>NbmCrossbandDialog</name>

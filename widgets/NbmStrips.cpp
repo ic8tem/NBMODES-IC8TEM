@@ -186,6 +186,24 @@ namespace nbm
       }
   }
 
+  void TopBars::addToggle (QString const& name, QAction * a)
+  {
+    if (!a) return;
+    auto * parent = modes_->parentWidget ();
+    int insertAt = modes_->count () - 1;
+    if (modeGroups_++ > 0) {separators_ << separator (parent); modes_->insertWidget (insertAt++, separators_.last ());}
+    auto * b = pill (name, parent);
+    b->setObjectName (QStringLiteral ("nbmTogglePill_") + name);
+    b->setToolTip (a->toolTip ());
+    b->setChecked (a->isChecked ());
+    connect (b, &QPushButton::clicked, a, [a, b] {
+        a->trigger ();                     // acceso <-> spento
+        b->setChecked (a->isChecked ());
+      });
+    connect (a, &QAction::toggled, b, &QPushButton::setChecked);
+    modes_->insertWidget (insertAt, b);
+  }
+
   void TopBars::setHiddenModes (QStringList const& hidden)
   {
     for (auto it = modePills_.begin (); it != modePills_.end (); ++it)

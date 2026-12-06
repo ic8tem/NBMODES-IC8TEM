@@ -472,6 +472,8 @@ codice) e quelle già fatte, tolte dall'elenco.
 - **Dimensione**: media.
 
 ### 17. Pillola EME nelle bande
+- **FATTA 7/12** (cloud-claude): pillola «EME» in un gruppo suo in fondo alla fascia dei modi (non fra le bande: le
+  pillole delle bande sono i pulsanti di WSJT-X adottati); `nbmSetEmeView`, `TopBars::addToggle`, NBM/EmeView/On e PrevAS.
 - **Fonte**: «Pillola EME nelle bande: attiva solo Q65 e JT65 e toglie l'airscatter».
 - **Cosa deve fare**: una pillola «EME» che lascia solo Q65 e JT65 tra i modi e spegne l'aircraft scatter.
 - **Dove intervenire**:

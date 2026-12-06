@@ -4824,6 +4824,38 @@ void MainWindow::nbmApplyCompact (bool on)
   nbmRefreshMockup ();        // scheda Multi Answer o riquadro piccolo
 }
 
+// IC8TEM-Claude (7/12, voce 17, IC8TEM: «pillola EME nelle bande: attiva solo Q65 e JT65 e toglie l'airscatter»).
+// Acceso: fra i pulsanti dei modi restano Q65 e JT65 (la scelta salvata in NBM/HiddenModes non cambia), il modo
+// passa a Q65 se non era Q65 o JT65, l'aircraft scatter si spegne. Spento: tornano i pulsanti di prima e, se era
+// acceso prima, l'aircraft scatter. Stato in NBM/EmeView/On e NBM/EmeView/PrevAS.
+void MainWindow::nbmSetEmeView (bool on, bool byOperator)
+{
+  auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
+  auto * as = findChild<QAction *> (QStringLiteral ("nbmActAircraft"));
+  m_settings->setValue ("NBM/EmeView/On", on);
+  if (on)
+    {
+      if (bars)
+        {
+          QStringList hidden = bars->modeNames ();
+          hidden.removeAll (QStringLiteral ("Q65"));
+          hidden.removeAll (QStringLiteral ("JT65"));
+          bars->setHiddenModes (hidden);
+        }
+      if (byOperator) m_settings->setValue ("NBM/EmeView/PrevAS", as && as->isChecked ());
+      if (as && as->isChecked ()) as->setChecked (false);   // -> NBM/AS/On falso, timer fermo
+      if (m_mode != "Q65" && m_mode != "JT65" && ui->actionQ65->isEnabled ()) ui->actionQ65->trigger ();
+    }
+  else
+    {
+      if (bars) bars->setHiddenModes (m_settings->value ("NBM/HiddenModes").toStringList ());
+      if (as && m_settings->value ("NBM/EmeView/PrevAS", false).toBool () && !as->isChecked ()) as->setChecked (true);
+    }
+  LOG_INFO ("Pillola EME " << (on ? "accesa: solo Q65 e JT65, aircraft scatter spento" : "spenta: pulsanti dei modi di prima")
+            << (byOperator ? "" : " (avvio)"));
+  if (m_nbmMock && m_nbmMock->compactView) nbmFillCompactCombos (true);
+}
+
 // riempie le tendine Banda e Modo; force: anche se l'elenco non e' cambiato (apertura della tendina)
 void MainWindow::nbmFillCompactCombos (bool force)
 {
@@ -4857,10 +4889,11 @@ void MainWindow::nbmFillCompactCombos (bool force)
   // modi (senza quelli nascosti in «Pulsanti di modi e bande»)
   {
     QStringList const hidden = m_settings->value ("NBM/HiddenModes").toStringList ();
+    bool const eme = m_settings->value ("NBM/EmeView/On", false).toBool ();   // IC8TEM-Claude (7/12): pillola EME
     QList<QAction *> list;
     QStringList sig;
     for (auto const& m : mk.compactModes)
-      if (m.second && !hidden.contains (m.first))
+      if (m.second && !hidden.contains (m.first) && (!eme || m.first == QLatin1String ("Q65") || m.first == QLatin1String ("JT65")))
         {
           list << m.second.data ();
           sig << m.first;
@@ -8238,6 +8271,7 @@ void MainWindow::nbmSetupAircraft ()
   st->timer->setInterval (30000);
   connect (st->timer, &QTimer::timeout, this, [this] {nbmAircraftPoll ();});
   auto * act = new QAction {tr ("Aircraft scatter (ADS-B windows to the DX)"), this};
+  act->setObjectName (QStringLiteral ("nbmActAircraft"));   // IC8TEM-Claude (7/12, voce 17): la pillola EME lo spegne
   act->setCheckable (true);
   act->setChecked (m_settings->value ("NBM/AS/On", false).toBool ());
   if (act->isChecked ()) QTimer::singleShot (8000, this, [this] {nbmLiveTropoOffer ();});

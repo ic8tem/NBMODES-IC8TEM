@@ -15812,6 +15812,11 @@ Split darbība izslēgta: raidīšana atteikta</translation>
         <source>MSHV only</source>
         <translation>Tikai MSHV</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
+        <translation>EME: tikai pogas Q65 un JT65, aircraft scatter izslēgts; vēl viens klikšķis atjauno iepriekšējo</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

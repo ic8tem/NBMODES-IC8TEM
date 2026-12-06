@@ -16133,6 +16133,11 @@ Az osztott működés ki van kapcsolva: adás elutasítva</translation>
         <source>MSHV only</source>
         <translation>Csak MSHV</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
+        <translation>EME: csak a Q65 és JT65 gomb, aircraft scatter kikapcsolva; újabb kattintás visszaállít</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

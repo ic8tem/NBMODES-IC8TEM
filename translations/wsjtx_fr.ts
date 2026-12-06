@@ -15931,6 +15931,11 @@ Fonctionnement en split désactivé : émission refusée</translation>
         <source>MSHV only</source>
         <translation>MSHV seul</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
+        <translation>EME : seulement les boutons Q65 et JT65, aircraft scatter coupé ; un autre clic revient comme avant</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

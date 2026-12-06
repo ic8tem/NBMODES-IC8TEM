@@ -15934,6 +15934,11 @@ Operação split desligada: transmissão recusada</translation>
         <source>MSHV only</source>
         <translation>Só MSHV</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
+        <translation>EME: só os botões Q65 e JT65, aircraft scatter desligado; outro clique volta ao anterior</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

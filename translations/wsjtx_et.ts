@@ -15938,6 +15938,11 @@ Splitis töötamine on välja lülitatud: saatmine keelatud</translation>
         <source>MSHV only</source>
         <translation>Ainult MSHV</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
+        <translation>EME: ainult nupud Q65 ja JT65, aircraft scatter väljas; uus klõps taastab endise</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

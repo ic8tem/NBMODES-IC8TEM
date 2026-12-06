@@ -15933,6 +15933,11 @@ Split çalışma kapalı: gönderim reddedildi</translation>
         <source>MSHV only</source>
         <translation>Yalnızca MSHV</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
+        <translation>EME: yalnızca Q65 ve JT65 düğmeleri, aircraft scatter kapalı; tekrar tıklayınca eski haline döner</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

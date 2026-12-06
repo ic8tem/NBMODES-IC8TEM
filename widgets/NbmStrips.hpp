@@ -45,6 +45,9 @@ namespace nbm
     QStringList modeNames () const {return modeOrder_;}
     void setHiddenModes (QStringList const& hidden);
     void addModeHint ();
+    // IC8TEM-Claude (7/12, voce 17): pillola che si accende e si spegne (non un modo: non entra nei modi nascosti
+    // ne' nella tendina dei modi), in un gruppo suo
+    void addToggle (QString const& name, QAction * action);
     // IC8TEM-Claude (4/12): layout alternativo B, le stesse fasce Modo e Banda in colonna sul bordo
     // destro (una pillola per riga, larghezza dalla pillola più larga, niente note e separatori);
     // false = fasce in alto. width non serve più (resta per compatibilità)

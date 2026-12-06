@@ -16320,6 +16320,11 @@ Operació split desactivada: transmissió rebutjada</translation>
         <source>MSHV only</source>
         <translation>Només MSHV</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
+        <translation>EME: només els botons Q65 i JT65, aircraft scatter desactivat; un altre clic torna com abans</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

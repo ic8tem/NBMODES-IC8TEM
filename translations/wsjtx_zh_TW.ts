@@ -16567,6 +16567,11 @@ Split operation is off: transmission refused</source>
         <source>MSHV only</source>
         <translation>僅 MSHV</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
+        <translation>EME:只保留 Q65 與 JT65 按鈕,關閉飛機散射;再點一次恢復原狀</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

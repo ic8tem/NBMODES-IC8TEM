@@ -1694,6 +1694,10 @@ private:
   bool m_nbmMskSlow {false};         // PC lento (resta tale per la sessione: niente avanti e indietro)
   double m_nbmMskLoad {0.0};         // frazione del tempo usata da mskrtd (media mobile)
   void nbmApplyMskDecoders (char const * why);
+  // IC8TEM-Claude (7/12, voce 17): pillola EME (solo Q65 e JT65, aircraft scatter spento)
+  QPointer<QAction> m_nbmEmeAct;
+  bool m_nbmEmeStarting {false};
+  void nbmSetEmeView (bool on, bool byOperator);
   // doppia passata: fusione a tolleranza. Le righe W/M del periodo si bufferizzano e si fondono per
   // (messaggio, |dT|<=0.6 s) in una riga per ping, marcata (W)/(M)/(WM). 'B' = entrambe.
   struct NbmDualPing {QString utc; int dB; double T; int col4; QString msg; char src;};

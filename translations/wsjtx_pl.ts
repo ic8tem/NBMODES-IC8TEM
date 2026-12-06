@@ -16473,6 +16473,11 @@ Praca split wyłączona: nadawanie odrzucone</translation>
         <source>MSHV only</source>
         <translation>Tylko MSHV</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
+        <translation>EME: tylko przyciski Q65 i JT65, aircraft scatter wyłączony; ponowne kliknięcie przywraca poprzedni stan</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

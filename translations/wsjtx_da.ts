@@ -17106,6 +17106,11 @@ Split-drift er slået fra: udsendelse afvist</translation>
         <source>MSHV only</source>
         <translation>Kun MSHV</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
+        <translation>EME: kun knapperne Q65 og JT65, aircraft scatter slået fra; klik igen for at gå tilbage</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

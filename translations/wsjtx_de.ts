@@ -16378,6 +16378,11 @@ Split-Betrieb ist aus: Senden verweigert</translation>
         <source>MSHV only</source>
         <translation>Nur MSHV</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
+        <translation>EME: nur die Schaltflächen Q65 und JT65, Aircraft Scatter aus; erneut klicken, um zurückzukehren</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

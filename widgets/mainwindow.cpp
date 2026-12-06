@@ -2193,10 +2193,26 @@ MainWindow::MainWindow(QDir const& temp_directory,
                                        {"JTMS", msPill ("JTMS")}, {"ISCAT", msPill ("ISCAT")}, {"JT6M", msPill ("JT6M")}});
         m_nbmBars = bars;
         bars->addModeGroup (QList<MI> {{"PI4", nullptr}, {"WSPR", ui->actionWSPR}, {"Echo", ui->actionEcho}});
+        // IC8TEM-Claude (7/12, voce 17, IC8TEM: «pillola EME: attiva solo Q65 e JT65 e toglie l'airscatter»)
+        {
+          m_nbmEmeAct = new QAction {QStringLiteral ("EME"), this};
+          m_nbmEmeAct->setObjectName (QStringLiteral ("nbmActEmeView"));
+          m_nbmEmeAct->setCheckable (true);
+          m_nbmEmeAct->setToolTip (tr ("EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back"));
+          connect (m_nbmEmeAct, &QAction::toggled, this, [this] (bool on) {nbmSetEmeView (on, !m_nbmEmeStarting);});
+          bars->addToggle (QStringLiteral ("EME"), m_nbmEmeAct);
+        }
         // pulsanti dei modi scelti dall'utente, come i Mode Switcher Buttons di MSHV (1/12)
         bars->addModeHint ();
         bars->setLinkColor (nbm::themeColor (m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString (), "muted"));   // IC8TEM-Claude (5/12, colonna destra)
         bars->setHiddenModes (m_settings->value ("NBM/HiddenModes").toStringList ());
+        if (m_settings->value ("NBM/EmeView/On", false).toBool ())   // IC8TEM-Claude (7/12, voce 17)
+          QTimer::singleShot (0, this, [this] {
+              if (!m_nbmEmeAct) return;
+              m_nbmEmeStarting = true;          // all'avvio NBM/EmeView/PrevAS resta quello salvato
+              m_nbmEmeAct->setChecked (true);   // -> nbmSetEmeView (true, false); la pillola si accende
+              m_nbmEmeStarting = false;
+            });
         bars->setHiddenBands (m_settings->value ("NBM/HiddenBands").toStringList ());   // IC8TEM-Claude (4/12)
         connect (bars, &nbm::TopBars::openModeSettings, this, [this] {nbmModeButtonsDialog ();});
         {

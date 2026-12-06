@@ -15924,6 +15924,11 @@ Split-drift är av: sändning nekad</translation>
         <source>MSHV only</source>
         <translation>Bara MSHV</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
+        <translation>EME: bara knapparna Q65 och JT65, aircraft scatter av; klicka igen för att gå tillbaka</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
