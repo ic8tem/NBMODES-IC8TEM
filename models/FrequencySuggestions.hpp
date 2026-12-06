@@ -16,6 +16,10 @@ namespace FrequencySuggestions
   QString key (Item const&);
   bool is_present (Item const&, Items const& working);
   Items prepare_additions (Items const& selected, Items const& working, Bands const&);
+  // IC8TEM-Claude (7/12, voce 33, IC8TEM: «righe nuove di serie aggiunte una volta sola agli elenchi gia'
+  // personalizzati, senza rimettere quelle che l'utente ha cancellato»): le voci del catalogo mai viste
+  // (chiave non in seen_keys) e non ancora presenti, pronte da unire; le gia' viste non tornano mai.
+  Items unseen_additions (Items const& catalog, Items const& working, QStringList const& seen_keys, Bands const&);
 
   class NoticeState
   {

@@ -87,6 +87,15 @@ auto FrequencySuggestions::prepare_additions (Items const& selected,
   return additions;
 }
 
+auto FrequencySuggestions::unseen_additions (Items const& catalog, Items const& working,
+                                              QStringList const& seen_keys, Bands const& bands) -> Items
+{
+  Items unseen;
+  for (auto const& item : catalog)
+    if (!seen_keys.contains (key (item))) unseen.append (item);
+  return prepare_additions (unseen, working, bands);
+}
+
 FrequencySuggestions::NoticeState::NoticeState (QStringList seen_keys, bool has_seen_catalog)
   : has_seen_catalog_ {has_seen_catalog}
 {

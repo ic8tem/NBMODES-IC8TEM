@@ -62,6 +62,27 @@ private Q_SLOTS:
     QVERIFY (working.first ().preferred_);
   }
 
+  // IC8TEM-Claude (7/12, voce 33): le righe nuove di serie entrano una volta sola, le cancellate non tornano
+  void unseenDefaultsAreAddedOnceOnly ()
+  {
+    Bands bands;
+    auto const kept = frequency (14074000);
+    auto const deleted = frequency (7074000);
+    auto const fresh = frequency (50313000);
+    Items const catalog {kept, deleted, fresh};
+    Items const working {kept};                                  // 7074 cancellata dall'utente
+    QStringList const seen {FrequencySuggestions::key (kept), FrequencySuggestions::key (deleted)};
+    auto const add = FrequencySuggestions::unseen_additions (catalog, working, seen, bands);
+    QCOMPARE (add.size (), 1);
+    QCOMPARE (add.first ().frequency_, Radio::Frequency {50313000});
+    // gia' presente con descrizione propria: non si duplica
+    Items const custom {kept, frequency (50313000, Modes::FT8, IARURegions::ALL, "Mine", true)};
+    QVERIFY (FrequencySuggestions::unseen_additions (catalog, custom, seen, bands).isEmpty ());
+    // tutto visto: niente
+    QStringList all = seen; all << FrequencySuggestions::key (fresh);
+    QVERIFY (FrequencySuggestions::unseen_additions (catalog, working, all, bands).isEmpty ());
+  }
+
   void noticeDoesNotAcknowledgeTemporaryReset ()
   {
     Items previous_catalog {frequency (14074000)};

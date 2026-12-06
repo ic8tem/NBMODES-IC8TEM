@@ -3250,6 +3250,26 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     suggestion_notice_state_ = FrequencySuggestions::NoticeState {
       settings_->value ("SeenSuggestedFrequencyKeys").toStringList (),
       settings_->contains ("SeenSuggestedFrequencyKeys")};
+    // IC8TEM-Claude (7/12, voce 33, IC8TEM: «righe nuove di serie (frequenze …) aggiunte una volta sola agli
+    // elenchi gia' personalizzati, senza rimettere quelle che l'utente ha cancellato»). Solo per chi ha gia' un
+    // elenco di chiavi viste (gli altri hanno ancora l'avviso dei suggerimenti come prima): le voci del catalogo
+    // mai viste entrano nell'elenco e diventano viste; quelle viste e poi cancellate non tornano.
+    if (settings_->contains ("SeenSuggestedFrequencyKeys"))
+      {
+        auto const add = FrequencySuggestions::unseen_additions (
+          FrequencyList_v2_101::default_items (), frequencies_.frequency_list (),
+          settings_->value ("SeenSuggestedFrequencyKeys").toStringList (), bands_);
+        if (!add.isEmpty ())
+          {
+            frequencies_.frequency_list_merge (add);
+            settings_->setValue ("FrequenciesForRegionModes_v2", QVariant::fromValue (frequencies_.frequency_list ()));
+            QStringList added;
+            for (auto const& item : add) added << QString::number (item.frequency_ / 1.e6, 'f', 6);
+            LOG_INFO ("Frequenze: " << add.size () << " righe nuove di serie aggiunte una volta sola (" << added.join (", ").toStdString () << ")");
+          }
+        suggestion_notice_state_.dismiss (FrequencyList_v2_101::default_items ());
+        settings_->setValue ("SeenSuggestedFrequencyKeys", suggestion_notice_state_.seen_keys ());
+      }
   }
 
   // set up dynamic loading of audio devices

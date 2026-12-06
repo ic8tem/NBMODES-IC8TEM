@@ -664,6 +664,8 @@ codice) e quelle già fatte, tolte dall'elenco.
 - **Dimensione**: breve.
 
 ### 33. V7 righe nuove di serie aggiunte una volta sola agli elenchi personalizzati
+- **FATTA 7/12** (cloud-claude) per le frequenze: `FrequencySuggestions::unseen_additions` all'avvio (solo chi ha già
+  `SeenSuggestedFrequencyKeys`); bande e modi erano già a posto con gli elenchi dei nascosti.
 - **Fonte**: «Righe nuove di serie (frequenze, bande, modi) aggiunte una volta sola agli elenchi gia' personalizzati,
   senza rimettere quelle che l'utente ha cancellato».
 - **Situazione**: per le frequenze c'è solo l'avviso dei suggerimenti di WSJT-X (`models/FrequencySuggestions.hpp`,
