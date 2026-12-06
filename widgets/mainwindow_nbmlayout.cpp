@@ -2667,12 +2667,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     connect (m_nbmMaList, &QListWidget::itemDoubleClicked, this, [this, queueRow] (QListWidgetItem * it) {
         int const row = queueRow (it);
         if (row < 0) return;
-        auto const e = m_nbmMaQueue.takeAt (row);
-        m_nbmMaTarget = e.call;
-        m_nbmMaTries = 0;
-        LOG_INFO ("MULTI ANSWER rispondo subito a " << e.call.toStdString () << " (doppio clic)");
-        processSyntheticMessage (DecodedText {e.line}, DecodedMessageReaction::SelectionOrigin::AutomaticSelection);
-        nbmMaRefresh ();
+        // 6/12 (revisione): come «rispondi subito» dalla tacca: con gli slot in cima alla coda, in seriale Tx1 se
+        // cliccato e non mi chiamava (prima con gli slot la stazione spariva)
+        nbmMaAnswerNow (row, QStringLiteral ("doppio clic"));
       });
     connect (m_nbmMaList, &QListWidget::itemClicked, this, [this, queueRow] (QListWidgetItem * it) {
         if (!(QGuiApplication::keyboardModifiers () & Qt::ControlModifier)) return;

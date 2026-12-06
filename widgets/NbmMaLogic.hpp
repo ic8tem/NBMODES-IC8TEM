@@ -84,6 +84,7 @@ namespace nbm
           {
             x.line = e.line; x.snr = e.snr; x.hz = e.hz; x.ms = e.ms; x.first = e.first;
             x.sent.clear (); x.rcvd.clear (); x.grid.clear (); x.rFirst = false;
+            x.tx1 = e.tx1;   // 6/12: vale l'ultimo messaggio (se ora mi chiama, niente piu' Tx1)
             return true;
           }
       return false;
@@ -120,10 +121,31 @@ namespace nbm
       NoAnswer           // prove finite alla passata finale: slot libero
     };
 
+    // IC8TEM-Claude (6/12, IC8TEM: «nel multi answer se io clicco ed aggiungo un call, devi partire dal messaggio
+    // tx1 e non dal tx2»): uno slot partito col Tx1 (nominativo e locatore) passa al QSO normale appena la stazione
+    // mi risponde: col rapporto -> R+rapporto (come chi mi chiama col rapporto); col locatore -> il rapporto;
+    // con R+rapporto/RRR -> RR73 (passo normale qui sotto). Un RR73/73 (QSO d'altri o vecchio) non conta.
+    // true = gestito qui (lo slot resta); false = prosegue il passo normale.
+    template <class Slot>
+    bool tx1Answered (Slot& sl, QString const& w)
+    {
+      if (!sl.tx1 || sl.state != 0 || w.isEmpty () || w == QLatin1String ("RR73") || w == QLatin1String ("73")) return false;
+      sl.tx1 = false;
+      sl.tries = 0;
+      if (isReport (w) && !w.startsWith ('R'))
+        {
+          sl.rcvd = w;
+          sl.rFirst = true;
+          return true;
+        }
+      return !isRoger (w, false, 0);
+    }
+
     template <class Slot>
     SlotStep slotStep (Slot& sl, QString const& w, bool firstRun, bool finalPass, QString const& period, int maxTries,
                        bool recentlyLoggedCall)
     {
+      if (tx1Answered (sl, w)) return SlotStep::Keep;
       bool const roger = isRoger (w, sl.rFirst, sl.state);
       bool const hasReport = rogerHasReport (w);
       if (!firstRun)
@@ -170,6 +192,7 @@ namespace nbm
     template <class Slot>
     LateStep lateLine (Slot& sl, QString const& w2, QString const& period, bool recentlyLoggedCall)
     {
+      if (tx1Answered (sl, w2)) return LateStep::None;   // 6/12: risposta al Tx1, al prossimo periodo il passo giusto
       bool const roger = isRoger (w2, sl.rFirst, sl.state);
       if (roger && (sl.state == 0 || (sl.state == 2 && sl.rr73At != period)))
         {
@@ -196,6 +219,7 @@ namespace nbm
     template <class Slot>
     SlotStart slotStart (Slot& sl, QString const& rx, bool recentlyLoggedCall)
     {
+      if (!rx.isEmpty ()) sl.tx1 = false;   // 6/12: in questo periodo mi ha gia' chiamato: si parte da li', non dal Tx1
       bool const closed = rx == QLatin1String ("RR73") || rx == QLatin1String ("73");
       if (closed && recentlyLoggedCall) return SlotStart::SkipClosedLogged;
       if (closed)
@@ -224,9 +248,12 @@ namespace nbm
     // il messaggio composto porta solo un rapporto senza R, pari da -30 a +32 (5 bit, collaudo 15 m 071130).
     // Si registra quando parte l'RR73, una volta sola per slot: logSlot (slot) prima di segnare logged.
     // evenReport (slot, nuovo) prima di cambiare un rapporto dispari.
+    // 6/12: uno slot col Tx1 manda «suo mio locatore» (myGrid, 4 caratteri; senza locatore solo i due nominativi)
+    // e non entra nel messaggio composto SMSG (porta solo rapporti). Nominativi non standard come genStdMsgs:
+    // il mio non standard -> «<suo> mio» senza locatore; il suo non standard -> «<suo> mio locatore».
     template <class Slot, class LogSlot, class EvenReport>
     QStringList composeTx (QList<Slot>& slotList, bool smsg, QString const& my, QString const& period,
-                           LogSlot logSlot, EvenReport evenReport)
+                           LogSlot logSlot, EvenReport evenReport, QString const& myGrid = QString {})
     {
       QList<int> reportIdx, rr73Idx;
       for (int i = 0; i < slotList.size (); ++i)
@@ -241,7 +268,9 @@ namespace nbm
       for (int k : rr73Idx)
         {
           auto& sl = slotList[k];
-          auto const pair = std::find_if (reportIdx.begin (), reportIdx.end (), [&slotList] (int j) {return !slotList[j].rFirst;});
+          auto const pair = std::find_if (reportIdx.begin (), reportIdx.end (), [&slotList] (int j) {
+              return !slotList[j].rFirst && !slotList[j].tx1;
+            });
           if (smsg && pair != reportIdx.end ())
             {
               auto& nx = slotList[*pair];
@@ -266,7 +295,14 @@ namespace nbm
       for (int k : reportIdx)
         {
           auto const& sl = slotList[k];
-          msgs << QStringLiteral ("%1 %2 %3%4").arg (sl.call, my, sl.rFirst ? QStringLiteral ("R") : QString {}, sl.sent);
+          if (sl.tx1)
+            {
+              if (!Radio::is_standard_callsign (my)) msgs << QStringLiteral ("<%1> %2").arg (sl.call, my);
+              else if (!Radio::is_standard_callsign (sl.call))
+                msgs << QStringLiteral ("<%1> %2 %3").arg (sl.call, my, myGrid.left (4)).trimmed ();
+              else msgs << QStringLiteral ("%1 %2 %3").arg (sl.call, my, myGrid.left (4)).trimmed ();
+            }
+          else msgs << QStringLiteral ("%1 %2 %3%4").arg (sl.call, my, sl.rFirst ? QStringLiteral ("R") : QString {}, sl.sent);
         }
       return msgs;
     }

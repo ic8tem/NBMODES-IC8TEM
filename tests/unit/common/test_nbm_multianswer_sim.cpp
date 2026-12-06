@@ -26,6 +26,7 @@ namespace
     int first {-1};
     QString sent, rcvd, grid;
     bool rFirst {false};
+    bool tx1 {false};
   };
 
   struct Slot
@@ -39,6 +40,7 @@ namespace
     bool logged {false};
     QString rr73At;
     bool rFirst {false};
+    bool tx1 {false};
   };
 
   Entry entry (QString const& call, int score, qint64 ms, int first = -1)
@@ -65,6 +67,7 @@ namespace
   struct MapSim
   {
     QString my {QStringLiteral ("IC8TEM")};
+    QString myGrid {QStringLiteral ("JN70FU")};
     int nmax {2};
     int tries {4};
     bool smsg {true};
@@ -102,6 +105,7 @@ namespace
           sl.sent = e.sent.isEmpty () ? QStringLiteral ("-10") : e.sent;
           sl.rFirst = e.rFirst;
           sl.rcvd = e.rcvd;
+          sl.tx1 = e.tx1;
           if (nbm::ma::slotStart (sl, rx.value (sl.call), nbm::ma::recentlyLogged (logged, sl.call, now))
               == nbm::ma::SlotStart::SkipClosedLogged)
             {
@@ -112,7 +116,7 @@ namespace
         }
       auto msgs = nbm::ma::composeTx (slots_, smsg, my, period,
           [this] (Slot const& sl) {logBook << sl.call; nbm::ma::noteLogged (logged, sl.call, now);},
-          [] (Slot const&, QString const&) {});
+          [] (Slot const&, QString const&) {}, myGrid);
       while (msgs.size () > nmax) msgs.removeLast ();   // m_nbmMaTxMsgs: i < nmax
       return msgs;
     }
@@ -225,6 +229,121 @@ private slots:
   }
 
   // --- slot simultanei: QSO interi con decodifiche finte -------------------------------------------
+
+  // --- 6/12, IC8TEM: «se io clicco ed aggiungo un call, devi partire dal messaggio tx1 e non dal tx2» ------
+
+  void clickedCallStartsWithTx1 ()
+  {
+    MapSim m;
+    auto a = entry ("JA1AAA", 100, kT0);
+    a.line = "000000 -10  0.1 1500 ~  CQ JA1AAA PM95";
+    a.tx1 = true;
+    m.queue << a;
+    QCOMPARE (m.step ("120000", {}), (QStringList {"JA1AAA IC8TEM JN70"}));   // Tx1: nominativi e locatore a 4
+    QVERIFY (m.slots_[0].tx1);
+    QCOMPARE (m.step ("120030", {}), (QStringList {"JA1AAA IC8TEM JN70"}));   // nessuna risposta: Tx1 di nuovo
+    QCOMPARE (m.slots_[0].tries, 1);
+    // risponde col rapporto: R+rapporto, prove azzerate
+    QCOMPARE (m.step ("120100", {{"JA1AAA", "-12"}}), (QStringList {"JA1AAA IC8TEM R-10"}));
+    QVERIFY (!m.slots_[0].tx1);
+    QCOMPARE (m.slots_[0].rcvd, QString {"-12"});
+    QCOMPARE (m.slots_[0].tries, 0);
+    // il suo RR73 chiude: RR73 e registrazione una volta
+    QCOMPARE (m.step ("120130", {{"JA1AAA", "RR73"}}), (QStringList {"JA1AAA IC8TEM RR73"}));
+    QCOMPARE (m.logBook, (QStringList {"JA1AAA"}));
+  }
+
+  void clickedCallAnswersWithGridOrRoger ()
+  {
+    MapSim m;
+    auto a = entry ("K1BBB", 100, kT0); a.tx1 = true;
+    auto b = entry ("VK2CCC", 50, kT0 + 1000); b.tx1 = true;
+    m.queue << a << b;
+    QCOMPARE (m.step ("120000", {}), (QStringList {"K1BBB IC8TEM JN70", "VK2CCC IC8TEM JN70"}));
+    // K1BBB mi risponde col locatore: il rapporto; VK2CCC salta a R+rapporto: RR73
+    QCOMPARE (m.step ("120030", {{"K1BBB", "FN42"}, {"VK2CCC", "R-05"}}),
+              (QStringList {"VK2CCC RR73; K1BBB <IC8TEM> -10"}));
+    QCOMPARE (m.logBook, (QStringList {"VK2CCC"}));
+    QVERIFY (!m.slots_[0].tx1);
+  }
+
+  void clickedCallIgnoresForeignRr73 ()
+  {
+    MapSim m;
+    auto a = entry ("JA1AAA", 100, kT0); a.tx1 = true;
+    m.queue << a;
+    m.step ("120000", {});
+    // un RR73 (di un QSO vecchio o d'altri) non fa partire niente: resta il Tx1
+    QCOMPARE (m.step ("120030", {{"JA1AAA", "RR73"}}), (QStringList {"JA1AAA IC8TEM JN70"}));
+    QVERIFY (m.slots_[0].tx1);
+    QVERIFY (m.logBook.isEmpty ());
+  }
+
+  void clickedCallNoAnswerFreesSlot ()
+  {
+    MapSim m;
+    m.tries = 2;
+    auto a = entry ("JA1AAA", 100, kT0); a.tx1 = true;
+    m.queue << a;
+    m.step ("120000", {});
+    m.step ("120030", {});
+    QVERIFY (m.step ("120100", {}).isEmpty ());
+    QCOMPARE (m.noAnswer, (QStringList {"JA1AAA"}));
+  }
+
+  void clickedCallAlreadyCallingMeSkipsTx1 ()
+  {
+    // cliccato, ma in questo periodo mi ha gia' chiamato col locatore: si parte dal rapporto
+    MapSim m;
+    auto a = entry ("JA1AAA", 100, kT0); a.tx1 = true;
+    m.queue << a;
+    QCOMPARE (m.step ("120000", {{"JA1AAA", "PM95"}}), (QStringList {"JA1AAA IC8TEM -10"}));
+    QVERIFY (!m.slots_[0].tx1);
+  }
+
+  void smsgNeverCarriesTx1 ()
+  {
+    MapSim m;
+    Slot a; a.call = "JA1AAA"; a.state = 1; a.sent = "-10";
+    Slot b; b.call = "K1BBB"; b.tx1 = true; b.sent = "-10";
+    m.slots_ << a << b;
+    QCOMPARE (m.step ("120000", {{"JA1AAA", "R-07"}}), (QStringList {"JA1AAA IC8TEM RR73", "K1BBB IC8TEM JN70"}));
+  }
+
+  void tx1NonstandardCalls ()
+  {
+    QList<Slot> s;
+    Slot a; a.call = "PJ4/K1ABC"; a.tx1 = true;
+    s << a;
+    QCOMPARE (nbm::ma::composeTx (s, true, QString {"IC8TEM"}, QString {"120000"}, [] (Slot const&) {},
+                                  [] (Slot const&, QString const&) {}, QString {"JN70FU"}),
+              (QStringList {"<PJ4/K1ABC> IC8TEM JN70"}));
+    QList<Slot> t;
+    Slot b; b.call = "JA1AAA"; b.tx1 = true;
+    t << b;
+    QCOMPARE (nbm::ma::composeTx (t, true, QString {"IT9/IC8TEM"}, QString {"120000"}, [] (Slot const&) {},
+                                  [] (Slot const&, QString const&) {}, QString {"JN70FU"}),
+              (QStringList {"<JA1AAA> IT9/IC8TEM"}));
+  }
+
+  void lateReportAnswersTx1 ()
+  {
+    Slot sl; sl.call = "JA1AAA"; sl.tx1 = true; sl.sent = "-10";
+    QCOMPARE (nbm::ma::lateLine (sl, QString {"-15"}, QString {"120000"}, false), nbm::ma::LateStep::None);
+    QVERIFY (!sl.tx1);
+    QVERIFY (sl.rFirst);
+    QCOMPARE (sl.rcvd, QString {"-15"});
+  }
+
+  void queueRefreshDropsTx1WhenCalled ()
+  {
+    QList<Entry> q;
+    auto a = entry ("JA1AAA", 100, kT0); a.tx1 = true;
+    q << a;
+    auto b = entry ("JA1AAA", 100, kT0 + 15000);   // ora mi chiama (riga indirizzata a me)
+    QVERIFY (nbm::ma::queueRefresh (q, b));
+    QVERIFY (!q[0].tx1);
+  }
 
   void twoSlotsFullQso ()
   {
