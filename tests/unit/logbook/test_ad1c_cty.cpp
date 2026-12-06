@@ -66,6 +66,7 @@ private Q_SLOTS:
   void selects_identity_without_changing_geography ();
   void falls_back_to_wae_identity ();
   void resolves_operating_prefix_in_both_views ();
+  void counts_bundled_wae_areas_as_their_dxcc ();
   void resolves_wae_event_calls_from_agreed_parent ();
   void derives_parents_from_shared_exacts_or_majority ();
   void derives_historical_shetland_parent ();
@@ -300,6 +301,37 @@ void TestAD1CCty::resolves_operating_prefix_in_both_views ()
     }
   QCOMPARE (countries.lookup ("IT9SPECIAL").wae.name, QString {"Italy"});
   QCOMPARE (countries.lookup ("IT9SPECIAL/P/QRP").wae.name, QString {"Italy"});
+}
+
+// IC8TEM-Claude (6/12, V10 in REQUISITI: «aggiungere un test con IT9, IG9 e IH9»): le zone «*»
+// di cty.dat (solo WAE) devono contare come il loro DXCC per «nuovo DXCC», avvisi e colori.
+// Prova sul cty.dat vero (VER20250613), non su dati sintetici.
+void TestAD1CCty::counts_bundled_wae_areas_as_their_dxcc ()
+{
+  QFile source {QFINDTESTDATA ("../../../cty.dat")};
+  QVERIFY (source.open (QIODevice::ReadOnly));
+  QVERIFY (write_data_file ("cty.dat", source.readAll ()));
+  AD1CCty countries {configuration_.get ()};
+  struct Case { char const * call; char const * dxcc; char const * wae; };
+  Case const cases[] {
+    {"IT9ABC", "Italy", "Sicily"},
+    {"IG9ABC", "Italy", "African Italy"},
+    {"IH9ABC", "Italy", "African Italy"},
+    {"IH9/IC8TEM", "Italy", "African Italy"},
+    {"GB3LER", "Scotland", "Shetland Islands"},
+    {"4U1VIC", "Austria", "Vienna Intl Ctr"},
+  };
+  for (auto const& c : cases)
+    {
+      auto const record = countries.lookup (c.call);
+      QVERIFY2 (record.dxcc.name == QString::fromLatin1 (c.dxcc),
+                qPrintable (QString {"%1: DXCC %2"}.arg (c.call, record.dxcc.name)));
+      QVERIFY2 (record.wae.name == QString::fromLatin1 (c.wae),
+                qPrintable (QString {"%1: WAE %2"}.arg (c.call, record.wae.name)));
+      QCOMPARE (record.identity (AD1CCty::EntityView::DXCC).name, QString::fromLatin1 (c.dxcc));
+    }
+  // Italia continentale: stessa entita' DXCC dei tre WAE italiani.
+  QCOMPARE (countries.lookup ("IC8TEM").dxcc.name, QString {"Italy"});
 }
 
 void TestAD1CCty::resolves_wae_event_calls_from_agreed_parent ()

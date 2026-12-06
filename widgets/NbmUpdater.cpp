@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmUpdater.hpp"
 #include "NbmKeychain.hpp"
+#include "NbmVersionCompare.hpp"
 #include "Logger.hpp"
 
 #include <QCoreApplication>
@@ -35,43 +36,11 @@ namespace
   char const * const kKeyService = "NBMODES-IC8TEM/GitHub";
   char const * const kKeyAccount = "aggiornamenti";
   QByteArray const kMagic {"NBMPKG1\n"};
+  int const kCheckEveryMs = 30 * 60 * 1000;        // controllo normale
+  int const kRetryAfterErrorMs = 60 * 60 * 1000;   // dopo un errore di rete (V2)
   // testi tradotti nello stesso contesto della finestra principale (wsjtx_it.ts)
   // IC8TEM-Claude (4/12, L2a): niente piu' funzione T(): lupdate non vedeva i testi passati a T() e
   // non li metteva negli altri .ts; ora ogni chiamata e' QCoreApplication::translate ("MainWindow", ...)
-
-  struct Parsed
-  {
-    QList<int> base;
-    bool hasRc {false};
-    int rcNum {0};
-    QString rcLetters;
-    QString suffix;
-  };
-
-  Parsed parse (QString v)
-  {
-    Parsed p;
-    v = v.trimmed ();
-    if (v.startsWith ('v') || v.startsWith ('V')) v.remove (0, 1);
-    int const dash = v.indexOf ('-');
-    QString const base = dash < 0 ? v : v.left (dash);
-    QString rest = dash < 0 ? QString {} : v.mid (dash + 1);
-    for (auto const& s : base.split ('.')) p.base << s.toInt ();
-    QRegularExpression const rc {"^rc(\\d+)([a-z]*)(.*)$", QRegularExpression::CaseInsensitiveOption};
-    auto const m = rc.match (rest);
-    if (m.hasMatch ())
-      {
-        p.hasRc = true;
-        p.rcNum = m.captured (1).toInt ();
-        p.rcLetters = m.captured (2).toLower ();
-        p.suffix = m.captured (3);
-      }
-    else if (!rest.isEmpty ())
-      {
-        p.suffix = "-" + rest;
-      }
-    return p;
-  }
 }
 
 namespace nbm
@@ -83,7 +52,7 @@ namespace nbm
     , net_ {new QNetworkAccessManager {this}}
     , timer_ {new QTimer {this}}
   {
-    timer_->setInterval (30 * 60 * 1000);
+    timer_->setInterval (kCheckEveryMs);
     connect (timer_, &QTimer::timeout, this, [this] {checkNow (false);});
     status_ = QCoreApplication::translate ("MainWindow", "Not checked yet");
   }
@@ -108,23 +77,10 @@ namespace nbm
     return keychain::store (kKeyService, kKeyAccount, t.trimmed ());
   }
 
-  QString Updater::suffixOf (QString const& version) {return parse (version).suffix;}
+  // IC8TEM-Claude (6/12, V2): il confronto sta in NbmVersionCompare.hpp (stesso codice, provato da solo)
+  QString Updater::suffixOf (QString const& v) {return version::suffixOf (v);}
 
-  int Updater::compareVersions (QString const& a, QString const& b)
-  {
-    auto const pa = parse (a), pb = parse (b);
-    for (int i = 0; i < qMax (pa.base.size (), pb.base.size ()); ++i)
-      {
-        int const x = pa.base.value (i), y = pb.base.value (i);
-        if (x != y) return x < y ? -1 : 1;
-      }
-    if (pa.hasRc != pb.hasRc) return pa.hasRc ? -1 : 1;   // la versione finale viene dopo le rc
-    if (!pa.hasRc) return 0;
-    if (pa.rcNum != pb.rcNum) return pa.rcNum < pb.rcNum ? -1 : 1;
-    // lettere: "z" < "aa"
-    if (pa.rcLetters.size () != pb.rcLetters.size ()) return pa.rcLetters.size () < pb.rcLetters.size () ? -1 : 1;
-    return QString::compare (pa.rcLetters, pb.rcLetters);
-  }
+  int Updater::compareVersions (QString const& a, QString const& b) {return version::compare (a, b);}
 
   void Updater::setStatus (QString const& s)
   {
@@ -175,11 +131,16 @@ namespace nbm
     if (reply->error () != QNetworkReply::NoError)
       {
         busy_ = false;
+        // IC8TEM-Claude (6/12, V2 in REQUISITI: «se GitHub non risponde tace e riprova dopo un'ora»):
+        // nessun popup (solo la riga di stato e il registro); il prossimo tentativo automatico fra 60 minuti
+        // invece di 30, poi si torna a 30 alla prima risposta buona
+        if (timer_->isActive ()) timer_->start (kRetryAfterErrorMs);   // solo se il controllo automatico e' acceso
         LOG_WARN ("AGGIORNAMENTO: GitHub non risponde (" << http << ", " << reply->errorString ().toStdString () << ")");
         setStatus (http == 401 ? QCoreApplication::translate ("MainWindow", "The GitHub token is not valid or has expired")
                                : QCoreApplication::translate ("MainWindow", "GitHub not reachable: %1").arg (reply->errorString ()));
         return;
       }
+    if (timer_->isActive () && timer_->interval () != kCheckEveryMs) timer_->start (kCheckEveryMs);
     bool const collaudo = channel () == "collaudo";
     bool const haveToken = !token ().isEmpty ();
     QString const mySuffix = suffixOf (current_);
