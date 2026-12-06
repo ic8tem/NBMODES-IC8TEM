@@ -15672,6 +15672,16 @@ Split darbība izslēgta: raidīšana atteikta</translation>
         <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
         <translation>Katram FT8 periodam: dekodējumi kopā un cik no tiem nāca no trim WSJT-X beta8 gājieniem, SD dekodera un LDPC (superldpc, BP+OSD)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>hide my continent</source>
+        <translation>slēpt manu kontinentu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide the stations of your own continent (taken from your callsign); lines for you are always shown</source>
+        <translation>Slēpt sava kontinenta stacijas (pēc tava izsaukuma signāla); tev adresētās rindas vienmēr redzamas</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

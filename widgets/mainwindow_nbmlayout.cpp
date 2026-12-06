@@ -6763,6 +6763,11 @@ void MainWindow::nbmLoadFilter ()
   f.enabled = m_settings->value ("NBM/Filter/On", false).toBool ();
   f.continents.clear ();
   for (auto const& c : m_settings->value ("NBM/Filter/Continents").toStringList ()) f.continents.insert (c);
+  // IC8TEM-Claude (6/12, voce 37): «nascondi il mio continente» di JTDX; il continente viene dal mio nominativo
+  f.hideMyContinent = m_settings->value ("NBM/Filter/HideMyContinent", false).toBool ();
+  f.myContinent.clear ();
+  if (m_logBook.countries () && !m_config.my_callsign ().isEmpty ())
+    f.myContinent = QString {AD1CCty::continent (m_logBook.countries ()->lookup (m_config.my_callsign ()).continent)};
   f.dxccYes = nbm::DecodeFilter::parseList (m_settings->value ("NBM/Filter/DxccYes").toString ());
   f.dxccNo = nbm::DecodeFilter::parseList (m_settings->value ("NBM/Filter/DxccNo").toString ());
   f.gridYes = nbm::DecodeFilter::parseList (m_settings->value ("NBM/Filter/GridYes").toString ());
@@ -6824,6 +6829,15 @@ void MainWindow::nbmFilterDialog ()
       conts << b;
       contRow->addWidget (b);
     }
+  // IC8TEM-Claude (6/12, voce 37): come JTDX, il continente del mio nominativo si nasconde con una pillola
+  // (resta giusto se cambio nominativo o vado portatile); le righe per me passano sempre
+  contRow->addSpacing (12);
+  auto * hideMine = new QPushButton {tr ("hide my continent"), contBox};
+  hideMine->setCheckable (true);
+  hideMine->setProperty ("nbmPill", true);
+  hideMine->setToolTip (tr ("Hide the stations of your own continent (taken from your callsign); lines for you are always shown"));
+  hideMine->setChecked (m_settings->value ("NBM/Filter/HideMyContinent", false).toBool ());
+  contRow->addWidget (hideMine);
   contRow->addStretch (1);
   v->addWidget (contBox);
   auto pair = [&] (QString const& head, QString const& yesKey, QString const& noKey, QString const& hint) {
@@ -6968,6 +6982,7 @@ void MainWindow::nbmFilterDialog ()
       for (auto * b : conts) b->setChecked (true);
       for (auto * e : {dxYes, dxNo, grYes, grNo}) e->clear ();
       onlyNew->setChecked (false);
+      hideMine->setChecked (false);
     });
   connect (cancel, &QPushButton::clicked, &dlg, &QDialog::reject);
   connect (apply, &QPushButton::clicked, &dlg, &QDialog::accept);
@@ -6981,6 +6996,7 @@ void MainWindow::nbmFilterDialog ()
       else all = false;
     }
   m_settings->setValue ("NBM/Filter/Continents", all ? QStringList {} : c);
+  m_settings->setValue ("NBM/Filter/HideMyContinent", hideMine->isChecked ());
   // «Nascondi per continente» del vecchio menu: ora lo fanno le pillole dei continenti, le vecchie voci si spengono
   for (auto * old : {ui->actionHideEU, ui->actionHideNA, ui->actionHideSA, ui->actionHideAS, ui->actionHideAF, ui->actionHideOC, ui->actionHideAN})
     if (old && old->isChecked ()) old->trigger ();
@@ -6996,7 +7012,7 @@ void MainWindow::nbmFilterDialog ()
   nbmLoadFilter ();
   LOG_INFO ("Filtri aggiornati: continenti " << c.join (' ') << ", DXCC si' " << dxYes->text ()
             << ", DXCC no " << dxNo->text () << ", quadrati si' " << grYes->text () << ", quadrati no " << grNo->text ()
-            << ", solo nuovi " << onlyNew->isChecked ());
+            << ", solo nuovi " << onlyNew->isChecked () << ", nascondi il mio continente " << hideMine->isChecked ());
 }
 
 // ---------------------------------------------------------------- DX cluster (G4 popup 5, 10, 11)

@@ -16333,6 +16333,16 @@ Praca split wyłączona: nadawanie odrzucone</translation>
         <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
         <translation>Dla każdego okresu FT8: łączna liczba dekodowań i ile pochodzi z trzech przejść WSJT-X beta8, z dekodera SD i z LDPC (superldpc, BP+OSD)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>hide my continent</source>
+        <translation>ukryj mój kontynent</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide the stations of your own continent (taken from your callsign); lines for you are always shown</source>
+        <translation>Ukryj stacje z własnego kontynentu (według Twojego znaku); linie do Ciebie są zawsze widoczne</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

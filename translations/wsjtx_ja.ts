@@ -16831,6 +16831,16 @@ Split operation is off: transmission refused</source>
         <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
         <translation>FT8 の各ピリオドについて: デコードの合計と、そのうち WSJT-X beta8 の 3 パス、SD デコーダー、LDPC(superldpc、BP+OSD)から来た数</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>hide my continent</source>
+        <translation>自分の大陸を隠す</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide the stations of your own continent (taken from your callsign); lines for you are always shown</source>
+        <translation>自局と同じ大陸の局を隠します(自局のコールサインから判定)。自局宛ての行は常に表示されます</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

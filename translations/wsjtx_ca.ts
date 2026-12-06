@@ -16180,6 +16180,16 @@ Operació split desactivada: transmissió rebutjada</translation>
         <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
         <translation>Per a cada període FT8: descodificacions totals i quantes vénen de les tres passades de WSJT-X beta8, del descodificador SD i de LDPC (superldpc, BP+OSD)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>hide my continent</source>
+        <translation>amaga el meu continent</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide the stations of your own continent (taken from your callsign); lines for you are always shown</source>
+        <translation>Amaga les estacions del teu continent (segons el teu indicatiu); les línies per a tu es mostren sempre</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

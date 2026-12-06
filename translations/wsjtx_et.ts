@@ -15798,6 +15798,16 @@ Splitis töötamine on välja lülitatud: saatmine keelatud</translation>
         <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
         <translation>Iga FT8 perioodi kohta: dekodeeringud kokku ja kui palju tuli WSJT-X beta8 kolmest läbimisest, SD-dekooderist ja LDPC-st (superldpc, BP+OSD)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>hide my continent</source>
+        <translation>peida minu kontinent</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide the stations of your own continent (taken from your callsign); lines for you are always shown</source>
+        <translation>Peida oma kontinendi jaamad (sinu kutsungi järgi); sulle suunatud read on alati näha</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

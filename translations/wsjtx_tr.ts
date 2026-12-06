@@ -15793,6 +15793,16 @@ Split çalışma kapalı: gönderim reddedildi</translation>
         <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
         <translation>Her FT8 periyodu için: toplam kod çözümü ve bunların kaçının WSJT-X beta8&apos;in üç geçişinden, SD kod çözücüden ve LDPC&apos;den (superldpc, BP+OSD) geldiği</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>hide my continent</source>
+        <translation>kıtamı gizle</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide the stations of your own continent (taken from your callsign); lines for you are always shown</source>
+        <translation>Kendi kıtanızdaki istasyonları gizler (çağrı işaretinize göre); size gelen satırlar her zaman gösterilir</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

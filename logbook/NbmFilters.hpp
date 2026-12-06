@@ -16,6 +16,10 @@ namespace nbm
   {
     bool enabled {false};
     QSet<QString> continents;   // ammessi (EU, AF...); vuoto = tutti
+    // IC8TEM-Claude (6/12, JTDX-2 «nascondi il proprio continente», COMMIT-MANCANTI voce 37): come JTDX
+    // nasconde le stazioni del continente del mio nominativo, che segue il nominativo se cambia
+    bool hideMyContinent {false};
+    QString myContinent;        // dal mio nominativo (cty.dat), es. "EU"; vuoto = sconosciuto, non nasconde
     QStringList dxccYes;        // nome o prefisso principale; vuoto = tutti
     QStringList dxccNo;
     QStringList gridYes;        // 4 o 6 caratteri, * = jolly; vuoto = tutti
@@ -59,6 +63,9 @@ namespace nbm
                  QString const& dxccPrefix, bool newOnBand) const
     {
       if (!enabled) return true;
+      if (hideMyContinent && !myContinent.isEmpty () && !continent.isEmpty ()
+          && continent.compare (myContinent, Qt::CaseInsensitive) == 0)
+        return false;
       if (!continents.isEmpty () && !continent.isEmpty () && !continents.contains (continent.toUpper ()))
         return false;
       if (!dxccYes.isEmpty () && !dxccMatches (dxccYes, dxccName, dxccPrefix)) return false;

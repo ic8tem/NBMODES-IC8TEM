@@ -15993,6 +15993,16 @@ Az osztott működés ki van kapcsolva: adás elutasítva</translation>
         <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
         <translation>Minden FT8 periódusra: összes dekódolás, és ebből mennyi jött a WSJT-X beta8 három menetéből, az SD dekóderből és az LDPC-ből (superldpc, BP+OSD)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>hide my continent</source>
+        <translation>saját kontinens elrejtése</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide the stations of your own continent (taken from your callsign); lines for you are always shown</source>
+        <translation>A saját kontinensed állomásainak elrejtése (a hívójeled alapján); a neked szóló sorok mindig látszanak</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

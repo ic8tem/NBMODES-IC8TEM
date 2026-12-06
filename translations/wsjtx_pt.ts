@@ -15794,6 +15794,16 @@ Operação split desligada: transmissão recusada</translation>
         <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
         <translation>Para cada período FT8: descodificações totais e quantas vieram das três passagens do WSJT-X beta8, do descodificador SD e do LDPC (superldpc, BP+OSD)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>hide my continent</source>
+        <translation>ocultar o meu continente</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide the stations of your own continent (taken from your callsign); lines for you are always shown</source>
+        <translation>Oculta as estações do seu continente (pelo seu indicativo); as linhas para si são sempre mostradas</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

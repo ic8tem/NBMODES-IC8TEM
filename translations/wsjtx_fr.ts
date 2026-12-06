@@ -15791,6 +15791,16 @@ Fonctionnement en split désactivé : émission refusée</translation>
         <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
         <translation>Pour chaque période FT8 : décodages au total et combien viennent des trois passes de WSJT-X beta8, du décodeur SD et de LDPC (superldpc, BP+OSD)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>hide my continent</source>
+        <translation>masquer mon continent</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide the stations of your own continent (taken from your callsign); lines for you are always shown</source>
+        <translation>Masquer les stations de votre continent (d&apos;après votre indicatif) ; les lignes pour vous sont toujours affichées</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

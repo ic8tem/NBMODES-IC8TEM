@@ -685,3 +685,10 @@ target_include_directories (test_nbm_decoder_bench PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_decoder_bench Qt5::Test)
 add_test (NAME test_nbm_decoder_bench COMMAND test_nbm_decoder_bench)
 set_tests_properties (test_nbm_decoder_bench PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (6/12, voce 37): filtro delle decodifiche, «nascondi il mio continente»
+add_executable (test_nbm_decode_filter test_nbm_decode_filter.cpp)
+target_include_directories (test_nbm_decode_filter PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_decode_filter Qt5::Test)
+add_test (NAME test_nbm_decode_filter COMMAND test_nbm_decode_filter)
+set_tests_properties (test_nbm_decode_filter PROPERTIES TIMEOUT 30)

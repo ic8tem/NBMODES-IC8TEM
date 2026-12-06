@@ -16238,6 +16238,16 @@ Split-Betrieb ist aus: Senden verweigert</translation>
         <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
         <translation>Für jede FT8-Periode: Dekodierungen insgesamt und wie viele aus den drei WSJT-X-beta8-Durchläufen, dem SD-Decoder und LDPC (superldpc, BP+OSD) kamen</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>hide my continent</source>
+        <translation>meinen Kontinent ausblenden</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide the stations of your own continent (taken from your callsign); lines for you are always shown</source>
+        <translation>Stationen des eigenen Kontinents ausblenden (aus deinem Rufzeichen); Zeilen für dich werden immer angezeigt</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

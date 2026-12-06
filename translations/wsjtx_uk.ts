@@ -15745,6 +15745,16 @@ Split operation is off: transmission refused</source>
         <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
         <translation>Для кожного періоду FT8: усього декодувань і скільки з них дали три проходи WSJT-X beta8, декодер SD і LDPC (superldpc, BP+OSD)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>hide my continent</source>
+        <translation>сховати мій континент</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide the stations of your own continent (taken from your callsign); lines for you are always shown</source>
+        <translation>Сховати станції свого континенту (за вашим позивним); рядки для вас показуються завжди</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

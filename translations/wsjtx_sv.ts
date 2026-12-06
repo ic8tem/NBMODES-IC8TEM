@@ -15784,6 +15784,16 @@ Split-drift är av: sändning nekad</translation>
         <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
         <translation>För varje FT8-period: avkodningar totalt och hur många som kom från de tre WSJT-X beta8-passen, SD-avkodaren och LDPC (superldpc, BP+OSD)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>hide my continent</source>
+        <translation>dölj min kontinent</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide the stations of your own continent (taken from your callsign); lines for you are always shown</source>
+        <translation>Dölj stationer från din egen kontinent (enligt din signal); rader till dig visas alltid</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

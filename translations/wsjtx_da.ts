@@ -16966,6 +16966,16 @@ Split-drift er slået fra: udsendelse afvist</translation>
         <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
         <translation>For hver FT8-periode: dekodninger i alt og hvor mange der kom fra de tre WSJT-X beta8-gennemløb, SD-dekoderen og LDPC (superldpc, BP+OSD)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>hide my continent</source>
+        <translation>skjul mit kontinent</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hide the stations of your own continent (taken from your callsign); lines for you are always shown</source>
+        <translation>Skjul stationer fra dit eget kontinent (ud fra dit kaldesignal); linjer til dig vises altid</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
