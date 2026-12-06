@@ -95,8 +95,10 @@ namespace nbm
     }
 
     QString csvPath (QString const& dataDir);
-    // da chiamare a ogni fine decodifica: registra solo la passata finale (nzhsym 50) del periodo, una volta
-    void record (QString const& tempDir, QString const& dataDir, QString const& mode, QString const& band, double dialMHz);
+    // da chiamare a ogni fine decodifica: registra solo la decodifica finale del periodo, una volta.
+    // finalHsym = nzhsym della finale (m_hsymStop: 50 col decoder a un thread, 48 o 49 col multithread)
+    void record (QString const& tempDir, QString const& dataDir, QString const& mode, QString const& band, double dialMHz,
+                 int finalHsym);
     void showWindow (QWidget * parent, QString const& dataDir);
   }
 }

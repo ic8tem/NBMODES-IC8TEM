@@ -37,7 +37,8 @@ namespace nbm
       return QDir {dataDir}.absoluteFilePath (QStringLiteral ("NBMODES-decoder-benchmark.csv"));
     }
 
-    void record (QString const& tempDir, QString const& dataDir, QString const& mode, QString const& band, double dialMHz)
+    void record (QString const& tempDir, QString const& dataDir, QString const& mode, QString const& band, double dialMHz,
+                 int finalHsym)
     {
       if (mode != QLatin1String ("FT8")) return;   // il decoder scrive il file solo in FT8
       QFileInfo const info {QDir {tempDir}.absoluteFilePath (QStringLiteral ("nbm_ft8_sources.txt"))};
@@ -48,7 +49,9 @@ namespace nbm
       if (!in.open (QIODevice::ReadOnly | QIODevice::Text)) return;
       Sources s;
       if (!parse (QString::fromLatin1 (in.readLine ()), &s)) return;
-      if (s.nzhsym < 50) return;   // decodifica anticipata: si aspetta la finale del periodo
+      // decodifica anticipata: si aspetta la finale del periodo. IC8TEM-Claude (6/12, revisione): col multithread
+      // la finale arriva a nzhsym 49 (avvio 0/3, di serie) o 48 (avvio 2), non a 50: con «< 50» non si registrava mai
+      if (s.nzhsym < qMin (finalHsym > 0 ? finalHsym : 50, 50)) return;
 
       // una riga per periodo (una seconda decodifica dello stesso periodo non si ripete)
       auto const nowUtc = QDateTime::currentDateTimeUtc ();

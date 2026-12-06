@@ -8850,7 +8850,7 @@ void MainWindow::nbmDecodeStatsDone ()
   // tre passate di wsjtx 3.3.0 b8, da sd decoder, da ldpc»): una riga a periodo FT8 nel CSV e nel registro
   if (!m_diskData)
     nbm::decoderBench::record (m_config.temp_dir ().absolutePath (), m_config.writeable_data_dir ().absolutePath (),
-                               m_mode, nominalRxBand (), double (m_operatingFrequency.rx ()) / 1.e6);
+                               m_mode, nominalRxBand (), double (m_operatingFrequency.rx ()) / 1.e6, m_hsymStop);
   if (!m_nbmStatLabel || m_diskData) return;
   {
     // registro dettagliato (30/11): decodifiche per sistema, CPU e RAM del programma e del decoder
