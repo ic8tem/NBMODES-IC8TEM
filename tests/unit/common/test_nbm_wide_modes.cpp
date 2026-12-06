@@ -23,6 +23,18 @@ private:
   }
 
 private Q_SLOTS:
+  // IC8TEM-Claude (7/12, voce 22): canali vicini col passo di «Riempi» (2,8 kHz): la riga doppia sparisce
+  void duplicate_rows_between_adjacent_channels ()
+  {
+    nbm::wide::DupFilter f;
+    // stesso segnale a 14.081.500: canale 14.0784 (DF 3100, fuori dall'audio utile ma decodificato) e canale 14.0812 (DF 300)
+    QVERIFY (!f.seen ("120000 FT8", "CQ K1ABC FN42", 14078400.0 + 3110.0));
+    QVERIFY (f.seen ("120000 FT8", "CQ K1ABC FN42", 14081200.0 + 300.0));
+    QVERIFY (!f.seen ("120000 FT8", "CQ K1ABC FN42", 14090000.0 + 300.0));   // stessa stazione molto lontana: vera
+    QVERIFY (!f.seen ("120000 FT8", "CQ K2XYZ FN31", 14081200.0 + 305.0));   // altro messaggio
+    QVERIFY (!f.seen ("120015 FT8", "CQ K1ABC FN42", 14081500.0));           // periodo nuovo: si ricomincia
+  }
+
   void modesFromText ()
   {
     QCOMPARE (parseModes ("FT8+FT4"), (QStringList {"FT8", "FT4"}));

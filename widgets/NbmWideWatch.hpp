@@ -16,6 +16,7 @@
 #include <QVector>
 #include <QWidget>
 #include <functional>
+#include "widgets/NbmWideModes.hpp"   // IC8TEM-Claude (7/12): wide::DupFilter
 
 class QTableWidget;
 class QLineEdit;
@@ -66,6 +67,7 @@ namespace nbm
     void onDecoded (QString const& utc, int db, int df, QString const& message);
     // IC8TEM-Claude (4/12, T2): elenco dei DX sentiti (un rigo per nominativo e banda) e menu dello spot
     struct RowInfo {double dialHz {0}; int audio {0}; int db {0}; QString call, grid, mode;};
+    wide::DupFilter dups_;   // IC8TEM-Claude (7/12, voce 22): righe doppie fra canali vicini
     bool rowInfo (QTableWidget * t, int r, RowInfo& out) const;
     void contextMenu (QTableWidget * t, QPoint const& p);
     void updateHeard (QString const& call, QString const& grid, QString const& band, QString const& country,

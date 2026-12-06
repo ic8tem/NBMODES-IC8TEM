@@ -495,6 +495,8 @@ namespace nbm
     double const rf = cur_.dialHz;
     QString const mode = cur_.mode;
     QString const words = message.simplified ();
+    // IC8TEM-Claude (7/12, voce 22): lo stesso segnale sentito anche dal canale vicino (passo 2,8 kHz) non si ripete
+    if (dups_.seen (utc.left (6) + QLatin1Char {' '} + mode, words, rf + df)) return;
     auto const w = words.split (' ');
     QString call, grid, band;
     callGridOf (words, call, grid);

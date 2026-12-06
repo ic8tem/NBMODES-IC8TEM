@@ -9,6 +9,7 @@
 #include <QString>
 #include <QStringList>
 #include <QVector>
+#include <cmath>
 #include <functional>
 
 namespace nbm
@@ -93,6 +94,27 @@ namespace nbm
       period = idx;
       buf += x;
     }
+
+    // IC8TEM-Claude (7/12, voce 22, IC8TEM: «con Riempi a passi di 2,8 kHz un segnale … si vede anche nel canale
+    // sotto»): due canali vicini si sovrappongono (2,8 kHz di passo, 3 kHz di audio), quindi lo stesso segnale arriva
+    // da tutti e due. Una riga e' doppia se nello stesso periodo c'e' gia' lo stesso messaggio a meno di 50 Hz di RF
+    // (dial + DF): resta la prima, non si ripete nell'elenco ne' negli spot.
+    class DupFilter
+    {
+    public:
+      bool seen (QString const& utc, QString const& message, double rfHz, double toleranceHz = 50.0)
+      {
+        if (utc != utc_) {utc_ = utc; rows_.clear ();}
+        for (auto const& r : rows_)
+          if (r.message == message && std::abs (r.rfHz - rfHz) <= toleranceHz) return true;
+        rows_.append ({message, rfHz});
+        return false;
+      }
+    private:
+      struct Row {QString message; double rfHz;};
+      QString utc_;
+      QVector<Row> rows_;
+    };
   }
 }
 

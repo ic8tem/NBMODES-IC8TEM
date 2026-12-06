@@ -538,6 +538,10 @@ codice) e quelle già fatte, tolte dall'elenco.
   - Applica: lambda in `widgets/NbmWideWatch.cpp` → `wide::parseDials` (`widgets/NbmWideModes.hpp`) → `setChannels` →
     `nbmApplySdrConfig`. Sospetti: `SdrAudioInput::applyDial` (`Audio/NbmSdrInput.cpp`) salta in silenzio i canali
     fuori banda (riga «fuori banda N»), e `parseDials` scarta i valori ≤ 0,1.
+- **Righe doppie: FATTA 7/12** (cloud-claude): `wide::DupFilter` in `widgets/NbmWideModes.hpp` (stesso periodo, stesso
+  messaggio, RF entro 50 Hz = doppia, resta la prima, niente spot ripetuto), caso in `test_nbm_wide_modes`.
+- **«Applica» 4 su 5: resta** — serve il log verboso di quella prova: la riga «SDR: N canali a banda larga, fuori banda M»
+  dice se il quinto canale era fuori dalla banda dell'SDR (oggi lo salta in silenzio).
 - **Prova**: `tests/unit/common/test_nbm_wide_modes.cpp` (aggiungere il caso dei due canali vicini e quello dei 5 dial);
   SDR finto «file» come nella misura T3.
 - **Dimensione**: breve.
