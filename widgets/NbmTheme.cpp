@@ -104,6 +104,14 @@ QLabel[nbmSectionHead="true"] { background-color: @head@; color: @fore2@; font-w
 QFrame#nbmCard { background-color: @card@; border: 1px solid @border@; border-radius: 8px; }
 QFrame#nbmCard QLabel { background: transparent; }
 QLabel#nbmCardTitle { font-weight: 600; color: @fore@; }
+/* IC8TEM-Claude (6/12): Display meteor scatter, finestra QWidget a se' con il fondo e i controlli del tema */
+QWidget#nbmPingDisplay { background-color: @back@; color: @fore@; }
+QWidget#nbmPingDisplay QCheckBox { spacing: 8px; min-height: 22px; }
+QWidget#nbmPingDisplay QCheckBox::indicator { width: 16px; height: 16px; border: 1px solid @muted@; border-radius: 4px; background: @panel@; }
+QWidget#nbmPingDisplay QCheckBox::indicator:hover { border-color: @accent@; }
+QWidget#nbmPingDisplay QCheckBox::indicator:checked { background: @accent@; border-color: @accent@; image: url(:/nbm/style/check.png); }
+QWidget#nbmPingDisplay QPushButton[nbmPill="true"] { min-height: 18px; padding: 3px 12px; border-radius: 11px; }
+QWidget#nbmPingDisplay QPushButton:checked { background: @accent@; color: @accentfore@; border-color: @accent@; font-weight: 600; }
 QLabel#nbmMuted { color: @muted@; }
 QLabel#nbmSectionHead { background-color: @head@; color: @fore2@; font-weight: 600; padding: 6px 12px; border-top-left-radius: 8px; border-top-right-radius: 8px; }
 QLabel#nbmBigFreq { font-family: "Courier New", "Liberation Mono", monospace; font-size: 22pt; font-weight: 700; color: @fore@; }
