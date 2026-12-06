@@ -4891,6 +4891,7 @@ void MainWindow::nbmSetEmeView (bool on, bool byOperator)
           hidden.removeAll (QStringLiteral ("Q65"));
           hidden.removeAll (QStringLiteral ("JT65"));
           bars->setHiddenModes (hidden);
+          bars->refreshSideWidths ();
         }
       if (byOperator) m_settings->setValue ("NBM/EmeView/PrevAS", as && as->isChecked ());
       if (as && as->isChecked ()) as->setChecked (false);   // -> NBM/AS/On falso, timer fermo
@@ -4898,7 +4899,11 @@ void MainWindow::nbmSetEmeView (bool on, bool byOperator)
     }
   else
     {
-      if (bars) bars->setHiddenModes (m_settings->value ("NBM/HiddenModes").toStringList ());
+      if (bars)
+        {
+          bars->setHiddenModes (m_settings->value ("NBM/HiddenModes").toStringList ());
+          bars->refreshSideWidths ();
+        }
       if (as && m_settings->value ("NBM/EmeView/PrevAS", false).toBool () && !as->isChecked ()) as->setChecked (true);
     }
   LOG_INFO ("Pillola EME " << (on ? "accesa: solo Q65 e JT65, aircraft scatter spento" : "spenta: pulsanti dei modi di prima")
@@ -10574,7 +10579,10 @@ void MainWindow::nbmModeButtonsDialog ()
   QStringList off;
   for (auto * b : pills) if (!b->isChecked ()) off << b->text ();
   m_settings->setValue ("NBM/HiddenModes", off);
-  bars->setHiddenModes (off);
+  // IC8TEM-Claude (7/12, revisione voce 17): con la pillola EME accesa restano solo Q65 e JT65; la scelta
+  // salvata vale quando si spegne
+  if (m_settings->value ("NBM/EmeView/On", false).toBool ()) nbmSetEmeView (true, false);
+  else bars->setHiddenModes (off);
   LOG_INFO ("Pulsanti dei modi: nascosti " << (off.isEmpty () ? QString {"nessuno"} : off.join (", ")).toStdString ());
   QStringList offBands, offBandNames;
   for (auto * b : bandPills)

@@ -9549,7 +9549,9 @@ void MainWindow::guiUpdate()
         auto const band = nbm::ruleBandKey (m_operatingFrequency.rx () / 1.e6);
         if (!band.isEmpty ())
           {
-            auto const rule = m_settings->value ("NBM/Rules/Modes/" + band).toString ();
+            // default come in nbmFirstRun: chi ha installato prima del 3/12 non ha la chiave
+            auto const rule = m_settings->value ("NBM/Rules/Modes/" + band,
+                                                 band == QLatin1String ("1296") ? QString {} : QStringLiteral ("FT8,FT4")).toString ();
             auto const key = band + '/' + m_mode;
             if (!nbm::ruleAllows (rule, m_mode) && !m_nbmRuleWarned.contains (key))
               {
