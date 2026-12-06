@@ -1,0 +1,1132 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>NBMODES</title>
+<style type="text/css">
+body { font-family: "Segoe UI", "Inter", sans-serif; font-size: 10pt; }
+h1 { font-size: 16pt; color: #1f4e8c; margin-top: 18px; }
+h2 { font-size: 12.5pt; color: #1f4e8c; margin-top: 14px; }
+h3 { font-size: 11pt; color: #333333; }
+p.titolo { font-size: 20pt; font-weight: bold; color: #1f4e8c; margin-bottom: 0px; }
+p.sottotitolo { font-size: 11pt; color: #555555; margin-top: 2px; }
+code { font-family: Consolas, monospace; background-color: #eef2f7; }
+blockquote { background-color: #f3f6fa; margin-left: 10px; margin-right: 10px; }
+table { border-collapse: collapse; }
+th { background-color: #e3eaf3; text-align: left; padding: 3px 6px; }
+td { padding: 3px 6px; }
+div.indice { background-color: #f6f8fb; }
+</style>
+</head>
+<body>
+<a name="inizio"></a>
+<p class="titolo">NBMODES-IC8TEM — Kullanım kılavuzu</p>
+<p class="sottotitolo">Sürüm 1.4.0 · Aralık 2026</p>
+<div class="indice">
+<ul>
+<li><a href="#nbmodes-nedir" id="toc-nbmodes-nedir"><span
+class="toc-section-number">1</span> NBMODES nedir</a></li>
+<li><a href="#kurulum-ve-ilk-baslatma"
+id="toc-kurulum-ve-ilk-baslatma"><span
+class="toc-section-number">2</span> Kurulum ve ilk başlatma</a>
+<ul>
+<li><a href="#kurulum" id="toc-kurulum"><span
+class="toc-section-number">2.1</span> Kurulum</a></li>
+<li><a href="#yonlendirmeli-ilk-baslatma"
+id="toc-yonlendirmeli-ilk-baslatma"><span
+class="toc-section-number">2.2</span> Yönlendirmeli ilk
+başlatma</a></li>
+<li><a href="#istasyon-profilleri" id="toc-istasyon-profilleri"><span
+class="toc-section-number">2.3</span> İstasyon profilleri</a></li>
+</ul></li>
+<li><a href="#ana-pencere" id="toc-ana-pencere"><span
+class="toc-section-number">3</span> Ana pencere</a>
+<ul>
+<li><a href="#pencerenin-alanlari" id="toc-pencerenin-alanlari"><span
+class="toc-section-number">3.1</span> Pencerenin alanları</a></li>
+<li><a href="#otomatik-duzen-ve-kucuk-ekranlar"
+id="toc-otomatik-duzen-ve-kucuk-ekranlar"><span
+class="toc-section-number">3.2</span> Otomatik düzen ve küçük
+ekranlar</a></li>
+<li><a href="#durum-karti" id="toc-durum-karti"><span
+class="toc-section-number">3.3</span> Durum kartı</a></li>
+<li><a href="#saat-ve-periyot" id="toc-saat-ve-periyot"><span
+class="toc-section-number">3.4</span> Saat ve periyot</a></li>
+<li><a href="#frekans-tiklamalar-ve-tekerlek"
+id="toc-frekans-tiklamalar-ve-tekerlek"><span
+class="toc-section-number">3.5</span> Frekans: tıklamalar ve
+tekerlek</a></li>
+</ul></li>
+<li><a href="#ayarlar" id="toc-ayarlar"><span
+class="toc-section-number">4</span> Ayarlar</a>
+<ul>
+<li><a href="#telsiz-cat" id="toc-telsiz-cat"><span
+class="toc-section-number">4.1</span> Telsiz (CAT)</a></li>
+<li><a href="#ses" id="toc-ses"><span
+class="toc-section-number">4.2</span> Ses</a></li>
+<li><a href="#genel-oto-sira" id="toc-genel-oto-sira"><span
+class="toc-section-number">4.3</span> Genel: oto sıra</a></li>
+<li><a href="#log-ve-lotw" id="toc-log-ve-lotw"><span
+class="toc-section-number">4.4</span> Log ve LoTW</a></li>
+</ul></li>
+<li><a href="#kod-cozme" id="toc-kod-cozme"><span
+class="toc-section-number">5</span> Kod çözme</a>
+<ul>
+<li><a href="#uc-adimda-ft8-ve-ft4" id="toc-uc-adimda-ft8-ve-ft4"><span
+class="toc-section-number">5.1</span> Üç adımda FT8 ve FT4</a></li>
+<li><a href="#yavas-pcler-aday-listesini-seyreltme"
+id="toc-yavas-pcler-aday-listesini-seyreltme"><span
+class="toc-section-number">5.2</span> Yavaş PC’ler: aday listesini
+seyreltme</a></li>
+<li><a href="#kayma-144-mhzden-itibaren"
+id="toc-kayma-144-mhzden-itibaren"><span
+class="toc-section-number">5.3</span> Kayma (144 MHz’den
+itibaren)</a></li>
+<li><a href="#a-priori-ap-cozumler-ve-a-priori-filtresi"
+id="toc-a-priori-ap-cozumler-ve-a-priori-filtresi"><span
+class="toc-section-number">5.4</span> A priori (AP) çözümler ve a priori
+filtresi</a></li>
+<li><a href="#gurultu-ve-parazit" id="toc-gurultu-ve-parazit"><span
+class="toc-section-number">5.5</span> Gürültü ve parazit</a></li>
+</ul></li>
+<li><a href="#renkler-bildirimler-ve-filtreler"
+id="toc-renkler-bildirimler-ve-filtreler"><span
+class="toc-section-number">6</span> Renkler, bildirimler ve
+filtreler</a>
+<ul>
+<li><a href="#satir-renkleri" id="toc-satir-renkleri"><span
+class="toc-section-number">6.1</span> Satır renkleri</a></li>
+<li><a href="#bant-grubuna-gore-calisilan"
+id="toc-bant-grubuna-gore-calisilan"><span
+class="toc-section-number">6.2</span> Bant grubuna göre
+çalışılan</a></li>
+<li><a href="#bildirimler" id="toc-bildirimler"><span
+class="toc-section-number">6.3</span> Bildirimler</a></li>
+<li><a href="#filtreler" id="toc-filtreler"><span
+class="toc-section-number">6.4</span> Filtreler</a></li>
+</ul></li>
+<li><a href="#qso-yapmak" id="toc-qso-yapmak"><span
+class="toc-section-number">7</span> QSO yapmak</a>
+<ul>
+<li><a href="#cift-tiklama-ve-ilk-mesaj"
+id="toc-cift-tiklama-ve-ilk-mesaj"><span
+class="toc-section-number">7.1</span> Çift tıklama ve ilk mesaj</a></li>
+<li><a href="#oto-sira" id="toc-oto-sira"><span
+class="toc-section-number">7.2</span> Oto sıra</a></li>
+<li><a href="#aranan-ve-dxpedition" id="toc-aranan-ve-dxpedition"><span
+class="toc-section-number">7.3</span> Aranan ve DXpedition</a></li>
+</ul></li>
+<li><a href="#multi-answer" id="toc-multi-answer"><span
+class="toc-section-number">8</span> Multi Answer</a>
+<ul>
+<li><a href="#kuyruk" id="toc-kuyruk"><span
+class="toc-section-number">8.1</span> Kuyruk</a></li>
+<li><a href="#eszamanli-slotlar-ve-birlesik-mesajlar"
+id="toc-eszamanli-slotlar-ve-birlesik-mesajlar"><span
+class="toc-section-number">8.2</span> Eşzamanlı slotlar ve birleşik
+mesajlar</a></li>
+<li><a href="#sinirlar-ve-kilit-acma"
+id="toc-sinirlar-ve-kilit-acma"><span
+class="toc-section-number">8.3</span> Sınırlar ve kilit açma</a></li>
+<li><a href="#gec-asama-ve-multi-answer"
+id="toc-gec-asama-ve-multi-answer"><span
+class="toc-section-number">8.4</span> Geç aşama ve Multi Answer</a></li>
+</ul></li>
+<li><a href="#av-wp" id="toc-av-wp"><span
+class="toc-section-number">9</span> Av WP+</a></li>
+<li><a href="#carsamba-ft8-activity"
+id="toc-carsamba-ft8-activity"><span
+class="toc-section-number">10</span> Çarşamba FT8 Activity</a></li>
+<li><a href="#meteor-scatter" id="toc-meteor-scatter"><span
+class="toc-section-number">11</span> Meteor scatter</a>
+<ul>
+<li><a href="#msk144" id="toc-msk144"><span
+class="toc-section-number">11.1</span> MSK144</a></li>
+<li><a href="#ms-ekrani" id="toc-ms-ekrani"><span
+class="toc-section-number">11.2</span> MS ekranı</a></li>
+<li><a href="#fsk441-jtms-iscat-jt6m-fsk315-ve-mskms"
+id="toc-fsk441-jtms-iscat-jt6m-fsk315-ve-mskms"><span
+class="toc-section-number">11.3</span> FSK441, JTMS, ISCAT, JT6M, FSK315
+ve MSKMS</a></li>
+<li><a href="#sicak-noktalar" id="toc-sicak-noktalar"><span
+class="toc-section-number">11.4</span> Sıcak noktalar</a></li>
+</ul></li>
+<li><a href="#eme" id="toc-eme"><span
+class="toc-section-number">12</span> EME</a></li>
+<li><a href="#vhf-tropo-ucaklar-sohbet-ve-rotor"
+id="toc-vhf-tropo-ucaklar-sohbet-ve-rotor"><span
+class="toc-section-number">13</span> VHF: tropo, uçaklar, sohbet ve
+rotor</a>
+<ul>
+<li><a href="#aircraft-scatter" id="toc-aircraft-scatter"><span
+class="toc-section-number">13.1</span> Aircraft scatter</a></li>
+<li><a href="#kst-sohbeti" id="toc-kst-sohbeti"><span
+class="toc-section-number">13.2</span> KST sohbeti</a></li>
+<li><a href="#dx-cluster" id="toc-dx-cluster"><span
+class="toc-section-number">13.3</span> DX cluster</a></li>
+<li><a href="#beni-kim-duyuyor-ve-tropoes-uyarisi"
+id="toc-beni-kim-duyuyor-ve-tropoes-uyarisi"><span
+class="toc-section-number">13.4</span> Beni kim duyuyor ve tropo/Es
+uyarısı</a></li>
+<li><a href="#rotor" id="toc-rotor"><span
+class="toc-section-number">13.5</span> Rotor</a></li>
+</ul></li>
+<li><a href="#uydular-ve-crossband" id="toc-uydular-ve-crossband"><span
+class="toc-section-number">14</span> Uydular ve crossband</a></li>
+<li><a href="#sdr-ve-genis-bant-dinleme"
+id="toc-sdr-ve-genis-bant-dinleme"><span
+class="toc-section-number">15</span> SDR ve geniş bant dinleme</a>
+<ul>
+<li><a href="#sdr-kaynaklari" id="toc-sdr-kaynaklari"><span
+class="toc-section-number">15.1</span> SDR kaynakları</a></li>
+<li><a href="#hf-genis-bant-dinleme"
+id="toc-hf-genis-bant-dinleme"><span
+class="toc-section-number">15.2</span> HF geniş bant dinleme</a></li>
+</ul></li>
+<li><a href="#log-ve-ag-hizmetleri" id="toc-log-ve-ag-hizmetleri"><span
+class="toc-section-number">16</span> Log ve ağ hizmetleri</a></li>
+<li><a href="#kontrol-araclari" id="toc-kontrol-araclari"><span
+class="toc-section-number">17</span> Kontrol araçları</a>
+<ul>
+<li><a href="#ayrintili-log" id="toc-ayrintili-log"><span
+class="toc-section-number">17.1</span> Ayrıntılı log</a></li>
+<li><a href="#sorun-bildir" id="toc-sorun-bildir"><span
+class="toc-section-number">17.2</span> Sorun bildir</a></li>
+<li><a href="#kaynaklar" id="toc-kaynaklar"><span
+class="toc-section-number">17.3</span> Kaynaklar</a></li>
+<li><a href="#otomatik-guncellemeler"
+id="toc-otomatik-guncellemeler"><span
+class="toc-section-number">17.4</span> Otomatik güncellemeler</a></li>
+<li><a href="#ft8-kod-cozucu-karsilastirmasi"
+id="toc-ft8-kod-cozucu-karsilastirmasi"><span
+class="toc-section-number">17.5</span> FT8 kod çözücü
+karşılaştırması</a></li>
+<li><a href="#paralel-jtdx" id="toc-paralel-jtdx"><span
+class="toc-section-number">17.6</span> Paralel JTDX</a></li>
+</ul></li>
+<li><a href="#sik-karsilasilan-sorunlar"
+id="toc-sik-karsilasilan-sorunlar"><span
+class="toc-section-number">18</span> Sık karşılaşılan sorunlar</a></li>
+<li><a href="#yararli-kisayollar" id="toc-yararli-kisayollar"><span
+class="toc-section-number">19</span> Yararlı kısayollar</a></li>
+<li><a href="#tesekkurler" id="toc-tesekkurler"><span
+class="toc-section-number">20</span> Teşekkürler</a></li>
+</ul>
+</div>
+<h1 id="nbmodes-nedir"><a name="nbmodes-nedir"></a><span class="header-section-number">1</span>
+NBMODES nedir</h1>
+<p>NBMODES-IC8TEM, amatör telsiz dijital modları için bir programdır.
+<strong>WSJT-X 3.3.0-beta8</strong> (K1JT ve WSJT ekibi) tabanlıdır ve
+onun tüm modlarını ve kod çözücülerini korur. <strong>JTDX</strong> ve
+<strong>MSHV</strong>’den (LZ2HV) alınan işlevleri ve VHF, meteor
+scatter, EME ve HF DX çalışması için özel olarak yazılmış başka
+işlevleri ekler.</p>
+<p>Program <strong>eski PC’ler için de</strong> tasarlanmıştır: Windows
+7, 4 GB RAM ve 2 çekirdek yeterlidir. Her ağır işlev PC’nin gücüne göre
+kendini ayarlar; RAM ve CPU kullanımı <strong>Yardım › Kaynaklar (RAM ve
+CPU)…</strong> içinde görülür.</p>
+<p>Kısaca, WSJT-X ile karşılaştırıldığında şunları elde edersiniz:</p>
+<ul>
+<li>sağda bir komut sütunu ve küçük ekranlar için otomatik düzenleri
+olan yeniden tasarlanmış bir ana pencere;</li>
+<li>her periyodu başka kod çözücülerle yeniden okuyup en zayıf
+sinyalleri kurtaran FT8/FT4 <strong>geç aşaması</strong>;</li>
+<li>MSHV’nin <strong>Multi Answer</strong> özelliği (aynı anda birden
+fazla QSO, birleşik mesajlar) ve <strong>Av WP+</strong>;</li>
+<li>MSHV’nin meteor scatter modları (FSK441, JTMS, ISCAT, JT6M) ve
+pingler için bir <strong>MS ekranı</strong>;</li>
+<li>KST sohbeti, DX cluster, aircraft scatter, EME penceresi, rotor,
+tropo/Es açılma uyarıları;</li>
+<li>SDR kaynakları (SDRplay, TCI I/Q, ExtIO, rtl_tcp, SDRangel) ve HF’de
+<strong>geniş bant dinleme</strong>;</li>
+<li>şüpheli AP çözümlerini onaylanana kadar bekleten <strong>a priori
+filtresi</strong>;</li>
+<li>sessiz güncellemeler, ayrıntılı bir log ve sorun bildirme
+düğmesi.</li>
+</ul>
+<p>Bu kılavuz program içinde de açılır: <strong>Yardım › NBMODES
+kılavuzu…</strong> tıklanabilir bir içindekiler, arama (Ctrl+F) ve
+yazdırmak için <strong>PDF’yi aç</strong> düğmesi olan bir pencere
+gösterir.</p>
+<blockquote>
+<p><strong>Adlar hakkında.</strong> Bu kılavuzda komutlar Türkçe
+göründükleri gibi yazılmıştır: <em>Menü › Alt menü › Öğe</em>. Başka bir
+dil kullanırsanız adlar değişir ama yerleri aynı kalır.</p>
+</blockquote>
+<h1 id="kurulum-ve-ilk-baslatma"><a name="kurulum-ve-ilk-baslatma"></a><span
+class="header-section-number">2</span> Kurulum ve ilk başlatma</h1>
+<h2 id="kurulum"><a name="kurulum"></a><span class="header-section-number">2.1</span>
+Kurulum</h2>
+<ol style="list-style-type: decimal">
+<li><code>NBMODES-IC8TEM-…-win64.exe</code> kurulum programını
+çalıştırın ve adımları izleyin. NBMODES, WSJT-X ve JTDX’in yanına onlara
+dokunmadan kurulur: klasörler, ayarlar ve loglar ayrıdır.</li>
+<li>Kurulum programı SDRplay API’sini ve ExtIO için Icom DLL’ini
+içermez: gerekiyorsa üreticilerin sitelerinden indirin.</li>
+<li>İlk başlatmada <strong>otomatik kabul testi</strong> çalışır: sesi,
+CAT’i, test WAV dosyalarında kod çözücüyü, klasörleri ve ağı kontrol
+eder ve sonucu ayrıntılı loga yazar (<code>COLLAUDO</code> satırları).
+Asla yayın yapmaz.</li>
+</ol>
+<h2 id="yonlendirmeli-ilk-baslatma"><a name="yonlendirmeli-ilk-baslatma"></a><span
+class="header-section-number">2.2</span> Yönlendirmeli ilk başlatma</h2>
+<p>İlk başlatmada bir pencere adım adım şunları önerir:</p>
+<ul>
+<li>WSJT-X, JTDX veya MSHV’den <strong>ayarları içe aktarma</strong>
+(<strong>Dosya › Ayarları WSJT-X / JTDX / MSHV’den içe aktar…</strong>).
+Diğer programların dosyaları yalnızca okunur: bir önizleme görürsünüz ve
+ayarlar Tamam’a bastığınızda geçerli olur;</li>
+<li>QLog, Log4OM, CQRLOG’dan veya bir ADIF dosyasından <strong>logu içe
+aktarma</strong> (<strong>Dosya › Log › QSO’ları içe aktar</strong>).
+Orijinal loga asla dokunulmaz;</li>
+<li><strong>çağrı işareti, lokatör ve ses kartını</strong> kontrol etme.
+Ses kartı yoksa hemen bir uyarı bunu söyler.</li>
+</ul>
+<p>Her şeyi baştan yapmak için aynı adımlardan geçen <strong>Dosya ›
+Yönlendirmeli yeniden yapılandırma…</strong> kullanın.</p>
+<h2 id="istasyon-profilleri"><a name="istasyon-profilleri"></a><span
+class="header-section-number">2.3</span> İstasyon profilleri</h2>
+<p>Birden fazla telsiz veya istasyon kullanıyorsanız her WSJT-X
+yapılandırması bir <strong>profildir</strong>. Menü çubuğundaki
+<strong>Profiller</strong> menüsü bunları listeler: etkin olan
+işaretlidir, diğerleri tek tıklamayla etkinleştirilir (telsiz, ses ve
+profilin tüm ayarları birlikte değişir).</p>
+<h1 id="ana-pencere"><a name="ana-pencere"></a><span class="header-section-number">3</span> Ana
+pencere</h1>
+<h2 id="pencerenin-alanlari"><a name="pencerenin-alanlari"></a><span
+class="header-section-number">3.1</span> Pencerenin alanları</h2>
+<ul>
+<li><strong>Bant Aktivitesi</strong> (solda): periyodun tüm
+çözümleri.</li>
+<li><strong>RX Frekansı</strong>: alış frekansınızdaki ve devam eden
+QSO’nun satırları.</li>
+<li><strong>Komut kartı</strong>: Tx1–Tx6 mesajları, frekans, saat,
+büyük düğmeler (TX Etkinleştir, TX’i Durdur, Monitör, Tune), RX ve TX
+ses seviyeleri.</li>
+<li><strong>Sağ sütun</strong>: katlanabilir <strong>Durum</strong>,
+<strong>Kuyruklar ve listeler</strong>, <strong>Kod Çöz</strong>, FT8
+Activity ve Filtreler kartları. Genişletmek veya daraltmak için
+kenardaki şeridi sürükleyin; çift tıklama otomatik genişliğe
+döndürür.</li>
+<li><strong>Mod ve bant düğmeleri</strong>: üstte veya sağda bir sütunda
+(<strong>Görünüm › Bantlar ve modlar sağda</strong>). <strong>Görünüm ›
+Mod ve bant düğmeleri…</strong> ile hangi düğmelerin gösterileceğini
+seçersiniz.</li>
+</ul>
+<h2 id="otomatik-duzen-ve-kucuk-ekranlar"><a name="otomatik-duzen-ve-kucuk-ekranlar"></a><span
+class="header-section-number">3.2</span> Otomatik düzen ve küçük
+ekranlar</h2>
+<p><strong>Görünüm › Ana pencere düzeni</strong> üç seçenek sunar:</p>
+<ul>
+<li><strong>Otomatik</strong>: NBMODES düzeni pencerenin genişliğine ve
+yüksekliğine göre seçer;</li>
+<li><strong>Tam yükseklikte Bant Aktivitesi</strong>: çözümler solda tam
+yükseklikte, komutlar sağda;</li>
+<li><strong>Klasik</strong>: WSJT-X düzeni.</li>
+</ul>
+<p>Seçilen düzen pencereye sığmazsa NBMODES sığan en yakın düzeni
+kullanır ve bunu loga yazar («Disposizione finestra» satırı).</p>
+<h3 id="kompakt-gorunum-yan-yana-iki-nbmodes"><a name="kompakt-gorunum-yan-yana-iki-nbmodes"></a><span
+class="header-section-number">3.2.1</span> Kompakt görünüm (yan yana iki
+NBMODES)</h3>
+<p><strong>Görünüm › Kompakt görünüm</strong> (Ctrl+Shift+P), 1920×1080
+bir ekranda iki NBMODES’u yan yana tutmak içindir, örneğin her telsize
+bir tane. Menü çubuğu ve düğmeler yerine tek bir satır vardır:</p>
+<ul>
+<li><strong>☰</strong> tüm menüleri açar (Ctrl+Shift+M ile de);</li>
+<li><strong>örnek adı</strong> (<code>-r</code> ile verilen, örneğin
+<code>nbmodes.exe -r "IC-9700"</code>) kendi renginde; renk aynı zamanda
+satırın üst kenarıdır ve <strong>Görünüm › Örnek rengi…</strong> ile
+değiştirilir;</li>
+<li><strong>Bant</strong> ve <strong>Mod</strong> açılır listeleri,
+ardından frekans, UTC saati, TX periyodu, ses seviyesi ve CAT
+durumu.</li>
+</ul>
+<p>Bant Aktivitesi solda tam yüksekliği alır; sağda RX Frekansı, komut
+kartı ve altında <strong>Multi Answer</strong> kalır (kapalıyken:
+<strong>Aç</strong> düğmeli küçük bir kart). Durum, Kuyruklar ve
+listeler ve Kod Çöz kartları, gösterge ve düğmeler kaybolur. WSPR’de
+kart sütunu kalır. Tam pencereye dönmek için Ctrl+Shift+P’ye tekrar
+basın.</p>
+<p>1600×900’den küçük ekranlarda <strong>Ayarlar › Genel ›
+Ekran</strong> içinde <strong>Küçük ekran</strong> öğesi vardır: daha
+ince düğmeler ve alanlar ve 8 punto MS Shell Dlg 2 yazı tipi.
+<strong>Otomatik</strong> ile program başlangıçta karar verir.</p>
+<h2 id="durum-karti"><a name="durum-karti"></a><span class="header-section-number">3.3</span>
+Durum kartı</h2>
+<p><strong>Durum</strong> kartı bir ızgarada şunları gösterir: telsiz ve
+CAT, TX, güç ve SWR, mevcut etkinlik, son yayın, Doppler, ağ, ses, RAM
+ve CPU kullanımı. Telsiz yanıt vermezse, ses 10 saniyeden uzun süre
+yoksa veya CAT yanıtları kaybederse uyarı açılır pencerede değil burada
+görünür.</p>
+<h2 id="saat-ve-periyot"><a name="saat-ve-periyot"></a><span class="header-section-number">3.4</span>
+Saat ve periyot</h2>
+<ul>
+<li>Büyük <strong>UTC saati</strong> NTP sunucusundan sapmayı da
+gösterir (varsayılan <code>pool.ntp.org</code>, sağ tuşla değiştirilir).
+±0,5 s’nin üzerinde kırmızı olur.</li>
+<li><strong>Periyot çubuğu</strong> sizin periyodunuzda yeşil, alışta
+gri ve yayında kırmızıdır.</li>
+<li><strong>TX 15/45</strong> (veya 00/30) kutusu dakikanın hangi
+yarısında yayın yaptığınızı söyler.</li>
+</ul>
+<h2 id="frekans-tiklamalar-ve-tekerlek"><a name="frekans-tiklamalar-ve-tekerlek"></a><span
+class="header-section-number">3.5</span> Frekans: tıklamalar ve
+tekerlek</h2>
+<p>Frekansta (QRG) şunları yapabilirsiniz:</p>
+<ul>
+<li>JTDX’teki gibi bir <strong>rakama sol tıklayarak</strong> onu
+azaltmak ve <strong>sağ tıklayarak</strong> artırmak;</li>
+<li>tıklamadan fare <strong>tekerleğini</strong> kullanmak: bir rakamın
+üzerinde o rakamı değiştirir, başka yerde ±1 kHz kaydırır. Frekans son
+adımdan 150 ms sonra telsize gider. Yayın sırasında tekerlek bir şey
+yapmaz.</li>
+</ul>
+<h1 id="ayarlar"><a name="ayarlar"></a><span class="header-section-number">4</span>
+Ayarlar</h1>
+<p><strong>Dosya › Ayarlar…</strong> veya <strong>F2</strong> ile
+açılır. Alış sırasında açarsanız açılma periyodun sonunu bekler: çözüm
+kaybetmezsiniz. Küçük ekranlarda pencere ekranın içinde kalır ve her
+sayfa kaydırılır.</p>
+<blockquote>
+<p><strong>Alanlarda tekerlek.</strong> Bir sayı kutusu veya açılır
+liste değerini tekerlekle <strong>yalnızca alana tıkladıktan
+sonra</strong> değiştirir. Tıklamadan tekerlek sayfayı kaydırır: hiçbir
+şey yanlışlıkla değişmez.</p>
+</blockquote>
+<h2 id="telsiz-cat"><a name="telsiz-cat"></a><span class="header-section-number">4.1</span>
+Telsiz (CAT)</h2>
+<ul>
+<li>Telsizi, portu ve hızı WSJT-X’teki gibi seçin. SDR telsizler için
+<strong>TCI</strong> vardır (ExpertSDR, SunSDR ve uyumlular), RX ve TX
+sesi yeniden başlatmadan TCI üzerinden.</li>
+<li><strong>CAT araması</strong>: hangi ayarları kullanacağınızı
+bilmiyorsanız otomatik arama portu, hızı, el sıkışmayı ve RTS’yi dener.
+Asla yayın yapmaz. Telsiz hata penceresinden de başlar.</li>
+<li><strong>Split</strong>: «Telsiz» veya «Taklit». ExpertSDR split’i
+kendiliğinden yeniden açarsa NBMODES onu tekrar kapatır.</li>
+<li><strong>Transverter kaydırmaları</strong>: <strong>Ayarlar ›
+Frekanslar</strong> içinde, her bant için ayrı RX ve TX kaydırmalarıyla
+(<em>Offset TX</em> sütunu; boş = RX ile aynı).</li>
+<li>Bir bant <strong>telsiz tarafından reddedilirse</strong> (örneğin
+yalnızca HF olan bir telsizde 144 MHz), hemen bir uyarı görünür ve
+frekans düzenlenebilir kalır.</li>
+<li><strong>Tek tük CI-V hataları</strong> (IC-7300 ve benzerleri):
+Hamlib kontrolü kapatmadan önce üç kez dener. Öneri: <em>CI-V
+Transceive</em> kapalı ve aynı CI-V portunda başka program yok.</li>
+</ul>
+<h3 id="ayni-telsizde-birden-fazla-program"><a name="ayni-telsizde-birden-fazla-program"></a><span
+class="header-section-number">4.1.1</span> Aynı telsizde birden fazla
+program</h3>
+<p>NBMODES diğer programlar için bir <strong>rigctld sunucusu</strong>
+(127.0.0.1:4532) ve bir <strong>TCI sunucusu</strong>
+(ws://127.0.0.1:41001) sunar: <strong>Araçlar › Diğer programlar için
+sunucular</strong>. Bu bir port bölücüden daha iyidir: NBMODES kendi CAT
+portunda başka bir programa ait yanıtlar görürse bunu Durum kartında
+söyler («CAT: missing replies»).</p>
+<h2 id="ses"><a name="ses"></a><span class="header-section-number">4.2</span> Ses</h2>
+<p>WSJT-X’teki gibi. Ayrıca Durum kartında bir giriş seviyesi göstergesi
+vardır ve ses yokluğunu bildirir. <strong>Vol RX</strong> ve <strong>Vol
+TX</strong> seviyeleri büyük düğmeler satırındadır; dB değeri elle
+yazılabilir.</p>
+<h2 id="genel-oto-sira"><a name="genel-oto-sira"></a><span class="header-section-number">4.3</span>
+Genel: oto sıra</h2>
+<ul>
+<li><strong>TX watchdog</strong>: müdahale olmadan geçen yayın
+dakikaları; sonunda TX durur. Aynı değer ana pencerede de vardır.</li>
+<li><strong>Tekrar, sonra CQ</strong>: aynı mesaj yanıtsız kaç kez
+gönderildikten sonra programın CQ’ya döneceği (varsayılan 4, 0 = asla).
+<em>Oto Sıra</em> açıkken geçerlidir; Multi Answer, Fox/Hound ve
+yarışmalarda geçerli değildir.</li>
+<li><strong>MS: şu süreden sonra vazgeç</strong>: meteor scatter
+rastgele QSO’larında (MSK144, FSK441, JTMS, ISCAT, JT6M), Auto açıkken,
+çağırdığınız istasyondan kaç dakika ping gelmezse programın CQ’ya
+döneceği (varsayılan 10, 0 = asla).</li>
+<li><strong>Log filtreleme</strong> (istasyon verilerinin altında):
+«Mevcut çağrı işaretini kullan» ve «Logu tarih/saatten itibaren
+filtrele». Yalnızca doğru QSO’ların «daha önce çalışılan» sayılmasını
+sağlar.</li>
+</ul>
+<h2 id="log-ve-lotw"><a name="log-ve-lotw"></a><span class="header-section-number">4.4</span> Log
+ve LoTW</h2>
+<p>LoTW kullanıcıları: bir çağrı işareti N günden daha kısa süre önce
+<strong>veya</strong> seçilen bir tarihten sonra yükleme yaptıysa LoTW
+kullanıcısı sayılır. Satır sonundaki LoTW işareti <strong>Görünüm ›
+Görünüm</strong> içinde açılır.</p>
+<h1 id="kod-cozme"><a name="kod-cozme"></a><span class="header-section-number">5</span> Kod
+çözme</h1>
+<h2 id="uc-adimda-ft8-ve-ft4"><a name="uc-adimda-ft8-ve-ft4"></a><span
+class="header-section-number">5.1</span> Üç adımda FT8 ve FT4</h2>
+<p>NBMODES her FT8 periyodunu üç anda çözer:</p>
+<ol style="list-style-type: decimal">
+<li>güçlü sinyalleri hemen görmek için yaklaşık 11,8 ve 13,5 s’de
+<strong>erken çözümler</strong>;</li>
+<li>oto sırayı yöneten, yaklaşık 14,7 s’de <strong>son
+çözüm</strong>;</li>
+<li><strong>geç aşama</strong> (<em>Kod Çöz › FT8/FT4 geç aşama (3. kod
+çözme: beta8, MSHV, Decodium)</em>): sonraki periyotta, ayrı bir
+süreçte, aynı ses beta8 kod çözücü, MSHV ve Decodium tarafından yeniden
+okunur. Böyle bulunan satırların açıklama sütununda <strong>(L)</strong>
+vardır ve yanlış çözümlere karşı bir filtreden geçerler (biçim,
+ALLCALL7/CALL3, son bir saatte duyulan çağrı işaretleri).</li>
+</ol>
+<p>Geç aşama <strong>otomatiktir</strong>: son çözüm geç gelirse veya PC
+sınırdaysa kendini kapatır, zamanında olunca yeniden açılır. Logdaki
+<code>FASE TARDIVA</code> satırları ne yaptığını anlatır. Testlerde
+FT8’de yaklaşık %4 daha fazla satır verdi.</p>
+<p>Geç satırlara diğerleri gibi tıklanabilir. Geç bir satır size bir
+yanıtsa ve periyodun başından itibaren <strong>3 saniye içinde</strong>
+gelirse (FT4’te 1,8 s), Multi Answer bu periyotta hemen yanıt verir.</p>
+<blockquote>
+<p>Windows 7’de Decodium başlamaz (Qt6 gerekir): geç aşama beta8 ve MSHV
+ile devam eder.</p>
+</blockquote>
+<h2 id="yavas-pcler-aday-listesini-seyreltme"><a name="yavas-pcler-aday-listesini-seyreltme"></a><span
+class="header-section-number">5.2</span> Yavaş PC’ler: aday listesini
+seyreltme</h2>
+<p>Kod çözme yetişemezse NBMODES onu adım adım hafifletir (<strong>Kod
+Çöz › PC gücü</strong>):</p>
+<ol style="list-style-type: decimal">
+<li>önce FT8 adaylarını satır kaybetmeden %60, %40 ve %25’e
+indirir;</li>
+<li>sonra yalnızca hâlâ gerekirse hassasiyeti ve döngüleri düşürür.</li>
+</ol>
+<p><strong>Aday listesini seyreltme (FT8): Otomatik</strong> ile her
+şeyi kendisi yapar; sabitleyebilir veya kapatabilirsiniz de. Logdaki
+<code>NBM decode load level</code> satırları hangi adımda olduğunuzu
+söyler.</p>
+<h2 id="kayma-144-mhzden-itibaren"><a name="kayma-144-mhzden-itibaren"></a><span
+class="header-section-number">5.3</span> Kayma (144 MHz’den
+itibaren)</h2>
+<p>VHF ve üstü bantlarda, DX (veya RX frekansınıza yakın bir sinyal)
+çözülemediğinde NBMODES ±5 Hz/s’ye kadar (Kod Çöz sekmesinde ±2 ile ±6
+arasında ayarlanabilir) <strong>doğrusal bir kayma</strong> arar,
+düzeltir ve yeniden dener. Böyle kurtarılan satırlar <strong>d</strong>
+ile biter. IZ6NNH’nin MadModem yöntemi.</p>
+<h2 id="a-priori-ap-cozumler-ve-a-priori-filtresi"><a name="a-priori-ap-cozumler-ve-a-priori-filtresi"></a><span
+class="header-section-number">5.4</span> A priori (AP) çözümler ve a
+priori filtresi</h2>
+<p>A priori çözümler (a1…a9, q1…q3 ile işaretli) en zayıf olanlardır ama
+hata riski en yüksek olanlar da onlardır. <strong>A priori
+filtresi</strong> (<strong>Görünüm › A priori
+karşılaştırması</strong>):</p>
+<ul>
+<li>eşikten zayıf AP çözümlerini (varsayılan −22 dB) bekletir ve
+yalnızca ALL.TXT’ye yazar;</li>
+<li>gönderici son 5 dakikada PSK Reporter’da etkinse
+<strong>[PSK]</strong>, aynı mesaj sonraki bir periyotta geri gelirse
+<strong>[RIP]</strong> işaretiyle gösterir;</li>
+<li>QSO yaptığınız istasyondan size gelen mesajları <strong>her zaman
+hemen gösterir</strong>.</li>
+</ul>
+<p>50 MHz ve üstünde filtre varsayılan olarak kapalıdır («50 MHz ve
+üstünde de» kutusu). Karşılaştırma penceresi istatistikleri gösterir ve
+bekletilen satırları elle göstermenize (<strong>[MAN]</strong> işareti,
+asla oto sıraya geçmez) veya oturum boyunca bir göndericiye güvenmenize
+izin verir.</p>
+<h2 id="gurultu-ve-parazit"><a name="gurultu-ve-parazit"></a><span
+class="header-section-number">5.5</span> Gürültü ve parazit</h2>
+<ul>
+<li><strong>NB2</strong> (FT8, «ile ve olmadan»): noise blanker ile bir
+geçiş ve onsuz bir geçiş.</li>
+<li><strong>AGC −60 dB</strong>: telsiz AGC’nin CAT ile değiştirilmesine
+izin vermiyorsa, banda göre ayarlanabilen bir yazılım RX zayıflatması
+vardır.</li>
+</ul>
+<h1 id="renkler-bildirimler-ve-filtreler"><a name="renkler-bildirimler-ve-filtreler"></a><span
+class="header-section-number">6</span> Renkler, bildirimler ve
+filtreler</h1>
+<h2 id="satir-renkleri"><a name="satir-renkleri"></a><span class="header-section-number">6.1</span>
+Satır renkleri</h2>
+<p>Renkler JTDX’teki gibidir: <strong>renk her zaman satırın tamamına
+uygulanır</strong>.</p>
+<ul>
+<li><strong>Metin</strong> mesaj türünü söyler: CQ siyah, size gelen
+mesajlar kırmızı ve kalın, DX’inizin başkalarıyla satırları gri.</li>
+<li><strong>Arka plan</strong> neyin yeni olduğunu söyler: DXCC, grid,
+önek, çağrı işareti, ayrıca «bantta» veya «bant grubunda».</li>
+<li><strong>Daha önce çalışılanlar</strong>: üstü çizili.</li>
+<li>«Harlequin» etkisinden kaçınmak için renkler yalnızca çalışılacak
+satırlarda (CQ, 73, sizi çağıranlar) kullanılır.</li>
+</ul>
+<p>Öncelik sırası ve renkler <strong>Ayarlar › Renkler</strong> içinde
+tüm bantlar için veya gruplara göre (HF, VHF, UHF, Up) değiştirilir.</p>
+<h2 id="bant-grubuna-gore-calisilan"><a name="bant-grubuna-gore-calisilan"></a><span
+class="header-section-number">6.2</span> Bant grubuna göre
+çalışılan</h2>
+<p>Filtreler kartında <strong>«Çalışılan = tüm bant grubu»</strong>:
+grubun bir bandında çalışılan çağrı işareti (HF 1,8–28 MHz veya 50 MHz
+ve üstü) hepsinde çalışılmış sayılır. 50 MHz ve üstünde bantta yeni bir
+DXCC veya grid yine çalışılacak olarak kalır.</p>
+<h2 id="bildirimler"><a name="bildirimler"></a><span class="header-section-number">6.3</span>
+Bildirimler</h2>
+<p><strong>Ayarlar › Bildirimler</strong> JTDX’in dört öğesini içerir:
+diğer standart mesajlar, RR73/73, ters metin ve arka plan ve
+<strong>işaretler</strong> (kırmızı/mavi, AP karakterini gizle).
+<strong>Sesli uyarılar</strong> bilerek kapalıdır.</p>
+<h2 id="filtreler"><a name="filtreler"></a><span class="header-section-number">6.4</span>
+Filtreler</h2>
+<ul>
+<li><strong>Araçlar › Filtreler: DXCC, gridler, kıtalar…</strong>: düğme
+olarak kıtalar, gösterilecek veya gizlenecek DXCC’ler ve gridler,
+«yalnızca yeniler» ve <strong>kıtamı gizle</strong> düğmesi (JTDX’teki
+gibi çağrı işaretinizden alınır). Filtrelenen satırlar ALL.TXT’de kalır;
+<strong>size gelen satırlar her zaman geçer</strong>.</li>
+<li><strong>Mesaj filtreleri</strong> (JTDX’teki gibi): serbest metni,
+yarışma ve telemetri mesajlarını gizler.</li>
+<li><strong>Yalnızca LoTW istasyonları</strong> ve <strong>LoTW
+kullanmayan istasyonları gizle</strong>.</li>
+<li><strong>UDP filtreleri</strong>: JTAlert, GridTracker ve
+benzerlerine yalnızca CQ’lar ve size gelen mesajlar gider, belirsiz
+çözümler asla gitmez.</li>
+</ul>
+<h1 id="qso-yapmak"><a name="qso-yapmak"></a><span class="header-section-number">7</span> QSO
+yapmak</h1>
+<h2 id="cift-tiklama-ve-ilk-mesaj"><a name="cift-tiklama-ve-ilk-mesaj"></a><span
+class="header-section-number">7.1</span> Çift tıklama ve ilk mesaj</h2>
+<p>Bir çözüme <strong>çift tıklama</strong> QSO’yu hazırlar.
+<strong>Tx1</strong> (çağrı işaretleri ve lokatör) ile veya doğrudan
+<strong>raporla</strong> (Tx2) başlamayı seçebilirsiniz. Bir satıra
+<strong>sağ tıklayarak</strong> yalnızca o QSO için «Lokatörle çağır
+(Tx1)» veya «Raporla çağır (Tx2)» seçersiniz.</p>
+<p>Birleşik veya standart dışı çağrı işaretlerinde Tx1 gereklidir.
+Fox/Hound’da çift tıklama karar verir; Multi Answer açıkken çift tıklama
+istasyonu kuyruğa ekler.</p>
+<h2 id="oto-sira"><a name="oto-sira"></a><span class="header-section-number">7.2</span> Oto
+sıra</h2>
+<ul>
+<li>WSJT-X’teki gibi çalışır, artı JTDX kuralı: çağırdığınız istasyon
+yanıt vermez ve son 2 dakikada çağırdığınız bir istasyon yanıt verirse
+oto sıra <strong>onu izler</strong> (logda <code>W2</code> satırları).
+Slotlu Multi Answer’da geçerli değildir.</li>
+<li>Çok geçse TX başlamaz: FT8’de periyodun başından itibaren 4,5 s
+içinde, FT4’te 1,8 s içinde. Bunun ötesinde kesilmiş mesaj artık
+çözülemez.</li>
+<li>QSO WSJT-X’teki gibi loglanır. Multi Answer ile aynı çağrı işareti
+10 dakika içinde iki kez loglanmaz.</li>
+</ul>
+<h2 id="aranan-ve-dxpedition"><a name="aranan-ve-dxpedition"></a><span
+class="header-section-number">7.3</span> Aranan ve DXpedition</h2>
+<p><strong>Aksesuarlar › FT8/FT4 › Aranan (WP) ve DXpedition
+listeleri…</strong>: çağrı işaretleri, önekler (<code>*</code> ile),
+DXCC varlıkları ve lokatörler. Eşleşen satırlar kendi rengini alır.
+Aranan bir istasyonla QSO logladığınızda listeden kendiliğinden
+çıkar.</p>
+<h1 id="multi-answer"><a name="multi-answer"></a><span class="header-section-number">8</span> Multi
+Answer</h1>
+<p><strong>Multi Answer</strong> (LZ2HV’nin MSHV’sinden) birden fazla
+istasyona yanıt verir: birbiri ardına veya WSJT-X Fox’u gibi
+<strong>eşzamanlı slotlarda</strong> birlikte. <strong>Aksesuarlar ›
+FT8/FT4 › Multi Answer</strong> ile açılır; seçenekler <strong>Multi
+Answer seçenekleri…</strong> içindedir.</p>
+<h2 id="kuyruk"><a name="kuyruk"></a><span class="header-section-number">8.1</span>
+Kuyruk</h2>
+<p>Sizi çağıran istasyonlar şöyle sıralanan bir kuyruğa girer:</p>
+<ol style="list-style-type: decimal">
+<li><strong>«Şimdi yanıtla»</strong> olan istasyonlar (bir satıra sağ
+tıklama);</li>
+<li><strong>QSO’nun ortasındaki</strong> istasyonlar (size zaten R+rapor
+veya RRR göndermiş olanlar);</li>
+<li>ardından seçiminize göre: yenilikler (DXCC, grid), en uzak, en güçlü
+veya geliş sırası.</li>
+</ol>
+<p>Zaten çalışılan istasyonlar atlanır. Satıra çift tıklama = kuyruğa
+ekle; Ctrl+tıklama = çıkar. Sizi çağırmayan bir istasyona tıklarsanız
+QSO Tx1’den başlar.</p>
+<h2 id="eszamanli-slotlar-ve-birlesik-mesajlar"><a name="eszamanli-slotlar-ve-birlesik-mesajlar"></a><span
+class="header-section-number">8.2</span> Eşzamanlı slotlar ve birleşik
+mesajlar</h2>
+<ul>
+<li>Birden fazla slotla sinyaller Fox’taki gibi 60 Hz arayla toplanır.
+İki istasyona yalnızca standart çağrı işaretleriyle
+<strong>SMSG</strong> birleşik mesajıyla («C1 RR73; C2 <BEN> rapor»)
+birlikte yanıt verilir.</li>
+<li>Birleşik veya standart dışı çağrı işaretleri WSJT-X’teki gibi
+<strong>&lt; &gt;</strong> arasında gönderilir.</li>
+<li>QSO sayısı slotlardan azsa <strong>boş bir slot CQ çağırır</strong>
+(MSHV’deki gibi).</li>
+<li>Slot ve kuyruk işaretleri spektrumda görünür.</li>
+</ul>
+<h2 id="sinirlar-ve-kilit-acma"><a name="sinirlar-ve-kilit-acma"></a><span
+class="header-section-number">8.3</span> Sınırlar ve kilit açma</h2>
+<p>Kilit açılmadan birden fazla slota yalnızca HF’de standart
+frekanslardan 4 kHz’den uzakta izin verilir. VHF’de (≥ 50 MHz), standart
+frekansların yakınında ve FT8 Activity ile <strong>1 slot</strong>
+vardır. <strong>Kilidi aç</strong> kutusu (MSHV-IC8TEM’deki gibi) bu
+sınırları kaldırır: dikkatli kullanın.</p>
+<h2 id="gec-asama-ve-multi-answer"><a name="gec-asama-ve-multi-answer"></a><span
+class="header-section-number">8.4</span> Geç aşama ve Multi Answer</h2>
+<ul>
+<li>Geç aşamanın 3 s içinde bulduğu bir çağrıya, kuyruk boşsa aynı
+periyotta hemen yanıt verilir.</li>
+<li>Geçmiş periyotların yavaş çözümleri <strong>her zaman</strong>
+sonraki periyot için <strong>kuyruğa gider</strong>.</li>
+<li>Multi Answer yalnızca TX’i Durdur, watchdog veya bir hata ile durur.
+Her seçim logdadır (<code>MULTI ANSWER</code> satırları).</li>
+</ul>
+<h1 id="av-wp"><a name="av-wp"></a><span class="header-section-number">9</span> Av WP+</h1>
+<p><strong>Av WP+</strong> (WSJT-Z çatallarından) ilginç istasyonları
+arar ve onları kendisi çağırır. QSO kartındaki <strong>Av WP+</strong>
+düğmesiyle açılır; ⚙ düğmesi seçenekleri açar.</p>
+<ul>
+<li><strong>Öncelik kuyruğu</strong>: satıra Ctrl+çift tıklama (satır
+sonunda ▶ n).</li>
+<li><strong>Sonrakinin seçimi</strong>: yeni DXCC, grid veya bant; SNR,
+LoTW, kıta («kıtamın dışında») veya «en uzak» ile; önce sizi PSK
+Reporter’da duyanlar (📶).</li>
+<li><strong>Pounce</strong>: bir istasyona en çok 8 çağrı, sonra devam
+eder; bantta asla aynı istasyona iki kez.</li>
+<li><strong>Oto CQ</strong>, <strong>Oto Yanıt</strong> (CQ’nuza yanıt
+veren kuyruktan hemen sonra gelir), dönüşümlü çalışma, QSO sınırı,
+TX’siz dinleme, hızlı RR73, hareketsizlikte durma.</li>
+</ul>
+<p>Av ve Multi Answer <strong>birlikte çalışmaz</strong>: birini açmak
+diğerini kapatır. FT8 Activity de Av’ı kapatır. Her seçim logdadır
+(<code>CACCIA</code> satırları).</p>
+<h1 id="carsamba-ft8-activity"><a name="carsamba-ft8-activity"></a><span
+class="header-section-number">10</span> Çarşamba FT8 Activity</h1>
+<p><strong>ft8activity.it</strong> akşamı için: <strong>Aksesuarlar ›
+FT8/FT4 › Wednesday FT8 Activity</strong>.</p>
+<ul>
+<li>Açarken <strong>akşamın başlangıç saatini</strong> seçin: daha
+önceki QSO’lar daha önce çalışılmış sayılmaz. Log değiştirilmez.</li>
+<li>Yalnızca bir slot, SMSG yok. Skor tablosu QSO’ları, çarpanları (4
+karakterli gridler) ve puanı sayar.</li>
+<li>Açıldığında NBMODES <strong>CALL3.TXT</strong>’yi kontrol eder ve
+tüm güncellemeleri (LoTW, CALL3, G7VRD’den eksik lokatörler) bir özetle
+başlatır.</li>
+<li>Bu bir çarşamba etkinliğidir: başlangıçta açıksa ama çarşamba
+değilse o gün kapalı kalır ve sonraki çarşamba kendiliğinden geri
+gelir.</li>
+<li><strong>FT8 Activity seçenekleri…</strong> içinde onu bir zaman
+penceresiyle sınırlayabilirsiniz: pencerenin sonunda (o gün için)
+kendiliğinden durur ve oturum özetini gösterir.</li>
+</ul>
+<h1 id="meteor-scatter"><a name="meteor-scatter"></a><span class="header-section-number">11</span>
+Meteor scatter</h1>
+<h2 id="msk144"><a name="msk144"></a><span class="header-section-number">11.1</span>
+MSK144</h2>
+<ul>
+<li><strong>Banda göre T/R periyodu</strong>: 2 m’de 30 s, 6 ve 4 m’de
+15 s (ayarlanabilir). <strong>Sh</strong> kısa mesajları varsayılan
+olarak kapalıdır. <strong>F Tol</strong> varsayılan olarak en
+yüksektedir (500 Hz).</li>
+<li><strong>Tüm pingler</strong>: MSHV’deki gibi her ping kendi
+SNR’siyle.</li>
+<li><strong>MSK144 çözücüleri</strong> (<em>Kod Çöz › MSK144
+çözücüleri</em>): <strong>Otomatik</strong> (varsayılan) hızlı PC’lerde
+WSJT-X ve MSHV’yi birlikte, yavaşlarda yalnızca MSHV’yi kullanır (2
+çekirdek veya daha az ya da WSJT-X çözücüsü zamanın %35’inden fazlası:
+logda «Decoder MSK144» satırı); WSJT-X + MSHV, yalnızca WSJT-X veya
+yalnızca MSHV de seçilebilir. İkisiyle birlikte, her ikisi de bulursa
+satırlar <strong>(W)</strong>, <strong>(M)</strong> veya
+<strong>(WM)</strong> ile işaretlenir. MSHV dB değerleri WSJT-X ölçeğine
+çevrilir.</li>
+<li><strong>WAV dosyaları</strong>: «Çözülenleri kaydet» ile tüm periyot
+değil, çözülen her ping için kısa bir WAV (0,5 s önce ve 1,5 s
+sonra).</li>
+<li><strong>ZAP ve NB2</strong>: pinglere dokunmadan sabit taşıyıcıları
+ve kısa darbeleri kaldırır.</li>
+<li>MS modlarında <strong>AGC kapalı olmalıdır</strong>: NBMODES bir
+pencereyle sorar ve mümkünse CAT ile kapatır.</li>
+</ul>
+<h2 id="ms-ekrani"><a name="ms-ekrani"></a><span class="header-section-number">11.2</span> MS
+ekranı</h2>
+<p>Meteor scatter modlarında (WSJT-X Fast Graph yerine) <strong>MS
+ekranı</strong> açılır:</p>
+<ul>
+<li>şelale ve güç eğrisiyle pinge yakınlaştırma ve tüm periyot;</li>
+<li>çözümlerde kırmızı çizgiler ve çözülmemiş olanlar dahil
+<strong>periyodun tüm pinglerinin listesi</strong> («—» olan gri satır):
+çözülmemiş bir pinge <strong>çift tıklama</strong> = onu çöz, sağ
+tıklama = dar veya çift pencere;</li>
+<li>listenin altında <strong>oturum istatistikleri</strong>: pingli
+periyotlar, bulunan ve çözülen pingler (%), satırlar, ortalama ve en
+uzun süre, en iyi sinyal;</li>
+<li>bir pinge <strong>sol tıklama</strong> = dar çözme, <strong>sağ
+tıklama</strong> = daha geniş çözme, her zaman en yüksek
+derinlikte;</li>
+<li><strong>Oto (sinir ağı)</strong> kutusu: küçük bir ağ meteorları,
+uçakları, kıvılcımları ve taşıyıcıları tanır ve CPU’nun küçük bir
+kısmıyla yeniden çözülecek bölgeleri kendisi seçer.</li>
+</ul>
+<h2 id="fsk441-jtms-iscat-jt6m-fsk315-ve-mskms"><a name="fsk441-jtms-iscat-jt6m-fsk315-ve-mskms"></a><span
+class="header-section-number">11.3</span> FSK441, JTMS, ISCAT, JT6M,
+FSK315 ve MSKMS</h2>
+<p>Bu modlar alışta ve yayında NBMODES içindeki <strong>MSHV
+çözücülerini ve üreteçlerini</strong> kullanır. Mod MS ekranında
+seçilir. Satırlar mod adıyla Bant Aktivitesi’ne ve ALL.TXT’ye gider.
+MSHV çözücüsü zaten tüm pingleri gösterir.</p>
+<h2 id="sicak-noktalar"><a name="sicak-noktalar"></a><span class="header-section-number">11.4</span>
+Sıcak noktalar</h2>
+<p>MS modu satırlarında MSHV’deki gibi <strong>sıcak nokta
+açıları</strong> A ve B (doğrudan azimut ± δ, AMS tablosu) görünür.</p>
+<h1 id="eme"><a name="eme"></a><span class="header-section-number">12</span> EME</h1>
+<ul>
+<li><strong>Q65 Pile-up</strong> (<em>Kod Çöz › Q65 Pile-up (EME
+DXpedition)</em>): Q65 kartında çağıranların listesi, tıklama = çağır, #
+= sizi aldı, çoklu FTOL.</li>
+<li><strong>EME penceresi…</strong> (<em>Aksesuarlar › EME</em>): sizin
+ve DX için Ay azimutu ve yüksekliğiyle VHF+ spot tablosu, Dgrd ve Ay
+ikisi için de görünür olduğunda ✓ işareti. Çift tıklama = DX
+çağrısı.</li>
+<li><strong>EME sohbetini aç (emechat.com)</strong>: harici tarayıcıda
+(Edge) açılır. Edge veya WebView2 sorun çıkarırsa <strong>Edge /
+WebView2’yi onar…</strong> kullanın.</li>
+<li><strong>EME gürültü sıcaklıkları…</strong>: Dgrd hesabında
+kullanılan, banda göre alıcı gürültü sıcaklığı.</li>
+</ul>
+<h1 id="vhf-tropo-ucaklar-sohbet-ve-rotor"><a name="vhf-tropo-ucaklar-sohbet-ve-rotor"></a><span
+class="header-section-number">13</span> VHF: tropo, uçaklar, sohbet ve
+rotor</h1>
+<h2 id="aircraft-scatter"><a name="aircraft-scatter"></a><span
+class="header-section-number">13.1</span> Aircraft scatter</h2>
+<p><strong>Aksesuarlar › Aircraft scatter</strong>: 144 MHz ve üstünde,
+DX lokatörüyle NBMODES uçak konumlarını okur (airplanes.live, yedek
+olarak OpenSky) ve bir uçak ortak hacmi geçtiğinde uyarır. Pencere
+uçağı, irtifayı (FL ve metre), pencerenin başlangıcını ve süresini ve
+Doppler’i gösterir. Seçenekler ufkunuzun altındaki ve geliş açısı çok
+yüksek olan uçakları dışlar; pencereleri KST ile DX’e
+gönderebilirsiniz.</p>
+<h2 id="kst-sohbeti"><a name="kst-sohbeti"></a><span class="header-section-number">13.2</span> KST
+sohbeti</h2>
+<p><strong>Aksesuarlar › Chat &amp; Cluster › KST sohbeti…</strong>: üç
+bölmeli ON4KST istemcisi (mesajlar, istasyonlar, yazma); her istasyonun
+mesafesi ve azimutu, bir uçak noktası (mor = şimdi, kırmızı = 3 dakika
+içinde) ve istasyon PSK Reporter’da doğrulanmışsa yeşil bir kare ile.
+Parola yalnızca Windows anahtar zincirinde kalır. 160/80 m’de Low Band
+odasını kullanır.</p>
+<h2 id="dx-cluster"><a name="dx-cluster"></a><span class="header-section-number">13.3</span> DX
+cluster</h2>
+<p><strong>Aksesuarlar › Chat &amp; Cluster › DX cluster…</strong>: bant
+ve mod filtreli pencere; tıklama = QSY ve DX çağrısı, çift tıklama =
+çağır. Bir çözüme sağ tıklayarak cluster’a veya DXSummit’e spot
+gönderebilirsiniz (her zaman onayla).</p>
+<h2 id="beni-kim-duyuyor-ve-tropoes-uyarisi"><a name="beni-kim-duyuyor-ve-tropoes-uyarisi"></a><span
+class="header-section-number">13.4</span> Beni kim duyuyor ve tropo/Es
+uyarısı</h2>
+<ul>
+<li><strong>Aksesuarlar › Pencereler › Beni kim duyuyor (PSK
+Reporter)…</strong>: son yarım saatin ülkesi, istasyonları, mesafesi,
+SNR’si ve azimutu.</li>
+<li><strong>Tropo/Es uyarısı</strong>: çözümleriniz 2 m’de 800 km’nin
+veya 6 m’de 1500 km’nin ötesinde mesafeler gösterirse NBMODES yön ve
+istasyonlarla uyarır. Yalnızca sizin çözümlerinizi kullanır, ağ
+kullanmaz.</li>
+</ul>
+<h2 id="rotor"><a name="rotor"></a><span class="header-section-number">13.5</span>
+Rotor</h2>
+<p><strong>Araçlar › Rotor (rotctld)…</strong>: Hamlib’in rotctld
+sunucusuyla bir çözüme çift tıklama anteni DX’e çevirir; DX lobun
+dışındayken bir uyarı söyler. Aircraft scatter için UDP üzerinden
+PstRotator da vardır (port 12040).</p>
+<h1 id="uydular-ve-crossband"><a name="uydular-ve-crossband"></a><span
+class="header-section-number">14</span> Uydular ve crossband</h1>
+<p><strong>Araçlar › Crossband RX/TX (uydular, split)…</strong> farklı
+bantlarda almak ve göndermek içindir:</p>
+<ul>
+<li><strong>QO-100</strong> (FT8/FT4, ters çevirmeyen);</li>
+<li><strong>RS-44</strong> (ters çeviren: uplink LSB’de gider);</li>
+<li><strong>160 m Asya</strong> (split 1840/1908 kHz);</li>
+<li><strong>özel bir çift</strong>.</li>
+</ul>
+<p>Nasıl çalışır:</p>
+<ol style="list-style-type: decimal">
+<li><strong>«Telsiz» veya «Taklit» Split Çalışma</strong> gerekir: RX ve
+TX telsize ayrı gider.</li>
+<li>Transverter, upconverter veya LNB osilatörleri <strong>Ayarlar ›
+Frekanslar</strong> içine girer: downlink bandında RX kaydırması, uplink
+bandında TX kaydırması.</li>
+<li>Çift yalnızca RX frekansı onun frekansına yakınken etkindir.
+Frekansın altında «⇄ TX … MHz» görünür (TX reddedilecekse turuncu).</li>
+<li><strong>Yayın asla otomatik değildir</strong> ve telsiz hesaplanan
+TX frekansında değilse veya uplink transponder dışındaysa
+reddedilir.</li>
+<li>QSO LoTW’nin istediği gibi loglanır: FREQ/BAND’de uplink,
+FREQ_RX/BAND_RX’te downlink, PROP_MODE SAT ve SAT_NAME.</li>
+</ol>
+<p><strong>RX düzeltmesi</strong> QO-100 LNB’sinin kaymasını telafi
+eder: beacon olması gereken yere düşene kadar ayarlayın.</p>
+<h1 id="sdr-ve-genis-bant-dinleme"><a name="sdr-ve-genis-bant-dinleme"></a><span
+class="header-section-number">15</span> SDR ve geniş bant dinleme</h1>
+<h2 id="sdr-kaynaklari"><a name="sdr-kaynaklari"></a><span class="header-section-number">15.1</span>
+SDR kaynakları</h2>
+<p><strong>Dosya › SDR alış kaynağı…</strong> telsiz sesinin yerine
+(veya yanına) bir SDR bağlar:</p>
+<ul>
+<li>ayrı kurulmuş SDRplay API’si ile <strong>SDRplay</strong> (RSP1 ve
+ailesi);</li>
+<li><strong>TCI I/Q</strong> (ExpertSDR, SunSDR);</li>
+<li>Icom DLL’i ile IC-7610 I/Q çıkışı dahil HDSDR için
+<strong>ExtIO</strong>;</li>
+<li><strong>Ağ üzerinden RTL-SDR (rtl_tcp)</strong>: adres ve seçenekler
+«Dosya veya DLL» alanında, örneğin
+<code>192.168.1.20:1234 gain=30 ppm=-2</code>; boş =
+127.0.0.1:1234;</li>
+<li>REST API ile <strong>SDRangel</strong>.</li>
+</ul>
+<p>NBMODES’un doğrudan kontrol etmediği SDR’ler SDRangel ile kontrol
+edilir.</p>
+<h3 id="cift-dinleme"><a name="cift-dinleme"></a><span class="header-section-number">15.1.1</span>
+Çift dinleme</h3>
+<p>Aynı I/Q akışından NBMODES <strong>iki frekansı birlikte</strong>
+dinleyebilir (örneğin 144,360’ta MSK144 ve 144,370’te FSK441), iki kod
+çözücü ve iki MS ekranıyla. Yayın hâlâ tektir, telsizden.</p>
+<h2 id="hf-genis-bant-dinleme"><a name="hf-genis-bant-dinleme"></a><span
+class="header-section-number">15.2</span> HF geniş bant dinleme</h2>
+<p><strong>Araçlar › HF geniş bant dinleme (SDR)…</strong>
+DXpedition’ların nerede çalıştığını bulmak için birçok kanalı birlikte
+çözer:</p>
+<ul>
+<li>frekansları virgülle ayırarak yazın, mod ile de
+(<code>14.074, 14.080 FT4, 14.090 FT8+FT4</code>), veya tüm dijital
+segment boyunca her 2,8 kHz’de bir kanal için <strong>Doldur</strong>’u
+kullanın;</li>
+<li>modlar FT8, FT4, FT2 veya karışık (FT8+FT4, FT8+FT4+FT2)
+olabilir;</li>
+<li><strong>Duyulan DX</strong> sekmesi yeni DXCC’leri vurgular;
+cluster’a veya DXSummit’e spotlar her zaman onay ister; PSK Reporter
+isteğe bağlıdır ve kapalıdır;</li>
+<li>küçük bir sinir ağı her kanalın spektrumuna bakar ve sinyal olanlara
+öncelik verir.</li>
+</ul>
+<p><strong>Kaç kanal?</strong> Eski bir PC’de (2 çekirdek, 4 GB): en
+fazla yaklaşık <strong>8 FT8 veya FT4 kanalı ya da 4 FT2 ya da 4
+FT8+FT4</strong>. Yeni bir PC’de: 20’ye kadar FT8 veya FT4 kanalı. PC
+yetişemezse durum satırı «N periyot atlandı» der.</p>
+<h1 id="log-ve-ag-hizmetleri"><a name="log-ve-ag-hizmetleri"></a><span
+class="header-section-number">16</span> Log ve ağ hizmetleri</h1>
+<ul>
+<li><strong>ADIF logu</strong>: WSJT-X’teki gibi. «Daha önce çalışılan»
+doğrudan ADIF logundan okunur.</li>
+<li><strong>QRZ Logbook ve Club Log</strong>: <em>Dosya › Log › Log
+yükleme (QRZ, Club Log)</em>. QSO bitince yüklenir; kimlik bilgileri
+anahtar zincirinde kalır; bir yükleme başarısız olursa kuyrukta
+kalır.</li>
+<li><strong>JTDX’ten seçenekler</strong> (varsayılan olarak kapalı): QSO
+yorumunda mesafe, çağrı işaretini kopyalayan çift tıklama, çıkışta boş
+DX Call ve Grid.</li>
+<li><strong>FT8 bant programı</strong>: her saat için bantlı 24 saatlik
+bir UTC tablosu; değişiklik asla TX veya QSO sırasında olmaz.</li>
+<li><strong>CALL3.TXT ve LoTW</strong>: <em>Dosya › Listeler ve
+veritabanları</em> CALL3.TXT’yi ve LoTW listesini günlük olarak da
+günceller ve eksik lokatörleri G7VRD’den doldurur.</li>
+<li><strong>Değişen lokatörler</strong>: bir istasyon en az 3 periyot
+boyunca 2 farklı dakikada CALL3’ten farklı bir lokatör gönderirse
+NBMODES onu günceller. Küçük bir ağ gerçek sonuçlardan öğrenir ve
+yalnızca daha katı olabilir.</li>
+</ul>
+<h1 id="kontrol-araclari"><a name="kontrol-araclari"></a><span class="header-section-number">17</span>
+Kontrol araçları</h1>
+<h2 id="ayrintili-log"><a name="ayrintili-log"></a><span class="header-section-number">17.1</span>
+Ayrıntılı log</h2>
+<p>Her test sürümü ayrıntılı logu <code>NBMODES-verbose.log</code> veri
+klasörüne (<code>%LOCALAPPDATA%\NBMODES-IC8TEM</code>)
+<strong>UTC</strong> zamanıyla yazar. PC özelliklerini, her çözümü, her
+oto sıra, Multi Answer, Av ve geç aşama seçimini, değiştirilen her
+seçeneği (önce → sonra) ve kaynak ölçümlerini içerir. Bir şey ters
+gittiğinde gönderilecek ilk şeydir.</p>
+<h2 id="sorun-bildir"><a name="sorun-bildir"></a><span class="header-section-number">17.2</span>
+Sorun bildir</h2>
+<p><strong>Yardım › Sorun bildir…</strong> IC8TEM’e göndermek için
+ayrıntılı log, ALL.TXT ve ekran görüntüleriyle bir zip hazırlar.</p>
+<h2 id="kaynaklar"><a name="kaynaklar"></a><span class="header-section-number">17.3</span>
+Kaynaklar</h2>
+<p><strong>Yardım › Kaynaklar (RAM ve CPU)…</strong> her sürecin RAM ve
+CPU’sunu PC’nin yüzdesi olarak gösterir. %30’un üzerinde (60 s ortalama)
+bir uyarı başlar. Aynı ölçümler her 5 dakikada bir logdadır
+(<code>RISORSE</code> satırları).</p>
+<h2 id="otomatik-guncellemeler"><a name="otomatik-guncellemeler"></a><span
+class="header-section-number">17.4</span> Otomatik güncellemeler</h2>
+<p><strong>Yardım › Otomatik güncellemeler…</strong>: NBMODES GitHub’ı
+her 30 dakikada bir kontrol eder (bir ağ hatasından sonra bir saat sonra
+yeniden dener) ve yeni sürümü sessizce indirir. Yalnızca istasyon
+boştayken kurulur: TX yok, TX Etkinleştir kapalı ve en az 2 dakika
+boyunca açık pencere yok. Ardından NBMODES aynı telsizle yeniden
+başlar.</p>
+<h2 id="ft8-kod-cozucu-karsilastirmasi"><a name="ft8-kod-cozucu-karsilastirmasi"></a><span
+class="header-section-number">17.5</span> FT8 kod çözücü
+karşılaştırması</h2>
+<p><strong>Görünüm › FT8 kod çözücü karşılaştırması…</strong> her FT8
+periyodu için her çözümün nereden geldiğini gösterir:</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Sütun</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>UTC tarih ve saat, bant, MHz, mod</td>
+<td>periyot</td>
+</tr>
+<tr class="even">
+<td>Kod çözücü</td>
+<td><em>beta8</em> (tek iş parçacıklı) veya <em>çok iş
+parçacıklı</em></td>
+</tr>
+<tr class="odd">
+<td>Toplam</td>
+<td>periyodun tüm satırları</td>
+</tr>
+<tr class="even">
+<td>b8 geçiş 1, 2, 3 ve b8 toplam</td>
+<td>WSJT-X 3.3.0-beta8 FT8 kod çözücüsünün üç geçişi</td>
+</tr>
+<tr class="odd">
+<td>SD</td>
+<td>çok iş parçacıklı kod çözücünün SD kod çözücüsü</td>
+</tr>
+<tr class="even">
+<td>superldpc</td>
+<td>BP ve OSD yetmediğinde Decodium’un LDPC’si</td>
+</tr>
+<tr class="odd">
+<td>BP+OSD</td>
+<td>çok iş parçacıklı kod çözücünün normal LDPC’si</td>
+</tr>
+<tr class="even">
+<td>FT8S</td>
+<td>çok iş parçacıklı kod çözücünün FT8S kod çözücüsü</td>
+</tr>
+<tr class="odd">
+<td>Diğer</td>
+<td>kayma kurtarma, NB2, a7, a8</td>
+</tr>
+</tbody>
+</table>
+<p>beta8 geçişleri yalnızca tek iş parçacıklı kod çözücüde vardır; SD,
+superldpc, BP+OSD ve FT8S yalnızca çok iş parçacıklıda. Toplamlar
+pencerenin altındadır. Aynı veriler
+<strong>NBMODES-decoder-benchmark.csv</strong> dosyasına (ALL.TXT’nin
+yanında, Excel veya LibreOffice ile açılır) ve ayrıntılı loga
+(<code>BENCHMARK DECODER</code> satırları) gider. Geç aşama çözümleri
+burada sayılmaz: kendi <code>FASE TARDIVA</code> satırları vardır.</p>
+<h2 id="paralel-jtdx"><a name="paralel-jtdx"></a><span class="header-section-number">17.6</span>
+Paralel JTDX</h2>
+<p><strong>Araçlar › Testler ve karşılaştırmalar › Paralel JTDX
+(karşılaştırma)</strong>: JTDX’i aynı ses üzerinde CAT ve PTT olmadan
+açar ve çözümleri periyot periyot karşılaştırır. Kapatınca her şey
+eskisi gibi olur.</p>
+<h1 id="sik-karsilasilan-sorunlar"><a name="sik-karsilasilan-sorunlar"></a><span
+class="header-section-number">18</span> Sık karşılaşılan sorunlar</h1>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Belirti</th>
+<th>Ne kontrol edilmeli</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Çözüm yok</td>
+<td>Durum kartı: ses var mı? Kırmızı saat? (NTP sapması 0,5 s’nin
+üzerinde)</td>
+</tr>
+<tr class="even">
+<td>Geç çözümler, kaybolan periyotlar</td>
+<td><em>Kod Çöz › PC gücü</em>: aday seyreltmeyi Otomatik’te bırakın;
+diğer programları kapatın; <code>NBM decode load level</code>
+satırlarına bakın</td>
+</tr>
+<tr class="odd">
+<td>«CAT: missing replies»</td>
+<td>Başka bir program aynı CAT portunu kullanıyor: onu NBMODES rigctld
+sunucusuna bağlayın</td>
+</tr>
+<tr class="even">
+<td>TX başlamıyor</td>
+<td>Watchdog doldu mu? Periyotta çok mu geç (FT8’de 4,5 s’nin ötesinde)?
+Split olmadan crossband etkin mi?</td>
+</tr>
+<tr class="odd">
+<td>Bant telsiz tarafından reddedildi</td>
+<td>Telsizde o bant yok: başka bir frekans veya transverter seçin</td>
+</tr>
+<tr class="even">
+<td>AP satırları geç görünüyor</td>
+<td>A priori filtresidir: onayı bekleyin veya karşılaştırmada eşiği
+düşürün</td>
+</tr>
+<tr class="odd">
+<td>Pencere ekrana sığmıyor</td>
+<td><em>Görünüm › Ana pencere düzeni › Otomatik</em> ve 1600×900’ün
+altında <em>Küçük ekran</em></td>
+</tr>
+<tr class="even">
+<td>Program kapanıyor veya donuyor</td>
+<td><em>Yardım › Sorun bildir…</em> ve zip’i gönderin</td>
+</tr>
+</tbody>
+</table>
+<h1 id="yararli-kisayollar"><a name="yararli-kisayollar"></a><span
+class="header-section-number">19</span> Yararlı kısayollar</h1>
+<table>
+<thead>
+<tr class="header">
+<th>Tuş</th>
+<th>İşlem</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F1</td>
+<td>Çevrimiçi WSJT-X kullanım kılavuzu</td>
+</tr>
+<tr class="even">
+<td>F2</td>
+<td>Ayarlar</td>
+</tr>
+<tr class="odd">
+<td>F3</td>
+<td>Klavye kısayolları</td>
+</tr>
+<tr class="even">
+<td>Esc</td>
+<td>TX’i durdur</td>
+</tr>
+<tr class="odd">
+<td>Alt+F1…F6</td>
+<td>TX’i etkinleştir ve Tx1…Tx6 gönder</td>
+</tr>
+<tr class="even">
+<td>Ctrl+Shift+P</td>
+<td>Kompakt görünüm</td>
+</tr>
+</tbody>
+</table>
+<p>Tam liste <strong>Yardım › Klavye kısayolları</strong> ve
+<strong>Yardım › Özel fare komutları</strong> içindedir.</p>
+<h1 id="tesekkurler"><a name="tesekkurler"></a><span class="header-section-number">20</span>
+Teşekkürler</h1>
+<p>NBMODES-IC8TEM, <strong>IC8TEM</strong> tarafından yazılmış özgür bir
+yazılımdır (GPL-3.0) ve şunlara dayanır:</p>
+<ul>
+<li>K1JT, K9AN, G4WJS ve WSJT ekibinin <strong>WSJT-X</strong>’i;</li>
+<li><strong>JTDX</strong> (renkler, filtreler, oto sıra,
+çeviriler);</li>
+<li>LZ2HV’nin <strong>MSHV</strong>’si (Multi Answer, meteor scatter
+modları, FT8/FT4 kod çözücüleri);</li>
+<li><strong>Decodium</strong> (geç aşamanın üçüncü kod çözücüsü);</li>
+<li><strong>WSJT-Z</strong> ve çatalları (Av WP+);</li>
+<li><strong>VU2CPL</strong> (ortak taban için fikirler);</li>
+<li>IZ6NNH’nin <strong>MadModem</strong>’i (kayma kurtarma).</li>
+</ul>
+<p><strong>Beta test kullanıcılarına</strong> özel teşekkürler:</p>
+<ul>
+<li><strong>Pierluigi, IK0NHT</strong></li>
+<li><strong>Fabio, IZ7NLJ</strong></li>
+<li><strong>Davide, IU2SLB</strong></li>
+</ul>
+<p>ve test sürümlerini deneyen ve loglarını gönderen tüm radyo
+amatörlerine.</p>
+</body>
+</html>
