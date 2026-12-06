@@ -1362,14 +1362,15 @@ private:
   };
   void nbmMaSetup ();
   void nbmMaSet (bool on);
-  void nbmMaCollect (DecodedText const&);
+  void nbmMaCollect (DecodedText const&, bool stale = false);   // stale (6/12): riga lenta di un periodo superato, solo coda
+  void nbmMaServeInPeriod (QString const& linePeriod, QString const& call);   // 6/12: entro 3 s, coda vuota
   bool nbmMaEnqueueClicked (DecodedText const&);   // clic manuale su un segnale -> in coda MA (come MSHV MAP)
   void nbmMaReplyTo (NbmMaEntry const& e);           // 6/12: risposta seriale (Tx1 se cliccato e non mi chiamava)
   void nbmMaAnswerNow (int row, QString const& how);   // 6/12: «rispondi subito» (tacca o doppio clic nell'elenco)
   bool nbmMaComplete ();               // true se ha gia' deciso la prossima trasmissione
   void nbmMaQsoLogged (QString const& call);
   void nbmMaDropFromTx (QString const& call);   // tacca/coda: via subito i messaggi per quel nominativo
-  void nbmMaTxStarted ();
+  void nbmMaTxStarted (qint64 atMs = -1);
   void nbmMaRefresh ();
   bool m_nbmMaOn {false};
   // D9 fase tardiva FT8

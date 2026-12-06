@@ -5,6 +5,7 @@
 #include "NbmLazyAlloc.hpp"
 #include "NbmCall3.hpp"
 #include "NbmG7.hpp"
+#include "NbmMaLogic.hpp"
 #include "NbmGpu.hpp"
 #include "NbmTheme.hpp"
 #include "NbmStrips.hpp"
@@ -3984,11 +3985,16 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
         && Radio::base_callsign (w.value (1).remove ('<').remove ('>')) == dx;
       if (lateForMyQso) LOG_INFO ("FASE TARDIVA: riga per il QSO in corso, guida la sequenza: " << decodedtext.message ().toStdString ());
       if (lateForMyQso) nbmRepeatNoteDecode (decodedtext.message ());   // risposta del DX: ripetizioni da capo
-      // IC8TEM-Claude (4/12, IC8TEM: «ok», passare alla MA quello che trova la fase tardiva): solo se la riga e'
-      // del periodo che la MA ha appena elaborato (se e' gia' arrivato il periodo dopo, cambierebbe il periodo sbagliato)
-      if (m_nbmMaOn && (m_mode == "FT8" || m_mode == "FT4")
-          && decodedtext.string ().left (6).trimmed () == m_nbmMaPeriod)
-        nbmMaCollect (decodedtext);
+      // IC8TEM-Claude (4/12, IC8TEM: «ok», passare alla MA quello che trova la fase tardiva). La riga del periodo che la
+      // MA ha appena elaborato vale in pieno; 6/12 (IC8TEM: «le decodifiche lente puoi inserirle in coda sempre»): quella
+      // di un periodo gia' superato (fonte lenta) va solo in coda, senza cambiare il periodo della MA (prima si scartava)
+      // Revisione: «gia' superato» vuol dire piu' vecchio, non diverso: se la decodifica normale del periodo non ha
+      // trovato niente (banda tranquilla) m_nbmMaPeriod e' rimasto indietro e la riga del periodo appena finito vale in pieno
+      if (m_nbmMaOn && (m_mode == "FT8" || m_mode == "FT4"))
+        {
+          auto const linePeriod = decodedtext.string ().left (6).trimmed ();
+          nbmMaCollect (decodedtext, nbm::ma::lateLineStale (QDateTime::currentMSecsSinceEpoch (), m_TRperiod, linePeriod, m_nbmMaPeriod));
+        }
     }
   if (!m_nbmSecondChannelLine || lateForMyQso)
     auto_sequence (decodedtext, ui->sbFtol->value (), std::numeric_limits<unsigned>::max ());

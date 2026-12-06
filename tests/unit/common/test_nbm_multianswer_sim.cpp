@@ -390,6 +390,38 @@ private slots:
               (QStringList {"OZ99X <IC8TEM> RR73", "JF4GRK IC8TEM -16"}));
   }
 
+  // IC8TEM-Claude (6/12, IC8TEM: «entro 3 secondi ... inserire in chiamata sul periodo»; log 11:30:02 DK1ZB)
+  void answerInPeriodWithin3s ()
+  {
+    auto const ms = [] (QString const& iso) {
+      auto t = QDateTime::fromString (iso, Qt::ISODateWithMs);
+      t.setTimeSpec (Qt::UTC);
+      return t.toMSecsSinceEpoch ();
+    };
+    // DK1ZB ha chiamato nel periodo 112945, trovato a 11:30:02.19: si risponde nel periodo 113000
+    QVERIFY (nbm::ma::answerInPeriod (ms ("2026-12-06T11:30:02.190"), 15.0, QString {"112945"}, 3.0));
+    // oltre i 3 s no
+    QVERIFY (!nbm::ma::answerInPeriod (ms ("2026-12-06T11:30:03.300"), 15.0, QString {"112945"}, 3.0));
+    // riga di due periodi prima (fonte lenta): no, va solo in coda
+    QVERIFY (!nbm::ma::answerInPeriod (ms ("2026-12-06T11:30:17.000"), 15.0, QString {"112945"}, 3.0));
+    // FT4 (7,5 s) con il limite decodificabile di 1,8 s
+    QVERIFY (nbm::ma::answerInPeriod (ms ("2026-12-06T11:30:08.900"), 7.5, QString {"113000"}, 1.8));
+    QVERIFY (!nbm::ma::answerInPeriod (ms ("2026-12-06T11:30:09.400"), 7.5, QString {"113000"}, 1.8));
+    // a cavallo della mezzanotte UTC
+    QVERIFY (nbm::ma::answerInPeriod (ms ("2026-12-07T00:00:01.000"), 15.0, QString {"235945"}, 3.0));
+    QVERIFY (!nbm::ma::answerInPeriod (ms ("2026-12-06T11:30:01.000"), 15.0, QString {}, 3.0));
+
+    // riga tardiva gia' superata o no
+    // banda tranquilla: la MA e' ancora al periodo di due fa, la riga del periodo appena finito vale in pieno
+    QVERIFY (!nbm::ma::lateLineStale (ms ("2026-12-06T11:30:02.000"), 15.0, QString {"112945"}, QString {"112930"}));
+    // stesso periodo della MA: non superata
+    QVERIFY (!nbm::ma::lateLineStale (ms ("2026-12-06T11:30:02.000"), 15.0, QString {"112945"}, QString {"112945"}));
+    // due periodi prima: superata
+    QVERIFY (nbm::ma::lateLineStale (ms ("2026-12-06T11:30:17.000"), 15.0, QString {"112945"}, QString {"112930"}));
+    // FT8, passata anticipata del periodo 113000 gia' fatta a 11:30:12: la riga lenta di 112945 non la riporta indietro
+    QVERIFY (nbm::ma::lateLineStale (ms ("2026-12-06T11:30:13.000"), 15.0, QString {"112945"}, QString {"113000"}));
+  }
+
   void lateReportAnswersTx1 ()
   {
     Slot sl; sl.call = "JA1AAA"; sl.tx1 = true; sl.sent = "-10";

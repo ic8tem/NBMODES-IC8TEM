@@ -68,10 +68,13 @@ void MainWindow::nbmMaSet (bool on)
   nbmMaRefresh ();
 }
 
-void MainWindow::nbmMaCollect (DecodedText const& d)
+// stale (6/12, IC8TEM: «le decodifiche lente puoi inserirle in coda sempre»): riga tardiva di un periodo che la MA ha
+// gia' superato (fonte lenta finita dopo la decodifica del periodo seguente). Prima si scartava; ora va solo in coda:
+// non cambia il periodo della MA, ne' gli slot, ne' le risposte del periodo (m_nbmMaSlotRx, m_nbmMaToMe)
+void MainWindow::nbmMaCollect (DecodedText const& d, bool stale)
 {
   auto const period = d.string ().left (6).trimmed ();
-  if (period != m_nbmMaPeriod)
+  if (!stale && period != m_nbmMaPeriod)
     {
       m_nbmMaPeriod = period;
       m_nbmMaToMe.clear ();
@@ -81,7 +84,7 @@ void MainWindow::nbmMaCollect (DecodedText const& d)
   // IC8TEM-Claude (4/12, collaudo 15 m: «IC8TEM KP3H +13 ?» ignorato, poi risposto dall'auto-sequenza normale):
   // le decodifiche a bassa fiducia indirizzate esattamente al mio nominativo si accettano con la MA attiva
   // (l'auto-sequenza standard le usa gia'); senza MA restano fuori come prima
-  if (d.isLowConfidence () && !m_nbmMaOn) return;
+  if (d.isLowConfidence () && (!m_nbmMaOn || stale)) return;
   auto const w = d.message ().trimmed ().split (' ', Qt::SkipEmptyParts);
   if (w.size () < 2) return;
   auto const my = m_config.my_callsign ();
@@ -99,6 +102,7 @@ void MainWindow::nbmMaCollect (DecodedText const& d)
   bool inSlot = false;
   for (auto const& sl : m_nbmMaSlots)
     if (sl.call == sender) inSlot = true;
+  if (inSlot && stale) return;   // uno slot avanza solo con le righe del periodo in corso
   if (!d.isLowConfidence () || (inSlot && !m_nbmMaSlotRx.contains (sender))) m_nbmMaSlotRx.insert (sender, w.value (2));
   // IC8TEM-Claude (4/12, log 12:48:49 «IC8TEM WB3BBG R-04» trovato solo dalla fase tardiva, 4,9 s dopo l'inizio
   // della mia TX: lo slot ripeteva -08 un periodo in piu'). Una riga tardiva sicura per uno slot lo fa avanzare
@@ -134,12 +138,12 @@ void MainWindow::nbmMaCollect (DecodedText const& d)
   // (o nello slot) come tutti; se l'avevo gia' registrato ci pensa nbmMaMultiStep (riparte dall'RR73).
   if (sender == m_hisCall || sender == m_nbmMaTarget)
     {
-      m_nbmMaHeardTarget = true;
+      if (!stale) m_nbmMaHeardTarget = true;
       if (nbmMaSlotsEffective () <= 1) return;
     }
   if (m_nbmMaIgnored.contains (Radio::base_callsign (sender))) return;   // tolto dall'operatore (tasto destro)
   if (w.size () >= 3 && isSignoff (w[2])) return;   // chi chiude un QSO non va seguito ne' messo in coda
-  m_nbmMaToMe.insert (sender, d.string ());
+  if (!stale) m_nbmMaToMe.insert (sender, d.string ());
   if (!m_nbmMaOn) return;
   // in coda: chi mi chiama (locatore o rapporto), con le novita' e la distanza
   NbmMaEntry e;
@@ -177,10 +181,50 @@ void MainWindow::nbmMaCollect (DecodedText const& d)
       nbmMaRefresh ();
       return;
     }
+  bool const queueWasEmpty = m_nbmMaQueue.isEmpty ();
   m_nbmMaQueue << e;
   LOG_INFO ("MULTI ANSWER in coda " << sender.toStdString () << " " << e.snr << " dB " << e.hz << " Hz "
-            << e.km << " km " << e.tag.toStdString () << " (" << m_nbmMaQueue.size () << ")");
+            << e.km << " km " << e.tag.toStdString () << " (" << m_nbmMaQueue.size () << ")"
+            << (stale ? " (riga lenta di un periodo gia' passato)" : ""));
   nbmMaRefresh ();
+  // le righe delle passate normali le serve nbmMaComplete a fine passata; quelle della fase tardiva arrivano dopo
+  if (queueWasEmpty && m_nbmLateLine && !stale) nbmMaServeInPeriod (period, sender);
+}
+
+// IC8TEM-Claude (6/12, IC8TEM: «se entro 3 secondi prelevi una decodifica in multianswer la puoi inserire in chiamata
+// sul periodo, se hai la coda vuota»; log 11:30:02 DK1ZB: trovato dalla fase tardiva a 2,2 s, servito un periodo dopo).
+// Coda vuota e nessun QSO in corso (la MA sta facendo CQ): entro 3 s dall'inizio del periodo (FT4 1,8 s, il massimo
+// decodificabile) la chiamata si serve subito; la TX gia' in aria riparte col messaggio nuovo (Modulator: salta la
+// parte gia' passata). Stesse regole di «rispondi subito»: mai dopo Halt, watchdog o errore.
+void MainWindow::nbmMaServeInPeriod (QString const& linePeriod, QString const& call)
+{
+  if (!m_nbmMaOn || (m_mode != "FT8" && m_mode != "FT4")) return;
+  if (!m_auto && (m_tx_watchdog || m_nbmMaHalt)) return;
+  double const limitS = std::min (3.0, nbmTxLateLimitS ());
+  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+  if (!nbm::ma::answerInPeriod (now, m_TRperiod, linePeriod, limitS)) return;
+  if (nbmMaSlotsEffective () > 1)
+    {
+      // nessuno slot occupato (si fa CQ): niente da chiudere o da contare, il passo si puo' fare anche se la passata
+      // normale del periodo non aveva trovato niente (banda tranquilla)
+      if (nbm::ma::busySlots (m_nbmMaSlots, m_nbmMaPeriod) > 0) return;
+      LOG_INFO ("MULTI ANSWER " << call.toStdString () << " trovato a " << QString::number ((now % qint64 (m_TRperiod * 1000.0)) / 1000.0, 'f', 1).toStdString ()
+                << " s dall'inizio del periodo, coda vuota: lo servo in questo periodo");
+      nbmMaMultiStep ();
+      return;
+    }
+  if (!m_nbmMaTarget.isEmpty () || m_QSOProgress != CALLING) return;   // seriale: solo dal CQ
+  LOG_INFO ("MULTI ANSWER " << call.toStdString () << " trovato a " << QString::number ((now % qint64 (m_TRperiod * 1000.0)) / 1000.0, 'f', 1).toStdString ()
+            << " s dall'inizio del periodo, coda vuota: gli rispondo in questo periodo");
+  nbmMaComplete ();
+  // revisione: la TX ripartita a meta' (m_restart) non passa da nbmMaTxStarted: la si conta qui come prova verso il
+  // bersaglio (inizio del periodo), altrimenti il bersaglio avrebbe una TX in piu' e W2 non vedrebbe la chiamata
+  // (stesse condizioni di nbmMaTxStarted: niente Tune, Tx1..Tx3 davvero verso il bersaglio)
+  if (m_transmitting)
+    {
+      qint64 const per = qint64 (m_TRperiod * 1000.0 + 0.5);
+      nbmMaTxStarted (per > 0 ? now / per * per : now);
+    }
 }
 
 // IC8TEM-Claude (3/12, richiesto da IC8TEM: "consentito anche in mshv"): clic manuale per la coda.
@@ -324,9 +368,10 @@ void MainWindow::nbmMaReplyTo (NbmMaEntry const& e)
   if (restoreTx1) ui->tx1->setEnabled (elide_tx1_not_allowed () || m_tx1_enabled_preference);
 }
 
-void MainWindow::nbmMaTxStarted ()
+void MainWindow::nbmMaTxStarted (qint64 atMs)
 {
-  if (!m_hisCall.isEmpty () && m_ntx >= 1 && m_ntx <= 3)
+  // atMs: inizio della TX quando non e' adesso (TX ripartita a periodo iniziato da nbmMaServeInPeriod)
+  if (!m_tune && !m_hisCall.isEmpty () && m_ntx >= 1 && m_ntx <= 3)
     m_nbmMaRecent.insert (m_hisCall, QDateTime::currentMSecsSinceEpoch ());
   // IC8TEM-Claude (4/12, log IK0NHT): una prova = una TX (Tx1..Tx3) partita davvero verso il bersaglio,
   // non un periodo di decodifica: con la TX ferma o l'auto spento non si consumano prove.
@@ -337,7 +382,7 @@ void MainWindow::nbmMaTxStarted ()
       // IC8TEM-Claude (4/12, revisione): si ricordano prima e ultima TX non contate, cosi' una TX si conta
       // solo dopo che il periodo della risposta e' stato decodificato (sui PC lenti la decodifica del
       // periodo precedente finisce DOPO l'inizio della TX successiva)
-      auto const t = QDateTime::currentMSecsSinceEpoch ();
+      auto const t = atMs >= 0 ? atMs : QDateTime::currentMSecsSinceEpoch ();
       if (m_nbmMaTxTo != m_nbmMaTarget) m_nbmMaTxFirstMs = t;
       m_nbmMaTxLastMs = t;
       m_nbmMaTxTo = m_nbmMaTarget;

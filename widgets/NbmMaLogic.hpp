@@ -7,6 +7,7 @@
 #ifndef NBM_MA_LOGIC_HPP
 #define NBM_MA_LOGIC_HPP
 
+#include <QDateTime>
 #include <QHash>
 #include <QList>
 #include <QRegularExpression>
@@ -331,6 +332,31 @@ namespace nbm
           else msgs << calls77 (sl.call, my, false) + QLatin1Char (' ') + (sl.rFirst ? QStringLiteral ("R") : QString {}) + sl.sent;
         }
       return msgs;
+    }
+
+    // IC8TEM-Claude (6/12, IC8TEM: «se entro 3 secondi prelevi una decodifica in multianswer la puoi inserire in
+    // chiamata sul periodo, se hai la coda vuota»; log 11:30:02 DK1ZB trovato dalla fase tardiva a 2,2 s e servito
+    // solo un periodo dopo): una riga raccolta a periodo iniziato si serve subito (onda rifatta a TX in corso) solo se
+    // e' del periodo appena prima di quello attuale (quello a cui si risponde adesso) e siamo entro limitS secondi
+    inline bool answerInPeriod (qint64 nowMs, double trPeriodS, QString const& linePeriod, double limitS)
+    {
+      qint64 const per = qint64 (trPeriodS * 1000.0 + 0.5);
+      if (per <= 0 || linePeriod.size () < 6) return false;
+      qint64 const start = nowMs / per * per;
+      if (nowMs - start > qint64 (limitS * 1000.0)) return false;
+      return linePeriod.left (6) == QDateTime::fromMSecsSinceEpoch (start - per, Qt::UTC).toString (QStringLiteral ("hhmmss"));
+    }
+
+    // Riga tardiva «gia' superata» (va solo in coda, senza toccare lo stato del periodo della MA): non e' del periodo
+    // che la MA sta elaborando (maPeriod) e o e' piu' vecchia del periodo appena finito, o la MA e' gia' passata al
+    // periodo in corso (in FT8 le passate anticipate a 11,8-13,5 s lo aprono prima della fine: una riga lenta del
+    // periodo prima non deve riportarlo indietro e cancellare le risposte gia' raccolte)
+    inline bool lateLineStale (qint64 nowMs, double trPeriodS, QString const& linePeriod, QString const& maPeriod)
+    {
+      if (linePeriod == maPeriod) return false;
+      if (!answerInPeriod (nowMs, trPeriodS, linePeriod, trPeriodS)) return true;
+      qint64 const per = qint64 (trPeriodS * 1000.0 + 0.5);
+      return maPeriod == QDateTime::fromMSecsSinceEpoch (nowMs / per * per, Qt::UTC).toString (QStringLiteral ("hhmmss"));
     }
 
     // IC8TEM-Claude (5/12, IC8TEM: «CQ sul free slot, come avviene per MSHV»): con almeno un QSO in corso e
