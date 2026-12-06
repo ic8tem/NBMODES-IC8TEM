@@ -280,6 +280,7 @@ Per la serata di **ft8activity.it**: **Accessori › FT8/FT4 › Wednesday FT8 A
 - **Periodo T/R per banda**: 30 s in 2 m, 15 s in 6 e 4 m (regolabile). I messaggi corti **Sh** sono spenti di serie. **F Tol** di serie al massimo (500 Hz).
 - **Tutti i ping**: ogni ping con il suo SNR, come MSHV.
 - **Decoder MSK144** (*Decodifica › Decoder MSK144*): **Automatico** (di serie) usa WSJT-X e MSHV insieme sui PC veloci e solo MSHV su quelli lenti (2 core o meno, o decoder di WSJT-X oltre il 35% del tempo: riga «Decoder MSK144» nel registro); si può anche scegliere WSJT-X + MSHV, solo WSJT-X o solo MSHV. Con tutti e due le righe sono marcate **(W)**, **(M)** o **(WM)** se le trovano entrambi. I dB di MSHV sono riportati sulla scala di WSJT-X.
+- **File WAV**: con «Salva le decodificate» un WAV corto per ogni ping decodificato (0,5 s prima e 1,5 s dopo), non il periodo intero.
 - **ZAP e NB2**: tolgono portanti fisse e impulsi brevi senza toccare i ping.
 - Nei modi MS l'**AGC va spento**: NBMODES lo chiede con un popup e lo spegne via CAT quando può.
 
@@ -450,6 +451,7 @@ Le passate di beta8 esistono solo col decoder a un thread; SD, superldpc, BP+OSD
 | F3 | Scorciatoie da tastiera |
 | Esc | Ferma la TX |
 | Alt+F1…F6 | Abilita la TX e manda Tx1…Tx6 |
+| Ctrl+Maiusc+P | Vista compatta |
 
 L'elenco completo è in **Aiuto › Scorciatoie da tastiera** e **Aiuto › Comandi speciali mouse**.
 
