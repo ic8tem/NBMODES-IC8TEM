@@ -699,3 +699,10 @@ target_include_directories (test_nbm_instance PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_instance Qt5::Gui Qt5::Test)
 add_test (NAME test_nbm_instance COMMAND test_nbm_instance)
 set_tests_properties (test_nbm_instance PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (6/12, voce 9a): spezzoni WAV dei ping MSK144 decodificati
+add_executable (test_nbm_ping_wav test_nbm_ping_wav.cpp)
+target_include_directories (test_nbm_ping_wav PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_ping_wav Qt5::Test)
+add_test (NAME test_nbm_ping_wav COMMAND test_nbm_ping_wav)
+set_tests_properties (test_nbm_ping_wav PROPERTIES TIMEOUT 30)

@@ -1381,6 +1381,9 @@ private:
   QList<QPair<QString, qint64>> m_nbmLateFreq;   // IC8TEM-Claude (6/12, revisione): frequenza dei periodi tardivi (utc, Hz), in ordine di arrivo
   bool m_nbmLatePending {false};
   bool m_nbmLateLine {false};
+  // IC8TEM-Claude (6/12, voce 9a): ping MSK144 decodificati (periodo hhmmss, secondi dall'inizio) per i WAV corti
+  QList<QPair<QString, double>> m_nbmPingTimes;
+  void nbmSavePingWavs (QString const& baseName, QString const& utc, Frequency frequency, QString const& dgrd);
   bool m_nbmLateHideLeft {false};
   qint64 m_nbmLateTxPeriod {-1};    // periodo in cui si e' gia' avvisato della TX non avviata (troppo tardi)
   bool nbmTxTooLate (double fTR) const;

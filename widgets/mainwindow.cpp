@@ -135,6 +135,7 @@
 #include "colorhighlighting.h"
 #include "widegraph.h"
 #include "NbmPingDisplay.hpp"
+#include "widgets/NbmPingWav.hpp"   // IC8TEM-Claude (6/12, voce 9a)
 #include "lib/nbm_mscleaner.hpp"
 #include "logqso.h"
 #include "Decoder/decodedtext.h"
@@ -2620,6 +2621,59 @@ bool MainWindow::decoderBackendRunning () const
   return m_decoderBackend->running ();
 }
 
+// IC8TEM-Claude (6/12, voce 9a): WAV corti dei ping MSK144 decodificati. fastSink chiama al 92% del periodo;
+// l'audio si copia 0,2 s prima della fine (dopo, dec_data.d2 si riempie dall'inizio col periodo nuovo) e gli
+// spezzoni si scrivono 2,5 s dopo la fine, quando sono arrivate anche le righe trattenute dalla doppia passata
+// WSJT-X + MSHV (1,5 s dopo l'ultima). Nome: <periodo>_<ss.s>s.wav.
+void MainWindow::nbmSavePingWavs (QString const& baseName, QString const& utc, Frequency frequency, QString const& dgrd)
+{
+  // fastSink arriva qui a ogni blocco dopo il 92% del periodo: una volta sola per periodo
+  static QString scheduled;
+  if (baseName == scheduled) return;
+  scheduled = baseName;
+  int const total = std::min (int (m_TRperiod * 12000.0), int (sizeof (dec_data.d2) / sizeof (dec_data.d2[0])));
+  if (total <= 0) return;
+  int const leftMs = std::max (0, int ((total - m_k0) / 12.0) - 200);   // fino a 0,2 s prima della fine
+  auto data = std::make_shared<std::vector<short>> (total);
+  QString const my_callsign = m_config.my_callsign ();
+  QString const my_grid = m_config.my_grid ();
+  QString const mode = m_mode;
+  qint32 const sub_mode = m_nSubMode;
+  QString const his_call = m_hisCall;
+  QString const his_grid = m_hisGrid;
+  QTimer::singleShot (leftMs, this, [=] {
+      int const have = std::min (total, std::max (0, m_k0));   // campioni del periodo arrivati davvero
+      if (have < total / 2) return;   // il periodo nuovo e' gia' cominciato (sistema molto in ritardo): niente WAV
+      {
+        QMutexLocker lock {&dec_data_mutex ()};
+        std::copy (dec_data.d2, dec_data.d2 + have, data->begin ());
+      }
+      QTimer::singleShot (2700, this, [=] {
+          QVector<double> times;
+          for (int i = m_nbmPingTimes.size () - 1; i >= 0; --i)
+            if (m_nbmPingTimes[i].first == utc)
+              {
+                times << m_nbmPingTimes[i].second;
+                m_nbmPingTimes.removeAt (i);
+              }
+          auto const slices = nbm::pingSlices (times, 12000, have);
+          if (!times.isEmpty ())
+            LOG_INFO ("WAV MSK144 " << utc.toStdString () << ": " << slices.size () << " spezzoni per "
+                      << times.size () << " decodifiche (solo i ping)");
+          for (auto const& sl : slices)
+            {
+              QString const name = baseName + QStringLiteral ("_%1s").arg (sl.t, 4, 'f', 1, QLatin1Char {'0'});
+              auto const future = QtConcurrent::run ([=] {
+                  return Radio::WavFile::save (name, data->data () + sl.first, sl.count, my_callsign, my_grid,
+                                               mode, sub_mode, frequency, his_call, his_grid, dgrd);
+                });
+              m_saveWAVSynchronizer.addFuture (future);
+              m_saveWAVWatcher.setFuture (future);
+            }
+        });
+    });
+}
+
 void MainWindow::save_wave_file(QString const& name, int samples, Frequency frequency,
                                 QString const& dgrd)
 {
@@ -3538,7 +3592,14 @@ void MainWindow::fastSink(qint64 frames)
       if(n<(m_TRperiod/2)) n=n+m_TRperiod;
       auto const& period_start = now.addSecs (-n);
       m_fnameWE = m_config.save_directory ().absoluteFilePath (period_start.toString ("yyMMdd_hhmmss"));
-      if(m_saveAll or m_bAltV or (m_bDecoded and m_saveDecoded) or (m_mode!="MSK144")) {
+      // IC8TEM-Claude (6/12, voce 9a, IC8TEM: «solo i ping decodificati, uno spezzone corto per decodifica»):
+      // in MSK144 con «Salva le decodificate» un WAV breve per ogni ping decodificato, non l'intero periodo.
+      // «Salva tutto» e Alt+V salvano ancora il periodo intero.
+      if (m_mode == "MSK144" && m_saveDecoded && !m_saveAll && !m_bAltV) {
+        QString dgrd = m_astroWidget ? QString::number (m_astroWidget->getDgrd (), 'f', 1) : QStringLiteral ("NoVal");
+        nbmSavePingWavs (m_fnameWE, QString::asprintf ("%06d", nutc0), m_operatingFrequency.rx (), dgrd);
+      }
+      else if(m_saveAll or m_bAltV or (m_bDecoded and m_saveDecoded) or (m_mode!="MSK144")) {
         m_bAltV=false;
         double dgrd_value = 0.0;
         QString dgrd;
@@ -3972,6 +4033,18 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   play_Wanted = play_DXcall = false;
 
   m_bDecoded=true;
+  // IC8TEM-Claude (6/12, voce 9a): istante del ping per il WAV corto (solo l'audio della radio, niente fase tardiva)
+  if (m_mode == "MSK144" && !m_nbmSecondChannelLine && !m_nbmLateLine)
+    {
+      auto const f = decodedtext.string ().trimmed ().split (QRegularExpression {"\\s+"});
+      bool ok = false;
+      double const t = f.size () > 2 ? f[2].toDouble (&ok) : 0.0;
+      if (ok)
+        {
+          m_nbmPingTimes.append (qMakePair (f[0], t));
+          while (m_nbmPingTimes.size () > 300) m_nbmPingTimes.removeFirst ();
+        }
+    }
   // il secondo canale SDR non comanda la sequenza: la TX resta sulla radio. 1.1.0 (registro del 2/12 08:19,
   // JJ2CJB): una riga della fase tardiva che e' per me e viene dal DX del QSO in corso (es. il suo RR73
   // trovato solo nella fase tardiva) comanda la sequenza, altrimenti si continuava a mandare R-13

@@ -272,7 +272,8 @@ codice) e quelle già fatte, tolte dall'elenco.
   sui PC veloci, solo MSHV su quelli lenti»; «mai una media in msk144 o fsk441»; display MS con «elenco dei ping del
   periodo (… anche non decodificati), statistica della sessione …, clic per ridecodificare piu' comodo».
 - **Cosa deve fare**: cinque parti separabili in cinque commit:
-  - **(a)** salvare in WAV solo uno spezzone breve per ogni ping decodificato;
+  - **(a)** salvare in WAV solo uno spezzone breve per ogni ping decodificato — FATTA 6/12 (cloud-claude: `nbmSavePingWavs`,
+    `widgets/NbmPingWav.hpp`, 0,5 s prima e 1,5 s dopo ogni decodifica, nome `<periodo>_<ss.s>s.wav`; «Salva tutto» resta il periodo intero);
   - **(b)** in un QSO random, rinunciare dopo N minuti senza ping del corrispondente (10 di serie, regolabile);
   - **(c)** doppia passata WSJT-X + MSHV scelta da sola in base alla velocità del PC;
   - **(d)** nel display MS anche i ping non decodificati e la statistica della sessione;
