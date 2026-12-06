@@ -1,0 +1,826 @@
+# NBMODES-IC8TEM – commit mancanti
+
+Elenco di tutti i commit ancora da fare, ricavato da `docs/REQUISITI-IC8TEM.md`. Ogni voce è stata confrontata con
+`git log --oneline -300` e con il codice. Base: commit **a7f89c534** (installatore 1.3.28), 6/12/2026.
+
+Come leggere i riferimenti:
+- i numeri di riga sono **indicativi** («~riga»). Un'altra sessione sta modificando adesso
+  `widgets/mainwindow_multianswer.cpp`, `widgets/NbmMaLogic.hpp`, `widgets/mainwindow_nbmlayout.cpp`,
+  `widgets/mainwindow.h` e le prove MA, quindi le righe si spostano: fa fede il **nome della funzione**;
+- «laytest» = avvio senza radio con `nbmodes --test-mode --rig-name=laytest` (configurazione di prova separata);
+- «banco QtTest» = `tests/unit/common/test_*.cpp`, compilati ed eseguiti con `NBMODES-build/build-tests.sh`;
+- dimensione: **breve** (mezza giornata), **media** (1-2 giorni), **lunga** (più giorni o dipende da materiale esterno);
+- «PC vecchio» = Windows 7, 4 GB, 2 core: ogni voce va misurata lì (righe RISORSE e `NBM decode load level` nel
+  registro verboso).
+
+Ordine: prima i 13 commit lunghi «IN TESTA AI COMMIT DEI PROSSIMI GIORNI» (decisione di IC8TEM del 5/12 notte), poi le
+altre voci ancora in coda, nell'ordine in cui compaiono nei requisiti. In fondo: le voci che chiedono solo una prova (niente
+codice) e quelle già fatte, tolte dall'elenco.
+
+## Tabella riassuntiva
+
+| N. | Titolo | Dimensione | File principali |
+|---|---|---|---|
+| 0 | (6/12, in testa) Cambio della TX già in aria quando la fase tardiva trova la risposta del DX | media | `widgets/mainwindow_multianswer.cpp` `nbmMaCollect`, `widgets/NbmMaLogic.hpp` `lateLine`, `widgets/mainwindow.cpp` `nbmFastDecodeLine`/`auto_sequence`, `Modulator/Modulator.cpp` |
+| 1 | FT8: più decodifiche deboli e più leggero sui PC vecchi | lunga | `widgets/mainwindow.cpp` `decode`, `NbmDecodeLoad.hpp`, `widgets/mainwindow_late.cpp`, `lib/ft8_decode.f90`, `lib/ft8var/` |
+| 2 | Orologio/DT: popup e correzione | media | `widgets/NbmNtp.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmDecodeStatsDone`, `Modulator/Modulator.cpp`, `Detector/Detector.cpp` |
+| 3 | Frequenza TX automatica (buco più libero a ogni CQ) | media | `widgets/mainwindow.cpp` `guiUpdate`, `widgets/plotter.cpp`, `commons.h` (`savg`) |
+| 4 | Più risposte al CQ senza MA: prima nuovi DXCC/banda, poi il più lontano | media | `widgets/mainwindow.cpp` `updateRespondTarget`, `AutoRespondPolicy.hpp`, `widgets/NbmHunt.cpp` |
+| 5 | Registrazione del QSO quando parte il mio RR73 (+ V11 niente doppio log) | breve | `widgets/mainwindow.cpp` `guiUpdate`/`acceptQSO`, `widgets/mainwindow_qso.cpp` `scheduleLogQso` |
+| 6 | Wanted: chiamata automatica quando fanno CQ | media | `logbook/NbmLists.hpp`, `widgets/mainwindow_nbmlayout.cpp` `nbmHuntComplete`, `widgets/mainwindow.cpp` `readFromStdout` |
+| 7 | Hound automatico con coda del Fox e ritorno all'FT8 normale | lunga | `widgets/mainwindow_slots.cpp` `configureHound`, `widgets/mainwindow.cpp` `readFromStdout`, `HoundTransmissionPolicy.*` |
+| 8 | Attività di banda: evidenze e «chi mi chiama» sempre visibile | media | `widgets/displaytext.cpp` `displayDecodedText`, `widgets/mainwindow.cpp` `readFromStdout`/`nbmFastDecodeLine` |
+| 9 | MSK144: ping in WAV, rinuncia QSO random, decoder automatici, display MS, mai medie | lunga | `widgets/mainwindow.cpp` `fastSink`/`nbmFastDecodeLine`, `widgets/NbmPingDisplay.*`, `lib/mskrtd.f90` |
+| 10 | FSK441: periodo, auto-sequenza IARU con rete, soglia bassa, testo parziale | lunga | `widgets/NbmMshvEngine.cpp`, `mshv/HvDecoderMs/decoderms.cpp`, `widgets/mainwindow.cpp` `genStdMsgs` |
+| 11 | Reti neurali: registrazioni vere, apprendimento locale, segnare e non togliere, max 5% CPU | lunga | `widgets/NbmFalseDecode.*`, `lib/nbm_pingfeatures.*`, `widgets/NbmWideWatch.cpp`, `widgets/NbmG7.cpp`, `widgets/NbmResources.hpp` |
+| 12 | PSK Reporter come conferma delle decodifiche, allargato | media | `widgets/NbmApFilter.*`, `widgets/NbmApBenchmark.cpp`, `widgets/mainwindow_apfilter.cpp` |
+| 13 | Banda larga + TCI sullo stesso canale, con rete che osserva e corregge | lunga | `Audio/NbmSdrTci.cpp`, `Audio/NbmSdrInput.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmApplySdrConfig` |
+| 14 | Traduzioni delle stringhe nuove nelle 19 lingue straniere | media | `translations/wsjtx_*.ts`, `tools/update-translations.py` |
+| 15 | FT8 Activity: togliere il doppione e auto-mercoledì sul comando vero | breve | `widgets/mainwindow_nbmlayout.cpp` `nbmSetFt8Activity`/`nbmSetupAircraft`/`nbmActivityCheckWindow` |
+| 16 | Modi per regolamento applicati davvero + estratto ADIF del mercoledì | media | `widgets/mainwindow_nbmlayout.cpp` `nbmFirstRun`, `widgets/mainwindow.cpp` `set_mode`, `widgets/mainwindow_band.cpp` |
+| 17 | Pillola EME nelle bande (solo Q65/JT65, airscatter spento) | breve | `widgets/NbmStrips.cpp`, `widgets/mainwindow.cpp` (pillole), `widgets/mainwindow_nbmlayout.cpp` `nbmSetupAircraft` |
+| 18 | Linguetta Frequenze: mostra/nascondi bande come MSHV | media | `Configuration.cpp`, `models/FrequencyList.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmModeButtonsDialog` |
+| 19 | Airscatter + KST in un processo esterno (valutazione) | media | `widgets/mainwindow_nbmlayout.cpp` `nbmSetupAircraft`/`nbmSetupKst`, `main.cpp`, `widgets/NbmGpu.cpp` |
+| 20 | Margini vuoti ai lati di Attività di banda | breve | `widgets/mainwindow_nbmlayout.cpp` `nbmBuildMockupLayout`/`nbmFitMainArrangement` |
+| 21 | C15: fonte secondaria dei locatori VHF (vhf.csv) | media | `widgets/NbmG7.*` (`Call3Index`, `G7Locator`) |
+| 22 | T3, seguiti: righe doppie fra canali vicini, «Applica» 4 su 5 | breve | `widgets/NbmWideWatch.cpp` `onDecoded`, `Audio/NbmSdrInput.cpp` `applyDial` |
+| 23 | #12 riconoscitore MS a priori | lunga | `widgets/mainwindow_nbmlayout.cpp` (`MshvEngine::decoded`), `widgets/mainwindow.cpp` `nbmFastDecodeLine` |
+| 24 | N5 decodifiche false nei modi MS | lunga | `tools/mshv_ms/`, `widgets/displaytext.cpp`, `widgets/NbmFalseDecode.*` |
+| 25 | F2 Doppler EME: confronto numerico con MSHV-IC8TEM | media | `widgets/astro.cpp` `astroUpdate`, `tests/unit/common/test_astro.cpp` |
+| 26 | F3 Tx Shift fino a ±999,999 MHz | breve | `widgets/astro.ui` `sbibShift`, `widgets/astro.cpp` `nominal_frequency` |
+| 27 | F4 collaudo automatico Echo/CFOM e Q65-60D | media | `tests/unit/echo/`, `tests/unit/q65/`, `tests/unit/common/test_operating_frequency.cpp` |
+| 28 | V1 impostazioni che non perdono chiavi (verifica) | breve | `widgets/NbmJtdx.cpp`, file dati NBM |
+| 29 | V2 controllo aggiornamenti come VU2CPL | breve | `widgets/NbmUpdater.cpp` |
+| 30 | V4 errori di rete nel riquadro Stato, niente popup | media | `widgets/mainwindow.cpp` `networkError`, `Network/PSKReporter.*`, `widgets/mainwindow_nbmlayout.cpp` |
+| 31 | V5 riconnessione ogni 5 s e controllo dell'audio della scheda | media | `widgets/mainwindow_nbmlayout.cpp` `nbmRefreshStatusCard`, `widgets/mainwindow.cpp` `startSoundcardInputStream` |
+| 32 | V6 rotella sui campi solo dopo un clic | breve | `widgets/SettingsDialogLayout.cpp`, `Configuration.cpp` `register_settings_focus_page` |
+| 33 | V7 righe nuove di serie aggiunte una volta sola | media | `models/FrequencyList.cpp`, `models/FrequencySuggestions.hpp`, `Configuration.cpp` |
+| 34 | V8 Club Log: stato DXCC, avvisi ATNO, desktop e Telegram | lunga | `widgets/NbmLogUpload.*`, `widgets/NbmKeychain.*` |
+| 35 | V10 prova WAE con IH9 e cty.dat vero | breve | `tests/unit/logbook/test_ad1c_cty.cpp` |
+| 36 | V12 TCI robusto come JTDX-VU | lunga | `Transceiver/TCITransceiver.cpp`, `widgets/mainwindow.cpp` `handle_transceiver_failure` |
+| 37 | JTDX-2: filtro «nascondi il mio continente» | breve | `widgets/mainwindow_nbmlayout.cpp` `nbmFilterAccepts`, `logbook/NbmFilters.hpp` |
+| 38 | D4 verifica di decoder SD e superldpc | breve | `lib/ft8var/ft8bvar.f90`, `lib/superldpc/`, test nuovo |
+| 39 | G5 Impostazioni nello stile dei bozzetti | lunga | `Configuration.ui`, `Configuration.cpp` (manca il bozzetto) |
+| 40 | U7 «Mi chiama» nel riquadro TX | media | `widgets/mainwindow_nbmlayout.cpp`, `widgets/displaytext.cpp` (bozzetto da approvare) |
+| 41 | R6 elenco radio unificato e driver nativi | lunga | `Transceiver/TransceiverFactory.cpp` |
+| 42 | R8 QMAP/MAP65 con I/Q TCI | lunga | `qmap/`, `map65/`, `Audio/NbmSdrTci.cpp` |
+| 43 | R9 IC-7610 Main+Sub insieme | lunga | `Audio/NbmSdrIcomD3xx.cpp`, `widgets/mainwindow_nbmlayout.cpp` `nbmSecondChannel` |
+| 44 | S3/S4/S6 + SpyServer/KiwiSDR: altre sorgenti SDR | lunga | `Audio/NbmSdrInput.*`, `CMake/Sources.cmake` |
+| 45 | L2a resto + L2b lingue extra (fino a 37) | lunga | `translations/`, `CMakeLists.txt` (LANGUAGES), `L10nLoader` |
+| 46 | L4 manuale in tutte le lingue | lunga | `doc/user_guide/` |
+| 47 | Slider di potenza via CAT (in fondo alla coda) | media | `Transceiver/HamlibTransceiver.cpp`, `Transceiver/Transceiver.hpp`, `Configuration.cpp` |
+| 48 | Benchmark WAV di fine progetto | media | `tools/mshv_ms/`, banco `nbm_msk144_bench` |
+| 49 | Difetto MA: RR73 a log oltre gli slot trasmessi (prova XFAIL) | breve | `widgets/mainwindow_multianswer.cpp`, `widgets/NbmMaLogic.hpp` (in mano all'altra sessione) |
+
+---
+
+## Parte A – i 13 commit lunghi in testa (ordine di IC8TEM)
+
+### 0. (6/12, in testa) Cambio della TX già in aria quando la fase tardiva trova la risposta del DX
+- **Richiesta di IC8TEM** (6/12): «commit da mettere in testa: ... poi anche una partenza tardiva entro metà periodo ha
+  senso». La parte breve è fatta nella 1.3.30 (partenza tardiva ammessa fino a 4,5 s in FT8 e 1,8 s in FT4, il massimo ancora
+  decodificabile: `nbmTxTooLate`/`nbmTxLateLimitS`). Resta la
+  parte lunga: quando la fase tardiva trova, 2-5 s dopo l'inizio della mia TX, la risposta del DX (per esempio il suo
+  R-03 o il suo RR73), cambiare il messaggio della TX già in aria invece di ripetere quello vecchio per un periodo intero.
+- **Dove intervenire**:
+  - `widgets/mainwindow_multianswer.cpp` `nbmMaCollect`: oggi lo slot avanza al periodo dopo («la TX già in aria non si
+    tocca»); `widgets/NbmMaLogic.hpp` `nbm::ma::lateLine` decide il passo.
+  - `widgets/mainwindow.cpp` `nbmFastDecodeLine` (blocco `lateForMyQso`) e `auto_sequence` per il QSO singolo.
+  - Ripartenza del modulatore a metà periodo: `Modulator/Modulator.cpp` (salta i simboli già passati) e il limite
+    `nbmTxLateLimitS` (FT8 4,5 s, FT4 1,8 s).
+- **Rischi**: un messaggio FT8 ripartito a 5 s perde i primi simboli: va verificato con WAV di prova fino a che punto il
+  corrispondente lo decodifica ancora. Con più slot si cambia solo lo slot interessato, gli altri restano.
+
+### 1. FT8: più decodifiche deboli e più leggero sui PC vecchi
+- **Decisione di IC8TEM**: «piu' decodifiche deboli E piu' leggero sui PC vecchi (Win7 / 4 GB / pochi core) - le due cose
+  insieme: ogni passata in piu' va pagata con risparmi altrove e misurata sul PC vecchio».
+- **Cosa deve fare**: tirare fuori più stazioni deboli in FT8 senza far perdere periodi a un PC a 2 core. Ogni passata
+  in più va compensata, per esempio con meno candidati inutili o con le passate pesanti solo dove c'è un segnale.
+- **Dove intervenire**:
+  - `widgets/mainwindow.cpp` `MainWindow::decode` (~6182): profondità col regolatore (~6293-6301), AP `lft8apon`
+    (~6347), blocco multithread (~6393-6474: `nft8cycles`, `ncandthin`, `lft8lowth`/`lft8subpass`, `napwid`). A ~6446
+    `ndepth=m_ndepth` viene rimesso senza regolatore: da controllare.
+  - `NbmDecodeLoad.hpp` (nella radice del repo): `ft8_work_at`, `candthin_at`, `ft8_thin_steps`, `ft8_max_level`,
+    `depth_at`, `decode_budget_ms`; passo del regolatore in `widgets/mainwindow.cpp` `nbmObserveDecodeTime` (~19103).
+  - `widgets/mainwindow_late.cpp` `nbmLateMaybeStart` (~116) e `nbmLateSnapshot` (~98): la fase tardiva, prima fonte di
+    righe deboli in più.
+  - Fortran: `lib/ft8_decode.f90` (ciclo delle passate `npass`/`syncmin`/`maxc`), `lib/ft8/sync8.f90`,
+    `lib/ft8/ft8b.f90` (AP e `maxosd`); multithread `lib/ft8var/ft8_decodevar.f90` (cicli→passate) e
+    `lib/ft8var/sync8var.f90` (riduzione dei candidati).
+- **Già presente / riusabile**: regolatore D11 a gradini (`nbm::Ft8Work`, `m_nbmLoad`, `nbmAdaptActive`,
+  `nbmUsesFt8Mtd`); fase tardiva D9 (beta8 + MSHV + Decodium); D2 drift; AP storico; tabella «D11 – prova su PC lento
+  simulato» in REQUISITI come riferimento dei tempi.
+- **Rischi**: è il punto più delicato per i PC vecchi. Una passata in più che sfora i 4 s fa perdere l'auto-sequenza.
+  Possibili decodifiche AP false: tenere il controllo D7 e il filtro a priori. Il Fortran è condiviso con le prove
+  WSJT-X.
+- **Prova senza trasmettere**: WAV FT8 affollati (cartella `samples/FT8` e i 30 WAV del 1/12). Confronto righe e
+  tempo prima/dopo con il processo legato a 1 core (come per D11) e con 2 core. Righe `NBM decode load level` nel
+  verboso. Banco `tests/unit/common/test_nbm_decode_load.cpp` per il regolatore.
+- **Dimensione**: lunga.
+
+### 2. Orologio/DT: popup di avviso e correzione
+- **Decisione di IC8TEM**: «se le mie DT sono elevate e non ho NTP allora popup di avviso e correzione. se le DT del dx
+  che cerco sono elevate, chiedi con un popup se si deve spostare solo la RX come orari o anche il TX».
+- **Cosa deve fare**:
+  - se il DT medio delle mie decodifiche è alto e l'NTP non è valido, un popup avvisa e propone di correggere l'orario
+    del programma;
+  - se è alto solo il DT del DX che sto chiamando, un popup chiede se spostare solo la ricezione o anche la
+    trasmissione.
+- **Dove intervenire**:
+  - `widgets/NbmNtp.hpp` `NtpCheck` (`offsetSeconds`, `valid`, segnale `measured`), creato in
+    `widgets/mainwindow_nbmlayout.cpp` `nbmBuildMockupLayout` (~3012-3044).
+  - DT medio: `widgets/mainwindow_nbmlayout.cpp` `nbmDecodeStatsLine` (somma `m_nbmStatDtSum`) e `nbmDecodeStatsDone`
+    (~8770, calcolo del DT ~8813): qui va il controllo «i miei DT sono alti».
+  - DT del DX: `DecodedText::dt()` in `widgets/mainwindow.cpp` `readFromStdout`, confrontato con `nbm::currentDxCall()`.
+  - Spostamento TX: `Modulator/Modulator.cpp` `Modulator::startAt` (allineamento `mstr`, `delay_ms` FT8). Spostamento
+    RX: `Detector/Detector.cpp` (`mstr` calcolato da `day_ms % period_ms`). Partenza TX in `widgets/mainwindow.cpp`
+    `guiUpdate`.
+- **Già presente / riusabile**: misura NTP con orologio rosso oltre ±0,5 s; DT medio nella testata di Attività di banda;
+  il decoder multithread centra già la ricerca sul DT medio (`avexdt` in `lib/ft8var/ft8_decodevar.f90`);
+  `dec_data.params.ndtcenter` (gancio di JTDX, oggi a 0).
+- **Rischi**: spostare l'orario di TX vuol dire trasmettere fuori periodo. Lo scarto va limitato (es. ±2 s), scritto nel
+  verboso e azzerato a ogni avvio o col ritorno dell'NTP. Non deve mai cambiare l'orologio di Windows (su Win7 servono
+  diritti di amministratore). Non va confuso col blocco «TX oltre 1/6 del periodo» (`nbmTxTooLate`).
+- **Prova senza trasmettere**: WAV FT8 riletti con DT spostato (un WAV registrato con +1,5 s), NTP finto con un server
+  irraggiungibile. Prova pura del calcolo dello scarto nel banco QtTest. In laytest: controllare che il popup compaia e
+  che il Modulator parta spostato (righe nel verboso, senza PTT).
+- **Dimensione**: media.
+
+### 3. Frequenza TX automatica (cerca un buco a ogni CQ)
+- **Decisione di IC8TEM**: «NBMODES cerca da sola un buco - a ogni CQ il tratto piu' libero dei periodi recenti».
+- **Cosa deve fare**: a ogni CQ, se «Tieni la frequenza TX» è spento, spostare la TX sul tratto più libero degli ultimi
+  periodi.
+- **Dove intervenire**:
+  - `widgets/mainwindow.cpp` `guiUpdate`, alla partenza della TX (~8874-8920, prima di `setXIT`), quando `m_ntx==6`.
+  - Punti in cui si torna al CQ: `guiUpdate` dopo il 73, `widgets/mainwindow_qso.cpp` (fine delle ripetizioni),
+    `widgets/mainwindow_slots.cpp` `selectTx6Message`, Auto CQ della Caccia in `widgets/mainwindow_nbmlayout.cpp`.
+  - Dati: `dec_data.savg` (`commons.h`), già letto da `widgets/plotter.cpp`; frequenze occupate dalle decodifiche
+    (`DecodedText::frequencyOffset`).
+- **Già presente / riusabile**: frequenza casuale del Fox (300-599 Hz) e dell'Hound (1000-2999 Hz) in `guiUpdate`;
+  `ui->cbHoldTxFreq`; `WideGraph::setTxFreq`. **Manca** uno storico dei periodi recenti: va costruito (pochi KB).
+- **Rischi**: non spostarsi durante un QSO (solo con `m_ntx==6`); rispettare i limiti di Hound e Fox e le tacche della
+  MA. Il calcolo deve restare leggero (un vettore per periodo).
+- **Prova senza trasmettere**: funzione pura «tratto più libero» provata nel banco QtTest con spettri e decodifiche
+  finte. In laytest con un WAV affollato: guardare dove si sposta la TX (riga nel verboso) senza abilitarla.
+- **Dimensione**: media.
+
+### 4. Più risposte al mio CQ senza Multi Answer: prima nuovi DXCC/banda, poi il più lontano
+- **Decisione di IC8TEM**: «l'auto-sequenza prende prima i nuovi DXCC/banda, poi il piu' lontano».
+- **Cosa deve fare**: quando più stazioni rispondono al mio CQ, l'auto-sequenza normale sceglie per prima quella con un
+  DXCC nuovo (o nuovo sulla banda), poi la più lontana, invece della prima arrivata.
+- **Dove intervenire**:
+  - `widgets/mainwindow.cpp` `updateRespondTarget` (~18767, blocchi First/Distance/MaxdB/MindB) e il ramo «prima che
+    arriva vince» in `readFromStdout` (~8386-8400, `processSyntheticMessage`).
+  - `AutoRespondPolicy.hpp` (aggiungere la scelta «DXCC poi distanza»), `AutoRespondScoring.hpp`,
+    `AutoRespondPeriod.cpp` `isDirectAutoRespondCandidate`.
+  - Combo della scelta in `widgets/mainwindow.cpp` (~1740) e `autoRespondPolicy`.
+- **Già presente / riusabile**: `classifyDecode` (`DecodeClassification.hpp`), già usata in `nbmHuntComplete`;
+  `nbm::gridDistanceKm` (`widgets/NbmHunt.hpp`); `nbm::ma::pickBest` in `widgets/NbmMaLogic.hpp` (in modifica
+  dall'altra sessione: riusarla solo dopo il suo commit).
+- **Rischi**: la scelta oggi è per riga e non per periodo. Una scelta per periodo deve aspettare la fine delle passate
+  senza far partire tardi la risposta (limite di 1/6 del periodo). Con la MA accesa resta tutto come oggi («Sempre
+  Multi Answer»).
+- **Prova senza trasmettere**: banco QtTest (`tests/unit/common/test_auto_respond_scoring.cpp`,
+  `test_auto_respond_selection_latch.cpp`) con un periodo finto di 3 risposte (vecchio vicino, DXCC nuovo, lontano).
+- **Dimensione**: media.
+
+### 5. Registrazione del QSO quando parte il mio RR73 (con V11)
+- **Decisione di IC8TEM**: «Registrazione del QSO quando parte il mio RR73 (come il Fox)».
+- **Cosa deve fare**: il QSO va nel log appena parte la mia trasmissione di RR73, senza aspettare il 73 dell'altro e
+  senza la finestra di conferma, e mai due volte. Va fatto insieme a **V11**: «lo stesso nominativo, banda e modo entro
+  10 minuti si registra una volta sola; il pulsante Log QSO registra sempre».
+- **Dove intervenire**:
+  - `widgets/mainwindow.cpp` `guiUpdate`: `message_is_73` e `m_sentFirst73` → `scheduleLogQso` (~9229-9250); oggi
+    succede solo se sono accesi `prompt_to_log` o `autoLog`.
+  - `widgets/mainwindow_qso.cpp` `scheduleLogQso`, `on_logQSOButton_clicked`; `widgets/mainwindow.cpp` `acceptQSO`
+    (~12098): il punto giusto per la guardia V11 su nominativo + banda + modo.
+- **Già presente / riusabile**: il percorso upstream del log all'RR73; nella MA `nbmMaLogSlot` e la guardia di 10 minuti
+  (`nbm::ma::recentlyLogged`/`noteLogged`, `kRelogGuardMs` in `widgets/NbmMaLogic.hpp`, oggi solo sul nominativo); la
+  guardia della Caccia in `widgets/mainwindow_nbmlayout.cpp`.
+- **Rischi**: un QSO a log senza che l'altro abbia ricevuto l'RR73 (accettato da IC8TEM, come il Fox). Non deve
+  raddoppiare il log della MA. `NbmMaLogic.hpp` è in modifica nell'altra sessione: coordinarsi.
+- **Prova senza trasmettere**: banco QtTest sulla guardia V11 (stesso nominativo, altra banda, dopo 10 min, pulsante
+  manuale). Prova simulata con decodifiche finte come `tests/unit/common/test_nbm_multianswer_sim.cpp`.
+- **Dimensione**: breve.
+
+### 6. Wanted: chiamata automatica quando fanno CQ
+- **Decisione di IC8TEM**: «quando una fa CQ NBMODES la chiama da sola (TX abilitata e nessun QSO in corso), come
+  l'autocall di JTDX».
+- **Cosa deve fare**: se una stazione dell'elenco Ricercati chiama CQ, Abilita TX è acceso e non c'è un QSO in corso,
+  NBMODES la chiama da solo.
+- **Dove intervenire**:
+  - `logbook/NbmLists.hpp` `nbm::wantedList()` (`CallList::matches`).
+  - Raccolta dei CQ in `widgets/mainwindow.cpp` `readFromStdout` (vicino a `nbmHuntCollect`); decisione a fine periodo
+    accanto alla chiamata di `nbmHuntComplete` (~8600).
+  - Modello di chiamata automatica: `widgets/mainwindow_nbmlayout.cpp` `nbmHuntComplete` (`processSyntheticMessage`
+    poi `auto_tx_mode`, guardie `m_nbmHuntTxBlocked`/`m_QSOProgress`).
+- **Già presente / riusabile**: elenco Ricercati con locatori e voce tolta al log (`nbmWantedQsoLogged`); prova
+  `tests/unit/common/test_nbm_wanted_sim.cpp`; coda della Caccia (`nbm::huntScore`, `m_nbmHuntDropped` per non
+  insistere).
+- **Rischi**: è una TX automatica. Solo con Abilita TX già acceso, mai con Caccia o MA attive (si escludono fra loro),
+  rispettare il watchdog e non insistere dopo un rifiuto (blocco di 10 min).
+- **Prova senza trasmettere**: estendere `test_nbm_wanted_sim.cpp` con un CQ di un ricercato e controllare il messaggio
+  scelto. In laytest con un WAV: riga nel verboso, senza PTT.
+- **Dimensione**: media.
+
+### 7. Hound automatico con coda del Fox e ritorno all'FT8 normale
+- **Decisione di IC8TEM**: «passaggio automatico in Hound quando c'e' un Fox/SuperFox (sopra i 1000 Hz), coda del Fox
+  visibile con la mia posizione stimata, ritorno da solo all'FT8 normale finito il QSO col Fox».
+- **Cosa deve fare**: riconoscere un Fox o un SuperFox, passare in Hound, mostrare la coda del Fox con la mia posizione
+  stimata e tornare all'FT8 normale finito il QSO.
+- **Dove intervenire**:
+  - Riconoscimento: `widgets/mainwindow.cpp` `readFromStdout`, dove i messaggi composti del Fox sono già riconosciuti
+    fuori dall'Hound (~8511-8525).
+  - Cambio di modo: `widgets/mainwindow_slots.cpp` `configureHound` (~956), `on_ft8Button_clicked`.
+  - Fine del QSO col Fox: `widgets/mainwindow.cpp` (~8459-8490), `hound_reply`, `processSFoxVerification`.
+  - `HoundTransmissionPolicy.hpp/.cpp`, prova `tests/unit/common/test_hound_transmission_policy.cpp`.
+- **Già presente / riusabile**: tutto il modo Hound di WSJT-X; la coda (`houndQueueTextBrowser`, `m_houndQueue`)
+  esiste solo dal lato Fox. Il SuperFox si decodifica solo in Fox/Hound con `superFox()`, quindi in FT8 normale **non si
+  riconosce**: serve una decodifica di prova o il riconoscimento dai messaggi normali.
+- **Rischi**: cambiare modo in automatico cambia la frequenza TX e le regole di TX (limite dei 1000 Hz). Il ritorno
+  deve rimettere frequenza e opzioni di prima. Decodifica SuperFox in più = CPU in più sui PC vecchi.
+- **Prova senza trasmettere**: WAV con un Fox (WSJT-X ha WAV di prova Fox/Hound); banco QtTest per la policy; laytest
+  per controllare il passaggio e il ritorno senza PTT.
+- **Dimensione**: lunga.
+
+### 8. Attività di banda: nuovi DXCC/banda, chi chiama me sempre visibile, locatori nuovi, utenti LoTW
+- **Decisione di IC8TEM**: «in evidenza: nuovi DXCC/banda, chi chiama me (sempre visibile anche se scorre), locatori
+  nuovi, utenti LoTW - tutte e quattro».
+- **Cosa deve fare**: le quattro evidenze ben visibili in Attività di banda. Le righe di chi mi chiama non devono uscire
+  dalla vista quando la lista scorre (riga fissa in alto o riquadro dedicato).
+- **Dove intervenire**:
+  - `widgets/displaytext.cpp` `DisplayText::displayDecodedText` (~716) e il blocco stile NBM (~886-972: grassetto,
+    sfondo, segni rosso/blu); `appendWorkedB4` (~621); puntino LoTW (`nbmLotwDot`).
+  - Scorrimento: `stickyScrollEnabled`, `userScrolledTo`, `scrollToLiveActivity` in `widgets/displaytext.cpp`.
+  - Alimentazione del riquadro «mi chiama»: `widgets/mainwindow.cpp` `readFromStdout` (vicino a `nbmMaCollect`) e
+    `nbmFastDecodeLine` (~3618) per i modi MS.
+- **Già presente / riusabile**: classificazione DXCC/banda/quadrato (`classifyDecode`); righe rosse per me; coda MA in
+  `widgets/mainwindow_nbmlayout.cpp`; `m_nbmHuntCallers` (chiamanti tenuti 4 periodi); `DecodeHighlightingModel`.
+  LoTW oggi è solo un puntino: decidere con IC8TEM se basta o se serve un colore (G21 chiede «niente arlecchino»).
+- **Rischi**: rispettare G21 e C13. Un riquadro in più toglie righe agli schermi piccoli.
+- **Prova senza trasmettere**: `tests/unit/common/test_displaytext.cpp` e `test_decode_highlighting_model.cpp`; laytest
+  con un WAV affollato, schermate a 1366x768 e 1920x1040.
+- **Dimensione**: media.
+
+### 9. MSK144: ping WAV, rinuncia QSO random, decoder automatici, display MS, mai medie
+- **Decisione di IC8TEM**: ping in WAV «solo i ping decodificati, uno spezzone corto per decodifica»; QSO random «si
+  rinuncia dopo un tempo regolabile senza ping del corrispondente, 10 minuti di serie»; decoder «automatico - tutti e due
+  sui PC veloci, solo MSHV su quelli lenti»; «mai una media in msk144 o fsk441»; display MS con «elenco dei ping del
+  periodo (… anche non decodificati), statistica della sessione …, clic per ridecodificare piu' comodo».
+- **Cosa deve fare**: cinque parti separabili in cinque commit:
+  - **(a)** salvare in WAV solo uno spezzone breve per ogni ping decodificato;
+  - **(b)** in un QSO random, rinunciare dopo N minuti senza ping del corrispondente (10 di serie, regolabile);
+  - **(c)** doppia passata WSJT-X + MSHV scelta da sola in base alla velocità del PC;
+  - **(d)** nel display MS anche i ping non decodificati e la statistica della sessione;
+  - **(e)** garantire che nessuna media fra ping o fra periodi entri mai in gioco.
+- **Dove intervenire**:
+  - (a) `widgets/mainwindow.cpp` `fastSink` (~3422, oggi `save_wave_file` dell'intero periodo); spezzoni da
+    `PingPeriod::samples` con `PingDecode.t`/`durationMs` (`widgets/NbmPingDisplay.hpp`); `Audio/WavFile.hpp`.
+  - (b) stesso blocco della partenza TX delle ripetizioni FT8 in `guiUpdate` (`NBM/AutoSeqRepeats`, `nbmRepeatReset`);
+    l'ora dell'ultimo ping del DX va aggiornata in `nbmFastDecodeLine` (~3618); impostazione in `Configuration.cpp`
+    accanto alle ripetizioni (commit a7f89c534).
+  - (c) `NBM/Msk144Dual` (menu in `widgets/mainwindow_nbmlayout.cpp`), fusione `nbmDualAdd`/`nbmDualFlush` in
+    `widgets/mainwindow.cpp`; misura del PC da `m_fCPUmskrtd` e `widgets/NbmResources.hpp` (`cpuCount`).
+  - (d) `widgets/NbmPingDisplay.cpp` `refreshList`, `pingDurationMs`, `select`; ping non decodificati da
+    `nbm::pingSegments` (`lib/nbm_pingfeatures.hpp`); ridecodifica `MainWindow::nbmPingPick`.
+  - (e) verificare `lib/mskrtd.f90` (media coerente di 4/5/7 trame **dentro un ping**, legata alla profondità),
+    `lib/msk144spd.f90`, `mshv/HvDecoderMs/decodermsk144.cpp` (NAVG). La media fra periodi (`m_msgAvgWidget`) è solo
+    dei modi lenti.
+- **Già presente / riusabile**: periodo MSK144 per banda e Sh spenti (già fatti); F Tol 500 Hz (a7f89c534); doppia
+  passata e MS-dB (badac0987); elenco dei ping per periodo; reti N1.
+- **Rischi**: (c) la doppia passata raddoppia la CPU: il passaggio a solo MSHV deve essere rapido e scritto nel
+  verboso. (e) chiarire con IC8TEM se la media delle trame dentro lo stesso ping conta come «media»: toglierla può
+  costare decodifiche. (a) i WAV piccoli riducono il disco usato.
+- **Prova senza trasmettere**: WAV MSK144 in `samples/MSK144` e il pacchetto di WAV MS dell'operatore;
+  `nbm_msk144_bench`; laytest col display MS aperto; banco QtTest per la rinuncia a tempo (orologio finto).
+- **Dimensione**: lunga (cinque commit; (b) e (e) brevi).
+
+### 10. FSK441: periodo, auto-sequenza IARU con rete neurale, soglia bassa, testo parziale
+- **Decisione di IC8TEM**: periodo T/R regolabile; «Auto-sequenza con la procedura classica IARU (rapporti 26/27, R26,
+  RRR, 73 come MSHV)»; «Soglia di rilevamento dei ping bassa»; «anche il testo parziale»; rete «per comprendere se nel
+  ping mi posso aspettare un messaggio che sto perdendo e per effettuare l'auto sequence».
+- **Cosa deve fare**: in FSK441:
+  - periodo scelto dall'operatore;
+  - auto-sequenza IARU (26 → R26 → RRR → 73);
+  - più ping rilevati;
+  - righe anche coi pezzi di messaggio;
+  - una rete che segnala i ping che probabilmente contengono un messaggio per me non decodificato, li fa ridecodificare
+    e guida l'auto-sequenza sui pezzi.
+- **Dove intervenire**:
+  - Periodo: `widgets/mainwindow_modes.cpp` (valori di `sbTR`), `widgets/mainwindow.cpp` `on_sbTR_valueChanged`.
+    Oggi il motore MSHV **non riceve il periodo**: `widgets/NbmMshvEngine.cpp` chiama solo `setMode`/`SetDecode`.
+  - Soglia: `mshv/HvDecoderMs/decoderms.cpp` (`G_MinSigdB`, `DecoderMs::SetDfSdb`, mai chiamata dal motore;
+    `SetWords` per il mio nominativo, mai chiamata).
+  - Testo parziale: lambda delle righe in `MshvEngine::ensure` (`widgets/NbmMshvEngine.cpp`).
+  - Auto-sequenza: le righe FSK441 arrivano a `nbmFastDecodeLine` (~3618) e poi a `processWaitReplyCall`, che si
+    aspetta messaggi a 77 bit; i messaggi TX vanno in `widgets/mainwindow.cpp` `genStdMsgs`; generatore
+    `nbmGenMsTxWave` (`widgets/mainwindow_nbmlayout.cpp`) → `nbm_ms_txgen_48k` (`mshv/nbm_ms_txgen.hpp`).
+  - Rete: accanto a N1 (`lib/nbm_pingfeatures.*`, `PingDisplay::runAuto` in `widgets/NbmPingDisplay.cpp`), strumenti di
+    addestramento in `tools/nbm_pingnet/`.
+- **Già presente / riusabile**: FSK441 RX/TX con i decoder e i generatori di MSHV; display MS e N1 (spento di serie,
+  `NBM/MsAutoNet`); prova andata/ritorno `nbm_ms_txgen_roundtrip`.
+- **Rischi**: un'auto-sequenza nuova trasmette: provarla prima tutta in simulazione. La soglia bassa porta più falsi
+  (lega con N5, voce 24). La rete deve stare nel 5% di CPU della voce 11.
+- **Prova senza trasmettere**: `tools/mshv_ms/ms_gen.cpp` (periodi FSK441 simulati, anche con scintille) e
+  `ms_ndecode.cpp`; banco QtTest per la macchina a stati IARU con righe finte; prova andata/ritorno del generatore.
+- **Dimensione**: lunga.
+
+### 11. Reti neurali: registrazioni vere, apprendimento locale, segnare e non togliere, max 5% CPU
+- **Decisione di IC8TEM**:
+  - «Addestramento con REGISTRAZIONI VERE»;
+  - «Le reti imparano anche IN LOCALE … il file appreso sta nella cartella dati e si puo' azzerare»;
+  - «Decodifica giudicata falsa (N2/N5): SEGNARLA, NON TOGLIERLA»;
+  - «tutte le reti insieme al massimo il 5% sui PC vecchi; oltre il limite si spengono da sole».
+- **Cosa deve fare**:
+  - riaddestrare N1, N2, N5, N6 e C15 su WAV veri raccolti, prima di ogni installatore;
+  - un file appreso per stazione, azzerabile;
+  - righe dubbie segnate (grigie o «?»), mai nascoste;
+  - un limite comune di CPU con spegnimento automatico scritto nel verboso.
+- **Dove intervenire**:
+  - N2: `widgets/NbmFalseDecode.cpp` (`n2Features`, `n2TrueProbability`), `widgets/NbmFalseDecodeWeights.hpp`, aggancio
+    in `widgets/displaytext.cpp` (~1090-1108). Oggi **forzata spenta** in `widgets/mainwindow_nbmlayout.cpp`
+    (`st.n2Mode = 0`): scrive solo «N2 DUBBIA» nel registro.
+  - N1: `lib/nbm_pingfeatures.*`, `lib/nbm_pingnet_weights.hpp`, `PingDisplay::runAuto`.
+  - N6: `widgets/NbmWideWatch.cpp` (pesi in QSettings `NBM/N6/w`, non in un file né azzerabili).
+  - C15: `widgets/NbmG7.cpp` (file `C15-rete-locatori.txt`, `neuronFile`).
+  - Limite CPU: `widgets/NbmResources.hpp` (`cpuCount`, `jobCpuSeconds`, `ResourceAlarm`), `widgets/NbmSysStats.hpp`
+    `processStat`.
+  - Addestramento: `tools/n2/`, `tools/nbm_pingnet/`.
+- **Già presente / riusabile**: C15 impara già in locale con esiti veri (modello da copiare); N6 impara in linea; il
+  modo «grigie con ⚠» di N2 esiste già (`n2Mode` 1).
+- **Rischi**: le registrazioni dei tester vanno raccolte col loro permesso e mai nel repository (come il log C16). La
+  misura del 5% va fatta sul PC vecchio. Un apprendimento locale sbagliato non deve peggiorare il decoder: le reti
+  segnano soltanto.
+- **Prova senza trasmettere**: WAV veri (pacchetto MS dell'operatore, WAV FT8 del 1/12); banco QtTest con un orologio di
+  CPU finto per lo spegnimento; prova di azzeramento del file appreso.
+- **Dimensione**: lunga (un commit per rete, più quello del limite di CPU).
+
+### 12. PSK Reporter come conferma delle decodifiche, allargato
+- **Decisione di IC8TEM**: «solo come conferma delle decodifiche (filtro a priori), da allargare; niente mappa ne'
+  suggerimenti di propagazione».
+- **Cosa deve fare**: usare la conferma PSK Reporter su più decodifiche di oggi (altri percorsi, banda larga, fase
+  tardiva sotto la soglia attuale), sempre e solo come conferma.
+- **Dove intervenire**:
+  - `widgets/NbmApFilter.cpp` `ApFilterCore::onDecode` (oggi solo righe a priori a1..a9/q1..q3 sotto la soglia
+    `NBM/ApFilter/HoldBelowSnr` = -22).
+  - `widgets/NbmApBenchmark.cpp` `ApFilterService::check`/`setHoldBelow`.
+  - `widgets/mainwindow_apfilter.cpp` `nbmApFilterHold` (chiamato da `readFromStdout` e dalla fase tardiva).
+  - Banda larga: `WideWatch::onDecoded` e `ApRepeatGate` in `widgets/NbmMshvEngine.*` (oggi solo ripetizione, niente
+    PSK).
+  - #9: `widgets/mainwindow_late.cpp` (solo righe tardive ≤ -20 dB, `PskValidate::request`).
+- **Già presente / riusabile**: `widgets/NbmApPskQuery.cpp` `requestIfAllowed`; limite di frequenza comune
+  `pskMayRequest`/`pskNoteRequest` (`widgets/NbmPskHeard.cpp`); `parsePskReceivers`; finestra Benchmark a priori.
+- **Rischi**: PSK Reporter limita le richieste (429): allargare senza superare il limite comune di 10 minuti. Niente
+  rete se l'operatore non ha dato il permesso di lettura.
+- **Prova senza trasmettere**: `tests/unit/common/test_nbm_ap_filter.cpp` con risposte PSK finte; finestra Benchmark
+  sui WAV.
+- **Dimensione**: media.
+
+### 13. Banda larga + TCI sullo stesso canale, con rete che osserva e corregge
+- **Decisione di IC8TEM**: «la rete OSSERVA (campioni in arrivo, stato del TCI, errori) e CORREGGE DA SOLA; … solo azioni
+  di ricezione (riavvio del flusso SDR, riconnessione TCI, cambio sorgente), mai trasmissione ne' impostazioni TX della
+  radio, ogni correzione scritta nel registro verboso».
+- **Cosa deve fare**: con l'ascolto a banda larga acceso e il TCI già aperto sulla stessa radio, controllare che il
+  flusso I/Q arrivi e, se si ferma, correggere da solo: riavviare il flusso, riconnettere il TCI o cambiare sorgente.
+- **Dove intervenire**:
+  - `Audio/NbmSdrTci.cpp` `TciIqBackend::open`. È una seconda connessione WebSocket, separata da quella di
+    `Transceiver/TCITransceiver.cpp` `do_start`. Manda sempre `iq_start:0` e tiene solo il ricevitore 0, ignorando il
+    `#N` scelto per il controllo. Alla chiusura manda `iq_stop:0`. Quando cade scrive solo nel registro, senza
+    riconnessione.
+  - **Probabile difetto da controllare per primo**: `widgets/mainwindow_nbmlayout.cpp` `nbmApplySdrConfig` chiama
+    `startSecondOnly` solo con `m_tci_audio && ch2Enabled`. Con l'audio TCI e soltanto la banda larga,
+    `SdrAudioInput::setConfig` (`Audio/NbmSdrInput.cpp`) non ha `lastSink_` e il flusso I/Q non parte mai.
+  - Contatori: `frames_`/`overflows_` in `Audio/NbmSdrInput.hpp`, contati solo per il canale principale in `pump`; i
+    canali larghi (`wideChannel`) non sono contati.
+  - Avvio della banda larga: `MainWindow::nbmWideWatch` (`widgets/mainwindow_nbmlayout.cpp`).
+- **Già presente / riusabile**: il controllo di stallo di rtl_tcp (`RtlTcpClient::tick` e `scheduleReconnect` in
+  `Audio/NbmRtlTcp.cpp`, 10 s senza dati → riconnessione); `LOG_INFO`/`LOG_WARN` per il verboso.
+- **Rischi**: riaprire il TCI non deve mai toccare PTT o TX. Una riconnessione sbagliata può far cadere il controllo
+  CAT via TCI, quindi la «rete» va limitata ad azioni RX con un limite di tentativi. Si lega a V12 (voce 36).
+- **Prova senza trasmettere**: finto server TCI (come per S2) che a comando smette di mandare I/Q o chiude; banco
+  QtTest sul modello `tests/unit/common/test_nbm_rtltcp_collaudo.cpp`; laytest con la sorgente TCI.
+- **Dimensione**: lunga.
+
+---
+
+## Parte B – le altre voci ancora in coda
+
+### 14. Traduzioni delle stringhe nuove nelle 19 lingue straniere
+- **Fonte**: L1/L2a in REQUISITI («le stringhe NUOVE di NBMODES … restano in inglese finché non tradotte a parte»).
+- **Cosa deve fare**: portare nelle 19 lingue straniere (ca, da, de, es, et, fr, hr, hu, ja, lv, pl, pt, pt_BR, ru, sv,
+  tr, uk, zh, zh_TW) i testi nuovi entrati dopo l'ultimo giro.
+- **Situazione verificata**: dopo aa56b6b08 (ultimo ritocco straniero) `translations/wsjtx_it.ts` ha **circa 135 voci
+  nuove o cambiate** (T3 multimodo, schermi piccoli, Schermo automatico/piccolo/normale, ripetizioni poi CQ, CAT, MA CQ
+  in slot libero, filtro a priori). Le altre lingue hanno 0 voci «unfinished» solo perché `lupdate` non è più stato
+  lanciato. Restano anche le **33 voci italiane senza posizione** (stesso testo in un altro contesto, es. `QObject::tr`
+  in `widgets/NbmHunt.cpp`, «Latitude:» in `Configuration.cpp`).
+- **Dove intervenire**: `tools/update-translations.py` (lupdate protetto), poi `translations/wsjtx_*.ts`; per le 33 voci
+  i `tr()` nei contesti giusti o `QT_TRANSLATE_NOOP` nei sorgenti indicati.
+- **Riusabile**: gli strumenti e il metodo delle passate del 4-5/12 (unione, rilettura dei testi misti, nomi dei comandi
+  allineati).
+- **Rischi**: nessuno su TX o PC. Attenzione a segnaposto, scorciatoie ed entità (controlli già nello script).
+  `widgets/*` è in modifica nell'altra sessione: lanciare lupdate dopo i suoi commit.
+- **Prova**: `lrelease` senza voci non finite; `tests/unit/common/test_l10n_loader.cpp`; laytest in 2-3 lingue.
+- **Dimensione**: media.
+
+### 15. FT8 Activity: togliere il doppione e auto-mercoledì sul comando vero
+- **Decisione di IC8TEM** (audit 3/12): «RESTA: rimuovere il doppione di menu e portare l'auto-mercoledì anche sul
+  toggle comportamentale».
+- **Cosa deve fare**: un solo comando «FT8 Activity». Lo spegnimento automatico fuori dal mercoledì vale anche per il
+  comportamento: 1 slot e già lavorato dalla serata.
+- **Dove intervenire** (`widgets/mainwindow_nbmlayout.cpp`):
+  - `m_nbmFt8Activity` (chiave `NBM/Ft8Activity`, creato in `nbmBuildMockupLayout`, collegato a `nbmSetFt8Activity`);
+  - `m_nbmActAct` (chiave `NBM/Activity/On`, creato in `nbmSetupAircraft`), con la logica del mercoledì che oggi vale
+    solo per lui;
+  - **difetto trovato**: `nbmActivityCheckWindow` e l'annullamento in `nbmSetFt8Activity` usano
+    `m_nbmFt8Activity->setChecked(false)`. L'azione è collegata a `triggered`, quindi `nbmSetFt8Activity` non riparte,
+    e il limite del già lavorato e `NBM/Ft8Activity` restano accesi.
+- **Riusabile**: la sincronizzazione già presente in `nbmSetFt8Activity`; `nbmMaSlotsEffective` in
+  `widgets/mainwindow_multianswer.cpp` (in modifica nell'altra sessione).
+- **Rischi**: compatibilità con le impostazioni salvate (due chiavi da fondere una volta). Tocca la MA a 1 slot.
+- **Prova**: banco QtTest con data finta (mercoledì / giovedì) e controllo delle due chiavi; laytest.
+- **Dimensione**: breve.
+
+### 16. Modi per regolamento applicati davvero + estratto ADIF del mercoledì
+- **Fonte**: «DA FARE: applicare davvero i modi per banda (warn/restrizione) leggendo questi default, e l'export ADIF
+  dell'estratto».
+- **Cosa deve fare**: su 144/432 avvisare (o impedire) se il modo non è FT8/FT4 durante FT8 Activity, e a fine serata
+  esportare in ADIF i QSO del mercoledì.
+- **Dove intervenire**:
+  - chiavi scritte in `widgets/mainwindow_nbmlayout.cpp` `nbmFirstRun` (`NBM/Rules/Modes/144` ecc.), oggi **mai
+    lette**;
+  - controllo in `widgets/mainwindow.cpp` `set_mode`, in `widgets/mainwindow_band.cpp` `applyOperatingBandPlan`, o
+    alla partenza della TX in `guiUpdate`;
+  - estratto: popup di fine serata in `nbmActivityCheckWindow`/`nbmActivityOptions`.
+- **Riusabile**: lettura ADIF in `widgets/NbmImport.cpp` e `logbook/WorkedBefore.cpp`.
+- **Rischi**: un blocco della TX va scritto nel registro e deve dire chiaramente perché.
+- **Prova**: banco QtTest per la regola banda/modo; estratto da un ADIF di prova (mai il log vero nel repository).
+- **Dimensione**: media.
+
+### 17. Pillola EME nelle bande
+- **Fonte**: «Pillola EME nelle bande: attiva solo Q65 e JT65 e toglie l'airscatter».
+- **Cosa deve fare**: una pillola «EME» che lascia solo Q65 e JT65 tra i modi e spegne l'aircraft scatter.
+- **Dove intervenire**:
+  - pillole dei modi create in `widgets/mainwindow.cpp` (`addModeGroup`, `setHiddenModes`);
+  - `widgets/NbmStrips.cpp` (`addModeGroup`, `setHiddenModes`, `adoptBandButtons`, `setHiddenBands`, `eventFilter`);
+  - airscatter in `widgets/mainwindow_nbmlayout.cpp` `nbmSetupAircraft`. Oggi l'azione è locale e non un membro: va
+    tenuta come membro, oppure bisogna scrivere `NBM/AS/On` e fermare il timer. Gate ≥50 MHz in `nbmAircraftPoll`.
+- **Riusabile**: `MainWindow::nbmModeFamily` (famiglia eme = Q65, JT65, JT4, Echo).
+- **Rischi**: nessuno sulla TX. Ricordare lo stato di prima per tornare indietro.
+- **Prova**: laytest a vista.
+- **Dimensione**: breve.
+
+### 18. Linguetta Frequenze: mostra/nascondi le bande come MSHV
+- **Fonte**: «permettere di mostrare/nascondere le bande (non solo i preferiti WSJT-X), come MSHV-IC8TEM».
+- **Situazione**: 2936b3347 sceglie solo quali **pillole** mostrare (`nbmModeButtonsDialog`, `NBM/HiddenBands`,
+  26 pulsanti fissi). Nella linguetta Frequenze delle Impostazioni e nella tendina delle bande non c'è niente.
+- **Dove intervenire**: `Configuration.cpp` (`select_frequencies_tab`, `frequencies_table_view`, filtro
+  `filtered_bands_`); `models/FrequencyList.cpp/.hpp` (colonna nuova accanto a `preferred_`); `models/Bands.cpp`.
+- **Rischi**: compatibilità del modello salvato (`FrequencyList_v2_101`): una colonna nuova va letta anche dai file
+  vecchi.
+- **Prova**: `tests/unit/common/test_frequency_list.cpp`, `test_configuration_dialog_layout.cpp`; laytest.
+- **Dimensione**: media.
+
+### 19. Airscatter + KST in un processo esterno (valutazione)
+- **Fonte**: «valutare lo split (meno risorse impegnate) oltre al gating ≥50 MHz».
+- **Situazione**: tutti e due nascono all'avvio dentro il programma (`nbmSetupAircraft`, `nbmSetupKst` in
+  `widgets/mainwindow_nbmlayout.cpp`). L'airscatter ha QNetworkAccessManager e timer creati subito (il timer parte solo
+  se acceso); la KST ha un QTcpSocket che si connette solo a richiesta.
+- **Dove intervenire**: le due funzioni sopra; modello di processo figlio in `main.cpp` (`--nbm-gpu-probe`) e
+  `widgets/NbmGpu.cpp`; `DecoderProcessSupervisor.cpp` per il riavvio sorvegliato.
+- **Rischi**: un processo in più su Win7 costa più RAM di quanta ne risparmia. **Prima misurare** con Aiuto › Risorse,
+  poi decidere. Una prima mossa più semplice: creazione pigra degli oggetti.
+- **Prova**: righe RISORSE con airscatter acceso/spento in laytest.
+- **Dimensione**: media (breve se basta la creazione pigra).
+
+### 20. Margini vuoti ai lati di Attività di banda
+- **Fonte**: «commit di grafica non impattante (in fondo alla coda)».
+- **Dove intervenire**: `widgets/mainwindow_nbmlayout.cpp` `nbmBuildMockupLayout` (`bodyLayout->setContentsMargins`,
+  spaziature, intestazione del pannello) e `nbmFitMainArrangement` (rimette i margini compatti/normali);
+  `nbmBandPaneMinWidth`; `widgets/mainwindow.ui` `verticalLayout_3`.
+- **Rischi**: la disposizione è stata corretta molte volte (1.3.12-1.3.14): rifare le schermate a 1920x1040,
+  1366x728, 1024x728 e schermo piccolo.
+- **Prova**: laytest con le schermate; `tests/unit/common/test_mainwindow_compact_controls.cpp`.
+- **Dimensione**: breve.
+
+### 21. C15: fonte secondaria dei locatori VHF (vhf.csv)
+- **Fonte**: «fonte secondaria VHF SOTTO CALL3 e sotto le decodifiche vere; usare il quadrato della CSV solo se UNIVOCO
+  per quel call».
+- **Situazione**: nessun codice legge vhf.csv.
+- **Dove intervenire**: `widgets/NbmG7.hpp/.cpp` (`nbm::Call3Index` `load`/`lookup`, `G7Locator::known`); indice
+  secondario usato solo quando CALL3 e le decodifiche non sanno. File dati imbarcato come ALLCALL7/CALL3 (~1 MB).
+- **Rischi**: circa il 19% dei nominativi ha quadrati diversi: tenere solo quelli univoci. +1 MB di RAM: caricarlo solo
+  da 50 MHz in su.
+- **Prova**: banco QtTest con un CSV piccolo (univoco, doppio, assente).
+- **Dimensione**: media.
+
+### 22. T3, seguiti: righe doppie fra canali vicini e «Applica» 4 su 5
+- **Fonte**: «Da valutare: con «Riempi» a passi di 2,8 kHz un segnale … si vede anche nel canale sotto»; il caso
+  «Applica ha preso 4 frequenze su 5» «resta da guardare».
+- **Dove intervenire**:
+  - righe: `widgets/NbmWideWatch.cpp` `WideWatch::onDecoded` (inserimento della riga e segnale `spotted`, nessun
+    controllo fra canali), `updateHeard`. Togliere il doppione con frequenza RF + messaggio nello stesso periodo, oppure
+    tenere solo DF 200-3000 Hz quando c'è il canale sopra;
+  - Applica: lambda in `widgets/NbmWideWatch.cpp` → `wide::parseDials` (`widgets/NbmWideModes.hpp`) → `setChannels` →
+    `nbmApplySdrConfig`. Sospetti: `SdrAudioInput::applyDial` (`Audio/NbmSdrInput.cpp`) salta in silenzio i canali
+    fuori banda (riga «fuori banda N»), e `parseDials` scarta i valori ≤ 0,1.
+- **Prova**: `tests/unit/common/test_nbm_wide_modes.cpp` (aggiungere il caso dei due canali vicini e quello dei 5 dial);
+  SDR finto «file» come nella misura T3.
+- **Dimensione**: breve.
+
+### 23. #12 Riconoscitore MS a priori
+- **Fonte**: «PIANO APPROVATO (v1 = gate di confidenza appreso sulle decodifiche marginali, candidati = DX del QSO +
+  banda recente + CALL3 locali + attivi su PSKReporter)».
+- **Situazione**: nessun codice (solo nei documenti).
+- **Dove intervenire**: lambda `MshvEngine::decoded` in `widgets/mainwindow_nbmlayout.cpp` e/o
+  `widgets/mainwindow.cpp` `nbmFastDecodeLine`.
+- **Riusabile**: `nbm::pskValidated()` (`widgets/NbmPskValidate.hpp`), `G7Locator::known`, `nbm::currentDxCall()`,
+  `m_decodedGridHistory`.
+- **Rischi**: le decodifiche a priori sono la fonte principale di falsi: segnare, non comandare l'auto-sequenza.
+- **Prova**: WAV MS veri (servono: è il motivo dello stallo al 5%).
+- **Dimensione**: lunga, bloccata dai WAV.
+
+### 24. N5 decodifiche false nei modi MS
+- **Fonte**: «servono registrazioni vere dei modi MS con false decodifiche».
+- **Situazione**: ci sono solo gli strumenti (`tools/mshv_ms/ms_gen.cpp`, `ms_ndecode.cpp`, `gen_fsk441.py`, target in
+  `CMake/Mshv.cmake`). Nessuna rete, nessun peso, nessun aggancio.
+- **Dove intervenire**: rete sul modello di N2 (`widgets/NbmFalseDecode.*`), aggancio in `widgets/displaytext.cpp`
+  allargato ai modi MS; regola «segnare, non togliere» della voce 11.
+- **Prova**: WAV MS veri con false decodifiche e periodi simulati con `qrm=1`.
+- **Dimensione**: lunga, bloccata dai WAV.
+
+### 25. F2 Doppler EME: confronto numerico con MSHV-IC8TEM
+- **Fonte**: «Collaudo automatico senza radio che calcola RX e TX per ogni metodo … e li confronta con quelli di
+  MSHV-IC8TEM» (DA VERIFICARE).
+- **Dove intervenire**: `widgets/astro.cpp` `Astro::astroUpdate` (switch per metodo, chiamate ad `astrosub`);
+  `tests/unit/common/test_astro.cpp` oggi prova solo la posizione della finestra.
+- **Rischi**: i numeri di riferimento di MSHV-IC8TEM vanno presi fuori dal repository (i sorgenti astro di MSHV non ci
+  sono).
+- **Prova**: QtTest con data e due locatori fissi, 5 metodi (Full Doppler, Own Echo, CFOM, On DX Echo, Call DX).
+- **Dimensione**: media.
+
+### 26. F3 Tx Shift fino a ±999,999 MHz
+- **Fonte**: «fino a +/-999,999 MHz a passi di 1 kHz come MSHV-IC8TEM … va mostrata la frequenza di trasmissione
+  vera».
+- **Dove intervenire**: `widgets/astro.ui` `sbibShift` (QSpinBox da -30 a 30 MHz, passo 1 MHz → QDoubleSpinBox con 3
+  decimali); `widgets/astro.cpp` (lettura/scrittura, `ibShift = value*1000000`), `Astro::nominal_frequency` (oggi
+  «N/A Tx Shift!»); `widgets/astro.h` `ibShift` (l'int basta per 999.999.000 Hz).
+- **Rischi**: la frequenza TX sbagliata in EME va fuori banda: controllare il limite «TX fuori dai limiti di banda»
+  (popup 8).
+- **Prova**: QtTest sul calcolo; laytest a vista.
+- **Dimensione**: breve.
+
+### 27. F4 collaudo automatico Echo/CFOM e Q65-60D
+- **Fonte**: «eco con CFOM e Q65-60D nel collaudo automatico (eco simulata, WAV Q65-60D)».
+- **Dove intervenire**: `tests/unit/echo/`, `tests/unit/streaming/test_streaming_echo.cpp`, `tests/unit/q65/`,
+  `tests/unit/common/test_operating_frequency.cpp` (`cfomCorrectionDeferredDuringStopTail`); collaudo al primo avvio
+  in `widgets/NbmCollaudo.cpp`.
+- **Prova**: eco simulata e WAV Q65-60D generato.
+- **Dimensione**: media.
+
+### 28. V1 impostazioni che non perdono le chiavi che non conoscono (verifica)
+- **Fonte**: «DA VERIFICARE: QSettings di WSJT-X le conserva gia'; controllare i file propri NBM che si riscrivono
+  interi».
+- **Situazione**: nessuna riscrittura intera di un file di impostazioni trovata. Si riscrivono interi solo file dati
+  (`widgets/NbmCall3.cpp`, `widgets/NbmG7.cpp` con QSaveFile). `JtdxCompanion::prepareConfig`
+  (`widgets/NbmJtdx.cpp`) copia JTDX.ini riga per riga e tiene le righe sconosciute.
+- **Cosa resta**: una prova automatica che lo confermi, poi la voce si chiude.
+- **Dimensione**: breve.
+
+### 29. V2 controllo degli aggiornamenti come VU2CPL
+- **Fonte**: «se GitHub non risponde tace e riprova dopo un'ora; versioni in ordine anche con rc …; le compilazioni di
+  sviluppo non controllano da sole; una finestra aperta dal controllo automatico non ruba la tastiera».
+- **Situazione**: `widgets/NbmUpdater.cpp` `compareVersions` ordina già bene (numerico, rc prima della finale) ma
+  **senza prova**. Ritenta ogni 30 min invece di 1 h. Solo la build `NBM_COLLAUDO` salta il controllo: le build di
+  sviluppo no. Non apre finestre da solo (`nbmUpdaterDialog` è manuale).
+- **Dove intervenire**: `widgets/NbmUpdater.cpp` (timer, percorso di errore `onReleases`), riconoscimento della build di
+  sviluppo dalla marca della build (V3).
+- **Prova**: QtTest su `compareVersions` (rc1 < rc2 < finale, 1.0.3 < 1.0.10).
+- **Dimensione**: breve.
+
+### 30. V4 errori di rete nel riquadro Stato, mai un popup a ogni invio
+- **Fonte**: «nel riquadro Stato con l'ora dell'ultimo invio riuscito e un pulsante Riconnetti, mai un popup a ogni
+  invio; indirizzi e porte controllati … (editingFinished)».
+- **Situazione**:
+  - UDP: `MessageClient::error` → `MainWindow::networkError` (`widgets/mainwindow.cpp`) = popup modale;
+  - N1MM: popup a ogni invio fallito;
+  - `PSKReporter::errorOccurred` (`Network/PSKReporter.hpp`) non collegato nella finestra principale;
+  - cluster: lo stato si vede solo nella sua finestra;
+  - server rigctld: solo registro (`widgets/NbmRigServer.cpp`).
+- **Dove intervenire**: riga «Rete» del riquadro Stato (`mk.statusNet` in `widgets/mainwindow_nbmlayout.cpp`,
+  aggiornata in `nbmRefreshMockup`); `nbmShowError`; `Configuration.cpp` (c'è già
+  `on_udp_server_line_edit_editingFinished`).
+- **Prova**: laytest con porta UDP sbagliata e cluster irraggiungibile.
+- **Dimensione**: media.
+
+### 31. V5 riconnessione ogni 5 s e controllo dell'audio della scheda
+- **Fonte**: «10 s senza audio (trasmissione esclusa) -> lo richiede una volta, poi lo segnala … il controllo
+  dell'audio della **scheda audio** (non solo TCI) va fatto in NBMODES».
+- **Situazione**:
+  - il cluster si riconnette già (`widgets/NbmCluster.cpp`, attese da 30 s a 15 min);
+  - TCI e CAT di rete no: un errore porta a `handle_transceiver_failure`/`rigFailure` in `widgets/mainwindow.cpp`
+    (un nuovo tentativo, poi finestra modale);
+  - l'audio: `nbmRefreshStatusCard` avvisa dopo 10 s senza audio ma **non riavvia**. L'ora dell'ultimo audio è
+    `m_nbmLastRxAudioMs`, aggiornata nel sink dei dati in `widgets/mainwindow.cpp`.
+- **Dove intervenire**: `nbmRefreshStatusCard` (un riavvio con `MainWindow::startSoundcardInputStream`, poi l'avviso);
+  `Audio/soundin.cpp`; per la riconnessione vedi voce 36.
+- **Rischi**: un riavvio dell'audio durante la TX va escluso (già escluso dal controllo).
+- **Prova**: laytest con la scheda audio staccata (o il dispositivo finto `FixtureAudioInput`).
+- **Dimensione**: media.
+
+### 32. V6 la rotella cambia caselle e tendine solo dopo un clic
+- **Fonte**: «la rotella cambia caselle numeriche e tendine solo dopo un clic sul campo».
+- **Situazione**: `WheelEventForwarder`/`forwardWheelEvents` in `widgets/SettingsDialogLayout.cpp` vale solo per
+  l'elenco dei colori. `register_settings_focus_page` (`Configuration.cpp`) non filtra la rotella.
+- **Dove intervenire**: le due funzioni sopra; prova `wheelEventsScrollThePage` in
+  `tests/unit/common/test_configuration_dialog_layout.cpp` da allargare a spinbox e tendine.
+- **Dimensione**: breve.
+
+### 33. V7 righe nuove di serie aggiunte una volta sola agli elenchi personalizzati
+- **Fonte**: «Righe nuove di serie (frequenze, bande, modi) aggiunte una volta sola agli elenchi gia' personalizzati,
+  senza rimettere quelle che l'utente ha cancellato».
+- **Situazione**: per le frequenze c'è solo l'avviso dei suggerimenti di WSJT-X (`models/FrequencySuggestions.hpp`,
+  `seen_keys`, `show_suggested_frequencies` in `Configuration.cpp`), senza aggiunta automatica. Le pillole hanno già un
+  elenco dei nascosti, quindi i modi e le bande nuovi compaiono da soli.
+- **Dove intervenire**: `models/FrequencyList.cpp` (tabella di serie), `Configuration.cpp`, chiave
+  `SeenSuggestedFrequencyKeys`.
+- **Prova**: `tests/unit/common/test_frequency_suggestions.cpp`, `test_frequency_list.cpp`.
+- **Dimensione**: media.
+
+### 34. V8 Club Log: stato DXCC, avvisi ATNO/nuova banda, desktop e Telegram
+- **Fonte**: «scarico dello stato DXCC … avvisi per ATNO, nuova banda, nuova banda+modo, con notifica sul desktop e su
+  Telegram (… nel portachiavi del sistema)».
+- **Situazione**: `widgets/NbmLogUpload.hpp` `Service::ClubLog` fa solo l'invio dei QSO.
+- **Dove intervenire**: nuovo modulo accanto a `widgets/NbmLogUpload.*`; credenziali con `widgets/NbmKeychain.*`;
+  avvisi in `classifyDecode`/`DecodeClassification.hpp`. Gli avvisi **sonori** restano spenti («avvisi sonori mai»):
+  solo notifica visiva e Telegram.
+- **Rischi**: rete e chiavi API (portachiavi, mai nel registro). Lo scarico va fatto poco spesso (un PC vecchio non deve
+  rifarlo a ogni avvio).
+- **Prova**: risposte Club Log e Telegram finte nel banco QtTest.
+- **Dimensione**: lunga.
+
+### 35. V10 prova WAE con IH9 e cty.dat vero
+- **Fonte**: «PROBABILMENTE GIA' COSI' … aggiungere un test con IT9, IG9 e IH9».
+- **Situazione**: logica fatta in `logbook/AD1CCty.cpp` (`wae_parents_`). Prove in
+  `tests/unit/logbook/test_ad1c_cty.cpp` con dati sintetici per IG9 e IT9. **Manca IH9** e manca una prova sul cty.dat
+  vero (VER20250613).
+- **Dimensione**: breve.
+
+### 36. V12 TCI robusto come JTDX-VU
+- **Fonte**: «riconnessione automatica ogni 5 s … audio di trasmissione di nuovo attivo … un cambio di frequenza
+  rifiutato … non fa cadere il collegamento; Fake It: l'eco della frequenza TX … non va presa come nuova frequenza RX;
+  il cursore TX mostra la potenza del programma SDR».
+- **Situazione** (`Transceiver/TCITransceiver.cpp`):
+  - `onDisconnected` azzera solo `inConnected`;
+  - `do_poll` lancia un errore su `error_` o `!tci_Ready`, che porta a `handle_transceiver_failure`/`rigFailure`;
+  - un cambio di frequenza rifiutato in `do_frequency` fa cadere il collegamento;
+  - nel gestore `vfo` ogni frequenza RX passa a `update_rx_frequency`;
+  - `drive_` è letto ma non arriva alla finestra;
+  - `do_txvolume` imposta solo `txAtten`.
+- **Dove intervenire**: le funzioni sopra, più `do_start`, `stream_audio`, `do_audio`, `do_tx_frequency`.
+- **Rischi**: tocca la TX (Fake It, potenza). Alla riconnessione la TX deve restare ferma finché l'operatore non la
+  riabilita. Provare con SunSDR/ExpertSDR prima di spedire.
+- **Prova**: finto server TCI (come per S2) che chiude e riapre, rifiuta una frequenza, rimanda la frequenza TX
+  all'inizio della TX; nessun PTT vero.
+- **Dimensione**: lunga.
+
+### 37. JTDX-2: filtro «nascondi il mio continente»
+- **Fonte**: voce JTDX-2 («nascondi il proprio continente»). «Solo CQ» esiste già (`cbCQonly` di WSJT-X, anche
+  sull'UDP con e3fb9584b).
+- **Dove intervenire**: `widgets/mainwindow_nbmlayout.cpp` `nbmLoadFilter`/`nbmFilterAccepts` (`NBM/Filter/Continents`),
+  `logbook/NbmFilters.hpp` `nbm::DecodeFilter`. Riusare `"!MY"` della Caccia (`widgets/NbmHunt.hpp`).
+- **Rischi**: i messaggi per me non vanno mai nascosti (come per gli altri filtri).
+- **Prova**: banco QtTest sui filtri.
+- **Dimensione**: breve.
+
+### 38. D4 verifica di decoder SD di MSHV e superldpc
+- **Fonte**: D4 «decoder SD MSHV e superldpc Decodium da verificare».
+- **Situazione**: tutti e due presenti (`lib/ft8var/ft8bvar.f90`, `mshv/HvDecoderMs/decoderft8.cpp`; `lib/superldpc/`
+  con `nbm_sldpc.cpp` e `decodium_bridge*.cpp`, compilati da `CMakeLists.txt`) e indicati «sempre accesi» in
+  `widgets/mainwindow_nbmlayout.cpp`. Manca una prova dedicata.
+- **Cosa resta**: una prova sui WAV (righe con e senza) per chiudere la voce.
+- **Dimensione**: breve.
+
+### 39. G5 Impostazioni nello stile dei bozzetti
+- **Fonte**: «NON ANCORA (bozzetto mancante)».
+- **Blocco**: in `docs/bozzetti/` non c'è un bozzetto delle Impostazioni: prima va disegnato e approvato da IC8TEM.
+- **Dove intervenire**: `Configuration.ui`, `Configuration.cpp`.
+- **Rischi**: dialogo grande, legato a #14 (adattamento al contenuto) e agli schermi piccoli.
+- **Dimensione**: lunga.
+
+### 40. U7 «Mi chiama» nel riquadro TX
+- **Fonte**: «avviso «mi chiama» nel riquadro TX (bozzetto MiChiama, da approvare)».
+- **Blocco**: `docs/bozzetti/MiChiama-proposta.*` esiste ma non è approvato.
+- **Dove intervenire**: riquadro TX in `widgets/mainwindow_nbmlayout.cpp`; segni C13 in `widgets/displaytext.cpp`; coda
+  MA. Si sovrappone in parte alla voce 8 (chi mi chiama sempre visibile): farle insieme.
+- **Dimensione**: media.
+
+### 41. R6 elenco radio unificato e driver nativi
+- **Fonte**: «Elenco radio = WSJT-X + JTDX + MSHV; driver nativi MSHV / Icom LAN» (0%).
+- **Dove intervenire**: `Transceiver/TransceiverFactory.cpp` (oggi Hamlib, TCI, Commander, HRD, OmniRig); classi nuove
+  sul modello di `Transceiver/HamlibTransceiver.cpp`/`PollingTransceiver.cpp`.
+- **Rischi**: controllo radio e PTT nuovi = rischio TX alto. Va provato su ogni radio vera.
+- **Dimensione**: lunga.
+
+### 42. R8 QMAP/MAP65 con I/Q TCI
+- **Fonte**: «QMAP/MAP65 con IQ TCI (EME 10 GHz)» (nel piano).
+- **Situazione**: `qmap/` e `map65/` sono programmi separati di WSJT-X (in `CMakeLists.txt`, opzione
+  `WSJT_SKIP_QMAP`). QMAP legge solo Linrad UDP (`qmap/soundin.cpp` `inputUDP`, `Network/LinradPacket.hpp`); nessuno
+  dei due legge I/Q TCI.
+- **Dove intervenire**: ponte da `Audio/NbmSdrTci.cpp` al formato Linrad, oppure un ingresso nuovo in `qmap/soundin.cpp`.
+- **Dimensione**: lunga.
+
+### 43. R9 IC-7610 Main+Sub insieme
+- **Fonte**: «doppia decodifica in UNA sola finestra (due pannelli, due decoder)».
+- **Situazione**: `Audio/NbmSdrIcomD3xx.cpp` dà solo il Main. Il doppio ascolto esistente è riusabile:
+  `nbmSecondChannel`, `m_nbmMshv2`, `m_nbmPing2`, `nbmDualSameFreqPopup` in `widgets/mainwindow_nbmlayout.cpp`;
+  `startSecondOnly` in `Audio/NbmSdrInput.cpp`.
+- **Rischi**: due decoder FT8 = CPU doppia, quindi solo sui PC veloci (regolatore).
+- **Dimensione**: lunga (serve l'IC-7610).
+
+### 44. S3/S4/S6 + SpyServer/KiwiSDR: altre sorgenti SDR
+- **Fonte**: S3 SoapySDR, S4 librerie dirette, S6 OpenHPSDR, S7 SpyServer e KiwiSDR «NON ANCORA».
+- **Dove intervenire**: classe `IqBackend` (`Audio/NbmSdrInput.hpp`); registrazione in `Audio/NbmSdrInput.cpp`
+  (`iqBackendNames`, `makeIqBackend`) e nelle etichette di `MainWindow::nbmSdrDialog`/`nbmDualSameFreqPopup`;
+  `CMake/Sources.cmake`. Modello: `Audio/NbmSdrRtlTcp.cpp` + `Audio/NbmRtlTcp.*`.
+- **Rischi**: le librerie esterne non vanno incluse se la licenza lo vieta (P3); su Win7 controllare le DLL.
+- **Prova**: finto server come `tests/unit/common/test_nbm_rtltcp.cpp`.
+- **Dimensione**: lunga (una sorgente per commit; SpyServer e KiwiSDR sono le più brevi).
+
+### 45. L2a (resto) e L2b lingue extra
+- **Fonte**: L2a «manca solo qtbase» (pacchetto MSYS2 da installare a cura di IC8TEM, poi una build). L2b: «il resto del
+  set YA-NEC/YAEC (fino a 37 totali … con scrittura da destra a sinistra per arabo/ebraico/urdu)».
+- **Dove intervenire**: `translations/`, `CMakeLists.txt` (LANGUAGES), `L10nLoader`; per arabo, ebraico e urdu
+  controllare la disposizione da destra a sinistra della finestra principale.
+- **Dimensione**: lunga.
+
+### 46. L4 manuale in tutte le lingue
+- **Fonte**: «Riscrittura completa del manuale in tutte le lingue di L2».
+- **Situazione**: c'è solo `doc/user_guide/en/*.adoc` di WSJT-X.
+- **Dimensione**: lunga.
+
+### 47. Slider di potenza via CAT (in fondo alla coda)
+- **Fonte**: «IN FONDO AI COMMIT (bassa priorità, deciso da IC8TEM il 3/12)».
+- **Situazione**: si legge soltanto (`Transceiver/HamlibTransceiver.cpp`: `RIG_LEVEL_SWR`,
+  `RIG_LEVEL_RFPOWER_METER_WATTS`); manca il `RIG_LEVEL_RFPOWER` in scrittura.
+- **Dove intervenire**: stessa catena di `set_agc_off` (`Transceiver/Transceiver.hpp`,
+  `Transceiver/EmulateSplitTransceiver.hpp`, `Transceiver/TxInhibitTransceiver.hpp`,
+  `HamlibTransceiver::set_agc_off`, collegamento in `Configuration.cpp`); riga Potenza in `nbmRefreshStatusCard`.
+- **Rischi**: comando che cambia la potenza della radio: provarlo su IC-7300/7610/9700 prima di spedire.
+- **Prova**: `tests/unit/common/test_hamlib_transceiver.cpp` con una radio finta (rig 1 di Hamlib), senza PTT.
+- **Dimensione**: media.
+
+### 48. Benchmark WAV di fine progetto
+- **Fonte**: «verificare che le decodifiche riportate siano corrette e quante ne prendono in più altri decoder … Da fare
+  A FINE PROGETTO».
+- **Dove intervenire**: strumenti in `tools/mshv_ms/` (`ms_ndecode.cpp`, `msk144_dbcal.cpp`) e il banco
+  `nbm_msk144_bench`; zip dei WAV dell'operatore fuori dal repository.
+- **Dimensione**: media.
+
+### 49. Difetto Multi Answer: RR73 a log oltre gli slot trasmessi
+- **Fonte**: nota delle prove simulate del 5/12 (395d281b5), prova `rr73BeyondSlotsLoggedWithoutTx` segnata
+  `QEXPECT_FAIL` in `tests/unit/common/test_nbm_multianswer_sim.cpp`: con più RR73 che slot, `composeTx` registra tutti
+  gli slot, ma in aria vanno solo i primi.
+- **Nota**: la Multi Answer è in lavorazione adesso nell'altra sessione. Questa voce va **solo segnalata** a quella
+  sessione, non fatta in parallelo.
+- **Dimensione**: breve.
+
+---
+
+## Parte C – voci che chiedono solo una prova (niente codice)
+
+Non sono commit: restano da provare in aria, con hardware o a vista. Elencate per non perderle.
+
+| Voce | Cosa manca |
+|---|---|
+| #14 Impostazioni | prova a vista (render già verificato) |
+| Barre volumi | prova a vista |
+| D9 / D10 fase tardiva, Decodium | prova in aria (D10 non parte su Win7) |
+| D11 | prova su un PC lento vero |
+| T1 | misura sul PC vecchio |
+| T2, T3, N6 | prova con un SDR vero e sul PC vecchio |
+| B1, B2 + V9 | prova in aria (QO-100 con transverter/LNB, RS-44 in LSB) |
+| C13 | prova a vista |
+| M1/M2/M4 Multi Answer | prova in aria (in lavorazione nell'altra sessione) |
+| N7, N8, R12, L7 | prova in aria / col rotore / con le credenziali |
+| S4 rtl_tcp | prova con una chiavetta vera |
+| S7 SDRangel, S8 IC-7610 D3XX | SDRangel vero, IC-7610 |
+| F1 rotella | prova con rotella e touchpad |
+| L2a qtbase | IC8TEM installa il pacchetto MSYS2 delle traduzioni di Qt, poi una build e la prova a vista |
+| X8 collaboratori | conferma GitHub di IC8TEM |
+| Schermi piccoli | prova a vista a 1366x768, 1280x720, 1600x900 sul PC dell'operatore |
+
+## Parte D – voci in coda già fatte (tolte da questo elenco)
+
+Verificate in `git log`:
+- voci brevi del 5/12: ripetizioni poi CQ, avvisi sonori mai, F Tol MSK144 al massimo (a7f89c534); fase tardiva
+  automatica, periodo MSK144 per banda e Sh spenti erano già nel codice;
+- schermi piccoli sotto 1600x900 (72505caec, 836f0b0b2) e scelta Schermo automatico/piccolo/normale (70dc37546);
+- Multi Answer: CQ in uno slot libero (603066966); CAT: risposte di un altro programma ignorate (f1f01edcc);
+- V9 log QO-100 (245b1d9c3), V3 versione nel titolo, V10 logica WAE (resta solo la prova, voce 35);
+- Layout del bozzetto 3/12, G4 popup 3/7/9, «Solo CQ» di JTDX-2, filtri messaggi/UDP, ricercati, bande programmate,
+  DXSummit;
+- T4 VKVSkimmer: chiusa da IC8TEM il 5/12, niente codice.
+
+Escluse per decisione di IC8TEM: V13 FlexRadio («ESCLUSO finche' IC8TEM non lo chiede»), gruppo C di VU2CPL («non
+riproporlo»).

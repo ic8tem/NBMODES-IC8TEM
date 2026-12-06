@@ -39,6 +39,7 @@ namespace nbm
     // La fase tardiva non e' filtrata qui: trattiene e mostra dopo con il filtro a priori completo.
     void setApGated (bool on) {apGated_ = on;}
     void setApScope (QString const& scope) {apScope_ = scope;}   // canale (banda larga: dial e modo del periodo)
+    void setApDialHz (qint64 hz) {apDialHz_ = hz;}   // IC8TEM-Claude (6/12): filtro a priori spento di serie dai 50 MHz
     void release ();                          // libera il decoder (cambio a un modo non MSHV)
     static std::vector<int> resample12kTo11025 (short const * x, int n);
 
@@ -87,6 +88,7 @@ namespace nbm
     bool busy_ {false};
     bool apGated_ {true};
     QString apScope_;
+    qint64 apDialHz_ {0};   // frequenza del canale (0 = non nota: vale l'interruttore)
     ApRepeatGate apGate_;
     int gen_ {0};   // IC8TEM-Claude (5/12, T3): richiesta in attesa del thread di MSHV
     QString reqMode_;   // IC8TEM-Claude (5/12, T3): modo con cui e' stato preparato buf_

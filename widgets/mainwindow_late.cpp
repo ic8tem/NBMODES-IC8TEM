@@ -13,6 +13,7 @@
 #include "widgets/NbmMshvEngine.hpp"
 #include "widgets/NbmApBenchmark.hpp"   // IC8TEM-Claude (5/12, filtro a priori, revisione)
 #include "widgets/NbmPskValidate.hpp"
+#include "Decoder/DecoderAnnotations.hpp"
 #include "widegraph.h"
 #include <QCoreApplication>
 #include <QDateTime>
@@ -50,7 +51,7 @@ namespace
     QStringList w;
     for (auto const& x : msg.simplified ().split (' ', Qt::SkipEmptyParts))
       {
-        static QRegularExpression const tag {R"(^(a\d+|[?^*.]|\d+%|L|S|d)$)"};
+        static QRegularExpression const tag {R"(^(a\d+|[?^*.]|\d+%|L|\(L\)|S|d)$)"};
         if (!tag.match (x).hasMatch ()) w << x;
       }
     return w.mid (0, 3).join (' ').remove ('<').remove ('>');
@@ -109,6 +110,11 @@ void MainWindow::nbmLateSnapshot (int samples)
   m_nbmLateUtc = QDateTime::fromMSecsSinceEpoch ((now / per) * per, Qt::UTC).toString ("hhmmss");
   m_nbmLateSnapMs = now;
   m_nbmLateMode = m_mode;
+  // 6/12 (revisione): la frequenza del periodo si fissa qui. Le fonti tardive arrivano nel periodo dopo, magari dopo
+  // un cambio di banda: il filtro a priori (spento di serie dai 50 MHz) e la banda per PSKReporter sono di questo periodo
+  // (in ordine di arrivo, non per utc: a mezzanotte l'ordine di «hhmmss» si rovescia)
+  m_nbmLateFreq.append (qMakePair (m_nbmLateUtc, qint64 (currentDecodeOperatingContext ().periodFrequency)));
+  while (m_nbmLateFreq.size () > 8) m_nbmLateFreq.removeFirst ();
   m_nbmLatePending = true;
 }
 
@@ -381,10 +387,17 @@ void MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines,
       // IC8TEM-Claude (5/12, filtro a priori): riga tardiva a priori non ancora confermata: solo ALL.TXT.
       // Revisione: non resta "gia' vista", cosi' una copia dopo (altra fonte tardiva, periodo N+2) puo' confermarla;
       // un doppione dello stesso periodo non si riscrive in ALL.TXT
-      if (nbmApFilterHold (l + " L", DecodedText {l}, currentDecodeOperatingContext (), true))
+      auto apCtx = currentDecodeOperatingContext ();
+      for (int k = m_nbmLateFreq.size () - 1; k >= 0; --k)
+        if (m_nbmLateFreq[k].first == utc)
+          {
+            if (m_nbmLateFreq[k].second > 0) apCtx.periodFrequency = Radio::Frequency (m_nbmLateFreq[k].second);
+            break;
+          }
+      if (nbmApFilterHold (DecoderAnnotations::late_marked (l), DecodedText {l}, apCtx, true))
         {
           m_nbmLateSeen.remove (msg);
-          if (!m_nbmApf->lastHoldDuplicate ()) write_all ("Rx", l + " L");
+          if (!m_nbmApf->lastHoldDuplicate ()) write_all ("Rx", DecoderAnnotations::late_marked (l));
           continue;
         }
       ++added;
@@ -400,8 +413,9 @@ void MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines,
           if (!f.cq && !f.sender.isEmpty () && f.sender != m_config.my_callsign () && snrDt.snr () <= -20)
             m_nbmPskVal->request (f.sender);
         }
-      // stessa riga del decoder con la marca "L" (tardiva): Attivita' di banda e ALL.TXT, niente auto-sequenza
-      auto const line = l + " L";
+      // stessa riga del decoder con la marca "(L)" (tardiva) nella colonna delle sigle a priori (6/12, IC8TEM):
+      // Attivita' di banda e ALL.TXT; il doppio clic la riconosce come le altre righe
+      auto const line = DecoderAnnotations::late_marked (l);
       LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): nuova " << line.toStdString ());
       m_nbmSecondChannelLine = true;
       m_nbmLateLine = true;

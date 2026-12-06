@@ -485,7 +485,8 @@ namespace nbm
     return out;
   }
 
-  QList<ApEntry> ApFilterCore::releaseAll (ApOutcome to, QString const& reason, qint64 nowMs)
+  QList<ApEntry> ApFilterCore::releaseAll (ApOutcome to, QString const& reason, qint64 nowMs,
+                                           std::function<bool (ApDecode const&)> const& only)
   {
     QList<ApEntry> out;
     // in ordine di arrivo (la tabella order_ e' cronologica)
@@ -494,6 +495,7 @@ namespace nbm
         if (!waitingIds_.contains (id)) continue;
         auto it = entries_.find (id);
         if (it == entries_.end ()) continue;
+        if (only && !only (it.value ().d)) continue;
         decide (it.value (), to, reason, nowMs);
         out << it.value ();
       }
@@ -502,9 +504,12 @@ namespace nbm
 
   // ---------------------------------------------------------------- MSHV (banda larga, secondo canale)
 
-  namespace {bool apFilterOn = true;}
+  namespace {bool apFilterOn = true; bool apFilterVhfOn = false;}
   bool apFilterEnabled () {return apFilterOn;}
   void setApFilterEnabled (bool on) {apFilterOn = on;}
+  bool apFilterVhf () {return apFilterVhfOn;}
+  void setApFilterVhf (bool on) {apFilterVhfOn = on;}
+  bool apFilterActiveAt (qint64 dialHz) {return apFilterOn && (dialHz < kApFilterVhfHz || apFilterVhfOn);}
 
   bool apPskAnswerPartial (bool tooBig, int reports, int coverS)
   {

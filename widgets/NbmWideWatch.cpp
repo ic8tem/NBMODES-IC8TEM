@@ -389,6 +389,7 @@ namespace nbm
     // volta (thread fermo); poi il modo lo cambia il motore quando il thread del periodo prima ha finito
     if (engine_->mode ().isEmpty ()) engine_->setMode (cur_.mode);
     engine_->setApScope (QString::number (cur_.dialHz, 'f', 0));        // IC8TEM-Claude (5/12, filtro a priori, revisione): a priori per canale
+    engine_->setApDialHz (qint64 (cur_.dialHz));                         // 6/12: dai 50 MHz in su spento di serie, per canale
     engine_->decodePeriod (cur_.samples.constData (), cur_.samples.size (), cur_.utc, cur_.mode);
   }
 

@@ -4,6 +4,7 @@
 #include "MessageBox.hpp"
 #include "DecodedMessageReaction.hpp"
 #include "qt_helpers.hpp"
+#include "Logger.hpp"
 
 #include <cmath>
 #include <algorithm>
@@ -237,6 +238,16 @@ void MainWindow::scheduleLogQso (bool automatic)
   auto const context = currentQsoCompletion ();
   if (automatic && context->phase != QsoCompletion::Phase::Ordinary
       && context->logState != QsoCompletion::LogState::None) return;
+  // IC8TEM-Claude (6/12, revisione): con gli slot simultanei della MA la stazione del campo DX call puo' entrare in
+  // uno slot mentre l'auto-sequenza normale la segue in parallelo (senza trasmettere): al suo 73 finale la sequenza
+  // normale chiederebbe una seconda registrazione del QSO che la MA ha gia' registrato all'RR73 (o, con m_hisCall
+  // spostato da nbmMaLogSlot, di un altro slot). Le registrazioni automatiche di chi la MA ha appena registrato no.
+  if (automatic && m_nbmMaOn && nbmMaSlotsEffective () > 1 && nbmMaRecentlyLogged (m_hisCall))
+    {
+      LOG_INFO ("MULTI ANSWER: " << m_hisCall.toStdString () << " gia' registrato dalla MA, niente seconda registrazione"
+                " dall'auto-sequenza normale");
+      return;
+    }
   if (!automatic && m_openLogQso && m_openLogQso->context == context) {
     m_logDlg->showNormal ();
     m_logDlg->raise ();

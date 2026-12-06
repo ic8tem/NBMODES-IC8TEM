@@ -4269,7 +4269,10 @@ void MainWindow::nbmShowMsDisplaySoon ()
       connect (m_nbmPing.data (), &nbm::PingDisplay::periodCompleted, this, [this] (nbm::PingPeriod const& p) {
           // su MSK144 si alimenta MSHV solo con la doppia passata accesa (WSJT-X resta il percorso base)
           if (m_nbmPing->msMode () != "MSK144" || m_nbmMsk144Dual)
-            m_nbmMshv->decodePeriod (p.samples.constData (), p.samples.size (), p.utc);
+            {
+              m_nbmMshv->setApDialHz (qint64 (m_operatingFrequency.rx ()));   // 6/12: filtro a priori dai 50 MHz, per la radio
+              m_nbmMshv->decodePeriod (p.samples.constData (), p.samples.size (), p.utc);
+            }
         });
       connect (m_nbmMshv, &nbm::MshvEngine::decoded, this,
                [this] (QString const& utc, double t, int ms, int dbIn, int df, QString const& msg, bool picked) {
@@ -8547,6 +8550,9 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
       if (m_nbmMshv2->mode () != mode.toUpper ()) m_nbmMshv2->setMode (mode);
       auto const utc = QDateTime::fromMSecsSinceEpoch (m_nbmCh2Period * per, Qt::UTC).toString ("hhmmss");
       LOG_INFO ("Doppio ascolto: periodo " << utc << ", " << m_nbmCh2Buf.size () << " campioni a 12 kHz al decoder " << mode);
+      // 6/12: filtro a priori dai 50 MHz in su con la frequenza del secondo canale (come le sue righe in nbmFastDecodeLine)
+      m_nbmMshv2->setApDialHz (m_settings->value ("NBM/Sdr/SameFreq", false).toBool () ? qint64 (m_operatingFrequency.rx ())
+                               : qint64 (m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble ()));
       m_nbmMshv2->decodePeriod (m_nbmCh2Buf.constData (), m_nbmCh2Buf.size (), utc);
       m_nbmCh2Buf.clear ();
     }

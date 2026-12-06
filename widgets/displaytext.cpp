@@ -58,7 +58,8 @@ namespace
   QRegularExpression const message_73_regexp {"^(73|RR73)$"};
   // Trailing #? matches Q65's "copied last Tx" flag marker (e.g. "q3#"),
   // appended after the usual AP-type/averaging-count qualifier.
-  QRegularExpression const ap_regexp {R"((?:\?\s)?(?:a[0-9]|q[0-9][0-9*]?#?)$)"};
+  // IC8TEM-Claude (6/12): "(L)" della fase tardiva, da sola o dopo la sigla ("a7 (L)"), nella stessa colonna
+  QRegularExpression const ap_regexp {R"((?:\?\s)?(?:(?:a[0-9]|q[0-9][0-9*]?#?)(?:\s\(L\))?|\(L\))$)"};
   // IC8TEM-Claude (4/12, C13): colore del segno «altri messaggi standard» (bit 32 di userState);
   // il blocco di testo ne diventa proprietario
   struct NbmMarkData final : QTextBlockUserData
@@ -820,12 +821,23 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       extra += QString {"%1"}.arg (fSpread, 5, 'f', fSpread < 0.95 ? 3 : 2) + QChar {' '};
     }
   auto ap_pos = message.lastIndexOf (ap_regexp);
+  // IC8TEM-Claude (6/12): «a7 (L)»: la ricerca dal fondo trova solo «(L)»; se prima c'e' la sigla AP la si prende insieme
+  if (ap_pos > 0 && message.mid (ap_pos).trimmed () == QLatin1String ("(L)"))
+    {
+      static QRegularExpression const apBeforeLate {R"((?:\?\s)?(?:a[0-9]|q[0-9][0-9*]?#?)\s$)"};
+      auto const apStart = message.left (ap_pos).lastIndexOf (apBeforeLate);
+      if (apStart >= 0) ap_pos = apStart;
+    }
   if (ap_pos >= 0)
     {
       auto const tag = message.mid (ap_pos);
       // IC8TEM-Claude (4/12, C13): JTDX «Hide hint char»: niente sigla AP; il "?" di decodifica incerta resta
       if (!nbm::workedStyle ().hideHint) extra += tag + QChar {' '};
-      else if (tag.startsWith ('?')) extra += QStringLiteral ("? ");
+      else
+        {
+          if (tag.startsWith ('?')) extra += QStringLiteral ("? ");
+          if (tag.endsWith (QLatin1String ("(L)"))) extra += QStringLiteral ("(L) ");   // 6/12: la tardiva resta segnata
+        }
       message = message.left (ap_pos).trimmed ();
     }
   // IC8TEM-Claude (4/12, C13 revisione): riga colorata come CQ/73 (spunta RR73/73): non prende il

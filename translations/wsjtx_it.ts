@@ -23817,6 +23817,14 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
         <translation>Trattieni solo le decodifiche a priori più deboli di</translation>
     </message>
     <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>Anche dai 50 MHz in su (6 m, 4 m, 2 m e oltre)</translation>
+    </message>
+    <message>
+        <source>Off by default: from 50 MHz up a-priori decodes are shown at once, as without the filter.</source>
+        <translation>Spento di serie: dai 50 MHz in su le decodifiche a priori si mostrano subito, come senza filtro.</translation>
+    </message>
+    <message>
         <source>A-priori decodes at this level or stronger are shown at once; weaker ones wait for PSKReporter or the repeat. 30 dB = hold them all.</source>
         <translation>Le decodifiche a priori a questo livello o più forti si mostrano subito; quelle più deboli aspettano PSKReporter o la ripetizione. 30 dB = trattienile tutte.</translation>
     </message>

@@ -3730,7 +3730,11 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
         decodedtext, DecodedMessageReaction::WaitDecodeSource::Msk144FastDecoder)
       == DecodedMessageReaction::ReactionDisposition::IgnoreDecode) return;
 
-  updateRespondTarget(decodedtext, text, pounce, m_dateTimeSeqStart, m_diskData);
+  // IC8TEM-Claude (6/12, revisione): con «(L)» nella colonna delle annotazioni la riga tardiva e' un messaggio standard
+  // e arriverebbe alla risposta automatica al CQ (prima la «L» attaccata la rendeva non standard): a TX gia' in aria
+  // cambierebbe DX call e messaggio a meta' periodo. La riga tardiva guida solo il QSO in corso (auto_sequence piu' sotto)
+  if (!m_nbmLateLine)
+    updateRespondTarget(decodedtext, text, pounce, m_dateTimeSeqStart, m_diskData);
   // IC8TEM-Claude (4/12, PE1GIX): per la riga della fase tardiva i filtri di Attivita' di banda li ha gia'
   // applicati nbmLateIngest (gli stessi delle righe normali); quelli qui sopra sono le regole MSK144.
   // Se e' per me (o sulla mia frequenza RX) va anche nella finestra a destra, come nel percorso normale
@@ -8710,10 +8714,21 @@ void MainWindow::rx_frequency_activity_cleared ()
 // 25-47% dei casi partendo entro 1 s, 21% a 3 s, 11-17% a 4-5 s. Si aspetta il prossimo periodo di TX.
 // Solo per l'avvio: il cambio di messaggio a TX in corso (m_restart) resta com'era, perche' la MA a piu'
 // slot e il cambio di frequenza in split (XIT) contano sul ricalcolo immediato dell'onda (revisione).
+// IC8TEM-Claude (6/12, IC8TEM: «una partenza tardiva entro meta' periodo ha senso»): limite alzato verso meta'
+// periodo, ma non oltre il punto in cui il messaggio si decodifica ancora (revisione): il Modulator salta i simboli
+// gia' passati e il codice LDPC(174,91) regge al massimo 83 bit persi. FT8 (79 simboli da 0,16 s, inizio a 0,5 s):
+// a 4,5 s mancano 7 simboli Costas e 18 di dati (54 bit), oltre i 6 s piu' di 83 = mai decodificabile. FT4
+// (105 simboli da 48 ms, inizio a 0,3 s): a 1,8 s mancano 4 Costas e ~27 di dati (54 bit). Prima 2,5 s e 1,25 s.
+double MainWindow::nbmTxLateLimitS () const
+{
+  double const decodable = m_mode == "FT4" ? 1.8 : 4.5;
+  return std::min (decodable, (m_TRperiod > 0 ? m_TRperiod : 15.0) / 2.0);
+}
+
 bool MainWindow::nbmTxTooLate (double fTR) const
 {
   return (m_mode == "FT8" || m_mode == "FT4") && !m_tune && SpecOp::FOX != m_specOp
-    && fTR > 1.0 / 6.0;
+    && fTR * m_TRperiod > nbmTxLateLimitS ();
 }
 
 void MainWindow::guiUpdate()
@@ -8854,7 +8869,7 @@ void MainWindow::guiUpdate()
           {
             m_nbmLateTxPeriod = period;
             LOG_INFO ("TX non avviata: " << QString::number (fTR * m_TRperiod, 'f', 1).toStdString ()
-                      << " s dall'inizio del periodo (limite " << QString::number (m_TRperiod / 6.0, 'f', 2).toStdString ()
+                      << " s dall'inizio del periodo (limite " << QString::number (nbmTxLateLimitS (), 'f', 2).toStdString ()
                       << " s): parte al prossimo periodo di TX");
             statusBar ()->showMessage (tr ("Tx not started: %1 s into the period would cut the start of the message; it starts in the next Tx period")
                                        .arg (fTR * m_TRperiod, 0, 'f', 1), 8000);

@@ -1376,11 +1376,13 @@ private:
   QAction * m_nbmLateAct {nullptr};
   QVector<short> m_nbmLateBuf;
   QString m_nbmLateUtc;
+  QList<QPair<QString, qint64>> m_nbmLateFreq;   // IC8TEM-Claude (6/12, revisione): frequenza dei periodi tardivi (utc, Hz), in ordine di arrivo
   bool m_nbmLatePending {false};
   bool m_nbmLateLine {false};
   bool m_nbmLateHideLeft {false};
   qint64 m_nbmLateTxPeriod {-1};    // periodo in cui si e' gia' avvisato della TX non avviata (troppo tardi)
   bool nbmTxTooLate (double fTR) const;
+  double nbmTxLateLimitS () const;   // IC8TEM-Claude (6/12): FT8 4,5 s, FT4 1,8 s (decodificabile)
   // IC8TEM-Claude (4/12): banda/frequenza non accettata via CAT: avviso non bloccante e cambio subito
   Frequency m_nbmLastGoodDial {0};          // ultima frequenza accettata o letta dalla radio
   bool m_nbmFreqFailurePending {false};     // il prossimo rigFailure viene da una frequenza rifiutata

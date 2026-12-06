@@ -1,6 +1,7 @@
 #include <QtTest>
 
 #include "Decoder/decodedtext.h"
+#include "Decoder/DecoderAnnotations.hpp"
 
 class TestDecodedMessageFields final : public QObject
 {
@@ -11,6 +12,7 @@ private slots:
   void parsesMessage();
   void classifiesReceivedHashedMessages_data();
   void classifiesReceivedHashedMessages();
+  void lateMarkerInAnnotationColumn ();
 };
 
 void TestDecodedMessageFields::parsesMessage_data()
@@ -110,6 +112,36 @@ void TestDecodedMessageFields::classifiesReceivedHashedMessages()
     QCOMPARE (words.at (3), sender);
     QCOMPARE (words.at (4), exchange);
   }
+}
+
+// IC8TEM-Claude (6/12, IC8TEM: «metti (L) dove wsjtx mette a1 a3 a9 ... non riesco a cliccare sulle decodifiche
+// tardive»): la marca della fase tardiva sta nella colonna delle sigle a priori e il messaggio resta standard
+void TestDecodedMessageFields::lateMarkerInAnnotationColumn ()
+{
+  QString const raw {"074815 -22  0.1 2797 ~  DJ9WH JI1CNA -10"};
+  auto const late = DecoderAnnotations::late_marked (raw);
+  QCOMPARE (late.indexOf ("(L)"), 22 + 2 + 38);   // dove WSJT-X mette a1
+  QCOMPARE (late.left (raw.size ()), raw);
+  DecodedText const d {late};
+  QVERIFY (d.isStandardMessage ());
+  QCOMPARE (d.message (), QString {"DJ9WH JI1CNA -10"});
+  QCOMPARE (d.messageWords ().value (2), QString {"DJ9WH"});
+  QCOMPARE (d.messageWords ().value (3), QString {"JI1CNA"});
+  // com'era prima: la "L" attaccata rendeva il messaggio non standard (doppio clic senza effetto)
+  QVERIFY (!DecodedText {raw + " L"}.isStandardMessage ());
+  // riga con sigla a priori: "(L)" subito dopo la sigla
+  QString const ap {"074315 -25  0.2 2137 ~  SP4MPH JH0WSL RR73                    a7"};
+  auto const lateAp = DecoderAnnotations::late_marked (ap);
+  QCOMPARE (lateAp, ap + " (L)");
+  DecodedText const da {lateAp};
+  QVERIFY (da.isStandardMessage ());
+  QCOMPARE (da.message (), QString {"SP4MPH JH0WSL RR73"});
+  QCOMPARE (DecoderAnnotations::normalized_message ("SP4MPH JH0WSL RR73 a7 (L)"), QString {"SP4MPH JH0WSL RR73"});
+  QCOMPARE (DecoderAnnotations::normalized_message ("DJ9WH JI1CNA -10                      (L)"), QString {"DJ9WH JI1CNA -10"});
+  // FT4/ora senza secondi (hhmm): colonna 22 + 38
+  auto const short4 = DecoderAnnotations::late_marked ("0605 -10  0.3 1500 +  CQ K1ABC FN42");
+  QCOMPARE (short4.indexOf ("(L)"), 22 + 38);
+  QVERIFY (DecodedText {short4}.isStandardMessage ());
 }
 
 QTEST_GUILESS_MAIN (TestDecodedMessageFields)

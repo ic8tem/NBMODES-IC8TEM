@@ -126,7 +126,15 @@ void MainWindow::nbmMaCollect (DecodedText const& d)
         }
     }
   if (inSlot) return;
-  if (sender == m_hisCall || sender == m_nbmMaTarget) {m_nbmMaHeardTarget = true; return;}
+  // IC8TEM-Claude (6/12, IC8TEM: «decod tardiva non ha messo in lista on4ya», log 10:09:02): ON4YA era nel campo
+  // DX call (m_hisCall) ma la MA trasmetteva solo allo slot di SP2EWQ, quindi nessuno gli rispondeva e la sua chiamata
+  // restava fuori dalla coda. Con gli slot simultanei il DX call non e' un bersaglio seriale: chi mi chiama va in coda
+  // (o nello slot) come tutti; se l'avevo gia' registrato ci pensa nbmMaMultiStep (riparte dall'RR73).
+  if (sender == m_hisCall || sender == m_nbmMaTarget)
+    {
+      m_nbmMaHeardTarget = true;
+      if (nbmMaSlotsEffective () <= 1) return;
+    }
   if (m_nbmMaIgnored.contains (Radio::base_callsign (sender))) return;   // tolto dall'operatore (tasto destro)
   if (w.size () >= 3 && isSignoff (w[2])) return;   // chi chiude un QSO non va seguito ne' messo in coda
   m_nbmMaToMe.insert (sender, d.string ());
@@ -832,7 +840,16 @@ bool MainWindow::nbmMaMultiStep ()
         static QRegularExpression const sentRe {R"(^[+-]\d\d$)"};
         bool const isDx = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ()) == Radio::base_callsign (sl.call);
         // revisione 4/12: m_rptSent e' il rapporto del QSO in corso solo se il rapporto e' gia' partito
-        if (isDx && e.sent.isEmpty () && m_QSOProgress >= REPORT && sentRe.match (m_rptSent).hasMatch ())
+        // 6/12 (revisione, log 10:09:30 ON4YA): con gli slot m_rptSent e' spesso il rapporto di un altro slot (l'onda
+        // della MA «SP2EWQ IC8TEM -03»): vale solo se l'ultimo messaggio in aria era per questa stazione
+        // (revisione) e se quel messaggio portava proprio quel rapporto (un Tx1 col locatore lascia m_rptSent vecchio)
+        auto const lastTxW = m_currentMessage.split (' ', Qt::SkipEmptyParts);
+        auto lastTxRpt = lastTxW.value (2);
+        if (lastTxRpt.startsWith ('R')) lastTxRpt.remove (0, 1);
+        bool const lastTxToDx = lastTxW.size () >= 3
+          && Radio::base_callsign (stripBrackets (lastTxW[0])) == Radio::base_callsign (sl.call)
+          && lastTxRpt == m_rptSent;
+        if (isDx && lastTxToDx && e.sent.isEmpty () && m_QSOProgress >= REPORT && sentRe.match (m_rptSent).hasMatch ())
           sl.sent = m_rptSent;   // il rapporto gia' mandato nel QSO in corso
         // IC8TEM-Claude (5/12, prove simulate): stato iniziale in nbm::ma::slotStart (NbmMaLogic.hpp), invariato
         switch (nbm::ma::slotStart (sl, rx, nbmMaRecentlyLogged (sl.call)))

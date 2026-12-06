@@ -9,6 +9,8 @@
 #ifndef NBM_AP_FILTER_HPP
 #define NBM_AP_FILTER_HPP
 
+#include <functional>
+
 #include <QByteArray>
 #include <QHash>
 #include <QList>
@@ -98,6 +100,7 @@ namespace nbm
     int freq {0};
     int snr {0};
     int periodS {15};
+    qint64 dialHz {0};      // IC8TEM-Claude (6/12): frequenza del periodo della riga (filtro dai 50 MHz in su)
   };
 
   struct ApContext
@@ -173,7 +176,9 @@ namespace nbm
     bool trusted (QString const& call) const;
     QStringList trustedCalls () const;
     // IC8TEM-Claude (5/12, filtro a priori, revisione): filtro spento dalla finestra: tutte le trattenute si mostrano
-    QList<ApEntry> releaseAll (ApOutcome to, QString const& reason, qint64 nowMs);
+    // 6/12 (revisione): con «only» solo le trattenute che lo soddisfano (es. dai 50 MHz in su)
+    QList<ApEntry> releaseAll (ApOutcome to, QString const& reason, qint64 nowMs,
+                               std::function<bool (ApDecode const&)> const& only = {});
     void clearStats ();
 
     ApCounts totals () const {return totals_;}
@@ -227,6 +232,13 @@ namespace nbm
   // passa dal servizio del filtro (decoder MSHV); thread della GUI
   bool apFilterEnabled ();
   void setApFilterEnabled (bool on);
+  // IC8TEM-Claude (6/12, IC8TEM: «il blocco delle decodifiche apriori e' disattivato di default dai 50mhz a salire»):
+  // dai 50 MHz in su il filtro agisce solo con NBM/ApFilter/Vhf (spento di serie). Lo stato vale per la frequenza
+  // di ogni canale (radio, secondo canale, banda larga), non per la sola radio: 0 = frequenza non nota, vale l'interruttore
+  constexpr qint64 kApFilterVhfHz = 50000000;
+  bool apFilterVhf ();
+  void setApFilterVhf (bool on);
+  bool apFilterActiveAt (qint64 dialHz);
 
   // IC8TEM-Claude (5/12, filtro a priori, revisione): risposta PSKReporter da considerare parziale (tagliata dal
   // nostro tetto, o tanti rapporti che coprono meno di 240 s dei 300 chiesti: il server tronca le bande affollate)

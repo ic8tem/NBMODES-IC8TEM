@@ -569,6 +569,42 @@ private slots:
     QCOMPARE (c.expire (t + 10 * 60 * 1000).size (), 0);
   }
 
+  // IC8TEM-Claude (6/12): filtro spento di serie dai 50 MHz in su; marca della fase tardiva «(L)» dopo la marca a priori
+  void vhfDefaultAndLateMark ()
+  {
+    setApFilterEnabled (true);
+    setApFilterVhf (false);
+    QVERIFY (apFilterActiveAt (0));                 // frequenza non nota: vale l'interruttore
+    QVERIFY (apFilterActiveAt (28074000));
+    QVERIFY (!apFilterActiveAt (50313000));
+    QVERIFY (!apFilterActiveAt (144174000));
+    setApFilterVhf (true);
+    QVERIFY (apFilterActiveAt (144174000));
+    setApFilterEnabled (false);
+    QVERIFY (!apFilterActiveAt (28074000));
+    setApFilterEnabled (true);
+    setApFilterVhf (false);
+
+    QCOMPARE (apTagOf ("100845 -17  0.1  739 ~  IC8TEM ON4YA -03                      a2 (L)"), QString {"a2"});
+    QCOMPARE (apTagOf ("100845 -17  0.1  739 ~  IC8TEM ON4YA -03                      (L)"), QString {});
+
+    // togliendo la spunta «anche dai 50 MHz» si rilasciano solo le trattenute dai 50 MHz in su
+    ApFilterCore c;
+    qint64 t = 1000000;
+    auto hf = ft8 ("120015", 640, "CQ VK9ZZZ QH70", "a1");
+    hf.dialHz = 28074000;
+    auto vhf = ft8 ("120015", 1530, "CQ 3Y0Z JD15", "a1");
+    vhf.dialHz = 50313000;
+    c.onDecode (hf, ctx (), t);
+    c.onDecode (vhf, ctx (), t + 100);
+    QCOMPARE (c.waitingCount (), 2);
+    auto const rel = c.releaseAll (ApOutcome::FilterOff, "filtro spento dai 50 MHz in su", t + 5000,
+                                   [] (ApDecode const& x) {return x.dialHz >= kApFilterVhfHz;});
+    QCOMPARE (rel.size (), 1);
+    QCOMPARE (rel.first ().d.message, QString {"CQ 3Y0Z JD15"});
+    QCOMPARE (c.waitingCount (), 1);
+  }
+
   void mshvTag ()
   {
     QCOMPARE (apTagFromMshv ("AP7"), QString {"a7"});

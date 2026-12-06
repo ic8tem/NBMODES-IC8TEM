@@ -101,6 +101,7 @@ add_executable (test_displaytext
   ${CMAKE_SOURCE_DIR}/widgets/NbmPskHeard.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmPskValidate.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmFalseDecode.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmTheme.cpp   # nbm::isSmallScreen, usato da Configuration (dalla 1.3.25)
 )
 target_link_libraries (test_displaytext wsjt_qt wsjt_fort_common Qt5::Test)
 add_test (NAME test_displaytext COMMAND test_displaytext)

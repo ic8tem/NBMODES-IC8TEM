@@ -38,6 +38,8 @@ namespace nbm
     Q_SIGNAL void filterToggled (bool on);
     Q_SIGNAL void thresholdChanged (int db);   // IC8TEM-Claude (5/12, soglia a priori)
     void setThreshold (int db);
+    Q_SIGNAL void vhfToggled (bool on);        // IC8TEM-Claude (6/12): filtro anche dai 50 MHz in su
+    void setVhf (bool on);
     Q_SIGNAL void showRequested (QList<quint64> ids);
     Q_SIGNAL void trustRequested (QList<quint64> ids);
     Q_SIGNAL void clearRequested ();
@@ -48,6 +50,7 @@ namespace nbm
     QCheckBox * enabled_;
     QCheckBox * onlyOpen_;
     QSpinBox * holdBelow_ {nullptr};
+    QCheckBox * vhf_ {nullptr};
     QLabel * totals_;
     QLabel * psk_;
     QLabel * trusted_;
@@ -104,7 +107,12 @@ namespace nbm
     int holdBelow_ {-22};   // IC8TEM-Claude (5/12, soglia a priori): NBM/ApFilter/HoldBelowSnr
   public:
     void setHoldBelow (int db);
+    // IC8TEM-Claude (6/12, IC8TEM: «il blocco delle decodifiche apriori e' disattivato di default dai 50mhz a
+    // salire»): dai 50 MHz in su il filtro agisce solo con NBM/ApFilter/Vhf (spento di serie)
+    // revisione: lo stato vale per la frequenza della riga (apFilterActiveAt), non per la sola radio
+    void setVhf (bool on);
   private:
+    bool vhf_ {false};
     bool enabled_ {true};
     bool fakeStatus_ {false};
     ApPskStatus fake_;

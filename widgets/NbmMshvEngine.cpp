@@ -47,7 +47,7 @@ namespace nbm
             if (l.size () < 5 || at (4).isEmpty ()) return;
             // IC8TEM-Claude (5/12, filtro a priori, revisione): colonna 5 = marca a priori di MSHV ("AP7", "? AP1")
             auto const ap = l.size () > 6 ? apTagFromMshv (at (5)) : QString {};
-            if (!ap.isEmpty () && apGated_ && apFilterEnabled ())
+            if (!ap.isEmpty () && apGated_ && apFilterActiveAt (apDialHz_))
               {
                 int const periodS = mode_ == "FT8" ? 15 : mode_ == "FT4" ? 8 : 4;
                 if (!apGate_.pass (apScope_ + '|' + mode_, at (4), ap, at (0), periodS, QDateTime::currentMSecsSinceEpoch ()))

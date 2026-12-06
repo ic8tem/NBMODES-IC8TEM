@@ -85,6 +85,11 @@ namespace nbm
       v->addLayout (row);
       connect (holdBelow_, QOverload<int>::of (&QSpinBox::valueChanged), this, &ApBenchmark::thresholdChanged);
     }
+    // IC8TEM-Claude (6/12, IC8TEM: «il blocco delle decodifiche apriori e' disattivato di default dai 50mhz a salire»)
+    vhf_ = new QCheckBox {tr ("Also from 50 MHz up (6 m, 4 m, 2 m and above)"), this};
+    vhf_->setToolTip (tr ("Off by default: from 50 MHz up a-priori decodes are shown at once, as without the filter."));
+    v->addWidget (vhf_);
+    connect (vhf_, &QCheckBox::toggled, this, &ApBenchmark::vhfToggled);
 
     auto * statsBox = new QGroupBox {tr ("Statistics since start"), this};
     auto * sv = new QVBoxLayout {statsBox};
@@ -155,6 +160,12 @@ namespace nbm
     for (auto const& idx : list_->selectionModel ()->selectedRows ())
       if (auto * it = list_->item (idx.row (), 0)) out << it->data (Qt::UserRole).toULongLong ();
     return out;
+  }
+
+  void ApBenchmark::setVhf (bool on)
+  {
+    QSignalBlocker b {vhf_};
+    vhf_->setChecked (on);
   }
 
   void ApBenchmark::setThreshold (int db)
@@ -273,7 +284,9 @@ namespace nbm
   {
     enabled_ = !settings_ || settings_->value (QStringLiteral ("NBM/ApFilter/Enabled"), true).toBool ();
     holdBelow_ = settings_ ? settings_->value (QStringLiteral ("NBM/ApFilter/HoldBelowSnr"), -22).toInt () : -22;
+    vhf_ = settings_ && settings_->value (QStringLiteral ("NBM/ApFilter/Vhf"), false).toBool ();
     setApFilterEnabled (enabled_);
+    setApFilterVhf (vhf_);
     refresh_->setSingleShot (true);
     refresh_->setInterval (400);
     connect (refresh_, &QTimer::timeout, this, &ApFilterService::refreshWindow);
@@ -290,7 +303,28 @@ namespace nbm
         core_.onPskFailed (queryMs);
         tick ();
       });
-    LOG_INFO ("AP-filtro: filtro delle decodifiche a priori " << (enabled_ ? "acceso" : "spento"));
+    LOG_INFO ("AP-filtro: filtro delle decodifiche a priori " << (enabled_ ? "acceso" : "spento")
+              << ", dai 50 MHz in su " << (vhf_ ? "acceso" : "spento"));
+  }
+
+  // revisione 6/12: lo stato «dai 50 MHz» si decide riga per riga con la frequenza del suo periodo (e per ogni
+  // canale MSHV con la sua): un cambio di banda della radio non svuota piu' le righe trattenute della banda di prima
+  // (scadono come dubbie, come prima) e non spegne il filtro dei canali HF della banda larga
+  void ApFilterService::setVhf (bool on)
+  {
+    if (on == vhf_) return;
+    vhf_ = on;
+    setApFilterVhf (on);
+    if (settings_) settings_->setValue (QStringLiteral ("NBM/ApFilter/Vhf"), on);
+    LOG_INFO ("AP-filtro: dai 50 MHz in su " << (on ? "acceso" : "spento") << " dalla finestra Benchmark a priori");
+    // spento dall'operatore: come l'interruttore spento, ma solo per le trattenute dai 50 MHz in su (revisione:
+    // quelle HF ancora in attesa dopo un cambio di banda restano trattenute)
+    if (!on && enabled_)
+      emitReleased (core_.releaseAll (ApOutcome::FilterOff, QStringLiteral ("filtro spento dai 50 MHz in su"),
+                                      QDateTime::currentMSecsSinceEpoch (),
+                                      [] (ApDecode const& x) {return x.dialHz >= kApFilterVhfHz;}),
+                    QStringLiteral ("[OFF]"), QStringLiteral ("filtro spento dai 50 MHz in su"));
+    refreshSoon ();
   }
 
   void ApFilterService::setEnabled (bool on)
@@ -335,13 +369,15 @@ namespace nbm
   bool ApFilterService::check (ApDecode const& d, qint64 dialHz, bool late)
   {
     auto ctx = context ? context () : ApContext {};
-    ctx.filterOn = enabled_;
+    ctx.filterOn = apFilterActiveAt (dialHz);   // 6/12: dai 50 MHz in su spento di serie (NBM/ApFilter/Vhf)
     ctx.holdBelowSnr = holdBelow_;
     qint64 const now = QDateTime::currentMSecsSinceEpoch ();
     dialHz_ = dialHz;
     mode_ = d.mode;
     band_ = d.band;
-    auto const r = core_.onDecode (d, ctx, now);
+    ApDecode withDial {d};
+    withDial.dialHz = dialHz;
+    auto const r = core_.onDecode (withDial, ctx, now);
     lastDuplicate_ = false;
     emitReleased (r.released, QStringLiteral ("[RIP]"), QStringLiteral ("confermata dalla ripetizione"));
     for (auto const& e : r.closed)
@@ -400,7 +436,9 @@ namespace nbm
         window_ = new ApBenchmark {windowParent_};
         connect (window_.data (), &ApBenchmark::filterToggled, this, &ApFilterService::setEnabled);
         connect (window_.data (), &ApBenchmark::thresholdChanged, this, &ApFilterService::setHoldBelow);
+        connect (window_.data (), &ApBenchmark::vhfToggled, this, &ApFilterService::setVhf);
         window_->setThreshold (holdBelow_);
+        window_->setVhf (vhf_);
         connect (window_.data (), &ApBenchmark::refreshRequested, this, &ApFilterService::refreshWindow);
         connect (window_.data (), &ApBenchmark::clearRequested, this, [this] {
             core_.clearStats ();
