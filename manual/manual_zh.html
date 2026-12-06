@@ -1,0 +1,981 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>NBMODES</title>
+<style type="text/css">
+body { font-family: "Segoe UI", "Inter", sans-serif; font-size: 10pt; }
+h1 { font-size: 16pt; color: #1f4e8c; margin-top: 18px; }
+h2 { font-size: 12.5pt; color: #1f4e8c; margin-top: 14px; }
+h3 { font-size: 11pt; color: #333333; }
+p.titolo { font-size: 20pt; font-weight: bold; color: #1f4e8c; margin-bottom: 0px; }
+p.sottotitolo { font-size: 11pt; color: #555555; margin-top: 2px; }
+code { font-family: Consolas, monospace; background-color: #eef2f7; }
+blockquote { background-color: #f3f6fa; margin-left: 10px; margin-right: 10px; }
+table { border-collapse: collapse; }
+th { background-color: #e3eaf3; text-align: left; padding: 3px 6px; }
+td { padding: 3px 6px; }
+div.indice { background-color: #f6f8fb; }
+</style>
+</head>
+<body>
+<a name="inizio"></a>
+<p class="titolo">NBMODES-IC8TEM — 用户手册</p>
+<p class="sottotitolo">版本 1.4.0 · 2026年12月</p>
+<div class="indice">
+<ul>
+<li><a href="#nbmodes-" id="toc-nbmodes-"><span
+class="toc-section-number">1</span> NBMODES 是什么</a></li>
+<li><a href="#section" id="toc-section"><span
+class="toc-section-number">2</span> 安装和首次启动</a>
+<ul>
+<li><a href="#section-1" id="toc-section-1"><span
+class="toc-section-number">2.1</span> 安装</a></li>
+<li><a href="#section-2" id="toc-section-2"><span
+class="toc-section-number">2.2</span> 引导式首次启动</a></li>
+<li><a href="#section-3" id="toc-section-3"><span
+class="toc-section-number">2.3</span> 电台配置文件</a></li>
+</ul></li>
+<li><a href="#section-4" id="toc-section-4"><span
+class="toc-section-number">3</span> 主窗口</a>
+<ul>
+<li><a href="#section-5" id="toc-section-5"><span
+class="toc-section-number">3.1</span> 窗口各区域</a></li>
+<li><a href="#section-6" id="toc-section-6"><span
+class="toc-section-number">3.2</span> 自动布局和小屏幕</a></li>
+<li><a href="#section-7" id="toc-section-7"><span
+class="toc-section-number">3.3</span> 状态卡片</a></li>
+<li><a href="#section-8" id="toc-section-8"><span
+class="toc-section-number">3.4</span> 时钟和周期</a></li>
+<li><a href="#section-9" id="toc-section-9"><span
+class="toc-section-number">3.5</span> 频率:点击和滚轮</a></li>
+</ul></li>
+<li><a href="#section-10" id="toc-section-10"><span
+class="toc-section-number">4</span> 设置</a>
+<ul>
+<li><a href="#cat" id="toc-cat"><span
+class="toc-section-number">4.1</span> 电台(CAT)</a></li>
+<li><a href="#section-12" id="toc-section-12"><span
+class="toc-section-number">4.2</span> 音频</a></li>
+<li><a href="#section-13" id="toc-section-13"><span
+class="toc-section-number">4.3</span> 常规:自动序列</a></li>
+<li><a href="#lotw" id="toc-lotw"><span
+class="toc-section-number">4.4</span> 日志和 LoTW</a></li>
+</ul></li>
+<li><a href="#section-14" id="toc-section-14"><span
+class="toc-section-number">5</span> 解码</a>
+<ul>
+<li><a href="#ft8--ft4-" id="toc-ft8--ft4-"><span
+class="toc-section-number">5.1</span> FT8 和 FT4 的三个步骤</a></li>
+<li><a href="#section-15" id="toc-section-15"><span
+class="toc-section-number">5.2</span> 慢速电脑:候选列表精简</a></li>
+<li><a href="#mhz-" id="toc-mhz-"><span
+class="toc-section-number">5.3</span> 漂移(144 MHz 起)</a></li>
+<li><a href="#ap" id="toc-ap"><span
+class="toc-section-number">5.4</span> 先验(AP)解码和先验过滤器</a></li>
+<li><a href="#section-16" id="toc-section-16"><span
+class="toc-section-number">5.5</span> 噪声和干扰</a></li>
+</ul></li>
+<li><a href="#section-17" id="toc-section-17"><span
+class="toc-section-number">6</span> 颜色、通知和过滤器</a>
+<ul>
+<li><a href="#section-18" id="toc-section-18"><span
+class="toc-section-number">6.1</span> 行的颜色</a></li>
+<li><a href="#section-19" id="toc-section-19"><span
+class="toc-section-number">6.2</span> 按波段组计算已通联</a></li>
+<li><a href="#section-20" id="toc-section-20"><span
+class="toc-section-number">6.3</span> 通知</a></li>
+<li><a href="#section-21" id="toc-section-21"><span
+class="toc-section-number">6.4</span> 过滤器</a></li>
+</ul></li>
+<li><a href="#qso" id="toc-qso"><span
+class="toc-section-number">7</span> 进行 QSO</a>
+<ul>
+<li><a href="#section-22" id="toc-section-22"><span
+class="toc-section-number">7.1</span> 双击和第一条消息</a></li>
+<li><a href="#section-23" id="toc-section-23"><span
+class="toc-section-number">7.2</span> 自动序列</a></li>
+<li><a href="#dxpedition" id="toc-dxpedition"><span
+class="toc-section-number">7.3</span> 需求和 DXpedition</a></li>
+</ul></li>
+<li><a href="#multi-answer" id="toc-multi-answer"><span
+class="toc-section-number">8</span> Multi Answer</a>
+<ul>
+<li><a href="#section-24" id="toc-section-24"><span
+class="toc-section-number">8.1</span> 队列</a></li>
+<li><a href="#section-25" id="toc-section-25"><span
+class="toc-section-number">8.2</span> 同时时隙和复合消息</a></li>
+<li><a href="#section-26" id="toc-section-26"><span
+class="toc-section-number">8.3</span> 限制和解锁</a></li>
+<li><a href="#multi-answer-1" id="toc-multi-answer-1"><span
+class="toc-section-number">8.4</span> 迟到阶段和 Multi Answer</a></li>
+</ul></li>
+<li><a href="#wp" id="toc-wp"><span class="toc-section-number">9</span>
+猎取 WP+</a></li>
+<li><a href="#ft8-" id="toc-ft8-"><span
+class="toc-section-number">10</span> 周三 FT8 活动</a></li>
+<li><a href="#section-27" id="toc-section-27"><span
+class="toc-section-number">11</span> 流星散射</a>
+<ul>
+<li><a href="#msk144" id="toc-msk144"><span
+class="toc-section-number">11.1</span> MSK144</a></li>
+<li><a href="#ms-" id="toc-ms-"><span
+class="toc-section-number">11.2</span> MS 显示窗</a></li>
+<li><a href="#fsk441jtmsiscatjt6mfsk315--mskms"
+id="toc-fsk441jtmsiscatjt6mfsk315--mskms"><span
+class="toc-section-number">11.3</span> FSK441、JTMS、ISCAT、JT6M、FSK315
+和 MSKMS</a></li>
+<li><a href="#section-28" id="toc-section-28"><span
+class="toc-section-number">11.4</span> 热点</a></li>
+</ul></li>
+<li><a href="#eme" id="toc-eme"><span
+class="toc-section-number">12</span> EME</a></li>
+<li><a href="#vhf" id="toc-vhf"><span
+class="toc-section-number">13</span> VHF:对流层、飞机、聊天和旋转器</a>
+<ul>
+<li><a href="#section-29" id="toc-section-29"><span
+class="toc-section-number">13.1</span> 飞机散射</a></li>
+<li><a href="#kst-" id="toc-kst-"><span
+class="toc-section-number">13.2</span> KST 聊天室</a></li>
+<li><a href="#dx-cluster" id="toc-dx-cluster"><span
+class="toc-section-number">13.3</span> DX cluster</a></li>
+<li><a href="#es-" id="toc-es-"><span
+class="toc-section-number">13.4</span> 谁听到了我以及对流层/Es
+提醒</a></li>
+<li><a href="#section-30" id="toc-section-30"><span
+class="toc-section-number">13.5</span> 旋转器</a></li>
+</ul></li>
+<li><a href="#section-31" id="toc-section-31"><span
+class="toc-section-number">14</span> 卫星和跨波段</a></li>
+<li><a href="#sdr-" id="toc-sdr-"><span
+class="toc-section-number">15</span> SDR 和宽带收听</a>
+<ul>
+<li><a href="#sdr--1" id="toc-sdr--1"><span
+class="toc-section-number">15.1</span> SDR 信号源</a></li>
+<li><a href="#hf-" id="toc-hf-"><span
+class="toc-section-number">15.2</span> HF 宽带收听</a></li>
+</ul></li>
+<li><a href="#section-33" id="toc-section-33"><span
+class="toc-section-number">16</span> 日志和网络服务</a></li>
+<li><a href="#section-34" id="toc-section-34"><span
+class="toc-section-number">17</span> 检查工具</a>
+<ul>
+<li><a href="#section-35" id="toc-section-35"><span
+class="toc-section-number">17.1</span> 详细日志</a></li>
+<li><a href="#section-36" id="toc-section-36"><span
+class="toc-section-number">17.2</span> 报告问题</a></li>
+<li><a href="#section-37" id="toc-section-37"><span
+class="toc-section-number">17.3</span> 资源</a></li>
+<li><a href="#section-38" id="toc-section-38"><span
+class="toc-section-number">17.4</span> 自动更新</a></li>
+<li><a href="#ft8--1" id="toc-ft8--1"><span
+class="toc-section-number">17.5</span> FT8 解码器基准测试</a></li>
+<li><a href="#jtdx" id="toc-jtdx"><span
+class="toc-section-number">17.6</span> 并行运行 JTDX</a></li>
+</ul></li>
+<li><a href="#section-39" id="toc-section-39"><span
+class="toc-section-number">18</span> 常见问题</a></li>
+<li><a href="#section-40" id="toc-section-40"><span
+class="toc-section-number">19</span> 实用快捷键</a></li>
+<li><a href="#section-41" id="toc-section-41"><span
+class="toc-section-number">20</span> 致谢</a></li>
+</ul>
+</div>
+<h1 id="nbmodes-"><a name="nbmodes-"></a><span class="header-section-number">1</span> NBMODES
+是什么</h1>
+<p>NBMODES-IC8TEM 是一款业余无线电数字模式软件。它基于 <strong>WSJT-X
+3.3.0-beta8</strong>(K1JT 和 WSJT
+团队),保留了其全部模式和解码器。它加入了取自 <strong>JTDX</strong> 和
+<strong>MSHV</strong>(LZ2HV)的功能,以及专为 VHF、流星散射、EME 和 HF DX
+通联编写的其他功能。</p>
+<p>本软件<strong>也适合老电脑</strong>:Windows 7、4 GB 内存、2
+个核心就够了。每一项繁重的功能都会根据电脑性能自动调整,内存和 CPU
+占用可在 <strong>帮助 › 资源(内存和 CPU)…</strong> 中查看。</p>
+<p>简单地说,与 WSJT-X 相比,您将得到:</p>
+<ul>
+<li>重新设计的主窗口,右侧有命令栏,并为小屏幕提供自动布局;</li>
+<li>FT8/FT4
+<strong>迟到阶段</strong>,用其他解码器重新读取每个周期,找回最弱的信号;</li>
+<li>MSHV 的 <strong>Multi Answer</strong>(同时进行多个 QSO、复合消息)和
+<strong>猎取 WP+</strong>;</li>
+<li>MSHV 的流星散射模式(FSK441、JTMS、ISCAT、JT6M)以及用于 ping 的
+<strong>MS 显示窗</strong>;</li>
+<li>KST 聊天室、DX cluster、飞机散射、EME 窗口、旋转器、对流层/Es
+开通提醒;</li>
+<li>SDR 信号源(SDRplay、TCI I/Q、ExtIO、rtl_tcp、SDRangel)以及 HF
+<strong>宽带收听</strong>;</li>
+<li><strong>先验过滤器</strong>,在可疑的 AP
+解码得到确认之前先将其扣留;</li>
+<li>静默更新、详细日志和报告问题的按钮。</li>
+</ul>
+<p>本手册也可以在软件内打开:<strong>帮助 › NBMODES 手册…</strong>
+会显示一个窗口,带有可点击的目录、搜索(Ctrl+F)和用于打印的 <strong>打开
+PDF</strong> 按钮。</p>
+<blockquote>
+<p><strong>关于名称。</strong>
+本手册中的命令按中文界面的显示书写:<em>菜单 › 子菜单 ›
+项目</em>。如果使用其他语言,名称会变,但位置不变。</p>
+</blockquote>
+<h1 id="section"><a name="section"></a><span class="header-section-number">2</span>
+安装和首次启动</h1>
+<h2 id="section-1"><a name="section-1"></a><span class="header-section-number">2.1</span>
+安装</h2>
+<ol style="list-style-type: decimal">
+<li>运行安装程序 <code>NBMODES-IC8TEM-…-win64.exe</code>
+并按步骤操作。NBMODES 安装在 WSJT-X 和 JTDX
+旁边,不会改动它们:文件夹、设置和日志都是分开的。</li>
+<li>安装程序不包含 SDRplay API 和 ExtIO 所需的 Icom
+DLL:如有需要,请从厂商网站下载。</li>
+<li>首次启动时会运行<strong>自动验收测试</strong>:检查音频、CAT、用测试
+WAV
+文件检查解码器、检查文件夹和网络,并把结果写入详细日志(<code>COLLAUDO</code>
+行)。它从不发射。</li>
+</ol>
+<h2 id="section-2"><a name="section-2"></a><span class="header-section-number">2.2</span>
+引导式首次启动</h2>
+<p>首次启动时,一个窗口会逐步提供以下操作:</p>
+<ul>
+<li>从 WSJT-X、JTDX 或 MSHV <strong>导入设置</strong>(<strong>文件 › 从
+WSJT-X / JTDX / MSHV
+导入设置…</strong>)。其他软件的文件只会被读取:您会看到预览,按下确定后设置才会生效;</li>
+<li>从 QLog、Log4OM、CQRLOG 或 ADIF 文件
+<strong>导入日志</strong>(<strong>文件 › 日志 › 导入
+QSO</strong>)。原始日志永远不会被改动;</li>
+<li>检查<strong>呼号、网格和声卡</strong>。如果没有声卡,会立即给出警告。</li>
+</ul>
+<p>如需从头再来一遍,请使用 <strong>文件 ›
+引导式重新配置…</strong>,它会走同样的步骤。</p>
+<h2 id="section-3"><a name="section-3"></a><span class="header-section-number">2.3</span>
+电台配置文件</h2>
+<p>如果您使用多台电台或多个台站,每个 WSJT-X
+配置就是一个<strong>配置文件</strong>。菜单栏中的
+<strong>配置文件</strong>
+菜单会列出它们:当前使用的打勾,其他的点击一下即可启用(电台、音频和该配置文件的全部设置会一起切换)。</p>
+<h1 id="section-4"><a name="section-4"></a><span class="header-section-number">3</span>
+主窗口</h1>
+<h2 id="section-5"><a name="section-5"></a><span class="header-section-number">3.1</span>
+窗口各区域</h2>
+<ul>
+<li><strong>波段活动</strong>(左侧):本周期的全部解码。</li>
+<li><strong>接收频率</strong>:您的接收频率上的行以及正在进行的 QSO
+的行。</li>
+<li><strong>命令卡片</strong>:Tx1–Tx6
+消息、频率、时钟、大按钮(启用发射、停止发射、监听、调谐)、RX 和 TX
+音量。</li>
+<li><strong>右侧栏</strong>:可折叠的
+<strong>状态</strong>、<strong>队列和列表</strong>、<strong>解码</strong>、FT8
+Activity
+和过滤器卡片。拖动边缘的条可以加宽或变窄;双击恢复自动宽度。</li>
+<li><strong>模式和波段按钮</strong>:在顶部,或在右侧的一栏中(<strong>视图
+› 频段和模式置于右侧</strong>)。在 <strong>视图 ›
+模式和波段按钮…</strong> 中选择显示哪些按钮。</li>
+</ul>
+<h2 id="section-6"><a name="section-6"></a><span class="header-section-number">3.2</span>
+自动布局和小屏幕</h2>
+<p><strong>视图 › 主窗口布局</strong> 提供三种选择:</p>
+<ul>
+<li><strong>自动</strong>:NBMODES 根据窗口的宽度和高度选择布局;</li>
+<li><strong>波段活动占满高度</strong>:解码在左侧占满高度,命令在右侧;</li>
+<li><strong>经典</strong>:WSJT-X 的布局。</li>
+</ul>
+<p>如果所选布局放不进窗口,NBMODES
+会使用能放下的最接近的布局,并写入日志(「Disposizione finestra」行)。</p>
+<h3 id="nbmodes--1"><a name="nbmodes--1"></a><span class="header-section-number">3.2.1</span>
+紧凑视图(两个 NBMODES 并排)</h3>
+<p><strong>视图 › 紧凑视图</strong>(Ctrl+Shift+P)用于在 1920×1080
+屏幕上并排放置两个
+NBMODES,例如每台电台一个。菜单栏和按钮被一行内容取代:</p>
+<ul>
+<li><strong>☰</strong> 打开全部菜单(也可按 Ctrl+Shift+M);</li>
+<li><strong>实例名称</strong>(用 <code>-r</code> 指定的名称,例如
+<code>nbmodes.exe -r "IC-9700"</code>)以其颜色显示;这个颜色也是该行的上边框颜色,可在
+<strong>视图 › 实例颜色…</strong> 中更改;</li>
+<li><strong>波段</strong> 和 <strong>模式</strong>
+下拉列表,然后是频率、UTC 时间、发射周期、音频电平和 CAT 状态。</li>
+</ul>
+<p>波段活动在左侧占满高度;右侧保留接收频率、命令卡片,下面是
+<strong>Multi Answer</strong>(关闭时为带 <strong>开启</strong>
+按钮的小卡片)。状态、队列和列表以及解码卡片、图例和按钮都会消失。在 WSPR
+中卡片栏保留。再按一次 Ctrl+Shift+P 即可回到完整窗口。</p>
+<p>在小于 1600×900 的屏幕上,<strong>设置 › 常规 › 屏幕</strong> 中有
+<strong>小屏幕</strong> 选项:按钮和字段更细,字体为 8 磅的 MS Shell Dlg
+2。选择 <strong>自动</strong> 时由软件在启动时决定。</p>
+<h2 id="section-7"><a name="section-7"></a><span class="header-section-number">3.3</span>
+状态卡片</h2>
+<p><strong>状态</strong> 卡片以网格显示:电台和
+CAT、发射、功率和驻波比、当前活动、最近一次发射、多普勒、网络、音频、内存和
+CPU 占用。如果电台没有响应、音频中断超过 10 秒或 CAT
+丢失回复,警告会显示在这里,而不是弹出窗口。</p>
+<h2 id="section-8"><a name="section-8"></a><span class="header-section-number">3.4</span>
+时钟和周期</h2>
+<ul>
+<li>大号 <strong>UTC 时钟</strong> 还会显示与 NTP 服务器的偏差(默认
+<code>pool.ntp.org</code>,用右键更改)。超过 ±0.5 秒时变为红色。</li>
+<li><strong>周期条</strong>
+在您的周期内为绿色,接收时为灰色,发射时为红色。</li>
+<li><strong>TX 15/45</strong>(或
+00/30)框告诉您在一分钟的哪一半发射。</li>
+</ul>
+<h2 id="section-9"><a name="section-9"></a><span class="header-section-number">3.5</span>
+频率:点击和滚轮</h2>
+<p>在频率(QRG)上您可以:</p>
+<ul>
+<li>像 JTDX
+那样,<strong>左键点击某一位数字</strong>使其减小,<strong>右键点击</strong>使其增大;</li>
+<li>不点击直接使用鼠标<strong>滚轮</strong>:在某一位数字上滚动改变该位,在其他位置则按
+±1 kHz 移动。最后一步之后 150
+毫秒频率才发给电台。发射时滚轮不起作用。</li>
+</ul>
+<h1 id="section-10"><a name="section-10"></a><span class="header-section-number">4</span>
+设置</h1>
+<p>用 <strong>文件 › 设置…</strong> 或 <strong>F2</strong>
+打开。如果在接收时打开,会等到周期结束再打开:不会丢失解码。在小屏幕上窗口会留在屏幕内,每一页都可以滚动。</p>
+<blockquote>
+<p><strong>字段上的滚轮。</strong>
+数字框或下拉列表只有<strong>在点击该字段之后</strong>才会随滚轮改变数值。没有点击时,滚轮滚动的是页面:不会误改任何内容。</p>
+</blockquote>
+<h2 id="cat"><a name="cat"></a><span class="header-section-number">4.1</span>
+电台(CAT)</h2>
+<ul>
+<li>像在 WSJT-X 中一样选择电台、端口和速率。对于 SDR 电台有
+<strong>TCI</strong>(ExpertSDR、SunSDR 及兼容设备),可通过 TCI 传送 RX 和
+TX 音频,无需重启。</li>
+<li><strong>CAT
+搜索</strong>:如果不知道该用什么设置,自动搜索会尝试端口、速率、握手和
+RTS。它从不发射。也可以从电台错误弹窗中启动。</li>
+<li><strong>异频</strong>:「无线电设备」或「软件虚拟」。如果 ExpertSDR
+自行重新打开异频,NBMODES 会再次关闭它。</li>
+<li><strong>变频器偏移</strong>:在 <strong>设置 › 频率</strong>
+中,按波段分别设置 RX 和 TX 偏移(<em>Offset TX</em> 列;留空 = 与 RX
+相同)。</li>
+<li>如果某个波段<strong>被电台拒绝</strong>(例如仅 HF 的电台上的 144
+MHz),会立即出现警告,频率仍可编辑。</li>
+<li><strong>偶发的 CI-V 错误</strong>(IC-7300 及类似机型):Hamlib
+会重试三次再关闭控制。建议:关闭 <em>CI-V Transceive</em>,同一 CI-V
+端口上不要有其他软件。</li>
+</ul>
+<h3 id="section-11"><a name="section-11"></a><span class="header-section-number">4.1.1</span>
+多个软件共用一台电台</h3>
+<p>NBMODES 为其他软件提供 <strong>rigctld
+服务器</strong>(127.0.0.1:4532)和 <strong>TCI
+服务器</strong>(ws://127.0.0.1:41001):<strong>工具 ›
+供其他程序使用的服务器</strong>。这比端口分配器更好:如果 NBMODES
+在自己的 CAT 端口上看到发给其他软件的回复,会在状态卡片中提示(「CAT:
+missing replies」)。</p>
+<h2 id="section-12"><a name="section-12"></a><span class="header-section-number">4.2</span>
+音频</h2>
+<p>与 WSJT-X
+相同。此外,状态卡片有输入电平指示,并会报告音频缺失。<strong>Vol
+RX</strong> 和 <strong>Vol TX</strong> 音量在大按钮那一行;dB
+数值可以手动输入。</p>
+<h2 id="section-13"><a name="section-13"></a><span class="header-section-number">4.3</span>
+常规:自动序列</h2>
+<ul>
+<li><strong>发射看门狗</strong>:无人干预时连续发射多少分钟后停止发射。主窗口中也有同一个数值。</li>
+<li><strong>重复次数,然后
+CQ</strong>:同一条消息无应答发送多少次后软件回到 CQ(默认 4,0 = 从不)。在
+<em>自动序列</em> 开启时有效,不适用于 Multi Answer、Fox/Hound
+和比赛。</li>
+<li><strong>MS:放弃时间</strong>:在流星散射随机 QSO
+中(MSK144、FSK441、JTMS、ISCAT、JT6M),开启 Auto
+时,如果多少分钟内没有收到所呼叫电台的 ping,软件就回到 CQ(默认 10,0 =
+从不)。</li>
+<li><strong>日志筛选</strong>(在台站数据下方):「使用当前呼号」和「从某日期/时间起筛选日志」。确保只有正确的
+QSO 才算作「已通联」。</li>
+</ul>
+<h2 id="lotw"><a name="lotw"></a><span class="header-section-number">4.4</span> 日志和
+LoTW</h2>
+<p>LoTW 用户:如果某个呼号在不到 N
+天前<strong>或</strong>在所选日期之后上传过日志,就算作 LoTW 用户。行尾的
+LoTW 标记在 <strong>视图 › 外观</strong> 中开启。</p>
+<h1 id="section-14"><a name="section-14"></a><span class="header-section-number">5</span>
+解码</h1>
+<h2 id="ft8--ft4-"><a name="ft8--ft4-"></a><span class="header-section-number">5.1</span> FT8 和
+FT4 的三个步骤</h2>
+<p>NBMODES 在三个时刻解码每个 FT8 周期:</p>
+<ol style="list-style-type: decimal">
+<li>约 11.8 秒和 13.5
+秒的<strong>早期解码</strong>,让强信号立即显示;</li>
+<li>约 14.7 秒的<strong>最终解码</strong>,由它驱动自动序列;</li>
+<li><strong>迟到阶段</strong>(<em>解码 › FT8/FT4
+迟到阶段(第3次解码:beta8、MSHV、Decodium)</em>):在下一个周期内,在单独的进程中,由
+beta8 解码器、MSHV 和 Decodium
+重新读取同一段音频。这样找到的行在注释栏中带有
+<strong>(L)</strong>,并要经过防误解码过滤器(格式、ALLCALL7/CALL3、最近一小时听到的呼号)。</li>
+</ol>
+<p>迟到阶段是<strong>自动的</strong>:如果最终解码来得晚或电脑已到极限,它会自行关闭;恢复及时后再自动打开。日志中的
+<code>FASE TARDIVA</code> 行说明它做了什么。测试中它在 FT8 中多得到约 4%
+的行。</p>
+<p>迟到的行和其他行一样可以点击。如果迟到的行是给您的应答,并且在周期开始后
+<strong>3 秒内</strong>到达(FT4 为 1.8 秒),Multi Answer
+会在本周期立即应答。</p>
+<blockquote>
+<p>在 Windows 7 上 Decodium 无法启动(需要 Qt6):迟到阶段继续使用 beta8 和
+MSHV。</p>
+</blockquote>
+<h2 id="section-15"><a name="section-15"></a><span class="header-section-number">5.2</span>
+慢速电脑:候选列表精简</h2>
+<p>如果解码跟不上,NBMODES 会分步减轻负担(<strong>解码 ›
+电脑性能</strong>):</p>
+<ol style="list-style-type: decimal">
+<li>先把 FT8 候选减少到 60%、40% 和 25%,不丢失行;</li>
+<li>仅在仍有需要时,再降低灵敏度和循环次数。</li>
+</ol>
+<p>选择 <strong>候选列表精简(FT8):自动</strong>
+时一切自动完成;也可以固定或关闭。日志中的
+<code>NBM decode load level</code> 行告诉您处于哪一步。</p>
+<h2 id="mhz-"><a name="mhz-"></a><span class="header-section-number">5.3</span> 漂移(144
+MHz 起)</h2>
+<p>在 VHF 及更高波段,当 DX(或您接收频率附近的信号)未被解码时,NBMODES
+会搜索最大 ±5 Hz/s 的<strong>线性漂移</strong>(可在解码选项卡中在 ±2 到
+±6 之间调整),加以校正后重试。这样找回的行以 <strong>d</strong>
+结尾。方法来自 IZ6NNH 的 MadModem。</p>
+<h2 id="ap"><a name="ap"></a><span class="header-section-number">5.4</span>
+先验(AP)解码和先验过滤器</h2>
+<p>先验解码(标记为
+a1…a9、q1…q3)最弱,但出错风险也最大。<strong>先验过滤器</strong>(<strong>视图
+› 先验基准测试</strong>):</p>
+<ul>
+<li>扣留低于阈值(默认 −22 dB)的 AP 解码,只写入 ALL.TXT;</li>
+<li>当发送者在最近 5 分钟内在 PSK Reporter 上活跃时以
+<strong>[PSK]</strong> 标记显示,或当同一消息在之后的周期再次出现时以
+<strong>[RIP]</strong> 标记显示;</li>
+<li>来自您正在 QSO
+的电台、发给您的消息<strong>总是立即显示</strong>。</li>
+</ul>
+<p>50 MHz 及以上默认关闭过滤器(「50 MHz
+及以上也启用」复选框)。基准测试窗口显示统计数据,并允许手动显示被扣留的行(<strong>[MAN]</strong>
+标记,绝不交给自动序列),或在本次会话中信任某个发送者。</p>
+<h2 id="section-16"><a name="section-16"></a><span class="header-section-number">5.5</span>
+噪声和干扰</h2>
+<ul>
+<li><strong>NB2</strong>(FT8,「有和没有」):一次带噪声消除器,一次不带。</li>
+<li><strong>AGC −60 dB</strong>:如果电台不允许通过 CAT 更改
+AGC,可使用按波段调整的软件 RX 衰减。</li>
+</ul>
+<h1 id="section-17"><a name="section-17"></a><span class="header-section-number">6</span>
+颜色、通知和过滤器</h1>
+<h2 id="section-18"><a name="section-18"></a><span class="header-section-number">6.1</span>
+行的颜色</h2>
+<p>颜色与 JTDX 一致:<strong>颜色始终作用于整行</strong>。</p>
+<ul>
+<li><strong>文字颜色</strong>表示消息类型:CQ
+为黑色,给您的消息为红色粗体,您的 DX 与他人的行为灰色。</li>
+<li><strong>背景颜色</strong>表示新在哪里:DXCC、网格、前缀、呼号,也包括「在本波段」或「在本波段组」。</li>
+<li><strong>已通联</strong>:加删除线。</li>
+<li>为避免「花花绿绿」,颜色只用于值得通联的行(CQ、73、呼叫您的电台)。</li>
+</ul>
+<p>优先顺序和颜色在 <strong>设置 › 颜色</strong>
+中更改,可针对所有波段或按组(HF、VHF、UHF、Up)设置。</p>
+<h2 id="section-19"><a name="section-19"></a><span class="header-section-number">6.2</span>
+按波段组计算已通联</h2>
+<p>在过滤器卡片中,<strong>「已通联 =
+整个波段组」</strong>:在组内某一波段(HF 1.8–28 MHz,或 50 MHz
+及以上)通联过的呼号,在所有波段都算已通联。在 50 MHz 及以上,本波段上新的
+DXCC 或网格仍然算作待通联。</p>
+<h2 id="section-20"><a name="section-20"></a><span class="header-section-number">6.3</span>
+通知</h2>
+<p><strong>设置 › 通知</strong> 包含 JTDX
+的四项:其他标准消息、RR73/73、反转文字和背景,以及<strong>标记</strong>(红/蓝、隐藏
+AP 字符)。<strong>声音提醒</strong>是有意关闭的。</p>
+<h2 id="section-21"><a name="section-21"></a><span class="header-section-number">6.4</span>
+过滤器</h2>
+<ul>
+<li><strong>工具 ›
+过滤器:DXCC、网格、大洲…</strong>:以按钮形式显示的大洲、要显示或隐藏的
+DXCC 和网格、「仅显示新的」,以及 <strong>隐藏我的大洲</strong> 按钮(像
+JTDX 一样根据您的呼号判断)。被过滤的行仍保留在 ALL.TXT
+中;<strong>给您的行始终显示</strong>。</li>
+<li><strong>消息过滤器</strong>(与 JTDX
+相同):隐藏自由文本、比赛和遥测消息。</li>
+<li><strong>仅 LoTW 电台</strong> 和 <strong>隐藏不使用 LoTW
+的电台</strong>。</li>
+<li><strong>UDP 过滤器</strong>:只把 CQ 和给您的消息发给
+JTAlert、GridTracker 等软件,从不发送不确定的解码。</li>
+</ul>
+<h1 id="qso"><a name="qso"></a><span class="header-section-number">7</span> 进行 QSO</h1>
+<h2 id="section-22"><a name="section-22"></a><span class="header-section-number">7.1</span>
+双击和第一条消息</h2>
+<p><strong>双击</strong>一条解码即可准备 QSO。您可以选择从
+<strong>Tx1</strong>(呼号和网格)开始,或直接从<strong>信号报告</strong>(Tx2)开始。在一行上<strong>右键点击</strong>,可仅为这次
+QSO 选择「带网格呼叫(Tx1)」或「带信号报告呼叫(Tx2)」。</p>
+<p>对于复合呼号或非标准呼号,必须使用 Tx1。在 Fox/Hound 中由双击决定;开启
+Multi Answer 时,双击会把电台加入队列。</p>
+<h2 id="section-23"><a name="section-23"></a><span class="header-section-number">7.2</span>
+自动序列</h2>
+<ul>
+<li>与 WSJT-X 相同,另加 JTDX 的规则:如果您呼叫的电台没有应答,而您在最近
+2
+分钟内呼叫过的另一电台应答了,自动序列会<strong>转而跟随它</strong>(日志中的
+<code>W2</code> 行)。在基于时隙的 Multi Answer 下不适用。</li>
+<li>太晚时不会开始发射:FT8 中需在周期开始后 4.5 秒内,FT4 中需在 1.8
+秒内。再晚的话,被截断的消息已无法解码。</li>
+<li>QSO 的记录方式与 WSJT-X 相同。使用 Multi Answer 时,10
+分钟内不会把同一呼号记录两次。</li>
+</ul>
+<h2 id="dxpedition"><a name="dxpedition"></a><span class="header-section-number">7.3</span>
+需求和 DXpedition</h2>
+<p><strong>附件 › FT8/FT4 › 需求(WP)和 DXpedition
+列表…</strong>:呼号、前缀(带 <code>*</code>)、DXCC
+实体和网格。匹配的行会显示专用颜色。与需求电台的 QSO
+记入日志后,它会自动从列表中删除。</p>
+<h1 id="multi-answer"><a name="multi-answer"></a><span class="header-section-number">8</span> Multi
+Answer</h1>
+<p><strong>Multi Answer</strong>(来自 LZ2HV 的
+MSHV)可应答多个电台:一个接一个,或者像 WSJT-X 的 Fox
+那样在<strong>同时时隙</strong>中一起应答。用 <strong>附件 › FT8/FT4 ›
+Multi Answer</strong> 开启;选项在 <strong>Multi Answer 选项…</strong>
+中。</p>
+<h2 id="section-24"><a name="section-24"></a><span class="header-section-number">8.1</span>
+队列</h2>
+<p>呼叫您的电台进入队列,排序如下:</p>
+<ol style="list-style-type: decimal">
+<li>带有 <strong>「立即应答」</strong> 的电台(在行上右键点击);</li>
+<li><strong>QSO 进行到一半</strong>的电台(已经给您发过 R+报告或
+RRR);</li>
+<li>然后按您的选择:新内容(DXCC、网格)、最远的、最强的或到达顺序。</li>
+</ol>
+<p>已通联的电台会被跳过。双击一行 = 加入队列;Ctrl+点击 =
+移除。如果点击的是没有呼叫您的电台,QSO 从 Tx1 开始。</p>
+<h2 id="section-25"><a name="section-25"></a><span class="header-section-number">8.2</span>
+同时时隙和复合消息</h2>
+<ul>
+<li>使用多个时隙时,信号以 60 Hz 间隔叠加,就像 Fox。两个电台会用复合消息
+<strong>SMSG</strong>(「C1 RR73; C2 <我>
+报告」)一起应答,仅限标准呼号。</li>
+<li>复合呼号或非标准呼号像 WSJT-X 一样放在 <strong>&lt; &gt;</strong>
+中发送。</li>
+<li>QSO 少于时隙数时,<strong>空闲时隙会呼叫 CQ</strong>(与 MSHV
+相同)。</li>
+<li>时隙和队列标记显示在频谱上。</li>
+</ul>
+<h2 id="section-26"><a name="section-26"></a><span class="header-section-number">8.3</span>
+限制和解锁</h2>
+<p>不解锁时,只有在 HF 上且距标准频率 4 kHz 以外才允许使用多个时隙。在
+VHF(≥ 50 MHz)、标准频率附近以及 FT8 Activity 中只有 <strong>1
+个时隙</strong>。<strong>解锁</strong> 复选框(与 MSHV-IC8TEM
+相同)可取消这些限制:请谨慎使用。</p>
+<h2 id="multi-answer-1"><a name="multi-answer-1"></a><span class="header-section-number">8.4</span>
+迟到阶段和 Multi Answer</h2>
+<ul>
+<li>迟到阶段在 3 秒内找到的呼叫,如果队列为空,会在同一周期立即应答。</li>
+<li>过去周期的慢速解码<strong>总是进入队列</strong>,留给下一个周期。</li>
+<li>Multi Answer
+只会因停止发射、看门狗或错误而停止。每一个决定都记录在日志中(<code>MULTI ANSWER</code>
+行)。</li>
+</ul>
+<h1 id="wp"><a name="wp"></a><span class="header-section-number">9</span> 猎取 WP+</h1>
+<p><strong>猎取 WP+</strong>(来自 WSJT-Z
+的分支)会寻找有价值的电台并自动呼叫。用 QSO 卡片上的 <strong>猎取
+WP+</strong> 按钮开启;⚙ 按钮打开选项。</p>
+<ul>
+<li><strong>优先队列</strong>:在行上 Ctrl+双击(行尾显示 ▶ n)。</li>
+<li><strong>下一个的选择</strong>:新 DXCC、网格或波段,结合
+SNR、LoTW、大洲(「我的大洲以外」)或「最远」;优先选择在 PSK Reporter
+上能听到您的电台(📶)。</li>
+<li><strong>Pounce</strong>:对一个电台最多呼叫 8
+次,然后转向下一个;同一波段上绝不重复呼叫同一电台。</li>
+<li><strong>Auto CQ</strong>、<strong>Auto Answer</strong>(应答您 CQ
+的电台紧接在队列之后)、交替进行、QSO 数量上限、不发射只收听、快速
+RR73、无活动时停止。</li>
+</ul>
+<p>猎取和 Multi Answer
+<strong>不能同时使用</strong>:开启其中一个会关闭另一个。FT8 Activity
+也会关闭猎取。每一个决定都记录在日志中(<code>CACCIA</code> 行)。</p>
+<h1 id="ft8-"><a name="ft8-"></a><span class="header-section-number">10</span> 周三 FT8
+活动</h1>
+<p>用于 <strong>ft8activity.it</strong> 的晚间活动:<strong>附件 ›
+FT8/FT4 › 周三 FT8 活动</strong>。</p>
+<ul>
+<li>开启时选择<strong>晚间开始时间</strong>:此前的 QSO
+不算已通联。日志不会被修改。</li>
+<li>只有一个时隙,没有 SMSG。记分板统计 QSO 数、乘数(4
+字符网格)和得分。</li>
+<li>开启时 NBMODES 会检查
+<strong>CALL3.TXT</strong>,并启动所有更新(LoTW、CALL3、从 G7VRD
+补全缺失的网格),然后给出摘要。</li>
+<li>这是周三的活动:如果启动时它是开启的但当天不是周三,当天保持关闭,下一个周三会自动恢复。</li>
+<li>在 <strong>FT8 Activity 选项…</strong>
+中可以把它限定在一个时间窗口内:窗口结束时它会(在当天)自动停止并显示本次会话的摘要。</li>
+</ul>
+<h1 id="section-27"><a name="section-27"></a><span class="header-section-number">11</span>
+流星散射</h1>
+<h2 id="msk144"><a name="msk144"></a><span class="header-section-number">11.1</span>
+MSK144</h2>
+<ul>
+<li><strong>按波段的 T/R 周期</strong>:2 米 30 秒,6 米和 4 米 15
+秒(可调)。<strong>Sh</strong> 短消息默认关闭。<strong>F Tol</strong>
+默认为最大值(500 Hz)。</li>
+<li><strong>所有 ping</strong>:每个 ping 都有自己的 SNR,与 MSHV
+相同。</li>
+<li><strong>MSK144 解码器</strong>(<em>解码 › MSK144
+解码器</em>):<strong>自动</strong>(默认)在快速电脑上同时使用 WSJT-X 和
+MSHV,在慢速电脑上只用 MSHV(2 核或更少,或 WSJT-X 解码器占用超过 35%
+的时间:日志中有「Decoder MSK144」行);也可以选择 WSJT-X + MSHV、仅 WSJT-X
+或仅 MSHV。同时使用两者时,两者都找到的行标记为
+<strong>(W)</strong>、<strong>(M)</strong> 或
+<strong>(WM)</strong>。MSHV 的 dB 值会换算到 WSJT-X 的标度。</li>
+<li><strong>WAV 文件</strong>:选择「保存已解码的」时,每个已解码的 ping
+保存一个短 WAV(前 0.5 秒到后 1.5 秒),而不是整个周期。</li>
+<li><strong>ZAP 和 NB2</strong>:去除恒定载波和短脉冲,不影响 ping。</li>
+<li>在 MS 模式下 <strong>必须关闭 AGC</strong>:NBMODES
+会弹窗询问,并在可能时通过 CAT 关闭。</li>
+</ul>
+<h2 id="ms-"><a name="ms-"></a><span class="header-section-number">11.2</span> MS
+显示窗</h2>
+<p>在流星散射模式下会打开 <strong>MS 显示窗</strong>(取代 WSJT-X 的 Fast
+Graph):</p>
+<ul>
+<li>ping 的放大视图以及带瀑布图和功率曲线的整个周期;</li>
+<li>解码处的红线,以及<strong>本周期所有 ping
+的列表</strong>,包括未解码的(带「—」的灰色行):<strong>双击</strong>未解码的
+ping = 解码它,右键 = 窄窗口或双倍窗口;</li>
+<li>列表下方是<strong>本次会话的统计</strong>:有 ping
+的周期、找到的和已解码的 ping(%)、行数、平均和最长时长、最佳信号;</li>
+<li>在 ping 上<strong>左键点击</strong> =
+窄范围解码,<strong>右键点击</strong> = 宽范围解码,始终使用最大深度;</li>
+<li><strong>Auto(神经网络)</strong>
+复选框:一个小型网络能识别流星、飞机、火花和载波,并自行选择要重新解码的区域,只占用很少的
+CPU。</li>
+</ul>
+<h2 id="fsk441jtmsiscatjt6mfsk315--mskms"><a name="fsk441jtmsiscatjt6mfsk315--mskms"></a><span
+class="header-section-number">11.3</span>
+FSK441、JTMS、ISCAT、JT6M、FSK315 和 MSKMS</h2>
+<p>这些模式在接收和发射时使用 NBMODES 内置的 <strong>MSHV
+解码器和信号发生器</strong>。模式在 MS
+显示窗中选择。各行带着模式名进入波段活动和 ALL.TXT。MSHV
+解码器本身就会显示所有 ping。</p>
+<h2 id="section-28"><a name="section-28"></a><span class="header-section-number">11.4</span>
+热点</h2>
+<p>在 MS 模式的行上会显示<strong>热点角度</strong> A 和 B(直接方位角 ±
+δ,AMS 表),与 MSHV 相同。</p>
+<h1 id="eme"><a name="eme"></a><span class="header-section-number">12</span> EME</h1>
+<ul>
+<li><strong>Q65 Pile-up</strong>(<em>解码 › Q65 Pile-up(EME
+DXpedition)</em>):Q65 卡片中的呼叫者列表,点击 = 呼叫,# = 已抄收您,多重
+FTOL。</li>
+<li><strong>EME 窗口…</strong>(<em>附件 › EME</em>):VHF+ 报告表,显示您和
+DX 的月球方位角和仰角、Dgrd,以及双方都能看到月球时的 ✓ 标记。双击 = DX
+呼号。</li>
+<li><strong>打开 EME 聊天室
+(emechat.com)</strong>:在外部浏览器(Edge)中打开。如果 Edge 或 WebView2
+有问题,请使用 <strong>修复 Edge / WebView2…</strong>。</li>
+<li><strong>EME 噪声温度…</strong>:各波段接收机的噪声温度,用于计算
+Dgrd。</li>
+</ul>
+<h1 id="vhf"><a name="vhf"></a><span class="header-section-number">13</span>
+VHF:对流层、飞机、聊天和旋转器</h1>
+<h2 id="section-29"><a name="section-29"></a><span class="header-section-number">13.1</span>
+飞机散射</h2>
+<p><strong>附件 › 飞机散射</strong>:在 144 MHz 及以上,有 DX
+网格时,NBMODES 读取飞机位置(airplanes.live,备用
+OpenSky),并在飞机穿过共同空间时提醒您。弹窗显示飞机、高度(FL
+和米)、窗口的开始时间和持续时间以及多普勒。选项可排除您地平线以下的飞机和到达角过大的飞机;可以通过
+KST 把窗口发给 DX。</p>
+<h2 id="kst-"><a name="kst-"></a><span class="header-section-number">13.2</span> KST
+聊天室</h2>
+<p><strong>附件 › Chat &amp; Cluster › KST 聊天室…</strong>:三栏的
+ON4KST
+客户端(消息、电台、输入),显示每个电台的距离和方位角、飞机圆点(紫色 =
+现在,红色 = 3 分钟内),以及在 PSK Reporter
+上确认过的电台的绿色方块。密码只保存在 Windows 凭据库中。在 160/80
+米使用 Low Band 聊天室。</p>
+<h2 id="dx-cluster"><a name="dx-cluster"></a><span class="header-section-number">13.3</span> DX
+cluster</h2>
+<p><strong>附件 › Chat &amp; Cluster › DX
+cluster…</strong>:带波段和模式过滤器的窗口;点击 = 换频并填入 DX
+呼号,双击 = 呼叫。在解码行上右键,可以向 cluster 或 DXSummit
+发送报告(总是需要确认)。</p>
+<h2 id="es-"><a name="es-"></a><span class="header-section-number">13.4</span>
+谁听到了我以及对流层/Es 提醒</h2>
+<ul>
+<li><strong>附件 › 窗口 › 谁听到了我 (PSK
+Reporter)…</strong>:最近半小时的国家、电台、距离、SNR 和方位角。</li>
+<li><strong>对流层/Es 提醒</strong>:如果您的解码显示 2 米上超过 800
+公里或 6 米上超过 1500 公里的距离,NBMODES
+会给出方向和电台来提醒您。只使用您自己的解码,不使用网络。</li>
+</ul>
+<h2 id="section-30"><a name="section-30"></a><span class="header-section-number">13.5</span>
+旋转器</h2>
+<p><strong>工具 › 旋转器 (rotctld)…</strong>:配合 Hamlib 的 rotctld
+服务器,双击解码行会把天线转向 DX;当 DX
+在波瓣之外时会给出警告。飞机散射还可通过 UDP(端口 12040)使用
+PstRotator。</p>
+<h1 id="section-31"><a name="section-31"></a><span class="header-section-number">14</span>
+卫星和跨波段</h1>
+<p><strong>工具 › Crossband RX/TX(卫星、异频)…</strong>
+用于在不同波段上接收和发射:</p>
+<ul>
+<li><strong>QO-100</strong>(FT8/FT4,非反相);</li>
+<li><strong>RS-44</strong>(反相:上行使用 LSB);</li>
+<li><strong>160 米亚洲</strong>(异频 1840/1908 kHz);</li>
+<li><strong>自定义组合</strong>。</li>
+</ul>
+<p>工作方式:</p>
+<ol style="list-style-type: decimal">
+<li>需要 <strong>异频操作设为「无线电设备」或「软件虚拟」</strong>:RX 和
+TX 分别发给电台。</li>
+<li>变频器、上变频器或 LNB 的本振填写在 <strong>设置 › 频率</strong>
+中:下行波段填 RX 偏移,上行波段填 TX 偏移。</li>
+<li>只有当接收频率接近该组合的频率时才会生效。频率下方会显示「⇄ TX …
+MHz」(如果发射会被拒绝则为橙色)。</li>
+<li><strong>发射从不自动开始</strong>,如果电台不在计算出的发射频率上或上行超出转发器范围,发射会被拒绝。</li>
+<li>QSO 按 LoTW 的要求记录:上行写入 FREQ/BAND,下行写入
+FREQ_RX/BAND_RX,并写入 PROP_MODE SAT 和 SAT_NAME。</li>
+</ol>
+<p><strong>RX 校正</strong> 用于补偿 QO-100 LNB
+的漂移:调整到信标落在应有的位置为止。</p>
+<h1 id="sdr-"><a name="sdr-"></a><span class="header-section-number">15</span> SDR
+和宽带收听</h1>
+<h2 id="sdr--1"><a name="sdr--1"></a><span class="header-section-number">15.1</span> SDR
+信号源</h2>
+<p><strong>文件 › SDR 接收源…</strong> 连接一个 SDR
+来代替(或配合)电台音频:</p>
+<ul>
+<li><strong>SDRplay</strong>(RSP1 及同系列),需另行安装 SDRplay API;</li>
+<li><strong>TCI I/Q</strong>(ExpertSDR、SunSDR);</li>
+<li>用于 HDSDR 的 <strong>ExtIO</strong>,包括配合 Icom DLL 使用的
+IC-7610 I/Q 输出;</li>
+<li><strong>通过网络的 RTL-SDR (rtl_tcp)</strong>:地址和选项写在「文件或
+DLL」字段中,例如 <code>192.168.1.20:1234 gain=30 ppm=-2</code>;留空 =
+127.0.0.1:1234;</li>
+<li>通过 REST API 的 <strong>SDRangel</strong>。</li>
+</ul>
+<p>NBMODES 不能直接控制的 SDR,可以通过 SDRangel 控制。</p>
+<h3 id="section-32"><a name="section-32"></a><span class="header-section-number">15.1.1</span>
+双路收听</h3>
+<p>NBMODES 可以从同一路 I/Q
+数据流中<strong>同时收听两个频率</strong>(例如 144.360 上的 MSK144 和
+144.370 上的 FSK441),使用两个解码器和两个 MS
+显示窗。发射仍然只有一路,来自电台。</p>
+<h2 id="hf-"><a name="hf-"></a><span class="header-section-number">15.2</span> HF
+宽带收听</h2>
+<p><strong>工具 › HF 宽带收听(SDR)…</strong> 同时解码多个信道,找出
+DXpedition 在哪里工作:</p>
+<ul>
+<li>输入以逗号分隔的频率,也可以带模式(<code>14.074, 14.080 FT4, 14.090 FT8+FT4</code>),或使用
+<strong>填充</strong> 在整个数字段内每 2.8 kHz 设一个信道;</li>
+<li>模式可以是 FT8、FT4、FT2 或混合(FT8+FT4、FT8+FT4+FT2);</li>
+<li><strong>听到的 DX</strong> 选项卡会突出显示新的 DXCC;向 cluster 或
+DXSummit 发送报告总是需要确认;PSK Reporter 为可选项且默认关闭;</li>
+<li>一个小型神经网络查看每个信道的频谱,优先处理有信号的信道。</li>
+</ul>
+<p><strong>多少个信道?</strong> 在老电脑上(2 核、4 GB):最多约 <strong>8
+个 FT8 或 FT4 信道,或 4 个 FT2,或 4 个 FT8+FT4</strong>。在新电脑上:最多
+20 个 FT8 或 FT4 信道。如果电脑跟不上,状态行会显示「跳过了 N
+个周期」。</p>
+<h1 id="section-33"><a name="section-33"></a><span class="header-section-number">16</span>
+日志和网络服务</h1>
+<ul>
+<li><strong>ADIF 日志</strong>:与 WSJT-X 相同。「已通联」直接从 ADIF
+日志读取。</li>
+<li><strong>QRZ Logbook 和 Club Log</strong>:<em>文件 › 日志 ›
+日志上传(QRZ、Club Log)</em>。QSO
+结束时上传;凭据保存在凭据库中;上传失败时会留在队列里。</li>
+<li><strong>来自 JTDX 的选项</strong>(默认关闭):在 QSO
+备注中写入距离、双击复制呼号、退出时清空 DX Call 和 Grid。</li>
+<li><strong>FT8 波段时间表</strong>:24 小时 UTC
+表,为每个小时指定波段;切换绝不会在发射或 QSO 期间发生。</li>
+<li><strong>CALL3.TXT 和 LoTW</strong>:<em>文件 › 列表和数据库</em> 更新
+CALL3.TXT 和 LoTW 列表(也可每天更新),并从 G7VRD 补全缺失的网格。</li>
+<li><strong>变更的网格</strong>:当某个电台在 2 个不同的分钟里、至少 3
+个周期发送与 CALL3 不同的网格时,NBMODES
+会更新它。一个小型网络从实际结果中学习,只会变得更严格。</li>
+</ul>
+<h1 id="section-34"><a name="section-34"></a><span class="header-section-number">17</span>
+检查工具</h1>
+<h2 id="section-35"><a name="section-35"></a><span class="header-section-number">17.1</span>
+详细日志</h2>
+<p>每个测试版本都会把详细日志 <code>NBMODES-verbose.log</code>
+写入数据文件夹(<code>%LOCALAPPDATA%\NBMODES-IC8TEM</code>),时间为
+<strong>UTC</strong>。其中包含电脑特性、每一条解码、自动序列、Multi
+Answer、猎取和迟到阶段的每一个决定、每一项更改过的选项(更改前 →
+更改后)以及资源测量数据。出问题时首先要发送的就是它。</p>
+<h2 id="section-36"><a name="section-36"></a><span class="header-section-number">17.2</span>
+报告问题</h2>
+<p><strong>帮助 › 报告问题…</strong> 会准备一个包含详细日志、ALL.TXT
+和截图的 zip 文件,用于发给 IC8TEM。</p>
+<h2 id="section-37"><a name="section-37"></a><span class="header-section-number">17.3</span>
+资源</h2>
+<p><strong>帮助 › 资源(内存和 CPU)…</strong>
+以占整台电脑的百分比显示每个进程的内存和 CPU。超过 30%(60
+秒平均)时开始警告。同样的测量数据每 5
+分钟写入一次日志(<code>RISORSE</code> 行)。</p>
+<h2 id="section-38"><a name="section-38"></a><span class="header-section-number">17.4</span>
+自动更新</h2>
+<p><strong>帮助 › 自动更新…</strong>:NBMODES 每 30 分钟检查一次
+GitHub(网络错误后一小时再试),并静默下载新版本。只有在电台空闲时才会安装:没有发射、启用发射处于关闭状态、且至少
+2 分钟内没有打开的窗口。随后 NBMODES 会使用同一台电台重新启动。</p>
+<h2 id="ft8--1"><a name="ft8--1"></a><span class="header-section-number">17.5</span> FT8
+解码器基准测试</h2>
+<p><strong>视图 › FT8 解码器基准测试…</strong> 针对每个 FT8
+周期显示每条解码来自何处:</p>
+<table>
+<thead>
+<tr class="header">
+<th>列</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>UTC 日期和时间、波段、MHz、模式</td>
+<td>周期</td>
+</tr>
+<tr class="even">
+<td>解码器</td>
+<td><em>beta8</em>(单线程解码器)或<em>多线程</em></td>
+</tr>
+<tr class="odd">
+<td>合计</td>
+<td>本周期的全部行</td>
+</tr>
+<tr class="even">
+<td>b8 第 1、2、3 遍和 b8 合计</td>
+<td>WSJT-X 3.3.0-beta8 FT8 解码器的三遍解码</td>
+</tr>
+<tr class="odd">
+<td>SD</td>
+<td>多线程解码器中的 SD 解码器</td>
+</tr>
+<tr class="even">
+<td>superldpc</td>
+<td>BP 和 OSD 不够时使用的 Decodium LDPC</td>
+</tr>
+<tr class="odd">
+<td>BP+OSD</td>
+<td>多线程解码器的常规 LDPC</td>
+</tr>
+<tr class="even">
+<td>FT8S</td>
+<td>多线程解码器中的 FT8S 解码器</td>
+</tr>
+<tr class="odd">
+<td>其他</td>
+<td>漂移恢复、NB2、a7、a8</td>
+</tr>
+</tbody>
+</table>
+<p>beta8 的各遍只出现在单线程解码器中;SD、superldpc、BP+OSD 和 FT8S
+只出现在多线程解码器中。合计显示在窗口底部。同样的数据会写入
+<strong>NBMODES-decoder-benchmark.csv</strong> 文件(在 ALL.TXT 旁边,可用
+Excel 或 LibreOffice 打开)和详细日志(<code>BENCHMARK DECODER</code>
+行)。迟到阶段的解码不计入此处:它们有自己的 <code>FASE TARDIVA</code>
+行。</p>
+<h2 id="jtdx"><a name="jtdx"></a><span class="header-section-number">17.6</span> 并行运行
+JTDX</h2>
+<p><strong>工具 › 测试和对比 › 并行运行
+JTDX(对比)</strong>:在同一音频上打开不带 CAT 和 PTT 的
+JTDX,逐周期对比解码结果。关闭后一切恢复原样。</p>
+<h1 id="section-39"><a name="section-39"></a><span class="header-section-number">18</span>
+常见问题</h1>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>现象</th>
+<th>检查什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>没有解码</td>
+<td>状态卡片:有音频吗?时钟是红色的吗?(NTP 偏差超过 0.5 秒)</td>
+</tr>
+<tr class="even">
+<td>解码迟到、周期丢失</td>
+<td><em>解码 › 电脑性能</em>:让候选精简保持自动;关闭其他软件;查看
+<code>NBM decode load level</code> 行</td>
+</tr>
+<tr class="odd">
+<td>「CAT: missing replies」</td>
+<td>另一个软件在使用同一 CAT 端口:把它连接到 NBMODES 的 rigctld
+服务器</td>
+</tr>
+<tr class="even">
+<td>不开始发射</td>
+<td>看门狗到时了吗?在周期中太晚了吗(FT8 超过 4.5
+秒)?没有异频却启用了跨波段?</td>
+</tr>
+<tr class="odd">
+<td>电台拒绝该波段</td>
+<td>电台没有这个波段:选择其他频率或使用变频器</td>
+</tr>
+<tr class="even">
+<td>AP 行出现得晚</td>
+<td>这是先验过滤器:等待确认,或在基准测试中降低阈值</td>
+</tr>
+<tr class="odd">
+<td>窗口放不进屏幕</td>
+<td><em>视图 › 主窗口布局 › 自动</em>,在 1600×900 以下再选
+<em>小屏幕</em></td>
+</tr>
+<tr class="even">
+<td>软件关闭或卡死</td>
+<td><em>帮助 › 报告问题…</em> 并发送 zip 文件</td>
+</tr>
+</tbody>
+</table>
+<h1 id="section-40"><a name="section-40"></a><span class="header-section-number">19</span>
+实用快捷键</h1>
+<table>
+<thead>
+<tr class="header">
+<th>按键</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F1</td>
+<td>WSJT-X 在线用户指南</td>
+</tr>
+<tr class="even">
+<td>F2</td>
+<td>设置</td>
+</tr>
+<tr class="odd">
+<td>F3</td>
+<td>键盘快捷键</td>
+</tr>
+<tr class="even">
+<td>Esc</td>
+<td>停止发射</td>
+</tr>
+<tr class="odd">
+<td>Alt+F1…F6</td>
+<td>启用发射并发送 Tx1…Tx6</td>
+</tr>
+<tr class="even">
+<td>Ctrl+Shift+P</td>
+<td>紧凑视图</td>
+</tr>
+</tbody>
+</table>
+<p>完整列表见 <strong>帮助 › 键盘快捷键</strong> 和 <strong>帮助 ›
+特殊鼠标动作</strong>。</p>
+<h1 id="section-41"><a name="section-41"></a><span class="header-section-number">20</span>
+致谢</h1>
+<p>NBMODES-IC8TEM 是 <strong>IC8TEM</strong>
+编写的自由软件(GPL-3.0),基于:</p>
+<ul>
+<li>K1JT、K9AN、G4WJS 和 WSJT 团队的 <strong>WSJT-X</strong>;</li>
+<li><strong>JTDX</strong>(颜色、过滤器、自动序列、翻译);</li>
+<li>LZ2HV 的 <strong>MSHV</strong>(Multi Answer、流星散射模式、FT8/FT4
+解码器);</li>
+<li><strong>Decodium</strong>(迟到阶段的第三个解码器);</li>
+<li><strong>WSJT-Z</strong> 及其分支(猎取 WP+);</li>
+<li><strong>VU2CPL</strong>(共同基础的构想);</li>
+<li>IZ6NNH 的 <strong>MadModem</strong>(漂移恢复)。</li>
+</ul>
+<p>特别感谢各位 <strong>测试人员</strong>:</p>
+<ul>
+<li><strong>Pierluigi, IK0NHT</strong></li>
+<li><strong>Fabio, IZ7NLJ</strong></li>
+<li><strong>Davide, IU2SLB</strong></li>
+</ul>
+<p>以及所有试用测试版并发送日志的业余无线电爱好者。</p>
+</body>
+</html>
