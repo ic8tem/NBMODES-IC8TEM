@@ -211,6 +211,7 @@ namespace
   {
     if (!page) return;
     auto * scroll_area = findPageScrollArea (page);
+    if (!scroll_area) return;   // pagina senza scorrimento (Frequenze): niente da scorrere per sbaglio
     QList<QWidget *> fields;
     for (auto * w : page->findChildren<QAbstractSpinBox *> ()) fields << w;
     for (auto * w : page->findChildren<QComboBox *> ()) fields << w;
