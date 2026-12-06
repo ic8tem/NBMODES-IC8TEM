@@ -1,0 +1,135 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>NBMODES – Istanze multiple – proposta 6/12</title>
+<style>
+@font-face{font-family:Inter;src:url(../../fonts/Inter-Regular.ttf);font-weight:400}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-Medium.ttf);font-weight:500}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-Bold.ttf);font-weight:700}
+:root{--back:#F0F0F0;--panel:#fff;--head:#E6E8F0;--border:#D5DCEA;--fore:#000;--fore2:#1B2430;--muted:#6D6D6D;--bar:#1E293B;--barbtn:#475569;--barfore:#E2E8F0;--barmuted:#94A3B8;--accent:#1F6FD1;--accentsoft:#EBF5FF;--pillfore:#2554A0;--pillborder:#D5DCEA;--green:#139650;--warn:#C2410C;--warnsoft:#FFF4EC}
+*{box-sizing:border-box}
+body{margin:0;background:#DDE1E8;color:var(--fore);font-family:Inter,'Segoe UI',sans-serif;font-size:13px;width:1440px;padding:22px 26px 26px}
+h2{margin:0 0 4px;font-size:15px;color:var(--fore2)}
+.note{color:var(--muted);font-size:12px;margin:0 0 10px}
+.lab{display:inline-block;background:var(--fore2);color:#fff;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:600;margin-right:6px}
+/* barra della finestra principale */
+.bar{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--bar);color:var(--barfore);border-radius:8px 8px 0 0}
+.bar .t{font-size:22px;font-weight:700}
+.bar nav a{color:var(--barfore);padding:6px 9px;text-decoration:none}
+.tag{display:flex;align-items:center;gap:7px;border-radius:6px;padding:5px 11px;font-weight:600;font-size:13px;color:#fff}
+.sw{margin-left:auto;display:flex;gap:6px;align-items:center}
+.sw .l{color:var(--barmuted);font-size:12px;margin-right:2px}
+.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--barbtn);border-radius:14px;padding:4px 11px;color:var(--barfore);font-size:12px}
+.chip.on{background:#334155;border-color:#64748B;font-weight:600}
+.chip .d{width:9px;height:9px;border-radius:50%}
+.chip.add{padding:4px 10px;color:var(--barmuted)}
+.ghost{background:#F7F8FA;border:1px solid var(--border);border-top:0;border-radius:0 0 8px 8px;height:46px;display:flex;align-items:center;padding:0 20px;color:#A0A7B3;font-size:12px}
+.edge{height:4px}
+/* finestre */
+.wrap{display:grid;grid-template-columns:880px 1fr;gap:22px;margin-top:22px}
+.win{background:var(--back);border:1px solid #B9C1CF;border-radius:8px;box-shadow:0 6px 18px #0002;overflow:hidden}
+.wt{display:flex;align-items:center;background:var(--bar);color:var(--barfore);padding:8px 14px;font-weight:600}
+.wt .x{margin-left:auto;color:var(--barmuted);font-weight:400}
+.wb{padding:14px 16px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+th{background:var(--head);text-align:left;font-weight:600;color:var(--fore2);padding:8px 10px;font-size:12px;border-bottom:1px solid var(--border)}
+td{white-space:nowrap;padding:9px 10px;border-bottom:1px solid #EDF0F5;vertical-align:middle}
+tr.cur td{background:var(--accentsoft)}
+.mono{font-family:"Courier New",monospace}
+.sq{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:7px}
+.st{white-space:nowrap;font-size:12px}
+.st .on{color:var(--green);font-weight:600}.st .off{color:var(--muted)}
+.w{color:var(--warn);font-weight:600}
+.btn{white-space:nowrap;border:1px solid var(--pillborder);border-bottom-color:var(--muted);border-radius:4px;padding:5px 12px;background:#fff;font:inherit;display:inline-block}
+.btn.acc{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.sm{padding:3px 10px;font-size:12px}
+.row{display:flex;align-items:center;gap:8px;margin-top:12px}
+.ml{margin-left:auto}
+.alert{margin-top:12px;background:var(--warnsoft);border:1px solid #F5C7A6;border-radius:6px;padding:8px 12px;color:#7C2D12;font-size:12.5px}
+.cb{width:16px;height:16px;border-radius:4px;border:1px solid var(--muted);display:inline-block;background:#fff;vertical-align:middle}
+.cb.on{background:var(--accent);border-color:var(--accent);position:relative}
+.cb.on:after{content:"";position:absolute;left:4.5px;top:1.5px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.lbl{color:var(--muted);font-size:12px;margin:10px 0 4px}
+.in{border:1px solid var(--pillborder);border-bottom-color:var(--muted);border-radius:4px;padding:6px 9px;background:#fff;width:100%}
+.sel{border:1px solid var(--pillborder);border-bottom-color:var(--muted);border-radius:4px;padding:6px 9px;background:#fff;width:100%;display:flex}
+.sel:after{content:"⌄";margin-left:auto;color:#465060}
+.cols{display:flex;gap:8px;margin-top:2px}
+.cols span{width:24px;height:24px;border-radius:5px;display:inline-block}
+.cols span.on{outline:2px solid var(--fore2);outline-offset:2px}
+.info{background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-top:14px;font-size:12px;line-height:1.55}
+.info b{color:var(--fore2)}
+.legend{display:flex;gap:8px;align-items:center;background:var(--bar);color:var(--barmuted);padding:8px 20px;font-size:12px;border-radius:8px;margin-top:22px}
+</style></head><body>
+
+<h2><span class="lab">A</span>Finestra principale: etichetta dell'istanza e cambio rapido</h2>
+<p class="note">Colore e nome dell'istanza accanto al titolo (anche nella barra di Windows e nell'icona). A destra le altre istanze: clic = porta davanti quella finestra; pallino pieno = aperta, vuoto = chiusa (clic la apre).</p>
+<div class="edge" style="background:#1F6FD1;border-radius:8px 8px 0 0"></div>
+<div class="bar" style="border-radius:0">
+  <span class="t">NBMODES-IC8TEM</span>
+  <span class="tag" style="background:#1F6FD1">IC-7610 · 2 m</span>
+  <nav><a>File</a><a>Configurazione</a><a>Vista</a><a>Decodifica</a><a>Strumenti</a><a>Aiuto</a></nav>
+  <div class="sw"><span class="l">Istanze</span>
+    <span class="chip on"><span class="d" style="background:#1F6FD1"></span>IC-7610</span>
+    <span class="chip"><span class="d" style="background:#E07A10"></span>IC-9700</span>
+    <span class="chip"><span class="d" style="border:2px solid #8B5CF6;background:transparent"></span>FT-991</span>
+    <span class="chip add">+</span>
+  </div>
+</div>
+<div class="ghost">… resto della finestra invariato (Modo, Banda, decodifiche, comandi) …</div>
+
+<div class="wrap">
+<div>
+<h2><span class="lab">B</span>File › Istanze…</h2>
+<p class="note">Un solo elenco: ogni riga e' una radio con le sue impostazioni, il suo registro e il suo decodificatore. Controllo automatico dei conflitti.</p>
+<div class="win">
+  <div class="wt">Istanze di NBMODES-IC8TEM<span class="x">✕</span></div>
+  <div class="wb">
+    <table>
+      <tr><th>Istanza</th><th>Radio · CAT</th><th>Audio ingresso / uscita</th><th>UDP</th><th>Ultimo uso</th><th>Stato</th><th></th></tr>
+      <tr class="cur"><td><span class="sq" style="background:#1F6FD1"></span><b>IC-7610</b> <span style="color:var(--muted);font-size:11px">(principale)</span></td>
+          <td>Icom LAN · 192.168.1.40</td><td>USB Audio CODEC 1 / 1</td><td class="mono">2237</td><td>2 m · FT8</td>
+          <td class="st"><span class="on">● aperta</span></td><td><span class="btn sm">Mostra</span></td></tr>
+      <tr><td><span class="sq" style="background:#E07A10"></span><b>IC-9700</b></td>
+          <td>Icom CI-V · <span class="w">COM5</span></td><td>USB Audio CODEC 2 / 2</td><td class="mono">2238</td><td>70 cm · Q65</td>
+          <td class="st"><span class="on">● aperta</span></td><td><span class="btn sm">Mostra</span></td></tr>
+      <tr><td><span class="sq" style="background:#8B5CF6"></span><b>FT-991</b></td>
+          <td>Yaesu CAT · <span class="w">COM5</span></td><td>USB Audio CODEC 3 / 3</td><td class="mono">2239</td><td>6 m · MSK144</td>
+          <td class="st"><span class="off">○ chiusa</span></td><td><span class="btn sm acc">Avvia</span></td></tr>
+    </table>
+    <div class="alert">⚠ <b>FT-991</b> usa la stessa porta <b>COM5</b> di <b>IC-9700</b> (aperta): avviandola il CAT non si collegherebbe. <u>Cambia porta…</u></div>
+    <div class="row">
+      <span class="btn">Nuova…</span><span class="btn">Duplica</span><span class="btn">Rinomina</span><span class="btn">Elimina</span>
+      <span class="btn ml">Collegamento sul desktop</span>
+    </div>
+    <div class="row" style="margin-top:14px"><span class="cb on"></span>All'avvio riapri anche le istanze aperte all'ultima chiusura
+      <span class="btn ml acc">Chiudi</span></div>
+  </div>
+</div>
+</div>
+
+<div>
+<h2><span class="lab">C</span>Nuova istanza</h2>
+<p class="note">Stessa finestra per «Nuova…» e per il popup che oggi appare se NBMODES e' gia' aperto.</p>
+<div class="win" style="width:440px">
+  <div class="wt">Nuova istanza<span class="x">✕</span></div>
+  <div class="wb">
+    <div class="lbl" style="margin-top:0">Nome (radio)</div>
+    <div class="in">IC-9700</div>
+    <div class="lbl">Colore</div>
+    <div class="cols"><span style="background:#1F6FD1"></span><span class="on" style="background:#E07A10"></span><span style="background:#8B5CF6"></span><span style="background:#139650"></span><span style="background:#DC2626"></span><span style="background:#0891B2"></span></div>
+    <div class="lbl">Parti dalle impostazioni di</div>
+    <div class="sel">IC-7610 (nominativo, locatore, colori, filtri)</div>
+    <div class="row"><span class="cb on"></span>Porta UDP successiva libera (2238)</div>
+    <div class="row" style="margin-top:6px"><span class="cb on"></span>Crea collegamento sul desktop</div>
+    <div class="row" style="margin-top:6px"><span class="cb"></span>Registro ADIF condiviso con IC-7610</div>
+    <div class="row" style="margin-top:16px"><span class="btn ml">Annulla</span><span class="btn acc">Crea e avvia</span></div>
+  </div>
+</div>
+<div class="info">
+  <b>Separato per istanza</b> (come oggi con <span class="mono">-r</span>): impostazioni, cartella dati e registro, decodificatore, file di blocco.<br>
+  <b>Da cambiare dopo la copia</b>: radio e porta CAT, schede audio, bande in Configurazione.<br>
+  <b>Collegamento</b>: <span class="mono">nbmodes.exe -r "IC-9700"</span>, icona col colore dell'istanza.
+</div>
+</div>
+</div>
+
+<div class="legend">Legenda: ● aperta · ○ chiusa · <span style="color:#FDBA74">arancio</span> = conflitto di porta CAT, scheda audio o porta UDP<span style="margin-left:auto">Proposta 6/12 · dati d'esempio</span></div>
+</body></html>
