@@ -58,11 +58,27 @@ namespace nbm
       if (!call.isEmpty ()) logged.insert (Radio::base_callsign (call), nowMs);
     }
 
-    // ordine della coda: punteggio piu' alto, a pari punteggio chi chiama da piu' tempo
+    // 6/12 (IC8TEM: «sta funzionando male multianswer», log 13:11-13:13 DL5EAG): la stazione mi ha gia' mandato
+    // R+rapporto o RRR, cioe' il QSO con me e' a meta' e le manca solo l'RR73
+    inline bool qsoInProgress (QString const& w) {return rogerHasReport (w) || w == QLatin1String ("RRR");}
+
+    // gruppo nella coda: «rispondi subito» (punteggio massimo), poi chi e' a meta' QSO con me, poi tutti gli altri
+    template <class Entry>
+    int queueRank (Entry const& e)
+    {
+      return e.score == std::numeric_limits<int>::max () ? 2 : e.qso ? 1 : 0;
+    }
+
+    // ordine della coda: prima il gruppo (6/12: DL5EAG mi mandava R+16 da quattro periodi ma con l'ordine per
+    // distanza passavano davanti EX8ABQ e UK8APK, cliccati, a 4500 km; il suo QSO restava senza RR73), poi
+    // punteggio piu' alto, a pari punteggio chi chiama da piu' tempo
     template <class Entry>
     bool better (QList<Entry> const& q, int i, int best)
     {
-      return best < 0 || q[i].score > q[best].score || (q[i].score == q[best].score && q[i].ms < q[best].ms);
+      if (best < 0) return true;
+      int const ri = queueRank (q[i]), rb = queueRank (q[best]);
+      if (ri != rb) return ri > rb;
+      return q[i].score > q[best].score || (q[i].score == q[best].score && q[i].ms < q[best].ms);
     }
 
     // il migliore della coda tra quelli ammessi (-1 se nessuno)
@@ -86,6 +102,7 @@ namespace nbm
             x.line = e.line; x.snr = e.snr; x.hz = e.hz; x.ms = e.ms; x.first = e.first;
             x.sent.clear (); x.rcvd.clear (); x.grid.clear (); x.rFirst = false;
             x.tx1 = e.tx1;   // 6/12: vale l'ultimo messaggio (se ora mi chiama, niente piu' Tx1)
+            x.qso = e.qso;   // 6/12: idem per «a meta' QSO» (R+rapporto o RRR)
             return true;
           }
       return false;

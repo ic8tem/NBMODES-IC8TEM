@@ -27,6 +27,7 @@ namespace
     QString sent, rcvd, grid;
     bool rFirst {false};
     bool tx1 {false};
+    bool qso {false};
   };
 
   struct Slot
@@ -138,6 +139,30 @@ private slots:
     q[2].score = 100;
     QCOMPARE (nbm::ma::pickBest (q, all), 1);
     QCOMPARE (nbm::ma::pickBest (QList<Entry> {}, all), -1);
+  }
+
+  void queueQsoInProgressFirst ()
+  {
+    // 6/12, log 13:11-13:13: ordine per distanza; DL5EAG (1336 km) mi manda R+16, EX8ABQ e UK8APK (cliccati, 4500-5000 km)
+    // e DH3KR (locatore) aspettano: prima si chiude il QSO di DL5EAG, poi l'ordine solito
+    QList<Entry> q {entry ("DL5EAG", 26, kT0), entry ("DH3KR", 24, kT0 + 1000), entry ("EX8ABQ", 99, kT0 + 2000), entry ("UK8APK", 90, kT0 + 3000)};
+    q[0].qso = true;
+    q[2].tx1 = q[3].tx1 = true;
+    auto const all = [] (Entry const&) {return true;};
+    QCOMPARE (nbm::ma::pickBest (q, all), 0);
+    q.removeAt (0);
+    QCOMPARE (nbm::ma::pickBest (q, all), 1);              // poi la distanza come prima
+    // «rispondi subito» resta davanti a tutti
+    q.prepend (entry ("DL5EAG", 26, kT0));
+    q[0].qso = true;
+    nbm::ma::promoteToTop (q, 3, kT0 + 5000);
+    QCOMPARE (q[nbm::ma::pickBest (q, all)].call, QString {"UK8APK"});
+    // richiama con il locatore (non piu' a meta' QSO): vale il messaggio nuovo
+    auto again = entry ("DL5EAG", 26, kT0 + 9000);
+    QVERIFY (nbm::ma::queueRefresh (q, again));
+    QVERIFY (!q[1].qso);
+    QVERIFY (nbm::ma::qsoInProgress ("R+16") && nbm::ma::qsoInProgress ("R-07") && nbm::ma::qsoInProgress ("RRR"));
+    QVERIFY (!nbm::ma::qsoInProgress ("-07") && !nbm::ma::qsoInProgress ("RR73") && !nbm::ma::qsoInProgress ("JO31"));
   }
 
   void queueOnlyOppositePeriod ()

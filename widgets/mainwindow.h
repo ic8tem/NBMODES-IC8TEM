@@ -1359,6 +1359,7 @@ private:
     QString sent, rcvd, grid;
     bool rFirst {false};
     bool tx1 {false};  // 6/12 (IC8TEM): messo in coda dal clic dell'operatore e non mi chiamava: si parte dal Tx1
+    bool qso {false};  // 6/12: mi ha mandato R+rapporto o RRR (QSO a meta'): passa davanti nella coda
   };
   void nbmMaSetup ();
   void nbmMaSet (bool on);

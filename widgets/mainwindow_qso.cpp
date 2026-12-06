@@ -104,6 +104,11 @@ void MainWindow::applyPendingQsoClear (std::shared_ptr<QsoCompletion> const& con
   if (clearCall) {
     // A logged-call clear must respect the independent grid-clear preference.
     QScopedValueRollback<bool> clearingLoggedContact {blocked, true};
+    // IC8TEM-Claude (6/12, IC8TEM: «sta funzionando male multianswer», log 13:11:59 DL3VLL e 11:33:00 DD6IO): con la MA
+    // a slot che guida la TX, la pulizia del DX call dopo la registrazione spegneva la TX (clearDX fa auto_tx_mode(false)
+    // se il QSO normale non e' in CALLING) e il periodo dopo andava perso finche' l'operatore non premeva Abilita TX.
+    // clearDX mette comunque CALLING alla fine: qui lo si mette prima, solo per non spegnere la TX della MA.
+    if (m_nbmMaOn && nbmMaSlotsEffective () > 1 && !m_nbmMaTxMsgs.isEmpty ()) m_QSOProgress = CALLING;
     clearDX ();
   }
 }

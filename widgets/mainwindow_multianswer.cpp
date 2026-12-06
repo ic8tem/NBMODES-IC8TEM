@@ -153,6 +153,7 @@ void MainWindow::nbmMaCollect (DecodedText const& d, bool stale)
   e.hz = d.frequencyOffset ();
   e.ms = QDateTime::currentMSecsSinceEpoch ();
   e.first = m_TRperiod > 0 ? int (std::fmod (double (d.timeInSeconds ()), 2.0 * m_TRperiod) < 0.5) : -1;
+  e.qso = !d.isLowConfidence () && w.size () >= 3 && nbm::ma::qsoInProgress (w[2]);
   auto const facts = classifyDecode (d, m_mode, m_currentBandPeriod, m_logBook, &m_config.lotw_users ());
   bool const workedBand = facts.workedOnBand && facts.workedOnBand->call;
   if (m_nbmMa.skipWorked && workedBand)
@@ -282,6 +283,7 @@ bool MainWindow::nbmMaEnqueueClicked (DecodedText const& d)
     bool const contest = SpecOp::NA_VHF == m_specOp || SpecOp::FIELD_DAY == m_specOp || SpecOp::RTTY == m_specOp
       || SpecOp::WW_DIGI == m_specOp || SpecOp::ARRL_DIGI == m_specOp || SpecOp::Q65_PILEUP == m_specOp;
     e.tx1 = !contest && to != my && to != Radio::base_callsign (my);
+    e.qso = !e.tx1 && cw.size () >= 3 && (to == my || to == Radio::base_callsign (my)) && nbm::ma::qsoInProgress (cw[2]);
   }
   auto const facts = classifyDecode (d, m_mode, m_currentBandPeriod, m_logBook, &m_config.lotw_users ());
   e.km =nbm::gridDistanceKm (m_config.my_grid (),
@@ -446,7 +448,10 @@ bool MainWindow::nbmMaComplete ()
 
   // W2 (come JTDX): stavo chiamando qualcuno che non risponde, ma risponde una stazione che avevo chiamato
   // poco prima: l'auto-sequenza segue chi ha risposto
+  // 6/12 (log 13:12:30 «DH3KR non risponde, risponde DL5EAG ...: lo seguo»): con gli slot simultanei la TX e' della
+  // MA e chi risponde va negli slot dalla coda; W2 cambiava il QSO dell'auto-sequenza normale sotto la MA
   if (m_nbmMa.followAnswer && m_auto && !m_hisCall.isEmpty () && !m_nbmMaHeardTarget
+      && !(m_nbmMaOn && nbmMaSlotsEffective () > 1)
       && (m_QSOProgress == REPLYING || m_QSOProgress == REPORT))
     {
       QString best;
@@ -883,7 +888,17 @@ bool MainWindow::nbmMaMultiStep ()
         // IC8TEM-Claude (4/12, log 12:25 G3TKT: QSO avviato a mano, MA accesa a QSO in corso, G3TKT messo in
         // coda; arrivato il suo R+10 la MA lo riprendeva da capo con «+01» invece dell'RR73, e lo registrava
         // due volte). Lo slot nuovo parte da quello che la stazione mi ha mandato in questo periodo.
-        auto const rx = m_nbmMaSlotRx.value (sl.call);
+        auto rx = m_nbmMaSlotRx.value (sl.call);
+        // 6/12 (revisione): chi e' passato davanti perche' a meta' QSO (R+rapporto o RRR in coda) ma in questo periodo non
+        // e' stato decodificato (QSB, o la sua riga era della fase tardiva di un periodo passato) parte lo stesso dall'RR73
+        if (rx.isEmpty () && e.qso)
+          {
+            auto msg = DecodedText {e.line}.message ().trimmed ();
+            auto const semi = msg.indexOf (QLatin1String ("; "));
+            if (semi >= 0) msg = msg.mid (semi + 2);
+            auto const qw = msg.split (' ', Qt::SkipEmptyParts);
+            if (qw.size () >= 3 && nbm::ma::qsoInProgress (qw[2])) rx = qw[2];
+          }
         static QRegularExpression const sentRe {R"(^[+-]\d\d$)"};
         bool const isDx = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ()) == Radio::base_callsign (sl.call);
         // revisione 4/12: m_rptSent e' il rapporto del QSO in corso solo se il rapporto e' gia' partito
