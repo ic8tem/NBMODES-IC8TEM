@@ -15913,6 +15913,31 @@ Splitis töötamine on välja lülitatud: saatmine keelatud</translation>
         <source>Instance color</source>
         <translation>Eksemplari värv</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSK144 decoders</source>
+        <translation>MSK144 dekooderid</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Automatic: both on fast PCs, MSHV only on slow PCs</source>
+        <translation>Automaatne: kiiretel arvutitel mõlemad, aeglastel ainult MSHV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>WSJT-X + MSHV (double decode)</source>
+        <translation>WSJT-X + MSHV (topeltdekodeerimine)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>WSJT-X only</source>
+        <translation>Ainult WSJT-X</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV only</source>
+        <translation>Ainult MSHV</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -136,6 +136,8 @@
 #include "widegraph.h"
 #include "NbmPingDisplay.hpp"
 #include "widgets/NbmPingWav.hpp"   // IC8TEM-Claude (6/12, voce 9a)
+#include "widgets/NbmMskDecoders.hpp"   // IC8TEM-Claude (6/12, voce 9c)
+#include "widgets/NbmResources.hpp"
 #include "lib/nbm_mscleaner.hpp"
 #include "logqso.h"
 #include "Decoder/decodedtext.h"
@@ -3540,7 +3542,10 @@ void MainWindow::fastSink(qint64 frames)
         }
       hspecAudio = clean.data ();
     }
-  hspec_(hspecAudio,&k,&nutc0,&nTRpDepth,&RxFreq,&ftol,&bmsk144,
+  // IC8TEM-Claude (6/12, voce 9c): con «solo MSHV» il decoder in tempo reale di WSJT-X (mskrtd dentro hspec) non
+  // gira; lo spettro si calcola lo stesso. MSHV decodifica il periodo dal display MS.
+  bool bmskRt = bmsk144 && !m_nbmMsk144MshvOnly;
+  hspec_(hspecAudio,&k,&nutc0,&nTRpDepth,&RxFreq,&ftol,&bmskRt,
       &m_bTrain,m_phaseEqCoefficients.constData(),&m_inGain,&dec_data.params.mycall[0],
       &dec_data.params.hiscall[0],&bshmsg,&bswl,
       data_dir.constData (),fast_green,fast_s,&fast_jh,&pxmax,&rmsNoGain,&line[0],(FCL)12,
@@ -3619,6 +3624,25 @@ void MainWindow::fastSink(qint64 frames)
   }
   float tsec=0.001*(QDateTime::currentMSecsSinceEpoch() - ms0);
   m_fCPUmskrtd=0.9*m_fCPUmskrtd + 0.1*tsec;
+  // IC8TEM-Claude (6/12, voce 9c): quota del tempo fra due blocchi audio usata dal decoder di WSJT-X. Con
+  // Automatico, oltre il 35% (dopo almeno 20 s di misura) il PC e' lento per il resto della sessione: solo MSHV
+  if (bmskRt && !m_diskData)
+    {
+      static qint64 lastMs = 0;
+      static int samples = 0;
+      qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+      if (lastMs > 0 && now > lastMs && now - lastMs < 2000)
+        {
+          m_nbmMskLoad = 0.95 * m_nbmMskLoad + 0.05 * (tsec * 1000.0 / double (now - lastMs));
+          ++samples;
+        }
+      lastMs = now;
+      if (!m_nbmMskSlow && samples > 60 && nbm::mskSlowPc (nbm::cpuCount (), m_nbmMskLoad))
+        {
+          m_nbmMskSlow = true;
+          nbmApplyMskDecoders ("misura del PC");
+        }
+    }
 }
 
 // NBMODES (D5): una riga di decodifica dei modi veloci in Band activity, con filtri, evidenziazioni,

@@ -27,7 +27,8 @@
 #include "NbmJtdx.hpp"
 #include "NbmHunt.hpp"
 #include "NbmUpdater.hpp"
-#include "NbmInstance.hpp"   // IC8TEM-Claude (6/12, vista compatta): nome e colore dell'istanza
+#include "NbmInstance.hpp"
+#include "NbmMskDecoders.hpp"   // IC8TEM-Claude (6/12, voce 9c)   // IC8TEM-Claude (6/12, vista compatta): nome e colore dell'istanza
 #include "NbmLiveTropo.hpp"
 #include "Audio/NbmSdrAngel.hpp"
 #include "Audio/NbmRtlTcp.hpp"                       // IC8TEM-Claude (5/12, S4 etichetta): rtltcp::sourceLabel
@@ -3567,26 +3568,40 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       QTimer::singleShot (4000, this, [this] {nbmWideWatch ();});
   }
 
-  // Doppia passata MSK144 (sperimentale, spenta di default): WSJT-X e MSHV sullo stesso audio del
-  // periodo; ogni riga in Band activity porta (W) o (M) vicino al pallino LoTW. L'unione dei due
-  // decoder recupera piu' ping. Da provare in aria; non tocca il percorso normale quando e' spenta.
+  // Doppia passata MSK144: WSJT-X e MSHV sullo stesso audio del periodo; ogni riga in Band activity porta (W),
+  // (M) o (WM) vicino al pallino LoTW. L'unione dei due decoder recupera piu' ping.
+  // IC8TEM-Claude (6/12, voce 9c, IC8TEM: «decoder automatico - tutti e due sui PC veloci, solo MSHV su quelli
+  // lenti»): la voce sperimentale diventa il sottomenu «Decoder MSK144» con Automatico (di serie), WSJT-X + MSHV,
+  // solo WSJT-X, solo MSHV (NBM/Msk144Decoders). Automatico: PC con 2 core o meno, o mskrtd oltre il 35% del
+  // tempo, = solo MSHV; altrimenti tutti e due. La vecchia chiave NBM/Msk144Dual non conta piu'.
   {
-    m_nbmMsk144Dual = m_settings->value ("NBM/Msk144Dual", false).toBool ();
-    auto * act = new QAction {tr ("MSK144 double decode (WSJT-X + MSHV) — experimental"), this};
-    act->setObjectName (QStringLiteral ("nbmActMskDouble"));   // IC8TEM-Claude (5/12, menu ad albero)
-    act->setCheckable (true);
-    act->setChecked (m_nbmMsk144Dual);
-    connect (act, &QAction::toggled, this, [this] (bool on) {
-        m_nbmMsk144Dual = on;
-        m_settings->setValue ("NBM/Msk144Dual", on);
-        if (m_nbmPing && m_nbmMshv && m_nbmPing->msMode () == "MSK144")
-          {
-            if (on) m_nbmMshv->setMode ("MSK144");
-            else m_nbmMshv->release ();
-          }
-        LOG_INFO ("Doppia passata MSK144 (WSJT-X + MSHV): " << (on ? "accesa" : "spenta"));
-      });
-    ui->menuTools->addAction (act);
+    m_nbmMskChoice = int (nbm::mskDecodersFromKey (m_settings->value ("NBM/Msk144Decoders").toString ()));
+    m_nbmMskSlow = nbm::mskSlowPc (nbm::cpuCount (), 0.0);
+    auto * menu = new QMenu {tr ("MSK144 decoders"), this};
+    menu->menuAction ()->setObjectName (QStringLiteral ("nbmActMskDouble"));   // stesso posto nel menu ad albero
+    menu->setToolTipsVisible (true);
+    auto * grp = new QActionGroup {menu};
+    grp->setExclusive (true);
+    QList<QPair<nbm::MskDecoders, QString>> const items {
+      {nbm::MskDecoders::Auto, tr ("Automatic: both on fast PCs, MSHV only on slow PCs")},
+      {nbm::MskDecoders::Both, tr ("WSJT-X + MSHV (double decode)")},
+      {nbm::MskDecoders::Wsjtx, tr ("WSJT-X only")},
+      {nbm::MskDecoders::Mshv, tr ("MSHV only")}};
+    for (auto const& it : items)
+      {
+        auto * a = menu->addAction (it.second);
+        a->setCheckable (true);
+        a->setChecked (int (it.first) == m_nbmMskChoice);
+        grp->addAction (a);
+        int const id = int (it.first);
+        connect (a, &QAction::triggered, this, [this, id] {
+            m_nbmMskChoice = id;
+            m_settings->setValue ("NBM/Msk144Decoders", nbm::mskDecodersKey (nbm::MskDecoders (id)));
+            nbmApplyMskDecoders ("scelta dell'operatore");
+          });
+      }
+    ui->menuTools->addMenu (menu);
+    nbmApplyMskDecoders ("avvio");
   }
 
   // G4 popup 6: importazione da MSHV-IC8TEM voce per voce (menu File)
@@ -4372,16 +4387,18 @@ void MainWindow::nbmShowMsDisplaySoon ()
       m_nbmPing->setCleaning (m_settings->value ("NBM/MsZap", false).toBool (), m_settings->value ("NBM/MsNb", false).toBool ());
       // D5: modi MS di MSHV in ricezione dal display (FSK441, JTMS, ISCAT, JT6M)
       m_nbmMshv = new nbm::MshvEngine {this};
+      // IC8TEM-Claude (6/12, voce 9c): MSHV pronto su MSK144 se lavora (WSJT-X + MSHV o solo MSHV)
+      QTimer::singleShot (0, this, [this] {nbmApplyMskDecoders ("display MS");});
       connect (m_nbmPing.data (), &nbm::PingDisplay::msModeChanged, this, [this] (QString const& mode) {
           // doppia passata: su MSK144 MSHV NON viene rilasciato, decodifica in parallelo a WSJT-X
-          if (mode == "MSK144" && !m_nbmMsk144Dual) m_nbmMshv->release ();
+          if (mode == "MSK144" && !m_nbmMsk144Dual && !m_nbmMsk144MshvOnly) m_nbmMshv->release ();
           else m_nbmMshv->setMode (mode);
           nbmSyncMsPills ();
           LOG_INFO ("Display MS: modo di ricezione " << mode << (m_nbmMsk144Dual && mode == "MSK144" ? " (doppia passata WSJT-X+MSHV)" : ""));
         });
       connect (m_nbmPing.data (), &nbm::PingDisplay::periodCompleted, this, [this] (nbm::PingPeriod const& p) {
           // su MSK144 si alimenta MSHV solo con la doppia passata accesa (WSJT-X resta il percorso base)
-          if (m_nbmPing->msMode () != "MSK144" || m_nbmMsk144Dual)
+          if (m_nbmPing->msMode () != "MSK144" || m_nbmMsk144Dual || m_nbmMsk144MshvOnly)
             {
               m_nbmMshv->setApDialHz (qint64 (m_operatingFrequency.rx ()));   // 6/12: filtro a priori dai 50 MHz, per la radio
               m_nbmMshv->decodePeriod (p.samples.constData (), p.samples.size (), p.utc);
@@ -4393,7 +4410,7 @@ void MainWindow::nbmShowMsDisplaySoon ()
           // WSJT-X (misura offline nbm_msk144_dbcal), cosi' Band activity, display MS, PSK Reporter e i rapporti
           // inviati usano una sola scala. Doppia passata spenta o altri modi MSHV: dB invariato.
           int db = dbIn;
-          if (m_nbmMsk144Dual && m_mode == "MSK144" && m_nbmMshv->mode () == "MSK144")
+          if ((m_nbmMsk144Dual || m_nbmMsk144MshvOnly) && m_mode == "MSK144" && m_nbmMshv->mode () == "MSK144")
             {
               db = nbm::MshvEngine::msk144DbToWsjtx (dbIn);
               static bool logged = false;
@@ -5916,6 +5933,27 @@ void MainWindow::nbmApplyWorkedStyle ()
             << ", altri messaggi " << st.otherStd.name ().toStdString () << " inverso " << st.inverse
             << " segni rosso " << st.markMyCall << " blu " << st.markPartner
             << " altri " << st.markOther << " niente sigla AP " << st.hideHint);
+}
+
+// IC8TEM-Claude (6/12, voce 9c): decoder MSK144 che lavorano davvero, dalla scelta del menu e dal PC
+void MainWindow::nbmApplyMskDecoders (char const * why)
+{
+  auto const eff = nbm::mskEffective (nbm::MskDecoders (m_nbmMskChoice), m_nbmMskSlow);
+  bool const dual = eff == nbm::MskDecoders::Both;
+  bool const mshvOnly = eff == nbm::MskDecoders::Mshv;
+  bool const changed = dual != m_nbmMsk144Dual || mshvOnly != m_nbmMsk144MshvOnly;
+  m_nbmMsk144Dual = dual;
+  m_nbmMsk144MshvOnly = mshvOnly;
+  if (m_nbmPing && m_nbmMshv && m_nbmPing->msMode () == "MSK144")
+    {
+      if (dual || mshvOnly) m_nbmMshv->setMode ("MSK144");
+      else m_nbmMshv->release ();
+    }
+  if (changed || QLatin1String {why} == QLatin1String {"avvio"})
+    LOG_INFO ("Decoder MSK144 (" << why << "): scelta " << nbm::mskDecodersKey (nbm::MskDecoders (m_nbmMskChoice)).toStdString ()
+              << ", PC " << (m_nbmMskSlow ? "lento" : "veloce") << " (" << nbm::cpuCount () << " core, mskrtd "
+              << int (m_nbmMskLoad * 100 + 0.5) << "%) -> "
+              << (dual ? "WSJT-X + MSHV" : mshvOnly ? "solo MSHV" : "solo WSJT-X"));
 }
 
 bool MainWindow::nbmIsMsMode () const

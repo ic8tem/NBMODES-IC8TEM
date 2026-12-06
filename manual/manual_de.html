@@ -745,11 +745,15 @@ standardmäßig aus. <strong>F Tol</strong> steht standardmäßig auf dem
 Maximum (500 Hz).</li>
 <li><strong>Alle Pings</strong>: jeder Ping mit eigenem SNR, wie in
 MSHV.</li>
-<li><strong>Doppeldekodierung WSJT-X + MSHV</strong> (<em>Dekodieren ›
-MSK144 Doppeldekodierung (WSJT-X + MSHV) — experimentell</em>): Zeilen
-sind mit <strong>(W)</strong>, <strong>(M)</strong> oder
-<strong>(WM)</strong> markiert, wenn beide sie finden. Die dB-Werte von
-MSHV werden auf die Skala von WSJT-X umgerechnet.</li>
+<li><strong>MSK144-Decoder</strong> (<em>Dekodieren ›
+MSK144-Decoder</em>): <strong>Automatisch</strong> (Standard) nutzt
+WSJT-X und MSHV zusammen auf schnellen PCs und nur MSHV auf langsamen (2
+Kerne oder weniger, oder der WSJT-X-Decoder über 35 % der Zeit: Zeile
+«Decoder MSK144» im Log); wählbar sind auch WSJT-X + MSHV, nur WSJT-X
+oder nur MSHV. Mit beiden sind die Zeilen mit <strong>(W)</strong>,
+<strong>(M)</strong> oder <strong>(WM)</strong> markiert, wenn beide sie
+finden. Die dB-Werte von MSHV werden auf die Skala von WSJT-X
+umgerechnet.</li>
 <li><strong>ZAP und NB2</strong>: entfernen feste Träger und kurze
 Impulse, ohne die Pings anzutasten.</li>
 <li>In MS-Modi muss die <strong>AGC aus</strong> sein: NBMODES fragt mit

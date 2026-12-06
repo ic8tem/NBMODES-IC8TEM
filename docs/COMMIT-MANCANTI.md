@@ -276,7 +276,8 @@ codice) e quelle già fatte, tolte dall'elenco.
     `widgets/NbmPingWav.hpp`, 0,5 s prima e 1,5 s dopo ogni decodifica, nome `<periodo>_<ss.s>s.wav`; «Salva tutto» resta il periodo intero);
   - **(b)** in un QSO random, rinunciare dopo N minuti senza ping del corrispondente (10 di serie, regolabile) — FATTA 6/12 (cloud-claude: `NBM/MsGiveUpMin`, Impostazioni › Generale accanto a «Ripetizioni, poi CQ»; vale
     in tutti i modi MS con Auto acceso mentre si chiama il DX, non col CQ);
-  - **(c)** doppia passata WSJT-X + MSHV scelta da sola in base alla velocità del PC;
+  - **(c)** doppia passata WSJT-X + MSHV scelta da sola in base alla velocità del PC — FATTA 6/12 (cloud-claude: sottomenu
+    «Decoder MSK144», `NBM/Msk144Decoders`, `widgets/NbmMskDecoders.hpp`; lento = 2 core o mskrtd oltre il 35%);
   - **(d)** nel display MS anche i ping non decodificati e la statistica della sessione — FATTA 6/12 (cloud-claude:
     elenco con righe «—» per i ping non decodificati, doppio clic/tasto destro per decodificarli, `widgets/NbmPingStats.hpp`);
   - **(e)** garantire che nessuna media fra ping o fra periodi entri mai in gioco.

@@ -15909,6 +15909,31 @@ Operação split desligada: transmissão recusada</translation>
         <source>Instance color</source>
         <translation>Cor da instância</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSK144 decoders</source>
+        <translation>Descodificadores MSK144</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Automatic: both on fast PCs, MSHV only on slow PCs</source>
+        <translation>Automático: ambos nos PC rápidos, só MSHV nos lentos</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>WSJT-X + MSHV (double decode)</source>
+        <translation>WSJT-X + MSHV (dupla descodificação)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>WSJT-X only</source>
+        <translation>Só WSJT-X</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV only</source>
+        <translation>Só MSHV</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

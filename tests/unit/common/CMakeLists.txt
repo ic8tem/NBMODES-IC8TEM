@@ -713,3 +713,10 @@ target_include_directories (test_nbm_ping_stats PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_ping_stats Qt5::Test)
 add_test (NAME test_nbm_ping_stats COMMAND test_nbm_ping_stats)
 set_tests_properties (test_nbm_ping_stats PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (6/12, voce 9c): decoder MSK144 automatici
+add_executable (test_nbm_msk_decoders test_nbm_msk_decoders.cpp)
+target_include_directories (test_nbm_msk_decoders PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_msk_decoders Qt5::Test)
+add_test (NAME test_nbm_msk_decoders COMMAND test_nbm_msk_decoders)
+set_tests_properties (test_nbm_msk_decoders PROPERTIES TIMEOUT 30)

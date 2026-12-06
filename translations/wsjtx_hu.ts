@@ -16108,6 +16108,31 @@ Az osztott működés ki van kapcsolva: adás elutasítva</translation>
         <source>Instance color</source>
         <translation>A példány színe</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSK144 decoders</source>
+        <translation>MSK144 dekóderek</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Automatic: both on fast PCs, MSHV only on slow PCs</source>
+        <translation>Automatikus: gyors PC-n mindkettő, lassún csak MSHV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>WSJT-X + MSHV (double decode)</source>
+        <translation>WSJT-X + MSHV (kettős dekódolás)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>WSJT-X only</source>
+        <translation>Csak WSJT-X</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV only</source>
+        <translation>Csak MSHV</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

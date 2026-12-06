@@ -17081,6 +17081,31 @@ Split-drift er slået fra: udsendelse afvist</translation>
         <source>Instance color</source>
         <translation>Instansens farve</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSK144 decoders</source>
+        <translation>MSK144-dekodere</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Automatic: both on fast PCs, MSHV only on slow PCs</source>
+        <translation>Automatisk: begge på hurtige pc&apos;er, kun MSHV på langsomme</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>WSJT-X + MSHV (double decode)</source>
+        <translation>WSJT-X + MSHV (dobbelt dekodning)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>WSJT-X only</source>
+        <translation>Kun WSJT-X</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV only</source>
+        <translation>Kun MSHV</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -16852,6 +16852,31 @@ Split operation is off: transmission refused</source>
         <source>Instance color</source>
         <translation>实例颜色</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSK144 decoders</source>
+        <translation>MSK144 解码器</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Automatic: both on fast PCs, MSHV only on slow PCs</source>
+        <translation>自动:快速电脑上两个都用,慢速电脑上只用 MSHV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>WSJT-X + MSHV (double decode)</source>
+        <translation>WSJT-X + MSHV (双重解码)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>WSJT-X only</source>
+        <translation>仅 WSJT-X</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MSHV only</source>
+        <translation>仅 MSHV</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

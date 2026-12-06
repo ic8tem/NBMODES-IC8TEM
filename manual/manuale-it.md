@@ -279,7 +279,7 @@ Per la serata di **ft8activity.it**: **Accessori › FT8/FT4 › Wednesday FT8 A
 
 - **Periodo T/R per banda**: 30 s in 2 m, 15 s in 6 e 4 m (regolabile). I messaggi corti **Sh** sono spenti di serie. **F Tol** di serie al massimo (500 Hz).
 - **Tutti i ping**: ogni ping con il suo SNR, come MSHV.
-- **Doppia decodifica WSJT-X + MSHV** (*Decodifica › Doppia decodifica MSK144* — sperimentale): le righe sono marcate **(W)**, **(M)** o **(WM)** se le trovano entrambi. I dB di MSHV sono riportati sulla scala di WSJT-X.
+- **Decoder MSK144** (*Decodifica › Decoder MSK144*): **Automatico** (di serie) usa WSJT-X e MSHV insieme sui PC veloci e solo MSHV su quelli lenti (2 core o meno, o decoder di WSJT-X oltre il 35% del tempo: riga «Decoder MSK144» nel registro); si può anche scegliere WSJT-X + MSHV, solo WSJT-X o solo MSHV. Con tutti e due le righe sono marcate **(W)**, **(M)** o **(WM)** se le trovano entrambi. I dB di MSHV sono riportati sulla scala di WSJT-X.
 - **ZAP e NB2**: tolgono portanti fisse e impulsi brevi senza toccare i ping.
 - Nei modi MS l'**AGC va spento**: NBMODES lo chiede con un popup e lo spegne via CAT quando può.
 

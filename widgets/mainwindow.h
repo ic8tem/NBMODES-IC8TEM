@@ -1688,6 +1688,12 @@ private:
   nbm::MshvEngine * m_nbmMshv {nullptr};   // D5: modi MS di MSHV
   void nbmFastDecodeLine (QString message, char source = 0);   // source 'W'/'M' = doppia passata MSK144
   bool m_nbmMsk144Dual {false};   // doppia passata MSK144 (WSJT-X + MSHV): sperimentale, spenta di default
+  // IC8TEM-Claude (6/12, voce 9c): decoder MSK144 scelti (NBM/Msk144Decoders: auto, both, wsjtx, mshv) e misura
+  bool m_nbmMsk144MshvOnly {false};  // solo MSHV: il decoder in tempo reale di WSJT-X non gira
+  int m_nbmMskChoice {0};            // nbm::MskDecoders
+  bool m_nbmMskSlow {false};         // PC lento (resta tale per la sessione: niente avanti e indietro)
+  double m_nbmMskLoad {0.0};         // frazione del tempo usata da mskrtd (media mobile)
+  void nbmApplyMskDecoders (char const * why);
   // doppia passata: fusione a tolleranza. Le righe W/M del periodo si bufferizzano e si fondono per
   // (messaggio, |dT|<=0.6 s) in una riga per ping, marcata (W)/(M)/(WM). 'B' = entrambe.
   struct NbmDualPing {QString utc; int dB; double T; int col4; QString msg; char src;};

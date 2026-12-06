@@ -711,10 +711,14 @@ MSK144</h2>
 <strong>F Tol</strong> is at maximum by default (500 Hz).</li>
 <li><strong>All pings</strong>: every ping with its own SNR, as in
 MSHV.</li>
-<li><strong>WSJT-X + MSHV double decode</strong> (<em>Decode › MSK144
-double decode (WSJT-X + MSHV) — experimental</em>): lines are marked
-<strong>(W)</strong>, <strong>(M)</strong> or <strong>(WM)</strong> if
-both find them. MSHV dB values are converted to the WSJT-X scale.</li>
+<li><strong>MSK144 decoders</strong> (<em>Decode › MSK144
+decoders</em>): <strong>Automatic</strong> (the default) uses WSJT-X and
+MSHV together on fast PCs and MSHV only on slow ones (2 cores or fewer,
+or the WSJT-X decoder above 35% of the time: «Decoder MSK144» line in
+the log); you can also choose WSJT-X + MSHV, WSJT-X only or MSHV only.
+With both, lines are marked <strong>(W)</strong>, <strong>(M)</strong>
+or <strong>(WM)</strong> if both find them. MSHV dB values are converted
+to the WSJT-X scale.</li>
 <li><strong>ZAP and NB2</strong>: they remove steady carriers and short
 impulses without touching pings.</li>
 <li>In MS modes the <strong>AGC must be off</strong>: NBMODES asks with
