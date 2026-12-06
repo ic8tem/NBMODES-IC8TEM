@@ -1,5 +1,6 @@
 //---------------------------------------------------------- MainWindow
 #include "mainwindow.h"
+#include "NbmBandRules.hpp"
 #include "NbmHostDialogs.hpp"
 #include "NbmCallLists.hpp"
 #include "NbmLazyAlloc.hpp"
@@ -9533,6 +9534,26 @@ void MainWindow::guiUpdate()
                 selectTx6Message ();
                 m_restart = true;
                 nbmBackToCq = true;
+              }
+          }
+      }
+    // IC8TEM-Claude (7/12, voce 16, IC8TEM: «applicare davvero i modi per banda (warn/restrizione)»): durante
+    // la FT8 Activity, su 144/432 un modo fuori regolamento (NBM/Rules/Modes/<banda>) da' un avviso, una volta per
+    // banda e modo nella sessione. Solo avviso: la TX non viene fermata (decisione in REQUISITI, 7/12).
+    if (!m_tune && ((m_nbmFt8Activity && m_nbmFt8Activity->isChecked ()) || m_nbmActActive))
+      {
+        auto const band = nbm::ruleBandKey (m_operatingFrequency.rx () / 1.e6);
+        if (!band.isEmpty ())
+          {
+            auto const rule = m_settings->value ("NBM/Rules/Modes/" + band).toString ();
+            auto const key = band + '/' + m_mode;
+            if (!nbm::ruleAllows (rule, m_mode) && !m_nbmRuleWarned.contains (key))
+              {
+                m_nbmRuleWarned.insert (key);
+                LOG_WARN ("FT8 Activity: " << m_mode.toStdString () << " in " << band.toStdString ()
+                          << " MHz non e' fra i modi del regolamento (" << rule.toStdString () << "): solo avviso, TX non fermata");
+                showStatusMessage (tr ("FT8 Activity: %1 is not an allowed mode on %2 MHz (rules: %3)")
+                                   .arg (m_mode, band, rule));
               }
           }
       }

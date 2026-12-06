@@ -848,3 +848,11 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
 
 - 6/12 20:53 IC8TEM: «potrai gia' chiamare 1.4.x». Le compilazioni da qui sono 1.4.0, 1.4.1... (workflow di collaudo
   e manuale aggiornati; lo script di compilazione sul PC passa -DNBM_VERSION=1.4.x).
+
+## Pillola EME e modi per regolamento (7/12 notte)
+
+- Voce 17: la pillola «EME» sta in fondo alla fascia dei modi, in un gruppo suo (le pillole delle bande sono i
+  pulsanti di WSJT-X). Accesa: solo Q65 e JT65, aircraft scatter spento; spenta: torna tutto com'era.
+- Voce 16 (scelta di Claude, da confermare): durante la FT8 Activity un modo fuori regolamento su 144/432 dà solo un
+  **avviso** (barra di stato e registro), la TX **non** viene fermata. A fine orario l'estratto ADIF della serata va in
+  `FT8Activity_<data>.adi` nella cartella dei dati; il log vero si legge soltanto.

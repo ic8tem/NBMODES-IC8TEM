@@ -17774,6 +17774,16 @@ Controlla l&apos;antenna</translation>
         <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
         <translation>EME: solo i pulsanti Q65 e JT65, aircraft scatter spento; un altro clic torna come prima</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>FT8 Activity: %1 is not an allowed mode on %2 MHz (rules: %3)</source>
+        <translation>FT8 Activity: %1 non è un modo ammesso in %2 MHz (regolamento: %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ADIF extract of the evening (%1 QSO): %2</source>
+        <translation>Estratto ADIF della serata (%1 QSO): %2</translation>
+    </message>
 </context>
 <context>
     <name>NbmCrossbandDialog</name>

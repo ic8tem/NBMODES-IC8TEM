@@ -16325,6 +16325,16 @@ Operació split desactivada: transmissió rebutjada</translation>
         <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
         <translation>EME: només els botons Q65 i JT65, aircraft scatter desactivat; un altre clic torna com abans</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>FT8 Activity: %1 is not an allowed mode on %2 MHz (rules: %3)</source>
+        <translation>FT8 Activity: %1 no és un mode permès a %2 MHz (reglament: %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ADIF extract of the evening (%1 QSO): %2</source>
+        <translation>Extracte ADIF de la vetllada (%1 QSO): %2</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

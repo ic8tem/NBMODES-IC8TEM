@@ -733,3 +733,10 @@ target_include_directories (test_nbm_settings_keep_keys PRIVATE ${CMAKE_SOURCE_D
 target_link_libraries (test_nbm_settings_keep_keys Qt5::Test)
 add_test (NAME test_nbm_settings_keep_keys COMMAND test_nbm_settings_keep_keys)
 set_tests_properties (test_nbm_settings_keep_keys PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (7/12, voce 16): modi per regolamento ed estratto ADIF della serata FT8 Activity
+add_executable (test_nbm_band_rules test_nbm_band_rules.cpp)
+target_include_directories (test_nbm_band_rules PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_band_rules Qt5::Test)
+add_test (NAME test_nbm_band_rules COMMAND test_nbm_band_rules)
+set_tests_properties (test_nbm_band_rules PROPERTIES TIMEOUT 30)

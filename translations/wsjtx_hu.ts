@@ -16138,6 +16138,16 @@ Az osztott működés ki van kapcsolva: adás elutasítva</translation>
         <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
         <translation>EME: csak a Q65 és JT65 gomb, aircraft scatter kikapcsolva; újabb kattintás visszaállít</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>FT8 Activity: %1 is not an allowed mode on %2 MHz (rules: %3)</source>
+        <translation>FT8 Activity: a(z) %1 nem engedélyezett üzemmód a %2 MHz-en (szabály: %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ADIF extract of the evening (%1 QSO): %2</source>
+        <translation>Az este ADIF-kivonata (%1 QSO): %2</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

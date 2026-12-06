@@ -16572,6 +16572,16 @@ Split operation is off: transmission refused</source>
         <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
         <translation>EME:只保留 Q65 與 JT65 按鈕,關閉飛機散射;再點一次恢復原狀</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>FT8 Activity: %1 is not an allowed mode on %2 MHz (rules: %3)</source>
+        <translation>FT8 Activity:%1 不是 %2 MHz 允許的模式(規則:%3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ADIF extract of the evening (%1 QSO): %2</source>
+        <translation>今晚的 ADIF 摘錄(%1 個 QSO):%2</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

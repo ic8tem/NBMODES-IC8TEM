@@ -15817,6 +15817,16 @@ Split darbība izslēgta: raidīšana atteikta</translation>
         <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
         <translation>EME: tikai pogas Q65 un JT65, aircraft scatter izslēgts; vēl viens klikšķis atjauno iepriekšējo</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>FT8 Activity: %1 is not an allowed mode on %2 MHz (rules: %3)</source>
+        <translation>FT8 Activity: %1 nav atļauts režīms %2 MHz (noteikumi: %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ADIF extract of the evening (%1 QSO): %2</source>
+        <translation>Vakara ADIF izraksts (%1 QSO): %2</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

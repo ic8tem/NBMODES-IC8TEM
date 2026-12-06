@@ -21,6 +21,7 @@
 #include <QSpinBox>
 #include <QInputDialog>
 #include <QLineEdit>
+#include "NbmBandRules.hpp"
 #include "NbmNtp.hpp"
 #include "NbmGridWindow.hpp"
 #include "NbmSysStats.hpp"
@@ -9532,7 +9533,38 @@ void MainWindow::nbmActivityCheckWindow ()
       m_logBook.rescan ();
     }
   LOG_INFO ("FT8 Activity: fine orario, attivita' fermata");
-  QMessageBox::information (this, tr ("FT8 Activity ended"), summary);
+  QString const extract = nbmActivityWriteExtract ();
+  QMessageBox::information (this, tr ("FT8 Activity ended"), extract.isEmpty () ? summary : summary + "\n\n" + extract);
+}
+
+// IC8TEM-Claude (7/12, voce 16, IC8TEM: «l'export ADIF dell'estratto»): a fine serata i QSO del log ADIF fra
+// l'inizio e la fine di oggi (ora locale delle Opzioni) vanno in FT8Activity_<data>.adi nella cartella dei dati.
+// Il log vero si legge soltanto. Torna il testo per il riassunto (vuoto se non c'e' niente da scrivere).
+QString MainWindow::nbmActivityWriteExtract ()
+{
+  auto const start = QTime::fromString (m_settings->value ("NBM/Activity/Start", "19:00").toString (), "HH:mm");
+  auto const end = QTime::fromString (m_settings->value ("NBM/Activity/End", "21:00").toString (), "HH:mm");
+  if (!start.isValid () || !end.isValid ()) return {};
+  auto const today = QDate::currentDate ();
+  QDateTime from {start <= end ? today : today.addDays (-1), start, Qt::LocalTime};
+  QDateTime to {today, end, Qt::LocalTime};
+  QFile in {m_config.adif_log_file_path ()};
+  if (!in.open (QIODevice::ReadOnly | QIODevice::Text)) return {};
+  int n = 0;
+  auto const text = nbm::adifExtract (QString::fromUtf8 (in.readAll ()), from.toUTC (), to.toUTC (), &n);
+  in.close ();
+  if (!n) {LOG_INFO ("FT8 Activity: nessun QSO nel log per l'estratto della serata"); return {};}
+  auto const path = m_config.writeable_data_dir ().absoluteFilePath (
+    QStringLiteral ("FT8Activity_%1.adi").arg (today.toString (QStringLiteral ("yyyy-MM-dd"))));
+  QFile out {path};
+  if (!out.open (QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text))
+    {
+      LOG_WARN ("FT8 Activity: estratto ADIF non scritto (" << out.errorString ().toStdString () << ")");
+      return {};
+    }
+  out.write (text.toUtf8 ());
+  LOG_INFO ("FT8 Activity: estratto ADIF di " << n << " QSO scritto (" << QFileInfo {path}.fileName ().toStdString () << ")");
+  return tr ("ADIF extract of the evening (%1 QSO): %2").arg (n).arg (QDir::toNativeSeparators (path));
 }
 
 // ---- #5/#7 Opzioni Aircraft scatter: finestra a linguette (Aircraft scatter + Rotore) ----

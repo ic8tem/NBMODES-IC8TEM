@@ -15943,6 +15943,16 @@ Splitis töötamine on välja lülitatud: saatmine keelatud</translation>
         <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
         <translation>EME: ainult nupud Q65 ja JT65, aircraft scatter väljas; uus klõps taastab endise</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>FT8 Activity: %1 is not an allowed mode on %2 MHz (rules: %3)</source>
+        <translation>FT8 Activity: %1 ei ole lubatud mood %2 MHz-l (reeglid: %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ADIF extract of the evening (%1 QSO): %2</source>
+        <translation>Õhtu ADIF-väljavõte (%1 QSO): %2</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

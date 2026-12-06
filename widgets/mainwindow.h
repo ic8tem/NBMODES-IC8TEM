@@ -1697,6 +1697,8 @@ private:
   // IC8TEM-Claude (7/12, voce 17): pillola EME (solo Q65 e JT65, aircraft scatter spento)
   QPointer<QAction> m_nbmEmeAct;
   bool m_nbmEmeStarting {false};
+  QSet<QString> m_nbmRuleWarned;   // IC8TEM-Claude (7/12, voce 16): banda/modo gia' avvisati nella sessione
+  QString nbmActivityWriteExtract ();
   void nbmSetEmeView (bool on, bool byOperator);
   // doppia passata: fusione a tolleranza. Le righe W/M del periodo si bufferizzano e si fondono per
   // (messaggio, |dT|<=0.6 s) in una riga per ping, marcata (W)/(M)/(WM). 'B' = entrambe.

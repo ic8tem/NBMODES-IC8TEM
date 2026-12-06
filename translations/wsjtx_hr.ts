@@ -15945,6 +15945,16 @@ Split operacija isključena: odašiljanje odbijeno</translation>
         <source>EME: only the Q65 and JT65 mode buttons, aircraft scatter off; click again to go back</source>
         <translation>EME: samo tipke Q65 i JT65, aircraft scatter isključen; ponovni klik vraća kako je bilo</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>FT8 Activity: %1 is not an allowed mode on %2 MHz (rules: %3)</source>
+        <translation>FT8 Activity: %1 nije dopušten način rada na %2 MHz (pravila: %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ADIF extract of the evening (%1 QSO): %2</source>
+        <translation>ADIF izvadak večeri (%1 QSO): %2</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

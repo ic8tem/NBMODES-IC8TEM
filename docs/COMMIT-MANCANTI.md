@@ -456,6 +456,9 @@ codice) e quelle già fatte, tolte dall'elenco.
 - **Dimensione**: breve.
 
 ### 16. Modi per regolamento applicati davvero + estratto ADIF del mercoledì
+- **FATTA 7/12** (cloud-claude): solo **avviso** (barra di stato e registro, una volta per banda/modo) alla partenza
+  della TX durante la FT8 Activity; estratto `FT8Activity_<data>.adi` a fine orario. `widgets/NbmBandRules.hpp`,
+  test_nbm_band_rules.
 - **Fonte**: «DA FARE: applicare davvero i modi per banda (warn/restrizione) leggendo questi default, e l'export ADIF
   dell'estratto».
 - **Cosa deve fare**: su 144/432 avvisare (o impedire) se il modo non è FT8/FT4 durante FT8 Activity, e a fine serata
