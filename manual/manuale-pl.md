@@ -1,0 +1,476 @@
+---
+title: "NBMODES-IC8TEM — Instrukcja obsługi"
+subtitle: "Wersja 1.4.0 · grudzień 2026"
+lang: pl
+toc-title: "Spis treści"
+---
+
+# Czym jest NBMODES
+
+NBMODES-IC8TEM to program do emisji cyfrowych w krótkofalarstwie. Opiera się na **WSJT-X 3.3.0-beta8** (K1JT i zespół WSJT) i zachowuje wszystkie jego emisje i dekodery. Dodaje funkcje przejęte z **JTDX** i **MSHV** (LZ2HV) oraz inne, napisane specjalnie do pracy na VHF, w meteor scatter, EME i w pracy DX na KF.
+
+Program jest pomyślany **także dla starych komputerów**: wystarczy Windows 7, 4 GB RAM i 2 rdzenie. Każda ciężka funkcja dopasowuje się do mocy komputera, a zużycie RAM i CPU widać w **Pomoc › Zasoby (RAM i CPU)…**.
+
+W skrócie, w porównaniu z WSJT-X dostajesz:
+
+- przeprojektowane okno główne z kolumną poleceń po prawej i automatycznymi układami dla małych ekranów;
+- **późną fazę** FT8/FT4, która ponownie czyta każdy okres innymi dekoderami i odzyskuje najsłabsze sygnały;
+- **Multi Answer** z MSHV (kilka QSO naraz, wiadomości złożone) i **Polowanie WP+**;
+- emisje meteor scatter z MSHV (FSK441, JTMS, ISCAT, JT6M) i **wyświetlacz MS** do pingów;
+- czat KST, DX cluster, aircraft scatter, okno EME, rotor, alarmy otwarć tropo/Es;
+- źródła SDR (SDRplay, TCI I/Q, ExtIO, rtl_tcp, SDRangel) i **szerokopasmowy nasłuch** na KF;
+- **filtr a priori**, który wstrzymuje wątpliwe dekodowania AP do czasu ich potwierdzenia;
+- ciche aktualizacje, szczegółowy log i przycisk do zgłaszania problemów.
+
+Ta instrukcja otwiera się także w programie: **Pomoc › Podręcznik NBMODES…** pokazuje okno z klikalnym spisem treści, wyszukiwaniem (Ctrl+F) i przyciskiem **Otwórz PDF** do wydruku.
+
+> **O nazwach.** W tej instrukcji polecenia są zapisane tak, jak wyglądają po polsku: *Menu › Podmenu › Pozycja*. W innym języku nazwy się zmieniają, ale położenie zostaje to samo.
+
+# Instalacja i pierwsze uruchomienie
+
+## Instalacja
+
+1. Uruchom instalator `NBMODES-IC8TEM-…-win64.exe` i postępuj zgodnie z krokami. NBMODES instaluje się obok WSJT-X i JTDX, nie dotykając ich: foldery, ustawienia i logi są osobne.
+2. Instalator nie zawiera API SDRplay ani DLL Icoma dla ExtIO: jeśli ich potrzebujesz, pobierz je ze stron producentów.
+3. Przy pierwszym uruchomieniu działa **automatyczny test odbiorczy**: sprawdza audio, CAT, dekoder na testowych plikach WAV, foldery i sieć, a wynik zapisuje w szczegółowym logu (linie `COLLAUDO`). Nigdy nie nadaje.
+
+## Pierwsze uruchomienie z przewodnikiem
+
+Przy pierwszym uruchomieniu okno proponuje krok po kroku:
+
+- **import ustawień** z WSJT-X, JTDX lub MSHV (**Plik › Importuj ustawienia z WSJT-X / JTDX / MSHV…**). Pliki innych programów są tylko czytane: widzisz podgląd, a ustawienia zaczynają działać po naciśnięciu OK;
+- **import logu** z QLog, Log4OM, CQRLOG lub z pliku ADIF (**Plik › Log › Importuj QSO**). Oryginalny log nigdy nie jest zmieniany;
+- sprawdzenie **znaku, lokatora i karty dźwiękowej**. Jeśli brakuje karty dźwiękowej, od razu pojawia się ostrzeżenie.
+
+Aby zrobić wszystko od nowa, użyj **Plik › Konfiguracja z przewodnikiem…**, która przechodzi przez te same kroki.
+
+## Profile stacji
+
+Jeśli używasz kilku radiostacji lub stanowisk, każda konfiguracja WSJT-X jest **profilem**. Menu **Profile** na pasku menu je wymienia: aktywny jest zaznaczony, inne włącza się jednym kliknięciem (radio, audio i wszystkie ustawienia profilu zmieniają się razem).
+
+# Okno główne
+
+## Obszary okna
+
+- **Aktywność pasma** (po lewej): wszystkie dekodowania okresu.
+- **Częstotliwość RX**: linie na Twojej częstotliwości odbioru i bieżącego QSO.
+- **Karta poleceń**: wiadomości Tx1–Tx6, częstotliwość, zegar, duże przyciski (Włącz TX, Zatrzymaj TX, Monitor, Strojenie), głośności RX i TX.
+- **Prawa kolumna**: zwijane karty **Stan**, **Kolejki i listy**, **Dekoduj**, FT8 Activity i Filtry. Przeciągnij pasek na krawędzi, aby ją poszerzyć lub zwęzić; dwuklik przywraca szerokość automatyczną.
+- **Przyciski emisji i pasm**: u góry albo po prawej w kolumnie (**Widok › Pasma i tryby po prawej**). W **Widok › Przyciski trybów i pasm…** wybierasz, które przyciski pokazać.
+
+## Układ automatyczny i małe ekrany
+
+**Widok › Układ okna głównego** oferuje trzy wybory:
+
+- **Automatyczny**: NBMODES wybiera układ według szerokości i wysokości okna;
+- **Aktywność pasma na całą wysokość**: dekodowania po lewej na całą wysokość, polecenia po prawej;
+- **Klasyczny**: układ WSJT-X.
+
+Jeśli wybrany układ nie mieści się w oknie, NBMODES używa najbliższego, który się mieści, i zapisuje to w logu (linia «Disposizione finestra»).
+
+### Widok kompaktowy (dwa NBMODES obok siebie)
+
+**Widok › Widok kompaktowy** (Ctrl+Shift+P) służy do trzymania dwóch NBMODES obok siebie na ekranie 1920×1080, na przykład po jednym na radiostację. Zamiast paska menu i przycisków jest jeden wiersz:
+
+- **☰** otwiera wszystkie menu (także Ctrl+Shift+M);
+- **nazwa instancji** (podana z `-r`, na przykład `nbmodes.exe -r "IC-9700"`) w jej kolorze; kolor jest też górną krawędzią wiersza i zmienia się go w **Widok › Kolor instancji…**;
+- listy rozwijane **Pasmo** i **Emisja**, potem częstotliwość, czas UTC, okres TX, poziom audio i stan CAT.
+
+Aktywność pasma zajmuje całą wysokość po lewej; po prawej zostają Częstotliwość RX, karta poleceń i pod nią **Multi Answer** (wyłączone: mała karta z przyciskiem **Włącz**). Karty Stan, Kolejki i listy oraz Dekoduj, legenda i przyciski znikają. W WSPR kolumna kart zostaje. Naciśnij ponownie Ctrl+Shift+P, aby wrócić do pełnego okna.
+
+Na ekranach mniejszych niż 1600×900 w **Ustawienia › Ogólne › Ekran** jest pozycja **Mały ekran**: cieńsze przyciski i pola oraz czcionka MS Shell Dlg 2 o rozmiarze 8 punktów. Przy **Automatyczny** program decyduje przy starcie.
+
+## Karta Stan
+
+Karta **Stan** pokazuje w siatce: radio i CAT, TX, moc i SWR, bieżącą aktywność, ostatnią transmisję, Doppler, sieć, audio, zużycie RAM i CPU. Jeśli radio nie odpowiada, jeśli audio brakuje dłużej niż 10 sekund albo CAT gubi odpowiedzi, ostrzeżenie pojawia się tutaj, a nie w okienku.
+
+## Zegar i okres
+
+- Duży **zegar UTC** pokazuje też odchyłkę od serwera NTP (domyślnie `pool.ntp.org`, zmienia się prawym przyciskiem). Powyżej ±0,5 s robi się czerwony.
+- **Pasek okresu** jest zielony w Twoim okresie, szary podczas odbioru i czerwony podczas nadawania.
+- Pole **TX 15/45** (lub 00/30) mówi, w której połowie minuty nadajesz.
+
+## Częstotliwość: kliknięcia i kółko
+
+Na częstotliwości (QRG) możesz:
+
+- **kliknąć lewym przyciskiem cyfrę**, aby ją zmniejszyć, i **prawym**, aby ją zwiększyć, jak w JTDX;
+- używać **kółka** myszy bez klikania: nad cyfrą zmienia tę cyfrę, gdzie indziej przesuwa o ±1 kHz. Częstotliwość idzie do radia 150 ms po ostatnim kroku. Podczas nadawania kółko nic nie robi.
+
+# Ustawienia
+
+Otwiera się je przez **Plik › Ustawienia...** lub **F2**. Jeśli otworzysz je podczas odbioru, otwarcie czeka na koniec okresu: nie tracisz dekodowań. Na małych ekranach okno zostaje w obrębie ekranu, a każda strona się przewija.
+
+> **Kółko na polach.** Pole liczbowe lub lista rozwijana zmienia wartość kółkiem **dopiero po kliknięciu w pole**. Bez kliknięcia kółko przewija stronę: nic nie zmienia się przypadkiem.
+
+## Radio (CAT)
+
+- Wybierz radio, port i prędkość jak w WSJT-X. Dla radiostacji SDR jest **TCI** (ExpertSDR, SunSDR i zgodne), z audio RX i TX przez TCI bez ponownego uruchamiania.
+- **Wyszukiwanie CAT**: jeśli nie wiesz, jakich ustawień użyć, automatyczne wyszukiwanie próbuje port, prędkość, handshake i RTS. Nigdy nie nadaje. Uruchamia się też z okienka błędu radia.
+- **Split**: «Radio» albo «Fake It». Jeśli ExpertSDR sam włącza split z powrotem, NBMODES znowu go wyłącza.
+- **Przesunięcia transwerterów**: w **Ustawienia › Częstotliwości**, dla każdego pasma, z osobnymi przesunięciami RX i TX (kolumna *Offset TX*; puste = jak RX).
+- Jeśli pasmo jest **odrzucone przez radio** (na przykład 144 MHz w radiu tylko KF), od razu pojawia się ostrzeżenie, a częstotliwość pozostaje edytowalna.
+- **Pojedyncze błędy CI-V** (IC-7300 i podobne): Hamlib próbuje trzy razy, zanim zamknie sterowanie. Rada: *CI-V Transceive* wyłączone i żaden inny program na tym samym porcie CI-V.
+
+### Kilka programów na tym samym radiu
+
+NBMODES oferuje **serwer rigctld** (127.0.0.1:4532) i **serwer TCI** (ws://127.0.0.1:41001) dla innych programów: **Narzędzia › Serwery dla innych programów**. To lepsze niż rozdzielacz portu: jeśli NBMODES widzi na swoim porcie CAT odpowiedzi przeznaczone dla innego programu, informuje o tym w karcie Stan («CAT: missing replies»).
+
+## Audio
+
+Jak w WSJT-X. Dodatkowo karta Stan ma wskaźnik poziomu wejścia i zgłasza brak audio. Głośności **Vol RX** i **Vol TX** są w wierszu dużych przycisków; wartość w dB można wpisać ręcznie.
+
+## Ogólne: auto sekwencja
+
+- **Watchdog TX**: minuty nadawania bez ingerencji, po których TX się zatrzymuje. Ta sama wartość jest też w oknie głównym.
+- **Powtórzenia, potem CQ**: po ilu nadaniach tej samej wiadomości bez odpowiedzi program wraca do CQ (domyślnie 4, 0 = nigdy). Działa przy włączonym *Auto sekwencja*, nie z Multi Answer, Fox/Hound i w zawodach.
+- **MS: zrezygnuj po**: w losowych QSO meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M), przy włączonym Auto, po ilu minutach bez pingu wołanej stacji program wraca do CQ (domyślnie 10, 0 = nigdy).
+- **Filtrowanie logu** (pod danymi stacji): «Użyj bieżącego znaku» i «Filtruj log od daty/godziny». Dzięki nim tylko właściwe QSO liczą się jako «wcześniej zrobione».
+
+## Log i LoTW
+
+Użytkownicy LoTW: znak liczy się jako użytkownik LoTW, jeśli wysłał log mniej niż N dni temu **albo** po wybranej dacie. Znacznik LoTW na końcu linii włącza się w **Widok › Wygląd**.
+
+# Dekodowanie
+
+## FT8 i FT4 w trzech krokach
+
+NBMODES dekoduje każdy okres FT8 w trzech chwilach:
+
+1. **wczesne dekodowania** około 11,8 i 13,5 s, aby od razu widzieć silne sygnały;
+2. **dekodowanie końcowe** około 14,7 s, które steruje auto sekwencją;
+3. **późna faza** (*Dekoduj › Późna faza FT8/FT4 (3. dekodowanie: beta8, MSHV, Decodium)*): w następnym okresie, w osobnym procesie, to samo audio czytają ponownie dekoder beta8, MSHV i Decodium. Znalezione tak linie mają **(L)** w kolumnie adnotacji i przechodzą przez filtr przeciw fałszywym dekodowaniom (format, ALLCALL7/CALL3, znaki słyszane w ostatniej godzinie).
+
+Późna faza jest **automatyczna**: wyłącza się sama, gdy dekodowanie końcowe przychodzi późno albo komputer jest na granicy, i włącza się znowu, gdy wszystko wraca do normy. Linie `FASE TARDIVA` w logu mówią, co zrobiła. W testach dała około 4% więcej linii w FT8.
+
+Późne linie można klikać jak inne. Jeśli późna linia jest odpowiedzią do Ciebie i przychodzi **w ciągu 3 sekund** od początku okresu (1,8 s w FT4), Multi Answer odpowiada od razu w tym okresie.
+
+> W Windows 7 Decodium się nie uruchamia (potrzebuje Qt6): późna faza działa dalej z beta8 i MSHV.
+
+## Wolne komputery: przerzedzanie listy kandydatów
+
+Jeśli dekodowanie nie nadąża, NBMODES odciąża je stopniowo (**Dekoduj › Wydajność PC**):
+
+1. najpierw zmniejsza liczbę kandydatów FT8 do 60%, 40% i 25%, bez utraty linii;
+2. potem obniża czułość i cykle, tylko jeśli nadal trzeba.
+
+Przy **Przerzedzanie listy kandydatów (FT8): Automatyczny** robi wszystko sam; można to też ustawić na stałe albo wyłączyć. Linie `NBM decode load level` w logu mówią, na którym kroku jesteś.
+
+## Dryft (od 144 MHz)
+
+Na VHF i wyższych pasmach, gdy DX (albo sygnał w pobliżu Twojej częstotliwości RX) nie jest zdekodowany, NBMODES szuka **dryftu liniowego** do ±5 Hz/s (regulowanego od ±2 do ±6 w zakładce Dekoduj), koryguje go i próbuje ponownie. Linie odzyskane w ten sposób kończą się literą **d**. Metoda MadModem autorstwa IZ6NNH.
+
+## Dekodowania a priori (AP) i filtr a priori
+
+Dekodowania a priori (oznaczone a1…a9, q1…q3) są najsłabsze, ale też najbardziej narażone na błąd. **Filtr a priori** (**Widok › Test a priori**):
+
+- wstrzymuje dekodowania AP słabsze niż próg (domyślnie −22 dB) i zapisuje je tylko w ALL.TXT;
+- pokazuje je ze znacznikiem **[PSK]**, gdy nadawca jest aktywny w PSK Reporter w ostatnich 5 minutach, albo **[RIP]**, gdy ta sama wiadomość wraca w późniejszym okresie;
+- **zawsze od razu pokazuje** wiadomości do Ciebie od stacji, z którą prowadzisz QSO.
+
+Od 50 MHz w górę filtr jest domyślnie wyłączony (pole «Także od 50 MHz (6 m, 4 m, 2 m i wyżej)»). Okno testu pokazuje statystyki i pozwala ręcznie pokazać wstrzymane linie (znacznik **[MAN]**, nigdy nie przekazywane do auto sekwencji) albo zaufać nadawcy na czas sesji.
+
+## Szumy i zakłócenia
+
+- **NB2** (FT8, «z i bez»): jedno przejście z noise blankerem i jedno bez.
+- **AGC −60 dB**: jeśli radio nie pozwala zmieniać AGC przez CAT, jest programowe tłumienie RX regulowane dla każdego pasma.
+
+# Kolory, powiadomienia i filtry
+
+## Kolory linii
+
+Kolory są jak w JTDX: **kolor zawsze dotyczy całej linii**.
+
+- **Tekst** mówi o typie wiadomości: CQ czarny, wiadomości do Ciebie czerwone i pogrubione, linie Twojego DX z innymi szare.
+- **Tło** mówi, co jest nowe: DXCC, lokator, prefiks, znak, także «na paśmie» albo «w grupie pasm».
+- **Wcześniej zrobione**: przekreślone.
+- Kolory są używane tylko dla linii do zrobienia (CQ, 73, kto Cię woła), aby uniknąć efektu «arlekina».
+
+Kolejność priorytetów i kolory zmienia się w **Ustawienia › Kolory**, dla wszystkich pasm albo grupami (HF, VHF, UHF, Up).
+
+## Zrobione według grupy pasm
+
+W karcie Filtry **«Zrobione = cała grupa pasm»**: znak zrobiony na jednym paśmie grupy (KF 1,8–28 MHz albo od 50 MHz w górę) liczy się jako zrobiony na wszystkich. Od 50 MHz w górę nowe DXCC lub lokator na paśmie nadal pozostaje do zrobienia.
+
+## Powiadomienia
+
+**Ustawienia › Powiadomienia** ma cztery pozycje z JTDX: inne wiadomości standardowe, RR73/73, odwrócony tekst i tło oraz **znaczniki** (czerwony/niebieski, ukryj znak AP). **Alarmy dźwiękowe** są celowo wyłączone.
+
+## Filtry
+
+- **Narzędzia › Filtry: DXCC, lokatory, kontynenty…**: kontynenty jako przyciski, DXCC i lokatory do pokazania lub ukrycia, «tylko nowe» oraz przycisk **ukryj mój kontynent** (wzięty z Twojego znaku, jak w JTDX). Odfiltrowane linie zostają w ALL.TXT; **linie do Ciebie zawsze przechodzą**.
+- **Filtry wiadomości** (jak w JTDX): ukrywają wolny tekst, wiadomości zawodów i telemetrii.
+- **Tylko stacje LoTW** i **Ukryj stacje, które nie używają LoTW**.
+- **Filtry UDP**: do JTAlert, GridTracker i podobnych idą tylko CQ i wiadomości do Ciebie, nigdy niepewne dekodowania.
+
+# Prowadzenie QSO
+
+## Dwuklik i pierwsza wiadomość
+
+**Dwuklik** na dekodowaniu przygotowuje QSO. Możesz zacząć od **Tx1** (znaki i lokator) albo od razu od **raportu** (Tx2). **Prawym przyciskiem** na linii wybierasz «Wołaj z lokatorem (Tx1)» albo «Wołaj z raportem (Tx2)» tylko dla tego QSO.
+
+Przy znakach złożonych lub niestandardowych Tx1 jest wymagany. W Fox/Hound decyduje dwuklik; przy włączonym Multi Answer dwuklik dodaje stację do kolejki.
+
+## Auto sekwencja
+
+- Działa jak w WSJT-X, plus reguła JTDX: jeśli wołana stacja nie odpowiada, a odpowiada stacja, którą wołałeś w ostatnich 2 minutach, auto sekwencja **przechodzi do niej** (linie `W2` w logu). Nie dotyczy Multi Answer ze slotami.
+- TX nie startuje, jeśli jest za późno: w FT8 do 4,5 s od początku okresu, w FT4 do 1,8 s. Później obcięta wiadomość nie dałaby się już zdekodować.
+- QSO jest logowane jak w WSJT-X. Z Multi Answer ten sam znak nie jest logowany dwa razy w ciągu 10 minut.
+
+## Poszukiwane i DXpedycje
+
+**Akcesoria › FT8/FT4 › Listy Poszukiwane (WP) i DXpedycje…**: znaki, prefiksy (z `*`), podmioty DXCC i lokatory. Pasujące linie dostają swój kolor. Gdy zalogujesz QSO z poszukiwaną stacją, sama znika z listy.
+
+# Multi Answer
+
+**Multi Answer** (z MSHV autorstwa LZ2HV) odpowiada kilku stacjom: jednej po drugiej albo razem w **równoczesnych slotach**, jak Fox w WSJT-X. Włącza się go w **Akcesoria › FT8/FT4 › Multi Answer**; opcje są w **Opcje Multi Answer…**.
+
+## Kolejka
+
+Stacje, które Cię wołają, wchodzą do kolejki uporządkowanej tak:
+
+1. stacje z **«Odpowiedz teraz»** (prawy przycisk na linii);
+2. stacje **w połowie QSO** (wysłały Ci już R+raport lub RRR);
+3. potem według Twojego wyboru: nowości (DXCC, lokator), najdalsze, najsilniejsze albo kolejność przybycia.
+
+Stacje już zrobione są pomijane. Dwuklik na linii = dodaj do kolejki; Ctrl+klik = usuń. Jeśli klikniesz stację, która Cię nie wołała, QSO zaczyna się od Tx1.
+
+## Równoczesne sloty i wiadomości złożone
+
+- Przy kilku slotach sygnały sumują się w odstępie 60 Hz, jak u Foxa. Dwóm stacjom odpowiada się razem wiadomością złożoną **SMSG** («C1 RR73; C2 <MÓJ> raport»), tylko przy znakach standardowych.
+- Znaki złożone lub niestandardowe są wysyłane w **< >**, jak w WSJT-X.
+- Gdy QSO jest mniej niż slotów, **wolny slot woła CQ** (jak w MSHV).
+- Znaczniki slotów i kolejki są widoczne na widmie.
+
+## Ograniczenia i odblokowanie
+
+Bez odblokowania kilka slotów jest dozwolonych tylko na KF, dalej niż 4 kHz od częstotliwości standardowych. Na VHF (≥ 50 MHz), w pobliżu częstotliwości standardowych i z FT8 Activity jest **1 slot**. Pole **Odblokuj** (jak w MSHV-IC8TEM) usuwa te ograniczenia: używaj go z rozwagą.
+
+## Późna faza i Multi Answer
+
+- Wywołanie znalezione przez późną fazę w ciągu 3 s, przy pustej kolejce, dostaje odpowiedź od razu w tym samym okresie.
+- Wolne dekodowania z minionych okresów **zawsze idą do kolejki** na następny okres.
+- Multi Answer zatrzymuje się tylko po Zatrzymaj TX, watchdogu albo błędzie. Każdy wybór jest w logu (linie `MULTI ANSWER`).
+
+# Polowanie WP+
+
+**Polowanie WP+** (z forków WSJT-Z) szuka ciekawych stacji i sam je woła. Włącza się je przyciskiem **Polowanie WP+** w karcie QSO; przycisk ⚙ otwiera opcje.
+
+- **Kolejka priorytetowa**: Ctrl+dwuklik na linii (▶ n na końcu linii).
+- **Wybór następnej**: nowe DXCC, lokator lub pasmo, z SNR, LoTW, kontynentem («poza moim kontynentem») albo «najdalsza»; najpierw te, które słyszą Cię w PSK Reporter (📶).
+- **Pounce**: do 8 wywołań stacji, potem przechodzi dalej; nigdy dwa razy ta sama stacja na paśmie.
+- **Auto CQ**, **Auto Answer** (kto odpowiada na Twoje CQ, idzie zaraz po kolejce), naprzemienność, limit QSO, nasłuch bez TX, szybkie RR73, zatrzymanie przy braku aktywności.
+
+Polowanie i Multi Answer **nie działają razem**: włączenie jednego wyłącza drugie. FT8 Activity też wyłącza Polowanie. Każdy wybór jest w logu (linie `CACCIA`).
+
+# Środowe FT8 Activity
+
+Na wieczór **ft8activity.it**: **Akcesoria › FT8/FT4 › Środowe FT8 Activity**.
+
+- Przy włączaniu wybierz **godzinę rozpoczęcia wieczoru**: wcześniejsze QSO nie liczą się jako wcześniej zrobione. Log się nie zmienia.
+- Tylko jeden slot, bez SMSG. Tablica wyników liczy QSO, mnożniki (lokatory 4-znakowe) i punkty.
+- Przy włączaniu NBMODES sprawdza **CALL3.TXT** i uruchamia wszystkie aktualizacje (LoTW, CALL3, brakujące lokatory z G7VRD) z podsumowaniem.
+- To impreza środowa: jeśli jest włączona przy starcie, a nie jest środa, tego dnia zostaje wyłączona i wraca sama w następną środę.
+- W **Opcje FT8 Activity…** można ją ograniczyć do okna czasowego: na końcu okna zatrzymuje się sama (na ten dzień) i pokazuje podsumowanie sesji.
+
+# Meteor scatter
+
+## MSK144
+
+- **Okres T/R dla pasma**: 30 s na 2 m, 15 s na 6 i 4 m (regulowany). Krótkie wiadomości **Sh** są domyślnie wyłączone. **F Tol** jest domyślnie na maksimum (500 Hz).
+- **Wszystkie pingi**: każdy ping z własnym SNR, jak w MSHV.
+- **Dekodery MSK144** (*Dekoduj › Dekodery MSK144*): **Automatycznie** (domyślnie) używa WSJT-X i MSHV razem na szybkich komputerach i tylko MSHV na wolnych (2 rdzenie lub mniej albo dekoder WSJT-X powyżej 35% czasu: linia «Decoder MSK144» w logu); można też wybrać WSJT-X + MSHV, tylko WSJT-X albo tylko MSHV. Przy obu linie są oznaczone **(W)**, **(M)** lub **(WM)**, jeśli znajdują je oba. Wartości dB z MSHV są przeliczane na skalę WSJT-X.
+- **Pliki WAV**: przy «Zapisz zdekodowane» jeden krótki WAV na każdy zdekodowany ping (0,5 s przed i 1,5 s po), a nie cały okres.
+- **ZAP i NB2**: usuwają stałe nośne i krótkie impulsy, nie dotykając pingów.
+- W emisjach MS **AGC musi być wyłączone**: NBMODES pyta w okienku i wyłącza je przez CAT, gdy może.
+
+## Wyświetlacz MS
+
+W emisjach meteor scatter otwiera się **wyświetlacz MS** (zamiast Fast Graph z WSJT-X):
+
+- zbliżenie pingu i cały okres z wodospadem i krzywą mocy;
+- czerwone linie na dekodowaniach i **lista wszystkich pingów okresu**, także niezdekodowanych (szara linia z «—»): **dwuklik** na niezdekodowanym pingu = zdekoduj go, prawy przycisk = wąskie lub podwójne okno;
+- pod listą **statystyka sesji**: okresy z pingami, pingi znalezione i zdekodowane (%), linie, średni i najdłuższy czas trwania, najlepszy sygnał;
+- **lewy klik** na pingu = wąskie dekodowanie, **prawy klik** = szersze dekodowanie, zawsze z maksymalną głębokością;
+- pole **Auto (sieć neuronowa)**: mała sieć rozpoznaje meteory, samoloty, iskry i nośne i sama wybiera strefy do ponownego dekodowania, przy ułamku CPU.
+
+## FSK441, JTMS, ISCAT, JT6M, FSK315 i MSKMS
+
+Te emisje używają **dekoderów i generatorów MSHV** wewnątrz NBMODES, w odbiorze i nadawaniu. Emisję wybiera się w wyświetlaczu MS. Linie trafiają do Aktywności pasma i ALL.TXT z nazwą emisji. Dekoder MSHV już pokazuje wszystkie pingi.
+
+## Gorące punkty
+
+Na liniach emisji MS pojawiają się **kąty gorących punktów** A i B (azymut bezpośredni ± δ, tabela AMS), jak w MSHV.
+
+# EME
+
+- **Q65 Pile-up** (*Dekoduj › Q65 Pile-up (DXpedycja EME)*): lista wołających w karcie Q65, klik = wołaj, # = odebrał Cię, wielokrotne FTOL.
+- **Okno EME…** (*Akcesoria › EME*): tabela spotów VHF+ z azymutem i elewacją Księżyca dla Ciebie i DX, Dgrd i znacznikiem ✓, gdy Księżyc jest widoczny dla obu. Dwuklik = znak DX.
+- **Otwórz czat EME (emechat.com)**: otwiera się w zewnętrznej przeglądarce (Edge). Jeśli Edge lub WebView2 sprawiają problemy, użyj **Napraw Edge / WebView2…**.
+- **Temperatury szumów EME…**: temperatura szumów odbiornika dla każdego pasma, używana do obliczania Dgrd.
+
+# VHF: tropo, samoloty, czat i rotor
+
+## Aircraft scatter
+
+**Akcesoria › Aircraft scatter**: od 144 MHz w górę, z lokatorem DX, NBMODES czyta pozycje samolotów (airplanes.live, zapasowo OpenSky) i ostrzega, gdy samolot przecina wspólną objętość. Okienko pokazuje samolot, wysokość (FL i metry), początek i czas trwania okna oraz Doppler. Opcje wykluczają samoloty poniżej Twojego horyzontu i te ze zbyt dużym kątem przyjścia; okna można wysłać do DX przez KST.
+
+## Czat KST
+
+**Akcesoria › Chat & Cluster › Czat KST…**: klient ON4KST w trzech panelach (wiadomości, stacje, pisanie), z odległością i azymutem każdej stacji, kropką samolotu (fioletowa = teraz, czerwona = w ciągu 3 minut) i zielonym kwadratem, jeśli stacja jest potwierdzona w PSK Reporter. Hasło zostaje tylko w magazynie kluczy Windows. Na 160/80 m używa pokoju Low Band.
+
+## DX cluster
+
+**Akcesoria › Chat & Cluster › DX cluster…**: okno z filtrami pasm i emisji; klik = QSY i znak DX, dwuklik = wołaj. Prawym przyciskiem na dekodowaniu możesz wysłać spot do clustra lub do DXSummit (zawsze z potwierdzeniem).
+
+## Kto mnie słyszy i alarm tropo/Es
+
+- **Akcesoria › Okna › Kto mnie słyszy (PSK Reporter)…**: kraj, stacje, odległość, SNR i azymut z ostatniego pół godziny.
+- **Alarm tropo/Es**: jeśli Twoje dekodowania pokazują odległości ponad 800 km na 2 m albo ponad 1500 km na 6 m, NBMODES ostrzega Cię, podając kierunek i stacje. Używa tylko Twoich dekodowań, bez sieci.
+
+## Rotor
+
+**Narzędzia › Rotor (rotctld)…**: z serwerem rotctld z Hamlib dwuklik na dekodowaniu obraca antenę w stronę DX; ostrzeżenie mówi, kiedy DX jest poza wiązką. Do aircraft scatter jest też PstRotator przez UDP (port 12040).
+
+# Satelity i crossband
+
+**Narzędzia › Crossband RX/TX (satelity, split)...** służy do odbioru i nadawania na różnych pasmach:
+
+- **QO-100** (FT8/FT4, nieodwracający);
+- **RS-44** (odwracający: uplink idzie w LSB);
+- **160 m Azja** (split 1840/1908 kHz);
+- **para własna**.
+
+Jak to działa:
+
+1. Potrzebna jest **Praca split «Radio» lub «Fake It»**: RX i TX idą do radia osobno.
+2. Oscylatory transwerterów, konwerterów lub LNB wpisuje się w **Ustawienia › Częstotliwości**: przesunięcie RX na paśmie downlinku, przesunięcie TX na paśmie uplinku.
+3. Para jest aktywna tylko wtedy, gdy częstotliwość RX jest blisko jej częstotliwości. Pod częstotliwością pojawia się «⇄ TX … MHz» (pomarańczowe, jeśli TX zostałby odrzucony).
+4. **Nadawanie nigdy nie jest automatyczne** i jest odrzucane, jeśli radio nie jest na obliczonej częstotliwości TX albo uplink jest poza transponderem.
+5. QSO jest logowane tak, jak chce LoTW: uplink w FREQ/BAND, downlink w FREQ_RX/BAND_RX, PROP_MODE SAT i SAT_NAME.
+
+**Korekta RX** kompensuje dryft LNB dla QO-100: ustaw ją tak, aby beacon wypadał tam, gdzie powinien.
+
+# SDR i nasłuch szerokopasmowy
+
+## Źródła SDR
+
+**Plik › Źródło odbioru SDR…** podłącza SDR zamiast audio radia (albo obok niego):
+
+- **SDRplay** (RSP1 i rodzina) z osobno zainstalowanym API SDRplay;
+- **TCI I/Q** (ExpertSDR, SunSDR);
+- **ExtIO** dla HDSDR, w tym wyjście I/Q IC-7610 z DLL Icoma;
+- **RTL-SDR przez sieć (rtl_tcp)**: adres i opcje w polu «Plik lub DLL», na przykład `192.168.1.20:1234 gain=30 ppm=-2`; puste = 127.0.0.1:1234;
+- **SDRangel** przez REST API.
+
+SDR, których NBMODES nie obsługuje bezpośrednio, steruje się przez SDRangel.
+
+### Podwójny nasłuch
+
+Z tego samego strumienia I/Q NBMODES może słuchać **dwóch częstotliwości naraz** (na przykład MSK144 na 144,360 i FSK441 na 144,370), z dwoma dekoderami i dwoma wyświetlaczami MS. Nadawanie jest wciąż jedno, z radia.
+
+## Szerokopasmowy nasłuch KF
+
+**Narzędzia › Szerokopasmowy nasłuch HF (SDR)…** dekoduje wiele kanałów naraz, aby znaleźć, gdzie pracują DXpedycje:
+
+- wpisz częstotliwości oddzielone przecinkami, także z emisją (`14.074, 14.080 FT4, 14.090 FT8+FT4`), albo użyj **Wypełnij**, aby mieć kanał co 2,8 kHz w całym segmencie cyfrowym;
+- emisje mogą być FT8, FT4, FT2 albo mieszane (FT8+FT4, FT8+FT4+FT2);
+- zakładka **Słyszane DX** wyróżnia nowe DXCC; spoty do clustra lub DXSummit zawsze wymagają potwierdzenia; PSK Reporter jest opcjonalny i wyłączony;
+- mała sieć neuronowa patrzy na widmo każdego kanału i daje pierwszeństwo tym z sygnałem.
+
+**Ile kanałów?** Na starym komputerze (2 rdzenie, 4 GB): najwyżej około **8 kanałów FT8 lub FT4, albo 4 FT2, albo 4 FT8+FT4**. Na nowym komputerze: do 20 kanałów FT8 lub FT4. Jeśli komputer nie nadąża, linia stanu mówi «N pominiętych okresów».
+
+# Log i usługi sieciowe
+
+- **Log ADIF**: jak w WSJT-X. «Wcześniej zrobione» jest czytane wprost z logu ADIF.
+- **QRZ Logbook i Club Log**: *Plik › Log › Wysyłanie logu (QRZ, Club Log)*. Na koniec QSO jest wysyłane; dane logowania zostają w magazynie kluczy; jeśli wysyłka się nie uda, zostaje w kolejce.
+- **Opcje z JTDX** (domyślnie wyłączone): odległość w komentarzu QSO, dwuklik kopiujący znak, puste DX Call i Grid przy wyjściu.
+- **Plan pasm FT8**: 24-godzinna tabela UTC z pasmem na każdą godzinę; zmiana nigdy nie następuje podczas TX ani QSO.
+- **CALL3.TXT i LoTW**: *Plik › Listy i bazy danych* aktualizuje CALL3.TXT i listę LoTW, także codziennie, i uzupełnia brakujące lokatory z G7VRD.
+- **Zmienione lokatory**: gdy stacja nadaje lokator inny niż w CALL3 przez co najmniej 3 okresy w 2 różnych minutach, NBMODES go aktualizuje. Mała sieć uczy się na prawdziwych wynikach i może stać się tylko bardziej surowa.
+
+# Narzędzia kontrolne
+
+## Szczegółowy log
+
+Każda wersja testowa zapisuje szczegółowy log `NBMODES-verbose.log` w folderze danych (`%LOCALAPPDATA%\NBMODES-IC8TEM`), z czasem w **UTC**. Zawiera dane komputera, każde dekodowanie, każdą auto sekwencję, każdy wybór Multi Answer, Polowania i późnej fazy, każdą zmienioną opcję (przed → po) i pomiary zasobów. To pierwsza rzecz do wysłania, gdy coś idzie źle.
+
+## Zgłoś problem
+
+**Pomoc › Zgłoś problem…** przygotowuje zip ze szczegółowym logiem, ALL.TXT i zrzutami ekranu do wysłania IC8TEM.
+
+## Zasoby
+
+**Pomoc › Zasoby (RAM i CPU)…** pokazuje RAM i CPU każdego procesu jako procent komputera. Powyżej 30% (średnia z 60 s) pojawia się ostrzeżenie. Te same pomiary są w logu (linie `RISORSE`) co 5 minut.
+
+## Automatyczne aktualizacje
+
+**Pomoc › Automatyczne aktualizacje…**: NBMODES sprawdza GitHub co 30 minut (po błędzie sieci próbuje znowu po godzinie) i po cichu pobiera nową wersję. Instaluje się tylko wtedy, gdy stacja jest bezczynna: bez TX, Włącz TX wyłączone i żadne okno nie jest otwarte przez co najmniej 2 minuty. Potem NBMODES uruchamia się ponownie z tym samym radiem.
+
+## Test porównawczy dekoderów FT8
+
+**Widok › Test porównawczy dekoderów FT8…** pokazuje dla każdego okresu FT8, skąd pochodzi każde dekodowanie:
+
+| Kolumna | Znaczenie |
+|---|---|
+| Data i godzina UTC, pasmo, MHz, emisja | okres |
+| Dekoder | *beta8* (dekoder jednowątkowy) albo *wielowątkowy* |
+| Razem | wszystkie linie okresu |
+| b8 przejście 1, 2, 3 i b8 razem | trzy przejścia dekodera FT8 z WSJT-X 3.3.0-beta8 |
+| SD | dekoder SD dekodera wielowątkowego |
+| superldpc | LDPC z Decodium, gdy BP i OSD nie wystarczają |
+| BP+OSD | zwykłe LDPC dekodera wielowątkowego |
+| FT8S | dekoder FT8S dekodera wielowątkowego |
+| Inne | odzysk dryftu, NB2, a7, a8 |
+
+Przejścia beta8 istnieją tylko przy dekoderze jednowątkowym; SD, superldpc, BP+OSD i FT8S tylko przy wielowątkowym. Sumy są na dole okna. Te same dane trafiają do pliku **NBMODES-decoder-benchmark.csv** (obok ALL.TXT, otwiera się w Excelu lub LibreOffice) i do szczegółowego logu (linie `BENCHMARK DECODER`). Dekodowania późnej fazy nie są tu liczone: mają własne linie `FASE TARDIVA`.
+
+## JTDX równolegle
+
+**Narzędzia › Testy i porównania › JTDX równolegle (porównanie)**: otwiera JTDX bez CAT i PTT na tym samym audio i porównuje dekodowania okres po okresie. Po zamknięciu wszystko wraca do stanu poprzedniego.
+
+# Typowe problemy
+
+| Objaw | Co sprawdzić |
+|---|---|
+| Brak dekodowań | Karta Stan: czy jest audio? Czerwony zegar? (odchyłka NTP powyżej 0,5 s) |
+| Spóźnione dekodowania, utracone okresy | *Dekoduj › Wydajność PC*: zostaw przerzedzanie kandydatów na Automatyczny; zamknij inne programy; zobacz linie `NBM decode load level` |
+| «CAT: missing replies» | Inny program używa tego samego portu CAT: podłącz go do serwera rigctld NBMODES |
+| TX nie startuje | Watchdog minął? Za późno w okresie (ponad 4,5 s w FT8)? Crossband aktywny bez splitu? |
+| Pasmo odrzucone przez radio | Radio nie ma tego pasma: wybierz inną częstotliwość albo transwerter |
+| Linie AP pojawiają się późno | To filtr a priori: poczekaj na potwierdzenie albo obniż próg w teście |
+| Okno nie mieści się na ekranie | *Widok › Układ okna głównego › Automatyczny* i, poniżej 1600×900, *Mały ekran* |
+| Program się zamyka lub zawiesza | *Pomoc › Zgłoś problem…* i wyślij zip |
+
+# Przydatne skróty
+
+| Klawisz | Działanie |
+|---|---|
+| F1 | Instrukcja WSJT-X online |
+| F2 | Ustawienia |
+| F3 | Skróty klawiaturowe |
+| Esc | Zatrzymaj TX |
+| Alt+F1…F6 | Włącz TX i nadaj Tx1…Tx6 |
+| Ctrl+Shift+P | Widok kompaktowy |
+
+Pełna lista jest w **Pomoc › Skróty klawiaturowe** i **Pomoc › Specjalne polecenia myszy**.
+
+# Podziękowania
+
+NBMODES-IC8TEM to wolne oprogramowanie (GPL-3.0) autorstwa **IC8TEM**, oparte na:
+
+- **WSJT-X** autorstwa K1JT, K9AN, G4WJS i zespołu WSJT;
+- **JTDX** (kolory, filtry, auto sekwencja, tłumaczenia);
+- **MSHV** autorstwa LZ2HV (Multi Answer, emisje meteor scatter, dekodery FT8/FT4);
+- **Decodium** (trzeci dekoder późnej fazy);
+- **WSJT-Z** i jego forkach (Polowanie WP+);
+- **VU2CPL** (pomysły na wspólną bazę);
+- **MadModem** autorstwa IZ6NNH (odzysk dryftu).
+
+Szczególne podziękowania dla **beta testerów**:
+
+- **Pierluigi, IK0NHT**
+- **Fabio, IZ7NLJ**
+- **Davide, IU2SLB**
+
+oraz dla wszystkich krótkofalowców, którzy próbują wersji testowych i przysyłają swoje logi.
