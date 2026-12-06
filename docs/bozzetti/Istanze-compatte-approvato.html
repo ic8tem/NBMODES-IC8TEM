@@ -1,0 +1,251 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>NBMODES – Vista compatta per istanze affiancate – approvato 6/12</title>
+<style>
+@font-face{font-family:Inter;src:url(../../fonts/Inter-Regular.ttf);font-weight:400}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-Medium.ttf);font-weight:500}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-Bold.ttf);font-weight:700}
+:root{--back:#F0F0F0;--panel:#fff;--head:#E6E8F0;--border:#D5DCEA;--fore2:#1B2430;--muted:#6D6D6D;--bar:#1E293B;--barbtn:#475569;--barfore:#E2E8F0;--barmuted:#94A3B8;--accent:#1F6FD1;--accentsoft:#EBF5FF;--pillborder:#D5DCEA;--green:#139650}
+*{box-sizing:border-box}
+body{margin:0;width:1920px;height:1080px;background:linear-gradient(160deg,#5a7088,#2c3a4a);font-family:Inter,'Segoe UI',sans-serif;font-size:12px;position:relative;overflow:hidden}
+.win{position:absolute;background:var(--back);border:1px solid #8C97A8;box-shadow:0 6px 20px #0005;display:flex;flex-direction:column}
+.tb{height:30px;display:flex;align-items:center;gap:8px;padding:0 0 0 10px;background:var(--bar);color:var(--barfore);font-size:12px;flex:none}
+.tb .c{width:11px;height:11px;border-radius:3px}
+.tb b{font-weight:600}.tb .m{color:var(--barmuted)}
+.tb .wc{margin-left:auto;display:flex}.tb .wc span{width:40px;text-align:center;color:var(--barmuted)}
+.edge{height:3px;flex:none}
+/* riga di comando compatta */
+.hd{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--border);background:#F7F8FA;flex:none}
+.burger{width:28px;height:28px;border:1px solid var(--pillborder);border-radius:5px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;color:#465060}
+.freq{font-family:"Courier New",monospace;font-size:24px;font-weight:700;letter-spacing:.5px;padding:0 6px}
+.dd{border:1px solid var(--pillborder);border-bottom-color:var(--muted);border-radius:4px;padding:4px 8px;background:#fff;display:flex;gap:10px;font-weight:600;color:#2554A0}
+.dd:after{content:"⌄";color:#465060;font-weight:400}
+.clock{font-family:"Courier New",monospace;font-size:20px;font-weight:700;padding:0 6px}
+.per{font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:10px;padding:2px 8px;background:#fff}
+.lvl{width:70px;height:8px;border-radius:4px;background:#E5E7EB;position:relative;overflow:hidden}.lvl i{position:absolute;left:0;top:0;bottom:0;width:58%;background:var(--green)}
+.ml{margin-left:auto}
+.cat{font-size:11px;color:var(--green);font-weight:600}
+/* corpo */
+.bd{flex:1;display:grid;grid-template-columns:1fr 316px;gap:8px;padding:8px;min-height:0}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.ph{display:flex;align-items:center;background:var(--head);padding:5px 9px;border-bottom:1px solid var(--border);font-weight:600;color:var(--fore2);flex:none}
+.ph span{margin-left:auto;font-weight:400;color:var(--muted);font-size:11px}
+.dec{font-family:"Courier New",monospace;font-size:11.5px;line-height:15.5px;padding:4px 0;overflow:hidden}
+.dec div{white-space:pre;padding:0 8px;display:flex}
+.dec div s{text-decoration:none;flex:1}
+.dec div u{text-decoration:none;color:#555;font-family:Inter;font-size:10.5px;width:92px}
+.cq{background:#2fb7a6}.nd{background:#f6a04d}.nc{background:#f05aa0}.me{color:#d00;font-weight:700}.sepl{color:#888}
+.tx{background:#f0e800}
+.side{display:flex;flex-direction:column;gap:8px;min-height:0}
+.rx{height:84px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px}
+.in{border:1px solid var(--pillborder);border-bottom-color:var(--muted);border-radius:4px;padding:4px 7px;background:#fff;font-family:"Courier New",monospace;font-size:12px;white-space:nowrap;overflow:hidden}
+.lb{color:var(--muted);font-size:10.5px;margin-bottom:2px;font-family:Inter}
+.txg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:0 8px 8px}
+.txg .in{font-size:11px}.txg .in b{font-family:Inter;font-weight:500;color:var(--muted);margin-right:4px;font-size:10px}
+.txg .nx{border-color:var(--accent);background:var(--accentsoft)}
+.btns{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:8px}
+.btn{border:1px solid var(--pillborder);border-bottom-color:var(--muted);border-radius:4px;padding:6px 4px;background:#fff;text-align:center;white-space:nowrap}
+.btn.acc{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.btn.on{background:#DCFCE7;border-color:#86EFAC;color:#14532D;font-weight:600}
+.btn.red{color:#B91C1C}
+.ft{height:24px;flex:none;display:flex;align-items:center;gap:12px;padding:0 10px;background:var(--bar);color:var(--barmuted);font-size:11px}
+.ft .pb{width:140px;height:6px;border-radius:3px;background:#334155;position:relative}.ft .pb i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:#22C55E}
+.ft b{color:var(--barfore);font-weight:600}
+/* spettro */
+.wf{flex:1;display:flex;flex-direction:column;background:#0b1020;min-height:0}
+.sc{height:18px;flex:none;background:#111827;color:#9CA3AF;font-size:10.5px;position:relative}
+.sc span{position:absolute;top:2px}
+canvas{display:block;width:100%;flex:1;min-height:0}
+.wfc{height:26px;flex:none;display:flex;align-items:center;gap:12px;padding:0 10px;background:#F7F8FA;border-top:1px solid var(--border);color:var(--muted);font-size:11px}
+/* barra applicazioni */
+.task{position:absolute;left:0;right:0;bottom:0;height:46px;background:#1f2937ee;display:flex;align-items:center;justify-content:center;gap:10px}
+.task i{width:28px;height:28px;border-radius:6px;background:#4b5563;display:inline-block}
+.task .a{position:relative;background:#374151;width:auto;padding:0 10px;display:flex;align-items:center;gap:6px;color:#e5e7eb;font-style:normal;font-size:11px}
+.task .a:after{content:"";position:absolute;left:10px;right:10px;bottom:1px;height:3px;border-radius:2px;background:var(--k)}
+.task .a span{width:10px;height:10px;border-radius:3px;background:var(--k)}
+.note{position:absolute;left:12px;top:8px;color:#fff;font-size:12px;opacity:.9}
+
+.ma{flex:1;min-height:0}
+.ma .ph{gap:8px}
+.tg{width:30px;height:16px;border-radius:8px;background:#CBD5E1;position:relative;margin-left:auto}.tg:after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff}
+.tg.on{background:var(--accent)}.tg.on:after{left:16px}
+.ma .ph span.st{margin-left:0;font-size:11px}
+.mt{width:100%;border-collapse:collapse;font-size:11px}
+.mt th{text-align:left;font-weight:500;color:var(--muted);padding:3px 6px;font-size:10px;border-bottom:1px solid var(--border)}
+.mt td{padding:2px 6px;height:19px;white-space:nowrap}
+.mt td.m{font-family:"Courier New",monospace;font-size:11.5px}
+.sn{display:inline-block;width:16px;height:16px;border-radius:4px;background:var(--accent);color:#fff;text-align:center;font-size:10px;line-height:16px;font-weight:700}
+.sn.f{background:#E5E7EB;color:#9CA3AF}
+.pr{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.sec{font-size:10px;font-weight:600;color:var(--fore2);letter-spacing:.3px;padding:5px 6px 0}
+.bdg{font-size:9.5px;border-radius:8px;padding:1px 6px;color:#fff}
+.mafoot{font-size:10.5px;color:var(--muted);padding:3px 6px 5px;border-top:1px solid #EDF0F5;margin-top:auto}
+.off{padding:8px 9px;color:var(--muted);font-size:11px;line-height:1.45}
+.wf{position:relative}
+.tk{position:absolute;top:22px;font-size:10.5px;font-weight:600;color:#fff;border-radius:4px;padding:1px 6px;white-space:nowrap}
+.tq{position:absolute;font-size:10px;color:#E5E7EB;background:#111827cc;border-radius:4px;padding:1px 5px;white-space:nowrap}
+.rxs{font-size:10px;color:#555;font-family:Inter;margin-left:6px}
+</style></head><body>
+
+<!-- ======================= ISTANZA 1: IC-9700 (sinistra) ======================= -->
+<div class="win" style="left:6px;top:30px;width:950px;height:640px">
+  <div class="tb"><span class="c" style="background:#E07A10"></span><b>NBMODES · IC-9700</b><span class="m">6 m · FT8 · vista compatta</span><div class="wc"><span>–</span><span>□</span><span>✕</span></div></div>
+  <div class="edge" style="background:#E07A10"></div>
+  <div class="hd">
+    <div class="burger">☰</div>
+    <div class="freq">50.313 000</div>
+    <div class="dd">6 m</div><div class="dd">FT8</div>
+    <div class="clock">16:45:51</div>
+    <div class="per">TX 15/45 · 2°</div>
+    <div class="lvl"><i style="width:44%"></i></div>
+    <div class="ml cat">● CAT COM5</div>
+  </div>
+  <div class="bd">
+    <div class="card"><div class="ph">Attività di banda<span>UTC · dB · DT · Freq · Messaggio · Paese</span></div>
+      <div class="dec">
+<div><s>164530  -8  0.1  303 ~ M0XRD M8FQT IO93</s><u>England</u></div>
+<div><s>164530  -5  0.1  725 ~ YO3NSS OH3JA -03</s><u>Romania</u></div>
+<div class="sepl"><s>------------------------------ 164545</s></div>
+<div class="cq"><s>164545 -17  0.2 1412 ~ CQ EA8XYZ IL18</s><u>Canary Is.</u></div>
+<div><s>164545 -21  0.4  880 ~ IK0ABC 9A2XY -14</s><u>Croatia</u></div>
+      </div></div>
+    <div class="side">
+      <div class="card rx"><div class="ph">RX 1500 Hz<span>per me e QSO</span></div><div class="dec"></div></div>
+      <div class="card">
+        <div class="f2"><div><div class="lb">DX Call</div><div class="in">&nbsp;</div></div><div><div class="lb">Locatore</div><div class="in">&nbsp;</div></div></div>
+        <div class="txg">
+          <div class="in"><b>Tx1</b>&nbsp;</div><div class="in"><b>Tx2</b>&nbsp;</div>
+          <div class="in"><b>Tx3</b>&nbsp;</div><div class="in"><b>Tx4</b>&nbsp;</div>
+          <div class="in"><b>Tx5</b>&nbsp;</div><div class="in nx"><b>Tx6</b>CQ IC8TEM JN70</div>
+        </div>
+      </div>
+      <div class="card"><div class="btns">
+        <div class="btn acc">Abilita TX</div><div class="btn red">Ferma TX</div><div class="btn on">Monitor</div><div class="btn">Tune</div>
+        <div class="btn">Log QSO</div><div class="btn">Decodifica</div><div class="btn">Auto</div><div class="btn">Pulisci</div>
+      </div></div>
+      <div class="card ma"><div class="ph">Multi Answer<div class="tg"></div></div>
+        <div class="off">Spento. Accendilo qui o da Decodifica › Multi Answer: questa scheda diventa slot in trasmissione + coda di chi ti chiama.</div></div>
+    </div>
+  </div>
+  <div class="ft"><div class="pb"><i style="width:40%"></i></div><b>Ricezione</b><span>FT8 · Deep</span><span>2 decodifiche</span><span class="ml">USB Audio CODEC 2</span></div>
+</div>
+<div class="win" style="left:6px;top:676px;width:950px;height:350px">
+  <div class="tb"><span class="c" style="background:#E07A10"></span><b>Spettro · IC-9700</b><div class="wc"><span>–</span><span>□</span><span>✕</span></div></div>
+  <div class="wf"><div class="sc" id="sc1"></div><canvas id="w1" width="948" height="270"></canvas></div>
+  <div class="wfc">Bin 4 · Inizio 0 Hz · Media 3 · Tavolozza Blu notte · Guadagno 0<span class="ml">◂ RX 1500 · TX 1500 ▸</span></div>
+</div>
+
+<!-- ======================= ISTANZA 2: IC-7610 (destra) ======================= -->
+<div class="win" style="left:964px;top:30px;width:950px;height:640px">
+  <div class="tb"><span class="c" style="background:#1F6FD1"></span><b>NBMODES · IC-7610</b><span class="m">20 m · FT8 · vista compatta</span><div class="wc"><span>–</span><span>□</span><span>✕</span></div></div>
+  <div class="edge" style="background:#1F6FD1"></div>
+  <div class="hd">
+    <div class="burger">☰</div>
+    <div class="freq">14.074 000</div>
+    <div class="dd">20 m</div><div class="dd">FT8</div>
+    <div class="clock">16:45:51</div>
+    <div class="per">TX 15/45 · 1°</div>
+    <div class="lvl"><i></i></div>
+    <div class="ml cat">● CAT LAN</div>
+  </div>
+  <div class="bd">
+    <div class="card"><div class="ph">Attività di banda<span>UTC · dB · DT · Freq · Messaggio · Paese</span></div>
+      <div class="dec">
+<div class="nd"><s>164515 -14  0.1 2709 ~ S57PR R3BJZ 73</s><u>EU Russia</u></div>
+<div class="nd"><s>164515   3  0.2 1280 ~ KS1WK SM4MI R-02</s><u>Sweden</u></div>
+<div class="nd"><s>164515  -6 -0.1  302 ~ CQ M0XRD IO92</s><u>England</u></div>
+<div class="cq"><s>164515   3 -0.1 2506 ~ CQ RU3FM KO85</s><u>EU Russia</u></div>
+<div><s>164515 -12 -0.1 1570 ~ IN3IZQ IU8RFW JN70</s><u>Italy</u></div>
+<div><s>164515  -2 -0.1  756 ~ HB9UFL UR3CFC -17</s><u>Ukraine</u></div>
+<div><s>164515 -12  0.0  594 ~ F1MGE N8HRZ R-03</s><u>U.S.A.</u></div>
+<div><s>164515  -9 -0.1  999 ~ SA7SVR TA3KE +00</s><u>Turkey</u></div>
+<div class="nc"><s>164515  -6 -0.1 2029 ~ CQ OH6BL KP41</s><u>Finland</u></div>
+<div class="sepl"><s>------------------------------ 164530</s></div>
+<div><s>164530  -7  0.1  302 ~ M0XRD M8FQT IO93</s><u>England</u></div>
+<div><s>164530   3  0.6 1628 ~ DL3RAJ GM0EEH -03</s><u>Scotland</u></div>
+<div class="me"><s>164530 -11 -0.1 1500 ~ IC8TEM SP9ABC KN09</s><u>Poland</u></div>
+<div><s>164530   2  0.1  725 ~ YO3NSS OH3JA -03</s><u>Romania</u></div>
+<div class="cq"><s>164530 -12  0.2 1059 ~ CQ RU3VT LO06</s><u>EU Russia</u></div>
+<div class="nd"><s>164530 -15 -0.1  793 ~ CQ UB3BCT KO85</s><u>EU Russia</u></div>
+<div><s>164530 -11 -0.0 1086 ~ K5USN OM3DX -23</s><u>Slovak Rep.</u></div>
+<div class="nc"><s>164530 -14 -0.3 1326 ~ CQ R7QQ KN96</s><u>EU Russia</u></div>
+<div><s>164530  -3  0.0 1752 ~ SA4FZA GD7DUZ -11</s><u>Isle of Man</u></div>
+<div class="cq"><s>164530 -20 -0.3 1066 ~ CQ 9K2YM LL39</s><u>Kuwait</u></div>
+<div><s>164530 -16  0.1  939 ~ M0XRD UR4UM +02</s><u>Ukraine</u></div>
+<div><s>164530 -16  1.6 1608 ~ DK2FJ 5B4AMX -20</s><u>Cyprus</u></div>
+      </div></div>
+    <div class="side">
+      <div class="card rx"><div class="ph">RX 1500 Hz<span>slot Multi Answer</span></div><div class="dec">
+<div class="me"><s>164530 -11 1500 ~ IC8TEM SP9ABC KN09</s></div>
+<div class="tx"><s>164545  TX 1500 ~ SP9ABC IC8TEM -11</s><u class="rxs">slot 1</u></div>
+<div class="tx"><s>164545  TX 2029 ~ OH6BL RR73; RU3FM &lt;IC8TEM&gt; -03</s><u class="rxs">SMSG</u></div></div></div>
+      <div class="card">
+        <div class="f2"><div><div class="lb">DX Call</div><div class="in">SP9ABC</div></div><div><div class="lb">Locatore</div><div class="in">KN09 · 1240 km</div></div></div>
+        <div class="txg">
+          <div class="in"><b>Tx1</b>SP9ABC IC8TEM JN70</div><div class="in nx"><b>Tx2</b>SP9ABC IC8TEM -11</div>
+          <div class="in"><b>Tx3</b>SP9ABC IC8TEM R-11</div><div class="in"><b>Tx4</b>SP9ABC IC8TEM RR73</div>
+          <div class="in"><b>Tx5</b>SP9ABC IC8TEM 73</div><div class="in"><b>Tx6</b>CQ IC8TEM JN70</div>
+        </div>
+      </div>
+      <div class="card"><div class="btns">
+        <div class="btn acc">Abilita TX</div><div class="btn red">Ferma TX</div><div class="btn on">Monitor</div><div class="btn">Tune</div>
+        <div class="btn">Log QSO</div><div class="btn">Decodifica</div><div class="btn on">Auto</div><div class="btn">Pulisci</div>
+      </div></div>
+      <div class="card ma"><div class="ph">Multi Answer<span class="st" style="color:var(--accent)">3/3 slot · coda 2 · −4,8 dB/slot</span><div class="tg on"></div></div>
+        <table class="mt">
+          <tr><th>#</th><th>Nominativo</th><th>Hz</th><th>Passo</th><th>Prove</th></tr>
+          <tr><td><span class="sn">1</span></td><td class="m">SP9ABC</td><td>1500</td><td>rapporto</td><td><span class="pr" style="background:#22C55E"></span>1/4</td></tr>
+          <tr><td><span class="sn">2</span></td><td class="m">OH6BL</td><td>2029</td><td>R-08 → RR73</td><td><span class="pr" style="background:#22C55E"></span>1/4</td></tr>
+          <tr><td><span class="sn">3</span></td><td class="m">RU3FM</td><td>2506</td><td>rapporto</td><td><span class="pr" style="background:#E0A010"></span>2/4</td></tr>
+        </table>
+        <div class="sec">CODA</div>
+        <table class="mt">
+          <tr><td class="m">9K2YM</td><td>-20</td><td>1066</td><td>3610 km</td><td><span class="bdg" style="background:#F08060">nuovo DXCC</span></td></tr>
+          <tr><td class="m">R7QQ</td><td>-14</td><td>1326</td><td>2310 km</td><td><span class="bdg" style="background:#1F9BE0">nuovo quadrato</span></td></tr>
+        </table>
+        <div class="mafoot">doppio clic = in coda · Ctrl+doppio clic = slot subito · tasto destro: chiudi, ripeti</div>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><div class="pb"><i style="width:40%"></i></div><b>Ricezione</b><span>FT8 · Deep</span><span>22 decodifiche</span><span class="ml">USB Audio CODEC 1</span></div>
+</div>
+<div class="win" style="left:964px;top:676px;width:950px;height:350px">
+  <div class="tb"><span class="c" style="background:#1F6FD1"></span><b>Spettro · IC-7610</b><div class="wc"><span>–</span><span>□</span><span>✕</span></div></div>
+  <div class="wf"><div class="sc" id="sc2"></div><canvas id="w2" width="948" height="270"></canvas><div class="tk" style="left:452px;background:#1F6FD1">1 SP9ABC · -11 · 1/4</div>
+<div class="tk" style="left:607px;top:44px;background:#139650">2 OH6BL · RR73 · 1/4</div>
+<div class="tk" style="left:748px;top:66px;background:#E0A010">3 RU3FM · -03 · 2/4</div>
+<div class="tq" style="left:320px;top:120px">coda 1 · 9K2YM</div>
+<div class="tq" style="left:397px;top:142px">coda 2 · R7QQ</div></div>
+  <div class="wfc">Bin 4 · Inizio 0 Hz · Media 4 · Tavolozza Blu notte · Guadagno 0<span class="ml">◂ RX 1500 · TX 1500 ▸</span></div>
+</div>
+
+<div class="note">Vista › Compatta: ogni istanza in mezzo schermo 1920×1080, spettro sotto. Menu nel ☰, colore dell'istanza su titolo, bordo e barra di Windows. Multi Answer nella colonna destra (acceso a destra, spento a sinistra), tacche degli slot sullo spettro.</div>
+<div class="task">
+  <i></i><i></i><i></i>
+  <i class="a" style="--k:#E07A10"><span></span>IC-9700</i>
+  <i class="a" style="--k:#E07A10"><span></span>Spettro</i>
+  <i class="a" style="--k:#1F6FD1"><span></span>IC-7610</i>
+  <i class="a" style="--k:#1F6FD1"><span></span>Spettro</i>
+  <i></i><i></i>
+</div>
+
+<script>
+function scale(id){const s=document.getElementById(id);for(let f=500;f<=3000;f+=500){const e=document.createElement('span');e.textContent=f;e.style.left=(f/3200*948-12)+'px';s.appendChild(e)}}
+scale('sc1');scale('sc2');
+let seed=7;function r(){seed=(seed*16807)%2147483647;return seed/2147483647}
+function wf(id,sigs){const c=document.getElementById(id),x=c.getContext('2d'),W=c.width,H=c.height;
+ const img=x.createImageData(W,H);
+ for(let y=0;y<H;y++){const per=Math.floor(y/45);for(let i=0;i<W;i++){let v=r()*0.28;
+  for(const s of sigs){if(s.p!==undefined&&s.p!==per%2)continue;const d=Math.abs(i-s.f/3200*948);if(d<7)v+=s.a*(1-d/7)*(0.7+0.3*r())}
+  v=Math.min(1,v);const k=(y*W+i)*4;img.data[k]=Math.floor(255*Math.max(0,v-0.55)*2.2);img.data[k+1]=Math.floor(180*v);img.data[k+2]=Math.floor(60+190*v);img.data[k+3]=255}}
+ x.putImageData(img,0,0);
+ x.strokeStyle='#22C55E';x.lineWidth=2;x.beginPath();x.moveTo(1500/3200*948,0);x.lineTo(1500/3200*948,H);x.stroke();
+ x.strokeStyle='#EF4444';x.beginPath();x.moveTo(1500/3200*948+4,0);x.lineTo(1500/3200*948+4,H);x.stroke();}
+wf('w1',[{f:303,a:.5,p:0},{f:725,a:.45,p:0},{f:1412,a:.35,p:1},{f:880,a:.3,p:1}]);
+const many=[];for(let i=0;i<34;i++)many.push({f:250+r()*2700,a:.3+r()*.5,p:i%2});
+wf('w2',many);marks();
+function marks(){const x=document.getElementById('w2').getContext('2d'),H=270;
+ [[1500,'#3B82F6'],[2029,'#22C55E'],[2506,'#E0A010']].forEach(([f,c])=>{const p=f/3200*948;x.fillStyle=c+'55';x.fillRect(p-5,0,14,H);x.strokeStyle=c;x.lineWidth=2;x.beginPath();x.moveTo(p-5,0);x.lineTo(p-5,H);x.moveTo(p+9,0);x.lineTo(p+9,H);x.stroke()});
+ x.setLineDash([4,4]);x.strokeStyle='#E5E7EB';x.lineWidth=1;[1066,1326].forEach(f=>{const p=f/3200*948;x.beginPath();x.moveTo(p,0);x.lineTo(p,H);x.stroke()})}
+</script>
+</body></html>
