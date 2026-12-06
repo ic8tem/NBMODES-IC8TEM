@@ -159,6 +159,7 @@ private Q_SLOTS:
   void preferredDialogSizeKeepsPagesUsable ();
   void keyboardFocusRevealsOffscreenControls ();
   void wheelEventsScrollThePage ();
+  void wheelChangesFieldsOnlyAfterClick ();
   void colorsPageOwnsVerticalScrolling ();
 };
 
@@ -615,6 +616,40 @@ void TestConfigurationDialogLayout::wheelEventsScrollThePage ()
   QVERIFY (scroll_bar->value () > scroll_bar->minimum ());
   QCOMPARE (geometryIn (ui.configuration_dialog_button_box, &dialog), button_box_geometry);
 
+}
+
+// IC8TEM-Claude (6/12, V6): senza fuoco la rotella sopra una casella numerica o una tendina fa
+// scorrere la pagina e non cambia il valore; dopo il clic (fuoco) lo cambia come sempre.
+void TestConfigurationDialogLayout::wheelChangesFieldsOnlyAfterClick ()
+{
+  DialogFixture fixture;
+  auto& dialog = fixture.dialog;
+  auto& ui = fixture.ui;
+  ui.configuration_tabs->setCurrentWidget (ui.advanced_tab);
+  showDialog (dialog, {620, 360});
+
+  auto * scroll_area = SettingsDialogLayout::pageScrollArea (ui.advanced_tab);
+  auto * scroll_bar = scroll_area->verticalScrollBar ();
+  QVERIFY (scroll_bar->maximum () > 0);
+  auto * spin = ui.sbNtrials;
+  QCOMPARE (spin->focusPolicy (), Qt::StrongFocus);
+  spin->setRange (0, 1000);
+  spin->setValue (500);
+  scroll_area->ensureWidgetVisible (spin);
+  settleLayouts ();
+  auto const scroll_before = scroll_bar->value ();
+
+  ui.configuration_dialog_button_box->setFocus ();
+  QVERIFY (!spin->hasFocus ());
+  sendWheelEvent (spin, {0, -120});
+  QCOMPARE (spin->value (), 500);                        // niente cambiato per sbaglio
+  QVERIFY (scroll_bar->value () != scroll_before || scroll_bar->value () == scroll_bar->maximum ());
+
+  QApplication::setActiveWindow (&dialog);
+  spin->setFocus (Qt::MouseFocusReason);
+  QTRY_VERIFY (spin->hasFocus ());
+  sendWheelEvent (spin, {0, -120});
+  QVERIFY (spin->value () != 500);                       // con il fuoco la rotella cambia il valore
 }
 
 void TestConfigurationDialogLayout::colorsPageOwnsVerticalScrolling ()

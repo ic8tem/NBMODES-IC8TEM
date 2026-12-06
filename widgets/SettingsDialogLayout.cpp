@@ -1,11 +1,14 @@
 #include "SettingsDialogLayout.hpp"
 
+#include <QAbstractSpinBox>
 #include <QApplication>
+#include <QComboBox>
 #include <QDialog>
 #include <QEvent>
 #include <QFrame>
 #include <QHeaderView>
 #include <QLayout>
+#include <QList>
 #include <QObject>
 #include <QPointer>
 #include <QScrollArea>
@@ -26,6 +29,42 @@ namespace
 {
   char const scroll_area_marker[] = "wsjtxSettingsPageScrollArea";
   char const wheel_forwarder_marker[] = "wsjtxSettingsWheelForwarder";
+  char const field_wheel_guard_marker[] = "nbmSettingsFieldWheelGuard";
+
+  // IC8TEM-Claude (6/12, V6 in REQUISITI: «la rotella cambia caselle numeriche e tendine solo dopo un
+  // clic sul campo (scorrendo la pagina non si cambia niente per sbaglio)»): su una casella numerica o
+  // una tendina senza fuoco la rotella fa scorrere la pagina invece di cambiare il valore. Con il fuoco
+  // (dopo un clic o col Tab) la rotella cambia il valore come sempre.
+  class FieldWheelGuard final : public QObject
+  {
+  public:
+    FieldWheelGuard (QWidget * field, QScrollArea * page)
+      : QObject {field}
+      , page_ {page}
+    {
+      field->setFocusPolicy (Qt::StrongFocus);   // la rotella da sola non da' il fuoco al campo
+      field->installEventFilter (this);
+    }
+
+  protected:
+    bool eventFilter (QObject * watched, QEvent * event) override
+    {
+      if (event->type () == QEvent::Wheel)
+        {
+          auto * field = qobject_cast<QWidget *> (watched);
+          if (field && !field->hasFocus ())
+            {
+              event->ignore ();
+              if (page_) QApplication::sendEvent (page_->viewport (), event);
+              return true;   // il valore non cambia
+            }
+        }
+      return QObject::eventFilter (watched, event);
+    }
+
+  private:
+    QPointer<QScrollArea> page_;
+  };
 
   class WheelEventForwarder final : public QObject
   {
@@ -168,6 +207,21 @@ namespace
     table->setMinimumHeight (header_height + row_height + 2 * table->frameWidth ());
   }
 
+  void guardFieldWheels (QWidget * page)
+  {
+    if (!page) return;
+    auto * scroll_area = findPageScrollArea (page);
+    QList<QWidget *> fields;
+    for (auto * w : page->findChildren<QAbstractSpinBox *> ()) fields << w;
+    for (auto * w : page->findChildren<QComboBox *> ()) fields << w;
+    for (auto * field : fields)
+      {
+        if (field->property (field_wheel_guard_marker).toBool ()) continue;
+        field->setProperty (field_wheel_guard_marker, true);
+        new FieldWheelGuard {field, scroll_area};
+      }
+  }
+
   void forwardWheelEvents (QWidget * source, QScrollArea * target)
   {
     if (!source || !target || source->property (wheel_forwarder_marker).toBool ())
@@ -201,6 +255,21 @@ void SettingsDialogLayout::install (Ui::configuration_dialog const& ui)
   forwardWheelEvents (ui.highlighting_list_view->viewport (),
                       findPageScrollArea (ui.colors_tab));
   ui.configuration_tabs->tabBar ()->setUsesScrollButtons (true);
+  // V6: dopo installPageScrollArea, cosi' ogni campo sa a quale pagina passare la rotella
+  for (auto * page : {
+       ui.general_tab,
+       ui.radio_tab,
+       ui.audio_tab,
+       ui.reporting_tab,
+       ui.frequencies_tab,
+       ui.colors_tab,
+       ui.advanced_tab,
+       ui.alerts_tab,
+       ui.filters_tab,
+       })
+    {
+      guardFieldWheels (page);
+    }
 }
 
 QScrollArea * SettingsDialogLayout::pageScrollArea (QWidget * page)
