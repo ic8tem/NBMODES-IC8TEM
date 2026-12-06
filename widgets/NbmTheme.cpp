@@ -245,21 +245,8 @@ QMainWindow QLineEdit, QDialog QLineEdit, QMainWindow QComboBox, QDialog QComboB
 QMainWindow QCheckBox, QDialog QCheckBox, QMainWindow QRadioButton, QDialog QRadioButton { min-height: 0px; font-size: 8pt; }
 QWidget#nbmHeader QPushButton { padding: 1px 8px; max-height: 19px; }
 )QSS";
-  // IC8TEM-Claude (5/12): scelta dell'operatore nelle Impostazioni (Visualizzazione > Schermo), letta all'avvio
-  static int g_screenSizeMode = 0;
-  void setScreenSizeMode (int mode) {g_screenSizeMode = mode;}
-
-  bool isSmallScreen ()
-  {
-    auto const env = qgetenv ("NBM_SMALL_SCREEN");
-    if (!env.isEmpty ()) return env != "0";
-    if (g_screenSizeMode == 1) return true;
-    if (g_screenSizeMode == 2) return false;
-    auto * s = QGuiApplication::primaryScreen ();
-    if (!s) return false;
-    auto const g = s->geometry ();
-    return g.width () < 1600 || g.height () < 900;
-  }
+  // IC8TEM-Claude (6/12, compilazione 1.4.0): isSmallScreen e setScreenSizeMode stanno in widgets/NbmScreen.cpp,
+  // dentro libwsjt_qt: le usa anche Configuration.cpp, e test_astro (che linka solo libwsjt_qt) non trovava il simbolo
 
   QString themeStyleSheet (QString const& name)
   {

@@ -69,6 +69,7 @@ set (wsjt_qt_CXXSRCS
   Decoder/decodedtext.cpp
   qmap/qmap_decode_record.cpp
   Configuration.cpp
+  widgets/NbmScreen.cpp
   widgets/NbmNotifyPage.cpp
   logbook/logbook.cpp
   logbook/AdifQso.cpp
