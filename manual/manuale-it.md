@@ -453,4 +453,10 @@ NBMODES-IC8TEM è un programma libero (GPL-3.0) di **IC8TEM**, basato su:
 - **VU2CPL** (idee per la base comune);
 - **MadModem** di IZ6NNH (recupero del drift).
 
-Grazie a tutti i radioamatori che provano le versioni di collaudo e mandano i loro registri.
+Un grazie particolare ai **beta tester**:
+
+- **Pierluigi, IK0NHT**
+- **Fabio, IZ7NLJ**
+- **Davide, IU2SLB**
+
+e a tutti i radioamatori che provano le versioni di collaudo e mandano i loro registri.

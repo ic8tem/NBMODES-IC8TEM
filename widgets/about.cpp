@@ -60,6 +60,10 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
     "gli altri SDR tramite SDRangel (F4EXB, GPLv3), programma separato non incluso.<br />"
     "API SDRplay, driver FTDI D3XX e DLL ExtIO non sono inclusi: si installano dai costruttori.<br />"
     "Locatori: G7VRD; CALL3: WSJT-X Improved (DG2YCB), W7GJ, JTDX<br /><br />"
+    // IC8TEM-Claude (6/12, IC8TEM: «nei ringraziamenti i beta tester ik0nht pierluigi, iz7nlj fabio, iu2slb davide»)
+    "<b>Grazie ai beta tester</b><br />"
+    "Pierluigi, IK0NHT &mdash; Fabio, IZ7NLJ &mdash; Davide, IU2SLB<br />"
+    "e a tutti i radioamatori che provano le versioni di collaudo e mandano i loro registri.<br /><br />"
     "NBMODES-IC8TEM e WSJT-X sono distribuiti con la licenza<br />"
     "GNU General Public License versione 3 (GPL) <br /><br />"
     "<a href=" TO_STRING__ (PROJECT_HOMEPAGE) ">"
