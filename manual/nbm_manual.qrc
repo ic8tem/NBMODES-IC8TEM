@@ -2,6 +2,8 @@
 <!-- IC8TEM-Claude (6/12): manuale NBMODES dentro l'eseguibile (Aiuto › Manuale NBMODES).
      File generato da manual/build-manual.sh: non modificarlo a mano. -->
 <qresource prefix="/manual">
+  <file>manual_ca.html</file>
+  <file>NBMODES-manuale-ca.pdf</file>
   <file>manual_de.html</file>
   <file>NBMODES-manuale-de.pdf</file>
   <file>manual_en.html</file>
