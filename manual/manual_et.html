@@ -1,0 +1,1129 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>NBMODES</title>
+<style type="text/css">
+body { font-family: "Segoe UI", "Inter", sans-serif; font-size: 10pt; }
+h1 { font-size: 16pt; color: #1f4e8c; margin-top: 18px; }
+h2 { font-size: 12.5pt; color: #1f4e8c; margin-top: 14px; }
+h3 { font-size: 11pt; color: #333333; }
+p.titolo { font-size: 20pt; font-weight: bold; color: #1f4e8c; margin-bottom: 0px; }
+p.sottotitolo { font-size: 11pt; color: #555555; margin-top: 2px; }
+code { font-family: Consolas, monospace; background-color: #eef2f7; }
+blockquote { background-color: #f3f6fa; margin-left: 10px; margin-right: 10px; }
+table { border-collapse: collapse; }
+th { background-color: #e3eaf3; text-align: left; padding: 3px 6px; }
+td { padding: 3px 6px; }
+div.indice { background-color: #f6f8fb; }
+</style>
+</head>
+<body>
+<a name="inizio"></a>
+<p class="titolo">NBMODES-IC8TEM — Kasutusjuhend</p>
+<p class="sottotitolo">Versioon 1.4.0 · detsember 2026</p>
+<div class="indice">
+<ul>
+<li><a href="#mis-on-nbmodes" id="toc-mis-on-nbmodes"><span
+class="toc-section-number">1</span> Mis on NBMODES</a></li>
+<li><a href="#paigaldamine-ja-esimene-kaivitamine"
+id="toc-paigaldamine-ja-esimene-kaivitamine"><span
+class="toc-section-number">2</span> Paigaldamine ja esimene
+käivitamine</a>
+<ul>
+<li><a href="#paigaldamine" id="toc-paigaldamine"><span
+class="toc-section-number">2.1</span> Paigaldamine</a></li>
+<li><a href="#juhendatud-esimene-kaivitamine"
+id="toc-juhendatud-esimene-kaivitamine"><span
+class="toc-section-number">2.2</span> Juhendatud esimene
+käivitamine</a></li>
+<li><a href="#jaama-profiilid" id="toc-jaama-profiilid"><span
+class="toc-section-number">2.3</span> Jaama profiilid</a></li>
+</ul></li>
+<li><a href="#pohiaken" id="toc-pohiaken"><span
+class="toc-section-number">3</span> Põhiaken</a>
+<ul>
+<li><a href="#akna-alad" id="toc-akna-alad"><span
+class="toc-section-number">3.1</span> Akna alad</a></li>
+<li><a href="#automaatne-paigutus-ja-vaikesed-ekraanid"
+id="toc-automaatne-paigutus-ja-vaikesed-ekraanid"><span
+class="toc-section-number">3.2</span> Automaatne paigutus ja väikesed
+ekraanid</a></li>
+<li><a href="#kaart-olek" id="toc-kaart-olek"><span
+class="toc-section-number">3.3</span> Kaart Olek</a></li>
+<li><a href="#kell-ja-periood" id="toc-kell-ja-periood"><span
+class="toc-section-number">3.4</span> Kell ja periood</a></li>
+<li><a href="#sagedus-klopsud-ja-ratas"
+id="toc-sagedus-klopsud-ja-ratas"><span
+class="toc-section-number">3.5</span> Sagedus: klõpsud ja ratas</a></li>
+</ul></li>
+<li><a href="#seaded" id="toc-seaded"><span
+class="toc-section-number">4</span> Seaded</a>
+<ul>
+<li><a href="#raadio-cat" id="toc-raadio-cat"><span
+class="toc-section-number">4.1</span> Raadio (CAT)</a></li>
+<li><a href="#heli" id="toc-heli"><span
+class="toc-section-number">4.2</span> Heli</a></li>
+<li><a href="#uldine-automaatjarjestus"
+id="toc-uldine-automaatjarjestus"><span
+class="toc-section-number">4.3</span> Üldine: automaatjärjestus</a></li>
+<li><a href="#logi-ja-lotw" id="toc-logi-ja-lotw"><span
+class="toc-section-number">4.4</span> Logi ja LoTW</a></li>
+</ul></li>
+<li><a href="#dekodeerimine" id="toc-dekodeerimine"><span
+class="toc-section-number">5</span> Dekodeerimine</a>
+<ul>
+<li><a href="#ft8-ja-ft4-kolmes-etapis"
+id="toc-ft8-ja-ft4-kolmes-etapis"><span
+class="toc-section-number">5.1</span> FT8 ja FT4 kolmes etapis</a></li>
+<li><a href="#aeglased-arvutid-kandidaatide-loendi-horendamine"
+id="toc-aeglased-arvutid-kandidaatide-loendi-horendamine"><span
+class="toc-section-number">5.2</span> Aeglased arvutid: kandidaatide
+loendi hõrendamine</a></li>
+<li><a href="#triiv-alates-144-mhz" id="toc-triiv-alates-144-mhz"><span
+class="toc-section-number">5.3</span> Triiv (alates 144 MHz)</a></li>
+<li><a href="#a-priori-ap-dekodeeringud-ja-a-priori-filter"
+id="toc-a-priori-ap-dekodeeringud-ja-a-priori-filter"><span
+class="toc-section-number">5.4</span> A priori (AP) dekodeeringud ja a
+priori filter</a></li>
+<li><a href="#mura-ja-haired" id="toc-mura-ja-haired"><span
+class="toc-section-number">5.5</span> Müra ja häired</a></li>
+</ul></li>
+<li><a href="#varvid-teavitused-ja-filtrid"
+id="toc-varvid-teavitused-ja-filtrid"><span
+class="toc-section-number">6</span> Värvid, teavitused ja filtrid</a>
+<ul>
+<li><a href="#ridade-varvid" id="toc-ridade-varvid"><span
+class="toc-section-number">6.1</span> Ridade värvid</a></li>
+<li><a href="#tootatud-sagedusalade-ruhma-jargi"
+id="toc-tootatud-sagedusalade-ruhma-jargi"><span
+class="toc-section-number">6.2</span> Töötatud sagedusalade rühma
+järgi</a></li>
+<li><a href="#teavitused" id="toc-teavitused"><span
+class="toc-section-number">6.3</span> Teavitused</a></li>
+<li><a href="#filtrid" id="toc-filtrid"><span
+class="toc-section-number">6.4</span> Filtrid</a></li>
+</ul></li>
+<li><a href="#qso-pidamine" id="toc-qso-pidamine"><span
+class="toc-section-number">7</span> QSO pidamine</a>
+<ul>
+<li><a href="#topeltklops-ja-esimene-sonum"
+id="toc-topeltklops-ja-esimene-sonum"><span
+class="toc-section-number">7.1</span> Topeltklõps ja esimene
+sõnum</a></li>
+<li><a href="#automaatjarjestus" id="toc-automaatjarjestus"><span
+class="toc-section-number">7.2</span> Automaatjärjestus</a></li>
+<li><a href="#otsitud-ja-dx-ekspeditsioonid"
+id="toc-otsitud-ja-dx-ekspeditsioonid"><span
+class="toc-section-number">7.3</span> Otsitud ja
+DX-ekspeditsioonid</a></li>
+</ul></li>
+<li><a href="#multi-answer" id="toc-multi-answer"><span
+class="toc-section-number">8</span> Multi Answer</a>
+<ul>
+<li><a href="#jarjekord" id="toc-jarjekord"><span
+class="toc-section-number">8.1</span> Järjekord</a></li>
+<li><a href="#samaaegsed-pesad-ja-liitsonumid"
+id="toc-samaaegsed-pesad-ja-liitsonumid"><span
+class="toc-section-number">8.2</span> Samaaegsed pesad ja
+liitsõnumid</a></li>
+<li><a href="#piirangud-ja-lukust-avamine"
+id="toc-piirangud-ja-lukust-avamine"><span
+class="toc-section-number">8.3</span> Piirangud ja lukust
+avamine</a></li>
+<li><a href="#hiline-faas-ja-multi-answer"
+id="toc-hiline-faas-ja-multi-answer"><span
+class="toc-section-number">8.4</span> Hiline faas ja Multi
+Answer</a></li>
+</ul></li>
+<li><a href="#jaht-wp" id="toc-jaht-wp"><span
+class="toc-section-number">9</span> Jaht WP+</a></li>
+<li><a href="#kolmapaevane-ft8-activity"
+id="toc-kolmapaevane-ft8-activity"><span
+class="toc-section-number">10</span> Kolmapäevane FT8 Activity</a></li>
+<li><a href="#meteoorhajumine" id="toc-meteoorhajumine"><span
+class="toc-section-number">11</span> Meteoorhajumine</a>
+<ul>
+<li><a href="#msk144" id="toc-msk144"><span
+class="toc-section-number">11.1</span> MSK144</a></li>
+<li><a href="#ms-ekraan" id="toc-ms-ekraan"><span
+class="toc-section-number">11.2</span> MS-ekraan</a></li>
+<li><a href="#fsk441-jtms-iscat-jt6m-fsk315-ja-mskms"
+id="toc-fsk441-jtms-iscat-jt6m-fsk315-ja-mskms"><span
+class="toc-section-number">11.3</span> FSK441, JTMS, ISCAT, JT6M, FSK315
+ja MSKMS</a></li>
+<li><a href="#kuumad-punktid" id="toc-kuumad-punktid"><span
+class="toc-section-number">11.4</span> Kuumad punktid</a></li>
+</ul></li>
+<li><a href="#eme" id="toc-eme"><span
+class="toc-section-number">12</span> EME</a></li>
+<li><a href="#vhf-tropo-lennukid-vestlus-ja-poordseade"
+id="toc-vhf-tropo-lennukid-vestlus-ja-poordseade"><span
+class="toc-section-number">13</span> VHF: tropo, lennukid, vestlus ja
+pöördseade</a>
+<ul>
+<li><a href="#aircraft-scatter" id="toc-aircraft-scatter"><span
+class="toc-section-number">13.1</span> Aircraft scatter</a></li>
+<li><a href="#kst-vestlus" id="toc-kst-vestlus"><span
+class="toc-section-number">13.2</span> KST vestlus</a></li>
+<li><a href="#dx-klaster" id="toc-dx-klaster"><span
+class="toc-section-number">13.3</span> DX-klaster</a></li>
+<li><a href="#kes-mind-kuuleb-ja-tropoes-hoiatus"
+id="toc-kes-mind-kuuleb-ja-tropoes-hoiatus"><span
+class="toc-section-number">13.4</span> Kes mind kuuleb ja tropo/Es
+hoiatus</a></li>
+<li><a href="#poordseade" id="toc-poordseade"><span
+class="toc-section-number">13.5</span> Pöördseade</a></li>
+</ul></li>
+<li><a href="#satelliidid-ja-crossband"
+id="toc-satelliidid-ja-crossband"><span
+class="toc-section-number">14</span> Satelliidid ja crossband</a></li>
+<li><a href="#sdr-ja-lairiba-kuulamine"
+id="toc-sdr-ja-lairiba-kuulamine"><span
+class="toc-section-number">15</span> SDR ja lairiba kuulamine</a>
+<ul>
+<li><a href="#sdr-allikad" id="toc-sdr-allikad"><span
+class="toc-section-number">15.1</span> SDR-allikad</a></li>
+<li><a href="#hf-lairiba-kuulamine" id="toc-hf-lairiba-kuulamine"><span
+class="toc-section-number">15.2</span> HF lairiba kuulamine</a></li>
+</ul></li>
+<li><a href="#logi-ja-vorguteenused"
+id="toc-logi-ja-vorguteenused"><span
+class="toc-section-number">16</span> Logi ja võrguteenused</a></li>
+<li><a href="#kontrollitooriistad" id="toc-kontrollitooriistad"><span
+class="toc-section-number">17</span> Kontrollitööriistad</a>
+<ul>
+<li><a href="#uksikasjalik-logi" id="toc-uksikasjalik-logi"><span
+class="toc-section-number">17.1</span> Üksikasjalik logi</a></li>
+<li><a href="#teata-probleemist" id="toc-teata-probleemist"><span
+class="toc-section-number">17.2</span> Teata probleemist</a></li>
+<li><a href="#ressursid" id="toc-ressursid"><span
+class="toc-section-number">17.3</span> Ressursid</a></li>
+<li><a href="#automaatsed-uuendused"
+id="toc-automaatsed-uuendused"><span
+class="toc-section-number">17.4</span> Automaatsed uuendused</a></li>
+<li><a href="#ft8-dekooderite-vordlustest"
+id="toc-ft8-dekooderite-vordlustest"><span
+class="toc-section-number">17.5</span> FT8 dekooderite
+võrdlustest</a></li>
+<li><a href="#jtdx-paralleelselt" id="toc-jtdx-paralleelselt"><span
+class="toc-section-number">17.6</span> JTDX paralleelselt</a></li>
+</ul></li>
+<li><a href="#levinud-probleemid" id="toc-levinud-probleemid"><span
+class="toc-section-number">18</span> Levinud probleemid</a></li>
+<li><a href="#kasulikud-kiirklahvid"
+id="toc-kasulikud-kiirklahvid"><span
+class="toc-section-number">19</span> Kasulikud kiirklahvid</a></li>
+<li><a href="#tanusonad" id="toc-tanusonad"><span
+class="toc-section-number">20</span> Tänusõnad</a></li>
+</ul>
+</div>
+<h1 id="mis-on-nbmodes"><a name="mis-on-nbmodes"></a><span class="header-section-number">1</span> Mis
+on NBMODES</h1>
+<p>NBMODES-IC8TEM on raadioamatööride digitaalsete režiimide programm.
+See põhineb <strong>WSJT-X 3.3.0-beta8</strong>-l (K1JT ja WSJT
+meeskond) ning säilitab kõik selle režiimid ja dekooderid. Lisatud on
+funktsioonid <strong>JTDX</strong>-ist ja <strong>MSHV</strong>-st
+(LZ2HV) ning teised, mis on kirjutatud spetsiaalselt VHF-i,
+meteoorhajumise, EME ja HF DX-töö jaoks.</p>
+<p>Programm on mõeldud <strong>ka vanadele arvutitele</strong>: piisab
+Windows 7-st, 4 GB RAM-ist ja 2 tuumast. Iga raske funktsioon kohandub
+arvuti võimsusega ning RAM-i ja CPU kasutust näeb menüüst <strong>Abi ›
+Ressursid (RAM ja CPU)…</strong>.</p>
+<p>Lühidalt saad WSJT-X-iga võrreldes:</p>
+<ul>
+<li>ümberkujundatud põhiakna, paremal käsuveeru ja väikeste ekraanide
+jaoks automaatsed paigutused;</li>
+<li>FT8/FT4 <strong>hilise faasi</strong>, mis loeb iga perioodi teiste
+dekooderitega uuesti ja taastab kõige nõrgemad signaalid;</li>
+<li>MSHV <strong>Multi Answer</strong>-i (mitu QSO-d korraga,
+liitsõnumid) ja <strong>Jaht WP+</strong>;</li>
+<li>MSHV meteoorhajumise režiimid (FSK441, JTMS, ISCAT, JT6M) ja
+<strong>MS-ekraani</strong> pingide jaoks;</li>
+<li>KST vestluse, DX-klastri, aircraft scatteri, EME akna, pöördseadme,
+tropo/Es avanemise hoiatused;</li>
+<li>SDR-allikad (SDRplay, TCI I/Q, ExtIO, rtl_tcp, SDRangel) ja HF-i
+<strong>lairiba kuulamise</strong>;</li>
+<li><strong>a priori filtri</strong>, mis hoiab kahtlased AP
+dekodeeringud kinni, kuni need on kinnitatud;</li>
+<li>vaiksed uuendused, üksikasjaliku logi ja nupu probleemidest
+teatamiseks.</li>
+</ul>
+<p>See juhend avaneb ka programmis: <strong>Abi › NBMODES-i
+juhend…</strong> näitab akent klõpsatava sisukorra, otsingu (Ctrl+F) ja
+printimiseks mõeldud nupuga <strong>Ava PDF</strong>.</p>
+<blockquote>
+<p><strong>Nimedest.</strong> Selles juhendis on käsud kirjutatud nii,
+nagu need eesti keeles paistavad: <em>Menüü › Alammenüü › Kirje</em>.
+Teises keeles nimed muutuvad, aga asukoht jääb samaks.</p>
+</blockquote>
+<h1 id="paigaldamine-ja-esimene-kaivitamine"><a name="paigaldamine-ja-esimene-kaivitamine"></a><span
+class="header-section-number">2</span> Paigaldamine ja esimene
+käivitamine</h1>
+<h2 id="paigaldamine"><a name="paigaldamine"></a><span class="header-section-number">2.1</span>
+Paigaldamine</h2>
+<ol style="list-style-type: decimal">
+<li>Käivita paigaldusprogramm <code>NBMODES-IC8TEM-…-win64.exe</code> ja
+järgi samme. NBMODES paigaldub WSJT-X-i ja JTDX-i kõrvale neid
+puutumata: kaustad, seaded ja logid on eraldi.</li>
+<li>Paigaldusprogramm ei sisalda SDRplay API-t ega ExtIO jaoks vajalikku
+Icomi DLL-i: vajadusel laadi need alla tootjate saitidelt.</li>
+<li>Esimesel käivitamisel töötab <strong>automaatne
+vastuvõtutest</strong>: see kontrollib heli, CAT-i, dekoodrit
+test-WAV-failidel, kaustu ja võrku ning kirjutab tulemuse üksikasjalikku
+logisse (read <code>COLLAUDO</code>). See ei saada kunagi.</li>
+</ol>
+<h2 id="juhendatud-esimene-kaivitamine"><a name="juhendatud-esimene-kaivitamine"></a><span
+class="header-section-number">2.2</span> Juhendatud esimene
+käivitamine</h2>
+<p>Esimesel käivitamisel pakub aken samm-sammult:</p>
+<ul>
+<li><strong>seadete importimist</strong> WSJT-X-ist, JTDX-ist või
+MSHV-st (<strong>Fail › Impordi seaded WSJT-X / JTDX /
+MSHV-st…</strong>). Teiste programmide faile ainult loetakse: näed
+eelvaadet ja seaded jõustuvad, kui vajutad OK;</li>
+<li><strong>logi importimist</strong> QLogist, Log4OM-ist, CQRLOG-ist
+või ADIF-failist (<strong>Fail › Logi › Impordi QSO-d</strong>). Algset
+logi ei muudeta kunagi;</li>
+<li><strong>kutsungi, lokaatori ja helikaardi</strong> kontrolli. Kui
+helikaart puudub, ütleb hoiatus seda kohe.</li>
+</ul>
+<p>Kõige uuesti tegemiseks kasuta <strong>Fail › Juhendatud
+ümberseadistamine…</strong>, mis läbib samad sammud.</p>
+<h2 id="jaama-profiilid"><a name="jaama-profiilid"></a><span class="header-section-number">2.3</span>
+Jaama profiilid</h2>
+<p>Kui kasutad mitut raadiot või jaama, on iga WSJT-X konfiguratsioon
+<strong>profiil</strong>. Menüüriba menüü <strong>Profiilid</strong>
+loetleb need: aktiivne on märgitud, teised aktiveeritakse ühe klõpsuga
+(raadio, heli ja kõik profiili seaded muutuvad koos).</p>
+<h1 id="pohiaken"><a name="pohiaken"></a><span class="header-section-number">3</span>
+Põhiaken</h1>
+<h2 id="akna-alad"><a name="akna-alad"></a><span class="header-section-number">3.1</span> Akna
+alad</h2>
+<ul>
+<li><strong>Sagedusala tegevus</strong> (vasakul): kõik perioodi
+dekodeeringud.</li>
+<li><strong>Rx sagedus</strong>: sinu vastuvõtusageduse ja käimasoleva
+QSO read.</li>
+<li><strong>Käsukaart</strong>: sõnumid Tx1–Tx6, sagedus, kell, suured
+nupud (Luba Tx, Peata Tx, Monitor, Häälesta), RX ja TX helitugevus.</li>
+<li><strong>Parem veerg</strong>: kokkuvolditavad kaardid
+<strong>Olek</strong>, <strong>Järjekorrad ja loendid</strong>,
+<strong>Dekodeeri</strong>, FT8 Activity ja Filtrid. Lohista serval
+olevat riba, et seda laiendada või kitsendada; topeltklõps taastab
+automaatse laiuse.</li>
+<li><strong>Režiimi- ja sagedusalanupud</strong>: üleval või paremal
+veerus (<strong>Vaade › Sagedusalad ja režiimid paremal</strong>).
+Menüüga <strong>Vaade › Režiimi- ja lainealanupud…</strong> valid,
+milliseid nuppe näidata.</li>
+</ul>
+<h2 id="automaatne-paigutus-ja-vaikesed-ekraanid"><a name="automaatne-paigutus-ja-vaikesed-ekraanid"></a><span
+class="header-section-number">3.2</span> Automaatne paigutus ja väikesed
+ekraanid</h2>
+<p><strong>Vaade › Põhiakna paigutus</strong> pakub kolme valikut:</p>
+<ul>
+<li><strong>Automaatne</strong>: NBMODES valib paigutuse akna laiuse ja
+kõrguse järgi;</li>
+<li><strong>Sagedusala tegevus täiskõrguses</strong>: dekodeeringud
+vasakul täiskõrguses, käsud paremal;</li>
+<li><strong>Klassikaline</strong>: WSJT-X paigutus.</li>
+</ul>
+<p>Kui valitud paigutus aknasse ei mahu, kasutab NBMODES lähimat, mis
+mahub, ja kirjutab selle logisse (rida «Disposizione finestra»).</p>
+<h3 id="kompaktne-vaade-kaks-nbmodes-i-korvuti"><a name="kompaktne-vaade-kaks-nbmodes-i-korvuti"></a><span
+class="header-section-number">3.2.1</span> Kompaktne vaade (kaks
+NBMODES-i kõrvuti)</h3>
+<p><strong>Vaade › Kompaktne vaade</strong> (Ctrl+Shift+P) on mõeldud
+kahe NBMODES-i kõrvuti hoidmiseks 1920×1080 ekraanil, näiteks üks iga
+raadio jaoks. Menüüriba ja nuppude asemel on üks rida:</p>
+<ul>
+<li><strong>☰</strong> avab kõik menüüd (ka Ctrl+Shift+M);</li>
+<li><strong>eksemplari nimi</strong> (antud võtmega <code>-r</code>,
+näiteks <code>nbmodes.exe -r "IC-9700"</code>) selle värvis; värv on ka
+rea ülemine serv ja seda muudetakse menüüs <strong>Vaade › Eksemplari
+värv…</strong>;</li>
+<li>ripploendid <strong>Sagedusala</strong> ja <strong>Režiim</strong>,
+siis sagedus, UTC aeg, TX periood, helitase ja CAT olek.</li>
+</ul>
+<p>Sagedusala tegevus võtab vasakul kogu kõrguse; paremale jäävad Rx
+sagedus, käsukaart ja selle all <strong>Multi Answer</strong> (väljas:
+väike kaart nupuga <strong>Lülita sisse</strong>). Kaardid Olek,
+Järjekorrad ja loendid ning Dekodeeri, legend ja nupud kaovad. WSPR-is
+kaardiveerg jääb. Täisaknasse naasmiseks vajuta uuesti Ctrl+Shift+P.</p>
+<p>Ekraanidel, mis on väiksemad kui 1600×900, on menüüs <strong>Seaded ›
+Üldine › Ekraan</strong> kirje <strong>Väike ekraan</strong>: õhemad
+nupud ja väljad ning font MS Shell Dlg 2 suurusega 8 punkti. Valikuga
+<strong>Automaatne</strong> otsustab programm käivitamisel.</p>
+<h2 id="kaart-olek"><a name="kaart-olek"></a><span class="header-section-number">3.3</span> Kaart
+Olek</h2>
+<p>Kaart <strong>Olek</strong> näitab ruudustikus: raadio ja CAT, TX,
+võimsus ja SWR, praegune tegevus, viimane saade, Doppler, võrk, heli,
+RAM-i ja CPU kasutus. Kui raadio ei vasta, kui heli puudub üle 10
+sekundi või kui CAT kaotab vastuseid, ilmub hoiatus siia, mitte
+hüpikaknasse.</p>
+<h2 id="kell-ja-periood"><a name="kell-ja-periood"></a><span class="header-section-number">3.4</span>
+Kell ja periood</h2>
+<ul>
+<li>Suur <strong>UTC kell</strong> näitab ka erinevust NTP-serverist
+(vaikimisi <code>pool.ntp.org</code>, muudetakse paremklõpsuga). Üle
+±0,5 s muutub see punaseks.</li>
+<li><strong>Perioodiriba</strong> on sinu perioodis roheline, vastuvõtul
+hall ja saatmisel punane.</li>
+<li>Kast <strong>TX 15/45</strong> (või 00/30) ütleb, millises
+minutipoolel sa saadad.</li>
+</ul>
+<h2 id="sagedus-klopsud-ja-ratas"><a name="sagedus-klopsud-ja-ratas"></a><span
+class="header-section-number">3.5</span> Sagedus: klõpsud ja ratas</h2>
+<p>Sagedusel (QRG) saad:</p>
+<ul>
+<li><strong>vasakklõpsuga numbril</strong> seda vähendada ja
+<strong>paremklõpsuga</strong> suurendada, nagu JTDX-is;</li>
+<li>kasutada hiire <strong>ratast</strong> klõpsamata: numbri kohal
+muudab see seda numbrit, mujal liigutab ±1 kHz. Sagedus läheb raadiole
+150 ms pärast viimast sammu. Saatmise ajal ratas ei tee midagi.</li>
+</ul>
+<h1 id="seaded"><a name="seaded"></a><span class="header-section-number">4</span> Seaded</h1>
+<p>Ava need menüüga <strong>Fail › Seaded…</strong> või klahviga
+<strong>F2</strong>. Kui avad need vastuvõtu ajal, ootab avamine
+perioodi lõppu: dekodeeringuid ei kao. Väikestel ekraanidel jääb aken
+ekraanile ja iga lehte saab kerida.</p>
+<blockquote>
+<p><strong>Ratas väljadel.</strong> Arvuväli või ripploend muudab
+väärtust rattaga <strong>alles pärast väljale klõpsamist</strong>. Ilma
+klõpsuta kerib ratas lehte: midagi ei muutu kogemata.</p>
+</blockquote>
+<h2 id="raadio-cat"><a name="raadio-cat"></a><span class="header-section-number">4.1</span>
+Raadio (CAT)</h2>
+<ul>
+<li>Vali raadio, port ja kiirus nagu WSJT-X-is. SDR-raadiote jaoks on
+<strong>TCI</strong> (ExpertSDR, SunSDR ja ühilduvad), RX ja TX heli üle
+TCI ilma taaskäivituseta.</li>
+<li><strong>CAT-otsing</strong>: kui sa ei tea, milliseid seadeid
+kasutada, proovib automaatne otsing porti, kiirust, kättlust ja RTS-i.
+See ei saada kunagi. Käivitub ka raadio veaaknast.</li>
+<li><strong>Split</strong>: «Rig» või «Fake It». Kui ExpertSDR lülitab
+spliti ise uuesti sisse, lülitab NBMODES selle jälle välja.</li>
+<li><strong>Transverteri nihked</strong>: menüüs <strong>Seaded ›
+Sagedused</strong>, iga sagedusala jaoks eraldi RX ja TX nihkega (veerg
+<em>Offset TX</em>; tühi = sama mis RX).</li>
+<li>Kui <strong>raadio lükkab sagedusala tagasi</strong> (näiteks 144
+MHz ainult HF-raadiol), ilmub kohe hoiatus ja sagedus jääb
+muudetavaks.</li>
+<li><strong>Üksikud CI-V vead</strong> (IC-7300 ja sarnased): Hamlib
+proovib kolm korda, enne kui juhtimise sulgeb. Soovitus: <em>CI-V
+Transceive</em> väljas ja samal CI-V pordil pole teist programmi.</li>
+</ul>
+<h3 id="mitu-programmi-samal-raadiol"><a name="mitu-programmi-samal-raadiol"></a><span
+class="header-section-number">4.1.1</span> Mitu programmi samal
+raadiol</h3>
+<p>NBMODES pakub teistele programmidele
+<strong>rigctld-serverit</strong> (127.0.0.1:4532) ja
+<strong>TCI-serverit</strong> (ws://127.0.0.1:41001): <strong>Tööriistad
+› Serverid teistele programmidele</strong>. See on parem kui pordijagur:
+kui NBMODES näeb oma CAT-pordil teisele programmile mõeldud vastuseid,
+ütleb ta seda kaardil Olek («CAT: missing replies»).</p>
+<h2 id="heli"><a name="heli"></a><span class="header-section-number">4.2</span> Heli</h2>
+<p>Nagu WSJT-X-is. Lisaks on kaardil Olek sisendtaseme näidik ja see
+annab teada heli puudumisest. Helitugevused <strong>Vol RX</strong> ja
+<strong>Vol TX</strong> on suurte nuppude reas; dB väärtuse saab käsitsi
+sisestada.</p>
+<h2 id="uldine-automaatjarjestus"><a name="uldine-automaatjarjestus"></a><span
+class="header-section-number">4.3</span> Üldine: automaatjärjestus</h2>
+<ul>
+<li><strong>TX valvekoer</strong>: sekkumiseta saatmise minutid, mille
+järel TX peatub. Sama väärtus on ka põhiaknas.</li>
+<li><strong>Kordusi, siis CQ</strong>: mitme vastuseta sama sõnumi
+saatmise järel naaseb programm CQ juurde (vaikimisi 4, 0 = mitte
+kunagi). Kehtib, kui <em>Auto Seq</em> on sees, mitte Multi Answeri,
+Fox/Houndi ja võistluste puhul.</li>
+<li><strong>MS: loobu pärast</strong>: meteoorhajumise juhuslikes
+QSO-des (MSK144, FSK441, JTMS, ISCAT, JT6M), kui Auto on sees, mitme
+minuti järel ilma kutsutava jaama pingita naaseb programm CQ juurde
+(vaikimisi 10, 0 = mitte kunagi).</li>
+<li><strong>Logi filtreerimine</strong> (jaama andmete all): «Kasuta
+praegust kutsungit» ja «Filtreeri logi alates kuupäevast/kellaajast».
+Need tagavad, et «varem töötatuks» loetakse ainult õiged QSO-d.</li>
+</ul>
+<h2 id="logi-ja-lotw"><a name="logi-ja-lotw"></a><span class="header-section-number">4.4</span>
+Logi ja LoTW</h2>
+<p>LoTW kasutajad: kutsung loetakse LoTW kasutajaks, kui see laadis üles
+vähem kui N päeva tagasi <strong>või</strong> pärast valitud kuupäeva.
+LoTW märk rea lõpus lülitatakse sisse menüüs <strong>Vaade ›
+Välimus</strong>.</p>
+<h1 id="dekodeerimine"><a name="dekodeerimine"></a><span class="header-section-number">5</span>
+Dekodeerimine</h1>
+<h2 id="ft8-ja-ft4-kolmes-etapis"><a name="ft8-ja-ft4-kolmes-etapis"></a><span
+class="header-section-number">5.1</span> FT8 ja FT4 kolmes etapis</h2>
+<p>NBMODES dekodeerib iga FT8 perioodi kolmel hetkel:</p>
+<ol style="list-style-type: decimal">
+<li><strong>varajased dekodeeringud</strong> umbes 11,8 ja 13,5 s
+juures, et tugevaid signaale kohe näha;</li>
+<li><strong>lõplik dekodeerimine</strong> umbes 14,7 s juures, mis juhib
+automaatjärjestust;</li>
+<li><strong>hiline faas</strong> (<em>Dekodeeri › FT8/FT4 hiline faas
+(3. dekodeerimine: beta8, MSHV, Decodium)</em>): järgmise perioodi ajal,
+eraldi protsessis, loevad sama heli uuesti beta8 dekooder, MSHV ja
+Decodium. Nii leitud ridadel on märkuste veerus <strong>(L)</strong> ja
+need läbivad valedekodeeringute filtri (vorming, ALLCALL7/CALL3, viimase
+tunni jooksul kuuldud kutsungid).</li>
+</ol>
+<p>Hiline faas on <strong>automaatne</strong>: see lülitub ise välja,
+kui lõplik dekodeerimine jõuab hilja või arvuti on piiril, ja lülitub
+uuesti sisse, kui kõik on taas õigel ajal. Logi read
+<code>FASE TARDIVA</code> räägivad, mida see tegi. Testides andis see
+FT8-s umbes 4% rohkem ridu.</p>
+<p>Hiliseid ridu saab klõpsata nagu teisi. Kui hiline rida on vastus
+sulle ja jõuab <strong>3 sekundi jooksul</strong> perioodi algusest
+(FT4-s 1,8 s), vastab Multi Answer kohe samas perioodis.</p>
+<blockquote>
+<p>Windows 7-l Decodium ei käivitu (vajab Qt6): hiline faas jätkab beta8
+ja MSHV-ga.</p>
+</blockquote>
+<h2 id="aeglased-arvutid-kandidaatide-loendi-horendamine"><a name="aeglased-arvutid-kandidaatide-loendi-horendamine"></a><span
+class="header-section-number">5.2</span> Aeglased arvutid: kandidaatide
+loendi hõrendamine</h2>
+<p>Kui dekodeerimine ei jõua järele, kergendab NBMODES seda astmeliselt
+(<strong>Dekodeeri › Arvuti jõudlus</strong>):</p>
+<ol style="list-style-type: decimal">
+<li>kõigepealt vähendab FT8 kandidaate 60, 40 ja 25 protsendini, ridu
+kaotamata;</li>
+<li>siis alandab tundlikkust ja tsükleid, ainult kui veel vaja.</li>
+</ol>
+<p>Valikuga <strong>Kandidaatide loendi hõrendamine (FT8):
+Automaatne</strong> teeb see kõik ise; seda saab ka fikseerida või välja
+lülitada. Logi read <code>NBM decode load level</code> ütlevad, millisel
+astmel oled.</p>
+<h2 id="triiv-alates-144-mhz"><a name="triiv-alates-144-mhz"></a><span
+class="header-section-number">5.3</span> Triiv (alates 144 MHz)</h2>
+<p>VHF-il ja kõrgematel sagedusaladel, kui DX-i (või sinu RX-sageduse
+lähedast signaali) ei dekodeerita, otsib NBMODES <strong>lineaarset
+triivi</strong> kuni ±5 Hz/s (reguleeritav ±2 kuni ±6 vahekaardil
+Dekodeeri), parandab selle ja proovib uuesti. Nii taastatud read lõpevad
+tähega <strong>d</strong>. IZ6NNH MadModem meetod.</p>
+<h2 id="a-priori-ap-dekodeeringud-ja-a-priori-filter"><a name="a-priori-ap-dekodeeringud-ja-a-priori-filter"></a><span
+class="header-section-number">5.4</span> A priori (AP) dekodeeringud ja
+a priori filter</h2>
+<p>A priori dekodeeringud (märgistusega a1…a9, q1…q3) on kõige nõrgemad,
+aga ka kõige suurema veariskiga. <strong>A priori filter</strong>
+(<strong>Vaade › A priori võrdlustest</strong>):</p>
+<ul>
+<li>hoiab kinni lävest nõrgemad AP dekodeeringud (vaikimisi −22 dB) ja
+kirjutab need ainult faili ALL.TXT;</li>
+<li>näitab neid märgiga <strong>[PSK]</strong>, kui saatja on viimase 5
+minuti jooksul PSK Reporteris aktiivne, või <strong>[RIP]</strong>, kui
+sama sõnum tuleb hilisemas perioodis tagasi;</li>
+<li><strong>näitab alati kohe</strong> sõnumeid sulle jaamalt, kellega
+oled QSO-s.</li>
+</ul>
+<p>Alates 50 MHz on filter vaikimisi väljas (kast «Ka alates 50 MHz»).
+Võrdlustesti aken näitab statistikat ja lubab kinnihoitud ridu käsitsi
+näidata (märk <strong>[MAN]</strong>, ei lähe kunagi
+automaatjärjestusse) või usaldada saatjat seansi lõpuni.</p>
+<h2 id="mura-ja-haired"><a name="mura-ja-haired"></a><span class="header-section-number">5.5</span>
+Müra ja häired</h2>
+<ul>
+<li><strong>NB2</strong> (FT8, «koos ja ilma»): üks läbimine
+mürasummutiga ja üks ilma.</li>
+<li><strong>AGC −60 dB</strong>: kui raadio ei luba AGC-d CAT-i kaudu
+muuta, on olemas sagedusalade kaupa reguleeritav tarkvaraline RX
+sumbumine.</li>
+</ul>
+<h1 id="varvid-teavitused-ja-filtrid"><a name="varvid-teavitused-ja-filtrid"></a><span
+class="header-section-number">6</span> Värvid, teavitused ja
+filtrid</h1>
+<h2 id="ridade-varvid"><a name="ridade-varvid"></a><span class="header-section-number">6.1</span>
+Ridade värvid</h2>
+<p>Värvid on nagu JTDX-is: <strong>värv kehtib alati kogu
+reale</strong>.</p>
+<ul>
+<li><strong>Tekst</strong> ütleb sõnumi tüübi: CQ must, sõnumid sulle
+punased ja paksus kirjas, sinu DX-i read teistega hallid.</li>
+<li><strong>Taust</strong> ütleb, mis on uut: DXCC, ruut, prefiks,
+kutsung, ka «sagedusalal» või «sagedusalade rühmas».</li>
+<li><strong>Varem töötatud</strong>: läbi kriipsutatud.</li>
+<li>Värve kasutatakse ainult töötamist väärivate ridade jaoks (CQ, 73,
+kes sind kutsub), et vältida «harlekiini» efekti.</li>
+</ul>
+<p>Prioriteetide järjekorda ja värve muudetakse menüüs <strong>Seaded ›
+Värvid</strong>, kõigile sagedusaladele või rühmade kaupa (HF, VHF, UHF,
+Up).</p>
+<h2 id="tootatud-sagedusalade-ruhma-jargi"><a name="tootatud-sagedusalade-ruhma-jargi"></a><span
+class="header-section-number">6.2</span> Töötatud sagedusalade rühma
+järgi</h2>
+<p>Kaardil Filtrid <strong>«Töötatud = kogu sagedusalade rühm»</strong>:
+rühma ühel sagedusalal töötatud kutsung (HF 1,8–28 MHz või alates 50
+MHz) loetakse töötatuks kõigil. Alates 50 MHz jääb uus DXCC või ruut
+sagedusalal endiselt töötamiseks.</p>
+<h2 id="teavitused"><a name="teavitused"></a><span class="header-section-number">6.3</span>
+Teavitused</h2>
+<p><strong>Seaded › Teavitused</strong> sisaldab nelja JTDX-i kirjet:
+muud standardsõnumid, RR73/73, ümberpööratud tekst ja taust ning
+<strong>märgid</strong> (punane/sinine, peida AP-märk).
+<strong>Helihoiatused</strong> on meelega välja lülitatud.</p>
+<h2 id="filtrid"><a name="filtrid"></a><span class="header-section-number">6.4</span>
+Filtrid</h2>
+<ul>
+<li><strong>Tööriistad › Filtrid: DXCC, ruudud, kontinendid…</strong>:
+kontinendid nuppudena, näidatavad või peidetavad DXCC-d ja ruudud,
+«ainult uued» ning nupp <strong>peida minu kontinent</strong> (võetud
+sinu kutsungist, nagu JTDX-is). Välja filtreeritud read jäävad faili
+ALL.TXT; <strong>sulle mõeldud read pääsevad alati läbi</strong>.</li>
+<li><strong>Sõnumifiltrid</strong> (nagu JTDX-is): peidavad vaba teksti,
+võistlus- ja telemeetriasõnumid.</li>
+<li><strong>Ainult LoTW jaamad</strong> ja <strong>Peida jaamad, mis ei
+kasuta LoTW-d</strong>.</li>
+<li><strong>UDP-filtrid</strong>: JTAlertile, GridTrackerile ja
+sarnastele lähevad ainult CQ-d ja sõnumid sulle, mitte kunagi ebakindlad
+dekodeeringud.</li>
+</ul>
+<h1 id="qso-pidamine"><a name="qso-pidamine"></a><span class="header-section-number">7</span> QSO
+pidamine</h1>
+<h2 id="topeltklops-ja-esimene-sonum"><a name="topeltklops-ja-esimene-sonum"></a><span
+class="header-section-number">7.1</span> Topeltklõps ja esimene
+sõnum</h2>
+<p><strong>Topeltklõps</strong> dekodeeringul valmistab QSO ette. Saad
+valida, kas alustada <strong>Tx1</strong>-ga (kutsungid ja lokaator) või
+kohe <strong>raportiga</strong> (Tx2). <strong>Paremklõpsuga</strong>
+real valid ainult selle QSO jaoks «Kutsu lokaatoriga (Tx1)» või «Kutsu
+raportiga (Tx2)».</p>
+<p>Liit- või mittestandardsete kutsungitega on Tx1 kohustuslik.
+Fox/Houndis otsustab topeltklõps; kui Multi Answer on sees, lisab
+topeltklõps jaama järjekorda.</p>
+<h2 id="automaatjarjestus"><a name="automaatjarjestus"></a><span
+class="header-section-number">7.2</span> Automaatjärjestus</h2>
+<ul>
+<li>Töötab nagu WSJT-X-is, lisaks JTDX-i reegel: kui kutsutav jaam ei
+vasta ja vastab jaam, keda kutsusid viimase 2 minuti jooksul,
+<strong>järgib automaatjärjestus teda</strong> (logis read
+<code>W2</code>). Ei kehti piludega Multi Answeri puhul.</li>
+<li>TX ei alga, kui on liiga hilja: FT8-s 4,5 s jooksul perioodi
+algusest, FT4-s 1,8 s jooksul. Pärast seda ei saaks kärbitud sõnumit
+enam dekodeerida.</li>
+<li>QSO logitakse nagu WSJT-X-is. Multi Answeriga ei logita sama
+kutsungit 10 minuti jooksul kaks korda.</li>
+</ul>
+<h2 id="otsitud-ja-dx-ekspeditsioonid"><a name="otsitud-ja-dx-ekspeditsioonid"></a><span
+class="header-section-number">7.3</span> Otsitud ja
+DX-ekspeditsioonid</h2>
+<p><strong>Lisad › FT8/FT4 › Otsitud (WP) ja DX-ekspeditsioonide
+loendid…</strong>: kutsungid, prefiksid (<code>*</code>-ga), DXCC
+üksused ja lokaatorid. Sobivad read saavad oma värvi. Kui logid QSO
+otsitud jaamaga, eemaldatakse see loendist ise.</p>
+<h1 id="multi-answer"><a name="multi-answer"></a><span class="header-section-number">8</span> Multi
+Answer</h1>
+<p><strong>Multi Answer</strong> (LZ2HV MSHV-st) vastab mitmele jaamale:
+üksteise järel või koos <strong>samaaegsetes pesades</strong>, nagu
+WSJT-X-i Fox. Lülita see sisse menüüga <strong>Lisad › FT8/FT4 › Multi
+Answer</strong>; suvandid on menüüs <strong>Multi Answer
+suvandid…</strong>.</p>
+<h2 id="jarjekord"><a name="jarjekord"></a><span class="header-section-number">8.1</span>
+Järjekord</h2>
+<p>Sind kutsuvad jaamad lähevad järjekorda, mis on järjestatud nii:</p>
+<ol style="list-style-type: decimal">
+<li>jaamad valikuga <strong>«Vasta kohe»</strong> (paremklõps
+real);</li>
+<li>jaamad <strong>QSO keskel</strong> (on sulle juba saatnud R+raporti
+või RRR);</li>
+<li>siis sinu valiku järgi: uudsused (DXCC, ruut), kõige kaugemad, kõige
+tugevamad või saabumise järjekord.</li>
+</ol>
+<p>Juba töötatud jaamad jäetakse vahele. Topeltklõps real = järjekorda;
+Ctrl+klõps = eemalda. Kui klõpsad jaamal, kes sind ei kutsunud, algab
+QSO Tx1-st.</p>
+<h2 id="samaaegsed-pesad-ja-liitsonumid"><a name="samaaegsed-pesad-ja-liitsonumid"></a><span
+class="header-section-number">8.2</span> Samaaegsed pesad ja
+liitsõnumid</h2>
+<ul>
+<li>Mitme pesaga liidetakse signaalid 60 Hz vahega, nagu Foxis. Kahele
+jaamale vastatakse koos liitsõnumiga <strong>SMSG</strong> («C1 RR73; C2
+<MINU> raport»), ainult standardsete kutsungitega.</li>
+<li>Liit- või mittestandardsed kutsungid saadetakse <strong>&lt;
+&gt;</strong> vahel nagu WSJT-X-is.</li>
+<li>Kui QSO-sid on vähem kui pesi, <strong>kutsub vaba pesa
+CQ-d</strong> (nagu MSHV-s).</li>
+<li>Pesade ja järjekorra märgid on spektril näha.</li>
+</ul>
+<h2 id="piirangud-ja-lukust-avamine"><a name="piirangud-ja-lukust-avamine"></a><span
+class="header-section-number">8.3</span> Piirangud ja lukust
+avamine</h2>
+<p>Ilma lukust avamiseta on mitu pesa lubatud ainult HF-il,
+standardsagedustest kaugemal kui 4 kHz. VHF-il (≥ 50 MHz),
+standardsageduste lähedal ja FT8 Activityga on <strong>1 pesa</strong>.
+Kast <strong>Ava lukust</strong> (nagu MSHV-IC8TEM-is) eemaldab need
+piirangud: kasuta seda kaalutletult.</p>
+<h2 id="hiline-faas-ja-multi-answer"><a name="hiline-faas-ja-multi-answer"></a><span
+class="header-section-number">8.4</span> Hiline faas ja Multi
+Answer</h2>
+<ul>
+<li>Hilise faasi poolt 3 s jooksul leitud kutsele vastatakse tühja
+järjekorra korral kohe samas perioodis.</li>
+<li>Möödunud perioodide aeglased dekodeeringud <strong>lähevad alati
+järjekorda</strong> järgmise perioodi jaoks.</li>
+<li>Multi Answer peatub ainult nupuga Peata Tx, valvekoera või vea
+korral. Iga valik on logis (read <code>MULTI ANSWER</code>).</li>
+</ul>
+<h1 id="jaht-wp"><a name="jaht-wp"></a><span class="header-section-number">9</span> Jaht
+WP+</h1>
+<p><strong>Jaht WP+</strong> (WSJT-Z harudest) otsib huvitavaid jaamu ja
+kutsub neid ise. Lülita see sisse QSO kaardi nupuga <strong>Jaht
+WP+</strong>; nupp ⚙ avab suvandid.</p>
+<ul>
+<li><strong>Prioriteetne järjekord</strong>: Ctrl+topeltklõps real (rea
+lõpus ▶ n).</li>
+<li><strong>Järgmise valik</strong>: uus DXCC, ruut või sagedusala, koos
+SNR-i, LoTW, kontinendi («väljaspool minu kontinenti») või «kõige
+kaugemaga»; esmalt need, kes kuulevad sind PSK Reporteris (📶).</li>
+<li><strong>Pounce</strong>: kuni 8 kutset jaamale, siis liigub edasi;
+kunagi mitte kaks korda sama jaama sagedusalal.</li>
+<li><strong>Auto CQ</strong>, <strong>Auto Answer</strong> (kes vastab
+sinu CQ-le, tuleb kohe pärast järjekorda), vaheldumine, QSO-de piirang,
+kuulamine ilma TX-ita, kiire RR73, peatus tegevusetuse korral.</li>
+</ul>
+<p>Jaht ja Multi Answer <strong>ei tööta koos</strong>: ühe
+sisselülitamine lülitab teise välja. Ka FT8 Activity lülitab Jahi välja.
+Iga valik on logis (read <code>CACCIA</code>).</p>
+<h1 id="kolmapaevane-ft8-activity"><a name="kolmapaevane-ft8-activity"></a><span
+class="header-section-number">10</span> Kolmapäevane FT8 Activity</h1>
+<p>Õhtu <strong>ft8activity.it</strong> jaoks: <strong>Lisad › FT8/FT4 ›
+Wednesday FT8 Activity</strong>.</p>
+<ul>
+<li>Sisselülitamisel vali <strong>õhtu algusaeg</strong>: varasemaid
+QSO-sid ei loeta varem töötatuks. Logi ei muudeta.</li>
+<li>Ainult üks pesa, ilma SMSG-ta. Tulemustabel loeb QSO-sid, kordajaid
+(4-märgilised ruudud) ja punkte.</li>
+<li>Sisselülitamisel kontrollib NBMODES faili <strong>CALL3.TXT</strong>
+ja käivitab kõik uuendused (LoTW, CALL3, puuduvad lokaatorid G7VRD-st)
+koos kokkuvõttega.</li>
+<li>See on kolmapäevane üritus: kui see on käivitamisel sees, aga pole
+kolmapäev, jääb see sel päeval välja ja tuleb järgmisel kolmapäeval ise
+tagasi.</li>
+<li>Menüüs <strong>FT8 Activity suvandid…</strong> saab selle piirata
+ajaaknaga: akna lõpus peatub see ise (selleks päevaks) ja näitab seansi
+kokkuvõtet.</li>
+</ul>
+<h1 id="meteoorhajumine"><a name="meteoorhajumine"></a><span class="header-section-number">11</span>
+Meteoorhajumine</h1>
+<h2 id="msk144"><a name="msk144"></a><span class="header-section-number">11.1</span>
+MSK144</h2>
+<ul>
+<li><strong>T/R periood sagedusala järgi</strong>: 2 m-l 30 s, 6 ja 4
+m-l 15 s (reguleeritav). Lühisõnumid <strong>Sh</strong> on vaikimisi
+väljas. <strong>F Tol</strong> on vaikimisi maksimumil (500 Hz).</li>
+<li><strong>Kõik pingid</strong>: iga ping oma SNR-iga, nagu
+MSHV-s.</li>
+<li><strong>MSK144 dekooderid</strong> (<em>Dekodeeri › MSK144
+dekooderid</em>): <strong>Automaatne</strong> (vaikimisi) kasutab
+kiiretel arvutitel WSJT-X-i ja MSHV-d koos ning aeglastel ainult MSHV-d
+(2 tuuma või vähem või WSJT-X dekooder üle 35% ajast: logis rida
+«Decoder MSK144»); valida saab ka WSJT-X + MSHV, ainult WSJT-X või
+ainult MSHV. Mõlemaga on read märgitud <strong>(W)</strong>,
+<strong>(M)</strong> või <strong>(WM)</strong>, kui mõlemad need
+leiavad. MSHV dB-väärtused teisendatakse WSJT-X skaalale.</li>
+<li><strong>WAV-failid</strong>: valikuga «Salvesta dekodeeritud» üks
+lühike WAV iga dekodeeritud pingi kohta (0,5 s enne ja 1,5 s pärast),
+mitte kogu periood.</li>
+<li><strong>ZAP ja NB2</strong>: eemaldavad püsivad kandjad ja lühikesed
+impulsid pinge puutumata.</li>
+<li>MS-režiimides <strong>peab AGC olema väljas</strong>: NBMODES küsib
+hüpikaknaga ja lülitab selle võimaluse korral CAT-i kaudu välja.</li>
+</ul>
+<h2 id="ms-ekraan"><a name="ms-ekraan"></a><span class="header-section-number">11.2</span>
+MS-ekraan</h2>
+<p>Meteoorhajumise režiimides avaneb <strong>MS-ekraan</strong> (WSJT-X
+Fast Graphi asemel):</p>
+<ul>
+<li>pingi suurendus ja kogu periood koos kosegraafiku ja
+võimsuskõveraga;</li>
+<li>punased jooned dekodeeringutel ja <strong>perioodi kõigi pingide
+loend</strong>, ka dekodeerimata (hall rida «—»-ga):
+<strong>topeltklõps</strong> dekodeerimata pingil = dekodeeri see,
+paremklõps = kitsas või topeltaken;</li>
+<li>loendi all <strong>seansi statistika</strong>: pingidega perioodid,
+leitud ja dekodeeritud pingid (%), read, keskmine ja pikim kestus, parim
+signaal;</li>
+<li><strong>vasakklõps</strong> pingil = kitsas dekodeerimine,
+<strong>paremklõps</strong> = laiem dekodeerimine, alati maksimaalse
+sügavusega;</li>
+<li>kast <strong>Auto (närvivõrk)</strong>: väike võrk tunneb ära
+meteoorid, lennukid, sädemed ja kandjad ning valib ise uuesti
+dekodeeritavad alad, kasutades murdosa CPU-st.</li>
+</ul>
+<h2 id="fsk441-jtms-iscat-jt6m-fsk315-ja-mskms"><a name="fsk441-jtms-iscat-jt6m-fsk315-ja-mskms"></a><span
+class="header-section-number">11.3</span> FSK441, JTMS, ISCAT, JT6M,
+FSK315 ja MSKMS</h2>
+<p>Need režiimid kasutavad NBMODES-i sees <strong>MSHV dekoodreid ja
+generaatoreid</strong>, nii vastuvõtul kui saatmisel. Režiim valitakse
+MS-ekraanil. Read lähevad Sagedusala tegevusse ja faili ALL.TXT režiimi
+nimega. MSHV dekooder näitab juba kõiki pinge.</p>
+<h2 id="kuumad-punktid"><a name="kuumad-punktid"></a><span class="header-section-number">11.4</span>
+Kuumad punktid</h2>
+<p>MS-režiimi ridadel ilmuvad <strong>kuumade punktide nurgad</strong> A
+ja B (otsene asimuut ± δ, AMS tabel), nagu MSHV-s.</p>
+<h1 id="eme"><a name="eme"></a><span class="header-section-number">12</span> EME</h1>
+<ul>
+<li><strong>Q65 Pile-up</strong> (<em>Dekodeeri › Q65 Pile-up (EME
+DX-ekspeditsioon)</em>): kutsujate loend Q65 kaardil, klõps = kutsu, # =
+sai sind kätte, mitmekordne FTOL.</li>
+<li><strong>EME aken…</strong> (<em>Lisad › EME</em>): VHF+ spottide
+tabel Kuu asimuudi ja kõrgusega sinu ja DX-i jaoks, Dgrd ja märk ✓, kui
+Kuu on mõlemale nähtav. Topeltklõps = DX kutsung.</li>
+<li><strong>Ava EME vestlus (emechat.com)</strong>: avaneb välises
+brauseris (Edge). Kui Edge’i või WebView2-ga on probleeme, kasuta
+<strong>Paranda Edge / WebView2…</strong>.</li>
+<li><strong>EME müratemperatuurid…</strong>: vastuvõtja müratemperatuur
+sagedusalade kaupa, mida kasutatakse Dgrd arvutamisel.</li>
+</ul>
+<h1 id="vhf-tropo-lennukid-vestlus-ja-poordseade"><a name="vhf-tropo-lennukid-vestlus-ja-poordseade"></a><span
+class="header-section-number">13</span> VHF: tropo, lennukid, vestlus ja
+pöördseade</h1>
+<h2 id="aircraft-scatter"><a name="aircraft-scatter"></a><span
+class="header-section-number">13.1</span> Aircraft scatter</h2>
+<p><strong>Lisad › Aircraft scatter</strong>: alates 144 MHz, DX-i
+lokaatoriga, loeb NBMODES lennukite asukohti (airplanes.live, varuna
+OpenSky) ja hoiatab, kui lennuk ületab ühist ruumala. Hüpikaken näitab
+lennukit, kõrgust (FL ja meetrid), akna algust ja kestust ning
+Dopplerit. Suvandid jätavad välja lennukid sinu horisondi all ja liiga
+suure saabumisnurgaga; aknad saab KST kaudu DX-ile saata.</p>
+<h2 id="kst-vestlus"><a name="kst-vestlus"></a><span class="header-section-number">13.2</span> KST
+vestlus</h2>
+<p><strong>Lisad › Chat &amp; Cluster › KST vestlus…</strong>: ON4KST
+klient kolmes paanis (sõnumid, jaamad, kirjutamine), iga jaama kauguse
+ja asimuudiga, lennukipunktiga (lilla = praegu, punane = 3 minuti
+jooksul) ja rohelise ruuduga, kui jaam on PSK Reporteris kinnitatud.
+Parool jääb ainult Windowsi võtmehoidjasse. 160/80 m-l kasutab Low Band
+tuba.</p>
+<h2 id="dx-klaster"><a name="dx-klaster"></a><span class="header-section-number">13.3</span>
+DX-klaster</h2>
+<p><strong>Lisad › Chat &amp; Cluster › DX-klaster…</strong>: aken
+sagedusala- ja režiimifiltritega; klõps = QSY ja DX kutsung, topeltklõps
+= kutsu. Paremklõpsuga dekodeeringul saad saata spoti klastrisse või
+DXSummitisse (alati kinnitusega).</p>
+<h2 id="kes-mind-kuuleb-ja-tropoes-hoiatus"><a name="kes-mind-kuuleb-ja-tropoes-hoiatus"></a><span
+class="header-section-number">13.4</span> Kes mind kuuleb ja tropo/Es
+hoiatus</h2>
+<ul>
+<li><strong>Lisad › Aknad › Kes mind kuuleb (PSK Reporter)…</strong>:
+viimase poole tunni riik, jaamad, kaugus, SNR ja asimuut.</li>
+<li><strong>Tropo/Es hoiatus</strong>: kui sinu dekodeeringud näitavad 2
+m-l kaugusi üle 800 km või 6 m-l üle 1500 km, hoiatab NBMODES suuna ja
+jaamadega. Kasutab ainult sinu dekodeeringuid, võrku mitte.</li>
+</ul>
+<h2 id="poordseade"><a name="poordseade"></a><span class="header-section-number">13.5</span>
+Pöördseade</h2>
+<p><strong>Tööriistad › Pöördseade (rotctld)…</strong>: Hamlibi
+rotctld-serveriga pöörab topeltklõps dekodeeringul antenni DX-i suunas;
+hoiatus ütleb, kui DX on kiirest väljas. Aircraft scatteri jaoks on ka
+PstRotator üle UDP (port 12040).</p>
+<h1 id="satelliidid-ja-crossband"><a name="satelliidid-ja-crossband"></a><span
+class="header-section-number">14</span> Satelliidid ja crossband</h1>
+<p><strong>Tööriistad › Crossband RX/TX (satelliidid, split)…</strong>
+on vastuvõtuks ja saatmiseks erinevatel sagedusaladel:</p>
+<ul>
+<li><strong>QO-100</strong> (FT8/FT4, mitteinverteeriv);</li>
+<li><strong>RS-44</strong> (inverteeriv: üleslüli läheb LSB-s);</li>
+<li><strong>160 m Aasia</strong> (split 1840/1908 kHz);</li>
+<li><strong>kohandatud paar</strong>.</li>
+</ul>
+<p>Kuidas see töötab:</p>
+<ol style="list-style-type: decimal">
+<li>Vaja on <strong>Splitis töötamine «Rig» või «Fake It»</strong>: RX
+ja TX lähevad raadiole eraldi.</li>
+<li>Transverterite, üleskonverterite või LNB-de ostsillaatorid lähevad
+menüüsse <strong>Seaded › Sagedused</strong>: RX nihe alla-lüli
+sagedusalal, TX nihe üles-lüli sagedusalal.</li>
+<li>Paar on aktiivne ainult siis, kui RX-sagedus on selle sageduse
+lähedal. Sageduse all ilmub «⇄ TX … MHz» (oranž, kui TX lükataks
+tagasi).</li>
+<li><strong>Saatmine pole kunagi automaatne</strong> ja lükatakse
+tagasi, kui raadio pole arvutatud TX-sagedusel või üleslüli on
+transponderist väljas.</li>
+<li>QSO logitakse nii, nagu LoTW soovib: üleslüli FREQ/BAND-is,
+alla-lüli FREQ_RX/BAND_RX-is, PROP_MODE SAT ja SAT_NAME.</li>
+</ol>
+<p><strong>RX parandus</strong> kompenseerib QO-100 LNB triivi:
+reguleeri seda, kuni majakas langeb sinna, kuhu peab.</p>
+<h1 id="sdr-ja-lairiba-kuulamine"><a name="sdr-ja-lairiba-kuulamine"></a><span
+class="header-section-number">15</span> SDR ja lairiba kuulamine</h1>
+<h2 id="sdr-allikad"><a name="sdr-allikad"></a><span class="header-section-number">15.1</span>
+SDR-allikad</h2>
+<p><strong>Fail › SDR vastuvõtuallikas…</strong> ühendab SDR-i raadio
+heli asemel (või kõrval):</p>
+<ul>
+<li><strong>SDRplay</strong> (RSP1 ja perekond) eraldi paigaldatud
+SDRplay API-ga;</li>
+<li><strong>TCI I/Q</strong> (ExpertSDR, SunSDR);</li>
+<li><strong>ExtIO</strong> HDSDR-i jaoks, sh IC-7610 I/Q väljund Icomi
+DLL-iga;</li>
+<li><strong>RTL-SDR üle võrgu (rtl_tcp)</strong>: aadress ja suvandid
+väljal «Fail või DLL», näiteks
+<code>192.168.1.20:1234 gain=30 ppm=-2</code>; tühi =
+127.0.0.1:1234;</li>
+<li><strong>SDRangel</strong> REST API kaudu.</li>
+</ul>
+<p>SDR-e, mida NBMODES otse ei juhi, juhitakse SDRangeli kaudu.</p>
+<h3 id="topeltkuulamine"><a name="topeltkuulamine"></a><span
+class="header-section-number">15.1.1</span> Topeltkuulamine</h3>
+<p>Samast I/Q voost saab NBMODES kuulata <strong>kahte sagedust
+korraga</strong> (näiteks MSK144 sagedusel 144,360 ja FSK441 sagedusel
+144,370), kahe dekoodri ja kahe MS-ekraaniga. Saade on endiselt üks,
+raadiost.</p>
+<h2 id="hf-lairiba-kuulamine"><a name="hf-lairiba-kuulamine"></a><span
+class="header-section-number">15.2</span> HF lairiba kuulamine</h2>
+<p><strong>Tööriistad › HF lairiba kuulamine (SDR)…</strong> dekodeerib
+korraga palju kanaleid, et leida, kus DX-ekspeditsioonid töötavad:</p>
+<ul>
+<li>kirjuta sagedused komadega eraldatult, ka režiimiga
+(<code>14.074, 14.080 FT4, 14.090 FT8+FT4</code>), või kasuta nuppu
+<strong>Täida</strong>, et saada kanal iga 2,8 kHz järel kogu
+digitaalses lõigus;</li>
+<li>režiimid võivad olla FT8, FT4, FT2 või segatud (FT8+FT4,
+FT8+FT4+FT2);</li>
+<li>vahekaart <strong>Kuuldud DX</strong> tõstab esile uued DXCC-d;
+spotid klastrisse või DXSummitisse küsivad alati kinnitust; PSK Reporter
+on valikuline ja väljas;</li>
+<li>väike närvivõrk vaatab iga kanali spektrit ja annab eelise
+signaaliga kanalitele.</li>
+</ul>
+<p><strong>Mitu kanalit?</strong> Vanal arvutil (2 tuuma, 4 GB): kõige
+rohkem umbes <strong>8 FT8 või FT4 kanalit või 4 FT2 või 4
+FT8+FT4</strong>. Uuel arvutil: kuni 20 FT8 või FT4 kanalit. Kui arvuti
+ei jõua järele, ütleb olekurida «N perioodi vahele jäetud».</p>
+<h1 id="logi-ja-vorguteenused"><a name="logi-ja-vorguteenused"></a><span
+class="header-section-number">16</span> Logi ja võrguteenused</h1>
+<ul>
+<li><strong>ADIF logi</strong>: nagu WSJT-X-is. «Varem töötatud»
+loetakse otse ADIF logist.</li>
+<li><strong>QRZ Logbook ja Club Log</strong>: <em>Fail › Logi › Logi
+üleslaadimine (QRZ, Club Log)</em>. QSO lõpus laaditakse see üles;
+mandaadid jäävad võtmehoidjasse; kui üleslaadimine ebaõnnestub, jääb see
+järjekorda.</li>
+<li><strong>Suvandid JTDX-ist</strong> (vaikimisi väljas): kaugus QSO
+kommentaaris, kutsungit kopeeriv topeltklõps, tühjad DX Call ja Grid
+väljumisel.</li>
+<li><strong>FT8 sagedusalade ajakava</strong>: 24-tunnine UTC tabel iga
+tunni sagedusalaga; vahetus ei toimu kunagi TX-i ega QSO ajal.</li>
+<li><strong>CALL3.TXT ja LoTW</strong>: <em>Fail › Loendid ja
+andmebaasid</em> uuendab CALL3.TXT-d ja LoTW loendit, ka iga päev, ning
+täidab puuduvad lokaatorid G7VRD-st.</li>
+<li><strong>Muutunud lokaatorid</strong>: kui jaam saadab vähemalt 3
+perioodi jooksul 2 erineval minutil CALL3-st erinevat lokaatorit,
+uuendab NBMODES selle. Väike võrk õpib tegelikest tulemustest ja saab
+muutuda ainult rangemaks.</li>
+</ul>
+<h1 id="kontrollitooriistad"><a name="kontrollitooriistad"></a><span
+class="header-section-number">17</span> Kontrollitööriistad</h1>
+<h2 id="uksikasjalik-logi"><a name="uksikasjalik-logi"></a><span
+class="header-section-number">17.1</span> Üksikasjalik logi</h2>
+<p>Iga testversioon kirjutab üksikasjaliku logi
+<code>NBMODES-verbose.log</code> andmekausta
+(<code>%LOCALAPPDATA%\NBMODES-IC8TEM</code>), aegadega
+<strong>UTC</strong>-s. See sisaldab arvuti omadusi, iga dekodeeringut,
+iga automaatjärjestuse, Multi Answeri, Jahi ja hilise faasi valikut, iga
+muudetud suvandit (enne → pärast) ja ressursimõõtmisi. See on esimene
+asi, mida saata, kui midagi läheb valesti.</p>
+<h2 id="teata-probleemist"><a name="teata-probleemist"></a><span
+class="header-section-number">17.2</span> Teata probleemist</h2>
+<p><strong>Abi › Teata probleemist…</strong> valmistab ette zip-faili
+üksikasjaliku logi, ALL.TXT-i ja ekraanipiltidega, et saata see
+IC8TEM-ile.</p>
+<h2 id="ressursid"><a name="ressursid"></a><span class="header-section-number">17.3</span>
+Ressursid</h2>
+<p><strong>Abi › Ressursid (RAM ja CPU)…</strong> näitab iga protsessi
+RAM-i ja CPU-d protsendina arvutist. Üle 30% (60 s keskmine) algab
+hoiatus. Samad mõõtmised on logis (read <code>RISORSE</code>) iga 5
+minuti järel.</p>
+<h2 id="automaatsed-uuendused"><a name="automaatsed-uuendused"></a><span
+class="header-section-number">17.4</span> Automaatsed uuendused</h2>
+<p><strong>Abi › Automaatsed uuendused…</strong>: NBMODES kontrollib
+GitHubi iga 30 minuti järel (pärast võrguviga proovib uuesti tunni
+pärast) ja laadib uue versiooni vaikselt alla. See paigaldub ainult
+siis, kui jaam on jõude: TX puudub, Luba Tx väljas ja ükski aken pole
+avatud vähemalt 2 minutit. Seejärel käivitub NBMODES sama raadioga
+uuesti.</p>
+<h2 id="ft8-dekooderite-vordlustest"><a name="ft8-dekooderite-vordlustest"></a><span
+class="header-section-number">17.5</span> FT8 dekooderite
+võrdlustest</h2>
+<p><strong>Vaade › FT8 dekooderite võrdlustest…</strong> näitab iga FT8
+perioodi kohta, kust iga dekodeering pärineb:</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Veerg</th>
+<th>Tähendus</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>UTC kuupäev ja kellaaeg, sagedusala, MHz, režiim</td>
+<td>periood</td>
+</tr>
+<tr class="even">
+<td>Dekooder</td>
+<td><em>beta8</em> (ühelõimeline dekooder) või
+<em>mitmelõimeline</em></td>
+</tr>
+<tr class="odd">
+<td>Kokku</td>
+<td>kõik perioodi read</td>
+</tr>
+<tr class="even">
+<td>b8 läbimine 1, 2, 3 ja b8 kokku</td>
+<td>WSJT-X 3.3.0-beta8 FT8 dekoodri kolm läbimist</td>
+</tr>
+<tr class="odd">
+<td>SD</td>
+<td>mitmelõimelise dekoodri SD dekooder</td>
+</tr>
+<tr class="even">
+<td>superldpc</td>
+<td>Decodiumi LDPC, kui BP-st ja OSD-st ei piisa</td>
+</tr>
+<tr class="odd">
+<td>BP+OSD</td>
+<td>mitmelõimelise dekoodri tavaline LDPC</td>
+</tr>
+<tr class="even">
+<td>FT8S</td>
+<td>mitmelõimelise dekoodri FT8S dekooder</td>
+</tr>
+<tr class="odd">
+<td>Muud</td>
+<td>triivi taastamine, NB2, a7, a8</td>
+</tr>
+</tbody>
+</table>
+<p>beta8 läbimised on olemas ainult ühelõimelise dekoodriga; SD,
+superldpc, BP+OSD ja FT8S ainult mitmelõimelisega. Kokkuvõtted on akna
+allosas. Samad andmed lähevad faili
+<strong>NBMODES-decoder-benchmark.csv</strong> (ALL.TXT kõrval, avaneb
+Exceli või LibreOffice’iga) ja üksikasjalikku logisse (read
+<code>BENCHMARK DECODER</code>). Hilise faasi dekodeeringuid siin ei
+loeta: neil on oma read <code>FASE TARDIVA</code>.</p>
+<h2 id="jtdx-paralleelselt"><a name="jtdx-paralleelselt"></a><span
+class="header-section-number">17.6</span> JTDX paralleelselt</h2>
+<p><strong>Tööriistad › Testid ja võrdlused › JTDX paralleelselt
+(võrdlus)</strong>: avab JTDX-i ilma CAT-i ja PTT-ta samal helil ja
+võrdleb dekodeeringuid perioodi kaupa. Sulgemisel läheb kõik tagasi nagu
+enne.</p>
+<h1 id="levinud-probleemid"><a name="levinud-probleemid"></a><span
+class="header-section-number">18</span> Levinud probleemid</h1>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Sümptom</th>
+<th>Mida kontrollida</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dekodeeringuid pole</td>
+<td>Kaart Olek: kas heli on? Punane kell? (NTP erinevus üle 0,5 s)</td>
+</tr>
+<tr class="even">
+<td>Hilised dekodeeringud, kaotatud perioodid</td>
+<td><em>Dekodeeri › Arvuti jõudlus</em>: jäta kandidaatide hõrendamine
+automaatseks; sulge teised programmid; vaata ridu
+<code>NBM decode load level</code></td>
+</tr>
+<tr class="odd">
+<td>«CAT: missing replies»</td>
+<td>Teine programm kasutab sama CAT-porti: ühenda see NBMODES-i
+rigctld-serveriga</td>
+</tr>
+<tr class="even">
+<td>TX ei alga</td>
+<td>Valvekoer aegus? Perioodis liiga hilja (FT8-s üle 4,5 s)? Crossband
+aktiivne ilma splitita?</td>
+</tr>
+<tr class="odd">
+<td>Raadio lükkas sagedusala tagasi</td>
+<td>Raadiol pole seda sagedusala: vali teine sagedus või
+transverter</td>
+</tr>
+<tr class="even">
+<td>AP read ilmuvad hilja</td>
+<td>See on a priori filter: oota kinnitust või alanda võrdlustestis
+läve</td>
+</tr>
+<tr class="odd">
+<td>Aken ei mahu ekraanile</td>
+<td><em>Vaade › Põhiakna paigutus › Automaatne</em> ja alla 1600×900
+<em>Väike ekraan</em></td>
+</tr>
+<tr class="even">
+<td>Programm sulgub või hangub</td>
+<td><em>Abi › Teata probleemist…</em> ja saada zip</td>
+</tr>
+</tbody>
+</table>
+<h1 id="kasulikud-kiirklahvid"><a name="kasulikud-kiirklahvid"></a><span
+class="header-section-number">19</span> Kasulikud kiirklahvid</h1>
+<table>
+<thead>
+<tr class="header">
+<th>Klahv</th>
+<th>Toiming</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F1</td>
+<td>WSJT-X veebijuhend</td>
+</tr>
+<tr class="even">
+<td>F2</td>
+<td>Seaded</td>
+</tr>
+<tr class="odd">
+<td>F3</td>
+<td>Klaviatuuri kiirklahvid</td>
+</tr>
+<tr class="even">
+<td>Esc</td>
+<td>Peata TX</td>
+</tr>
+<tr class="odd">
+<td>Alt+F1…F6</td>
+<td>Luba TX ja saada Tx1…Tx6</td>
+</tr>
+<tr class="even">
+<td>Ctrl+Shift+P</td>
+<td>Kompaktne vaade</td>
+</tr>
+</tbody>
+</table>
+<p>Täielik loend on menüüdes <strong>Abi › Klaviatuuri
+kiirklahvid</strong> ja <strong>Abi › Hiire erikäsud</strong>.</p>
+<h1 id="tanusonad"><a name="tanusonad"></a><span class="header-section-number">20</span>
+Tänusõnad</h1>
+<p>NBMODES-IC8TEM on <strong>IC8TEM</strong>-i vaba tarkvara (GPL-3.0),
+mis põhineb järgmistel:</p>
+<ul>
+<li><strong>WSJT-X</strong> autoritelt K1JT, K9AN, G4WJS ja WSJT
+meeskond;</li>
+<li><strong>JTDX</strong> (värvid, filtrid, automaatjärjestus,
+tõlked);</li>
+<li><strong>MSHV</strong> autorilt LZ2HV (Multi Answer, meteoorhajumise
+režiimid, FT8/FT4 dekooderid);</li>
+<li><strong>Decodium</strong> (hilise faasi kolmas dekooder);</li>
+<li><strong>WSJT-Z</strong> ja selle harud (Jaht WP+);</li>
+<li><strong>VU2CPL</strong> (ideed ühise aluse jaoks);</li>
+<li><strong>MadModem</strong> autorilt IZ6NNH (triivi taastamine).</li>
+</ul>
+<p>Eriline tänu <strong>beetatestijatele</strong>:</p>
+<ul>
+<li><strong>Pierluigi, IK0NHT</strong></li>
+<li><strong>Fabio, IZ7NLJ</strong></li>
+<li><strong>Davide, IU2SLB</strong></li>
+</ul>
+<p>ja kõigile raadioamatööridele, kes proovivad testversioone ja
+saadavad oma logisid.</p>
+</body>
+</html>
