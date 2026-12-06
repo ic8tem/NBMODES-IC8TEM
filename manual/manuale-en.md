@@ -68,6 +68,16 @@ If you use several radios or stations, each WSJT-X configuration is a **profile*
 
 If the chosen arrangement does not fit the window, NBMODES uses the closest one that fits and writes it to the log («Disposizione finestra» line).
 
+### Compact view (two NBMODES side by side)
+
+**View › Compact view** (Ctrl+Shift+P) is for keeping two NBMODES next to each other on a 1920×1080 screen, for example one per radio. Instead of the menu bar and the pills there is a single row:
+
+- **☰** opens all the menus (also with Ctrl+Shift+M);
+- the **instance name** (the one given with `-r`, for example `nbmodes.exe -r "IC-9700"`) in its color; the color is also the top border of the row and is changed with **View › Instance color…**;
+- the **Band** and **Mode** drop-downs, then frequency, UTC time, TX period, audio level and CAT status.
+
+Band Activity takes the full height on the left; on the right stay Rx Frequency, the command card and below it **Multi Answer** (when off: a small card with **Turn on**). The Status, Queues and lists and Decode cards, the legend and the pills disappear. In WSPR the card column stays. Press Ctrl+Shift+P again to return to the full window.
+
 On screens smaller than 1600×900, **Settings › General › Screen** has the **Small screen** item: slimmer buttons and fields and the MS Shell Dlg 2 font at 8 points. With **Automatic** the program decides at start.
 
 ## Status card

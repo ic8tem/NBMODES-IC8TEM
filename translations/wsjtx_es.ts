@@ -16984,6 +16984,96 @@ Operación en split desactivada: transmisión rechazada</translation>
         <source>Hide the stations of your own continent (taken from your callsign); lines for you are always shown</source>
         <translation>Oculta las estaciones de tu continente (según tu indicativo); las líneas para ti se muestran siempre</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>All menus (Ctrl+Shift+M)</source>
+        <translation>Todos los menús (Ctrl+Mayús+M)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Instance started with -r &quot;%1&quot;; its color marks this window</source>
+        <translation>Instancia iniciada con -r &quot;%1&quot;; su color distingue esta ventana</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Choose the band</source>
+        <translation>Elegir la banda</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Choose the mode</source>
+        <translation>Elegir el modo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Dial frequency of the radio</source>
+        <translation>Frecuencia de la radio</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>UTC time</source>
+        <translation>Hora UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>TX period</source>
+        <translation>Periodo TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Audio level</source>
+        <translation>Nivel de audio</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>CAT</source>
+        <translation>CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Turn on</source>
+        <translation>Activar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Off. When on, it answers in turn whoever calls you after your CQ. Options: ☰ › Accessories › FT8/FT4.</source>
+        <translation>Desactivado. Activado, responde por turnos a quien te llama después de tu CQ. Opciones: ☰ › Accesorios › FT8/FT4.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Compact view</source>
+        <translation>Vista compacta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>One command row instead of menus and pills, Band Activity full height and a narrow right column: two NBMODES side by side on one screen</source>
+        <translation>Una fila de mandos en lugar de menús y botones, Actividad de banda a toda altura y una columna derecha estrecha: dos NBMODES lado a lado en una pantalla</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Open the ☰ menu</source>
+        <translation>Abrir el menú ☰</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>TX %1 s</source>
+        <translation>TX %1 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Instance color…</source>
+        <translation>Color de la instancia…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Color of this instance in the compact view (top border of the command row)</source>
+        <translation>Color de esta instancia en la vista compacta (borde superior de la fila de mandos)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Instance color</source>
+        <translation>Color de la instancia</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

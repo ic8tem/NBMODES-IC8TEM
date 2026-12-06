@@ -22,6 +22,7 @@ codice) e quelle già fatte, tolte dall'elenco.
 | N. | Titolo | Dimensione | File principali |
 |---|---|---|---|
 | B | ~~Benchmark dei decoder FT8 (totale, passate beta8, SD, LDPC) — richiesto 6/12 «appena dopo le traduzioni»~~ FATTO 6/12 (3aa6789, cloud-claude) | media | `lib/nbm_srcstat.f90`, `widgets/NbmDecoderBench.*` |
+| VC | ~~Vista compatta per due istanze affiancate (chat NBMODES-MINIMAL, «dopo le traduzioni, prima del 37»)~~ FATTA in parte 6/12 (cloud-claude): riga dei comandi con ☰, tendine Banda/Modo, colore dell'istanza, colonna destra stretta con Multi Answer; restano i punti elencati sotto «Vista compatta: cosa manca» | media | `widgets/mainwindow_nbmlayout.cpp` `nbmBuildCompact`/`nbmApplyCompact`, `widgets/NbmInstance.hpp` |
 | 0 | (6/12, in testa) Cambio della TX già in aria quando la fase tardiva trova la risposta del DX | media | `widgets/mainwindow_multianswer.cpp` `nbmMaCollect`, `widgets/NbmMaLogic.hpp` `lateLine`, `widgets/mainwindow.cpp` `nbmFastDecodeLine`/`auto_sequence`, `Modulator/Modulator.cpp` |
 | 1 | FT8: più decodifiche deboli e più leggero sui PC vecchi | lunga | `widgets/mainwindow.cpp` `decode`, `NbmDecodeLoad.hpp`, `widgets/mainwindow_late.cpp`, `lib/ft8_decode.f90`, `lib/ft8var/` |
 | 2 | Orologio/DT: popup e correzione | media | `widgets/NbmNtp.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmDecodeStatsDone`, `Modulator/Modulator.cpp`, `Detector/Detector.cpp` |
@@ -59,7 +60,7 @@ codice) e quelle già fatte, tolte dall'elenco.
 | 34 | V8 Club Log: stato DXCC, avvisi ATNO, desktop e Telegram | lunga | `widgets/NbmLogUpload.*`, `widgets/NbmKeychain.*` |
 | 35 | ~~V10 prova WAE con IH9 e cty.dat vero~~ FATTA 6/12 (1cdaedc) | breve | `tests/unit/logbook/test_ad1c_cty.cpp` |
 | 36 | V12 TCI robusto come JTDX-VU | lunga | `Transceiver/TCITransceiver.cpp`, `widgets/mainwindow.cpp` `handle_transceiver_failure` |
-| 37 | JTDX-2: filtro «nascondi il mio continente» | breve | `widgets/mainwindow_nbmlayout.cpp` `nbmFilterAccepts`, `logbook/NbmFilters.hpp` |
+| 37 | ~~JTDX-2: filtro «nascondi il mio continente»~~ FATTA 6/12 (c9a9147, cloud-claude) | breve | `widgets/mainwindow_nbmlayout.cpp` `nbmFilterAccepts`, `logbook/NbmFilters.hpp` |
 | 38 | D4 verifica di decoder SD e superldpc | breve | `lib/ft8var/ft8bvar.f90`, `lib/superldpc/`, test nuovo |
 | 39 | G5 Impostazioni nello stile dei bozzetti | lunga | `Configuration.ui`, `Configuration.cpp` (manca il bozzetto) |
 | 40 | U7 «Mi chiama» nel riquadro TX | media | `widgets/mainwindow_nbmlayout.cpp`, `widgets/displaytext.cpp` (bozzetto da approvare) |
@@ -789,6 +790,27 @@ codice) e quelle già fatte, tolte dall'elenco.
 - **Dimensione**: breve.
 
 ---
+
+## Vista compatta: cosa manca (dopo il commit del 6/12)
+
+Bozzetto `docs/bozzetti/Istanze-compatte-proposta.html` (nella copia locale di IC8TEM, non nel repository).
+Fatto: Vista › Compatta (Ctrl+Maiusc+P, `NBM/Layout/Compact`), riga dei comandi con ☰ (tutti i menu, Ctrl+Maiusc+M),
+nome e colore dell'istanza (`-r`, Vista › Colore dell'istanza…, `NBM/Instance/Color`), tendine Banda e Modo, frequenza,
+ora UTC, periodo TX, livello audio, CAT; spariscono barra dei menu, pillole, legenda e colonna Stato/Code/Decodifica
+(in WSPR la colonna resta); Attività di banda a tutta altezza; Multi Answer sotto i comandi, oppure il riquadro piccolo
+con «Accendi».
+Restano (da fare dopo la prova a vista):
+- colonna «Paese» nell'Attività di banda come JTDX;
+- Tx1–Tx6 su due colonne con il prossimo messaggio evidenziato e gli 8 pulsanti (Abilita TX, Ferma TX, Monitor, Accorda,
+  Log QSO, Decodifica, Auto, Pulisci) nella colonna stretta: oggi resta la scheda dei comandi com'è;
+- scheda Multi Answer nella forma del bozzetto (stato «3/3 slot · coda 2 · −4,8 dB/slot», tabella degli slot con barra
+  delle prove, coda con dB/Hz/km ed etichette «nuovo DXCC»/«nuovo quadrato», piè di pagina dei clic): oggi è la scheda
+  «Code e liste» spostata;
+- colore dell'istanza anche sulla finestra dello spettro e sulla barra delle applicazioni, tacche degli slot nello spettro;
+- gestione delle istanze del primo bozzetto (A etichetta e pulsanti delle altre istanze, B File › Istanze… con avvisi di
+  conflitto CAT/audio/porta UDP, C finestra «Nuova istanza» con collegamento sul desktop `nbmodes.exe -r "IC-9700"`).
+Prova: laytest con `-r` e due finestre affiancate a 1920x1080; Ctrl+Maiusc+P avanti e indietro, WSPR, Multi Answer
+acceso/spento, scorciatoie dei menu con la barra nascosta.
 
 ## Parte C – voci che chiedono solo una prova (niente codice)
 

@@ -68,6 +68,16 @@ Wenn du mehrere Funkgeräte oder Stationen benutzt, ist jede WSJT-X-Konfiguratio
 
 Passt die gewählte Anordnung nicht ins Fenster, nimmt NBMODES die nächstliegende, die passt, und schreibt das ins Protokoll (Zeile «Disposizione finestra»).
 
+### Kompaktansicht (zwei NBMODES nebeneinander)
+
+**Ansicht › Kompaktansicht** (Strg+Umschalt+P) dient dazu, zwei NBMODES nebeneinander auf einem 1920×1080-Bildschirm zu haben, zum Beispiel eines pro Funkgerät. Statt der Menüleiste und der Schaltflächen gibt es eine einzige Zeile:
+
+- **☰** öffnet alle Menüs (auch mit Strg+Umschalt+M);
+- der **Name der Instanz** (der mit `-r` angegebene, zum Beispiel `nbmodes.exe -r "IC-9700"`) in ihrer Farbe; die Farbe ist auch der obere Rand der Zeile und wird mit **Ansicht › Farbe der Instanz…** geändert;
+- die Auswahllisten **Band** und **Betriebsart**, dann Frequenz, UTC-Zeit, TX-Periode, Audiopegel und CAT-Status.
+
+Die Bandaktivität nimmt links die volle Höhe ein; rechts bleiben Rx-Frequenz, die Befehlskarte und darunter **Multi Answer** (ausgeschaltet: eine kleine Karte mit **Einschalten**). Die Karten Status, Warteschlangen und Listen und Dekodieren, die Legende und die Schaltflächen verschwinden. In WSPR bleibt die Kartenspalte. Erneut Strg+Umschalt+P drücken, um zum vollständigen Fenster zurückzukehren.
+
 Auf Bildschirmen unter 1600×900 gibt es in **Einstellungen › Allgemein › Bildschirm** den Eintrag **Kleiner Bildschirm**: schmalere Tasten und Felder und die Schrift MS Shell Dlg 2 mit 8 Punkt. Mit **Automatisch** entscheidet das Programm beim Start.
 
 ## Statuskarte

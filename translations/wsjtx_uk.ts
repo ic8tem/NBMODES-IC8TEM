@@ -15755,6 +15755,96 @@ Split operation is off: transmission refused</source>
         <source>Hide the stations of your own continent (taken from your callsign); lines for you are always shown</source>
         <translation>Сховати станції свого континенту (за вашим позивним); рядки для вас показуються завжди</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>All menus (Ctrl+Shift+M)</source>
+        <translation>Усі меню (Ctrl+Shift+M)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Instance started with -r &quot;%1&quot;; its color marks this window</source>
+        <translation>Екземпляр запущено з -r &quot;%1&quot;; його колір вирізняє це вікно</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Choose the band</source>
+        <translation>Вибрати діапазон</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Choose the mode</source>
+        <translation>Вибрати вид зв&apos;язку</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Dial frequency of the radio</source>
+        <translation>Частота трансивера</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>UTC time</source>
+        <translation>Час UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>TX period</source>
+        <translation>Період TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Audio level</source>
+        <translation>Рівень звуку</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>CAT</source>
+        <translation>CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Turn on</source>
+        <translation>Увімкнути</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Off. When on, it answers in turn whoever calls you after your CQ. Options: ☰ › Accessories › FT8/FT4.</source>
+        <translation>Вимкнено. Коли увімкнено, по черзі відповідає всім, хто кличе вас після вашого CQ. Параметри: ☰ › Аксесуари › FT8/FT4.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Compact view</source>
+        <translation>Компактний вигляд</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>One command row instead of menus and pills, Band Activity full height and a narrow right column: two NBMODES side by side on one screen</source>
+        <translation>Один рядок команд замість меню та кнопок, Активність діапазону на всю висоту і вузький правий стовпець: два NBMODES поруч на одному екрані</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Open the ☰ menu</source>
+        <translation>Відкрити меню ☰</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>TX %1 s</source>
+        <translation>TX %1 с</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Instance color…</source>
+        <translation>Колір екземпляра…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Color of this instance in the compact view (top border of the command row)</source>
+        <translation>Колір цього екземпляра в компактному вигляді (верхній край рядка команд)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Instance color</source>
+        <translation>Колір екземпляра</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

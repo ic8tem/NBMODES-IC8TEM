@@ -15803,6 +15803,96 @@ Split çalışma kapalı: gönderim reddedildi</translation>
         <source>Hide the stations of your own continent (taken from your callsign); lines for you are always shown</source>
         <translation>Kendi kıtanızdaki istasyonları gizler (çağrı işaretinize göre); size gelen satırlar her zaman gösterilir</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>All menus (Ctrl+Shift+M)</source>
+        <translation>Tüm menüler (Ctrl+Shift+M)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Instance started with -r &quot;%1&quot;; its color marks this window</source>
+        <translation>-r &quot;%1&quot; ile başlatılan örnek; rengi bu pencereyi ayırt eder</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Choose the band</source>
+        <translation>Bandı seç</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Choose the mode</source>
+        <translation>Modu seç</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Dial frequency of the radio</source>
+        <translation>Telsizin frekansı</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>UTC time</source>
+        <translation>UTC saati</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>TX period</source>
+        <translation>TX periyodu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Audio level</source>
+        <translation>Ses seviyesi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>CAT</source>
+        <translation>CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Turn on</source>
+        <translation>Aç</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Off. When on, it answers in turn whoever calls you after your CQ. Options: ☰ › Accessories › FT8/FT4.</source>
+        <translation>Kapalı. Açıkken CQ&apos;nuzdan sonra sizi çağıranlara sırayla yanıt verir. Seçenekler: ☰ › Aksesuarlar › FT8/FT4.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Compact view</source>
+        <translation>Kompakt görünüm</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>One command row instead of menus and pills, Band Activity full height and a narrow right column: two NBMODES side by side on one screen</source>
+        <translation>Menüler ve düğmeler yerine tek komut satırı, tam yükseklikte Bant aktivitesi ve dar sağ sütun: tek ekranda yan yana iki NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Open the ☰ menu</source>
+        <translation>☰ menüsünü aç</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>TX %1 s</source>
+        <translation>TX %1 sn</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Instance color…</source>
+        <translation>Örnek rengi…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Color of this instance in the compact view (top border of the command row)</source>
+        <translation>Kompakt görünümde bu örneğin rengi (komut satırının üst kenarı)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Instance color</source>
+        <translation>Örnek rengi</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -1698,6 +1698,11 @@ private:
   QPointer<QWidget> m_nbmPillStrip; // striscia verticale pillole bande/modi a destra (layout alternativo B)
   QAction * m_nbmLayoutSideAct {nullptr};   // Vista: scelta layout «bande e modi a destra» (alternativo a «in alto»)
   void nbmApplyLayout ();           // applica il layout scelto: pillole in alto (A) oppure a destra (B)
+  // IC8TEM-Claude (6/12, IC8TEM: «finestra minimale»): Vista › Compatta, due istanze affiancate
+  void nbmBuildCompact ();
+  void nbmApplyCompact (bool on);
+  void nbmFillCompactCombos (bool force);
+  void nbmRefreshCompactBar ();
   QMenu * m_nbmAccMenu {nullptr};      // menù «Accessories»: contenitore dei sottomenù accessori (3/12)
   QMenu * m_nbmEmeMenu {nullptr};      // Accessori ▸ EME (dati astronomici, Echo Graph, finestra/chat/temperature EME)
   QMenu * m_nbmAircraftMenu {nullptr}; // Accessori ▸ Aircraft scatter

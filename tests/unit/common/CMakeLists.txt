@@ -692,3 +692,10 @@ target_include_directories (test_nbm_decode_filter PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_decode_filter Qt5::Test)
 add_test (NAME test_nbm_decode_filter COMMAND test_nbm_decode_filter)
 set_tests_properties (test_nbm_decode_filter PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (6/12, vista compatta): nome dell'istanza (-r) e colore dell'istanza
+add_executable (test_nbm_instance test_nbm_instance.cpp)
+target_include_directories (test_nbm_instance PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_instance Qt5::Gui Qt5::Test)
+add_test (NAME test_nbm_instance COMMAND test_nbm_instance)
+set_tests_properties (test_nbm_instance PROPERTIES TIMEOUT 30)

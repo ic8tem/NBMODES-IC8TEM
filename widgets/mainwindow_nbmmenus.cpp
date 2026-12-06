@@ -185,7 +185,7 @@ void MainWindow::nbmMenuTree ()
   place (viewLook, {sub ("nbmMenuTheme"), ui->actionUse_Dark_Style, ui->actionColors, SEP,
                     sub ("nbmMenuWfDraw"), sub ("nbmMenuWorkedBefore")});
   place (ui->menuView, {ui->actionWide_Waterfall, ui->actionFast_Graph, act ("nbmActSpectrumControls"), viewQsy->menuAction (), SEP,
-                        sub ("nbmMenuArrangement"), ui->actionBand_Buttons, ui->actionVHF_UHF_Buttons,
+                        sub ("nbmMenuArrangement"), act ("nbmActCompact"), act ("nbmActInstanceColor"), ui->actionBand_Buttons, ui->actionVHF_UHF_Buttons,
                         act ("nbmActModeBandButtons"), SEP,
                         viewLook->menuAction (), ui->actionSWL_Mode, SEP,
                         act ("nbmApBenchmarkAction"), act ("nbmActDecoderBench")});

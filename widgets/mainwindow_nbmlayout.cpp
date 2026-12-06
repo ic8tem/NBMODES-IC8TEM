@@ -27,6 +27,7 @@
 #include "NbmJtdx.hpp"
 #include "NbmHunt.hpp"
 #include "NbmUpdater.hpp"
+#include "NbmInstance.hpp"   // IC8TEM-Claude (6/12, vista compatta): nome e colore dell'istanza
 #include "NbmLiveTropo.hpp"
 #include "Audio/NbmSdrAngel.hpp"
 #include "Audio/NbmRtlTcp.hpp"                       // IC8TEM-Claude (5/12, S4 etichetta): rtltcp::sourceLabel
@@ -40,6 +41,8 @@
 #include <QStyle>
 #include <QStyleOptionFrame>   // IC8TEM-Claude (4/12, layout 1.3.12 corretto)
 #include <QTextDocument>
+#include <QTextDocumentFragment>   // IC8TEM-Claude (6/12, vista compatta)
+#include <QColorDialog>
 #include "displaytext.h"
 #include <functional>
 #include <algorithm>
@@ -541,10 +544,46 @@ struct MainWindow::NbmMockup
   // nulla): solo allora vale il margine di 24 px per cambiare
   bool settled {false};
   int narrowPushW {-1};                    // larghezza a cui il pannello stretto ha preso lo spazio libero
+  // IC8TEM-Claude (6/12, IC8TEM: «finestra minimale», bozzetto Istanze-compatte-proposta): Vista › Compatta,
+  // per due NBMODES affiancati su 1920x1080. Una riga di comandi al posto di barra dei menu e pillole,
+  // Attivita' di banda a tutta altezza, a destra Frequenza RX, la scheda dei comandi e Multi Answer.
+  bool compact {false};                    // NBM/Layout/Compact
+  bool listsInRight {false};               // la scheda «Code e liste» sta nella colonna destra (vista compatta)
+  QPointer<QAction> compactAct;
+  QPointer<QWidget> compactBar;
+  QPointer<QToolButton> compactMenuBtn;
+  QPointer<QComboBox> compactBand;
+  QPointer<QComboBox> compactMode;
+  QPointer<QLabel> compactFreq;
+  QPointer<QLabel> compactClock;
+  QPointer<QLabel> compactPeriod;
+  QPointer<QLabel> compactAudio;
+  QPointer<QLabel> compactCat;
+  QPointer<QLabel> compactInst;            // nome dell'istanza nel suo colore
+  QPointer<QAction> compactMenuAct;        // Ctrl+Maiusc+M, attiva solo nella vista compatta
+  QPointer<QWidget> maOffCard;             // Multi Answer spento: riquadro piccolo con l'interruttore
+  QList<QPair<QString, QPointer<QAction>>> compactModes;
+  QStringList compactBandSig;              // elenco mostrato nella tendina delle bande (si rifa' solo se cambia)
+  QStringList compactModeSig;
+  QColor instColor;
 };
 
 namespace
 {
+  // IC8TEM-Claude (6/12, vista compatta): tendina che si riempie appena prima di aprirsi (bande e modi
+  // visibili possono cambiare da Impostazioni o da «Pulsanti di modi e bande»)
+  class NbmPopupCombo final : public QComboBox
+  {
+  public:
+    using QComboBox::QComboBox;
+    std::function<void ()> beforePopup;
+    void showPopup () override
+    {
+      if (beforePopup) beforePopup ();
+      QComboBox::showPopup ();
+    }
+  };
+
   QFrame * card (QWidget * parent)
   {
     auto * f = new QFrame {parent};
@@ -2925,7 +2964,16 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           grp->addAction (a);
           QString const id = ch.first;
           connect (a, &QAction::triggered, this, [this, id] {
-              if (!m_nbmMock || m_nbmMock->arrangement == id) return;
+              if (!m_nbmMock) return;
+              // IC8TEM-Claude (6/12, vista compatta): nella vista compatta vale «banda»; la scelta si salva e vale
+              // all'uscita dalla vista
+              if (m_nbmMock->compact)
+                {
+                  m_settings->setValue ("NBM/Layout/Arrangement", id);
+                  LOG_INFO ("Disposizione finestra scelta nella vista compatta (vale all'uscita): " << id.toStdString ());
+                  return;
+                }
+              if (m_nbmMock->arrangement == id) return;
               m_settings->setValue ("NBM/Layout/Arrangement", id);
               m_nbmMock->arrangement = id;
               m_nbmMock->choiceChanged = true;
@@ -3758,10 +3806,12 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // barra di stato di WSJT-X tolta definitivamente: stato RX/TX, ultimo TX, avanzamento del
   // periodo, watchdog, potenza e ROS sono nel riquadro Stato (aggiornato ogni 500 ms)
   statusBar ()->hide ();
+  nbmBuildCompact ();   // IC8TEM-Claude (6/12, vista compatta)
   {
     auto * t = new QTimer {this};
     connect (t, &QTimer::timeout, this, [this] {
         nbmRefreshStatusCard ();
+        nbmRefreshCompactBar ();   // IC8TEM-Claude (6/12, vista compatta): fa nulla fuori dalla vista compatta
         static int tick = 0;
         if (++tick % 4 == 0) nbmRefreshMockup ();   // ogni 2 s: Code e liste (coda Fox), CAT, PSK Reporter
       });
@@ -4171,6 +4221,17 @@ void MainWindow::nbmRefreshMockup ()
       mk.q65Ftol->setText ((pileup ? tr ("multiple FTOL ±%1 Hz") : tr ("FTOL ±%1 Hz")).arg (ui->sbFtol->value ()));
     bool const fox = m_config.special_op_id () == SpecOp::FOX;
     bool const ma = m_nbmMaOn && !fox && !pileup;
+    // IC8TEM-Claude (6/12, vista compatta): nella colonna destra la scheda c'e' solo quando serve; a Multi
+    // Answer spento (FT8/FT4) il riquadro piccolo con l'interruttore
+    if (mk.listsInRight)
+      {
+        bool const any = fox || pileup || ma;
+        bool moved = false;
+        if (mk.listsCard && mk.listsCard->isHidden () == any) {mk.listsCard->setVisible (any); moved = true;}
+        bool const off = !any && (m_mode == "FT8" || m_mode == "FT4");
+        if (mk.maOffCard && mk.maOffCard->isHidden () == off) {mk.maOffCard->setVisible (off); moved = true;}
+        if (moved) nbmFitMainArrangementSoon ();   // la colonna destra ha cambiato altezza
+      }
     if (mk.listsTitle) mk.listsTitle->setText (fox ? tr ("Fox · Hounds") : pileup ? tr ("Q65 Pile-up") : ma ? tr ("Multi Answer") : tr ("Queues and lists"));
     if (mk.q65Ftol) mk.q65Ftol->setVisible (!fox && m_mode == "Q65");
     if (auto * cols = mk.listsCard ? mk.listsCard->findChild<QLabel *> ("nbmPileupCols") : nullptr) cols->setVisible (pileup);
@@ -4443,6 +4504,7 @@ void MainWindow::nbmApplyLayout ()
   // Modo/Banda di TopBars, default) oppure A DESTRA (striscia verticale con TUTTE le bande).
   // Mai entrambi: niente doppione/sovrapposizione.
   bool const side = m_settings->value ("NBM/Layout/Side", false).toBool ();
+  bool const compact = m_nbmMock && m_nbmMock->compact;
   auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
   if (bars && m_nbmPillStrip)
     {
@@ -4462,14 +4524,15 @@ void MainWindow::nbmApplyLayout ()
           ui->verticalLayout_6->insertWidget (0, bars);
         }
       bars->setSide (side);        // una pillola per riga, larghezza dalla pillola più larga
-      bars->show ();
+      // IC8TEM-Claude (6/12, vista compatta): niente pillole, bande e modi sono tendine nella riga dei comandi
+      bars->setVisible (!compact);
     }
   if (m_nbmPillStrip)
     {
-      m_nbmPillStrip->setVisible (side);                                      // colonna a destra
+      m_nbmPillStrip->setVisible (side && !compact);                          // colonna a destra
       if (auto * sc = findChild<QScrollArea *> ("nbmPillScroll"))
         {
-          sc->setVisible (side);
+          sc->setVisible (side && !compact);
           if (side && bars) sc->setFixedWidth (bars->minimumWidth ());
         }
     }
@@ -4480,6 +4543,346 @@ void MainWindow::nbmApplyLayout ()
     }
   // IC8TEM-Claude (4/12, layout banda a tutta altezza): le pillole a destra tolgono larghezza al corpo
   nbmFitMainArrangementSoon ();
+}
+
+// IC8TEM-Claude (6/12, IC8TEM: «finestra minimale», chat NBMODES-MINIMAL, bozzetto Istanze-compatte-proposta)
+// Vista › Compatta: due NBMODES affiancati su uno schermo 1920x1080, ciascuno col suo spettro sotto.
+//  - una sola riga di comandi: ☰ (tutti i menu della barra, Ctrl+Maiusc+M), nome dell'istanza nel suo
+//    colore, tendine Banda e Modo al posto delle fasce di pillole, frequenza, ora UTC, periodo TX,
+//    livello audio e stato CAT;
+//  - Attivita' di banda a tutta altezza a sinistra (disposizione «banda», scelta solo per la vista: la
+//    scelta salvata in NBM/Layout/Arrangement torna quando si esce);
+//  - a destra Frequenza RX, la scheda dei comandi e sotto la scheda Multi Answer (o il riquadro piccolo
+//    con l'interruttore quando e' spento);
+//  - spariscono barra dei menu, pillole, legenda e la colonna Stato/Code/Decodifica; resta tutto
+//    raggiungibile da ☰. In WSPR la colonna resta (ciclo, TX, salti di banda stanno li').
+// Il colore dell'istanza (nome dato con -r, oppure NBM/Instance/Color) e' il bordo in alto della riga.
+void MainWindow::nbmBuildCompact ()
+{
+  if (!m_nbmMock || m_nbmMock->compactBar) return;
+  auto& mk = *m_nbmMock;
+  QString const inst = nbm::instance::nameFromAppName (QApplication::applicationName ());
+  mk.instColor = nbm::instance::color (inst, m_settings->value ("NBM/Instance/Color").toString ());
+
+  auto * bar = new QWidget {ui->centralWidget};
+  bar->setObjectName ("nbmCompactBar");
+  bar->setAttribute (Qt::WA_StyledBackground);
+  auto * l = new QHBoxLayout {bar};
+  l->setContentsMargins (6, 3, 8, 3);
+  l->setSpacing (10);
+
+  auto * menuBtn = new QToolButton {bar};
+  menuBtn->setText (QStringLiteral ("☰"));
+  menuBtn->setPopupMode (QToolButton::InstantPopup);
+  menuBtn->setAutoRaise (true);
+  menuBtn->setCursor (Qt::PointingHandCursor);
+  {QFont f = menuBtn->font (); f.setPointSizeF (f.pointSizeF () * 1.4); menuBtn->setFont (f);}
+  menuBtn->setToolTip (tr ("All menus (Ctrl+Shift+M)"));
+  auto * menu = new QMenu {menuBtn};
+  // i menu della barra (anche quelli aggiunti dopo, Accessori, Aiuto...) presi al momento dell'apertura;
+  // clear() non cancella le voci, che appartengono ai loro menu
+  connect (menu, &QMenu::aboutToShow, this, [this, menu] {
+      menu->clear ();
+      if (auto * mb = menuBar ())
+        for (auto * a : mb->actions ())
+          if (a->isVisible ()) menu->addAction (a);
+    });
+  menuBtn->setMenu (menu);
+  mk.compactMenuBtn = menuBtn;
+  l->addWidget (menuBtn);
+
+  if (!inst.isEmpty ())
+    {
+      auto * name = new QLabel {bar};
+      name->setToolTip (tr ("Instance started with -r \"%1\"; its color marks this window").arg (inst));
+      l->addWidget (name);
+      mk.compactInst = name;
+    }
+  // colore dell'istanza: bordo in alto della riga e pallino accanto al nome
+  auto paint = [this, bar, inst] {
+      if (!m_nbmMock) return;
+      QString const c = m_nbmMock->instColor.name ();
+      bar->setStyleSheet (QStringLiteral ("QWidget#nbmCompactBar {border-top: 4px solid %1;}").arg (c));
+      if (m_nbmMock->compactInst)
+        m_nbmMock->compactInst->setText (QStringLiteral ("<b style='color:%1'>●</b> <b>%2</b>").arg (c, inst.toHtmlEscaped ()));
+    };
+  paint ();
+
+  // tendina Banda: le bande delle pillole visibili (scelte in «Pulsanti di modi e bande» e HF / VHF-UHF)
+  auto * band = new NbmPopupCombo {bar};
+  band->setToolTip (tr ("Choose the band"));
+  band->setSizeAdjustPolicy (QComboBox::AdjustToContents);
+  band->beforePopup = [this] {nbmFillCompactCombos (true);};
+  connect (band, QOverload<int>::of (&QComboBox::activated), this, [this, band] (int i) {
+      auto * b = qobject_cast<QPushButton *> (band->itemData (i).value<QObject *> ());
+      if (b && !b->isChecked ()) b->click ();   // come il clic sulla pillola
+    });
+  mk.compactBand = band;
+  l->addWidget (band);
+
+  // tendina Modo: gli stessi modi delle pillole (azioni del menu Modo e modi MS di MSHV)
+  mk.compactModes.clear ();
+  for (auto const& m : std::initializer_list<QPair<char const *, QAction *>> {
+         {"FT8", ui->actionFT8}, {"FT4", ui->actionFT4}, {"Q65", ui->actionQ65}, {"JT65", ui->actionJT65},
+         {"MSK144", ui->actionMSK144}})
+    mk.compactModes.append (qMakePair (QString::fromLatin1 (m.first), QPointer<QAction> {m.second}));
+  for (auto const& m : {"MSKMS", "FSK441", "JTMS", "ISCAT", "JT6M"})
+    if (auto * a = m_nbmMsPills.value (QString::fromLatin1 (m)))
+      mk.compactModes.append (qMakePair (QString::fromLatin1 (m), QPointer<QAction> {a}));
+  mk.compactModes.append (qMakePair (QStringLiteral ("WSPR"), QPointer<QAction> {ui->actionWSPR}));
+  mk.compactModes.append (qMakePair (QStringLiteral ("Echo"), QPointer<QAction> {ui->actionEcho}));
+  auto * mode = new NbmPopupCombo {bar};
+  mode->setToolTip (tr ("Choose the mode"));
+  mode->setSizeAdjustPolicy (QComboBox::AdjustToContents);
+  mode->beforePopup = [this] {nbmFillCompactCombos (true);};
+  connect (mode, QOverload<int>::of (&QComboBox::activated), this, [this, mode] (int i) {
+      auto * a = qobject_cast<QAction *> (mode->itemData (i).value<QObject *> ());
+      if (a && a->isEnabled () && !a->isChecked ()) a->trigger ();   // come il clic sulla pillola
+      nbmFillCompactCombos (false);
+    });
+  mk.compactMode = mode;
+  l->addWidget (mode);
+
+  auto info = [bar, l] (QString const& tip) {
+      auto * lab = new QLabel {bar};
+      lab->setTextFormat (Qt::RichText);
+      lab->setToolTip (tip);
+      l->addWidget (lab);
+      return lab;
+    };
+  mk.compactFreq = info (tr ("Dial frequency of the radio"));
+  {QFont f = mk.compactFreq->font (); f.setBold (true); mk.compactFreq->setFont (f);}
+  mk.compactClock = info (tr ("UTC time"));
+  mk.compactPeriod = info (tr ("TX period"));
+  l->addStretch (1);
+  mk.compactAudio = info (tr ("Audio level"));
+  mk.compactCat = info (tr ("CAT"));
+  bar->hide ();
+  ui->verticalLayout_6->insertWidget (0, bar);
+  mk.compactBar = bar;
+
+  // Multi Answer spento: al posto della scheda, un riquadro piccolo con l'interruttore e due righe
+  if (mk.rightLayout)
+    {
+      auto * c = card (nullptr);   // il layout lo mette nella colonna destra
+      auto * cl = new QVBoxLayout {c};
+      cl->setContentsMargins (12, 8, 12, 8);
+      cl->setSpacing (4);
+      auto * head = new QHBoxLayout;
+      head->addWidget (label (tr ("Multi Answer"), "nbmCardTitle", c), 1);
+      if (m_nbmMaAct)
+        {
+          // il riquadro c'e' solo a Multi Answer spento: il pulsante accende (stessa voce del menu FT8/FT4)
+          auto * t = new QPushButton {tr ("Turn on"), c};
+          t->setCursor (Qt::PointingHandCursor);
+          connect (t, &QPushButton::clicked, this, [this] {if (m_nbmMaAct) m_nbmMaAct->setChecked (true);});
+          head->addWidget (t);
+        }
+      cl->addLayout (head);
+      auto * why = label (tr ("Off. When on, it answers in turn whoever calls you after your CQ. Options: ☰ › Accessories › FT8/FT4."), "nbmMuted", c);
+      why->setWordWrap (true);
+      cl->addWidget (why);
+      c->hide ();
+      mk.rightLayout->addWidget (c, 0);
+      mk.maOffCard = c;
+    }
+
+  // Vista › Compatta (spostata vicino a «Disposizione finestra» da nbmMenuTree)
+  auto * act = new QAction {tr ("Compact view"), this};
+  act->setObjectName (QStringLiteral ("nbmActCompact"));
+  act->setCheckable (true);
+  act->setShortcut (QKeySequence {QStringLiteral ("Ctrl+Shift+P")});   // Ctrl+L(+Maiusc) e' la ricerca del nominativo
+  act->setToolTip (tr ("One command row instead of menus and pills, Band Activity full height and a narrow right column: two NBMODES side by side on one screen"));
+  connect (act, &QAction::toggled, this, [this] (bool on) {
+      m_settings->setValue ("NBM/Layout/Compact", on);
+      LOG_INFO ("Vista compatta " << (on ? "accesa" : "spenta") << " dall'operatore");
+      nbmApplyCompact (on);
+    });
+  ui->menuView->addAction (act);
+  addAction (act);   // la scorciatoia funziona anche con la barra dei menu nascosta
+  mk.compactAct = act;
+  // Vista › Colore dell'istanza…: ogni istanza ha le sue impostazioni (-r), quindi il colore vale solo per questa
+  auto * colorAct = new QAction {tr ("Instance color…"), this};
+  colorAct->setObjectName (QStringLiteral ("nbmActInstanceColor"));
+  colorAct->setToolTip (tr ("Color of this instance in the compact view (top border of the command row)"));
+  connect (colorAct, &QAction::triggered, this, [this, paint] {
+      if (!m_nbmMock) return;
+      QColor const c = QColorDialog::getColor (m_nbmMock->instColor, this, tr ("Instance color"));
+      if (!c.isValid ()) return;
+      m_settings->setValue ("NBM/Instance/Color", c.name ());
+      m_nbmMock->instColor = c;
+      paint ();
+      LOG_INFO ("Colore dell'istanza scelto dall'operatore: " << c.name ().toStdString ());
+    });
+  ui->menuView->addAction (colorAct);
+  auto * menuAct = new QAction {tr ("Open the ☰ menu"), this};
+  menuAct->setShortcut (QKeySequence {QStringLiteral ("Ctrl+Shift+M")});
+  connect (menuAct, &QAction::triggered, this, [this] {
+      if (m_nbmMock && m_nbmMock->compact && m_nbmMock->compactMenuBtn) m_nbmMock->compactMenuBtn->showMenu ();
+    });
+  menuAct->setEnabled (false);   // la accende nbmApplyCompact
+  addAction (menuAct);
+  mk.compactMenuAct = menuAct;
+
+  if (m_settings->value ("NBM/Layout/Compact", false).toBool ())
+    {
+      LOG_INFO ("Vista compatta all'avvio (istanza " << (inst.isEmpty () ? std::string {"senza nome"} : inst.toStdString ()) << ")");
+      nbmApplyCompact (true);   // spunta la voce senza passare dal suo segnale (niente «dall'operatore» nel registro)
+      // di nuovo a costruzione finita: le voci con scorciatoia aggiunte ai menu dopo di qui
+      QTimer::singleShot (0, this, [this] {if (m_nbmMock && m_nbmMock->compact) nbmApplyCompact (true);});
+    }
+}
+
+void MainWindow::nbmApplyCompact (bool on)
+{
+  if (!m_nbmMock || !m_nbmMock->compactBar) return;
+  auto& mk = *m_nbmMock;
+  bool const changed = mk.compact != on;
+  mk.compact = on;
+  if (mk.compactAct && mk.compactAct->isChecked () != on)
+    {
+      QSignalBlocker b {mk.compactAct.data ()};
+      mk.compactAct->setChecked (on);
+    }
+  if (auto * mb = menuBar ())
+    {
+      if (on)
+        {
+          // con la barra nascosta Qt non fa scattare le scorciatoie delle voci che stanno solo nei menu:
+          // le voci con una scorciatoia si legano anche alla finestra (stessa azione, nessun doppione)
+          std::function<void (QMenu *)> bind = [&] (QMenu * m) {
+              for (auto * a : m->actions ())
+                {
+                  if (a->menu ()) bind (a->menu ());
+                  else if (!a->shortcut ().isEmpty () && !actions ().contains (a)) addAction (a);
+                }
+            };
+          for (auto * a : mb->actions ()) if (a->menu ()) bind (a->menu ());
+        }
+      mb->setVisible (!on);
+    }
+  mk.compactBar->setVisible (on);
+  if (mk.compactMenuAct) mk.compactMenuAct->setEnabled (on);   // fuori dalla vista il tasto resta libero
+  if (mk.legendNormal) mk.legendNormal->setVisible (!on && !mk.wspr);
+  if (mk.legendWspr) mk.legendWspr->setVisible (!on && mk.wspr);
+
+  // colonna destra stretta: senza la colonna delle schede; «Code e liste» (Multi Answer) sotto i comandi
+  bool const narrow = on && !mk.wspr;
+  if (mk.asideScroll) mk.asideScroll->setVisible (!narrow);
+  if (mk.listsCard && mk.rightLayout && mk.asideLayout && narrow != mk.listsInRight)
+    {
+      auto * c = mk.listsCard.data ();
+      if (narrow)
+        {
+          mk.asideLayout->removeWidget (c);
+          mk.rightLayout->addWidget (c, 0);
+          c->hide ();   // nascosta davvero: la mostra nbmRefreshMockup solo se serve (niente doppione col riquadro piccolo)
+        }
+      else
+        {
+          mk.rightLayout->removeWidget (c);
+          // ordine di sempre: subito sotto Stato (in cima ci sono anche le schede WSPR, nascoste fuori da WSPR)
+          int const at = mk.statusCard ? mk.asideLayout->indexOf (mk.statusCard) + 1 : 0;
+          mk.asideLayout->insertWidget (std::max (at, 0), c);
+          c->setVisible (!mk.wspr);
+        }
+      mk.listsInRight = narrow;
+    }
+  if (!narrow && mk.maOffCard) mk.maOffCard->hide ();
+
+  if (changed)
+    {
+      if (on) mk.arrangement = QStringLiteral ("band");
+      else
+        {
+          QString saved = m_settings->value ("NBM/Layout/Arrangement", QStringLiteral ("auto")).toString ();
+          if (saved != QLatin1String ("band") && saved != QLatin1String ("classic")) saved = QStringLiteral ("auto");
+          mk.arrangement = saved;
+        }
+    }
+  nbmApplyLayout ();          // pillole via (o di nuovo al loro posto); ricontrolla la disposizione
+  nbmFillCompactCombos (false);
+  nbmRefreshCompactBar ();
+  nbmRefreshMockup ();        // scheda Multi Answer o riquadro piccolo
+}
+
+// riempie le tendine Banda e Modo; force: anche se l'elenco non e' cambiato (apertura della tendina)
+void MainWindow::nbmFillCompactCombos (bool force)
+{
+  if (!m_nbmMock || !m_nbmMock->compactBand || !m_nbmMock->compactMode) return;
+  auto& mk = *m_nbmMock;
+  if (!mk.compact && !force) return;
+  // bande
+  {
+    QList<QPushButton *> list;
+    QStringList sig;
+    if (auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ()))
+      for (auto const& g : bars->bandGroups ())
+        for (auto * b : g)
+          if (b && !b->isHidden () && b->isEnabled ())   // isHidden: nascosta da sola, non perche' le fasce sono nascoste
+            {
+              list << b;
+              sig << b->objectName ();
+            }
+    auto * cb = mk.compactBand.data ();
+    if (force || sig != mk.compactBandSig)
+      {
+        QSignalBlocker blk {cb};
+        cb->clear ();
+        for (auto * b : list) cb->addItem (b->text (), QVariant::fromValue<QObject *> (b));
+        mk.compactBandSig = sig;
+      }
+    int cur = -1;
+    for (int i = 0; i < list.size (); ++i) if (list[i]->isChecked ()) cur = i;
+    if (cb->currentIndex () != cur) {QSignalBlocker blk {cb}; cb->setCurrentIndex (cur);}
+  }
+  // modi (senza quelli nascosti in «Pulsanti di modi e bande»)
+  {
+    QStringList const hidden = m_settings->value ("NBM/HiddenModes").toStringList ();
+    QList<QAction *> list;
+    QStringList sig;
+    for (auto const& m : mk.compactModes)
+      if (m.second && !hidden.contains (m.first))
+        {
+          list << m.second.data ();
+          sig << m.first;
+        }
+    auto * cb = mk.compactMode.data ();
+    if (force || sig != mk.compactModeSig)
+      {
+        QSignalBlocker blk {cb};
+        cb->clear ();
+        for (int i = 0; i < list.size (); ++i) cb->addItem (sig[i], QVariant::fromValue<QObject *> (list[i]));
+        mk.compactModeSig = sig;
+      }
+    // un modo MS di MSHV acceso vale piu' di MSK144 (la radio e' in MSK144 anche allora)
+    int cur = -1;
+    for (int i = 0; i < list.size (); ++i)
+      if (list[i]->isChecked () && (cur < 0 || sig[cur] == QLatin1String ("MSK144"))) cur = i;
+    if (cur < 0) cur = sig.indexOf (m_mode);
+    if (cb->currentIndex () != cur) {QSignalBlocker blk {cb}; cb->setCurrentIndex (cur);}
+  }
+}
+
+// riga dei comandi: frequenza, ora, periodo, audio e CAT (ogni 500 ms, solo nella vista compatta)
+void MainWindow::nbmRefreshCompactBar ()
+{
+  if (!m_nbmMock || !m_nbmMock->compact || !m_nbmMock->compactBar) return;
+  auto& mk = *m_nbmMock;
+  auto set = [] (QLabel * lab, QString const& t) {if (lab && lab->text () != t) lab->setText (t);};
+  set (mk.compactFreq, ui->labDialFreq->text ().toHtmlEscaped ());
+  set (mk.compactClock, QDateTime::currentDateTimeUtc ().toString (QStringLiteral ("hh:mm:ss")) + QStringLiteral (" UTC"));
+  set (mk.compactPeriod, tr ("TX %1 s").arg (m_TRperiod));
+  // dal riquadro Stato: solo «● NN dB» (il consiglio resta nel suggerimento)
+  if (mk.statusAudio)
+    {
+      QString t = mk.statusAudio->text ();
+      int const end = t.indexOf (QStringLiteral ("</b>"));
+      set (mk.compactAudio, end > 0 ? t.left (end + 4) : t);
+      if (mk.compactAudio) mk.compactAudio->setToolTip (tr ("Audio level") + QStringLiteral (": ") + QTextDocumentFragment::fromHtml (t).toPlainText ());
+    }
+  if (mk.statusCat) set (mk.compactCat, mk.statusCat->text ());
+  nbmFillCompactCombos (false);
 }
 
 // IC8TEM-Claude (4/12, layout banda a tutta altezza) -------------------------------------------------
@@ -4693,6 +5096,10 @@ void MainWindow::nbmFitMainArrangement ()
   int const bandPane = paneH (sp->widget (0), ui->decodedTextBrowser, bandPref);
   int const rxPane = rhShown ? paneH (ui->rh_decodes_widget, ui->decodedTextBrowser2, rxPref) : 0;
   int const rsp = mk.rightLayout->spacing ();
+  int rightExtra = 0;
+  if (mk.listsInRight)
+    for (QWidget * w : {static_cast<QWidget *> (mk.listsCard.data ()), static_cast<QWidget *> (mk.maOffCard.data ())})
+      if (w && !w->isHidden ()) rightExtra += w->sizeHint ().height () + rsp;
   // IC8TEM-Claude (5/12, scelta disposizione): r = 1 banda a tutta altezza con il pannello stretto
   // (bandNarrowMin, inizio del messaggio; il resto con la barra orizzontale)
   auto needW = [&] (int t, int c, int h, int r) {
@@ -4701,7 +5108,8 @@ void MainWindow::nbmFitMainArrangement ()
     };
   auto needH = [&] (int t, int c, int h) {
       int const q = mk.needH[c][h];
-      return t == 0 ? std::max (bandPane, (rhShown ? rxPane + rsp : 0) + q) : std::max (bandPane, rxPane) + q;
+      // IC8TEM-Claude (6/12, vista compatta): Multi Answer (o il riquadro piccolo) sotto i comandi nella colonna destra
+      return t == 0 ? std::max (bandPane, (rhShown ? rxPane + rsp : 0) + q + rightExtra) : std::max (bandPane, rxPane) + q;
     };
   struct Cand {int t; int c; int h; int r;};
   QVector<Cand> all;
@@ -6330,6 +6738,8 @@ void MainWindow::nbmRefreshWspr ()
       ui->outAttenuation->setMinimumWidth (wspr ? 80 : 90);   // IC8TEM-Claude (4/12, layout 1.3.12 corretto): 90 come all'avvio, non 120
       if (mk.legendNormal) mk.legendNormal->setVisible (!wspr);
       if (mk.legendWspr) mk.legendWspr->setVisible (wspr);
+      // IC8TEM-Claude (6/12, vista compatta): in WSPR la colonna delle schede torna (ciclo, TX, salti di banda)
+      if (mk.compact) nbmApplyCompact (true);
       ui->DecodeButton->setVisible (!wspr);
       if (mk.rxGainValue) mk.rxGainValue->setVisible (!wspr);
       ui->label->setText (wspr ? tr ("Pwr TX") : tr ("Vol TX"));

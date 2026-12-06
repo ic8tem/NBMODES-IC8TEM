@@ -825,3 +825,19 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
 |---|-----------|-------|
 | V12 | TCI robusto come in JTDX-VU: riconnessione automatica ogni 5 s quando il programma SDR si chiude o riparte (TX fermata, messaggio); audio di trasmissione di nuovo attivo dopo la riconnessione; attesa del programma SDR ancora in avvio; un cambio di frequenza rifiutato dal programma SDR non fa cadere il collegamento; Fake It: l'eco della frequenza TX all'inizio della trasmissione non va presa come nuova frequenza RX (la frequenza scivolava verso l'alto); il cursore TX mostra la potenza del programma SDR e la cambia solo quando lo si muove | NON ANCORA (Transceiver/TCITransceiver.cpp: onDisconnected segna solo «disconnesso») |
 | V13 | FlexRadio VITA-49 senza SmartSDR (pannello Flex, antenne per banda, accordatore, piu' copie sulla stessa radio) | ESCLUSO finche' IC8TEM non lo chiede (in MSHV-IC8TEM c'e' gia' da LZ2HV 2.76.7) |
+
+## Vista compatta per due istanze (6/12, chat NBMODES-MINIMAL)
+
+- 6/12 IC8TEM: «dopo le traduzioni prima del commit 37 inserisci il commit della finestra minimale». Bozzetto
+  Istanze-compatte-proposta: due NBMODES affiancati su 1920x1080, ciascuno col suo spettro sotto.
+- Vista › Compatta: una riga di comandi (☰ con tutti i menu, tendine banda e modo al posto delle pillole, frequenza,
+  ora UTC, periodo TX, livello audio, stato CAT); Attività di banda a sinistra a tutta altezza; colonna destra stretta
+  con RX, comandi e Multi Answer (spento = riquadro piccolo con l'interruttore). Pannelli Decodifica, Pile-up, Stato e
+  pillole spariscono ma restano raggiungibili da ☰. Impostazioni MA in ☰ › Accessori › FT8/FT4.
+- Colore per istanza (titolo, bordo in alto, spettro, barra delle applicazioni) e tacche degli slot sullo spettro.
+- Resta valido il bozzetto precedente della gestione istanze (A etichetta colorata e pulsanti delle altre istanze,
+  B File › Istanze… con avvisi di conflitto, C Nuova istanza con collegamento sul desktop e ADIF condiviso).
+- 6/12 (scelte di Claude, da confermare a vista): la vista è una scelta salvata (NBM/Layout/Compact) con scorciatoia
+  Ctrl+Maiusc+P; il ☰ si apre anche con Ctrl+Maiusc+M; colore automatico dal nome dato con -r (Vista › Colore
+  dell'istanza… per sceglierlo); la disposizione «banda» vale solo nella vista compatta e all'uscita torna quella
+  salvata; in WSPR la colonna delle schede resta. Cosa manca: docs/COMMIT-MANCANTI.md, «Vista compatta: cosa manca».

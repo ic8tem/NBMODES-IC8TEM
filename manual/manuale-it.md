@@ -68,6 +68,16 @@ Se usi più radio o più stazioni, ogni configurazione di WSJT-X è un **profilo
 
 Se la disposizione scelta non entra nella finestra, NBMODES usa la più vicina che entra e lo scrive nel registro (riga «Disposizione finestra»).
 
+### Vista compatta (due NBMODES affiancati)
+
+**Vista › Vista compatta** (Ctrl+Maiusc+P) serve per tenere due NBMODES uno accanto all'altro su uno schermo 1920×1080, per esempio uno per radio. Al posto della barra dei menu e delle pillole c'è una sola riga:
+
+- **☰** apre tutti i menu (anche con Ctrl+Maiusc+M);
+- il **nome dell'istanza** (quello dato con `-r`, per esempio `nbmodes.exe -r "IC-9700"`) nel suo colore; il colore è anche il bordo in alto della riga e si cambia con **Vista › Colore dell'istanza…**;
+- le tendine **Banda** e **Modo**, poi frequenza, ora UTC, periodo TX, livello audio e stato CAT.
+
+L'Attività di banda prende tutta l'altezza a sinistra; a destra restano Frequenza Rx, la scheda dei comandi e sotto **Multi Answer** (spento: un riquadro piccolo con **Accendi**). Le schede Stato, Code e liste e Decodifica, la legenda e le pillole spariscono. In WSPR la colonna delle schede resta. Ripremi Ctrl+Maiusc+P per tornare alla finestra completa.
+
 Sugli schermi più piccoli di 1600×900, in **Impostazioni › Generale › Schermo** c'è la voce **Schermo piccolo**: pulsanti e campi più sottili e carattere MS Shell Dlg 2 a 8 punti. Con **Automatico** la scelta la fa il programma all'avvio.
 
 ## Scheda Stato
