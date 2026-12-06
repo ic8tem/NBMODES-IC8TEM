@@ -2355,6 +2355,21 @@ Piemērot tos?</translation>
         <source>Repeats, then CQ:</source>
         <translation>Atkārtojumi, tad CQ:</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source> min</source>
+        <translation> min</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>MS: give up after:</source>
+        <translation>MS: atteikties pēc:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
+        <translation>Nejaušs QSO meteoru izkliedē (MSK144, FSK441, JTMS, ISCAT, JT6M): ar ieslēgtu Auto pēc tik minūtēm bez sauktās stacijas pinga atgriežas pie CQ (0 = nekad).</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

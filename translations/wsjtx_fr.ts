@@ -2349,6 +2349,21 @@ Les appliquer ?</translation>
         <source>Repeats, then CQ:</source>
         <translation>Répétitions, puis CQ :</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source> min</source>
+        <translation> min</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>MS: give up after:</source>
+        <translation>MS : abandonner après :</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
+        <translation>QSO aléatoire en meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M) : avec Auto activé, après ce nombre de minutes sans ping de la station appelée, retour au CQ (0 = jamais).</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

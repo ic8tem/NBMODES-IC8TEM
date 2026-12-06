@@ -1080,6 +1080,7 @@ private:
   QComboBox * group_combo_ {nullptr};
   nbm::NotifyPage * notify_page_ {nullptr};
   QCheckBox * log_current_call_ {nullptr};   // 1/12: filtro del log come JTDX
+  QSpinBox * nbm_ms_giveup_ {nullptr};   // IC8TEM-Claude (6/12, voce 9b): QSO random MS, minuti senza ping poi CQ (NBM/MsGiveUpMin)
   QSpinBox * nbm_autoseq_repeats_ {nullptr};   // IC8TEM-Claude (5/12 notte): ripetizioni senza risposta, poi CQ (NBM/AutoSeqRepeats)
   QComboBox * nbm_screen_size_ {nullptr};   // IC8TEM-Claude (5/12): Schermo automatico / piccolo / normale (NBM/ScreenSize)
   QCheckBox * lotw_since_on_ {nullptr};      // 1/12: utenti LoTW solo se l'ultimo caricamento e' da una data in poi
@@ -3534,6 +3535,19 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     ui_->TxWatchdog_Layout->addWidget (lbl);
     ui_->TxWatchdog_Layout->addWidget (nbm_autoseq_repeats_);
   }
+  // IC8TEM-Claude (6/12, voce 9b, IC8TEM: «si rinuncia dopo un tempo regolabile senza ping del corrispondente,
+  // 10 minuti di serie»): QSO random nei modi meteor scatter
+  {
+    nbm_ms_giveup_ = new QSpinBox;
+    nbm_ms_giveup_->setRange (0, 60);
+    nbm_ms_giveup_->setSuffix (tr (" min"));
+    nbm_ms_giveup_->setSpecialValueText (tr ("never"));
+    nbm_ms_giveup_->setToolTip (tr ("Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never)."));
+    auto * lbl = new QLabel {tr ("MS: give up after:")};
+    lbl->setBuddy (nbm_ms_giveup_);
+    ui_->TxWatchdog_Layout->addWidget (lbl);
+    ui_->TxWatchdog_Layout->addWidget (nbm_ms_giveup_);
+  }
 
   //
   // colours and highlighting setup
@@ -4018,6 +4032,7 @@ void Configuration::impl::initialize_models ()
   ui_->alternate_erase_button_check_box->setChecked (alternate_erase_button_);
   ui_->LotW_days_since_upload_spin_box->setValue (LotW_days_since_upload_);
   if (nbm_autoseq_repeats_) nbm_autoseq_repeats_->setValue (qBound (0, settings_->value ("NBM/AutoSeqRepeats", 4).toInt (), 20));
+  if (nbm_ms_giveup_) nbm_ms_giveup_->setValue (qBound (0, settings_->value ("NBM/MsGiveUpMin", 10).toInt (), 60));
   if (nbm_screen_size_) nbm_screen_size_->setCurrentIndex (qBound (0, settings_->value ("NBM/ScreenSize", 0).toInt (), 2));
   if (lotw_since_on_)
     {
@@ -6041,6 +6056,7 @@ void Configuration::impl::accept ()
   show_country_names_ = ui_->show_country_names_check_box->isChecked ();
   LotW_days_since_upload_ = ui_->LotW_days_since_upload_spin_box->value ();
   if (nbm_autoseq_repeats_) settings_->setValue ("NBM/AutoSeqRepeats", nbm_autoseq_repeats_->value ());
+  if (nbm_ms_giveup_) settings_->setValue ("NBM/MsGiveUpMin", nbm_ms_giveup_->value ());
   if (nbm_screen_size_) settings_->setValue ("NBM/ScreenSize", nbm_screen_size_->currentIndex ());
   if (lotw_since_on_)
     {

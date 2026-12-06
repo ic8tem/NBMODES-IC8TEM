@@ -1885,6 +1885,11 @@ private:
   int m_nbmRepeatCount {0};
   qint64 m_nbmRepeatLastMs {0};  // ora dell'ultima TX contata (solo ripetizioni di fila)
   void nbmRepeatReset () {m_nbmRepeatMsg.clear (); m_nbmRepeatCount = 0; m_nbmRepeatLastMs = 0;}
+  // IC8TEM-Claude (6/12, voce 9b): QSO random nei modi MS, rinuncia dopo N minuti senza ping del corrispondente
+  QString m_nbmMsQsoCall;        // nominativo del QSO in corso (base)
+  qint64 m_nbmMsQsoStartMs {0};  // prima TX verso di lui
+  QString m_nbmMsHeardCall;      // ultimo corrispondente sentito e quando
+  qint64 m_nbmMsHeardMs {0};
   void nbmRepeatNoteDecode (QString const& message);
 
   static constexpr QsoProgress CALLING {QsoProgress::Calling};

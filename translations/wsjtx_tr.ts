@@ -2345,6 +2345,21 @@ Uygulansın mı?</translation>
         <source>Repeats, then CQ:</source>
         <translation>Tekrar, sonra CQ:</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source> min</source>
+        <translation> dk</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>MS: give up after:</source>
+        <translation>MS: şu süreden sonra vazgeç:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
+        <translation>Meteor scatter rastgele QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): Auto açıkken, çağrılan istasyondan bu kadar dakika ping gelmezse CQ&apos;ya dönülür (0 = asla).</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

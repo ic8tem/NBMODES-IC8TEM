@@ -2381,6 +2381,21 @@ Gendannet Hamlib vil blive brugt efter genstart</translation>
         <source>Repeats, then CQ:</source>
         <translation>Gentagelser, derefter CQ:</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source> min</source>
+        <translation> min</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>MS: give up after:</source>
+        <translation>MS: opgiv efter:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
+        <translation>Tilfældig QSO i meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M): med Auto slået til går den tilbage til CQ efter så mange minutter uden ping fra stationen, du kalder (0 = aldrig).</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

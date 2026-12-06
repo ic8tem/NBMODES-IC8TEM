@@ -124,6 +124,7 @@ Wie in WSJT-X. Zusätzlich zeigt die Statuskarte den Eingangspegel und meldet fe
 
 - **TX-Watchdog**: Minuten Sendung ohne Eingriff, nach denen TX stoppt. Derselbe Wert steht auch im Hauptfenster.
 - **Wiederholungen, dann CQ**: nach wie vielen Aussendungen derselben Nachricht ohne Antwort das Programm zu CQ zurückkehrt (standardmäßig 4, 0 = nie). Gilt mit eingeschaltetem *Auto Seq*, nicht mit Multi Answer, Fox/Hound und Contesten.
+- **MS: aufgeben nach**: bei Zufalls-QSOs im Meteor Scatter (MSK144, FSK441, JTMS, ISCAT, JT6M) mit eingeschaltetem Auto, nach wie vielen Minuten ohne Ping der gerufenen Station das Programm zu CQ zurückkehrt (standardmäßig 10, 0 = nie).
 - **Log-Filter** (unter den Stationsdaten): «Aktuelles Rufzeichen verwenden» und «Log ab Datum/Uhrzeit filtern». So zählen nur die richtigen QSOs als «bereits gearbeitet».
 
 ## Log und LoTW

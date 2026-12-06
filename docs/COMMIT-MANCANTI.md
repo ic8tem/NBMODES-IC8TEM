@@ -274,7 +274,8 @@ codice) e quelle già fatte, tolte dall'elenco.
 - **Cosa deve fare**: cinque parti separabili in cinque commit:
   - **(a)** salvare in WAV solo uno spezzone breve per ogni ping decodificato — FATTA 6/12 (cloud-claude: `nbmSavePingWavs`,
     `widgets/NbmPingWav.hpp`, 0,5 s prima e 1,5 s dopo ogni decodifica, nome `<periodo>_<ss.s>s.wav`; «Salva tutto» resta il periodo intero);
-  - **(b)** in un QSO random, rinunciare dopo N minuti senza ping del corrispondente (10 di serie, regolabile);
+  - **(b)** in un QSO random, rinunciare dopo N minuti senza ping del corrispondente (10 di serie, regolabile) — FATTA 6/12 (cloud-claude: `NBM/MsGiveUpMin`, Impostazioni › Generale accanto a «Ripetizioni, poi CQ»; vale
+    in tutti i modi MS con Auto acceso mentre si chiama il DX, non col CQ);
   - **(c)** doppia passata WSJT-X + MSHV scelta da sola in base alla velocità del PC;
   - **(d)** nel display MS anche i ping non decodificati e la statistica della sessione;
   - **(e)** garantire che nessuna media fra ping o fra periodi entri mai in gioco.

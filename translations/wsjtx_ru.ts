@@ -2351,6 +2351,21 @@ Reverted Hamlib will be used after restart</source>
         <source>Repeats, then CQ:</source>
         <translation>Повторов, затем CQ:</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source> min</source>
+        <translation> мин</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>MS: give up after:</source>
+        <translation>MS: отказаться через:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
+        <translation>Случайная связь через метеоры (MSK144, FSK441, JTMS, ISCAT, JT6M): при включённом Auto после стольких минут без пинга вызываемой станции возврат к CQ (0 = никогда).</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

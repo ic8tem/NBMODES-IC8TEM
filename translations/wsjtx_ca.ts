@@ -2348,6 +2348,21 @@ El Hamlib revertit s&apos;utilitzarà després del reinici</translation>
         <source>Repeats, then CQ:</source>
         <translation>Repeticions, després CQ:</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source> min</source>
+        <translation> min</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>MS: give up after:</source>
+        <translation>MS: abandona després de:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
+        <translation>QSO aleatori en meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M): amb Auto activat, després d&apos;aquests minuts sense cap ping de l&apos;estació que crides es torna al CQ (0 = mai).</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

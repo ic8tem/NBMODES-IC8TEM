@@ -2346,6 +2346,21 @@ Primijeniti ih?</translation>
         <source>Repeats, then CQ:</source>
         <translation>Ponavljanja, zatim CQ:</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source> min</source>
+        <translation> min</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>MS: give up after:</source>
+        <translation>MS: odustani nakon:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
+        <translation>Nasumični QSO u meteor scatteru (MSK144, FSK441, JTMS, ISCAT, JT6M): s uključenim Auto, nakon ovoliko minuta bez pinga stanice koju zoveš vraća se na CQ (0 = nikad).</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

@@ -2361,6 +2361,21 @@ Die zurückgesetzte Hamlib-Version wird nach einem Neustart verwendet</translati
         <source>Repeats, then CQ:</source>
         <translation>Wiederholungen, dann CQ:</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source> min</source>
+        <translation> min</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>MS: give up after:</source>
+        <translation>MS: aufgeben nach:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
+        <translation>Zufalls-QSO im Meteor Scatter (MSK144, FSK441, JTMS, ISCAT, JT6M): bei eingeschaltetem Auto nach so vielen Minuten ohne Ping der gerufenen Station zurück zu CQ (0 = nie).</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

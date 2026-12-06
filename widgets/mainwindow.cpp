@@ -4033,6 +4033,18 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   play_Wanted = play_DXcall = false;
 
   m_bDecoded=true;
+  // IC8TEM-Claude (6/12, voce 9b): ping del corrispondente (lui trasmette: secondo campo, o CQ/QRZ col suo
+  // nominativo); serve alla rinuncia del QSO random nei modi MS
+  if (nbmIsMsMode () && !m_nbmSecondChannelLine)
+    {
+      auto const w = decodedtext.message ().simplified ().split (' ');
+      auto const dx = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ().toUpper ());
+      if (!dx.isEmpty () && w.size () >= 2 && Radio::base_callsign (QString {w[1]}.remove ('<').remove ('>')) == dx)
+        {
+          m_nbmMsHeardCall = dx;
+          m_nbmMsHeardMs = QDateTime::currentMSecsSinceEpoch ();
+        }
+    }
   // IC8TEM-Claude (6/12, voce 9a): istante del ping per il WAV corto (solo l'audio della radio, niente fase tardiva)
   if (m_mode == "MSK144" && !m_nbmSecondChannelLine && !m_nbmLateLine)
     {
@@ -9452,6 +9464,38 @@ void MainWindow::guiUpdate()
             }
         }
     }
+    // IC8TEM-Claude (6/12, voce 9b, IC8TEM: «si rinuncia dopo un tempo regolabile senza ping del corrispondente,
+    // 10 minuti di serie»): QSO random nei modi MS (MSK144, FSK441, JTMS, ISCAT, JT6M, MSKMS). Se dalla prima TX
+    // verso il DX, o dal suo ultimo ping, passano N minuti (NBM/MsGiveUpMin, 0 = mai) senza che lo si senta, si
+    // torna al CQ come per le ripetizioni FT8. Solo con Auto acceso e mentre si chiama lui (non col CQ, Tx6).
+    if (!nbmBackToCq)
+      {
+        auto const bare = current_message.simplified ();
+        auto const dx = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ().toUpper ());
+        int const giveUpMin = m_settings->value ("NBM/MsGiveUpMin", 10).toInt ();
+        qint64 const nowMs = QDateTime::currentMSecsSinceEpoch ();
+        bool const applies = giveUpMin > 0 && m_auto && !m_tune && nbmIsMsMode () && !dx.isEmpty () && m_ntx != 6
+          && !bare.startsWith (QLatin1String ("CQ ")) && SpecOp::NONE == m_specOp;
+        if (!applies) m_nbmMsQsoCall.clear ();
+        else
+          {
+            if (dx != m_nbmMsQsoCall) {m_nbmMsQsoCall = dx; m_nbmMsQsoStartMs = nowMs;}
+            qint64 since = m_nbmMsQsoStartMs;
+            if (m_nbmMsHeardCall == dx && m_nbmMsHeardMs > since) since = m_nbmMsHeardMs;
+            if (nowMs - since >= qint64 (giveUpMin) * 60000)
+              {
+                LOG_INFO ("MS: nessun ping di " << dx.toStdString () << " da " << (nowMs - since) / 60000
+                          << " min (limite " << giveUpMin << "): rinuncio al QSO e torno al CQ");
+                m_nbmMsQsoCall.clear ();
+                ui->dxCallEntry->clear ();
+                ui->dxGridEntry->clear ();
+                genStdMsgs (m_rpt);
+                selectTx6Message ();
+                m_restart = true;
+                nbmBackToCq = true;
+              }
+          }
+      }
     // NBMODES: il testo trasmesso resta nel log verboso, con il contatore del watchdog
     if (!nbmBackToCq) nbmMaTxStarted ();   // W2: chi ho chiamato e quando
     LOG_INFO ("TX: messaggio \"" << current_message.trimmed ().toStdString () << "\" a " << ui->TxFreqSpinBox->value ()

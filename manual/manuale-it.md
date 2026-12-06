@@ -124,6 +124,7 @@ Come in WSJT-X. In più, nella scheda Stato una spia indica il livello di ingres
 
 - **Watchdog TX**: minuti di trasmissione senza intervento dopo i quali la TX si ferma. Lo stesso valore è anche nella finestra principale.
 - **Ripetizioni, poi CQ**: dopo quante trasmissioni dello stesso messaggio senza risposta si torna al CQ (4 di serie, 0 = mai). Vale con *Auto Seq* acceso, non con Multi Answer, Fox/Hound e contest.
+- **MS: rinuncia dopo**: nei QSO random in meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M), con Auto acceso, dopo quanti minuti senza un ping della stazione che chiami si torna al CQ (10 di serie, 0 = mai).
 - **Filtro del log** (sotto i dati della stazione): «Usa il nominativo attuale» e «Filtra il log a partire da data/ora». Servono a contare come «già lavorati» solo i QSO giusti.
 
 ## Registro e LoTW

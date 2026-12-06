@@ -2347,6 +2347,21 @@ Kas rakendada?</translation>
         <source>Repeats, then CQ:</source>
         <translation>Kordusi, siis CQ:</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source> min</source>
+        <translation> min</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>MS: give up after:</source>
+        <translation>MS: loobu pärast:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
+        <translation>Juhuslik QSO meteoorhajumisel (MSK144, FSK441, JTMS, ISCAT, JT6M): kui Auto on sees, naastakse pärast nii mitut minutit ilma kutsutava jaama pingita CQ juurde (0 = mitte kunagi).</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>

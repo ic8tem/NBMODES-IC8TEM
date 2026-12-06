@@ -2323,6 +2323,21 @@ A visszaállított Hamlib újraindítás után lesz használatban</translation>
         <source>Repeats, then CQ:</source>
         <translation>Ismétlések, majd CQ:</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source> min</source>
+        <translation> perc</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>MS: give up after:</source>
+        <translation>MS: feladás ennyi után:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
+        <translation>Véletlen QSO meteor scatterben (MSK144, FSK441, JTMS, ISCAT, JT6M): bekapcsolt Auto mellett ennyi perc után, ha nincs ping a hívott állomástól, visszatér a CQ-ra (0 = soha).</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
