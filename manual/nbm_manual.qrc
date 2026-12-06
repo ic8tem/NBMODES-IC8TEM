@@ -4,6 +4,8 @@
 <qresource prefix="/manual">
   <file>manual_ca.html</file>
   <file>NBMODES-manuale-ca.pdf</file>
+  <file>manual_da.html</file>
+  <file>NBMODES-manuale-da.pdf</file>
   <file>manual_de.html</file>
   <file>NBMODES-manuale-de.pdf</file>
   <file>manual_en.html</file>
