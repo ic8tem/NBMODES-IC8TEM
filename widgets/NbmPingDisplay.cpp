@@ -219,6 +219,10 @@ namespace nbm
     : QWidget {parent, Qt::Window}
   {
     setWindowTitle (tr ("Meteor scatter display"));
+    // IC8TEM-Claude (6/12, tema scuro): finestra a se' (QWidget, non QDialog): senza nome e fondo con stile
+    // restava grigio chiaro di sistema con le scritte chiare del tema scuro (illeggibili); ora prende @back@
+    setObjectName ("nbmPingDisplay");
+    setAttribute (Qt::WA_StyledBackground);
     resize (1240, 680);
     auto * v = new QVBoxLayout {this};
     v->setSpacing (8);
@@ -240,8 +244,8 @@ namespace nbm
             msMode_ = QString {m} == "ISCAT" ? QString {"ISCAT-B"} : QString {m};
             Q_EMIT msModeChanged (msMode_);
           });
-        b->setStyleSheet (QString {"QPushButton#nbmPingMode_%1 {border-radius: 11px; padding: 3px 12px;} "
-                                   "QPushButton#nbmPingMode_%1:checked {background: #1e6fd9; color: white; border-color: #1e6fd9;}"}.arg (m));
+        // IC8TEM-Claude (6/12): pillole dei modi con i colori del tema (come la striscia dei modi), non piu' blu fisso
+        b->setProperty ("nbmPill", true);
         head->addWidget (b);
       }
     auto * note = new QLabel {tr ("same view for all MS modes, as in MSHV"), this};
