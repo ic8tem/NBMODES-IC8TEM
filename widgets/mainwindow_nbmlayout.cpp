@@ -27,6 +27,7 @@
 #include "NbmJtdx.hpp"
 #include "NbmHunt.hpp"
 #include "NbmUpdater.hpp"
+#include "MultiSettings.hpp"   // IC8TEM-Claude (6/12): m_multi_settings per la lingua del manuale
 #include "NbmInstance.hpp"
 #include "NbmMskDecoders.hpp"   // IC8TEM-Claude (6/12, voce 9c)   // IC8TEM-Claude (6/12, vista compatta): nome e colore dell'istanza
 #include "NbmLiveTropo.hpp"
@@ -548,7 +549,7 @@ struct MainWindow::NbmMockup
   // IC8TEM-Claude (6/12, IC8TEM: «finestra minimale», bozzetto Istanze-compatte-proposta): Vista › Compatta,
   // per due NBMODES affiancati su 1920x1080. Una riga di comandi al posto di barra dei menu e pillole,
   // Attivita' di banda a tutta altezza, a destra Frequenza RX, la scheda dei comandi e Multi Answer.
-  bool compact {false};                    // NBM/Layout/Compact
+  bool compactView {false};                 // NBM/Layout/Compact
   bool listsInRight {false};               // la scheda «Code e liste» sta nella colonna destra (vista compatta)
   QPointer<QAction> compactAct;
   QPointer<QWidget> compactBar;
@@ -2968,7 +2969,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               if (!m_nbmMock) return;
               // IC8TEM-Claude (6/12, vista compatta): nella vista compatta vale «banda»; la scelta si salva e vale
               // all'uscita dalla vista
-              if (m_nbmMock->compact)
+              if (m_nbmMock->compactView)
                 {
                   m_settings->setValue ("NBM/Layout/Arrangement", id);
                   LOG_INFO ("Disposizione finestra scelta nella vista compatta (vale all'uscita): " << id.toStdString ());
@@ -4521,7 +4522,7 @@ void MainWindow::nbmApplyLayout ()
   // Modo/Banda di TopBars, default) oppure A DESTRA (striscia verticale con TUTTE le bande).
   // Mai entrambi: niente doppione/sovrapposizione.
   bool const side = m_settings->value ("NBM/Layout/Side", false).toBool ();
-  bool const compact = m_nbmMock && m_nbmMock->compact;
+  bool const compact = m_nbmMock && m_nbmMock->compactView;
   auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
   if (bars && m_nbmPillStrip)
     {
@@ -4735,7 +4736,7 @@ void MainWindow::nbmBuildCompact ()
   auto * menuAct = new QAction {tr ("Open the ☰ menu"), this};
   menuAct->setShortcut (QKeySequence {QStringLiteral ("Ctrl+Shift+M")});
   connect (menuAct, &QAction::triggered, this, [this] {
-      if (m_nbmMock && m_nbmMock->compact && m_nbmMock->compactMenuBtn) m_nbmMock->compactMenuBtn->showMenu ();
+      if (m_nbmMock && m_nbmMock->compactView && m_nbmMock->compactMenuBtn) m_nbmMock->compactMenuBtn->showMenu ();
     });
   menuAct->setEnabled (false);   // la accende nbmApplyCompact
   addAction (menuAct);
@@ -4746,7 +4747,7 @@ void MainWindow::nbmBuildCompact ()
       LOG_INFO ("Vista compatta all'avvio (istanza " << (inst.isEmpty () ? std::string {"senza nome"} : inst.toStdString ()) << ")");
       nbmApplyCompact (true);   // spunta la voce senza passare dal suo segnale (niente «dall'operatore» nel registro)
       // di nuovo a costruzione finita: le voci con scorciatoia aggiunte ai menu dopo di qui
-      QTimer::singleShot (0, this, [this] {if (m_nbmMock && m_nbmMock->compact) nbmApplyCompact (true);});
+      QTimer::singleShot (0, this, [this] {if (m_nbmMock && m_nbmMock->compactView) nbmApplyCompact (true);});
     }
 }
 
@@ -4754,8 +4755,8 @@ void MainWindow::nbmApplyCompact (bool on)
 {
   if (!m_nbmMock || !m_nbmMock->compactBar) return;
   auto& mk = *m_nbmMock;
-  bool const changed = mk.compact != on;
-  mk.compact = on;
+  bool const changed = mk.compactView != on;
+  mk.compactView = on;
   if (mk.compactAct && mk.compactAct->isChecked () != on)
     {
       QSignalBlocker b {mk.compactAct.data ()};
@@ -4828,7 +4829,7 @@ void MainWindow::nbmFillCompactCombos (bool force)
 {
   if (!m_nbmMock || !m_nbmMock->compactBand || !m_nbmMock->compactMode) return;
   auto& mk = *m_nbmMock;
-  if (!mk.compact && !force) return;
+  if (!mk.compactView && !force) return;
   // bande
   {
     QList<QPushButton *> list;
@@ -4884,7 +4885,7 @@ void MainWindow::nbmFillCompactCombos (bool force)
 // riga dei comandi: frequenza, ora, periodo, audio e CAT (ogni 500 ms, solo nella vista compatta)
 void MainWindow::nbmRefreshCompactBar ()
 {
-  if (!m_nbmMock || !m_nbmMock->compact || !m_nbmMock->compactBar) return;
+  if (!m_nbmMock || !m_nbmMock->compactView || !m_nbmMock->compactBar) return;
   auto& mk = *m_nbmMock;
   auto set = [] (QLabel * lab, QString const& t) {if (lab && lab->text () != t) lab->setText (t);};
   set (mk.compactFreq, ui->labDialFreq->text ().toHtmlEscaped ());
@@ -6777,7 +6778,7 @@ void MainWindow::nbmRefreshWspr ()
       if (mk.legendNormal) mk.legendNormal->setVisible (!wspr);
       if (mk.legendWspr) mk.legendWspr->setVisible (wspr);
       // IC8TEM-Claude (6/12, vista compatta): in WSPR la colonna delle schede torna (ciclo, TX, salti di banda)
-      if (mk.compact) nbmApplyCompact (true);
+      if (mk.compactView) nbmApplyCompact (true);
       ui->DecodeButton->setVisible (!wspr);
       if (mk.rxGainValue) mk.rxGainValue->setVisible (!wspr);
       ui->label->setText (wspr ? tr ("Pwr TX") : tr ("Vol TX"));
