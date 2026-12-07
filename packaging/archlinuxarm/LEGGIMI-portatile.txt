@@ -5,10 +5,12 @@ Senza installazione:
   cd nbmodes-ic8tem
   ./nbmodes.sh
 
-Servono questi pacchetti del sistema (una volta sola):
-  sudo pacman -S --needed qt5-base qt5-serialport qt5-multimedia qt5-websockets fftw boost-libs libusb portaudio gcc-libs
+Qt 5.15 e Hamlib 4.7 sono gia' dentro (cartelle qt5 e lib). Servono solo queste librerie del sistema, di
+solito gia' presenti (una volta sola):
+  sudo pacman -S --needed fftw boost-libs libusb portaudio gcc-libs libgfortran openssl libpulse alsa-lib \
+    libxcb xcb-util-wm xcb-util-image xcb-util-keysyms xcb-util-renderutil libxkbcommon-x11 fontconfig freetype2
 
-Hamlib 4.7 e' gia' dentro (cartella lib). Le impostazioni vanno in ~/.config/NBMODES-IC8TEM come per la
+ Le impostazioni vanno in ~/.config/NBMODES-IC8TEM come per la
 versione installata.
 
 Con l'installatore invece:
