@@ -1,5 +1,9 @@
 #include "plotter.h"
+#include <QtGui/qtguiglobal.h>
+// NBMODES-IC8TEM (7/12): la Qt 5.15 dei pacchetti Linux e' compilata senza OpenGL: li' niente vista GPU
+#if QT_CONFIG(opengl)
 #include <QOpenGLWidget>
+#endif
 #include <math.h>
 #include <QAction>
 #include <QMenu>
@@ -169,6 +173,7 @@ void CPlotter::paintTo (QPainter& painter)
 // NBMODES-IC8TEM: vista OpenGL che copre il plotter. Riceve gli stessi disegni (pixmap del
 // waterfall, scala, spettro, sovrapposizioni) e li compone sulla GPU con il motore OpenGL di Qt.
 // Non riceve il mouse: clic e trascinamenti restano al plotter come prima.
+#if QT_CONFIG(opengl)
 namespace
 {
   class PlotterGlView : public QOpenGLWidget
@@ -190,17 +195,23 @@ namespace
     CPlotter * plotter_;
   };
 }
+#endif
 
 void CPlotter::setGpuRendering (bool on)
 {
+#if !QT_CONFIG(opengl)
+  on = false;   // Qt senza OpenGL: resta il disegno sulla CPU come in WSJT-X
+#endif
   if (on == bool (m_glView)) return;
   if (on)
     {
+#if QT_CONFIG(opengl)
       auto * v = new PlotterGlView {this};
       v->setGeometry (rect ());
       v->show ();
       v->lower ();   // i controlli figli del plotter (es. casella in alto a sinistra) restano sopra
       m_glView = v;
+#endif
     }
   else
     {
