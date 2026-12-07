@@ -428,6 +428,10 @@ struct MainWindow::NbmMockup
   QVBoxLayout * leftLayout {nullptr};
   QVBoxLayout * asideLayout {nullptr};
   QHBoxLayout * bigRow {nullptr};
+  // IC8TEM-Claude (7/12, bozzetto approvato della vista compatta): i sei pulsanti grandi in una griglia 2x3
+  QPointer<QWidget> tuneW;                  // Tune con la tendina della durata, in un widget proprio
+  QPointer<QWidget> bigGrid;                // griglia della vista compatta (vuota fuori dalla vista)
+  QList<QPair<QPointer<QWidget>, int>> bigRowPlaces;   // pulsante -> posto nella riga, per rimetterlo
   QHBoxLayout * volRow {nullptr};
   QPointer<QWidget> qsoTop;
   QPointer<QScrollArea> qsoScroll;          // IC8TEM-Claude (4/12, layout 1.3.13): parte alta della scheda, scorre in verticale
@@ -1712,10 +1716,15 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       ui->tuneButton->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (tr ("Tune")) + 28);  // IC8TEM-Claude (5/12, Tune tr): larghezza sulla parola tradotta
       ui->tuneButton->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
       ui->tuneButton->setParent (qso);
-      auto * tuneBox = new QHBoxLayout;
+      // IC8TEM-Claude (7/12): Tune e la sua tendina in un widget, cosi' la vista compatta lo sposta nella griglia
+      auto * tuneW = new QWidget {qso};
+      tuneW->setObjectName ("nbmTuneBox");
+      auto * tuneBox = new QHBoxLayout {tuneW};
+      tuneBox->setContentsMargins (0, 0, 0, 0);
       tuneBox->setSpacing (0);
       tuneBox->addWidget (ui->tuneButton);
-      big->addLayout (tuneBox);
+      big->addWidget (tuneW);
+      mk.tuneW = tuneW;
       auto * arrow = new QToolButton {qso};
       arrow->setObjectName ("nbmTuneMenu");
       arrow->setText ({});   // la freccia la disegna lo stile (tendina come in YA-NEC)
@@ -4920,6 +4929,55 @@ void MainWindow::nbmApplyCompact (bool on)
   if (m_nbmHuntBtn) m_nbmHuntBtn->setVisible (!on);
   if (auto * gear = findChild<QPushButton *> (QStringLiteral ("nbmHuntGear"))) gear->setVisible (!on);
   if (mk.bigRow) mk.bigRow->setSpacing (on ? 4 : 8);
+  // IC8TEM-Claude (7/12, bozzetto approvato, IC8TEM: «la vista compatta la voglio organizzata come vedi dalla
+  // foto»): i sei pulsanti grandi in una griglia 2x3 stretta (Abilita TX | Ferma TX, Monitor | Decodifica,
+  // Accorda | Stop) al posto della fila; uscendo dalla vista tornano nella fila, ognuno al suo posto
+  if (mk.bigRow && changed)
+    {
+      QList<QWidget *> const six {ui->autoButton, ui->stopTxButton, ui->monitorButton, ui->DecodeButton,
+                                  mk.tuneW.data (), ui->stopButton};
+      if (on && !six.contains (nullptr))
+        {
+          if (!mk.bigGrid)
+            {
+              mk.bigGrid = new QWidget {mk.qsoCard};
+              mk.bigGrid->setObjectName ("nbmBigGrid");
+              auto * g = new QGridLayout {mk.bigGrid};
+              g->setContentsMargins (0, 0, 0, 0);
+              g->setHorizontalSpacing (4);
+              g->setVerticalSpacing (4);
+            }
+          auto * g = static_cast<QGridLayout *> (mk.bigGrid->layout ());
+          mk.bigRowPlaces.clear ();
+          for (auto * w : six) mk.bigRowPlaces << qMakePair (QPointer<QWidget> {w}, mk.bigRow->indexOf (w));
+          for (int i = 0; i < six.size (); ++i)
+            {
+              bool const hidden = six[i]->isHidden ();
+              mk.bigRow->removeWidget (six[i]);
+              g->addWidget (six[i], i / 2, i % 2);
+              six[i]->setVisible (!hidden);
+            }
+          mk.bigRow->insertWidget (0, mk.bigGrid);
+          mk.bigGrid->show ();
+        }
+      else if (!on && mk.bigGrid && !mk.bigRowPlaces.isEmpty ())
+        {
+          mk.bigRow->removeWidget (mk.bigGrid);
+          mk.bigGrid->hide ();
+          auto places = mk.bigRowPlaces;
+          std::sort (places.begin (), places.end (), [] (auto const& a, auto const& b) {return a.second < b.second;});
+          for (auto const& p : places)
+            if (p.first)
+              {
+                bool const hidden = p.first->isHidden ();
+                mk.bigGrid->layout ()->removeWidget (p.first);
+                mk.bigRow->insertWidget (std::max (0, std::min (p.second, mk.bigRow->count ())), p.first);
+                p.first->setVisible (!hidden);
+              }
+          mk.bigRowPlaces.clear ();
+        }
+      mk.bigRow->invalidate ();
+    }
 
   if (changed)
     {
