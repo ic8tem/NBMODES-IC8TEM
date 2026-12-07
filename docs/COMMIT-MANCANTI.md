@@ -77,7 +77,7 @@ codice) e quelle già fatte, tolte dall'elenco.
 | 51 | IC-7300 IF: uscita IF 12 kHz dell'IC-7300 come sorgente I/Q, versione dedicata (dal tracker Excel 5/12) | media | `Audio/NbmSdrInput.*` (prova con la radio) |
 | 52 | FT8 da JTDX rc9: compensazione AGC (AGCc) e DT center automatico — FATTA 7/12 (34e6fdc, cloud-claude), esce DOPO la 1.4.1 | media | `lib/ft8_engine_kernel.f90`, `lib/ft8var/agccft8.f90`, `widgets/mainwindow.cpp` |
 | 53 | Decoder FT4 di JTDX (OSD4, AGC, scarto false decodifiche) con benchmark contro il FT4 attuale (7/12: «ok compila») | lunga | `lib/ft4/`, sorgente JTDX `lib/ft4_decode.f90`, `osd4_174_91.f90`, `agccft4.f90` |
-| 54 | Passate SWL separate quando si e' solo in ascolto (JTDX nft8swlcycles) | breve | `widgets/mainwindow.cpp` (menu cicli FT8), `lib/ft8var/ft8_decodevar.f90` |
+| 54 | ~~Passate SWL separate quando si e' solo in ascolto~~ FATTA 7/12 (cloud-claude) | breve | `widgets/mainwindow.cpp` (menu cicli FT8), `lib/ft8var/ft8_decodevar.f90` |
 | 55 | Avviso dei blocchi audio persi (JTDX: decodifica comunque con almeno 46 blocchi su 52) | media | `Detector/Detector.cpp`, `widgets/mainwindow.cpp` `dataSink` |
 | 56 | ~~Azzeramento fittizio del log valido anche per il «gia' lavorato»~~ FATTA 7/12 (d97cab3, cloud-claude) | media | `widgets/NbmLogWindow.*`, `logbook/logbook.*`, `DecodeClassification.hpp` |
 | 57 | Finestra Log: invio a Club Log, LoTW ed eQSL (7/12: «ok inserisci») | media | `widgets/NbmLogWindow.*`, `widgets/NbmLogUpload.*` |
