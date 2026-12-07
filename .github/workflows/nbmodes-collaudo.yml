@@ -9,8 +9,8 @@ on:
   workflow_dispatch:
     inputs:
       hamlib_branch:
-        description: "Hamlib (4.7.2 = ufficiale; master = Hamlib 5 in sviluppo)"
-        default: "4.7.2"
+        description: "Hamlib (Hamlib-4.7 = 4.7.x con le correzioni dopo la 4.7.2; 4.7.2 = ufficiale; master = Hamlib 5 in sviluppo)"
+        default: "Hamlib-4.7"
       suffix:
         description: "suffisso della versione per le compilazioni di prova (es. -h5)"
         default: ""
@@ -25,7 +25,7 @@ jobs:
     uses: ./.github/workflows/build-windows.yml
     with:
       version: 1.4.1${{ inputs.suffix }}
-      hamlib_branch: ${{ inputs.hamlib_branch || '4.7.2' }}
+      hamlib_branch: ${{ inputs.hamlib_branch || 'Hamlib-4.7' }}
       artifact_retention_days: 30
 
   draft:
@@ -51,6 +51,8 @@ jobs:
           Versione di collaudo, solo per IC8TEM. Base WSJT-X 3.3.0-beta8 (K1JT e WSJT Development Group, GPLv3).
 
           1.4.1 (7/12 pomeriggio). Nuovo dalla 1.4.0:
+          - HAMLIB 4.7.3 in prova (ramo 4.7 dopo la 4.7.2): correzioni per Elecraft K3/K3S (passi del VFO, AGC,
+            noise blanker, banda passante dopo il cambio di modo) e K4, piu' altre correzioni generali.
           - NOTIFICHE come JTDX: due serie di colori (tema chiaro / scuro) da scegliere nella scheda, «Colori
             predefiniti», testo nero sulle righe colorate col tema chiaro; importazione da JTDX anche dei colori
             e delle scelte della scheda Notifications.
