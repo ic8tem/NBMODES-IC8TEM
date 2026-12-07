@@ -22154,6 +22154,11 @@ Välj Försök igen efter att ha stängt den andra instansen.</translation>
         <source>%1 periods · %2</source>
         <translation>%1 perioder · %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Kolumnerna följer den ordning avkodarna träder in i (1:a, 2:a …): multitråd = BP+OSD (JTDX), sedan superldpc (Decodium) när BP och OSD misslyckas, sedan SD (MSHV), sedan FT8S (JTDX, bara i QSO). I en QSO tittar SD och FT8S också snabbt först på DX-signalen. Kolumner för avkodaren som inte används står till höger, med «—».</translation>
+    </message>
 </context>
 <context>
     <name>nbm::GridWindow</name>

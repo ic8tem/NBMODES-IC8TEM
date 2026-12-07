@@ -22630,6 +22630,11 @@ Trieu Torna-ho a provar després de tancar l&apos;altra instància.</translation
         <source>%1 periods · %2</source>
         <translation>%1 períodes · %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Les columnes segueixen l&apos;ordre en què intervenen els descodificadors (1r, 2n…): multithread = BP+OSD (JTDX), després superldpc (Decodium) si BP i OSD fallen, després SD (MSHV), després FT8S (JTDX, només en QSO). En QSO, SD i FT8S també fan una primera ullada ràpida al senyal del DX. Les columnes del descodificador que no s&apos;usa són a la dreta, amb «—».</translation>
+    </message>
 </context>
 <context>
     <name>nbm::GridWindow</name>

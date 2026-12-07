@@ -16,6 +16,7 @@
 
 #include <QChar>
 #include <QString>
+#include <QVector>
 #include <QStringList>
 #include <initializer_list>
 
@@ -92,6 +93,50 @@ namespace nbm
       for (int n : {s.total, s.b8[0], s.b8[1], s.b8[2], s.b8Sum (), s.sd, s.sldpc, s.ldpc, s.s, s.other})
         f << QString::number (n);
       return f.join (';');
+    }
+
+    // IC8TEM-Claude (7/12, IC8TEM: «tabella compilata con quanti piu' dati pieni a sinistra e quanti piu' dati vuoti
+    // a destra … un senso di chi parte prima come decoder»). Colonne del CSV (csvHeader) nell'ordine mostrato: prima
+    // quelle del decoder in uso, nell'ordine in cui intervengono, poi quelle dell'altro decoder (vuote).
+    // Multithread: BP+OSD (JTDX) -> superldpc (Decodium) -> SD (MSHV) -> FT8S (JTDX, nel QSO) -> altre.
+    // Un thread: passate 1-3 di WSJT-X beta8 -> altre.
+    enum Column {DateCol, TimeCol, BandCol, MHzCol, ModeCol, DecoderCol, TotalCol, B8P1, B8P2, B8P3, B8Sum, SdCol,
+                 SldpcCol, LdpcCol, Ft8sCol, OtherCol, ColumnCount};
+    inline QVector<int> displayOrder (bool beta8)
+    {
+      QVector<int> order {DateCol, TimeCol, BandCol, MHzCol, ModeCol, DecoderCol, TotalCol};
+      QVector<int> const multi {LdpcCol, SldpcCol, SdCol, Ft8sCol};
+      QVector<int> const b8 {B8P1, B8P2, B8P3, B8Sum};
+      if (beta8) order << b8 << OtherCol << multi;
+      else order << multi << OtherCol << b8;
+      return order;
+    }
+    // la colonna appartiene a un decoder diverso da quello della riga? (allora si mostra «—», non 0)
+    inline bool notInDecoder (int column, QString const& rowDecoder)
+    {
+      bool const b8 = column >= B8P1 && column <= B8Sum;
+      bool const multi = column >= SdCol && column <= Ft8sCol;
+      if (rowDecoder == QLatin1String ("beta8")) return multi;
+      if (rowDecoder == QLatin1String ("multithread")) return b8;
+      return false;
+    }
+    // software di provenienza e posto nell'ordine (0 = senza numero) per l'intestazione
+    inline QString origin (int column, bool beta8)
+    {
+      auto const nth = [] (int n, char const * name) {return QStringLiteral ("%1° %2").arg (n).arg (QLatin1String (name));};
+      switch (column)
+        {
+        case B8P1: return beta8 ? nth (1, "WSJT-X b8") : QStringLiteral ("WSJT-X b8");
+        case B8P2: return beta8 ? nth (2, "WSJT-X b8") : QStringLiteral ("WSJT-X b8");
+        case B8P3: return beta8 ? nth (3, "WSJT-X b8") : QStringLiteral ("WSJT-X b8");
+        case B8Sum: return QStringLiteral ("WSJT-X b8");
+        case LdpcCol: return beta8 ? QStringLiteral ("JTDX") : nth (1, "JTDX");
+        case SldpcCol: return beta8 ? QStringLiteral ("Decodium") : nth (2, "Decodium");
+        case SdCol: return beta8 ? QStringLiteral ("MSHV") : nth (3, "MSHV");
+        case Ft8sCol: return beta8 ? QStringLiteral ("JTDX") : nth (4, "JTDX");
+        case OtherCol: return beta8 ? QStringLiteral ("4°") : QStringLiteral ("5°");
+        default: return {};
+        }
     }
 
     QString csvPath (QString const& dataDir);

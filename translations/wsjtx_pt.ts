@@ -22231,6 +22231,11 @@ Escolha Repetir depois de fechar a outra instância.</translation>
         <source>%1 periods · %2</source>
         <translation>%1 períodos · %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>As colunas seguem a ordem em que os descodificadores intervêm (1.º, 2.º…): multithread = BP+OSD (JTDX), depois superldpc (Decodium) se BP e OSD falharem, depois SD (MSHV), depois FT8S (JTDX, só em QSO). Em QSO, SD e FT8S também dão uma primeira vista rápida ao sinal do DX. As colunas do descodificador que não está em uso ficam à direita, com «—».</translation>
+    </message>
 </context>
 <context>
     <name>nbm::GridWindow</name>

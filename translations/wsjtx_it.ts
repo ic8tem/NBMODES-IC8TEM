@@ -24238,6 +24238,11 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
         <source>%1 periods · %2</source>
         <translation>%1 periodi · %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Le colonne seguono l&apos;ordine in cui intervengono i decoder (1°, 2°…): multithread = BP+OSD (JTDX), poi superldpc (Decodium) se BP e OSD falliscono, poi SD (MSHV), poi FT8S (JTDX, solo in QSO). In QSO, SD e FT8S fanno anche un primo controllo veloce sul segnale del DX. Le colonne del decoder non in uso stanno a destra, con «—».</translation>
+    </message>
 </context>
 <context>
     <name>nbm::GridWindow</name>

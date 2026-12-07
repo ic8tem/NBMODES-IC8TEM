@@ -23536,6 +23536,11 @@ Elija Reintentar después de cerrar la otra instancia.</translation>
         <source>%1 periods · %2</source>
         <translation>%1 periodos · %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Las columnas siguen el orden en que intervienen los decodificadores (1.º, 2.º…): multihilo = BP+OSD (JTDX), luego superldpc (Decodium) si BP y OSD fallan, luego SD (MSHV), luego FT8S (JTDX, solo en QSO). En QSO, SD y FT8S también echan un primer vistazo rápido a la señal del DX. Las columnas del decodificador que no se usa están a la derecha, con «—».</translation>
+    </message>
 </context>
 <context>
     <name>nbm::GridWindow</name>

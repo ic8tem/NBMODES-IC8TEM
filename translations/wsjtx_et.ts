@@ -22204,6 +22204,11 @@ Vali Proovi uuesti pärast teise eksemplari sulgemist.</translation>
         <source>%1 periods · %2</source>
         <translation>%1 perioodi · %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Veerud järgivad dekoodrite sekkumise järjekorda (1., 2. …): mitmelõimeline = BP+OSD (JTDX), siis superldpc (Decodium), kui BP ja OSD ebaõnnestuvad, siis SD (MSHV), siis FT8S (JTDX, ainult QSO ajal). QSO ajal vaatavad SD ja FT8S ka kiirelt esimesena DX-i signaali. Kasutamata dekoodri veerud on paremal, märgiga «—».</translation>
+    </message>
 </context>
 <context>
     <name>nbm::GridWindow</name>

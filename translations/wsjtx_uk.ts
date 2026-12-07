@@ -22073,6 +22073,11 @@ Choose Retry after closing the other instance.</source>
         <source>%1 periods · %2</source>
         <translation>Періодів: %1 · %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Стовпці йдуть у тому порядку, в якому вступають декодери (1°, 2°…): багатопотоковий = BP+OSD (JTDX), потім superldpc (Decodium), якщо BP і OSD не впоралися, потім SD (MSHV), потім FT8S (JTDX, лише в QSO). У QSO SD і FT8S також спершу швидко перевіряють сигнал DX. Стовпці невикористовуваного декодера праворуч, з «—».</translation>
+    </message>
 </context>
 <context>
     <name>nbm::GridWindow</name>

@@ -22745,6 +22745,11 @@ Po zamknięciu drugiej instancji wybierz Ponów.</translation>
         <source>%1 periods · %2</source>
         <translation>Okresów: %1 · %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Kolumny idą w kolejności, w jakiej wchodzą dekodery (1., 2. …): wielowątkowy = BP+OSD (JTDX), potem superldpc (Decodium), gdy BP i OSD zawiodą, potem SD (MSHV), potem FT8S (JTDX, tylko w QSO). W QSO SD i FT8S najpierw też szybko sprawdzają sygnał DX. Kolumny nieużywanego dekodera są po prawej, z «—».</translation>
+    </message>
 </context>
 <context>
     <name>nbm::GridWindow</name>

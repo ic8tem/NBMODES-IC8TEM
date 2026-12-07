@@ -22194,6 +22194,11 @@ Odaberite Pokušaj ponovno nakon zatvaranja druge instance.</translation>
         <source>%1 periods · %2</source>
         <translation>%1 razdoblja · %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Stupci slijede redoslijed kojim dekoderi nastupaju (1., 2. …): višenitni = BP+OSD (JTDX), zatim superldpc (Decodium) ako BP i OSD ne uspiju, zatim SD (MSHV), zatim FT8S (JTDX, samo u QSO-u). U QSO-u SD i FT8S također prvo brzo pogledaju signal DX-a. Stupci dekodera koji se ne koristi su desno, s «—».</translation>
+    </message>
 </context>
 <context>
     <name>nbm::GridWindow</name>

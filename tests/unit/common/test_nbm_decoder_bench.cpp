@@ -1,3 +1,4 @@
+#include <algorithm>
 // IC8TEM-Claude (6/12, benchmark dei decoder FT8): lettura del riepilogo scritto dal decoder
 // (lib/nbm_srcstat.f90, formato i6.6,1x,i3,9(1x,i5)) e riga del CSV.
 #include <QtTest>
@@ -46,6 +47,32 @@ private Q_SLOTS:
     QVERIFY (!parse (QStringLiteral ("133430 50 x 0 0 0 0 0 0 0 0"), &s));     // non numerica
     QVERIFY (!parse (QStringLiteral ("133430 50 -1 0 0 0 0 0 0 0 0"), &s));    // negativa
     QVERIFY (!parse (QStringLiteral ("133430 50 1 0 0 0 0 0 0 0 0"), nullptr));
+  }
+
+  // IC8TEM-Claude (7/12): colonne piene a sinistra nell'ordine dei decoder, vuote a destra
+  void columnOrder ()
+  {
+    auto const multi = displayOrder (false);
+    auto const b8 = displayOrder (true);
+    QCOMPARE (multi.size (), int (ColumnCount));
+    QCOMPARE (b8.size (), int (ColumnCount));
+    QCOMPARE (multi.mid (7, 5), (QVector<int> {LdpcCol, SldpcCol, SdCol, Ft8sCol, OtherCol}));
+    QCOMPARE (b8.mid (7, 5), (QVector<int> {B8P1, B8P2, B8P3, B8Sum, OtherCol}));
+    QCOMPARE (multi.last (), int (B8Sum));
+    QCOMPARE (b8.last (), int (Ft8sCol));
+    QVERIFY (notInDecoder (B8P1, "multithread"));
+    QVERIFY (!notInDecoder (SdCol, "multithread"));
+    QVERIFY (notInDecoder (LdpcCol, "beta8"));
+    QVERIFY (!notInDecoder (OtherCol, "beta8"));
+    QVERIFY (!notInDecoder (B8P2, "-"));
+    QCOMPARE (origin (LdpcCol, false), QStringLiteral ("1° JTDX"));
+    QCOMPARE (origin (SdCol, false), QStringLiteral ("3° MSHV"));
+    QCOMPARE (origin (B8P3, true), QStringLiteral ("3° WSJT-X b8"));
+    QVERIFY (origin (TotalCol, false).isEmpty ());
+    // l'ordine mostrato e il CSV restano coerenti: ogni colonna una volta sola
+    auto sorted = multi; std::sort (sorted.begin (), sorted.end ());
+    for (int c = 0; c < ColumnCount; ++c) QCOMPARE (sorted[c], c);
+    QCOMPARE (int (ColumnCount), csvHeader ().size ());
   }
 
   void emptyPeriod ()

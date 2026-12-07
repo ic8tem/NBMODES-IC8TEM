@@ -22925,6 +22925,11 @@ Choose Retry after closing the other instance.</source>
         <source>%1 periods · %2</source>
         <translation>%1 個週期 · %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>欄位依解碼器介入的順序排列(1°、2°…):多執行緒 = BP+OSD(JTDX),BP 與 OSD 失敗時再用 superldpc(Decodium),然後 SD(MSHV),然後 FT8S(JTDX,僅在 QSO 中)。在 QSO 中,SD 與 FT8S 也會先快速查看 DX 訊號。未使用的解碼器的欄位在右側,顯示「—」。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::GridWindow</name>

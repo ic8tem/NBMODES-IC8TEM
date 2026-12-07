@@ -22346,6 +22346,11 @@ A másik példány bezárása után válassza az Újra lehetőséget.</translati
         <source>%1 periods · %2</source>
         <translation>%1 periódus · %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Az oszlopok a dekóderek belépési sorrendjét követik (1., 2. …): többszálú = BP+OSD (JTDX), majd superldpc (Decodium), ha a BP és az OSD sikertelen, majd SD (MSHV), majd FT8S (JTDX, csak QSO közben). QSO közben az SD és az FT8S előbb gyorsan rá is néz a DX jelére. A nem használt dekóder oszlopai jobbra vannak, «—» jellel.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::GridWindow</name>

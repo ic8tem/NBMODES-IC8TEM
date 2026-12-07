@@ -23341,6 +23341,11 @@ WSJT-X がクラッシュした、または再起動できない場合は「ロ�
         <source>%1 periods · %2</source>
         <translation>%1 ピリオド · %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>列はデコーダが働く順番に並びます(1°、2°…):マルチスレッド = BP+OSD(JTDX)、BP と OSD が失敗したら superldpc(Decodium)、次に SD(MSHV)、次に FT8S(JTDX、QSO 中のみ)。QSO 中は SD と FT8S が DX の信号を最初に素早く確認もします。使っていないデコーダの列は右側に「—」で表示されます。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::GridWindow</name>

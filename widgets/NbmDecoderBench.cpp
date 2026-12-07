@@ -3,6 +3,7 @@
 // Testi con QCoreApplication::translate («nbm::DecoderBench») scritti per intero, cosi' lupdate li vede.
 #include "NbmDecoderBench.hpp"
 
+#include <QColor>
 #include <QCoreApplication>
 #include <QDateTime>
 #include <QDesktopServices>
@@ -91,6 +92,11 @@ namespace nbm
                                     "multithreaded decoder. «Other» = drift recovery, NB2, a7, a8."), dlg};
       note->setWordWrap (true);
       v->addWidget (note);
+      // IC8TEM-Claude (7/12): l'ordine in cui intervengono i decoder, spiegato come nel menu Decodifica
+      auto * orderNote = new QLabel {QCoreApplication::translate ("nbm::DecoderBench", "Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—»."), dlg};
+      orderNote->setWordWrap (true);
+      orderNote->setObjectName (QStringLiteral ("nbmMuted"));
+      v->addWidget (orderNote);
       auto * table = new QTableWidget {dlg};
       table->setEditTriggers (QAbstractItemView::NoEditTriggers);
       table->setSelectionBehavior (QAbstractItemView::SelectRows);
@@ -129,26 +135,48 @@ namespace nbm
             }
           int const keep = 500;   // ultime righe: il file puo' crescere molto
           if (rows.size () > keep) rows = rows.mid (rows.size () - keep);
+          // IC8TEM-Claude (7/12): l'ordine delle colonne segue il decoder del periodo piu' recente (displayOrder);
+          // sopra il nome il software di provenienza e il posto nell'ordine; «—» dove il decoder della riga non c'e'
+          bool beta8 = false;
+          for (int r = rows.size () - 1; r >= 0; --r)
+            {
+              auto const d = rows[r].section (';', DecoderCol, DecoderCol);
+              if (d == QLatin1String ("beta8") || d == QLatin1String ("multithread")) {beta8 = d == QLatin1String ("beta8"); break;}
+            }
+          auto const order = displayOrder (beta8);
+          QStringList labels;
+          for (int c : order)
+            {
+              auto const o = origin (c, beta8);
+              labels << (o.isEmpty () ? heads.value (c) : o + QLatin1Char ('\n') + heads.value (c));
+            }
+          table->setColumnCount (order.size ());
+          table->setHorizontalHeaderLabels (labels);
           QVector<qint64> sums (heads.size (), 0);
           table->setRowCount (rows.size ());
           for (int r = 0; r < rows.size (); ++r)
             {
               int const row = rows.size () - 1 - r;   // il periodo piu' recente in alto
               auto const cols = rows[r].split (';');
-              for (int c = 0; c < heads.size () && c < cols.size (); ++c)
+              auto const rowDecoder = cols.value (DecoderCol);
+              for (int k = 0; k < order.size (); ++k)
                 {
-                  auto * item = new QTableWidgetItem {cols[c]};
+                  int const c = order[k];
+                  if (c >= cols.size () || c >= heads.size ()) continue;
+                  bool const absent = notInDecoder (c, rowDecoder);
+                  auto * item = new QTableWidgetItem {absent ? QStringLiteral ("—") : cols[c]};
                   if (c >= kFirstNumber)
                     {
-                      item->setTextAlignment (Qt::AlignRight | Qt::AlignVCenter);
-                      sums[c] += cols[c].toLongLong ();
+                      item->setTextAlignment ((absent ? Qt::AlignHCenter : Qt::AlignRight) | Qt::AlignVCenter);
+                      if (!absent) sums[c] += cols[c].toLongLong ();
                     }
-                  table->setItem (row, c, item);
+                  if (absent) item->setForeground (QColor {0x9a, 0xa0, 0xa6});
+                  table->setItem (row, k, item);
                 }
             }
           table->resizeColumnsToContents ();
           QStringList parts;
-          for (int c = kFirstNumber; c < heads.size (); ++c) parts << QStringLiteral ("%1 %2").arg (heads[c]).arg (sums[c]);
+          for (int c : order) if (c >= kFirstNumber) parts << QStringLiteral ("%1 %2").arg (heads.value (c)).arg (sums[c]);
           summary->setText (QCoreApplication::translate ("nbm::DecoderBench", "%1 periods · %2").arg (rows.size ()).arg (parts.join (QStringLiteral (" · "))));
         };
       load ();

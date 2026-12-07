@@ -22174,6 +22174,11 @@ Diğer örneği kapattıktan sonra Yeniden Dene&apos;yi seçin.</translation>
         <source>%1 periods · %2</source>
         <translation>%1 periyot · %2</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmDecoderBench.cpp" line="1"/>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Sütunlar kod çözücülerin devreye girme sırasını izler (1., 2. …): çok iş parçacıklı = BP+OSD (JTDX), BP ve OSD başarısız olursa superldpc (Decodium), sonra SD (MSHV), sonra FT8S (JTDX, yalnızca QSO&apos;da). QSO&apos;da SD ve FT8S ayrıca DX sinyaline önce hızlıca bakar. Kullanılmayan kod çözücünün sütunları sağda, «—» ile.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::GridWindow</name>
