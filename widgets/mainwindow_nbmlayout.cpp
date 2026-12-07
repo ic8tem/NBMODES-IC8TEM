@@ -9947,6 +9947,8 @@ void MainWindow::nbmDecodeStatsDone ()
   if (m_nbmStatDelayN > 20) {m_nbmStatDelaySum *= 20. / m_nbmStatDelayN; m_nbmStatDelayN = 20;}
   auto const avg = m_nbmStatDelaySum / m_nbmStatDelayN;
   auto const dt = m_nbmStatN ? m_nbmStatDtSum / m_nbmStatN : 0.;
+  // IC8TEM-Claude (7/12): DT medio FT8 smorzato sui periodi, per pesare i candidati come il DT center di JTDX
+  if (m_mode == "FT8" && m_nbmStatN >= 3) m_nbmDtCenter = 0.7 * m_nbmDtCenter + 0.3 * dt;
   // tutte le decodifiche del periodo, comprese quelle filtrate o nascoste (richiesta del 30/11)
   QString const count = m_nbmStatShown < m_nbmStatN
     ? tr ("%1 decodes (%2 shown)").arg (m_nbmStatN).arg (m_nbmStatShown)

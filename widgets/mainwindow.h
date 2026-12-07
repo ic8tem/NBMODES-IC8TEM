@@ -1515,6 +1515,8 @@ private:
   QAction * m_nbmJtdxAct {nullptr};
   void nbmJtdxParallel (bool on, bool interactive);
   double m_nbmStatDtSum {0.};
+  double m_nbmDtCenter {0.};   // IC8TEM-Claude (7/12): DT medio FT8 per pesare i candidati (DT center di JTDX)
+  QAction * m_nbmAgcc {nullptr};   // IC8TEM-Claude (7/12): compensazione AGC FT8 di JTDX
   double m_nbmStatDelaySum {0.};
   int m_nbmStatDelayN {0};
   void nbmDecodeStatsLine (DecodedText const&);
