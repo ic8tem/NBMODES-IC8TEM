@@ -130,6 +130,8 @@ private:
   static constexpr int kNbmCompactProperty = QTextFormat::UserProperty + 71;
 public:
   static QString nbmLineText (QTextBlock const& block);
+  // IC8TEM-Claude (7/12): doppia passata MSK144, la riga (W) gia' mostrata diventa (WM) quando MSHV conferma il ping
+  bool nbmUpgradeSourceMark (QString const& hms, QString const& msg);
 private:
   QColor m_nbmMarkColor;   // IC8TEM-Claude (4/12, C13): colore del segno «altri messaggi standard» (bit 32)
   // stesso mittente, stesso periodo, stessa frequenza: resta solo l'ultima decodifica (30/11)
